@@ -18,16 +18,27 @@
 - Save format v2 (`{v,G,R}`) with a migration chain; v1 saves still load; damaged or newer-version saves are refused without losing the running game.
 - 19 automated tests (`tests/parser.test.js` added).
 
+## Done (Milestone 2: policy mechanisms) — `src/policy.js`
+Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer becomes housing spending; sequential "to" levels now use the running value; the per-bill tax/wage/regulation limits are cumulative; income-specific taxes are real brackets (or rejected), never universal; group eligibility is real or rejected; the whip count uses the same bill id as the real vote.
+- **Provision registry (`PROV`)**: every provision type declares parse hooks, validation, description, cost (`stat`), ideology (`lean`), per-quarter `tk`, `on/off` hooks, and a support level. Add a mechanism = add one `PROV.x` entry + a `PARSERS` function.
+- **Enacted laws persist** (`state.laws`): each law has items that are pending → active → ended, with start/end quarters. Laws can be **repealed** ("Repeal the X Act", by title or type, optionally delayed), **amended** ("Amend the X Act to …" = repeal + replacement), and **expire** ("for 3 years", "expires in 5 years", "until 2032"). Undoing a provision reverses its effect (e.g. repealing a rent cap releases suppressed pressure). Optional "Title: …" first line names a bill. New **Laws** tab shows status and measured outcomes.
+- **Mechanisms**: rent cap (limits rent growth, builds pent-up pressure, weakens supply), housing construction (build rate, 1-year lag, cost/speed depend on regulation, lowers housing costs), income-tax brackets (above/below thresholds via a lognormal income model, investment response), tax credits and exemptions (groups, income cutoffs, categories like groceries), targeted programs (benefits per recipient or total budget; groups seniors/veterans/children/students/disabled or income cutoffs; take-up ramps up; poverty relief counts only poor recipients), grants (term-limited spending plus a decaying capital asset).
+- **Administration & outcomes**: programs carry admin overhead (counted in the budget); each item records spent, admin, revenue/forgone revenue, eligible vs enrolled, homes started/completed, suppressed rent pressure.
+- **Support labels**: every provision is ● fully supported, ◐ partially supported (with a note), or listed as "Rejected" with a reason. Unsupported groups (farmers, women, immigrants, rural, teachers, small business…), deductions, rebates, phase-ins ("over N years" outside housing/grants), non-income thresholds are rejected.
+- **Save files**: Export/Import buttons (JSON, works offline); save version 3 migrates v1/v2 saves (old scheduled provisions become a law).
+- 39 automated tests.
+
 ## Known issues
-- Parser is keyword/regex based: no custom provision types, brackets, credits, exemptions, or group-specific eligibility yet; eligibility groups only warn.
-- Means-testing only affects welfare. Per-provision dates share the single bill vote.
-- Saves live in browser localStorage only (export/import is Milestone 2).
+- Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
+- Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
+- Income distribution (lognormal), group tax-base shares and grant asset effects are approximations (marked ◐).
+- Balanced-budget rationing slows programs but does not repeal them.
 - Only a state legislature exists; President/Governor roles have limited powers.
 - UI is plain; no real map graphics.
 
 ## Milestones
 1. ~~Parser v2~~ (done).
-2. Export/import save files; custom provision types (open-ended legislation).
+2. ~~Policy mechanisms, laws, export/import~~ (done).
 3. Congress & Senate, committees, filibuster.
 4. Courts (judicial review), agencies, executive orders.
 5. Independent politicians v2: parties, factions, careers, scandals, primaries.
