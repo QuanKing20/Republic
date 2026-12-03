@@ -87,7 +87,7 @@ function vld(p,x,s,n){ // validate one provision against the running bill state 
 function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=false,title=null;
  t=String(t||"");if(t.length>LIM.maxLen){return{P:[],bad:[{c:t.slice(0,60)+"…",why:`bill text is longer than ${LIM.maxLen} characters`}],warn,dl:0,fund:{},sup:{full:0,partial:0,unsupported:1},title}}
  const tm=t.match(/^\s*(?:title|name)\s*:\s*([^\n;]+)/i);if(tm){title=tm[1].trim().slice(0,60);t=t.slice(tm[0].length)}
- t=t.toLowerCase().replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d)\s*%/g,"$1 percent").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\b(?=\s*(?:years?|months?|quarters?|points?|percent|million|billion|dollars?))/g,(x,w)=>NUMW[w]);
+ t=t.toLowerCase().replace(/\b(violence|crime|gang) prevention\b/g,"$1 reduction").replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d)\s*%/g,"$1 percent").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\b(?=\s*(?:years?|months?|quarters?|points?|percent|million|billion|dollars?))/g,(x,w)=>NUMW[w]);
  const AM="\\$?\\d+(?:\\.\\d+)?\\s*(?:k|thousand|million|m)?",dl$=a=>a.trim().startsWith("$")?a.trim():"$"+a.trim();
  t=t.replace(new RegExp("\\bbetween\\s+("+AM+")\\s+(?:and|to)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b)).replace(new RegExp("\\b(?:over|above|more than)\\s+("+AM+")\\s+(?:and|but)\\s+(?:under|below|less than)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b));
  const GW="(?:seniors?|elderly|retirees?|veterans?|children|kids|students?|disabled|farmers?|women|immigrants?|teachers?|renters?|homeowners?|nurses?|minorities|small businesses)";
