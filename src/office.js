@@ -61,23 +61,26 @@ function fstance(f,x,d){let v=0,r="";const add=(a,t)=>{v+=a;if(Math.abs(a)>=Math
  if(f=="mod"){if(x.sun)add(.25,"it is a pilot with a sunset");if(x.aud)add(.2,"it has audit safeguards");if(x.tgt)add(.2,"benefits are targeted");if(x.tup>1.5)add(-.3,"it raises taxes a lot");if(d>.02)add(-.3,"it adds to the deficit")}
  return[cl(v,-1,1),r]}
 // ---- voting: one place, every term explainable
-function V(m,b,out){const x=bx(b),sp=b.sp;let v=0;const add=(k,a,t)=>{v+=a;if(out)out.push([k,a,t])};
+let _v=0,_o=null;const add=(k,a,t)=>{_v+=a;if(_o)_o.push([k,a,typeof t=="function"?t():t])};
+function V(m,b,out){const x=bx(b),sp=b.sp;_v=0;_o=out||null;
  add("ideo",1-1.1*Math.abs(m.ideo-b.i),"how close the bill is to their ideology");
  if(sp.id==0){add("sponsor",.005*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy),m.rel<-10?"their strained relationship with you":m.rel>10?"their trust in you":"party ties to you");const w=word();if(w<.45)add("word",(w-.5)*.8,"your record of broken commitments")}
  else add("sponsor",(m.p==sp.p?.25:-.25)*(.5+m.loy/2),m.p==sp.p?"loyalty to the sponsor’s party":"party opposition");
  if(m.id==sp.id)add("author",1,"authorship");
- if(x.iss.has(m.cat))add("issue",.25,`it addresses ${CATS[m.cat]}, the concern in their district`);
+ if(x.iss.has(m.cat))add("issue",.25,()=>`it addresses ${CATS[m.cat]}, the concern in their district`);
  const sal=((G.sal||{})[m.cat]||0);if(sal&&x.iss.has(m.cat))add("issue",.1*sal,"public attention to the issue");
  if(G.sal){let pr=0;x.iss.forEach(k=>pr+=G.sal[k]||0);if(pr>.5)add("pressure",.05*Math.min(3,pr),"public pressure to act")}
  if(sp.id==0&&G.trk)add("record",.04*cl(G.trk,-5,5),G.trk>0?"your record of getting bills passed":"your record of failed bills");
  const df=x.def>0?-4.9*x.def*(m.ideo>0?1.2:.4):0;if(df)add("fiscal",df,"the cost to the budget");
- const fv=x.fx[m.fac]||0;if(fv)add("faction",fv*(.5+.5*m.loy)*.8,`their ${FNAME(m.fac)} objects: ${x.fr[m.fac]}`);
- let gv=0,gt="",gm=0;for(const g in m.ties){const a=(x.gs[g]||0)*m.ties[g]*.45;gv+=a;if(Math.abs(a)>gm){gm=Math.abs(a);gt=g}}if(gv)add("group:"+gt,gv,`the ${GNAME(gt)} ${gv>0?"supports":"opposes"} ${x.bad[gt]||"it"}`);
- if(b.cmt&&b.cmt[m.id])add("commit",b.cmt[m.id]>0?1.6:-1.6,b.cmt[m.id]>0?"their commitment to you":"their promise to oppose");
+ const fv=x.fx[m.fac]||0;if(fv)add("faction",fv*(.5+.5*m.loy)*.8,()=>`their ${FNAME(m.fac)} objects: ${x.fr[m.fac]}`);
+ let gv=0,gt="",gm=0;for(const g in m.ties){const a=(x.gs[g]||0)*m.ties[g]*.45;gv+=a;if(Math.abs(a)>gm){gm=Math.abs(a);gt=g}}if(gv)add("group:"+gt,gv,()=>`the ${GNAME(gt)} ${gv>0?"supports":"opposes"} ${x.bad[gt]||"it"}`);
+ if(b.cmt&&b.cmt[m.id])add("commit",b.cmt[m.id]>0?1.6:-1.6,b.cmt[m.id]>0?(sp.id==0?"their commitment to you":"their deal with the sponsor"):(sp.id==0?"their promise to oppose":"their pledge to the opposition"));
+ if(m.fd!=null&&m.fd==sp.id)add("feud",-.55,"their feud with the sponsor");
+ if(sp.id==0&&G.me.exp&&x.iss.has(G.me.exp))add("expert",.15,()=>`your background in ${CATS[G.me.exp]}`);
  if(b.tst&&b.tst[m.id])add("hearing",b.tst[m.id],"testimony at the hearing");
  if(m.rv&&sp.id==0)add("rival",-.5,"their rivalry with you");
  add("noise",(hn(m.id,b.id)-.5)*.3,"personal judgment");
- return v}
+ return _v}
 const vote=(m,b)=>V(m,b);
 // ---- substantive amendments: each one edits real provisions (never just "scale the whole bill")
 const sc1=(p,f)=>scaleP([p],f)[0];
@@ -114,22 +117,24 @@ function settle(M,b,yes){const me=M.some(m=>m.P);
 // ---- relationships of the player to groups
 function grpVote(M,b,yes){if(!M.some(m=>m.P))return;const x=bx(b),y=yes.has(0);for(const g in x.gs){const st=x.gs[g];if(Math.abs(st)>=.5){const G0=G.grp[g];G0.rel=cl(G0.rel+(y==(st>0)?3:-3)*Math.abs(st),-100,100)}}}
 // ---- conversations: a politician explains where they stand and what it would take
-function fixesFor(m,b,P){const bb=bv(b,P),v0=V(m,bb),out=[];for(const a of amendOpts(b,P)){const Q=a.fn(P),v1=V(m,bv(b,Q));if(v1>v0+.04)out.push({a,gain:+(v1-v0).toFixed(2),ok:v1>.05,cost:dist(b,P,Q)})}
+const termV=(m,bb,key)=>{const o=[];V(m,bb,o);return o.filter(p=>p[0]==key).reduce((a,p)=>a+p[1],0)};
+function fixesFor(m,b,P,key){const bb=bv(b,P),v0=V(m,bb),t0=key?termV(m,bb,key):0,out=[];for(const a of amendOpts(b,P)){const Q=a.fn(P),bq=bv(b,Q),v1=V(m,bq);if(v1>v0+.04&&(!key||termV(m,bq,key)>t0+.04))out.push({a,gain:+(v1-v0).toFixed(2),ok:v1>.05,cost:dist(b,P,Q)})}
  return out.sort((p,q)=>(q.ok-p.ok)||(p.cost-q.cost))}
 function objOf(m,b,P){const bb=bv(b,P),parts=[],v=V(m,bb,parts),neg=parts.filter(p=>p[1]<-.1&&p[0]!="ideo"&&p[0]!="noise").sort((a,c)=>a[1]-c[1])[0];
  let k="ideo",txt="It simply goes further than I can support.";if(neg){const key=neg[0];k=key.split(":")[0];txt=key=="fiscal"?"It isn’t paid for, and my voters won’t back deficit spending.":key=="faction"?neg[2].replace(/^their /,"My ").replace(/ objects: /," objects: ").replace(/^My /,"My ")+".":k=="group"?neg[2]+", and I can’t cross them.":key=="sponsor"?"I don’t know that I can count on this coming together.":key=="word"?"Your record on keeping commitments worries me.":txt}
  else if(!bx(bb).iss.has(m.cat)&&m.obj.k=="safe"){k="local";txt=`There’s nothing in it for my district, where ${CATS[m.cat]} is the concern.`}
- return{mid:m.id,k,txt,v:+v.toFixed(2)}}
+ return{mid:m.id,k,key:neg?neg[0]:(k=="local"?"issue":"ideo"),txt,v:+v.toFixed(2)}}
 function talk(mid,bid){const b=G.bills.find(x=>x.id==bid),m=who(mid);if(!b||!m||m.P)return;
  if(m.rv&&m.rel<-30){msg=`${m.nm} refuses to meet you; the rivalry has to be dealt with first.`;return render()}
- if(G.cap<1){msg="No political capital left this quarter.";return render()}
- G.cap--;if(b.sp.id==0)b.att=cl((b.att||0)+.3,0,1);
+ G.met=G.met||{};if(G.met[m.id]==G.n.q){if(G.cv&&G.cv.mid==mid&&G.cv.bid==bid)return render();msg=`${m.nm} has already given you time this quarter and will not go over it again until next quarter.`;return render()}
+ if(m.rel<30){if(G.cap<1){msg="Your schedule is full this quarter. Only people who already trust you take your calls.";return render()}G.cap--}
+ G.met[m.id]=G.n.q;if(b.sp.id==0)b.att=cl((b.att||0)+.3,0,1);
  const P=b.ver[b.ch]||b.p,bb=bv(b,P),parts=[],v=V(m,bb,parts),hasC=b.cmt&&b.cmt[m.id]>0,cv={mid,bid,lines:[],opts:[],v:+v.toFixed(2),q:G.n.q};
  const say=t=>cv.lines.push(t.replace(`${m.nm}: “`,`${m.nm}: “${m.rel>=20?"Good to see you. ":m.rel<=-20?"I can give you ten minutes. ":hn(m.id,b.id)<.5?"Thanks for coming by. ":""}`));
  if(hasC){say(`${m.nm}: “We have an understanding. I’ll be there when it counts.”`);cv.opts.push({id:"thanks",l:"Thank them"})}
  else if(v>.45){say(`${m.nm}: “I’m inclined to support this${m.cat&&bx(bb).iss.has(m.cat)?`; it speaks to ${CATS[m.cat]} back home`:""}.”`);cv.opts.push({id:"ask",l:"Ask for a firm commitment"},{id:"thanks",l:"Just thank them"})}
- else{const fx=fixesFor(m,b,P),o=objOf(m,b,P);cv.obj=o;
-  if(!fx.length||!fx.some(f=>f.ok)&&v<-.5){say(`${m.nm}: “${o.txt} No amendment will change that; it isn’t something I can square with my district.”`);cv.opts.push({id:"soft",l:"Ask them not to work against it"},{id:"leave",l:"Leave it there"});cv.fx=[]}
+ else{const o=objOf(m,b,P),fx=fixesFor(m,b,P,o.key);cv.obj=o;
+  if(!fx.length||!fx.some(f=>f.ok)&&v<-.5){say(`${m.nm}: “${o.txt} Nothing you could add to this bill answers that; it isn’t something I can square with my district.”`);cv.opts.push({id:"soft",l:"Ask them not to work against it"},{id:"leave",l:"Leave it there"});cv.fx=[]}
   else{const best=fx.find(f=>f.ok)||fx[0];say(`${m.nm}: “${o.txt}${best.ok?` If ${best.a.d.charAt(0).toLowerCase()+best.a.d.slice(1)} I could vote yes.`:" I’d need to see real changes."}”`);
    cv.fx=fx.slice(0,6).map(f=>({id:f.a.id,l:f.a.l,d:f.a.d,ok:f.ok,gain:f.gain}));
    const tr=tradeFor(m);cv.tr=tr?{b:tr.id,t:tr.t}:null;
@@ -197,7 +202,7 @@ function post(k,o){if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return 
 const openI=()=>G.inbox.filter(i=>i.st=="open").sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
 function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)):null;let res="";
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
- if(oid=="go"){it.st="done";it.res="You took it up.";if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
+ if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
  else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
  else if(it.k=="vote"){if(oid=="y"||oid=="n")G.act["v"+it.bill]=oid=="y"?1:0;done(oid=="auto"?"You left it to your own judgment.":`You decided to vote ${oid=="y"?"yes":"no"}.`)}
@@ -210,7 +215,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   else{remember(m,"slight",-1.5,`you declined their request (${it.t})`,0);done("You declined.")}}
  else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);
   if(oid=="pledge"){mkDeal({k:"pledge",by:"me",mid:0,cid:c.id,iss:c.iss,t:`act on ${CATS[c.iss]} for ${c.nm}`,due:G.n.q+6});pub("pledge",.6,`You promised ${c.nm} action on ${CATS[c.iss]}`);c.mood+=1;done(`You pledged action on ${CATS[c.iss]} within a year and a half.`)}
-  else if(oid=="help"){G.cap=Math.max(0,G.cap-0);c.mood+=.5;pub("service",.4,`Your office helped ${c.nm} of ${c.town}`);done("Your office took the case.")}
+  else if(oid=="help"){c.mood+=.5;pub("service",.4,`Your office helped ${c.nm} of ${c.town}`);done("Your office took the case.")}
   else{c.mood-=.3;done("No reply sent.")}}
  else if(it.k=="grp"){const g=it.g,side=it.side;
   if(oid=="pledge"){mkDeal({k:"pledge",by:"me",mid:0,bill:b.id,side:side>0?1:0,grp:g,t:`${side>0?"support":"oppose"} ${b.t} (pledge to the ${GNAME(g)})`});G.grp[g].rel=cl(G.grp[g].rel+6,-100,100);done("You made a public pledge.")}
@@ -242,8 +247,8 @@ function genCon(){if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)retur
  post("con",{key:"c"+c.id,cid:c.id,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} What are you going to do about it?”`,why:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
 function genGrp(){const c=pch();if(!c||G.inbox.some(i=>i.k=="grp"&&i.st=="open"))return;const bs=G.bills.filter(b=>b.ch==c&&(b.st=="committee"||b.st=="calendar")&&!G.dl.some(d=>d.bill==b.id&&d.grp)&&!G.inbox.some(i=>i.bill==b.id&&i.k=="grp"));
  for(const b of bs){const x=bx(bv(b,b.ver[b.ch]||b.p));for(const[g,nm]of GROUPS){if(Math.abs(x.gs[g])>=.7&&rnd()<.6){post("grp",{key:"g"+g+b.id,g,side:x.gs[g]>0?1:-1,bill:b.id,t:`The ${nm} wants you ${x.gs[g]>0?"for":"against"} “${b.t}”`,body:`The ${nm} says it is ${x.gs[g]>0?"for":"against"} “${b.t}” because of ${x.bad[g]||"what it does"}. Relationship with them: ${G.grp[g].rel>=20?"strong":G.grp[g].rel<=-20?"poor":"neutral"}.`,why:"Groups endorse and fund candidates they trust. A public pledge wins their backing and binds you to the vote.",dl:2,opts:[{id:"pledge",l:`Pledge to ${x.gs[g]>0?"support":"oppose"} it`},{id:"hear",l:"Hear them out, no promise"},{id:"ign",l:"Ignore"}]});return}}}}
-function refile(b){if(G.cap<1){msg="No political capital left this quarter.";return render()}const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return render()}
- G.cap--;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;render()}
+function refile(b){if(!canFile())return render();const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return render()}
+ G.fl=(G.fl||0)+1;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;render()}
 // ---- stories: threads that emerge from simulation events and carry consequences
 function storyOpen(s){G.sto.push(s);return s}
 function scandal(m,ch){m.sc=1;const known=pch()==ch||m.rel!=0,s=storyOpen({id:G.iid++,k:"scandal",mid:m.id,ch,q:G.n.q,st:"open",lines:[{q:dt(),t:`An ethics probe targets ${m.nm} (${m.p}).`}],stance:null});
@@ -270,7 +275,7 @@ function leadEnd(s){const c=s.ch,ld=G.ld[c],M=members(c).filter(m=>m.p==ld.maj),
 function storyAct(it,oid){const s=G.sto.find(x=>x.id==it.sid),m=it.mid?who(it.mid):null;if(!s){it.st="done";return}
  const done=t=>{it.st=oid=="auto"?"expired":"done";it.res=t;it.end=G.n.q;s.lines.push({q:dt(),t})};
  if(s.k=="scandal"){s.stance=oid=="auto"?"quiet":oid;done(oid=="call"?"You called for their resignation.":oid=="defend"?"You defended them publicly.":"You stayed out of it.")}
- else if(s.k=="rival"){if(oid=="reach"){if(G.cap<1){msg="No political capital left this quarter.";it.st="open";return}G.cap--;const ok=hn(m.id,G.n.q+3)<.3+.006*(m.rel+60);remember(m,ok?"help":"slight",ok?12:-2,ok?"accepted your attempt to clear the air":"rebuffed your attempt to clear the air",0);done(ok?`${m.nm} accepted a truce.`:`${m.nm} rebuffed you.`)}else done("You let it lie.")}
+ else if(s.k=="rival"){if(oid=="reach"){if(G.cap<1){msg="Your schedule is full this quarter.";it.st="open";return}G.cap--;const ok=hn(m.id,G.n.q+3)<.3+.006*(m.rel+60);remember(m,ok?"help":"slight",ok?12:-2,ok?"accepted your attempt to clear the air":"rebuffed your attempt to clear the air",0);done(ok?`${m.nm} accepted a truce.`:`${m.nm} rebuffed you.`)}else done("You let it lie.")}
  else if(s.k=="lead"){s.stance=oid=="auto"?"stay":oid;s.at=G.n.q+1;done(oid=="inc"?"You backed the incumbent.":oid=="chal"?"You backed the challenger.":"You stayed neutral.")}}
 function storyTick(){for(const s of G.sto){if(s.st!="open")continue;
   if(s.k=="scandal"&&G.n.q>=s.q+2)scandalEnd(s);
@@ -293,7 +298,15 @@ function objTick(){if(G.n.q%4)return;for(const c of CHALL)for(const m of members
   if(m.obj.k=="chair"&&G.cm[c]&&G.cm[c].some(x=>x.chair==m.id)){remember(m,"note",0,`became chair of a ${CHN[c]} committee`,0);m.obj={k:"policy",cat:m.cat,t:`is using the gavel to push ${CATS[m.cat]} reform`}}
   else if(m.obj.k=="higher"&&m.yrs>=12){m.obj={k:"safe",t:"has made peace with staying where they are"}}
   else if(m.obj.k=="safe"&&m.amb>.6&&m.yrs>=6&&hn(m.id,G.n.q)<.2)m.obj={k:"chair",com:CAT2COM[m.cat]||"fin",t:`has started angling to chair the ${cmName(CAT2COM[m.cat]||"fin")} Committee`}}}
-function officeTick(){CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.mem&&m.mem.length)relOf(m)});for(const g in G.grp)G.grp[g].rel*=.97;
+const OFFB={0:8,3:10,4:18,5:28,1:40,2:60},SAL=5,STAFFMAX=4;
+const slotMax=()=>4+(G.stf||0),fileMax=()=>2+(G.stf||0);
+function canFile(){if((G.fl||0)>=fileMax()){msg=`Your staff can prepare only ${fileMax()} bills a quarter${G.stf<STAFFMAX&&OFFB[G.off]?"; hiring another staffer raises that":""}.`;return false}return true}
+function hire(){if(!OFFB[G.off]){msg="Without an office there is no payroll to put staff on.";return render()}if(G.stf>=STAFFMAX){msg="The office has no room for more staff.";return render()}G.stf++;msg=`You hired a staffer. Salaries cost $${SAL}k a quarter from your office budget.`;render()}
+function letGo(){if(G.stf>0){G.stf--;G.cap=Math.min(G.cap,slotMax());msg="You let a staffer go."}render()}
+function budgetTick(){const a=OFFB[G.off]||0;G.bud=Math.min(a*2,(G.bud||0)+a);if(!a)G.stf=0;const sal=SAL*(G.stf||0);
+ if(G.bud>=sal)G.bud-=sal;else if(G.stf){G.stf--;G.cap=Math.min(G.cap,slotMax());post("sto",{key:"lay"+G.n.q,t:"A staffer resigned",body:"The office budget could not cover everyone’s salary, so one of your staff left for a better-funded office.",why:"Fewer staff means fewer meetings and fewer bills you can prepare each quarter.",dl:2,opts:[{id:"ok",l:"Understood"}],pri:1})}
+ G.fl=0;G.met={}}
+function officeTick(){budgetTick();CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.mem&&m.mem.length)relOf(m)});for(const g in G.grp)G.grp[g].rel*=.97;
  const h=h0(),old=h.hist[h.hist.length-5]||h.hist[0],bump={hou:h.h-old[4],wel:(h.pov-old[3])/2,inf:h.u-old[0]};
  for(const k of Object.keys(CATS))G.sal[k]=cl((G.sal[k]||0)*.85+Math.max(0,bump[k]||0)*1.2+(k=="hou"&&h.h>6?.15:0)+(k=="wel"&&h.pov>14?.15:0)+(k=="inf"&&h.u>6.5?.2:0),0,3);
  for(const b of G.bills)if(b.sp.id==0)b.att=(b.att||0)*.6;
@@ -322,9 +335,9 @@ const whipN=(b,ch)=>{const M=members(ch),P=b.ver[ch]||b.p,bb=bv(b,P);let y=0,n=0
 const myBill=id=>G.bills.find(x=>x.id==id&&x.sp.id==0);
 function offerAm(bid,aid){const b=myBill(bid);if(!b||!["committee","calendar"].includes(b.st)||b.pass&&b.ch!=b.org&&false)return;
  if((b.am||0)>=5){msg="That bill has been amended as much as procedure allows this session.";return render()}
- if(G.cap<1){msg="No political capital left this quarter.";return render()}G.cap--;const a=amend(b,aid,"Your",0);msg=a?`Amendment adopted: ${a.d}`:"That amendment no longer applies.";if(b.st=="calendar")b.fv=0;render()}
-function setWit(bid,id){const b=myBill(bid);if(!b||b.hn)return;b.wit=b.wit||[];const i=b.wit.indexOf(id);if(i>=0)b.wit.splice(i,1);else if(b.wit.length<3)b.wit.push(id);else msg="Only three witnesses can be invited.";b.att=cl((b.att||0)+.1,0,1);render()}
-function rally(bid){const b=myBill(bid);if(!b)return;if(G.cap<1){msg="No political capital left this quarter.";return render()}if(G.cash<8){msg="A public campaign costs $8k; raise some funds first.";return render()}
+ const fee=2+(b.am||0);if((G.bud||0)<fee){msg=`Legislative counsel charges $${fee}k to draft this amendment and your office budget has $${Math.round(G.bud||0)}k left.`;return render()}G.bud-=fee;const a=amend(b,aid,"Your",0);msg=a?`Amendment adopted: ${a.d}`:"That amendment no longer applies.";if(b.st=="calendar")b.fv=0;render()}
+function setWit(bid,id){const b=myBill(bid);if(!b||b.hn)return;b.wit=b.wit||[];const i=b.wit.indexOf(id);if(i>=0)b.wit.splice(i,1);else if(b.wit.length<3)b.wit.push(id);else msg="Only three witnesses can be invited.";render()}
+function rally(bid){const b=myBill(bid);if(!b)return;if(G.cap<1){msg="Your schedule is full this quarter.";return render()}if(G.cash<8){msg="A public campaign costs $8k; raise some funds first.";return render()}
  G.cap--;G.cash-=8;const x=bx(bv(b,b.ver[b.ch]||b.p));x.iss.forEach(k=>G.sal[k]=cl((G.sal[k]||0)+1.2,0,3));b.att=cl((b.att||0)+.35,0,1);log(b,b.ch,"rally","You campaigned publicly for the bill; members hear from constituents in their districts.");msg="You took the case to the public. Attention to the issue will fade over several quarters.";render()}
 function withdraw(bid){const b=myBill(bid);if(!b)return;b.st="dead";b.why="You withdrew the bill.";log(b,b.ch,"dead","You withdrew the bill.");G.bills=G.bills.filter(x=>x!==b);G.done.unshift(b);msg="Bill withdrawn.";render()}
 function focusBill(id){G.foc=G.foc==id?0:id;render()}

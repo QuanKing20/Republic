@@ -10,3 +10,12 @@ const SIZES={AL:[105,35],AK:[40,20],AZ:[60,30],AR:[100,35],CA:[80,40],CO:[65,35]
 const JOBS=[["retired teacher","edu","tea"],["school principal","edu","tea"],["nurse practitioner","hlt","hos"],["hospital administrator","hlt","hos"],["union electrician","inf","lab"],["labor organizer","wel","lab"],["small-business owner","inf","cha"],["community banker","inf","cha"],["real-estate broker","hou","rea"],["homebuilder","hou","rea"],["tenant lawyer","hou","ten"],["social worker","wel","ten"],["county accountant","inf","tpa"],["radio host","edu","tpa"],["retired firefighter","hlt","sen"],["pharmacist","hlt","sen"],["attorney","wel","cha"],["farm co-op manager","inf","tpa"]];
 const GROUPS=[["tea","Teachers’ Union"],["lab","Labor Federation"],["cha","Chamber of Commerce"],["rea","Realtors & Builders"],["tpa","Taxpayers Association"],["hos","Hospital & Health Alliance"],["sen","Seniors’ Alliance"],["ten","Tenants Union"]];
 const FACS={prg:["Progressive Caucus","D"],mnd:["Mainstream Democrats","D"],bld:["Blue Dog Coalition","D"],frd:["Freedom Caucus","R"],mnr:["Mainstream Republicans","R"],mod:["Moderate Republicans","R"]};
+const BGS=[
+ {id:"teacher",n:"Public school teacher",job:"public school teacher",d:"The Teachers’ Union trusts you, and you are credible on education.",g:{tea:22,lab:6},x:"edu"},
+ {id:"organizer",n:"Labor organizer",job:"labor organizer",d:"Unions back you, and you speak with authority on wages and welfare.",g:{lab:22,ten:8},x:"wel"},
+ {id:"owner",n:"Small-business owner",job:"small-business owner",d:"The Chamber of Commerce is friendly, and you know what keeps a payroll running.",g:{cha:20,tpa:6},x:"inf"},
+ {id:"broker",n:"Real-estate developer",job:"real-estate developer",d:"Builders and realtors are in your corner; housing is your field.",g:{rea:22,cha:6},x:"hou"},
+ {id:"nurse",n:"Nurse and hospital manager",job:"nurse and hospital manager",d:"Hospitals and seniors’ groups respect you; healthcare is your field.",g:{hos:22,sen:6},x:"hlt"},
+ {id:"cpa",n:"Accountant and auditor",job:"accountant",d:"The Taxpayers Association vouches for you, and numbers are your authority.",g:{tpa:22,cha:6},x:"inf"},
+ {id:"advocate",n:"Tenant advocate",job:"tenant advocate",d:"Renters’ groups and seniors know your name; you know housing and welfare.",g:{ten:22,sen:6},x:"hou"}
+];
