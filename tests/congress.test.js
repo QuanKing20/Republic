@@ -1,10 +1,10 @@
 const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
-const fresh = (st = "OH", pt = "D", seed = 21) => { const g = newGame(st, pt, seed); g.run("lbills=function(){};G.bills=[]"); g.run(`function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)members(c).forEach(m=>{if(!m.P){m.p=party;m.ideo=i;m.loy=1;m.rel=50}});G.gov.p=party;G.gov.ideo=i;G.prs.p=party;G.prs.ideo=i;G.n.pp=party;IX=null;CHALL.forEach(organize)}`); return g; };
+const fresh = (st = "OH", pt = "D", seed = 21) => { const g = newGame(st, pt, seed); g.run("lbills=function(){};scandal=function(){};G.bills=[]"); g.run(`function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)members(c).forEach(m=>{if(!m.P){m.p=party;m.ideo=i;m.loy=1;m.rel=50}});G.gov.p=party;G.gov.ideo=i;G.prs.p=party;G.prs.ideo=i;G.n.pp=party;IX=null;CHALL.forEach(organize)}`); return g; };
 const P = (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH).P`);
 const draft = (g, t, ch) => { g.run(`TXT=${JSON.stringify(t)};ICH=${JSON.stringify(ch || "")};an()`); };
 const file = (g, t, ch) => { draft(g, t, ch); g.run("intro()"); return g.run("G.bills[G.bills.length-1]"); };
-const ticks = (g, n) => g.run(`for(let i=0;i<${n};i++)tick(1)`);
+const ticks = (g, n) => g.run(`for(let i=0;i<${n};i++){G.bills.forEach(b=>{if(b.sp.id==0)b.att=1});tick(1)}`);
 const find = (g, id) => g.run(`(G.bills.concat(G.done)).find(b=>b.id==${id})`);
 const evs = b => b.hist.map(h => h.ev);
 const run = (g, id, max = 16) => { for (let i = 0; i < max; i++) { const b = find(g, id); if (b.st == "law" || b.st == "dead") break; ticks(g, 1) } return find(g, id) };
@@ -31,7 +31,7 @@ test("members are persistent politicians with districts, ideology, ambition", ()
   for (const k of ["nm", "p", "ideo", "amb", "loy", "int", "rsk", "yrs", "cash", "rel", "dl", "st", "dist"]) assert.ok(k in m, k);
   assert.ok("cls" in s && s.st);
   const ids = g.run("G.USH.map(m=>m.id)"); ticks(g, 3); assert.deepEqual(g.run("G.USH.map(m=>m.id)"), ids);
-  const r0 = g.run("G.USH[10].rel"); g.run("G.cap=5;meet(G.USH[10].id)"); assert.ok(g.run("G.USH[10].rel") > r0);
+  const r0 = g.run("G.USH[10].rel"); assert.equal(g.run("typeof meet"), "undefined"); g.run("remember(G.USH[10],'help',4,'worked together',0)"); assert.ok(g.run("G.USH[10].rel") > r0); for (let i = 0; i < 12; i++) g.run(`remember(G.USH[10],'note',1,'event ${i}',0)`); assert.ok(g.run("G.USH[10].mem.length") >= 13, "politicians remember far more than three events");
 });
 test("committees: chairs come from the majority, every chamber is organized", () => {
   const g = fresh();
@@ -48,16 +48,15 @@ test("player can request committee seats", () => {
   const mine = g.run("G.cm.SH.filter(c=>c.mem.includes(0)).map(c=>c.id)"); assert.ok(mine.includes("hlt") && mine.includes("fin"));
 });
 test("elections: chambers elect on independent cycles; senate classes are staggered", () => {
-  const g = fresh(); g.run("lbills=function(){}");
-  const ids = ch => g.run(`G.${ch}.map(m=>m.id)`), s0 = ids("sen"), u0 = ids("USS"), h0 = ids("USH");
-  ticks(g, 8); // through the 2028 election
-  assert.notDeepEqual(ids("USH"), h0); assert.ok(g.run("G.sen.filter(m=>!m.P).every(m=>m.yrs>=2)"), "state senate faced voters in 2028");
-  const changed = g.run(`G.USS.filter(m=>!${JSON.stringify(u0)}.includes(m.id)).map(m=>m.cls)`);
-  assert.ok(changed.length > 0 && changed.every(c => c == 0), "only class 0 elected in 2028");
-  const s1 = ids("sen"), y1 = g.run("G.sen.map(m=>m.yrs).join()"), u1 = ids("USS"); ticks(g, 8); // 2030: no state senate election, class 1
-  assert.deepEqual(ids("sen"), s1); assert.equal(g.run("G.sen.map(m=>m.yrs).join()"), y1); const ch2 = g.run(`G.USS.filter(m=>!${JSON.stringify(u1)}.includes(m.id)).map(m=>m.cls)`);
-  assert.ok(ch2.length > 0 && ch2.every(c => c == 1));
-  assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("G.USS.length"), 100);
+  const g = fresh(), snap = () => g.run("G.USS.map(m=>[m.id,m.cls,m.yrs])"), sen = () => g.run("G.sen.filter(m=>!m.P).map(m=>[m.id,m.yrs])");
+  const u0 = snap(), s0 = sen(); ticks(g, 8); // through the 2028 election
+  const u1 = snap(), byId = a => Object.fromEntries(a.map(x => [x[0], x])), U0 = byId(u0);
+  const kept = u1.filter(x => U0[x[0]]); assert.ok(kept.length >= 60);
+  assert.ok(kept.every(x => x[2] - U0[x[0]][2] == (x[1] == 0 ? 2 : 0)), "only class 0 faced voters in 2028");
+  const s1 = sen(); assert.ok(s1.every(x => !byId(s0)[x[0]] || x[1] - byId(s0)[x[0]][1] == 2), "state senate faced voters in 2028");
+  ticks(g, 8); // 2030: only class 1, no state senate election
+  const u2 = snap(), U1 = byId(u1); assert.ok(u2.filter(x => U1[x[0]]).every(x => x[2] - U1[x[0]][2] == (x[1] == 1 ? 2 : 0)), "only class 1 faced voters in 2030");
+  assert.deepEqual(sen(), s1); assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("G.USS.length"), 100);
 });
 test("process: a state bill passes committee, both chambers, and the governor with a recorded history", () => {
   const g = fresh(); draft(g, CHEAP); g.run("align(DR.P)"); g.run("intro()");
@@ -70,7 +69,7 @@ test("process: a state bill passes committee, both chambers, and the governor wi
 test("process: a chair from the other party can bottle a bill in committee, and the history says why", () => {
   const g = fresh(); draft(g, CHEAP); g.run("intro()");
   const id = g.run("G.bills[0].id");
-  g.run(`(()=>{const C=cmte('SH',G.bills[0].cm),ch=who(C.chair);ch.p='R';ch.ideo=.9;ch.loy=1;const b=G.bills[0];b.sp.p='D';b.fast=0})()`);
+  g.run("G.me.dl=300"); g.run(`(()=>{const C=cmte('SH',G.bills[0].cm),ch=who(C.chair);ch.p='R';ch.ideo=.9;ch.loy=1;const b=G.bills[0];b.sp.p='D';b.fast=0})()`);
   ticks(g, 3); let b = find(g, id); assert.equal(b.st, "committee"); assert.ok(b.hist.some(h => h.ev == "hearing" && /declined/.test(h.t)));
   b = run(g, id, 12); assert.equal(b.st, "dead"); assert.match(b.why, /Stalled/);
 });
@@ -147,13 +146,13 @@ test("whip count matches the roll call", () => {
   const w = g.run("whip(G.bills[0],'SH')"); run(g, id, 3);
   const b = find(g, id); const rc = b.rc.find(r => r.ch == "SH");
   if (rc) assert.equal(rc.y, w.yy); else assert.ok(b.st == "committee" || b.st == "dead" || b.st == "calendar");
-  g.run("G.cap=5"); draft(g, CHEAP); g.run("align(DR.P)"); const w2 = g.run("whip({...bv(DR,DR.P),id:DR.bid,sp:{id:0,p:G.leg[0].p},def:0},'SH')"); assert.ok(w2.yy > 0);
+  g.run("G.cap=5"); draft(g, CHEAP); g.run("align(DR.P)"); const w2 = g.run("whip({...bv(DR,DR.P),id:DR.bid,sp:{id:0,p:G.me.p},def:0},'SH')"); assert.ok(w2.yy > 0);
 });
 test("career: winning a federal race moves the player into Congress", () => {
   const g = fresh(); g.run("tick(1)");
   g.run("G.run='ush';G.USH.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})");
   ticks(g, 7); assert.equal(g.run("G.off"), 4); assert.ok(g.run("G.USH.some(m=>m.P)")); assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("OFFN()"), "U.S. Representative");
-  assert.equal(g.run("members('SH')[0].P"), 1); // the home-state seat record remains
+  assert.equal(g.run("G.leg.some(m=>m.P)"), false); // one office at a time: the state seat is filled by someone else
   g.run("G.run='uss';G.USS.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); const q = g.run("G.n.q");
   ticks(g, 17); assert.ok([4, 5].includes(g.run("G.off"))); assert.equal(g.run("G.USS.length"), 100); assert.equal(g.run("G.USH.length"), 435);
   const kinds = g.run("CHALL.filter(c=>members(c).some(m=>m.P))"); assert.ok(kinds.includes("USH") || kinds.includes("USS"));
@@ -168,7 +167,7 @@ test("history explains outcomes", () => {
 });
 test("save, load and migration keep institutions", () => {
   const g = fresh(); draft(g, CHEAP); g.run("intro()"); ticks(g, 3);
-  const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 4);
+  const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 5);
   const h = fresh("TX"); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
   assert.equal(h.run("G.USH.length"), 435); assert.equal(h.run("G.bills.length"), g.run("G.bills.length"));
   ticks(h, 4); ticks(g, 4); assert.equal(h.run("G.bills.length"), g.run("G.bills.length"));

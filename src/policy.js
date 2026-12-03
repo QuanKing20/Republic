@@ -18,7 +18,7 @@ const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&
 const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else ap(s,p)},off:(s,it)=>ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
 leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
-const D=(p,s)=>PROV[p.t].desc(p,s);
+const D=(p,s)=>PROV[p.t].desc(p,s)+(p.aud?", with audits and enforcement":"");
 // ---- enacted-law engine
 function mkLaw(id,title,P,now,dl){return{id,title,q:now,st:"active",items:P.map(p=>{const start=now+(p.dl??dl??0);let len=p.len;
  if(p.t=="grant"&&len==null)len=4;if(p.t=="housing"&&len==null)len=16;
@@ -61,7 +61,7 @@ PROV.bracket={sup:"partial",note:"income distribution approximated (lognormal); 
 PROV.credit={sup:"partial",note:"refundable credit; recipient counts approximate population shares",stat:(s,p)=>.9*p.amt*elig(s,p),lean:()=>.3,
  desc:p=>`${usd(p.amt)} ${TX[p.k]}-tax credit for ${elDesc(p)}`,
  val:p=>p.amt<1||p.amt>20000?"credit must be $1–$20,000 per recipient":null,
- tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,tk=.9*(1-.4**(qa+1)),el=elig(s,p),c=p.amt*el*tk*rat;X.rev-=c;X.adm+=c*.03;X.pe.wel=(X.pe.wel||0)+c*1.5*poorFrac(s,p);rec(it,"forgoneRevenue",c*P/4);it.out.claims=Math.round(el*P*tk)},
+ tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,tk=.9*(1-.4**(qa+1)),el=elig(s,p),c=p.amt*el*tk*rat;const lk=p.aud?.01:.06;X.rev-=c;X.adm+=c*(p.aud?.06:.03);X.pe.wel=(X.pe.wel||0)+c*1.5*poorFrac(s,p)*(1-lk);rec(it,"forgoneRevenue",c*P/4);rec(it,"improper",c*lk*P/4);it.out.claims=Math.round(el*P*tk)},
  msg:(p,s,A,B)=>`About ${Math.round(elig(s,p)*100)}% of residents are eligible; claims ramp up over several quarters and relieve poverty in proportion to how many recipients are poor.`};
 PROV.exempt={sup:"partial",note:"group shares of the tax base are approximated by population shares",
  stat:(s,p)=>exBase(s,p)*exShare(s,p),lean:()=>.1,desc:p=>`exempt ${p.cat||elDesc(p)} from the ${TX[p.k]} tax`,
@@ -74,13 +74,13 @@ PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/p
  val:p=>p.per!=null&&(p.per<1||p.per>50000)?"benefit must be $1–$50,000 per recipient a year":p.budget!=null&&p.budget<1e5?"program budget is too small to matter":null,
  tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,ra=1-.6**(qa+1),el=elig(s,p);let cost,en=0;
   if(p.per!=null){en=el*P*MAXT*ra;cost=en*p.per/P}else cost=p.budget/P*ra;cost*=rat;const ad=cost*(.08+(qa<2?.04:0));
-  X.cost+=cost;X.adm+=ad;X.pe[p.area]=(X.pe[p.area]||0)+cost*(p.area=="wel"?1.5*poorFrac(s,p):1);
-  rec(it,"spent",cost*P/4);rec(it,"admin",ad*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},
+  const lk=p.aud?.01:.06,ad2=ad+(p.aud?cost*.03:0);X.cost+=cost;X.adm+=ad2;X.pe[p.area]=(X.pe[p.area]||0)+cost*(1-lk)*(p.area=="wel"?1.5*poorFrac(s,p):1);
+  rec(it,"spent",cost*P/4);rec(it,"admin",ad2*P/4);rec(it,"improper",cost*lk*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},
  msg:(p,s)=>`${Math.round(elig(s,p)*100)}% of residents qualify; enrollment ramps toward ${Math.round(MAXT*100)}% take-up and administration costs about 8–12% of benefits.${p.area=="wel"?" Poverty relief counts only the share of recipients who are poor.":""}`};
 PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a slowly decaying asset stock",stat:(s,p)=>p.total/((p.len||4)/4)/pp(s),lean:()=>.2,
  desc:p=>`grant of ${usd(p.total/1e6)}M over ${(p.len||4)/4} yrs for ${AREAN[p.area]}`,
  val:p=>{p.len=p.len||4;return p.total<1e6?"grant is too small to matter":p.len>80?"grants may run at most 20 years":null},
- tk(s,it,X,rat,P){const p=it.p,c=p.total/(p.len/4)/P*rat;s.ast=s.ast||{};s.ast[p.area]=(s.ast[p.area]||0)+c*.25;X.cost+=c;X.adm+=c*.02;X.pe[p.area]=(X.pe[p.area]||0)+c;rec(it,"spent",c*P/4)},
+ tk(s,it,X,rat,P){const p=it.p,c=p.total/(p.len/4)/P*rat;s.ast=s.ast||{};s.ast[p.area]=(s.ast[p.area]||0)+c*.25*(p.aud?1:.94);X.cost+=c;X.adm+=c*(p.aud?.05:.02);X.pe[p.area]=(X.pe[p.area]||0)+c*(p.aud?.99:.94);rec(it,"spent",c*P/4)},
  msg:(p,s)=>`One-off capital for ${AREAN[p.area]}: spending lasts ${p.len/4} years, and a decaying asset keeps helping afterwards.`};
 // ---- parsing helpers for mechanisms (return null = not mine; {why} = rejected; {P,W} = ok)
 function elOf(c){let g=null,cap=null,W=[],m;
