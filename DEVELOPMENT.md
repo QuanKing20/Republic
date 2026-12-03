@@ -76,6 +76,13 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - Calendar: filing deadline, primary, debate, election. Save version 7 (`MIGR[6]`); loading rebinds campaign candidates to canonical people.
 - `tools/playtest-m6.js`, `screenshots/m6/`, `screenshots/m6/PLAYTEST_REPORT.md`. 126 tests.
 
+## Done (Milestone 7: audit fixes, executive government, courts) — `src/exec.js`, `src/courts.js`, `src/govui.js`
+**Audit fixes (all regression-tested in `tests/m7.test.js`, Part A):** NPC-only gov/pres races never include the player; ad stock decays once per quarter; vote shares are clamped and always sum to 100% (independents included); re-selecting the current campaign keeps progress and nominations; independents are persistent identities with caucus relationships (no forced D/R conversion); the Electoral College needs 270 and falls to contingent elections (House by state delegation); term limits, eligibility (age/office), incumbency and vacancy handling audited; weak assertions strengthened.
+- **Executive** (`G.ex`, Executive tab): agencies with leaders, budgets, staffing, performance (performance changes program effectiveness in the economy); cabinet nominations → Senate hearings/confirmation, resignations, dismissals (all remembered by `remember()`); executive orders as enacted law items with legal authority from statutes / emergency powers / notice-and-comment / precedent; budget proposals, negotiation, continuing resolutions; disasters and emergencies (emergency powers lapse); oversight probes; state–federal disputes; briefings with real decisions. Distinct governor and president views (mansion / Oval Office).
+- **Courts** (`G.ct`, Courts tab): state and federal benches, Supreme Court justices with persistent identities, philosophies and appointment histories; nominations and confirmation; cases arise from actually enacted laws and executive orders; injunction → trial → appeal → Supreme Court; each justice's vote is an explainable score (claim strength, ideology, deference, doctrine, precedent, argument fit); upholds, strikes or partly strikes specific provisions; precedent log; struck orders have consequences.
+- Save version 8 (`MIGR[7]`), `exInit()/ctInit()` rebuild on load.
+- **Natural playtest** (`tools/playtest-m7.js`, `screenshots/m7/`, `screenshots/m7/PLAYTEST_REPORT.md`): a bot plays through on-screen controls only (no injected state). Findings fixed: (1) nobody ever became a "friendly" colleague, so the ladder was unreachable by play — enacting your bill now warms its supporters and the ladder counts colleagues with relationship ≥ 8; (2) see report for the rest.
+
 ## Known issues
 - Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
 - Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
@@ -84,7 +91,7 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - Apportionment and electoral votes are fixed at game start (no census/redistricting); House districts are abstract, not mapped.
 - Federal laws are applied to all 50 states with a simplified federal budget (no national debt model yet); other states’ own laws are not simulated through chambers.
 - Conference averages numeric fields; the Senate has no holds, amendments from the floor, or unanimous-consent; committees are six fixed topics.
-- Governor/President powers: sign/veto and requests only (no executive orders or appointments yet).
+- Executive/courts: no vice-president selection, no impeachment, no legislative term limits; the Senate appointee for a seat the player vacates is not party-adjusted; justices are replaced only by retirement/death; lower-court judges are generic benches.
 - UI: charts are sparse early in a game; hemicycle spacing is approximate; portraits are stylised; the parser rejects "spend $X over N years" for ordinary spending.
 - Office layer: factions/groups are fixed lists (6 factions, 8 groups); NPC-to-NPC deal-making is not simulated; inbox text is templated so long games will repeat phrasing; no Senate holds or floor amendments yet.
 
@@ -94,7 +101,7 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 1. ~~Parser v2~~ (done).
 2. ~~Policy mechanisms, laws, export/import~~ (done).
 3. ~~Congress & Senate, committees, filibuster~~ (done).
-4. Courts (judicial review), agencies, executive orders.
+4. ~~Courts (judicial review), agencies, executive orders~~ (done in Milestone 7).
 5. ~~Politicians v2: careers, primaries~~ (done); still open: more parties, scandal depth.
 6. Interconnected economy v2: federal budget, debt, trade, sectors.
 7. ~~Primaries, campaigns, polling, careers~~ (done in Milestone 6); still open: districts/redistricting, runoffs, ranked choice.
