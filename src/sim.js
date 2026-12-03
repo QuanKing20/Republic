@@ -14,7 +14,8 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  campTick();
  lbills();G.cap=Math.min(slotMax(),G.cap+3);if(!sim)sv("A",1)}
 const seatUp=(o,yr)=>o==0||o==4||(o==3&&yr%4==0)||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
-function elect(yr){const h=G.S[G.home],n=G.n,me=G.me,mood=.6*h.mood+.4*n.mood,out=[],held=G.off,up0=seatUp(held,yr),C0=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,ran=C0?C0.k:G.run=="none"?"none":"seat";
+function driftDist(){const seen=new Set(),f=m=>{if(!m||seen.has(m)||m.dl==null||!m.ar)return;seen.add(m);const t=DK.find(k=>k.k==m.ar);if(!t)return;m.dl=cl(m.dl+t.tr*.7+(rnd()-.5)*.5,-85,85);if(m.dst)m.dst.dl=m.dl};for(const c of CHALL)members(c).forEach(f);f(G.me)}
+function elect(yr){driftDist();const h=G.S[G.home],n=G.n,me=G.me,mood=.6*h.mood+.4*n.mood,out=[],held=G.off,up0=seatUp(held,yr),C0=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,ran=C0?C0.k:G.run=="none"?"none":"seat";
  const R=campElection(yr,out,mood);
  if(ran!="seat"&&G.off==held&&held!=1&&held!=2&&held>=0&&up0){G.off=-1;out.push([ran=="none"?"You leave office":"You are out of office",ran=="none"?"You did not seek re-election, so your term ended and a successor was chosen. You can run again at the next election.":"Your seat was on the ballot while you ran for another office, so you no longer hold it."])}
  G.run="seat";G.E=out;IX=null;syncSeat();prunePool();

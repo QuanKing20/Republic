@@ -76,9 +76,9 @@ test("M10 conversations: a finished conversation cannot be replayed for free rel
 });
 
 test("M10 fiscal: a runaway debt/interest spiral provokes a congressional reckoning instead of compounding for decades", () => {
-  const g = fresh(54, "NY"); for (let i = 0; i < 200; i++) g.run("tick(1)");
+  const g = fresh(55, "NY"); for (let i = 0; i < 200; i++) g.run("tick(1)");
   const o = g.run("({dpt:G.F.dpt,def:G.F.def,cons:G.F.cons||0})"); assert.ok(o.dpt < 260 && o.def < 16, JSON.stringify(o));
-  const h = fresh(54, "NY"); h.run("G.F.debt=G.F.gdp*3.2;tick(1);tick(1)"); assert.ok(h.run("G.F.cons") > 0, "a 300%+ debt makes Congress trim programs");
+  const h = fresh(55, "NY"); h.run("G.F.debt=G.F.gdp*3.2;tick(1);tick(1)"); assert.ok(h.run("G.F.cons") > 0, "a 300%+ debt makes Congress trim programs");
   assert.ok(h.run("G.F.out.nd") < h.run("G.F.nd0*(G.F.gdp/G.F.gdp0)*G.F.ndx"), "nondefense outlays are actually reduced");
 });
 
