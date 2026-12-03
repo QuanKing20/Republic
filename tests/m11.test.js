@@ -137,3 +137,48 @@ test("M11 districts: suburbs and farm country drift apart over successive electi
   if (f0 != null) assert.ok(mean("farm") < f0 - 4, `farm moves Republican: ${f0} → ${mean("farm")}`); if (s0 != null) assert.ok(mean("inner") > s0 + 4, `inner suburbs move Democratic: ${s0} → ${mean("inner")}`);
   assert.ok(f0 != null || s0 != null || u0 != null, "at least one drifting district type exists");
 });
+
+// ---------- caucuses ----------
+test("M11 caucuses: they form on their own, back or oppose bills, and move members' votes through V()", () => {
+  const g = fresh(23, "PA", "D"); tickN(g, 10); assert.ok(g.run("G.cau.length") >= 1, "a caucus formed in the first years on its own");
+  const c0 = g.run("G.cau[0]"); assert.ok(c0.mem.length >= 4 && /Caucus$/.test(c0.nm) && g.run(`!!who(${c0.lead})`)); assert.ok(g.run("G.buzz.some(b=>b.k=='caucus')"), "and it is announced");
+  g.run("G.cap=9;DR=null"); g.run(`TXT="Title: Schools Act\\nSpend $100 million on education.";ICH="SH";an();intro()`);
+  const b = g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);return b?b.id:null})()"); assert.ok(b != null, "bill filed");
+  g.run(`(()=>{const M=members('SH').filter(m=>!m.P);const L=M[0],mem=M.slice(1,7);G.cau=[{id:1,k:'edu',nm:'Education Caucus',lead:L.id,mem:[L.id,...mem.map(m=>m.id)],q:0,bip:true}];globalThis.__m=mem[0].id;globalThis.__L=L.id})()`);
+  const vote = () => g.run(`(()=>{const b=G.bills.find(x=>x.id==${b}),m=who(__m),o=[];const v=V(m,bv(b,b.ver[b.ch]||b.p),o);return{v,c:o.filter(p=>p[0]=='caucus').reduce((a,p)=>a+p[1],0)}})()`);
+  g.run(`G.bills.find(x=>x.id==${b}).cau=undefined`); const base = vote(); assert.equal(base.c, 0, "no stance, no caucus term");
+  g.run(`G.bills.find(x=>x.id==${b}).cau={1:1}`); const up = vote(); g.run(`G.bills.find(x=>x.id==${b}).cau={1:-1}`); const dn = vote();
+  assert.ok(up.c > .1 && dn.c < -.1 && up.v > base.v + .1 && dn.v < base.v - .1, `backing helps (${up.c}), opposing hurts (${dn.c})`);
+  // the chair's own reading is what sets the stance, and it is re-read after the bill changes
+  g.run(`G.bills.find(x=>x.id==${b}).cau=undefined;G.bills.find(x=>x.id==${b}).st='committee';cauEval(pch())`);
+  const st = g.run(`G.bills.find(x=>x.id==${b}).cau`); const Lv = g.run(`(()=>{const b=G.bills.find(x=>x.id==${b});return V(who(__L),bv(b,b.ver[b.ch]||b.p))})()`);
+  assert.equal(st ? st[1] : 0, Lv > .25 ? 1 : Lv < -.3 ? -1 : 0, "stance follows the chair's own V() reading: " + Lv);
+});
+test("M11 caucuses: joining binds you; standing with or against the caucus is remembered", () => {
+  const g = fresh(24, "PA", "D"); g.run("G.cap=9;DR=null"); g.run(`TXT="Title: Schools Act\\nSpend $100 million on education.";ICH="SH";an();intro()`);
+  g.run(`(()=>{const M=members('SH').filter(m=>!m.P);const L=M[0];L.rel=12;G.cau=[{id:1,k:'edu',nm:'Education Caucus',lead:L.id,mem:[L.id,M[1].id,M[2].id,M[3].id],q:0,bip:false}];globalThis.__L=L.id})()`);
+  g.run("cauJoin(1)"); assert.ok(g.run("G.cau[0].mem.includes(0)"), "joined with a friendly chair"); const r0 = g.run("who(__L).rel");
+  g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);b.cau={1:1};cauVote(members('SH'),b,new Set([0]))})()"); const r1 = g.run("who(__L).rel"); assert.ok(r1 > r0, "voting with the caucus warms the chair");
+  g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);cauVote(members('SH'),b,new Set())})()"); assert.ok(g.run("who(__L).rel") < r1 - 2, "voting against it costs more than it earned");
+  const n = g.run("G.cap"); g.run("cauJoin(1)"); assert.equal(g.run("G.cap"), n, "joining twice does nothing"); g.run("cauLeave(1)"); assert.ok(!g.run("G.cau[0].mem.includes(0)")); assert.ok(g.run("who(__L).rel") < r1 - 2 - 1.5, "and leaving is remembered");
+  const h = fresh(24, "PA", "D"); h.run("G.cap=9;(()=>{const M=members('SH').filter(m=>!m.P);const L=M[0];L.rel=-20;G.cau=[{id:1,k:'edu',nm:'Education Caucus',lead:L.id,mem:[L.id,M[1].id,M[2].id,M[3].id],q:0}]})()"); h.run("cauJoin(1)"); assert.ok(!h.run("G.cau[0].mem.includes(0)"), "a chair who does not trust you turns you away");
+  assert.match(g.run("cauH()"), /Education Caucus/);
+});
+
+// ---------- campaign depth: town halls take up real district concerns ----------
+test("M11 campaign: a town hall's outcome depends on your record on the issue raised", () => {
+  const mk = (seed) => { const g = fresh(seed, "OH", "D"); g.run("G.cap=9;G.run='seat';ensureCamp();G.plat=[]"); return g };
+  const g = mk(31), pri = g.run("DK.find(k=>k.k==G.me.dst.ar).pri"), k0 = pri[0];
+  const f0 = g.run("cs(G.camp,G.me).fav"); g.run("outreach()"); const bare = g.run("cs(G.camp,G.me).fav") - f0; assert.ok(bare >= .9 && bare <= 1.1, "no record, no promise: only a small gain (" + bare + ")");
+  const h = mk(31); h.run(`G.plat=['${k0}']`); const f1 = h.run("cs(G.camp,G.me).fav"); h.run("outreach()"); assert.ok(h.run("cs(G.camp,G.me).fav") < f1, "a platform promise with nothing to show costs you");
+  const j = mk(31); j.run(`G.plat=['${k0}'];G.me.acc=[{iss:['${k0}'],t:'x',q:0}]`); const f2 = j.run("cs(G.camp,G.me).fav"); j.run("outreach()"); assert.ok(j.run("cs(G.camp,G.me).fav") - f2 > 4, "a law on the issue is the best answer");
+  const g2 = mk(31); g2.run("outreach()"); assert.notEqual(g.run("G.camp.th"), 0); g.run("outreach()"); assert.equal(g.run("G.camp.th"), 2, "the next town hall takes up the next concern");
+});
+
+test("M11 early game: the first-term guide is drawn from your district and ticks itself off", () => {
+  const g = fresh(33, "OH", "D"); const L0 = g.run("guideItems()"); assert.equal(L0.length, 5); assert.ok(L0.every(x => !x[1]), "nothing done on day one");
+  const k = g.run("DK.find(k=>k.k==G.me.dst.ar).pri[0]"); assert.ok(L0[0][0].includes(g.run(`CATS['${k}']`)) && L0[0][0].includes(g.run("G.me.dst.nm")), L0[0][0]);
+  g.run("G.cap=9;DR=null"); g.run(`TXT="Title: Concern Act\\nSpend $100 million on ${g.run(`CATS['${k}']`)}.";ICH="SH";an();intro()`);
+  assert.ok(g.run("guideItems()")[0][1], "filing a bill on the district's concern ticks the first item"); assert.match(g.run("guideH()"), /Your first term/);
+  g.run("G.guideOff=1"); assert.equal(g.run("guideH()"), "", "and it can be hidden"); g.run("G.guideOff=0;G.n.q=20"); assert.equal(g.run("guideH()"), "", "it retires after the first years");
+});

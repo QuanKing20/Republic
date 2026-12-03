@@ -72,7 +72,16 @@ function adBuy(kind,t,scope){const C=inC();if(!C)return;const me=G.me,a=adAmt(C,
 function fieldBuy(t){const C=inC();if(!C)return;const a=adAmt(C,t,"nat");if(G.cash<a){msg=`That costs $${a}k.`;return render()}G.cash-=a;buyField(C,G.me,a,HQ().fld?.4:0);msg=`Paid organizers and canvassers ($${a}k): your ground game grows, and fades if you stop.`;render()}
 function appear(b){const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(C,me);s.pr[b]=cl(s.pr[b]+.4,0,1);s.nid=cl(s.nid+3,0,100);s.fav=cl(s.fav+1.5,-60,60);let t=`You spent a day with ${BLN[b]}.`;
  if(rnd()<.09+(me.rsk-.5)*.1-(HQ().mgr?.05:0)){s.fav=cl(s.fav-6,-60,60);t+=" A stray remark was clipped and circulated; it will cost you.";C.log.unshift({q:G.n.q,t:"a gaffe on the trail hurts you"})}msg=t;render()}
-function outreach(){const C=inC();if(!C||!campSlot(C))return;const s=cs(C,G.me);s.fav=cl(s.fav+3,-60,60);C.rev++;msg="You held town halls and listened. Your standing improves and you learn what voters care about.";render()}
+// a town hall takes up one concern of the district; how it goes depends on what you actually did about it
+function outreach(){const C=inC();if(!C||!campSlot(C))return;const me=G.me,s=cs(C,me),dk=DK.find(x=>x.k==(me.dst&&me.dst.ar))||DK[1],n0=C.th||0,k=dk.pri[n0%dk.pri.length],nm=CATS[k],
+  laws=(me.acc||[]).filter(a=>a.iss.includes(k)).length,filed=[...G.bills,...G.done].some(b=>b.sp.id==0&&!b.req&&bx(b).iss.has(k)),pledged=(G.plat||[]).includes(k),opp=mainOpp(C);let t,f;
+ if(laws){f=4.5;s.nid=cl(s.nid+1,0,100);t=`The crowd in ${me.dst&&me.dst.nm||"the district"} wanted to talk about ${nm}. You could point to ${laws} law${laws>1?"s":""} you got passed, and it showed.`}
+ else if(filed){f=2.5;t=`Voters pressed you on ${nm}. You had a bill moving but nothing enacted; they gave you credit for trying and said they would watch.`}
+ else if(pledged){f=-2;pub("platform",-.4,`You were pressed on ${nm}, a platform promise, with nothing to show`);t=`Voters pressed you on ${nm}, which you promised to work on, and you had no bill and no result. It was an uncomfortable evening.`}
+ else{f=1;t=`${nm[0].toUpperCase()+nm.slice(1)} dominated the questions. You had no record on it; you listened and took notes.`}
+ C.th=n0+1;s.fav=cl(s.fav+f,-60,60);C.rev++;G.sal=G.sal||{};G.sal[k]=cl((G.sal[k]||0)+.4,0,3);
+ if(f<=1&&opp&&opp!==me){cs(C,opp).fav=cl(cs(C,opp).fav+1.2,-60,60);t+=` ${opp.nm}’s campaign noticed and has started talking about it.`;C.log.unshift({q:G.n.q,t:`${opp.nm} attacks you on ${nm}`})}
+ msg=t;render()}
 function prepDebate(){const C=inC();if(!C)return;const s=cs(C,G.me);if(s.prep>=2){msg="Your team says you are as ready as you can be.";return render()}if(!campSlot(C))return;s.prep++;msg=`Debate preparation session ${s.prep} of 2 done.`;render()}
 function endTargets(){const me=G.me,C=G.camp,have=C?cs(C,me).el||[]:[],out=[];if(G.gov&&!G.gov.P&&G.gov.p==me.p)out.push({id:G.gov.id,nm:G.gov.nm,t:"Governor",v:1.2});
  for(const c of CHALL){const l=G.ld[c];if(l){const m=who(l.maj==me.p?l.lead:l.min);if(m&&!m.P)out.push({id:m.id,nm:m.nm,t:`${CHN[c]} ${l.maj==me.p?LEADN[c]:"minority leader"}`,v:.8})}}

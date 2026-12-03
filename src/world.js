@@ -23,7 +23,7 @@ function allyOf(m){if(m.al!=null){const a=who(m.al);if(a)return a}const ch=chOf(
 function nm2(m){const c=chOf(m);return(c=="SS"||c=="USS"?"Sen. ":"Rep. ")+m.nm}
 function platTick(){if(!G.plat||!G.plat.length||G.n.q%4!=3)return;const mine=[...G.bills,...G.done].filter(b=>b.sp.id==0&&!b.req&&b.qn!=null&&G.n.q-b.qn<4&&b.p);
  for(const c of G.plat){if(mine.some(b=>bx(b).iss.has(c)))pub("platform",.5,`You acted on ${CATS[c]}, as you promised`);else{pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);post("sto",{key:"pl"+c+G.n.q,tab:"Draft",t:`Your platform on ${CATS[c]} is slipping`,body:`Voters expected action on ${CATS[c]} this year. Opponents say your platform was only words.`,why:"Platform promises are checked each year. Filing a bill on the issue answers the criticism.",dl:3,opts:[{id:"go",l:"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}}}
-function worldTick(){platTick();G.fav=G.fav||[];G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+function worldTick(){platTick();cauTick();G.fav=G.fav||[];G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
  // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
@@ -58,3 +58,26 @@ function actorOf(x){const s=x.h+" "+x.b,names=[];for(const c of CHALL)for(const 
 function opinion(o){const a=appr(),h0_=h0(),mood=G.n.mood,l=OUT[o].lean;const t=a>58?"approval is high":a<42?"approval has soured":"opinion is divided";
  const e=h0_.u>6?"unemployment is a worry":h0_.u<4.2?"jobs are plentiful":"the economy is steady";
  return l<0?`Working families will judge ${G.home}’s leaders on whether ${e}. With ${t}, the question is who gets the benefit of the doubt.`:l>0?`The budget office keeps score even when politicians do not. ${e[0].toUpperCase()+e.slice(1)}, and ${t}; the bills now moving will show who is serious about spending.`:`${e[0].toUpperCase()+e.slice(1)}, and ${t}. The next session will test whether the parties can still cut deals.`}
+
+// ---- caucuses (M11): persistent coalitions of members who share a concern. Their chairs read bills and the caucus backs or opposes them; members follow, loyal members more than free agents.
+// The stance is stored on the bill (b.cau) and enters every member's vote through V() as an explainable "caucus" term.
+const cauUp=s=>s[0].toUpperCase()+s.slice(1);
+function cauTick(){G.cau=G.cau||[];const ch=pch(),q=G.n.q;if(!ch)return;const M=members(ch),ids=new Set(M.map(m=>m.id));
+ for(const c of G.cau){c.mem=c.mem.filter(id=>ids.has(id));if(!ids.has(c.lead)){const L=M.filter(m=>!m.P&&c.mem.includes(m.id)).sort((a,b)=>(b.yrs+3*b.amb)-(a.yrs+3*a.amb))[0];if(L){c.lead=L.id;chron(L,`Became chair of the ${c.nm}`);buzz("caucus",`${nm2(L)} takes over the ${c.nm}.`,[L.id])}}}
+ G.cau=G.cau.filter(c=>c.mem.filter(id=>id).length>=3&&ids.has(c.lead));
+ if(q>=4&&q%4==2&&G.cau.length<4){const cnt={};M.forEach(m=>{if(!m.P&&m.cat)(cnt[m.cat]=cnt[m.cat]||[]).push(m)});
+  const ks=Object.keys(cnt).filter(k=>cnt[k].length>=4&&!G.cau.some(c=>c.k==k)).sort((a,b)=>cnt[b].length-cnt[a].length||(a<b?-1:1));
+  if(ks.length&&hn(q,91)<.7){const k=ks[0],set=cnt[k].slice().sort((a,b)=>(b.yrs+3*b.amb)-(a.yrs+3*a.amb)||a.id-b.id).slice(0,9),L=set[0],bip=new Set(set.map(m=>m.p)).size>1;
+   const c={id:(G.cid=(G.cid||0)+1),k,nm:`${cauUp(CATS[k])} Caucus`,lead:L.id,mem:set.map(m=>m.id),q,bip};G.cau.push(c);
+   set.forEach(m=>chron(m,m===L?`Founded the ${c.nm}`:`Joined the ${c.nm}`));buzz("caucus",`${nm2(L)} founds the ${c.nm}, ${bip?"a bipartisan group of":"made up of"} ${set.length} members who share a concern for ${CATS[k]}.`,[L.id]);
+   news(`${c.nm} formed in the ${CHN[ch]}`,`${L.nm} (${L.p}) and ${set.length-1} colleagues${bip?" from both parties":""} will push ${CATS[k]} bills and tell the chamber which ones the caucus backs.`)}}
+ cauEval(ch)}
+// the chair reads each live bill on the caucus's subject; stance +1 backs, -1 opposes, 0 neutral. Re-read every quarter so an amendment can win the caucus over.
+function cauEval(ch){for(const c of G.cau){const L=who(c.lead);if(!L)continue;for(const b of G.bills){if(b.ch!=ch||b.req||!["committee","calendar","floor"].includes(b.st))continue;const P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!bx(bb).iss.has(c.k))continue;
+  const v=V(L,bb),s=v>.25?1:v<-.3?-1:0,old=(b.cau&&b.cau[c.id])||0;if(s==old)continue;b.cau=b.cau||{};b.cau[c.id]=s;
+  const t=`the ${c.nm} ${s>0?"now backs":s<0?"now opposes":"has withdrawn its position on"} “${b.t}”`;buzz("caucus",`${cauUp(t)}.`,[L.id]);if(b.sp.id==0){digest(`${cauUp(t)}.`);pub("press",s*.2,`The ${c.nm} ${s>0?"backed":"opposed"} your bill`)}}}}
+function cauVote(M,b,yes){if(!M.some(m=>m.P)||!b.cau)return;const y=yes.has(0);for(const c of G.cau||[]){const s=b.cau[c.id];if(!s||!c.mem.includes(0))continue;const L=who(c.lead);if(!L||L.P)continue;const ok=y==(s>0);remember(L,ok?"help":"slight",ok?1.5:-3,ok?`you stood with the ${c.nm} on “${b.t}”`:`you voted against the ${c.nm} on “${b.t}”`,b.id);if(!ok)pub("lead",-.3,`You broke with the ${c.nm}`)}}
+function cauJoin(id){const c=(G.cau||[]).find(x=>x.id==id),L=c&&who(c.lead);if(!c||!L||c.mem.includes(0))return;if(G.cap<1){msg="Your schedule is full this quarter.";return render()}
+ if(L.rel<0||(L.p!=G.me.p&&L.rel<8&&!(G.plat||[]).includes(c.k))){remember(L,"note",-.5,"you asked to join their caucus before earning their trust",0);msg=`${L.nm} says the caucus is not ready to take you yet; work with its members first.`;return render()}
+ G.cap--;c.mem.push(0);remember(L,"help",2,`you joined their ${c.nm}`,0);pub("lead",.4,`You joined the ${c.nm}`);msg=`You joined the ${c.nm}. Its members will lean toward your ${CATS[c.k]} bills, and ${L.nm} will expect you to stand with the caucus on its priorities.`;render()}
+function cauLeave(id){const c=(G.cau||[]).find(x=>x.id==id),L=c&&who(c.lead);if(!c||!c.mem.includes(0))return;c.mem=c.mem.filter(x=>x);if(L&&!L.P)remember(L,"slight",-2,`you left the ${c.nm}`,0);msg=`You left the ${c.nm}.`;render()}

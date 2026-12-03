@@ -52,7 +52,7 @@ function ballots(M,bb,b){const yes=new Set();for(const m of M){let v;if(m.P){con
   else{v=vote(m,bb)>0?1:0;if(v&&b.cmt&&b.cmt[m.id]>0&&m.p!=b.sp.p&&(1-m.int)*.45>hn(m.id,b.id+.5))v=0}
  m.v=v;if(v)yes.add(m.id)}return yes}
 function notable(b){return b.sp.id==0||b.lvl=="F"&&b.req}
-function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);grpVote(M,bv(b,b.ver[b.ch]||b.p),yes);if(b.sp.id==0){for(const m of M)if(!m.P){const y=yes.has(m.id),close=Math.abs(m.ideo-b.i)<.6;
+function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);cauVote(M,b,yes);grpVote(M,bv(b,b.ver[b.ch]||b.p),yes);if(b.sp.id==0){for(const m of M)if(!m.P){const y=yes.has(m.id),close=Math.abs(m.ideo-b.i)<.6;
   if(b.cmt&&b.cmt[m.id]>0&&!y){remember(m,"betray",0,"",b.id);brokeBy(m,b)}
   else remember(m,"vote",y?3:(close?-2:-.5),`${y?"voted for":"voted against"} your ${b.t}`,b.id)}}
  else{const sp=who(b.sp.id),v=yes.has(0);if(b.fv&&M.some(m=>m.P))pub("vote",v?.3:-.2,`You voted ${v?"for":"against"} ${b.t}`);if(sp&&!sp.P&&M.some(m=>m.P)){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",v?2:(close?-1.5:-.5),`you voted ${v?"for":"against"} their ${b.t}`,b.id)}}}
