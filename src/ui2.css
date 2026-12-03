@@ -109,3 +109,9 @@ pt,.pt{border-radius:8px}svg.pt{border:2px solid #b8903a;border-radius:9px;box-s
 .nbox .scene{margin:-4px -4px 14px}
 .view>.scene{min-height:150px}.view>.scene .cap{min-height:150px;padding:18px 26px}
 .scrim,.drawer,.night,.mm{animation:none}.scrim.nw{animation:fadeo .2s}.drawer.nw{animation:slide .25s var(--ease)}.mm{animation:none}
+
+/* policy selections (M13) */
+.pol{padding:12px 14px;border:1px solid #28364b;border-radius:12px;background:rgba(255,255,255,.02)}.pol .pt2{display:flex;justify-content:space-between;align-items:center;gap:10px}.pol .pt2 b{font:600 calc(15px*var(--ts)) var(--serif)}
+.pol .pl{color:#f0d68e;font:600 calc(13.5px*var(--ts)) var(--serif);margin:7px 0 2px;min-height:2.5em}.pol small{color:#7f8ea5;font-size:calc(12px*var(--ts))}
+.seg5{display:inline-flex;gap:3px;background:#101722;border:1px solid #2c3a4f;border-radius:20px;padding:3px}.seg5 button{width:22px;height:22px;border-radius:50%;padding:0;background:#243145;border:0;box-shadow:none}.seg5 button:hover{background:#44546c;filter:none;box-shadow:none}.seg5 button.on{background:var(--gold);box-shadow:0 0 0 2px rgba(201,162,78,.35)}
+.seg5 button:nth-child(1),.seg5 button:nth-child(5){width:26px}
