@@ -1,0 +1,83 @@
+const test = require("node:test"), assert = require("node:assert");
+const { newGame } = require("./harness.js");
+const idle = (g, q) => { for (let i = 0; i < q; i++) g.run("tick(1);G.inbox=[];G.cap=4"); };
+
+test("M13 almanac: the world keeps a record with people, kinds and weights, bounded in size", () => {
+  const g = newGame("OH", "D", 5); idle(g, 24);
+  const A = JSON.parse(g.run("JSON.stringify(G.al)"));
+  assert.ok(A.ev.length >= 25, "an idle world still makes history: " + A.ev.length);
+  for (const k of ["state", "law", "elect"]) assert.ok(A.ev.some(e => e.k == k), "records " + k);
+  assert.ok(A.ev.every(e => e.t && e.q >= 0 && e.w >= 1 && e.w <= 3 && Array.isArray(e.ids)));
+  assert.ok(A.ev.some(e => e.ids.length), "entries name the people involved");
+  for (let i = 0; i < 1200; i++) g.run(`alog('state','Entry number ${i}',{w:${i % 7 ? 1 : 2}})`);
+  assert.ok(g.run("G.al.ev.length") <= 1000, "history is bounded");
+  assert.ok(g.run("G.al.ev.filter(e=>e.w>=2).length") > 100, "notable entries outlive minor ones");
+});
+
+test("M13 other states: governors act on their own beliefs and change their own state's model", () => {
+  const g = newGame("OH", "D", 11); idle(g, 2);
+  const st = "TX", s0 = JSON.parse(g.run(`JSON.stringify({tax:G.S.${st}.tx.inc,reg:G.S.${st}.reg,mw:G.S.${st}.mw})`));
+  // an activist governor with a friendly legislature raises the income tax; a market-minded one cuts it
+  const run = (side, ideo) => { const g2 = newGame("OH", "D", 11); idle(g2, 2);
+    return g2.run(`(()=>{const s=G.S.${st},m=who(G.sx.gv.${st});m.ideo=${ideo};m.p='${side?"R":"D"}';const L=alLeg('${st}');L.p=m.p;L.m=.6;delete m.pos;
+      const p=posOf(m);for(let i=0;i<POLN;i++)p[i]=0;p[POLX.tax]=${side?2:-2};m.cat='';const before=s.tx.inc;let n=0;for(let i=0;i<40&&s.tx.inc==before;i++){G.n.q++;alAgenda('${st}',m,s)}return [before,s.tx.inc]})()`) };
+  const left = run(0, -.9), right = run(1, .9);
+  assert.ok(left[1] > left[0], "an activist governor raises the tax: " + left);
+  assert.ok(right[1] < right[0], "a market governor cuts the tax: " + right);
+});
+
+test("M13 other states: divided government blocks and compromises; same party label, different agendas", () => {
+  const g = newGame("OH", "D", 6); idle(g, 1);
+  const r = g.run(`(()=>{const out={law:0,grid:0},areas={};for(const st of Object.keys(G.S)){if(st==G.home)continue;const m=who(G.sx.gv[st]),L=alLeg(st);m.p='D';L.p='R';L.m=.1;const n0=(G.al.sa[st]||[]).length;for(let k=0;k<6;k++){G.n.q++;alAgenda(st,m,G.S[st])}for(const a of (G.al.sa[st]||[]).slice(0,(G.al.sa[st]||[]).length-n0+0)){if(a.r=='gridlock')out.grid++;else if(a.r=='law')out.law++;areas[a.a]=1}}return{...out,areas:Object.keys(areas).length}})()`);
+  assert.ok(r.grid > 20, "a hostile legislature often blocks the governor: " + JSON.stringify(r));
+  assert.ok(r.law > 10, "compromises still pass: " + JSON.stringify(r));
+  assert.ok(r.areas >= 6, "Democratic governors pursue many different agendas, not one party platform: " + r.areas);
+});
+
+test("M13 other states: legislatures change hands with the national mood and the record shows it", () => {
+  const g = newGame("OH", "D", 9); idle(g, 40);
+  const A = JSON.parse(g.run("JSON.stringify(G.al)"));
+  assert.ok(A.ev.some(e => /win the .* legislature/.test(e.t)), "legislatures flip");
+  assert.ok(Object.keys(A.lg).length >= 40, "every state has a legislature");
+  const ds = Object.values(A.lg).filter(l => l.p == "D").length; assert.ok(ds > 8 && ds < 42, "control does not collapse to one party: " + ds);
+});
+
+test("M13 named members write the bills their own beliefs favour", () => {
+  const g = newGame("OH", "D", 4);
+  const r = g.run(`(()=>{const M=members('USH').filter(m=>!m.P).slice(0,160),titles={},ok={n:0,t:0};for(const m of M){const b=genBill(G.S.OH,m.ideo,m);titles[b.t]=(titles[b.t]||0)+1;if(b.ag!=null){ok.t++;if(beliefTerm(m,pvOf(b.p))[0]>0)ok.n++}}return{kinds:Object.keys(titles).length,ok}})()`);
+  assert.ok(r.kinds >= 5, "many different bills across 160 members: " + r.kinds);
+  assert.ok(r.ok.t > 30 && r.ok.n == r.ok.t, "a signature-issue bill always pushes in its author's direction: " + JSON.stringify(r.ok));
+});
+
+test("M13 currents: coalitions form around shared beliefs and cross party lines", () => {
+  const g = newGame("OH", "D", 3); idle(g, 2);
+  const bl = JSON.parse(g.run("JSON.stringify(alBlocs())"));
+  assert.ok(bl.l.length >= 3 && bl.l.every(b => b.n >= 5));
+  assert.ok(bl.l.some(b => b.d > 0 && b.r > 0), "at least one coalition contains both parties");
+});
+
+test("M13 conversations: the opening lines cite what really happened between you and their own record", () => {
+  const g = newGame("OH", "D", 5); idle(g, 3);
+  const r = g.run(`(()=>{const b=G.bills.find(b=>b.sp.id!=0)||(()=>{const x=genBill(G.S.OH,0,{id:-1,p:'D'});return x})();const m=members('SH').find(m=>!m.P);const P=b.ver&&b.ver[b.ch]||b.p,bb=bv(b,P);
+    const none=ctxLines(m,b,bb).join(' ');m.mem=[];remember(m,'help',12,'you stood with the Rural Roads Caucus on “Bridge Repair Act”',0);const some=ctxLines(m,b,bb).join(' ');return{none,some}})()`);
+  assert.match(r.some, /Rural Roads Caucus on “Bridge Repair Act”/, "cites the real memory");
+  assert.doesNotMatch(r.none, /Rural Roads/);
+});
+
+test("M13 the History tab renders, filters, searches without re-rendering, and escapes names", () => {
+  const g = newGame("OH", "D", 5); idle(g, 12);
+  g.run(`alog('law','Fake <img src=x onerror=alert(1)> law',{w:3})`);
+  g.run("tab='History';render()"); const html = g.el("app").innerHTML;
+  assert.match(html, /The record/); assert.doesNotMatch(html, /<img src=x onerror/);
+  g.run("alSet('f','law')"); assert.ok(!/class="alk" title="Courts"/.test(g.el("app").innerHTML));
+  g.run("ALF='all';ALQ='';alSearch('zzzz-nothing')"); assert.match(g.el("al-list").innerHTML, /Nothing matches/);
+  g.run("alSearch('')"); assert.match(g.el("al-list").innerHTML, /class="ale/);
+  g.run("alSet('s','TX')"); assert.match(g.el("app").innerHTML, /Cares most about/);
+});
+
+test("M13 saves: the record survives save and load, and older saves start a fresh one", () => {
+  const g = newGame("OH", "D", 5); idle(g, 8); const n = g.run("G.al.ev.length"), txt = g.run("saveText()");
+  const h = newGame("OH", "D", 5); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true); assert.equal(h.run("G.al.ev.length"), n);
+  const o = JSON.parse(txt); delete o.G.al; const k = newGame("OH", "D", 5); assert.equal(k.run(`loadText(${JSON.stringify(JSON.stringify(o))})`), true);
+  idle(k, 4); assert.ok(k.run("G.al.ev.length") >= 1);
+});

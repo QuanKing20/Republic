@@ -40,7 +40,7 @@ function sxRem(c,k,w,t){const e=sxEnt(c);if(!e)return;if(c.k=="g"){const g=G.grp
 function sxMake(k,sc,cast,d,why,slant){const X=G.sx,s={id:X.sid++,k,q:G.n.q,t0:G.n.q,sc,stg:0,open:1,cast,d:d||{},log:[],act:[],why:why||"",slant:slant||{},pend:0,ign:0,urg:0};X.st.push(s);return s}
 function sxLog(s,t,you){s.log.push({q:G.n.q,d:dt(),t,y:you?1:0})}
 function sxStage(s,n){s.stg=n;s.t0=G.n.q;s.pend=0}
-function sxEnd(s,t){if(!s.open)return;s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length});if(X.hist.length>40)X.hist.pop();
+function sxEnd(s,t){if(!s.open)return;s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length});if(s.t&&s.sc)alog("crisis",`${sn(s.sc)}: ${s.t}${t?" — "+t:""}`,{w:s.act.length?2:1,st:s.sc,ids:s.act.length?[0]:[]});if(X.hist.length>40)X.hist.pop();
  const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id&&i.st=="open");if(it){it.st="expired";it.res="Overtaken by events."}}
 // the three outlets report each development in their own way; interest depends on theme, region and their investigative priorities
 function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;news(h,d);
@@ -71,7 +71,7 @@ function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)retur
 // ---- the quarterly tick
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;const q=G.n.q;
- govTick();bizTick();ooTick();
+ govTick();bizTick();ooTick();alTick();
  for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
  if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
  intTick();chrTick();
@@ -93,15 +93,10 @@ function govTick(){const X=G.sx,q=G.n.q;for(const st in X.gv){const m=who(X.gv[s
   m.ap=cl((m.ap||50)*.85+.15*(50-3.2*(s.u-5)+4*s.mood-1.2*(s.h-5.2)+(m.p==(G.n.pp||"R")?1.5*G.n.mood:-1.5*G.n.mood)+gs()*3),15,85);
   if(q>=m.tm){const lose=m.ap<44&&rnd()<.75||rnd()<.12+Math.max(0,s.lean*(m.p=="D"?-1:1))/200,term=(m.tr||0)>=1&&rnd()<.5;
    if(lose||term){const old=m.nm,p=lose?(m.p=="D"?"R":"D"):m.p;m.out={q,how:lose?"defeated":"retired"};delete m.now;chron(m,lose?"Lost the governorship":"Left the governorship");const n=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+st,st,hi:2,gv:1,ap:55,yrs:0,tm:q+16,cmp:.5,tr:0});G.pool[n.id]=n;X.gv[st]=n.id;chron(n,`Elected governor of ${st}`);
-    news(`${n.nm} elected governor of ${sn(st)}`,`${lose?`${old} lost with ${Math.round(m.ap)}% approval`:`${old} stepped aside`}; ${n.p=="D"?"Democrat":"Republican"} ${n.nm} takes over a state with ${f1(s.u)}% unemployment and housing at ${f2(s.h)}× income.`)}
-   else{m.tr=(m.tr||0)+1;m.tm=q+16;news(`${m.nm} wins another term in ${sn(st)}`,`The governor was returned with ${Math.round(m.ap)}% approval, helped by ${s.u<5?"a tight job market":"a divided opposition"}.`)}}
-  // a governor's quarter: a real policy move that fits their party and their state's problem
-  if(q%4==(m.id%4)&&rnd()<.3){const k=s.u>6.2?"jobs":s.h>6.2?"housing":s.res<0.05*rev(s)?"budget":"agenda";let t="",b="";
-   if(k=="jobs"){s.tx.corp=Math.max(2,s.tx.corp-.5);t=`Gov. ${m.nm} cuts the corporate tax to ${f1(s.tx.corp)}%`;b=`Unemployment in ${sn(st)} is ${f1(s.u)}%. The ${m.p=="D"?"Democratic":"Republican"} governor says the cut will bring employers; critics say the state cannot afford it.`}
-   else if(k=="housing"){s.reg=Math.max(2,s.reg-.7);t=`Gov. ${m.nm} loosens zoning in ${sn(st)}`;b=`Homes cost ${f2(s.h)}× income. The governor signs a land-use reform to speed construction; neighborhood groups threaten to sue.`}
-   else if(k=="budget"){s.tx.sal+=.25;t=`Gov. ${m.nm} signs a sales-tax increase in ${sn(st)}`;b="The reserve is nearly empty and the balanced-budget rule is looming."}
-   else if(m.p!=(G.n.pp||"R")&&G.n.q>8&&(G.n.tf>4||G.F&&G.F.def>7)){t=`Gov. ${m.nm} of ${sn(st)} attacks the President’s ${G.n.tf>4?"tariffs":"deficits"}`;b=`The ${m.p=="D"?"Democratic":"Republican"} governor says ${sn(st)} is paying the price: unemployment ${f1(s.u)}%.`}
-   if(t){news(t,b);chron(m,t);m.ap=cl(m.ap+(k=="agenda"?0:1),15,85)}}
+    alog('state',`${n.nm} (${n.p}) is elected governor of ${sn(st)}${lose?`, ousting ${old}`:`, succeeding ${old}`}.`,{w:2,st,ids:[n.id,m.id]});news(`${n.nm} elected governor of ${sn(st)}`,`${lose?`${old} lost with ${Math.round(m.ap)}% approval`:`${old} stepped aside`}; ${n.p=="D"?"Democrat":"Republican"} ${n.nm} takes over a state with ${f1(s.u)}% unemployment and housing at ${f2(s.h)}× income.`)}
+   else{m.tr=(m.tr||0)+1;m.tm=q+16;alog('state',`Gov. ${m.nm} (${m.p}) wins another term in ${sn(st)}.`,{w:1,st,ids:[m.id]});news(`${m.nm} wins another term in ${sn(st)}`,`The governor was returned with ${Math.round(m.ap)}% approval, helped by ${s.u<5?"a tight job market":"a divided opposition"}.`)}}
+  // a governor's quarter: agendas are in almanac.js (alAgenda); here only the reaction to the White House
+  if(q%4==(m.id%4)&&rnd()<.3&&m.p!=(G.n.pp||"R")&&G.n.q>8&&(G.n.tf>4||G.F&&G.F.def>7)){const t=`Gov. ${m.nm} of ${sn(st)} attacks the President’s ${G.n.tf>4?"tariffs":"deficits"}`;news(t,`The ${m.p=="D"?"Democratic":"Republican"} governor says ${sn(st)} is paying the price: unemployment ${f1(s.u)}%.`);chron(m,t);alog('state',`${t}.`,{w:1,st,ids:[m.id]})}
   if(!m.sc&&rnd()<.004){m.sc=1;const sn2=s.ec.ind.length;chron(m,"Ethics investigation opened");news(`Ethics probe targets Gov. ${m.nm}`,`Investigators in ${sn(st)} are examining campaign donations and a state contract; the governor denies wrongdoing.`);m.ap=cl(m.ap-8,15,85)}}
  // governor scandal resolution
  for(const st in X.gv){const m=who(X.gv[st]);if(m&&m.sc&&G.n.q%4==2&&rnd()<.35){m.sc=0;if(rnd()<.4+(1-m.int)*.3){news(`Gov. ${m.nm} resigns`,`Prosecutors in ${sn(st)} reached a deal; the lieutenant governor takes over.`);m.tm=G.n.q;m.ap=20}else news(`Gov. ${m.nm} cleared in ${sn(st)}`,"The probe ended without charges.")}}}

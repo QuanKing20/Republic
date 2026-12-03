@@ -203,6 +203,7 @@ function banner(){if(!G||!G.me)return"";const me=G.me,p=portrait(me,52,"sq"),ap=
   case"Office":return sceneH("office",dt()+" · "+sn(G.home),esc(OFF())+" "+nm,`${ap}% approval · ${ni?ni+" matter"+(ni>1?"s":"")+" awaiting you":"nothing urgent on your desk"}`,p,G.home.charCodeAt(0));
   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
   case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
+  case"History":return sceneH("ceremony","The almanac","The record","Elections, laws, rulings and crises across the nation, and the other states’ own politics.","",21);
   case"Courts":return sceneH("court","The judiciary","The courts","Challenges, injunctions and the justices who decide them.","",8);
   case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",p,11);
   case"Stories":return sceneH(ni>3?"crisis":"people","Developing situations","The week’s stories","What is unfolding, and what it asks of you.","",13);

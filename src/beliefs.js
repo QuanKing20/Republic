@@ -31,17 +31,21 @@ const IDN={
  I:[["ilib","Libertarian","Free markets and personal freedom; skeptical of both parties.",[2,2,1,2,2,1,-1,-2,-1,-1,-1,1,2,2],.4],["ipop","Populist independent","Fights the establishment of both parties for ordinary workers.",[-1,-1,-2,-1,0,0,1,0,2,2,0,0,-1,0],.7],["icent","Centrist reformer","Splits differences, fixes procedure and trusts nobody’s base.",[0,1,0,0,0,0,0,0,0,0,0,-1,0,0],.3],["iprog","Left independent","To the left of the Democratic leadership, outside its discipline.",[-2,-2,-2,-2,-2,-2,-1,-2,-1,-1,-2,-2,-2,-1],.5]]};
 const IDN_ALL=IDN.D.concat(IDN.R,IDN.I);
 // a person's positions: from their record if set, otherwise derived (deterministically) from id, ideology, district and temperament
-function posOf(m){if(m.pos)return m.pos;const id=m.id||0,base=m.ideo||0,ar=ARP[m.ar]||{},ind=m.aff=="I"||m.ind,amp=ind?1.1:.72,tw=hs(id,400),out=[];
+// derived beliefs are a pure function of a person's stored fields; the cache lives outside saved state so a loaded game replays identically
+const PSC={},SSC={};
+function posOf(m){if(m.P&&m.pos)return m.pos;const id=m.id,c=PSC[id];if(c&&c.i===m.ideo&&c.a===m.ar&&c.f===(m.aff||m.ind||0))return c.p;const out=posOf0(m);PSC[id]={i:m.ideo,a:m.ar,f:m.aff||m.ind||0,p:out};return out}
+function posOf0(m){const id=m.id||0,base=m.ideo||0,ar=ARP[m.ar]||{},ind=m.aff=="I"||m.ind,amp=ind?1.1:.72,tw=hs(id,400),out=[];
  for(let a=0;a<POLN;a++){const g=hs(id,300+a)+hs(id,340+a)+hs(id,380+a)-1.5;let v=base*POLL[a]+(ar[POL[a][0]]||0)+g*2*amp;
   if(tw<.16){const pop={labor:-.9,spend:-.3,immig:.9,foreign:.9,civil:.4,reg:-.5,tax:-.3}[POL[a][0]];if(pop)v+=pop}      // populist streak
   else if(tw<.3){const lib={civil:-.9,crime:-.5,tax:.5,reg:.6,gov:.6,immig:-.4,spend:.3}[POL[a][0]];if(lib)v+=lib}   // libertarian streak
   out.push(Math.round(Math.max(-2,Math.min(2,v))*10)/10)}
- m.pos=out;return out}
+ return out}
 // how much a person cares about each area (their signature issues): district concern, committee-style category, plus personality
 const CAT2POL={edu:["edu"],hlt:["health"],inf:["spend"],wel:["labor","spend"],hou:["housing"]};
-function salOf(m){if(m.sal2)return m.sal2;const id=m.id||0,s=[];for(let a=0;a<POLN;a++)s.push(.7+hs(id,500+a)*.7);
+function salOf(m){const c=SSC[m.id];if(c&&c.c===m.cat&&c.a===m.ar)return c.s;const s2=salOf0(m);SSC[m.id]={c:m.cat,a:m.ar,s:s2};return s2}
+function salOf0(m){const id=m.id||0,s=[];for(let a=0;a<POLN;a++)s.push(.7+hs(id,500+a)*.7);
  for(const k of CAT2POL[m.cat]||[])s[POLX[k]]+=.6;const ar=ARP[m.ar]||{};for(const k in ar)s[POLX[k]]+=Math.min(.3,Math.abs(ar[k]));
- m.sal2=s.map(v=>Math.round(v*100)/100);return m.sal2}
+ return s.map(v=>Math.round(v*100)/100)}
 function signature(m,n=3){const p=posOf(m),s=salOf(m);return POL.map((a,i)=>[i,s[i]*(.6+Math.abs(p[i])/2)]).sort((x,y)=>y[1]-x[1]).slice(0,n).map(x=>x[0])}
 // ---- what a bill pushes on each area (-1 toward the activist-government pole, +1 toward the market/order pole)
 function pvOf(P,pc){const v=new Array(POLN).fill(0),add=(k,x)=>{v[POLX[k]]+=x},mag=(x,k)=>Math.max(0,Math.min(1,Math.abs(x)/k));

@@ -23,7 +23,8 @@ test("M11 load safety: a malformed or damaged save never replaces the current ca
 
 test("M11 pacing: advancing a year stops at the player's election night instead of running past it", () => {
   const g = fresh(7, "PA", "R"); const q0 = g.run("G.n.q"); g.run("nq(12)");
-  const q = g.run("G.n.q"); assert.ok(q - q0 < 12, "stopped early: " + (q - q0));
+  for (let i = 0; i < 4 && !g.run("!!(G.en&&!G.en.seen&&!G.en.none)"); i++) g.run("nq(12)"); // other interruptions (a story, a vote) may stop the advance first
+  const q = g.run("G.n.q"); assert.ok(q - q0 < 12 + 4 * 12, "stopped early: " + (q - q0));
   assert.ok(g.run("!!(G.en&&!G.en.seen&&!G.en.none)"), "the unseen election night is waiting"); assert.match(g.run("msg") || "election", /election|night|advance/i);
   g.run("enClose()"); g.run("nq(3)"); assert.ok(g.run("G.n.q") - q >= 1);
 });

@@ -165,10 +165,10 @@ test("M9 investment contest: rival governors bid, the winner gains real jobs, an
 });
 
 test("M9 housing story: options act on the real housing model through real laws and orders", () => {
-  const g = fresh(37); clear(g); asGov(g); tickN(g, 1); g.run("G.S.OH.h=8;G.S.OH.ec.hs.rt=1.3;G.cap=4"); const id = mkS(g, "STY.hou.mk('OH')");
+  const g = fresh(41); clear(g); asGov(g); tickN(g, 1); g.run("G.S.OH.h=8;G.S.OH.ec.hs.rt=1.3;G.cap=4"); const id = mkS(g, "STY.hou.mk('OH')");
   const a = ask(g, id); assert.ok(!lockOf(a, "sup") && !lockOf(a, "fast")); g.run(`sxDo(${id},'sup')`); assert.equal(g.run("tab"), "Draft"); assert.equal(g.run("parse(TXT,G.S.OH).bad.length"), 0, g.run("TXT"));
   g.run(`sxDo(${id},'fast')`); assert.ok(g.run("G.ex.ord.some(o=>/permits/.test(o.nm))"), "the order is a real executive order");
-  const L = fresh(37); clear(L); const id2 = mkS(L, "STY.hou.mk('OH')"); assert.match(lockOf(ask(L, id2), "fast"), /only an executive/);
+  const L = fresh(41); clear(L); const id2 = mkS(L, "STY.hou.mk('OH')"); assert.match(lockOf(ask(L, id2), "fast"), /only an executive/);
   g.run(`sxDo(${id},'visit')`); assert.ok(g.run("G.grp.ten.rel") > 0, "tenants remember"); tickN(g, 9); assert.ok(g.run(`G.sx.hist.some(h=>h.id==${id})`));
 });
 
