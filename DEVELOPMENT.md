@@ -65,6 +65,17 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - **Living world** (`worldTick`): NPCs trade votes and owe favors that are repaid on later bills, the opposition whips against your bills (and you hear about it), rival members feud and vote against each other, all visible in the buzz and press.
 - `tools/playtest.js` + `screenshots/` + `screenshots/PLAYTEST_REPORT.md`. 102 tests.
 
+## Done (Milestone 6: living careers, elections and campaigns) — `src/campaign.js`, `src/contest.js`, `src/career.js`, `src/hq.js`
+- **Critical bug fixed:** presidential results used fixed spending (`sD:100,sR:100`), so money never changed any state. Every race (president included) now runs through one contest engine; money only matters through activities. Test: same seed, $0 vs $1M changes all 51 states, and a targeted state ad buy beats the same money spread nationally.
+- **Persistent identities** (`campaign.js`): a politician keeps one id for life. Newcomers get new ids (seat ids are no longer reused). Defeated/retired people move to `G.pool` (resolved by `who()`), keeping memories, career log (`car`), rivalries and ambitions; they can return as comebacks, challenge incumbents, run for higher office. Governor and President are real people too (term limits, a governor who wins the presidency is replaced).
+- **NPC elections** (`chamberRace`): incumbents retire, face named challengers (some are comebacks), open seats are decided in primaries that favour committed partisans; state legislators move up to Senate/House seats and are replaced by fresh appointees; news reports notable defeats, retirements and comebacks.
+- **Contests** (`contest.js`): named candidates with strategy (attack / grassroots / front-runner / air war), strengths and weaknesses, per-contest campaign state (recognition, favorability, ad exposure, ground game, local presence by voter bloc, endorsements, debate). Vote model terms: name recognition, favorability, advertising, ground game, local presence, endorsements, local issues (record-based), debate, plus hidden late-decider/turnout/noise terms that are never shown in polls. Party primaries (presidential primaries run in three rounds with withdrawals); independents/third parties split the vote by ideology; a defeated primary candidate can petition as an independent.
+- **Campaign HQ** (Elections tab, `hq.js`): fundraising, record ads vs contrast ads (backfire when the target has no real weakness), field work, appearances by voter bloc (cost schedule slots and count as missed days that opponents attack), town halls (reveal opponents and local issues), debate prep, endorsements (asked of real people, accepted or refused by relationship), hired staff with salaries (manager, pollster, field director, communications director), targeted battleground ad buys for the presidency. Exposure fades each quarter; recognition lasts. Opponents raise and spend on their own and attack. Polls carry a margin of error; the "what moved" list explains changes without revealing hidden terms.
+- **Career ladder**: higher offices are gated by years served, laws actually enacted, colleagues in your party, standing with party leaders, a statewide/national profile (`ready()`); the HQ lists exactly what is missing. Accomplishments (`me.acc`, enacted laws) are kept apart from effort (`me.eff`, bills filed); ad credibility and platform promises use the difference. Leadership ranking inside your chamber is shown.
+- **Election night**: precinct/state reporting animation, running totals, map for presidential nights, consequences, other results of the night. Losing office keeps your record; the winner is a named person who remembers you; `lost` counter and a comeback milestone.
+- Calendar: filing deadline, primary, debate, election. Save version 7 (`MIGR[6]`); loading rebinds campaign candidates to canonical people.
+- `tools/playtest-m6.js`, `screenshots/m6/`, `screenshots/m6/PLAYTEST_REPORT.md`. 126 tests.
+
 ## Known issues
 - Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
 - Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
@@ -72,18 +83,19 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - Balanced-budget rationing slows programs but does not repeal them.
 - Apportionment and electoral votes are fixed at game start (no census/redistricting); House districts are abstract, not mapped.
 - Federal laws are applied to all 50 states with a simplified federal budget (no national debt model yet); other states’ own laws are not simulated through chambers.
-- Conference averages numeric fields; the Senate has no holds, amendments from the floor, or unanimous-consent; committees are six fixed topics; no primaries.
+- Conference averages numeric fields; the Senate has no holds, amendments from the floor, or unanimous-consent; committees are six fixed topics.
 - Governor/President powers: sign/veto and requests only (no executive orders or appointments yet).
-- UI is plain; no real map graphics.
 - UI: charts are sparse early in a game; hemicycle spacing is approximate; portraits are stylised; the parser rejects "spend $X over N years" for ordinary spending.
 - Office layer: factions/groups are fixed lists (6 factions, 8 groups); NPC-to-NPC deal-making is not simulated; inbox text is templated so long games will repeat phrasing; no Senate holds or floor amendments yet.
+
+- Elections: other states' governors/legislatures and non-home state races are not simulated individually (presidential outsiders are generated); the player cannot yet bid explicitly for committee chair/party leader (rank is shown and decided by `organize`); debates are one event per cycle; no runoffs, ranked choice or redistricting; independents cannot be NPC incumbents' primary losers in seat races.
 
 ## Milestones
 1. ~~Parser v2~~ (done).
 2. ~~Policy mechanisms, laws, export/import~~ (done).
 3. ~~Congress & Senate, committees, filibuster~~ (done).
 4. Courts (judicial review), agencies, executive orders.
-5. Independent politicians v2: parties, factions, careers, scandals, primaries.
+5. ~~Politicians v2: careers, primaries~~ (done); still open: more parties, scandal depth.
 6. Interconnected economy v2: federal budget, debt, trade, sectors.
-7. Detailed elections: primaries, campaigns, polling, districts/redistricting.
+7. ~~Primaries, campaigns, polling, careers~~ (done in Milestone 6); still open: districts/redistricting, runoffs, ranked choice.
 8. Modern graphics: SVG/canvas US map, charts, animations, themes.
