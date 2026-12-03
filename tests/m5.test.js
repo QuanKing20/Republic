@@ -102,9 +102,9 @@ test("the press frames the same story differently by outlet", () => {
   for (const o of ["led", "her", "dis"]) { g.run(`NWS="${o}";tab="News";render()`); assert.ok(g.el("app").innerHTML.includes(g.run(`OUT.${o}.n`))); }
 });
 test("character creation: map selection, backgrounds with real effects, and an opening briefing", () => {
-  const g = newGame("OH", "D", 3); g.run("G=null;SU.st='AL';render()"); const html = g.el("app").innerHTML;
-  assert.match(html, /Where will you serve/); assert.match(html, /data-id="AL"/); assert.match(html, /Begin your career/);
-  g.run("suState('TX')"); assert.equal(g.run("SU.st"), "TX");
+  const g = newGame("OH", "D", 3); g.run("G=null;MN.on=1;MN.v=\"new\";MN.step=4;NG.st=\"AL\";render()"); const html = g.el("app").innerHTML;
+  assert.match(html, /Where will you serve/); assert.match(html, /data-id="AL"/); assert.match(html, /Step 5 of 6/);
+  g.run("ngState('TX')"); assert.equal(g.run("NG.st"), "TX");
   const h = newGame("OH", "D", 3); h.el("bg").value = "teacher"; h.run("newGame()");
   assert.equal(h.run("G.me.bg"), "teacher"); assert.ok(h.run("G.grp.tea.rel") >= 20); assert.equal(h.run("G.me.exp"), "edu"); assert.ok(h.run("G.intro"));
   assert.match(h.el("app").innerHTML, /First day in office/);
