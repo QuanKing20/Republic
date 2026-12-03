@@ -280,3 +280,18 @@ test("enacting your own bill makes friends of the members who carried it (real l
   r.after.forEach((x, i) => assert.ok(x >= r.before[i] + 2.5, "supporter " + i + " warmed from " + r.before[i] + " to " + x));
   assert.equal(g.run("G.me.acc.length"), 1, "the law is recorded as an accomplishment");
 });
+
+test("Capitol buzz stays varied: at most two vote-trading lines, the rest collapse into a count", () => {
+  const g = fresh(21, "PA", "D");
+  const r = g.run(`(()=>{G.buzz=[];for(let i=0;i<8;i++)G.buzz.push({q:G.n.q,k:'deal',t:'deal '+i,ids:[]});G.buzz.push({q:G.n.q,k:'feud',t:'feud',ids:[]});const m=buzzMix();return{deals:m.shown.filter(b=>b.k=='deal').length,feud:m.shown.filter(b=>b.k=='feud').length,more:m.more}})()`);
+  assert.deepEqual(r, { deals: 2, feud: 1, more: 6 });
+});
+
+test("you cannot run downward: a member of Congress is not offered the State Senate or House ballot", () => {
+  const g = fresh(21, "PA", "D");
+  const opts = () => g.run("runOpts(2028).map(o=>o[0])");
+  assert.ok(opts().includes("ss") && opts().includes("ush"), "a state representative may aim at either: " + opts());
+  g.run("G.off=4;G.me.ch='USH'");
+  assert.ok(!opts().includes("ss") && !opts().includes("ush"), "a U.S. representative: " + opts());
+  assert.ok(g.run("runOpts(2028).map(o=>o[0])").includes("pres"), "but may still aim at the presidency");
+});

@@ -8,7 +8,7 @@ const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs
   p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() == "error") errs.push("console: " + m.text()); });
   let n = 0; const shot = async (name, full) => { n++; const f = String(n).padStart(2, "0") + "-" + name + ".png"; await p.screenshot({ path: path.join(out, f), fullPage: !!full }); log.push("screenshot " + f); };
   const tab = async t => { await p.click(`.nv[title="${t}"]`); await p.waitForTimeout(250); };
-  const adv = async k => { for (let i = 0; i < k; i++) { await p.click("text=Advance a quarter"); await p.waitForTimeout(120); } };
+  const adv = async k => { for (let i = 0; i < k; i++) { await p.click("#bar button.big"); await p.waitForTimeout(150); if (await p.locator(".night").count()) { await p.waitForTimeout(1900); if (await p.locator("text=Skip to results").count()) await p.click("text=Skip to results"); if (await p.locator("text=Continue").count()) await p.click("text=Continue"); await p.waitForTimeout(200); } } };
   await p.goto(url); await p.waitForTimeout(400); await shot("setup-opening");
   await p.click('.usmap path[data-id="AL"]'); await p.fill('input[maxlength="30"]', "Dana Whitfield"); await p.click("text=Republican"); await p.click("text=Small-business owner"); await p.waitForTimeout(200); await shot("setup-alabama-republican");
   await p.click("text=Begin your career"); await p.waitForTimeout(500); log.push("started career in Alabama");
