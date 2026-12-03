@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Republic: Political Sandbox</title>
+<style>
+:root{--bg:#e9eef0;--cd:#fff;--ink:#12212b;--mut:#5a6b75;--ln:#cdd8dc;--ac:#1f6b57;--br:#8a6d1f;--D:#2b5fc4;--R:#c23b35;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101c20;--cd:#17262d;--ink:#e6edf0;--mut:#92a5ae;--ln:#2a3d46;--ac:#6fc3a0;--br:#d3b35c;--D:#6b97ff;--R:#ff726b}}
+:root[data-theme="dark"]{--bg:#101c20;--cd:#17262d;--ink:#e6edf0;--mut:#92a5ae;--ln:#2a3d46;--ac:#6fc3a0;--br:#d3b35c;--D:#6b97ff;--R:#ff726b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font:700 22px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0}
+header{padding:14px 14px 4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--ac);color:var(--bg);border:0;border-radius:5px;padding:8px 12px;cursor:pointer;font-weight:600}
+button.s{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+main{padding:4px 14px 130px;max-width:980px;margin:auto}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:12px;margin:10px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.k{text-align:left;padding:8px;border-radius:6px}
+.k b{font-size:20px;display:block;font-weight:700}
+small,.m{color:var(--mut);font-size:12px}
+.map{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.tl{aspect-ratio:1;font-size:10px;display:grid;place-items:center;color:#fff;padding:0;border-radius:3px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--ln)}
+textarea{width:100%;min-height:96px;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:8px}
+select,input{background:var(--bg);border:1px solid var(--ln);border-radius:5px;padding:6px}
+.dot{width:13px;height:13px;border-radius:50%;display:inline-block;margin:1px}
+.sc{max-height:300px;overflow-y:auto}
+.n{border-left:3px solid var(--br);padding-left:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse}td{padding:3px 4px;border-bottom:1px solid var(--ln)}
+.up{color:var(--ac)}.dn{color:var(--R)}
+</style></head><body>
+<div id="app"></div><div class="bar" id="bar"></div>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),f1=x=>x.toFixed(1),f2=x=>x.toFixed(2),sg=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(1);
+let R=1,G=null,tab="Overview",kp="u",sel=null,msg="",MET="u",DR=null,STX="",TXT="Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 2 years.";
+function rnd(){let t=R=(R+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+const gs=()=>{let a=0;for(let i=0;i<6;i++)a+=rnd();return(a-3)*1.4142},pick=a=>a[Math.floor(rnd()*a.length)];
+const RAW="AL:5.1:-26,AK:.7:-10,AZ:7.3:-.3,AR:3:-28,CA:39:29,CO:5.8:13,CT:3.6:20,DE:1:19,FL:22:-3,GA:11:.2,HI:1.4:29,ID:1.9:-31,IL:12.6:17,IN:6.8:-16,IA:3.2:-8,KS:2.9:-15,KY:4.5:-26,LA:4.6:-19,ME:1.4:9,MD:6.2:33,MA:7:33,MI:10:2.8,MN:5.7:7,MS:2.9:-17,MO:6.2:-15,MT:1.1:-16,NE:2:-19,NV:3.1:2.4,NH:1.4:7,NJ:9.3:16,NM:2.1:11,NY:19.6:23,NC:10.5:-1.3,ND:.8:-33,OH:11.8:-8,OK:4:-33,OR:4.2:16,PA:13:1.2,RI:1.1:21,SC:5.2:-12,SD:.9:-26,TN:7:-23,TX:29.5:-5.6,UT:3.3:-20,VT:.65:35,VA:8.6:10,WA:7.7:19,WV:1.8:-39,WI:5.9:.6,WY:.58:-43";
+const GRID=["AK . . . . . . . . . ME",". . . . . . . . . VT NH","WA ID MT ND MN IL WI MI NY RI MA","OR NV WY SD IA IN OH PA NJ CT .","CA UT CO NE MO KY WV VA MD DE .",". AZ NM KS AR TN NC SC . . .",". . . OK LA MS AL GA . . .","HI . . TX . . . . FL . ."].map(r=>r.split(" "));
+const CATS={edu:"education",hlt:"healthcare",inf:"infrastructure",wel:"welfare",hou:"housing"},SH={edu:.3,hlt:.28,inf:.14,wel:.14,hou:.02},TX={corp:"corporate",inc:"income",sal:"sales",prop:"property"},RF={inc:.55,sal:.38,corp:.12,prop:1.2};
+const CK={edu:/educat|school|universit/,hlt:/health|medicaid|hospital|clinic/,inf:/road|infrastructure|transit|bridge|broadband/,wel:/welfare|cash assist|benefit|food assist|income support/,hou:/housing|rent/};
+const FN="Alex Jordan Casey Morgan Riley Taylor Dana Chris Sam Pat Lee Robin Jamie Avery Quinn Devon".split(" "),LN="Walker Nguyen Garcia Hughes Patel Brooks Okafor Schmidt Rossi Kim Larsen Murphy Reyes Shaw Dunn Voss Cole Hart Banks Moreno".split(" ");
+const y=s=>s.w*480*(1-s.u/100),rev=s=>y(s)*(s.tx.inc/100*RF.inc+s.tx.sal/100*RF.sal+s.tx.corp/100*RF.corp*s.inv+s.tx.prop/100*RF.prop),ev=s=>Math.max(3,Math.round(2+s.pop*1.3));
+const dt=()=>"Q"+(G.n.q%4+1)+" "+(2027+Math.floor(G.n.q/4)),act=m=>!m.P||G.off==0,nmOf=id=>(G.leg.find(m=>m.id==id)||{nm:"unknown"}).nm,news=(h,b)=>{G.news.unshift({q:dt(),h,b});if(G.news.length>70)G.news.pop()};
+const bi=P=>cl(P.reduce((a,p)=>a-(p.t=="sp"&&p.k=="inf"?0:Math.sign(p.d)*.5),0)*1.3,-1,1),stat=(s,P)=>P.reduce((a,p)=>a+(p.t=="sp"?p.d:p.t=="tax"?-p.d/100*y(s)*RF[p.k]:0),0);
+const D=(p,s)=>p.t=="tax"?`${p.d>0?"raise":"cut"} ${TX[p.k]} tax by ${Math.abs(p.d)} pts`:p.t=="mw"?`${p.d>0?"raise":"cut"} minimum wage by $${f2(Math.abs(p.d))} (to $${f2(s.mw+p.d)})`:p.t=="sp"?`${p.d>0?"add":"cut"} about $${Math.round(Math.abs(p.d)*s.pop)}M a year for ${CATS[p.k]}${p.means?" (means-tested)":""}`:`${p.d>0?"tighten":"loosen"} business regulation by ${f1(Math.abs(p.d))} pts`;
+const why=(P,s)=>"Biggest factors: "+[...P].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3).map(x=>`${x[0]} ${sg(x[1]*s)}`).join(", ")+" (points, from your side).";
+function mk(a){const[id,p,l]=a.split(":"),lean=+l,pop=+p,pb=rnd()*5,s={id,pop,lean,pb,lw:.12+rnd()*.18,beta:.7+rnd()*.7,risk:rnd(),w:56+rnd()*16+Math.max(0,lean)*.12,mw:[7.25,7.25,8,9.5,11,12,13][Math.floor(rnd()*7)],u:4,inv:1,h:4+rnd()*3,pov:9+pb,reg:5,mood:0,sh:0,cutT:0,cutq:0,du:0,rwg:0,mig:0,tx:{inc:4.5,sal:5.5,corp:6,prop:1.1},sp:{},mn:{},pend:[],hist:[],why:{}};s.w0=s.w;const r=rev(s);for(const k in SH)s.sp[k]=r*SH[k];s.b={...s.sp};s.oth=r*.12;s.res=r*.1;return s}
+function ap(s,p){if(p.t=="tax")s.tx[p.k]=Math.max(0,s.tx[p.k]+p.d);else if(p.t=="mw")s.mw=Math.max(0,s.mw+p.d);else if(p.t=="sp"){s.sp[p.k]=Math.max(0,s.sp[p.k]+p.d);if(p.means)s.mn[p.k]=1}else s.reg=cl(s.reg+p.d,0,10)}
+function stepS(s,n){
+ const m=s.mw/(s.w*1000/2080*.8),bd=Math.max(0,m-.4),ut=3.8+14*s.lw*bd+.12*(s.reg-5),cyc=-.55*n.gap*s.beta,ut2=ut+cyc+4*(1-s.inv)+s.sh,u0=s.u;
+ s.u=cl(u0+.35*(ut2-u0),2,16);s.du=s.u-u0;s.sh*=.7;
+ const it=1-.012*(s.tx.corp-6)-.025*(s.reg-5)+.08*(s.sp.inf/s.b.inf-1)+.1*(s.sp.edu/s.b.edu-1)-.02*Math.max(0,n.r-4);
+ s.inv+=.15*(cl(it,.6,1.3)-s.inv);
+ const wg=.0035+.0012*(5-s.u)+.0012*(n.inf-2)+.0006*(s.sp.edu/s.b.edu-1)+.03*(s.inv-1)+.006*s.lw*bd;
+ s.w*=1+wg;s.rwg=wg*400-n.inf;
+ const tb=rev(s)/y(s)*100,mig=.0025*(s.w/n.aw-1)-.0007*(s.u-n.u)-.0008*(s.h-n.h)-.00012*(tb-n.tb);
+ s.pop*=1+mig+.0005;s.mig=mig*400;
+ s.h=cl(s.h*(1+n.inf/400+1.2*mig+.0005*(s.reg-5)-.004*(s.sp.hou/s.b.hou-1)-.0008*(n.r-4)-wg)+.002*(5-s.h),2,12);
+ const wf=1+(s.sp.wel/s.b.wel-1)*(s.mn.wel?1.5:1),pt=9+s.pb+1.2*(s.u-4)+.7*(s.h-5)-4.5*(wf-1)-3*bd;s.pov+=.2*(pt-s.pov);
+ const cg=s.w/s.w0,tot=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)*cg,rv=rev(s);s.rv=rv;s.tot=tot;s.res+=(rv-tot)/4;s.cutq=0;
+ if(s.res<0){const c=Math.min(.25,-s.res/(tot/4));for(const k in s.sp)s.sp[k]*=1-c;s.cutq=c;s.cutT+=c;s.res=0}
+ s.mood=cl(.5*s.mood+.5*(.5*(s.rwg-.5)-.6*s.du*4),-3,3);
+ s.why={u:`Target ${f1(ut2)}% = structural ${f1(ut)} (wage floor is ${f2(m)} of the median wage, hitting ${Math.round(s.lw*100)}% low-wage jobs; regulation ${f1(s.reg)}/10) ${sg(cyc)} from the national cycle (sensitivity ${f2(s.beta)}) ${sg(4*(1-s.inv))} from weak investment (index ${f2(s.inv)}) ${sg(s.sh)} from disasters.`,
+ w:`Pay grows ${f1(wg*400)}% a year against ${f1(n.inf)}% inflation, so real pay moves ${sg(s.rwg)}%. Tight labor (unemployment ${f1(s.u)}%), investment and schooling push it up.`,
+ p:`Net migration ${sg(s.mig)}% a year: pay vs. nation ${sg((s.w/n.aw-1)*100)}%, joblessness gap ${sg(s.u-n.u)}, housing-cost gap ${sg(s.h-n.h)}, tax-burden gap ${sg(tb-n.tb)}.`,
+ h:`Prices run ${f1(n.inf)}% inflation plus ${sg(mig*480)}% from migration, ${sg(.0005*(s.reg-5)*400)}% from regulation, ${sg(-.004*(s.sp.hou/s.b.hou-1)*400)}% from housing aid, minus pay growth.`,
+ pov:`Poverty ${f1(s.pov)}% heads toward ${f1(pt)}%: jobs ${sg(1.2*(s.u-4))}, housing costs ${sg(.7*(s.h-5))}, welfare ${sg(-4.5*(wf-1))}, wage floor ${sg(-3*bd)}.`,
+ b:`Revenue $${Math.round(rv)} vs. spending $${Math.round(tot)} per person; reserve $${Math.round(s.res)}.${s.cutq?` Balanced-budget rule cut programs ${f1(s.cutq*100)}%.`:""}`}}
+function agg(){const A=Object.values(G.S),P=A.reduce((a,s)=>a+s.pop,0),av=f=>A.reduce((a,s)=>a+f(s)*s.pop,0)/P,n=G.n;n.u=av(s=>s.u);n.h=av(s=>s.h);n.aw=av(s=>s.w);n.mood=av(s=>s.mood);n.tb=av(s=>rev(s)/y(s)*100)}
+function mem(h,id,fp){const dl=h.lean+gs()*14,p=fp||((dl+gs()*4)>0?"D":"R");return{id,nm:pick(FN)+" "+pick(LN),p,ideo:cl((p=="D"?-.45:.45)+gs()*.27,-1,1),amb:rnd(),loy:rnd(),int:rnd(),rsk:rnd(),yrs:Math.floor(rnd()*8),cash:20+rnd()*30,rel:0,mem:[],cat:pick(Object.keys(CATS)),dl,sc:0}}
+function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=cl(-dl/40,-1,1),P=[["Partisan lean",dl/2],["Economic mood",(ps=="D"?1:-1)*mood*3.5],["Ideology fit",4*(Math.abs(m-oi)-Math.abs(m-ci))],["Incumbency",iD?2.5:iR?-2.5:0],["Campaign money",2.2*Math.log10(1+sD/25)-2.2*Math.log10(1+sR/25)],...ex,["Local factors",nz===undefined?gs()*1.6:nz]];return{sh:50+P.reduce((a,x)=>a+x[1],0),P}}
+const hn=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x)};
+function vote(m,b){const sp=b.sp;let v=1-1.1*Math.abs(m.ideo-b.i);
+ if(sp.id==0)v+=.004*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy);else v+=(m.p==sp.p?.25:-.25)*(.5+m.loy/2);
+ if(m.id==sp.id)v+=1;if(b.p.some(p=>p.k==m.cat))v+=.25;
+ return v-7*.7*Math.max(0,b.def)*(m.ideo>0?1.2:.4)/7*7+(hn(m.id,b.id)-.5)*.3}
+const BL=[["Minimum Wage Act",-.9,s=>s.mw<11?1.3:.1,s=>[{t:"mw",d:1.5}]],["Wage Uniformity Act",.7,s=>s.mw>8?.9:-1,s=>[{t:"mw",d:7.25-s.mw}]],["Taxpayer Relief Act",.8,s=>s.tx.inc>4?1:.4,s=>[{t:"tax",k:"inc",d:-.5}]],["Jobs Competitiveness Act",.7,s=>s.inv<1?1.4:.5,s=>[{t:"tax",k:"corp",d:-1}]],["Housing Supply Reform Act",.5,s=>s.h>5.5?1.5:.3,s=>[{t:"reg",d:-2}]],["Schools Investment Act",-.4,s=>s.sp.edu<s.b.edu*1.1?1:.3,s=>[{t:"sp",k:"edu",d:150},{t:"tax",k:"inc",d:.4}]],["Infrastructure Jobs Act",0,s=>s.u>5.5?1.5:.6,s=>[{t:"sp",k:"inf",d:120},{t:"tax",k:"sal",d:.25}]],["Family Support Act",-.7,s=>s.pov>12?1.4:.5,s=>[{t:"sp",k:"wel",d:150,means:1}]],["Affordable Homes Act",-.2,s=>s.h>5.8?1.5:.3,s=>[{t:"sp",k:"hou",d:80},{t:"reg",d:-1}]],["Health Access Act",-.6,s=>.7,s=>[{t:"sp",k:"hlt",d:160},{t:"tax",k:"prop",d:.1}]],["Property Tax Relief Act",.5,s=>s.tx.prop>1.1?.9:.2,s=>[{t:"tax",k:"prop",d:-.15}]]];
+const mkB=(t,p,sp,s)=>({id:G.bid++,t,p,sp:{id:sp.id,p:sp.p},i:bi(p),def:stat(s,p)/rev(s),dl:0});
+function genBill(s,i,sp){let best,bs=-9;BL.forEach(c=>{const v=c[2](s)-1.3*Math.abs(i-c[1])+.35*gs();if(v>bs){bs=v;best=c}});return mkB(best[0],best[3](s),sp,s)}
+function parse(t,s){const P=[],bad=[];let dl=0,m;t=t.toLowerCase();
+ if(m=t.match(/(?:in|after) (\d+) years?/)){dl=4*m[1];t=t.replace(m[0],"")}
+ t.split(/[;\n]|\.(?!\d)/).map(x=>x.trim()).filter(Boolean).forEach(c=>{
+  const v=(c.match(/(\d+(?:\.\d+)?)/)||[])[1],dn=/cut|lower|reduce|decrease|repeal|abolish|eliminate|slash|deregulat|loosen|relax|streamline/.test(c),zr=/repeal|abolish|eliminate/.test(c),to=/\bto \$?\d/.test(c);let k;
+  if(k=Object.keys(TX).find(z=>c.includes(TX[z])&&c.includes("tax"))){const d=zr?-s.tx[k]:v==null?0:to?v-s.tx[k]:dn?-v:+v;d?P.push({t:"tax",k,d:+(+d).toFixed(2)}):bad.push(c)}
+  else if(c.includes("minimum wage")){const d=zr?7.25-s.mw:v==null?0:/\bby \$?\d/.test(c)?(dn?-v:+v):v-s.mw;d?P.push({t:"mw",d:+(+d).toFixed(2)}):bad.push(c)}
+  else if(/regulat|permit|licens|zoning|red tape/.test(c)&&!/\$/.test(c))P.push({t:"reg",d:(dn?-2:2)*(/strict|sweeping|major/.test(c)?1.5:1)});
+  else if(k=Object.keys(CK).find(z=>CK[z].test(c))){const a=c.match(/\$?(\d+(?:\.\d+)?)\s*(million|billion|m\b|b\b)/);a?P.push({t:"sp",k,d:+(a[1]*(/^b/.test(a[2])?1000:1)/s.pop*(dn?-1:1)).toFixed(1),means:/means.?tested|low.income|poor/.test(c)?1:0}):bad.push(c)}
+  else bad.push(c)});
+ return{P,bad,dl}}
+function proj(s0,P,dl){const A=JSON.parse(JSON.stringify(s0)),B=JSON.parse(JSON.stringify(s0)),n={gap:0,inf:2.5,r:3.8,u:s0.u,h:s0.h,tb:6.6,aw:s0.w};
+ for(let i=0;i<8;i++){if(i==dl)P.forEach(p=>ap(B,p));stepS(A,n);stepS(B,n)}return{A,B}}
+function fl(b,pv){const h=G.S[G.home],T={D:[0,0],R:[0,0]},me=G.leg[0];let yy=0,nn=0;
+ if(pv==null)pv=vote(me,b)>0?1:0;
+ G.leg.forEach(m=>{const vp=m.P?(G.off==0?pv:null):(vote(m,b)>0?1:0);if(vp===null){m.v=null;return}m.v=vp;T[m.p][1]++;if(vp){T[m.p][0]++;yy++}else nn++});
+ let pass=yy>nn,vt=G.off==1?pv==0:Math.abs(G.gov.ideo-b.i)>1.15;if(G.off==1&&b.sp.id==0)vt=false;
+ if(pass&&vt)pass=yy>=(yy+nn)*2/3;
+ G.leg.forEach(m=>{if(m.P||m.v==null)return;
+  if(b.sp.id==0){m.rel=cl(m.rel+(m.v?3:-2),-100,100);m.mem.push(`${dt()}: ${m.v?"backed":"opposed"} your ${b.t}`)}
+  else if(b.sp.id==m.id){m.rel=cl(m.rel+(pv?4:-3),-100,100);m.mem.push(`${dt()}: you voted ${pv?"for":"against"} their ${b.t}`)}
+  if(m.mem.length>3)m.mem.shift()});
+ if(pass){G.laws.unshift({q:dt(),t:b.t});b.p.forEach(p=>b.dl?h.pend.push({due:G.n.q+b.dl,p}):ap(h,p))}
+ news(`${b.t} ${pass?(vt?"becomes law over a veto":"becomes law"):(vt&&yy>nn?"is vetoed":"fails")} (${yy}–${nn})`,`Sponsor: ${b.sp.id==0?"you":nmOf(b.sp.id)}. ${b.p.map(p=>D(p,h)).join("; ")}. Yes votes: Democrats ${T.D[0]} of ${T.D[1]}, Republicans ${T.R[0]} of ${T.R[1]}.${vt?` Governor ${G.gov.nm} ${G.off==1?"weighed a veto":"objected to its ideology"}.`:""}${pass&&b.dl?` Takes effect in ${b.dl/4} years.`:""}`);
+ return pass}
+function lbills(){const h=G.S[G.home],L=G.leg.filter(m=>!m.P);G.floor=[];for(let i=0;i<2;i++){let r=rnd()*L.reduce((a,m)=>a+m.amb+.1,0),m=L[0];for(const x of L){r-=x.amb+.1;if(r<=0){m=x;break}}G.floor.push(genBill(h,m.ideo,m))}}
+function tick(sim){const n=G.n,S=G.S,h=S[G.home];
+ G.floor.forEach(b=>fl(b,null));G.floor=[];n.q++;if(G.off>=0)G.yrs+=.25;
+ n.gap=.82*n.gap+.75*gs()-.25*Math.max(0,n.r-4.5);n.inf=cl(n.inf+.15*(2+.45*n.gap-n.inf)+.05*gs(),.2,9);n.r=cl(.85*n.r+.15*(1+1.4*n.inf+.4*n.gap),.25,12);
+ if(n.gap<-1.8&&!n.rec){n.rec=1;news("Recession begins",`Output sits ${f1(-n.gap)}% below trend after policy rates reached ${f1(n.r)}% (inflation ${f1(n.inf)}%). Rate-sensitive states with cyclical industries shed jobs first.`)}
+ else if(n.rec&&n.gap>-.4){n.rec=0;news("Recovery takes hold","Output is back near trend as credit eases and firms resume hiring.")}
+ for(const id in S){const s=S[id];
+  if(rnd()<s.risk**3*.02){s.sh+=2+2*rnd();news(`${pick(["Hurricane","Wildfire","Flood","Tornado outbreak"])} hits ${id}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
+  s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
+ agg();
+ if(h.cutq>.01)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${f1(h.cutq*100)}%. Weaker programs feed back into jobs, poverty and housing.`);
+ G.leg.forEach(m=>{if(!m.P&&rnd()<.004*(1.3-m.int)*(.5+m.rsk)){m.sc=1;news(`Ethics probe targets ${m.nm} (${m.p})`,`Reports allege undisclosed donor ties. If on the ballot, the member loses about 3 points.`)}});
+ if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"});b.p.forEach(p=>ap(s,p));if(b.p.some(p=>p.t=="mw"))news(`${id} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
+ const yr=2027+Math.floor(n.q/4);
+ if(n.q%4==3){const o=h.hist[h.hist.length-5]||h.hist[0];news(`${yr} in review: ${G.home}`,`Unemployment ${f1(o[0])}% to ${f1(h.u)}%, pay $${f1(o[1])}k to $${f1(h.w)}k (inflation ${f1(n.inf)}%), poverty ${f1(o[3])}% to ${f1(h.pov)}%, housing ratio ${f2(o[4])} to ${f2(h.h)}. ${h.why.u}`);if(yr%2==0)elect(yr)}
+ lbills();G.cap=Math.min(6,G.cap+3);if(!sim)sv("A",1)}
+function elect(yr){const h=G.S[G.home],n=G.n,me=G.leg[0],mood=.6*h.mood+.4*n.mood,out=[],iD=me.p=="D",s1=iD?1:-1,ch={D:0,R:0};
+ if(G.off==1&&yr%4==2&&G.run=="seat")G.run="gov";
+ if((G.run=="gov"&&yr%4!=2)||(G.run=="pres"&&yr%4!=0))G.run="seat";
+ G.leg.forEach((m,i)=>{if(m.P)return;const d=m.p=="D",x=vs({dl:m.dl,ci:d?m.ideo:-.45,oi:d?.45:m.ideo,mood,ps:G.gov.p,iD:d,iR:!d,sD:d?m.cash:25,sR:d?25:m.cash,ex:m.sc?[["Scandal",d?-3:3]]:[]});
+  m.sc=0;m.yrs+=2;m.cash=20+rnd()*30;if(d?x.sh<=50:x.sh>=50){const p=d?"R":"D";G.leg[i]=Object.assign(mem(h,m.id,p),{dl:m.dl});ch[p]++}});
+ if(G.run=="seat"&&G.off<=0){const x=vs({dl:me.dl,ci:iD?me.ideo:-.45,oi:iD?.45:me.ideo,mood,ps:G.gov.p,iD:iD&&G.off==0,iR:!iD&&G.off==0,sD:iD?G.cash:25,sR:iD?25:G.cash,ex:[["Experience",s1*(cl(G.yrs,0,12)*.3-2)]]}),sh=iD?x.sh:100-x.sh,w=sh>50;G.off=w?0:-1;G.cash=0;out.push([`You ${w?"win":"lose"} your legislative seat with ${f1(sh)}%`,why(x.P,s1)])}
+ if(yr%4==2)govEl(h,mood,out);
+ if(yr%4==0)presEl(yr,out);
+ G.run="seat";G.E=out;
+ const L=G.leg.filter(act),d=L.filter(m=>m.p=="D").length;
+ news(`${yr} state legislative elections`,`Democrats net ${ch.D-ch.R>=0?"+":""}${ch.D-ch.R} seats; the chamber is now D ${d}, R ${L.length-d}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
+ out.forEach(o=>news(o[0],o[1]))}
+function govEl(h,mood,out){const me=G.leg[0],pl=G.run=="gov",s1=me.p=="D"?1:-1;
+ const nm=p=>{if(pl&&me.p==p)return me;const c=G.leg.filter(m=>!m.P&&m.p==p).sort((a,b)=>b.amb*(1+b.yrs/10)-a.amb*(1+a.yrs/10))[0];return c||{nm:"A "+p+" newcomer",p,ideo:p=="D"?-.45:.45,cash:30,int:.5}};
+ const d=nm("D"),r=nm("R"),x=vs({dl:h.lean,ci:d.ideo,oi:r.ideo,mood,ps:G.gov.p,iD:G.gov.p=="D",iR:G.gov.p=="R",sD:d.P?G.cash:d.cash,sR:r.P?G.cash:r.cash,ex:pl?[["Experience",s1*(cl(G.yrs,0,12)*.3-2)]]:[]}),w=x.sh>50?d:r,i=G.leg.indexOf(w);
+ if(i>0)G.leg[i]=Object.assign(mem(h,w.id,w.p),{dl:w.dl});
+ G.gov={nm:w.nm,p:w.p,ideo:w.ideo,int:w.int};
+ if(pl){G.off=w.P?1:-1;G.cash=0;out.push([`You ${w.P?"win the governorship":"lose the governor’s race"} with ${f1(s1>0?x.sh:100-x.sh)}%`,why(x.P,s1)])}
+ else{if(G.off==1)G.off=-1;out.push([`${w.nm} (${w.p}) wins the governorship`,`${why(x.P,w.p=="D"?1:-1)} The winner was the party’s most ambitious experienced legislator.`])}}
+function presEl(yr,out){const n=G.n,S=G.S,me=G.leg[0],pl=G.run=="pres",s1=me.p=="D"?1:-1;
+ const dn=pl&&me.p=="D"?me:{ideo:-.45+gs()*.15},rn=pl&&me.p=="R"?me:{ideo:.45+gs()*.15},sw=gs()*1.5;let eD=0,eR=0;const res={};
+ for(const id in S){const s=S[id],o=vs({dl:s.lean,ci:dn.ideo,oi:rn.ideo,mood:.6*s.mood+.4*n.mood,ps:n.pp,sD:100,sR:100,ex:pl?[["Experience",s1*(cl(G.yrs,0,16)*.3-4)]]:[],nz:sw+gs()*1.2});res[id]=o.sh;if(o.sh>50)eD+=ev(s);else eR+=ev(s)}
+ const w=eD>eR?"D":"R",close=Object.entries(res).sort((a,b)=>Math.abs(a[1]-50)-Math.abs(b[1]-50)).slice(0,3).map(x=>x[0]+" "+f1(x[1])).join(", "),won=pl&&w==me.p;
+ n.pp=w;G.P={yr,res,eD,eR,w};if(pl){G.off=won?2:(G.off==1?1:-1);G.cash=0}else if(G.off==2)G.off=-1;
+ out.push([`${yr} presidential election: ${w=="D"?"Democrat":"Republican"} wins ${Math.max(eD,eR)} to ${Math.min(eD,eR)} electoral votes${pl?(won?"; you are President":"; your campaign falls short"):""}`,`National swing ${sg(sw)} points toward Democrats. Closest states (Democratic two-party %): ${close}. Each state weighed its own pay and jobs mood, ideology fit and spending.`])}
+function newGame(){const st=$("st").value,pt=$("pt").value;R=+$("sd").value||(Date.now()%99991);
+ const S={};RAW.split(",").forEach(a=>{const s=mk(a);S[s.id]=s});const h=S[st],N=st=="NE"?49:Math.round(cl(40+h.pop*4,49,140));
+ G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:5,cash:0,news:[],laws:[],floor:[],bid:1,run:"seat",P:null,E:null};
+ G.leg.push({id:0,P:1,nm:$("nm").value||"You",p:pt,ideo:+$("ix").value/100,amb:.7,loy:.5,int:.6,rsk:.5,yrs:0,cash:0,rel:0,mem:[],cat:"edu",dl:h.lean+(pt=="D"?6:-6)+gs()*6,sc:0});
+ for(let i=1;i<N;i++)G.leg.push(mem(h,i));
+ const gp=rnd()<.5+h.lean/100?"D":"R";G.gov={nm:pick(FN)+" "+pick(LN),p:gp,ideo:(gp=="D"?-.4:.4)+gs()*.15,int:.5};
+ agg();lbills();news("Welcome to "+st,`You hold a seat in a ${N}-member ${st=="NE"?"unicameral legislature":"House"}. Governor ${G.gov.nm} (${gp}) can veto. Draft a bill, build trust, then advance time.`);render()}
+function sv(k,q){try{localStorage.setItem("rps"+k,JSON.stringify({G,R}));if(!q){msg="Saved to slot "+k+".";render()}}catch(e){if(!q){msg="Saving is unavailable in this view.";render()}}}
+function ld(k){try{const x=JSON.parse(localStorage.getItem("rps"+k));if(x){G=x.G;R=x.R;msg="Loaded slot "+k+"."}else msg="That slot is empty."}catch(e){msg="Could not load that slot."}render()}
+function nq(k){for(let i=0;i<k;i++)tick();render()}
+function stress(){const s0=JSON.stringify(G),r0=R;let lo=99,hi=0,rc=0;const pp=[G.n.pp];
+ for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
+ const n=G.n,h=G.S[G.home];STX=`30 years from this save (your game is untouched): national unemployment ${f1(lo)} to ${f1(hi)}%, ${rc} recessions, inflation ends at ${f1(n.inf)}%, ${G.home} population ${f2(h.pop)}M, presidents ${pp.join(" then ")}.`;G=JSON.parse(s0);R=r0;render()}
+function fv(i,v){const b=G.floor.splice(i,1)[0];fl(b,v);render()}
+function meet(id){if(G.cap<1){msg="No political capital left this quarter.";return render()}G.cap--;const m=G.leg.find(x=>x.id==id);m.rel=cl(m.rel+8+Math.round(m.int*6),-100,100);m.mem.push(dt()+": you met privately");if(m.mem.length>3)m.mem.shift();msg=`${m.nm} warms to you (trust ${m.rel}).`;render()}
+function fund(){if(G.cap<1){msg="No political capital left this quarter.";return render()}G.cap--;const a=Math.round(12+rnd()*18+G.leg.filter(m=>m.rel>20).length*2);G.cash+=a;msg=`Raised $${a}k from donors and allies.`;render()}
+function swp(){const me=G.leg[0];me.p=me.p=="D"?"R":"D";G.leg.forEach(m=>{if(!m.P&&m.p!=me.p)m.rel=cl(m.rel-8*(.5+m.loy),-100,100)});news(`${me.nm} switches to the ${me.p=="D"?"Democratic":"Republican"} Party`,"Former colleagues call it opportunism and trust drops, most among loyal partisans. The new caucus is wary but welcomes the vote.");render()}
+function res(){G.off=-1;news(G.leg[0].nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
+function an(){const h=G.S[G.home],r=parse(TXT,h),{A,B}=proj(h,r.P,r.dl);DR={...r,A,B};render()}
+function intro(){const d=DR;if(!d||!d.P.length)return;if(G.off<0||G.off>1){msg="Your current role has no state lawmaking powers in this build.";return render()}
+ if(G.cap<1){msg="No political capital left this quarter.";return render()}
+ G.cap--;const h=G.S[G.home],b=mkB(TXT.split(/[.;\n]/)[0].slice(0,40)||"Custom Act",d.P,{id:0,p:G.leg[0].p},h);b.dl=d.dl;fl(b,1);DR=null;tab="News";render()}
+const spark=a=>{if(a.length<2)return"";const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;return`<svg viewBox="0 0 100 24" width="100%" height="24"><polyline fill="none" stroke="var(--ac)" stroke-width="1.5" points="${a.map((v,i)=>`${i/(a.length-1)*100},${22-(v-mn)/r*20}`).join(" ")}"/></svg>`};
+const seg=it=>{const t=it.reduce((a,x)=>a+x[1],0),c=i=>`hsl(${i*47+150} 45% 48%)`;return`<div style="display:flex;height:14px;border-radius:3px;overflow:hidden;margin:4px 0">${it.map((x,i)=>`<i title="${x[0]}" style="width:${x[1]/t*100}%;background:${c(i)}"></i>`).join("")}</div><small>${it.map((x,i)=>`<span style="color:${c(i)}">■</span> ${x[0]} $${Math.round(x[1])}`).join("&nbsp; ")}</small>`};
+const col=(v,k)=>{if(k=="lean")return`hsl(${v>0?220:3} ${35+Math.min(55,Math.abs(v)*1.6)}% 46%)`;const r={u:[3,9],pov:[7,17],h:[3,9],mood:[3,-3]}[k],t=cl((v-r[0])/(r[1]-r[0]),0,1);return`hsl(${135-135*t} 50% 38%)`};
+const OFF=()=>G.off==0?(G.home=="NE"?"State Senator":"State Representative"):G.off==1?"Governor":G.off==2?"President":"Former official";
+function vO(){const h=G.S[G.home],H=h.hist,K=[["u","Unemployment",f1(h.u)+"%",0],["w","Average pay",`$${f1(h.w)}k`,1],["p","Population",f2(h.pop)+"M",2],["pov","Poverty",f1(h.pov)+"%",3],["h","Housing cost ratio",f2(h.h),4],["b","Rainy-day fund",`$${Math.round(h.res)} each`,5]],mets={u:"Unemployment",pov:"Poverty",h:"Housing costs",mood:"Voter mood",lean:"Partisan lean"},cg=h.w/h.w0;
+ const rv=Object.keys(TX).map(k=>[TX[k],y(h)*RF[k]*h.tx[k]/100*(k=="corp"?h.inv:1)]),sp=[...Object.keys(CATS).map(k=>[CATS[k],h.sp[k]*cg]),["other",h.oth*cg]];
+ return`<div class="g">${K.map(k=>`<button class="k s" onclick="kp='${k[0]}';render()"><small>${k[1]}</small><b>${k[2]}</b>${spark(H.map(x=>x[k[3]]))}</button>`).join("")}</div>
+<div class="c"><b>Why: ${K.find(k=>k[0]==kp)[1]}</b><p class="m">${h.why[kp]||"Advance a quarter to generate drivers."}</p></div>
+<div class="c"><b>State budget per person</b><br><small>Revenue</small>${seg(rv)}<small>Spending</small>${seg(sp)}</div>
+<div class="c"><b>United States</b> <select onchange="MET=this.value;render()">${Object.keys(mets).map(k=>`<option value="${k}" ${k==MET?"selected":""}>${mets[k]}</option>`).join("")}</select>
+<div class="map" style="margin-top:8px">${GRID.flat().map(id=>id=="."?"<i></i>":`<button class="tl" style="background:${col(G.S[id][MET],MET)}${id==G.home?";outline:2px solid var(--ink)":""}" title="${id}: ${f1(G.S[id][MET])}" onclick="sel='${id}';render()">${id}</button>`).join("")}</div>
+${sel?`<p class="m"><b>${sel}</b>: ${G.S[sel].why.u||"No data yet."}</p><p class="m">${G.S[sel].why.b||""}</p>`:"<p class='m'>Tap a state to see its drivers.</p>"}</div>
+<div class="c"><b>National conditions</b><p class="m">Output gap ${sg(G.n.gap)}%, inflation ${f1(G.n.inf)}%, policy rate ${f1(G.n.r)}%, average unemployment ${f1(G.n.u)}%. President’s party: ${G.n.pp}.</p><button class="s" onclick="stress()">Run 30-year stress test</button><p class="m">${STX}</p></div>
+<details class="c"><summary>Status and roadmap</summary><p class="m">Built: 50-state economy (jobs, pay, housing, migration, budgets, balanced-budget cuts), plain-language bill parser with 2-year projections, independent legislators with bills, memory and ambition, governor veto, seat, governor and presidential elections with explanations, seeded saves. Next: Congress and Senate, courts, agencies, other state legislatures, redistricting, county maps, criminal-law and constitutional modules, automated test suite.</p></details>`}
+function vL(){const L=G.leg.filter(act),d=L.filter(m=>m.p=="D").length,can=G.off==0||G.off==1,gv=G.off==1,h=G.S[G.home];
+ return`<div class="c"><b>${G.home=="NE"?"Unicameral Legislature":"House"}</b>: Democrats ${d}, Republicans ${L.length-d}<br><small>Governor ${G.gov.nm} (${G.gov.p}${gv?", you":""})</small><div style="margin:6px 0">${G.leg.map(m=>`<i class="dot" title="${m.nm} (${m.p}) ideology ${f2(m.ideo)}" style="background:var(--${m.p});${act(m)?"":"opacity:.2;"}${m.P?"outline:2px solid var(--ink)":""}"></i>`).join("")}</div></div>
+<div class="c"><b>On the floor</b>${G.floor.length?G.floor.map((b,i)=>{const yes=L.filter(m=>!m.P&&vote(m,b)>0).length;return`<div class="n"><b>${b.t}</b> <small>by ${nmOf(b.sp.id)} (${b.sp.p})</small><br><small>${b.p.map(p=>D(p,h)).join("; ")}. Ideology ${sg(b.i)}, cost ${f1(b.def*100)}% of budget. Whip count: ${yes} yes of ${L.filter(m=>!m.P).length} others.</small><br>${can?`<button onclick="fv(${i},1)">${gv?"Sign":"Vote yea"}</button> <button class="s" onclick="fv(${i},0)">${gv?"Veto":"Vote nay"}</button>`:"<small>You hold no state office.</small>"}</div>`}).join(""):"<p class='m'>No bills pending. Advance the quarter.</p>"}</div>
+<div class="c"><b>Members</b> <small>Meeting one costs 1 capital and builds trust.</small><div class="sc">${[...G.leg].filter(m=>!m.P).sort((a,b)=>b.yrs+b.amb*8-a.yrs-a.amb*8).slice(0,40).map(m=>`<div class="n"><b>${m.nm}</b> (${m.p}) <small>ideology ${f2(m.ideo)}, ambition ${f1(m.amb*10)}, loyalty ${f1(m.loy*10)}, cares about ${CATS[m.cat]}, trust ${m.rel}</small><br><small>${m.mem.slice(-2).join(" | ")||"No history with you yet."}</small> <button class="s" onclick="meet(${m.id})">Meet</button></div>`).join("")}</div></div>
+<div class="c"><b>Recent laws</b><p class="m">${G.laws.slice(0,6).map(l=>l.q+": "+l.t).join("<br>")||"None yet."}</p></div>`}
+function vD(){return`<div class="c"><b>Draft a bill</b><p class="m">Write plain sentences, one provision each. Understood: tax changes (income, sales, corporate, property), minimum wage, spending on education, health, roads, welfare or housing (give $ million or billion, add “means-tested” if wanted), business regulation, “repeal …”, and timelines like “in 2 years”.</p><textarea id="tx" oninput="TXT=this.value">${TXT}</textarea><p><button onclick="an()">Analyze bill</button></p></div>${DR?rD():""}`}
+function rD(){const{P,bad,dl,A,B}=DR,h=G.S[G.home],me=G.leg[0],b={id:-9,p:P,sp:{id:0,p:me.p},i:bi(P),def:stat(h,P)/rev(h)},L=G.leg.filter(m=>!m.P&&act(m)),yy=L.filter(m=>vote(m,b)>0).length+(G.off==0?1:0),tot=L.length+(G.off==0?1:0);
+ const T=[["Unemployment","u","%",1],["Average pay","w","k",1],["Population","pop","M",3],["Poverty","pov","%",1],["Housing ratio","h","",2],["Reserve $/person","res","",0]],dd=(k,d)=>{const v=B[k]-A[k];return`<span class="${v>=0?"up":"dn"}">${v>=0?"+":"−"}${Math.abs(v).toFixed(d)}</span>`};
+ const M=P.map(p=>p.t=="mw"?`Wage floor of $${f2(B.mw)} is ${f2(B.mw/(B.w*1000/2080*.8))} of the median wage. With ${Math.round(h.lw*100)}% low-wage jobs here, unemployment moves ${sg(B.u-A.u)} points, poverty ${sg(B.pov-A.pov)}, pay ${sg(B.w-A.w)}k.`:p.t=="tax"?`${TX[p.k]} tax ${p.d>0?"adds":"cuts"} about $${Math.round(Math.abs(y(h)*RF[p.k]*p.d/100))} per person before behavior; investment index ${sg(B.inv-A.inv)} and population ${sg((B.pop/A.pop-1)*100)}%.`:p.t=="sp"?`${CATS[p.k]} funding ${p.d>0?"rises":"falls"} $${Math.round(Math.abs(p.d))} per person (${f1(Math.abs(p.d)/h.b[p.k]*100)}% of baseline), shifting ${p.k=="inf"?"investment and jobs":p.k=="edu"?"productivity and pay":p.k=="wel"?"poverty":p.k=="hou"?"housing costs":"household costs"}.`:`Regulation ${p.d>0?"tightens":"loosens"}: investment ${sg(B.inv-A.inv)}, housing ratio ${sg(B.h-A.h)}.`);
+ const ch=[["Business",(B.inv-A.inv)*100],["Workers",(B.w/A.w-1)*100-(B.u-A.u)],["Poor households",-(B.pov-A.pov)],["Taxpayers",-(rev(B)/rev(A)-1)*100]];
+ return`<div class="c"><b>Parsed provisions</b><ol>${P.map(p=>`<li>${D(p,h)}</li>`).join("")||"<li>Nothing understood yet.</li>"}</ol>${dl?`<small>Takes effect in ${dl/4} years.</small>`:""}${bad.map(c=>`<p class="m">Not modeled yet: “${c}”</p>`).join("")}</div>
+<div class="c"><b>Two-year projection, with bill vs. without</b><table>${T.map(([l,k,u,d])=>`<tr><td>${l}</td><td>${A[k].toFixed(d)}${u}</td><td>${B[k].toFixed(d)}${u}</td><td>${dd(k,d)}</td></tr>`).join("")}</table>${dl>=8?"<p class='m'>The delay is longer than this window, so no effect shows yet.</p>":""}${B.cutT>A.cutT+.005?`<p class="dn">Unfunded: the reserve runs out and the balanced-budget rule forces ${f1((B.cutT-A.cutT)*100)}% program cuts.</p>`:""}
+${M.map(x=>`<p class="m">${x}</p>`).join("")}<p class="m">Stakeholders: ${ch.map(c=>`${c[0]} <span class="${c[1]>=0?"up":"dn"}">${sg(c[1])}</span>`).join(", ")}</p></div>
+<div class="c"><b>Whip count</b><p>${yy} of ${tot} would vote yes, ${yy*2>tot?"enough to pass":"short of a majority"}.</p><button onclick="intro()" ${P.length?"":"disabled"}>Introduce bill (1 capital)</button></div>`}
+function poll(){const me=G.leg[0],iD=me.p=="D",h=G.S[G.home],k=G.run,x=vs({dl:k=="seat"?me.dl:k=="pres"?0:h.lean,ci:iD?me.ideo:-.45,oi:iD?.45:me.ideo,mood:k=="pres"?G.n.mood:.6*h.mood+.4*G.n.mood,ps:k=="pres"?G.n.pp:G.gov.p,iD:k=="seat"&&iD&&G.off==0,iR:k=="seat"&&!iD&&G.off==0,sD:iD?G.cash:25,sR:iD?25:G.cash,ex:[["Experience",(iD?1:-1)*(cl(G.yrs,0,12)*.3-2)]],nz:0});return{sh:iD?x.sh:100-x.sh,P:x.P}}
+function vE(){const yr=2027+Math.floor(G.n.q/4),nx=yr%2==0?(G.n.q%4<3?yr:yr+2):yr+1,o=[["seat","Legislative seat"],...(nx%4==2?[["gov","Governor"]]:[]),...(nx%4==0?[["pres","President"]]:[]),["none","Not running"]],p=poll();
+ return`<div class="c"><b>Next election: November ${nx}</b><p class="m">Run for <select onchange="G.run=this.value;render()">${o.map(x=>`<option value="${x[0]}" ${G.run==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></p>${G.run=="none"?"":`<p>Polling estimate: <b>${f1(p.sh)}%</b> of the two-party vote. <span class="m">${why(p.P,G.leg[0].p=="D"?1:-1)}</span></p>`}<button onclick="fund()">Fundraise (1 capital)</button> <button class="s" onclick="swp()">Switch party</button> <button class="s" onclick="res()">Resign</button></div>
+${(G.E||[]).map(e=>`<div class="c"><b>${e[0]}</b><p class="m">${e[1]}</p></div>`).join("")}
+${G.P?`<div class="c"><b>${G.P.yr} Electoral College: Democrats ${G.P.eD}, Republicans ${G.P.eR}</b><div class="map" style="margin-top:8px">${GRID.flat().map(id=>id=="."?"<i></i>":`<button class="tl" style="background:${col((G.P.res[id]-50)*2,"lean")}" title="${id}: Democratic ${f1(G.P.res[id])}%">${id}</button>`).join("")}</div></div>`:""}`}
+const vN=()=>G.news.map(x=>`<div class="n"><b>${x.h}</b> <small>${x.q}</small><p class="m">${x.b}</p></div>`).join("");
+const setup=()=>`<main><div class="c"><h1>Republic: Political Sandbox</h1><p class="m">A seeded, offline political simulation. Pick a state, a party and an ideology. Every bill you write is parsed into real tax, wage, spending and regulation changes that flow through a 50-state economy.</p>
+<p><input id="nm" placeholder="Your name" value="Alex Rivera"> <select id="st">${RAW.split(",").map(a=>`<option>${a.split(":")[0]}</option>`).join("")}</select> <select id="pt" onchange="$('ix').value=this.value=='D'?-45:45"><option value="D">Democrat</option><option value="R">Republican</option></select></p>
+<p class="m">Ideology (left to right) <input id="ix" type="range" min="-100" max="100" value="-45"> <input id="sd" placeholder="Seed (optional)" size="14"></p><button onclick="newGame()">Begin career</button> <button class="s" onclick="ld('A')">Load autosave</button> <small>${msg}</small></div></main>`;
+function render(){const a=$("app"),b=$("bar");
+ if(!G){a.innerHTML=setup();b.style.display="none";msg="";return}
+ b.style.display="flex";const T=["Overview","Legislature","Draft","Elections","News"];
+ a.innerHTML=`<header><h1>Republic</h1><small>${OFF()} of ${G.home}. Political capital ${G.cap} of 6, campaign funds $${Math.round(G.cash)}k.</small></header><nav>${T.map(t=>`<button class="${t==tab?"":"s"}" onclick="tab='${t}';render()">${t}</button>`).join("")}</nav><main>${msg?`<div class="c">${msg}</div>`:""}${({Overview:vO,Legislature:vL,Draft:vD,Elections:vE,News:vN})[tab]()}</main>`;msg="";
+ b.innerHTML=`<b>${dt()}</b><span><select id="sl"><option>A</option><option>1</option><option>2</option><option>3</option></select> <button class="s" onclick="sv($('sl').value)">Save</button> <button class="s" onclick="ld($('sl').value)">Load</button></span><span><button onclick="nq(1)">Next quarter</button> <button onclick="nq(4)">Next year</button></span>`}
+render();
+</script></body></html>
