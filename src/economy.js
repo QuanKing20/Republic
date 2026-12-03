@@ -10,9 +10,9 @@ function stepS(s,n){n={...NATD(),...n};
  const sm=s.ec.sm,E=k=>{const raw=(s.sp[k]*(1+((s.agf||{})[k]||0))+(X.pe[k]||0)+(s.fg[k]-s.fg0[k]))/s.b[k];
   // implementation: new money is absorbed over about a year (agencies must hire and procure) and large jumps are partly wasted; cuts bite at once
   const cur=sm[k]==null?raw:sm[k],eff=raw<cur?raw:cur+.45*(raw-cur);sm[k]=eff;return eff>1?1+(eff-1)*(1-.35*Math.min(1,eff-1)):eff};
- const R=ecStep(s,n,X,E);
+ jxPre(s,X);const R=ecStep(s,n,X,E);jxStep(s,n);
  // state ledger: own-source taxes fund own programmes; federal money is a separate flow (see macro.js)
- const cg=s.w/s.w0,rv=rev(s),ec=s.ec,tot=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)*cg+X.cost+X.adm+s.sp.hlt*cg*(ec.dm.ol/.17-1)*.5;s.rv=rv;s.tot=tot;s.res+=(rv-tot)/4;s.cutq=0;
+ const cg=s.w/s.w0,rv=rev(s),ec=s.ec,tot=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)*cg+X.cost+X.adm+(s.jx?s.jx.dc:0)+s.sp.hlt*cg*(ec.dm.ol/.17-1)*.5;s.rv=rv;s.tot=tot;s.res+=(rv-tot)/4;s.cutq=0;
  if(s.res<0){const c=Math.min(.25,-s.res/(tot/4));for(const k in s.sp)s.sp[k]*=1-c;s.cutq=c;s.cutT+=c;s.res=0}
  ec.led={rv,tot,res:s.res,cost:X.cost,adm:X.adm,fg:Object.keys(CATS).reduce((a,k)=>a+s.fg[k],0)};
  const m=R.m;

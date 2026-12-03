@@ -120,7 +120,7 @@ test("agency performance changes how well program money works, through staffing,
   g.run("exFx()"); const f = g.run("G.S.OH.agf.edu"); assert.ok(Math.abs(f) <= .1 && f < 0 && g.run("G.S.OH.agf.edu") == f, "agf follows departmental performance (" + f + ")");
 });
 test("a new governor of the other party inherits resignations and fills vacancies through Senate confirmation", () => {
-  const g = fresh2(13, "OH", "D"); quiet(g); g.run("G.gov.p='R';G.gov.ideo=.5;const E=G.ex;ags('S').forEach(a=>{const h=headOf(a);h.p='R'})");
+  const g = fresh2(15, "OH", "D"); quiet(g); g.run("G.gov.p='R';G.gov.ideo=.5;const E=G.ex;ags('S').forEach(a=>{const h=headOf(a);h.p='R'})");
   const before = g.run("ags('S').map(a=>a.head)"); asExec(g, "gov"); g.run("tick(1)");
   const vac = g.run("ags('S').filter(a=>!headOf(a)).length"); assert.equal(vac, 7, "all seven Republican heads left with the old administration");
   assert.ok(before.every(id => g.run(`who(${id}).out.how`) == "resigned"), "they are persistent former officials");
@@ -194,7 +194,7 @@ test("an order struck down as exceeding authority has consequences for the agenc
   assert.ok(g.run("G.ct.ov.S") >= 1);
 });
 test("justices retire or die; the President nominates; the Senate can reject; seats stay empty until filled", () => {
-  const g = fresh2(22); quiet(g); asExec(g, "pres"); g.run("tick(1);xNomAll('F')");
+  const g = fresh2(23); quiet(g); asExec(g, "pres"); g.run("tick(1);xNomAll('F')");
   const id = g.run("G.ct.sc.F[3]"), before = g.run(`who(${id}).nm`);
   g.run(`(()=>{const j=who(${id});j.age0=88;G.ct.sc.F.forEach((x,i)=>{if(i!=3&&x)who(x).age0=40});for(let i=0;i<40&&G.ct.sc.F[3];i++)ctBench()})()`);
   assert.equal(g.run("G.ct.sc.F[3]"), null, "the elderly justice left the bench"); assert.ok(g.run(`G.pool[${id}].out.how`) in { retired: 1, died: 1 }); assert.equal(g.run(`who(${id}).nm`), before, "still a persistent person");
