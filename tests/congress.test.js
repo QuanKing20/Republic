@@ -128,10 +128,10 @@ test("distinct powers: state officials cannot make federal law and vice versa", 
   const g = fresh(); g.run("var M='';render=function(){M=msg}"); draft(g, CHEAP, "USH"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 0); assert.match(g.run("M"), /cannot introduce/);
   g.run("G.off=4;syncSeat()"); draft(g, CHEAP, "SH"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 0);
   draft(g, CHEAP, "USH"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 1); assert.equal(g.run("G.bills[0].lvl"), "F");
-  g.run("G.off=1;syncSeat();G.cap=5"); draft(g, CHEAP, "SS"); g.run("intro()"); const b = g.run("G.bills[1]");
-  assert.ok(b.req && b.lvl == "S" && b.sp.id != 0); assert.equal(g.run("G.cap"), 4);
+  g.run("G.off=1;syncSeat();G.fl=0"); draft(g, CHEAP, "SS"); g.run("intro()"); const b = g.run("G.bills[1]");
+  assert.ok(b.req && b.lvl == "S" && b.sp.id != 0); assert.equal(g.run("G.fl"), 1);
   g.run("G.off=1"); draft(g, CHEAP, "USS"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 2);
-  g.run("G.off=2;G.cap=5"); draft(g, CHEAP, "USS"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 3);
+  g.run("G.off=2;G.fl=0"); draft(g, CHEAP, "USS"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 3);
   g.run("G.off=-1;syncSeat()"); assert.deepEqual(g.run("introOpts()"), []);
 });
 test("federal laws apply to every state; state laws only to the home state", () => {
@@ -167,7 +167,7 @@ test("history explains outcomes", () => {
 });
 test("save, load and migration keep institutions", () => {
   const g = fresh(); draft(g, CHEAP); g.run("intro()"); ticks(g, 3);
-  const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 5);
+  const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, g.run("SAVE_VER"));
   const h = fresh("TX"); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
   assert.equal(h.run("G.USH.length"), 435); assert.equal(h.run("G.bills.length"), g.run("G.bills.length"));
   ticks(h, 4); ticks(g, 4); assert.equal(h.run("G.bills.length"), g.run("G.bills.length"));

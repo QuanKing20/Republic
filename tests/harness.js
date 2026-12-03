@@ -1,6 +1,6 @@
 // Loads the game's browser scripts into an isolated Node context with a fake DOM.
 const vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
-const ORDER = ["util", "data", "helpers", "parser", "policy", "economy", "politics", "congress", "office", "sim", "ui", "screens"];
+const ORDER = ["util", "data", "mapdata", "helpers", "parser", "policy", "economy", "politics", "congress", "office", "sim", "art", "world", "ui", "screens"];
 function load() {
   const store = {}, els = {};
   const el = id => els[id] || (els[id] = { id, value: "", innerHTML: "", style: {} });

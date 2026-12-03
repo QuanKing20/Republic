@@ -1,0 +1,60 @@
+"use strict";
+// The living world: NPC-to-NPC politics (favors, whipping, feuds), biographies, voting records, and the press.
+const PRE=["Maple","River","Oak","Cedar","Lake","Fair","Green","Stone","Pine"],SUF=["ton","field","ville","port","burg","dale","wood","ford"];
+const homeTown=m=>PRE[Math.floor(hs(m.id,21)*PRE.length)]+SUF[Math.floor(hs(m.id,22)*SUF.length)];
+const chOf=m=>CHALL.find(c=>members(c).includes(m))||"";
+const ideoW=v=>v<-.55?"a committed liberal":v<-.2?"a liberal":v<.2?"a moderate":v<.55?"a conservative":"a hard-line conservative";
+function traits(m){const t=[];if(m.amb>.7)t.push("openly ambitious");else if(m.amb<.25)t.push("content to stay where they are");if(m.loy>.72)t.push("a dependable party vote");else if(m.loy<.28)t.push("an independent streak leadership resents");if(m.int>.72)t.push("known for keeping their word");else if(m.int<.28)t.push("known for deals that do not always hold");if(m.rsk>.72)t.push("quick to pick a fight");return t.slice(0,2)}
+function bioOf(m){const f=isF(m),first=m.nm.split(" ")[0],town=homeTown(m),v=Math.floor(hs(m.id,23)*4),tr=traits(m),sub=f?"She":"He",yr=2027+Math.floor(G.n.q/4)-(m.yrs||0);
+ const an=/^[aeiou]/i.test(m.job)?"an":"a",o=[`${first} grew up in ${town} and spent years as ${an} ${m.job} before running for office.`,`${an[0].toUpperCase()+an.slice(1)} ${m.job} from ${town}, ${first} entered politics after a fight over a local ${CATS[m.cat]} decision.`,`${first} is ${an} ${m.job} from ${town} who was recruited to run by neighbors.`,`Before politics, ${first} worked as ${an} ${m.job} in ${town}.`][v];
+ return`${o} ${sub} first won office in ${yr} and is ${ideoW(m.ideo)} in the ${FNAME(m.fac)}${tr.length?`, ${tr.join(" and ")}`:""}. ${CATS[m.cat]?`${sub==="She"?"Her":"His"} district cares most about ${CATS[m.cat]}.`:""}`}
+function careerOf(m){const out=[],ch=chOf(m),y0=2027+Math.floor(G.n.q/4)-(m.yrs||0);out.push([(y0-2027)*4,`First elected${m.st?" to represent "+m.st:""}`+(m.dist?`, district ${m.dist}`:"")]);
+ if(ch){const ld=G.ld[ch];if(ld.lead==m.id)out.push([G.n.q-1,`${CHN[ch]} ${LEADN[ch]}`]);else if(ld.min==m.id)out.push([G.n.q-1,`${CHN[ch]} minority leader`]);for(const c of G.cm[ch||"SH"]||[]){if(c.chair==m.id)out.push([G.n.q-1,`Chairs the ${c.nm} committee`]);else if(c.rank==m.id)out.push([G.n.q-1,`Ranking member, ${c.nm}`]);else if(c.mem.includes(m.id)&&out.length<7)out.push([G.n.q-2,`Sits on ${c.nm}`])}}
+ (m.car||[]).forEach(e=>out.push([e.q,e.t]));for(const s of G.sto||[])if(s.mid==m.id&&s.lines&&s.lines[0])out.push([s.q||0,s.lines[0].t]);return out.sort((a,b)=>b[0]-a[0]).slice(0,9)}
+function chron(m,t){if(!m||m.P)return;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>8)m.car.shift()}
+// voting record: [quarter, bill id, 1 yes / 0 no]
+function recVote(M,b,yes){for(const m of M){if(m.P)continue;const r=m.vr=m.vr||[];r.push([G.n.q,b.id,yes.has(m.id)?1:0]);if(r.length>14)r.shift()}}
+function billBy(id){return G.bills.find(b=>b.id==id)||G.done.find(b=>b.id==id)||(G.arch||[]).find(b=>b.id==id)}
+function recOf(m){const out=[];for(const [q,id,y] of (m.vr||[]).slice().reverse()){const b=billBy(id);if(b)out.push({q,id,y,t:b.t,sp:b.sp,own:b.sp.id==m.id,law:b.st=="law"})}return out}
+// ---- Alliances, favors, whip operations, feuds
+const buzzOf=()=>{G.buzz=G.buzz||[];return G.buzz};
+function buzz(k,t,ids){const B=buzzOf();B.unshift({q:G.n.q,k,t,ids:ids||[]});if(B.length>80)B.length=80}
+function allyOf(m){if(m.al!=null){const a=who(m.al);if(a)return a}const ch=chOf(m);if(!ch)return null;let best=null,bd=9;for(const o of members(ch)){if(o===m||o.P||o.p!=m.p)continue;const d=Math.abs(o.ideo-m.ideo)+(o.fac==m.fac?0:.25)+hs(m.id*7+o.id,3)*.18;if(d<bd){bd=d;best=o}}if(best)m.al=best.id;return best}
+function nm2(m){const c=chOf(m);return(c=="SS"||c=="USS"?"Sen. ":"Rep. ")+m.nm}
+function platTick(){if(!G.plat||!G.plat.length||G.n.q%4!=3)return;const mine=[...G.bills,...G.done].filter(b=>b.sp.id==0&&!b.req&&b.qn!=null&&G.n.q-b.qn<4&&b.p);
+ for(const c of G.plat){if(mine.some(b=>bx(b).iss.has(c)))pub("platform",.5,`You acted on ${CATS[c]}, as you promised`);else{pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);post("sto",{key:"pl"+c+G.n.q,tab:"Draft",t:`Your platform on ${CATS[c]} is slipping`,body:`Voters expected action on ${CATS[c]} this year. Opponents say your platform was only words.`,why:"Platform promises are checked each year. Filing a bill on the issue answers the criticism.",dl:3,opts:[{id:"go",l:"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}}}
+function worldTick(){platTick();G.fav=G.fav||[];G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+ // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
+ const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
+ for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
+  const cand=M.filter(m=>!m.P&&m.id!=sp.id&&!(b.cmt&&b.cmt[m.id])).map(m=>({m,v:V(m,bb)})).filter(x=>x.v<.15&&x.v>-.7).sort((a,c)=>c.v-a.v).slice(0,5);if(!cand.length)continue;
+  const pick1=cand[Math.floor(hs(b.id,G.n.q)*cand.length)],c=pick1.m,close=(c.p==sp.p?.25:-.15)+(c.fac==sp.fac?.2:0)+(c.al==sp.id||sp.al==c.id?.3:0)+(c.int-.5)*.1;
+  if(hs(c.id,b.id+G.n.q)<.45+close){b.cmt=b.cmt||{};b.cmt[c.id]=1;n++;const owed=G.fav.find(f=>f.c==sp.id&&f.d==c.id);
+   if(owed){G.fav.splice(G.fav.indexOf(owed),1);buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
+   else{G.fav.push({c:c.id,d:sp.id,q:G.n.q});if(G.fav.length>60)G.fav.shift();buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}}}
+ // 2) the opposition whips against your bills
+ for(const b of G.bills){if(b.sp.id!=0||b.req||!["committee","calendar"].includes(b.st)||(b.wq&&G.n.q-b.wq<2))continue;const M=members(b.ch),bb=bv(b,b.ver[b.ch]||b.p),opp=M.filter(m=>!m.P&&m.p!=G.me.p&&m.loy>.5).map(m=>({m,v:V(m,bb)})).sort((a,c)=>a.v-c.v)[0];
+  if(!opp||opp.v>-.2||hs(b.id,G.n.q+31)>.34)continue;const tgt=M.filter(m=>!m.P&&!(b.cmt&&b.cmt[m.id])&&m.p!=G.me.p&&m.loy<.7).map(m=>({m,v:V(m,bb)})).filter(x=>x.v>-.5&&x.v<.5).sort((a,c)=>Math.abs(a.v)-Math.abs(c.v))[0];
+  if(!tgt)continue;b.wq=G.n.q;b.cmt=b.cmt||{};b.cmt[tgt.m.id]=-1;buzz("whip",`${nm2(opp.m)} is working against “${b.t}” and has pressed ${nm2(tgt.m)} to vote no.`,[opp.m.id,tgt.m.id]);
+  post("sto",{key:"wh"+b.id+"-"+G.n.q,bill:b.id,mid:tgt.m.id,t:`${opp.m.nm} is whipping against “${b.t}”`,body:`${opp.m.nm} (${opp.m.p}) has told ${tgt.m.nm} that a yes vote on your bill will be remembered by the caucus. ${tgt.m.nm} is now leaning no.`,why:"A promise to oppose counts against you until you answer it. Meet them and ask what it would take, or change the bill.",dl:2,opts:[{id:"go",l:"Open the bill"},{id:"ok",l:"Noted"}],pri:3})}
+ // 3) feuds between rival members; they last and cost each other votes
+ G.fd=G.fd||[];G.fd=G.fd.filter(f=>G.n.q-f.q<12&&who(f.a)&&who(f.b));
+ if(G.fd.length<3&&hs(G.n.q,77)<.22){const ch=CHALL[Math.floor(hs(G.n.q,78)*4)];const M=members(ch).filter(m=>!m.P&&m.amb>.55&&m.fd==null);const a=M[Math.floor(hs(G.n.q,79)*M.length)];
+  if(a){const b2=M.filter(o=>o!==a&&o.fac!=a.fac&&(o.p!=a.p||Math.abs(o.ideo-a.ideo)>.35)).sort((x,y)=>hs(x.id,G.n.q)-hs(y.id,G.n.q))[0];
+   if(b2){a.fd=b2.id;b2.fd=a.id;G.fd.push({a:a.id,b:b2.id,q:G.n.q});chron(a,`Feud with ${b2.nm}`);chron(b2,`Feud with ${a.nm}`);buzz("feud",`${nm2(a)} and ${nm2(b2)} are feuding over ${CATS[a.cat]}. Expect them to vote against each other’s bills.`,[a.id,b2.id]);
+    news(`${a.nm} and ${b2.nm} clash`,`The ${CHN[ch]} members, ${a.p==b2.p?"both "+a.p+" but of rival wings":a.p+" and "+b2.p}, are in a public feud over ${CATS[a.cat]}. Colleagues say it is now personal.`)}}}
+ for(const m of CHALL.flatMap(members))if(m.fd!=null&&!G.fd.some(f=>f.a==m.id||f.b==m.id))m.fd=null}
+// ---- the press: three outlets cover the same events differently
+const OUT={led:{n:"The Capitol Ledger",s:"Independent · Since the first session",c:"var(--br)",lean:0},her:{n:"Commonwealth Herald",s:"Progressive daily",c:"var(--D)",lean:-1},dis:{n:"The Free Dispatch",s:"Conservative weekly",c:"var(--R)",lean:1}};
+function nkind(x){const h=x.h;return/Federal law|State law|adopts/.test(h)?"law":/dies|vetoed/.test(h)?"fail":/Ethics|resigns|cleared|scandal/i.test(h)?"scandal":/Hurricane|Wildfire|Flood|Tornado/.test(h)?"disaster":/elections|wins|ousts|challenges|switches|clash/.test(h)?"politics":/budget|in review|working/.test(h)?"econ":"misc"}
+function framed(x,o){const k=nkind(x),l=OUT[o].lean,pt=(x.b.match(/\((D|R)\)/)||x.h.match(/\((D|R)\)/)||[])[1]||(/Democratic/.test(x.b)?"D":/Republican/.test(x.b)?"R":""),side=pt=="D"?-1:pt=="R"?1:0;
+ if(!l||k=="disaster"||k=="misc")return{h:x.h,d:""};
+ const ally=side==l,foe=side==-l;
+ const T={law:[ally?"Lawmakers deliver: ":foe?"Critics warn as ":"",ally?" — a win for voters.":foe?" — opponents promise a fight.":""],fail:[foe?"Setback: ":ally?"Stalled again: ":"","" ],scandal:[ally?"Questions mount: ":foe?"Smear or substance? ":"",""],politics:[ally?"Momentum: ":"",""],econ:["",l<0?" Workers feel it first.":" Taxpayers are watching."]}[k]||["",""];
+ return{h:T[0]+x.h,d:T[1]}}
+function pressOf(o){const arr=G.news.map(x=>({...x,k:nkind(x)})),pri={law:5,scandal:5,politics:4,fail:4,econ:3,disaster:4,misc:1};
+ const sc=x=>(pri[x.k]||1)+(x.h.includes(G.home)||x.b.includes(G.home)?3:0)+(x.h.includes(G.me.nm)||x.b.includes(G.me.nm)?4:0)-(/ adopts:/.test(x.h)&&!x.h.startsWith(G.home)?3:0),lead=arr.slice(0,14).sort((a,b)=>sc(b)-sc(a))[0];return{lead,rest:arr.filter(x=>x!==lead).slice(0,9)}}
+function actorOf(x){const s=x.h+" "+x.b,names=[];for(const c of CHALL)for(const m of members(c))if(m.nm.length>5&&s.includes(m.nm)){names.push(m);if(names.length>1)break}if(names.length)return names[0];return null}
+function opinion(o){const a=appr(),h0_=h0(),mood=G.n.mood,l=OUT[o].lean;const t=a>58?"approval is high":a<42?"approval has soured":"opinion is divided";
+ const e=h0_.u>6?"unemployment is a worry":h0_.u<4.2?"jobs are plentiful":"the economy is steady";
+ return l<0?`Working families will judge ${G.home}’s leaders on whether ${e}. With ${t}, the question is who gets the benefit of the doubt.`:l>0?`The budget office keeps score even when politicians do not. ${e[0].toUpperCase()+e.slice(1)}, and ${t}; the bills now moving will show who is serious about spending.`:`${e[0].toUpperCase()+e.slice(1)}, and ${t}. The next session will test whether the parties can still cut deals.`}

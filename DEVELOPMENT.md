@@ -50,6 +50,21 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - **Consequences**: failed bills hurt your record and can be refiled; enacted laws get a 6-quarter review against projections; unpopular policies and broken commitments move approval and endorsements.
 - `SAVE_VER` 5 (v4 saves migrate; string memories become records). 86 automated tests.
 
+## Done (Milestone 5: presentation, refinement and living world) — `src/art.js`, `src/world.js`, `src/mapdata.js`, rewritten `ui.js`/`screens.js`/`style.css`
+- **Fixes (tests in `tests/m5.test.js`)**: toggling witnesses no longer raises momentum; negotiated fixes must improve the very term the politician objected to (audits no longer "fix" an unfunded-spending objection); `esc()` is idempotent; the 15-year simulation test is split into two parallel files (`sim15d/sim15r`), full suite ~25 s (was ~47 s) and the vote model `V` no longer builds explanation strings unless asked.
+- **Political capital is gone.** Replaced by: a *schedule* of meeting slots (strangers cost a slot, people who trust you take your call, one meeting per member per quarter), an *office budget* (counsel fees for amendments, staff salaries, income by office), *staff* (more slots and more bills per quarter, paid from the budget), a *filing limit*, and *relationships* (a discharge petition costs the leader's goodwill). Saves are v6; v5 saves migrate.
+- **Identity**: "Capitol dossier" look: dark slate chrome, brass accents, paper documents, serif display type, custom SVG icons, left rail navigation, status chips, bottom command bar, subtle animations, `?` help tooltips, a How-to-play drawer, toasts. System fonts only, fully offline.
+- **Map**: accurate US map from US Census boundaries via us-atlas (ISC, `docs/us-atlas-LICENSE.txt`), simplified by `tools/buildmap.js` into `src/mapdata.js`; used for character creation, the Nation tab (relative colour scales), and elections.
+- **Chamber**: SVG hemicycle with every member selectable; modes: party/wing, trust in you, likely vote on a bill.
+- **People**: generated portraits (deterministic from member id), dossier drawer with bio, career timeline, traits, group ties, ally/feud, recent recorded floor votes and what they remember about you.
+- **Office**: briefing memo, first-day card, platform (promises checked yearly), approval gauge and chart, calendar, staff and budget, Capitol buzz.
+- **Drafting desk**: template chips, per-provision financial analysis, net budget effect, two-year projection table, live whip count and legislative history.
+- **Negotiation** is a chat with portrait, stance meter and spoken choices.
+- **Press**: three outlets (Ledger, Herald, Dispatch) frame events differently; opinion lines, notebook, ticker.
+- **Opening**: map-based state choice, seven backgrounds with real effects (group standing and issue credibility in the vote model).
+- **Living world** (`worldTick`): NPCs trade votes and owe favors that are repaid on later bills, the opposition whips against your bills (and you hear about it), rival members feud and vote against each other, all visible in the buzz and press.
+- `tools/playtest.js` + `screenshots/` + `screenshots/PLAYTEST_REPORT.md`. 102 tests.
+
 ## Known issues
 - Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
 - Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
@@ -60,6 +75,7 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - Conference averages numeric fields; the Senate has no holds, amendments from the floor, or unanimous-consent; committees are six fixed topics; no primaries.
 - Governor/President powers: sign/veto and requests only (no executive orders or appointments yet).
 - UI is plain; no real map graphics.
+- UI: charts are sparse early in a game; hemicycle spacing is approximate; portraits are stylised; the parser rejects "spend $X over N years" for ordinary spending.
 - Office layer: factions/groups are fixed lists (6 factions, 8 groups); NPC-to-NPC deal-making is not simulated; inbox text is templated so long games will repeat phrasing; no Senate holds or floor amendments yet.
 
 ## Milestones
