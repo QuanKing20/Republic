@@ -1,5 +1,5 @@
 "use strict";
-const y=s=>s.w*480*(1-s.u/100),rev=s=>y(s)*(s.tx.inc/100*RF.inc+s.tx.sal/100*RF.sal+s.tx.corp/100*RF.corp*s.inv+s.tx.prop/100*RF.prop)+(s.px?s.px.rev:0),ev=s=>Math.max(3,Math.round(2+s.pop*1.3));
+const y=s=>s.w*480*(1-s.u/100),rev=s=>y(s)*(s.tx.inc/100*RF.inc+s.tx.sal/100*RF.sal+s.tx.corp/100*RF.corp*s.inv+s.tx.prop/100*RF.prop)+(s.px?s.px.rev:0),ev=s=>G&&G.ev?G.ev[s.id]:Math.max(3,Math.round(2+s.pop*1.3));
 function mk(a){const[id,p,l]=a.split(":"),lean=+l,pop=+p,pb=rnd()*5,s={id,pop,lean,pb,lw:.12+rnd()*.18,beta:.7+rnd()*.7,risk:rnd(),w:56+rnd()*16+Math.max(0,lean)*.12,mw:[7.25,7.25,8,9.5,11,12,13][Math.floor(rnd()*7)],u:4,inv:1,h:4+rnd()*3,pov:9+pb,reg:5,mood:0,sh:0,cutT:0,cutq:0,du:0,rwg:0,mig:0,tx:{inc:4.5,sal:5.5,corp:6,prop:1.1},sp:{},mn:{},pend:[],laws:[],hist:[],why:{}};s.w0=s.w;const r=rev(s);for(const k in SH)s.sp[k]=r*SH[k];s.b={...s.sp};s.oth=r*.12;s.res=r*.1;return s}
 function ap(s,p){if(p.t=="tax")s.tx[p.k]=Math.max(0,s.tx[p.k]+p.d);else if(p.t=="mw")s.mw=Math.max(0,s.mw+p.d);else if(p.t=="sp"){s.sp[p.k]=Math.max(0,s.sp[p.k]+p.d);if(p.means)s.mn[p.k]=1}else s.reg=cl(s.reg+p.d,0,10)}
 function stepS(s,n){

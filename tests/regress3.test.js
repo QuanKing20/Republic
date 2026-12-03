@@ -1,6 +1,6 @@
 const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
-const fresh = () => { const g = newGame("OH", "D", 11); g.run("lbills=function(){}"); return g; };
+const fresh = () => { const g = newGame("OH", "D", 11); g.run("lbills=function(){};G.bills=[]"); return g; };
 const parse = (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
 const enact = (g, t, title = "T") => g.run(`(()=>{const r=parse(${JSON.stringify(t)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:"${title}"},"${title}",G.n.q).id})()`);
 const rejected = (g, t) => { const r = parse(g, t); assert.equal(r.P.length, 0, t); assert.equal(r.bad.length, 1, t); };

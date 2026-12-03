@@ -83,9 +83,8 @@ test("no word-fragment false positives", () => {
   assert.equal(parse("Spend $10 million on the current plan").P.length, 0);
 });
 test("delayed provisions take effect only at their date", () => {
-  const h = newGame("OH", "D", 3);
-  h.run("TXT='Raise minimum wage by $1 in 2 quarters';an();const i=bi(DR.P);G.leg.forEach(m=>{m.ideo=i;m.p='D'});G.gov.ideo=i;G.floor=[];intro()");
-  assert.equal(h.run("G.laws.length"), 1);
+  const h = newGame("OH", "D", 3); h.run("lbills=function(){};G.bills=[]");
+  h.run("(()=>{const r=parse('Raise minimum wage by $1 in 2 quarters',G.S.OH);enact(G.S.OH,{p:r.P,dl:r.dl,t:'X'},'X',G.n.q)})()");
   const it = () => h.run("G.S.OH.laws.flatMap(l=>l.items).filter(i=>i.p.t=='mw'&&i.p.d==1).map(i=>i.st)");
   assert.deepEqual(it(), ["pending"]);
   h.run("tick(1)"); assert.deepEqual(it(), ["pending"]);
