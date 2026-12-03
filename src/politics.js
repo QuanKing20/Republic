@@ -15,9 +15,9 @@ const BL=[["Minimum Wage Act",-.9,s=>s.mw<11*Math.pow(1.025,G.n.q/4)?1.3:-1.2,s=
 const mkB=(t,p,sp,s,id)=>({id:id??G.bid++,t,p,sp:{id:sp.id,p:sp.p},i:bi(p),def:stat(s,p)/rev(s),dl:0});
 // a named politician files the bill their own beliefs favour (their strongest areas first), not just the one that matches their left-right number
 // ex: titles that may not be filed again yet (the same law is already in force or was enacted recently)
-function genBill(s,i,sp,ex){let best,bs=-9,ba=-1;const mm=sp&&sp.id>0&&sp.ideo!==undefined&&typeof beliefTerm=="function"?sp:null;
+function genBill(s,i,sp,ex,hard){let best,bs=-9,ba=-1;const mm=sp&&sp.id>0&&sp.ideo!==undefined&&typeof beliefTerm=="function"?sp:null;
  BL.forEach(c=>{if(ex&&ex.has(c[0]))return;let v,a=-1;if(mm){const bt=beliefTerm(mm,pvOf(c[3](s)));const nd=c[2](s);v=nd+1.3*bt[0]*(nd>.35?1:.35)+.35*gs();a=bt[0]>0?bt[1]:-1}else v=c[2](s)-1.3*Math.abs(i-c[1])+.35*gs();if(v>bs){bs=v;best=c;ba=a}});
- if(!best)return genBill(s,i,sp);const b=mkB(best[0],best[3](s),sp,s);if(ba>=0)b.ag=ba;return b}
+ if(!best)return genBill(s,i,sp,hard);const b=mkB(best[0],best[3](s),sp,s);if(ba>=0)b.ag=ba;return b}
 function proj(s0,P,dl,title,fed,em){const A=JSON.parse(JSON.stringify(s0)),B=JSON.parse(JSON.stringify(s0)),n={...NATD(),u:s0.u,h:s0.h,aw:s0.w},nB={...n},Tq=i=>P.reduce((a,p)=>{if(p.t!="tariff")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t=="tariff"),em0=EL.m;if(em)EL.m=em;
  for(const c of[A,B]){c.laws=c.laws||[];shiftLaws(c,-G.n.q)}
  if(P.length){const L=mkLaw(-1,title||"Proposed bill",P,0,dl);if(fed){L.fed=1;L.items.forEach(i=>i.fed=1)}B.laws.push(L)}

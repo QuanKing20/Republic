@@ -59,7 +59,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
   if(k=="con")dT=Math.max(.4,dT+.8*(hs.bd/1.1-1)+.5*(E("inf")-1));
   if(sdF&&r[12]>.04&&k!="gov")dT-=.1*r[12]/.25;
   z.d=cl(z.d+.3*(dT-z.d),.05,k=="con"?1.5:1.8);
-  const cost=-.35*r[8]*(s.reg-5)*Em-20*tcorp*(z.m/6)*Em-r[6]*.3*(N.mr-6.5)*z.db*Em-6*mwp-cw*r[12]*.8+4.5*(z.d-1)-30*T*r[13]-8*T*r[9]*N.rt+4*r[10]*T-14*(ulc-1)+1.2*(E("inf")-1)*(k=="trd"||k=="mfg"?1:.3);
+  const cost=-.35*r[8]*(s.reg-5)*Em-20*tcorp*(z.m/6)*Em-r[6]*.3*(N.mr-6.5)*z.db*Em-6*mwp-cw*r[12]*.8+4.5*(z.d-1)-30*T*r[13]-8*T*r[9]*N.rt+4*r[10]*T-14*(ulc-1)-.45*(s.en?s.en.ix:0)*(EIK[k]||0)+1.2*(E("inf")-1)*(k=="trd"||k=="mfg"?1:.3);
   if(k!="gov"){z.m+=.35*(r[4]+cost-z.m)}
   const gm=k=="gov"?r[4]:z.m;z.inv=cl(z.inv+.2*(1+.05*(gm-r[4])-.1*Math.max(0,N.mr-7)+.25*(N.cr-1)-z.inv),.5,1.5);
   z.fm=cl(1.2+.15*(gm-r[4])-.06*Math.max(0,s.reg-5)*r[8]-.25*stress,.2,4);z.bk=cl(1.2+.35*Math.max(0,r[4]-gm)+.2*stress+2.5*Math.max(0,1-z.d),.1,15);

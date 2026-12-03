@@ -17,6 +17,7 @@ const ICO={
  mail:'<rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="M3.500 7l8.500 6 8.500-6"/>',
  quill:'<path d="M20 4c-8 0-13 5-14 14l-2 2M20 4c0 6-4 10-11 10M9 14h5"/>',
  flag:'<path d="M5 21V4M5 5h12l-2.500 3.500L17 12H5"/>',
+ bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
  gavel:'<path d="M14 5l5 5M11.500 7.500l5 5M5 19l7-7M3.500 20.500h8M10 4l5 5-3 3-5-5z"/>',
  save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
  chart:'<path d="M4 4v16h16M8 15l3.500-4 3 2.500L20 7"/>',
@@ -34,10 +35,10 @@ const ageOf=m=>m.P&&m.age0!=null?m.age0+Math.floor(((typeof G!="undefined"&&G&&G
 function portrait(m,sz=64,cls=""){if(!m)return"";return portraitSvg(m,sz,cls)}
 
 // ---- Charts
-function lineChart(ser,o={}){const w=o.w||560,h=o.h||170,L=36,B=22,T=10,R=10,all=ser.flatMap(s=>s.d).filter(v=>v!=null&&isFinite(v));if(!all.length)return`<p class="m">The chart fills in as quarters pass.</p>`;
- let mn=o.min!=null?o.min:Math.min(...all),mx=o.max!=null?o.max:Math.max(...all);if(mx-mn<1e-6){mx+=1;mn-=1}const pad=(mx-mn)*.08;if(o.min==null)mn-=pad;if(o.max==null)mx+=pad;const n=Math.max(...ser.map(s=>s.d.length)),X=i=>L+(n<2?0:i/(n-1))*(w-L-R),Y=v=>T+(1-(v-mn)/(mx-mn))*(h-T-B),fm=o.fmt||(v=>Math.round(v*10)/10);
+function lineChart(ser,o={}){const w=o.w||560,h=o.h||170,B=22,T=10,R=10,all=ser.flatMap(s=>s.d).filter(v=>v!=null&&isFinite(v));if(!all.length)return`<p class="m">The chart fills in as quarters pass.</p>`;
+ let mn=o.min!=null?o.min:Math.min(...all),mx=o.max!=null?o.max:Math.max(...all);if(mx-mn<1e-6){mx+=1;mn-=1}const pad=(mx-mn)*.08;if(o.min==null)mn-=pad;if(o.max==null)mx+=pad;const n=Math.max(...ser.map(s=>s.d.length)),fm=o.fmt||(v=>Math.abs(v)>=1e4?Math.round(v/100)/10+"k":Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10),L=Math.max(30,Math.max(...[mn,(mn+mx)/2,mx].map(v=>String(fm(v)).length))*6.4+12),X=i=>L+(n<2?0:i/(n-1))*(w-L-R),Y=v=>T+(1-(v-mn)/(mx-mn))*(h-T-B);
  const gl=[0,.5,1].map(t=>{const v=mn+(mx-mn)*t,y=Y(v);return`<line x1="${L}" x2="${w-R}" y1="${y}" y2="${y}" class="gl"/><text x="${L-5}" y="${y+3}" text-anchor="end" class="ax">${fm(v)}</text>`}).join(""),
- xl=(o.labels||[]).map((t,i,a)=>{const k=Math.max(1,Math.ceil(a.length/6));return i%k==0||i==a.length-1?`<text x="${X(i)}" y="${h-6}" text-anchor="${i==0?"start":i==a.length-1?"end":"middle"}" class="ax">${esc(t)}</text>`:""}).join("");
+ xl=(o.labels||[]).map((t,i,a)=>{const k=Math.max(1,Math.ceil(a.length/5)),last=a.length-1;const show=i==last||i%k==0&&last-i>=Math.ceil(k*.8);return show?`<text x="${X(i)}" y="${h-6}" text-anchor="${i==0?"start":i==last?"end":"middle"}" class="ax">${esc(t)}</text>`:""}).join("");
  const lines=ser.map(s=>{const pts=s.d.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);if(!pts.length)return"";const last=pts[pts.length-1];return`${o.area&&ser.length==1?`<path d="M${pts[0][0]},${h-B} L${pts.map(p=>p.join(",")).join(" L")} L${last[0]},${h-B}Z" fill="${s.c}" opacity=".13"/>`:""}<polyline fill="none" stroke="${s.c}" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"><title>${esc(s.n)}</title></polyline><circle cx="${last[0]}" cy="${last[1]}" r="3.200" fill="${s.c}"/>`}).join("");
  return`<svg class="chart" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(o.title||"Chart")}">${gl}${xl}${lines}</svg>${ser.length>1?`<div class="lg">${ser.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div>`:""}`}
 function gauge(v,max,label,c){const p=cl(v/max,0,1),a=Math.PI*(1-p),x=50+38*Math.cos(a),y=52-38*Math.sin(a);return`<svg class="gg" viewBox="0 0 100 62" width="96" aria-label="${esc(label)}"><path d="M12 52A38 38 0 0 1 88 52" class="gt"/><path d="M12 52A38 38 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${c||"var(--br)"}" stroke-width="7" stroke-linecap="round"/><text x="50" y="50" text-anchor="middle" class="gv">${Math.round(v)}</text></svg>`}

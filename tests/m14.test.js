@@ -107,3 +107,72 @@ test("M14 jurisdiction: Congress never passes police, prison or sentencing provi
   const n = g.run(`(()=>{let c=0;for(const id in G.S)for(const L of G.S[id].laws)if(L.fed)for(const it of L.items)if(["jus","prison","sent","mand","decrim","divert"].includes(it.p.t))c++;return c})()`);
   assert.equal(n, 0, "federal laws contain no state-justice provisions");
 });
+
+test("M14 phase 2: archive is durable beyond 1,500 and overflow becomes per-decade counts", () => {
+  const g = newGame("OH", "D", 5); idle(g, 2);
+  for (let i = 0; i < 9000; i++) g.run(`alog('elect','Landmark ${i}',{w:3})`);
+  assert.ok(g.run("G.al.ev.length") <= 1000);
+  const n = g.run("G.al.arc.length"), s = g.run("Object.values(G.al.sm||{}).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0)");
+  assert.ok(n > 1500 && n <= 6000, "archive holds well over the old 1,500 cap: " + n);
+  assert.equal(n + s + g.run("G.al.ev.length"), 9000 + g.run("G.al.ev.filter(e=>e.t.indexOf('Landmark')!=0).length"), "every landmark is in the live record, the archive or the decade counts");
+});
+
+test("M14 phase 2 justice accounting: prison admissions come from processed cases, never from arrests", () => {
+  const g = newGame("AL", "D", 5); idle(g, 4);
+  g.run(`(()=>{const s=G.S.AL,J=s.jx;enact(s,{p:[{t:"jus",k:"courts",d:-J.b0.c*.9}],dl:0},"Court cuts",G.n.q)})()`);
+  for (let i = 0; i < 24; i++) {
+    idle(g, 1);
+    const r = JSON.parse(g.run(`JSON.stringify((()=>{const J=G.S.AL.jx;return{adm:J.adm,cv:J.cvA,pr:J.prA,cap:J.capC,cr:J.cr,bl:J.bl}})())`));
+    assert.ok(r.pr <= r.cap * 1.0001, `processed ${r.pr} <= court capacity ${r.cap}`);
+    assert.ok(r.cv <= r.pr * r.cr * 1.0001 + 1e-6, "convictions come from processed cases");
+    assert.ok(r.adm <= r.cv * 1.0001 + 1e-6, `admissions ${r.adm} <= convictions ${r.cv}`);
+  }
+  const J = JSON.parse(g.run("JSON.stringify(G.S.AL.jx)"));
+  assert.ok(J.bl > 1, "starving the courts builds a large backlog: " + J.bl);
+  const base = newGame("AL", "D", 5); idle(base, 28);
+  assert.ok(J.adm < base.run("G.S.AL.jx.adm") * 0.5, "far fewer prison admissions with 10% courts: " + J.adm + " vs " + base.run("G.S.AL.jx.adm"));
+});
+
+test("M14 phase 2 justice scope: substances, categories, places and zero units are honoured or refused", () => {
+  const g = newGame("AL", "D", 3);
+  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`));
+  assert.deepEqual(P("Decriminalize possession of marijuana.").p.map(p => p.sub), ["m"]);
+  assert.deepEqual(P("Decriminalize possession of hard drugs.").p.map(p => p.sub), ["h"]);
+  assert.deepEqual(P("Decriminalize possession of drugs.").p.map(p => p.sub), ["all"]);
+  assert.ok(/cannot tell cocaine/.test(P("Decriminalize possession of cocaine.").bad.join()), "a single hard drug is refused, not widened");
+  assert.ok(/possession can be decriminalised/.test(P("Decriminalize drug trafficking.").bad.join()));
+  assert.deepEqual(P("Divert violent offenders to probation.").p.map(p => p.cats), [["v"]], "violent diversion is violent only");
+  assert.deepEqual(P("Divert non-violent offenders to treatment.").p.map(p => p.cats), [["p", "d"]]);
+  assert.deepEqual(P("Increase sentences for violent and property crimes by 20%.").p.map(p => p.cat), ["v", "p"], "both categories are changed");
+  assert.ok(/place inside the state/.test(P("Hire 500 police officers for Birmingham.").bad.join()), "geography is refused, not made statewide");
+  assert.ok(/above zero/.test(P("Build 0 prison beds.").bad.join()) && /above zero/.test(P("Hire 0 police officers.").bad.join()));
+  assert.ok(/nothing to end/.test(P("End mandatory minimum sentences for property crimes.").bad.join()), "cannot end a rule that is not in force");
+  assert.ok(/already in force/.test(P("Impose mandatory minimums for violent crime.").bad.join()));
+  assert.equal(P("End mandatory minimum sentences for drug offences.").p.length, 1);
+});
+
+test("M14 phase 2 justice effects: substance scope, violent-only diversion, mandatory-minimum repeal semantics", () => {
+  const run = (prov, q = 28) => { const g = newGame("AL", "D", 7); idle(g, 4); g.run(`(()=>{const s=G.S.AL;const P=${prov};if(P.length)enact(s,{p:P,dl:0},"Law",G.n.q)})()`); idle(g, q);
+    return JSON.parse(g.run(`JSON.stringify((()=>{const J=G.S.AL.jx;return{d:J.O.d,inm:J.inm,len:J.len,mm:jxMM(G.S.AL)}})())`)); };
+  const base = run("[]"), mj = run(`[{t:"decrim",sub:"m"}]`), all = run(`[{t:"decrim",sub:"all"}]`);
+  assert.ok(mj.d < base.d && all.d < mj.d, `marijuana-only cuts drug offences less than all drugs: ${base.d} > ${mj.d} > ${all.d}`);
+  assert.ok(base.inm.d - mj.inm.d < base.inm.d - all.inm.d, "and empties fewer drug prison places");
+  const dv = run(`[{t:"divert",cats:["v"]}]`);
+  assert.ok(dv.inm.v < base.inm.v * .85 && Math.abs(dv.inm.p - base.inm.p) < base.inm.p * .06 && Math.abs(dv.inm.d - base.inm.d) < base.inm.d * .06, "violent-only diversion changes violent prison places only");
+  const endProp = run(`[{t:"mand",cat:"p",rm:1}]`);
+  assert.ok(Math.abs(endProp.len - base.len) < 1e-9 && Math.abs(endProp.inm.p - base.inm.p) < 1e-6, "ending a mandatory minimum that is not in force changes nothing");
+  assert.deepEqual(base.mm, { v: 1, p: 0, d: 1 });
+  const endDrug = run(`[{t:"mand",cat:"d",rm:1}]`); assert.ok(endDrug.inm.d < base.inm.d, "ending a real one shortens drug sentences");
+  // repeal restores the baseline rule
+  const g = newGame("AL", "D", 7); idle(g, 4);
+  const id = g.run(`(()=>{const s=G.S.AL;return enact(s,{p:[{t:"mand",cat:"d",rm:1}],dl:0},"End",G.n.q).id})()`); idle(g, 2);
+  assert.equal(g.run("jxMM(G.S.AL).d"), 0); g.run(`repealLaw(G.S.AL,${id})`); assert.equal(g.run("jxMM(G.S.AL).d"), 1, "repeal brings the mandatory minimum back");
+});
+
+test("M14 phase 2 justice history stores the capacity of each quarter, not today's", () => {
+  const g = newGame("AL", "D", 5); idle(g, 4);
+  g.run(`(()=>{const s=G.S.AL;enact(s,{p:[{t:"prison",beds:Math.round(s.jx.cap0*.2),len:8}],dl:0},"Beds",G.n.q)})()`); idle(g, 14);
+  const caps = JSON.parse(g.run("JSON.stringify(G.S.AL.jx.h.map(r=>r[8]))"));
+  assert.ok(caps.every(c => c > 0) && caps[0] == caps[3] && caps[caps.length - 1] > caps[0] * 1.15, "history shows the beds opening: " + caps.join(","));
+  g.run("tab='Justice';JSUB='st';G.home='AL';render()"); assert.ok(!/NaN|undefined/.test(g.el("app").innerHTML));
+});
