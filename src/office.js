@@ -114,7 +114,7 @@ function closeDeal(d,ok,why){if(d.st!="open")return;d.st=ok?"kept":"broken";d.en
 function brokeBy(m,b){const d=G.dl.find(x=>x.st=="open"&&x.by=="them"&&x.mid==m.id&&x.bill==b.id);if(d)closeDeal(d,false);else remember(m,"betray",-8,`broke their promise on your ${b.t}`,b.id)}
 function settle(M,b,yes){const me=M.some(m=>m.P);
  for(const d of G.dl.filter(x=>x.st=="open"&&x.bill==b.id)){
-  if(d.by=="them"){const m=who(d.mid);if(m&&M.includes(m))closeDeal(d,yes.has(m.id))}
+  if(d.by=="them"){const m=who(d.mid);if(m&&M.includes(m)&&m.v!==3)closeDeal(d,yes.has(m.id))}
   else if(me&&d.by=="me"){const y=yes.has(0);closeDeal(d,d.side==undefined||d.side==1?y:!y)}}}
 // ---- relationships of the player to groups
 function grpVote(M,b,yes){if(!M.some(m=>m.P))return;const x=bx(b),y=yes.has(0);for(const g in x.gs){const st=x.gs[g];if(Math.abs(st)>=.5){const G0=G.grp[g];G0.rel=cl(G0.rel+(y==(st>0)?3:-3)*Math.abs(st),-100,100)}}}
@@ -183,8 +183,8 @@ function holdHearing(b,V0,C,M,chair,waive){const cands=witCands(b,V0),by=id=>can
  const seen=new Set(),top=objs.filter(o=>{const k=o.k+o.txt;if(seen.has(k))return false;seen.add(k);return true}).slice(0,4);b.obj=top;
  b.hr={q:dt(),c:C.nm,wit:pick.map(w=>({nm:w.nm,side:w.side,say:w.say,sup:w.sup,ch:w.byChair?1:0})),obj:top.map(o=>({nm:nmOf(o.mid),fac:FNAME((who(o.mid)||{}).fac),txt:o.txt})),staff};
  const yb=M.filter(m=>vote(m,bv(b,V0))>0).length;
- log(b,b.ch,"hearing",waive?`Hearing waived: the ${CHN[b.org]} already passed it.`:`Hearing before the ${C.nm} Committee (Chair ${chair.nm}). Witnesses: ${pick.map(w=>`${w.nm} (${w.side>0?"for":w.side<0?"against":"neutral"})`).join("; ")}. ${top.length?`Objections: ${top.map(o=>`${nmOf(o.mid)} — “${o.txt}”`).join(" ")} `:""}After testimony ${yb} of ${M.length} members lean yes.`);
- if(b.sp.id==0){post("obj",{key:"obj"+b.id,bill:b.id,t:`Objections to your ${b.t}`,body:top.length?`After the hearing, ${top.length} member${top.length>1?"s":""} voiced specific objections. ${yb} of ${M.length} committee members lean yes.`:`The hearing went well: ${yb} of ${M.length} committee members lean yes.`,why:"Markup is next. Members who object can be won over with concrete changes, or you can go in with the votes you have.",dl:1,opts:[{id:"go",l:"Work the bill"},{id:"ok",l:"Proceed to markup"}]})}}
+ log(b,b.ch,"hearing",waive?`Hearing waived: the ${CHN[b.org]} already passed it.`:`Hearing before the ${C.nm} Committee (Chair ${chair.nm}). Witnesses: ${pick.map(w=>`${w.nm} (${w.side>0?"for":w.side<0?"against":"neutral"})`).join("; ")}. ${top.length?`Objections: ${top.map(o=>`${nmOf(o.mid)} — “${o.txt}”`).join(" ")} `:""}After testimony ${yb} of ${M.length} members lean Yea.`);
+ if(b.sp.id==0){post("obj",{key:"obj"+b.id,bill:b.id,t:`Objections to your ${b.t}`,body:top.length?`After the hearing, ${top.length} member${top.length>1?"s":""} voiced specific objections. ${yb} of ${M.length} committee members lean Yea.`:`The hearing went well: ${yb} of ${M.length} committee members lean Yea.`,why:"Markup is next. Members who object can be won over with concrete changes, or you can go in with the votes you have.",dl:1,opts:[{id:"go",l:"Work the bill"},{id:"ok",l:"Proceed to markup"}]})}}
 // ---- negotiation helpers used when an amendment hits committee: compromise by the committee itself
 function compromise(b,V0,M,need){let P=V0,names=[];for(let k=0;k<2;k++){const base=yesN(M,b,P);if(base>=need)break;let best=null;
   for(const a of amendOpts(b,P)){const Q=a.fn(P),n=yesN(M,b,Q);if(n>base&&(!best||n>best.n||n==best.n&&dist(b,P,Q)<best.d))best={a,Q,n,d:dist(b,P,Q)}}
@@ -211,7 +211,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
  if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
  else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
- else if(it.k=="vote"){if(oid=="y"||oid=="n")G.act["v"+it.bill]=oid=="y"?1:0;done(oid=="auto"?"You left it to your own judgment.":`You decided to vote ${oid=="y"?"yes":"no"}.`)}
+ else if(it.k=="vote"){if(oid=="y"||oid=="n"||oid=="p")G.act["v"+it.bill]=oid=="y"?1:oid=="p"?2:0;done(oid=="auto"?"You left it to your own judgment.":`You decided to vote ${oid=="y"?"Yea":oid=="p"?"Present":"Nay"}.`)}
  else if(it.k=="ask"){
   if(oid=="yes"){if(it.sub=="trade"&&b){mkDeal({k:"trade",by:"me",mid:m.id,bill:b.id,t:`vote for ${b.t}`,side:1});remember(m,"help",3,`you agreed to back their ${b.t}`,b.id);done(`You promised to vote for ${b.t}.`)}
     else if(it.sub=="endorse"){mkDeal({k:"endorse",by:"me",mid:m.id,t:`endorse ${m.nm}`});remember(m,"help",5,"you endorsed their campaign",0);done("You endorsed them.")}}

@@ -3,8 +3,8 @@
 // skin, hair highlights, aging and clothing. The player's `app` is chosen in character creation and saved with the career; NPCs derive one from their id.
 const LK={
  skin:[["#f7e0cd","#e4bb9d","#c99677"],["#f1cfb1","#dba982","#bd8660"],["#e3b690","#c98f66","#a76e48"],["#cf9a6c","#b0784c","#8d5c36"],["#a9754c","#8a5834","#6a3f22"],["#80523a","#653c27","#4a2a19"],["#5e3c29","#472a1b","#321c11"],["#432a1c","#321e13","#22140c"]],
- hair:[["#1a1512","#3a302a","Black"],["#2e2018","#54402f","Dark brown"],["#4a3022","#77543a","Brown"],["#6b4428","#9a6a40","Chestnut"],["#7b3a22","#b05a35","Auburn"],["#a5532b","#d4824a","Ginger"],["#bf9a52","#e6cb86","Blonde"],["#d9c58a","#f2e6b8","Light blonde"],["#8f9195","#bfc2c6","Grey"],["#dfe0e2","#ffffff","White"]],
- eye:[["#5a3a22","Brown"],["#2a1b12","Dark"],["#7a6030","Hazel"],["#3f7a50","Green"],["#4a7aa8","Blue"],["#7a8794","Grey"]],
+ hair:[["#1a1512","#3a302a","Black"],["#2e2018","#54402f","Dark brown"],["#4a3022","#77543a","Brown"],["#6b4428","#9a6a40","Chestnut"],["#7b3a22","#b05a35","Auburn"],["#a5532b","#d4824a","Ginger"],["#bf9a52","#e6cb86","Blonde"],["#d9c58a","#f2e6b8","Light blonde"],["#8f9195","#bfc2c6","Gray"],["#dfe0e2","#ffffff","White"]],
+ eye:[["#5a3a22","Brown"],["#2a1b12","Dark"],["#7a6030","Hazel"],["#3f7a50","Green"],["#4a7aa8","Blue"],["#7a8794","Gray"]],
  cloth:[["#1f2c4a","Navy"],["#2b2f38","Charcoal"],["#15171c","Black"],["#5a1f2a","Burgundy"],["#1f3f33","Forest"],["#8a735a","Tan"],["#6b7280","Slate"],["#2f5d9e","Blue"],["#a8392f","Red"],["#d8cdb2","Cream"]],
  faces:["Oval","Round","Square","Long","Heart"],eyes:["Almond","Round","Narrow","Wide","Hooded"],brows:["Soft","Straight","Arched","Thick","Thin"],noses:["Narrow","Medium","Broad"],mouths:["Neutral","Warm smile","Serious"],
  hairs:["Bald","Crop","Side part","Buzz cut","Slicked back","Curls","Afro","Bob","Long straight","Long waves","Updo","Ponytail"],
@@ -12,6 +12,12 @@ const LK={
  clothes:["Suit and tie","Blazer and blouse","Cardigan","Open collar","Vest","Turtleneck"],glasses:["None","Round","Rectangular","Half-rim"],accs:["None","Flag pin","Pearls","Earrings","Ribbon"],
  bgs:["Navy","Capitol","Flag","Library","Sage"],gender:["Feminine","Neutral","Masculine"]
 };
+// Starting looks for each presentation. Choosing one sets hair, facial hair, clothing, accessory, brows, expression and face shape; skin, eyes and
+// hair color are left alone, and every feature can still be changed afterwards.
+LK.presets=[
+ [{n:"Polished",hair:7,facial:0,cloth:1,acc:2,brows:0,mouth:1,face:4,glasses:0},{n:"Natural",hair:5,facial:0,cloth:1,acc:3,brows:1,mouth:1,face:0,glasses:0},{n:"Executive",hair:10,facial:0,cloth:1,acc:1,brows:2,mouth:0,face:1,glasses:2},{n:"Classic",hair:9,facial:0,cloth:2,acc:3,brows:0,mouth:1,face:4,glasses:0}],
+ [{n:"Modern",hair:1,facial:0,cloth:3,acc:0,brows:1,mouth:0,face:0,glasses:0},{n:"Soft",hair:2,facial:0,cloth:2,acc:0,brows:0,mouth:1,face:1,glasses:0},{n:"Sharp",hair:3,facial:0,cloth:4,acc:1,brows:2,mouth:0,face:2,glasses:3},{n:"Relaxed",hair:5,facial:0,cloth:5,acc:0,brows:1,mouth:1,face:0,glasses:1}],
+ [{n:"Traditional",hair:2,facial:0,cloth:0,acc:1,brows:3,mouth:2,face:2,glasses:0},{n:"Rugged",hair:1,facial:4,cloth:3,acc:0,brows:3,mouth:0,face:2,glasses:0},{n:"Statesman",hair:4,facial:0,cloth:0,acc:0,brows:1,mouth:2,face:0,glasses:3},{n:"Casual",hair:5,facial:1,cloth:5,acc:0,brows:1,mouth:1,face:1,glasses:0}]];
 const lkBlend=(a,b,t)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=h(a),B=h(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")};
 const lkClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function lkRand(seed,g){const r=k=>hs(seed,k+200),n=(k,m)=>Math.floor(r(k)*m),gd=g!=null?g:(r(1)<.5?0:2),tone=r(2),sk=tone<.34?n(3,3):tone<.62?2+n(3,2):tone<.84?3+n(3,3):5+n(3,3),
@@ -22,7 +28,7 @@ const lkFace=s=>[{w:46,jw:40,cw:15,t:46,y:164,d:6},{w:52,jw:49,cw:25,t:50,y:158,
 function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,uid="k"+a.sk+"_"+a.hairC+"_"+(a.bg),S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,
   grey=lkClamp((age-38)/34+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
   cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.35),ec=LK.eye[a.eyeC%6][0],P=o.p,tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
-  w=f.w*(fem?.95:mas?1.03:1),jw=f.jw*(fem?.93:mas?1.04:1),cw=f.cw*(fem?.9:1),t=f.t,cy=f.y,cdp=f.d,cx=100,sh=lkBlend(S[2],"#000000",.0);
+  w=f.w*(fem?.93:mas?1.04:1),jw=f.jw*(fem?.88:mas?1.1:1),cw=f.cw*(fem?.85:mas?1.1:1),t=f.t,cy=f.y,cdp=f.d,cx=100,sh=lkBlend(S[2],"#000000",.0);
  const facePath=`M100 ${t}C${100+w*.62} ${t} ${100+w} ${t+24} ${100+w} 106C${100+w} 128 ${100+jw} ${cy-20} ${100+cw} ${cy-5}Q100 ${cy+cdp+3} ${100-cw} ${cy-5}C${100-jw} ${cy-20} ${100-w} 128 ${100-w} 106C${100-w} ${t+24} ${100-w*.62} ${t} 100 ${t}Z`;
  const bgs=[["#27365a","#101828"],["#3a4a6e","#1b2438"],["#5a2a30","#1c1417"],["#4d3b2a","#1d1812"],["#3d5649","#18231f"]][a.bg%5];
  let s=`<defs><linearGradient id="bg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bgs[0]}"/><stop offset="1" stop-color="${bgs[1]}"/></linearGradient><radialGradient id="fc${uid}" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="${S[0]}"/><stop offset=".65" stop-color="${S[1]}"/><stop offset="1" stop-color="${S[2]}"/></radialGradient><linearGradient id="hr${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hh}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${lkBlend(hc,"#000000",.3)}"/></linearGradient><linearGradient id="cl${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lkBlend(cc,"#ffffff",.12)}"/><stop offset=".5" stop-color="${cc}"/><stop offset="1" stop-color="${cd}"/></linearGradient><clipPath id="cf${uid}"><path d="${facePath}"/></clipPath></defs>`;
@@ -78,6 +84,9 @@ function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.a
  const sp=w*.43,ex=[100-sp,100+sp],es=[[1.12,1.12],[1.04,1.32],[1.17,.82],[1.22,1.26],[1.17,.95]][a.eyes%5],lw=fem?1:.9;
  const eye=(x,sd)=>`<g><path d="M${x-11*es[0]} ${ey}Q${x} ${ey-9*es[1]} ${x+11*es[0]} ${ey}Q${x} ${ey+7*es[1]} ${x-11*es[0]} ${ey}Z" fill="#f6f3ee"/><circle cx="${x}" cy="${ey-.5}" r="${5.2*Math.min(1.1,es[1]+.1)}" fill="${ec}"/><circle cx="${x}" cy="${ey-.5}" r="2.6" fill="#0d0b0a"/><circle cx="${x-1.8}" cy="${ey-2.4}" r="1.3" fill="#fff" opacity=".9"/><path d="M${x-11*es[0]} ${ey}Q${x} ${ey-9*es[1]-(a.eyes==4?-2:0)} ${x+11*es[0]} ${ey}" fill="none" stroke="${lkBlend(hc,"#000000",.5)}" stroke-width="${fem?2.3:1.8}" stroke-linecap="round"/>${fem?`<path d="M${x+sd*11*es[0]} ${ey}l${sd*3} -3" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>`:""}${a.eyes==4?`<path d="M${x-12} ${ey-6}Q${x} ${ey-12} ${x+12} ${ey-6}" stroke="${S[2]}" stroke-width="1.4" fill="none" opacity=".6"/>`:""}</g>`;
  s+=eye(ex[0],-1)+eye(ex[1],1);
+ // presentation cues: lashes, a heavier brow ridge and jaw shading
+ if(fem||a.g==1){const lwd=fem?2.4:1.1;s+=[ex[0],ex[1]].map((x,i)=>`<path d="M${x-11*es[0]} ${ey}Q${x} ${ey-9*es[1]-1} ${x+11*es[0]} ${ey}" fill="none" stroke="#17120f" stroke-width="${lwd}" stroke-linecap="round"/>${fem?`<path d="M${i?x+11*es[0]:x-11*es[0]} ${ey}l${i?4:-4} -3" stroke="#17120f" stroke-width="1.6" stroke-linecap="round"/>`:""}`).join("")}
+ if(mas)s+=`<path d="M${ex[0]-14} ${ey-10}Q100 ${ey-14} ${ex[1]+14} ${ey-10}" stroke="${S[2]}" stroke-width="5" opacity=".2" fill="none"/><path d="M${100-jw} ${cy-22}L${100-cw-4} ${cy-4}M${100+jw} ${cy-22}L${100+cw+4} ${cy-4}" stroke="${S[2]}" stroke-width="2" opacity=".3" stroke-linecap="round"/>`;
  // ---- brows
  const bw=fem?2.6:mas?3.8:3.2,by=ey-15-(a.brows==2?1:0),bc=lkBlend(hc,"#000000",.2),bk=a.brows;
  const brow=(x,sd)=>{const x0=x-12,x1=x+12,pk=[[0,-2,0],[0,0,0],[0,-5,1],[0,-2,0],[0,-2,0]][bk],th=bk==3?bw*1.6:bk==4?bw*.55:bw;return`<path d="M${x0} ${by+(sd<0?2:0)+3}Q${x+sd*-3} ${by+pk[1]-1} ${x1} ${by+(sd<0?0:2)+(bk==2?2:3)}" fill="none" stroke="${bc}" stroke-width="${th}" stroke-linecap="round"/>`};

@@ -17,10 +17,10 @@ test("BUG1: the contractor wage order covers only contract workers; the general 
   assert.ok(g.run("G.S.OH.px.cost") > 0, "public contracts cost more");
   // other states (state-level order) keep their own cmw at zero
   assert.equal(g.run("G.S.TX.cmw||0"), 0);
-  // the structural labour-market effect of the order is far smaller than the same size raise to the universal minimum wage
+  // the structural labor-market effect of the order is far smaller than the same size raise to the universal minimum wage
   const A = fresh(31); A.run("G.S.OH.mw=14.75");
   const m1 = g.run("(()=>{const s=G.S.OH,m=s.mw/(s.w*1000/2080*.8);return 14*s.lw*Math.max(0,m-.4)})()"), m2 = A.run("(()=>{const s=G.S.OH,m=s.mw/(s.w*1000/2080*.8);return 14*s.lw*Math.max(0,m-.4)})()");
-  assert.ok(m2 > m1, "a universal raise bites on the labour market; the contractor floor does not");
+  assert.ok(m2 > m1, "a universal raise bites on the labor market; the contractor floor does not");
   assert.ok(Math.abs(g.run("G.S.OH.u") - u0) < 1.5);
 });
 test("BUG1: a bill that says 'contractors' becomes a contractor provision, never the minimum wage", () => {
@@ -97,7 +97,7 @@ test("BUG6: a shutdown closes services, builds backlogs, idles contractors and c
   tickN(A, 3); tickN(B, 3);
   assert.ok(B.run("agOf('F','inf').bk") > bk0 + 6, "backlog builds while closed");
   assert.ok(B.run("agOf('F','inf').perf") < perf0, "agency performance falls");
-  assert.ok(B.run("G.S.OH.agf.inf") < A.run("G.S.OH.agf.inf") - .04, "infrastructure/permits programmes lose effectiveness");
+  assert.ok(B.run("G.S.OH.agf.inf") < A.run("G.S.OH.agf.inf") - .04, "infrastructure/permits programs lose effectiveness");
   assert.ok(B.run("G.S.OH.agf.hou") < A.run("G.S.OH.agf.hou") - .04, "mortgage and housing services stall");
   assert.ok(B.run("G.S.OH.u") > A.run("G.S.OH.u") + .05, "contractors and government demand cut jobs: " + B.run("G.S.OH.u") + " vs " + A.run("G.S.OH.u"));
   assert.ok(B.run("G.S.OH.ec.ind[8].d") < A.run("G.S.OH.ec.ind[8].d"), "government demand falls");
@@ -114,7 +114,7 @@ test("federal tax laws change federal rates and federal revenue, never state bud
   assert.ok(Math.abs(g.run("G.S.OH.rv") - A.run("G.S.OH.rv")) < 40, "the state budget is not credited with federal taxes");
   assert.ok(g.run("G.S.OH.ec.hh[4].disp") < A.run("G.S.OH.ec.hh[4].disp"), "the taxpayers pay it");
 });
-test("a federal programme with an absolute size is spread across states by population, not repeated 50 times", () => {
+test("a federal program with an absolute size is spread across states by population, not repeated 50 times", () => {
   const g = fresh(43); lawFed(g, "Build 20,000 homes over 4 years", "Homes Act"); tickN(g, 8);
   const tot = g.run("Object.values(G.S).reduce((a,s)=>a+s.laws[0].items[0].out.started,0)"), tx = g.run("G.S.TX.laws[0].items[0].out.started"), wy = g.run("G.S.WY.laws[0].items[0].out.started");
   assert.ok(tot < 20000 * 1.02 && tot > 20000 * .3, "nationwide total ~20,000 (ramping), got " + tot); assert.ok(tx > wy * 10);
@@ -180,7 +180,7 @@ test("bill analysis shows who gains, industries, uncertainty and renders; the Ec
 });
 test("economic developments become news and group letters; saves from v8 migrate", () => {
   const g = fresh(92); g.run("G.S.OH.ec.he=[];G.econK={}"); tickN(g, 3);
-  g.run("G.S.OH.ec.he=[G.S.OH.ec.ind.map(z=>z.e*1.2),[],[],[]];econEvents()"); assert.ok(g.run("G.news.some(n=>/Layoffs hit|layoffs|Boom/i.test(n.t||n[0]||''))") || g.run("G.inbox.some(i=>i.k=='ecn')"), "a real labour-market development is reported");
+  g.run("G.S.OH.ec.he=[G.S.OH.ec.ind.map(z=>z.e*1.2),[],[],[]];econEvents()"); assert.ok(g.run("G.news.some(n=>/Layoffs hit|layoffs|Boom/i.test(n.t||n[0]||''))") || g.run("G.inbox.some(i=>i.k=='ecn')"), "a real labor-market development is reported");
   g.run("G.inbox.push({id:9999,k:'ecn',q:G.n.q,due:G.n.q+3,st:'open',g:'lab',iss:'inf',t:'x',body:'y',opts:[{id:'pledge',l:'p'}]});inboxAct(9999,'pledge')"); assert.ok(g.run("G.plat.includes('inf')"));
   const txt = g.run("saveText()"), o = JSON.parse(txt); o.v = 8; delete o.G.F; delete o.G.fed; delete o.G.n.mr; delete o.G.n.hist; for (const id in o.G.S) delete o.G.S[id].ec;
   const h = fresh(93); assert.equal(h.run(`loadText(${JSON.stringify(JSON.stringify(o))})`), true); tickN(h, 6);

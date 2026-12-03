@@ -17,7 +17,7 @@ const ZX={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}},zri=()=>[0,0,0,
 const qB=(s,x)=>x<=0?0:x>=1e9?1:incB(s,x),brW=(s,p)=>{const A=p.above||0,B=p.below||1e9,w=[0,1,2,3,4].map(c=>{const lo=Math.exp(Math.log(medInc(s))+SIG*QZ[c]),hi=QZ[c+1]>1e8?1e9:Math.exp(Math.log(medInc(s))+SIG*QZ[c+1]);return Math.max(0,qB(s,Math.min(hi,B))-qB(s,Math.max(lo,A)))}),t=w.reduce((a,b)=>a+b,0);return t>0?w.map(x=>x/t):[.05,.1,.15,.25,.45]},
 INCW=k=>({inc:QS.wInc,sal:QS.wSal,corp:QS.wCorp,prop:QS.wProp})[k]||QS.wInc,addRi=(X,fed,amt,w)=>{const a=fed?(X.fri=X.fri||zri()):(X.ri=X.ri||zri());for(let c=0;c<5;c++)a[c]+=amt*w[c]};
 const PROV={},brSh=(s,p)=>p.above&&p.below?Math.max(0,incB(s,p.below)-incB(s,p.above)):p.above?incA(s,p.above):p.below?incB(s,p.below):1;
-// Federal items change FEDERAL rates and grants (s.ftx / s.fg), never the state's own taxes and programmes.
+// Federal items change FEDERAL rates and grants (s.ftx / s.fg), never the state's own taxes and programs.
 const FTK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},apF=(s,p,sg)=>{const d=(p.d||0)*sg;if(p.t=="tax"){const k=FTK[p.k];if(k)s.ftx[k]=cl(s.ftx[k]+d,0,60)}else if(p.t=="sp"&&s.fg[p.k]!=null)s.fg[p.k]=cl(s.fg[p.k]+d,.5*s.fg0[p.k],1.7*s.fg0[p.k])};
 const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st=="active"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k){j.st="ended";j.out.superseded=1}};
 const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apF(s,p,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else ap(s,p)},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apF(s,it.p,-1):ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
@@ -47,7 +47,7 @@ function sched(s,now){for(const L of s.laws){if(L.st!="active")continue;
  if(L.items.every(i=>i.st=="ended"||i.st=="done"||i.st=="void"))L.st="expired"}}
 function repealLaw(s,id){const L=s.laws.find(l=>l.id==id);if(!L||L.st=="repealed")return;for(const it of L.items){if(it.st=="active")offItem(s,it);else if(it.st=="pending")it.st="void";else if(it.st=="enj"||it.st=="void"){it.st="ended";it.rep=1}it.blk=[];it.was=null}L.st="repealed"}
 function shiftLaws(s,d){for(const L of s.laws)for(const it of L.items){it.start+=d;if(it.end!=null)it.end+=d}}
-// A federal programme with an absolute size (homes, a budget, a grant total) is spread across the states by population, not repeated in each one.
+// A federal program with an absolute size (homes, a budget, a grant total) is spread across the states by population, not repeated in each one.
 // A federal bill is written, parsed and priced against the NATION: national population, federal tax rates, federal grants per person.
 const natPop=()=>Object.values(G.S).reduce((a,x)=>a+x.pop,0),natView=h=>{if(h.$fed)return h;const v=Object.create(h),f=h.ftx,P=natPop();v.$fed=1;v.pop=P;v.tx={inc:f.inc,sal:f.exc,corp:f.corp,prop:f.prop};v.sp={};for(const k in CATS)v.sp[k]=Object.values(G.S).reduce((a,x)=>a+x.fg[k]*x.pop,0)/P;return v},fedShare=(it,s)=>{const p=it.p;if(p.units==null&&p.budget==null&&p.total==null)return it;const f=s.pop/natPop(),q={...p};for(const k of["units","budget","total"])if(q[k]!=null)q[k]*=f;return{...it,p:q}};
 function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{},ri:zri(),fri:zri()},P=pp(s),rat=1-Math.min(.5,s.cutq||0),fx=s.fx={cost:0,adm:0,rev:0};
@@ -57,7 +57,7 @@ function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:
 function pol_h(s,h0,h1,X){if(X.rc==null){return h1}const al=h0*(1+X.rc/400-(X.wg||0));if(h1>al){s.rcp=(s.rcp||0)+(h1-al);h1=al}else if(s.rcp)s.rcp*=1.01;return h1}
 // ---- mechanisms
 const AREAN={edu:"education",hlt:"healthcare",inf:"infrastructure",wel:"welfare",hou:"housing"};
-PROV.repeal={sup:"full",stat:()=>0,lean:()=>0,msg:p=>`Removes the law “${p.title}”: its active provisions are undone (repealing a rent cap releases suppressed rent pressure) and pending ones are cancelled.`,desc:p=>`repeal “${p.title}”`,val:()=>null};
+PROV.repeal={sup:"full",stat:()=>0,lean:()=>0,msg:p=>`Removes the law “${p.title}”: its active provisions are undone (repealing a rent cap releases suppressed rent pressure) and pending ones are canceled.`,desc:p=>`repeal “${p.title}”`,val:()=>null};
 PROV.rentcap={sup:"full",stat:()=>.3,lean:()=>.6,desc:p=>p.cap==0?"freeze rents":`cap rent increases at ${p.cap}% a year`,
  val:(p,x)=>p.cap<0||p.cap>15?"rent caps must be between 0% and 15% a year":x.rc?"only one rent cap per bill":(x.rc=1,null),
  tk(s,it,X){X.rc=X.rc==null?it.p.cap:Math.min(X.rc,it.p.cap);X.adm+=.3;it.out.suppressedPressure=+(s.rcp||0).toFixed(2)},

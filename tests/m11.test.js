@@ -91,9 +91,9 @@ test("M11 out of office: a board seat ties your reputation to the agency's perfo
   const h = outGame(15, "OH", "D"); h.run("G.gov.p=G.me.p=='D'?'R':'D'"); assert.match(Object.fromEntries(optsOut(h)).brd, /governor/, "locked under an opposition governor");
 });
 
-test("M11 out of office: banked organisation and endorsements flow into the next campaign and nothing is free", () => {
+test("M11 out of office: banked organization and endorsements flow into the next campaign and nothing is free", () => {
   const g = outGame(16); g.run("G.camp=null;G.cst={};oo().gnd=0;oo().end=0;ensureCamp()"); const base = g.run("cs(G.camp,G.me).gnd");
-  g.run("G.camp=null;G.cst={};oo().gnd=12;oo().end=.6;"); g.run("const x=rnd;ensureCamp()"); assert.ok(g.run("cs(G.camp,G.me).gnd") > base + 8 || g.run("cs(G.camp,G.me).gnd") >= 12, "stored organisation arrives with the new campaign"); assert.equal(g.run("oo().gnd"), 0, "and is spent");
+  g.run("G.camp=null;G.cst={};oo().gnd=12;oo().end=.6;"); g.run("const x=rnd;ensureCamp()"); assert.ok(g.run("cs(G.camp,G.me).gnd") > base + 8 || g.run("cs(G.camp,G.me).gnd") >= 12, "stored organization arrives with the new campaign"); assert.equal(g.run("oo().gnd"), 0, "and is spent");
   assert.ok(g.run("cs(G.camp,G.me).end") >= .6);
 });
 

@@ -1,18 +1,18 @@
 "use strict";
 // ============================================================================================================
 // Milestone 14: the criminal-justice system, one per state (s.jx). Loaded after fiscal.js; stepS calls jxPre/jxStep.
-//   offender pool -> offences (violent / property / drug, per 100k) -> police clearance -> arrests -> courts (capacity, backlog,
+//   offender pool -> offenses (violent / property / drug, per 100k) -> police clearance -> arrests -> courts (capacity, backlog,
 //   conviction rate) -> sentencing (prison share, length) -> prison population vs beds -> releases and recidivism -> the pool.
 //   Prevention, rehabilitation, police numbers, sentencing law, drug policy and prison construction each act on a different link,
 //   so they differ in speed and in side effects. Outputs feed the state ledger (costs), the economy (victimisation losses, investment),
 //   politics (mood) and the record (court-ordered releases, crime waves).
 // REAL BASELINE (rounded U.S. approximations, starting conditions only): ~2.3 officers per 1,000 residents, ~3.1 people incarcerated per
-//   1,000, violent / property offence rates of ~390 / ~2,100 per 100k, ~46% of violent offences cleared, 3-year re-arrest near 55%.
-// SIMULATION ASSUMPTIONS (fictional behaviour tuned for plausibility, documented in DEVELOPMENT.md): police elasticity -0.30, prevention
+//   1,000, violent / property offense rates of ~390 / ~2,100 per 100k, ~46% of violent offenses cleared, 3-year re-arrest near 55%.
+// SIMULATION ASSUMPTIONS (fictional behavior tuned for plausibility, documented in DEVELOPMENT.md): police elasticity -0.30, prevention
 //   elasticity -0.07 (slow), incapacitation -0.12 tanh, rehabilitation cuts recidivism by at most about a third, overcrowding raises it,
 //   long sentences are mildly criminogenic. Dollars are model dollars on this game's state budget (justice ~ 70% of "other spending").
 // ============================================================================================================
-const JK={v:{n:"violent crime",o:390,len:3.0,cl:.50,pr:.55},p:{n:"property crime",o:2100,len:1.2,cl:.18,pr:.22},d:{n:"drug offences",o:600,len:1.0,cl:.60,pr:.15}},JCR=.65,JPO=2.3,JSH={p:.38,c:.17,k:.32,r:.06,v:.07},JCN=["v","p","d"];
+const JK={v:{n:"violent crime",o:390,len:3.0,cl:.50,pr:.55},p:{n:"property crime",o:2100,len:1.2,cl:.18,pr:.22},d:{n:"drug offenses",o:600,len:1.0,cl:.60,pr:.15}},JCR=.65,JPO=2.3,JSH={p:.38,c:.17,k:.32,r:.06,v:.07},JCN=["v","p","d"];
 const jsm=s=>.78+((s.id.charCodeAt(0)*7+s.id.charCodeAt(1)*13)%50)/100,jsum=o=>JCN.reduce((a,c)=>a+o[c],0),jpp=s=>s.pop*10; // jpp: population in units of 100,000
 // helpers for NPC bills and state agendas: a number scaled to this state's own starting budgets, and how pressing crime and crowding are
 const JLAW_=["jus","prison","sent","mand","decrim","divert"],jb=(s,k,f)=>+(((s.jx||jxInit(s)).b0[k])*f).toFixed(1),jxRise=s=>{const J=s.jx;return J&&J.V0?cl((J.O.v/J.V0-1)*6,0,1.2):0},jxCrowdN=s=>{const J=s.jx;return J&&J.cap?cl(jsum(J.inm)/J.cap-.9,0,1):0};
@@ -24,7 +24,7 @@ function jxInit(s){const J0=.7*s.oth,m=jsm(s),pp=jpp(s),J={b0:{p:JSH.p*J0,c:JSH.
 const jxOfficer=s=>(s.jx||jxInit(s)).co,jxBed=s=>4*(s.jx||jxInit(s)).cpi0;
 const jxX=X=>X.jx||(X.jx={b:{p:0,c:0,r:0,v:0},sen:{v:1,p:1,d:1},mmv:null,div:{v:0,p:0,d:0},dm:0,dh:0,beds:0}),
  // mandatory minimums are a legal state, not a counter: baseline law, then each active law in order sets or ends one per category (repealing a law restores what was there)
- JDM=.45; // marijuana's share of drug offences; the rest is lumped together as hard drugs
+ JDM=.45; // marijuana's share of drug offenses; the rest is lumped together as hard drugs
 function jxMM(s){const J=s.jx||jxInit(s),o={...J.mm0};for(const L of s.laws||[])if(L.st=='active')for(const it of L.items)if(it.st=='active'&&it.p.t=='mand')o[it.p.cat]=it.p.rm?0:1;return o}
 // Called before the economy runs: crime and fear of crime already in the system weigh on investment and household budgets.
 function jxPre(s,X){const J=s.jx||jxInit(s);X.inv+=cl(.05*(J.pf-1),-.03,.05);X.co=(X.co||0)-.5*(J.vc-J.vc0)}
@@ -41,7 +41,7 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  // the pool of active offenders (per 1,000) moves slowly toward what structure, prevention, incapacitation and recidivism imply
  const tgt=6*pv*ue*hs*Math.pow(b.v/J.b0.v,-.07)*(1+.55*(J.rr/J.rr0-1)*.45)*(1-.12*Math.tanh(inmR*pp/J.pp0-1));J.off+=.06*(tgt-J.off);
  const pool=Math.pow(J.off/6,.9),crimeIdx=.6*J.O.v/J.V0+.4*J.O.p/J.P0;
- // clearance depends on detectives' workload; offences on pool, police presence and certainty of being caught
+ // clearance depends on detectives' workload; offenses on pool, police presence and certainty of being caught
  const cw=Math.min(1.4,Math.max(.6,Math.pow(poR/Math.max(.5,crimeIdx),.45))),cert=Math.pow(cw,-.25);
  const T={v:J.m*390*pool*pv*Math.pow(ue,.8)*Math.pow(poR,-.3)*cert,p:J.m*2100*pool*Math.pow(ue,1.5)*Math.pow(pv,.5)*hs*Math.pow(poR,-.35)*cert,
   d:J.m*600*Math.pow(pv,.6)*Math.pow(b.r/J.b0.r,-.1)*(1-.7*dec)*Math.pow(poR,.5)};
@@ -73,16 +73,16 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  return J}
 // the "why", always from the live numbers
 function jxWhy(s){const J=s.jx;if(!J)return"";const po=J.po/JPO,bits=[];
- bits.push(`${f1(J.po)} officers per 1,000 residents (${po>=1?"+":""}${Math.round((po-1)*100)}% vs. the start) clear ${Math.round(J.clr.v*100)}% of violent offences`);
+ bits.push(`${f1(J.po)} officers per 1,000 residents (${po>=1?"+":""}${Math.round((po-1)*100)}% vs. the start) clear ${Math.round(J.clr.v*100)}% of violent offenses`);
  bits.push(`${Math.round(J.rr*100)}% of released prisoners are re-arrested within three years (rehabilitation funding per inmate ${f2((J.b.r/J.b0.r)/Math.max(.5,jsum(J.inm)/J.inm0*jpp(s)/J.pp0))}× the starting level${J.oc>1.05?`, prisons ${Math.round(J.oc*100)}% full`:""})`);
  bits.push(J.bl>.15?`courts carry a backlog of ${f1(J.bl*12)} months, so ${Math.round((1-J.cr/JCR)*100)}% fewer cases end in conviction`:`courts keep up with arrests`);
  bits.push(`poverty ${f1(s.pov)}% and unemployment ${f1(s.u)}% set the pressure on offending`);return bits.join("; ")+"."}
 function jxBrief(s){const J=s.jx;if(!J)return"No data yet.";const h=J.h||[],a=h.length>=9?h[h.length-9]:h[0]||[J.O.v,J.O.p,J.O.d,jsum(J.inm),J.oc],V=J.O.v,dv=a[0]?(V-a[0])/a[0]:0,inm=jsum(J.inm);
  return`Violent crime is ${Math.round(V)} per 100,000 residents${Math.abs(dv)>.02?`, ${dv>0?"up":"down"} ${Math.round(Math.abs(dv)*100)}% in two years`:", about where it was two years ago"}. Prisons hold ${Math.round(inm).toLocaleString("en-US")} people in ${Math.round(J.cap).toLocaleString("en-US")} beds (${Math.round(J.oc*100)}%${J.oc>1.25?", dangerously crowded":J.oc>1.05?", crowded":""}), and ${Math.round(J.rr*100)}% of those released are back within three years. ${J.bl>.25?"Courts are falling behind: cases wait months for a hearing. ":""}${J.pf>1.12?"Residents feel less safe than they did.":J.pf<.92?"Residents feel safer than they did.":""}`}
 // ---------------------------------------------------------------------------------------------------- provisions
-const jusN={police:"policing",courts:"the courts, prosecutors and public defenders",rehab:"rehabilitation, treatment and re-entry programmes",prev:"violence prevention and youth programmes"},JCAT={v:"violent crime",p:"property crime",d:"drug offences"};
+const jusN={police:"policing",courts:"the courts, prosecutors and public defenders",rehab:"rehabilitation, treatment and re-entry programs",prev:"violence prevention and youth programs"},JCAT={v:"violent crime",p:"property crime",d:"drug offenses"};
 const jusCat=c=>/\b(violent|assault|murder|homicide|robbery|rape|armed)\b/.test(c)?"v":/\b(property|theft|burglary|larceny|fraud|shoplift\w*|vandal\w*)\b/.test(c)?"p":/\b(drug|narcotic\w*|marijuana|cannabis|possession|opioid\w*)\b/.test(c)?"d":null;
-// every offence category a clause names (violent / property / drug); "non-violent" names property and drug; "all crimes" names all three
+// every offense category a clause names (violent / property / drug); "non-violent" names property and drug; "all crimes" names all three
 const jusCats=c=>{const o=[];if(/\b(all|every) (?:crimes?|offen[cs]es|offenders)\b/.test(c))return["v","p","d"];const nv=/\bnon-?\s?violent\b/.test(c),c2=nv?c.replace(/\bnon-?\s?violent\b/g,""):c;if(/\b(violent|assault|murder|homicide|robbery|rape|armed|gun)\b/.test(c2))o.push("v");if(nv||/\b(property|theft|burglary|larceny|fraud|shoplift\w*|vandal\w*)\b/.test(c2))o.push("p");if(nv||/\b(drugs?|narcotic\w*|marijuana|cannabis|possession|opioid\w*)\b/.test(c2))o.push("d");return JCN.filter(x=>o.includes(x))};
 PROV.jus={sup:"full",stat:(s,p)=>p.d,lean:p=>({police:.55,courts:.05,rehab:-.45,prev:-.5})[p.k]*(p.d>0?1:-1),
  desc:(p,s)=>p.n?`${p.d>0?"hire":"cut"} ${Math.abs(p.n).toLocaleString("en-US")} police officers (about ${usd(Math.abs(p.d)*s.pop*1e6)} a year)`:`${p.d>0?"increase":"cut"} funding for ${jusN[p.k]} by ${usd(Math.abs(p.d))} per person a year`,
@@ -105,7 +105,7 @@ PROV.mand={sup:"full",stat:()=>0,lean:p=>p.rm?-.5:.55,desc:p=>`${p.rm?"end":"imp
 PROV.decrim={sup:"partial",note:"decriminalisation only: legal sale and taxation of drugs are not modeled; the model separates marijuana from all other (hard) drugs",stat:()=>0,lean:p=>p.sub=="m"?-.35:-.6,
  desc:p=>`decriminalise possession of ${p.sub=="m"?"marijuana":p.sub=="h"?"hard drugs (cocaine, heroin, methamphetamine, opioids)":"all drugs, marijuana and hard drugs"}`,val:(p,x)=>{x.dcs=x.dcs||{};const k=p.sub=="all"?["m","h"]:[p.sub];if(k.some(c=>x.dcs[c]))return"each drug group can be decriminalised once per bill";k.forEach(c=>x.dcs[c]=1);return null},
  tk(s,it,X){const J=jxX(X);if(it.p.sub!="h")J.dm=1;if(it.p.sub!="m")J.dh=1},msg:(p,s,A,B)=>`Possession of ${p.sub=="m"?"marijuana":p.sub=="h"?"hard drugs":"drugs"} stops generating arrests and prison admissions (marijuana is about ${Math.round(JDM*100)}% of drug cases, hard drugs the rest). Treatment funding decides whether use falls. ${jxMsg(A,B)}`};
-PROV.divert={sup:"full",stat:()=>0,lean:()=>-.35,desc:p=>`divert ${p.cats.map(c=>JCAT[c].replace("offences","offence")).join(" and ")} cases to treatment, drug courts and probation`,val:(p,x)=>{x.dvc=x.dvc||{};if(p.cats.some(c=>x.dvc[c]))return"each offence category can be diverted once per bill";p.cats.forEach(c=>x.dvc[c]=1);return null},
+PROV.divert={sup:"full",stat:()=>0,lean:()=>-.35,desc:p=>`divert ${p.cats.map(c=>JCAT[c].replace("offenses","offense")).join(" and ")} cases to treatment, drug courts and probation`,val:(p,x)=>{x.dvc=x.dvc||{};if(p.cats.some(c=>x.dvc[c]))return"each offense category can be diverted once per bill";p.cats.forEach(c=>x.dvc[c]=1);return null},
  tk(s,it,X){const J=jxX(X);for(const c of it.p.cats)J.div[c]=Math.max(J.div[c],.5)},msg:(p,s,A,B)=>`Half of eligible convictions go to supervised treatment at a quarter of the cost of a prison place, and those people re-offend less. ${jxMsg(A,B)}`};
 function jxMsg(A,B){const a=A.jx,b=B.jx;if(!a||!b)return"";const dv=Math.round((b.O.v-a.O.v)/a.O.v*100),dp=Math.round((jsum(b.inm)-jsum(a.inm))/Math.max(1,jsum(a.inm))*100);
  return`Over two years: violent crime ${dv>=0?"+":""}${dv}% vs. no bill, prison population ${dp>=0?"+":""}${dp}%, prisons ${Math.round(b.oc*100)}% full, re-arrest rate ${Math.round(b.rr*100)}%. Effects on crime build slowly: the pool of active offenders changes over years.`}
@@ -127,9 +127,9 @@ PARSERS.unshift(function justice(c,ctx){const{cur}=ctx,pol=/\b(police|policing|o
   if(/\b(sale|selling|distribution|trafficking|dealing|dealers?|manufactur\w*|production)\b/.test(c)&&!/\bpossession\b/.test(c))return{why:"only possession can be decriminalised here; sale, distribution and trafficking stay crimes"};
   if(named&&!/\bhard drugs?\b/.test(c))return{why:"the model separates marijuana from all other (hard) drugs and cannot tell cocaine, heroin or methamphetamine apart; say “hard drugs” (or “all drugs”) instead"};
   return{P:[{t:"decrim",sub:mj&&!hard?"m":hard&&!mj&&!/\b(all|any) (?:illegal )?drugs?\b/.test(c)?"h":"all"}],W:[]}}
- if(sen){const cats=jusCats(c),mm=/mandatory minimum/.test(c);if(!cats.length)return{why:`name the offence category for the ${mm?"mandatory minimum":"sentencing change"} (violent, property or drug offences)`};
+ if(sen){const cats=jusCats(c),mm=/mandatory minimum/.test(c);if(!cats.length)return{why:`name the offense category for the ${mm?"mandatory minimum":"sentencing change"} (violent, property or drug offenses)`};
   if(mm)return{P:cats.map(cat=>({t:"mand",cat,rm:dn?1:0})),W:[]};
-  const pc=pctOf(c);if(!pc||!pc.v)return{why:"give the sentencing change as a percentage, e.g. “reduce sentences for drug offences by 30%”"};return{P:cats.map(cat=>({t:"sent",cat,m:+(dn?1-pc.v/100:1+pc.v/100).toFixed(3)})),W:[]}}
+  const pc=pctOf(c);if(!pc||!pc.v)return{why:"give the sentencing change as a percentage, e.g. “reduce sentences for drug offenses by 30%”"};return{P:cats.map(cat=>({t:"sent",cat,m:+(dn?1-pc.v/100:1+pc.v/100).toFixed(3)})),W:[]}}
  if(dvt){const cats=jusCats(c);return{P:[{t:"divert",cats:cats.length?cats:["p","d"]}],W:[]}}
  if(pri){if(cnt==null)return{why:"say how many prison beds to build or close (e.g. “build 3,000 prison beds”)"};if(!(cnt>0))return{why:"the number of prison beds must be above zero"};const close=/\b(close|closure|shut|downsize|reduce)\b/.test(c)||dn;return{P:[{t:"prison",beds:Math.round(close?-cnt:cnt),len:close?undefined:8}],W:[]}}
  if(cnt!=null&&!(cnt>0))return{why:"the number of officers, judges or beds must be above zero"};

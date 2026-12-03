@@ -21,10 +21,10 @@ function agStep(l,a){const h=headOf(a),c=chief(l),bud=agBud(l,a);a.bud=bud;const
  a.perf+=.3*(perfTarget(a,cmp)-a.perf);a.err=cl(a.err+.15*((h?(1-h.int)*.7:.5)+(a.mor<35?.2:0)+(a.ov||0)*.1-a.err),0,1);a.ov=Math.max(0,(a.ov||0)-.05)}
 const perfTarget=(a,cmp)=>cl(20+36*cmp+.25*a.stf+.18*a.mor+(a.bud-1)*60-a.bk*.5,5,98);
 function exFx(){for(const id in G.S){const s=G.S[id];s.agf={};for(const k in CATS){const F=agOf("F",k).perf,S=agOf("S",k).perf;s.agf[k]=cl(((id==G.home?.7*(S-62):0)+.3*(F-62))/620-(sdOn("F")?SDF[k]:0)-(sdOn("S")&&id==G.home?SDF[k]:0),-.18,.1)}}}
-// what a shutdown actually stops (share of a programme's effectiveness lost while nonessential services are closed)
+// what a shutdown actually stops (share of a program's effectiveness lost while nonessential services are closed)
 const SDF={edu:.015,hlt:.03,inf:.06,wel:.035,hou:.06};
 // ---- people: nominees, confirmation votes (explainable terms), resignations
-function xcand(l,id,p){const c=chief(l),m=Object.assign(nmem(c.dl||0,p),{cmp:cl(.55+gs()*.22,.1,.97),yrs:2+Math.floor(rnd()*9),job:pick(["former state official","law professor","hospital executive","retired general","union organiser","corporate lawyer","county administrator","think-tank scholar","big-city deputy mayor","school superintendent"])});m.int=cl(m.int,.05,.99);return m}
+function xcand(l,id,p){const c=chief(l),m=Object.assign(nmem(c.dl||0,p),{cmp:cl(.55+gs()*.22,.1,.97),yrs:2+Math.floor(rnd()*9),job:pick(["former state official","law professor","hospital executive","retired general","union organizer","corporate lawyer","county administrator","think-tank scholar","big-city deputy mayor","school superintendent"])});m.int=cl(m.int,.05,.99);return m}
 function nomV(m,n,l,jud){const c=chief(l),P=[["Ideology fit",.5-Math.abs(m.ideo-n.ideo)*1.5],["Nominee’s party",m.p==n.p?.6:-.5],[`The ${chN(l).toLowerCase()}’s party`,m.p==c.p?.4:-.3],["Competence",(n.cmp-.5)*1.4],["Ethics record",(n.int-.5)*1.2-(n.sc?.8:0)]];
  if(jud)P.push(["Judicial philosophy",-Math.abs(m.ideo-n.ph)*.9+.3]);if(c.P)P.push(["Your standing with them",cl(m.rel/60,-1,1)]);P.push(["Local politics",(hn(m.id,n.id)-.5)*.6]);
  return{x:P.reduce((a,t)=>a+t[1],0),P}}
@@ -48,7 +48,7 @@ function nFail(n,m,r){const a=n.jud?null:agOf(n.l,n.ag);if(a)a.lq=G.n.q;else{con
 function appoint(nid,idx){const E=G.ex,n=E.nom.find(x=>x.id==nid);if(!n||n.st!="pick")return"";const l=n.l,c=chief(l);
  if(idx==null||idx<0){projOf(n);idx=n.cands.map((m,i)=>{const r=n.proj[i],mg=(r.y-r.n)/Math.max(1,r.y+r.n);return[i,(n.jud?-Math.abs(m.ph-c.ideo)+m.cmp*.4:m.cmp*.6+m.int*.2-Math.abs(m.ideo-c.ideo)*.3)+(r.ok?.9:0)+mg*.8]}).sort((x,y)=>y[1]-x[1])[0][0]}
  const m=n.cands[idx];n.pick=idx;
- if(G.off==(l=="F"?5:3)){n.st="vote";n.nm=m;n.idx=idx;post("exec",{key:"cv"+n.id,sub:"cvote",nid:n.id,t:`Confirmation vote: ${m.nm}`,body:`${c.nm} nominates ${m.nm} (${m.p}, ${m.job}) for ${nLab(n)}. How do you vote?`,why:"Your vote counts in the roll call; colleagues remember it.",opts:[{id:"y",l:"Vote to confirm"},{id:"n",l:"Vote no"},{id:"auto",l:"Follow my judgment"}],dl:1,pri:4});return`${m.nm} has been nominated; the vote is yours to cast.`}
+ if(G.off==(l=="F"?5:3)){n.st="vote";n.nm=m;n.idx=idx;post("exec",{key:"cv"+n.id,sub:"cvote",nid:n.id,t:`Confirmation vote: ${m.nm}`,body:`${c.nm} nominates ${m.nm} (${m.p}, ${m.job}) for ${nLab(n)}. How do you vote?`,why:"Your vote counts in the roll call; colleagues remember it.",opts:[{id:"y",l:"Vote to confirm"},{id:"n",l:"Vote against"},{id:"auto",l:"Follow my judgment"}],dl:1,pri:4});return`${m.nm} has been nominated; the vote is yours to cast.`}
  n.st="done";const r=cfV(m,l,!!n.jud);if(r.ok){nFill(n,m);news(`${m.nm} confirmed for ${nLab(n)}`,`${m.nm} (${m.p}), ${m.job}, won confirmation ${r.y}–${r.n}.${r.opp.length?" Opponents included "+r.opp.map(i=>nmOf(i)).join(", ")+".":""}`);return`${m.nm} was confirmed ${r.y}–${r.n}.`}
  nFail(n,m,r);return`${m.nm} was rejected ${r.n}–${r.y}. ${n.jud?"The seat stays empty until you try again.":"The department is run by an acting head; name someone else."}`}
 function resolveVote(it,oid){const n=G.ex.nom.find(x=>x.id==it.nid);if(!n||n.st!="vote")return;const m=n.nm,l=n.l;n.pv=oid=="auto"?(nomV({...G.me,rel:0,id:9999},m,l,!!n.jud).x>0?1:0):oid=="y"?1:0;const r=cfV(m,l,!!n.jud);n.st="done";

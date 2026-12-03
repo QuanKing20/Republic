@@ -65,7 +65,7 @@ test("dossiers: bio, career, relationships, and a recorded voting record", () =>
   const g = newGame("OH", "D", 9); g.run("scandal=function(){}");
   for (let i = 0; i < 20; i++) g.run("tick(1)");
   const m = g.run("members('SH').find(m=>m.vr&&m.vr.length&&allyOf(m))"); assert.ok(m, "floor votes are recorded on members");
-  const html = g.run(`proH(who(${m.id}))`); assert.match(html, /Recent votes/); assert.match(html, /(YES|NO)</); assert.match(html, /Career/);
+  const html = g.run(`proH(who(${m.id}))`); assert.match(html, /Recent votes/); assert.match(html, /(YEA|NAY|PRESENT|NOT VOTING)</); assert.match(html, /Career/);
   assert.ok(g.run(`bioOf(who(${m.id}))`).length > 60); assert.ok(g.run(`careerOf(who(${m.id})).length`) >= 1);
   assert.ok(!/\ba [aeiou]/.test(g.run(`bioOf(who(${m.id}))`).split(" first won")[0].replace(/ [Aa] [aeiou]\w*, /, "")));
   assert.ok(g.run(`allyOf(who(${m.id}))`));

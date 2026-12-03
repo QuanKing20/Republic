@@ -172,6 +172,13 @@ New files: `src/look.js` (procedural portraits), `src/ui2.css` (design system), 
 
 **Presentation.** Justice tab gains a "who runs it" panel (attorney general, courts, corrections, police). Electric grid chart text and map legends added.
 
+## Milestone 15 — professional completion initiative (in progress)
+Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, finish systems tracked in `docs/COMPLETION.md` (rules added to CLAUDE.md).
+- **Roll calls:** every member is recorded as Yea, Nay, Present or Not Voting (`m.v` 1/0/2/3; `m.vr` rows keep all four; old 0/1 records still read). Federal chambers pass on a quorum and Yeas over Nays, state chambers need a majority of members elected; cloture 60 Yeas; override thresholds as researched. Attendance is deterministic (`hn`), rarer on close votes. The player can vote Present. All roll-call text uses Yea/Nay/Present/Not Voting.
+- **Character creation:** name suggestions follow the chosen presentation (they crashed before); feminine/neutral/masculine starting looks (four each) that never touch skin, eyes or hair color, with every feature still editable; portraits show the presentation more clearly (face shape, brows, lashes, jaw).
+- Tests: `tests/m15.test.js`. QA: `tools/qa-portraits.js` → `qa/screenshots/m15/`.
+- Known gaps (see COMPLETION.md): per-state veto-override table, House/Senate rule wording still "to verify", full 4-year graphical playtest of the legislative career, wider text audit.
+
 ## Known issues (M14 phase 2)
 - Environment is modeled as the power sector only: no transport, buildings, industry emissions, water, land or biodiversity; no storage, demand-side pricing, regional markets or interstate transmission siting; carbon price and standards apply to power only; one dominant regulated utility per state.
 - Federal-state conflict over energy exists as jurisdiction rules and federal credits/prices, not yet as a story (no EPA rule dispute); the nuclear federal licensing stage is a delay parameter, not a separate agency.
