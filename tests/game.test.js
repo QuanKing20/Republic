@@ -28,7 +28,7 @@ test("player text cannot inject HTML", () => {
   const g = newGame(); g.run("TXT='</textarea><img src=x onerror=alert(1)>';tab='Draft';DR=null;render()");
   assert.ok(!g.el("app").innerHTML.includes("<img"));
   g.el("nm").value = "<b>x</b>"; g.run("newGame()");
-  assert.ok(!g.run("G.leg[0].nm").includes("<"));
+  assert.ok(!g.run("G.me.nm").includes("<"));
 });
 test("player can hold every office and keep simulating", () => {
   const g = newGame();
