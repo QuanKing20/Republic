@@ -128,9 +128,9 @@ test("laws persist through save, export and import", () => {
   const txt = g.run("saveText()"), parsed = JSON.parse(txt);
   assert.equal(parsed.v, g.run("SAVE_VER")); assert.equal(parsed.app, "republic");
   const h = fresh(); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
-  assert.equal(h.run("G.S.OH.laws.length"), 2); assert.equal(h.run("G.S.OH.laws[1].items[0].out.spent") > 0, true);
+  assert.equal(h.run("G.S.OH.laws.filter(l=>!l.ord).length"), 2); assert.equal(h.run("G.S.OH.laws.filter(l=>!l.ord)[1].items[0].out.spent") > 0, true);
   ticks(h, 4); ticks(g, 4); assert.equal(S(h, "h"), S(g, "h"));
-  assert.equal(h.run('loadText("garbage")'), false); assert.equal(h.run("G.S.OH.laws.length"), 2);
+  assert.equal(h.run('loadText("garbage")'), false); assert.equal(h.run("G.S.OH.laws.filter(l=>!l.ord).length"), 2);
 });
 test("v2 saves with pending provisions migrate into laws", () => {
   const g = fresh(), s = JSON.parse(g.run("saveText()")); s.v = 2; delete s.G.lid;
