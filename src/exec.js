@@ -115,6 +115,7 @@ function exAct(it,oid,exp){const E=G.ex,l=exLv()||it.l||"S",a=it.ag?agOf(l,it.ag
   G.grp[o[1]].rel=cl(G.grp[o[1]].rel-4,-100,100);G.grp[o[2]].rel=cl(G.grp[o[2]].rel+3,-100,100);if(hn(it.id,q)<.4)E.cr.push({k:"leak",due:q+3,off:o,l});return done("The file was closed quietly.")}
  if(sub=="stf"){if(oid=="hire"){a.hx+=18;s0.res=Math.max(0,s0.res-amt*.6);return done(`${agNm(l,a.id)} is hiring; it takes a few quarters to show.`)}
   if(oid=="shift"){a.hx+=12;ags(l).filter(x=>x!==a).sort(()=>rnd()-.5).slice(0,2).forEach(x=>{x.hx-=8;x.mor=Math.max(0,x.mor-3)});return done("Staff were reassigned; other departments feel it.")}a.bk=Math.min(40,a.bk+3);return done("You held the line; the backlog grows.")}
+ if(["eth","fail","res"].includes(sub)&&!h)return done("The official had already left office.");
  if(sub=="eth"){const bad=hn(h.id,q+5)<(1-h.int)*.9;
   if(oid=="fire"){const n=h.nm;vacate(l,a,"dismissed","ethics complaint");pub("ethics",bad?1:-1,bad?`You dismissed ${n} over real ethics findings`:`You dismissed ${n} on thin complaints`);return done(bad?`${n} had accepted gifts from contractors; the dismissal was justified.`:`The complaints were later found to be thin; ${n} was a capable official.`)}
   if(oid=="ig"){E.cr.push({k:"ig",due:q+2,ag:a.id,l,bad,hid:h.id});return done("An inspector-general review is under way; it reports in two quarters.")}

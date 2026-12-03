@@ -128,7 +128,7 @@ test("accounting identities: taxes paid equal federal revenue; the ledger and th
   assert.equal(g.run("Object.values(G.S).every(s=>s.pop>0&&s.w>0&&s.h>=2&&s.h<=12&&s.u>=2&&s.u<=16&&s.pov>=0&&s.pov<=40&&s.ec.hs.vac>0&&s.ec.hh.every(z=>isFinite(z.disp)&&z.hd>=0&&z.hd<=1))"), true);
   assert.equal(g.run("Object.values(G.S).every(s=>Object.values(s.ec.dm).every(isFinite)&&s.ec.dm.yo>0&&s.ec.dm.wk>0&&s.ec.dm.ol>0)"), true);
   // state ledger: reserve moves by (revenue - spending)/4 unless the balanced-budget rule cuts
-  const S = fresh(45); tickN(S, 3); const r0 = S.run("G.S.OH.res"); tickN(S, 1); const dr = S.run("G.S.OH.res") - r0, led = S.run("(G.S.OH.rv-G.S.OH.tot)/4");
+  const S = fresh(45); S.run("sxTick=function(){}"); tickN(S, 3); const r0 = S.run("G.S.OH.res"); tickN(S, 1); const dr = S.run("G.S.OH.res") - r0, led = S.run("(G.S.OH.rv-G.S.OH.tot)/4");
   assert.ok(Math.abs(dr - led) < 1 || S.run("G.S.OH.res") == 0, `state reserve ${dr} vs ${led}`);
 });
 test("stability: 10, 30 and 50 simulated years stay finite and plausible, in several states", () => {

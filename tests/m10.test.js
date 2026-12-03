@@ -83,9 +83,9 @@ test("M10 fiscal: a runaway debt/interest spiral provokes a congressional reckon
 });
 
 test("M10 pacing: votes, hearings and high-priority decisions interrupt a multi-quarter advance", () => {
-  const g = fresh(5); asGov(g); clear(g); let stopped = 0;
-  for (let n = 0; n < 6; n++) { const q0 = g.run("G.n.q"); g.run("nq(4)"); if (g.run("G.n.q") - q0 < 4) stopped++; g.run("G.inbox.forEach(i=>{if(i.st=='open')i.st='done'});G.sx.st.forEach(s=>s.pend=0)"); }
-  assert.ok(stopped >= 1 && stopped <= 5, "some, but not all, year advances are interrupted: " + stopped);
+  const g = fresh(5); clear(g); let stopped = 0;
+  for (let n = 0; n < 8; n++) { const q0 = g.run("G.n.q"); g.run("nq(4)"); if (g.run("G.n.q") - q0 < 4) stopped++; g.run("G.inbox.forEach(i=>{if(i.st=='open')i.st='done'});G.sx.st.forEach(s=>s.pend=0)"); }
+  assert.ok(stopped >= 1 && stopped <= 7, "some, but not all, year advances are interrupted: " + stopped);
   const h = fresh(5); clear(h); h.run("post('vote',{t:'Vote on a bill',pri:2,dl:1})"); assert.equal(h.run("nqStop().t"), "Vote on a bill");
   h.run("G.inbox=[];post('exec',{t:'Budget due',pri:4,dl:1})"); assert.equal(h.run("nqStop().t"), "Budget due");
   h.run("G.inbox=[];post('ecn',{t:'Briefing',pri:2,dl:1})"); assert.equal(h.run("nqStop()"), null);

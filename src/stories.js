@@ -271,8 +271,8 @@ STY.con={gap:3,title:s=>`${sxWho(s,"c").nm} is stuck at ${sxWho(s,"a").nm}`,
 
 // ============================================================ out of office: the off-years are for rebuilding standing the slow way (relationships and groups, never cash)
 STY.out={gap:3,once:0,title:s=>"Out of office: what now?",
- scan(){if(G.off>=0||!G.camp&&false)return[];return[{key:"out",sc:G.home,w:3,cool:3,go:()=>STY.out.mk()}]},
- mk(){const lost=G.me.lost||0,j=G.sx.jr.find(x=>x.beat=="government")||G.sx.jr[0],pl=(G.plat||[]).map(k=>CATS[k]).filter(Boolean);
+ scan(){if(G.off>=0||sxOpen().some(x=>x.k=="out"))return[];return[{key:"out",sc:G.home,w:3,cool:3,go:()=>STY.out.mk()}]},
+ mk(){const ex=sxOpen().find(x=>x.k=="out");if(ex)return null;const lost=G.me.lost||0,j=G.sx.jr.find(x=>x.beat=="government")||G.sx.jr[0],pl=(G.plat||[]).map(k=>CATS[k]).filter(Boolean);
   const t=sxMake("out",G.home,{j:{k:"j",id:j.id}},{n:0},`You hold no office. ${lost?`You have lost ${lost} race${lost>1?"s":""}.`:""} Standing now comes from the slow work: party colleagues who remember you, community groups that trust you, reporters who quote you. None of it is automatic.`,{});sxLog(t,"The seat belongs to someone else. The next election is the next chance.");return t},
  urgent:()=>false,step(s){if(G.off>=0)sxEnd(s,"You are back in office.");else if(G.n.q-s.t0>=4)sxEnd(s,`The off-year ended: you did ${s.act.length} thing${s.act.length==1?"":"s"} to rebuild.`)},
  ask(s){if(G.off>=0)return null;const opts=[];

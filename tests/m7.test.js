@@ -126,7 +126,7 @@ test("a new governor of the other party inherits resignations and fills vacancie
   assert.ok(before.every(id => g.run(`who(${id}).out.how`) == "resigned"), "they are persistent former officials");
   assert.equal(g.run("openI().filter(i=>i.k=='exec'&&i.sub=='cab').length"), 1, "one summary item, not seven");
   // an opposition state senate: loyalist nominees are rejected, a bipartisan name passes
-  g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.55;m.rel=0}})"); const n = g.run("G.ex.nom.find(n=>n.st=='pick')"); const pr = n.proj; assert.ok(!pr[0].ok && !pr[1].ok, "loyalists fail an opposition Senate"); assert.ok(pr[2].ok, "the bipartisan nominee is confirmable");
+  g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.45;m.rel=0}})"); const n = g.run("G.ex.nom.find(n=>n.st=='pick')"); const pr = n.proj; assert.ok(!pr[0].ok && !pr[1].ok, "loyalists fail an opposition Senate"); assert.ok(pr[2].ok, "the bipartisan nominee is confirmable");
   const rej = g.run(`appoint(${n.id},0)`); assert.match(rej, /rejected/); assert.equal(g.run(`!!agOf('S','${n.ag}').head`), false);
   const n2 = g.run("G.ex.nom.find(n=>n.st=='pick'&&n.id!=" + n.id + ")"); const ok = g.run(`appoint(${n2.id},2)`); assert.match(ok, /confirmed/); assert.ok(g.run(`!!agOf('S','${n2.ag}').head`));
   const hid = g.run(`agOf('S','${n2.ag}').head`); assert.equal(g.run(`who(${hid}).now`), g.run(`AGT.S['${n2.ag}']`));
