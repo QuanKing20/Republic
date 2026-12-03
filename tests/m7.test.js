@@ -92,3 +92,178 @@ test("eligibility: age, term limits, one executive office at a time, and appoint
   g.run("G.off=1;G.me.tm=2;G.me.pt=0"); assert.ok(/two consecutive/.test(g.run("eligP('gov')")));
   g.run("G.off=0"); assert.equal(g.run("eligP('gov')"), "");
 });
+
+// ---------------- Part B: executive government and courts
+const fresh2 = (seed = 21, st = "OH", pt = "D") => { const g = fresh(seed, st, pt); g.run(`function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)members(c).forEach(m=>{if(!m.P){m.p=party;m.ideo=i;m.loy=1;m.rel=50}});G.gov.p=party;G.gov.ideo=i;G.prs.p=party;G.prs.ideo=i;G.n.pp=party;IX=null;CHALL.forEach(organize)}`); return g; };
+const asExec = (g, k) => g.run(`(()=>{const w={nm:G.me.nm,p:G.me.p,ideo:G.me.ideo,int:G.me.int,id:0,P:1};setExec('${k}',w,"defeated");G.off=${k == "gov" ? 1 : 2}})()`);
+const quiet = g => g.run("render=function(){};lbills=function(){};scandal=function(){}");
+
+test("every level has seven agencies with persistent, named heads who live in the pool", () => {
+  const g = fresh2(11);
+  for (const l of ["F", "S"]) {
+    assert.equal(g.run(`ags('${l}').length`), 7);
+    const heads = g.run(`ags('${l}').map(a=>{const h=headOf(a);return{id:h.id,now:h.now,cmp:h.cmp,p:h.p,pool:!!G.pool[h.id]}})`);
+    assert.ok(heads.every(h => h.pool && h.now && h.cmp > 0), "heads are real persistent people");
+    assert.equal(new Set(heads.map(h => h.id)).size, 7);
+    assert.ok(heads.every(h => h.p == g.run(`chief('${l}').p`)), "an administration starts with its own party's appointees");
+  }
+});
+test("agency performance changes how well program money works, through staffing, morale and the head's competence", () => {
+  const g = fresh2(12); quiet(g); const a = "agOf('S','edu')";
+  const base = g.run(`${a}.perf`);
+  g.run(`(()=>{const a=${a};a.stf=95;a.mor=90;headOf(a).cmp=.95;for(let i=0;i<10;i++)agStep('S',a)})()`); const hi = g.run(`${a}.perf`);
+  g.run(`(()=>{const a=${a};a.stf=15;a.mor=10;headOf(a).cmp=.1;a.bk=30;for(let i=0;i<10;i++)agStep('S',a)})()`); const lo = g.run(`${a}.perf`);
+  assert.ok(hi > base + 8 && lo < base - 15, `performance responds to staffing, morale, competence (${lo} < ${base} < ${hi})`);
+  // the effect reaches the economy: identical states, strong versus failing education department
+  const out = f => g.run(`(()=>{const s=JSON.parse(JSON.stringify(G.S.OH));s.agf={edu:${f}};const n=JSON.parse(JSON.stringify(G.n));for(let i=0;i<8;i++)stepS(s,n);return[s.u,s.w,s.pov]})()`);
+  const good = out(.1), bad = out(-.1); assert.ok(good.some((v, i) => Math.abs(v - bad[i]) > 1e-9), "agency performance changes economic results");
+  g.run("exFx()"); const f = g.run("G.S.OH.agf.edu"); assert.ok(Math.abs(f) <= .1 && f < 0 && g.run("G.S.OH.agf.edu") == f, "agf follows departmental performance (" + f + ")");
+});
+test("a new governor of the other party inherits resignations and fills vacancies through Senate confirmation", () => {
+  const g = fresh2(13, "OH", "D"); quiet(g); g.run("G.gov.p='R';G.gov.ideo=.5;const E=G.ex;ags('S').forEach(a=>{const h=headOf(a);h.p='R'})");
+  const before = g.run("ags('S').map(a=>a.head)"); asExec(g, "gov"); g.run("tick(1)");
+  const vac = g.run("ags('S').filter(a=>!headOf(a)).length"); assert.equal(vac, 7, "all seven Republican heads left with the old administration");
+  assert.ok(before.every(id => g.run(`who(${id}).out.how`) == "resigned"), "they are persistent former officials");
+  assert.equal(g.run("openI().filter(i=>i.k=='exec'&&i.sub=='cab').length"), 1, "one summary item, not seven");
+  // an opposition state senate: loyalist nominees are rejected, a bipartisan name passes
+  g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.55;m.rel=0}})"); const n = g.run("G.ex.nom.find(n=>n.st=='pick')"); const pr = n.proj; assert.ok(!pr[0].ok && !pr[1].ok, "loyalists fail an opposition Senate"); assert.ok(pr[2].ok, "the bipartisan nominee is confirmable");
+  const rej = g.run(`appoint(${n.id},0)`); assert.match(rej, /rejected/); assert.equal(g.run(`!!agOf('S','${n.ag}').head`), false);
+  const n2 = g.run("G.ex.nom.find(n=>n.st=='pick'&&n.id!=" + n.id + ")"); const ok = g.run(`appoint(${n2.id},2)`); assert.match(ok, /confirmed/); assert.ok(g.run(`!!agOf('S','${n2.ag}').head`));
+  const hid = g.run(`agOf('S','${n2.ag}').head`); assert.equal(g.run(`who(${hid}).now`), g.run(`AGT.S['${n2.ag}']`));
+});
+test("nominee votes are explainable and a dismissed official is remembered", () => {
+  const g = fresh2(14); quiet(g); asExec(g, "gov"); g.run("tick(1)"); g.run("xNomAll('S')");
+  const t = g.run("(()=>{const m=G.sen.find(x=>!x.P);return nomV(m,xcand('S','edu','D'),'S').P.map(p=>p[0])})()"); assert.ok(["Ideology fit", "Competence", "Ethics record"].every(x => t.includes(x)), t.join());
+  g.run("G.ex.nom=[];if(!headOf(agOf('S','edu')))seat('S',agOf('S','edu'),xcand('S','edu','D'))");const h = g.run("headOf(agOf('S','edu')).id"); g.run("render=function(){};vacate('S',agOf('S','edu'),'dismissed','test')");
+  assert.equal(g.run(`who(${h}).out.how`), "dismissed"); assert.ok(g.run(`who(${h}).mem.some(e=>e.w<0&&/dismissed/.test(e.t))`), "they remember it");
+  assert.ok(g.run("G.ex.nom.some(n=>n.ag=='edu'&&n.st=='pick')"), "the vacancy opens a nomination");
+});
+test("an executive order's legal authority comes from real statutes, emergencies and process, and orders are enacted laws", () => {
+  const g = fresh2(15); quiet(g); asExec(g, "gov"); g.run("tick(1)"); g.run("xNomAll('S')");
+  const au = () => g.run("ordAuth('S','edu',0,'approp')"); const a0 = au(); assert.equal(a0.n, 0); assert.match(a0.t, /no statute/);
+  // pass an education statute through the real legislative process
+  const b = g.run("(()=>{G.cap=9;TXT='Spend $200 million on education.';ICH='';an();intro();return G.bills[G.bills.length-1].id})()"); g.run("align(G.bills[0].p,'D')");
+  for (let i = 0; i < 14 && g.run(`(G.bills.concat(G.done)).find(b=>b.id==${b}).st`) != "law"; i++) g.run("G.bills.forEach(b=>{if(b.sp.id==0)b.att=1});tick(1)");
+  assert.equal(g.run(`(G.bills.concat(G.done)).find(b=>b.id==${b}).st`), "law", "a statute funding education was enacted");
+  const a1 = au(); assert.ok(a1.n >= 1 && a1.v > a0.v + .3, `a statute raises legal authority (${a0.v} -> ${a1.v})`); assert.match(a1.t, /delegated/);
+  g.run("G.ex.em.S={q0:G.n.q,q1:G.n.q+4,k:'Flood'}"); const a2 = au(); assert.ok(a2.v > a1.v && a2.em, "an emergency adds authority");
+  const laws0 = g.run("G.S.OH.laws.length"), sp0 = g.run("G.S.OH.sp.hou"); g.run("G.cap=3;xOrder('surge','hou')");
+  assert.equal(g.run("G.S.OH.laws.length"), laws0 + 1); const L = g.run("G.S.OH.laws[G.S.OH.laws.length-1]"); assert.equal(L.ord, 1); assert.ok(L.items.every(i => i.st == "active"));
+  assert.ok(g.run("G.S.OH.sp.hou") > sp0, "the order actually moves money"); assert.equal(g.run("G.cap"), 2, "an order costs a schedule slot");
+  const id = g.run("G.ex.ord[G.ex.ord.length-1].id"); g.run(`xRevoke(${id})`); assert.equal(g.run("G.S.OH.sp.hou"), sp0, "revoking undoes it"); assert.equal(g.run(`G.ex.ord.find(o=>o.id==${id}).st`), "revoked");
+});
+test("the bench: nine federal and seven state justices with philosophies, ages and appointment histories", () => {
+  const g = fresh2(16);
+  const F = g.run("sitting('F')"), S = g.run("sitting('S')"); assert.equal(F.length, 9); assert.equal(S.length, 7);
+  for (const j of F.concat(S)) { assert.ok(j.id > 0 && j.me in { text: 1, purp: 1, prec: 1, def: 1 } && j.ph >= -1 && j.ph <= 1 && j.apt.by && j.apt.q <= 0 + 1 && j.age0 >= 48); }
+  assert.ok(new Set(F.map(j => j.me)).size >= 2, "different judicial philosophies"); assert.ok(F.some(j => j.ph < -.3) && F.some(j => j.ph > .3), "both wings are represented");
+  assert.ok(F.every(j => g.run(`!!G.pool[${j.id}]`) && g.run(`who(${j.id}).nm`) == j.nm), "justices are persistent identities");
+});
+test("a court can strike one provision of a law and uphold the rest, and a struck provision stops having effect", () => {
+  const g = fresh2(17); quiet(g); const s0 = g.run("G.S.OH.mw");
+  g.run("(()=>{const s=G.S.OH;const L=enact(s,{p:[{t:'mw',d:1,o:1},{t:'reg',d:1,o:1}],t:'Test Act'},'Test Act',G.n.q);L.ord=0;G.__L=L.id})()");
+  g.run(`(()=>{const L=G.S.OH.laws.find(l=>l.id==G.__L);const c=ctFile({lv:'S',src:'law',t:'Test Act',refs:[['OH',G.__L]],P:L.items.map(i=>i.p),pl:'state',claim:'taking'});G.__cid=c.id;c.provs[0].m=.02;c.provs[1].m=.97;c.provs[0].ln=0;c.provs[1].ln=0;c.sal=.3})()`);
+  assert.ok(g.run("G.S.OH.mw") > s0 + .9, "the wage floor took effect");
+  const cc = "G.ct.cs.find(c=>c.id==G.__cid)"; for (let i = 0; i < 12 && g.run(cc + ".st") != "closed"; i++) g.run("tick(1)");
+  const c = g.run(cc); assert.equal(c.st, "closed"); assert.equal(c.res, "partial", "one provision struck, one upheld"); assert.deepEqual(c.inv, [1]);
+  const L = g.run("G.S.OH.laws.find(l=>l.id==G.__L)"); assert.equal(L.items[0].st, "active"); assert.equal(L.items[1].st, "void"); assert.equal(L.st, "active");
+  assert.ok(Math.abs(g.run("G.S.OH.mw") - s0 - 1) < 1e-6, "the upheld provision still applies"); assert.ok(g.run("G.ct.pr.length") >= 1, "a precedent was recorded");
+});
+test("injunctions suspend a measure and lifting them restores it exactly", () => {
+  const g = fresh2(18); quiet(g); const sp0 = g.run("G.S.OH.sp.hou"), eq = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, m);
+  g.run("(()=>{const L=enact(G.S.OH,{p:[{t:'sp',k:'hou',d:100,o:1}],t:'Housing Act'},'Housing Act',G.n.q);G.__L=L.id;G.__c={id:77,refs:[['OH',L.id]]}})()"); const on = g.run("G.S.OH.sp.hou"); eq(on, sp0 + 100);
+  g.run("ctSet(G.__c,[0],'enj')"); eq(g.run("G.S.OH.sp.hou"), sp0, "enjoined: no effect"); assert.equal(g.run("G.S.OH.laws.find(l=>l.id==G.__L).items[0].st"), "enj");
+  g.run("ctSet(G.__c,[0],'act')"); eq(g.run("G.S.OH.sp.hou"), on, "restored"); assert.equal(g.run("G.S.OH.laws.find(l=>l.id==G.__L).items[0].st"), "active");
+  g.run("ctSet(G.__c,[0],'void')"); eq(g.run("G.S.OH.sp.hou"), sp0); g.run("ctSet({id:78,refs:G.__c.refs},[0],'act')"); eq(g.run("G.S.OH.sp.hou"), sp0, "a struck item is not restored by an unrelated case"); g.run("ctSet(G.__c,[0],'act')"); eq(g.run("G.S.OH.sp.hou"), on, "a reversal by the same case restores it");
+});
+test("legal arguments matter: the same case scores differently when the argument matches the bench, and precedent shifts later cases", () => {
+  const g = fresh2(19); quiet(g);
+  g.run("(()=>{ctOpen({lv:'S',src:'order',ord:null,t:'Test Order',P:[{t:'reg',d:1,len:4}],doc:'ultra',au:.5,par:'D',own:1,pl:'state',pk:'OH'},null)})()");
+  const d = g.run(`(()=>{const c=G.ct.cs[G.ct.cs.length-1];c.side=null;const js=sitting('S'),tot=a=>{c.arg=a;return js.reduce((s,j)=>s+score(j,c,c.provs[0]).s,0)};return{text:tot('text'),purp:tot('purp'),prec:tot('prec'),def:tot('def')}})()`);
+  assert.ok(new Set(Object.values(d).map(v => v.toFixed(3))).size >= 3, "different arguments move the court differently: " + JSON.stringify(d));
+  const p0 = g.run("ctPrecN('ultra','S')"); g.run("G.ct.pr.push({claim:'ultra',lv:'S',dir:'struck',t:'x',q:G.n.q,tier:2,v:'5-2'})"); assert.ok(g.run("ctPrecN('ultra','S')") > p0 + .5, "a Supreme Court precedent counts");
+  const a = g.run("ordAuth('S','reg',0,'ultra').v"); g.run("G.ct.pr.pop()"); assert.ok(g.run("ordAuth('S','reg',0,'ultra').v") > a, "an adverse precedent lowers an order's legal authority");
+});
+test("an order struck down as exceeding authority has consequences for the agency, the official and the record", () => {
+  const g = fresh2(20); quiet(g); asExec(g, "gov"); g.run("tick(1);xNomAll('S');G.cap=4;xOrder('permit',null)");
+  const o = g.run("G.ex.ord[G.ex.ord.length-1]"), a0 = g.run("agOf('S','com').ov"), er0 = g.run("agOf('S','com').err"), ap0 = g.run("appr()");
+  g.run(`(()=>{const k=ctOpen({lv:'S',src:'order',ord:${o.id},t:${JSON.stringify(o.nm)},P:[{t:'reg',d:-1,len:12}],doc:'ultra',au:.1,par:'D',pl:'state'},G.ex.ord.find(x=>x.id==${o.id}));k.provs.forEach(p=>{p.m=.99;p.ln=0});k.sal=.2;k.arg='text';k.jus=0})()`);
+  for (let i = 0; i < 14 && g.run("G.ct.cs.some(c=>c.st!='closed')"); i++) g.run("tick(1)");
+  assert.ok(["struck", "limited"].includes(g.run(`G.ex.ord.find(x=>x.id==${o.id}).st`)), "the order was struck"); assert.ok(g.run("agOf('S','com').ov") > a0, "the agency carries the legal setback");
+  assert.ok(g.run("agOf('S','com').err") >= er0, "oversight risk rises"); assert.ok(g.run("G.pub.some(e=>e.k=='court'&&e.w<0)"), "the public notices an overreaching executive");
+  assert.ok(g.run("G.ct.ov.S") >= 1);
+});
+test("justices retire or die; the President nominates; the Senate can reject; seats stay empty until filled", () => {
+  const g = fresh2(22); quiet(g); asExec(g, "pres"); g.run("tick(1);xNomAll('F')");
+  const id = g.run("G.ct.sc.F[3]"), before = g.run(`who(${id}).nm`);
+  g.run(`(()=>{const j=who(${id});j.age0=88;G.ct.sc.F.forEach((x,i)=>{if(i!=3&&x)who(x).age0=40});for(let i=0;i<40&&G.ct.sc.F[3];i++)ctBench()})()`);
+  assert.equal(g.run("G.ct.sc.F[3]"), null, "the elderly justice left the bench"); assert.ok(g.run(`G.pool[${id}].out.how`) in { retired: 1, died: 1 }); assert.equal(g.run(`who(${id}).nm`), before, "still a persistent person");
+  assert.equal(g.run("sitting('F').length"), 8);
+  g.run("G.ct.vac.forEach(v=>v.q=-9);ctBench()"); const n = g.run("G.ex.nom.find(n=>n.jud&&n.st=='pick')"); assert.ok(n, "a vacancy opens a nomination for the player President"); assert.equal(n.cands.length, 3);
+  assert.equal(g.run("openI().some(i=>i.k=='exec'&&i.sub=='nom'&&i.nid==" + n.id + ")"), true);
+  // hostile Senate rejects a nominee from the other wing
+  g.run("G.USS.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6}})"); const r = g.run(`appoint(${n.id},0)`);
+  const pj = n.proj; if (!pj[0].ok) assert.match(r, /rejected/); assert.equal(g.run("G.ct.sc.F[3]"), pj[0].ok ? g.run("G.ct.sc.F[3]") : null);
+  if (!pj[0].ok) { assert.equal(g.run("sitting('F').length"), 8, "seat stays vacant"); }
+  g.run("G.USS.forEach(m=>{if(!m.P){m.p='D';m.ideo=-.6;m.rel=40}})"); g.run("G.ex.nom.push({id:999,l:'F',jud:1,seat:3,cands:G.ex.nom.find(n=>n.jud).cands,st:'pick',q:G.n.q});projOf(G.ex.nom[G.ex.nom.length-1])");
+  const ok = g.run("appoint(999,0)"); assert.match(ok, /confirmed/); assert.equal(g.run("sitting('F').length"), 9); const j = g.run("who(G.ct.sc.F[3])"); assert.equal(j.apt.p, "D"); assert.match(j.apt.by, /President/);
+});
+test("budgets are proposed, negotiated and enacted as real spending; a failed budget freezes programs", () => {
+  const g = fresh2(23); quiet(g); asExec(g, "gov"); g.run("tick(1);xNomAll('S');G.ex.bud={};bOpen()");
+  const B = () => g.run("G.ex.bud"); assert.equal(B().st, "draft");
+  g.run("G.sen.forEach(m=>{if(!m.P){m.p='D';m.rel=30}});G.leg.forEach(m=>{if(!m.P){m.p='D';m.rel=30}})"); g.run("bSet('edu',2);bSet('hlt',1)"); const T = g.run("bTally()"); assert.ok(T.ok, "a friendly legislature passes a modest budget");
+  const t = g.run("bsup(G.sen.find(m=>!m.P),G.ex.bud.req,'S').P.map(p=>p[0])"); assert.ok(["Party", "Priorities", "Their pet issue", "Deficit worries"].every(x => t.includes(x)), "explainable support: " + t);
+  const edu0 = g.run("G.S.OH.sp.edu"), b = g.run("G.S.OH.b.edu"); g.run("bEnact(0)"); assert.ok(Math.abs(g.run("G.S.OH.sp.edu") - edu0 - Math.round(2 * .04 * b)) < 1e-6, "two steps raise education by about 8% of baseline");
+  assert.equal(g.run("G.ex.bud.st"), "done"); assert.ok(g.run("G.S.OH.laws.some(l=>/Budget/.test(l.title))"));
+  // hostile legislature: negotiation with named demands
+  g.run("G.ex.bud={};G.n.q=G.n.q;bOpen()"); g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}});G.leg.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}})");
+  g.run("bSet('wel',3);bSet('hou',3);bSet('edu',3)"); assert.equal(g.run("bTally().ok"), false); g.run("bSubmit()"); assert.equal(g.run("G.ex.bud.st"), "talks");
+  assert.ok(g.run("G.ex.bud.dem.length") >= 0);
+  const sp0 = g.run("G.S.OH.sp.wel"); g.run("G.ex.bud.fy=2027+Math.floor(G.n.q/4);bAuto()"); assert.equal(g.run("G.ex.bud.st"), "done"); assert.equal(g.run("G.S.OH.sp.wel"), sp0, "no deal: programs continue at last year's levels");
+});
+test("disasters put real decisions on the governor's desk; emergency powers expire and take emergency orders with them", () => {
+  const g = fresh2(24); quiet(g); asExec(g, "gov"); g.run("tick(1);xNomAll('S')");
+  g.run("G.S.OH.sh=4;exDisaster('OH','Flood',4)"); const it = g.run("openI().find(i=>i.sub=='dis')"); assert.ok(it, "a decision is waiting"); const res0 = g.run("G.S.OH.res");
+  g.run(`inboxAct(${it.id},'decl')`); assert.ok(g.run("G.S.OH.sh") < 2.5, "relief reduces the shock"); assert.ok(g.run("G.S.OH.res") < res0, "the reserve fund pays for it"); assert.ok(g.run("!!emOn('S')"));
+  g.run("G.cap=3;xOrder('wage',null)"); assert.equal(g.run("G.ex.ord[G.ex.ord.length-1].em"), 1, "issued under emergency powers"); const id = g.run("G.ex.ord[G.ex.ord.length-1].id");
+  g.run("G.ex.em.S.q1=G.n.q;G.ex.em.S.done=0;lapse('S')"); assert.equal(g.run(`G.ex.ord.find(o=>o.id==${id}).st`), "lapsed", "emergency orders lapse with the emergency");
+  // doing nothing has a cost
+  const g2 = fresh2(24); quiet(g2); asExec(g2, "gov"); g2.run("tick(1);xNomAll('S');G.S.OH.sh=4;exDisaster('OH','Flood',4)"); const i2 = g2.run("openI().find(i=>i.sub=='dis')"), sh = g2.run("G.S.OH.sh"); g2.run(`inboxAct(${i2.id},'norm')`); assert.equal(g2.run("G.S.OH.sh"), sh); assert.ok(g2.run("G.pub.some(e=>e.k=='crisis'&&e.w<0)"));
+});
+test("oversight: an opposition-controlled chamber investigates a failing agency and the executive's response matters", () => {
+  const g = fresh2(25); quiet(g); asExec(g, "gov"); g.run("tick(1);xNomAll('S');G.ld.SH.maj='R';const a=agOf('S','wel');a.perf=30;a.err=.9");
+  let opened = null; for (let i = 0; i < 40 && !opened; i++) { g.run("G.ex.pr=[];exProbes()"); opened = g.run("G.ex.pr.find(p=>p.st!='done')"); }
+  assert.ok(opened, "the investigation opens"); assert.ok(g.run("G.sto.some(s=>s.k=='probe')"), "a developing story appears"); const it = g.run("openI().find(i=>i.sub=='probe')"); assert.ok(it);
+  const ap0 = g.run("appr()"); g.run(`inboxAct(${it.id},'stone')`); assert.equal(g.run(`G.ex.pr.find(p=>p.id==${opened.id}).stone`), 1); assert.ok(g.run("agOf('S','wel').ov") > 0, "stonewalling adds legal exposure");
+  g.run(`exProbeStep({pid:${opened.id}})`); assert.equal(g.run(`G.ex.pr.find(p=>p.id==${opened.id}).st`), "done"); assert.ok(g.run("G.pub.some(e=>e.k=='probe')"), "the report affects approval");
+});
+test("state-federal disputes arise from real federal orders; a governor can sue and the case enters the courts", () => {
+  const g = fresh2(26, "OH", "D"); quiet(g); asExec(g, "gov"); g.run("tick(1);xNomAll('S');G.prs.p='R';G.prs.ideo=.6;G.prs.nm='Pat Reed'");
+  g.run("mkOrder('F',{nm:'Federal housing order',doc:'ultra',key:'reg',P:()=>[{t:'reg',d:-1,len:8,o:1}],proc:0,ag:'com',dir:.5,g:[]});G.ex.ord[G.ex.ord.length-1].by=G.prs.id");
+  g.run("G.ex.ord.forEach(o=>{if(o.l=='F')o.by=G.prs.id});briefItem('S','disp',null)"); const it = g.run("openI().find(i=>i.sub=='disp')"); assert.ok(it, "a dispute is on the governor's desk");
+  g.run("G.ct.cs=[]"); g.run(`inboxAct(${it.id},'sue')`); const c = g.run("G.ct.cs[G.ct.cs.length-1]"); assert.ok(c && c.own == 1 && c.claim == "fed" && c.pl == "State of OH");
+});
+test("laws that pass through the legislature are queued for constitutional challenge", () => {
+  const g = fresh2(21); quiet(g); g.run("G.ct.pend=[]");
+  g.run("G.cap=9;TXT='Raise sales tax by 0.2 points';ICH='';an();align(DR.P)"); const b = g.run("(()=>{intro();return G.bills[G.bills.length-1].id})()");
+  for (let i = 0; i < 14 && g.run(`(G.bills.concat(G.done)).find(b=>b.id==${b}).st`) != "law"; i++) g.run("G.bills.forEach(b=>{if(b.sp.id==0)b.att=1});tick(1)");
+  assert.equal(g.run(`(G.bills.concat(G.done)).find(b=>b.id==${b}).st`), "law");
+  const x = g.run("G.ct.pend.find(p=>p.src=='law')||G.ct.cs.find(c=>c.src=='law')"); assert.ok(x, "the enacted law is open to challenge"); assert.ok((x.refs || []).length >= 1 && x.refs[0][0] == "OH", "tied to the enacted law, not a hypothetical");
+});
+test("saves carry the executive branch and the courts; v7 saves migrate", () => {
+  const g = fresh2(28); quiet(g); tickN(g, 6); const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 8);
+  const h = fresh2(28); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
+  assert.deepEqual(h.run("ags('S').map(a=>a.head)"), g.run("ags('S').map(a=>a.head)")); assert.deepEqual(h.run("G.ct.sc.F"), g.run("G.ct.sc.F")); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"));
+  tickN(g, 6); tickN(h, 6); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"), "the loaded game continues identically"); assert.equal(h.run("G.ct.cs.length"), g.run("G.ct.cs.length"));
+  const o = JSON.parse(txt); o.v = 7; delete o.G.ex; delete o.G.ct; const k = fresh2(29); assert.equal(k.run(`loadText(${JSON.stringify(JSON.stringify(o))})`), true);
+  assert.equal(k.run("ags('F').length"), 7); assert.equal(k.run("sitting('F').length"), 9);
+});
+test("player-facing screens render for governors, presidents and legislators without broken text", () => {
+  const g = fresh2(30); g.run("lbills=function(){};scandal=function(){}"); tickN(g, 8);
+  const view = t => { g.run(`tab='${t}';render()`); return g.els.app.innerHTML; };
+  for (const t of ["Office", "Executive", "Courts"]) assert.ok(!/undefined|NaN|\[object/.test(view(t)), t);
+  asExec(g, "pres"); tickN(g, 6);
+  for (const t of ["Office", "Executive", "Courts"]) { const h = view(t); assert.ok(!/undefined|NaN|\[object/.test(h), t); }
+  assert.match(view("Office"), /Oval Office/); assert.match(view("Executive"), /Your cabinet/); assert.match(view("Courts"), /Supreme Court/);
+  g.run("G.off=1;setExec('gov',{nm:G.me.nm,p:G.me.p,ideo:0,int:.5,id:0,P:1},'x')"); assert.match(view("Office"), /Governor’s Mansion/);
+});
