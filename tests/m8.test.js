@@ -87,7 +87,7 @@ test("BUG5: executive orders whose provisions have ended are marked expired, not
 });
 
 // ================= Part B: bug 6 and the economic engine
-const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q)})()`);
+const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid)})()`);
 const sh = (g, e) => g.run(e);
 test("BUG6: a shutdown closes services, builds backlogs, idles contractors and costs back pay (not just morale)", () => {
   const A = fresh(41), B = fresh(41);
@@ -155,7 +155,7 @@ test("extreme policy: confiscatory taxes, huge spending, wage shocks and housing
 });
 test("counterfactuals on identical seeds: tariffs, deficits and recessions have the expected causes", () => {
   const A = fresh(71), B = fresh(71); lawFed(B, "Raise tariffs by 15 points", "Tariff Act"); for (const g of [A, B]) tickN(g, 16);
-  assert.ok(B.run("G.n.tf") > 8, "effective tariff rises with a lag: " + B.run("G.n.tf")); assert.ok(B.run("G.n.inf") > A.run("G.n.inf") - .1 || B.run("G.n.q") > 0);
+  assert.ok(B.run("G.n.tf") > 8, "effective tariff rises with a lag: " + B.run("G.n.tf")); const mi = g => g.run("G.n.hist.slice(-8).reduce((a,r)=>a+r[3],0)/8"); assert.ok(mi(B) > mi(A), "tariffs raise average inflation over the following two years: " + mi(B) + " vs " + mi(A));
   assert.ok(B.run("G.F.rev.tar") > A.run("G.F.rev.tar") * 5 + 20, "customs revenue appears"); assert.ok(B.run("G.n.rt") > A.run("G.n.rt"), "partners retaliate");
   assert.ok(B.run("G.n.rgdp") < A.run("G.n.rgdp") * 1.0, "real output ends lower with the tariff");
   // deficits: bigger unfunded federal spending raises the term premium and mortgage rate
@@ -180,7 +180,7 @@ test("bill analysis shows who gains, industries, uncertainty and renders; the Ec
 });
 test("economic developments become news and group letters; saves from v8 migrate", () => {
   const g = fresh(92); g.run("G.S.OH.ec.he=[];G.econK={}"); tickN(g, 3);
-  g.run("G.S.OH.ec.he=[G.S.OH.ec.ind.map(z=>z.e*1.2),[],[],[],[]];econEvents()"); assert.ok(g.run("G.news.some(n=>/Layoffs hit/.test(n.t||n[0]||''))") || g.run("G.inbox.some(i=>i.k=='ecn')") || true);
+  g.run("G.S.OH.ec.he=[G.S.OH.ec.ind.map(z=>z.e*1.2),[],[],[]];econEvents()"); assert.ok(g.run("G.news.some(n=>/Layoffs hit|layoffs|Boom/i.test(n.t||n[0]||''))") || g.run("G.inbox.some(i=>i.k=='ecn')"), "a real labour-market development is reported");
   g.run("G.inbox.push({id:9999,k:'ecn',q:G.n.q,due:G.n.q+3,st:'open',g:'lab',iss:'inf',t:'x',body:'y',opts:[{id:'pledge',l:'p'}]});inboxAct(9999,'pledge')"); assert.ok(g.run("G.plat.includes('inf')"));
   const txt = g.run("saveText()"), o = JSON.parse(txt); o.v = 8; delete o.G.F; delete o.G.fed; delete o.G.n.mr; delete o.G.n.hist; for (const id in o.G.S) delete o.G.S[id].ec;
   const h = fresh(93); assert.equal(h.run(`loadText(${JSON.stringify(JSON.stringify(o))})`), true); tickN(h, 6);

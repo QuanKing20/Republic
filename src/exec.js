@@ -65,7 +65,7 @@ function ordAuth(l,key,proc,doc){const n=statSupport(l,key),em=emOn(l),pa=ctPrec
  const v=cl(.26+(n>0?.4:0)+(n>1?.08:0)+(em?.25:0)+(proc?.15:0)+pa,.05,.97);
  return{v,n,em:!!em,t:n>0?`delegated by ${n} enacted provision${n>1?"s":""}`:em?"emergency powers":"no statute covers this; inherent powers only"}}
 function mkOrder(l,o){const E=G.ex,c=chief(l),au=ordAuth(l,o.key,o.proc,o.doc),refs=[],sts=o.only?[o.only]:l=="F"?Object.keys(G.S):[G.home];
- for(const id of sts){const s=G.S[id];s.laws=s.laws||[];const L=enact(s,{p:o.P(s),t:o.nm},(l=="F"?"[Federal] ":"")+o.nm,G.n.q);L.ord=1;refs.push([id,L.id])}
+ const fid=G.lid;for(const id of sts){const s=G.S[id];s.laws=s.laws||[];const L=enact(s,{p:o.P(s),t:o.nm},(l=="F"?"[Federal] ":"")+o.nm,G.n.q,fid);L.ord=1;refs.push([id,L.id])}
  const r={id:E.oid++,nm:o.nm,l,by:c.P?0:c.id,q:G.n.q,au:au.v,bs:au.t,doc:o.doc,proc:o.proc?1:0,ag:o.ag||null,refs,st:"active",kind:o.kind||"order",key:o.key,dir:o.dir,em:au.em?1:0,g:o.g||[]};
  E.ord.push(r);if(E.ord.length>60)E.ord=E.ord.filter(x=>x.st=="active").concat(E.ord.filter(x=>x.st!="active").slice(-20));
  const a=o.ag?agOf(l,o.ag):null,h=a&&headOf(a);if(h){const gap=Math.abs(h.ideo-(o.dir||0));if(gap>.9){a.mor=Math.max(0,a.mor-7);if(hn(h.id,G.n.q)<.3)a.mor=Math.min(a.mor,22)}else if(gap<.4)a.mor=Math.min(100,a.mor+3)}

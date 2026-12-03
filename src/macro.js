@@ -22,7 +22,7 @@ function natStep(n){natInit(n);const F=G.F,f=G.fed;fedTick();
  n.sk*=.8;n.pr=cl(.96*n.pr+.05*gs(),-1.2,1.2);
  const imp=F?(F.def-(F.dl==null?F.def:F.dl))*.35:0,real=n.r-n.inf;
  // demand: persistence + noise - monetary tightness + fiscal impulse - tariffs - credit crunch
- n.gap=.82*n.gap+.75*gs()-.25*Math.max(0,n.r-4.5)+imp-.045*n.tf*(1+.6*n.rt)-2.2*Math.max(0,1-n.cr)-.25*n.sk;
+ n.gap=.82*n.gap+.75*gs()-.25*Math.max(0,n.r-4.5)+imp-.013*n.tf*(1+.6*n.rt)-2.2*Math.max(0,1-n.cr)-.25*n.sk;
  n.inf=cl(n.inf+.15*(2+.45*n.gap+.55*n.sk+.11*n.tf*(1-.3*n.rt)+.06*(F?F.tpx||0:0)-n.inf)+.05*gs(),.2,9);
  // the Fed: Taylor-type rule shifted by the chair's lean; smoothing
  const tgt=1+1.4*n.inf+.4*n.gap+.6*f.hawk;n.r=cl(.85*n.r+.15*tgt,.25,12);

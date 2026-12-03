@@ -83,7 +83,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  let Ytot=0,Ctot=0,Stot=0,Dsr=0,Hard=0,fedPc=0;const ft={inc:0,pay:0,corp:0,exc:0};
  for(let c=0;c<5;c++){const z=hh[c],em=1-QS.le[c]*(s.u-ec.u0)/(100-ec.u0)*Em;
   const lab=5*L*QS.lsh[c]*em*(1+(c<2?.9*bd*.12:0)),cap=5*K*QS.ksh[c],trn=5*(QS.tSS[c]*ssPc+QS.tWel[c]*welPc)+5*(X.cp||0)*(c==0?.6:c==1?.4:0)+(X.co||0),gross=lab+cap+trn;
-  const sT=5*y(s)*(QS.wInc[c]*incR+QS.wSal[c]*salR+QS.wProp[c]*propR+QS.wCorp[c]*corpR),fT=5*y(s)*(QS.wInc[c]*FB.inc*F.inc/100+QS.wPay[c]*FB.pay*F.pay/100+QS.wCorp[c]*FB.corp*F.corp/100*s.inv+QS.wSal[c]*FB.exc*F.exc/100+QS.wProp[c]*FB.prop*F.prop/100);
+  const sT=5*y(s)*(QS.wInc[c]*incR+QS.wSal[c]*salR+QS.wProp[c]*propR+QS.wCorp[c]*corpR)+5*((X.ri||[])[c]||0),fT=5*((X.fri||[])[c]||0)+5*y(s)*(QS.wInc[c]*FB.inc*F.inc/100+QS.wPay[c]*FB.pay*F.pay/100+QS.wCorp[c]*FB.corp*F.corp/100*s.inv+QS.wSal[c]*FB.exc*F.exc/100+QS.wProp[c]*FB.prop*F.prop/100);
   ft.inc+=.2*5*y(s)*QS.wInc[c]*FB.inc*F.inc/100;ft.pay+=.2*5*y(s)*QS.wPay[c]*FB.pay*F.pay/100;ft.corp+=.2*5*y(s)*QS.wCorp[c]*FB.corp*F.corp/100*s.inv;ft.exc+=.2*5*y(s)*(QS.wSal[c]*FB.exc*F.exc/100+QS.wProp[c]*FB.prop*F.prop/100);
   const disp=gross-sT-fT,svr=cl(QS.sv[c]+.012*(N.r-3.8)-.05*(1-ec.cons),-.1,.4),cons=disp*(1-svr);if(!z.Yb)z.Yb=disp;
   z.rd=Math.log(Math.max(1,disp)/(z.Yb*cpi))-QS.hb[c]*(hci-1)-.5*Math.log(ec.prod);const bo=QS.hb[c]*(ec.h0/H0)*hci*Math.exp(-z.rd*.5),dsr=z.db*irh/100,hard=1/(1+Math.exp(-((bo+dsr-.6)/.07)));
@@ -93,3 +93,6 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  s.pov=cl(100*Phi(ec.z0-(.65*hh[0].rd+.35*hh[1].rd)/SIGP),1.5,40);
  s.mood=cl(.5*s.mood+.5*(.5*(s.rwg-.5)-.6*s.du*4),-3,3);
  s.hd=Hard*100;ec.gdp=y(s)*2.6*s.pop/1000;Object.assign(R,{ut,ut2,Dn,wg,mig,gp,stress,bd,m,lwE,gr,ig,tb,hci,irh});ec.R=R;return R}
+
+// A consistent opening baseline: before the first quarter every state has real household incomes, taxes, GDP and hardship (computed on a copy so the live state is not advanced).
+function econBase(s){const c=JSON.parse(JSON.stringify(s));stepS(c,{...NATD(),u:s.u,h:s.h,aw:s.w});const e=s.ec,d=c.ec;e.hh=d.hh;e.gdp=d.gdp;e.ft=d.ft;e.hard=d.hard;e.dsr=d.dsr;e.sav=d.sav;e.disp=d.disp;e.fedPc=d.fedPc;s.hd=c.hd;s.rv=c.rv;s.tot=c.tot;s.why=c.why;e.led=d.led;e.R=d.R;return s}
