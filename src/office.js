@@ -223,6 +223,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
   else{G.grp[g].rel=cl(G.grp[g].rel-2,-100,100);done("You didn’t engage.")}}
  else if(it.k=="run"){if(oid=="yes"){G.run="seat";done("You announced your candidacy.");digest("You announced a comeback campaign.")}else done("You stayed out of it.")}
  else if(it.k=="sto"){storyAct(it,oid)}
+ else if(it.k=="camp"){campAct(it,oid)}
  else if(it.k=="fail"){if(oid=="refile"&&b)refile(b);else done("You moved on.")}
  render()}
 // when you do nothing, the item resolves by default (and sometimes that has a cost)
@@ -230,6 +231,7 @@ function expireInbox(){for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)c
   if(it.k=="ask"){const m=who(it.mid);if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);it.res="You never answered; they noticed."}
   else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);if(c&&(G.sal[c.iss]||0)>1)pub("silence",-.5,`${c.nm} wrote about ${CATS[c.iss]} and heard nothing`);it.res="Left unanswered."}
   else if(it.k=="grp"){G.grp[it.g].rel=cl(G.grp[it.g].rel-1,-100,100);it.res="Left unanswered."}
+  else if(it.k=="camp"){if(it.sub=="atk"&&G.camp){const s=cs(G.camp,G.me);s.fav=cl(s.fav-4,-60,60)}it.res="Left unanswered."}
   else if(it.k=="hear"){it.res="Your staff chose the witnesses."}
   else if(it.k=="sto")storyAct(it,"auto");else it.res="Passed without action."}}
 // ---- generators: each quarter a few things happen that are actually worth your attention
@@ -317,12 +319,6 @@ function officeTick(){budgetTick();CHALL.flatMap(members).forEach(m=>{if(!m.P&&m
  if(G.rep.k>=5)milestone("word5","Five promises kept: colleagues call you a person of your word")}
 function pollEx(){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g)=>a+g.rel/100*1.4,0);return[["Public record",s1*(appr()-50)/9],["Interest groups",s1*cl(gs2,-3.5,3.5)]]}
 // ---- NPC careers: ambitious legislators move up when a higher seat flips to their party
-function careerMoves(ch,pid0){const M=members(ch);let n=0;for(let i=0;i<M.length;i++){const m=M[i];if(m.P||m.id<pid0||(ch!="SS"&&ch!="USH")||(ch=="USH"&&m.st!=G.home))continue;
-  const c=G.leg.filter(x=>!x.P&&x.p==m.p&&x.obj.k=="higher"&&x.yrs>=2).sort((a,b)=>b.amb*(1+b.yrs/10)-a.amb*(1+a.yrs/10))[0];if(!c)continue;
-  const j=G.leg.indexOf(c);G.leg[j]=Object.assign(nmem(c.dl,c.p),{yrs:0});M[i]=Object.assign(c,{st:m.st,dist:m.dist,cls:m.cls,obj:{k:"policy",cat:c.cat,t:`is determined to pass ${CATS[c.cat]} reform`}});
-  const d=G.dl.find(x=>x.k=="endorse"&&x.mid==c.id&&x.st=="open");if(d){closeDeal(d,true);remember(c,"help",8,`you endorsed their run for the ${CHN[ch]}`,0)}
-  news(`State Rep. ${c.nm} wins ${CHN[ch]} seat`,`${c.nm} (${c.p}, ${c.job}) leaves the State House for the ${CHN[ch]}${d?"; you had endorsed them":""}.`);n++;if(n>=2)break}
- IX=null;return n}
 // ---- calendar and attention
 function calendar(){const e=[],q=G.n.q;
  for(const b of G.bills.filter(x=>x.sp.id==0&&!x.req)){if(b.hd&&b.hd>=q&&!b.hn)e.push([b.hd,`Hearing on ${b.t}`,"hear"]);if(b.fv&&b.fv>=q&&b.st=="calendar")e.push([b.fv,`Floor vote on ${b.t}`,"floor"]);if(b.st=="exec")e.push([q,`${b.t} awaits signature`,"exec"])}

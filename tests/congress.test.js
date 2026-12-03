@@ -148,13 +148,16 @@ test("whip count matches the roll call", () => {
   if (rc) assert.equal(rc.y, w.yy); else assert.ok(b.st == "committee" || b.st == "dead" || b.st == "calendar");
   g.run("G.cap=5"); draft(g, CHEAP); g.run("align(DR.P)"); const w2 = g.run("whip({...bv(DR,DR.P),id:DR.bid,sp:{id:0,p:G.me.p},def:0},'SH')"); assert.ok(w2.yy > 0);
 });
+// a player who has earned the right to run (laws, years, allies, leaders) with a campaign that cannot lose
+const earn = g => g.run(`(()=>{const me=G.me;me.acc=[1,2,3,4].map(i=>({q:0,t:"x"+i,iss:["edu"],ch:"SH"}));G.yrs=8;me.hi=1;CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p).slice(0,16).forEach(m=>remember(m,"help",90,"t",0));CHALL.forEach(c=>{const l=G.ld[c];[l.lead,l.min].forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",90,"t",0)})})})()`);
+const rig = g => g.run("(()=>{ensureCamp();const C=G.camp;C.hid.nz=60*(G.me.p=='D'?1:-1);C.hop[G.me.p]=[G.me];C.hop[G.me.p=='D'?'R':'D'].splice(1)})()");
 test("career: winning a federal race moves the player into Congress", () => {
-  const g = fresh(); g.run("tick(1)");
-  g.run("G.run='ush';G.USH.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})");
+  const g = fresh(); g.run("tick(1)"); earn(g);
+  g.run("G.run='ush';G.USH.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); rig(g);
   ticks(g, 7); assert.equal(g.run("G.off"), 4); assert.ok(g.run("G.USH.some(m=>m.P)")); assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("OFFN()"), "U.S. Representative");
   assert.equal(g.run("G.leg.some(m=>m.P)"), false); // one office at a time: the state seat is filled by someone else
-  g.run("G.run='uss';G.USS.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); const q = g.run("G.n.q");
-  ticks(g, 17); assert.ok([4, 5].includes(g.run("G.off"))); assert.equal(g.run("G.USS.length"), 100); assert.equal(g.run("G.USH.length"), 435);
+  earn(g); g.run("G.run='uss';G.USS.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); const q = g.run("G.n.q");
+  for (let i = 0; i < 17; i++) { g.run("tick(1)"); if (g.run("G.camp&&G.camp.k=='uss'")) rig(g); } assert.ok([4, 5].includes(g.run("G.off"))); assert.equal(g.run("G.USS.length"), 100); assert.equal(g.run("G.USH.length"), 435);
   const kinds = g.run("CHALL.filter(c=>members(c).some(m=>m.P))"); assert.ok(kinds.includes("USH") || kinds.includes("USS"));
 });
 test("career: running for a state office and losing keeps your seat if it is not up", () => {
