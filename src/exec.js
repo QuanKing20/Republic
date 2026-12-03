@@ -15,10 +15,13 @@ function exInit(){const E=G.ex=G.ex||{ag:{F:[],S:[]},ord:[],oid:1,em:{},dis:[],n
 function agBud(l,a){if(!CATS[a.iss])return 1;const s=h0(),b=s.b[a.iss]||1;let d=0;for(const L of s.laws||[]){if(L.st!="active"||/^\[Federal/.test(L.title)!=(l=="F"))continue;for(const it of L.items)if(it.st=="active"&&it.p.t=="sp"&&it.p.k==a.iss)d+=it.p.d}return cl(1+d/b,.4,2)}
 function agStep(l,a){const h=headOf(a),c=chief(l),bud=agBud(l,a);a.bud=bud;const cmp=h?h.cmp??.5:.35,al=h?1-Math.min(1,Math.abs(h.ideo-c.ideo)/1.6):.5;
  const ts=cl(60+(bud-1)*220+(a.hx||0),15,100);a.stf+=.22*(ts-a.stf);a.hx*=.85;
+ const sdw=sdOn(l)?1:0;if(sdw){a.stf=Math.max(15,a.stf-9);a.bk=Math.min(40,a.bk+6);a.perf=Math.max(5,a.perf-8)}
  a.mor=cl(a.mor+.18*((50+20*al+(h?0:-16)+(a.stf>55?4:-8)-(a.ov||0)*4)-a.mor),0,100);a.bk=cl(a.bk+(a.stf<50?(50-a.stf)*.12:-(a.stf-50)*.1),0,40);
  a.perf+=.3*(perfTarget(a,cmp)-a.perf);a.err=cl(a.err+.15*((h?(1-h.int)*.7:.5)+(a.mor<35?.2:0)+(a.ov||0)*.1-a.err),0,1);a.ov=Math.max(0,(a.ov||0)-.05)}
 const perfTarget=(a,cmp)=>cl(20+36*cmp+.25*a.stf+.18*a.mor+(a.bud-1)*60-a.bk*.5,5,98);
-function exFx(){for(const id in G.S){const s=G.S[id];s.agf={};for(const k in CATS){const F=agOf("F",k).perf,S=agOf("S",k).perf;s.agf[k]=cl(((id==G.home?.7*(S-62):0)+.3*(F-62))/620,-.1,.1)}}}
+function exFx(){for(const id in G.S){const s=G.S[id];s.agf={};for(const k in CATS){const F=agOf("F",k).perf,S=agOf("S",k).perf;s.agf[k]=cl(((id==G.home?.7*(S-62):0)+.3*(F-62))/620-(sdOn("F")?SDF[k]:0)-(sdOn("S")&&id==G.home?SDF[k]:0),-.18,.1)}}}
+// what a shutdown actually stops (share of a programme's effectiveness lost while nonessential services are closed)
+const SDF={edu:.015,hlt:.03,inf:.06,wel:.035,hou:.06};
 // ---- people: nominees, confirmation votes (explainable terms), resignations
 function xcand(l,id,p){const c=chief(l),m=Object.assign(nmem(c.dl||0,p),{cmp:cl(.55+gs()*.22,.1,.97),yrs:2+Math.floor(rnd()*9),job:pick(["former state official","law professor","hospital executive","retired general","union organiser","corporate lawyer","county administrator","think-tank scholar","big-city deputy mayor","school superintendent"])});m.int=cl(m.int,.05,.99);return m}
 function nomV(m,n,l,jud){const c=chief(l),P=[["Ideology fit",.5-Math.abs(m.ideo-n.ideo)*1.5],["Nominee’s party",m.p==n.p?.6:-.5],[`The ${chN(l).toLowerCase()}’s party`,m.p==c.p?.4:-.3],["Competence",(n.cmp-.5)*1.4],["Ethics record",(n.int-.5)*1.2-(n.sc?.8:0)]];
@@ -53,8 +56,10 @@ function resolveVote(it,oid){const n=G.ex.nom.find(x=>x.id==it.nid);if(!n||n.st!
 const ORD={surge:{doc:"approp",nm:a=>`Surge funding for ${CATS[a]}`,key:a=>a,P:(s,a)=>{const src=Object.keys(CATS).filter(k=>k!=a).sort((x,y)=>s.sp[y]/s.b[y]-s.sp[x]/s.b[x])[0],d=Math.round(s.b[a]*.06);return[{t:"sp",k:a,d,len:8,o:1},{t:"sp",k:src,d:-d,len:8,o:1}]},dir:()=>-.4,g:a=>[[AGG[a],4]]},
  permit:{doc:"ultra",nm:()=>"Fast-track permits for construction and housing",key:()=>"reg",P:()=>[{t:"reg",d:-1,len:12,o:1}],dir:()=>.5,proc:1,g:()=>[["rea",5],["ten",-3]]},
  stand:{doc:"ultra",nm:()=>"Tighten safety and consumer-protection standards",key:()=>"reg",P:()=>[{t:"reg",d:1,len:12,o:1}],dir:()=>-.5,proc:1,g:()=>[["lab",3],["cha",-5]]},
- wage:{doc:"ultra",nm:()=>"Raise the wage floor for government contractors",key:()=>"mw",P:()=>[{t:"mw",d:.75,len:12,o:1}],dir:()=>-.6,g:()=>[["lab",5],["cha",-4]]}};
-function statSupport(l,key){const s=h0();let n=0;for(const L of s.laws||[]){if(L.st!="active"||L.ord||/^\[Federal/.test(L.title)!=(l=="F"))continue;for(const it of L.items){if(it.st!="active"&&it.st!="enj")continue;const p=it.p;if(key=="reg"&&p.t=="reg"||key=="mw"&&p.t=="mw"||p.k==key||p.area==key)n++}}return n}
+ tariff:{doc:"ultra",nm:()=>"Impose emergency tariffs (+5 points for two years)",key:()=>"tar",P:()=>[{t:"tariff",d:5,len:8,o:1}],dir:()=>.4,g:()=>[["lab",3],["cha",-4]],fed:1},
+ opentrade:{doc:"ultra",nm:()=>"Lower tariffs by 3 points for two years",key:()=>"tar",P:()=>[{t:"tariff",d:-3,len:8,o:1}],dir:()=>-.3,g:()=>[["cha",4],["lab",-3]],fed:1},
+ wage:{doc:"ultra",nm:()=>"Raise the wage floor for government contractors",key:()=>"mw",P:()=>[{t:"cmw",d:.75,len:12,o:1}],dir:()=>-.6,g:()=>[["lab",5],["cha",-4]]}};
+function statSupport(l,key){const s=h0();let n=0;for(const L of s.laws||[]){if(L.st!="active"||L.ord||/^\[Federal/.test(L.title)!=(l=="F"))continue;for(const it of L.items){if(it.st!="active"&&it.st!="enj")continue;const p=it.p;if(key=="reg"&&p.t=="reg"||key=="mw"&&p.t=="mw"||key=="tar"&&p.t=="tariff"||p.k==key||p.area==key)n++}}return n}
 const emOn=l=>{const e=G.ex.em[l];return e&&G.n.q<e.q1?e:null};
 function ordAuth(l,key,proc,doc){const n=statSupport(l,key),em=emOn(l),pa=ctPrec?ctPrec(doc,l):0;
  const v=cl(.26+(n>0?.4:0)+(n>1?.08:0)+(em?.25:0)+(proc?.15:0)+pa,.05,.97);
@@ -175,7 +180,7 @@ function exProbeStep(c){const E=G.ex,p=E.pr.find(x=>x.id==c.pid);if(!p||p.st=="d
  else if(ch.P)pub("probe",p.resp=="fire"?-1.4:.8,p.resp=="fire"?"You replaced an official the committee did not blame":"An oversight report cleared your administration")}
 // ---- budgets: proposed by the executive, negotiated with the legislature, enacted as real spending changes
 const fyOf=()=>2027+Math.floor(G.n.q/4)+1,BAREA=Object.keys(CATS);
-function bOpen(){const l=exLv();if(!l)return;const E=G.ex;if(E.bud.l==l&&E.bud.fy==fyOf()&&E.bud.st!="done")return;E.bud={l,fy:fyOf(),req:Object.fromEntries(BAREA.map(k=>[k,0])),st:"draft",rd:0,tally:null,dem:[]};bTally();
+function bOpen(){const l=exLv();if(!l)return;const E=G.ex;E.bd=E.bd||{};if(E.bd[l+fyOf()])return;if(E.bud.l==l&&E.bud.fy==fyOf()&&E.bud.st!="done")return;E.bud={l,fy:fyOf(),req:Object.fromEntries(BAREA.map(k=>[k,0])),st:"draft",rd:0,tally:null,dem:[]};bTally();
  post("exec",{key:"bud"+fyOf(),sub:"bud",tab:"Executive",t:`Budget season: FY${fyOf()}`,body:`Your fiscal-year budget is due. Department heads have submitted requests. The legislature controls the money and members will want something for their districts.`,why:"Budgets are where priorities become real: each step is about 4% of an area's spending. Spending more than revenue forces cuts later; asking for nothing leaves programs frozen.",opts:[{id:"go",l:"Open the budget desk"}],dl:3,pri:4})}
 function bsup(m,req,l){const c=chief(l),P=[],steps=BAREA.map(k=>req[k]),net=steps.reduce((a,x)=>a+x,0),left=m.ideo<0;
  P.push(["Party",m.p==c.p?.8*(.6+m.loy*.8):-.5]);P.push(["Priorities",BAREA.reduce((a,k)=>a+(k=="inf"?.08:left?.16:-.16)*req[k],0)]);
@@ -190,10 +195,10 @@ function bSubmit(){const B=G.ex.bud;if(!B||B.st=="done")return;const t=bTally();
  B.st="talks";B.rd++;B.dem=t.hold.map(h=>{const m=who(h[0]),net=BAREA.reduce((a,k)=>a+B.req[k],0),pet=m.cat&&B.req[m.cat]<=0?m.cat:null;if(pet)return{id:m.id,k:pet,d:1,t:`${m.nm} will not move unless ${CATS[pet]} gets one more step`};
   const top=BAREA.slice().sort((a,b)=>B.req[b]-B.req[a])[0];return{id:m.id,k:top,d:-1,t:`${m.nm} wants ${CATS[top]} trimmed by one step`}}).slice(0,3);msg="The legislature is not ready to pass your budget; its leaders have named their price.";render()}
 function bAccept(i){const B=G.ex.bud,d=B.dem[i];if(!d)return;B.req[d.k]=cl(B.req[d.k]+d.d,-3,4);const m=who(d.id);remember(m,"help",3,"you met their budget demand",0);B.dem.splice(i,1);const t=bTally();if(t.ok)return bEnact(1);msg=`${m.nm} is satisfied. The votes are not all there yet.`;render()}
-function bEnact(neg){const B=G.ex.bud,l=B.l,sts=l=="F"?Object.keys(G.S):[G.home];for(const id of sts){const s=G.S[id],P=BAREA.filter(k=>B.req[k]).map(k=>({t:"sp",k,d:Math.round(B.req[k]*.04*s.b[k]),o:1}));if(P.length){s.laws=s.laws||[];enact(s,{p:P,t:"Budget"},(l=="F"?"[Federal] ":"")+`FY${B.fy} Budget`,G.n.q)}}
+function bEnact(neg){const B=G.ex.bud,l=B.l,E=G.ex;E.bd=E.bd||{};if(E.bd[l+B.fy]||B.st=="done")return;E.bd[l+B.fy]=1;const sts=l=="F"?Object.keys(G.S):[G.home];for(const id of sts){const s=G.S[id],P=BAREA.filter(k=>B.req[k]).map(k=>({t:"sp",k,d:Math.round(B.req[k]*.04*s.b[k]),o:1}));if(P.length){s.laws=s.laws||[];enact(s,{p:P,t:"Budget"},(l=="F"?"[Federal] ":"")+`FY${B.fy} Budget`,G.n.q)}}
  B.st="done";const ch=chief(l);news(`FY${B.fy} budget ${neg?"passes after negotiation":"passes"}`,`${chN(l)} ${ch.nm}'s budget: ${BAREA.filter(k=>B.req[k]).map(k=>`${CATS[k]} ${B.req[k]>0?"+":""}${B.req[k]*4}%`).join(", ")||"no changes"}. ${G.n.q%4>=1?"It takes effect immediately.":""}`);
  if(ch.P)pub("budget",neg?.5:.9,"Your budget passed");for(const k of BAREA)if(B.req[k]>0){const g=AGG[k];G.grp[g].rel=cl(G.grp[g].rel+B.req[k]*1.5,-100,100)}else if(B.req[k]<0)G.grp[AGG[k]].rel=cl(G.grp[AGG[k]].rel+B.req[k]*2,-100,100);render()}
-function bAuto(){const B=G.ex.bud;if(!B||B.st=="done"||B.fy!=2027+Math.floor(G.n.q/4))return;const t=bTally();if(t.ok)return bEnact(1);B.st="done";const opp=(G.ld[lowerOf(B.l)]||{}).maj!=chief(B.l).p;
+function bAuto(){const B=G.ex.bud;if(!B||B.st=="done"||B.fy!=2027+Math.floor(G.n.q/4))return;const t=bTally();if(t.ok)return bEnact(1);B.st="done";G.ex.bd=G.ex.bd||{};G.ex.bd[B.l+B.fy]=1;const opp=(G.ld[lowerOf(B.l)]||{}).maj!=chief(B.l).p;
  if(opp&&rnd()<.4){G.ex.sd={q:G.n.q,l:B.l};for(const a of ags(B.l))a.mor=Math.max(0,a.mor-10);pub("budget",-2.5,"A budget impasse shut down parts of government");news("Government shutdown",`No budget was passed. Non-essential services in the ${lvN(B.l)} government are suspended until a deal is reached.`)}
  else{pub("budget",-.6,"Your budget stalled; programs continue at last year’s levels");news("Budget stalls; programs continue at last year’s levels","A stopgap measure kept government open.")}}
 // ---- emergencies expire; the legislature must extend them
@@ -201,7 +206,12 @@ function exEmAct(it,oid,done){const E=G.ex,e=E.em[it.l];if(oid=="ext"){const ok=
 function lapse(l){const E=G.ex;let n=0;for(const r of E.ord)if(r.l==l&&r.st=="active"&&r.em&&!r.proc){for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="lapsed";n++}if(n)news(`${chN(l)}'s emergency orders lapse`,`${n} order${n>1?"s":""} issued under emergency powers ended with the emergency.`)}
 function npcOrder(l){const c=chief(l),E=G.ex;if(E.ord.filter(o=>o.l==l&&o.st=="active"&&o.by).length>=3)return;const d=c.p=="D",k=d?pick(["surge","stand","wage","surge"]):pick(["permit","permit","surge"]),a=k=="surge"?pick(d?["hou","wel","hlt","edu"]:["inf","edu"]):null,O=ORD[k];if(ordAuth(l,O.key(a),O.proc,O.doc).v<.4&&rnd()<.65)return;const r=mkOrder(l,{nm:O.nm(a),doc:O.doc,key:O.key(a),P:s=>O.P(s,a),proc:O.proc,dir:O.dir(a),g:O.g(a),ag:k=="surge"?a:"com"});
  news(`${chN(l)} ${c.nm} signs an order: ${r.nm}`,`${r.bs.replace(/^./,x=>x.toUpperCase())}. The order takes effect immediately.`)}
-function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();
+// An order is only "in force" while at least one of its provisions still is: expired, repealed and struck orders are closed out.
+function exExpire(){const E=G.ex,q=G.n.q;for(const r of E.ord){if(r.st!="active")continue;const Ls=r.refs.map(([sid,lid])=>(G.S[sid].laws||[]).find(l=>l.id==lid)).filter(Boolean);if(!Ls.length||Ls.some(L=>L.st=="active"&&L.items.some(it=>it.st=="active"||it.st=="pending"||it.st=="enj")))continue;
+ if(!Ls.every(L=>L.st=="expired")&&G.ct&&G.ct.cs.some(c=>c.ord==r.id&&c.st!="closed"))continue;
+ r.st=Ls.every(L=>L.st=="expired")?"expired":Ls.some(L=>L.st=="struck")?"struck":"revoked";r.end=q;if(typeof ctMoot=="function")ctMoot(r.id,"order");
+ if(r.st=="expired"&&(r.by==0||(chief(r.l)||{}).P))news(`Order expires: ${r.nm}`,`The order issued in ${qlab(r.q)} reached its end date and no longer has effect.`)}}
+function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire();
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
   if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-a.lq>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
   else if(h&&a.mor<25&&rnd()<.3)exLeave(l,a,"has lost its sense of purpose")}
@@ -211,4 +221,4 @@ function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();
  exCr();for(const l of["F","S"])if(!chief(l).P&&rnd()<.07)npcOrder(l);
  exProbes();exOutbreak();if(exLv())exBrief();
  if(exLv()&&q%4==2)bOpen();if(q%4==2&&!exLv()){const l=chief("S");news(`Governor ${l.nm} unveils a budget for FY${fyOf()}`,`The ${l.p=="D"?"Democratic":"Republican"} governor asks the legislature for ${l.p=="D"?"higher spending on health, schools and welfare":"restraint and lower taxes"}.`)}
- if(G.ex.bud&&G.ex.bud.st!="done"&&q%4==0)bAuto();if(G.ex.sd&&q>G.ex.sd.q+1)G.ex.sd=null}
+ if(G.ex.bud&&G.ex.bud.st!="done"&&q%4==0)bAuto();if(G.ex.sd&&q>(G.ex.sd.end!=null?G.ex.sd.end:G.ex.sd.q+1)){sdBackPay();G.ex.sd=null}}

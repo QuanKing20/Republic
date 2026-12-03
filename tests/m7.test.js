@@ -171,7 +171,7 @@ test("a court can strike one provision of a law and uphold the rest, and a struc
 });
 test("injunctions suspend a measure and lifting them restores it exactly", () => {
   const g = fresh2(18); quiet(g); const sp0 = g.run("G.S.OH.sp.hou"), eq = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, m);
-  g.run("(()=>{const L=enact(G.S.OH,{p:[{t:'sp',k:'hou',d:100,o:1}],t:'Housing Act'},'Housing Act',G.n.q);G.__L=L.id;G.__c={id:77,refs:[['OH',L.id]]}})()"); const on = g.run("G.S.OH.sp.hou"); eq(on, sp0 + 100);
+  g.run("(()=>{const L=enact(G.S.OH,{p:[{t:'sp',k:'hou',d:50,o:1}],t:'Housing Act'},'Housing Act',G.n.q);G.__L=L.id;G.__c={id:77,refs:[['OH',L.id]]}})()"); const on = g.run("G.S.OH.sp.hou"); eq(on, sp0 + 50);
   g.run("ctSet(G.__c,[0],'enj')"); eq(g.run("G.S.OH.sp.hou"), sp0, "enjoined: no effect"); assert.equal(g.run("G.S.OH.laws.find(l=>l.id==G.__L).items[0].st"), "enj");
   g.run("ctSet(G.__c,[0],'act')"); eq(g.run("G.S.OH.sp.hou"), on, "restored"); assert.equal(g.run("G.S.OH.laws.find(l=>l.id==G.__L).items[0].st"), "active");
   g.run("ctSet(G.__c,[0],'void')"); eq(g.run("G.S.OH.sp.hou"), sp0); g.run("ctSet({id:78,refs:G.__c.refs},[0],'act')"); eq(g.run("G.S.OH.sp.hou"), sp0, "a struck item is not restored by an unrelated case"); g.run("ctSet(G.__c,[0],'act')"); eq(g.run("G.S.OH.sp.hou"), on, "a reversal by the same case restores it");
@@ -216,7 +216,7 @@ test("budgets are proposed, negotiated and enacted as real spending; a failed bu
   const edu0 = g.run("G.S.OH.sp.edu"), b = g.run("G.S.OH.b.edu"); g.run("bEnact(0)"); assert.ok(Math.abs(g.run("G.S.OH.sp.edu") - edu0 - Math.round(2 * .04 * b)) < 1e-6, "two steps raise education by about 8% of baseline");
   assert.equal(g.run("G.ex.bud.st"), "done"); assert.ok(g.run("G.S.OH.laws.some(l=>/Budget/.test(l.title))"));
   // hostile legislature: negotiation with named demands
-  g.run("G.ex.bud={};G.n.q=G.n.q;bOpen()"); g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}});G.leg.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}})");
+  g.run("for(let i=0;i<10&&(G.ex.bud.st=='done'||!G.ex.bud.req);i++)tick(1)"); g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}});G.leg.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}})");
   g.run("bSet('wel',3);bSet('hou',3);bSet('edu',3)"); assert.equal(g.run("bTally().ok"), false); g.run("bSubmit()"); assert.equal(g.run("G.ex.bud.st"), "talks");
   assert.ok(g.run("G.ex.bud.dem.length") >= 0);
   const sp0 = g.run("G.S.OH.sp.wel"); g.run("G.ex.bud.fy=2027+Math.floor(G.n.q/4);bAuto()"); assert.equal(g.run("G.ex.bud.st"), "done"); assert.equal(g.run("G.S.OH.sp.wel"), sp0, "no deal: programs continue at last year's levels");
@@ -251,7 +251,7 @@ test("laws that pass through the legislature are queued for constitutional chall
   const x = g.run("G.ct.pend.find(p=>p.src=='law')||G.ct.cs.find(c=>c.src=='law')"); assert.ok(x, "the enacted law is open to challenge"); assert.ok((x.refs || []).length >= 1 && x.refs[0][0] == "OH", "tied to the enacted law, not a hypothetical");
 });
 test("saves carry the executive branch and the courts; v7 saves migrate", () => {
-  const g = fresh2(28); quiet(g); tickN(g, 6); const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 8);
+  const g = fresh2(28); quiet(g); tickN(g, 6); const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 9);
   const h = fresh2(28); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
   assert.deepEqual(h.run("ags('S').map(a=>a.head)"), g.run("ags('S').map(a=>a.head)")); assert.deepEqual(h.run("G.ct.sc.F"), g.run("G.ct.sc.F")); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"));
   tickN(g, 6); tickN(h, 6); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"), "the loaded game continues identically"); assert.equal(h.run("G.ct.cs.length"), g.run("G.ct.cs.length"));

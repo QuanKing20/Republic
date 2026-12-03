@@ -137,3 +137,9 @@ b.big,span.big{font:600 28px/1 var(--serif);display:block;margin:3px 0}.mo.hi{co
 .stg{display:flex;gap:3px;margin:6px 0}.stg span{flex:1;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:3px 0;border-radius:3px;background:#0003;color:var(--mut)}.stg span.on{background:var(--br);color:#1b1608;font-weight:700}.stg span.dn{background:#31405a;color:#cdd7e6}
 .vt{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:12px}.vt .y{color:var(--no)}.vt .n2{color:var(--ok)}
 .pill{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11px;background:#0004;margin-right:4px}.pill.bad{background:#7a2b2b}.pill.good{background:#24573a}
+
+/* Milestone 8: economy dashboard */
+.subnav{display:flex;gap:6px;margin:0 0 12px}.subnav button{background:var(--bg2,#151d28);border:1px solid var(--ln);color:inherit;border-radius:999px;padding:5px 14px;cursor:pointer}.subnav button.on{background:var(--br);color:#10151c;border-color:var(--br)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kp{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}.kp small{display:block;opacity:.7;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}.kp b{font-size:22px;display:block;margin:2px 0}.kp span{font-size:12px;opacity:.75}.kp.bad{border-color:var(--no)}.kp.bad b{color:var(--no)}
+.brf{margin:6px 0;padding:6px 10px;border-left:3px solid var(--ok);background:rgba(255,255,255,.03);border-radius:0 6px 6px 0}.brf.warn{border-color:#d3a24a}.brf.bad{border-color:var(--no)}

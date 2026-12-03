@@ -53,10 +53,17 @@ function ctAdv(c){const C=CT(),q=G.n.q,L=ln=>c.lines.push({q:dt(),t:ln});c.lines
   if(tier==2||c.st=="appeal"&&!(c.sal>.5||tie||JSON.stringify(inv)!=JSON.stringify(prev)&&rnd()<.8)){return ctClose(c,inv)}
   if(c.st=="trial"){const appeal=inv.length?rnd()<.92:rnd()<.5;if(!appeal||c.nodef)return ctClose(c,inv);c.st="appeal";c.due=q+2;ctDefence(c,1);return}
   c.st="sc";c.due=q+3;ctDefence(c,1)}}
-function ctSet(c,idx,mode){for(const[sid,lid]of c.refs){const s=G.S[sid],L=s&&(s.laws||[]).find(x=>x.id==lid);if(!L)continue;for(const i of idx){const it=L.items[i];if(!it)continue;const was=it.st;
-  if(mode=="act"){if(it.st=="enj"||it.st=="void"&&it.vd==c.id){const w=it.was;it.vd=null;it.was=null;if(w=="active"&&!(it.end!=null&&G.n.q>=it.end)){it.st="active";PROV[it.p.t].on?.(s,it)}else it.st=w=="pending"?"pending":"ended"}}
-  else if(it.st=="active"||it.st=="pending"||it.st=="enj"&&mode=="void"){if(it.st=="active")PROV[it.p.t].off?.(s,it);if(it.st!="enj")it.was=it.st;it.st=mode=="enj"?"enj":"void";it.vd=c.id}}
-  if(L.items.length&&L.items.every(x=>x.st=="void"))L.st="struck";else if(L.st=="struck")L.st="active"}}
+// Each blocked item keeps a LIST of the cases blocking it (it.blk). A provision comes back only when no case still blocks it,
+// and never if the law was repealed meanwhile.
+const blkSt=it=>it.blk.some(x=>x.m=="void")?"void":"enj";
+function ctSet(c,idx,mode){for(const[sid,lid]of c.refs){const s=G.S[sid],L=s&&(s.laws||[]).find(x=>x.id==lid);if(!L)continue;for(const i of idx){const it=L.items[i];if(!it)continue;it.blk=it.blk||[];
+  if(mode=="act"){const had=it.blk.length;it.blk=it.blk.filter(x=>x.c!=c.id);if(!had||it.st!="enj"&&it.st!="void")continue;
+   if(it.blk.length){it.st=blkSt(it);continue}
+   const w=it.was;it.was=null;if(L.st=="repealed"||it.rep){it.st="ended"}else if(w=="active"&&!(it.end!=null&&G.n.q>=it.end)){it.st="active";PROV[it.p.t].on?.(s,it)}else it.st=w=="pending"?"pending":"ended"}
+  else{if(L.st=="repealed"||it.rep||it.st=="ended"||it.st=="done")continue;
+   if(it.st=="active")PROV[it.p.t].off?.(s,it);if(it.st=="active"||it.st=="pending")it.was=it.st;
+   it.blk=it.blk.filter(x=>x.c!=c.id);it.blk.push({c:c.id,m:mode});it.st=blkSt(it)}}
+  if(L.st!="repealed"){if(L.items.length&&L.items.every(x=>x.st=="void"))L.st="struck";else if(L.st=="struck")L.st="active"}}}
 function ctClose(c,inv){c.st="closed";c.end=G.n.q;c.res=inv.length?(inv.length==c.provs.length?"struck":"partial"):"upheld";
  if(c.src=="order"){const o=G.ex.ord.find(x=>x.id==c.ord);if(o&&inv.length){o.st=inv.length==c.provs.length?"struck":"limited";o.end=G.n.q;const a=o.ag?agOf(o.l,o.ag):null;if(a){a.ov=(a.ov||0)+1.5;a.err=Math.min(1,a.err+.12)}CT().ov[o.l]=(CT().ov[o.l]||0)+1;const s=G.S[G.home];s.res=Math.max(0,s.res-rev(s)*.002);
    if(chief(o.l).P)pub("court",-2.2,`A court ruled your order exceeded the law: ${o.nm}`);if(o.l=="F"&&chief("F").P||o.l=="S"&&chief("S").P)milestone("ovr"+c.id,`A court struck an order you issued`)}}

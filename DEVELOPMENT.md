@@ -83,13 +83,26 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - Save version 8 (`MIGR[7]`), `exInit()/ctInit()` rebuild on load.
 - **Natural playtest** (`tools/playtest-m7.js`, `screenshots/m7/`, `screenshots/m7/PLAYTEST_REPORT.md`): a bot plays through on-screen controls only (no injected state). Findings fixed: (1) nobody ever became a "friendly" colleague, so the ladder was unreachable by play — enacting your bill now warms its supporters and the ladder counts colleagues with relationship ≥ 8; (2) see report for the rest.
 
+## Done (Milestone 8: interconnected economy and government finance) — `src/econ.js`, `src/macro.js`, `src/fiscal.js`, `src/econui.js`
+**Bugs fixed first (regression tests in `tests/m8.test.js`):** (1) contractor wage orders no longer raise the universal minimum wage (separate `cmw`, only for ~public-contract workers); (2) repealing a law while it is enjoined cannot reactivate it; (3) overlapping injunctions are tracked per law and lift independently; (4) one budget per fiscal year (new proposals replace/close the open one); (5) expired orders stop applying; (6) shutdowns now cut staffing, build backlogs, lower agency performance, hit contractor/housing demand and cost back pay once they end (not just morale).
+- **Cohort engine** (`econ.js`): 9 industries, 5 income fifths, 3 age groups, housing stock/rents/vacancy, poverty and hardship measures, migration, wages, labour supply, per-state unemployment with a NAIRU, taxes actually paid by households and firms (`ec.ft` is the exact per-capita federal tax by type: no double counting with the federal ledger).
+- **National economy** (`macro.js`): demand gap, inflation, supply/financial/global shocks, an independent **Federal Reserve** (persistent chair with hawk/dove lean and a 4-year term; the President only nominates), Taylor-type rule, mortgage rate = policy rate + 2.2 + term premium, bank capital → credit, tariffs with partner retaliation, recessions/recoveries.
+- **Federal finances** (`fiscal.js`, `G.F`): revenue by type from real tax bases + customs; outlays Social Security, Medicare, grants, defense, other mandatory (incl. unemployment insurance), nondefense, interest, policy items, shutdown back pay; debt, average interest, term premium feeding mortgage rates; NPC politics (stopgaps, shutdowns under divided government, deficit-reduction deals, tax cuts when debt is low); NPC bills are braked when deficits are large.
+- **Federal laws**: bills titled "[Federal]" route taxes to `ftx`, spending to grants `fg`, per-capita costs to `fx`; tariffs are a federal-only provision/executive order. The bill analyser shows effects by income fifth and industry, a federal cost line and an **uncertainty range** (cheaper/dearer case); the budget screen shows the federal or state fiscal consequence of your requests.
+- **Economy tab** (Nation / State / Federal sub-views): charts of growth, unemployment, inflation, rates, deficit/debt, income fifths, industries, hardship map; a quarterly briefing; **news and inbox items generated from real developments** (layoffs, booms, housing surge, tariff retaliation, shutdowns, Fed moves, deficit/debt milestones, jobless claims, real pay); constituents lobby you with pledges/visits.
+- Save version 9 (`MIGR[8]` initialises macro/fiscal/engine state on load).
+- **Tests** (171 pass): bug regressions, federal routing, accounting identities, 10/30/50-year stability on OH/CA/TX/NY, extreme policies, same-seed counterfactuals (tariffs, Fed lean, tax cuts), v8 save migration, UI render. Playtest: `tools/playtest-m8*.js`, `screenshots/m8/`.
+- **Assumptions.** *Real baseline (rounded ~2025):* federal revenue ~17% of GDP, outlays ~23%, deficit ~6%, debt ~97% of GDP, average interest ~3%, Social Security/Medicare/defense shares, mortgage spread ~2.2 pts. *Fictional/tuned:* Fed rule coefficients, shock frequency/size, tariff pass-through and retaliation, Laffer base erosion, migration and housing elasticities, industry cyclicality, all NPC budget politics, uncertainty ranges (a stylised ±).
+- **Calibration results:** over 30–50 simulated years unemployment ~2.5–8%, inflation ~1–2.5%, real growth ~2%, debt ~110–145% of GDP, deficits 2–6%.
+
 ## Known issues
 - Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
 - Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
 - Income distribution (lognormal), group tax-base shares and grant asset effects are approximations (marked ◐).
 - Balanced-budget rationing slows programs but does not repeal them.
 - Apportionment and electoral votes are fixed at game start (no census/redistricting); House districts are abstract, not mapped.
-- Federal laws are applied to all 50 states with a simplified federal budget (no national debt model yet); other states’ own laws are not simulated through chambers.
+- Federal laws are applied to all 50 states; other states’ own laws are not simulated through chambers.
+- Economy (M8): some states sit at the unemployment floor (~2.2%) for long spells (CA/NY); home-state NPC law spam strongly shapes the home economy; states run structural deficits from aging health costs; inflation drifts a little under 2% in long runs; federal revenue share can creep to ~22% through deficit deals; no monetary union/currency, no stock market, no household debt stock, no international partners modelled individually.
 - Conference averages numeric fields; the Senate has no holds, amendments from the floor, or unanimous-consent; committees are six fixed topics.
 - Executive/courts: no vice-president selection, no impeachment, no legislative term limits; the Senate appointee for a seat the player vacates is not party-adjusted; justices are replaced only by retirement/death; lower-court judges are generic benches.
 - UI: charts are sparse early in a game; hemicycle spacing is approximate; portraits are stylised; the parser rejects "spend $X over N years" for ordinary spending.
@@ -103,6 +116,6 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 3. ~~Congress & Senate, committees, filibuster~~ (done).
 4. ~~Courts (judicial review), agencies, executive orders~~ (done in Milestone 7).
 5. ~~Politicians v2: careers, primaries~~ (done); still open: more parties, scandal depth.
-6. Interconnected economy v2: federal budget, debt, trade, sectors.
+6. ~~Interconnected economy v2: federal budget, debt, trade, sectors~~ (done in Milestone 8).
 7. ~~Primaries, campaigns, polling, careers~~ (done in Milestone 6); still open: districts/redistricting, runoffs, ranked choice.
 8. Modern graphics: SVG/canvas US map, charts, animations, themes.

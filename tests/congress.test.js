@@ -137,8 +137,8 @@ test("distinct powers: state officials cannot make federal law and vice versa", 
 });
 test("federal laws apply to every state; state laws only to the home state", () => {
   const g = fresh(); g.run("G.off=4;syncSeat()"); draft(g, "Raise sales tax by 0.2 points", "USH"); g.run("align(DR.P);intro()");
-  const id = g.run("G.bills[0].id"), tx0 = g.run("G.S.TX.tx.sal"), b = run(g, id, 20);
-  assert.equal(b.st, "law"); assert.ok(g.run("G.S.TX.tx.sal") > tx0); assert.ok(g.run("G.laws[0].fed"));
+  const id = g.run("G.bills[0].id"), tx0 = g.run("G.S.TX.ftx.exc"), st0 = g.run("G.S.TX.tx.sal"), b = run(g, id, 20);
+  assert.equal(b.st, "law"); assert.ok(g.run("G.S.TX.ftx.exc") > tx0, "a federal consumption tax raises the federal rate"); assert.equal(g.run("G.S.TX.tx.sal"), st0, "and never the state sales tax"); assert.ok(g.run("G.laws[0].fed"));
   assert.ok(g.run("G.S.TX.laws.length") >= 1 && g.run("G.S.OH.laws.length") >= 1);
   const h = fresh(); draft(h, "Raise sales tax by 0.2 points"); h.run("align(DR.P);intro()"); const tx1 = h.run("G.S.TX.tx.sal"); run(h, h.run("G.bills[0].id"), 12); assert.equal(h.run("G.S.TX.tx.sal"), tx1);
 });
