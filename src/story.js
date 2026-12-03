@@ -48,18 +48,23 @@ function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;new
   X.pr.unshift({sid:s.id,k:s.k,q:G.n.q,o,sc:s.sc,h:o=="her"&&her?her:o=="dis"&&dis?dis:h,d:d+(o=="her"&&s.slant.her?" "+s.slant.her:o=="dis"&&s.slant.dis?" "+s.slant.dis:"")})}
  if(X.pr.length>90)X.pr.length=90}
 // a decision the player may take part in
-function sxAsk(s,urg){const T=STY[s.k],a=T.ask(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
+function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=T.ask(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
  const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
  if(it&&urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}
 function sxDo(sid,oid){return sxRng(()=>sxDo0(sid,oid))}
 function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=T.ask(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
- const res=T.act(s,oid);if(res===false)return"";s.pend=0;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
- const it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}
+ const res=T.act(s,oid);if(res===false)return"";s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
+ // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
+ const nx=s.open?T.ask(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
- const nx=T.ask(s);if(s.open&&nx&&nx.again&&nx.opts.some(x=>!x.lock)){s.pend=0;sxAsk(s,0)}
- msg=res||"";render();return res}
+ if(oid=="ign"||!more||!s.open){s.pend=0;if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
+ msg=res||"";render();return res||o.l}
+// optional involvement in stories elsewhere: no inbox pressure, just a call or a statement if you want it
+function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||s.oth||G.off<0)return;const g=s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):sxGov(s.sc);
+ if(oid=="call"){if(!sxSlot())return render();remember(g,"help",3,"you called to offer support",0);s.oth=1;sxLog(s,`You called Gov. ${g.nm}: “Washington is watching.”`,1);s.act.push({q:G.n.q,d:dt(),t:"Called the governor",r:""});msg=`${g.nm} took your call.`}
+ else{pub("press",.15,`You spoke up about ${sn(s.sc)}`);remember(g,"note",1,"you commented on their state’s crisis",0);s.oth=1;sxLog(s,"You commented publicly.",1);s.act.push({q:G.n.q,d:dt(),t:"Commented publicly",r:""})}render()})}
 function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.sid;return render()}const r=sxDo(it.sid,oid);if(!r&&it.st=="open")return;if(it.st=="open")done(r||"Done.")}
-function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res="You let it pass."}}
+function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;if(s.acted){it.res="You handled it.";return}s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res="You let it pass."}}
 // ---- the quarterly tick
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;const q=G.n.q;
@@ -70,13 +75,13 @@ function sxTick0(){const X=G.sx;X.halt=null;const q=G.n.q;
  X.st=X.st.filter(s=>s.open||q-(s.end||0)<20);X.pr=X.pr.filter(p=>q-p.q<24)}
 function sxCount(sc){return sxOpen().filter(s=>(sc==null)||(sc=="home"?s.sc==G.home:s.sc!=G.home)).length}
 function sxSpawn(){const X=G.sx,q=G.n.q,early=q<12,mine=sxCount("home"),other=sxCount("else");let cand=[];
- for(const k in STY){const c=STY[k].scan?STY[k].scan():[];for(const x of c){if(X.cl[x.key]!=null&&q-X.cl[x.key]<(x.cool||10))continue;cand.push({...x,k})}}
+ for(const k in STY){const c=STY[k].scan?STY[k].scan():[];for(const x of c){if(X.cl[x.key]!=null&&q-X.cl[x.key]<(x.cool||10))continue;if(X.cl["k:"+k]!=null&&q-X.cl["k:"+k]<(STY[k].gap||4)&&x.sc==G.home)continue;cand.push({...x,k})}}
  if(!cand.length)return;const tot=cand.reduce((a,x)=>a+x.w,0);let n=0,left=q<2||(early&&mine==0)?2:1;
  // pacing: the first years always have something in the district; a crowded desk gets nothing new
- for(let i=0;i<left&&cand.length;i++){const lim=(c)=>c.sc==G.home?mine+n<(early?2:3):other+n<7;const okc=cand.filter(lim);if(!okc.length)break;
+ for(let i=0;i<left&&cand.length;i++){const lim=(c)=>c.sc==G.home?mine+n<(early?2:3):other+n<4;const okc=cand.filter(lim);if(!okc.length)break;
   const hm=okc.filter(c=>c.sc==G.home);const pool=(early&&mine+n==0&&hm.length)?hm:okc;let r=rnd()*pool.reduce((a,x)=>a+x.w,0),c=pool[0];for(const x of pool){r-=x.w;if(r<=0){c=x;break}}
   if(!(early&&mine+n==0)&&rnd()>.5+.09*c.w&&q>=2)continue;
-  X.cl[c.key]=q;const s=c.go();if(s){n++;s.t=s.t||STY[s.k].title(s)}cand=cand.filter(x=>x!==c)}}
+  X.cl[c.key]=q;X.cl["k:"+c.k]=q;const s=c.go();if(s){n++;s.t=s.t||STY[s.k].title(s)}cand=cand.filter(x=>x!==c)}}
 // ---- businesses: independent objectives. A firm's mood toward a state tracks how it is treated; firms expand where conditions are good.
 function bizTick(){const X=G.sx;for(const b of X.biz){const s=G.S[b.st],z=s.ec.ind[b.ind],r=IND[b.ind];b.mood=cl(b.mood*.9+.35*((z.m-r[4])/r[4])*2-.05*(s.tx.corp-6)-.04*(s.reg-5),-3,3);
   b.emp=Math.max(30,Math.round(b.emp*(1+(z.d-1)*.02)/10)*10);const rl=relOf(b);b.rel=rl}}
@@ -98,7 +103,7 @@ function govTick(){const X=G.sx,q=G.n.q;for(const st in X.gv){const m=who(X.gv[s
  // governor scandal resolution
  for(const st in X.gv){const m=who(X.gv[st]);if(m&&m.sc&&G.n.q%4==2&&rnd()<.35){m.sc=0;if(rnd()<.4+(1-m.int)*.3){news(`Gov. ${m.nm} resigns`,`Prosecutors in ${sn(st)} reached a deal; the lieutenant governor takes over.`);m.tm=G.n.q;m.ap=20}else news(`Gov. ${m.nm} cleared in ${sn(st)}`,"The probe ended without charges.")}}}
 // ---- the player's profile with the press: journalists keep their own memories of how you treat them
-function intTick(){const X=G.sx,q=G.n.q;if(q<4||q%9!=3||sxOpen().some(s=>s.k=="int"))return;const j=X.jr.slice().sort((a,b)=>(b.skep*rnd())-(a.skep*rnd()))[0];if(!j)return;
+function intTick(){const X=G.sx,q=G.n.q;if(q<4||q%12!=3||sxOpen().some(s=>s.k=="int"))return;const j=X.jr.slice().sort((a,b)=>(b.skep*rnd())-(a.skep*rnd()))[0];if(!j)return;
  const s=sxMake("int",G.home,{j:{k:"j",id:j.id}},{j:j.id,top:null},"A journalist is writing about your record and wants to hear from you.");s.t=STY.int.title(s);sxAsk(s,0)}
 // ---- committee chairs: a vacancy is a real contest decided by relationships, seniority and what members were promised
 function sxChairs(ch,C,a,def){const o=G.cmo&&G.cmo[ch+C];return o!=null&&a.some(m=>m.id==o)?o:def}

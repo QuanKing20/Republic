@@ -58,7 +58,7 @@ STY.clo={title:s=>`${sxWho(s,"b").nm} weighs closing its ${sn(s.sc)} operations`
   return"You left it to state officials."},
  auto:s=>"Officials handled it without you."};
 // ============================================================ investment: states compete for a new plant
-STY.site={title:s=>`${sxWho(s,"b").nm} shops a ${s.d.jobs.toLocaleString()}-job plant`,
+STY.site={gap:5,title:s=>`${sxWho(s,"b").nm} shops a ${s.d.jobs.toLocaleString()}-job plant`,
  scan(){if(G.n.q<2)return[];const o=[];for(const b of G.sx.biz){if(b.siting||G.sx.cl["site"+b.id])continue;o.push({key:"site"+b.id,sc:G.home,w:.35,cool:30,go:()=>STY.site.mk(b)})}return o.slice(0,6)},
  mk(b){const jobs=Math.round((300+rnd()*1900)/10)*10,i=b.ind;const fin=Object.keys(G.S).map(k=>[k,sxSite(k,b,0,jobs)+.15*gs()]).sort((a,c)=>c[1]-a[1]).slice(0,4).map(x=>x[0]);const home=fin.includes(G.home);if(!home&&rnd()<.5)fin[3]=G.home;
   const fh=fin.includes(G.home);const t=sxMake("site",fh?G.home:fin[0],{b:{k:"b",id:b.id},g:{k:"p",id:sxGov(fin.find(k=>k!=(fh?G.home:fin[0]))||fin[1]).id}},{jobs,i,fin,bid:Object.fromEntries(fin.map(k=>[k,0])),mine:0,term:0,res:null},`${b.nm} needs a site for ${jobs.toLocaleString()} ${IND[i][1].toLowerCase()} jobs and is comparing ${fin.map(sn).join(", ")} on taxes, workers, roads and money.`,{her:"Labor groups warn that subsidies rarely buy the jobs promised.",dis:"Business groups say the contest rewards the state with the lowest costs."});
@@ -89,7 +89,7 @@ STY.site={title:s=>`${sxWho(s,"b").nm} shops a ${s.d.jobs.toLocaleString()}-job 
   return""},
  auto:s=>"The governor’s office handled the pitch alone."};
 // ============================================================ housing affordability emergency
-STY.hou={title:s=>`${sn(s.sc)} housing costs hit ${f2(G.S[s.sc].h)}× income`,
+STY.hou={gap:6,title:s=>`${sn(s.sc)} housing costs hit ${f2(G.S[s.sc].h)}× income`,
  scan(){const o=[];for(const st in G.S){const s=G.S[st],rt=s.ec.hs.rt,hr=s.h/H0;if(hr<1.14&&rt<1.14)continue;o.push({key:"hou"+st,sc:st,w:((rt-1.05)*5+(hr-1)*4)*(st==G.home?3:.5),cool:16,go:()=>STY.hou.mk(st)})}return o},
  mk(st){const s=G.S[st],hs=s.ec.hs,M=members("SH"),loc=st==G.home?M.filter(m=>!m.P&&m.cat=="hou")[0]||M.find(m=>!m.P):null;
   const t=sxMake("hou",st,{t:{k:"g",id:"ten"},r:{k:"g",id:"rea"},...(loc?{p:{k:"p",id:loc.id}}:{g:{k:"p",id:sxGov(st).id}})},{h0:s.h,rt0:hs.rt,vac:hs.vac},`Homes cost ${f2(s.h)}× income (normal ${f2(H0)}) and rents are ${Math.round((hs.rt-1)*100)}% above baseline: vacancy is ${f1(hs.vac)}%, mortgage rates ${f1(G.n.mr)}%, regulation ${f1(s.reg)}/10.`,{her:"Tenant groups blame landlords and investors for pricing families out.",dis:"Builders blame zoning and permit delays for choking supply."});
@@ -109,7 +109,7 @@ STY.hou={title:s=>`${sn(s.sc)} housing costs hit ${f2(G.S[s.sc].h)}× income`,
   if(oid=="visit"){if(!sxSlot())return false;d.vi=1;sxRem(s.cast.t,"help",6,"");sxRem(s.cast.r,"slight",-1,"");return"You walked rent-burdened blocks. The Tenants Union noticed."}
   return"You waited."},auto:()=>"The crisis continued without you."};
 // ============================================================ corruption and misuse of public money
-STY.cor={title:s=>`Questions about ${sxWho(s,"o").nm}’s ${sxWho(s,"a").nm}`,
+STY.cor={gap:9,title:s=>`Questions about ${sxWho(s,"o").nm}’s ${sxWho(s,"a").nm}`,
  scan(){if(!G.ex)return[];const o=[];for(const l of["S","F"])for(const a of G.ex.ag[l]){const h=headOf(a);if(!h||h.sc)continue;const risk=(1-h.int)*.9+a.err*.6-(h.int>.65?.3:0);if(risk<.5)continue;o.push({key:"cor"+l+a.id,sc:G.home,w:risk*1.3,cool:20,go:()=>STY.cor.mk(l,a,h)})}return o},
  mk(l,a,h){const j=G.sx.jr.filter(x=>x.beat=="corruption"||x.beat=="government").sort((p,q)=>q.skep-p.skep)[0],g=rnd()<.4+(1-h.int)*.5+a.err*.2,loss=Math.round(G.S[G.home].pop*rev(G.S[G.home])*(l=="F"?.0004:.003)),nm=AGT[l][a.id];
   const t=sxMake("cor",G.home,{o:{k:"p",id:h.id},a:{k:"a",id:a.id,l},j:{k:"j",id:j.id}},{l,aid:a.id,guilty:g,loss,ev:0,leaks:0,def:0,shown:0},`${nm} ${h.nm} has a record of ${h.int<.35?"cutting corners":"clean administration"}; the agency’s error rate is ${Math.round(a.err*100)}% and morale ${Math.round(a.mor)}.`,{her:"Government watchdogs say oversight of agency contracts is too weak.",dis:"Taxpayer groups demand to know where the money went."});
