@@ -120,3 +120,13 @@ test("M10 desk: a story shown on your desk is not repeated in the inbox list; pa
   const needs = h.slice(h.indexOf("Needs your attention")); assert.ok(!/DEVELOPING STORY|Harbor|Apex|Granite/i.test(needs.slice(0, 600)) || !needs.includes("sxDo"), "story decisions are not listed twice");
   const papers = h.slice(h.indexOf("Today’s papers"), h.indexOf("Today’s papers") + 900); assert.equal((papers.match(/class="hd"/g) || []).length, 1, "three outlets, one story, one headline");
 });
+
+test("M10 careers: a player who lost their seat gets a rebuilding story whose choices build relationships, not cash", () => {
+  const g = fresh(12); g.run("G.off=-1;G.me.lost=1"); clear(g); g.run("G.sx.cl={}");
+  for (let i = 0; i < 6 && !g.run("G.sx.st.some(s=>s.k=='out'&&s.open)"); i++) g.run("tick(1)");
+  const id = g.run("(G.sx.st.find(s=>s.k=='out'&&s.open)||{}).id"); assert.ok(id, "a rebuilding story appears while out of office"); assert.ok(story(g, id).pend, "with a decision waiting");
+  g.run("G.cap=4"); const cash0 = g.run("G.cash"), rel0 = g.run("CHALL.flatMap(members).filter(m=>!m.P&&m.p==G.me.p).reduce((a,m)=>a+relOf(m),0)");
+  g.run(`sxDo(${id},'party')`); assert.ok(g.run("CHALL.flatMap(members).filter(m=>!m.P&&m.p==G.me.p).reduce((a,m)=>a+relOf(m),0)") > rel0, "party colleagues remember the work"); assert.equal(g.run("G.cash"), cash0, "no money appears from nowhere");
+  g.run(`sxDo(${id},'party')`); assert.equal(story(g, id).act.length, 1, "and it cannot be repeated for free");
+  g.run("G.off=0"); g.run("tick(1)"); assert.equal(g.run(`G.sx.st.find(s=>s.id==${id}).open`), 0, "the story ends when you win a seat again");
+});
