@@ -31,7 +31,7 @@ function ecInit(s){const raw=IND.map((r,i)=>{let e=r[2];if(MIXT[r[0]]&&MIXT[r[0]
   dm:{yo:AGE0[0],wk:AGE0[1],ol:AGE0[2],edu:.34+.08*hsh(s),br:12,nat:0,mig:0,imm:.0006},hs:{st:1,vac:6.5,rt:1,bd:1.1,gp:0,mom:0,pti:0},
   z0:PhiInv(cl(s.pov/100,.02,.4)),pov0:s.pov,w0:s.w,u0:s.u,h0:s.h,prod:1,cpi:1,cons:1,C0:0,hard:0,dsr:0,sav:0,ssPc:0,fedPc:0,sm:{},led:{},R:{}};
  s.ec.edu0=s.ec.dm.edu;s.ls=.48;s.cf=1;s.fg={};s.fg0={};const R={edu:.25,hlt:.9,inf:.5,wel:.7,hou:1.0};for(const k in CATS){s.fg0[k]=s.sp[k]*R[k];s.fg[k]=s.fg0[k]}
- s.ftx={...FED_RATE0};s.fx={cost:0,adm:0,rev:0};s.cmw=0;s.spb0=Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth;return s.ec}
+ s.ftx={...FED_RATE0};s.fx={cost:0,adm:0,rev:0};s.cmw=0;{const sp0=Object.values(s.sp).reduce((a,b)=>a+b,0);s.oth=Math.max(.02*rev(s),.985*rev(s)-sp0);s.spb0=sp0+s.oth}return s.ec}
 // default national context for projections and tests: a neutral economy
 const NATD=()=>({gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mr:6.5,cr:1,tf:0,rt:.6,ex:1,pr:0,sk:0,tp:.5});
 // ------------------------------------------------------------------------------------------------------------
@@ -46,32 +46,32 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  s.ls=cl(dm.wk*(PAR_W+.12*(dm.edu-ec.edu0)-.002*(s.reg-5))+dm.ol*PAR_O,.35,.6);
  // ---- 2. housing: building responds to prices, mortgage rates, credit, land-use rules and construction capacity
  const con=ec.ind[SECT.con],lu=cl(.05*(s.reg-5)+(X.lu||0),-.3,.5);
- const bt=1.1*(1+.45*(s.h-H0)/H0-.5*(N.mr-6.5)/3-.9*lu*Em+.5*(N.cr-1)+.3*(E("hou")-1)+.25*(con.d-1)-(sdF||sdS?.15:0)+(X.hb||0)*.8-.09*(hs.vac-6.5));
+ const bt=1.1*(1+.45*(s.h-H0)/H0-.5*(N.mr-6.5)/3-.9*lu*Em+.5*(N.cr-1)+.3*(E("hou")-1)+.25*(cl(con.d,.6,1.3)-1)-(sdF||sdS?.15:0)+(X.hb||0)*.8-.09*(hs.vac-6.5));
  hs.bd=cl(hs.bd+.3*(bt-hs.bd),.2,3.5);hs.st=cl(hs.st*(1+hs.bd/400-.0016-.0005*Math.max(0,hs.vac-6.5)-gr-.0006),.85,1.2);hs.vac=cl(6.5+60*(hs.st-1),2,14);
  hs.rt=cl(hs.rt*(1+.009*(6.5-hs.vac)/6.5*Em-.001*(E("hou")-1)),.7,1.6);
  // ---- 3. industries: demand for labour, margins, investment, firm formation and bankruptcy
- const stress=cl(Math.max(0,N.mr-6.5)/3+Math.max(0,ec.dsr-.2),0,2),dgap=N.gap/100,Cdev=ec.cons/ec.prod-1,T=N.tf/100,tcorp=(s.tx.corp-6)/100+(s.ftx.corp-FED_RATE0.corp)/100*.45;
- const ulc=(s.w/ec.w0)/(ec.prod*ec.cpi),spend=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)/s.spb0;let Dem=0,Ehi=0,INV=0;
+ const stress=cl(Math.max(0,N.mr-6.5)/3+Math.max(0,ec.dsr-.2),0,2),dgap=N.gap/100,Cdev=ec.cons/(ec.prod*s.ls/.48)-1,T=N.tf/100,tcorp=(s.tx.corp-6)/100+(s.ftx.corp-FED_RATE0.corp)/100*.45;
+ const ulc=(s.w/ec.w0)/(ec.prod*ec.cpi),spend=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)/s.spb0*(s.w/ec.w0)/(ec.cpi*ec.prod);let Dem=0,Ehi=0,INV=0;
  for(let i=0;i<ec.ind.length;i++){const z=ec.ind[i],r=IND[i],wi=s.w*r[3],mwr=(s.mw)/(wi*1000/2080*.8),mwp=r[7]*Math.max(0,mwr-.4)*Em,k=r[0];
-  let dT=1+r[5]*dgap*2.2+r[11]*Cdev*.8-mwp-r[6]*.07*stress*(k=="fin"?-.3:1)-r[6]*.4*Math.max(0,1-N.cr)-r[9]*.5*T*N.rt-r[11]*.2*T+r[10]*.35*T;
+  let dT=1+r[5]*dgap*2.2+r[11]*Cdev*.5-mwp-r[6]*.07*stress*(k=="fin"?-.3:1)-r[6]*.4*Math.max(0,1-N.cr)-1.6*(ulc-1)+2*(1-(ec.Dn||1))-r[9]*.5*T*N.rt-r[11]*.2*T+r[10]*.35*T;
   if(k=="gov")dT=1+.9*(spend-1)-(sdS?.3:0)-(sdF?.3:0);
   if(k=="hed")dT=1+.18*(E("hlt")-1)+.1*(E("edu")-1)+r[5]*dgap*.8+.4*(spend-1);
   if(k=="con")dT=Math.max(.4,dT+.8*(hs.bd/1.1-1)+.5*(E("inf")-1));
   if(sdF&&r[12]>.04&&k!="gov")dT-=.1*r[12]/.25;
-  z.d=Math.max(.05,z.d+.3*(dT-z.d));
-  const cost=-.35*r[8]*(s.reg-5)*Em-20*tcorp*(z.m/6)*Em-r[6]*.3*(N.mr-6.5)*z.db*Em-6*mwp-cw*r[12]*.8+4.5*(z.d-1)-30*T*r[13]-8*T*r[9]*N.rt+4*r[10]*T-14*(ulc-1)+(k=="pro"||k=="mfg"?25*(ec.prod-1):0)+1.2*(E("inf")-1)*(k=="trd"||k=="mfg"?1:.3);
+  z.d=cl(z.d+.3*(dT-z.d),.05,k=="con"?1.5:1.8);
+  const cost=-.35*r[8]*(s.reg-5)*Em-20*tcorp*(z.m/6)*Em-r[6]*.3*(N.mr-6.5)*z.db*Em-6*mwp-cw*r[12]*.8+4.5*(z.d-1)-30*T*r[13]-8*T*r[9]*N.rt+4*r[10]*T-14*(ulc-1)+1.2*(E("inf")-1)*(k=="trd"||k=="mfg"?1:.3);
   if(k!="gov"){z.m+=.35*(r[4]+cost-z.m)}
   const gm=k=="gov"?r[4]:z.m;z.inv=cl(z.inv+.2*(1+.05*(gm-r[4])-.1*Math.max(0,N.mr-7)+.25*(N.cr-1)-z.inv),.5,1.5);
   z.fm=cl(1.2+.15*(gm-r[4])-.06*Math.max(0,s.reg-5)*r[8]-.25*stress,.2,4);z.bk=cl(1.2+.35*Math.max(0,r[4]-gm)+.2*stress+2.5*Math.max(0,1-z.d),.1,15);
   z.f=cl(z.f*(1+(z.fm-z.bk)/400),30,200);z.db=cl(z.db+(z.bk>3?-.004:.002),.1,.9);
   z.e=z.eh*(z.f/100)**.35*z.d**.6;Dem+=z.e;Ehi+=z.eh;INV+=z.inv*z.eh}
- let tot=0;ec.ind.forEach(z=>tot+=z.e);ec.ind.forEach(z=>z.sh=z.e/tot);const Dn=Dem/Ehi,ig=INV/Ehi;
+ let tot=0;ec.ind.forEach(z=>tot+=z.e);ec.ind.forEach(z=>z.sh=z.e/tot);const Dn=ec.Dn=Dem/Ehi,ig=INV/Ehi;
  // ---- 4. labour market: jobs against workers decide unemployment; pay follows tightness and productivity; investment follows margins
  const m=s.mw/(s.w*1000/2080*.8),bd=Math.max(0,m-.4),lwE=ec.ind.reduce((a,z,i)=>a+z.sh*IND[i][7],0),mwE=Math.max(0,bd);
- const ut=3.8+14*lwE*mwE*Em+.12*(s.reg-5)+55*(1-Dn)+2.5*Math.max(0,1-N.cr)+N.sk*.6,ut2=ut+4*(1-s.inv)+s.sh,u0=s.u;s.u=cl(u0+.35*(ut2-u0),2,16);s.du=s.u-u0;s.sh*=.7;
- const it=1-.012*(s.tx.corp-6)*Em-.025*(s.reg-5)*Em+.08*(E("inf")-1)+.1*(E("edu")-1)-.02*Math.max(0,N.r-4)-X.inv+.3*(ig-1)+.1*(N.cr-1)-.012*Math.max(0,N.tp-.5)*2;s.inv+=.15*(cl(it,.6,1.3)-s.inv);
- const ppq=.0030+.0009*(E("edu")-1)+.0007*(E("inf")-1)+.004*(s.inv-1)+.0006*(N.pr||0);ec.prod=cl(ec.prod*(1+ppq),.8,3);
- const wg=.9*N.inf/400+.9*ppq+.0012*(U0+.6-s.u)-.01*(ulc-1)+.0006*(E("edu")-1)+.03*(s.inv-1)+.006*lwE*mwE+cw*s.gcs*s.lw*.48*2080/(s.w*1000)*.25;
+ const utn=3.8+14*lwE*mwE*Em+.12*(s.reg-5)+2.5*Math.max(0,1-N.cr)+N.sk*.6,ut=utn+(Dn<1?55:22)*(1-Dn),ut2=ut+4*(1-s.inv)+s.sh,u0=s.u;s.u=cl(u0+.35*(ut2-u0),2.2,16);s.du=s.u-u0;s.sh*=.7;
+ const it=1-.012*(s.tx.corp-6)*Em-.025*(s.reg-5)*Em+.08*(E("inf")-1)+.1*(E("edu")-1)-.02*Math.max(0,N.r-4)-X.inv+.1*(ig-1)+.1*(N.cr-1)-.012*Math.max(0,N.tp-.5)*2;s.inv=cl(s.inv+.15*(cl(it,.6,1.3)-s.inv),.6,1.25);
+ const ppq=.0030+.0009*(E("edu")-1)+.0007*(E("inf")-1)+.002*(s.inv-1)+.0006*(N.pr||0);ec.prod=cl(ec.prod*(1+ppq),.8,3);
+ const wg=N.inf/400+ppq+.0012*(utn+.3-s.u)-.04*(ulc-1)+.0006*(E("edu")-1)+.006*lwE*mwE+cw*s.gcs*s.lw*.48*2080/(s.w*1000)*.25;
  s.w*=1+wg;s.rwg=wg*400-N.inf;
  // ---- 5. house prices (price-to-income ratio s.h) respond to inflation, migration, supply, rents, mortgage rates and housing-barrier laws
  const rwq=ec.rwq=(ec.rwq||0)*.7+.3*(wg-N.inf/400),h0=s.h,gp=N.inf/400+.85*rwq+1.2*mig-.004*(E("hou")-1)*Em-.0035*(N.mr-6.5)*Em+.01*(1-hs.st)*4*Em+.0012*(hs.rt-1)*4+.0006*(s.reg-5)+.5*hs.mom;

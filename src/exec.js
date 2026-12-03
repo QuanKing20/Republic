@@ -216,4 +216,4 @@ function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire
  exCr();for(const l of["F","S"])if(!chief(l).P&&rnd()<.07)npcOrder(l);
  exProbes();exOutbreak();if(exLv())exBrief();
  if(exLv()&&q%4==2)bOpen();if(q%4==2&&!exLv()){const l=chief("S");news(`Governor ${l.nm} unveils a budget for FY${fyOf()}`,`The ${l.p=="D"?"Democratic":"Republican"} governor asks the legislature for ${l.p=="D"?"higher spending on health, schools and welfare":"restraint and lower taxes"}.`)}
- if(G.ex.bud&&G.ex.bud.st!="done"&&q%4==0)bAuto();if(G.ex.sd&&q>G.ex.sd.q+1)G.ex.sd=null}
+ if(G.ex.bud&&G.ex.bud.st!="done"&&q%4==0)bAuto();if(G.ex.sd&&q>(G.ex.sd.end!=null?G.ex.sd.end:G.ex.sd.q+1)){sdBackPay();G.ex.sd=null}}

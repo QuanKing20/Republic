@@ -4,7 +4,7 @@ function mk(a){const[id,p,l]=a.split(":"),lean=+l,pop=+p,pb=rnd()*5,s={id,pop,le
 function ap(s,p){if(p.t=="tax")s.tx[p.k]=Math.max(0,s.tx[p.k]+p.d);else if(p.t=="mw")s.mw=Math.max(0,s.mw+p.d);else if(p.t=="sp"){s.sp[p.k]=Math.max(0,s.sp[p.k]+p.d);if(p.means)s.mn[p.k]=1}else s.reg=cl(s.reg+p.d,0,10)}
 // One quarter of one state's economy. Policy (laws, orders, agencies) -> X; the cohort engine (econ.js) does the rest; then the state ledger.
 function stepS(s,n){n={...NATD(),...n};
- const X=s.laws&&s.laws.length?pol_pre(s):(s.px=null,{...ZX,pe:{}});if(!s.ec)ecInit(s);
+ const X=s.laws&&s.laws.length?pol_pre(s):(s.px=null,s.fx={cost:0,adm:0,rev:0},{...ZX,pe:{}});if(!s.ec)ecInit(s);
  const sm=s.ec.sm,E=k=>{const raw=(s.sp[k]*(1+((s.agf||{})[k]||0))+(X.pe[k]||0)+(s.fg[k]-s.fg0[k]))/s.b[k];
   // implementation: new money is absorbed over about a year (agencies must hire and procure) and large jumps are partly wasted; cuts bite at once
   const cur=sm[k]==null?raw:sm[k],eff=raw<cur?raw:cur+.45*(raw-cur);sm[k]=eff;return eff>1?1+(eff-1)*(1-.35*Math.min(1,eff-1)):eff};

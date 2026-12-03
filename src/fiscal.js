@@ -1,0 +1,48 @@
+"use strict";
+// ============================================================================================================
+// Milestone 8: the FEDERAL ledger, kept apart from the state ledgers (no double counting).
+//   Revenue is what households and firms actually paid (econ.js household loop) + tariffs + federal-law items; outlays are
+//   Social Security, Medicare, grants to states (Medicaid/education/etc.), defense, other mandatory (incl. unemployment insurance),
+//   nondefense discretionary, interest. Deficit adds to debt; interest follows market yields; a term premium rises with debt
+//   and deficits and feeds mortgage rates (macro.js). State balanced-budget rules live in economy.js stepS.
+// REAL BASELINE (rounded, ~2025): revenue ~17% of GDP, outlays ~23%, deficit ~6%, debt ~97% of GDP, average interest ~3%.
+// FICTIONAL: all political reactions (budget impasses, deficit deals, partisan appropriations) below.
+// ============================================================================================================
+const gdpOf=s=>s.ec&&s.ec.gdp?s.ec.gdp:y(s)*2.6*s.pop/1000,ssOf=s=>s.ec.dm.ol*24000*(s.w/s.ec.w0)*s.pop/1000;
+const FSH={mc:.031,def:.030,om:.023,def0:5.8,debt0:.97,ar0:3.0};
+// revenue by type ($B per year) from the tax bases actually produced by the states
+function fedRev(){let r={inc:0,pay:0,corp:0,exc:0,pol:0},n=G.n,GDP=0;
+ for(const id in G.S){const s=G.S[id],Y=y(s)*s.pop/1000,F=s.ftx;GDP+=gdpOf(s);r.inc+=Y*FB.inc*F.inc/100;r.pay+=Y*FB.pay*F.pay/100;r.corp+=Y*FB.corp*F.corp/100*s.inv;r.exc+=Y*FB.exc*F.exc/100*(s.cf||1);r.pol+=s.pop*(s.fx?s.fx.rev:0)/1000}
+ r.tar=Math.max(0,(n.tf||0)/100*.13*GDP*(1-.025*(n.tf||0)));r.tot=r.inc+r.pay+r.corp+r.exc+r.pol+r.tar;r.GDP=GDP;return r}
+// outlays ($B per year)
+function fedOut(r){const F=G.F,n=G.n,A=Object.values(G.S),GDP=r.GDP;let ss=0,mc=0,gr=0,fx=0,old=0;
+ for(const s of A){ss+=ssOf(s);old+=s.pop*s.ec.dm.ol*(s.w/s.w0)*(1+.008*G.n.q/4);gr+=s.pop*Object.keys(CATS).reduce((a,k)=>a+s.fg[k],0)*(s.w/s.w0)/1000;fx+=s.pop*(s.fx?s.fx.cost+s.fx.adm:0)/1000}
+ mc=F.mcu*old;
+ const o={ss,mc,gr,def:FSH.def*GDP*F.dfx,om:FSH.om*GDP+.004*GDP*Math.max(0,(n.u-3.8))/2,nd:F.nd0*(GDP/F.gdp0)*F.ndx,pol:fx,int:F.ar/100*F.debt,bp:F.bp||0};
+ o.tot=o.ss+o.mc+o.gr+o.def+o.om+o.nd+o.pol+o.int+o.bp;return o}
+function fedInit(){const A=Object.values(G.S),r=fedRev(),F=G.F={ar:FSH.ar0,tar:0,tpx:0,dfx:1,ndx:1,bp:0,debt:FSH.debt0*r.GDP,gdp0:r.GDP,nd0:0,mcu:0,def:FSH.def0,def0:FSH.def0,dpt:FSH.debt0*100,deals:0,yr:{}};
+ let old=0;for(const s of A)old+=s.pop*s.ec.dm.ol*(s.w/s.w0);F.mcu=FSH.mc*r.GDP/old;
+ const o=fedOut(r);F.nd0=Math.max(.01*r.GDP,r.tot+FSH.def0/100*r.GDP-(o.tot-o.nd));F.rev=r;F.out=fedOut(r);F.gdp=r.GDP;return F}
+function fedStep(){if(!G.F)fedInit();const F=G.F,n=G.n,r=fedRev(),o=fedOut(r),bal=o.tot-r.tot;F.bp=0;
+ F.debt=Math.max(0,F.debt+bal/4);F.def=bal/r.GDP*100;F.dl=F.dl==null?F.def:F.dl+.15*(F.def-F.dl);F.dpt=F.debt/r.GDP*100;
+ const tg=cl(.018*Math.max(0,F.dpt-100)+.12*Math.max(0,F.def-5),0,3);F.tpx+=.2*(tg-F.tpx);
+ F.ar=cl(F.ar+.04*(n.r+n.tp-F.ar),.5,12);F.rev=r;F.out=o;F.gdp=r.GDP;
+ F.sust=F.dpt<90?"comfortable":F.dpt<120?"watchful":F.dpt<160?"strained":"unsustainable";
+ const qy=F.yr;qy.rev=(qy.rev||0)*.75+r.tot*.25;qy.out=(qy.out||0)*.75+o.tot*.25}
+// ---- NPC politics of the federal budget (the player's own budget runs through exec.js when they are President)
+function fedPolitics(){const F=G.F,n=G.n,q=n.q;if(q%4!=0||q==0)return;const E=G.ex;if(E&&E.bud&&E.bud.l=="F"&&E.bud.st!="done"&&G.prs&&G.prs.P)return;
+ const pr=n.pp||"R",hm=(G.ld.USH||{}).maj,sm=(G.ld.USS||{}).maj,div=pr!=hm||pr!=sm;
+ if(div&&rnd()<.16+(F.dpt>110?.08:0)+(n.mood<-1?.04:0)){if(rnd()<.45){if(E&&!E.sd){const d=1+Math.floor(rnd()*3);E.sd={q,l:"F",end:q+d,npc:1};
+   news("Federal government shutdown",`The ${pr=="D"?"Democratic":"Republican"} President and the ${hm==pr?"Senate":"House"} majority deadlocked over spending. Nonessential agencies close, federal workers are furloughed and contractors stop work until a deal passes.`)}}
+  else news("Congress passes a stopgap",`A continuing resolution freezes federal spending at last year’s levels for months while the parties argue. Agencies cannot start new programs.`);return}
+ const d=pr=="D"?1:-1,g=.012+.01*gs();F.ndx=cl(F.ndx*(1+d*.012+(div?-.004:0)+g*.3),.55,1.7);F.dfx=cl(F.dfx*(1-d*.01+.004+g*.2),.6,1.9);
+ if(F.dpt>108&&F.def>4&&rnd()<.4){for(const id in G.S){const f=G.S[id].ftx;f.inc=cl(f.inc+2.5,5,45);f.corp=cl(f.corp+1.5,5,45)}F.ndx*=.94;F.dfx*=.96;F.deals++;
+  news("Bipartisan deficit deal",`With debt at ${Math.round(F.dpt)}% of GDP and borrowing costs rising, leaders trade higher income and corporate taxes for trims to defense and domestic programs.`)}
+ else if(F.dpt<75&&F.def<3&&rnd()<.25){for(const id in G.S){const f=G.S[id].ftx;f.inc=cl(f.inc-.4,5,40)}news("Tax cut passes on a smaller deficit",`Lower debt (${Math.round(F.dpt)}% of GDP) lets Congress trim income taxes.`)}}
+// ---- shutdown consequences beyond morale: backlog, performance, back pay (see exec.js exFx/agStep)
+const sdOn=l=>{const sd=G.ex&&G.ex.sd;return!!sd&&(sd.l==l)};
+function sdBackPay(){const sd=G.ex&&G.ex.sd;if(sd&&sd.l=="F"&&G.n.q>(sd.end!=null?sd.end:sd.q+1)){G.F.bp=(G.F.bp||0)+.0014*G.F.gdp*(1+(sd.end!=null?sd.end-sd.q:1))}}
+// NPC members in the federal chambers propose fewer unfunded bills when the deficit is large (fiscal hawks, pay-as-you-go habits)
+const fedBrake=()=>G.F?cl((G.F.def-3.5)/5+(G.F.dpt>110?.15:0),0,.9):0;
+function fedNet(b){const h=h0();let t=0;for(const p of b.p){try{t+=PROV[p.t].stat?PROV[p.t].stat(h,p):0}catch(e){}}return t}
+function npcBill(ch,m){let b=genBill(h0(),m.ideo,m);if(FEDQ(ch))for(let i=0;i<4&&fedNet(b)>0&&rnd()<fedBrake();i++)b=genBill(h0(),m.ideo+gs()*.3,m);return b}

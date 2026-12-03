@@ -14,8 +14,10 @@ const elDesc=e=>[e.g&&e.g.replace(/\+/g," + "),e.cap?`households under ${usd(e.c
 const poorFrac=(s,e)=>Math.min(1,s.pov/100/(e.cap?Math.max(.05,shB(s,e.cap)):1)),rec=(it,k,v)=>{it.out[k]=(it.out[k]||0)+v};
 const ZX={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}};
 const PROV={},brSh=(s,p)=>p.above&&p.below?Math.max(0,incB(s,p.below)-incB(s,p.above)):p.above?incA(s,p.above):p.below?incB(s,p.below):1;
+// Federal items change FEDERAL rates and grants (s.ftx / s.fg), never the state's own taxes and programmes.
+const FTK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},apF=(s,p,sg)=>{const d=(p.d||0)*sg;if(p.t=="tax"){const k=FTK[p.k];if(k)s.ftx[k]=cl(s.ftx[k]+d,0,60)}else if(p.t=="sp"&&s.fg[p.k]!=null)s.fg[p.k]=Math.max(0,s.fg[p.k]+.5*d)};
 const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st=="active"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k){j.st="ended";j.out.superseded=1}};
-const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else ap(s,p)},off:(s,it)=>ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
+const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apF(s,p,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else ap(s,p)},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apF(s,it.p,-1):ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
 leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
 // Contractor wage floor: a NARROW provision; it covers only the workforce employed on government contracts (gcs), never the whole labor market.
@@ -28,7 +30,7 @@ const D=(p,s)=>PROV[p.t].desc(p,s)+(p.aud?", with audits and enforcement":"");
 function mkLaw(id,title,P,now,dl){return{id,title,q:now,st:"active",items:P.map(p=>{const start=now+(p.dl??dl??0);let len=p.len;
  if(p.t=="grant"&&len==null)len=4;if(p.t=="housing"&&len==null)len=16;
  const end=len!=null?start+len+(p.t=="housing"?4:0):p.until!=null?now+p.until:null;return{p,st:"pending",start,end,rt:{qa:0},out:{}}})}}
-function enact(s,b,title,now){const L=mkLaw(G.lid++,title||b.t,b.p,now,b.dl||0);s.laws.push(L);sched(s,now);return L}
+function enact(s,b,title,now){const L=mkLaw(G.lid++,title||b.t,b.p,now,b.dl||0);if(/^\[Federal\]/.test(title||b.t||"")){L.fed=1;for(const it of L.items)it.fed=1}s.laws.push(L);sched(s,now);return L}
 function offItem(s,it){PROV[it.p.t].off?.(s,it);it.st="ended"}
 function sched(s,now){for(const L of s.laws){if(L.st!="active")continue;
  for(const it of L.items){if(it.st=="pending"&&now>=it.start){it.st="active";if(it.p.t=="repeal"){repealLaw(s,it.p.law);it.st="done"}else PROV[it.p.t].on?.(s,it)}
@@ -36,9 +38,9 @@ function sched(s,now){for(const L of s.laws){if(L.st!="active")continue;
  if(L.items.every(i=>i.st=="ended"||i.st=="done"||i.st=="void"))L.st="expired"}}
 function repealLaw(s,id){const L=s.laws.find(l=>l.id==id);if(!L||L.st=="repealed")return;for(const it of L.items){if(it.st=="active")offItem(s,it);else if(it.st=="pending")it.st="void";else if(it.st=="enj"||it.st=="void"){it.st="ended";it.rep=1}it.blk=[];it.was=null}L.st="repealed"}
 function shiftLaws(s,d){for(const L of s.laws)for(const it of L.items){it.start+=d;if(it.end!=null)it.end+=d}}
-function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}},P=pp(s),rat=1-Math.min(.5,s.cutq||0);
+function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}},P=pp(s),rat=1-Math.min(.5,s.cutq||0),fx=s.fx={cost:0,adm:0,rev:0};
  for(const k in s.ast||{}){s.ast[k]*=.97;X.pe[k]=(X.pe[k]||0)+.6*s.ast[k]}
- for(const L of s.laws)if(L.st=="active")for(const it of L.items)if(it.st=="active"&&PROV[it.p.t].tk)PROV[it.p.t].tk(s,it,X,rat,P);
+ for(const L of s.laws)if(L.st=="active")for(const it of L.items)if(it.st=="active"&&PROV[it.p.t].tk){if(it.fed){const Y={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}};PROV[it.p.t].tk(s,it,Y,rat,P);fx.cost+=Y.cost;fx.adm+=Y.adm;fx.rev+=Y.rev;X.inv+=Y.inv;X.hb+=Y.hb;X.cp+=Y.cp;X.co+=Y.co;X.cw=(X.cw||0)+(Y.cw||0);if(Y.rc!=null)X.rc=X.rc==null?Y.rc:Math.min(X.rc,Y.rc);for(const k in Y.pe)X.pe[k]=(X.pe[k]||0)+Y.pe[k]}else PROV[it.p.t].tk(s,it,X,rat,P)}
  s.px=X;return X}
 function pol_h(s,h0,h1,X){if(X.rc==null){return h1}const al=h0*(1+X.rc/400-(X.wg||0));if(h1>al){s.rcp=(s.rcp||0)+(h1-al);h1=al}else if(s.rcp)s.rcp*=1.01;return h1}
 // ---- mechanisms
