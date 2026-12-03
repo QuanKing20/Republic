@@ -1,0 +1,28 @@
+:root{--bg:#e9eef0;--cd:#fff;--ink:#12212b;--mut:#5a6b75;--ln:#cdd8dc;--ac:#1f6b57;--br:#8a6d1f;--D:#2b5fc4;--R:#c23b35;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101c20;--cd:#17262d;--ink:#e6edf0;--mut:#92a5ae;--ln:#2a3d46;--ac:#6fc3a0;--br:#d3b35c;--D:#6b97ff;--R:#ff726b}}
+:root[data-theme="dark"]{--bg:#101c20;--cd:#17262d;--ink:#e6edf0;--mut:#92a5ae;--ln:#2a3d46;--ac:#6fc3a0;--br:#d3b35c;--D:#6b97ff;--R:#ff726b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font:700 22px/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0}
+header{padding:14px 14px 4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--ac);color:var(--bg);border:0;border-radius:5px;padding:8px 12px;cursor:pointer;font-weight:600}
+button.s{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+main{padding:4px 14px 130px;max-width:980px;margin:auto}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:12px;margin:10px 0}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.k{text-align:left;padding:8px;border-radius:6px}
+.k b{font-size:20px;display:block;font-weight:700}
+small,.m{color:var(--mut);font-size:12px}
+.map{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.tl{aspect-ratio:1;font-size:10px;display:grid;place-items:center;color:#fff;padding:0;border-radius:3px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--ln)}
+textarea{width:100%;min-height:96px;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:8px}
+select,input{background:var(--bg);border:1px solid var(--ln);border-radius:5px;padding:6px}
+.dot{width:13px;height:13px;border-radius:50%;display:inline-block;margin:1px}
+.sc{max-height:300px;overflow-y:auto}
+.n{border-left:3px solid var(--br);padding-left:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse}td{padding:3px 4px;border-bottom:1px solid var(--ln)}
+.up{color:var(--ac)}.dn{color:var(--R)}
