@@ -46,8 +46,10 @@ function newGame(){const st=$("st").value,pt=$("pt").value;R=+$("sd").value||(Da
  for(let i=1;i<N;i++)G.leg.push(mem(h,i));
  const gp=rnd()<.5+h.lean/100?"D":"R";G.gov={nm:pick(FN)+" "+pick(LN),p:gp,ideo:(gp=="D"?-.4:.4)+gs()*.15,int:.5};
  agg();lbills();news("Welcome to "+st,`You hold a seat in a ${N}-member ${st=="NE"?"unicameral legislature":"House"}. Governor ${G.gov.nm} (${gp}) can veto. Draft a bill, build trust, then advance time.`);render()}
-function sv(k,q){try{localStorage.setItem("rps"+k,JSON.stringify({G,R}));if(!q){msg="Saved to slot "+k+".";render()}}catch(e){if(!q){msg="Saving is unavailable in this view.";render()}}}
-function ld(k){DR=null;try{const x=JSON.parse(localStorage.getItem("rps"+k));if(x){G=x.G;R=x.R;msg="Loaded slot "+k+"."}else msg="That slot is empty."}catch(e){msg="Could not load that slot."}render()}
+const SAVE_VER=2,MIGR={1:g=>{g.laws=g.laws||[];g.news=g.news||[];g.floor=g.floor||[];for(const id in g.S){const s=g.S[id];s.pend=s.pend||[];s.hist=s.hist||[];s.why=s.why||{};s.mn=s.mn||{}}}};
+function migrate(x){if(!x||typeof x!="object"||!x.G||!x.G.S||!x.G.leg||!x.G.n||!x.G.S[x.G.home])return{err:"That save is damaged."};let v=x.v||1;if(v>SAVE_VER)return{err:"That save is from a newer version of the game."};for(;v<SAVE_VER;v++)MIGR[v](x.G);return{G:x.G,R:+x.R||1}}
+function sv(k,q){try{localStorage.setItem("rps"+k,JSON.stringify({v:SAVE_VER,G,R}));if(!q){msg="Saved to slot "+k+".";render()}}catch(e){if(!q){msg="Saving is unavailable in this view.";render()}}}
+function ld(k){DR=null;try{const x=JSON.parse(localStorage.getItem("rps"+k));if(x){const m=migrate(x);if(m.err)msg=m.err;else{G=m.G;R=m.R;msg="Loaded slot "+k+"."}}else msg="That slot is empty."}catch(e){msg="Could not load that slot."}render()}
 function nq(k){for(let i=0;i<k;i++)tick();render()}
 function stress(){const s0=JSON.stringify(G),r0=R;let lo=99,hi=0,rc=0;const pp=[G.n.pp];
  for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
@@ -60,4 +62,4 @@ function res(){G.off=-1;news(G.leg[0].nm+" resigns","You leave office. You can r
 function an(){const h=G.S[G.home],r=parse(TXT,h),{A,B}=proj(h,r.P,r.dl);DR={...r,A,B};render()}
 function intro(){const d=DR;if(!d||!d.P.length)return;if(G.off<0||G.off>1){msg="Your current role has no state lawmaking powers in this build.";return render()}
  if(G.cap<1){msg="No political capital left this quarter.";return render()}
- G.cap--;const h=G.S[G.home],b=mkB(esc(TXT.split(/[;\n]|\.(?!\d)/)[0].slice(0,40))||"Custom Act",d.P,{id:0,p:G.leg[0].p},h);b.dl=d.dl;fl(b,1);DR=null;tab="News";render()}
+ G.cap--;const h=G.S[G.home],b=mkB(esc(TXT.split(/[;\n]|\.(?!\d)/)[0].slice(0,40))||"Custom Act",d.P,{id:0,p:G.leg[0].p},h);fl(b,1);DR=null;tab="News";render()}

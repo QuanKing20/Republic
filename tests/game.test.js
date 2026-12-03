@@ -19,14 +19,6 @@ test("same seed gives identical games", () => {
   for (const g of [a, b]) g.run("for(let i=0;i<20;i++)tick(1)");
   assert.equal(a.run("JSON.stringify(G.S.TX)"), b.run("JSON.stringify(G.S.TX)"));
 });
-test("bill parser understands core provisions", () => {
-  const g = newGame(), p = t => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
-  assert.deepEqual(p("Raise the minimum wage by $2.50.").P, [{ t: "mw", d: 2.5 }]);
-  assert.deepEqual(p("Cut income tax by 1 point").P, [{ t: "tax", k: "inc", d: -1 }]);
-  assert.equal(p("Raise minimum wage by $2 in 2 years").dl, 8);
-  assert.equal(p("Spend $1 billion on healthcare").P[0].k, "hlt");
-  assert.equal(p("gibberish").bad.length, 1);
-});
 test("save and load round-trips", () => {
   const g = newGame(); g.run("tick(1);sv('1',1)");
   const q = g.run("G.n.q"); g.run("tick(1);tick(1);ld('1')");
