@@ -1,10 +1,10 @@
 // Republic — Milestone 12: main menu, character creation, load screen, settings, keyboard shortcuts, scroll/focus-safe rendering.
 // Classic script; shares the global scope. Everything here is offline and procedural.
 // ---- settings (kept in localStorage "rpsSet"; applied to <body> and CSS variables)
-const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1};
+const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1};
 let ST=(()=>{try{return Object.assign({},STD,JSON.parse(localStorage.getItem("rpsSet")||"{}"))}catch(e){return{...STD}}})();
 function stApply(){const d=typeof document!="undefined"?document:null;if(!d||!d.documentElement||!d.documentElement.style||!d.body)return;
- const r=d.documentElement;r.style.setProperty("--ts",ST.ts/100);d.body.style.zoom=ST.sc/100;d.body.classList.toggle("rm",!!ST.rm||!ST.fx)}
+ const r=d.documentElement;r.style.setProperty("--ts",ST.ts/100);const w=typeof window!="undefined"&&window.innerWidth||1920,auto=ST.au?Math.max(1,Math.min(1.4,w/1920)):1;const z=+(ST.sc/100*auto).toFixed(3);d.body.style.zoom=z;r.style.setProperty("--z",z);d.body.classList.toggle("rm",!!ST.rm||!ST.fx)}
 function stSet(k,v,quiet){ST[k]=v;try{localStorage.setItem("rpsSet",JSON.stringify(ST))}catch(e){}stApply();if(!quiet)render()}
 function stRange(k,el,lab){stSet(k,+el.value,1);el.style.setProperty("--p",(el.value-el.min)/(el.max-el.min)*100+"%");const l=$("sv-"+k);if(l)l.textContent=el.value+"%"}
 function fsToggle(){const d=document,e=d.documentElement;if(!e||!e.requestFullscreen){msg="This browser does not allow fullscreen from the page. Press F11 instead.";render();return}if(d.fullscreenElement)d.exitFullscreen();else e.requestFullscreen().catch(()=>{})}
@@ -33,11 +33,12 @@ const FEMS=["Maria","Elena","Dana","Robin","Jordan","Taylor","Priya","Naomi","Gr
 // ---- helpers for targeted updates (typing never rebuilds the form)
 const hasDom=()=>typeof document!="undefined"&&!!document.querySelectorAll;
 function wzMark(g,v){if(!hasDom())return;document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>{const on=String(b.dataset.v)==String(v);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
-function snap(){if(!hasDom())return null;const d=document,ae=d.activeElement,key=e=>{if(!e||e===d.body)return null;if(e.id)return"#"+e.id;if(e.dataset&&e.dataset.k)return'[data-k="'+e.dataset.k+'"]';if(e.dataset&&e.dataset.g!=null)return'[data-g="'+e.dataset.g+'"][data-v="'+e.dataset.v+'"]';return null};
+function snap(){if(!hasDom())return null;const d=document,ae=d.activeElement,key=e=>{if(!e||e===d.body)return null;if(e.id)return"#"+e.id;if(e.dataset&&e.dataset.k)return'[data-k="'+e.dataset.k+'"]';if(e.dataset&&e.dataset.g!=null)return'[data-g="'+e.dataset.g+'"][data-v="'+e.dataset.v+'"]';if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))return"@"+e.tagName+"#"+Array.from(d.querySelectorAll(e.tagName)).indexOf(e);return null};
  const sc={};["main.view","#stp",".pane",".drawer",".wz .pv",".mn .menu"].forEach(s=>{const e=d.querySelector(s);if(e)sc[s]=e.scrollTop});
  return{k:key(ae),ss:ae&&ae.selectionStart,se:ae&&ae.selectionEnd,val:ae&&ae.tagName=="TEXTAREA"?ae.value:null,sc,tab,mn:MN.on?MN.v+MN.step:"",win:window.scrollY}}
 function restore(s){if(!s||!hasDom())return;const d=document;for(const k in s.sc){if(k=="main.view"&&s.tab!=tab)continue;if((k==".pane"||k=="#stp")&&s.mn!=(MN.on?MN.v+MN.step:""))continue;const e=d.querySelector(k);if(e)e.scrollTop=s.sc[k]}
- if(s.k){try{const e=d.querySelector(s.k);if(e&&e!==d.activeElement){e.focus({preventScroll:true});if(s.ss!=null&&e.setSelectionRange&&e.type!="range"&&e.type!="checkbox")try{e.setSelectionRange(s.ss,s.se)}catch(x){}if(s.val!=null&&e.tagName=="TEXTAREA"&&e.value!=s.val)e.value=s.val}}catch(x){}}}
+ if(s.win!=null&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs(window.scrollY-s.win)>1)window.scrollTo(0,s.win);
+ if(s.k){try{const e=s.k[0]=='@'?d.querySelectorAll(s.k.slice(1).split('#')[0])[+s.k.split('#')[1]]:d.querySelector(s.k);if(e&&e!==d.activeElement){e.focus({preventScroll:true});if(s.ss!=null&&e.setSelectionRange&&e.type!="range"&&e.type!="checkbox")try{e.setSelectionRange(s.ss,s.se)}catch(x){}if(s.val!=null&&e.tagName=="TEXTAREA"&&e.value!=s.val)e.value=s.val}}catch(x){}}}
 const wzKeep=fn=>{const s=snap();fn();restore(s)};
 function stpUp(){const e=$("stp");if(!e)return;wzKeep(()=>{e.innerHTML=stepH()});navUp()}
 function pvUp(){const e=$("pv");if(e)e.innerHTML=pvH()}
@@ -153,6 +154,7 @@ const swc=(on,fn)=>`<button class="sw2${on?" on":""}" role="switch" aria-checked
 const SHORT=[["1 – 9, 0","Open a tab (Office, Stories, Legislature, People, Draft, State, Executive, Courts, Economy, Laws)"],["[  ]","Previous / next tab"],["N","Advance one quarter"],["Y","Advance one year"],["M","Save &amp; load drawer"],["H or ?","How to play"],[",","Settings"],["F","Toggle fullscreen"],["Esc","Close a panel, or open the game menu"]];
 function setH(){return`<div class="mn">${skySvg(6)}<button class="s back" onclick="mnClose()">← Back</button><div class="pane"><h2>Settings</h2><p class="m">Saved in this browser. Changes apply immediately.</p>
  ${setRow("Interface scale","Makes everything larger or smaller. Try 125% on high-resolution screens.",`<input type="range" min="75" max="150" step="5" value="${ST.sc}" style="--p:${(ST.sc-75)/75*100}%" aria-label="Interface scale" oninput="stRange('sc',this)"><b id="sv-sc" style="min-width:48px">${ST.sc}%</b>`)}
+ ${setRow("Fit large screens","On screens wider than 1920 pixels, enlarge the interface automatically so text stays comfortable.",swc(ST.au,"stSet('au',"+(ST.au?0:1)+")"))}
  ${setRow("Text size","Scales text on top of the interface scale.",`<input type="range" min="85" max="140" step="5" value="${ST.ts}" style="--p:${(ST.ts-85)/55*100}%" aria-label="Text size" oninput="stRange('ts',this)"><b id="sv-ts" style="min-width:48px">${ST.ts}%</b>`)}
  ${setRow("Animations","Moving clouds, twinkling stars and gentle transitions.",swc(ST.fx,"stSet('fx',"+(ST.fx?0:1)+")"))}
  ${setRow("Reduce motion","Turns off all animation and transitions, whatever the setting above.",swc(ST.rm,"stSet('rm',"+(ST.rm?0:1)+")"))}
@@ -169,3 +171,16 @@ function onKey(e){if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t
  if(i>=0&&i<TABS.length){tab=TABS[i][0];PRO=null;render();return}
  if(k=="["||k=="]"){const j=Math.max(0,TABS.findIndex(x=>x[0]==tab)),n=(j+(k=="]"?1:-1)+TABS.length)%TABS.length;tab=TABS[n][0];PRO=null;render();return}
  if(k=="n"||k=="N"){nq(1);return}if(k=="y"||k=="Y"){nq(4);return}if(k=="m"||k=="M"){MNU=1;PRO=null;HLP=0;render();return}if(k=="h"||k=="H"||k=="?"){HLP=1;PRO=null;MNU=0;render();return}if(k==","){mnGo("set");return}if(k=="f"||k=="F"){fsToggle()}}
+
+// ---- scene banners: each major screen opens with its own atmosphere (procedural art, no assets)
+function banner(){if(!G||!G.me)return"";const me=G.me,p=portrait(me,52,"sq"),ap=appr(),ni=openI().length,nm=esc(me.nm),lv=G.off==2?"federal":G.off==1?"state":"";
+ switch(tab){
+  case"Office":return sceneH("office",dt()+" · "+sn(G.home),esc(OFF())+" "+nm,`${ap}% approval · ${ni?ni+" matter"+(ni>1?"s":"")+" awaiting you":"nothing urgent on your desk"}`,p,G.home.charCodeAt(0));
+  case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
+  case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
+  case"Courts":return sceneH("court","The judiciary","The courts","Challenges, injunctions and the justices who decide them.","",8);
+  case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",p,11);
+  case"Stories":return sceneH(ni>3?"crisis":"people","Developing situations","The week’s stories","What is unfolding, and what it asks of you.","",13);
+  case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17)}
+ return""}
+function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}

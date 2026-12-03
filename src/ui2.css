@@ -54,7 +54,7 @@ pt,.pt{border-radius:8px}svg.pt{border:2px solid #b8903a;border-radius:9px;box-s
 .mn .menu button .ic{flex:none}.mn .cont{display:flex;gap:14px;align-items:center;text-align:left}
 .mn .ver{position:absolute;z-index:2;left:24px;bottom:16px;color:#5c6a7e;font-size:12px}
 .mn .back{position:absolute;z-index:3;top:20px;left:24px}
-.mn .pane{position:relative;z-index:2;width:min(900px,94vw);max-height:92vh;overflow:auto;background:rgba(10,15,24,.82);border:1px solid #2d3b52;border-radius:18px;padding:26px 30px;backdrop-filter:blur(10px);box-shadow:var(--sh3)}
+.mn .pane{position:relative;z-index:2;width:min(900px,calc(94vw/var(--z,1)));max-height:calc(92vh/var(--z,1));overflow:auto;background:rgba(10,15,24,.82);border:1px solid #2d3b52;border-radius:18px;padding:26px 30px;backdrop-filter:blur(10px);box-shadow:var(--sh3)}
 .mn .pane h2{font-size:30px;margin-bottom:4px}
 .slotc{display:flex;align-items:center;gap:16px;padding:12px 14px;border:1px solid #2a3647;border-radius:12px;background:rgba(255,255,255,.02);margin-top:10px;transition:border-color .15s,background .15s}.slotc:hover{border-color:var(--br);background:rgba(201,162,78,.06)}.slotc .t{flex:1;min-width:0}.slotc b{font:600 18px var(--serif);display:block}
 /* ---- character creation wizard */
@@ -95,7 +95,7 @@ pt,.pt{border-radius:8px}svg.pt{border:2px solid #b8903a;border-radius:9px;box-s
 .sw2{width:46px;height:26px;border-radius:26px;background:#243145;border:1px solid #33425a;padding:0;box-shadow:none;position:relative;flex:none}.sw2:before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#8a96a8;transition:all .2s var(--ease)}.sw2.on{background:#8c6c25;border-color:var(--br)}.sw2.on:before{left:23px;background:#f0d68e}.sw2:hover{filter:none;box-shadow:none}
 /* ---- scenes: procedural illustrated banners */
 .scene{position:relative;border-radius:var(--r2);overflow:hidden;margin-bottom:16px;border:1px solid #2a3647;box-shadow:var(--sh2);min-height:150px;background:#0b111a}
-.scene svg.bgs{position:absolute;inset:0;width:100%;height:100%}.scene .cap{position:relative;z-index:2;padding:22px 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;min-height:150px;background:linear-gradient(90deg,rgba(6,9,14,.82),rgba(6,9,14,.35) 60%,transparent)}
+.scene svg.bgs{position:absolute;inset:0;width:100%;height:100%}.scene .cap{position:relative;z-index:2;padding:22px 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;min-height:150px;background:linear-gradient(90deg,rgba(6,9,14,.8),rgba(6,9,14,.2) 55%,transparent 80%)}
 .scene .cap h2{font-size:clamp(22px,2.4vw,32px);color:#f4efe0;text-shadow:0 2px 12px #000}.scene .cap small{color:#c9a24e;letter-spacing:.16em;text-transform:uppercase;font-weight:600;font-size:calc(11px*var(--ts))}.scene .cap p{color:#c3ccd9;margin:4px 0 0;max-width:62ch}
 .scene .who2{display:flex;align-items:flex-end;gap:12px}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-60px)}}@keyframes flag{0%,100%{transform:skewY(0)}50%{transform:skewY(2deg)}}@keyframes twink{0%,100%{opacity:.25}50%{opacity:1}}
@@ -104,3 +104,8 @@ pt,.pt{border-radius:8px}svg.pt{border:2px solid #b8903a;border-radius:9px;box-s
 @media(max-width:1180px){.wz{grid-template-columns:70px minmax(0,1fr) 300px}.wz .steps span{display:none}.wz .steps .brand div{display:none}.mn .box{grid-template-columns:1fr;gap:24px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.wz{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}.wz .steps{grid-row:1;flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid #1f2b3b;padding:8px}.wz .main,.wz .nav{grid-column:1}.wz .pv{display:none}.g2,.g3{grid-template-columns:1fr}}
 @media(min-width:2200px){body{font-size:calc(16px*var(--ts))}.view{max-width:1760px}:root{--rw:240px}.wz{grid-template-columns:280px minmax(0,1fr) 520px}}
+
+.mmc .scene{margin:-26px -32px 18px;border-radius:0;border:0;border-bottom:1px solid #c9a24e;min-height:130px;box-shadow:none}.mmc .scene .cap{min-height:130px}
+.nbox .scene{margin:-4px -4px 14px}
+.view>.scene{min-height:150px}.view>.scene .cap{min-height:150px;padding:18px 26px}
+.scrim,.drawer,.night,.mm{animation:none}.scrim.nw{animation:fadeo .2s}.drawer.nw{animation:slide .25s var(--ease)}.mm{animation:none}

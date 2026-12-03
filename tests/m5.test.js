@@ -58,8 +58,8 @@ test("the US map has every state and DC with real geometry", () => {
 test("chamber hemicycle seats every member and each seat is selectable", () => {
   const g = fresh();
   for (const ch of ["SH", "SS", "USH", "USS"]) { const svg = g.run(`hemi("${ch}",{})`), n = g.run(`members("${ch}").length`); assert.equal((svg.match(/class="seat/g) || []).length, n, ch); assert.match(svg, /openPro\(/); }
-  g.run("openPro(G.USH[5].id)"); const html = g.el("app").innerHTML; assert.match(html, /class="drawer"/); assert.match(html, new RegExp(g.run("G.USH[5].nm")));
-  g.run("closeDw()"); assert.ok(!g.el("app").innerHTML.includes('class="drawer"'));
+  g.run("openPro(G.USH[5].id)"); const html = g.el("app").innerHTML; assert.match(html, /class="drawer( nw)?"/); assert.match(html, new RegExp(g.run("G.USH[5].nm")));
+  g.run("closeDw()"); assert.ok(!/class="drawer/.test(g.el("app").innerHTML));
 });
 test("dossiers: bio, career, relationships, and a recorded voting record", () => {
   const g = newGame("OH", "D", 9); g.run("scandal=function(){}");

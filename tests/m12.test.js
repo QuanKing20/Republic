@@ -83,3 +83,8 @@ test("M12 BUG: loading an old save that is already in Congress repairs the const
   const g = newGame("OH", "D", 3); g.run("G.off=4;syncSeat();G.me.dst={...G.me.dst0};delete G.me.dst0");
   const t = g.run("saveText()"), h = load(); assert.ok(h.run(`loadText(${JSON.stringify(t)})`)); assert.equal(h.run("G.me.dst.lv"), 4);
 });
+test("M12 notification preference: 'any new inbox item' stops multi-quarter advances sooner than 'urgent only'", () => {
+  const g = newGame("OH", "D", 3); g.run("G.inbox.push({id:9001,k:'con',q:G.n.q,t:'A letter',st:'open',pri:1,body:'x',opts:[]})");
+  g.run('stSet("nt","urgent",1)'); const a = g.run("nqStop()"); g.run('stSet("nt","all",1)'); const b = g.run("nqStop()");
+  assert.equal(a, null); assert.ok(b && b.t, "with 'any new item' the letter interrupts");
+});
