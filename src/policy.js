@@ -12,7 +12,7 @@ const medInc=s=>s.w*1100,shB=(s,c)=>Phi(Math.log(c/medInc(s))/SIG),incA=(s,T)=>1
 const gsh=g=>1-g.split("+").reduce((a,x)=>a*(1-GRP[x]),1),elig=(s,e)=>(e.g?gsh(e.g):1)*(e.cap?shB(s,e.cap):1),pp=s=>s.pop*1e6,usd=n=>"$"+Math.round(n).toLocaleString("en-US");
 const elDesc=e=>[e.g&&e.g.replace(/\+/g," + "),e.cap?`households under ${usd(e.cap)}`:""].filter(Boolean).join(", ")||"everyone";
 const poorFrac=(s,e)=>Math.min(1,s.pov/100/(e.cap?Math.max(.05,shB(s,e.cap)):1)),rec=(it,k,v)=>{it.out[k]=(it.out[k]||0)+v};
-const ZX={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,pe:{}};
+const ZX={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}};
 const PROV={},brSh=(s,p)=>p.above&&p.below?Math.max(0,incB(s,p.below)-incB(s,p.above)):p.above?incA(s,p.above):p.below?incB(s,p.below):1;
 const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st=="active"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k){j.st="ended";j.out.superseded=1}};
 const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else ap(s,p)},off:(s,it)=>ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
@@ -36,11 +36,11 @@ function sched(s,now){for(const L of s.laws){if(L.st!="active")continue;
  if(L.items.every(i=>i.st=="ended"||i.st=="done"||i.st=="void"))L.st="expired"}}
 function repealLaw(s,id){const L=s.laws.find(l=>l.id==id);if(!L||L.st=="repealed")return;for(const it of L.items){if(it.st=="active")offItem(s,it);else if(it.st=="pending")it.st="void";else if(it.st=="enj"||it.st=="void"){it.st="ended";it.rep=1}it.blk=[];it.was=null}L.st="repealed"}
 function shiftLaws(s,d){for(const L of s.laws)for(const it of L.items){it.start+=d;if(it.end!=null)it.end+=d}}
-function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,pe:{}},P=pp(s),rat=1-Math.min(.5,s.cutq||0);
+function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}},P=pp(s),rat=1-Math.min(.5,s.cutq||0);
  for(const k in s.ast||{}){s.ast[k]*=.97;X.pe[k]=(X.pe[k]||0)+.6*s.ast[k]}
  for(const L of s.laws)if(L.st=="active")for(const it of L.items)if(it.st=="active"&&PROV[it.p.t].tk)PROV[it.p.t].tk(s,it,X,rat,P);
  s.px=X;return X}
-function pol_h(s,h0,h1,X){if(X.rc==null){return h1}const al=h0*(1+X.rc/400);if(h1>al){s.rcp=(s.rcp||0)+(h1-al);h1=al}else if(s.rcp)s.rcp*=1.01;return h1}
+function pol_h(s,h0,h1,X){if(X.rc==null){return h1}const al=h0*(1+X.rc/400-(X.wg||0));if(h1>al){s.rcp=(s.rcp||0)+(h1-al);h1=al}else if(s.rcp)s.rcp*=1.01;return h1}
 // ---- mechanisms
 const AREAN={edu:"education",hlt:"healthcare",inf:"infrastructure",wel:"welfare",hou:"housing"};
 PROV.repeal={sup:"full",stat:()=>0,lean:()=>0,msg:p=>`Removes the law “${p.title}”: its active provisions are undone (repealing a rent cap releases suppressed rent pressure) and pending ones are cancelled.`,desc:p=>`repeal “${p.title}”`,val:()=>null};
@@ -66,7 +66,7 @@ PROV.bracket={sup:"partial",note:"income distribution approximated (lognormal); 
 PROV.credit={sup:"partial",note:"refundable credit; recipient counts approximate population shares",stat:(s,p)=>.9*p.amt*elig(s,p),lean:()=>.3,
  desc:p=>`${usd(p.amt)} ${TX[p.k]}-tax credit for ${elDesc(p)}`,
  val:p=>p.amt<1||p.amt>20000?"credit must be $1–$20,000 per recipient":null,
- tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,tk=.9*(1-.4**(qa+1)),el=elig(s,p),c=p.amt*el*tk*rat;const lk=p.aud?.01:.06;X.rev-=c;X.adm+=c*(p.aud?.06:.03);X.pe.wel=(X.pe.wel||0)+c*1.5*poorFrac(s,p)*(1-lk);rec(it,"forgoneRevenue",c*P/4);rec(it,"improper",c*lk*P/4);it.out.claims=Math.round(el*P*tk)},
+ tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,tk=.9*(1-.4**(qa+1)),el=elig(s,p),c=p.amt*el*tk*rat;const lk=p.aud?.01:.06;X.rev-=c;X.adm+=c*(p.aud?.06:.03);{const pf=poorFrac(s,p);X.cp+=c*(1-lk)*pf;X.co+=c*(1-lk)*(1-pf)}rec(it,"forgoneRevenue",c*P/4);rec(it,"improper",c*lk*P/4);it.out.claims=Math.round(el*P*tk)},
  msg:(p,s,A,B)=>`About ${Math.round(elig(s,p)*100)}% of residents are eligible; claims ramp up over several quarters and relieve poverty in proportion to how many recipients are poor.`};
 PROV.exempt={sup:"partial",note:"group shares of the tax base are approximated by population shares",
  stat:(s,p)=>exBase(s,p)*exShare(s,p),lean:()=>.1,desc:p=>`exempt ${p.cat||elDesc(p)} from the ${TX[p.k]} tax`,
@@ -79,7 +79,7 @@ PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/p
  val:p=>p.per!=null&&(p.per<1||p.per>50000)?"benefit must be $1–$50,000 per recipient a year":p.budget!=null&&p.budget<1e5?"program budget is too small to matter":null,
  tk(s,it,X,rat,P){const p=it.p,qa=it.rt.qa++,ra=1-.6**(qa+1),el=elig(s,p);let cost,en=0;
   if(p.per!=null){en=el*P*MAXT*ra;cost=en*p.per/P}else cost=p.budget/P*ra;cost*=rat;const ad=cost*(.08+(qa<2?.04:0));
-  const lk=p.aud?.01:.06,ad2=ad+(p.aud?cost*.03:0);X.cost+=cost;X.adm+=ad2;X.pe[p.area]=(X.pe[p.area]||0)+cost*(1-lk)*(p.area=="wel"?1.5*poorFrac(s,p):1);
+  const lk=p.aud?.01:.06,ad2=ad+(p.aud?cost*.03:0);X.cost+=cost;X.adm+=ad2;if(p.area=="wel"){const pf=poorFrac(s,p);X.cp+=cost*(1-lk)*pf;X.co+=cost*(1-lk)*(1-pf)}else X.pe[p.area]=(X.pe[p.area]||0)+cost*(1-lk);
   rec(it,"spent",cost*P/4);rec(it,"admin",ad2*P/4);rec(it,"improper",cost*lk*P/4);it.out.eligible=Math.round(el*P);it.out.enrolled=Math.round(en||el*P*ra*MAXT)},
  msg:(p,s)=>`${Math.round(elig(s,p)*100)}% of residents qualify; enrollment ramps toward ${Math.round(MAXT*100)}% take-up and administration costs about 8–12% of benefits.${p.area=="wel"?" Poverty relief counts only the share of recipients who are poor.":""}`};
 PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a slowly decaying asset stock",stat:(s,p)=>p.total/((p.len||4)/4)/pp(s),lean:()=>.2,

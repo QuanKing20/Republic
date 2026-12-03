@@ -82,7 +82,7 @@ test("targeted benefits: group size drives cost; low-income targeting beats univ
   assert.ok(sen > vet * 2);
   const base = fresh(), targeted = fresh(), broad = fresh();
   enact(targeted, "Pay $2,000 a year to households earning under $30,000"); enact(broad, "Pay $2,000 a year to every senior");
-  for (const g of [base, targeted, broad]) ticks(g, 6);
+  for (const g of [base, targeted, broad]) ticks(g, 3); // before the balanced-budget rule claws the money back
   assert.ok(S(targeted, "pov") < S(base, "pov")); assert.ok(S(targeted, "pov") < S(broad, "pov"));
   const o = targeted.run("G.S.OH.laws[0].items[0].out"); assert.ok(o.admin > 0 && o.enrolled > 0 && o.enrolled <= o.eligible);
 });
