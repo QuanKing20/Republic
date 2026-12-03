@@ -7,10 +7,12 @@ function vote(m,b){const sp=b.sp;let v=1-1.1*Math.abs(m.ideo-b.i);
  if(m.id==sp.id)v+=1;if(b.p.some(p=>p.k==m.cat))v+=.25;
  return v-7*.7*Math.max(0,b.def)*(m.ideo>0?1.2:.4)/7*7+(hn(m.id,b.id)-.5)*.3}
 const BL=[["Minimum Wage Act",-.9,s=>s.mw<11?1.3:.1,s=>[{t:"mw",d:1.5}]],["Wage Uniformity Act",.7,s=>s.mw>8?.9:-1,s=>[{t:"mw",d:7.25-s.mw}]],["Taxpayer Relief Act",.8,s=>s.tx.inc>4?1:.4,s=>[{t:"tax",k:"inc",d:-.5}]],["Jobs Competitiveness Act",.7,s=>s.inv<1?1.4:.5,s=>[{t:"tax",k:"corp",d:-1}]],["Housing Supply Reform Act",.5,s=>s.h>5.5?1.5:.3,s=>[{t:"reg",d:-2}]],["Schools Investment Act",-.4,s=>s.sp.edu<s.b.edu*1.1?1:.3,s=>[{t:"sp",k:"edu",d:150},{t:"tax",k:"inc",d:.4}]],["Infrastructure Jobs Act",0,s=>s.u>5.5?1.5:.6,s=>[{t:"sp",k:"inf",d:120},{t:"tax",k:"sal",d:.25}]],["Family Support Act",-.7,s=>s.pov>12?1.4:.5,s=>[{t:"sp",k:"wel",d:150,means:1}]],["Affordable Homes Act",-.2,s=>s.h>5.8?1.5:.3,s=>[{t:"sp",k:"hou",d:80},{t:"reg",d:-1}]],["Health Access Act",-.6,s=>.7,s=>[{t:"sp",k:"hlt",d:160},{t:"tax",k:"prop",d:.1}]],["Property Tax Relief Act",.5,s=>s.tx.prop>1.1?.9:.2,s=>[{t:"tax",k:"prop",d:-.15}]]];
-const mkB=(t,p,sp,s)=>({id:G.bid++,t,p,sp:{id:sp.id,p:sp.p},i:bi(p),def:stat(s,p)/rev(s),dl:0});
+const mkB=(t,p,sp,s,id)=>({id:id??G.bid++,t,p,sp:{id:sp.id,p:sp.p},i:bi(p),def:stat(s,p)/rev(s),dl:0});
 function genBill(s,i,sp){let best,bs=-9;BL.forEach(c=>{const v=c[2](s)-1.3*Math.abs(i-c[1])+.35*gs();if(v>bs){bs=v;best=c}});return mkB(best[0],best[3](s),sp,s)}
-function proj(s0,P,dl){const A=JSON.parse(JSON.stringify(s0)),B=JSON.parse(JSON.stringify(s0)),n={gap:0,inf:2.5,r:3.8,u:s0.u,h:s0.h,tb:6.6,aw:s0.w};
- for(let i=0;i<8;i++){P.forEach(p=>{if((p.dl??dl??0)==i)ap(B,p)});stepS(A,n);stepS(B,n)}return{A,B}}
+function proj(s0,P,dl,title){const A=JSON.parse(JSON.stringify(s0)),B=JSON.parse(JSON.stringify(s0)),n={gap:0,inf:2.5,r:3.8,u:s0.u,h:s0.h,tb:6.6,aw:s0.w};
+ for(const c of[A,B]){c.laws=c.laws||[];shiftLaws(c,-G.n.q)}
+ if(P.length)B.laws.push(mkLaw(-1,title||"Proposed bill",P,0,dl));
+ for(let i=0;i<8;i++){sched(A,i);sched(B,i);stepS(A,n);stepS(B,n)}return{A,B}}
 function fl(b,pv){const h=G.S[G.home],T={D:[0,0],R:[0,0]},me=G.leg[0];let yy=0,nn=0;
  if(pv==null)pv=vote(me,b)>0?1:0;
  G.leg.forEach(m=>{const vp=m.P?(G.off==0?pv:null):(vote(m,b)>0?1:0);if(vp===null){m.v=null;return}m.v=vp;T[m.p][1]++;if(vp){T[m.p][0]++;yy++}else nn++});
@@ -20,7 +22,8 @@ function fl(b,pv){const h=G.S[G.home],T={D:[0,0],R:[0,0]},me=G.leg[0];let yy=0,n
   if(b.sp.id==0){m.rel=cl(m.rel+(m.v?3:-2),-100,100);m.mem.push(`${dt()}: ${m.v?"backed":"opposed"} your ${b.t}`)}
   else if(b.sp.id==m.id){m.rel=cl(m.rel+(pv?4:-3),-100,100);m.mem.push(`${dt()}: you voted ${pv?"for":"against"} their ${b.t}`)}
   if(m.mem.length>3)m.mem.shift()});
- if(pass){G.laws.unshift({q:dt(),t:b.t});b.p.forEach(p=>{const d=p.dl??b.dl;d?h.pend.push({due:G.n.q+d,p}):ap(h,p)})}
+ if(pass){G.laws.unshift({q:dt(),t:b.t});h.laws=h.laws||[];enact(h,b,b.t,G.n.q)}
  news(`${b.t} ${pass?(vt?"becomes law over a veto":"becomes law"):(vt&&yy>nn?"is vetoed":"fails")} (${yy}–${nn})`,`Sponsor: ${b.sp.id==0?"you":nmOf(b.sp.id)}. ${b.p.map(p=>D(p,h)).join("; ")}. Yes votes: Democrats ${T.D[0]} of ${T.D[1]}, Republicans ${T.R[0]} of ${T.R[1]}.${vt?` Governor ${G.gov.nm} ${G.off==1?"weighed a veto":"objected to its ideology"}.`:""}${pass&&b.p.some(p=>(p.dl??b.dl)>0)?` ${b.p.map(p=>D(p,h)+(p.dl??b.dl?` (in ${(p.dl??b.dl)/4} yrs)`:"")).join("; ")}.`:""}`);
  return pass}
+function whip(b){const L=G.leg.filter(m=>!m.P&&act(m));return{yy:L.filter(m=>vote(m,b)>0).length+(G.off==0?1:0),tot:L.length+(G.off==0?1:0)}}
 function lbills(){const h=G.S[G.home],L=G.leg.filter(m=>!m.P);G.floor=[];for(let i=0;i<2;i++){let r=rnd()*L.reduce((a,m)=>a+m.amb+.1,0),m=L[0];for(const x of L){r-=x.amb+.1;if(r<=0){m=x;break}}G.floor.push(genBill(h,m.ideo,m))}}

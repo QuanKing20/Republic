@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const g = newGame("OH", "D", 3);
 const parse = t => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
-const strip = P => P.map(({ dl, ...p }) => p);
+const strip = P => P.map(({ dl, sup, note, ...p }) => p);
 const OHPOP = g.run("G.S.OH.pop");
 
 test("numbers: decimals, commas, units, words", () => {
@@ -51,13 +51,15 @@ test("funding mechanisms", () => {
   assert.equal(res.fund.reserve, true); assert.ok(!res.warn.some(w => /No funding/.test(w)));
   assert.ok(parse("Spend $2 billion on welfare funded by a 0.1 point sales tax increase").warn.some(w => /shortfall/.test(w)));
 });
-test("eligibility requirements", () => {
-  const a = parse("Spend $300 million on welfare for low-income families");
-  assert.equal(a.P[0].means, 1);
+test("eligibility requirements are genuinely implemented", () => {
+  const a = parse("Spend $300 million on welfare for low-income families").P[0];
+  assert.equal(a.t, "program"); assert.equal(a.cap, 35000);
   const b = parse("Spend $300 million on welfare for households earning under $30,000");
-  assert.equal(b.P[0].means, 1); assert.ok(b.warn.some(w => /cutoff/.test(w)));
-  assert.ok(parse("Spend $300 million on healthcare for seniors").warn.some(w => /seniors/.test(w)));
-  assert.ok(parse("Spend $300 million on education for low-income students").warn.some(w => /Means-testing/.test(w)));
+  assert.equal(b.P[0].cap, 30000);
+  const c = parse("Spend $300 million on healthcare for seniors").P[0];
+  assert.equal(c.g, "seniors"); assert.equal(c.t, "program");
+  const d = parse("Spend $100 million on education for farmers");
+  assert.equal(d.P.length, 0); assert.match(d.bad[0].why, /farmers/);
 });
 test("unrealistic values are rejected, not clamped", () => {
   for (const t of ["Raise income tax by 30 points", "Set sales tax to 50 percent", "Raise minimum wage to $200", "Raise minimum wage to $5",
@@ -84,11 +86,10 @@ test("delayed provisions take effect only at their date", () => {
   const h = newGame("OH", "D", 3);
   h.run("TXT='Raise minimum wage by $1 in 2 quarters';an();const i=bi(DR.P);G.leg.forEach(m=>{m.ideo=i;m.p='D'});G.gov.ideo=i;G.floor=[];intro()");
   assert.equal(h.run("G.laws.length"), 1);
-  assert.equal(h.run("G.S.OH.pend.filter(x=>x.p.t=='mw').length"), 1);
-  h.run("G.leg.forEach(m=>m.p='R');G.gov.ideo=-1;tick(1)");
-  assert.equal(h.run("G.S.OH.pend.filter(x=>x.p.t=='mw'&&x.p.d==1).length"), 1);
-  h.run("tick(1);tick(1)");
-  assert.equal(h.run("G.S.OH.pend.filter(x=>x.p.t=='mw'&&x.p.d==1).length"), 0);
+  const it = () => h.run("G.S.OH.laws.flatMap(l=>l.items).filter(i=>i.p.t=='mw'&&i.p.d==1).map(i=>i.st)");
+  assert.deepEqual(it(), ["pending"]);
+  h.run("tick(1)"); assert.deepEqual(it(), ["pending"]);
+  h.run("tick(1)"); assert.deepEqual(it(), ["active"]);
 });
 test("projection applies per-provision timing", () => {
   const h = newGame("OH", "D", 3);

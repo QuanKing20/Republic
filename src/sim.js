@@ -6,7 +6,7 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  else if(n.rec&&n.gap>-.4){n.rec=0;news("Recovery takes hold","Output is back near trend as credit eases and firms resume hiring.")}
  for(const id in S){const s=S[id];
   if(rnd()<s.risk**3*.02){s.sh+=2+2*rnd();news(`${pick(["Hurricane","Wildfire","Flood","Tornado outbreak"])} hits ${id}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
-  s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
+  s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();
  if(h.cutq>.01)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${f1(h.cutq*100)}%. Weaker programs feed back into jobs, poverty and housing.`);
  G.leg.forEach(m=>{if(!m.P&&rnd()<.004*(1.3-m.int)*(.5+m.rsk)){m.sc=1;news(`Ethics probe targets ${m.nm} (${m.p})`,`Reports allege undisclosed donor ties. If on the ballot, the member loses about 3 points.`)}});
@@ -41,15 +41,19 @@ function presEl(yr,out){const n=G.n,S=G.S,me=G.leg[0],pl=G.run=="pres",s1=me.p==
  out.push([`${yr} presidential election: ${w=="D"?"Democrat":"Republican"} wins ${Math.max(eD,eR)} to ${Math.min(eD,eR)} electoral votes${pl?(won?"; you are President":"; your campaign falls short"):""}`,`National swing ${sg(sw)} points toward Democrats. Closest states (Democratic two-party %): ${close}. Each state weighed its own pay and jobs mood, ideology fit and spending.`])}
 function newGame(){const st=$("st").value,pt=$("pt").value;R=+$("sd").value||(Date.now()%99991);
  const S={};RAW.split(",").forEach(a=>{const s=mk(a);S[s.id]=s});const h=S[st],N=st=="NE"?49:Math.round(cl(40+h.pop*4,49,140));
- G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:5,cash:0,news:[],laws:[],floor:[],bid:1,run:"seat",P:null,E:null};
+ G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:5,cash:0,news:[],laws:[],floor:[],bid:1,lid:1,run:"seat",P:null,E:null};
  G.leg.push({id:0,P:1,nm:esc($("nm").value||"You").slice(0,40),p:pt,ideo:+$("ix").value/100,amb:.7,loy:.5,int:.6,rsk:.5,yrs:0,cash:0,rel:0,mem:[],cat:"edu",dl:h.lean+(pt=="D"?6:-6)+gs()*6,sc:0});
  for(let i=1;i<N;i++)G.leg.push(mem(h,i));
  const gp=rnd()<.5+h.lean/100?"D":"R";G.gov={nm:pick(FN)+" "+pick(LN),p:gp,ideo:(gp=="D"?-.4:.4)+gs()*.15,int:.5};
  agg();lbills();news("Welcome to "+st,`You hold a seat in a ${N}-member ${st=="NE"?"unicameral legislature":"House"}. Governor ${G.gov.nm} (${gp}) can veto. Draft a bill, build trust, then advance time.`);render()}
-const SAVE_VER=2,MIGR={1:g=>{g.laws=g.laws||[];g.news=g.news||[];g.floor=g.floor||[];for(const id in g.S){const s=g.S[id];s.pend=s.pend||[];s.hist=s.hist||[];s.why=s.why||{};s.mn=s.mn||{}}}};
+const SAVE_VER=3,MIGR={2:g=>{g.lid=g.lid||1;for(const id in g.S){const s=g.S[id];s.laws=s.laws||[];if(s.pend&&s.pend.length){s.laws.push({id:g.lid++,title:"Earlier scheduled provisions",q:g.n.q,st:"active",items:s.pend.map(x=>({p:x.p,st:"pending",start:x.due,end:null,rt:{qa:0},out:{}}))});s.pend=[]}}},1:g=>{g.laws=g.laws||[];g.news=g.news||[];g.floor=g.floor||[];for(const id in g.S){const s=g.S[id];s.pend=s.pend||[];s.hist=s.hist||[];s.why=s.why||{};s.mn=s.mn||{}}}};
 function migrate(x){if(!x||typeof x!="object"||!x.G||!x.G.S||!x.G.leg||!x.G.n||!x.G.S[x.G.home])return{err:"That save is damaged."};let v=x.v||1;if(v>SAVE_VER)return{err:"That save is from a newer version of the game."};for(;v<SAVE_VER;v++)MIGR[v](x.G);return{G:x.G,R:+x.R||1}}
-function sv(k,q){try{localStorage.setItem("rps"+k,JSON.stringify({v:SAVE_VER,G,R}));if(!q){msg="Saved to slot "+k+".";render()}}catch(e){if(!q){msg="Saving is unavailable in this view.";render()}}}
-function ld(k){DR=null;try{const x=JSON.parse(localStorage.getItem("rps"+k));if(x){const m=migrate(x);if(m.err)msg=m.err;else{G=m.G;R=m.R;msg="Loaded slot "+k+"."}}else msg="That slot is empty."}catch(e){msg="Could not load that slot."}render()}
+const saveText=()=>JSON.stringify({app:"republic",v:SAVE_VER,G,R});
+function loadText(t){DR=null;try{const x=JSON.parse(t);if(!x||typeof x!="object")throw 0;const m=migrate(x);if(m.err){msg=m.err;return false}G=m.G;R=m.R;return true}catch(e){msg="That save could not be read.";return false}}
+function sv(k,q){try{localStorage.setItem("rps"+k,saveText());if(!q){msg="Saved to slot "+k+".";render()}}catch(e){if(!q){msg="Saving is unavailable in this view.";render()}}}
+function ld(k){const t=localStorage.getItem("rps"+k);if(t==null)msg="That slot is empty.";else if(loadText(t))msg="Loaded slot "+k+".";render()}
+function exportSave(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([saveText()],{type:"application/json"}));a.download=`republic-${G.home}-${dt().replace(" ","-")}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+function importSave(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(loadText(r.result))msg="Imported "+f.name+".";render()};r.readAsText(f);inp.value=""}
 function nq(k){for(let i=0;i<k;i++)tick();render()}
 function stress(){const s0=JSON.stringify(G),r0=R;let lo=99,hi=0,rc=0;const pp=[G.n.pp];
  for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
@@ -59,7 +63,7 @@ function meet(id){if(G.cap<1){msg="No political capital left this quarter.";retu
 function fund(){if(G.cap<1){msg="No political capital left this quarter.";return render()}G.cap--;const a=Math.round(12+rnd()*18+G.leg.filter(m=>m.rel>20).length*2);G.cash+=a;msg=`Raised $${a}k from donors and allies.`;render()}
 function swp(){const me=G.leg[0];me.p=me.p=="D"?"R":"D";G.leg.forEach(m=>{if(!m.P&&m.p!=me.p)m.rel=cl(m.rel-8*(.5+m.loy),-100,100)});news(`${me.nm} switches to the ${me.p=="D"?"Democratic":"Republican"} Party`,"Former colleagues call it opportunism and trust drops, most among loyal partisans. The new caucus is wary but welcomes the vote.");render()}
 function res(){G.off=-1;news(G.leg[0].nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
-function an(){const h=G.S[G.home],r=parse(TXT,h),{A,B}=proj(h,r.P,r.dl);DR={...r,A,B};render()}
+function an(){const h=G.S[G.home],r=parse(TXT,h),{A,B}=proj(h,r.P,r.dl,r.title);DR={...r,A,B,bid:G.bid++};render()}
 function intro(){const d=DR;if(!d||!d.P.length)return;if(G.off<0||G.off>1){msg="Your current role has no state lawmaking powers in this build.";return render()}
  if(G.cap<1){msg="No political capital left this quarter.";return render()}
- G.cap--;const h=G.S[G.home],b=mkB(esc(TXT.split(/[;\n]|\.(?!\d)/)[0].slice(0,40))||"Custom Act",d.P,{id:0,p:G.leg[0].p},h);fl(b,1);DR=null;tab="News";render()}
+ G.cap--;const h=G.S[G.home],b=mkB(esc(d.title||TXT.split(/[;\n]|\.(?!\d)/)[0].slice(0,40))||"Custom Act",d.P,{id:0,p:G.leg[0].p},h,d.bid);fl(b,1);DR=null;tab="News";render()}

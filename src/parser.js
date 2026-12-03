@@ -1,92 +1,106 @@
 "use strict";
-// Bill parser v2: plain English -> validated provisions. Nothing is silently ignored:
-// anything not understood goes to `bad` with a reason; modeling gaps go to `warn`.
-const LIM={tax:{inc:[0,20],sal:[0,12],corp:[0,15],prop:[0,4]},taxStep:10,mw:[7.25,30],mwStep:15,regStep:5,spMult:3,maxProv:12,maxQ:40,maxLen:2000};
+// Bill parser v3: plain English -> validated provisions. Nothing is silently ignored:
+// anything not understood goes to `bad` with a reason; modeling gaps go to `warn`/p.note.
+// Mechanism-specific parsers live in policy.js (PARSERS); this file handles text, numbers, dates and validation.
+const LIM={tax:{inc:[0,20],sal:[0,12],corp:[0,15],prop:[0,4]},taxStep:10,mw:[7.25,30],mwStep:15,regStep:5,spMult:3,maxProv:12,progPC:1200,maxQ:40,maxLen:2000};
 const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20};
 const MONTHS="january february march april may june july august september october november december".split(" ");
 const DN=/\b(cut|cuts|lower|reduce|decrease|repeal|abolish|eliminate|scrap|slash|deregulat\w*|loosen|relax|streamline|trim|shrink|end)\b/,UP=/\b(raise|increase|hike|add|boost|expand|tighten|strengthen|stricter|strict|more|spend|appropriate|allocate|invest|fund|create)\b/,ZERO=/\b(repeal|abolish|eliminate|scrap|end)\b/;
 const TAXN={inc:/\bincome\b/,sal:/\b(sales|vat)\b/,corp:/\b(corporate|corporation|corporations|business)\b/,prop:/\bproperty\b/};
 const UNIT={trillion:1e12,billion:1e9,bn:1e9,b:1e9,million:1e6,mm:1e6,m:1e6,thousand:1e3,k:1e3};
-const GROUPS=/\b(seniors?|elderly|veterans?|children|kids|students|disabled|women|immigrants|farmers|small businesses|small business|rural|urban|teachers)\b/;
 function qIndex(yr,q){return(yr-2027)*4+q-1}
-function takeDate(c){ // returns {c:rest,dl}|{c,err}|{c,dl:null}
+const unitQ=(u,v)=>u=="year"?Math.round(v*4):u=="month"?Math.ceil(v/3):Math.round(v);
+function cut(c,m){return(c.slice(0,m.index)+" "+c.slice(m.index+m[0].length)).replace(/\s+/g," ").trim()}
+function takeExp(c){let m,len=null,until=null; // expiration: "for 3 years", "expires in 5 years", "until 2032"
+ if(m=c.match(/\b(?:for|lasting)\s+(?:the\s+next\s+)?(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))len=unitQ(m[2],+m[1]);
+ else if(m=c.match(/\b(?:expires?|sunsets?|ends?|terminates?|lapses?)\s+(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))until=unitQ(m[2],+m[1]);
+ else if(m=c.match(/\b(?:until|through|expires?|sunsets?|ends?)\s+(?:(?:on|in|at the end of)\s+)?(?:q([1-4])\s+)?(20\d\d)\b/))until=qIndex(+m[2]+(/through/.test(m[0])?1:0),m[1]?+m[1]:1)-G.n.q;
+ if(m)c=cut(c,m);return{c,len,until}}
+function takeDate(c){ // effective date -> {c:rest,dl}|{c,err}
  let m,dl=null;const cur=G.n.q;
- if(m=c.match(/\b(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/)){const v=+m[1];dl=m[2]=="year"?Math.round(v*4):m[2]=="month"?Math.ceil(v/3):Math.round(v)}
+ if(m=c.match(/\b(?:in|after)\s+(\d+(?:\.\d+)?)\s*(year|month|quarter)s?\b/))dl=unitQ(m[2],+m[1]);
  else if(m=c.match(/\bnext year\b/))dl=4-cur%4;
  else if(m=c.match(/\b(?:starting|beginning|effective|from|as of|in|on|by)\s+(?:(january|february|march|april|may|june|july|august|september|october|november|december)\s+)?(?:q([1-4])\s+)?(20\d\d)\b/)){
   const q=m[2]?+m[2]:m[1]?Math.floor(MONTHS.indexOf(m[1])/3)+1:1;dl=qIndex(+m[3],q)-cur;if(dl<0)return{c,err:"that effective date has already passed"}}
  else if(m=c.match(/\b(?:effective\s+)?immediately\b/))dl=0;
- if(m){c=(c.slice(0,m.index)+" "+c.slice(m.index+m[0].length)).replace(/\s+/g," ").trim();if(dl>LIM.maxQ)return{c,err:"effective dates more than 10 years out are not allowed"}}
+ if(m){c=cut(c,m);if(dl>LIM.maxQ)return{c,err:"effective dates more than 10 years out are not allowed"}}
  return{c,dl}}
 function money(c){let m=c.match(/\$\s*(\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|b|m|k)?\b/)||c.match(/(\d+(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|mm|m|b|k)\b/);
  if(m)return+m[1]*(UNIT[m[2]]||1);m=c.match(/(\d+(?:\.\d+)?)\s*dollars?\b/);return m?+m[1]:null}
 function pctOf(c){const m=c.match(/(\d+(?:\.\d+)?)\s*(percent|percentage points?|points?|pts?)\b/);return m?{v:+m[1],rel:m[2]=="percent"}:null}
-function seg1(c,dir,s,ctx){ // one segment -> {P:[],bad?,warn:[]}
- const W=[],S=c,fail=why=>({P:[],bad:{c:S,why},W}),has=r=>r.test(c);
+function seg1(c,dir,cur){ // one segment -> {P:[],W:[],bad?}
+ const S=c,fail=why=>({P:[],bad:{c:S,why},W:[]});
  if(/(^|\s)-\s*\$?\d|\bnegative\b|\bminus\b/.test(c))return fail("negative numbers are not allowed; use “cut” or “reduce” instead");
- let verb=DN.test(c)?-1:UP.test(c)?1:0;if(!verb)verb=dir;const dn=verb<0,zr=ZERO.test(c),to=/\bto\s+\$?\d/.test(c);
- // eligibility
- let means=/means.?tested|low.income|\bpoor\b|needy|below the poverty/.test(c),cap=null,em=c.match(/\b(?:earning|making|with incomes?|incomes?)\s+(?:of\s+)?(?:under|below|less than|up to|at most)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand)?/);
- if(em){means=true;cap=+em[1]*(em[2]?1000:1);c=c.replace(em[0]," ");W.push(`Income cutoff $${Math.round(cap).toLocaleString("en-US")} noted; the model treats it as general low-income targeting.`)}
- const gm=c.match(GROUPS);if(gm)W.push(`Eligibility group “${gm[0]}” is not modeled; the provision applies to everyone.`);
+ const hv=DN.test(c)||UP.test(c);let verb=DN.test(c)?-1:UP.test(c)?1:0;if(!verb)verb=dir;const dn=verb<0,zr=ZERO.test(c),to=/\bto\s+\$?\d/.test(c);
+ const el=elOf(c);if(el.c)c=el.c;const ctx={cur,el,dn,zr,to,dir,hv},has=r=>r.test(c);
+ for(const f of PARSERS){const r=f(c,ctx);if(r)return r.why?fail(r.why):{P:r.P,W:(r.W||[])}}
+ if(el.bad)return fail(el.bad);
+ if(/\bover\s+\d+(?:\.\d+)?\s*(year|month|quarter)s?\b/.test(c))return fail("phase-ins (“over N years”) are not modeled; use “in N years” for a start date");
+ const W=(el.W||[]).slice();
  if(/\btax(es)?\b/.test(c)){
-  if(/\b(over|above|under|below|exceeding|earning|brackets?|millionaires?|wealthy|top 1)\b/.test(c)&&!em)return fail("tax brackets and income thresholds are not modeled yet");
-  if(/\b(credit|exemption|deduction|rebate|holiday|surcharge)\b/.test(c))return fail("tax credits, exemptions and deductions are not modeled yet");
+  if(el.g||el.cap)return fail("income-specific rates need a bracket (raise/cut income tax … on incomes over/under $X)");
+  if(/\b(over|above|under|below|exceeding|brackets?|wealthy|top 1)\b/.test(c))return fail("tax thresholds are only supported for the income tax");
   const ks=Object.keys(TAXN).filter(k=>TAXN[k].test(c));if(!ks.length)return fail("unsupported tax type (supported: income, sales, corporate, property)");
   if(money(c)!=null&&!pctOf(c)&&!/\bby\s+\d|\bto\s+\d/.test(c))return fail("tax rates are percentages, not dollar amounts");
   const pc=pctOf(c),nm=c.match(/(\d+(?:\.\d+)?)/);if(!nm&&!zr)return fail("no amount given");const v=pc?pc.v:nm?+nm[1]:0,P=[];
-  for(const k of ks){const cur=s.tx[k];let d;
-   if(zr)d=-cur;else if(to)d=v-cur;else if(pc&&pc.rel&&!to)d=cur*v/100*(dn?-1:1);else d=dn?-v:v;
+  for(const k of ks){const cu=cur.tx[k];let d;
+   if(zr)d=-cu;else if(to)d=v-cu;else if(pc&&pc.rel)d=cu*v/100*(dn?-1:1);else d=dn?-v:v;
    d=+d.toFixed(2);if(!d)return fail(`${TX[k]} tax would not change`);P.push({t:"tax",k,d})}
   return{P,W}}
  if(has(/minimum wage/)){
   if(/\b(index(ed)?|cost of living|automatic|tipped|youth|teen|training)\b/.test(c))return fail("wage indexing and special wage classes are not modeled yet");
   const pc=pctOf(c),a=money(c),nm=c.match(/(\d+(?:\.\d+)?)/);let d;
-  if(zr)d=7.25-s.mw;else if(!nm)return fail("no amount given");else if(pc&&pc.rel&&!to)d=s.mw*pc.v/100*(dn?-1:1);else{const v=a!=null?a:+nm[1];d=to?v-s.mw:dn?-v:v}
+  if(zr)d=7.25-cur.mw;else if(!nm)return fail("no amount given");else if(pc&&pc.rel&&!to)d=cur.mw*pc.v/100*(dn?-1:1);else{const v=a!=null?a:+nm[1];d=to?v-cur.mw:dn?-v:v}
   d=+d.toFixed(2);return d?{P:[{t:"mw",d}],W}:fail("minimum wage would not change")}
  if(has(/regulat|permit|licens|zoning|red tape/)){
   if(/\$/.test(c))return fail("regulation changes are measured in points, not dollars");
   const up=/\b(tighten|strengthen|stricter|strict|increase|raise|add|more|expand)\b/.test(c);if(!dn&&!up)return fail("say whether to tighten or loosen the regulation");
-  const pc=pctOf(c),nm=c.match(/(\d+(?:\.\d+)?)/),mag=nm?+nm[1]:(2*(/strict|sweeping|major/.test(c)?1.5:1));
-  return{P:[{t:"reg",d:+((zr?s.reg:mag)*(dn?-1:1)).toFixed(2)}],W}}
+  const nm=c.match(/(\d+(?:\.\d+)?)/),mag=nm?+nm[1]:(2*(/strict|sweeping|major/.test(c)?1.5:1));
+  return{P:[{t:"reg",d:+((zr?cur.reg:mag)*(dn?-1:1)).toFixed(2)}],W}}
  const k=Object.keys(CK).find(z=>CK[z].test(c));
- if(k){const pc=pctOf(c),a=money(c),pp=/\bper (person|capita|resident)\b/.test(c);let d;
-  if(zr)d=-s.sp[k];else if(a!=null)d=(pp?a:a/1e6/s.pop)*(dn?-1:1);else if(pc&&pc.rel)d=s.sp[k]*pc.v/100*(dn?-1:1);else return fail("no dollar amount or percentage given");
+ if(k){if(el.g||el.cap){const r=progFrom(c,ctx,k);return r.why?fail(r.why):{P:r.P,W}}
+  const pc=pctOf(c),a=money(c),pp0=/\bper (person|capita|resident)\b/.test(c);let d;
+  if(zr)d=-cur.sp[k];else if(a!=null)d=(pp0?a:a/1e6/cur.pop)*(dn?-1:1);else if(pc&&pc.rel)d=cur.sp[k]*pc.v/100*(dn?-1:1);else return fail("no dollar amount or percentage given");
   d=+d.toFixed(2);if(!d)return fail("amount is too small to matter");
-  if(means&&k!="wel")W.push("Means-testing only changes outcomes for welfare spending in this model.");
-  return{P:[{t:"sp",k,d,means:means?1:0}],W}}
+  return{P:[{t:"sp",k,d,means:el.means?1:0}],W}}
  return fail("this policy area is not modeled yet")}
 function parseFunding(t){const m=t.match(/,?\s*\b(?:funded|paid for|financed|offset|covered)\s+(?:by|through|with|from)\s+(.+)$/);return m?{main:t.slice(0,m.index),fund:m[1]}:{main:t,fund:null}}
-function parse(t,s){const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=false;
- t=String(t||"");if(t.length>LIM.maxLen){return{P:[],bad:[{c:t.slice(0,60)+"…",why:`bill text is longer than ${LIM.maxLen} characters`}],warn,dl:0,fund:{}}}
+function vld(p,x,s,n){ // validate one provision against the running bill state x; commits on success
+ if(n>=LIM.maxProv)return`a bill may contain at most ${LIM.maxProv} provisions`;
+ if(p.until!=null&&p.until<=(p.dl||0))return"the expiration date is not after the effective date";
+ if(p.len!=null&&(p.len<1||p.len>LIM.maxQ*2))return"duration must be between 1 quarter and 20 years";
+ if(p.t=="tax"){const[lo,hi]=LIM.tax[p.k],nv=x.tx[p.k]+p.d;if(Math.abs(nv-s.tx[p.k])>LIM.taxStep+1e-9)return`a single bill may not change a tax by more than ${LIM.taxStep} points`;if(nv<lo-1e-9||nv>hi+1e-9)return`${TX[p.k]} tax would be ${f1(nv)}%, outside the allowed ${lo}–${hi}% range`;x.tx[p.k]=nv;return null}
+ if(p.t=="mw"){const nv=x.mw+p.d;if(Math.abs(nv-s.mw)>LIM.mwStep+1e-9)return`a single bill may not change the minimum wage by more than $${LIM.mwStep}`;if(nv<LIM.mw[0]-1e-9||nv>LIM.mw[1]+1e-9)return`minimum wage would be $${f2(nv)}, outside the allowed $${LIM.mw[0]}–$${LIM.mw[1]} range`;x.mw=nv;return null}
+ if(p.t=="reg"){const nv=x.reg+p.d;if(Math.abs(nv-s.reg)>LIM.regStep+1e-9)return`regulation can change by at most ${LIM.regStep} points per bill`;if(nv<-1e-9||nv>10+1e-9)return"regulation would leave the 0–10 scale";x.reg=nv;return null}
+ if(p.t=="sp"){const nv=x.sp[p.k]+p.d;if(nv<-1e-9)return`cannot cut ${CATS[p.k]} by more than its current funding ($${Math.round(x.sp[p.k])} per person)`;if(nv>LIM.spMult*s.b[p.k])return`${CATS[p.k]} spending may not exceed ${LIM.spMult}× its original level ($${Math.round(LIM.spMult*s.b[p.k])} per person)`;x.sp[p.k]=nv;return null}
+ const why=PROV[p.t].val(p,x,s);if(why)return why;
+ if(["program","grant","housing","credit"].includes(p.t)){const c=PROV[p.t].stat(s,p);if(x.pc+c>LIM.progPC)return`the bill's new programs would cost $${Math.round(x.pc+c)} per person a year, above the realistic limit of $${LIM.progPC}`;x.pc+=c}
+ return null}
+function parse(t,s){const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=false,title=null;
+ t=String(t||"");if(t.length>LIM.maxLen){return{P:[],bad:[{c:t.slice(0,60)+"…",why:`bill text is longer than ${LIM.maxLen} characters`}],warn,dl:0,fund:{},sup:{full:0,partial:0,unsupported:1},title}}
+ const tm=t.match(/^\s*(?:title|name)\s*:\s*([^\n;]+)/i);if(tm){title=tm[1].trim().slice(0,60);t=t.slice(tm[0].length)}
  t=t.toLowerCase().replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d)\s*%/g,"$1 percent").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\b(?=\s*(?:years?|months?|quarters?|points?|percent|million|billion|dollars?))/g,(x,w)=>NUMW[w]);
+ const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp},dbr:0,pc:0,ex:{},rc:0},cur0=()=>Object.assign(Object.create(s),{tx:x.tx,mw:x.mw,reg:x.reg,sp:x.sp});
  const go=(txt,isFund)=>{
-  txt.split(/[;\n]|\.(?!\d)/).map(x=>x.trim()).filter(Boolean).forEach(cl=>{
+  txt.split(/[;\n]|\.(?!\d)/).map(q=>q.trim()).filter(Boolean).forEach(cl=>{
    const rm=cl.match(/,?\s*\b(?:from|using|out of|drawn from)\s+(?:the\s+)?(?:state\s+)?(?:reserve|rainy.day fund|surplus)\b/);if(rm){res=hasFund=true;cl=cl.replace(rm[0],"")}
-   let f=parseFunding(cl);cl=f.main;
+   const f=parseFunding(cl);cl=f.main;
    if(f.fund){hasFund=true;if(/\b(reserve|rainy|surplus)\b/.test(f.fund))res=true;else go(f.fund,true)}
    const segs=cl.split(/\s+and\s+|\s*,\s*|\s+then\s+/).filter(Boolean),m=[];let buf="";
-   segs.forEach(g=>{buf=buf?buf+" "+g:g;if(/\d/.test(g)||/\b(repeal|abolish|eliminate|scrap)\b/.test(g)||/\b(immediately|next year)\b/.test(g)){m.push(buf);buf=""}});if(buf)m.push(buf);
-   let dir=0,mark=all.length;const own=[];
-   m.forEach(sg0=>{const d=takeDate(sg0);if(d.err){bad.push({c:sg0,why:d.err});return}
-    if(!d.c.replace(/[^a-z$\d]/g,"")){ // date-only segment
-     if(d.dl!=null){if(cl===sg0||m.length==1)gdl=d.dl;else all.slice(mark).forEach(p=>{if(p.dl==null)p.dl=d.dl})}return}
-    const r=seg1(d.c,dir,s);if(DN.test(d.c))dir=-1;else if(UP.test(d.c))dir=1;
+   segs.forEach(g=>{buf=buf?buf+" "+g:g;if(/\d/.test(g)||/\b(repeal|abolish|eliminate|scrap|rescind|freeze|cancel)\b/.test(g)||/\b(immediately|next year)\b/.test(g)){m.push(buf);buf=""}});if(buf)m.push(buf);
+   let dir=0;const mark=all.length;
+   m.forEach(sg0=>{const e=takeExp(sg0),d=takeDate(e.c);if(d.err){bad.push({c:sg0,why:d.err});return}
+    if(!d.c.replace(/[^a-z$\d]/g,"")){if(d.dl!=null){if(cl===sg0||m.length==1)gdl=d.dl;else all.slice(mark).forEach(p=>{if(p.dl==null)p.dl=d.dl})}return}
+    const r=seg1(d.c,dir,cur0());if(DN.test(d.c))dir=-1;else if(UP.test(d.c))dir=1;
     r.W.forEach(w=>warn.includes(w)||warn.push(w));if(r.bad){bad.push(r.bad);return}
-    r.P.forEach(p=>{p.dl=d.dl;if(isFund)p.f=1;p.src=d.c;all.push(p)})})});
+    r.P.forEach(p=>{if(p.t!="repeal"||d.dl!=null)p.dl=d.dl;if(e.len!=null&&p.len==null)p.len=e.len;if(e.until!=null)p.until=e.until;if(isFund)p.f=1;
+     if(p.dl==null&&gdl!=null)p.dl=gdl;const why=vld(p,x,s,all.length);if(why){bad.push({c:d.c,why});return}
+     const T=PROV[p.t];p.sup=T.sup;if(T.note)p.note=T.note;all.push(p)})})});
  };
  go(t,false);
  all.forEach(p=>{if(p.dl==null)p.dl=gdl==null?0:gdl});
- // validation against current state, applied cumulatively
- const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp}},P=[];
- for(const p of all){const src=p.src;delete p.src;let why=null;
-  if(P.length>=LIM.maxProv)why=`a bill may contain at most ${LIM.maxProv} provisions`;
-  else if(p.t=="tax"){const[lo,hi]=LIM.tax[p.k],nv=x.tx[p.k]+p.d;if(Math.abs(p.d)>LIM.taxStep)why=`a single bill may not change a tax by more than ${LIM.taxStep} points`;else if(nv<lo-1e-9||nv>hi+1e-9)why=`${TX[p.k]} tax would be ${f1(nv)}%, outside the allowed ${lo}–${hi}% range`;else x.tx[p.k]=nv}
-  else if(p.t=="mw"){const nv=x.mw+p.d;if(Math.abs(p.d)>LIM.mwStep)why=`a single bill may not change the minimum wage by more than $${LIM.mwStep}`;else if(nv<LIM.mw[0]-1e-9||nv>LIM.mw[1]+1e-9)why=`minimum wage would be $${f2(nv)}, outside the allowed $${LIM.mw[0]}–$${LIM.mw[1]} range`;else x.mw=nv}
-  else if(p.t=="reg"){const nv=x.reg+p.d;if(Math.abs(p.d)>LIM.regStep)why=`regulation can change by at most ${LIM.regStep} points per bill`;else if(nv<-1e-9||nv>10+1e-9)why="regulation would leave the 0–10 scale";else x.reg=nv}
-  else{const nv=x.sp[p.k]+p.d;if(nv<-1e-9)why=`cannot cut ${CATS[p.k]} by more than its current funding ($${Math.round(x.sp[p.k])} per person)`;else if(nv>LIM.spMult*s.b[p.k])why=`${CATS[p.k]} spending may not exceed ${LIM.spMult}× its original level ($${Math.round(LIM.spMult*s.b[p.k])} per person)`;else x.sp[p.k]=nv}
-  if(why)bad.push({c:src,why});else P.push(p)}
- const net=P.length?stat(s,P):0,costly=net>.02*rev(s),fund={reserve:res,provisions:P.some(p=>p.f)?1:0,net:+net.toFixed(1)};
+ const P=all,net=P.length?stat(s,P):0,costly=net>.02*rev(s),fund={reserve:res,provisions:P.some(p=>p.f)?1:0,net:+net.toFixed(1)};
  if(costly&&!P.some(p=>p.f)&&!res)warn.push(`No funding source named: net cost is about $${Math.round(net)} per person a year, drawn from the reserve (risking balanced-budget cuts). Add “funded by …”.`);
  else if(costly&&hasFund&&!res)warn.push(`Funding shortfall: the named funding leaves about $${Math.round(net)} per person a year uncovered.`);
- return{P,bad,warn,dl:Math.max(0,...P.map(p=>p.dl)),fund}}
+ const sup={full:P.filter(p=>p.sup=="full").length,partial:P.filter(p=>p.sup=="partial").length,unsupported:bad.length};
+ return{P,bad,warn,dl:Math.max(0,...P.map(p=>p.dl)),fund,sup,title}}
