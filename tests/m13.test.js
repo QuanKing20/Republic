@@ -99,3 +99,17 @@ test("M13 independents are a real force when voters dislike both parties and the
     const t=()=>indT(C,{},C.nom.D||C.hop.D[0],C.nom.R||C.hop.R[0]).t;const a=t();s.nid=95;s.gnd=90;cs(C,C.hop.D[0]).fav=-50;cs(C,C.hop.R[0]).fav=-50;return{a,b:t()}})()`);
   assert.ok(r.b > r.a * 1.8 && r.b > .35, "name recognition, organisation and a disliked field lift an independent into contention: " + JSON.stringify(r));
 });
+
+test("M13 fiscal: thirty idle years with other states legislating stay finite and the federal debt does not run away", () => {
+  const g = newGame("OH", "D", 33); idle(g, 120);
+  const r = JSON.parse(g.run("JSON.stringify({d:G.F.debt/G.F.gdp,ok:isFinite(G.F.debt)&&isFinite(G.F.gdp)&&Object.values(G.S).every(s=>isFinite(s.u)&&isFinite(s.h)&&s.u>0&&s.pop>0)})"));
+  assert.ok(r.ok, "everything stays finite"); assert.ok(r.d > .3 && r.d < 2.6, "debt/GDP stays plausible after 30 years: " + r.d);
+});
+
+test("M13 wages: federal bills react to the national wage, and a wage-uniformity bill sets a level instead of a stale delta", () => {
+  const g = newGame("OH", "D", 8); idle(g, 1);
+  const r = g.run(`(()=>{for(const id in G.S)G.S[id].mw=30;G.S.OH.mw=7.3;let n=0;const M=members('USH').filter(m=>!m.P&&m.ideo<-.2);for(let i=0;i<120;i++){const b=npcBill('USH',M[i%M.length]);if(b.t=='Minimum Wage Act')n++}
+    const u=BL.find(x=>x[0]=='Wage Uniformity Act'),P=u[3](G.S.OH);const s=G.S.OH;s.mw=19;return{n,lvl:P[0].lvl,floor:MWFLOOR(),d:P[0].d}})()`);
+  assert.ok(r.n < 6, "no federal minimum-wage raise when the nation's wages are already high: " + r.n);
+  assert.equal(r.lvl, r.floor); assert.ok(r.lvl >= 7.25 && r.lvl < 9, "the uniform wage is an indexed floor: " + r.lvl);
+});
