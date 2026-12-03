@@ -3,7 +3,7 @@
 const pb2=p=>p=="I"?`<span class="pb pI">I</span>`:PB(p),shN=v=>f1(v)+"%",tg=(v,l)=>`<span class="tag" style="color:${v>0?"var(--ok)":"var(--no)"}">${esc(l)} ${v>0?"+":""}${f1(v)}</span>`;
 function candH(C,c,o={}){const s=cs(C,c),w=weak(C,c),known=C.rev>0||HQ().pol||c.P,st=strengths(C,c);
  return`<button class="k s" onclick="openPro(${c.id})" style="display:flex;gap:11px;align-items:flex-start;margin-bottom:8px">${portrait(c,52)}<span style="min-width:0;flex:1"><b style="font:600 14px var(--sans)">${pb2(c.p)} ${esc(c.nm)}${C.seat===c?` <small class="m">incumbent</small>`:""}${c.pl?` <small class="m">${esc(c.pl)}</small>`:""}</b>
- <small class="m" style="display:block">${esc(c.job||"")}${c.st&&c.st!=G.home?", "+c.st:""} · ${(c.hi||0)>=2?"statewide figure":(c.yrs||0)>0?c.yrs+" years in office":"political newcomer"}</small>
+ <small class="m" style="display:block">${esc(c.job||"")}${c.st&&c.st!=G.home?", "+c.st:""} · ${(c.hi||0)>=2?"statewide figure":(c.yrs||0)>0?c.yrs+(c.yrs==1?" year":" years")+" in office":"political newcomer"}</small>
  <small style="display:block;margin-top:3px">Style: ${esc(STRAT[s.st])}. ${st.length?"Strengths: "+esc(st.join(", "))+".":""}</small>
  <small class="m" style="display:block">${known?(w[1]?"Weak point: "+esc(w[1])+".":"No obvious weakness."):"Weak point: unknown (hold town halls or hire a pollster)."}${o.prim?` Standing in the party: ${o.prim}`:""}</small></span></button>`}
 function phaseH(C){const q=G.n.q,b=(C.yr-2027)*4,steps=[["Campaign",b-4],["Primary",b+1],["Debate",b+2],["Election",b+3]],cur=q>=b+3?3:q>=b+2?2:q>=b+1?1:0;

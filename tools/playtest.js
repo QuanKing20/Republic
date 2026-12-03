@@ -10,10 +10,11 @@ const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs
   const tab = async t => { await p.click(`.nv[title="${t}"]`); await p.waitForTimeout(250); };
   const adv = async k => { for (let i = 0; i < k; i++) { await p.click("#bar button.big"); await p.waitForTimeout(150); if (await p.locator(".night").count()) { await p.waitForTimeout(1900); if (await p.locator("text=Skip to results").count()) await p.click("text=Skip to results"); if (await p.locator("text=Continue").count()) await p.click("text=Continue"); await p.waitForTimeout(200); } } };
   await p.goto(url); await p.waitForTimeout(400); await shot("setup-opening");
-  await p.click('.usmap path[data-id="AL"]'); await p.fill('input[maxlength="30"]', "Dana Whitfield"); await p.click("text=Republican"); await p.click("text=Small-business owner"); await p.waitForTimeout(200); await shot("setup-alabama-republican");
-  await p.click("text=Begin your career"); await p.waitForTimeout(500); log.push("started career in Alabama");
-  await p.click("button:has-text('Infrastructure')"); await p.click("button:has-text('Education')"); await p.waitForTimeout(200); await shot("office-first-day", true);
-  await p.click("text=Got it"); await p.waitForTimeout(200); await shot("office", true);
+  await p.click("text=New career"); await p.fill("#ng-nm", "Dana Whitfield"); await p.click("#wnext"); await p.click("#wnext");
+  await p.click('[data-g="pt"][data-v="R"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
+  await p.click('.usmap path[data-id="AL"]'); await p.waitForTimeout(200); await shot("setup-alabama-republican"); await p.click("#wnext"); await p.click("#wnext"); await p.waitForTimeout(500); log.push("started career in Alabama");
+  await p.click("text=Got it").catch(() => { }); await p.click("button:has-text('Infrastructure')").catch(() => { }); await p.waitForTimeout(200); await shot("office-first-day", true);
+  await p.waitForTimeout(200); await shot("office", true);
   await tab("Drafting"); await p.fill("#tx", "Title: Rural Road Repair Act\nSpend $150 million on roads. Raise sales tax by 0.2 points."); await p.click("text=Analyze bill"); await p.waitForTimeout(400); await shot("drafting-desk", true);
   await p.click("text=Introduce bill"); await p.waitForTimeout(400); await shot("chamber-after-intro", true);
   await adv(1); await tab("Office"); await shot("office-quarter-2", true);
