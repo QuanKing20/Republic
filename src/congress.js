@@ -157,7 +157,7 @@ function seatSH(){const me=G.me,i=G.leg.findIndex(m=>m.P);
 function abandonBills(){const c=pch();for(const b of G.bills)if(b.sp.id==0&&!b.req&&b.st!="exec"&&c!=b.org&&b.st!="law"&&b.st!="dead")kill(b,b.ch,"The bill lost its sponsor when you left that chamber.")}
 function syncSeat(){seatSH();abandonBills();const c=pch();for(const ch of ["SS","USH","USS"])if(ch!=c)unseat(ch);
  if(c&&c!="SH"&&!members(c).some(m=>m.P)){const me=G.me,pool=members(c).filter(m=>c=="SS"||m.st==G.home).sort((a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl));if(pool[0])seatPlayer(c,pool[0])}
- const pm=c&&members(c).find(m=>m.P);if(pm){const me=G.me;Object.assign(pm,{p:me.p,ideo:me.ideo,loy:me.loy,int:me.int,amb:me.amb,nm:me.nm,yrs:me.yrs})}IX=null;CHALL.forEach(organize)}
+ const pm=c&&members(c).find(m=>m.P);if(pm){const me=G.me;Object.assign(pm,{p:me.p,ideo:me.ideo,loy:me.loy,int:me.int,amb:me.amb,nm:me.nm,yrs:me.yrs})}IX=null;refreshDist();CHALL.forEach(organize)}
 function introOpts(){const o=G.off;return o==0?["SH"]:o==3?["SS"]:o==4?["USH"]:o==5?["USS"]:o==1?chs(false):o==2?chs(true):[]}
 const OFFN=()=>({0:G.home=="NE"?"State Senator":"State Representative",3:"State Senator",4:"U.S. Representative",5:"U.S. Senator",1:"Governor",2:"President"})[G.off]||"Former official";
 function whip(b,ch){ch=ch||b.ch||introOpts()[0]||"SH";const M=members(ch),yes=M.filter(m=>!m.P&&vote(m,b)>0).length+(pch()==ch?1:0);return{yy:yes,tot:M.length}}
@@ -170,3 +170,13 @@ function runOpts(nx){const o=[],c=pch(),me=G.me,add=(k,l)=>{const r=ready(k);o.p
  o.push(["seat",c?`${CHN[c]} seat (re-election${c=="SS"&&nx%4!=0||c=="USS"&&!G.USS.find(m=>m.P&&m.cls==clsOf(nx))?" — not on the ballot this cycle":""})`:"State legislative seat"]);
  if(G.sen.length&&nx%4==0&&(!c||c=="SH"))add("ss","State Senate");if(nx%2==0&&(!c||c=="SH"||c=="SS"))add("ush","U.S. House");if(raceSeat("uss",nx)&&c!="USS")add("uss","U.S. Senate");
  if(nx%4==2)add("gov","Governor");if(nx%4==0)add("pres","President");o.push(["none","Not running"]);return o}
+
+// the player's constituency follows the office (M12 fix): own legislative district, a congressional or senate district, a whole state, or the nation
+function refreshDist(){const me=G.me;if(!me||!me.P||G.off<0||!G.S[G.home])return;
+ if(!me.dst0&&me.dst&&!me.dst.lv)me.dst0={...me.dst,dl:me.dl!=null?me.dl:me.dst.dl,ar:me.ar};
+ const o=G.off,h=G.S[G.home],c=pch(),sm=c&&c!="SH"?members(c).find(m=>m.P):null;let d;
+ if(o==0){if(me.dst0&&me.dst&&me.dst.lv){me.dst={...me.dst0};me.dl=me.dst0.dl;me.ar=me.dst0.ar}return}
+ if(sm&&(o==3||o==4)){const k=DK.find(x=>x.k==sm.ar)||DK[1];d={ar:k.k,dl:sm.dl,inc:k.inc,ind:k.ind[(sm.dist||0)%k.ind.length],nm:k.nm[(sm.dist||0)%k.nm.length],no:sm.dist||1,lv:o}}
+ else{const w=dkw((URB[G.home]||70)/100),ai=w.indexOf(Math.max(...w)),k=DK[ai],ei=h.ec&&h.ec.ind?h.ec.ind.map(x=>x.e).indexOf(Math.max(...h.ec.ind.map(x=>x.e))):0;
+  d={ar:k.k,dl:o==2?0:h.lean,inc:1,ind:Math.max(0,ei),nm:o==2?"the whole nation":"all of "+sn(G.home),sw:o==2?2:1,lv:o}}
+ me.dst=d;me.dl=d.dl;me.ar=d.ar;if(sm){sm.dst=d;sm.ar=d.ar}}

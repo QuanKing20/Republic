@@ -1,3 +1,5 @@
 "use strict";
+stApply();
 render();
-document.addEventListener("keydown",e=>{if(e.key=="Escape"&&G&&(PRO!=null||HLP||MNU))closeDw()});
+document.addEventListener("keydown",onKey);
+window.addEventListener("resize",stApply);

@@ -58,8 +58,8 @@ test("the US map has every state and DC with real geometry", () => {
 test("chamber hemicycle seats every member and each seat is selectable", () => {
   const g = fresh();
   for (const ch of ["SH", "SS", "USH", "USS"]) { const svg = g.run(`hemi("${ch}",{})`), n = g.run(`members("${ch}").length`); assert.equal((svg.match(/class="seat/g) || []).length, n, ch); assert.match(svg, /openPro\(/); }
-  g.run("openPro(G.USH[5].id)"); const html = g.el("app").innerHTML; assert.match(html, /class="drawer"/); assert.match(html, new RegExp(g.run("G.USH[5].nm")));
-  g.run("closeDw()"); assert.ok(!g.el("app").innerHTML.includes('class="drawer"'));
+  g.run("openPro(G.USH[5].id)"); const html = g.el("app").innerHTML; assert.match(html, /class="drawer( nw)?"/); assert.match(html, new RegExp(g.run("G.USH[5].nm")));
+  g.run("closeDw()"); assert.ok(!/class="drawer/.test(g.el("app").innerHTML));
 });
 test("dossiers: bio, career, relationships, and a recorded voting record", () => {
   const g = newGame("OH", "D", 9); g.run("scandal=function(){}");
@@ -102,9 +102,9 @@ test("the press frames the same story differently by outlet", () => {
   for (const o of ["led", "her", "dis"]) { g.run(`NWS="${o}";tab="News";render()`); assert.ok(g.el("app").innerHTML.includes(g.run(`OUT.${o}.n`))); }
 });
 test("character creation: map selection, backgrounds with real effects, and an opening briefing", () => {
-  const g = newGame("OH", "D", 3); g.run("G=null;SU.st='AL';render()"); const html = g.el("app").innerHTML;
-  assert.match(html, /Where will you serve/); assert.match(html, /data-id="AL"/); assert.match(html, /Begin your career/);
-  g.run("suState('TX')"); assert.equal(g.run("SU.st"), "TX");
+  const g = newGame("OH", "D", 3); g.run("G=null;MN.on=1;MN.v=\"new\";MN.step=4;NG.st=\"AL\";render()"); const html = g.el("app").innerHTML;
+  assert.match(html, /Where will you serve/); assert.match(html, /data-id="AL"/); assert.match(html, /Step 5 of 6/);
+  g.run("ngState('TX')"); assert.equal(g.run("NG.st"), "TX");
   const h = newGame("OH", "D", 3); h.el("bg").value = "teacher"; h.run("newGame()");
   assert.equal(h.run("G.me.bg"), "teacher"); assert.ok(h.run("G.grp.tea.rel") >= 20); assert.equal(h.run("G.me.exp"), "edu"); assert.ok(h.run("G.intro"));
   assert.match(h.el("app").innerHTML, /First day in office/);
