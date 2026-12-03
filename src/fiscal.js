@@ -19,6 +19,8 @@ function fedOut(r){const F=G.F,n=G.n,A=Object.values(G.S),GDP=r.GDP;let ss=0,mc=
  for(const s of A){ss+=ssOf(s);old+=s.pop*s.ec.dm.ol*(s.w/s.w0)*(1+.008*G.n.q/4);gr+=s.pop*Object.keys(CATS).reduce((a,k)=>a+s.fg[k],0)*(s.w/s.w0)/1000;fx+=s.pop*(s.fx?s.fx.cost+s.fx.adm:0)/1000}
  mc=F.mcu*old;
  const o={ss,mc,gr,def:FSH.def*GDP*F.dfx,om:FSH.om*GDP+.004*GDP*Math.max(0,(n.u-3.8))/2,nd:F.nd0*(GDP/F.gdp0)*F.ndx,pol:fx,int:F.ar/100*F.debt,bp:F.bp||0};
+ // a debt reckoning: when borrowing runs far ahead of the economy, Congress eventually trims defense, nondefense programs and grants (never interest or entitlements)
+ const k=F.cons||0;if(k>0){o.def*=1-.6*k;o.nd*=1-k;o.gr*=1-.5*k}
  o.tot=o.ss+o.mc+o.gr+o.def+o.om+o.nd+o.pol+o.int+o.bp;return o}
 const fedSust=d=>d<90?"comfortable":d<120?"watchful":d<160?"strained":"unsustainable";
 function fedInit(){const A=Object.values(G.S),r=fedRev(),F=G.F={ar:FSH.ar0,tar:0,tpx:0,dfx:1,ndx:1,bp:0,debt:FSH.debt0*r.GDP,gdp0:r.GDP,nd0:0,mcu:0,def:FSH.def0,def0:FSH.def0,dpt:FSH.debt0*100,deals:0,yr:{}};
@@ -27,6 +29,7 @@ function fedInit(){const A=Object.values(G.S),r=fedRev(),F=G.F={ar:FSH.ar0,tar:0
 function fedStep(){if(!G.F)fedInit();const F=G.F,n=G.n,r=fedRev(),o=fedOut(r),bal=o.tot-r.tot;F.bp=0;
  F.debt=Math.max(0,F.debt+bal/4);F.def=bal/r.GDP*100;F.dl=F.dl==null?F.def:F.dl+.15*(F.def-F.dl);F.dpt=F.debt/r.GDP*100;
  const tg=cl(.018*Math.max(0,F.dpt-100)+.12*Math.max(0,F.def-5),0,3);F.tpx+=.2*(tg-F.tpx);
+ F.cons=cl((F.cons||0)+.08*(cl(.004*Math.max(0,F.dpt-140)+.02*Math.max(0,F.def-6),0,.45)-(F.cons||0)),0,.45);
  F.ar=cl(F.ar+.04*(n.r+n.tp-F.ar),.5,12);F.rev=r;F.out=o;F.gdp=r.GDP;
  F.sust=fedSust(F.dpt);
  const qy=F.yr;qy.rev=(qy.rev||0)*.75+r.tot*.25;qy.out=(qy.out||0)*.75+o.tot*.25}

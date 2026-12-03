@@ -146,6 +146,7 @@ function amend(b,aid,by,mid){const ch=b.ch,P=b.ver[ch]||b.p,a=amendOpts(b,P).fin
  log(b,ch,"amend",`${by} amendment: ${a.d}`);if(b.sp.id==0)b.att=cl((b.att||0)+.25,0,1);return a}
 function cvAct(oid,arg){const cv=G.cv;if(!cv)return;const b=G.bills.find(x=>x.id==cv.bid),m=who(cv.mid);if(!b||!m){G.cv=null;return render()}
  const say=t=>cv.lines.push(t),P=()=>b.ver[b.ch]||b.p;
+ if(!cv.opts.length&&oid!="leave")return render(); // a finished conversation cannot be replayed for free relationship gains
  if(oid=="thanks"){remember(m,"help",1,"thanked you for working with them",b.id);say("You: “Thank you. I appreciate it.”");cv.opts=[]}
  else if(oid=="ask"){const ok=m.int>.3||cv.v>.7;if(ok){b.cmt=b.cmt||{};b.cmt[m.id]=1;mkDeal({k:"vote",by:"them",mid:m.id,bill:b.id,t:b.t});say(`${m.nm}: “You have my word.”`);remember(m,"help",2,"gave you a commitment after a good conversation",b.id)}else say(`${m.nm}: “I don’t promise votes before I’ve seen the final text. But you have my attention.”`);cv.opts=[]}
  else if(oid=="soft"){const ok=hn(m.id,b.id+7)<.35+.004*m.rel;remember(m,"slight",ok?0:-1,ok?"":"was pressed after saying no",b.id);say(ok?`${m.nm}: “I won’t whip against it, but I’m voting no.”`:`${m.nm}: “Don’t push me on this.”`);cv.opts=[]}
@@ -291,6 +292,10 @@ function storyTick(){for(const s of G.sto){if(s.st!="open")continue;
  if(rnd()<.5)rivalCheck();leadChallenge()}
 // ---- consequences that arrive later: pledges come due, laws are judged by what actually happened
 const qlab=q=>"Q"+(q%4+1)+" "+(2027+Math.floor(q/4));
+// a memorable moment: a full-screen dossier card for the achievements that matter (laws, leadership, saved jobs), with the concrete consequences
+function moment(k,kicker,title,lines){G.mm=G.mm||[];if(G.mm.some(x=>x.k==k))return;G.mm.push({k,kicker,title,lines:lines.filter(Boolean),q:dt()})}
+function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render()}
+function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc"><small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
 function milestone(k,t){if(G.ms.some(x=>x.k==k))return;G.ms.push({k,q:dt(),t});news("Career milestone",t);digest(t)}
 function pledgesDue(){for(const d of G.dl){if(d.st!="open"||d.k!="pledge"||!d.cid)continue;
   const hit=G.bills.concat(G.done).some(b=>b.sp.id==0&&!b.req&&(b.qn||0)>=d.q-1&&(b.p||[]).some(p=>(p.k||p.area)==d.iss||(d.iss=="hou"&&["housing","rentcap","reg"].includes(p.t))||(d.iss=="wel"&&["mw","credit","program","exempt"].includes(p.t)))&&(b.hist||[]).some(e=>/markup|passage|law/.test(e.ev)));

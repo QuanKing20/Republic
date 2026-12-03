@@ -10,7 +10,7 @@
 // ============================================================================================================
 const STY={},BN1=["Apex","Harbor","Meridian","Liberty","Granite","Summit","Prairie","Atlas","Keystone","Beacon","Frontier","Crescent","Heritage","Cardinal"],
  BN2={0:["Energy","Grain Cooperative","Farms"],1:["Steel","Motors","Machinery","Fabrication"],3:["Foods","Logistics","Markets"],5:["Software","Labs","Systems"],6:["Medical Group","Health"],7:["Resorts","Hospitality"],2:["Builders","Homes"],4:["Bancorp","Credit"]},
- SXC={clo:["#c9863e","fire","Employer"],site:["#5b9a6a","coin","Investment"],hou:["#7aa7d9","office","Housing"],cor:["#b55a5a","gavel","Integrity"],agf:["#b55a5a","bell","Agency failure"],inf:["#d9a441","chart","Infrastructure"],crt:["#9a8ac9","laws","Courts"],fed:["#c97a9a","flag","Federal-state"],chr:["#c9a24e","star","Career"],int:["#7aa7d9","mic","Press"]},
+ SXC={clo:["#c9863e","fire","Employer"],site:["#5b9a6a","coin","Investment"],hou:["#7aa7d9","office","Housing"],cor:["#b55a5a","gavel","Integrity"],agf:["#b55a5a","bell","Agency failure"],inf:["#d9a441","chart","Infrastructure"],crt:["#9a8ac9","laws","Courts"],fed:["#c97a9a","flag","Federal-state"],chr:["#c9a24e","star","Career"],int:["#7aa7d9","mic","Press"],con:["#b08968","people","Constituent"],out:["#8a93a6","flag","Rebuilding"]},
  OUTX={led:{beat:["economy","government"],aud:"the whole state",w:{clo:1,site:1,hou:1,cor:1,agf:1,inf:1,crt:1,fed:1,int:1}},her:{beat:["labor","housing","corruption"],aud:"cities and union halls",w:{clo:1.4,site:.7,hou:1.5,cor:1.3,agf:1.3,inf:1,crt:1,fed:.9,int:1}},dis:{beat:["taxes","regulation","spending"],aud:"small towns and business owners",w:{clo:.9,site:1.3,hou:.7,cor:1.3,agf:1.2,inf:.9,crt:1,fed:1.3,int:1}}};
 const sxs=()=>G.sx.st,sxOpen=()=>G.sx.st.filter(s=>s.open),sxLv=()=>[0,1,3].includes(G.off)?"S":[2,4,5].includes(G.off)?"F":"N",sxExec=()=>G.off==1||G.off==2,
  sxM=m=>"$"+(m>=1000?f1(m/1000)+" billion":Math.round(m)+" million"),sxSlot=()=>{if(G.cap<1){msg="Your schedule is full this quarter.";return false}G.cap--;return true},
@@ -48,14 +48,17 @@ function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;new
   X.pr.unshift({sid:s.id,k:s.k,q:G.n.q,o,sc:s.sc,h:o=="her"&&her?her:o=="dis"&&dis?dis:h,d:d+(o=="her"&&s.slant.her?" "+s.slant.her:o=="dis"&&s.slant.dis?" "+s.slant.dis:"")})}
  if(X.pr.length>90)X.pr.length=90}
 // a decision the player may take part in
-function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=T.ask(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
+// every option is single-use within a stage (statements, endorsements, orders, promises and drafted bills can't be repeated for free; the draft stays in the Drafting tab); counted options opt out with rep
+const SXREP=["work","ign"];
+function sxAskOf(s){const a=STY[s.k].ask(s);if(!a)return a;for(const o of a.opts)if(!o.lock&&!o.rep&&!SXREP.includes(o.id)&&s.used&&s.used[s.stg+":"+o.id])o.lock="already done at this stage";for(const o of a.opts)if(!o.lock&&/\(1 slot\)/.test(o.l)&&G.cap<1)o.lock="your schedule is full this quarter";return a}
+function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
  const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
  if(it&&urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}
 function sxDo(sid,oid){return sxRng(()=>sxDo0(sid,oid))}
-function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=T.ask(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
- const res=T.act(s,oid);if(res===false)return"";s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
+function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
+ const res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[s.stg+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
  // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
- const nx=s.open?T.ask(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
+ const nx=s.open?sxAskOf(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
  if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
  msg=res||"";render();return res||o.l}
@@ -63,14 +66,14 @@ function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pe
 function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||s.oth||G.off<0)return;const g=s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):sxGov(s.sc);
  if(oid=="call"){if(!sxSlot())return render();remember(g,"help",3,"you called to offer support",0);s.oth=1;sxLog(s,`You called Gov. ${g.nm}: “Washington is watching.”`,1);s.act.push({q:G.n.q,d:dt(),t:"Called the governor",r:""});msg=`${g.nm} took your call.`}
  else{pub("press",.15,`You spoke up about ${sn(s.sc)}`);remember(g,"note",1,"you commented on their state’s crisis",0);s.oth=1;sxLog(s,"You commented publicly.",1);s.act.push({q:G.n.q,d:dt(),t:"Commented publicly",r:""})}render()})}
-function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.sid;return render()}const r=sxDo(it.sid,oid);if(!r&&it.st=="open")return;if(it.st=="open")done(r||"Done.")}
+function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.sid;return render()}const r=sxDo(it.sid,oid),st=G.sx.st.find(x=>x.id==it.sid);if(!r&&it.st=="open")return;/* the item stays open while the story still has decisions waiting */if(it.st=="open"&&!(st&&st.open&&st.pend))done(r||"Done.")}
 function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;if(s.acted){it.res="You handled it.";return}s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res="You let it pass."}}
 // ---- the quarterly tick
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;const q=G.n.q;
  govTick();bizTick();
- for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,T.urgent&&T.urgent(s))}
- if(q>=1)sxSpawn();
+ for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
+ if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
  intTick();chrTick();
  X.st=X.st.filter(s=>s.open||q-(s.end||0)<20);X.pr=X.pr.filter(p=>q-p.q<24)}
 function sxCount(sc){return sxOpen().filter(s=>(sc==null)||(sc=="home"?s.sc==G.home:s.sc!=G.home)).length}
@@ -79,8 +82,8 @@ function sxSpawn(){const X=G.sx,q=G.n.q,early=q<12,mine=sxCount("home"),other=sx
  if(!cand.length)return;const tot=cand.reduce((a,x)=>a+x.w,0);let n=0,left=q<2||(early&&mine==0)?2:1;
  // pacing: the first years always have something in the district; a crowded desk gets nothing new
  for(let i=0;i<left&&cand.length;i++){const lim=(c)=>c.sc==G.home?mine+n<(early?2:3):other+n<4;const okc=cand.filter(lim);if(!okc.length)break;
-  const hm=okc.filter(c=>c.sc==G.home);const pool=(early&&mine+n==0&&hm.length)?hm:okc;let r=rnd()*pool.reduce((a,x)=>a+x.w,0),c=pool[0];for(const x of pool){r-=x.w;if(r<=0){c=x;break}}
-  if(!(early&&mine+n==0)&&rnd()>.5+.09*c.w&&q>=2)continue;
+  const hm=okc.filter(c=>c.sc==G.home),oc=G.off<0?okc.filter(c=>c.k=="out"):[];const pool=oc.length?oc:(early&&mine+n==0&&hm.length)?hm:okc;let r=rnd()*pool.reduce((a,x)=>a+x.w,0),c=pool[0];for(const x of pool){r-=x.w;if(r<=0){c=x;break}}
+  if(c.k!="out"&&!(early&&mine+n==0)&&rnd()>.5+.09*c.w&&q>=2)continue;
   X.cl[c.key]=q;X.cl["k:"+c.k]=q;const s=c.go();if(s){n++;s.t=s.t||STY[s.k].title(s)}cand=cand.filter(x=>x!==c)}}
 // ---- businesses: independent objectives. A firm's mood toward a state tracks how it is treated; firms expand where conditions are good.
 function bizTick(){const X=G.sx;for(const b of X.biz){const s=G.S[b.st],z=s.ec.ind[b.ind],r=IND[b.ind];b.mood=cl(b.mood*.9+.35*((z.m-r[4])/r[4])*2-.05*(s.tx.corp-6)-.04*(s.reg-5),-3,3);

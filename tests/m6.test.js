@@ -136,7 +136,7 @@ test("the campaign headquarters renders in every phase of an election year", () 
   const g = fresh(30); earn(g); g.run("G.run='ush';render=function(){}");
   for (let i = 0; i < 9; i++) { g.run("tick(1)"); g.run("G.en&&(G.en.seen=1)"); const h = g.run("vE()"); assert.ok(h.length > 1500 && !/undefined|NaN/.test(h), `HQ at ${g.run("dt()")}: ${(h.match(/.{40}(undefined|NaN).{20}/) || [""])[0]}`); }
   g.run("PCH='FORMER'"); const p = g.run("vP()"); assert.match(p, /Former officeholders/); assert.ok(!/undefined|NaN/.test(p));
-  const fm = g.run("former()[0]"); if (fm) assert.match(g.run(`proH(who(${fm.id}))`), new RegExp(fm.nm));
+  const fm = g.run("former()[0]"); assert.ok(fm, "someone has left office by now"); assert.match(g.run(`proH(who(${fm.id}))`), new RegExp(fm.nm));
 });
 test("saves keep identities and campaigns; v6 saves migrate", () => {
   const g = campFor(fresh(31), "ush"); g.run("G.cash=300;adBuy('rec',1);tick(1)");
