@@ -1,6 +1,7 @@
 const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const fresh = (seed = 21, st = "OH", pt = "D") => { const g = newGame(st, pt, seed); g.run("lbills=function(){};scandal=function(){};G.bills=[]"); return g; };
+const tickN = (g, n) => { for (let i = 0; i < n; i++) g.run("tick(1)"); };
 const clear = g => g.run("G.sx.st=[];G.sx.cl={};G.inbox=[]");
 const asGov = g => g.run(`(()=>{const w={nm:G.me.nm,p:G.me.p,ideo:G.me.ideo,int:G.me.int,id:0,P:1};setExec('gov',w,"defeated");G.off=1})()`);
 const mkS = (g, call, urg = 0) => g.run(`(()=>{const s=${call};s.t=s.t||STY[s.k].title(s);sxAsk(s,${urg});return s.id})()`);
@@ -72,4 +73,35 @@ test("M10 conversations: a finished conversation cannot be replayed for free rel
   g.run(`talk(${m.id},${b.id})`); const opts = g.run("G.cv.opts.map(o=>o.id)"); assert.ok(opts.length);
   g.run(`cvAct('${opts[0]}')`); const r1 = g.run(`who(${m.id}).mem.length`); for (let i = 0; i < 5; i++) g.run(`cvAct('${opts[0]}')`);
   assert.equal(g.run(`who(${m.id}).mem.length`), r1, "repeating the same line adds no memory");
+});
+
+test("M10 fiscal: a runaway debt/interest spiral provokes a congressional reckoning instead of compounding for decades", () => {
+  const g = fresh(54, "NY"); for (let i = 0; i < 200; i++) g.run("tick(1)");
+  const o = g.run("({dpt:G.F.dpt,def:G.F.def,cons:G.F.cons||0})"); assert.ok(o.dpt < 260 && o.def < 16, JSON.stringify(o));
+  const h = fresh(54, "NY"); h.run("G.F.debt=G.F.gdp*3.2;tick(1);tick(1)"); assert.ok(h.run("G.F.cons") > 0, "a 300%+ debt makes Congress trim programs");
+  assert.ok(h.run("G.F.out.nd") < h.run("G.F.nd0*(G.F.gdp/G.F.gdp0)*G.F.ndx"), "nondefense outlays are actually reduced");
+});
+
+test("M10 pacing: votes, hearings and high-priority decisions interrupt a multi-quarter advance", () => {
+  const g = fresh(5); asGov(g); clear(g); let stopped = 0;
+  for (let n = 0; n < 6; n++) { const q0 = g.run("G.n.q"); g.run("nq(4)"); if (g.run("G.n.q") - q0 < 4) stopped++; g.run("G.inbox.forEach(i=>{if(i.st=='open')i.st='done'});G.sx.st.forEach(s=>s.pend=0)"); }
+  assert.ok(stopped >= 1 && stopped <= 5, "some, but not all, year advances are interrupted: " + stopped);
+  const h = fresh(5); clear(h); h.run("post('vote',{t:'Vote on a bill',pri:2,dl:1})"); assert.equal(h.run("nqStop().t"), "Vote on a bill");
+  h.run("G.inbox=[];post('exec',{t:'Budget due',pri:4,dl:1})"); assert.equal(h.run("nqStop().t"), "Budget due");
+  h.run("G.inbox=[];post('ecn',{t:'Briefing',pri:2,dl:1})"); assert.equal(h.run("nqStop()"), null);
+});
+
+test("M10 constituents: a person with a real problem at a real agency; help is remembered and can come back", () => {
+  const g = fresh(44); clear(g); g.run("G.ex.ag.S[3].perf=40;G.ex.ag.S[3].bk=20");
+  const id = mkS(g, "STY.con.mk('S',G.ex.ag.S[3])"); g.run("G.cap=5;G.bud=60");
+  const s = story(g, id), c = g.run(`who(${s.cast.c.id})`); assert.ok(c.job && c.id >= 50000, "a persistent person with a job"); assert.match(s.why, /backlog of 20 points/);
+  const head = g.run(`G.ex.ag.S[3].head`); assert.ok(g.run(`sxAskOf(G.sx.st[0]).opts.find(o=>o.id=='order').lock`), "a state representative cannot order an agency to expedite");
+  g.run(`sxDo(${id},'staff')`); assert.equal(g.run("G.bud"), 50, "staff time costs office money");
+  let helped = story(g, id).d.res; for (let i = 0; i < 3 && !helped; i++) { g.run("G.cap=5;G.bud=60"); /* other actions remain */ g.run(`sxDo(${id},'call')`); helped = story(g, id).d.res; if (!helped) break; }
+  if (helped) { assert.ok(g.run(`relOf(who(${c.id}))`) > 0, "a helped constituent remembers"); tickN(g, 2); assert.equal(g.run(`G.sx.st.find(s=>s.id==${id}).open`), 0); }
+  // as governor, ordering the case moved is certain but can look like favoritism
+  const v = fresh(45); clear(v); asGov(v); const i2 = mkS(v, "STY.con.mk('S',G.ex.ag.S[3])"); v.run(`sxDo(${i2},'order')`); assert.equal(story(v, i2).d.res, 1);
+  // ignoring the case has consequences: the constituent goes to the paper
+  const w = fresh(46); clear(w); const i3 = mkS(w, "STY.con.mk('S',G.ex.ag.S[3])"); const pub0 = w.run("G.pub.length"); tickN(w, 4);
+  assert.ok(w.run("G.sx.pr.some(p=>p.sid==" + i3 + ")"), "the paper ran the story"); assert.ok(w.run(`relOf(who(${w.run("G.sx.st.find(s=>s.id==" + i3 + ").cast.c.id")}))`) < 0 && w.run("G.pub.length") > pub0);
 });
