@@ -182,3 +182,13 @@ test("M11 early game: the first-term guide is drawn from your district and ticks
   assert.ok(g.run("guideItems()")[0][1], "filing a bill on the district's concern ticks the first item"); assert.match(g.run("guideH()"), /Your first term/);
   g.run("G.guideOff=1"); assert.equal(g.run("guideH()"), "", "and it can be hidden"); g.run("G.guideOff=0;G.n.q=20"); assert.equal(g.run("guideH()"), "", "it retires after the first years");
 });
+
+test("M11 out of office: the desk is not cluttered with legislative business you can no longer act on", () => {
+  const g = fresh(41, "OH", "D"); g.run("G.cap=9;DR=null"); g.run(`TXT="Title: Schools Act\\\\nSpend $100 million on education.";ICH="SH";an();intro()`);
+  g.run("G.inbox.push({id:G.iid++,k:'hear',q:G.n.q,due:G.n.q+2,st:'open',t:'Hearing',opts:[]},{id:G.iid++,k:'ask',q:G.n.q,due:G.n.q+2,st:'open',t:'Request',opts:[]})");
+  g.run("const j=G.leg.findIndex(m=>m.P);G.leg[j]=Object.assign(nmem(G.leg[j].dl,'R'),{st:G.leg[j].st,dist:G.leg[j].dist,cls:G.leg[j].cls});IX=null;G.off=-1;G.me.lost=1");
+  for (let i = 0; i < 3; i++) g.run("tick(1)");
+  assert.equal(g.run("G.inbox.filter(i=>i.st=='open'&&['hear','ask','vote','floor','obj','grp','sto','fail'].includes(i.k)).length"), 0, "no hearings, vote requests or platform nags for a seat you lost");
+  assert.equal(g.run("post('vote',{key:'zz',t:'x'})"), null, "and none are created");
+  assert.ok(g.run("G.inbox.some(i=>i.st=='open'&&i.k=='sx')"), "the rebuilding situation is what is on the desk");
+});

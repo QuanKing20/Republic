@@ -97,7 +97,7 @@ const firstShots = {};
       // choose the highest open office (list is ordered low→high)
       const RANK = { ss: 1, ush: 2, uss: 3, gov: 3.5, pres: 4 }, cur = await ev(() => ({ SH: 0, SS: 1, USH: 2, USS: 3 }[G.me.ch] || 0)); const top = opts.filter(v => RANK[v] > cur).sort((a, b) => RANK[b] - RANK[a])[0]; if (top) { await p.selectOption("main select", top).catch(() => { }); await nap(150); say(`   Q${s.q} ${s.y}: declared for ${top}`); await shot("declared-" + top + "-" + s.y, true); }
     }
-    await campaign(); await stories(); await inbox();
+    await stories(); await campaign(); await inbox();
     await nap(60); await moments(); await p.click("#bar button.big"); await nap(140); await night(); await moments();
     const ph = await ev(() => G.camp && G.camp.ph);
     if (ph != lastCamp && ph) { lastCamp = ph; say(`   campaign phase: ${ph} (Q${s.q} ${s.y})`); if (/prim|gen/i.test(ph) && !firstShots[ph + s.y]) { firstShots[ph + s.y] = 1; await tab("Elections"); await shot("campaign-" + ph + "-" + s.y, true); } }
