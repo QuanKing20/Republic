@@ -35,6 +35,8 @@ function seg1(c,dir,cur){ // one segment -> {P:[],W:[],bad?}
  if(NEG.test(c)&&!(/\brents?\b/.test(c)&&/\b(increases?|hikes?|growth)\b/.test(c)&&/\b(ban|bans|prohibit\w*|forbid\w*|outlaw\w*|stop|prevent\w*)\b/.test(c)&&!/\b(not|never|no longer|without|except|unless)\b/.test(c)))return fail("negated or prohibitive instructions are not modeled; say what the law should do (e.g. cut, cap, repeal)");
  const hv=DN.test(c)||UP.test(c);let verb=DN.test(c)?-1:UP.test(c)?1:0;if(!verb)verb=dir;const dn=verb<0,zr=ZERO.test(c),to=/\bto\s+\$?\d/.test(c);
  const el=elOf(c);if(el.c)c=el.c;const ctx={cur,el,dn,zr,to,dir,hv},has=r=>r.test(c);
+ if(/\bcontractors?\b/.test(c)&&/\b(wage|wages|paid|pay)\b/.test(c)){ // narrow: only workers on government contracts; never silently the general minimum wage
+  const a=money(c),nm=c.match(/(\d+(?:\.\d+)?)/),v=a!=null?a:nm?+nm[1]:null;if(v==null||!v)return fail("no amount given for the contractor wage floor");return{P:[{t:"cmw",d:+(dn?-v:v).toFixed(2)}],W:[]}}
  for(const f of PARSERS){const r=f(c,ctx);if(r)return r.why?fail(r.why):{P:r.P,W:(r.W||[])}}
  if(el.bad)return fail(el.bad);
 

@@ -216,7 +216,7 @@ test("budgets are proposed, negotiated and enacted as real spending; a failed bu
   const edu0 = g.run("G.S.OH.sp.edu"), b = g.run("G.S.OH.b.edu"); g.run("bEnact(0)"); assert.ok(Math.abs(g.run("G.S.OH.sp.edu") - edu0 - Math.round(2 * .04 * b)) < 1e-6, "two steps raise education by about 8% of baseline");
   assert.equal(g.run("G.ex.bud.st"), "done"); assert.ok(g.run("G.S.OH.laws.some(l=>/Budget/.test(l.title))"));
   // hostile legislature: negotiation with named demands
-  g.run("G.ex.bud={};G.n.q=G.n.q;bOpen()"); g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}});G.leg.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}})");
+  g.run("for(let i=0;i<10&&(G.ex.bud.st=='done'||!G.ex.bud.req);i++)tick(1)"); g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}});G.leg.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}})");
   g.run("bSet('wel',3);bSet('hou',3);bSet('edu',3)"); assert.equal(g.run("bTally().ok"), false); g.run("bSubmit()"); assert.equal(g.run("G.ex.bud.st"), "talks");
   assert.ok(g.run("G.ex.bud.dem.length") >= 0);
   const sp0 = g.run("G.S.OH.sp.wel"); g.run("G.ex.bud.fy=2027+Math.floor(G.n.q/4);bAuto()"); assert.equal(g.run("G.ex.bud.st"), "done"); assert.equal(g.run("G.S.OH.sp.wel"), sp0, "no deal: programs continue at last year's levels");
