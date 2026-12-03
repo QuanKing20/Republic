@@ -202,6 +202,7 @@ function post(k,o){if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return 
 const openI=()=>G.inbox.filter(i=>i.st=="open").sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
 function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)):null;let res="";
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
+ if(it.k=="sx"){return sxInbox(it,oid,done)}
  if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
  else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
@@ -233,6 +234,7 @@ function expireInbox(){for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)c
   if(it.k=="ask"){const m=who(it.mid);if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);it.res="You never answered; they noticed."}
   else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);if(c&&(G.sal[c.iss]||0)>1)pub("silence",-.5,`${c.nm} wrote about ${CATS[c.iss]} and heard nothing`);it.res="Left unanswered."}
   else if(it.k=="grp"||it.k=="ecn"){G.grp[it.g].rel=cl(G.grp[it.g].rel-1,-100,100);it.res="Left unanswered."}
+  else if(it.k=="sx"){sxExpire(it);it.res=it.res||"Left unanswered."}
   else if(it.k=="camp"){if(it.sub=="atk"&&G.camp){const s=cs(G.camp,G.me);s.fav=cl(s.fav-4,-60,60)}it.res="Left unanswered."}
   else if(it.k=="hear"){it.res="Your staff chose the witnesses."}
   else if(it.k=="sto")storyAct(it,"auto");else if(it.k=="exec"){it.st="open";exAct(it,"auto",1);if(it.st=="open"){it.st="expired";it.res="Passed without action."}}else it.res="Passed without action."}}

@@ -32,7 +32,7 @@ function organize(ch){const M=members(ch);if(!M.length){G.ld[ch]=null;G.cm[ch]=[
    top=(p,n)=>M.filter(m=>m.p==p).sort((a,b)=>aff(b)-aff(a)||a.id-b.id).slice(0,n);
   const a=top(maj,mq),b=top(mn,size-mq),sen=(l,u)=>{const s=l.slice().sort((x,y)=>y.yrs+.5*y.amb-x.yrs-.5*x.amb||x.id-y.id);return s.find(m=>!u.has(m.id))||s[0]};
   const ch0=sen(a,used.c),rk=sen(b,used.r);if(ch0)used.c.add(ch0.id);if(rk)used.r.add(rk.id);
-  return{id,nm,mem:a.concat(b).map(m=>m.id),chair:(ch0||{}).id,rank:(rk||{}).id}})}
+  return{id,nm,mem:a.concat(b).map(m=>m.id),chair:sxChairs(ch,id,a,(ch0||{}).id),rank:(rk||{}).id}})}
 const isIn=(ch,C,id)=>C.mem.includes(id);
 // ---- bills
 const bv=(b,P)=>({...b,p:P,i:bi(P),def:stat(h0(),P)/rev(h0())});
