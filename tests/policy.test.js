@@ -1,6 +1,6 @@
 const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
-const fresh = () => { const g = newGame("OH", "D", 11); g.run("lbills=function(){G.floor=[]};G.floor=[]"); return g; };
+const fresh = () => { const g = newGame("OH", "D", 11); g.run("lbills=function(){};G.bills=[]"); return g; };
 const parse = (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
 const enact = (g, t, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(t)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:${JSON.stringify(title)}},${JSON.stringify(title)},G.n.q).id})()`);
 const ticks = (g, n) => g.run(`for(let i=0;i<${n};i++)tick(1)`);
@@ -35,15 +35,6 @@ test("regression: income-specific taxes are brackets, never universal", () => {
   assert.equal(parse(g, "Raise corporate tax above $5 million by 2 points").P.length, 0);
   assert.equal(parse(g, "Raise income tax on incomes over $1").P.length, 0);
 });
-test("regression: whip count uses the same bill id as the actual vote", () => {
-  const g = fresh();
-  g.run("TXT='Cut sales tax by 0.2 points; spend $50 million on roads';an()");
-  const before = g.run("(()=>{const b={id:DR.bid,p:DR.P,sp:{id:0,p:G.leg[0].p},i:bi(DR.P),def:stat(G.S.OH,DR.P)/rev(G.S.OH)};return whip(b).yy})()");
-  g.run("intro()");
-  const after = g.run("G.leg.filter(m=>!m.P&&m.v==1).length+1");
-  assert.equal(before, after);
-});
-
 // ---- mechanisms
 test("support classification is explicit", () => {
   const r = parse(fresh(), "Cut sales tax by 1 point. Create a $1,000 child tax credit. Legalize marijuana.");
@@ -157,8 +148,7 @@ test("laws tab and draft analysis render with all mechanisms", () => {
   const html = g.el("app").innerHTML; assert.ok(html.includes("Rejected")); assert.ok(html.includes("partially supported"));
 });
 test("40-year simulation with laws stays finite and balanced", () => {
-  const g = fresh(); g.run("lbills=function(){G.floor=[]}");
-  enact(g, "Cap rent increases at 3%. Build 40,000 homes over 4 years. Create a $500 child tax credit. Pay $300 a year to every veteran. Raise income tax by 1 point on incomes over $300,000. Exempt groceries from the sales tax. Grant $100 million to roads over 2 years");
+  const g = fresh();   enact(g, "Cap rent increases at 3%. Build 40,000 homes over 4 years. Create a $500 child tax credit. Pay $300 a year to every veteran. Raise income tax by 1 point on incomes over $300,000. Exempt groceries from the sales tax. Grant $100 million to roads over 2 years");
   ticks(g, 160);
   assert.equal(g.run("Object.values(G.S).every(s=>['u','w','pop','pov','h','res','inv'].every(k=>isFinite(s[k])))"), true);
 });

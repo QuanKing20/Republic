@@ -13,17 +13,3 @@ function proj(s0,P,dl,title){const A=JSON.parse(JSON.stringify(s0)),B=JSON.parse
  for(const c of[A,B]){c.laws=c.laws||[];shiftLaws(c,-G.n.q)}
  if(P.length)B.laws.push(mkLaw(-1,title||"Proposed bill",P,0,dl));
  for(let i=0;i<8;i++){sched(A,i);sched(B,i);stepS(A,n);stepS(B,n)}return{A,B}}
-function fl(b,pv){const h=G.S[G.home],T={D:[0,0],R:[0,0]},me=G.leg[0];let yy=0,nn=0;
- if(pv==null)pv=vote(me,b)>0?1:0;
- G.leg.forEach(m=>{const vp=m.P?(G.off==0?pv:null):(vote(m,b)>0?1:0);if(vp===null){m.v=null;return}m.v=vp;T[m.p][1]++;if(vp){T[m.p][0]++;yy++}else nn++});
- let pass=yy>nn,vt=G.off==1?pv==0:Math.abs(G.gov.ideo-b.i)>1.15;if(G.off==1&&b.sp.id==0)vt=false;
- if(pass&&vt)pass=yy>=(yy+nn)*2/3;
- G.leg.forEach(m=>{if(m.P||m.v==null)return;
-  if(b.sp.id==0){m.rel=cl(m.rel+(m.v?3:-2),-100,100);m.mem.push(`${dt()}: ${m.v?"backed":"opposed"} your ${b.t}`)}
-  else if(b.sp.id==m.id){m.rel=cl(m.rel+(pv?4:-3),-100,100);m.mem.push(`${dt()}: you voted ${pv?"for":"against"} their ${b.t}`)}
-  if(m.mem.length>3)m.mem.shift()});
- if(pass){G.laws.unshift({q:dt(),t:b.t});h.laws=h.laws||[];enact(h,b,b.t,G.n.q)}
- news(`${b.t} ${pass?(vt?"becomes law over a veto":"becomes law"):(vt&&yy>nn?"is vetoed":"fails")} (${yy}–${nn})`,`Sponsor: ${b.sp.id==0?"you":nmOf(b.sp.id)}. ${b.p.map(p=>D(p,h)).join("; ")}. Yes votes: Democrats ${T.D[0]} of ${T.D[1]}, Republicans ${T.R[0]} of ${T.R[1]}.${vt?` Governor ${G.gov.nm} ${G.off==1?"weighed a veto":"objected to its ideology"}.`:""}${pass&&b.p.some(p=>(p.dl??b.dl)>0)?` ${b.p.map(p=>D(p,h)+(p.dl??b.dl?` (in ${(p.dl??b.dl)/4} yrs)`:"")).join("; ")}.`:""}`);
- return pass}
-function whip(b){const L=G.leg.filter(m=>!m.P&&act(m));return{yy:L.filter(m=>vote(m,b)>0).length+(G.off==0?1:0),tot:L.length+(G.off==0?1:0)}}
-function lbills(){const h=G.S[G.home],L=G.leg.filter(m=>!m.P);G.floor=[];for(let i=0;i<2;i++){let r=rnd()*L.reduce((a,m)=>a+m.amb+.1,0),m=L[0];for(const x of L){r-=x.amb+.1;if(r<=0){m=x;break}}G.floor.push(genBill(h,m.ideo,m))}}

@@ -4,8 +4,9 @@ The owner has NO programming experience and a Claude Pro budget only. Act indepe
 
 ## Architecture (no build step; must work by double-clicking index.html)
 - `index.html` loads classic scripts (NOT ES modules — they break on file://) in this order:
-  `src/util.js, data.js, helpers.js, parser.js, policy.js, economy.js, politics.js, sim.js, ui.js, main.js`. Files share one global scope.
+  `src/util.js, data.js, helpers.js, parser.js, policy.js, economy.js, politics.js, congress.js, sim.js, ui.js, main.js`. Files share one global scope.
 - util: RNG (seeded `rnd`), math, `esc()` HTML escaper. data: states, constants, bill keywords.
+- congress: chambers (SH/SS/USH/USS), persistent members, committees, bill procedure (`fileBill`→`procTick`), federal elections.
 - economy: per-state model (`mk`, `stepS`, `rev`, `agg`). politics: legislators, voting, bills, parser, projections.
 - sim: `tick` (one quarter), elections, `newGame`, save/load, player actions. ui: all rendering. main: starts the app.
 - `legacy/Republic_original_v0.html` is the untouched original backup. Never edit it.

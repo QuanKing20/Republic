@@ -28,18 +28,32 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - **Save files**: Export/Import buttons (JSON, works offline); save version 3 migrates v1/v2 saves (old scheduled provisions become a law).
 - 39 automated tests.
 
+## Done (Milestone 3: legislatures and Congress) — `src/congress.js`
+- **Bugs fixed (with regression tests in `tests/regress3.test.js`)**: "Prohibit/Do not/Never…" negations are rejected instead of executed; monthly benefits are annualized; grocery exemptions naming income tax are rejected; income ranges ("between $X and $Y") are two-sided brackets; multiple eligibility groups are a union; zero-unit housing is rejected; expiring temporary tax changes restore the correct permanent rate.
+- **Chambers**: state House and state Senate (independent members, leaders, committees, elections; Nebraska is unicameral), U.S. House (435, Huntington–Hill apportionment of the 2020 populations), U.S. Senate (100, two per state, three staggered classes). Electoral College is 538 including DC.
+- **Persistent politicians** (id, party, ideology, ambition, loyalty, integrity, risk, years, cash, relationship with you, memory) with districts; leaders and six committees per chamber (chairs from the majority, ranking members from the minority; you can request seats).
+- **Procedure** (one engine for state and federal bills): introduction and referral → hearing (chair can refuse) → markup (amendments, strikes, committee vote) → calendar (leader schedules; discharge petition) → floor roll call → other chamber → conference when versions differ → governor/President sign or veto → 2/3 override. U.S. Senate: filibuster, cloture (60), budget reconciliation with the Byrd rule (one per 4 quarters), VP tie-break.
+- **Powers**: state officials (member, senator, governor) can only act in state chambers; U.S. Representatives/Senators only in their own federal chamber; governor and President send bills "by request" through a party leader. Federal laws apply to every state's economy; state laws to your state.
+- **Careers**: federal elections on the real cycles (USH every 2 yrs, USS by class, state senate every 4); win a seat to move into Congress (your home-seat record stays).
+- **History**: each bill keeps a dated event log and roll-call summaries explaining why it passed, stalled or died; the UI shows them with rebels per party.
+- **Saves**: version 4 (v3 saves are migrated and get a fresh Congress).
+- 66 automated tests (`tests/congress.test.js` covers the institutions).
+
 ## Known issues
 - Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
 - Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
 - Income distribution (lognormal), group tax-base shares and grant asset effects are approximations (marked ◐).
 - Balanced-budget rationing slows programs but does not repeal them.
-- Only a state legislature exists; President/Governor roles have limited powers.
+- Apportionment and electoral votes are fixed at game start (no census/redistricting); House districts are abstract, not mapped.
+- Federal laws are applied to all 50 states with a simplified federal budget (no national debt model yet); other states’ own laws are not simulated through chambers.
+- Conference averages numeric fields; the Senate has no holds, amendments from the floor, or unanimous-consent; committees are six fixed topics; no primaries.
+- Governor/President powers: sign/veto and requests only (no executive orders or appointments yet).
 - UI is plain; no real map graphics.
 
 ## Milestones
 1. ~~Parser v2~~ (done).
 2. ~~Policy mechanisms, laws, export/import~~ (done).
-3. Congress & Senate, committees, filibuster.
+3. ~~Congress & Senate, committees, filibuster~~ (done).
 4. Courts (judicial review), agencies, executive orders.
 5. Independent politicians v2: parties, factions, careers, scandals, primaries.
 6. Interconnected economy v2: federal budget, debt, trade, sectors.

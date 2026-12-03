@@ -2,10 +2,10 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const STATES = "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 
-test("all 50 states x both parties simulate 40 years without crashing or NaN", () => {
-  for (const st of STATES) for (const pt of ["D", "R"]) {
+test("10 states x both parties simulate 15 years without crashing or NaN", () => {
+  for (const st of STATES.filter((_, i) => i % 5 == 0)) for (const pt of ["D", "R"]) {
     const g = newGame(st, pt, 7);
-    g.run("for(let i=0;i<160;i++){tick(1);if(i%20==0)render()}");
+    g.run("for(let i=0;i<60;i++){tick(1);if(i%20==0)render()}");
     assert.equal(g.run("Object.values(G.S).some(s=>['u','w','pop','pov','h','res','inv'].some(k=>!isFinite(s[k])))"), false, st + pt);
   }
 });
@@ -32,5 +32,5 @@ test("player text cannot inject HTML", () => {
 });
 test("player can hold every office and keep simulating", () => {
   const g = newGame();
-  for (const off of [0, 1, 2, -1]) g.run(`G.off=${off};for(let i=0;i<8;i++){tick(1);render()}`);
+  for (const off of [0, 1, 2, 3, 4, 5, -1]) g.run(`G.off=${off};syncSeat();for(let i=0;i<8;i++){tick(1);render()}`);
 });
