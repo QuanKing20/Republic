@@ -1,0 +1,23 @@
+// Loads the game's browser scripts into an isolated Node context with a fake DOM.
+const vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
+const ORDER = ["util", "data", "helpers", "parser", "economy", "politics", "sim", "ui"];
+function load() {
+  const store = {}, els = {};
+  const el = id => els[id] || (els[id] = { id, value: "", innerHTML: "", style: {} });
+  const ctx = vm.createContext({
+    document: { getElementById: el }, console, Date, Math, JSON,
+    localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
+  });
+  for (const f of ORDER) vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "src", f + ".js"), "utf8"), ctx, { filename: f + ".js" });
+  const run = code => vm.runInContext(code, ctx);
+  run('$("st").value="OH"');
+  return { ctx, run, els, store, el };
+}
+function newGame(st = "OH", pt = "D", seed = 42) {
+  const g = load();
+  g.el("st").value = st; g.el("pt").value = pt; g.el("sd").value = String(seed);
+  g.el("nm").value = "Tester"; g.el("ix").value = pt === "D" ? "-45" : "45";
+  g.run("newGame()");
+  return g;
+}
+module.exports = { load, newGame };
