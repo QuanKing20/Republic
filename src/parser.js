@@ -4,6 +4,7 @@
 // Mechanism-specific parsers live in policy.js (PARSERS); this file handles text, numbers, dates and validation.
 const LIM={tax:{inc:[0,20],sal:[0,12],corp:[0,15],prop:[0,4]},taxStep:10,mw:[7.25,30],mwStep:15,regStep:5,spMult:3,maxProv:12,progPC:1200,maxQ:40,maxLen:2000};
 const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20};
+const NEG=/\b(do not|does not|did not|don't|doesn't|shall not|must not|should not|cannot|can't|never|no longer|not|without|except|unless|prohibit\w*|forbid\w*|forbidden|outlaw\w*|disallow\w*|halt|prevent\w*|moratorium|ban|bans|banned|stop)\b|\bno (?:new|more|further)\b/;
 const MONTHS="january february march april may june july august september october november december".split(" ");
 const DN=/\b(cut|cuts|lower|reduce|decrease|repeal|abolish|eliminate|scrap|slash|deregulat\w*|loosen|relax|streamline|trim|shrink|end)\b/,UP=/\b(raise|increase|hike|add|boost|expand|tighten|strengthen|stricter|strict|more|spend|appropriate|allocate|invest|fund|create)\b/,ZERO=/\b(repeal|abolish|eliminate|scrap|end)\b/;
 const TAXN={inc:/\bincome\b/,sal:/\b(sales|vat)\b/,corp:/\b(corporate|corporation|corporations|business)\b/,prop:/\bproperty\b/};
@@ -31,10 +32,13 @@ function pctOf(c){const m=c.match(/(\d+(?:\.\d+)?)\s*(percent|percentage points?
 function seg1(c,dir,cur){ // one segment -> {P:[],W:[],bad?}
  const S=c,fail=why=>({P:[],bad:{c:S,why},W:[]});
  if(/(^|\s)-\s*\$?\d|\bnegative\b|\bminus\b/.test(c))return fail("negative numbers are not allowed; use “cut” or “reduce” instead");
+ if(NEG.test(c)&&!(/\brents?\b/.test(c)&&/\b(increases?|hikes?|growth)\b/.test(c)&&/\b(ban|bans|prohibit\w*|forbid\w*|outlaw\w*|stop|prevent\w*)\b/.test(c)&&!/\b(not|never|no longer|without|except|unless)\b/.test(c)))return fail("negated or prohibitive instructions are not modeled; say what the law should do (e.g. cut, cap, repeal)");
  const hv=DN.test(c)||UP.test(c);let verb=DN.test(c)?-1:UP.test(c)?1:0;if(!verb)verb=dir;const dn=verb<0,zr=ZERO.test(c),to=/\bto\s+\$?\d/.test(c);
  const el=elOf(c);if(el.c)c=el.c;const ctx={cur,el,dn,zr,to,dir,hv},has=r=>r.test(c);
  for(const f of PARSERS){const r=f(c,ctx);if(r)return r.why?fail(r.why):{P:r.P,W:(r.W||[])}}
  if(el.bad)return fail(el.bad);
+
+ if(/\b(between|thru)\b/.test(c))return fail("ranges are only supported for income brackets (“on incomes between $50,000 and $100,000”)");
  if(/\bover\s+\d+(?:\.\d+)?\s*(year|month|quarter)s?\b/.test(c))return fail("phase-ins (“over N years”) are not modeled; use “in N years” for a start date");
  const W=(el.W||[]).slice();
  if(/\btax(es)?\b/.test(c)){
@@ -45,13 +49,13 @@ function seg1(c,dir,cur){ // one segment -> {P:[],W:[],bad?}
   const pc=pctOf(c),nm=c.match(/(\d+(?:\.\d+)?)/);if(!nm&&!zr)return fail("no amount given");const v=pc?pc.v:nm?+nm[1]:0,P=[];
   for(const k of ks){const cu=cur.tx[k];let d;
    if(zr)d=-cu;else if(to)d=v-cu;else if(pc&&pc.rel)d=cu*v/100*(dn?-1:1);else d=dn?-v:v;
-   d=+d.toFixed(2);if(!d)return fail(`${TX[k]} tax would not change`);P.push({t:"tax",k,d})}
+   d=+d.toFixed(2);if(!d)return fail(`${TX[k]} tax would not change`);P.push({t:"tax",k,d,...(zr||to?{lvl:+(cu+d).toFixed(2)}:{})})}
   return{P,W}}
  if(has(/minimum wage/)){
   if(/\b(index(ed)?|cost of living|automatic|tipped|youth|teen|training)\b/.test(c))return fail("wage indexing and special wage classes are not modeled yet");
   const pc=pctOf(c),a=money(c),nm=c.match(/(\d+(?:\.\d+)?)/);let d;
   if(zr)d=7.25-cur.mw;else if(!nm)return fail("no amount given");else if(pc&&pc.rel&&!to)d=cur.mw*pc.v/100*(dn?-1:1);else{const v=a!=null?a:+nm[1];d=to?v-cur.mw:dn?-v:v}
-  d=+d.toFixed(2);return d?{P:[{t:"mw",d}],W}:fail("minimum wage would not change")}
+  d=+d.toFixed(2);return d?{P:[{t:"mw",d,...(zr||to?{lvl:+(cur.mw+d).toFixed(2)}:{})}],W}:fail("minimum wage would not change")}
  if(has(/regulat|permit|licens|zoning|red tape/)){
   if(/\$/.test(c))return fail("regulation changes are measured in points, not dollars");
   const up=/\b(tighten|strengthen|stricter|strict|increase|raise|add|more|expand)\b/.test(c);if(!dn&&!up)return fail("say whether to tighten or loosen the regulation");
@@ -80,6 +84,10 @@ function parse(t,s){const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=f
  t=String(t||"");if(t.length>LIM.maxLen){return{P:[],bad:[{c:t.slice(0,60)+"…",why:`bill text is longer than ${LIM.maxLen} characters`}],warn,dl:0,fund:{},sup:{full:0,partial:0,unsupported:1},title}}
  const tm=t.match(/^\s*(?:title|name)\s*:\s*([^\n;]+)/i);if(tm){title=tm[1].trim().slice(0,60);t=t.slice(tm[0].length)}
  t=t.toLowerCase().replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d)\s*%/g,"$1 percent").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\b(?=\s*(?:years?|months?|quarters?|points?|percent|million|billion|dollars?))/g,(x,w)=>NUMW[w]);
+ const AM="\\$?\\d+(?:\\.\\d+)?\\s*(?:k|thousand|million|m)?",dl$=a=>a.trim().startsWith("$")?a.trim():"$"+a.trim();
+ t=t.replace(new RegExp("\\bbetween\\s+("+AM+")\\s+(?:and|to)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b)).replace(new RegExp("\\b(?:over|above|more than)\\s+("+AM+")\\s+(?:and|but)\\s+(?:under|below|less than)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b));
+ const GW="(?:seniors?|elderly|retirees?|veterans?|children|kids|students?|disabled|farmers?|women|immigrants?|teachers?|renters?|homeowners?|nurses?|minorities|small businesses)";
+ for(let i=0;i<4;i++)t=t.replace(new RegExp("\\b("+GW+")\\s*(?:,\\s*and\\s+|,\\s*|\\s+and\\s+|\\s+or\\s+)(?="+GW+"\\b)","g"),"$1 plus ");
  const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp},dbr:0,pc:0,ex:{},rc:0},cur0=()=>Object.assign(Object.create(s),{tx:x.tx,mw:x.mw,reg:x.reg,sp:x.sp});
  const go=(txt,isFund)=>{
   txt.split(/[;\n]|\.(?!\d)/).map(q=>q.trim()).filter(Boolean).forEach(cl=>{

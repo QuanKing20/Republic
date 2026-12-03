@@ -9,12 +9,13 @@ const GBAD=/\b(farmers?|women|immigrants?|rural|urban|teachers?|small business(?
 const SIG=.8,MAXT=.85,PC_MAX=1200,CATSH={food:.14,clothing:.05,medicine:.04,utilities:.06};
 const Phi=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
 const medInc=s=>s.w*1100,shB=(s,c)=>Phi(Math.log(c/medInc(s))/SIG),incA=(s,T)=>1-Phi((Math.log(T/medInc(s))-SIG*SIG)/SIG),incB=(s,c)=>Phi((Math.log(c/medInc(s))-SIG*SIG)/SIG);
-const elig=(s,e)=>(e.g?GRP[e.g]:1)*(e.cap?shB(s,e.cap):1),pp=s=>s.pop*1e6,usd=n=>"$"+Math.round(n).toLocaleString("en-US");
-const elDesc=e=>[e.g,e.cap?`households under ${usd(e.cap)}`:""].filter(Boolean).join(", ")||"everyone";
+const gsh=g=>1-g.split("+").reduce((a,x)=>a*(1-GRP[x]),1),elig=(s,e)=>(e.g?gsh(e.g):1)*(e.cap?shB(s,e.cap):1),pp=s=>s.pop*1e6,usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+const elDesc=e=>[e.g&&e.g.replace(/\+/g," + "),e.cap?`households under ${usd(e.cap)}`:""].filter(Boolean).join(", ")||"everyone";
 const poorFrac=(s,e)=>Math.min(1,s.pov/100/(e.cap?Math.max(.05,shB(s,e.cap)):1)),rec=(it,k,v)=>{it.out[k]=(it.out[k]||0)+v};
 const ZX={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,pe:{}};
-const PROV={};
-const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>ap(s,it.p),off:(s,it)=>ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
+const PROV={},brSh=(s,p)=>p.above&&p.below?Math.max(0,incB(s,p.below)-incB(s,p.above)):p.above?incA(s,p.above):p.below?incB(s,p.below):1;
+const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st=="active"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k){j.st="ended";j.out.superseded=1}};
+const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else ap(s,p)},off:(s,it)=>ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
 leg("sp",{stat:(s,p)=>p.d,lean:p=>p.k=="inf"?0:Math.sign(p.d)*.5});
 const D=(p,s)=>PROV[p.t].desc(p,s);
@@ -44,19 +45,19 @@ PROV.rentcap={sup:"full",stat:()=>.3,lean:()=>.6,desc:p=>p.cap==0?"freeze rents"
  off(s,it){const o=s.laws.some(L=>L.st=="active"&&L.items.some(i=>i!==it&&i.st=="active"&&i.p.t=="rentcap"));if(!o){s.h=cl(s.h+.7*(s.rcp||0),2,12);s.rcp=0}},
  msg:(p,s,A,B)=>`Rent growth is capped at ${p.cap}% a year. Housing cost ratio ${sg(B.h-A.h)} over two years, but suppressed pressure builds (${f2(B.rcp||0)}) and new supply weakens; repeal releases most of it.`};
 PROV.housing={sup:"full",stat:(s,p)=>p.units/((p.len||16)/4)*p.cost/pp(s),lean:()=>.3,desc:p=>`build ${p.units.toLocaleString("en-US")} homes at ${usd(p.cost)} each over ${(p.len||16)/4} yrs`,
- val(p,x,s){p.len=p.len||16;if(p.len<4||p.len>80)return"construction must take 1–20 years";if(p.cost<50000||p.cost>1e6)return"cost per home must be $50,000–$1,000,000";
+ val(p,x,s){if(!(p.units>=1))return"must build at least one home";p.len=p.len||16;if(p.len<4||p.len>80)return"construction must take 1–20 years";if(p.cost<50000||p.cost>1e6)return"cost per home must be $50,000–$1,000,000";
   const hh=pp(s)/2.5,rate=p.units/(p.len/4)/hh;if(rate>.015)return`${(rate*100).toFixed(1)}% of the housing stock a year exceeds realistic construction capacity (max 1.5%)`;return null},
  tk(s,it,X,rat,P){const p=it.p,rt=it.rt,qa=rt.qa++,yrs=p.len/4,hh=P/2.5;rt.pipe=rt.pipe||[0,0,0,0];
   const cap=cl(1-.06*(s.reg-5),.4,1.3),uc=p.cost*(1+.05*(s.reg-5)),st=qa<yrs*4?p.units/(yrs*4)*cap*(1-.5**(qa+1))*rat:0,done=rt.pipe.shift();rt.pipe.push(st);
   X.hb+=1.2*done/hh;X.cost+=st*uc*4/P;X.adm+=st*uc*4/P*.04;rec(it,"started",st);rec(it,"homesCompleted",done);rec(it,"spent",st*uc);it.out.unitCost=Math.round(uc)},
  msg:(p,s,A,B)=>`Construction runs ${(p.len)/4} years with a 1-year build lag; stricter regulation slows and raises the cost of building. Housing cost ratio ${sg(B.h-A.h)} over the window.`};
 PROV.bracket={sup:"partial",note:"income distribution approximated (lognormal); behavioral response works through investment",
- stat:(s,p)=>-p.d/100*y(s)*RF.inc*(p.above?incA(s,p.above):p.below?incB(s,p.below):1),lean:p=>Math.sign(p.d)*.5,
- desc:p=>`${p.d>0?"raise":"cut"} income tax by ${Math.abs(p.d)} pts on incomes ${p.above?"over "+usd(p.above):p.below?"under "+usd(p.below):"of all levels"}`,
- val(p,x,s){if(p.above&&(p.above<1e4||p.above>5e6))return"income threshold must be $10,000–$5,000,000";if(p.below&&(p.below<5e3||p.below>5e6))return"income threshold must be $5,000–$5,000,000";
+ stat:(s,p)=>-p.d/100*y(s)*RF.inc*brSh(s,p),lean:p=>Math.sign(p.d)*.5,
+ desc:p=>`${p.d>0?"raise":"cut"} income tax by ${Math.abs(p.d)} pts on incomes ${p.above&&p.below?"between "+usd(p.above)+" and "+usd(p.below):p.above?"over "+usd(p.above):p.below?"under "+usd(p.below):"of all levels"}`,
+ val(p,x,s){if(p.above&&p.below&&p.above>=p.below)return"the lower income threshold must be below the upper one";if(p.above&&(p.above<1e4||p.above>5e6))return"income threshold must be $10,000–$5,000,000";if(p.below&&(p.below<5e3||p.below>5e6))return"income threshold must be $5,000–$5,000,000";
   const t=x.dbr+p.d;if(Math.abs(t)>LIM.taxStep)return`brackets in one bill may not change rates by more than ${LIM.taxStep} points in total`;if(x.tx.inc+Math.max(0,t)>LIM.tax.inc[1]+1e-9||x.tx.inc+Math.min(0,t)<-1e-9)return"bracket rates would leave the allowed 0–20% range";x.dbr=t;return null},
- tk(s,it,X,rat,P){const p=it.p,sh=p.above?incA(s,p.above):p.below?incB(s,p.below):1,r=p.d/100*RF.inc*y(s)*sh;X.rev+=r;X.inv+=.01*p.d*sh;X.adm+=Math.abs(r)*.005;rec(it,"revenue",r*P/4);it.out.incomeShare=+sh.toFixed(3)},
- msg:(p,s,A,B)=>`${p.above?`Taxpayers above ${usd(p.above)} earn roughly ${Math.round(incA(s,p.above)*100)}% of income`:`Covered incomes are roughly ${Math.round((p.below?incB(s,p.below):1)*100)}% of income`}; revenue ${sg((rev(B)-rev(A)))} $/person, investment ${sg(B.inv-A.inv)}.`};
+ tk(s,it,X,rat,P){const p=it.p,sh=brSh(s,p),r=p.d/100*RF.inc*y(s)*sh;X.rev+=r;X.inv+=.01*p.d*sh;X.adm+=Math.abs(r)*.005;rec(it,"revenue",r*P/4);it.out.incomeShare=+sh.toFixed(3)},
+ msg:(p,s,A,B)=>`${p.above&&!p.below?`Taxpayers above ${usd(p.above)} earn roughly ${Math.round(incA(s,p.above)*100)}% of income`:`Covered incomes are roughly ${Math.round((p.below?incB(s,p.below):1)*100)}% of income`}; revenue ${sg((rev(B)-rev(A)))} $/person, investment ${sg(B.inv-A.inv)}.`};
 PROV.credit={sup:"partial",note:"refundable credit; recipient counts approximate population shares",stat:(s,p)=>.9*p.amt*elig(s,p),lean:()=>.3,
  desc:p=>`${usd(p.amt)} ${TX[p.k]}-tax credit for ${elDesc(p)}`,
  val:p=>p.amt<1||p.amt>20000?"credit must be $1–$20,000 per recipient":null,
@@ -67,7 +68,7 @@ PROV.exempt={sup:"partial",note:"group shares of the tax base are approximated b
  val(p,x){const key=p.k+(p.cat||p.g||"")+(p.cap||"");if(x.ex[key])return"duplicate exemption in this bill";x.ex[key]=1;return null},
  tk(s,it,X,rat,P){const c=exBase(s,it.p)*exShare(s,it.p);X.rev-=c;X.adm+=c*.02;rec(it,"forgoneRevenue",c*P/4)},
  msg:(p,s,A)=>`Exempts about ${Math.round(exShare(s,p)*100)}% of the ${TX[p.k]}-tax base, costing roughly ${usd(exBase(s,p)*exShare(s,p))} per person a year.`};
-const exBase=(s,p)=>y(s)*RF[p.k]*s.tx[p.k]/100*(p.k=="corp"?s.inv:1),exShare=(s,p)=>p.cat?CATSH[p.cat]:(p.cap?(p.k=="inc"?incB(s,p.cap):shB(s,p.cap)):1)*(p.g?GRP[p.g]*(p.k=="prop"&&p.g=="seniors"?1.4:1):1);
+const exBase=(s,p)=>y(s)*RF[p.k]*s.tx[p.k]/100*(p.k=="corp"?s.inv:1),exShare=(s,p)=>p.cat?CATSH[p.cat]:(p.cap?(p.k=="inc"?incB(s,p.cap):shB(s,p.cap)):1)*(p.g?Math.min(1,gsh(p.g)*(p.k=="prop"&&p.g.includes("seniors")?1.4:1)):1);
 PROV.program={sup:"full",stat:(s,p)=>p.per!=null?p.per*elig(s,p)*MAXT:p.budget/pp(s),lean:()=>.5,
  desc:p=>`${AREAN[p.area]} program: ${p.per!=null?usd(p.per)+" per recipient":usd(p.budget/1e6)+"M a year"} for ${elDesc(p)}`,
  val:p=>p.per!=null&&(p.per<1||p.per>50000)?"benefit must be $1–$50,000 per recipient a year":p.budget!=null&&p.budget<1e5?"program budget is too small to matter":null,
@@ -84,7 +85,7 @@ PROV.grant={sup:"partial",note:"capital benefit of grants is approximated by a s
 // ---- parsing helpers for mechanisms (return null = not mine; {why} = rejected; {P,W} = ok)
 function elOf(c){let g=null,cap=null,W=[],m;
  if(m=c.match(GBAD))return{bad:`eligibility group “${m[0]}” is not modeled (supported: seniors, veterans, children, students, disabled, income cutoffs)`};
- for(const k in GRX)if(GRX[k].test(c)){g=k;break}
+ const gs0=Object.keys(GRX).filter(k=>GRX[k].test(c));if(gs0.length)g=gs0.join("+");
  const em=c.match(/\b(?:earning|making|with (?:household )?incomes?|incomes?)\s+(?:of\s+)?(?:under|below|less than|up to|at most)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand)?/);
  if(em){cap=+em[1]*(em[2]?1000:1);c=c.replace(em[0]," ")}
  else if(/low.income|\bpoor\b|needy|below the poverty|poverty line/.test(c)){cap=35000;W.push("“Low-income” is read as households under $35,000; give a cutoff such as “earning under $40,000” to change it.")}
@@ -92,13 +93,15 @@ function elOf(c){let g=null,cap=null,W=[],m;
  return{g,cap,W,c,means:/means.?tested/.test(c)}}
 const AREAKW=[["edu",/scholarship|tuition|\bcollege|\bstudent|\beducat|\bschool/],["hlt",/\bhealth|medicaid|medicare|insurance/],["hou",/\bhousing|\brent|\brental/],["inf",/\broad|transit|broadband|infrastructure/],["wel",/benefit|payment|stipend|allowance|dividend|welfare|food|assist|income support/]];
 function areaOf(c){const k=Object.keys(CK).find(z=>CK[z].test(c));if(k)return k;const a=AREAKW.find(a=>a[1].test(c));return a?a[0]:/\b(pay|give|send)\b/.test(c)?"wel":null}
-function progFrom(c,ctx,k){const{cur,el}=ctx,a=money(c),pc=pctOf(c),area=k||areaOf(c);if(!area)return{why:"say which area the program covers (education, healthcare, housing, welfare, infrastructure)"};
+function period(c){if(/\b(one[- ]time|once|lump[- ]sum)\b/.test(c))return{bad:"one-time payments are not modeled; give an annual amount or use a grant"};
+ return{m:/\b(bi-?weekly|every two weeks)\b/.test(c)?26:/\b(monthly|(a|per|each|every) month)\b/.test(c)?12:/\b(weekly|(a|per|each|every) week)\b/.test(c)?52:/\b(daily|(a|per|each|every) day)\b/.test(c)?365:/\b(quarterly|(a|per|each|every) quarter)\b/.test(c)?4:1}}
+function progFrom(c,ctx,k){const pr=period(c);if(pr.bad)return{why:pr.bad};const{cur,el}=ctx,a=money(c),pc=pctOf(c),area=k||areaOf(c);if(!area)return{why:"say which area the program covers (education, healthcare, housing, welfare, infrastructure)"};
  const words=/\b(million|billion|trillion|thousand)\b|\bbn\b|\bmm\b|\d\s*[mbk]\b/.test(c),pp0=pp(cur),hasEl=el.g||el.cap;
  if(a==null&&!(pc&&pc.rel))return{why:"no dollar amount or percentage given"};
  const P0={area,g:el.g,cap:el.cap};
  if(a==null){P0.budget=Math.round(cur.sp[area]*pc.v/100*pp0*(ctx.dn?-1:1));if(P0.budget<=0)return{why:"percentage changes to a program need a targeted increase"}}
  else if(!hasEl&&/\bgrants?\b/.test(c)){const ov=c.match(/\bover\s+(?:the\s+next\s+)?(\d+(?:\.\d+)?)\s*years?\b/);return{P:[{t:"grant",area,total:a,k:area,...(ov?{len:Math.round(ov[1]*4)}:{})}],W:ctx.el.W}}
- else if(a>=1e6||words){P0.budget=a}else P0.per=a;
+ else if(a*pr.m>=1e6||words){P0.budget=a*pr.m}else P0.per=a*pr.m;
  if(ctx.dn)return{why:"cuts to targeted programs are made by repealing or amending the law that created them"};
  if(!hasEl&&P0.per!=null&&!/\b(each|every|per|a year|annually)\b/.test(c))return{why:"say who receives the benefit (a group or income cutoff) or give a total budget"};
  return{P:[{t:"program",k:area,...P0}],W:el.W}}
@@ -116,23 +119,25 @@ const PARSERS=[
   if(/\bfreeze\b/.test(c))return{P:[{t:"rentcap",cap:0}],W:[]};const pc=pctOf(c);if(!pc)return{why:"give the rent cap as a percentage, e.g. “cap rent increases at 3%”"};return{P:[{t:"rentcap",cap:pc.v}],W:[]}},
  function housing(c){if(!/\b(build|construct\w*|create|produce|develop|add)\b/.test(c)||!/\b(homes?|housing units?|units|apartments|houses|dwellings?)\b/.test(c))return null;
   let cost=250000,m=c.match(/\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million)?\s*(?:each|per (?:unit|home|house))/);if(m){cost=+m[1]*(m[2]=="million"?1e6:m[2]?1e3:1);c=c.replace(m[0]," ")}
-  m=c.match(/(\d+(?:\.\d+)?)\s*(thousand|k|million)?\s+(?:[a-z-]+\s+){0,3}?(?:homes?|units|apartments|houses|dwellings)/);if(!m)return{why:"say how many homes to build"};
+  m=c.match(/(\d+(?:\.\d+)?)\s*(thousand|k|million)?\s+(?:[a-z-]+\s+){0,3}?(?:homes?|units|apartments|houses|dwellings)/);if(!m)return{why:"say how many homes to build"};if(!(+m[1]>0))return{why:"must build at least one home"};
   const ov=c.match(/\bover\s+(?:the\s+next\s+)?(\d+(?:\.\d+)?)\s*years?\b/),p={t:"housing",units:Math.round(+m[1]*(m[2]=="million"?1e6:m[2]?1e3:1)),cost,k:"hou"};if(ov)p.len=Math.round(ov[1]*4);return{P:[p],W:[]}},
  function credit(c,ctx){if(!/\b(tax credits?|credit|exempt\w*|exemption|deduction|deductible|rebate)\b/.test(c))return null;const{el,cur}=ctx;
   if(/\b(deduction|deductible|rebate)\b/.test(c))return{why:"deductions and rebates are not modeled; use a tax credit or an exemption"};
   if(el.bad)return{why:el.bad};let k=Object.keys(TAXN).find(z=>TAXN[z].test(c));
   if(/\bexempt\w*|exemption\b/.test(c)){const cat=/\b(food|groceries|grocery)\b/.test(c)?"food":/\bclothing\b/.test(c)?"clothing":/\b(medicine|prescription\w*|drugs)\b/.test(c)?"medicine":/\b(utilit\w+|electricity|energy)\b/.test(c)?"utilities":null;
+   if(cat&&k&&k!="sal")return{why:"category exemptions (food, clothing, medicine, utilities) apply only to the sales tax"};
    if(cat)return{P:[{t:"exempt",k:"sal",cat}],W:cur.tx.sal==0?["Sales tax is already 0%, so this exemption has no effect."]:[]};
    if(!el.g&&!el.cap)return{why:"say what is exempted: a category (food, clothing, medicine, utilities), a group, or an income cutoff"};
    if(!k)return{why:"say which tax the exemption applies to"};return{P:[{t:"exempt",k,g:el.g,cap:el.cap}],W:el.W}}
-  const a=money(c);if(a==null)return{why:"no credit amount given"};return{P:[{t:"credit",k:k||"inc",amt:a,g:el.g,cap:el.cap}],W:el.W}},
- function bracket(c,ctx){if(!/\btax(es)?\b/.test(c))return null;const{el,cur}=ctx,mil=/\bmillionaires?\b/.test(c),ab=c.match(/\b(?:over|above|exceeding|more than|at least)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/),bl=c.match(/\b(?:under|below|less than|up to)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/);
-  if(!(mil||ab||bl||el.cap||el.g||/\b(brackets?|wealthy|top 1)/.test(c)))return null;
-  if(el.bad)return{why:el.bad};if(/\b(wealthy|top 1|brackets?)\b/.test(c)&&!(mil||ab||bl))return{why:"name an income threshold, e.g. “on incomes over $200,000”"};
+  const pr=period(c);if(pr.bad)return{why:pr.bad};const a=money(c);if(a==null)return{why:"no credit amount given"};return{P:[{t:"credit",k:k||"inc",amt:a*pr.m,g:el.g,cap:el.cap}],W:el.W}},
+ function bracket(c,ctx){if(!/\btax(es)?\b/.test(c))return null;const{el,cur}=ctx,mil=/\bmillionaires?\b/.test(c),bt=c.match(/\bbetween\s+\$(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?\s+thru\s+\$(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/),ab=bt?null:c.match(/\b(?:over|above|exceeding|more than|at least)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/),bl=bt?null:c.match(/\b(?:under|below|less than|up to)\s+\$\s*(\d+(?:\.\d+)?)\s*(k|thousand|million|m)?/);
+  if(!(mil||ab||bl||bt||el.cap||el.g||/\b(brackets?|wealthy|top 1)/.test(c)))return null;
+  if(el.bad)return{why:el.bad};if(/\b(wealthy|top 1|brackets?)\b/.test(c)&&!(mil||ab||bl||bt))return{why:"name an income threshold, e.g. “on incomes over $200,000”"};
   if(!ctx.hv)return{why:"say whether to raise or cut the rate"};
   if(!TAXN.inc.test(c)||/\b(sales|corporate|property|business)\b/.test(c))return{why:"income thresholds are only supported for the income tax"};
   if(el.g)return{why:"group-specific tax rates are not modeled; use an exemption or credit for that group"};
   let above=mil?1e6:null,below=el.cap||null,cc=c;const th=(m,x)=>x*(m[2]=="million"||m[2]=="m"?1e6:m[2]?1e3:1);
+  if(bt){const lo=th([0,0,bt[2]],+bt[1]),hi=th([0,0,bt[4]],+bt[3]);if(!(lo<hi))return{why:"the lower income threshold must be below the upper one"};above=lo;below=hi;cc=cc.replace(bt[0]," ")}
   if(ab){above=th(ab,+ab[1]);cc=cc.replace(ab[0]," ")}if(bl){below=th(bl,+bl[1]);cc=cc.replace(bl[0]," ")}
   const pc=pctOf(cc),nm=cc.match(/(\d+(?:\.\d+)?)/);if(!pc&&!nm)return{why:"no rate change given"};const v=pc?pc.v:+nm[1];
   let d=ctx.to?v-cur.tx.inc:ctx.dn?-v:v;d=+d.toFixed(2);if(!d)return{why:"the rate would not change"};return{P:[{t:"bracket",k:"inc",d,above,below}],W:el.W}},

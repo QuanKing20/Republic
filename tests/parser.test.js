@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const g = newGame("OH", "D", 3);
 const parse = t => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
-const strip = P => P.map(({ dl, sup, note, ...p }) => p);
+const strip = P => P.map(({ dl, sup, note, lvl, ...p }) => p);
 const OHPOP = g.run("G.S.OH.pop");
 
 test("numbers: decimals, commas, units, words", () => {
