@@ -48,8 +48,8 @@ function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;new
   X.pr.unshift({sid:s.id,k:s.k,q:G.n.q,o,sc:s.sc,h:o=="her"&&her?her:o=="dis"&&dis?dis:h,d:d+(o=="her"&&s.slant.her?" "+s.slant.her:o=="dis"&&s.slant.dis?" "+s.slant.dis:"")})}
  if(X.pr.length>90)X.pr.length=90}
 // a decision the player may take part in
-// every option is single-use within a stage (statements, endorsements, orders, promises can't be repeated for free); drafts and counted options opt out with rep
-const SXREP=["bill","sup","cap","fix","work","ign"];
+// every option is single-use within a stage (statements, endorsements, orders, promises and drafted bills can't be repeated for free; the draft stays in the Drafting tab); counted options opt out with rep
+const SXREP=["work","ign"];
 function sxAskOf(s){const a=STY[s.k].ask(s);if(!a)return a;for(const o of a.opts)if(!o.lock&&!o.rep&&!SXREP.includes(o.id)&&s.used&&s.used[s.stg+":"+o.id])o.lock="already done at this stage";for(const o of a.opts)if(!o.lock&&/\(1 slot\)/.test(o.l)&&G.cap<1)o.lock="your schedule is full this quarter";return a}
 function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
  const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});

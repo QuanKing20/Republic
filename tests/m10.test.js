@@ -18,7 +18,7 @@ test("M10 exploit: a public statement cannot be repeated for unlimited reputatio
 });
 
 test("M10 audit: no story decision can be repeated within a stage, in any office", () => {
-  const bad = [], REP = ["ign", "bill", "sup", "cap", "fix", "work"]; let tested = 0;
+  const bad = [], REP = ["ign", "work"]; let tested = 0;
   for (const [seed, off] of [[3, 0], [7, 1], [11, 0], [13, 1]]) {
     const g = fresh(seed); if (off) asGov(g);
     for (let i = 0; i < 26; i++) {
@@ -110,7 +110,7 @@ test("M10 presentation: a signed law produces a memorable, escaped moment card w
   const g = fresh(50); g.run("function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)members(c).forEach(m=>{if(!m.P){m.p=party;m.ideo=i;m.loy=1;m.rel=50}});G.gov.p=party;G.gov.ideo=i;G.prs.p=party;G.prs.ideo=i;G.n.pp=party;IX=null;CHALL.forEach(organize)}"); g.run("G.cap=5;TXT='Title: <b>Bold</b> Tax Act\\nRaise sales tax by 0.2 points';an();align(DR.P);intro()");
   for (let i = 0; i < 16 && !g.run("G.mm&&G.mm.length"); i++) g.run("G.bills.forEach(b=>{if(b.sp.id==0)b.att=1});tick(1)");
   const m = g.run("G.mm&&G.mm[0]"); assert.ok(m, "law passage queued a moment"); assert.match(m.kicker, /first law/i); assert.ok(m.lines.some(l => /vote/i.test(l[0])) && m.lines.some(l => /What it does/.test(l[0])));
-  g.run("render()"); const h = g.el("app").innerHTML; assert.ok(h.includes('class="mm"') && !h.includes("<b>Bold</b>") && h.includes("&lt;b&gt;Bold"), "player text is escaped");
+  g.run("G.en=null;render()"); const h = g.el("app").innerHTML; assert.ok(h.includes('class="mm"') && !h.includes("<b>Bold</b>") && h.includes("&lt;b&gt;Bold"), "player text is escaped");
   g.run("mmNext()"); assert.ok(!g.el("app").innerHTML.includes('class="mm"'), "Continue dismisses it");
 });
 
@@ -129,4 +129,11 @@ test("M10 careers: a player who lost their seat gets a rebuilding story whose ch
   g.run(`sxDo(${id},'party')`); assert.ok(g.run("CHALL.flatMap(members).filter(m=>!m.P&&m.p==G.me.p).reduce((a,m)=>a+relOf(m),0)") > rel0, "party colleagues remember the work"); assert.equal(g.run("G.cash"), cash0, "no money appears from nowhere");
   g.run(`sxDo(${id},'party')`); assert.equal(story(g, id).act.length, 1, "and it cannot be repeated for free");
   g.run("G.off=0"); g.run("tick(1)"); assert.equal(g.run(`G.sx.st.find(s=>s.id==${id}).open`), 0, "the story ends when you win a seat again");
+});
+
+test("M10 honesty: the 'changed from your draft' warning appears only when the text really changed", () => {
+  const g = fresh(52); g.run("function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)members(c).forEach(m=>{if(!m.P){m.p=party;m.ideo=i;m.loy=1;m.rel=50}});G.gov.p=party;G.gov.ideo=i;G.prs.p=party;G.prs.ideo=i;G.n.pp=party;IX=null;CHALL.forEach(organize)}"); g.run("G.cap=5;TXT='Title: Plain Act\\nRaise sales tax by 0.2 points';an();align(DR.P);intro()");
+  for (let i = 0; i < 16 && !g.run("G.mm&&G.mm.length"); i++) g.run("G.bills.forEach(b=>{if(b.sp.id==0)b.att=1});tick(1)");
+  const m = g.run("G.mm[0]"), b = g.run("(G.done.concat(G.bills)).find(b=>b.sp.id==0&&b.st=='law')"), same = g.run(`(()=>{const b=(G.done.concat(G.bills)).find(b=>b.sp.id==0&&b.st=='law');return JSON.stringify(b.p.map(p=>[p.t,p.d,p.v,p.len,p.k]))==JSON.stringify(b.fin.map(p=>[p.t,p.d,p.v,p.len,p.k]))})()`);
+  assert.equal(m.lines.some(l => /Changed from your draft/.test(l[0])), !same, "warning matches whether the final text differs");
 });

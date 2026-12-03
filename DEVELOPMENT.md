@@ -107,6 +107,12 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 **Interface:** the Office no longer lists story decisions twice (desk + inbox), papers show one headline per story (outlet names merged), long court lists collapse ("…and N more"), grammar fix ("1 point"), clearer save-failure message when browser storage is full.
 **Natural playtests (`tools/playtest-m10.js`, real clicks, no injected outcomes; screenshots in `screenshots/m10-a` and `screenshots/m10`):** see the findings below.
 
+**Playtest findings (honest).** Three natural careers through the real controls (state representative each: PA Republican seed 7 for 8 years, OH Democrat seed 12, TX Republican seed 3 for 7 years; no injected outcomes). No page errors in any.
+- *PA Republican:* lost 2028 and 2030 in a Democratic-leaning district, won a comeback in 2032, first law four years in (nine quarters from filing, four amendments). Found: a state legislator was handed a story about a *federal* department with only meaningless options (fixed: stories follow your level of government); three outlets printed identical text (fixed: distinct watchdog/taxpayer framing; one headline per story on the desk).
+- *OH Democrat:* lost the seat four times in a row (47.9% to 52.1% the first time: state lean −2.6, economic mood −1.7 against incumbency +2.5), never passed a law, and for eight years had nothing to do. This is the weakest part of the game. Added a rebuilding story for people out of office (party colleagues, community groups on your platform, reporters; relationships only, no cash), but a coin-flip first election at 1.5 years in an unfavorable state is still harsh, and a former official has far less to do than an officeholder.
+- *TX Republican:* won three races, passed laws including one over a veto, declared for the U.S. House, and saw moment cards for laws and a landed plant. Found: the moment card blocked the election-night "Skip" button (fixed: election night has priority); a story's "draft a bill" option could be used repeatedly and produced three identical $890M laws (fixed: single-use per stage); the bot kept clicking options that failed for lack of schedule slots (fixed: such options are locked).
+- *Answers to the review questions:* fun in years 1-4 only when you hold a seat and a story or chair race lands; decisions are meaningful when they cost slots and carry a risk (constituent case, closure, corruption); characters are recognisable when they recur (reporters, constituents, agency heads) but dialogue is still templated; the world develops independently (other states' closures and sitings, a debt reckoning) but NPC coalition-building and intelligent legislative opposition were NOT improved this milestone; governor and Congress careers were only exercised by tests and fuzzing here, not by a graphical playthrough.
+
 ## Known issues
 - Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
 - Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
@@ -123,6 +129,8 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - Elections: other states' governors/legislatures and non-home state races are not simulated individually (presidential outsiders are generated); the player cannot yet bid explicitly for committee chair/party leader (rank is shown and decided by `organize`); debates are one event per cycle; no runoffs, ranked choice or redistricting; independents cannot be NPC incumbents' primary losers in seat races.
 
 - Stories (M9): story variety in years 1-4 is limited (corruption/site/housing dominate); only home-state stories offer decisions; outlet coverage is templated; no multi-state coalitions among NPC governors beyond the federal-grant dispute.
+
+- M10: not done — autonomous NPC coalitions/agendas beyond the existing world tick, smarter opposition, richer conversation/negotiation text, distinct tutorials per office, accessibility pass. Browser storage (~5 MB) can fill after ~40 simulated years (a 50-year save is ~4.5 MB); the game now warns and points to Export.
 
 ## Milestones
 1. ~~Parser v2~~ (done).

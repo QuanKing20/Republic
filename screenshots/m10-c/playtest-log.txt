@@ -1,0 +1,105 @@
+  screenshot 01-first-day.png
+== Q0 0: undefined
+  screenshot 02-office-0.png
+   campaign phase: prim (Q0 0)
+  screenshot 03-campaign-prim-0.png
+  screenshot 04-story-decision-1.png
+   story: Put your own staff on the file ($10k)
+  screenshot 05-story-decision-2.png
+   story: Tell a reporter about the case
+  screenshot 06-story-decision-3.png
+   story: Publicly back an incentive package
+  screenshot 07-story-decision-4.png
+   story: Call the subsidies corporate welfare
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   year 0.75 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 1/3","ush":"Years in public office 1/1.5, Laws you got enacted 0/1, Party colleagues who back you 1/4","rel":{"n":345,"ge15":0,"ge8":1,"ge3":5,"top":[11,4,4,4,3]}},"done":1,"laws":0}
+   campaign phase: gen (Q4 1)
+  screenshot 08-campaign-gen-1.png
+   story: Put your own staff on the file ($10k)
+  screenshot 09-election-night-1.75.png
+   campaign phase: prim (Q6 1.5)
+  screenshot 10-campaign-prim-1.5.png
+   Q6 1.5: 2028 presidential election: Republican Priya Okafor wins 332 to 206 electoral votes | You win the legislative seat race
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   year 1.75 readiness: {"o":{"ss":"Laws you got enacted 0/1","ush":"Laws you got enacted 0/1","rel":{"n":357,"ge15":0,"ge8":4,"ge3":10,"top":[10,10,9,9,7]}},"done":8,"laws":0}
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Draft a relief bill aimed at the cause
+   story: Pledge your first hearing to the largest faction
+   story: Back Ray Zimmer and ask for a favor
+   year 2.75 readiness: {"o":{"ss":"Laws you got enacted 0/1","ush":"Laws you got enacted 0/1","rel":{"n":357,"ge15":2,"ge8":7,"ge3":68,"top":[17,15,13,12,8]}},"done":26,"laws":0}
+   campaign phase: gen (Q12 3)
+  screenshot 11-campaign-gen-3.png
+  screenshot 12-election-night-3.75.png
+   campaign phase: prim (Q14 3.5)
+  screenshot 13-campaign-prim-3.5.png
+   Q14 3.5: Gus Patel (R) wins the governorship | You win the legislative seat race
+   story: Put your own staff on the file ($10k)
+   year 3.75 readiness: {"o":{"ss":"Laws you got enacted 0/1","ush":"Laws you got enacted 0/1","rel":{"n":350,"ge15":0,"ge8":4,"ge3":20,"top":[12,12,10,9,7]}},"done":43,"laws":0}
+   story: Call for the official to step aside
+   story: Pledge your first hearing to the largest faction
+   story: Back Dana Xiong and ask for a favor
+   story: Stand by the official until the facts are in
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   story: Draft an infrastructure bill
+   year 4.75 readiness: {"o":{"ss":"Laws you got enacted 0/1","ush":"Laws you got enacted 0/1","rel":{"n":350,"ge15":59,"ge8":95,"ge3":110,"top":[26,25,23,23,23]}},"done":60,"laws":0}
+   story: Put your own staff on the file ($10k)
+   campaign phase: gen (Q20 5)
+  screenshot 14-campaign-gen-5.png
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+  screenshot 15-moment-1.png
+   MOMENT: Schools Investment Act 1
+   Q22 5.5: declared for ush
+  screenshot 16-declared-ush-5.5.png
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+  screenshot 17-election-night-5.75.png
+  screenshot 18-moment-2.png
+   MOMENT: Spend $889 million on infrastructure
+  screenshot 19-moment-3.png
+   MOMENT: Spend $889 million on infrastructure
+   campaign phase: prim (Q22 5.5)
+  screenshot 20-campaign-prim-5.5.png
+   Q22 5.5: 2032 presidential election: Democrat Mateo Jablonski wins 357 to 181 electoral votes | You win the legislative seat race
+   Q23 5.75: declared for ush
+  screenshot 21-declared-ush-5.75.png
+   MOMENT: Keystone Fabrication chooses Texas
+   year 5.75 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":345,"ge15":29,"ge8":103,"ge3":108,"top":[33,32,30,30,30]}},"done":60,"laws":3}
+   MOMENT: Spend $890 million on infrastructure
+   MOMENT: Spend $890 million on infrastructure
+   MOMENT: Schools Investment Act 4
+   story: Put your own staff on the file ($10k)
+   story: Tell a reporter about the case
+   MOMENT: Spend $890 million on infrastructure
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   story: Call for the official to step aside
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   story: Stand by the official until the facts are in
+   year 6.75 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":345,"ge15":26,"ge8":107,"ge3":118,"top":[36,35,34,33,33]}},"done":60,"laws":7}
+  screenshot 22-final-office.png
+MY BILLS [{"t":"Roads Investment Act 6","st":"dead","ch":"SH","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Spend $890 million on infrastructure","st":"law","ch":"SS","why":"Became law."},{"t":"Schools Investment Act 4","st":"law","ch":"SS","why":"Became law over a veto."},{"t":"Spend $890 million on infrastructure","st":"law","ch":"SS","why":"Became law."},{"t":"Spend $890 million on infrastructure","st":"law","ch":"SS","why":"Became law."},{"t":"Clinics Investment Act 5","st":"dead","ch":"SH","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Spend $889 million on infrastructure","st":"law","ch":"SS","why":"Became law."},{"t":"Spend $889 million on infrastructure","st":"law","ch":"SS","why":"Became law."},{"t":"Schools Investment Act 1","st":"law","ch":"SS","why":"Became law over a veto."},{"t":"Roads Investment Act 3","st":"dead","ch":"SH","why":"Never reached the floor: No momentum: the leader sees no urgency because you have not pressed the bill. Lobby the leader or colleagues."},{"t":"Clinics Investment Act 2","st":"dead","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Spend $893 million on infrastructure","st":"committee","ch":"SS"},{"t":"Spend $893 million on infrastructure","st":"calendar","ch":"SH"},{"t":"Spend $893 million on infrastructure","st":"calendar","ch":"SH"},{"t":"Spend $893 million on infrastructure","st":"calendar","ch":"SH"},{"t":"Schools Investment Act 7","st":"committee","ch":"SH"},{"t":"Clinics Investment Act 8","st":"committee","ch":"SH"},{"t":"Roads Investment Act 9","st":"committee","ch":"SH"}]
+FINAL {"off":0,"nm":"Dana Whitfield","yrs":7,"ms":["Won the legislative seat race","Five promises kept: colleagues call you a person of your word","Won the legislative seat race","Your first bill became law: Schools Investment Act 1","Congress or the legislature overrode a veto on Schools Investment Act 1","Won the legislative seat race"],"car":["Elected: legislative seat, 2028","Elected: legislative seat, 2030","Elected: legislative seat, 2032"],"apr":null,"law":7}
+PAGE ERRORS: none
