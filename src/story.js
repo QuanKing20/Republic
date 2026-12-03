@@ -57,7 +57,7 @@ function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pe
  // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
  const nx=s.open?T.ask(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
- if(oid=="ign"||!more||!s.open){s.pend=0;if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
+ if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
  msg=res||"";render();return res||o.l}
 // optional involvement in stories elsewhere: no inbox pressure, just a call or a statement if you want it
 function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||s.oth||G.off<0)return;const g=s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):sxGov(s.sc);

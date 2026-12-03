@@ -193,7 +193,7 @@ test("M9 agency failure, infrastructure, courts and federal disputes: options ch
 
 test("M9 press: interviews depend on your record, reporters keep their own memories, outlets cover stories differently", () => {
   const g = fresh(42); clear(g); const id = mkS(g, "sxMake('int',G.home,{j:{k:'j',id:G.sx.jr[1].id}},{j:G.sx.jr[1].id},'x')"); g.run("G.cap=4;G.rep.b=3;G.rep.k=0"); const j = "G.sx.jr[1]";
-  g.run(`sxDo(${id},'open')`); assert.ok(g.run(`relOf(${j})`) > 0 && g.run("G.pub.some(p=>p.k=='press'&&p.w>0)"), "candor is rewarded");
+  g.run(`sxDo(${id},'open')`); assert.equal(g.run(`G.sx.st.find(s=>s.id==${id}).pend`), 0, "a one-shot interview closes after you answer (playtest: it let you spend 4 slots on one answer)"); assert.ok(g.run(`relOf(${j})`) > 0 && g.run("G.pub.some(p=>p.k=='press'&&p.w>0)"), "candor is rewarded");
   const h = fresh(42); clear(h); const i2 = mkS(h, "sxMake('int',G.home,{j:{k:'j',id:G.sx.jr[2].id}},{j:G.sx.jr[2].id},'x')"); h.run("G.cap=4;G.rep.b=5;G.rep.k=0;G.sx.jr[2].skep=1"); h.run(`sxDo(${i2},'spin')`);
   assert.ok(h.run("relOf(G.sx.jr[2])") < 0 && h.run("G.pub.some(p=>p.k=='press'&&p.w<0)"), "a skeptical reporter catches the spin");
   const k = fresh(43); clear(k); asGov(k); k.run("G.S.OH.ec.ind[1].m=2;G.S.OH.ec.ind[1].d=.6"); mkS(k, "STY.clo.mk('OH',1)"); tickN(k, 1);
