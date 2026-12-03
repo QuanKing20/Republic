@@ -108,7 +108,7 @@ const firstShots = {};
     const eo = await ev(() => G.off);
     if (eo >= 1 && !firstShots["x" + eo]) { firstShots["x" + eo] = 1; await tab("Executive"); await nap(200); await shot("executive-" + eo, true); await tab("Courts"); await nap(200); await shot("courts-" + eo, true); }
   }
-  await tab("Legislature"); await shot("final-legislature", true);
+  if (await p.locator(`.nv[title="Legislature"]`).count()) { await tab("Legislature"); await shot("final-legislature", true); }
   await tab("Office"); await shot("final-office", true);
   say("OUT-OF-OFFICE " + JSON.stringify(await ev(() => ({ oo: G.me.oo, out: G.sx.hist.filter(h => h.k == "out" || h.k == "spe").map(h => h.k + ":" + h.out) })))); say("CAUCUSES " + JSON.stringify(await ev(() => (G.cau || []).map(c => c.nm + " " + c.mem.length + (c.mem.includes(0) ? " (you)" : "")))));
   const fin = await ev(() => ({ off: G.off, nm: G.me.nm, ch: G.me.ch, yrs: G.yrs, ms: G.ms.map(m => m.t), car: (G.me.car || []).map(c => c.t), lost: G.me.lost, apr: Math.round(G.ap), law: (G.me.acc || []).length }));
