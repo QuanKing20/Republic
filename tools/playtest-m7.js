@@ -90,7 +90,7 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = proce
     const want = await ev(() => G.run); // what the game says we're running for
     if (opts.length && (want == "seat" || want == "none" || !want) && opts.length > 1) {
       // choose the highest open office (list is ordered low→high)
-      const top = opts.filter(v => v != "none" && v != "seat").pop(); if (top) { await p.selectOption("main select", top).catch(() => { }); await nap(150); say(`   Q${s.q} ${s.y}: declared for ${top}`); await shot("declared-" + top + "-" + s.y, true); }
+      const RANK = { ss: 1, ush: 2, uss: 3, gov: 3.5, pres: 4 }, cur = await ev(() => ({ SH: 0, SS: 1, USH: 2, USS: 3 }[G.me.ch] || 0)); const top = opts.filter(v => RANK[v] > cur).sort((a, b) => RANK[b] - RANK[a])[0]; if (top) { await p.selectOption("main select", top).catch(() => { }); await nap(150); say(`   Q${s.q} ${s.y}: declared for ${top}`); await shot("declared-" + top + "-" + s.y, true); }
     }
     await campaign();
     await nap(60); await p.click("#bar button.big"); await nap(140); await night();
