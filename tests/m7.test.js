@@ -267,3 +267,16 @@ test("player-facing screens render for governors, presidents and legislators wit
   assert.match(view("Office"), /Oval Office/); assert.match(view("Executive"), /Your cabinet/); assert.match(view("Courts"), /Supreme Court/);
   g.run("G.off=1;setExec('gov',{nm:G.me.nm,p:G.me.p,ideo:0,int:.5,id:0,P:1},'x')"); assert.match(view("Office"), /Governor’s Mansion/);
 });
+
+// ---------------- Playtest follow-up: a normal career must be able to build real allies
+test("enacting your own bill makes friends of the members who carried it (real lawOf path)", () => {
+  const g = fresh(21, "PA", "D");
+  g.run("G.cap=9;DR=null");
+  g.run(`TXT="Title: Test Act\\nSpend $100 million on education. Raise sales tax by 0.2 points.";ICH="SH";an();intro()`);
+  const ok = g.run("G.bills.filter(x=>x.sp.id==0).length");
+  const r = g.run(`(()=>{const b=G.bills.find(x=>x.sp.id==0);if(!b)return null;const M=members('SH').filter(m=>!m.P&&m.p==G.me.p).slice(0,5);
+   b.rcl={ch:"SH",y:M.map(m=>m.id),n:[]};b.fin=b.fin||b.p;const before=M.map(m=>relOf(m));lawOf(b,0);return{before,after:M.map(m=>relOf(m))}})()`);
+  assert.ok(r, "player bill exists (fileBill ok=" + ok + ")");
+  r.after.forEach((x, i) => assert.ok(x >= r.before[i] + 2.5, "supporter " + i + " warmed from " + r.before[i] + " to " + x));
+  assert.equal(g.run("G.me.acc.length"), 1, "the law is recorded as an accomplishment");
+});

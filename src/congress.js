@@ -54,7 +54,7 @@ function ballots(M,bb,b){const yes=new Set();for(const m of M){let v;if(m.P){con
 function notable(b){return b.sp.id==0||b.lvl=="F"&&b.req}
 function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);grpVote(M,bv(b,b.ver[b.ch]||b.p),yes);if(b.sp.id==0){for(const m of M)if(!m.P){const y=yes.has(m.id),close=Math.abs(m.ideo-b.i)<.6;
   if(b.cmt&&b.cmt[m.id]>0&&!y){remember(m,"betray",0,"",b.id);brokeBy(m,b)}
-  else remember(m,"vote",y?2:(close?-2:-.5),`${y?"voted for":"voted against"} your ${b.t}`,b.id)}}
+  else remember(m,"vote",y?3:(close?-2:-.5),`${y?"voted for":"voted against"} your ${b.t}`,b.id)}}
  else{const sp=who(b.sp.id),v=yes.has(0);if(b.fv&&M.some(m=>m.P))pub("vote",v?.3:-.2,`You voted ${v?"for":"against"} ${b.t}`);if(sp&&!sp.P&&M.some(m=>m.P)){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",v?2:(close?-1.5:-.5),`you voted ${v?"for":"against"} their ${b.t}`,b.id)}}}
 // ---- committee
 const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)+(b.fast?.3:0)>k);
@@ -128,7 +128,7 @@ function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off=
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));
  if(rs.every(r=>r.y*3>=(r.y+r.n)*2)){log(b,b.ch,"override",`Veto overridden: ${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")} (two-thirds needed).`);lawOf(b,true)}
  else{kill(b,b.ch,`Veto sustained: override failed (${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")}; two-thirds needed).`);news(`${b.t} vetoed`,b.why)}}
-function lawOf(b,ov){const f=b.lvl=="F",P=b.fin,bill={...b,p:P};if(b.sp.id==0&&!b.req){const x=bx(bv(b,P)),h=h0();G.trk=(G.trk||0)+1.5;(G.me.acc=G.me.acc||[]).push({q:G.n.q,t:b.t,iss:[...x.iss],ch:b.ch});pub("law",3,`Your ${b.t} became law`);if((G.plat||[]).some(k=>x.iss.has(k)))pub("platform",1.2,`Your ${b.t} delivered on a platform promise`);if(x.tup>0)pub("tax",-Math.min(5,.9*x.tup),`Your ${b.t} raised taxes`);G.snap.push({q:G.n.q,t:b.t,iss:[...x.iss],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:b.id});milestone("law1",`Your first bill became law: ${b.t}`)}
+function lawOf(b,ov){const f=b.lvl=="F",P=b.fin,bill={...b,p:P};if(b.sp.id==0&&!b.req){const x=bx(bv(b,P)),h=h0();G.trk=(G.trk||0)+1.5;(G.me.acc=G.me.acc||[]).push({q:G.n.q,t:b.t,iss:[...x.iss],ch:b.ch});pub("law",3,`Your ${b.t} became law`);if((G.plat||[]).some(k=>x.iss.has(k)))pub("platform",1.2,`Your ${b.t} delivered on a platform promise`);if(x.tup>0)pub("tax",-Math.min(5,.9*x.tup),`Your ${b.t} raised taxes`);G.snap.push({q:G.n.q,t:b.t,iss:[...x.iss],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:b.id});milestone("law1",`Your first bill became law: ${b.t}`);((b.rcl&&b.rcl.y)||[]).forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",3,`stood with you to pass ${b.t}`,b.id)})}
  if(ov&&b.sp.id==0)milestone("ovr",`Congress or the legislature overrode a veto on ${b.t}`);b.st="law";b.why=`Became law${ov?" over a veto":""}${b.why?"":""}.`;
  log(b,b.ch,"law",`Signed into law by the ${f?"President":"Governor"}${ov?" (veto overridden)":""}.`);
  G.laws.unshift({q:dt(),t:(f?"[Federal] ":"")+b.t,fed:f?1:0});
