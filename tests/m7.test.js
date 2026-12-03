@@ -171,7 +171,7 @@ test("a court can strike one provision of a law and uphold the rest, and a struc
 });
 test("injunctions suspend a measure and lifting them restores it exactly", () => {
   const g = fresh2(18); quiet(g); const sp0 = g.run("G.S.OH.sp.hou"), eq = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, m);
-  g.run("(()=>{const L=enact(G.S.OH,{p:[{t:'sp',k:'hou',d:100,o:1}],t:'Housing Act'},'Housing Act',G.n.q);G.__L=L.id;G.__c={id:77,refs:[['OH',L.id]]}})()"); const on = g.run("G.S.OH.sp.hou"); eq(on, sp0 + 100);
+  g.run("(()=>{const L=enact(G.S.OH,{p:[{t:'sp',k:'hou',d:50,o:1}],t:'Housing Act'},'Housing Act',G.n.q);G.__L=L.id;G.__c={id:77,refs:[['OH',L.id]]}})()"); const on = g.run("G.S.OH.sp.hou"); eq(on, sp0 + 50);
   g.run("ctSet(G.__c,[0],'enj')"); eq(g.run("G.S.OH.sp.hou"), sp0, "enjoined: no effect"); assert.equal(g.run("G.S.OH.laws.find(l=>l.id==G.__L).items[0].st"), "enj");
   g.run("ctSet(G.__c,[0],'act')"); eq(g.run("G.S.OH.sp.hou"), on, "restored"); assert.equal(g.run("G.S.OH.laws.find(l=>l.id==G.__L).items[0].st"), "active");
   g.run("ctSet(G.__c,[0],'void')"); eq(g.run("G.S.OH.sp.hou"), sp0); g.run("ctSet({id:78,refs:G.__c.refs},[0],'act')"); eq(g.run("G.S.OH.sp.hou"), sp0, "a struck item is not restored by an unrelated case"); g.run("ctSet(G.__c,[0],'act')"); eq(g.run("G.S.OH.sp.hou"), on, "a reversal by the same case restores it");

@@ -15,10 +15,13 @@ function exInit(){const E=G.ex=G.ex||{ag:{F:[],S:[]},ord:[],oid:1,em:{},dis:[],n
 function agBud(l,a){if(!CATS[a.iss])return 1;const s=h0(),b=s.b[a.iss]||1;let d=0;for(const L of s.laws||[]){if(L.st!="active"||/^\[Federal/.test(L.title)!=(l=="F"))continue;for(const it of L.items)if(it.st=="active"&&it.p.t=="sp"&&it.p.k==a.iss)d+=it.p.d}return cl(1+d/b,.4,2)}
 function agStep(l,a){const h=headOf(a),c=chief(l),bud=agBud(l,a);a.bud=bud;const cmp=h?h.cmp??.5:.35,al=h?1-Math.min(1,Math.abs(h.ideo-c.ideo)/1.6):.5;
  const ts=cl(60+(bud-1)*220+(a.hx||0),15,100);a.stf+=.22*(ts-a.stf);a.hx*=.85;
+ const sdw=sdOn(l)?1:0;if(sdw){a.stf=Math.max(15,a.stf-9);a.bk=Math.min(40,a.bk+6);a.perf=Math.max(5,a.perf-8)}
  a.mor=cl(a.mor+.18*((50+20*al+(h?0:-16)+(a.stf>55?4:-8)-(a.ov||0)*4)-a.mor),0,100);a.bk=cl(a.bk+(a.stf<50?(50-a.stf)*.12:-(a.stf-50)*.1),0,40);
  a.perf+=.3*(perfTarget(a,cmp)-a.perf);a.err=cl(a.err+.15*((h?(1-h.int)*.7:.5)+(a.mor<35?.2:0)+(a.ov||0)*.1-a.err),0,1);a.ov=Math.max(0,(a.ov||0)-.05)}
 const perfTarget=(a,cmp)=>cl(20+36*cmp+.25*a.stf+.18*a.mor+(a.bud-1)*60-a.bk*.5,5,98);
-function exFx(){for(const id in G.S){const s=G.S[id];s.agf={};for(const k in CATS){const F=agOf("F",k).perf,S=agOf("S",k).perf;s.agf[k]=cl(((id==G.home?.7*(S-62):0)+.3*(F-62))/620,-.1,.1)}}}
+function exFx(){for(const id in G.S){const s=G.S[id];s.agf={};for(const k in CATS){const F=agOf("F",k).perf,S=agOf("S",k).perf;s.agf[k]=cl(((id==G.home?.7*(S-62):0)+.3*(F-62))/620-(sdOn("F")?SDF[k]:0)-(sdOn("S")&&id==G.home?SDF[k]:0),-.18,.1)}}}
+// what a shutdown actually stops (share of a programme's effectiveness lost while nonessential services are closed)
+const SDF={edu:.015,hlt:.03,inf:.06,wel:.035,hou:.06};
 // ---- people: nominees, confirmation votes (explainable terms), resignations
 function xcand(l,id,p){const c=chief(l),m=Object.assign(nmem(c.dl||0,p),{cmp:cl(.55+gs()*.22,.1,.97),yrs:2+Math.floor(rnd()*9),job:pick(["former state official","law professor","hospital executive","retired general","union organiser","corporate lawyer","county administrator","think-tank scholar","big-city deputy mayor","school superintendent"])});m.int=cl(m.int,.05,.99);return m}
 function nomV(m,n,l,jud){const c=chief(l),P=[["Ideology fit",.5-Math.abs(m.ideo-n.ideo)*1.5],["Nominee’s party",m.p==n.p?.6:-.5],[`The ${chN(l).toLowerCase()}’s party`,m.p==c.p?.4:-.3],["Competence",(n.cmp-.5)*1.4],["Ethics record",(n.int-.5)*1.2-(n.sc?.8:0)]];
@@ -53,8 +56,10 @@ function resolveVote(it,oid){const n=G.ex.nom.find(x=>x.id==it.nid);if(!n||n.st!
 const ORD={surge:{doc:"approp",nm:a=>`Surge funding for ${CATS[a]}`,key:a=>a,P:(s,a)=>{const src=Object.keys(CATS).filter(k=>k!=a).sort((x,y)=>s.sp[y]/s.b[y]-s.sp[x]/s.b[x])[0],d=Math.round(s.b[a]*.06);return[{t:"sp",k:a,d,len:8,o:1},{t:"sp",k:src,d:-d,len:8,o:1}]},dir:()=>-.4,g:a=>[[AGG[a],4]]},
  permit:{doc:"ultra",nm:()=>"Fast-track permits for construction and housing",key:()=>"reg",P:()=>[{t:"reg",d:-1,len:12,o:1}],dir:()=>.5,proc:1,g:()=>[["rea",5],["ten",-3]]},
  stand:{doc:"ultra",nm:()=>"Tighten safety and consumer-protection standards",key:()=>"reg",P:()=>[{t:"reg",d:1,len:12,o:1}],dir:()=>-.5,proc:1,g:()=>[["lab",3],["cha",-5]]},
+ tariff:{doc:"ultra",nm:()=>"Impose emergency tariffs (+5 points for two years)",key:()=>"tar",P:()=>[{t:"tariff",d:5,len:8,o:1}],dir:()=>.4,g:()=>[["lab",3],["cha",-4]],fed:1},
+ opentrade:{doc:"ultra",nm:()=>"Lower tariffs by 3 points for two years",key:()=>"tar",P:()=>[{t:"tariff",d:-3,len:8,o:1}],dir:()=>-.3,g:()=>[["cha",4],["lab",-3]],fed:1},
  wage:{doc:"ultra",nm:()=>"Raise the wage floor for government contractors",key:()=>"mw",P:()=>[{t:"cmw",d:.75,len:12,o:1}],dir:()=>-.6,g:()=>[["lab",5],["cha",-4]]}};
-function statSupport(l,key){const s=h0();let n=0;for(const L of s.laws||[]){if(L.st!="active"||L.ord||/^\[Federal/.test(L.title)!=(l=="F"))continue;for(const it of L.items){if(it.st!="active"&&it.st!="enj")continue;const p=it.p;if(key=="reg"&&p.t=="reg"||key=="mw"&&p.t=="mw"||p.k==key||p.area==key)n++}}return n}
+function statSupport(l,key){const s=h0();let n=0;for(const L of s.laws||[]){if(L.st!="active"||L.ord||/^\[Federal/.test(L.title)!=(l=="F"))continue;for(const it of L.items){if(it.st!="active"&&it.st!="enj")continue;const p=it.p;if(key=="reg"&&p.t=="reg"||key=="mw"&&p.t=="mw"||key=="tar"&&p.t=="tariff"||p.k==key||p.area==key)n++}}return n}
 const emOn=l=>{const e=G.ex.em[l];return e&&G.n.q<e.q1?e:null};
 function ordAuth(l,key,proc,doc){const n=statSupport(l,key),em=emOn(l),pa=ctPrec?ctPrec(doc,l):0;
  const v=cl(.26+(n>0?.4:0)+(n>1?.08:0)+(em?.25:0)+(proc?.15:0)+pa,.05,.97);

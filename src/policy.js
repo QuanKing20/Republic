@@ -15,7 +15,7 @@ const poorFrac=(s,e)=>Math.min(1,s.pov/100/(e.cap?Math.max(.05,shB(s,e.cap)):1))
 const ZX={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}};
 const PROV={},brSh=(s,p)=>p.above&&p.below?Math.max(0,incB(s,p.below)-incB(s,p.above)):p.above?incA(s,p.above):p.below?incB(s,p.below):1;
 // Federal items change FEDERAL rates and grants (s.ftx / s.fg), never the state's own taxes and programmes.
-const FTK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},apF=(s,p,sg)=>{const d=(p.d||0)*sg;if(p.t=="tax"){const k=FTK[p.k];if(k)s.ftx[k]=cl(s.ftx[k]+d,0,60)}else if(p.t=="sp"&&s.fg[p.k]!=null)s.fg[p.k]=Math.max(0,s.fg[p.k]+.5*d)};
+const FTK={inc:"inc",sal:"exc",corp:"corp",prop:"prop"},apF=(s,p,sg)=>{const d=(p.d||0)*sg;if(p.t=="tax"){const k=FTK[p.k];if(k)s.ftx[k]=cl(s.ftx[k]+d,0,60)}else if(p.t=="sp"&&s.fg[p.k]!=null)s.fg[p.k]=cl(s.fg[p.k]+.5*d,.5*s.fg0[p.k],1.7*s.fg0[p.k])};
 const supersede=(s,it)=>{for(const L of s.laws)for(const j of L.items)if(j!==it&&j.st=="active"&&j.end!=null&&j.p.t==it.p.t&&j.p.k==it.p.k){j.st="ended";j.out.superseded=1}};
 const leg=(t,o)=>PROV[t]=Object.assign({sup:"full",val:()=>null,lean:p=>Math.sign(p.d)*.5,on:(s,it)=>{const p=it.p;if(it.fed&&(p.t=="tax"||p.t=="sp"))return apF(s,p,1);if(p.lvl!=null&&it.end==null&&(p.t=="tax"||p.t=="mw")){supersede(s,it);if(p.t=="tax")s.tx[p.k]=p.lvl;else s.mw=p.lvl}else ap(s,p)},off:(s,it)=>it.fed&&(it.p.t=="tax"||it.p.t=="sp")?apF(s,it.p,-1):ap(s,{...it.p,d:-it.p.d}),desc:Dleg},o);
 leg("tax",{stat:(s,p)=>-p.d/100*y(s)*RF[p.k]});leg("mw",{stat:()=>0});leg("reg",{stat:()=>0});
@@ -25,6 +25,12 @@ const gcs=s=>.045+((s.id.charCodeAt(0)+s.id.charCodeAt(1))%7)*.004,cmwCov=s=>.48
 PROV.cmw={sup:"full",val:(p,x)=>{const nv=(x.cmw||0)+p.d;if(p.d<=0)return"a contractor wage floor change must be a raise above the general minimum wage";if(nv>10)return"a contractor wage floor may not exceed $10 an hour above the minimum wage";x.cmw=nv;return null},lean:p=>-.5,stat:(s,p)=>cmwCost(s,p.d),
  desc:(p,s)=>`require government contractors to pay at least $${f2(p.d)} an hour above the minimum wage (covers about ${f1(cmwCov(s)/.48*100)}% of workers, those on public contracts)`,
  on:(s,it)=>{s.cmw=(s.cmw||0)+it.p.d},off:(s,it)=>{s.cmw=Math.max(0,(s.cmw||0)-it.p.d)},tk:(s,it,X)=>{X.cost+=cmwCost(s,it.p.d);X.cw=(X.cw||0)+it.p.d}};
+// Tariffs: a FEDERAL provision. The effective tariff rate (G.F.tar) feeds prices, retaliation, import competition, protected industries and customs revenue (macro.js/econ.js/fiscal.js).
+PROV.tariff={sup:"full",val:(p,x)=>{const nv=(x.tar||0)+p.d;if(Math.abs(p.d)>25)return"a tariff change may not exceed 25 points in one provision";if(Math.abs(nv)>25)return"tariff changes in one bill may not total more than 25 points";x.tar=nv;return null},lean:p=>p.d>0?.5:-.5,stat:()=>0,
+ desc:p=>`${p.d>0?"raise":"cut"} the average tariff on imports by ${Math.abs(p.d)} points`,
+ on:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.tar=cl((G.F.tar||0)+it.p.d,-2.5,45)},off:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.tar=cl((G.F.tar||0)-it.p.d,-2.5,45)},
+ tk:(s,it)=>{if(s===G.S[G.home]){it.out.rate=+(G.n.tf||0).toFixed(1);it.out.retaliation=+(G.n.rt||0).toFixed(2)}},
+ msg:(p,s,A,B)=>`A ${p.d>0?"higher":"lower"} tariff ${p.d>0?"shields import-competing industries and raises customs revenue, but":"lowers prices and import costs, but exposes"} ${p.d>0?"raises prices, invites retaliation against exporters and makes inputs dearer":"protected industries"}. Here: pay ${sg(B.w-A.w)}k, unemployment ${sg(B.u-A.u)} points.`};
 const D=(p,s)=>PROV[p.t].desc(p,s)+(p.aud?", with audits and enforcement":"");
 // ---- enacted-law engine
 function mkLaw(id,title,P,now,dl){return{id,title,q:now,st:"active",items:P.map(p=>{const start=now+(p.dl??dl??0);let len=p.len;
@@ -38,9 +44,11 @@ function sched(s,now){for(const L of s.laws){if(L.st!="active")continue;
  if(L.items.every(i=>i.st=="ended"||i.st=="done"||i.st=="void"))L.st="expired"}}
 function repealLaw(s,id){const L=s.laws.find(l=>l.id==id);if(!L||L.st=="repealed")return;for(const it of L.items){if(it.st=="active")offItem(s,it);else if(it.st=="pending")it.st="void";else if(it.st=="enj"||it.st=="void"){it.st="ended";it.rep=1}it.blk=[];it.was=null}L.st="repealed"}
 function shiftLaws(s,d){for(const L of s.laws)for(const it of L.items){it.start+=d;if(it.end!=null)it.end+=d}}
+// A federal programme with an absolute size (homes, a budget, a grant total) is spread across the states by population, not repeated in each one.
+const natPop=()=>Object.values(G.S).reduce((a,x)=>a+x.pop,0),fedShare=(it,s)=>{const p=it.p;if(p.units==null&&p.budget==null&&p.total==null)return it;const f=s.pop/natPop(),q={...p};for(const k of["units","budget","total"])if(q[k]!=null)q[k]*=f;return{...it,p:q}};
 function pol_pre(s){const X={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}},P=pp(s),rat=1-Math.min(.5,s.cutq||0),fx=s.fx={cost:0,adm:0,rev:0};
  for(const k in s.ast||{}){s.ast[k]*=.97;X.pe[k]=(X.pe[k]||0)+.6*s.ast[k]}
- for(const L of s.laws)if(L.st=="active")for(const it of L.items)if(it.st=="active"&&PROV[it.p.t].tk){if(it.fed){const Y={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}};PROV[it.p.t].tk(s,it,Y,rat,P);fx.cost+=Y.cost;fx.adm+=Y.adm;fx.rev+=Y.rev;X.inv+=Y.inv;X.hb+=Y.hb;X.cp+=Y.cp;X.co+=Y.co;X.cw=(X.cw||0)+(Y.cw||0);if(Y.rc!=null)X.rc=X.rc==null?Y.rc:Math.min(X.rc,Y.rc);for(const k in Y.pe)X.pe[k]=(X.pe[k]||0)+Y.pe[k]}else PROV[it.p.t].tk(s,it,X,rat,P)}
+ for(const L of s.laws)if(L.st=="active")for(const it of L.items)if(it.st=="active"&&PROV[it.p.t].tk){if(it.fed){const Y={cost:0,adm:0,rev:0,inv:0,hb:0,rc:null,cp:0,co:0,pe:{}};PROV[it.p.t].tk(s,fedShare(it,s),Y,rat,P);fx.cost+=Y.cost;fx.adm+=Y.adm;fx.rev+=Y.rev;X.inv+=Y.inv;X.hb+=Y.hb;X.cp+=Y.cp;X.co+=Y.co;X.cw=(X.cw||0)+(Y.cw||0);if(Y.rc!=null)X.rc=X.rc==null?Y.rc:Math.min(X.rc,Y.rc);for(const k in Y.pe)X.pe[k]=(X.pe[k]||0)+Y.pe[k]}else PROV[it.p.t].tk(s,it,X,rat,P)}
  s.px=X;return X}
 function pol_h(s,h0,h1,X){if(X.rc==null){return h1}const al=h0*(1+X.rc/400-(X.wg||0));if(h1>al){s.rcp=(s.rcp||0)+(h1-al);h1=al}else if(s.rcp)s.rcp*=1.01;return h1}
 // ---- mechanisms

@@ -5,7 +5,7 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  for(const id in S){const s=S[id];
   if(rnd()<s.risk**3*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${id}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
- agg();fedPolitics();fedStep();natAgg();procTick();officeTick();worldTick();exTick();ctTick();
+ agg();fedPolitics();fedStep();natAgg();procTick();officeTick();econEvents();worldTick();exTick();ctTick();
  if(h.cutq>.01)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${f1(h.cutq*100)}%. Weaker programs feed back into jobs, poverty and housing.`);
  if(!G.sto.some(s=>s.k=="scandal"&&s.st=="open")&&rnd()<.09){const pool=CHALL.flatMap(c=>members(c).filter(m=>!m.P&&!m.sc).map(m=>[m,c,(1.3-m.int)*(.5+m.rsk)*(FEDQ(c)?.5:1)])),T=pool.reduce((a,x)=>a+x[2],0);let r=rnd()*T;for(const x of pool){r-=x[2];if(r<=0){scandal(x[0],x[1]);break}}}
  if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"});b.p.forEach(p=>ap(s,p));if(b.p.some(p=>p.t=="mw"))news(`${id} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
@@ -45,7 +45,9 @@ function stress(){const s0=JSON.stringify(G),r0=R;let lo=99,hi=0,rc=0;const pp=[
 function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const a=fundRaise();msg=`Raised $${a}k from donors and allies.`;render()}
 function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.p!=me.p)remember(m,'sw',-6*(.5+m.loy),'you switched parties',0)});news(`${me.nm} switches to the ${me.p=="D"?"Democratic":"Republican"} Party`,"Former colleagues call it opportunism and trust drops, most among loyal partisans. The new caucus is wary but welcomes the vote.");render()}
 function res(){G.off=-1;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
-function an(){const h=G.S[G.home],r=parse(TXT,h),{A,B}=proj(h,r.P,r.dl,r.title);DR={...r,A,B,bid:G.bid++,ch:ICH||introOpts()[0]};render()}
+function an(){const h=G.S[G.home],r=parse(TXT,h),ch=ICH||introOpts()[0],fed=FEDQ(ch||"");
+ if(!fed){const t=r.P.filter(p=>p.t=="tariff");if(t.length){r.P=r.P.filter(p=>p.t!="tariff");for(const p of t)r.bad.push({c:D(p,h),why:"only Congress and the President can set tariffs; a state legislature cannot"})}}
+ const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}DR={...r,A,B,fed,rng,bid:G.bid++,ch};render()}
 function intro(){const d=DR;if(!d||!d.P.length)return;const opts=introOpts(),ch=d.ch||opts[0];
  if(!opts.length){msg="You hold no office with lawmaking powers; win a seat first.";return render()}
  if(!opts.includes(ch)){msg=`As ${OFFN()} you cannot introduce bills in the ${CHN[ch]}: ${FEDQ(ch)?"federal bills need a seat in Congress (or the Presidency)":"state bills need a state office"}.`;return render()}

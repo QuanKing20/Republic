@@ -46,7 +46,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  s.ls=cl(dm.wk*(PAR_W+.12*(dm.edu-ec.edu0)-.002*(s.reg-5))+dm.ol*PAR_O,.35,.6);
  // ---- 2. housing: building responds to prices, mortgage rates, credit, land-use rules and construction capacity
  const con=ec.ind[SECT.con],lu=cl(.05*(s.reg-5)+(X.lu||0),-.3,.5);
- const bt=1.1*(1+.45*(s.h-H0)/H0-.5*(N.mr-6.5)/3-.9*lu*Em+.5*(N.cr-1)+.3*(E("hou")-1)+.25*(cl(con.d,.6,1.3)-1)-(sdF||sdS?.15:0)+(X.hb||0)*.8-.09*(hs.vac-6.5));
+ const bt=1.1*(1+.45*(s.h-H0)/H0-.5*(N.mr-6.5)/3-.9*lu*Em+.5*(N.cr-1)+.3*(cl(E("hou"),.5,2)-1)+.25*(cl(con.d,.6,1.3)-1)-(sdF||sdS?.15:0)+(X.hb||0)*.8-.09*(hs.vac-6.5));
  hs.bd=cl(hs.bd+.3*(bt-hs.bd),.2,3.5);hs.st=cl(hs.st*(1+hs.bd/400-.0016-.0005*Math.max(0,hs.vac-6.5)-gr-.0006),.85,1.2);hs.vac=cl(6.5+60*(hs.st-1),2,14);
  hs.rt=cl(hs.rt*(1+.009*(6.5-hs.vac)/6.5*Em-.001*(E("hou")-1)),.7,1.6);
  // ---- 3. industries: demand for labour, margins, investment, firm formation and bankruptcy
@@ -79,16 +79,17 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  X.wg=wg;s.h=cl(pol_h(s,h0,(h0*(1+gp-wg)+.002*(H0-h0))*(1-X.hb),X),2,12);hs.pti=.8*s.h*(N.mr/100)*1.45;
  // ---- 6. households by income fifth: earnings, capital income, transfers, taxes, consumption, saving, debt, hardship
  const L=y(s),K=.5*y(s)*(.6+.4*s.inv)*(1+.6*(ig-1)),cpi=ec.cpi*=1+N.inf/400,hh=ec.hh,ssPc=ec.ssPc=dm.ol*24000*(s.w/ec.w0),welPc=.4*(s.sp.wel+s.fg.wel)*(1+.35*(E("wel")-1)),F=s.ftx;
- const incR=s.tx.inc/100*RF.inc,salR=s.tx.sal/100*RF.sal*(s.cf||1),propR=s.tx.prop/100*RF.prop,corpR=s.tx.corp/100*RF.corp*s.inv,irh=.55*N.mr+.45*(N.r+7),hci=(.5*(s.h/ec.h0)+.5*hs.rt)*(1+.2*(N.mr-6.5)/6.5);
- let Ytot=0,Ctot=0,Stot=0,Dsr=0,Hard=0,fedPc=0;
+ const incR=s.tx.inc/100*RF.inc*eIn(s),salR=s.tx.sal/100*RF.sal*(s.cf||1)*eSa(s),propR=s.tx.prop/100*RF.prop,corpR=s.tx.corp/100*RF.corp*s.inv*eCo(s),irh=.55*N.mr+.45*(N.r+7),hci=(.5*(s.h/ec.h0)+.5*hs.rt)*(1+.2*(N.mr-6.5)/6.5);
+ let Ytot=0,Ctot=0,Stot=0,Dsr=0,Hard=0,fedPc=0;const ft={inc:0,pay:0,corp:0,exc:0};
  for(let c=0;c<5;c++){const z=hh[c],em=1-QS.le[c]*(s.u-ec.u0)/(100-ec.u0)*Em;
   const lab=5*L*QS.lsh[c]*em*(1+(c<2?.9*bd*.12:0)),cap=5*K*QS.ksh[c],trn=5*(QS.tSS[c]*ssPc+QS.tWel[c]*welPc)+5*(X.cp||0)*(c==0?.6:c==1?.4:0)+(X.co||0),gross=lab+cap+trn;
   const sT=5*y(s)*(QS.wInc[c]*incR+QS.wSal[c]*salR+QS.wProp[c]*propR+QS.wCorp[c]*corpR),fT=5*y(s)*(QS.wInc[c]*FB.inc*F.inc/100+QS.wPay[c]*FB.pay*F.pay/100+QS.wCorp[c]*FB.corp*F.corp/100*s.inv+QS.wSal[c]*FB.exc*F.exc/100+QS.wProp[c]*FB.prop*F.prop/100);
+  ft.inc+=.2*5*y(s)*QS.wInc[c]*FB.inc*F.inc/100;ft.pay+=.2*5*y(s)*QS.wPay[c]*FB.pay*F.pay/100;ft.corp+=.2*5*y(s)*QS.wCorp[c]*FB.corp*F.corp/100*s.inv;ft.exc+=.2*5*y(s)*(QS.wSal[c]*FB.exc*F.exc/100+QS.wProp[c]*FB.prop*F.prop/100);
   const disp=gross-sT-fT,svr=cl(QS.sv[c]+.012*(N.r-3.8)-.05*(1-ec.cons),-.1,.4),cons=disp*(1-svr);if(!z.Yb)z.Yb=disp;
   z.rd=Math.log(Math.max(1,disp)/(z.Yb*cpi))-QS.hb[c]*(hci-1)-.5*Math.log(ec.prod);const bo=QS.hb[c]*(ec.h0/H0)*hci*Math.exp(-z.rd*.5),dsr=z.db*irh/100,hard=1/(1+Math.exp(-((bo+dsr-.6)/.07)));
   z.inc=gross;z.disp=disp;z.tax=sT+fT;z.cons=cons;z.hd=hard;z.dsr=dsr;z.svr=svr;z.bo=bo;z.db=cl(z.db+(hard>.25?.004:-.002),.3,1.8);
   Ytot+=disp*.2;Ctot+=cons*.2;Stot+=(disp-cons)*.2;Dsr+=dsr*.2;Hard+=hard*.2;fedPc+=fT*.2}
- if(!ec.C0)ec.C0=Ctot;ec.cons=cl(Ctot/ec.C0/cpi,.6,1.4);s.cf=cl(.55+.45*ec.cons,.7,1.3);ec.hard=Hard;ec.dsr=Dsr;ec.sav=Stot/Math.max(1,Ytot);ec.disp=Ytot;ec.fedPc=fedPc;
+ if(!ec.C0)ec.C0=Ctot;ec.cons=cl(Ctot/ec.C0/cpi,.6,1.4);s.cf=cl(.55+.45*ec.cons,.7,1.3);ec.hard=Hard;ec.dsr=Dsr;ec.sav=Stot/Math.max(1,Ytot);ec.disp=Ytot;ec.fedPc=fedPc;ec.ft=ft;
  s.pov=cl(100*Phi(ec.z0-(.65*hh[0].rd+.35*hh[1].rd)/SIGP),1.5,40);
  s.mood=cl(.5*s.mood+.5*(.5*(s.rwg-.5)-.6*s.du*4),-3,3);
- ec.gdp=y(s)*2.6*s.pop/1000;Object.assign(R,{ut,ut2,Dn,wg,mig,gp,stress,bd,m,lwE,gr,ig,tb,hci,irh});ec.R=R;return R}
+ s.hd=Hard*100;ec.gdp=y(s)*2.6*s.pop/1000;Object.assign(R,{ut,ut2,Dn,wg,mig,gp,stress,bd,m,lwE,gr,ig,tb,hci,irh});ec.R=R;return R}
