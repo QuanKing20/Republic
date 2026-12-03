@@ -4,7 +4,7 @@ The owner has NO programming experience and a Claude Pro budget only. Act indepe
 
 ## Architecture (no build step; must work by double-clicking index.html)
 - `index.html` loads classic scripts (NOT ES modules — they break on file://) in this order:
-  `src/util.js, data.js, mapdata.js, helpers.js, parser.js, policy.js, economy.js, econ.js, macro.js, fiscal.js, politics.js, congress.js, office.js, sim.js, art.js, world.js, campaign.js, contest.js, career.js, exec.js, courts.js, story.js, stories.js, ui.js, screens.js, hq.js, govui.js, econui.js, storyui.js, main.js`. Files share one global scope.
+  `src/util.js, data.js, mapdata.js, helpers.js, parser.js, policy.js, economy.js, econ.js, macro.js, fiscal.js, politics.js, congress.js, office.js, sim.js, art.js, world.js, campaign.js, contest.js, career.js, exec.js, courts.js, ui.js, screens.js, hq.js, story.js, stories.js, govui.js, econui.js, storyui.js, main.js`. Files share one global scope.
 - util: RNG (seeded `rnd`), math, `esc()` HTML escaper. data: states, constants, bill keywords.
 - congress: chambers (SH/SS/USH/USS), persistent members, committees, bill procedure (`fileBill`→`procTick`), federal elections.
 - economy: per-state model (`mk`, `stepS`, `rev`, `agg`). politics: legislators, voting, bills, parser, projections.
