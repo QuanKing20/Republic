@@ -30,7 +30,7 @@ const firstShots = {};
     return false;
   };
   const inbox = async () => { // answer pending items: prefer constructive replies, skip 'ignore/decline' unless nothing else
-    const pref = ["help", "hear", "go", "yes", "pledge", "ok"]; let guard = 0;
+    const pref = ["party", "chair", "camp", "proj", "adv", "brd", "paper", "run", "back", "help", "hear", "go", "yes", "pledge", "ok"]; let guard = 0;
     while (guard++ < 14) {
       const ids = await ev(() => [...document.querySelectorAll("main button[onclick^='inboxAct(']")].map(b => b.getAttribute("onclick")));
       if (!ids.length) break;
