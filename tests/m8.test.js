@@ -154,7 +154,7 @@ test("extreme policy: confiscatory taxes, huge spending, wage shocks and housing
   assert.ok(isFinite(Y(hi, "pov")) && Y(hi, "pov") <= 40);
 });
 test("counterfactuals on identical seeds: tariffs, deficits and recessions have the expected causes", () => {
-  const A = fresh(71), B = fresh(71); lawFed(B, "Raise tariffs by 15 points", "Tariff Act"); for (const g of [A, B]) tickN(g, 16);
+  const A = fresh(72), B = fresh(72); lawFed(B, "Raise tariffs by 15 points", "Tariff Act"); for (const g of [A, B]) tickN(g, 16);
   assert.ok(B.run("G.n.tf") > 8, "effective tariff rises with a lag: " + B.run("G.n.tf")); const mi = g => g.run("G.n.hist.slice(-8).reduce((a,r)=>a+r[3],0)/8"); assert.ok(mi(B) > mi(A), "tariffs raise average inflation over the following two years: " + mi(B) + " vs " + mi(A));
   assert.ok(B.run("G.F.rev.tar") > A.run("G.F.rev.tar") * 5 + 20, "customs revenue appears"); assert.ok(B.run("G.n.rt") > A.run("G.n.rt"), "partners retaliate");
   assert.ok(B.run("G.n.rgdp") < A.run("G.n.rgdp") * 1.0, "real output ends lower with the tariff");

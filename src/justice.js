@@ -15,7 +15,7 @@
 const JK={v:{n:"violent crime",o:390,len:3.0,cl:.50,pr:.55},p:{n:"property crime",o:2100,len:1.2,cl:.18,pr:.22},d:{n:"drug offences",o:600,len:1.0,cl:.60,pr:.15}},JCR=.65,JPO=2.3,JSH={p:.38,c:.17,k:.32,r:.06,v:.07},JCN=["v","p","d"];
 const jsm=s=>.78+((s.id.charCodeAt(0)*7+s.id.charCodeAt(1)*13)%50)/100,jsum=o=>JCN.reduce((a,c)=>a+o[c],0),jpp=s=>s.pop*10; // jpp: population in units of 100,000
 // helpers for NPC bills and state agendas: a number scaled to this state's own starting budgets, and how pressing crime and crowding are
-const jb=(s,k,f)=>+(((s.jx||jxInit(s)).b0[k])*f).toFixed(1),jxRise=s=>{const J=s.jx;return J&&J.V0?cl((J.O.v/J.V0-1)*6,0,1.2):0},jxCrowdN=s=>{const J=s.jx;return J&&J.cap?cl(jsum(J.inm)/J.cap-.9,0,1):0};
+const JLAW_=["jus","prison","sent","mand","decrim","divert"],jb=(s,k,f)=>+(((s.jx||jxInit(s)).b0[k])*f).toFixed(1),jxRise=s=>{const J=s.jx;return J&&J.V0?cl((J.O.v/J.V0-1)*6,0,1.2):0},jxCrowdN=s=>{const J=s.jx;return J&&J.cap?cl(jsum(J.inm)/J.cap-.9,0,1):0};
 function jxInit(s){const J0=.7*s.oth,m=jsm(s),pp=jpp(s),J={b0:{p:JSH.p*J0,c:JSH.c*J0,r:JSH.r*J0,v:JSH.v*J0},k0:JSH.k*J0,m,pov0:s.pov,u0:s.u,h0:s.h,po:JPO,off:6,O:{},A:{},clr:{},inm:{},bl:0,pend:0,cr:JCR,oc:.96,rr0:.55,rr:.55,pf:1,dc:0,vc:0,ho:[],ord:0,over:0,rel:0,adm:0,len:1,div:0,q0:G.n.q};
  for(const c of JCN){J.O[c]=JK[c].o*m;J.clr[c]=JK[c].cl;J.A[c]=J.O[c]*J.clr[c]*pp;J.inm[c]=J.A[c]*JCR*JK[c].pr*JK[c].len}
  J.inm0=jsum(J.inm);J.cap=J.inm0/.96;J.cap0=J.cap;J.cpi0=J.k0*s.pop*1e6/J.inm0;J.co=J.b0.p*1000/JPO;J.A0=jsum(J.A);J.pp0=pp;J.V0=J.O.v;J.P0=J.O.p;J.vc0=J.O.v*15000/1e5+J.O.p*2500/1e5;J.vc=J.vc0;

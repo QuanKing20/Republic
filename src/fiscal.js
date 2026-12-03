@@ -50,4 +50,7 @@ function sdBackPay(){const sd=G.ex&&G.ex.sd;if(sd&&sd.l=="F"&&G.n.q>(sd.end!=nul
 const fedBrake=()=>G.F?cl((G.F.def-3.5)/5+(G.F.dpt>110?.15:0),0,.9):0;
 function fedNet(b){const h=h0();let t=0;for(const p of b.p){try{t+=PROV[p.t].stat?PROV[p.t].stat(h,p):0}catch(e){}}return t}
 // federal bills are written against the nation, not Ohio: the wage they react to is the national average (otherwise a state-only repeal re-opens the need and federal raises ratchet every state upward)
-function npcBill(ch,m){const fed=FEDQ(ch),h=h0(),s0=fed?Object.assign(Object.create(h),{mw:Object.values(G.S).reduce((a,x)=>a+x.mw,0)/Object.keys(G.S).length}):h;let b=genBill(s0,m.ideo,m);if(fed)for(let i=0;i<4&&fedNet(b)>0&&rnd()<fedBrake();i++)b=genBill(s0,m.ideo+gs()*.3,m);return b}
+function npcBill(ch,m){const fed=FEDQ(ch),h=h0(),s0=fed?Object.assign(Object.create(h),{mw:Object.values(G.S).reduce((a,x)=>a+x.mw,0)/Object.keys(G.S).length}):h;const ex=recentTitles(fed);if(fed)for(const x of BL)if(x[3](s0).some(p=>JLAW_.includes(p.t)))ex.add(x[0]); // policing, courts and prisons are state matters: Congress never files them
+ let b=genBill(s0,m.ideo,m,ex);if(fed)for(let i=0;i<4&&fedNet(b)>0&&rnd()<fedBrake();i++)b=genBill(s0,m.ideo+gs()*.3,m,ex);return b}
+// a law that is in force, or was enacted in the last three years, is not enacted a second time under the same title
+function recentTitles(fed){const o=new Set();for(const L of h0().laws||[]){if(L.st=='repealed'||!!L.fed!=!!fed||G.n.q-L.q>12&&L.st!='active')continue;if(G.n.q-L.q<=12||L.items.every(it=>it.st=='active'&&it.p.t!='mw'||true))o.add(L.title.replace(/^\[Federal\] /,''))}for(const b of G.bills||[])if(b.sp&&b.sp.id!==0&&b.st!='dead'&&b.st!='failed'&&!!(FEDQ(b.ch))==!!fed)o.add(b.t);return o}

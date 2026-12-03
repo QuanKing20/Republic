@@ -44,7 +44,7 @@ const ALT={
  gov:[{t:"Public Works Act",p:s=>[{t:"sp",k:"inf",d:100}],x:"expands what the state builds",mod:.55},{t:"Smaller Government Act",p:s=>[{t:"tax",k:"sal",d:-.25},{t:"sp",k:"wel",d:-60}],x:"shrinks the state’s footprint",mod:.25}],
  // criminal justice: real provisions on the state's own justice system (src/justice.js)
  crime:[{t:"Justice Reinvestment Act",p:s=>[{t:"jus",k:"prev",d:jb(s,"v",.5)},{t:"jus",k:"rehab",d:jb(s,"r",.4)},{t:"divert",cats:["d","p"]}],x:"funds violence prevention and rehabilitation and sends non-violent drug and property cases to treatment and probation",mod:.45},
-  {t:"Safe Streets Act",p:s=>[{t:"jus",k:"police",d:jb(s,"p",.14)},{t:"sent",cat:"v",m:1.2},{t:"prison",beds:Math.round((s.jx||jxInit(s)).cap0*.08)}],x:"hires police, lengthens sentences for violent crime and builds prison beds",mod:.4}]};
+  {t:"Safe Streets Act",p:s=>[{t:"jus",k:"police",d:jb(s,"p",.14)},{t:"sent",cat:"v",m:1.2},{t:"prison",beds:Math.round((s.jx||jxInit(s)).cap0*.08),len:8}],x:"hires police, lengthens sentences for violent crime and builds prison beds",mod:.4}]};
 // the owners of each lever and who carries it out, for the lawbook
 const ALA={tax:["the state’s revenue power","the Department of Revenue","every taxpayer"],spend:["the state’s appropriations power","the budget office and agencies","people who use state services"],labor:["the state’s labour-regulation power","the Department of Labor","workers and employers"],
  health:["the state’s health-programme power","the health agency","people who need coverage"],housing:["the state’s housing and land-use power","the housing agency and local zoning boards","renters, owners and builders"],edu:["the state’s education power","the education department and school districts","students and teachers"],
@@ -66,7 +66,7 @@ function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),
 function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m.p,pty=L.p=="D"?"Democratic":"Republican",me=sn(st);
  // in divided government the opposing Speaker often moves a bill of their own that the governor must sign, veto or live with
  const own=div&&sp&&hn(m.id,G.n.q+9)<.5,pr=own?sp:m,W=alWant(pr,s,st),key=W.key,side=W.side,a=W.a;
- const rec=(r,t)=>{(A.sa[st]=A.sa[st]||[]).unshift({q:G.n.q,a:key,r,t});if(A.sa[st].length>8)A.sa[st].pop()};
+ const rec=(r,t)=>{if(r=="none")return;(A.sa[st]=A.sa[st]||[]).unshift({q:G.n.q,a:key,r,t});if(A.sa[st].length>8)A.sa[st].pop()};
  const gov=`Gov. ${m.nm} (${m.p})`,who_=own?`Speaker ${pr.nm} (${pr.p})`:gov,B=alLaws(st),dup=B.find(e=>e.a==key&&e.sd==side&&(e.r=="statement"||alActive(st).includes(e)||e.r=="failed"&&G.n.q-e.q<8));
  if(dup){rec("none",`${POL[a][1]}: already on the books`);return}
  const T=ALT[key]?ALT[key][side]:null;
@@ -84,7 +84,7 @@ function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m
  const old=alActive(st).find(e=>e.a==key&&e.sd!=side);if(old){if(old.lid)repealLaw(s,old.lid);old.st="repealed";old.rq=G.n.q;alog("state",`${me}: the legislature repeals the ${old.t} to make way for the ${T.t}.`,{w:1,st,ids:[pr.id]})}
  const law=enact(s,{t:T.t,p:P,dl:0},T.t,G.n.q);lawE.lid=law.id;lawE.r=own&&pr.p!=m.p&&Y>=N*2/3?"override":"signed";lawE.t=T.t;lawE.x=T.x;alNote(st,lawE);
  const t=`${pr.p==m.p?gov+" signs":Y>=N*2/3&&own?"Speaker "+pr.nm+"’s":gov+" signs"} the ${T.t} in ${me}, ${Y}–${N-Y}; it ${T.x}.`;
- rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:[m.id,pr.id]});news(`${me}: ${T.t}`,t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
+ rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(`${me}: ${T.t}`,t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
  m.rec=m.rec||[];m.rec.push([a,side]);if(m.rec.length>12)m.rec.shift()}
 // legislatures are re-elected every two years and swing with the national mood, the governor's record and their own margin
 function alElecState(){const A=alInit(),q=G.n.q;if(q%8!=7)return;const pp=G.n.pp||"R";let flips=[];
@@ -147,7 +147,7 @@ function vHist(){const A=alInit(),ev=A.ev,you=ev.filter(e=>e.ids.includes(0)).le
  <div class="c"><h3>${ic("map",14)} The other 49 states</h3><p class="m" style="margin:0 0 6px">Recent action. Pick a state above for its governor and legislature.</p>${rec.length?rec.map(x=>`<div class="n"><div class="row"><span><b>${esc(sn(x.st))}</b> ${PB(x.m.p)}<br><small class="m">Gov. ${esc(x.m.nm)} · legislature ${x.L.p} · ${esc(x.acts[0]?x.acts[0].t:"no action yet")}</small></span><button class="s sm" onclick="alSet('s','${x.st}')">Open</button></div></div>`).join(""):`<p class="m">The other states have not acted yet. Advance a few quarters.</p>`}</div>
  ${eras.length?`<div class="c"><h3>${ic("chart",14)} Year by year</h3><table class="t"><tr><th>Year</th><th>Entries</th><th>Laws</th><th>Rulings</th><th>States</th></tr>${eras.map(e=>`<tr><td>${e.y}</td><td>${e.n}</td><td>${e.law}</td><td>${e.court}</td><td>${e.state}</td></tr>`).join("")}</table></div>`:""}</div></div>`}
 function alLawH(st){const B=alLaws(st).slice(0,8);if(!B.length)return"";const R={signed:"signed",override:"passed over a veto",failed:"failed",vetoed:"vetoed",statement:"non-binding resolution"};
- return`<div class="n"><small class="m">Lawbook</small>${B.map(e=>`<div title="${esc("Authority: "+e.au+". Carried out by: "+e.en+". Affects: "+e.pop+".")}"><b>${esc(e.t)}</b> <small class="m">${alQ(e.q)} · ${R[e.r]||e.r}${e.r!="statement"&&!e.bg?`, ${e.y}–${e.n}`:""}${e.st=="repealed"?" · repealed":e.r=="signed"||e.r=="override"?" · in force":""}</small>${e.x?`<br><small class="m">${esc(e.x)}</small>`:""}</div>`).join("")}</div>`}
+ return`<div class="n"><small class="m">Lawbook</small>${B.map(e=>`<div style="margin-top:6px" title="${esc("Authority: "+e.au+". Carried out by: "+e.en+". Affects: "+e.pop+".")}"><b>${esc(e.t)}</b> <small class="m">${alQ(e.q)} · ${R[e.r]||e.r}${e.r!="statement"&&!e.bg?`, ${e.y}–${e.n}`:""}${e.st=="repealed"?" · repealed":e.r=="signed"||e.r=="override"?" · in force":""}</small>${e.x?`<br><small class="m">${esc(e.x)}</small>`:""}</div>`).join("")}</div>`}
 function alStateH(x){const m=x.m,pos=posOf(m),sig=signature(m,3);
  return`<div class="c"><h3>${ic("flag",14)} ${esc(sn(x.st))}</h3><div class="n"><div class="row"><span><b>Gov. ${esc(m.nm)}</b> ${PB(m.p)}<br><small class="m">${Math.round(m.ap)}% approval · ${Math.max(0,Math.round((m.tm-G.n.q)/4))} years to the next election</small></span><button class="s sm" onclick="openPro(${m.id})">Dossier</button></div></div>
  <div class="n"><small class="m">Legislature</small><br>${x.L.p=="D"?"Democratic":"Republican"} control, ${x.L.m>.35?"commanding":x.L.m>.15?"comfortable":"narrow"} majority${x.L.p!=m.p?" — <b>divided government</b>":""}</div>
