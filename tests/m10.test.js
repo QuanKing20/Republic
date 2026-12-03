@@ -105,3 +105,18 @@ test("M10 constituents: a person with a real problem at a real agency; help is r
   const w = fresh(46); clear(w); const i3 = mkS(w, "STY.con.mk('S',G.ex.ag.S[3])"); const pub0 = w.run("G.pub.length"); tickN(w, 4);
   assert.ok(w.run("G.sx.pr.some(p=>p.sid==" + i3 + ")"), "the paper ran the story"); assert.ok(w.run(`relOf(who(${w.run("G.sx.st.find(s=>s.id==" + i3 + ").cast.c.id")}))`) < 0 && w.run("G.pub.length") > pub0);
 });
+
+test("M10 presentation: a signed law produces a memorable, escaped moment card with its real consequences", () => {
+  const g = fresh(50); g.run("function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)members(c).forEach(m=>{if(!m.P){m.p=party;m.ideo=i;m.loy=1;m.rel=50}});G.gov.p=party;G.gov.ideo=i;G.prs.p=party;G.prs.ideo=i;G.n.pp=party;IX=null;CHALL.forEach(organize)}"); g.run("G.cap=5;TXT='Title: <b>Bold</b> Tax Act\\nRaise sales tax by 0.2 points';an();align(DR.P);intro()");
+  for (let i = 0; i < 16 && !g.run("G.mm&&G.mm.length"); i++) g.run("G.bills.forEach(b=>{if(b.sp.id==0)b.att=1});tick(1)");
+  const m = g.run("G.mm&&G.mm[0]"); assert.ok(m, "law passage queued a moment"); assert.match(m.kicker, /first law/i); assert.ok(m.lines.some(l => /vote/i.test(l[0])) && m.lines.some(l => /What it does/.test(l[0])));
+  g.run("render()"); const h = g.el("app").innerHTML; assert.ok(h.includes('class="mm"') && !h.includes("<b>Bold</b>") && h.includes("&lt;b&gt;Bold"), "player text is escaped");
+  g.run("mmNext()"); assert.ok(!g.el("app").innerHTML.includes('class="mm"'), "Continue dismisses it");
+});
+
+test("M10 desk: a story shown on your desk is not repeated in the inbox list; papers show one headline per story", () => {
+  const g = fresh(51); clear(g); mkS(g, "STY.clo.mk('OH',1)"); g.run("G.sx.pr=[];sxCover(G.sx.st[0],'Plant weighs closing','x','y','z')");
+  g.run("tab='Office';render()"); const h = g.el("app").innerHTML;
+  const needs = h.slice(h.indexOf("Needs your attention")); assert.ok(!/DEVELOPING STORY|Harbor|Apex|Granite/i.test(needs.slice(0, 600)) || !needs.includes("sxDo"), "story decisions are not listed twice");
+  const papers = h.slice(h.indexOf("Today’s papers"), h.indexOf("Today’s papers") + 900); assert.equal((papers.match(/class="hd"/g) || []).length, 1, "three outlets, one story, one headline");
+});
