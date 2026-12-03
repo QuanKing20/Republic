@@ -8,8 +8,8 @@ function alInit(){const A=G.al=G.al||{ev:[],lg:{},sa:{},eid:1,q0:G.n.q};if(!A.lb
 function alog(k,t,o){const A=alInit();o=o||{};const last=A.ev[A.ev.length-1];if(last&&last.t==t&&last.q==G.n.q)return;
  A.ev.push({i:A.eid++,q:G.n.q,k,t,w:o.w||1,ids:(o.ids||[]).filter(x=>x!=null).slice(0,4),st:o.st||"",lv:o.lv||""});
  if(A.ev.length>1000){let n=A.ev.length-850;A.ev=A.ev.filter(e=>{if(n>0&&e.w==1){n--;return false}return true});
-  // landmarks are never lost: when the live record is full the oldest entries move to a compact archive (one short array each)
-  if(A.ev.length>1000){const cut=A.ev.length-900,old=A.ev.slice(0,cut);A.ev=A.ev.slice(cut);for(const e of old)if(e.w>=3)A.arc.push([e.i,e.q,e.k,e.t,e.st,e.ids.join(","),e.lv]);if(A.arc.length>1500)A.arc=A.arc.slice(A.arc.length-1500)}}}
+  // landmarks are archived, not deleted: when the live record is full the oldest entries move to a compact archive (one short array each, 5,000 kept in full); beyond that, the oldest are reduced to per-decade counts by kind (A.sm), which History shows
+  if(A.ev.length>1000){const cut=A.ev.length-900,old=A.ev.slice(0,cut);A.ev=A.ev.slice(cut);for(const e of old)if(e.w>=3)A.arc.push([e.i,e.q,e.k,e.t,e.st,e.ids.join(","),e.lv]);if(A.arc.length>6000){const gone=A.arc.slice(0,A.arc.length-5000);A.arc=A.arc.slice(gone.length);A.sm=A.sm||{};for(const a of gone){const dc=Math.floor(alYear(a[1])/10)*10,o=A.sm[dc]||(A.sm[dc]={});o[a[2]]=(o[a[2]]||0)+1}}}}}
 const alArc=()=>alInit().arc.map(a=>({i:a[0],q:a[1],k:a[2],t:a[3],w:3,st:a[4],ids:a[5]?a[5].split(",").map(Number):[],lv:a[6]||"",arc:1}));
 const alYear=q=>2027+Math.floor(q/4),alQ=q=>"Q"+(q%4+1)+" "+alYear(q);
 const alNm=id=>{const m=who(id);return m?m.nm:"a former official"};
@@ -128,7 +128,8 @@ function alRows(){const A=alInit(),q=ALQ.trim().toLowerCase();let L=A.ev.slice()
 function alListH(){const L=alRows().slice(0,120);if(!L.length)return`<p class="m">Nothing matches yet. The record starts when the game does, and grows with every election, law, ruling and crisis; relax the filters, or play a few more quarters.</p>`;
  let y=-1,h="";for(const e of L){const yr=alYear(e.q);if(yr!=y){y=yr;h+=`<div class="aly"><b>${yr}</b></div>`}
   const k=ALK[e.k]||ALK.state;h+=`<div class="ale w${e.w}"><span class="alk" title="${k[0]}">${ic(k[1],14)}</span><div><small class="m">${alQ(e.q)}${e.w>=3?" · landmark":""}${e.st?" · "+esc(sn(e.st)):""}</small><div>${esc(e.t)}</div>${e.ids.length?`<div class="alp">${e.ids.map(id=>id==0?`<span class="pill">You</span>`:who(id)?`<button class="s sm" onclick="openPro(${id})">${esc(alNm(id))}</button>`:"").join("")}</div>`:""}</div></div>`}
- return h+(alRows().length>120?`<p class="m">Showing the 120 most recent of ${alRows().length}. Narrow with the filters or search to go further back.</p>`:"")}
+ const sm=alInit().sm,smT=sm?Object.keys(sm).sort().map(d=>`${d}s: ${Object.values(sm[d]).reduce((a,b)=>a+b,0)}`).join(", "):"";
+ return h+(smT?`<p class="m">Older landmark entries beyond the 5,000 kept in full are reduced to counts: ${esc(smT)}.</p>`:"")+(alRows().length>120?`<p class="m">Showing the 120 most recent of ${alRows().length}. Narrow with the filters or search to go further back.</p>`:"")}
 function alSet(k,v){if(k=="f")ALF=v;else if(k=="w")ALW=v;else if(k=="s")ALS_=v;render()}
 function alSearch(v){ALQ=v;const e=document.getElementById("al-list");if(e)e.innerHTML=alListH()}
 function alEras(){const A=alInit(),by={};for(const e of A.ev){const y=alYear(e.q);(by[y]=by[y]||{law:0,court:0,elect:0,state:0,n:0}).n++;if(by[y][e.k]!=null)by[y][e.k]++}return Object.keys(by).sort().map(y=>({y:+y,...by[y]}))}

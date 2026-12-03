@@ -84,6 +84,9 @@ function vld(p,x,s,n){ // validate one provision against the running bill state 
  const why=PROV[p.t].val(p,x,s);if(why)return why;
  if(["program","grant","housing","credit"].includes(p.t)){const c=PROV[p.t].stat(s,p);if(x.pc+c>LIM.progPC)return`the bill's new programs would cost $${Math.round(x.pc+c)} per person a year, above the realistic limit of $${LIM.progPC}`;x.pc+=c}
  return null}
+// geographic targeting is not modeled anywhere: a provision for one city or county must be refused, never silently widened to the state
+const GEOC=/\b(county|counties|city of|township|borough|parish|neighbou?rhoods?|metropolitan|birmingham|montgomery|mobile|huntsville|anchorage|phoenix|tucson|little rock|los angeles|san francisco|san diego|oakland|sacramento|denver|hartford|wilmington|miami|tampa|orlando|jacksonville|atlanta|honolulu|boise|chicago|indianapolis|des moines|wichita|louisville|new orleans|baltimore|boston|detroit|minneapolis|st\.? louis|kansas city|jackson|billings|omaha|las vegas|reno|newark|albuquerque|new york city|buffalo|brooklyn|charlotte|raleigh|fargo|columbus|cleveland|cincinnati|oklahoma city|tulsa|portland|philadelphia|pittsburgh|providence|charleston|sioux falls|nashville|memphis|houston|dallas|austin|san antonio|salt lake city|burlington|richmond|norfolk|seattle|spokane|milwaukee|madison|cheyenne)\b/;
+const geoPlace=c=>{const m=c.match(GEOC);return m?m[0]:null};
 function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=false,title=null;
  t=String(t||"");if(t.length>LIM.maxLen){return{P:[],bad:[{c:t.slice(0,60)+"…",why:`bill text is longer than ${LIM.maxLen} characters`}],warn,dl:0,fund:{},sup:{full:0,partial:0,unsupported:1},title}}
  const tm=t.match(/^\s*(?:title|name)\s*:\s*([^\n;]+)/i);if(tm){title=tm[1].trim().slice(0,60);t=t.slice(tm[0].length)}
@@ -103,6 +106,7 @@ function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=
    let dir=0;const mark=all.length;
    m.forEach(sg0=>{const e=takeExp(sg0),d=takeDate(e.c);if(d.err){bad.push({c:sg0,why:d.err});return}
     if(!d.c.replace(/[^a-z$\d]/g,"")){if(d.dl!=null){if(cl===sg0||m.length==1)gdl=d.dl;else all.slice(mark).forEach(p=>{if(p.dl==null)p.dl=d.dl})}return}
+    const geo=geoPlace(d.c);if(geo){bad.push({c:sg0,why:`“${geo}” is a place inside the state: provisions here cannot be targeted at one city or county and would silently become statewide, so name no place`});return}
     const r=seg1(d.c,dir,cur0());if(DN.test(d.c))dir=-1;else if(UP.test(d.c))dir=1;
     r.W.forEach(w=>warn.includes(w)||warn.push(w));if(r.bad){bad.push(r.bad);return}
     r.P.forEach(p=>{if(p.t!="repeal"||d.dl!=null)p.dl=d.dl;if(e.len!=null&&p.len==null)p.len=e.len;if(e.until!=null)p.until=e.until;if(isFund)p.f=1;
