@@ -54,7 +54,7 @@ function ballots(M,bb,b){const yes=new Set();for(const m of M){let v;if(m.P){con
 function notable(b){return b.sp.id==0||b.lvl=="F"&&b.req}
 function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);grpVote(M,bv(b,b.ver[b.ch]||b.p),yes);if(b.sp.id==0){for(const m of M)if(!m.P){const y=yes.has(m.id),close=Math.abs(m.ideo-b.i)<.6;
   if(b.cmt&&b.cmt[m.id]>0&&!y){remember(m,"betray",0,"",b.id);brokeBy(m,b)}
-  else remember(m,"vote",y?2:(close?-2:-.5),`${y?"voted for":"voted against"} your ${b.t}`,b.id)}}
+  else remember(m,"vote",y?3:(close?-2:-.5),`${y?"voted for":"voted against"} your ${b.t}`,b.id)}}
  else{const sp=who(b.sp.id),v=yes.has(0);if(b.fv&&M.some(m=>m.P))pub("vote",v?.3:-.2,`You voted ${v?"for":"against"} ${b.t}`);if(sp&&!sp.P&&M.some(m=>m.P)){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",v?2:(close?-1.5:-.5),`you voted ${v?"for":"against"} their ${b.t}`,b.id)}}}
 // ---- committee
 const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)+(b.fast?.3:0)>k);
@@ -128,11 +128,12 @@ function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off=
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));
  if(rs.every(r=>r.y*3>=(r.y+r.n)*2)){log(b,b.ch,"override",`Veto overridden: ${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")} (two-thirds needed).`);lawOf(b,true)}
  else{kill(b,b.ch,`Veto sustained: override failed (${rs.map((r,i)=>CHN[cs[i]]+" "+r.y+"–"+r.n).join("; ")}; two-thirds needed).`);news(`${b.t} vetoed`,b.why)}}
-function lawOf(b,ov){const f=b.lvl=="F",P=b.fin,bill={...b,p:P};if(b.sp.id==0&&!b.req){const x=bx(bv(b,P)),h=h0();G.trk=(G.trk||0)+1.5;(G.me.acc=G.me.acc||[]).push({q:G.n.q,t:b.t,iss:[...x.iss],ch:b.ch});pub("law",3,`Your ${b.t} became law`);if((G.plat||[]).some(k=>x.iss.has(k)))pub("platform",1.2,`Your ${b.t} delivered on a platform promise`);if(x.tup>0)pub("tax",-Math.min(5,.9*x.tup),`Your ${b.t} raised taxes`);G.snap.push({q:G.n.q,t:b.t,iss:[...x.iss],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:b.id});milestone("law1",`Your first bill became law: ${b.t}`)}
+function lawOf(b,ov){const f=b.lvl=="F",P=b.fin,bill={...b,p:P};if(b.sp.id==0&&!b.req){const x=bx(bv(b,P)),h=h0();G.trk=(G.trk||0)+1.5;(G.me.acc=G.me.acc||[]).push({q:G.n.q,t:b.t,iss:[...x.iss],ch:b.ch});pub("law",3,`Your ${b.t} became law`);if((G.plat||[]).some(k=>x.iss.has(k)))pub("platform",1.2,`Your ${b.t} delivered on a platform promise`);if(x.tup>0)pub("tax",-Math.min(5,.9*x.tup),`Your ${b.t} raised taxes`);G.snap.push({q:G.n.q,t:b.t,iss:[...x.iss],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:b.id});milestone("law1",`Your first bill became law: ${b.t}`);((b.rcl&&b.rcl.y)||[]).forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",3,`stood with you to pass ${b.t}`,b.id)})}
  if(ov&&b.sp.id==0)milestone("ovr",`Congress or the legislature overrode a veto on ${b.t}`);b.st="law";b.why=`Became law${ov?" over a veto":""}${b.why?"":""}.`;
  log(b,b.ch,"law",`Signed into law by the ${f?"President":"Governor"}${ov?" (veto overridden)":""}.`);
  G.laws.unshift({q:dt(),t:(f?"[Federal] ":"")+b.t,fed:f?1:0});
- if(f){const slim={...bill,p:P.map(({note,...p})=>p)};for(const id in G.S){const s=G.S[id];s.laws=s.laws||[];enact(s,id==G.home?bill:slim,"[Federal] "+b.t,G.n.q)}}else{const h=h0();h.laws=h.laws||[];enact(h,bill,b.t,G.n.q)}
+ const refs=[];if(f){const slim={...bill,p:P.map(({note,...p})=>p)};for(const id in G.S){const s=G.S[id];s.laws=s.laws||[];refs.push([id,enact(s,id==G.home?bill:slim,"[Federal] "+b.t,G.n.q).id])}}else{const h=h0();h.laws=h.laws||[];refs.push([G.home,enact(h,bill,b.t,G.n.q).id])}
+ if(typeof ctLaw=="function")ctLaw(b,refs,P,f?"F":"S");
  digest(`${f?"Federal":"State"} law enacted: ${b.t}`);news(`${f?"Federal law":"State law"}: ${b.t}`,`Sponsor ${nmOf(b.sp.id)} (${b.sp.p}). ${P.map(p=>D(p,h0())).join("; ")}. ${b.hist.filter(e=>/passage|cloture|conference|reconciliation/.test(e.ev)).map(e=>e.t).join(" ")}`)}
 function procTick(){G.slots={};CHALL.forEach(schedule);
  for(const b of [...G.bills]){if(b.st=="committee"){b.age++;stepCommittee(b)}else if(b.st=="calendar"){if(b.sched)floor(b);else if(b.fv&&b.fv>G.n.q){}else{b.cal++;if(b.cal==1||b.cal==5)log(b,b.ch,"calendar",`Not scheduled: ${leaderWhy(b)}`);if(b.cal>8)kill(b,b.ch,`Never reached the floor: ${leaderWhy(b)}`)}}
@@ -166,5 +167,5 @@ function raceSeat(k,yr){const me=G.me,cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b
  if(k=="uss")return G.USS.filter(m=>m.st==G.home&&m.cls==clsOf(yr)&&!m.P)[0]}
 function runOpts(nx){const o=[],c=pch(),me=G.me,add=(k,l)=>{const r=ready(k);o.push([k,l,r.ok?null:r.items.filter(x=>!x.ok)])};
  o.push(["seat",c?`${CHN[c]} seat (re-election${c=="SS"&&nx%4!=0||c=="USS"&&!G.USS.find(m=>m.P&&m.cls==clsOf(nx))?" — not on the ballot this cycle":""})`:"State legislative seat"]);
- if(G.sen.length&&nx%4==0&&c!="SS")add("ss","State Senate");if(nx%2==0&&c!="USH")add("ush","U.S. House");if(raceSeat("uss",nx)&&c!="USS")add("uss","U.S. Senate");
+ if(G.sen.length&&nx%4==0&&(!c||c=="SH"))add("ss","State Senate");if(nx%2==0&&(!c||c=="SH"||c=="SS"))add("ush","U.S. House");if(raceSeat("uss",nx)&&c!="USS")add("uss","U.S. Senate");
  if(nx%4==2)add("gov","Governor");if(nx%4==0)add("pres","President");o.push(["none","Not running"]);return o}

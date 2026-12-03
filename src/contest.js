@@ -23,15 +23,16 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
  else if(k=="ush"){C.ch="USH";C.seat=G.USH.filter(m=>m.st==G.home&&!m.P).sort(cl2)[0];C.dl=C.seat.dl}
  else if(k=="uss"){C.ch="USS";C.seat=G.USS.find(m=>m.st==G.home&&m.cls==clsOf(yr))||null;C.dl=h.lean}
  else if(k=="gov"){C.ch="GOV";C.seat=G.gov;C.dl=h.lean}else{C.ch="PRES";C.seat=G.prs;C.dl=0}
- if(C.seat&&C.seat.P)C.seat=me;const hd=C.seat;let runs=true;if(hd&&!hd.P){const pr=k=="gov"||k=="pres"?((hd.tm||1)>=2?1:.1*(1-hd.amb)):cl(.011*Math.max(0,hd.yrs-4)+(1-hd.amb)*.05+(hd.sc?.1:0),0,.3);runs=hn(hd.id,yr)>pr}C.runs=runs;
- for(const p of["D","R"]){const L=C.hop[p];if(hd&&runs&&hd.p==p&&!hd.P)L.push(hd);
-  if(hd&&hd.P&&me.p==p)L.push(me);
-  if(me.p==p&&!L.includes(me))L.push(me);
+ if(C.seat&&C.seat.P)C.seat=me;const hd=o.npc&&C.seat&&C.seat.P?null:C.seat;let runs=true;if(o.npc&&C.seat&&C.seat.P)C.seat=null;if(hd&&!hd.P){const pr=k=="gov"||k=="pres"?((hd.tm||1)>=2?1:.1*(1-hd.amb)):cl(.011*Math.max(0,hd.yrs-4)+(1-hd.amb)*.05+(hd.sc?.1:0),0,.3);runs=eligible(hd,k)&&hn(hd.id,yr)>pr}C.runs=runs;
+ for(const p of["D","R"]){const L=C.hop[p];if(hd&&runs&&hd.p==p&&!hd.P&&hd.aff!="I")L.push(hd);
+  if(!o.npc&&hd&&hd.P&&me.p==p)L.push(me);
+  if(!o.npc&&me.p==p&&!L.includes(me))L.push(me);
   const need=(k=="gov"||k=="pres")?(L.length?0:2):(L.length?0:1);
   if(k=="gov"||k=="pres"){for(const x of hopefuls(k,p,3)){if(L.length>=(L.includes(me)||p!=me.p?3:3))break;if(!L.includes(x)&&!(hd&&hd.P&&x===hd))L.push(x)}}
   else{for(let i=0;i<need;i++){const cb=comebacks(p,C.ch,C.st);const c=cb.length&&rnd()<.3?(cb[0].q=.45+cb[0].amb*.4,cb[0]):freshFor(C.ch,C.dl,p);L.push(c)}
    if(L.length==1&&hd&&L[0]===hd&&hn(hd.id,yr+9)<(.1+(hd.sc?.3:0)+Math.abs(hd.ideo)*.1))L.push(freshFor(C.ch,C.dl,p))}
   L.forEach(x=>regCand(C,x))}
+ if(hd&&runs&&hd.aff=="I"&&!hd.P){C.ind=hd;C.indN=hd.pl||"Independent";regCand(C,hd)}
  C.iss=issuesOf(C.st);C.bl=blocsOf(C.st);C.hid={nz:gs()*1.5,ld:gs()*.9,tu:gs()*.8,sw:gs()*1.3,sd:C.id*17+yr};
  [...C.hop.D,...C.hop.R].forEach(x=>cs(C,x));return C}
 // ---- the vote model (always explainable; hidden terms exist but are not shown)
@@ -44,9 +45,9 @@ function termsOf(C,o={}){const k=C.k,st=o.st||C.st,S=G.S[st]||h0(),D=cand(C,"D")
  if(!o.poll){ex.push(["Late deciders",C.hid.ld],["Turnout",C.hid.tu*(d.gnd-r.gnd)/60])}
  const nz=o.poll?0:(k=="pres"?C.hid.sw+(hn(st.charCodeAt(0)*31+st.charCodeAt(1),C.hid.sd)-.5)*3.4:C.hid.nz);
  return{D,R,x:vs({dl,ci:D.ideo,oi:R.ideo,mood,ps,iD:C.seat===D,iR:C.seat===R,sD:0,sR:0,ex,nz})}}
-function indT(C,x,D,R){const I=C.ind,i=cs(C,I),sa=0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad)+.025*dis+(I.P?.015:0),.01,.3),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t,wD:pD/(pD+pR)}}
+function indT(C,x,D,R){const I=C.ind,i=cs(C,I),sa=0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad)+.025*dis+(I.P?.015:0)+(C.seat===I?.04:0),.01,.3),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t,wD:pD/(pD+pR)}}
 function shareOf(C,o={}){const T=termsOf(C,o),d=T.x.sh,P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
- if(C.ind){const z=indT(C,T.x,T.D,T.R);V={D:d/100-z.t*z.wD,R:1-d/100-z.t*(1-z.wD),I:z.t}}return{sh:d,P,V,D:T.D,R:T.R}}
+ if(C.ind){const z=indT(C,T.x,T.D,T.R),a=cl(d/100,.005,.995),D0=Math.max(.001,a-z.t*z.wD),R0=Math.max(.001,1-a-z.t*(1-z.wD)),k=(1-z.t)/(D0+R0);V={D:D0*k,R:R0*k,I:z.t}}return{sh:d,P,V,D:T.D,R:T.R}}
 const winP=V=>V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
 function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.pol?2.2:0)-Math.min(2,C.rev)*.5,2.2,7),sd=o.st?o.st.charCodeAt(0)+o.st.charCodeAt(1):0,noise=(hn(C.hid.sd*3+sd,G.n.q)-.5)*2*moe*.5;return{...x,sh:x.sh+noise,moe}}
 // ---- primaries and nominations
@@ -78,9 +79,18 @@ function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.
 function stRes(C,id,dl){const x=shareOf(C,{st:id,dl}),w=winP(x.V);return{...x,w}}
 function resolve(C){const res={k:C.k,yr:C.yr,D:C.nom.D,R:C.nom.R,I:C.ind,st:{}};
  if(C.k=="pres"){const ev={D:0,R:0,I:0},ids=Object.keys(G.S);for(const id of ids){const r=stRes(C,id,G.S[id].lean);ev[r.w]+=ev_(G.S[id]);res.st[id]={V:r.V,sh:r.sh,w:r.w};if(id==G.home)res.P=r.P}
-  const r=stRes(C,"DC",78);ev[r.w]+=3;res.st.DC={V:r.V,sh:r.sh,w:r.w};res.ev=ev;res.w=ev.D>ev.R&&ev.D>ev.I?"D":ev.R>ev.I?"R":"I";res.close=Object.entries(res.st).sort((a,b)=>Math.abs(a[1].sh-50)-Math.abs(b[1].sh-50)).slice(0,3).map(x=>x[0]+" "+f1(x[1].sh))}
+  const r=stRes(C,"DC",78);ev[r.w]+=3;res.st.DC={V:r.V,sh:r.sh,w:r.w};res.ev=ev;const tot=ev.D+ev.R+ev.I,maj=ecMaj(tot),lead=ecWin(ev,maj);res.maj=maj;
+  if(lead)res.w=lead;else{const ct=contingent(C,ev,res.st);res.cont=ct;res.w=ct.w}res.close=Object.entries(res.st).sort((a,b)=>Math.abs(a[1].sh-50)-Math.abs(b[1].sh-50)).slice(0,3).map(x=>x[0]+" "+f1(x[1].sh))}
  else{const r=shareOf(C,{});res.V=r.V;res.sh=r.sh;res.P=r.P;res.w=winP(r.V);res.bl=blocRes(C,r)}
  res.winner=res.w=="I"?C.ind:C.nom[res.w];C.res=res;return res}
+// Electoral College: a majority of ALL electors is required; otherwise the House chooses among the top three, one vote per state delegation.
+const ecMaj=tot=>Math.floor(tot/2)+1,ecWin=(ev,maj)=>["D","R","I"].find(p=>ev[p]>=maj)||null;
+function contingent(C,ev,st){const top=["D","R","I"].filter(p=>(p=="I"?C.ind:C.nom[p])&&ev[p]>0).sort((a,b)=>ev[b]-ev[a]||(a<b?-1:1)).slice(0,3),dv={D:0,R:0,I:0},del=[];
+ for(const id in G.S){const M=G.USH.filter(m=>m.st==id),n={D:0,R:0};M.forEach(m=>{if(m.p=="D"||m.p=="R")n[m.p]++});
+  let w=n.D>n.R?"D":n.R>n.D?"R":null;if(!w||!top.includes(w)){const pv=st[id]&&top.includes(st[id].w)?st[id].w:top[0];if(!w||!top.includes(w))w=n.D==n.R?pv:top.includes("D")||top.includes("R")?pv:top[0]}
+  dv[w]++;del.push([id,w])}
+ const need=Math.floor(Object.keys(G.S).length/2)+1,lead=top.find(p=>dv[p]>=need);
+ return{top,dv,need,w:lead||top[0],stalemate:!lead}}
 const ev_=s=>typeof ev=="function"?ev(s):3;
 function blocRes(C,r){const b=C.bl,P=["u","s","r"],d=r.V.D*100,sp={u:7,s:0,r:-8},t=P.reduce((a,k)=>a+b[k]*sp[k],0);return P.map(k=>({k,w:b[k],D:cl(d+sp[k]-t+ (cs(C,r.D).pr[k]-cs(C,r.R).pr[k])*3,5,95)}))}
 function blitz(C){for(const c of[C.nom.D,C.nom.R,C.ind]){if(!c)continue;const s=cs(C,c),amt=c.P?G.cash:s.cash;if(amt<=0)continue;

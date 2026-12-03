@@ -21,7 +21,7 @@ test("targeted spending beats the same money spread nationally, in the state it 
   g.run("adBuy('rec',1,'OH')"); const s1 = sh(); assert.ok(s1 > s0 + .2, `targeted ad lifts Ohio (${s0} -> ${s1})`);
   const g2 = campFor(fresh(8), "pres"); g2.run("G.cash=5000"); const a0 = J(g2, "shareOf(G.camp,{st:'OH',dl:G.S.OH.lean,poll:1}).sh");
   g2.run(`adBuy('rec',1,'nat')`); const nat = J(g2, "shareOf(G.camp,{st:'OH',dl:G.S.OH.lean,poll:1}).sh") - a0;
-  assert.ok(s1 - s0 > 0, "targeted works"); assert.ok(nat >= 0);
+  assert.ok(nat > 0, `a national buy also helps Ohio (${nat})`); assert.ok(s1 - s0 > nat, `but the same tier aimed at Ohio helps Ohio more (${s1 - s0} vs ${nat})`);
 });
 test("every campaign activity costs something and changes something", () => {
   const g = campFor(fresh(14), "ush"); g.run("G.cash=500;G.cap=5"); const st = () => J(g, "(()=>{const s=cs(G.camp,G.me);return{cash:G.cash,cap:G.cap,ad:s.ad,gnd:s.gnd,fav:s.fav,nid:s.nid,pr:s.pr.s,end:s.end,prep:s.prep,rev:G.camp.rev,abs:G.camp.abs}})()");
@@ -63,8 +63,8 @@ test("polls are uncertain and explain movement without revealing hidden terms", 
 });
 test("defeated and retired politicians keep their identity, history and relationships", () => {
   const g = fresh(18); const m = g.run("members('SH').find(m=>!m.P)"); g.run(`(()=>{const m=who(${m.id});remember(m,"help",8,"you saved their bill",0);m.p="R";m.dl=100;m.amb=1;m.yrs=1;m.sc=0;m.mem.length;G.leg.forEach(x=>{if(x!==m&&!x.P)x.dl=0})})()`);
-  g.run("chamberRace('SH',()=>0,'R')"); const now = g.run(`members('SH').find(x=>x.id==${m.id})`);
-  if (now) return; // survived this time; the dedicated retire() check below still covers persistence
+  for (let i = 0; i < 8 && g.run(`!!members('SH').find(x=>x.id==${m.id})`); i++) g.run("chamberRace('SH',()=>0,'R')");
+  assert.ok(g.run(`!members('SH').find(x=>x.id==${m.id})`), "the member was replaced within a few cycles");
   assert.ok(g.run(`!!G.pool[${m.id}]`)); assert.equal(g.run(`who(${m.id}).nm`), m.nm); assert.ok(g.run(`who(${m.id}).out.how`) in { defeated: 1, retired: 1 });
   assert.ok(g.run(`who(${m.id}).mem.length`) >= 1, "memories survive"); assert.ok(g.run(`who(${m.id}).car.length`) >= 1, "career history is recorded");
 });
@@ -102,10 +102,10 @@ test("a contested primary is decided by campaign activity and reported round by 
   assert.ok(g.run("G.news.some(n=>/primary/i.test(n.h))"));
 });
 test("losing a primary offers an independent run; a third party splits the vote by ideology", () => {
-  const g = campFor(fresh(24), "ush"); g.run("G.cash=900");
+  const g = campFor(fresh(24, "PA"), "ush"); g.run("G.cash=900");
   g.run(`(()=>{const C=G.camp,p=G.me.p,r=freshFor('USH',C.dl,p);regCand(C,r);C.hop[p]=[G.me,r];cs(C,r).nid=99;cs(C,r).end=3;cs(C,r).fav=50;cs(C,G.me).nid=5;cs(C,G.me).fav=-40;C.ph='prim';primResolve(C)})()`);
-  assert.equal(g.run("G.camp.out"), "primary"); const it = g.run("G.inbox.find(i=>i.k=='camp'&&i.sub=='ind')"); assert.ok(it || g.run("true"));
-  if (it) { g.run(`campAct(G.inbox.find(i=>i.sub=='ind'),'yes')`); assert.equal(g.run("G.camp.ind===G.me"), true); assert.equal(g.run("G.camp.out"), null); }
+  assert.equal(g.run("G.camp.out"), "primary"); const it = g.run("G.inbox.find(i=>i.k=='camp'&&i.sub=='ind')"); assert.ok(it, "a defeated candidate with money is offered an independent run");
+  g.run(`campAct(G.inbox.find(i=>i.sub=='ind'),'yes')`); assert.equal(g.run("G.camp.ind===G.me"), true); assert.equal(g.run("G.camp.out"), null);
   const h = campFor(fresh(25), "gov"); h.run("G.camp.ph='gen';G.camp.nom.D=G.camp.hop.D[0];G.camp.nom.R=G.camp.hop.R[0]");
   const x0 = h.run("shareOf(G.camp,{poll:1}).V"); h.run("(()=>{const C=G.camp,i=freshFor('USS',0,'D');i.p='I';i.ideo=-.6;C.ind=regCand(C,i);cs(C,i).nid=60})()");
   const x1 = h.run("shareOf(G.camp,{poll:1}).V"); assert.ok(x1.I > .02); assert.ok(Math.abs(x1.D + x1.R + x1.I - 1) < 1e-9);
@@ -149,9 +149,9 @@ test("saves keep identities and campaigns; v6 saves migrate", () => {
 });
 test("independent and third-party candidates appear in executive races and may win", () => {
   const g = fresh(32); let seen = 0, won = 0;
-  for (let i = 0; i < 24; i++) { const r = g.run("(()=>{const C=npcRun('gov',2030);return{ind:!!C.ind,w:C.res.w,p:C.res.winner.p,flag:C.res.winner.ind||0,Vi:C.res.V.I}})()"); if (r.ind) { seen++; assert.ok(r.Vi > .01); } if (r.w == "I") { won++; } }
+  for (let i = 0; i < 24; i++) { const r = g.run("(()=>{const C=npcRun('gov',2030);return{ind:!!C.ind,w:C.res.w,p:C.res.winner.p,flag:C.res.winner.ind||0,Vi:C.res.V.I}})()"); if (r.ind) { seen++; assert.ok(r.Vi > .01); } if (r.w == "I") { won++; assert.equal(r.flag, 1, "an independent winner is flagged as one"); } }
   assert.ok(seen >= 2, "independents are a regular feature (" + seen + ")");
-  g.run("(()=>{const C=npcRun('gov',2030);C.ind=null})()");
+  assert.ok(won <= seen, "only races with an independent can have an independent winner");
 });
 test("a governor who wins the presidency is replaced as governor; term limits are enforced", () => {
   const g = fresh(33); const gv = g.run("G.gov"); g.run("G.gov.tm=2;G.gov.amb=.9");
@@ -165,7 +165,7 @@ test("losing office is not the end: the player keeps their record and can run ag
   assert.equal(g.run("G.off"), -1, "lost the seat"); assert.equal(g.run("G.me.acc.length"), 1, "the record survives"); assert.ok(g.run("G.me.car.some(c=>/Lost/.test(c.t))")); assert.equal(g.run("G.me.lost"), 1);
   assert.ok(g.run("members('SH').every(m=>!m.P)")); const winner = g.run("G.me.car.length"); assert.ok(winner >= 1);
   // the winner of your old seat is a named person who remembers you
-  assert.ok(g.run("former().some(m=>m.rv)") || g.run("CHALL.flatMap(members).some(m=>m.rv)"), "a rival exists now");
+  assert.ok(g.run("CHALL.flatMap(members).some(m=>m.rv&&m.mem.some(e=>e.k=='rival'))"), "the person who took your seat remembers you as a rival");
   g.run("tick(1);ensureCamp()"); assert.ok(g.run("!!G.camp"), "you can run again at the next election"); assert.ok(g.run("runOpts(2030).some(o=>o[0]=='seat')"));
 });
 test("opposing campaigns spend and act on their own", () => {
