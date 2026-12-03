@@ -120,10 +120,11 @@ test("executive: vetoes and two-thirds overrides", () => {
   let [g, id] = mk(1); let b = run(g, id, 16); // everyone in favour: overridden
   assert.ok(evs(b).includes("veto") && evs(b).includes("override"), JSON.stringify(evs(b))); assert.equal(b.st, "law");
   assert.ok(b.hist.some(h => /over a veto|overridden/.test(h.t)));
-  [g, id] = mk(.5); g.run("(()=>{G.bills[0].fast=1})()");
-  // bill needs a majority to pass: force ideology-aligned chambers, governor opposes, <2/3 support -> sustained
-  g.run(`(()=>{const b=G.bills[0],i=b.i;const M=[...G.leg,...G.sen].filter(m=>!m.P);M.forEach((m,k)=>{m.p='D';m.ideo=k<M.length*.6?i:i+1.6;m.loy=.5})})()`);
-  b = run(g, id, 16); if (b.st == "law") assert.ok(evs(b).includes("veto")); else assert.ok(/Veto sustained|Failed|voted/.test(b.why), b.why);
+  [g, id] = mk(1); // everyone favours it until it reaches the governor; then 45% of lawmakers turn against it, so a veto cannot be overridden
+  for (let i = 0; i < 16 && !["exec", "law", "dead"].includes(find(g, id).st); i++) ticks(g, 1);
+  assert.equal(find(g, id).st, "exec", "the bill reaches the governor");
+  g.run(`(()=>{const M=[...G.leg,...G.sen].filter(m=>!m.P);M.forEach((m,i)=>{if(i<M.length*.45){m.ideo=1;m.p='R'}})})()`);
+  b = run(g, id, 6); assert.ok(evs(b).includes("veto"), "the governor vetoed: " + JSON.stringify(evs(b))); assert.equal(b.st, "dead"); assert.match(b.why, /Veto sustained/);
 });
 test("distinct powers: state officials cannot make federal law and vice versa", () => {
   const g = fresh(); g.run("var M='';render=function(){M=msg}"); draft(g, CHEAP, "USH"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 0); assert.match(g.run("M"), /cannot introduce/);
@@ -143,10 +144,10 @@ test("federal laws apply to every state; state laws only to the home state", () 
   const h = fresh(); draft(h, "Raise sales tax by 0.2 points"); h.run("align(DR.P);intro()"); const tx1 = h.run("G.S.TX.tx.sal"); run(h, h.run("G.bills[0].id"), 12); assert.equal(h.run("G.S.TX.tx.sal"), tx1);
 });
 test("whip count matches the roll call", () => {
-  const g = fresh(); draft(g, CHEAP); g.run("intro()"); const id = g.run("G.bills[0].id");
-  const w = g.run("whip(G.bills[0],'SH')"); run(g, id, 3);
+  const g = fresh(); draft(g, CHEAP); g.run("align(DR.P);intro()"); const id = g.run("G.bills[0].id");
+  const w = g.run("whip(G.bills[0],'SH')"); for (let i = 0; i < 10 && !(find(g, id).rc || []).some(r => r.ch == "SH"); i++) ticks(g, 1);
   const b = find(g, id); const rc = b.rc.find(r => r.ch == "SH");
-  if (rc) assert.equal(rc.y, w.yy); else assert.ok(b.st == "committee" || b.st == "dead" || b.st == "calendar");
+  assert.ok(rc, "the bill reached a House roll call"); assert.equal(rc.y, w.yy);
   g.run("G.cap=5"); draft(g, CHEAP); g.run("align(DR.P)"); const w2 = g.run("whip({...bv(DR,DR.P),id:DR.bid,sp:{id:0,p:G.me.p},def:0},'SH')"); assert.ok(w2.yy > 0);
 });
 // a player who has earned the right to run (laws, years, allies, leaders) with a campaign that cannot lose

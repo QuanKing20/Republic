@@ -48,14 +48,17 @@ function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;new
   X.pr.unshift({sid:s.id,k:s.k,q:G.n.q,o,sc:s.sc,h:o=="her"&&her?her:o=="dis"&&dis?dis:h,d:d+(o=="her"&&s.slant.her?" "+s.slant.her:o=="dis"&&s.slant.dis?" "+s.slant.dis:"")})}
  if(X.pr.length>90)X.pr.length=90}
 // a decision the player may take part in
-function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=T.ask(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
+// every option is single-use within a stage (statements, endorsements, orders, promises can't be repeated for free); drafts and counted options opt out with rep
+const SXREP=["bill","sup","cap","fix","work","ign"];
+function sxAskOf(s){const a=STY[s.k].ask(s);if(!a)return a;for(const o of a.opts)if(!o.lock&&!o.rep&&!SXREP.includes(o.id)&&s.used&&s.used[s.stg+":"+o.id])o.lock="already done at this stage";return a}
+function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
  const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
  if(it&&urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}
 function sxDo(sid,oid){return sxRng(()=>sxDo0(sid,oid))}
-function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=T.ask(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
- const res=T.act(s,oid);if(res===false)return"";s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
+function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
+ const res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[s.stg+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
  // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
- const nx=s.open?T.ask(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
+ const nx=s.open?sxAskOf(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
  if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
  msg=res||"";render();return res||o.l}
@@ -63,14 +66,14 @@ function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pe
 function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||s.oth||G.off<0)return;const g=s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):sxGov(s.sc);
  if(oid=="call"){if(!sxSlot())return render();remember(g,"help",3,"you called to offer support",0);s.oth=1;sxLog(s,`You called Gov. ${g.nm}: “Washington is watching.”`,1);s.act.push({q:G.n.q,d:dt(),t:"Called the governor",r:""});msg=`${g.nm} took your call.`}
  else{pub("press",.15,`You spoke up about ${sn(s.sc)}`);remember(g,"note",1,"you commented on their state’s crisis",0);s.oth=1;sxLog(s,"You commented publicly.",1);s.act.push({q:G.n.q,d:dt(),t:"Commented publicly",r:""})}render()})}
-function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.sid;return render()}const r=sxDo(it.sid,oid);if(!r&&it.st=="open")return;if(it.st=="open")done(r||"Done.")}
+function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.sid;return render()}const r=sxDo(it.sid,oid),st=G.sx.st.find(x=>x.id==it.sid);if(!r&&it.st=="open")return;/* the item stays open while the story still has decisions waiting */if(it.st=="open"&&!(st&&st.open&&st.pend))done(r||"Done.")}
 function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;if(s.acted){it.res="You handled it.";return}s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res="You let it pass."}}
 // ---- the quarterly tick
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;const q=G.n.q;
  govTick();bizTick();
- for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,T.urgent&&T.urgent(s))}
- if(q>=1)sxSpawn();
+ for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
+ if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
  intTick();chrTick();
  X.st=X.st.filter(s=>s.open||q-(s.end||0)<20);X.pr=X.pr.filter(p=>q-p.q<24)}
 function sxCount(sc){return sxOpen().filter(s=>(sc==null)||(sc=="home"?s.sc==G.home:s.sc!=G.home)).length}

@@ -146,6 +146,7 @@ function amend(b,aid,by,mid){const ch=b.ch,P=b.ver[ch]||b.p,a=amendOpts(b,P).fin
  log(b,ch,"amend",`${by} amendment: ${a.d}`);if(b.sp.id==0)b.att=cl((b.att||0)+.25,0,1);return a}
 function cvAct(oid,arg){const cv=G.cv;if(!cv)return;const b=G.bills.find(x=>x.id==cv.bid),m=who(cv.mid);if(!b||!m){G.cv=null;return render()}
  const say=t=>cv.lines.push(t),P=()=>b.ver[b.ch]||b.p;
+ if(!cv.opts.length&&oid!="leave")return render(); // a finished conversation cannot be replayed for free relationship gains
  if(oid=="thanks"){remember(m,"help",1,"thanked you for working with them",b.id);say("You: “Thank you. I appreciate it.”");cv.opts=[]}
  else if(oid=="ask"){const ok=m.int>.3||cv.v>.7;if(ok){b.cmt=b.cmt||{};b.cmt[m.id]=1;mkDeal({k:"vote",by:"them",mid:m.id,bill:b.id,t:b.t});say(`${m.nm}: “You have my word.”`);remember(m,"help",2,"gave you a commitment after a good conversation",b.id)}else say(`${m.nm}: “I don’t promise votes before I’ve seen the final text. But you have my attention.”`);cv.opts=[]}
  else if(oid=="soft"){const ok=hn(m.id,b.id+7)<.35+.004*m.rel;remember(m,"slight",ok?0:-1,ok?"":"was pressed after saying no",b.id);say(ok?`${m.nm}: “I won’t whip against it, but I’m voting no.”`:`${m.nm}: “Don’t push me on this.”`);cv.opts=[]}

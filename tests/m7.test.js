@@ -203,8 +203,7 @@ test("justices retire or die; the President nominates; the Senate can reject; se
   assert.equal(g.run("openI().some(i=>i.k=='exec'&&i.sub=='nom'&&i.nid==" + n.id + ")"), true);
   // hostile Senate rejects a nominee from the other wing
   g.run("G.USS.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6}})"); const r = g.run(`appoint(${n.id},0)`);
-  const pj = n.proj; if (!pj[0].ok) assert.match(r, /rejected/); assert.equal(g.run("G.ct.sc.F[3]"), pj[0].ok ? g.run("G.ct.sc.F[3]") : null);
-  if (!pj[0].ok) { assert.equal(g.run("sitting('F').length"), 8, "seat stays vacant"); }
+  const pj = n.proj; assert.equal(pj[0].ok, false, "a hostile Senate would reject the first pick"); assert.match(r, /rejected/); assert.equal(g.run("G.ct.sc.F[3]"), null); assert.equal(g.run("sitting('F').length"), 8, "seat stays vacant");
   g.run("G.USS.forEach(m=>{if(!m.P){m.p='D';m.ideo=-.6;m.rel=40}})"); g.run("G.ex.nom.push({id:999,l:'F',jud:1,seat:3,cands:G.ex.nom.find(n=>n.jud).cands,st:'pick',q:G.n.q});projOf(G.ex.nom[G.ex.nom.length-1])");
   const ok = g.run("appoint(999,0)"); assert.match(ok, /confirmed/); assert.equal(g.run("sitting('F').length"), 9); const j = g.run("who(G.ct.sc.F[3])"); assert.equal(j.apt.p, "D"); assert.match(j.apt.by, /President/);
 });
@@ -216,9 +215,9 @@ test("budgets are proposed, negotiated and enacted as real spending; a failed bu
   const edu0 = g.run("G.S.OH.sp.edu"), b = g.run("G.S.OH.b.edu"); g.run("bEnact(0)"); assert.ok(Math.abs(g.run("G.S.OH.sp.edu") - edu0 - Math.round(2 * .04 * b)) < 1e-6, "two steps raise education by about 8% of baseline");
   assert.equal(g.run("G.ex.bud.st"), "done"); assert.ok(g.run("G.S.OH.laws.some(l=>/Budget/.test(l.title))"));
   // hostile legislature: negotiation with named demands
-  g.run("for(let i=0;i<10&&(G.ex.bud.st=='done'||!G.ex.bud.req);i++)tick(1)"); g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}});G.leg.forEach(m=>{if(!m.P){m.p='R';m.ideo=.6;m.rel=-30}})");
-  g.run("bSet('wel',3);bSet('hou',3);bSet('edu',3)"); assert.equal(g.run("bTally().ok"), false); g.run("bSubmit()"); assert.equal(g.run("G.ex.bud.st"), "talks");
-  assert.ok(g.run("G.ex.bud.dem.length") >= 0);
+  g.run("for(let i=0;i<10&&(G.ex.bud.st=='done'||!G.ex.bud.req);i++)tick(1)"); g.run("[G.sen,G.leg].forEach(c=>c.forEach((m,i)=>{if(!m.P){m.p='R';m.ideo=i%2?.6:.15;m.rel=i%2?-30:-5}}))");
+  g.run("bSet('wel',1);bSet('hou',1);bSet('edu',1)"); assert.equal(g.run("bTally().ok"), false); g.run("bSubmit()"); assert.equal(g.run("G.ex.bud.st"), "talks");
+  assert.ok(g.run("G.ex.bud.dem.length") > 0, "the opposition names its demands");
   const sp0 = g.run("G.S.OH.sp.wel"); g.run("G.ex.bud.fy=2027+Math.floor(G.n.q/4);bAuto()"); assert.equal(g.run("G.ex.bud.st"), "done"); assert.equal(g.run("G.S.OH.sp.wel"), sp0, "no deal: programs continue at last year's levels");
 });
 test("disasters put real decisions on the governor's desk; emergency powers expire and take emergency orders with them", () => {

@@ -148,7 +148,7 @@ test("M9 employer story: the outcome depends on what you really did, options dep
   const xc = C.g.run("G.sx.st[0].d.res"); assert.ok(xc.rel > 0 && xc.x > xa.x + .1, "a tax cut aimed at the company’s stated problem counts: " + JSON.stringify(xc));
   // jobs really leave when a company closes or moves
   const D = mk(false); D.g.run("G.sx.st[0].d.inc=0;G.S.OH.ec.ind[1].m=1;G.S.OH.ec.ind[1].d=.5"); const e0 = D.g.run("G.S.OH.ec.ind[1].e"); tickN(D.g, 4); const r = D.g.run("G.sx.st[0].d.res");
-  if (r.lost) assert.ok(D.g.run("G.S.OH.ec.ind[1].f") < 100 || D.g.run("G.S.OH.ec.ind[1].e") < e0, "jobs are lost in the real model"); assert.ok(r.k != "stay", "a failing plant with no help does not stay: " + r.k);
+  assert.ok(r.lost, "the plant is lost without help"); assert.ok(D.g.run("G.S.OH.ec.ind[1].f") < 100 || D.g.run("G.S.OH.ec.ind[1].e") < e0, "jobs are lost in the real model"); assert.ok(r.k != "stay", "a failing plant with no help does not stay: " + r.k);
   // drafting a relief bill opens the real drafting desk with parseable text
   const E = mk(false); E.g.run(`sxDo(${E.id},'bill')`); assert.equal(E.g.run("tab"), "Draft"); assert.equal(E.g.run("parse(TXT,G.S.OH).bad.length"), 0, E.g.run("TXT"));
 });

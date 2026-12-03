@@ -13,12 +13,12 @@ test("witness selection cannot be farmed for momentum", () => {
 });
 test("a negotiated fix must answer the stated objection (an audit office does not settle a funding objection)", () => {
   const g = fresh(); g.run("align=function(){}");
-  const b = file(g, "Pay $500 a year to every veteran");
-  const m = g.run("members('SH').find(m=>!m.P)");
-  g.run(`(()=>{const m=who(${m.id}),b=G.bills[0];m.ideo=.8;m.p="R";m.ties={};const o=objOf(m,b,b.p);globalThis.__o=o})()`);
+  const b = file(g, "Pay $20000 a year to every veteran");
+  const m = g.run(`(()=>{for(const m of members('SH').filter(m=>!m.P)){m.ideo=.8;m.p="R";m.ties={};const o=objOf(m,G.bills[0],G.bills[0].p);if(o.key=="fiscal"){globalThis.__o=o;return{id:m.id}}}return null})()`);
+  assert.ok(m, "some conservative member objects that the spending is not paid for");
   const o = g.run("__o");
   const fx = g.run(`fixesFor(who(${m.id}),G.bills[0],G.bills[0].p,${JSON.stringify(o.key)}).map(f=>f.a.kind)`);
-  if (o.key == "fiscal") assert.ok(!fx.includes("audit"), "audit does not address an unpaid-for objection: " + fx);
+  assert.ok(!fx.includes("audit"), "audit does not address an unpaid-for objection: " + fx);
   // keyed fixes improve the very term they claim to answer
   for (const f of g.run(`fixesFor(who(${m.id}),G.bills[0],G.bills[0].p,${JSON.stringify(o.key)})`)) assert.ok(f.gain > 0);
 });
