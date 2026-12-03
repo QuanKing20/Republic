@@ -9,7 +9,7 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();procTick();officeTick();
  if(h.cutq>.01)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${f1(h.cutq*100)}%. Weaker programs feed back into jobs, poverty and housing.`);
- for(const c of CHALL)for(const m of members(c))if(!m.P&&!m.sc&&rnd()<(FEDQ(c)?.0012:.004)*(1.3-m.int)*(.5+m.rsk))scandal(m,c);
+ if(!G.sto.some(s=>s.k=="scandal"&&s.st=="open")&&rnd()<.09){const pool=CHALL.flatMap(c=>members(c).filter(m=>!m.P&&!m.sc).map(m=>[m,c,(1.3-m.int)*(.5+m.rsk)*(FEDQ(c)?.5:1)])),T=pool.reduce((a,x)=>a+x[2],0);let r=rnd()*T;for(const x of pool){r-=x[2];if(r<=0){scandal(x[0],x[1]);break}}}
  if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"});b.p.forEach(p=>ap(s,p));if(b.p.some(p=>p.t=="mw"))news(`${id} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
  const yr=2027+Math.floor(n.q/4);
  if(n.q%4==3){const o=h.hist[h.hist.length-5]||h.hist[0];news(`${yr} in review: ${G.home}`,`Unemployment ${f1(o[0])}% to ${f1(h.u)}%, pay $${f1(o[1])}k to $${f1(h.w)}k (inflation ${f1(n.inf)}%), poverty ${f1(o[3])}% to ${f1(h.pov)}%, housing ratio ${f2(o[4])} to ${f2(h.h)}. ${h.why.u}`);if(yr%2==0)elect(yr)}
@@ -58,7 +58,7 @@ function sv(k,q){try{localStorage.setItem("rps"+k,saveText());if(!q){msg="Saved 
 function ld(k){const t=localStorage.getItem("rps"+k);if(t==null)msg="That slot is empty.";else if(loadText(t))msg="Loaded slot "+k+".";render()}
 function exportSave(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([saveText()],{type:"application/json"}));a.download=`republic-${G.home}-${dt().replace(" ","-")}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
 function importSave(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(loadText(r.result))msg="Imported "+f.name+".";render()};r.readAsText(f);inp.value=""}
-function nq(k){for(let i=0;i<k;i++)tick();render()}
+function nq(k){const n0=openI().length,d0=(G.dig||[]).length;for(let i=0;i<k;i++)tick();const nd=Math.min(5,(G.dig||[]).length-d0+(G.dig.length>=40?5:0)),ev=(G.dig||[]).slice(0,k>1?4:Math.max(0,nd));msg=`${dt()}${k>1?" (after "+k+" quarters)":""}: ${ev.length?ev.map(x=>x.t).join(" ")+" ":""}${openI().length?`${openI().length} item${openI().length>1?"s":""} in your inbox.`:"Your inbox is clear."}`;render()}
 function stress(){const s0=JSON.stringify(G),r0=R;let lo=99,hi=0,rc=0;const pp=[G.n.pp];
  for(let i=0;i<120;i++){const o=G.n.rec;tick(1);lo=Math.min(lo,G.n.u);hi=Math.max(hi,G.n.u);if(!o&&G.n.rec)rc++;if(G.n.pp!=pp[pp.length-1])pp.push(G.n.pp)}
  const n=G.n,h=G.S[G.home];STX=`30 years from this save (your game is untouched): national unemployment ${f1(lo)} to ${f1(hi)}%, ${rc} recessions, inflation ends at ${f1(n.inf)}%, ${G.home} population ${f2(h.pop)}M, presidents ${pp.join(" then ")}.`;G=JSON.parse(s0);R=r0;render()}

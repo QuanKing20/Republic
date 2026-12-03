@@ -39,6 +39,17 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - **Saves**: version 4 (v3 saves are migrated and get a fresh Congress).
 - 66 automated tests (`tests/congress.test.js` covers the institutions).
 
+## Done (Milestone 4: gameplay and immersion) — `src/office.js`, `src/screens.js`
+- **Bugs fixed (regression tests in `tests/office.test.js`)**: resigning no longer leaves you voting in the State House (`seatSH`/`syncSeat`); "not running" ends your term instead of keeping the seat; state chambers use real sizes (`SIZES`, e.g. OH 99/33, CA 80/40, NH 400/24, NE unicameral 49); politicians keep a long decaying memory instead of three events; the old `meet()` trust button is gone (talking is a costed conversation with no automatic trust); bills cannot be enacted just by advancing time (hearing → markup → floor all need momentum, allies or votes); amendments change individual provisions (means test, audits, sunset, delay, strike, tax offset, earmark) instead of scaling numbers; resolved bills are archived (`G.done` + compact `G.arch`), not discarded; player/bill text in the Office screens is escaped.
+- **Office tab**: inbox ("Needs your attention") with why-it-matters and options, calendar, constituent letters, interest-group asks, colleague requests, career/story items; routine business is handled automatically and never forces a click.
+- **Relationships**: each politician has dated memories (`mem`: helped, betrayed, voted with/against you…) that decay; promises/commitments are tracked as deals (`G.dl`); kept words build your reputation, broken ones are remembered, gossip spreads to ~12% of members and groups.
+- **Voting model** (`V`): ideology, party/faction (`FACS`), interest-group ties (`GROUPS`), district concerns, salience, authorship, trust, commitments, hearing testimony, rivalry and your public record, so every vote can be explained ("what it would take").
+- **Conversations and negotiation**: talk to a swing member (1 capital) → they state objections, you can offer a fix amendment, a trade, a pledge, an endorsement or ask for a commitment; they can counter.
+- **Hearings**: choose up to three witnesses (experts, affected groups, opponents); evidence comes from the projection model; testimony tilts members and raises objections that later conversations reference.
+- **Stories**: scandals, rivals and leadership challenges grow from simulation events and persist across quarters; career moves (ambitious state legislators run for flipped seats).
+- **Consequences**: failed bills hurt your record and can be refiled; enacted laws get a 6-quarter review against projections; unpopular policies and broken commitments move approval and endorsements.
+- `SAVE_VER` 5 (v4 saves migrate; string memories become records). 86 automated tests.
+
 ## Known issues
 - Parser is still keyword/regex based; only the listed mechanisms exist (no deductions, rebates, phase-ins, wage indexing, non-income brackets, more groups).
 - Mechanisms apply to your home state only; other states do not enact laws. Legacy "means-tested" without a cutoff still uses the old welfare flag.
@@ -49,6 +60,7 @@ Bugs fixed (each has a regression test): "ban rent increases above 3%" no longer
 - Conference averages numeric fields; the Senate has no holds, amendments from the floor, or unanimous-consent; committees are six fixed topics; no primaries.
 - Governor/President powers: sign/veto and requests only (no executive orders or appointments yet).
 - UI is plain; no real map graphics.
+- Office layer: factions/groups are fixed lists (6 factions, 8 groups); NPC-to-NPC deal-making is not simulated; inbox text is templated so long games will repeat phrasing; no Senate holds or floor amendments yet.
 
 ## Milestones
 1. ~~Parser v2~~ (done).

@@ -1,7 +1,7 @@
 "use strict";
 // Screens for the office layer: Office (inbox, calendar, commitments), Legislature (bill campaigns), People.
 const STG={committee:"in committee",calendar:"on the calendar",conference:"in conference",exec:"awaiting signature",dead:"failed",law:"became law"},LEADN={SH:"Speaker",USH:"Speaker",SS:"Majority Leader",USS:"Majority Leader"};
-const KIND={hear:"Hearing",obj:"Objections",floor:"Floor vote",ask:"Request",con:"Constituent",grp:"Interest group",sto:"Developing story",fail:"Setback"};
+const KIND={hear:"Hearing",obj:"Objections",floor:"Floor vote",ask:"Request",con:"Constituent",grp:"Interest group",vote:"Your vote",sto:"Developing story",fail:"Setback",run:"Comeback"};
 const PB=p=>`<span class="pb p${p}">${p}</span>`,rbar=r=>`<span class="rb" title="trust ${r}"><i style="left:${50+r/2}%;background:${r>=15?"var(--ac)":r<=-15?"var(--R)":"var(--mut)"}"></i></span>`;
 const lines=a=>a.map(x=>`<div class="n"><small>${x.q}</small> ${esc(x.t)}</div>`).join("");
 const setAct=(k,v)=>{G.act[k]=v;msg="Recorded.";render()};
@@ -42,7 +42,7 @@ function bCard(b){const ch=b.ch,pl=pch(),mine=b.sp.id==0&&!b.req,C=b.cm&&G.cm[ch
  if(pl==ch&&(b.st=="calendar"||b.st=="committee")&&!mine)B.push(`<button class="s" onclick="setAct('v${b.id}',1)">Vote yea${st===1?" ✓":""}</button> <button class="s" onclick="setAct('v${b.id}',0)">Vote nay${st===0?" ✓":""}</button>`);
  if(b.st=="exec"&&G.off==(b.lvl=="F"?2:1))B.push(`<button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button>`);
  const open=G.foc==b.id||(mine&&G.foc==null&&false),att=mine?Math.round((b.att||0)*100):null;
- return`<div class="bc p${b.sp.p}"><div class="row"><b>${b.t}</b><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":nmOf(b.sp.id)+" ("+b.sp.p+")"}${b.req?" · executive request":""}${b.cm?" · "+cmName(b.cm):""}</small></div>
+ return`<div class="bc p${b.sp.p}"><div class="row"><b>${esc(b.t)}</b><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":nmOf(b.sp.id)+" ("+b.sp.p+")"}${b.req?" · executive request":""}${b.cm?" · "+cmName(b.cm):""}</small></div>
 ${stages(b)}<small class="m">${b.p.map(p=>D(p,h0())).join("; ")}.</small><p class="st">${esc(statusOf(b))}${mine&&(b.st=="committee"||b.st=="calendar")?` <span class="mo ${att>=55?"hi":att>=30?"mid":"lo"}" title="Momentum fades each quarter unless you work the bill.">momentum ${att>=55?"strong":att>=30?"fair":"fading"}</span>`:""}</p>
 <div>${B.join(" ")}</div>${mine&&(b.st=="committee"||b.st=="calendar")?`<button class="${open?"":"s"}" onclick="focusBill(${b.id})">${open?"Close campaign":"Run the campaign"}</button>${open?campaign(b):""}`:""}${histH(b)}</div>`}
 function convoH(){const cv=G.cv;if(!cv)return"";const m=who(cv.mid),b=G.bills.find(x=>x.id==cv.bid);if(!m||!b){G.cv=null;return""}
@@ -66,8 +66,8 @@ ${pl==ch?`<p class="m">Request seats: ${[0,1].map(i=>`<select onchange="setPcm($
 // ---- Office tab
 const KT={ask:"var(--br)",con:"var(--ac)",grp:"var(--D)",sto:"var(--R)",hear:"var(--ac)",obj:"var(--br)",floor:"var(--R)",fail:"var(--mut)"};
 function itemH(it){const m=it.mid?who(it.mid):null,left=it.due-G.n.q;
- return`<div class="it" style="border-left-color:${KT[it.k]||"var(--br)"}"><div class="row"><span><small class="tag">${KIND[it.k]||"Note"}</small> <b>${it.t}</b></span><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>
- <p>${it.body}</p>${m?`<small class="m">${PB(m.p)} ${m.nm} · ${m.job} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}<p class="why"><b>Why it matters:</b> ${it.why}</p>
+ return`<div class="it" style="border-left-color:${KT[it.k]||"var(--br)"}"><div class="row"><span><small class="tag">${KIND[it.k]||"Note"}</small> <b>${esc(it.t)}</b></span><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>
+ <p>${esc(it.body)}</p>${m?`<small class="m">${PB(m.p)} ${m.nm} · ${m.job} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}<p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>
  <div>${it.opts.map((o,i)=>`<button class="${i?"s":""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></div>`}
 function vOf(){const me=G.me,a=appr(),dr={};for(const e of G.pub){dr[e.k]=(dr[e.k]||0)+wt(e)}const drv=Object.entries(dr).filter(x=>Math.abs(x[1])>.4).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,3),LB={law:"laws you passed",fail:"failed bills",tax:"tax increases",kept:"promises kept",betray:"broken promises",pledge:"pledges made",service:"constituent service",review:"how your laws worked",scandal:"how you handled scandals",silence:"unanswered letters",lead:"leadership fights"};
  const I=openI(),dl=G.dl.filter(d=>d.st=="open"),cal=calendar(),stories=G.sto.filter(s=>s.st=="open"),mine=G.bills.filter(b=>b.sp.id==0&&!b.req),w=word();
@@ -76,7 +76,7 @@ function vOf(){const me=G.me,a=appr(),dr={};for(const e of G.pub){dr[e.k]=(dr[e.
  <div><small>Your word</small><b class="big">${Math.round(w*100)}%</b><span class="mt"><i style="width:${w*100}%"></i></span><small class="m">${G.rep.k} promises kept, ${G.rep.b} broken</small></div>
  <div><small>Political capital</small><b class="big">${G.cap}<small>/6</small></b><small class="m">Campaign funds $${Math.round(G.cash)}k · Track record ${sg(G.trk||0)}</small></div></div></div>
  <div class="c"><b>Needs your attention</b> ${I.length?`<small class="m">(${I.length}; everything else is handled by your staff)</small>`:""}${I.length?I.map(itemH).join(""):`<p class="m">Nothing needs you right now. Routine business proceeds on its own. ${mine.length?"Your bills are moving through committee.":"Draft a bill, or read the News for what is stirring in your state."}</p>`}</div>
- ${mine.length?`<div class="c"><b>Your bills</b>${mine.map(b=>`<div class="row"><span><b>${b.t}</b> <small>${CHN[b.ch]}</small><br><small class="m">${esc(statusOf(b))}</small></span><button class="s" onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Open</button></div>`).join("")}</div>`:""}
+ ${mine.length?`<div class="c"><b>Your bills</b>${mine.map(b=>`<div class="row"><span><b>${esc(b.t)}</b> <small>${CHN[b.ch]}</small><br><small class="m">${esc(statusOf(b))}</small></span><button class="s" onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Open</button></div>`).join("")}</div>`:""}
  <div class="two"><div class="c"><b>Calendar</b>${cal.map(e=>`<div class="row"><span>${esc(e.t)}</span><small class="m">${e.lab}</small></div>`).join("")||"<p class='m'>Nothing scheduled.</p>"}</div>
  <div class="c"><b>Your commitments</b>${dl.map(d=>`<div class="row"><span><small>${d.by=="me"?"you owe":"they owe"}</small> ${d.mid?esc(nmOf(d.mid)):"the public"}: ${esc(d.t)}</span><small class="m">${d.due?"due "+qlab(d.due):""}</small></div>`).join("")||"<p class='m'>No open promises, yours or theirs.</p>"}</div></div>
  ${stories.length?`<div class="c"><b>Developing stories</b>${stories.map(s=>`<div class="n"><small>${s.k=="scandal"?"Scandal":s.k=="lead"?"Leadership fight":"Rivalry"}</small> ${esc(s.lines[s.lines.length-1].t)}</div>`).join("")}</div>`:""}

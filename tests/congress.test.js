@@ -48,16 +48,15 @@ test("player can request committee seats", () => {
   const mine = g.run("G.cm.SH.filter(c=>c.mem.includes(0)).map(c=>c.id)"); assert.ok(mine.includes("hlt") && mine.includes("fin"));
 });
 test("elections: chambers elect on independent cycles; senate classes are staggered", () => {
-  const g = fresh(); g.run("lbills=function(){}");
-  const ids = ch => g.run(`G.${ch}.map(m=>m.id)`), s0 = ids("sen"), u0 = ids("USS"), h0 = ids("USH");
-  ticks(g, 8); // through the 2028 election
-  assert.notDeepEqual(ids("USH"), h0); assert.ok(g.run("G.sen.filter(m=>!m.P).every(m=>m.yrs>=2)"), "state senate faced voters in 2028");
-  const changed = g.run(`G.USS.filter(m=>!${JSON.stringify(u0)}.includes(m.id)).map(m=>m.cls)`);
-  assert.ok(changed.length > 0 && changed.every(c => c == 0), "only class 0 elected in 2028");
-  const s1 = ids("sen"), y1 = g.run("G.sen.map(m=>m.yrs).join()"), u1 = ids("USS"); ticks(g, 8); // 2030: no state senate election, class 1
-  assert.deepEqual(ids("sen"), s1); assert.equal(g.run("G.sen.map(m=>m.yrs).join()"), y1); const ch2 = g.run(`G.USS.filter(m=>!${JSON.stringify(u1)}.includes(m.id)).map(m=>m.cls)`);
-  assert.ok(ch2.length > 0 && ch2.every(c => c == 1));
-  assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("G.USS.length"), 100);
+  const g = fresh(), snap = () => g.run("G.USS.map(m=>[m.id,m.cls,m.yrs])"), sen = () => g.run("G.sen.filter(m=>!m.P).map(m=>[m.id,m.yrs])");
+  const u0 = snap(), s0 = sen(); ticks(g, 8); // through the 2028 election
+  const u1 = snap(), byId = a => Object.fromEntries(a.map(x => [x[0], x])), U0 = byId(u0);
+  const kept = u1.filter(x => U0[x[0]]); assert.ok(kept.length >= 60);
+  assert.ok(kept.every(x => x[2] - U0[x[0]][2] == (x[1] == 0 ? 2 : 0)), "only class 0 faced voters in 2028");
+  const s1 = sen(); assert.ok(s1.every(x => !byId(s0)[x[0]] || x[1] - byId(s0)[x[0]][1] == 2), "state senate faced voters in 2028");
+  ticks(g, 8); // 2030: only class 1, no state senate election
+  const u2 = snap(), U1 = byId(u1); assert.ok(u2.filter(x => U1[x[0]]).every(x => x[2] - U1[x[0]][2] == (x[1] == 1 ? 2 : 0)), "only class 1 faced voters in 2030");
+  assert.deepEqual(sen(), s1); assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("G.USS.length"), 100);
 });
 test("process: a state bill passes committee, both chambers, and the governor with a recorded history", () => {
   const g = fresh(); draft(g, CHEAP); g.run("align(DR.P)"); g.run("intro()");
