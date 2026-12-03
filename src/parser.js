@@ -95,6 +95,9 @@ function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=
  t=t.replace(new RegExp("\\bbetween\\s+("+AM+")\\s+(?:and|to)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b)).replace(new RegExp("\\b(?:over|above|more than)\\s+("+AM+")\\s+(?:and|but)\\s+(?:under|below|less than)\\s+("+AM+")","g"),(m,a,b)=>"between "+dl$(a)+" thru "+dl$(b));
  const GW="(?:seniors?|elderly|retirees?|veterans?|children|kids|students?|disabled|farmers?|women|immigrants?|teachers?|renters?|homeowners?|nurses?|minorities|small businesses)";
  for(let i=0;i<4;i++)t=t.replace(new RegExp("\\b("+GW+")\\s*(?:,\\s*and\\s+|,\\s*|\\s+and\\s+|\\s+or\\s+)(?="+GW+"\\b)","g"),"$1 plus ");
+ {const ES="(?:solar|wind|nuclear|natural gas|gas|coal|hydro\\w*|renewables?|geothermal)";for(let i=0;i<4;i++)t=t.replace(new RegExp("\\b("+ES+")(?:\\s+(?:power|energy|plants?|farms?|projects?))?\\s*(?:,\\s*and\\s+|,\\s*|\\s+and\\s+|\\s+or\\s+)(?="+ES+"\\b)","g"),"$1 plus ");
+  // a target year in an energy rule ("by 2040") is not an effective date
+  t=t.split(/([;\n]|\.(?!\d))/).map(z=>/\b(coal|renewables?|clean|carbon|emissions?)\b/.test(z)&&/\b(require\w*|phase|close|retire|shut|cut|reduce|standard|mandate|limit)\b/.test(z)?z.replace(/\bby\s+(20\d\d)\b/g,"target $1"):z).join("")}
  const x={tx:{...s.tx},mw:s.mw,reg:s.reg,sp:{...s.sp},dbr:0,pc:0,ex:{},rc:0},cur0=()=>Object.assign(Object.create(s),{tx:x.tx,mw:x.mw,reg:x.reg,sp:x.sp});
  const go=(txt,isFund)=>{
   txt.split(/[;\n]|\.(?!\d)/).map(q=>q.trim()).filter(Boolean).forEach(cl=>{

@@ -17,6 +17,7 @@ const ICO={
  mail:'<rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="M3.500 7l8.500 6 8.500-6"/>',
  quill:'<path d="M20 4c-8 0-13 5-14 14l-2 2M20 4c0 6-4 10-11 10M9 14h5"/>',
  flag:'<path d="M5 21V4M5 5h12l-2.500 3.500L17 12H5"/>',
+ bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',
  gavel:'<path d="M14 5l5 5M11.500 7.500l5 5M5 19l7-7M3.500 20.500h8M10 4l5 5-3 3-5-5z"/>',
  save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',
  chart:'<path d="M4 4v16h16M8 15l3.500-4 3 2.500L20 7"/>',

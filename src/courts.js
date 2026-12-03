@@ -14,7 +14,7 @@ const benchAvg=lv=>{const b=sitting(lv);return b.length?b.reduce((a,m)=>a+m.ph,0
 // ---- cases are born from real laws and orders
 function ctQueue(x){const C=CT();if(!C)return;C.pend.push({...x,q:G.n.q});if(C.pend.length>12)C.pend.shift()}
 function ctLaw(b,refs,P,lvl){ctQueue({src:"law",lv:lvl,t:b.t,P,refs,sp:b.sp&&b.sp.id,par:b.sp&&b.sp.p,law:1})}
-const CLB={jus:["approp",.1],prison:["approp",.2],sent:["dueproc",.3],mand:["dueproc",.35],decrim:["fed",.12],divert:["eqprot",.15],rentcap:["taking",.6],mw:["commerce",.28],tax:["commerce",.14],program:["eqprot",.24],credit:["eqprot",.2],exempt:["eqprot",.2],bracket:["eqprot",.2],housing:["approp",.18],grant:["approp",.15],sp:["approp",.12],repeal:["approp",.05]};
+const CLB={ctax:["commerce",.2],erps:["commerce",.18],estd:["taking",.25],epermit:["approp",.05],eplant:["approp",.08],erate:["taking",.4],eenv:["commerce",.15],ecredit:["approp",.1],egrid:["approp",.08],eeff:["approp",.08],jus:["approp",.1],prison:["approp",.2],sent:["dueproc",.3],mand:["dueproc",.35],decrim:["fed",.12],divert:["eqprot",.15],rentcap:["taking",.6],mw:["commerce",.28],tax:["commerce",.14],program:["eqprot",.24],credit:["eqprot",.2],exempt:["eqprot",.2],bracket:["eqprot",.2],housing:["approp",.18],grant:["approp",.15],sp:["approp",.12],repeal:["approp",.05]};
 function provClaim(p,c){if(c.src=="order"&&c.doc&&p.t!="mw"||c.src=="order"&&p.t=="mw"&&c.doc)return[c.doc,.22+(1-(c.au||.4))*.5];if(p.t=="reg")return p.d>0?["taking",.34]:["commerce",.18];const x=CLB[p.t]||["commerce",.15];return x}
 function ctTick(){const C=CT(),q=G.n.q;if(!C)return;
  for(const x of C.pend.splice(0)){if(q-x.q>2)continue;const ord=x.src=="order"?G.ex.ord.find(o=>o.id==x.ord):null;if(x.src=="order"&&ord&&ord.st!="active"&&!x.own)continue;
