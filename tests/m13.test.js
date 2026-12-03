@@ -42,7 +42,7 @@ test("M13 other states: legislatures change hands with the national mood and the
   const ds = Object.values(A.lg).filter(l => l.p == "D").length; assert.ok(ds > 8 && ds < 42, "control does not collapse to one party: " + ds);
 });
 
-test("M13 named members write the bills their own beliefs favour", () => {
+test("M13 named members write the bills their own beliefs favor", () => {
   const g = newGame("OH", "D", 4);
   const r = g.run(`(()=>{const M=members('USH').filter(m=>!m.P).slice(0,160),titles={},ok={n:0,t:0};for(const m of M){const b=genBill(G.S.OH,m.ideo,m);titles[b.t]=(titles[b.t]||0)+1;if(b.ag!=null){ok.t++;if(beliefTerm(m,pvOf(b.p))[0]>0)ok.n++}}return{kinds:Object.keys(titles).length,ok}})()`);
   assert.ok(r.kinds >= 5, "many different bills across 160 members: " + r.kinds);
@@ -93,11 +93,11 @@ test("M13 independent player: no primary, on the general ballot as an independen
   const m = body.match(/independent (\d+(?:\.\d+)?)%|\(independent (\d+(?:\.\d+)?)%\)/); assert.ok(m && +(m[1] || m[2]) > 12, "a credible independent share: " + (m && (m[1] || m[2])));
 });
 
-test("M13 independents are a real force when voters dislike both parties and the candidate is known and organised", () => {
+test("M13 independents are a real force when voters dislike both parties and the candidate is known and organized", () => {
   const g = newGame("OH", "D", 5); idle(g, 2);
   const r = g.run(`(()=>{const C=buildContest('seat',2028);const I=Object.assign(freshFor(C.ch,0,'D'),{p:'I',aff:'I',ideo:0});C.ind=I;regCand(C,I);const s=cs(C,I),lo={...s};
     const t=()=>indT(C,{},C.nom.D||C.hop.D[0],C.nom.R||C.hop.R[0]).t;const a=t();s.nid=95;s.gnd=90;cs(C,C.hop.D[0]).fav=-50;cs(C,C.hop.R[0]).fav=-50;return{a,b:t()}})()`);
-  assert.ok(r.b > r.a * 1.8 && r.b > .35, "name recognition, organisation and a disliked field lift an independent into contention: " + JSON.stringify(r));
+  assert.ok(r.b > r.a * 1.8 && r.b > .35, "name recognition, organization and a disliked field lift an independent into contention: " + JSON.stringify(r));
 });
 
 test("M13 fiscal: thirty idle years with other states legislating stay finite and the federal debt does not run away", () => {

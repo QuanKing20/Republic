@@ -117,10 +117,10 @@ test("executive: vetoes and two-thirds overrides", () => {
   const mk = (frac) => { const g = fresh(); draft(g, CHEAP); g.run("align(DR.P);intro()"); const id = g.run("G.bills[0].id");
     g.run(`(()=>{G.gov.p='R';G.gov.ideo=1;const M=[...G.leg,...G.sen].filter(m=>!m.P);M.forEach((m,i)=>{if(i>=M.length*${frac}){m.ideo=1;m.p='R'}})})()`);
     return [g, id] };
-  let [g, id] = mk(1); let b = run(g, id, 16); // everyone in favour: overridden
+  let [g, id] = mk(1); let b = run(g, id, 16); // everyone in favor: overridden
   assert.ok(evs(b).includes("veto") && evs(b).includes("override"), JSON.stringify(evs(b))); assert.equal(b.st, "law");
   assert.ok(b.hist.some(h => /over a veto|overridden/.test(h.t)));
-  [g, id] = mk(1); // everyone favours it until it reaches the governor; then 45% of lawmakers turn against it, so a veto cannot be overridden
+  [g, id] = mk(1); // everyone favors it until it reaches the governor; then 45% of lawmakers turn against it, so a veto cannot be overridden
   for (let i = 0; i < 16 && !["exec", "law", "dead"].includes(find(g, id).st); i++) ticks(g, 1);
   assert.equal(find(g, id).st, "exec", "the bill reaches the governor");
   g.run(`(()=>{const M=[...G.leg,...G.sen].filter(m=>!m.P);M.forEach((m,i)=>{if(i<M.length*.45){m.ideo=1;m.p='R'}})})()`);
@@ -147,7 +147,7 @@ test("whip count matches the roll call", () => {
   const g = fresh(); draft(g, CHEAP); g.run("align(DR.P);intro()"); const id = g.run("G.bills[0].id");
   const w = g.run("whip(G.bills[0],'SH')"); for (let i = 0; i < 10 && !(find(g, id).rc || []).some(r => r.ch == "SH"); i++) ticks(g, 1);
   const b = find(g, id); const rc = b.rc.find(r => r.ch == "SH");
-  assert.ok(rc, "the bill reached a House roll call"); assert.equal(rc.y, w.yy);
+  assert.ok(rc, "the bill reached a House roll call"); assert.ok(rc.y <= w.yy && w.yy - rc.y <= rc.nv, `Yeas (${rc.y}) equal the whip count (${w.yy}) less Yea-leaning members who did not vote (${rc.nv})`); assert.equal(rc.y + rc.n + rc.p + rc.nv, g.run("members('SH').length"), "every member is recorded as Yea, Nay, Present or Not Voting");
   g.run("G.cap=5"); draft(g, CHEAP); g.run("align(DR.P)"); const w2 = g.run("whip({...bv(DR,DR.P),id:DR.bid,sp:{id:0,p:G.me.p},def:0},'SH')"); assert.ok(w2.yy > 0);
 });
 // a player who has earned the right to run (laws, years, allies, leaders) with a campaign that cannot lose

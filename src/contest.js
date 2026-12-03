@@ -1,6 +1,6 @@
 "use strict";
 // Contest engine: every race (player or NPC) is a contest with named candidates, a primary, a general election and real campaign activity.
-// Money is only ever spent on activities (ads, field work, staff). Activities build stocks (exposure, organisation, recognition, favorability) that feed the vote model.
+// Money is only ever spent on activities (ads, field work, staff). Activities build stocks (exposure, organization, recognition, favorability) that feed the vote model.
 const ISSN={hou:"housing costs",wel:"poverty and welfare",edu:"schools",hlt:"health care",inf:"roads and infrastructure",jobs:"jobs",tax:"taxes"},ISSD={hou:.6,wel:.7,edu:.5,hlt:.6,inf:0,jobs:0,tax:-.7},BLN={u:"urban voters",s:"suburban voters",r:"rural voters"},FS={seat:1,ss:1.4,ush:2,uss:3,gov:3,pres:14},TIERS=[.6,1.6,4];
 const HQN={mgr:["Campaign manager","Spends your last dollars where they matter and keeps you on message; fewer gaffes.",6],pol:["Pollster","Sharper polls, and reveals what local voters actually care about.",4],fld:["Field director","Every field dollar builds a stronger ground game.",5],com:["Communications director","Ads land harder and debate prep is worth more.",5]};
 const totPop=()=>Object.values(G.S).reduce((a,s)=>a+s.pop,0),A_=x=>2.2*Math.log10(1+x);
@@ -9,12 +9,12 @@ function issuesOf(st){const s=G.S[st]||h0(),v={hou:(s.h-5)*.9,wel:(s.pov-11)/3,e
  return Object.keys(v).map(k=>[k,v[k]+hn(st.charCodeAt(0)+st.charCodeAt(1)*7,k.charCodeAt(0))*.9]).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>({k:x[0],sal:cl(.5+x[1]*.25,.35,1.4)}))}
 function blocsOf(st){const s=G.S[st]||h0(),u=cl(.14+s.pop/45+hn(st.charCodeAt(0)+st.length,3)*.22,.12,.6),r=cl(.52-u*.7+(hn(st.charCodeAt(1),9)-.5)*.2,.08,.6);return{u,r,s:1-u-r}}
 function csNew(C,c){const inc=C.seat===c;return{nid:cl(10+(c.hi||0)*16+(c.yrs||0)*1.5+(inc?32:0)+(c.P?(G.me.nid||0)*.5:0)+rnd()*10,4,97),fav:Math.round(gs()*5)-(c.sc?14:0),ad:0,gnd:cl(15+rnd()*18,0,100),pr:{u:.1,s:.1,r:.1},end:0,deb:0,prep:0,cash:c.P?G.cash:Math.round((c.cash||30)*FS[C.k]*(inc?1.3:1)*(.7+(c.amb||.5)*.6)),sp:0,st:c.rsk>.62?"attack":c.loy>.62||(c.cash||30)<28?"ground":inc?"frontrunner":"air"}}
-const cs=(C,c)=>C.cs[c.id]||(C.cs[c.id]=csNew(C,c)),cand=(C,p)=>C.nom[p]||(C.hop[p]||[]).slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0]||null,STRAT={attack:"hard-hitting attack campaign",ground:"grassroots organisation",frontrunner:"cautious front-runner campaign",air:"heavy television advertising"};
+const cs=(C,c)=>C.cs[c.id]||(C.cs[c.id]=csNew(C,c)),cand=(C,p)=>C.nom[p]||(C.hop[p]||[]).slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0]||null,STRAT={attack:"hard-hitting attack campaign",ground:"grassroots organization",frontrunner:"cautious front-runner campaign",air:"heavy television advertising"};
 function regCand(C,c){if(c.P||chOf(c)||c.now||pool()[c.id])return c;c.out={q:G.n.q,how:"candidate"};c.lv=c.lv||C.ch;pool()[c.id]=c;return c}
 function weak(C,c){const o=[];if(c.sc)o.push([.9,"an ethics scandal"]);if(c.P){if((C.abs||0)>=3)o.push([.35+(C.abs||0)*.1,"missing votes to campaign"]);if(G.trk<-1)o.push([.6,"bills that failed"]);if(appr()<45)o.push([.5,"low approval"])}
  else{const mis=Math.abs(c.ideo+C.dl/40*.6);if(mis>.6)o.push([.6,"positions out of step with the district"]);if((c.yrs||0)<1&&!C.seat)o.push([.4,"never having held office"]);if((c.yrs||0)>10&&(c.int||.5)<.4)o.push([.5,"a career politician with a spotty word"]);if((c.cash||30)<25)o.push([.3,"a thin war chest"])}
  return o.sort((a,b)=>b[0]-a[0])[0]||[.25,""]}
-function strengths(C,c){const o=[],s=cs(C,c);if(s.nid>60)o.push("well known");if(C.seat===c)o.push("the incumbent");if(s.cash>(UNT(C.k,C.st)*8))o.push("well funded");if(c.int>.7)o.push("trusted to keep their word");if(s.gnd>45)o.push("a strong ground organisation");if((c.hi||0)>=2)o.push("a statewide profile");return o.slice(0,3)}
+function strengths(C,c){const o=[],s=cs(C,c);if(s.nid>60)o.push("well known");if(C.seat===c)o.push("the incumbent");if(s.cash>(UNT(C.k,C.st)*8))o.push("well funded");if(c.int>.7)o.push("trusted to keep their word");if(s.gnd>45)o.push("a strong ground organization");if((c.hi||0)>=2)o.push("a statewide profile");return o.slice(0,3)}
 // ---- building a contest
 function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k,yr,st:G.home,dl:h.lean,ch:null,seat:null,hop:{D:[],R:[]},nom:{D:null,R:null},ind:null,ph:"prim",cs:{},sa:{},log:[],rev:0,abs:0,res:null,prim:null,player:!o.npc,qs:0};
  const cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl);

@@ -11,7 +11,7 @@ test("M12 character creation: the chosen look, age, beliefs and platform reach t
   assert.equal(g.run("G.me.idn"), "fisc"); assert.equal(g.run("G.me.pos.length"), 14);
   assert.ok(g.run("G.me.ideo") > .5, "beliefs set the ideology composite");
   assert.ok(g.run("G.me.loy") < .5 && g.run("G.me.rsk") > .5, "an insurgent style is less loyal and bolder");
-  assert.ok(g.run("G.grp.cha.rel") > g.run("G.grp.lab.rel"), "business-friendly beliefs plus an owner background favour the Chamber over labor");
+  assert.ok(g.run("G.grp.cha.rel") > g.run("G.grp.lab.rel"), "business-friendly beliefs plus an owner background favor the Chamber over labor");
   assert.ok(!g.run("G.me.nm").includes("<b>"), "player name is escaped");
 });
 test("M12 appearance survives save, load and export-style round trips, and the face ages without changing identity", () => {

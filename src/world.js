@@ -13,7 +13,7 @@ function careerOf(m){const out=[],ch=chOf(m),y0=2027+Math.floor(G.n.q/4)-(m.yrs|
  (m.car||[]).forEach(e=>out.push([e.q,e.t]));for(const s of G.sto||[])if(s.mid==m.id&&s.lines&&s.lines[0])out.push([s.q||0,s.lines[0].t]);return out.sort((a,b)=>b[0]-a[0]).slice(0,9)}
 function chron(m,t){if(!m||m.P)return;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>8)m.car.shift()}
 // voting record: [quarter, bill id, 1 yes / 0 no]
-function recVote(M,b,yes){for(const m of M){if(m.P)continue;const r=m.vr=m.vr||[];r.push([G.n.q,b.id,yes.has(m.id)?1:0]);if(r.length>14)r.shift()}}
+function recVote(M,b,yes){for(const m of M){if(m.P)continue;const r=m.vr=m.vr||[];r.push([G.n.q,b.id,m.v===2||m.v===3?m.v:yes.has(m.id)?1:0]);if(r.length>14)r.shift()}}
 function billBy(id){return G.bills.find(b=>b.id==id)||G.done.find(b=>b.id==id)||(G.arch||[]).find(b=>b.id==id)}
 function recOf(m){const out=[];for(const [q,id,y] of (m.vr||[]).slice().reverse()){const b=billBy(id);if(b)out.push({q,id,y,t:b.t,sp:b.sp,own:b.sp.id==m.id,law:b.st=="law"})}return out}
 // ---- Alliances, favors, whip operations, feuds

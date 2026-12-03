@@ -26,7 +26,7 @@ test("targeted spending beats the same money spread nationally, in the state it 
 test("every campaign activity costs something and changes something", () => {
   const g = campFor(fresh(14), "ush"); g.run("G.cash=500;G.cap=5"); const st = () => J(g, "(()=>{const s=cs(G.camp,G.me);return{cash:G.cash,cap:G.cap,ad:s.ad,gnd:s.gnd,fav:s.fav,nid:s.nid,pr:s.pr.s,end:s.end,prep:s.prep,rev:G.camp.rev,abs:G.camp.abs}})()");
   let a = st(); g.run("adBuy('rec',1)"); let b = st(); assert.ok(b.cash < a.cash && b.ad > a.ad && b.nid > a.nid, "ads cost money, build exposure and recognition");
-  a = b; g.run("fieldBuy(1)"); b = st(); assert.ok(b.cash < a.cash && b.gnd > a.gnd, "field work builds organisation");
+  a = b; g.run("fieldBuy(1)"); b = st(); assert.ok(b.cash < a.cash && b.gnd > a.gnd, "field work builds organization");
   a = b; g.run("appear('s')"); b = st(); assert.equal(b.cap, a.cap - 1); assert.ok(b.pr > a.pr, "an appearance costs a slot and builds local presence");
   a = b; g.run("outreach()"); b = st(); assert.equal(b.cap, a.cap - 1); assert.ok(b.rev > a.rev && b.fav > a.fav);
   a = b; g.run("prepDebate();prepDebate();prepDebate()"); b = st(); assert.equal(b.prep, 2, "debate prep is capped");
@@ -172,6 +172,6 @@ test("losing office is not the end: the player keeps their record and can run ag
 test("opposing campaigns spend and act on their own", () => {
   const g = campFor(fresh(35), "ush"); g.run("G.camp.ph='gen';const o=G.camp.hop[G.me.p=='D'?'R':'D'][0];G.camp.nom[o.p]=o;G.camp.nom[G.me.p]=G.me");
   const o = g.run("(()=>{const C=G.camp,o=C.nom[G.me.p=='D'?'R':'D'];return o.id})()"); const s0 = g.run(`cs(G.camp,who(${o})).sp`);
-  tickN(g, 3); assert.ok(g.run(`cs(G.camp,who(${o})).sp`) > s0, "the opponent buys ads and organises without being told to");
+  tickN(g, 3); assert.ok(g.run(`cs(G.camp,who(${o})).sp`) > s0, "the opponent buys ads and organizes without being told to");
   assert.ok(["attack", "ground", "frontrunner", "air"].includes(g.run(`cs(G.camp,who(${o})).st`)));
 });

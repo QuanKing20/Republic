@@ -4,13 +4,13 @@ function jTpl(s){const J=s.jx||jxInit(s),m=x=>Math.max(1,Math.round(x));
  const n=Math.round(s.pop*230/50)*50||50,bd=Math.max(100,Math.round(J.cap0*.08/100)*100);
  return[
   ["Hire police","Safer Streets Act",`Hire ${n.toLocaleString("en-US")} police officers.`,"More officers raise the chance an offender is caught, which deters and incapacitates. Expensive, and arrests feed courts and prisons."],
-  ["Violence prevention","Violence Prevention Act",`Increase funding for violence prevention by $${m(jb(s,"v",.5)*s.pop)} million.`,"Outreach, youth jobs and street mediation. Slow and uncertain, cheap per offence avoided, and it never fills a cell."],
+  ["Violence prevention","Violence Prevention Act",`Increase funding for violence prevention by $${m(jb(s,"v",.5)*s.pop)} million.`,"Outreach, youth jobs and street mediation. Slow and uncertain, cheap per offense avoided, and it never fills a cell."],
   ["Rehabilitation and reentry","Second Chances Act",`Increase funding for rehabilitation and reentry programs by $${m(jb(s,"r",.4)*s.pop)} million.`,"Education, treatment and job placement for inmates. Cuts re-offending years later, so it pays back slowly."],
   ["Court capacity","Speedy Justice Act",`Increase court funding by $${m(jb(s,"c",.4)*s.pop)} million.`,"Judges and prosecutors. A backlog means cases collapse and offenders walk; clearing it raises convictions (and prison numbers)."],
   ["More prison beds","Prison Capacity Act",`Build ${bd.toLocaleString("en-US")} new prison beds.`,"Relieves crowding but ready only after two years, and beds cost money to build and to run."],
   ["Treatment, not prison","Treatment Diversion Act","Divert non-violent drug cases to drug courts and treatment.","Half of eligible convictions go to supervised treatment at a quarter of the cost, with less re-offending."],
   ["Longer violent sentences","Truth in Sentencing Act","Lengthen sentences for violent crime by 20%.","Offenders stay inside longer: crime falls a little and prison numbers climb for years."],
-  ["End mandatory minimums","Sentencing Discretion Act","End mandatory minimum sentences for drug offences.","Judges decide. Fewer and shorter sentences, lower costs, and a political target."],
+  ["End mandatory minimums","Sentencing Discretion Act","End mandatory minimum sentences for drug offenses.","Judges decide. Fewer and shorter sentences, lower costs, and a political target."],
   ["Decriminalise drugs","Decriminalization Act","Decriminalize possession of drugs.","Possession stops producing arrests and admissions. Treatment funding decides whether use falls."]]}
 function jDraft(i){const s=G.S[G.home],t=jTpl(s)[i];TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
 const JLAW=["jus","prison","sent","mand","decrim","divert"];

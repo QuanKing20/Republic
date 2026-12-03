@@ -1,0 +1,32 @@
+# Republic style guide
+
+All player-facing text follows this guide. American English throughout (color, labor, defense, program, judgment).
+
+## Voice
+- Official documents (roll calls, journals, bill text, court orders, press releases) use the formal voice of the real document. News is plain, past tense, active voice, no hype. Interface labels are short and neutral. Character speech is speech and may be casual, but never copies official labels ("I'd vote yes" is fine; a roll call says Yea).
+- No exclamation marks except in quoted speech. No "AI-sounding" filler ("delve", "tapestry", "landscape of").
+
+## Capitalization and titles
+- Sentence case for buttons, labels and headings ("Introduce a bill"), except proper names and fixed terms. Tab names are single capitalized words.
+- Titles are capitalized before a name ("Governor Ruiz", "Speaker Hale", "Chief Justice Marsh") and lowercase otherwise ("the governor signed", "the speaker"). Same for president, senator, representative, secretary.
+- Institutions: capitalize the full name and the chamber when specific ("the House", "the Senate", "Congress", "the Supreme Court", "the Federal Reserve"), lowercase generic uses ("a state senate", "the court").
+- Party names: Democratic, Republican; members are Democrats and Republicans. Independent as a noun.
+
+## Legislative terms
+- Roll calls: **Yea**, **Nay**, **Present**, **Not Voting**. Tally: "Yeas 52, Nays 47, Present 1, Not Voting 0". A vote is "passed" or "failed"; a motion is "agreed to" or "rejected"; cloture is "invoked" or "not invoked". Never "yes/no" in an institutional context.
+- Bill numbers: "H.R. 123" / "S. 45" for federal bills, "HB 123" / "SB 45" for state bills. Public law style for the player's bills uses the generated title in italics-free plain text.
+- Verbs: bills are *introduced*, *referred*, *reported*, *passed*, *signed*, *vetoed*; vetoes are *overridden*; laws are *enacted* and *repealed*.
+- Court documents: "Held:", "affirmed", "reversed", "remanded", "vacated"; votes as "6–3".
+
+## Numbers, dates and units
+- Dates: "Q3 2026" for quarters, "March 4, 2027" for days; never "3/4/27".
+- Money: "$1.2 million", "$3.4 billion", "$850,000"; per-capita "$4,200 per resident"; percentages "4.1%"; percentage points "1.3 points". Use an en dash for ranges and score pairs ("52–47"), a true minus sign for negatives in charts.
+- Energy: MW, GW, TWh, "¢/kWh"; electricity prices in cents per kilowatt-hour.
+- Abbreviate only when standard: GDP, CPI, EPA, FERC, NRC, EIA. Spell out on first use in help text.
+
+## Punctuation
+- Serial comma. Single space after a period. Straight apostrophes in code, typographic only where the font handles it. No trailing periods on button labels or table cells; full sentences end with a period.
+
+## Interface text
+- Buttons start with a verb ("Cast vote", "Sign bill"). Confirmations state the consequence. Errors say what failed and what to do. Empty states say what will appear and how to start it.
+- Player-typed text always goes through `esc()`.

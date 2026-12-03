@@ -86,7 +86,7 @@ test("M14 justice counterfactuals: police, prevention, sentencing, beds and decr
     harsh = jrun(`[{t:"sent",cat:"v",m:1.4},{t:"mand",cat:"d"}]`), beds = jrun(`[{t:"sent",cat:"v",m:1.4},{t:"mand",cat:"d"},{t:"prison",beds:Math.round(s.jx.cap0*.55),len:8}]`),
     dec = jrun(`[{t:"decrim"},{t:"divert",cats:["d","p"]}]`);
   assert.ok(police.v < base.v - 10, `more police, less violent crime: ${base.v} -> ${police.v}`);
-  assert.ok(police.d > base.d, "more officers also catch and record more drug offences (enforcement, not prevention)");
+  assert.ok(police.d > base.d, "more officers also catch and record more drug offenses (enforcement, not prevention)");
   assert.ok(prev.rr < base.rr - .05 && prev.v < base.v, `prevention and rehabilitation cut re-offending and crime: ${base.rr}/${base.v} -> ${prev.rr}/${prev.v}`);
   assert.ok(harsh.inm > base.inm * 1.08 && harsh.oc > base.oc + .08, `harsh sentencing fills and crowds prisons: ${base.inm} -> ${harsh.inm}, ${base.oc} -> ${harsh.oc}`);
   assert.ok(harsh.rr > base.rr, "crowded prisons without rehabilitation raise re-offending");
@@ -148,14 +148,14 @@ test("M14 phase 2 justice scope: substances, categories, places and zero units a
   assert.ok(/above zero/.test(P("Build 0 prison beds.").bad.join()) && /above zero/.test(P("Hire 0 police officers.").bad.join()));
   assert.ok(/nothing to end/.test(P("End mandatory minimum sentences for property crimes.").bad.join()), "cannot end a rule that is not in force");
   assert.ok(/already in force/.test(P("Impose mandatory minimums for violent crime.").bad.join()));
-  assert.equal(P("End mandatory minimum sentences for drug offences.").p.length, 1);
+  assert.equal(P("End mandatory minimum sentences for drug offenses.").p.length, 1);
 });
 
 test("M14 phase 2 justice effects: substance scope, violent-only diversion, mandatory-minimum repeal semantics", () => {
   const run = (prov, q = 28) => { const g = newGame("AL", "D", 7); idle(g, 4); g.run(`(()=>{const s=G.S.AL;const P=${prov};if(P.length)enact(s,{p:P,dl:0},"Law",G.n.q)})()`); idle(g, q);
     return JSON.parse(g.run(`JSON.stringify((()=>{const J=G.S.AL.jx;return{d:J.O.d,inm:J.inm,len:J.len,mm:jxMM(G.S.AL)}})())`)); };
   const base = run("[]"), mj = run(`[{t:"decrim",sub:"m"}]`), all = run(`[{t:"decrim",sub:"all"}]`);
-  assert.ok(mj.d < base.d && all.d < mj.d, `marijuana-only cuts drug offences less than all drugs: ${base.d} > ${mj.d} > ${all.d}`);
+  assert.ok(mj.d < base.d && all.d < mj.d, `marijuana-only cuts drug offenses less than all drugs: ${base.d} > ${mj.d} > ${all.d}`);
   assert.ok(base.inm.d - mj.inm.d < base.inm.d - all.inm.d, "and empties fewer drug prison places");
   const dv = run(`[{t:"divert",cats:["v"]}]`);
   assert.ok(dv.inm.v < base.inm.v * .85 && Math.abs(dv.inm.p - base.inm.p) < base.inm.p * .06 && Math.abs(dv.inm.d - base.inm.d) < base.inm.d * .06, "violent-only diversion changes violent prison places only");

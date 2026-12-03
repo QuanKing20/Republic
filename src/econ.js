@@ -1,14 +1,14 @@
 "use strict";
 // ============================================================================================================
 // Milestone 8: the state economy as interconnected representative cohorts (no individual agents).
-//   demography -> housing -> 9 industries -> labour market -> wages/investment -> 5 household income cohorts -> poverty/hardship
+//   demography -> housing -> 9 industries -> labor market -> wages/investment -> 5 household income cohorts -> poverty/hardship
 // REAL BASELINE (rounded approximations of U.S. data, used only as starting conditions): sector employment shares, age
 //   structure 22/61/17, income-fifth shares, unemployment 4%, birth/death rates, house price-to-income ~5, 2% inflation goal,
 //   federal revenue ~16% of GDP, income base y ~ wages per person (GDP per person is taken as 2.6 x y).
-// SIMULATION ASSUMPTIONS (fictional behaviour, tuned for plausibility not forecasting): every elasticity below, tax incidence
+// SIMULATION ASSUMPTIONS (fictional behavior, tuned for plausibility not forecasting): every elasticity below, tax incidence
 //   weights, shock frequencies and political reactions. They are documented in DEVELOPMENT.md ("Economic model assumptions").
 // ============================================================================================================
-const EL={m:1}; // behavioural-response multiplier: 1 = central estimate; the bill analyser also runs 0.6 and 1.5 for an uncertainty range
+const EL={m:1}; // behavioral-response multiplier: 1 = central estimate; the bill analyser also runs 0.6 and 1.5 for an uncertainty range
 // id, name, employment share, relative wage, margin %, cyclical beta, rate sensitivity, low-wage share, regulation sensitivity,
 // export exposure, import competition, consumer-facing share, public-money dependence, imported-input share
 const IND=[["agr","Agriculture & energy",.035,1.0,9,.9,.3,.20,.7,.8,.1,.1,.02,.05],["mfg","Manufacturing",.085,1.15,7,1.3,.6,.10,.8,.5,.7,.1,.05,.25],["con","Construction",.06,1.05,6,1.6,1.6,.12,1.0,0,.2,.1,.25,.20],
@@ -16,7 +16,7 @@ const IND=[["agr","Agriculture & energy",.035,1.0,9,.9,.3,.20,.7,.8,.1,.1,.02,.0
  ["hed","Health & education",.23,.95,5,.3,.2,.18,.6,0,0,.3,.55,.05],["hos","Hospitality & services",.13,.62,5,1.4,.5,.55,.4,.05,0,.9,.01,.05],["gov","Government",.075,1.0,0,0,0,.05,0,0,0,0,1,0]];
 const SECT=Object.fromEntries(IND.map((r,i)=>[r[0],i]));
 const MIXT={agr:"TX ND WY AK OK LA WV NM MT NE KS SD IA ID AR MS KY",mfg:"OH MI IN WI IA KY AL TN SC NC MS AR KS",fin:"NY CT NJ MA DE NC IL",pro:"CA WA MA VA CO UT MD OR NY TX",hos:"NV FL HI VT ME",gov:"AK NM MD VA WV MS HI WY",con:"AZ FL NV TX UT ID CO NC"},MIXF={agr:2.6,mfg:1.5,fin:1.8,pro:1.5,hos:1.8,gov:1.35,con:1.3};
-// household cohorts (income fifths): income share, labour/capital income shares, exposure of earnings to joblessness, saving rate, debt/income, housing share of income, who pays which tax, who gets which transfer
+// household cohorts (income fifths): income share, labor/capital income shares, exposure of earnings to joblessness, saving rate, debt/income, housing share of income, who pays which tax, who gets which transfer
 const QS={lsh:[.07,.13,.17,.24,.39],ksh:[.01,.03,.06,.15,.75],le:[2.4,1.7,1.2,.9,.4],sv:[-.02,.02,.05,.10,.22],db:[.9,.95,1.0,1.1,.85],hb:[.42,.34,.28,.23,.15],
  wInc:[0,.02,.08,.22,.68],wSal:[.10,.15,.19,.24,.32],wProp:[.04,.10,.18,.28,.40],wCorp:[.01,.03,.08,.20,.68],wPay:[.05,.12,.19,.26,.38],tSS:[.10,.22,.28,.24,.16],tWel:[.50,.30,.12,.06,.02]};
 const FB={inc:.96,pay:.92,corp:.21,exc:.6,prop:.5}; // federal tax bases per unit of income base y (see FED_RATE0 for the rates)
@@ -49,7 +49,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  const bt=1.1*(1+.45*(s.h-H0)/H0-.5*(N.mr-6.5)/3-.9*lu*Em+.5*(N.cr-1)+.3*(cl(E("hou"),.5,2)-1)+.25*(cl(con.d,.6,1.3)-1)-(sdF||sdS?.15:0)+(X.hb||0)*.8-.09*(hs.vac-6.5));
  hs.bd=cl(hs.bd+.3*(bt-hs.bd),.2,3.5);hs.st=cl(hs.st*(1+hs.bd/400-.0016-.0005*Math.max(0,hs.vac-6.5)-gr-.0006),.85,1.2);hs.vac=cl(6.5+60*(hs.st-1),2,14);
  hs.rt=cl(hs.rt*(1+.009*(6.5-hs.vac)/6.5*Em-.001*(E("hou")-1)),.7,1.6);
- // ---- 3. industries: demand for labour, margins, investment, firm formation and bankruptcy
+ // ---- 3. industries: demand for labor, margins, investment, firm formation and bankruptcy
  const stress=cl(Math.max(0,N.mr-6.5)/3+Math.max(0,ec.dsr-.2),0,2),dgap=N.gap/100,Cdev=ec.cons/(ec.prod*s.ls/.48)-1,T=N.tf/100,tcorp=(s.tx.corp-6)/100+(s.ftx.corp-FED_RATE0.corp)/100*.45;
  const ulc=(s.w/ec.w0)/(ec.prod*ec.cpi),spend=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)/s.spb0*(s.w/ec.w0)/(ec.cpi*ec.prod);let Dem=0,Ehi=0,INV=0;
  for(let i=0;i<ec.ind.length;i++){const z=ec.ind[i],r=IND[i],wi=s.w*r[3],mwr=(s.mw)/(wi*1000/2080*.8),mwp=r[7]*Math.max(0,mwr-.4)*Em,k=r[0];
@@ -66,7 +66,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
   z.f=cl(z.f*(1+(z.fm-z.bk)/400),30,200);z.db=cl(z.db+(z.bk>3?-.004:.002),.1,.9);
   z.e=z.eh*(z.f/100)**.35*z.d**.6;Dem+=z.e;Ehi+=z.eh;INV+=z.inv*z.eh}
  let tot=0;ec.ind.forEach(z=>tot+=z.e);ec.ind.forEach(z=>z.sh=z.e/tot);const Dn=ec.Dn=Dem/Ehi,ig=INV/Ehi;
- // ---- 4. labour market: jobs against workers decide unemployment; pay follows tightness and productivity; investment follows margins
+ // ---- 4. labor market: jobs against workers decide unemployment; pay follows tightness and productivity; investment follows margins
  const m=s.mw/(s.w*1000/2080*.8),bd=Math.max(0,m-.4),lwE=ec.ind.reduce((a,z,i)=>a+z.sh*IND[i][7],0),mwE=Math.max(0,bd);
  const utn=3.8+14*lwE*mwE*Em+.12*(s.reg-5)+2.5*Math.max(0,1-N.cr)+N.sk*.6,ut=utn+(Dn<1?55:22)*(1-Dn),ut2=ut+4*(1-s.inv)+s.sh,u0=s.u;s.u=cl(u0+.35*(ut2-u0),2.2,16);s.du=s.u-u0;s.sh*=.7;
  const it=1-.012*(s.tx.corp-6)*Em-.025*(s.reg-5)*Em+.08*(E("inf")-1)+.1*(E("edu")-1)-.02*Math.max(0,N.r-4)-X.inv+.1*(ig-1)+.1*(N.cr-1)-.012*Math.max(0,N.tp-.5)*2;s.inv=cl(s.inv+.15*(cl(it,.6,1.3)-s.inv),.6,1.25);
