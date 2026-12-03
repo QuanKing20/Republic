@@ -19,3 +19,14 @@ const BGS=[
  {id:"cpa",n:"Accountant and auditor",job:"accountant",d:"The Taxpayers Association vouches for you, and numbers are your authority.",g:{tpa:22,cha:6},x:"inf"},
  {id:"advocate",n:"Tenant advocate",job:"tenant advocate",d:"Renters’ groups and seniors know your name; you know housing and welfare.",g:{ten:22,sen:6},x:"hou"}
 ];
+// ---- political geography (M11). REAL baseline: approximate share of each state's people living in urban areas (US Census 2020, rounded).
+// GENERATED fiction: district names, exact leans, local priorities and demographics are invented for the game, shaped by these real tendencies.
+const URB={AL:59,AK:66,AZ:90,AR:56,CA:95,CO:86,CT:88,DE:83,FL:91,GA:75,HI:92,ID:70,IL:88,IN:72,IA:64,KS:74,KY:58,LA:73,ME:39,MD:87,MA:92,MI:75,MN:73,MS:49,MO:71,MT:56,NE:73,NV:94,NH:61,NJ:94,NM:77,NY:88,NC:66,ND:56,OH:78,OK:66,OR:81,PA:78,RI:91,SC:67,SD:57,TN:67,TX:85,UT:90,VT:39,VA:76,WA:84,WV:49,WI:70,WY:65};
+// archetypes: off = lean offset in points toward Democrats before calibration, tr = realignment drift per two-year cycle, ind = likely industries (IND indexes)
+const DK=[{k:"core",n:"urban core",off:34,tr:.1,inc:.92,pri:["hou","wel","hlt"],ind:[4,5,6,7],dem:"young renters, immigrants and long-time residents",nm:["Riverside","Old Market","Union Square","Harbor Ward","Midtown"]},
+ {k:"inner",n:"inner suburbs",off:12,tr:.9,inc:1.12,pri:["edu","hou","hlt"],ind:[5,6,4],dem:"professionals, teachers and young families",nm:["Maple Heights","Elm Park","College Hill","Parkview","Lakeside"]},
+ {k:"outer",n:"outer suburbs",off:-9,tr:.7,inc:1.15,pri:["edu","inf","hou"],ind:[2,3,6],dem:"commuting families and new homeowners",nm:["Cedar Ridge","Fox Run","Stonebrook","Willow Creek","Highland Green"]},
+ {k:"town",n:"small cities and college towns",off:2,tr:-.5,inc:.88,pri:["wel","hlt","inf"],ind:[1,3,6],dem:"working households, students and retirees",nm:["Millbrook","Ashford","Granite Falls","Canton","Pine Bluff"]},
+ {k:"farm",n:"farm country",off:-30,tr:-1.1,inc:.84,pri:["inf","hlt","edu"],ind:[0,1],dem:"farm families, small-town workers and an aging population",nm:["Prairie County","Red Hill","Oak Valley","Dry Fork","the Bottomlands"]},
+ {k:"resort",n:"retirement and resort communities",off:-12,tr:-.2,inc:1.0,pri:["hlt","hou","inf"],ind:[7,2],dem:"retirees, seasonal workers and second-home owners",nm:["Sandy Point","Lake Haven","Pelican Bay","Summit Springs","Eagle Shore"]}];
+const DSIG=28; // spread of district leans around the state lean: calibrated so chambers resemble real ones (AL House ~ 75% R, CA Senate ~ 80% D), not 100%

@@ -1,0 +1,154 @@
+  screenshot 01-first-day.png
+== Q0 0: undefined
+   district: {"ar":"inner","dl":10.098254229568084,"inc":1.05,"ind":6,"nm":"Parkview","no":22} dl=10
+  screenshot 02-office-0.png
+   campaign phase: prim (Q0 0)
+  screenshot 03-campaign-prim-0.png
+  screenshot 04-story-decision-1.png
+   story: Call Riley Voss about the case (1 slot)
+  screenshot 05-story-decision-2.png
+   story: Put your own staff on the file ($10k)
+  screenshot 06-story-decision-3.png
+   story: Press for local hiring and a clawback (1 slot)
+  screenshot 07-story-decision-4.png
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   year 0.75 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Years in public office 1/1.5, Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":331,"ge15":0,"ge8":0,"ge3":2,"top":[4,3,0,0,0]}},"done":2,"laws":0}
+   campaign phase: gen (Q4 1)
+  screenshot 08-campaign-gen-1.png
+  screenshot 09-election-night-1.75.png
+   campaign phase: prim (Q6 1.5)
+  screenshot 10-campaign-prim-1.5.png
+   Q6 1.5: 2028 presidential election: Republican Omar Thatcher wins 315 to 223 electoral votes | You lose the legislative seat race
+== Q7 1.75: undefined
+   district: {"ar":"inner","dl":10.53678268128275,"inc":1.05,"ind":6,"nm":"Parkview","no":22} dl=11
+  screenshot 11-office-1.75.png
+   year 1.75 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 1/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 1/4","rel":{"n":336,"ge15":0,"ge8":1,"ge3":32,"top":[12,7,6,3,3]}},"done":9,"laws":0}
+   story: Work the county party committees (1 slot)
+   story: Work a colleague’s hard race (1 slot)
+   story: Run for county party chair (1 slot)
+   story: Join an advocacy coalition on your platform (1 slot)
+   year 1.75 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 1/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 1/4","rel":{"n":336,"ge15":0,"ge8":1,"ge3":4,"top":[10,6,4,4,2]}},"done":22,"laws":0}
+   story: Lead a education project in your old district (1 slot)
+   story: Write for the local paper (1 slot)
+   story: Seek your party’s nomination and run (1 slot)
+  screenshot 12-moment-1.png
+   MOMENT: You won the special election
+   campaign phase: gen (Q12 1.75)
+  screenshot 13-campaign-gen-1.75.png
+== Q13 1.75: undefined
+   district: {"ar":"outer","dl":-19.98801111651063,"inc":1,"ind":0,"nm":"Parkview","no":22} dl=-20
+  screenshot 14-office-1.75.png
+   story: Work the committee’s members (1 slot)
+   story: Pledge your first hearing to the largest faction
+   story: Back Maya Quigley and ask for a favor
+   story: Tell a reporter about the case
+  screenshot 15-election-night-2.25.png
+   campaign phase: prim (Q14 2)
+  screenshot 16-campaign-prim-2.png
+   Q14 2: Taylor Larsen (R) wins the governorship | You win the legislative seat race
+   year 2.25 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 2/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 2/4","rel":{"n":351,"ge15":0,"ge8":2,"ge3":10,"top":[14,8,6,5,5]}},"done":37,"laws":0}
+   story: Call for the official to step aside
+   story: Stand by the official until the facts are in
+   story: Put your own staff on the file ($10k)
+   story: Tell a reporter about the case
+   year 3.25 readiness: {"o":{"ss":"Laws you got enacted 0/1","ush":"Laws you got enacted 0/1","rel":{"n":351,"ge15":1,"ge8":5,"ge3":44,"top":[18,11,9,8,8]}},"done":58,"laws":0}
+   campaign phase: gen (Q20 3.5)
+  screenshot 17-campaign-gen-3.5.png
+  screenshot 18-election-night-4.25.png
+  screenshot 19-moment-2.png
+   MOMENT: Clinics Investment Act 5
+   campaign phase: prim (Q22 4)
+  screenshot 20-campaign-prim-4.png
+   Q22 4: 2032 presidential election: Republican Taylor Larsen wins 315 to 223 electoral votes | You win the legislative seat race
+   Q23 4.25: declared for ush
+  screenshot 21-declared-ush-4.25.png
+   story: Put your own staff on the file ($10k)
+   year 4.25 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":345,"ge15":4,"ge8":8,"ge3":54,"top":[18,17,16,15,9]}},"done":60,"laws":1}
+   story: Put your own staff on the file ($10k)
+   year 5.25 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":345,"ge15":4,"ge8":11,"ge3":57,"top":[18,16,16,15,11]}},"done":60,"laws":1}
+   story: Call for the official to step aside
+   story: Stand by the official until the facts are in
+   campaign phase: gen (Q28 5.5)
+  screenshot 22-campaign-gen-5.5.png
+  screenshot 23-moment-3.png
+   MOMENT: Roads Investment Act 6
+  screenshot 24-election-night-6.25.png
+   campaign phase: prim (Q30 6)
+  screenshot 25-campaign-prim-6.png
+   Q30 6: Omar Thatcher (R) wins the governorship | You are not on the November ballot | You are out of office
+== Q31 6.25: undefined
+   district: {"ar":"outer","dl":-18.902132705407595,"inc":1,"ind":0,"nm":"Parkview","no":22} dl=-19
+  screenshot 26-office-6.25.png
+   Q31 6.25: declared for ush
+  screenshot 27-declared-ush-6.25.png
+   year 6.25 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":345,"ge15":3,"ge8":18,"ge3":60,"top":[20,19,19,14,13]}},"done":60,"laws":2}
+   story: Seek your party’s nomination and run (1 slot)
+   story: Work the county party committees (1 slot)
+   story: Run for county party chair (1 slot)
+   story: Work a colleague’s hard race (1 slot)
+   story: Join an advocacy coalition on your platform (1 slot)
+   MOMENT: You won the special election
+== Q34 6.25: undefined
+   district: {"ar":"inner","dl":5.925003014721746,"inc":1,"ind":0,"nm":"Parkview","no":22} dl=6
+  screenshot 28-office-6.25.png
+   Q34 6.25: declared for ush
+  screenshot 29-declared-ush-6.25.png
+   story: Press for local hiring and a clawback (1 slot)
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   story: Work the committee’s members (1 slot)
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   story: Pledge your first hearing to the largest faction
+   story: Back Devon Hart and ask for a favor
+   year 6.5 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":345,"ge15":4,"ge8":11,"ge3":61,"top":[16,16,15,15,11]}},"done":60,"laws":2}
+   campaign phase: gen (Q36 6.75)
+  screenshot 30-campaign-gen-6.75.png
+   story: Put your own staff on the file ($10k)
+  screenshot 31-election-night-7.5.png
+   campaign phase: prim (Q38 7.25)
+  screenshot 32-campaign-prim-7.25.png
+   Q38 7.25: 2036 presidential election: Republican Taylor Larsen wins 324 to 214 electoral votes | You win the U.S. House race
+  screenshot 33-executive-4.png
+  screenshot 34-courts-4.png
+== Q39 7.5: undefined
+   district: {"ar":"inner","dl":6.5173165638491755,"inc":1,"ind":0,"nm":"Parkview","no":22} dl=7
+  screenshot 35-office-7.5.png
+   Q39 7.5: declared for gov
+  screenshot 36-declared-gov-7.5.png
+   story: Press for local hiring and a clawback (1 slot)
+   story: Answer candidly, including the weak spots (1 slot)
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   year 7.5 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":351,"ge15":2,"ge8":7,"ge3":55,"top":[18,17,14,12,12]}},"done":60,"laws":2}
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   story: Talk to Rosa Fitzgerald off the record (1 slot)
+   story: Call for the official to step aside
+   story: Stand by the official until the facts are in
+   story: Put your own staff on the file ($10k)
+   year 8.5 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":351,"ge15":1,"ge8":5,"ge3":49,"top":[15,14,11,10,9]}},"done":60,"laws":2}
+   campaign phase: gen (Q44 8.75)
+  screenshot 37-campaign-gen-8.75.png
+   story: Draft a narrower replacement bill
+   story: Defend the ruling and the courts
+   story: Attack the ruling as judicial overreach
+  screenshot 38-election-night-9.5.png
+   campaign phase: prim (Q46 9.25)
+  screenshot 39-campaign-prim-9.25.png
+   Q46 9.25: You are not on the November ballot | You are out of office
+== Q47 9.5: undefined
+   district: {"ar":"inner","dl":7.22485578814319,"inc":1,"ind":0,"nm":"Parkview","no":22} dl=7
+  screenshot 40-office-9.5.png
+   Q47 9.5: declared for ush
+  screenshot 41-declared-ush-9.5.png
+   year 9.5 readiness: {"o":{"ss":"READY","ush":"READY","rel":{"n":346,"ge15":0,"ge8":5,"ge3":166,"top":[13,11,8,8,8]}},"done":60,"laws":2}
+  screenshot 42-final-office.png
+OUT-OF-OFFICE {"oo":{"org":12.98790873567546,"gnd":0,"end":0,"roles":["chair"],"proj":0,"adv":null,"brd":null},"out":["out:You are back in office.","spe:You won the special election and returned to office.","out:You are back in office.","spe:You won the special election and returned to office."]}
+CAUCUSES []
+MY BILLS [{"t":"Cut about $10545M a year for housing","st":"dead","ch":"USH","why":"The bill lost its sponsor when you left that chamber."},{"t":"Roads Investment Act 15","st":"dead","ch":"USH","why":"The bill lost its sponsor when you left that chamber."},{"t":"Clinics Investment Act 14","st":"dead","ch":"USS","why":"The bill lost its sponsor when you left that chamber."},{"t":"Schools Investment Act 13","st":"dead","ch":"SH","why":"The bill lost its sponsor when you left that chamber."},{"t":"Roads Investment Act 12","st":"dead","ch":"SH","why":"The bill lost its sponsor when you left that chamber."},{"t":"Schools Investment Act 10","st":"dead","why":"The bill lost its sponsor when you left that chamber."},{"t":"Clinics Investment Act 8","st":"dead","why":"The bill lost its sponsor when you left that chamber."},{"t":"Roads Investment Act 9","st":"dead","why":"The bill lost its sponsor when you left that chamber."},{"t":"Schools Investment Act 7","st":"dead","why":"The bill lost its sponsor when you left that chamber."},{"t":"Roads Investment Act 6","st":"law","why":"Became law over a veto."},{"t":"Clinics Investment Act 5","st":"law","why":"Became law over a veto."},{"t":"Clinics Investment Act 2","st":"dead","why":"The bill lost its sponsor when you left that chamber."},{"t":"Schools Investment Act 1","st":"dead","why":"The bill lost its sponsor when you left that chamber."}]
+FINAL {"off":-1,"nm":"Dana Whitfield","yrs":9.5,"ms":["Won a special election and returned to office","Won the legislative seat race","Your first bill became law: Clinics Investment Act 5","Congress or the legislature overrode a veto on Clinics Investment Act 5","Won the legislative seat race","Five promises kept: colleagues call you a person of your word","Won a special election and returned to office","Won the U.S. House race"],"car":["Lost the 2028 race for legislative seat","Won a special election","Elected: legislative seat, 2030","Elected: legislative seat, 2032","Lost the 2034 race for U.S. House","Elected county party chair","Won a special election","Elected: U.S. House, 2036","Lost the 2038 race for Governor"],"lost":1,"apr":null,"law":2}
+PAGE ERRORS: none

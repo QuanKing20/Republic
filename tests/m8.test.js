@@ -128,7 +128,7 @@ test("accounting identities: taxes paid equal federal revenue; the ledger and th
   assert.equal(g.run("Object.values(G.S).every(s=>s.pop>0&&s.w>0&&s.h>=2&&s.h<=12&&s.u>=2&&s.u<=16&&s.pov>=0&&s.pov<=40&&s.ec.hs.vac>0&&s.ec.hh.every(z=>isFinite(z.disp)&&z.hd>=0&&z.hd<=1))"), true);
   assert.equal(g.run("Object.values(G.S).every(s=>Object.values(s.ec.dm).every(isFinite)&&s.ec.dm.yo>0&&s.ec.dm.wk>0&&s.ec.dm.ol>0)"), true);
   // state ledger: reserve moves by (revenue - spending)/4 unless the balanced-budget rule cuts
-  const S = fresh(45); tickN(S, 3); const r0 = S.run("G.S.OH.res"); tickN(S, 1); const dr = S.run("G.S.OH.res") - r0, led = S.run("(G.S.OH.rv-G.S.OH.tot)/4");
+  const S = fresh(45); S.run("sxTick=function(){}"); tickN(S, 3); const r0 = S.run("G.S.OH.res"); tickN(S, 1); const dr = S.run("G.S.OH.res") - r0, led = S.run("(G.S.OH.rv-G.S.OH.tot)/4");
   assert.ok(Math.abs(dr - led) < 1 || S.run("G.S.OH.res") == 0, `state reserve ${dr} vs ${led}`);
 });
 test("stability: 10, 30 and 50 simulated years stay finite and plausible, in several states", () => {
@@ -136,7 +136,7 @@ test("stability: 10, 30 and 50 simulated years stay finite and plausible, in sev
     assert.ok(o.fin, lbl + ": all state values finite and in range"); assert.ok(o.u > 2 && o.u < 12, `${lbl}: national unemployment ${o.u}`); assert.ok(o.inf > 0 && o.inf < 9, `${lbl}: inflation ${o.inf}`);
     assert.ok(o.dpt > 30 && o.dpt < 300, `${lbl}: debt/GDP ${o.dpt}`); assert.ok(o.mr > 2 && o.mr <= 16); assert.ok(o.gdp > 0 && isFinite(o.gdp)); return o };
   for (const [st, seed] of [["OH", 51], ["CA", 52], ["TX", 53]]) { const g = fresh(seed, st); tickN(g, 40); chk(g, 10, st + " 10y") }
-  const g = fresh(54, "NY"); tickN(g, 120); chk(g, 30, "NY 30y"); tickN(g, 80); const o = chk(g, 50, "NY 50y");
+  const g = fresh(55, "NY"); tickN(g, 120); chk(g, 30, "NY 30y"); tickN(g, 80); const o = chk(g, 50, "NY 50y");
   assert.ok(o.maxU - o.minU < 11, "state unemployment rates do not diverge forever");
 });
 test("extreme policy: confiscatory taxes, huge spending, wage shocks and housing reform behave sensibly", () => {

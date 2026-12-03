@@ -9,7 +9,7 @@ function retire(m,how,t,now){if(!m||m.P||!m.id)return;m.hi=Math.max(m.hi||0,tier
 function reinstate(m){delete pool()[m.id];delete m.out;delete m.now;IX=null;return m}
 function mkExec(now,p,dl){const e=Object.assign(nmem(dl,p),{now,yrs:2+Math.floor(rnd()*6),tm:1,amb:.55+rnd()*.4,hi:now=="President"?3:2});pool()[e.id]=e;return e}
 function heir(o,ch){const ap=ch=='USS'&&o.st==G.home&&G.gov&&G.gov!==o&&!G.gov.P?G.gov.p:o.p,f=freshFor(ch,o.dl,ap);if(ap!=o.p)f.appt=1;if(o.st!==undefined)f.st=o.st;if(o.dist!==undefined)f.dist=o.dist;if(o.cls!==undefined)f.cls=o.cls;return f}
-function freshFor(ch,dl,p){return ch=="SH"?Object.assign(mem(h0(),G.pid++,p),{dl,yrs:0,q:.25+rnd()*.6}):Object.assign(nmem(dl,p),{yrs:0,q:.25+rnd()*.6})}
+function freshFor(ch,dl,p){return ch=="SH"?Object.assign(mem(h0(),G.pid++,p,{...distBuild(h0().lean,1,G.home)[0],dl}),{dl,yrs:0,q:.25+rnd()*.6}):Object.assign(nmem(dl,p),{yrs:0,q:.25+rnd()*.6,ideo:ideoFor(p||(dl>0?"D":"R"),dl)})}
 function enthrone(w,now){const c=chOf(w);if(c){const L=members(c),j=L.indexOf(w);if(j>=0)L[j]=heir(w,c)}w.lv=c||w.lv;w.hi=Math.max(w.hi||0,now=="President"?3:2);w.now=now;delete w.out;pool()[w.id]=w;IX=null}
 function prunePool(){const p=pool(),keep=m=>(m.hi||0)>=2||m.now||(m.mem||[]).some(e=>Math.abs(e.w)>1)||m.rv;for(const id in p){const m=p[id];if(m.out&&m.out.q<G.n.q-28&&!keep(m))delete p[id]}
  IX=null;CHALL.forEach(c=>members(c).forEach(m=>{if(m.fd!=null&&!who(m.fd))delete m.fd}))}

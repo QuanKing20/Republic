@@ -1,0 +1,100 @@
+  screenshot 01-first-day.png
+== Q0 0: undefined
+   district: {"ar":"inner","dl":-9.443852769556845,"inc":1.05,"ind":6,"nm":"Maple Heights","no":3} dl=-9
+  screenshot 02-office-0.png
+   campaign phase: prim (Q0 0)
+  screenshot 03-campaign-prim-0.png
+  screenshot 04-story-decision-1.png
+   story: Call Quinn Abbott about the case (1 slot)
+  screenshot 05-story-decision-2.png
+   story: Talk to Hannah Holloway off the record (1 slot)
+  screenshot 06-story-decision-3.png
+   story: Demand a hearing and subpoena the invoices (1 slot)
+  screenshot 07-story-decision-4.png
+   story: Call for the official to step aside
+   story: Stand by the official until the facts are in
+   story: Press for local hiring and a clawback (1 slot)
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   story: Publicly back an incentive package
+   story: Call the subsidies corporate welfare
+   year 0.75 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Years in public office 1/1.5, Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":306,"ge15":0,"ge8":0,"ge3":1,"top":[4,0,0,0,0]}},"done":0,"laws":0}
+   campaign phase: gen (Q4 1)
+  screenshot 08-campaign-gen-1.png
+  screenshot 09-election-night-1.75.png
+   campaign phase: prim (Q6 1.5)
+  screenshot 10-campaign-prim-1.5.png
+   Q6 1.5: 2028 presidential election: Republican Dwight Mahoney wins 315 to 223 electoral votes | You lose the legislative seat race
+== Q7 1.75: undefined
+   district: {"ar":"inner","dl":-8.882412920474463,"inc":1.05,"ind":6,"nm":"Maple Heights","no":3} dl=-9
+  screenshot 11-office-1.75.png
+   year 1.75 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":319,"ge15":0,"ge8":0,"ge3":1,"top":[3,0,0,0,0]}},"done":8,"laws":0}
+   story: Seek your party’s nomination and run (1 slot)
+  screenshot 12-moment-1.png
+   MOMENT: You won the special election
+== Q10 1.75: undefined
+   district: {"ar":"core","dl":23.004603016927113,"inc":1,"ind":0,"nm":"Maple Heights","no":3} dl=23
+  screenshot 13-office-1.75.png
+   story: Talk to Ray Lindqvist off the record (1 slot)
+   story: Call for the official to step aside
+   story: Stand by the official until the facts are in
+   year 2 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":318,"ge15":0,"ge8":0,"ge3":0,"top":[2,0,0,0,0]}},"done":28,"laws":0}
+   campaign phase: gen (Q12 2.25)
+  screenshot 14-campaign-gen-2.25.png
+   story: Put your own staff on the file ($10k)
+   story: Tell a reporter about the case
+  screenshot 15-election-night-3.png
+   campaign phase: prim (Q14 2.75)
+  screenshot 16-campaign-prim-2.75.png
+   Q14 2.75: Devon Hart (R) wins the governorship | You win the legislative seat race
+   year 3 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":303,"ge15":0,"ge8":0,"ge3":1,"top":[4,2,0,0,0]}},"done":40,"laws":0}
+   story: Draft a narrower replacement bill
+   story: Defend the ruling and the courts
+   story: Attack the ruling as judicial overreach
+   year 4 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":303,"ge15":0,"ge8":0,"ge3":1,"top":[3,2,1,0,0]}},"done":60,"laws":0}
+   campaign phase: gen (Q20 4.25)
+  screenshot 17-campaign-gen-4.25.png
+   story: Call for the official to step aside
+   story: Stand by the official until the facts are in
+  screenshot 18-election-night-5.png
+   campaign phase: prim (Q22 4.75)
+  screenshot 19-campaign-prim-4.75.png
+   Q22 4.75: 2032 presidential election: Democrat Jamie Brooks wins 317 to 221 electoral votes | You win the legislative seat race
+   year 5 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":315,"ge15":0,"ge8":0,"ge3":3,"top":[5,4,3,2,1]}},"done":60,"laws":0}
+   story: Draft an infrastructure bill
+   story: Put your own staff on the file ($10k)
+   story: Tell a reporter about the case
+   year 6 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":315,"ge15":0,"ge8":0,"ge3":3,"top":[7,4,4,2,1]}},"done":60,"laws":0}
+   campaign phase: gen (Q28 6.25)
+  screenshot 20-campaign-gen-6.25.png
+  screenshot 21-election-night-7.png
+   campaign phase: prim (Q30 6.75)
+  screenshot 22-campaign-prim-6.75.png
+   Q30 6.75: Dwight Mahoney (R) wins the governorship | You win the legislative seat race
+   year 7 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 0/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 0/4","rel":{"n":305,"ge15":0,"ge8":0,"ge3":3,"top":[7,7,3,2,1]}},"done":60,"laws":0}
+   year 8 readiness: {"o":{"ss":"Laws you got enacted 0/1, Party colleagues who back you 2/3","ush":"Laws you got enacted 0/1, Party colleagues who back you 2/4","rel":{"n":305,"ge15":0,"ge8":2,"ge3":32,"top":[8,8,7,5,5]}},"done":60,"laws":0}
+   campaign phase: gen (Q36 8.25)
+  screenshot 23-campaign-gen-8.25.png
+  screenshot 24-election-night-9.png
+  screenshot 25-moment-2.png
+   MOMENT: Spend $161 million on infrastructure
+   campaign phase: prim (Q38 8.75)
+  screenshot 26-campaign-prim-8.75.png
+   Q38 8.75: 2036 presidential election: Democrat Jamie Brooks wins 273 to 265 electoral votes | You win the legislative seat race
+   story: Put your own staff on the file ($10k)
+   year 9 readiness: {"o":{"ss":"Party colleagues who back you 0/3","ush":"Party colleagues who back you 0/4","rel":{"n":306,"ge15":0,"ge8":0,"ge3":14,"top":[6,6,5,5,5]}},"done":60,"laws":1}
+   year 10 readiness: {"o":{"ss":"Party colleagues who back you 0/3","ush":"Party colleagues who back you 0/4","rel":{"n":306,"ge15":0,"ge8":0,"ge3":14,"top":[7,5,4,4,4]}},"done":60,"laws":1}
+   campaign phase: gen (Q44 10.25)
+  screenshot 27-campaign-gen-10.25.png
+   story: Put your own staff on the file ($10k)
+  screenshot 28-election-night-11.png
+   campaign phase: prim (Q46 10.75)
+  screenshot 29-campaign-prim-10.75.png
+   Q46 10.75: Dwight Mahoney (R) wins the governorship | You win the legislative seat race
+   year 11 readiness: {"o":{"ss":"Party colleagues who back you 1/3","ush":"Party colleagues who back you 1/4","rel":{"n":305,"ge15":0,"ge8":1,"ge3":10,"top":[11,6,3,3,3]}},"done":60,"laws":1}
+  screenshot 30-final-office.png
+OUT-OF-OFFICE {"oo":{"org":0,"gnd":0,"end":0,"roles":[],"proj":0,"adv":null,"brd":null},"out":["spe:You won the special election and returned to office."]}
+CAUCUSES ["Healthcare Caucus 7 (you)","Housing Caucus 5 (you)","Education Caucus 8 (you)"]
+MY BILLS [{"t":"Schools Investment Act 13","st":"dead","ch":"SH","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Roads Investment Act 12","st":"dead","ch":"SH","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Clinics Investment Act 11","st":"dead","ch":"SH","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Spend $161 million on infrastructure","st":"law","ch":"SS","why":"Became law."},{"t":"Schools Investment Act 10","st":"dead","ch":"SH","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Roads Investment Act 9","st":"dead","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Clinics Investment Act 8","st":"dead","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Schools Investment Act 7","st":"dead","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Roads Investment Act 6","st":"dead","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Clinics Investment Act 5","st":"dead","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Schools Investment Act 4","st":"dead","why":"Stalled in the Education Committee for two years with no action; the session ended."},{"t":"Schools Investment Act 1","st":"dead","why":"The bill lost its sponsor when you left that chamber."},{"t":"Clinics Investment Act 2","st":"dead","why":"The bill lost its sponsor when you left that chamber."},{"t":"Clinics Investment Act 14","st":"committee","ch":"SH"},{"t":"Roads Investment Act 15","st":"committee","ch":"SH"},{"t":"Schools Investment Act 16","st":"committee","ch":"SH"}]
+FINAL {"off":0,"nm":"Dana Whitfield","yrs":11.25,"ms":["Won a special election and returned to office","Won the legislative seat race","Five promises kept: colleagues call you a person of your word","Won the legislative seat race","Won the legislative seat race","Your first bill became law: Spend $161 million on infrastructure","Won the legislative seat race","Won the legislative seat race"],"car":["Lost the 2028 race for legislative seat","Won a special election","Elected: legislative seat, 2030","Elected: legislative seat, 2032","Elected: legislative seat, 2034","Elected: legislative seat, 2036","Elected: legislative seat, 2038"],"lost":0,"apr":null,"law":1}
+PAGE ERRORS: none

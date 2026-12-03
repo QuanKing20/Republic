@@ -126,7 +126,7 @@ test("a new governor of the other party inherits resignations and fills vacancie
   assert.ok(before.every(id => g.run(`who(${id}).out.how`) == "resigned"), "they are persistent former officials");
   assert.equal(g.run("openI().filter(i=>i.k=='exec'&&i.sub=='cab').length"), 1, "one summary item, not seven");
   // an opposition state senate: loyalist nominees are rejected, a bipartisan name passes
-  g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.55;m.rel=0}})"); const n = g.run("G.ex.nom.find(n=>n.st=='pick')"); const pr = n.proj; assert.ok(!pr[0].ok && !pr[1].ok, "loyalists fail an opposition Senate"); assert.ok(pr[2].ok, "the bipartisan nominee is confirmable");
+  g.run("G.sen.forEach(m=>{if(!m.P){m.p='R';m.ideo=.45;m.rel=0}})"); const n = g.run("G.ex.nom.find(n=>n.st=='pick')"); const pr = n.proj; assert.ok(!pr[0].ok && !pr[1].ok, "loyalists fail an opposition Senate"); assert.ok(pr[2].ok, "the bipartisan nominee is confirmable");
   const rej = g.run(`appoint(${n.id},0)`); assert.match(rej, /rejected/); assert.equal(g.run(`!!agOf('S','${n.ag}').head`), false);
   const n2 = g.run("G.ex.nom.find(n=>n.st=='pick'&&n.id!=" + n.id + ")"); const ok = g.run(`appoint(${n2.id},2)`); assert.match(ok, /confirmed/); assert.ok(g.run(`!!agOf('S','${n2.ag}').head`));
   const hid = g.run(`agOf('S','${n2.ag}').head`); assert.equal(g.run(`who(${hid}).now`), g.run(`AGT.S['${n2.ag}']`));
@@ -250,7 +250,7 @@ test("laws that pass through the legislature are queued for constitutional chall
   const x = g.run("G.ct.pend.find(p=>p.src=='law')||G.ct.cs.find(c=>c.src=='law')"); assert.ok(x, "the enacted law is open to challenge"); assert.ok((x.refs || []).length >= 1 && x.refs[0][0] == "OH", "tied to the enacted law, not a hypothetical");
 });
 test("saves carry the executive branch and the courts; v7 saves migrate", () => {
-  const g = fresh2(28); quiet(g); tickN(g, 6); const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 10);
+  const g = fresh2(28); quiet(g); tickN(g, 6); const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 11);
   const h = fresh2(28); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
   assert.deepEqual(h.run("ags('S').map(a=>a.head)"), g.run("ags('S').map(a=>a.head)")); assert.deepEqual(h.run("G.ct.sc.F"), g.run("G.ct.sc.F")); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"));
   tickN(g, 6); tickN(h, 6); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"), "the loaded game continues identically"); assert.equal(h.run("G.ct.cs.length"), g.run("G.ct.cs.length"));

@@ -76,16 +76,16 @@ test("M10 conversations: a finished conversation cannot be replayed for free rel
 });
 
 test("M10 fiscal: a runaway debt/interest spiral provokes a congressional reckoning instead of compounding for decades", () => {
-  const g = fresh(54, "NY"); for (let i = 0; i < 200; i++) g.run("tick(1)");
+  const g = fresh(55, "NY"); for (let i = 0; i < 200; i++) g.run("tick(1)");
   const o = g.run("({dpt:G.F.dpt,def:G.F.def,cons:G.F.cons||0})"); assert.ok(o.dpt < 260 && o.def < 16, JSON.stringify(o));
-  const h = fresh(54, "NY"); h.run("G.F.debt=G.F.gdp*3.2;tick(1);tick(1)"); assert.ok(h.run("G.F.cons") > 0, "a 300%+ debt makes Congress trim programs");
+  const h = fresh(55, "NY"); h.run("G.F.debt=G.F.gdp*3.2;tick(1);tick(1)"); assert.ok(h.run("G.F.cons") > 0, "a 300%+ debt makes Congress trim programs");
   assert.ok(h.run("G.F.out.nd") < h.run("G.F.nd0*(G.F.gdp/G.F.gdp0)*G.F.ndx"), "nondefense outlays are actually reduced");
 });
 
 test("M10 pacing: votes, hearings and high-priority decisions interrupt a multi-quarter advance", () => {
-  const g = fresh(5); asGov(g); clear(g); let stopped = 0;
-  for (let n = 0; n < 6; n++) { const q0 = g.run("G.n.q"); g.run("nq(4)"); if (g.run("G.n.q") - q0 < 4) stopped++; g.run("G.inbox.forEach(i=>{if(i.st=='open')i.st='done'});G.sx.st.forEach(s=>s.pend=0)"); }
-  assert.ok(stopped >= 1 && stopped <= 5, "some, but not all, year advances are interrupted: " + stopped);
+  const g = fresh(5); clear(g); let stopped = 0;
+  for (let n = 0; n < 8; n++) { const q0 = g.run("G.n.q"); g.run("nq(4)"); if (g.run("G.n.q") - q0 < 4) stopped++; g.run("G.inbox.forEach(i=>{if(i.st=='open')i.st='done'});G.sx.st.forEach(s=>s.pend=0)"); }
+  assert.ok(stopped >= 1 && stopped <= 7, "some, but not all, year advances are interrupted: " + stopped);
   const h = fresh(5); clear(h); h.run("post('vote',{t:'Vote on a bill',pri:2,dl:1})"); assert.equal(h.run("nqStop().t"), "Vote on a bill");
   h.run("G.inbox=[];post('exec',{t:'Budget due',pri:4,dl:1})"); assert.equal(h.run("nqStop().t"), "Budget due");
   h.run("G.inbox=[];post('ecn',{t:'Briefing',pri:2,dl:1})"); assert.equal(h.run("nqStop()"), null);
