@@ -81,3 +81,21 @@ test("M13 saves: the record survives save and load, and older saves start a fres
   const o = JSON.parse(txt); delete o.G.al; const k = newGame("OH", "D", 5); assert.equal(k.run(`loadText(${JSON.stringify(JSON.stringify(o))})`), true);
   idle(k, 4); assert.ok(k.run("G.al.ev.length") >= 1);
 });
+
+test("M13 independent player: no primary, on the general ballot as an independent with a real vote share", () => {
+  const g = newGame("OH", "D", 5); g.run("G.me.aff='I';G.me.p='D';G.cash=500;G.yrs=12;G.me.hi=2;G.me.nid=60");
+  idle(g, 6); g.run("ensureCamp()");
+  assert.equal(g.run("G.camp.ind===G.me"), true, "the player is the independent candidate");
+  assert.equal(g.run("G.camp.hop.D.includes(G.me)||G.camp.hop.R.includes(G.me)"), false, "not entered in a party primary");
+  assert.equal(g.run("inRace(G.camp)"), true);
+  for (let i = 0; i < 4 && !g.run("!!(G.en&&!G.en.seen)"); i++) g.run("tick(1);G.inbox=[];G.cap=4");
+  const body = g.run("(G.E||[]).map(e=>e[1]).join(' ')"); assert.match(body, /independent/);
+  const m = body.match(/independent (\d+(?:\.\d+)?)%|\(independent (\d+(?:\.\d+)?)%\)/); assert.ok(m && +(m[1] || m[2]) > 12, "a credible independent share: " + (m && (m[1] || m[2])));
+});
+
+test("M13 independents are a real force when voters dislike both parties and the candidate is known and organised", () => {
+  const g = newGame("OH", "D", 5); idle(g, 2);
+  const r = g.run(`(()=>{const C=buildContest('seat',2028);const I=Object.assign(freshFor(C.ch,0,'D'),{p:'I',aff:'I',ideo:0});C.ind=I;regCand(C,I);const s=cs(C,I),lo={...s};
+    const t=()=>indT(C,{},C.nom.D||C.hop.D[0],C.nom.R||C.hop.R[0]).t;const a=t();s.nid=95;s.gnd=90;cs(C,C.hop.D[0]).fav=-50;cs(C,C.hop.R[0]).fav=-50;return{a,b:t()}})()`);
+  assert.ok(r.b > r.a * 1.8 && r.b > .35, "name recognition, organisation and a disliked field lift an independent into contention: " + JSON.stringify(r));
+});

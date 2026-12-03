@@ -1,7 +1,7 @@
 // Milestone 8 graphical check of the economy interfaces: Economy tab (nation / state / federal budget), bill-impact panel, Nation map metrics.
 // Usage: NODE_PATH=$(npm root -g) node tools/playtest-m8-econ.js [seed] [state]
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const out = path.join(__dirname, "..", "screenshots", "m8"); fs.mkdirSync(out, { recursive: true });
+const out = path.join(__dirname, "..", "qa", "screenshots", "m8"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), errs = [];
 const SEED = process.argv[2] || "7", ST = process.argv[3] || "OH";
 (async () => {

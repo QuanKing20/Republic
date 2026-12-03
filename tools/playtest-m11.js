@@ -2,7 +2,7 @@
 // never injects relationships, money, experience, accomplishments or election results. It reads state only to LOG what happened.
 // Usage: NODE_PATH=$(npm root -g) node tools/playtest-m7.js [seed] [state] [party] [years]
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const out = path.join(__dirname, "..", "screenshots", "m11-" + (process.argv[7]||"run")); fs.mkdirSync(out, { recursive: true });
+const out = path.join(__dirname, "..", "qa", "screenshots", "m11-" + (process.argv[7]||"run")); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = process.argv[4] || "Democrat", YEARS = +(process.argv[5] || 24), SEAT = process.argv[6] || "Competitive", MODE = process.argv[8] || "climb";
 const firstShots = {};

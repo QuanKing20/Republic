@@ -25,13 +25,14 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
  else if(k=="gov"){C.ch="GOV";C.seat=G.gov;C.dl=h.lean}else{C.ch="PRES";C.seat=G.prs;C.dl=0}
  if(C.seat&&C.seat.P)C.seat=me;const hd=o.npc&&C.seat&&C.seat.P?null:C.seat;let runs=true;if(o.npc&&C.seat&&C.seat.P)C.seat=null;if(hd&&!hd.P){const pr=k=="gov"||k=="pres"?((hd.tm||1)>=2?1:.1*(1-hd.amb)):cl(.011*Math.max(0,hd.yrs-4)+(1-hd.amb)*.05+(hd.sc?.1:0),0,.3);runs=eligible(hd,k)&&hn(hd.id,yr)>pr}C.runs=runs;
  for(const p of["D","R"]){const L=C.hop[p];if(hd&&runs&&hd.p==p&&!hd.P&&hd.aff!="I")L.push(hd);
-  if(!o.npc&&hd&&hd.P&&me.p==p)L.push(me);
-  if(!o.npc&&me.p==p&&!L.includes(me))L.push(me);
+  if(!o.npc&&hd&&hd.P&&me.p==p&&me.aff!="I")L.push(me);
+  if(!o.npc&&me.p==p&&me.aff!="I"&&!L.includes(me))L.push(me);
   const need=(k=="gov"||k=="pres")?(L.length?0:2):(L.length?0:1);
   if(k=="gov"||k=="pres"){for(const x of hopefuls(k,p,3)){if(L.length>=(L.includes(me)||p!=me.p?3:3))break;if(!L.includes(x)&&!(hd&&hd.P&&x===hd))L.push(x)}}
   else{for(let i=0;i<need;i++){const cb=comebacks(p,C.ch,C.st);const c=cb.length&&rnd()<.3?(cb[0].q=.45+cb[0].amb*.4,cb[0]):freshFor(C.ch,C.dl,p);L.push(c)}
    if(L.length==1&&hd&&L[0]===hd&&hn(hd.id,yr+9)<(.1+(hd.sc?.3:0)+Math.abs(hd.ideo)*.1))L.push(freshFor(C.ch,C.dl,p))}
   L.forEach(x=>regCand(C,x))}
+ if(!o.npc&&me.aff=="I"){C.ind=me;C.indN="Independent";regCand(C,me)}
  if(hd&&runs&&hd.aff=="I"&&!hd.P){C.ind=hd;C.indN=hd.pl||"Independent";regCand(C,hd)}
  C.iss=issuesOf(C.st);C.bl=blocsOf(C.st);C.hid={nz:gs()*1.5,ld:gs()*.9,tu:gs()*.8,sw:gs()*1.3,sd:C.id*17+yr};
  [...C.hop.D,...C.hop.R].forEach(x=>cs(C,x));return C}
@@ -45,7 +46,7 @@ function termsOf(C,o={}){const k=C.k,st=o.st||C.st,S=G.S[st]||h0(),D=cand(C,"D")
  if(!o.poll){ex.push(["Late deciders",C.hid.ld],["Turnout",C.hid.tu*(d.gnd-r.gnd)/60])}
  const nz=o.poll?0:(k=="pres"?C.hid.sw+(hn(st.charCodeAt(0)*31+st.charCodeAt(1),C.hid.sd)-.5)*3.4:C.hid.nz);
  return{D,R,x:vs({dl,ci:D.ideo,oi:R.ideo,mood,ps,iD:C.seat===D,iR:C.seat===R,sD:0,sR:0,ex,nz})}}
-function indT(C,x,D,R){const I=C.ind,i=cs(C,I),sa=0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad)+.025*dis+(I.P?.015:0)+(C.seat===I?.04:0),.01,.3),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t,wD:pD/(pD+pR)}}
+function indT(C,x,D,R){const I=C.ind,i=cs(C,I),sa=0,dis=cl(-(cs(C,D).fav+cs(C,R).fav)/60,0,1),t=cl(.012+.0011*i.nid+.0006*i.gnd+.012*A_(i.ad)+.025*dis+.2*dis*i.nid/100*(i.gnd/100+.4)+(I.P?.015:0)+(C.seat===I?.1:0),.01,.62),pD=1/(.2+Math.abs(I.ideo-D.ideo)),pR=1/(.2+Math.abs(I.ideo-R.ideo));return{t,wD:pD/(pD+pR)}}
 function shareOf(C,o={}){const T=termsOf(C,o),d=T.x.sh,P=T.x.P.filter(p=>p[0]!="Campaign money"&&Math.abs(p[1])>.001);let V={D:d/100,R:1-d/100,I:0};
  if(C.ind){const z=indT(C,T.x,T.D,T.R),a=cl(d/100,.005,.995),D0=Math.max(.001,a-z.t*z.wD),R0=Math.max(.001,1-a-z.t*(1-z.wD)),k=(1-z.t)/(D0+R0);V={D:D0*k,R:R0*k,I:z.t}}return{sh:d,P,V,D:T.D,R:T.R}}
 const winP=V=>V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";

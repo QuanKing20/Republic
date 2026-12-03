@@ -1,7 +1,7 @@
-// Graphical playtest: drives the real game in Chromium like a player and saves screenshots to ./screenshots.
+// Graphical playtest: drives the real game in Chromium like a player and saves screenshots to ./qa/screenshots.
 // Usage: node tools/playtest.js   (needs Playwright + Chromium; the game itself needs neither.)
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const out = path.join(__dirname, "..", "screenshots"); fs.mkdirSync(out, { recursive: true });
+const out = path.join(__dirname, "..", "qa", "screenshots"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } });
@@ -11,7 +11,7 @@ const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs
   const adv = async k => { for (let i = 0; i < k; i++) { await p.click("#bar button.big"); await p.waitForTimeout(150); if (await p.locator(".night").count()) { await p.waitForTimeout(1900); if (await p.locator("text=Skip to results").count()) await p.click("text=Skip to results"); if (await p.locator("text=Continue").count()) await p.click("text=Continue"); await p.waitForTimeout(200); } } };
   await p.goto(url); await p.waitForTimeout(400); await shot("setup-opening");
   await p.click("text=New career"); await p.fill("#ng-nm", "Dana Whitfield"); await p.click("#wnext"); await p.click("#wnext");
-  await p.click('[data-g="pt"][data-v="R"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
+  await p.click('[data-g="pa"][data-v="R"]'); await p.click("#wnext"); await p.click('[data-g="bg"][data-v="owner"]'); await p.click("#wnext");
   await p.click('.usmap path[data-id="AL"]'); await p.waitForTimeout(200); await shot("setup-alabama-republican"); await p.click("#wnext"); await p.click("#wnext"); await p.waitForTimeout(500); log.push("started career in Alabama");
   await p.click("text=Got it").catch(() => { }); await p.click("button:has-text('Infrastructure')").catch(() => { }); await p.waitForTimeout(200); await shot("office-first-day", true);
   await p.waitForTimeout(200); await shot("office", true);

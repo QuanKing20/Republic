@@ -1,6 +1,6 @@
 // M12 wizard screenshots + interaction checks (Playwright). Usage: NODE_PATH=$(npm root -g) node tools/shots-wizard.js [W H]
 const { chromium } = require("playwright"), path = require("path"), url = "file://" + path.resolve(__dirname, "../index.html");
-const W = +process.argv[2] || 1920, H = +process.argv[3] || 1080, out = path.resolve(__dirname, "../screenshots/m12/after");
+const W = +process.argv[2] || 1920, H = +process.argv[3] || 1080, out = path.resolve(__dirname, "../qa/screenshots/m12/after");
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H } }), errs = [];
   p.on("pageerror", e => errs.push(e.message)); p.on("console", m => m.type() == "error" && errs.push(m.text()));

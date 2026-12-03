@@ -1,7 +1,7 @@
 // Milestone 6 graphical playtest: a competitive primary and general election, losing office, recovering, and a presidential night.
 // Usage: NODE_PATH=$(npm root -g) node tools/playtest-m6.js   (needs Playwright + Chromium; the game itself needs neither.)
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const out = path.join(__dirname, "..", "screenshots", "m6"); fs.mkdirSync(out, { recursive: true });
+const out = path.join(__dirname, "..", "qa", "screenshots", "m6"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 const EARN = (hi) => `(()=>{const me=G.me;me.acc=[["Schools Investment Act","edu"],["Rental Relief Act","hou"],["Road Repair Act","inf"],["Clinic Funding Act","hlt"],["Wage Floor Act","wel"]].map((x,i)=>({q:i,t:x[0],iss:[x[1]],ch:"SH"}));G.yrs=Math.max(G.yrs,10);me.hi=${hi};me.nid=Math.max(me.nid||0,55);CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p).slice(0,22).forEach(m=>remember(m,"help",90,"playtest setup",0));CHALL.forEach(c=>{const l=G.ld[c];[l.lead,l.min].forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",90,"playtest setup",0)})})})()`;
 (async () => {

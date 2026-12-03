@@ -1,6 +1,6 @@
 // M12 "after" screenshots of the opening and every main tab. Usage: NODE_PATH=$(npm root -g) node tools/shots-after.js [W H]
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const W = +process.argv[2] || 1920, H = +process.argv[3] || 1080, out = path.join(__dirname, "..", "screenshots", "m12", "after"); fs.mkdirSync(out, { recursive: true });
+const W = +process.argv[2] || 1920, H = +process.argv[3] || 1080, out = path.join(__dirname, "..", "qa", "screenshots", "m12", "after"); fs.mkdirSync(out, { recursive: true });
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H } }), errs = [];
   p.on("pageerror", e => errs.push(e.message));

@@ -115,3 +115,11 @@ pt,.pt{border-radius:8px}svg.pt{border:2px solid #b8903a;border-radius:9px;box-s
 .pol .pl{color:#f0d68e;font:600 calc(13.5px*var(--ts)) var(--serif);margin:7px 0 2px;min-height:2.5em}.pol small{color:#7f8ea5;font-size:calc(12px*var(--ts))}
 .seg5{display:inline-flex;gap:3px;background:#101722;border:1px solid #2c3a4f;border-radius:20px;padding:3px}.seg5 button{width:22px;height:22px;border-radius:50%;padding:0;background:#243145;border:0;box-shadow:none}.seg5 button:hover{background:#44546c;filter:none;box-shadow:none}.seg5 button.on{background:var(--gold);box-shadow:0 0 0 2px rgba(201,162,78,.35)}
 .seg5 button:nth-child(1),.seg5 button:nth-child(5){width:26px}
+/* M13 almanac */
+.aly{font:700 22px var(--serif);color:var(--br2);padding:14px 0 4px;border-bottom:1px solid var(--ln);margin-bottom:2px}.aly:first-child{padding-top:2px}
+.ale{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0 9px 8px;border-bottom:1px solid rgba(42,54,71,.55);border-left:2px solid transparent}
+.ale.w3{border-left-color:var(--br);background:linear-gradient(90deg,rgba(201,162,78,.09),transparent 60%)}.ale.w1{opacity:.86}
+.alk{width:28px;height:28px;border-radius:50%;background:var(--pan2);border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;color:var(--br2)}
+.ale.w3 .alk{border-color:var(--br)}
+.alp{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.alp button.sm{padding:2px 9px;font-size:12px;width:auto;min-height:0}
+.chk{display:flex;gap:6px;align-items:center;color:var(--mut);white-space:nowrap}
