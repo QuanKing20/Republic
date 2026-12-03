@@ -1,6 +1,6 @@
 // M12 interaction QA: focus, scroll, persistence, aging, settings, shortcuts. NODE_PATH=$(npm root -g) node tools/qa-m12.js [W H]
 const { chromium } = require("playwright"), path = require("path"), W = +process.argv[2] || 1920, H = +process.argv[3] || 1080;
-const out = path.join(__dirname, "..", "screenshots", "m12", "after"); let bad = 0;
+const out = path.join(__dirname, "..", "qa", "screenshots", "m12", "after"); let bad = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) bad++; };
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: H } }), errs = [];
@@ -16,8 +16,8 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) bad++; 
   await p.click('[data-k="tabFace"]'); await p.focus('[data-g="face"][data-v="2"]'); await p.keyboard.press("Enter");
   ok(await p.evaluate(() => NG.app.face) == 2, "keyboard Enter selects an option");
   // go on: pick Republican, populist, Texas, begin
-  await p.click("#wnext"); await p.click('[data-g="pt"][data-v="R"]'); await p.click('[data-g="idn"][data-v="pop"]');
-  ok((await p.textContent("#bsum")).includes("Style"), "belief summary renders"); await p.click("#wnext"); await p.click("#wnext");
+  await p.click("#wnext"); await p.click('[data-g="pa"][data-v="R"]'); await p.click('[data-g="idn"][data-v="pop"]');
+  ok((await p.textContent("#bsum")).includes("Closest identity"), "belief summary renders"); await p.click("#wnext"); await p.click("#wnext");
   await p.selectOption("#ng-st", "TX"); ok(await p.evaluate(() => NG.st) == "TX", "state dropdown works"); await p.click("#wnext"); await p.click("#wnext"); await p.waitForTimeout(500);
   const app0 = await p.evaluate(() => JSON.stringify(G.me.app)), hdr = await p.textContent(".top .who h2");
   ok(hdr == "Ruth Calloway", "career begins with the chosen name"); ok(await p.evaluate(() => G.me.p) == "R" && await p.evaluate(() => G.home) == "TX", "party and state reach the game");

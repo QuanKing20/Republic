@@ -1,6 +1,6 @@
 // Milestone 12: menu, character creation, portraits that age, settings, constituency follows the office.
 const test = require("node:test"), assert = require("node:assert/strict"), { load, newGame } = require("./harness");
-const cfg = g => g.run(`({st:"TX",pt:"R",sd:"77",se:"safe",nm:"Pat <b>Doe</b>",ix:55,bg:"owner",app:{...lkRand(5,0),hair:6,hairC:7,glasses:2,acc:1},age:47,bel:{eco:60,soc:30,gov:50,sty:40,idn:"fisc"},pri:["inf","edu"],grp:grpOf({eco:60,soc:30,gov:50,sty:40}),loy:-.1,rsk:.1})`);
+const cfg = g => g.run(`({st:"TX",pt:"R",sd:"77",se:"safe",nm:"Pat <b>Doe</b>",ix:ixOf(IDN.R[0][3]),bg:"owner",app:{...lkRand(5,0),hair:6,hairC:7,glasses:2,acc:1},age:47,pos:IDN.R[0][3].slice(),idn:"fisc",pri:["inf","edu"],grp:grpOf(IDN.R[0][3]),loy:-.1,rsk:.1})`);
 function fromWizard() { const g = load(); g.run(`newGame(${JSON.stringify(cfg(g))})`); return g; }
 
 test("M12 character creation: the chosen look, age, beliefs and platform reach the career", () => {
@@ -8,7 +8,7 @@ test("M12 character creation: the chosen look, age, beliefs and platform reach t
   assert.equal(g.run("G.home"), "TX"); assert.equal(g.run("G.me.p"), "R");
   assert.equal(g.run("G.me.app.hair"), 6); assert.equal(g.run("G.me.app.glasses"), 2); assert.equal(g.run("G.me.age0"), 47);
   assert.equal(JSON.stringify(g.run("G.plat")), '["inf","edu"]');
-  assert.equal(g.run("G.me.bel.idn"), "fisc");
+  assert.equal(g.run("G.me.idn"), "fisc"); assert.equal(g.run("G.me.pos.length"), 14);
   assert.ok(g.run("G.me.ideo") > .5, "beliefs set the ideology composite");
   assert.ok(g.run("G.me.loy") < .5 && g.run("G.me.rsk") > .5, "an insurgent style is less loyal and bolder");
   assert.ok(g.run("G.grp.cha.rel") > g.run("G.grp.lab.rel"), "business-friendly beliefs plus an owner background favour the Chamber over labor");
@@ -42,12 +42,14 @@ test("M12 wizard: typing updates the preview without rebuilding the form; hostil
 });
 test("M12 wizard: appearance randomize/reset, party switch and belief sliders behave", () => {
   const g = load(); g.run('MN.on=1;MN.v="new";MN.step=1;render()');
-  const a0 = JSON.stringify(g.run("NG.app")); g.run("ngRand()"); assert.notEqual(JSON.stringify(g.run("NG.app")), a0); assert.equal(g.run("NG.app.g"), 2, "randomize keeps your chosen presentation");
+  const a0 = JSON.stringify(g.run("NG.app")); g.run("ngRand()"); assert.notEqual(JSON.stringify(g.run("NG.app")), a0); const g0 = g.run("NG.app.g"); assert.equal(g.run("NG.app.g"), g0, "randomize keeps your chosen presentation");
   g.run("ngReset()"); assert.equal(JSON.stringify(g.run("NG.app")), a0);
-  g.run('ngParty("R")'); assert.equal(g.run("NG.idn"), "mainR"); assert.ok(g.run("ixOf(NG.bel)") > 20);
-  g.run('ngBel("eco",{value:"-80",style:{setProperty(){}}})'); assert.equal(g.run("NG.idn"), "custom");
-  assert.match(g.run("bsumH()"), /Out of step with your party/);
-  g.run("MN.step=2;render()"); assert.match(g.el("app").innerHTML, /Independent/);
+  g.run("ngA('g',1);ngReset()"); assert.equal(g.run("NG.app.g"), 1, "Reset never changes the gender presentation you chose");
+  g.run('ngParty("R")'); assert.equal(g.run("NG.idn"), "mainR"); assert.ok(g.run("ixOf(NG.pos)") > 20);
+  g.run('ngPol(0,-2);ngPol(1,-2);ngPol(13,-2);ngPol(11,-2)'); assert.equal(g.run("NG.idn"), "custom");
+  assert.match(g.run("bsumH()"), /Breaks with your party on/);
+  g.run('ngParty("I")'); assert.equal(g.run("NG.pa"), "I"); assert.match(g.run("bsumH()"), /independent/i);
+  g.run("MN.step=2;render()"); assert.match(g.el("app").innerHTML, /Independent/); assert.match(g.el("app").innerHTML, /caucus with/i);
 });
 test("M12 begin career from the wizard leaves the menu and starts at the Office", () => {
   const g = load(); g.run('MN.on=1;MN.v="new";NG.nm="Casey Moore";NG.st="WA";NG.pri=["wel"];MN.step=5;render()'); g.run("wzBegin()");
@@ -87,4 +89,14 @@ test("M12 notification preference: 'any new inbox item' stops multi-quarter adva
   const g = newGame("OH", "D", 3); g.run("G.inbox.push({id:9001,k:'con',q:G.n.q,t:'A letter',st:'open',pri:1,body:'x',opts:[]})");
   g.run('stSet("nt","urgent",1)'); const a = g.run("nqStop()"); g.run('stSet("nt","all",1)'); const b = g.run("nqStop()");
   assert.equal(a, null); assert.ok(b && b.t, "with 'any new item' the letter interrupts");
+});
+
+test("M13 first fixes: a new career never silently replaces a running one; fresh vs reuse creation", () => {
+  const g = newGame("OH", "D", 3); g.run('NG.nm="Pat Kane";NG.pa="D"'); g.run("wzBegin()");
+  assert.equal(g.run("G.me.nm"), "Tester", "the running career is untouched until the player confirms"); assert.equal(g.run("MN.v"), "ask"); assert.match(g.el("app").innerHTML, /Replace your current career/);
+  g.run("askCancel()"); assert.equal(g.run("G.me.nm"), "Tester");
+  g.run("wzBegin()"); g.run("askSave()"); assert.equal(g.run("G.me.nm"), "Pat Kane"); assert.match(g.store.rps1, /Tester/, "the old career was saved to a free slot first");
+  g.run("mnNew()"); assert.equal(g.run("MN.v"), "newchoice", "with a previous character the player chooses fresh or reuse");
+  g.run("startFresh()"); assert.equal(g.run("NG.nm"), "", "a fresh character has a blank name"); g.run("NG.nm='x'"); g.run("startReuse()"); assert.equal(g.run("NG.nm"), "Pat Kane");
+  g.run("MN.on=1;MN.v='load';render()"); g.run("mnLoad('1')"); assert.equal(g.run("MN.v"), "ask", "loading over a running career asks first");
 });

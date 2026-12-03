@@ -49,4 +49,5 @@ function sdBackPay(){const sd=G.ex&&G.ex.sd;if(sd&&sd.l=="F"&&G.n.q>(sd.end!=nul
 // NPC members in the federal chambers propose fewer unfunded bills when the deficit is large (fiscal hawks, pay-as-you-go habits)
 const fedBrake=()=>G.F?cl((G.F.def-3.5)/5+(G.F.dpt>110?.15:0),0,.9):0;
 function fedNet(b){const h=h0();let t=0;for(const p of b.p){try{t+=PROV[p.t].stat?PROV[p.t].stat(h,p):0}catch(e){}}return t}
-function npcBill(ch,m){let b=genBill(h0(),m.ideo,m);if(FEDQ(ch))for(let i=0;i<4&&fedNet(b)>0&&rnd()<fedBrake();i++)b=genBill(h0(),m.ideo+gs()*.3,m);return b}
+// federal bills are written against the nation, not Ohio: the wage they react to is the national average (otherwise a state-only repeal re-opens the need and federal raises ratchet every state upward)
+function npcBill(ch,m){const fed=FEDQ(ch),h=h0(),s0=fed?Object.assign(Object.create(h),{mw:Object.values(G.S).reduce((a,x)=>a+x.mw,0)/Object.keys(G.S).length}):h;let b=genBill(s0,m.ideo,m);if(fed)for(let i=0;i<4&&fedNet(b)>0&&rnd()<fedBrake();i++)b=genBill(s0,m.ideo+gs()*.3,m);return b}

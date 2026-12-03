@@ -2,7 +2,7 @@
 // so the Executive and Courts screens can be inspected, then plays a few quarters through the on-screen buttons.
 // Usage: NODE_PATH=$(npm root -g) node tools/playtest-m8-exec.js
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const out = path.join(__dirname, "..", "screenshots", "m8", "exec"); fs.mkdirSync(out, { recursive: true });
+const out = path.join(__dirname, "..", "qa", "screenshots", "m8", "exec"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1440, height: 900 } });

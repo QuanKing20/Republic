@@ -1,7 +1,7 @@
 // Milestone 9 NATURAL playtest: a bot plays several years with the real on-screen controls only (clicks, typed bill text, "Advance").
 // It never edits game state; it reads state only to LOG what the player would see. Usage: NODE_PATH=$(npm root -g) node tools/playtest-m9.js [seed] [state] [party] [quarters]
 const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
-const out = path.join(__dirname, "..", "screenshots", "m9"); fs.mkdirSync(out, { recursive: true });
+const out = path.join(__dirname, "..", "qa", "screenshots", "m9"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 const SEED = process.argv[2] || "7", ST = process.argv[3] || "OH", PARTY = process.argv[4] || "Democrat", Q = +(process.argv[5] || 16);
 (async () => {
