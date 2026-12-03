@@ -53,13 +53,13 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = proce
     }
     await ev(() => { if (document.querySelector("button[onclick=\"cvAct('leave')\"]")) cvAct("leave") }); await nap(60);
   };
-  const workBills = async () => { // Chamber tab: open each of my bills, talk to the committee chair then swing votes
-    await tab("Chamber");
-    const fb = await ev(() => [...document.querySelectorAll("main button[onclick^='focusBill(']")].map(b => b.getAttribute("onclick")));
-    for (const f of fb.slice(0, 2)) {
-      await ev(f); await nap(120);
+  const workBills = async () => { // Office "Your bills" → Open each bill, talk to the committee chair / floor leader then swing votes
+    await tab("Office");
+    const opens = await ev(() => [...document.querySelectorAll("main button[onclick^=\"tab='Legislature';CHV=\"]")].map(b => b.getAttribute("onclick")));
+    for (const o of opens.slice(0, 3)) {
+      await ev(o); await nap(120);
       const ts = await ev(() => [...document.querySelectorAll("main button[onclick^='talk(']")].map(b => b.getAttribute("onclick")));
-      for (const t of ts.slice(0, 3)) { await ev(t); await nap(100); await converse(); await ev(f); await nap(80); }
+      for (const t of ts.slice(0, 3)) { await ev(t); await nap(100); await converse(); await ev(o); await nap(80); }
     }
     await tab("Office");
   };
