@@ -202,6 +202,7 @@ function post(k,o){if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return 
 const openI=()=>G.inbox.filter(i=>i.st=="open").sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
 function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)):null;let res="";
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
+ if(it.k=="sx"){return sxInbox(it,oid,done)}
  if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
  else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
@@ -233,6 +234,7 @@ function expireInbox(){for(const it of G.inbox){if(it.st!="open"||it.due>G.n.q)c
   if(it.k=="ask"){const m=who(it.mid);if(m)remember(m,"slight",-1,`you never answered their request (${it.t})`,0);it.res="You never answered; they noticed."}
   else if(it.k=="con"){const c=G.con.find(x=>x.id==it.cid);if(c&&(G.sal[c.iss]||0)>1)pub("silence",-.5,`${c.nm} wrote about ${CATS[c.iss]} and heard nothing`);it.res="Left unanswered."}
   else if(it.k=="grp"||it.k=="ecn"){G.grp[it.g].rel=cl(G.grp[it.g].rel-1,-100,100);it.res="Left unanswered."}
+  else if(it.k=="sx"){sxExpire(it);it.res=it.res||"Left unanswered."}
   else if(it.k=="camp"){if(it.sub=="atk"&&G.camp){const s=cs(G.camp,G.me);s.fav=cl(s.fav-4,-60,60)}it.res="Left unanswered."}
   else if(it.k=="hear"){it.res="Your staff chose the witnesses."}
   else if(it.k=="sto")storyAct(it,"auto");else if(it.k=="exec"){it.st="open";exAct(it,"auto",1);if(it.st=="open"){it.st="expired";it.res="Passed without action."}}else it.res="Passed without action."}}
@@ -243,7 +245,7 @@ function genAsk(){const c=pch();if(!c||G.off>=1&&G.off<=2||G.inbox.filter(i=>i.k
  if(cand.length&&(G.n.q%2==0)&&rnd()<.5){const m=cand[0];post("ask",{key:"en"+m.id,mid:m.id,sub:"endorse",t:`${m.nm} wants your endorsement`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}), ${m.job}, ${m.obj.t}. ${m.rel>=15?"You have worked well together.":m.rel<=-15?"Relations have been strained.":"You don’t know each other well."}`,why:"An endorsement ties your name to theirs. If they win higher office, they remember who helped; if they stumble, you share the embarrassment.",dl:3,opts:[{id:"yes",l:"Endorse them"},{id:"no",l:"Decline politely"}],pri:1});return}
  const bs=G.bills.filter(b=>b.sp.id!=0&&b.sp.id>0&&b.ch==c&&!G.inbox.some(i=>i.mid==b.sp.id&&i.st=="open")&&b.st!="dead"&&b.st!="law"&&who(b.sp.id)&&!who(b.sp.id).P&&!G.inbox.some(i=>i.bill==b.id&&i.k=="ask"));
  if(bs.length&&rnd()<.55){const b=bs.sort((p,q)=>(who(q.sp.id).amb)-(who(p.sp.id).amb))[0],m=who(b.sp.id),own=V(G.me,bv(b,b.ver[b.ch]||b.p));
-  post("ask",{key:"tr"+b.id,mid:m.id,bill:b.id,sub:"trade",t:`${m.nm} asks you to back “${b.t}”`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}) is sponsoring “${b.t}” (${b.p.map(p=>D(p,h0())).join("; ")}) and is counting votes. Your own instinct: ${own>.3?"you like it":own>-.2?"you’re undecided":"you’d normally oppose it"}.`,why:`A promise to vote yes is binding: keep it and ${m.nm} remembers; break it and word gets around. You can also ask for a trade on your own bills.`,dl:2,opts:[{id:"yes",l:"Promise your vote"},{id:"swap",l:"Agree if they back your bill"},{id:"no",l:"Decline"}]})}}
+  post("ask",{key:"tr"+b.id,mid:m.id,bill:b.id,sub:"trade",t:`${m.nm} asks you to back “${b.t}”`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}) is sponsoring “${b.t}” (${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}) and is counting votes. Your own instinct: ${own>.3?"you like it":own>-.2?"you’re undecided":"you’d normally oppose it"}.`,why:`A promise to vote yes is binding: keep it and ${m.nm} remembers; break it and word gets around. You can also ask for a trade on your own bills.`,dl:2,opts:[{id:"yes",l:"Promise your vote"},{id:"swap",l:"Agree if they back your bill"},{id:"no",l:"Decline"}]})}}
 function genOut(){if(G.n.q%2||rnd()<.35||G.inbox.some(i=>i.k=="run"&&i.st=="open"))return;const h=h0();
  post("run",{key:"run",t:"Supporters urge you to run again",body:`Local party members and a few of your old constituents say ${G.home} deserves better. The next election is ${NEXTY()}. ${h.u>5.5?"Unemployment is high and voters are restless.":h.mood>0?"Voters feel good about the economy, which favors the party in power.":"The mood is sour."}`,why:"You can only return to office by winning an election. Declare early, raise money, and keep your name in the news.",dl:3,opts:[{id:"yes",l:"Announce a run for your old seat"},{id:"no",l:"Stay out of politics for now"}],pri:1})}
 function genCon(){if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)return;const h=h0();let best=null,bw=-1;for(const c of G.con){const w=rnd()*(.6+(G.sal[c.iss]||0)+(G.dl.some(d=>d.cid==c.id&&d.st=="open")?-.5:0));if(w>bw){bw=w;best=c}}

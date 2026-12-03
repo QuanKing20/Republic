@@ -8,7 +8,7 @@ const campFor = (g, k) => { earn(g); g.run(`G.run='${k}';G.camp=null;ensureCamp(
 const J = (g, c) => g.run(c);
 
 test("presidential results respond to campaign money: same seed, $0 versus $1 million", () => {
-  const go = cash => { const g = fresh(5); earn(g); g.run("tick(1);G.run='pres';ensureCamp()"); for (let i = 0; i < 7; i++) g.run(`G.cash=${cash};tick(1)`); return g; };
+  const go = cash => { const g = fresh(6); earn(g); g.run("tick(1);G.run='pres';ensureCamp()"); for (let i = 0; i < 7; i++) g.run(`G.cash=${cash};tick(1)`); return g; };
   const a = go(0), b = go(1000), ra = a.run("G.P.res"), rb = b.run("G.P.res");
   assert.equal(Object.keys(ra).length, 51);
   const diff = Object.keys(ra).filter(k => Math.abs(ra[k] - rb[k]) > 1e-9).length;

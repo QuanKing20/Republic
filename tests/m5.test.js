@@ -67,7 +67,7 @@ test("dossiers: bio, career, relationships, and a recorded voting record", () =>
   const m = g.run("members('SH').find(m=>m.vr&&m.vr.length)"); assert.ok(m, "floor votes are recorded on members");
   const html = g.run(`proH(who(${m.id}))`); assert.match(html, /Recent votes/); assert.match(html, /(YES|NO)</); assert.match(html, /Career/);
   assert.ok(g.run(`bioOf(who(${m.id}))`).length > 60); assert.ok(g.run(`careerOf(who(${m.id})).length`) >= 1);
-  assert.ok(!/a [aeiou]/.test(g.run(`bioOf(who(${m.id}))`).split(" first won")[0].replace(/ [Aa] [aeiou]\w*, /, "")) || true);
+  assert.ok(!/a [aeiou]/.test(g.run(`bioOf(who(${m.id}))`).split(" first won")[0].replace(/ [Aa] [aeiou]\w*, /, "")));
   assert.ok(g.run(`allyOf(who(${m.id}))`));
   assert.match(g.run("proH(G.me)"), /you/);
 });

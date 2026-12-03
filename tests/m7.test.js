@@ -251,7 +251,7 @@ test("laws that pass through the legislature are queued for constitutional chall
   const x = g.run("G.ct.pend.find(p=>p.src=='law')||G.ct.cs.find(c=>c.src=='law')"); assert.ok(x, "the enacted law is open to challenge"); assert.ok((x.refs || []).length >= 1 && x.refs[0][0] == "OH", "tied to the enacted law, not a hypothetical");
 });
 test("saves carry the executive branch and the courts; v7 saves migrate", () => {
-  const g = fresh2(28); quiet(g); tickN(g, 6); const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 9);
+  const g = fresh2(28); quiet(g); tickN(g, 6); const txt = g.run("saveText()"); assert.equal(JSON.parse(txt).v, 10);
   const h = fresh2(28); assert.equal(h.run(`loadText(${JSON.stringify(txt)})`), true);
   assert.deepEqual(h.run("ags('S').map(a=>a.head)"), g.run("ags('S').map(a=>a.head)")); assert.deepEqual(h.run("G.ct.sc.F"), g.run("G.ct.sc.F")); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"));
   tickN(g, 6); tickN(h, 6); assert.equal(h.run("G.ex.ord.length"), g.run("G.ex.ord.length"), "the loaded game continues identically"); assert.equal(h.run("G.ct.cs.length"), g.run("G.ct.cs.length"));

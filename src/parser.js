@@ -2,7 +2,7 @@
 // Bill parser v3: plain English -> validated provisions. Nothing is silently ignored:
 // anything not understood goes to `bad` with a reason; modeling gaps go to `warn`/p.note.
 // Mechanism-specific parsers live in policy.js (PARSERS); this file handles text, numbers, dates and validation.
-const LIM={tax:{inc:[0,20],sal:[0,12],corp:[0,15],prop:[0,4]},taxStep:10,mw:[7.25,30],mwStep:15,regStep:5,spMult:3,maxProv:12,progPC:1200,maxQ:40,maxLen:2000};
+const LIM={tax:{inc:[0,20],sal:[0,12],corp:[0,15],prop:[0,4]},taxStep:10,mw:[7.25,30],mwStep:15,regStep:5,spMult:3,maxProv:12,progPC:1200,maxQ:40,maxLen:2000},LIMF={inc:[5,45],sal:[0,10],corp:[5,40],prop:[0,5]},LIMT=(s,k)=>s.$fed?LIMF[k]:LIM.tax[k];
 const NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fifteen:15,twenty:20};
 const NEG=/\b(do not|does not|did not|don't|doesn't|shall not|must not|should not|cannot|can't|never|no longer|not|without|except|unless|prohibit\w*|forbid\w*|forbidden|outlaw\w*|disallow\w*|halt|prevent\w*|moratorium|ban|bans|banned|stop)\b|\bno (?:new|more|further)\b/;
 const MONTHS="january february march april may june july august september october november december".split(" ");
@@ -77,14 +77,14 @@ function vld(p,x,s,n){ // validate one provision against the running bill state 
  if(n>=LIM.maxProv)return`a bill may contain at most ${LIM.maxProv} provisions`;
  if(p.until!=null&&p.until<=(p.dl||0))return"the expiration date is not after the effective date";
  if(p.len!=null&&(p.len<1||p.len>LIM.maxQ*2))return"duration must be between 1 quarter and 20 years";
- if(p.t=="tax"){const[lo,hi]=LIM.tax[p.k],nv=x.tx[p.k]+p.d;if(Math.abs(nv-s.tx[p.k])>LIM.taxStep+1e-9)return`a single bill may not change a tax by more than ${LIM.taxStep} points`;if(nv<lo-1e-9||nv>hi+1e-9)return`${TX[p.k]} tax would be ${f1(nv)}%, outside the allowed ${lo}–${hi}% range`;x.tx[p.k]=nv;return null}
+ if(p.t=="tax"){const[lo,hi]=LIMT(s,p.k),nv=x.tx[p.k]+p.d;if(Math.abs(nv-s.tx[p.k])>LIM.taxStep+1e-9)return`a single bill may not change a tax by more than ${LIM.taxStep} points`;if(nv<lo-1e-9||nv>hi+1e-9)return`${TX[p.k]} tax would be ${f1(nv)}%, outside the allowed ${lo}–${hi}% range`;x.tx[p.k]=nv;return null}
  if(p.t=="mw"){const nv=x.mw+p.d;if(Math.abs(nv-s.mw)>LIM.mwStep+1e-9)return`a single bill may not change the minimum wage by more than $${LIM.mwStep}`;if(nv<LIM.mw[0]-1e-9||nv>LIM.mw[1]+1e-9)return`minimum wage would be $${f2(nv)}, outside the allowed $${LIM.mw[0]}–$${LIM.mw[1]} range`;x.mw=nv;return null}
  if(p.t=="reg"){const nv=x.reg+p.d;if(Math.abs(nv-s.reg)>LIM.regStep+1e-9)return`regulation can change by at most ${LIM.regStep} points per bill`;if(nv<-1e-9||nv>10+1e-9)return"regulation would leave the 0–10 scale";x.reg=nv;return null}
  if(p.t=="sp"){const nv=x.sp[p.k]+p.d;if(nv<-1e-9)return`cannot cut ${CATS[p.k]} by more than its current funding ($${Math.round(x.sp[p.k])} per person)`;if(nv>LIM.spMult*s.b[p.k])return`${CATS[p.k]} spending may not exceed ${LIM.spMult}× its original level ($${Math.round(LIM.spMult*s.b[p.k])} per person)`;x.sp[p.k]=nv;return null}
  const why=PROV[p.t].val(p,x,s);if(why)return why;
  if(["program","grant","housing","credit"].includes(p.t)){const c=PROV[p.t].stat(s,p);if(x.pc+c>LIM.progPC)return`the bill's new programs would cost $${Math.round(x.pc+c)} per person a year, above the realistic limit of $${LIM.progPC}`;x.pc+=c}
  return null}
-function parse(t,s){const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=false,title=null;
+function parse(t,s,fed){if(fed)s=natView(s);const bad=[],warn=[],all=[];let gdl=null,res=false,hasFund=false,title=null;
  t=String(t||"");if(t.length>LIM.maxLen){return{P:[],bad:[{c:t.slice(0,60)+"…",why:`bill text is longer than ${LIM.maxLen} characters`}],warn,dl:0,fund:{},sup:{full:0,partial:0,unsupported:1},title}}
  const tm=t.match(/^\s*(?:title|name)\s*:\s*([^\n;]+)/i);if(tm){title=tm[1].trim().slice(0,60);t=t.slice(tm[0].length)}
  t=t.toLowerCase().replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d)\s*%/g,"$1 percent").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\b(?=\s*(?:years?|months?|quarters?|points?|percent|million|billion|dollars?))/g,(x,w)=>NUMW[w]);
