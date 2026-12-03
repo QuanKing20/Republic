@@ -44,6 +44,25 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = proce
     if (await p.locator("button:has-text('Introduce bill')").isEnabled().catch(() => false)) { await p.click("text=Introduce bill"); drafted++; await nap(150); }
     await tab("Office");
   };
+  const converse = async () => { // one conversation: ask for a commitment if offered, take any concession option once, then leave
+    for (let k = 0; k < 4; k++) {
+      const ops = await ev(() => [...document.querySelectorAll("button[onclick^='cvAct(']")].map(b => b.getAttribute("onclick")));
+      if (!ops.length) return;
+      const pick = ops.find(o => /ask|yes|give|accept/.test(o)) || ops.find(o => !/leave|thanks/.test(o));
+      if (!pick) break; await ev(pick); await nap(60);
+    }
+    await ev(() => { if (document.querySelector("button[onclick=\"cvAct('leave')\"]")) cvAct("leave") }); await nap(60);
+  };
+  const workBills = async () => { // Chamber tab: open each of my bills, talk to the committee chair then swing votes
+    await tab("Chamber");
+    const fb = await ev(() => [...document.querySelectorAll("main button[onclick^='focusBill(']")].map(b => b.getAttribute("onclick")));
+    for (const f of fb.slice(0, 2)) {
+      await ev(f); await nap(120);
+      const ts = await ev(() => [...document.querySelectorAll("main button[onclick^='talk(']")].map(b => b.getAttribute("onclick")));
+      for (const t of ts.slice(0, 3)) { await ev(t); await nap(100); await converse(); await ev(f); await nap(80); }
+    }
+    await tab("Office");
+  };
   const campaign = async () => { // spend time and money on the campaign through its own buttons
     const sels = ["button[onclick='fund()']", "button[onclick^=\"adBuy('rec'\"]", "button[onclick=\"fieldBuy(1)\"]", "button[onclick=\"appear('s')\"]", "button[onclick=\"outreach()\"]", "button[onclick^='askEnd(']"];
     for (const s of sels) await clickFirst(s);
@@ -64,6 +83,7 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = proce
     const hold = await ev(() => G.me && G.me.nm && ({ ch: G.me.ch, title: (typeof titleOf == "function" ? titleOf(G.me) : "") }));
     if (s.off != lastOff) { say(`== Q${s.q} ${s.y}: ${await hdr()}`); lastOff = s.off; await tab("Office"); await shot(`office-${s.y}`, true); }
     if (i - lastDraft >= 3 && i > 1) { await draft(); lastDraft = i; }
+    if (i > 1) await workBills();
     // keep campaign going when a race is on
     await tab("Elections");
     const opts = await ev(() => [...document.querySelectorAll("main select option")].filter(x => !x.disabled).map(x => x.value));
@@ -85,6 +105,7 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = proce
   }
   await tab("Office"); await shot("final-office", true);
   const fin = await ev(() => ({ off: G.off, nm: G.me.nm, ch: G.me.ch, yrs: G.yrs, ms: G.ms.map(m => m.t), car: (G.me.car || []).map(c => c.t), lost: G.me.lost, apr: Math.round(G.ap), law: (G.me.acc || []).length }));
+  say("MY BILLS " + JSON.stringify(await ev(() => [...(G.done || []), ...(G.arch || [])].concat(G.bills || []).filter(b => b.sp && b.sp.id == G.me.id).map(b => ({ t: b.t, st: b.st, stage: b.stage, ch: b.ch, why: b.why || b.res || b.out })))));
   say("FINAL " + JSON.stringify(fin));
   fs.writeFileSync(path.join(out, "playtest-log.txt"), log.join("\n") + "\nPAGE ERRORS: " + (errs.length ? errs.join("; ") : "none") + "\n");
   console.log(log.join("\n")); console.log("page errors:", errs.length ? errs : "none"); await b.close();
