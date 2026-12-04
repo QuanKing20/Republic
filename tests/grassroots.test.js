@@ -67,3 +67,17 @@ test("loading a save keeps the executive-transition marker so a change of govern
   g.run("G.ex.ch.S=-1"); const x = g.run("saveText()"), t = load();
   assert.ok(t.run(`loadText(${JSON.stringify(x)})`)); assert.equal(t.run("G.ex.ch.S"), -1, "a stale marker is not silently overwritten on load");
 });
+
+test("door-knocking and house meetings do not repeat the same paragraph quarter after quarter", () => {
+  const g = load(); g.run('newGame({st:"OH",pt:"D",sd:8,nm:"T",ix:-40,start:"citizen",pri:["edu","hlt"],se:"comp"})'); g.run("render=function(){}");
+  const sid = g.run("sxOpen().find(s=>s.k=='out').id"), seen = { door: new Set(), meet: new Set() };
+  for (const k of ["door", "meet"]) for (let i = 0; i < 4; i++) { g.run(`G.cap=4;G.sx.st.find(s=>s.id==${sid}).used={}`); seen[k].add(String(g.run(`sxDo(${sid},'${k}')`))) }
+  assert.ok(seen.door.size >= 4, "door-knocking text varies: " + seen.door.size); assert.ok(seen.meet.size >= 4, "house meeting text varies: " + seen.meet.size);
+});
+
+test("campaign offers that are still open on election night are closed, not carried into office", () => {
+  const g = load(); g.run('newGame({st:"OH",pt:"D",sd:8,nm:"T",ix:-40,start:"office",pri:["edu"],se:"comp"})'); g.run("render=function(){}");
+  g.run('G.inbox.push({id:9999,k:"camp",q:G.n.q,due:G.n.q+3,st:"open",t:"A group offers its endorsement",body:"x",sub:"eg"})');
+  g.run("campElection(Y0(),null,0)");
+  assert.equal(g.run("G.inbox.find(i=>i.id==9999).st"), "expired");
+});

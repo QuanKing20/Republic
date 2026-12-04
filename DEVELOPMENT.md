@@ -255,3 +255,12 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Contrast, tooltips (`#tip`, `data-t`), grouped navigation and top-bar chips (`chip`, `slotPips`), new scene art (`sceneArt2/3`), improved portraits, labeled trust meters (`rbar`/`.rb2`), Poll Watch (`src/pollwatch.js`), a real citizen/organizer start (`citizenStart`, `vCit`, `STY.out` options door/meet/fund), a structured searchable guide (`src/help.js`), first-day checklist (`fdOK`). Styles live in `src/ui3.css` (linked last).
 - Tests: `tests/ui18.test.js`. QA: `tools/qa-ui.js`, `tools/qa-citizen.js`, `tools/contrast.js`. Findings and fixes: `docs/UI-AUDIT.md`.
 - Still open: a full graphical playthrough of a citizen career through election; more guide topics as systems grow; further portrait refinement.
+
+## Citizen path, opinion model, Poll Watch, portraits, encyclopedia (2026-12)
+- Opinion model (`src/polling.js`): name recognition, favorability (among those who know you), job approval (office holders only) and ballot support are separate; a citizen is no longer at 50%. Published polls carry pollster, sample, margin of error and house effect; race ratings use the two-party gap. State `G.pw` is optional (no save bump). Research: `docs/research/polling.md`.
+- Citizen arc (`src/grassroots.js`): local fights, county party chair, oppo research, petition (100 signatures, `legal('seat')` reports it), forum, endorsements, `grSworn()` on taking office. Grassroots work adds to `fame()` and the Experience term in `contest.js`.
+- Portraits (`src/paint.js`): new painter behind `lkSvg`; flat renderer kept as `lkSvgFlat`.
+- Encyclopedia (`src/encyc.js`): new categories (citizen path, polls, procedure) and worked examples.
+- Fixes: loading a save no longer overwrote `G.ex.ch` (a stale transition marker made the load/save round trip differ and could skip a change of governor); open campaign offers expire on election night; `a/an` in special-election text; reviewer corrections integrated.
+- Tests: `tests/grassroots.test.js`, `tests/paint.test.js`, `tests/encyc.test.js`, `tests/review-ui19.test.js`.
+- Still open: more local-fight templates; head/jaw variety and expressions in portraits; crosstabs in Poll Watch.

@@ -26,3 +26,8 @@ Driven by direct player feedback. Method: play the graphical build with Playwrig
 - The nation banner is a dotted abstraction of the country, not a map.
 - Citizens who win a seat have a path to office, but a long citizen career (declare, campaign, win, serve) has been simulated, not played through the graphical interface from start to finish.
 - Portraits are procedural vector art. They are more natural than before but are not photographic.
+
+## Second pass (citizen career, portraits, guide)
+- Played a full citizen career in the browser (`tools/qa-career.js`, screenshots in `qa/screenshots/ui/career/`): desk, stories, petition on the Elections tab, declaration, Poll Watch, election night, sworn-in desk. Found and fixed: identical door-knocking and house-meeting paragraphs every quarter; an endorsement offer from the campaign still open after taking office; "a inner suburbs seat"; load/save mismatch of the executive transition marker.
+- Portraits repainted (`qa/screenshots/ui/portraits-painted.png`).
+- Guide expanded to about 60 topics with worked examples.

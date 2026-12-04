@@ -115,7 +115,7 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
   out.push([k=="pres"?`${C.yr} presidential election: ${w.p=="D"?"Democrat":"Republican"} ${w.nm} wins ${Math.max(res.ev.D,res.ev.R)} to ${Math.min(res.ev.D,res.ev.R)} electoral votes`:`${w.nm} (${w.p}${w.ind?", independent":""}) wins the governorship`,body])}
  return won}
 const pchron=t=>{const m=G.me;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>12)m.car.shift()};
-function campElection(yr,out,mood){const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*G.S[m.st].mood+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
+function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*G.S[m.st].mood+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
  if(C&&C.ph=="prim")primResolve(C);
  const R={SH:chamberRace("SH",()=>mood,G.gov.p,sk)};if(yr%4==0&&G.sen.length)R.SS=chamberRace("SS",()=>mood,G.gov.p,sk);R.USH=chamberRace("USH",fm,n.pp,sk);R.USS=chamberRace("USS",fm,n.pp,m=>m.cls==clsOf(yr)&&sk(m));
  const ex=[];
