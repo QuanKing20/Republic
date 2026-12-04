@@ -1,0 +1,69 @@
+// Citizen and organizer careers: separate opinion measures, authored encounters, ballot access, and the road into office.
+const test = require("node:test"), assert = require("node:assert/strict"), { load } = require("./harness");
+const begin = (start = "citizen", seed = 8) => { const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:${seed},nm:"Cit <b>Test</b>",ix:-40,start:"${start}",pri:["edu","hlt"],se:"comp"})`); g.run("render=function(){}"); return g; };
+const PRI = ["speak","pet","coal","press","walk","vol","cap","pledge","story","plan","disc","expl","g1","g2","ed","door","meet","fund","party","adv","paper","proj","inc","end","hit","pos"], FREE = ["disc","deny","pledge","out","story","plan","hit","pos","inc","firm","end"];
+function play(g) { for (let r = 0; r < 3; r++) for (const id of g.run("sxOpen().filter(s=>s.pend).map(s=>s.id)")) {
+  const o = g.run(`(()=>{const s=G.sx.st.find(x=>x.id==${id}),a=sxAskOf(s);return a?a.opts.filter(o=>!o.lock&&o.id!='ign'&&o.id!='go').map(o=>o.id):[]})()`), p = PRI.find(x => o.includes(x));
+  if (p && (g.run("G.cap") >= 1 || FREE.includes(p))) g.run(`sxDo(${id},'${p}')`); } }
+test("opinion: a private citizen has no job approval, only name identification", () => {
+  const g = begin(); assert.equal(g.run("pwJob()"), false); assert.equal(g.run("pwTrue().job"), null);
+  const h = g.run("pollWatchH()"); assert.match(h, /Not applicable/); assert.match(h, /Name identification/); assert.doesNotMatch(h, /NaN|undefined/);
+  g.run("render0()"); const bar = g.el("bar").innerHTML + g.el("app").innerHTML; assert.match(bar, /Name ID/); assert.doesNotMatch(bar, /Job Approval/);
+  const o = load(); o.run('newGame({st:"OH",pt:"D",sd:8,nm:"Sit",ix:-40,start:"office",pri:["edu"],se:"comp"})'); o.run("render0()"); assert.match(o.el("app").innerHTML, /Job Approval/);
+});
+test("opinion: name identification, favorability, job approval and ballot support are separate numbers", () => {
+  const g = begin(); const t = g.run("pwTrue()"); assert.ok(t.nid > 0 && t.nid < 20); assert.ok(Math.abs(t.fav + t.unf + t.nev - 100) < 1e-6, "favorable + unfavorable + never heard = 100");
+  const b0 = g.run("pwBallot()"); g.run("G.me.nid=60;G.me.fav=30"); const b1 = g.run("pwBallot()"), t1 = g.run("pwTrue()");
+  assert.ok(b1.you > b0.you, "better known and better liked means more support"); assert.ok(b1.und < b0.und, "fewer undecided as you become known"); assert.ok(t1.nev < t.nev);
+  assert.ok(b0.und > 20, "an unknown challenger faces many undecided voters"); assert.equal(g.run("pwBallot().prim"), true, "same-party incumbent makes it a primary");
+});
+test("polls: deterministic, published with sample size and margin of error, and use no random numbers", () => {
+  const g = begin(); const r0 = g.run("R"); g.run("G.pw=[];pwRecord()"); assert.equal(g.run("R"), r0, "recording a poll consumes no rnd");
+  const p = g.run("G.pw[0]"); assert.equal(p.n, 400); assert.equal(p.moe, 4.9); assert.ok(p.nid >= 1 && p.und >= 2);
+  const a = g.run("JSON.stringify(G.pw)"); g.run("G.pw=[];pwRecord()"); assert.equal(g.run("JSON.stringify(G.pw)"), a, "same quarter, same poll");
+});
+test("ballot access: a first-time candidate needs petition signatures, and filing is then possible", () => {
+  const g = begin(); g.run("G.n.q=3"); assert.equal(g.run("legal('seat').ok"), false); assert.match(g.run("legal('seat').bar"), /100 valid petition signatures/);
+  g.run("setRun('seat')"); assert.equal(g.run("G.run"), "none"); assert.match(g.run("msg"), /petition signatures/);
+  g.run("G.me.gr.sig=100"); assert.equal(g.run("legal('seat').ok"), true); g.run("setRun('seat')"); assert.equal(g.run("G.run"), "seat");
+});
+test("a local fight: a named leader, a real place, choices that change support, and a lasting record", () => {
+  const g = begin(); const s = g.run("sxOpen().find(s=>s.k=='gra')"); assert.ok(s, "the first local fight exists from day one"); assert.ok(s.pend);
+  const L = g.run(`who(${s.d.lid})`); assert.ok(L && L.id >= 50000 && L.nm); assert.match(g.run("sxStatus(sxOpen().find(s=>s.k=='gra')).k"), /decide/);
+  const sup0 = g.run("sxOpen().find(s=>s.k=='gra').d.sup"); g.run(`sxDo(${s.id},'speak')`); assert.ok(g.run("sxOpen().find(s=>s.k=='gra').d.sup") > sup0);
+  assert.equal(g.run(`sxAskOf(sxOpen().find(s=>s.k=='gra')).opts.find(o=>o.id=='speak').lock`), "already done at this stage");
+  g.run("sxOpen().find(s=>s.k=='gra').d.sup=99"); const gid = g.run("OOG[sxOpen().find(s=>s.k=='gra').d.pk]"), rel0 = g.run(`G.grp.${gid}.rel`), nid0 = g.run("G.me.nid");
+  for (let i = 0; i < 3; i++) g.run("tick(1)");
+  assert.equal(g.run("G.me.gr.acc.length"), 1); assert.equal(g.run("G.me.gr.acc[0].lost"), undefined); assert.ok(g.run(`G.grp.${gid}.rel`) > rel0, "the group remembers"); assert.ok(g.run("G.me.nid") > nid0);
+  assert.ok(g.run(`who(${s.d.lid}).mem.length`) >= 2, "the leader remembers you");
+});
+test("the county party: your answer is remembered by the chair", () => {
+  const g = begin("organizer"); g.run("G.n.q=3;G.me.oo.org=8"); g.run("grTick()"); const s = g.run("sxOpen().find(s=>s.k=='grb')"); assert.ok(s, "an organizer with a base is summoned");
+  const c = s.d.cid, m0 = g.run(`who(${c}).mem.length`); g.run(`sxDo(${s.id},'pledge')`); assert.ok(g.run(`who(${c}).mem.length`) > m0); assert.equal(g.run("G.me.gr.pledged"), 1);
+  assert.equal(g.run(`sxAskOf(G.sx.st.find(x=>x.id==${s.id})).opts.find(o=>o.id=='out').lock`), "you already gave your answer");
+});
+test("opposition research: a false denial costs more than disclosure", () => {
+  const a = begin(), b = begin(); for (const g of [a, b]) { g.run("G.me.nid=30;G.n.q=4;grTick()"); }
+  const sa = a.run("sxOpen().find(s=>s.k=='grc')"), sb = b.run("sxOpen().find(s=>s.k=='grc')"); assert.ok(sa && sb);
+  const f0 = a.run("G.me.fav"); a.run(`sxDo(${sa.id},'disc')`); assert.ok(a.run("G.me.fav") < f0 && a.run("G.me.fav") > f0 - 3, "disclosure costs a little");
+  assert.equal(a.run(`G.sx.st.find(x=>x.id==${sa.id}).open`), 0); b.run(`sxDo(${sb.id},'deny')`); assert.equal(b.run(`G.sx.st.find(x=>x.id==${sb.id}).d.deny`), 1);
+});
+test("a full natural career: build a base, file, win the primary and the general, take office", { timeout: 240000 }, () => {
+  const g = begin("citizen", 8); let won = false;
+  for (let q = 0; q < 18 && !won; q++) {
+    if (g.run("G.off") < 0) { play(g); if (g.run("G.run") != "seat" && q >= 7) g.run("setRun('seat')");
+      if (g.run("G.camp&&!G.camp.dead")) for (const f of ["adBuy(\"rec\",1)", "adBuy(\"rec\",1)", "fieldBuy(1)", "outreach()", "prepDebate()"]) { try { if (g.run("G.cap")>=1 || f.startsWith("adBuy")) g.run(f); } catch (e) {} } }
+    g.run("tick(1)"); won = g.run("G.off") >= 0; }
+  assert.ok(won, "a citizen who builds a real base can win a competitive seat");
+  assert.ok(g.run("G.me.held")); assert.equal(g.run("OFFN()"), "State Representative");
+  assert.ok(g.run("G.cm.SH.some(c=>c.mem.includes(0))"), "committee seat assigned"); assert.ok(g.run("G.bud") >= 8, "an office budget exists");
+  assert.equal(g.run("G.intro"), 1); assert.match(g.run("vOf()"), /First day in office/); assert.ok(g.run("(G.mm||[]).some(m=>/Sworn in/.test(m.kicker))"), "a memorable moment marks it");
+  assert.ok(g.run("G.inbox.some(i=>/people you fought for/.test(i.t))"), "the people who helped expect something");
+  assert.equal(g.run("pwJob()"), true); const t = load(), x = g.run("saveText()"); assert.ok(t.run(`loadText(${JSON.stringify(x)})`)); { const y = t.run("saveText()"); let i = 0; while (i < x.length && x[i] == y[i]) i++; assert.ok(y === x, "save round trip @" + i + " " + x.slice(Math.max(0, i - 150), i + 60) + " ||| " + y.slice(Math.max(0, i - 20), i + 60)); }
+});
+
+test("loading a save keeps the executive-transition marker so a change of governor is still noticed", () => {
+  const g = load(); g.run('newGame({st:"OH",pt:"D",sd:5,nm:"T",ix:-40,start:"office",pri:["edu"],se:"comp"})');
+  g.run("G.ex.ch.S=-1"); const x = g.run("saveText()"), t = load();
+  assert.ok(t.run(`loadText(${JSON.stringify(x)})`)); assert.equal(t.run("G.ex.ch.S"), -1, "a stale marker is not silently overwritten on load");
+});

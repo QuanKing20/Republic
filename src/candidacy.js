@@ -26,6 +26,7 @@ function legal(k){const it=[],key=k=="seat"?({SS:"ss",USH:"ush",USS:"uss"}[pch()
  it.push({t:"Minimum age",have:`${age}`,need:`${m}`,ok:age>=m});
  it.push({t:key=="pres"?"Natural-born citizen, 14 years a resident":key=="uss"?"Citizen for nine years, resident of "+sn(G.home):key=="ush"?"Citizen for seven years, resident of "+sn(G.home):"Resident of "+sn(G.home),have:"met",need:"",ok:true,note:"Your character is a lifelong resident of "+sn(G.home)+"."});
  if(k=="pres"||k=="gov")it.push({t:"Term limits",have:bar&&!ageBar?"barred":"none reached",need:"",ok:!(bar&&!ageBar),note:bar&&!ageBar?bar:""});
+ if(k=="seat"&&G.me.cit&&!G.me.held&&G.off<0){const have=Math.round((G.me.gr&&G.me.gr.sig)||0),need=grSigNeed();it.push({t:"Petition signatures",have:String(have),need:String(need),ok:have>=need,note:have>=need?"Enough valid signatures to file.":"Gather them in the Stories tab: a first-time candidate needs "+need+" valid signatures from voters in the district."});if(have<need)return{ok:false,bar:"you need "+need+" valid petition signatures and have "+have,items:it,sig:1}}
  return{ok:!bar,bar,items:it}}
 // political viability: what the electorate and your party will see. Never a lock.
 function viab(k){if(k=="seat"&&G.off<0&&G.me.cit&&!G.me.held){const o=oo(),al=ooStand().al,nid=Math.round(G.me.nid!=null?G.me.nid:fame()),it=[{t:"Name recognition (% of voters)",have:nid,need:25},{t:"Volunteer organization",have:Math.round(o.org),need:6},{t:"Party colleagues who back you",have:al,need:3},{t:"Campaign funds ($k)",have:Math.round(G.cash),need:10}],fr=it.map(i=>Math.min(1,i.have/i.need)),s=fr.reduce((a,b)=>a+b,0)/fr.length;return{s,lbl:s>=.9?"Strong challenger":s>=.65?"Credible challenger":s>=.4?"Underdog":"Long shot",items:it.map((i,x)=>({...i,fr:fr[x]}))}}
@@ -34,7 +35,7 @@ function viab(k){if(k=="seat"&&G.off<0&&G.me.cit&&!G.me.held){const o=oo(),al=oo
  const fr=items.map(i=>i.need>0?Math.min(1,Number(i.have)/i.need):i.ok?1:0),s=fr.length?fr.reduce((a,b)=>a+b,0)/fr.length:1;
  const lbl=s>=.9?"Strong contender":s>=.65?"Competitive":s>=.4?"Underdog":"Long shot";return{s,lbl,items:items.map((i,x)=>({...i,fr:fr[x]}))}}
 function filingOpen(){return NEXTY()>Y0()||G.n.q%4<1}
-function incOf(k,nx){const s=k=="seat"?(pch()?members(pch()).find(m=>m.P):null):k=="gov"?G.gov:k=="pres"?G.prs:raceSeat(k,nx);return s&&s.nm?s:null}
+function incOf(k,nx){const s=k=="seat"?(pch()?members(pch()).find(m=>m.P):G.off<0?G.leg.filter(m=>!m.P).sort((a,b)=>Math.abs(a.dl-G.me.dl)-Math.abs(b.dl-G.me.dl))[0]:null):k=="gov"?G.gov:k=="pres"?G.prs:raceSeat(k,nx);return s&&s.nm?s:null}
 function fieldOf(k,nx){const C=G.camp;if(C&&C.k==k&&C.yr==nx&&!C.dead)return [...new Set([...C.hop.D,...C.hop.R,C.ind].filter(x=>x&&!x.P&&x!==G.me))];if(k!="gov"&&k!="pres")return[];const out=[];for(const p of["D","R"])for(const x of hopefuls(k,p,3,false))if(x!==G.me&&!out.includes(x))out.push(x);return out}
 // "seat" means the player's actual legislative office, not always the State House.
 function officeFor(k){if(k!="seat")return OFC[k];const c=pch(),key={SS:"ss",USH:"ush",USS:"uss"}[c];return key?OFC[key]:{...OFC.seat,t:c=="SH"?(G.home=="NE"?"Nebraska Legislature":"State House of Representatives"):OFC.seat.t}}

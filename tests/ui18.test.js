@@ -34,7 +34,7 @@ test("citizens are not entered in elections until they declare", () => {
 test("citizen viability lists real, measurable items and never blocks filing", () => {
   const g = begin("citizen"), v = g.run("viab('seat')");
   assert.ok(v.items.length >= 4 && v.items.every(i => i.need > 0)); assert.ok(v.s < .5 && /long shot|underdog/i.test(v.lbl));
-  assert.ok(g.run("legal('seat').ok"), "legal eligibility is the only lock");
+  const lg = g.run("legal('seat')"); assert.ok(lg.sig && /petition signatures/.test(lg.bar), "a first-time candidate needs ballot-access signatures, nothing else bars filing"); g.run("G.me.gr={sig:500,acc:[],ev:{}}"); assert.ok(g.run("legal('seat').ok"), "with the signatures, legal eligibility is the only lock");
 });
 test("citizen game survives save and load without creating people or changing state", () => {
   const g = begin("citizen"); g.run("tick(1)");

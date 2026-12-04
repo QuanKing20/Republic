@@ -27,7 +27,7 @@ function lkRand(seed,g){const r=k=>hs(seed,k+200),n=(k,m)=>Math.floor(r(k)*m),gd
 const lkFace=s=>[{w:46,jw:40,cw:15,t:46,y:164,d:6},{w:52,jw:49,cw:25,t:50,y:158,d:3},{w:50,jw:49,cw:31,t:48,y:160,d:-1},{w:42,jw:37,cw:15,t:42,y:172,d:6},{w:48,jw:34,cw:10,t:46,y:168,d:6}][s%5];
 // Gradient ids must be unique per rendered face: two faces on one page (or one person at two ages) sharing ids would borrow each other's colors.
 const lkHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
-function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,uid="k"+lkHash(JSON.stringify([a,Math.round(age),o.p])),S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,
+function lkSvgFlat(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,uid="k"+lkHash(JSON.stringify([a,Math.round(age),o.p])),S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,
   grey=lkClamp((age-38)/34+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
   cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.35),ec=LK.eye[a.eyeC%6][0],P=o.p,tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
   w=f.w*(fem?.93:mas?1.04:1),jw=f.jw*(fem?.88:mas?1.1:1),cw=f.cw*(fem?.85:mas?1.1:1),t=f.t,cy=f.y,cdp=f.d,cx=100,sh=lkBlend(S[2],"#000000",.0);
@@ -128,6 +128,8 @@ function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.a
  s+=`<rect width="200" height="240" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10"/>`;
  const h=Math.round(sz*1.2);return`<svg class="pt ${o.cls||""}" width="${sz}" height="${h}" viewBox="24 14 152 188" role="img" aria-label="${esc(o.nm?"Portrait of "+o.nm:"Portrait")}">${s}</svg>`}
 // ---- who looks like what: the player's chosen look, or a stable one derived from an NPC's id
+// The flat vector renderer above is kept for reference and as a fallback; portraits are painted by paint.js.
+function lkSvg(a,o){return typeof lkPaint=="function"?lkPaint(a,o):lkSvgFlat(a,o)}
 const lkCache=new Map();
 function lookOf(m){if(m.P&&m.app)return m.app;if(m.ap2)return m.ap2;const id=m.id||0,k=id+(isF(m)?"f":"m");let a=lkCache.get(k);if(!a){a=lkRand(id*7+13,isF(m)?0:2);lkCache.set(k,a)}return a}
 function ageFor(m){if(m.agx!=null)return m.agx;if(m.P&&m.age0!=null)return m.age0+Math.floor(((G&&G.n&&G.n.q)||0)/4);return ageOf(m)}

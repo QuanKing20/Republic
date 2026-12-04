@@ -273,7 +273,7 @@ STY.con={gap:3,title:s=>`${sxWho(s,"c").nm} is stuck at ${sxWho(s,"a").nm}`,
 // Persistent state lives in G.me.oo {org: volunteer/party organization, gnd/end: stock waiting for the next campaign, roles, adv: advocacy coalition, brd: board seat, proj: finished projects}
 const OOG={edu:"tea",hlt:"hos",wel:"sen",hou:"ten",inf:"cha"},OUTK=["out","spe"],oo=()=>G.me.oo||(G.me.oo={org:0,gnd:0,end:0,roles:[],proj:0,adv:null,brd:null});
 // push a gain into the live campaign if one exists; otherwise bank it for the next one (nid/fav live on the person between campaigns)
-function ooC(k,v){const C=G.camp,me=G.me,o=oo();if(C&&!C.dead){const s=cs(C,me);s[k]=k=="end"?Math.min(3,s[k]+v):cl(s[k]+v,k=="fav"?-60:0,k=="fav"?60:100)}else if(k=="nid")me.nid=cl((me.nid||fame())+v,3,98);else if(k=="fav")me.fav=cl((me.fav||0)+v,-60,60);else o[k]=(o[k]||0)+v}
+function ooC(k,v){const C=G.camp,me=G.me,o=oo();if(k=="nid"&&v>0){const cur=C&&!C.dead?cs(C,me).nid:(me.nid!=null?me.nid:fame());v*=cl((100-cur)/75,.1,1.2)}if(C&&!C.dead){const s=cs(C,me);s[k]=k=="end"?Math.min(3,s[k]+v):cl(s[k]+v,k=="fav"?-60:0,k=="fav"?60:100)}else if(k=="nid")me.nid=cl((me.nid||fame())+v,3,98);else if(k=="fav")me.fav=cl((me.fav||0)+v,-60,60);else o[k]=(o[k]||0)+v}
 function ooOrg(v){const o=oo();o.org=cl(o.org+v,0,40);ooC("gnd",v*1.4)}
 function ooStand(){const me=G.me,o=oo(),own=CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p),al=own.filter(m=>m.rel>=8).length;let poll="";
  try{const C=G.camp;if(C&&!C.dead&&inRace(C)){const x=pollOf(C),mine=me.p=="D"?x.sh:100-x.sh;poll=` A poll today would put you at ${Math.round(mine)}% in the race for ${C.k=="gov"?"governor":C.k=="pres"?"president":"the "+kn(C.k)}.`}}catch(e){}
@@ -287,7 +287,7 @@ function ooTick(){const me=G.me;if(!me||!me.oo)return;const o=me.oo;o.org*=.94;
 // The seat in the player's own district belongs to an incumbent; standing is earned through the same out-of-office work as a comeback (oo*), then a real candidacy.
 function citizenStart(k){const me=G.me,h=G.S[G.home],i=G.leg.indexOf(me),pp=me.dst;if(i<0)return;
  const inc=Object.assign(mem(h,G.pid++,null,{...pp}),{yrs:2+Math.floor(rnd()*7)});G.leg[i]=inc;
- G.off=-1;G.run="none";G.intro=0;G.cap=3;G.bud=0;G.stf=0;me.cit=k=="organizer"?2:1;me.hi=0;me.nid=k=="organizer"?13:5;me.fav=0;me.lost=0;
+ G.off=-1;G.run="none";G.intro=0;G.cap=3;G.bud=0;G.stf=0;IX=null;organize("SH");me.cit=k=="organizer"?2:1;me.hi=0;me.nid=k=="organizer"?13:5;me.fav=0;me.lost=0;
  const o=oo(),dk=DK.find(x=>x.k==(pp&&pp.ar))||DK[1],pk=(G.plat||[]).map(x=>OOG[x]).filter(Boolean)[0]||"lab";
  if(k=="organizer"){o.org=9;o.adv={g:pk,n:0};G.grp[pk].rel=cl(G.grp[pk].rel+14,-100,100)}
  G.cash=k=="organizer"?4:1}
@@ -321,11 +321,11 @@ STY.out={gap:2,once:0,title:s=>"Out of office: what now?",
    remember(gv,"note",-.5,"you asked for an appointment and were turned down",0);return"The governor’s staff said there is no opening for you now."}
   if(oid=="paper"){if(!sxSlot())return false;const j=sxJr(s.cast.j.id);remember(j,"help",2,"ran your column",0);ooC("nid",1.2);pub("press",.3,"You wrote for the local paper while out of office");return`${j.nm} ran your column and noted your name.`}
   if(oid=="door"){if(!sxSlot())return false;const dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],pk=dk.pri[0];ooOrg(1.2);ooC("nid",1.6+Math.min(1.6,o.org*.07));(G.con||[]).slice(0,3).forEach(c=>{c.mood=Math.min(2,(c.mood||0)+.3)});
-   return `You spent your evenings walking ${me.dst?me.dst.nm:"the district"}, a ${dk.n} area. People mostly raised ${CATS[pk]}, and a few promised to put up a sign. Name recognition rises, and volunteers who walked with you stayed on.`}
+   return `You spent your evenings walking ${me.dst?me.dst.nm:"the district"}, ${/^[aeiou]/i.test(dk.n)?"an":"a"} ${dk.n} area. People mostly raised ${CATS[pk]}, and a few promised to put up a sign. Name recognition rises, and volunteers who walked with you stayed on.`}
   if(oid=="meet"){if(!sxSlot())return false;const dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],pk=(G.plat||[])[0]||dk.pri[0],g=G.grp[OOG[pk]];if(g)g.rel=cl(g.rel+2.5,-100,100);ooC("nid",1.4);ooC("fav",.8);ooOrg(.8);
    return `You hosted a house meeting on ${CATS[pk]}. About thirty neighbors came, argued about it, and left with your name and phone number.${g?` The ${GNAME(OOG[pk])} noticed.`:""}`}
   if(oid=="fund"){if(!sxSlot())return false;const p=cl(.45+.02*o.org+.04*st.al+.002*fame(),.2,.9);
-   if(rnd()<p){const amt=Math.round(1+o.org*.18+st.al*.5+rnd()*2);G.cash+=amt;return `Friends, neighbors and a few small donors gave $${amt}k at a kitchen-table fundraiser.`}
+   if(rnd()<p){const amt=Math.round(1+o.org*.18+st.al*.5+(me.nid||fame())*.05+rnd()*2);G.cash+=amt;return `Friends, neighbors and a few small donors gave $${amt}k at a kitchen-table fundraiser.`}
    G.cash+=1;return "The evening raised only $1k. People like you, but most have never given to a campaign."}
 return""},auto:()=>"The quarter passed quietly."};
 

@@ -11,7 +11,7 @@ function mkSec(l,id,p,dl){const m=Object.assign(nmem(dl||0,p),{now:AGT[l][id],ag
 function exInit(){const E=G.ex=G.ex||{ag:{F:[],S:[]},ord:[],oid:1,em:{},dis:[],nom:[],nid:1,cr:[],bud:{},pr:[],ch:{},aid:{y:0,n:0}};
  for(const l of["F","S"]){const fresh=!E.ag[l].length;if(fresh)E.ag[l]=AGD.map(a=>({id:a[0],lv:l,iss:a[2],head:null,stf:60,mor:62,perf:62,bk:0,err:.2,hx:0,bud:1,ov:0,lq:-9}));const c=chief(l);
   // only a brand-new government is staffed here: a vacancy in a running one stays a vacancy (loading a save must never invent a person or consume the random stream)
-  for(const a of E.ag[l]){if(fresh)a.head=mkSec(l,a.id,c.p,c.dl||0).id;else if(a.head&&!who(a.head))a.head=null}E.ch[l]=c.id||0}}
+  for(const a of E.ag[l]){if(fresh)a.head=mkSec(l,a.id,c.p,c.dl||0).id;else if(a.head&&!who(a.head))a.head=null}if(fresh||E.ch[l]===undefined)E.ch[l]=c.id||0}}
 // ---- agencies: budget comes from the laws actually in force; staffing, morale and the head's competence set performance
 function agBud(l,a){if(!CATS[a.iss])return 1;const s=h0(),b=s.b[a.iss]||1;let d=0;for(const L of s.laws||[]){if(L.st!="active"||/^\[Federal/.test(L.title)!=(l=="F"))continue;for(const it of L.items)if(it.st=="active"&&it.p.t=="sp"&&it.p.k==a.iss)d+=it.p.d}return cl(1+d/b,.4,2)}
 function agStep(l,a){const h=headOf(a),c=chief(l),bud=agBud(l,a);a.bud=bud;const cmp=h?h.cmp??.5:.35,al=h?1-Math.min(1,Math.abs(h.ideo-c.ideo)/1.6):.5;
