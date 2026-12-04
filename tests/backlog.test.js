@@ -58,3 +58,31 @@ test("elec.night: a landslide jurisdiction (District of Columbia, lean 78) never
   assert.ok(r.b === .5, "strongly Republican share is floored: " + r.b);
   assert.ok(Math.abs(r.v - 1) < 1e-9, "vote fractions sum to one");
 });
+test("BL-022: a special-election candidacy lapses when the player is already back in office, so they are never seated twice", () => {
+  const g = newGame("OH", "D", 61); g.run("render=function(){};lbills=function(){}");
+  const r = JSON.parse(g.run(`(()=>{G.n.q=8;const t=STY.spe.mk();if(!t)return JSON.stringify({err:'no story'});t.d.run=1;t.t0=0;
+   const before=members('SH').filter(m=>m.P).length;STY.spe.step(t);
+   return JSON.stringify({before,after:members('SH').filter(m=>m.P).length,run:t.d.run,off:G.off,meSeats:members('SH').filter(m=>m===G.me).length})})()`));
+  assert.equal(r.err, undefined); assert.equal(r.before, 1); assert.equal(r.after, 1, "the player still holds exactly one seat"); assert.equal(r.run, 0, "the candidacy lapsed");
+  assert.equal(g.run("members('SH').filter(m=>m.id==G.me.id).length"), 1);
+});
+test("BL-024: justices never become candidates for another office", () => {
+  const g = newGame("OH", "D", 62); g.run("render=function(){}");
+  const r = JSON.parse(g.run(`(()=>{const j=Object.values(pool()).concat(G.ct.sc.F.map(who)).find(m=>m&&m.jlv);if(!j)return JSON.stringify({err:'no justice'});j.amb=.99;j.hi=3;j.yrs=20;j.out=null;
+   return JSON.stringify({id:j.id,elig:['pres','gov','uss','ush'].map(k=>eligible(j,k)),hop:['pres','gov'].map(k=>hopefuls(k,j.p,200,false).includes(j))})})()`));
+  assert.equal(r.err, undefined); assert.deepEqual(r.elig, [false, false, false, false]); assert.deepEqual(r.hop, [false, false]);
+});
+test("BL-028: a U.S. Representative keeps the same district after saving and loading", () => {
+  const { Bot } = require("../tools/qa/play/bot"), { STRATEGIES } = require("../tools/qa/play/strategies");
+  const S = STRATEGIES.congress, bot = new Bot({ st: "TX", pt: "R", sd: 122, start: S.start, se: S.se || "comp" }, { label: "t", controlled: S.controlled }); if (S.setup) S.setup(bot);
+  for (let i = 0; i < 4 && bot.g.run("G.off") != 4; i++) { try { S.quarter(bot, i); } catch (e) {} bot.tick(); }
+  assert.equal(bot.g.run("G.off"), 4, "the scenario seats the player in the U.S. House");
+  const before = bot.g.run("JSON.stringify(G.me.dst)"); bot.g.run("loadText(saveText())");
+  assert.equal(bot.g.run("JSON.stringify(G.me.dst)"), before);
+});
+test("BL-029: building a story's cast list does not change saved state", () => {
+  const g = newGame("OH", "D", 63); g.run("render=function(){};lbills=function(){}");
+  const r = JSON.parse(g.run(`(()=>{const j=G.sx.jr[0],b=sxNewBiz(G.home,0);j.mem=[{q:1,k:'help',w:3,t:'x',b:0}];j.rel=0;b.rel=0;b.mem=[{q:1,k:'help',w:3,t:'x',b:0}];
+   const s0=JSON.stringify([j.rel,b.rel]);sxEnt({k:'j',id:j.id});sxEnt({k:'b',id:b.id});return JSON.stringify({s0,s1:JSON.stringify([j.rel,b.rel])})})()`));
+  assert.equal(r.s1, r.s0);
+});

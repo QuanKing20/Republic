@@ -400,7 +400,7 @@ STY.spe={gap:6,once:0,title:s=>"Special election: "+(who(s.d.mid)?who(s.d.mid).n
   const t=sxMake("spe",G.home,{p:{k:"p",id:m.id}},{mid:m.id,run:0,bk:0,why},`${m.nm} (${m.p}), who represents ${dAn(m.ar?DK.find(k=>k.k==m.ar).n:"district")} seat in the ${CHN.SH}, ${why}. The governor has called a special election in two quarters. The seat leans ${m.dl>0?"Democratic":"Republican"} by ${Math.abs(Math.round(m.dl))} points, and turnout in specials is low, so organization counts for more than name recognition.`,{});
   sxLog(t,`Special election called for ${m.nm}’s seat`);news(`Special election to replace ${m.nm}`,`${m.nm} ${why}. Both parties are looking for nominees.`);return t},
  urgent:()=>false,
- step(s){const d=s.d,m=who(d.mid);if(!m){sxEnd(s,"The seat was filled by the regular cycle.");return}if(G.n.q-s.t0<2)return;
+ step(s){const d=s.d,m=who(d.mid);if(!m){sxEnd(s,"The seat was filled by the regular cycle.");return}if(G.n.q-s.t0<2)return;if(d.run==1&&G.off>=0){d.run=0;sxLog(s,"You returned to office by another route, so your candidacy in this special election lapsed.")}
   const me=G.me,o=oo(),dl=m.dl||0,i=members("SH").indexOf(m),par=m.p,oth=par=="D"?"R":"D",wp=d.run==1?me.p:par,W=wp==me.p&&d.run==1?me:nmem(dl,wp,{dl,ar:m.ar,inc:1,ind:0,nm:""}),L=sxPerson(dl,wp=="D"?"R":"D");L.nid=20+rnd()*25;
   const nm=d.run==1?me:W,s1=me.p=="D"?1:-1,Dc=wp=="D"?W:L,Rc=wp=="D"?L:W,al=ooStand().al,
    ex=d.run==1?[["Name recognition",s1*1.8*((me.nid||fame())-L.nid)/100],["Organization",s1*cl(o.org*.14,0,2.6)],["Endorsements",s1*cl(al*.22,0,2)],["Record and reputation",s1*cl((me.fav||0)/20+(me.acc||[]).length*.3-.4*(me.lost||0),-2,3)]]:[["Party organization",(wp=="D"?1:-1)*d.bk*.9]],

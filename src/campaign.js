@@ -44,7 +44,7 @@ function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor"
  alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null}
 // eligibility: constitutional age, executive term limits (two terms as governor in a row; two elected presidential terms for life), one executive office at a time
 const MINAGE={seat:21,ss:25,ush:25,uss:30,gov:30,pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
-function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);const age=ageOf(m);if(age<MINAGE[k])return false;
+function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;
  if(k=="pres"){if((m.pt||0)>=2||(m===G.prs&&(m.tm||1)>=2))return false}
  if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=2)return false;if(m.now=="Governor"&&m!==G.gov)return false}
  return true}

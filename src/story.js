@@ -31,8 +31,8 @@ function sxNewBiz(st,ind){const X=G.sx,s=G.S[st],b={id:"B"+X.bid++,nm:pick(BN1)+
 // ---- entities in a story cast
 const CAST_ICON={p:"people",b:"coin",j:"mic",g:"flag",a:"office"};
 function sxEnt(c){if(!c)return null;if(c.k=="p"){const m=who(c.id);return m?{nm:m.nm,o:m,rel:m.rel,sub:m.now||m.job||"",p:m.p}:{nm:c.nm||"a former official",sub:"",o:null}}
- if(c.k=="b"){const b=sxBiz(c.id);return b?{nm:b.nm,o:b,rel:relOf(b),sub:`${b.ceo}, ${IND[b.ind][1].toLowerCase()} · ${sn(b.st)}`}:{nm:c.nm||"a company",o:null,sub:""}}
- if(c.k=="j"){const j=sxJr(c.id);return j?{nm:j.nm,o:j,rel:relOf(j),sub:`${OUT[j.out].n} · ${j.beat} reporter`}:{nm:"a reporter",o:null,sub:""}}
+ if(c.k=="b"){const b=sxBiz(c.id);return b?{nm:b.nm,o:b,rel:relPeek(b),sub:`${b.ceo}, ${IND[b.ind][1].toLowerCase()} · ${sn(b.st)}`}:{nm:c.nm||"a company",o:null,sub:""}}
+ if(c.k=="j"){const j=sxJr(c.id);return j?{nm:j.nm,o:j,rel:relPeek(j),sub:`${OUT[j.out].n} · ${j.beat} reporter`}:{nm:"a reporter",o:null,sub:""}}
  if(c.k=="g")return{nm:GNAME(c.id),o:null,rel:(G.grp[c.id]||{}).rel||0,sub:"interest group"};
  if(c.k=="a"){return{nm:(AGT[c.l]||{})[c.id]||c.id,o:null,rel:0,sub:c.l=="F"?"federal agency":"state agency"}}return{nm:c.nm||"?",o:null,sub:""}}
 function sxRem(c,k,w,t){const e=sxEnt(c);if(!e)return;if(c.k=="g"){const g=G.grp[c.id];if(g)g.rel=cl(g.rel+w,-100,100);return}if(e.o)remember(e.o,k,w,t,0)}

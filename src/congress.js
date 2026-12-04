@@ -210,8 +210,9 @@ function runOpts(nx){const o=[],c=pch(),me=G.me,add=(k,l)=>{const r=ready(k);o.p
  if(govUpC(G.home,nx))add("gov","Governor");if(nx%4==0)add("pres","President");o.push(["none","Not running"]);return o}
 
 // the player's constituency follows the office (M12 fix): own legislative district, a congressional or senate district, a whole state, or the nation
-function refreshDist(){const me=G.me;if(!me||!me.P||G.off<0||!G.S[G.home])return;
+function refreshDist(keep){const me=G.me;if(!me||!me.P||G.off<0||!G.S[G.home])return;
  if(!me.dst0&&me.dst&&!me.dst.lv)me.dst0={...me.dst,dl:me.dl!=null?me.dl:me.dst.dl,ar:me.ar};
+ if(keep&&me.dst)return;/* loading a save keeps the district assigned when the player was seated; it is only derived for saves that have none */
  const o=G.off,h=G.S[G.home],c=pch(),sm=c&&c!="SH"?members(c).find(m=>m.P):null;let d;
  if(o==0){if(me.dst0&&me.dst&&me.dst.lv){me.dst={...me.dst0};me.dl=me.dst0.dl;me.ar=me.dst0.ar}return}
  if(sm&&(o==3||o==4)){const k=DK.find(x=>x.k==sm.ar)||DK[1];d={ar:k.k,dl:sm.dl,inc:k.inc,ind:k.ind[(sm.dist||0)%k.ind.length],nm:k.nm[(sm.dist||0)%k.nm.length],no:sm.dist||1,lv:o}}
