@@ -31,7 +31,7 @@ Update this table when you start or finish a stream of work. A stream is claimed
 
 | Stream | Owner | State |
 | --- | --- | --- |
-| Portrait art (AI-painted library, `tools/portraits_ai/`, `src/pface.js`) | Claude Code, Session 1 | Code integrated; library generation and curation in progress |
+| Portrait art (AI-painted library, `tools/portraits_ai/`, `src/pface.js`) | Claude Code, Session 1 | Paused by the owner (2026-12-04): code integrated and dormant, shipped SVG portraits stay in use; generation stopped at about 60 of 100 bases |
 | Gameplay depth (negotiation, amendments, committees, rivalries, executive roles) | Claude Code, Session 1 | Ongoing |
 | QA infrastructure, diagnostics, test frameworks, reproducible reports | Claude Code, Session 2 | Ongoing |
 | Community projects, crew, grassroots corrections | ChatGPT (reviewed by Claude Code) | Merged in #28 |

@@ -83,7 +83,8 @@ test("BUG5: executive orders whose provisions have ended are marked expired, not
   assert.ok(!g.run("G.ex.ord.filter(x=>x.st=='active').some(x=>x.nm=='Short test order')"));
   // a long order stays active
   g.run("mkOrder('S',{nm:'Long test order',doc:'ultra',key:'reg',P:()=>[{t:'reg',d:1,len:12,o:1}],proc:0,ag:'com',dir:.5,g:[]})"); tickN(g, 4);
-  assert.equal(g.run("G.ex.ord.find(x=>x.nm=='Long test order').st"), "active");
+  // a court may strike a long order down (that is its own status); what must never happen is that it is marked expired while its provisions still run
+  const st = g.run("G.ex.ord.find(x=>x.nm=='Long test order').st"); assert.ok(st == "active" || st == "struck", "status " + st);
 });
 
 // ================= Part B: bug 6 and the economic engine

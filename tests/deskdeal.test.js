@@ -69,3 +69,9 @@ test("the desk panel reports the implementing department's capacity", () => {
   g.run("agOf('S','inf').perf=80");
   assert.match(g.run(`deskH(G.bills.find(b=>b.id==${bid}))`), /can carry it out/);
 });
+test("the President's legislative program lists both chambers of Congress and renders", () => {
+  const g = newGame("OH", "D", 39); g.run("render=function(){};lbills=function(){};scandal=function(){};G.bills=[];G.off=2;syncSeat();setExec('pres',G.me)");
+  const h = g.run("progH('F')");
+  assert.match(h, /U\.S\. House/); assert.match(h, /U\.S\. Senate/); assert.match(h, /The President cannot introduce a bill/);
+  assert.ok(g.run("vX()").length > 1000);
+});
