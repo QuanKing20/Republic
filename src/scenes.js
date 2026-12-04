@@ -81,7 +81,7 @@ function sceneArt(kind,seed=1){const W=1200,H=240,wall="#16202e";let b="",d="";
 function sceneH(kind,kick,title,text,who,seed){return`<div class="scene" data-k="${kind}">${sceneArt(kind,seed||3)}<div class="cap"><div><small>${kick}</small><h2>${title}</h2>${text?`<p>${text}</p>`:""}</div>${who?`<div class="who2">${who}</div>`:""}</div></div>`}
 // UI completion pass: banners whose art says what the section is. Focal art lives on the right half (the left half carries the title on a calm panel).
 function sceneArt2(kind,seed=1){const W=1200,H=240;let b="",d="";
- if(kind=="chamber"){ // a legislature: two parties facing each other across an aisle, rostrum at the centre
+ if(kind=="chamber"){ // a legislature: two parties facing each other across an aisle, rostrum at the center
   d=`<linearGradient id="chm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2640"/><stop offset="1" stop-color="#0b1019"/></linearGradient><radialGradient id="chl" cx=".75" cy=".95" r=".6"><stop offset="0" stop-color="#e6c878" stop-opacity=".25"/><stop offset="1" stop-color="#e6c878" stop-opacity="0"/></radialGradient>`;
   const cx=900,cy=215,rows=[[58,13],[84,19],[110,25],[136,31],[162,37]];let seats="";
   rows.forEach(([r,n],ri)=>{for(let k=0;k<n;k++){const a=Math.PI*(.05+.9*k/(n-1)),x=cx-Math.cos(a)*r*1.9,y=cy-Math.sin(a)*r*.95,left=k<(n-1)/2,c=left?(hs(seed,ri*40+k)<.1?"#d0605a":"#5d8fd4"):(hs(seed,ri*40+k+500)<.1?"#5d8fd4":"#d0605a");seats+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3.6+ri*.4).toFixed(1)}" fill="${c}" opacity="${(.55+ri*.09).toFixed(2)}"/>`}});

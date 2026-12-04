@@ -1,7 +1,7 @@
 // Republic — Milestone 12: main menu, character creation, load screen, settings, keyboard shortcuts, scroll/focus-safe rendering.
 // Classic script; shares the global scope. Everything here is offline and procedural.
 // ---- settings (kept in localStorage "rpsSet"; applied to <body> and CSS variables)
-const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1};
+const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1,pf:1};
 let ST=(()=>{try{return Object.assign({},STD,JSON.parse(localStorage.getItem("rpsSet")||"{}"))}catch(e){return{...STD}}})();
 function stApply(){const d=typeof document!="undefined"?document:null;if(!d||!d.documentElement||!d.documentElement.style||!d.body)return;
  const r=d.documentElement;r.style.setProperty("--ts",ST.ts/100);const w=typeof window!="undefined"&&window.innerWidth||1920,auto=ST.au?Math.max(1,Math.min(1.4,w/1920)):1;const z=+(ST.sc/100*auto).toFixed(3);d.body.style.zoom=z;r.style.setProperty("--z",z);d.body.classList.toggle("rm",!!ST.rm||!ST.fx)}
@@ -45,12 +45,12 @@ function navUp(){const e=$("wnav");if(e)e.innerHTML=navH()}
 // ---- appearance
 const swC={sk:i=>LK.skin[i][1],hairC:i=>LK.hair[i][1],eyeC:i=>LK.eye[i][0],clothC:i=>LK.cloth[i][0]};
 const swL={sk:i=>"Skin tone "+(i+1),hairC:i=>LK.hair[i][2],eyeC:i=>LK.eye[i][1],clothC:i=>LK.cloth[i][1]};
-function ngA(k,v){NG.app[k]=v;if(k=="g"){ngPreset(0);return}wzMark(k,v);pvUp()}
+function ngA(k,v){NG.app[k]=v;if(PFKEYS[k]&&pfOn()&&!NG.pl)delete NG.app.pid;if(k=="g"){ngPreset(0);return}wzMark(k,v);pvUp()}
 function ngAge(el){NG.age=+el.value;const l=$("ng-agev");if(l)l.textContent=NG.age;el.style.setProperty("--p",(el.value-el.min)/(el.max-el.min)*100+"%");pvUp()}
 function ngNm(el){MN.wip=1;NG.nm=el.value;const b=$("wnext");if(b)b.disabled=!NG.nm.trim();pvUp()}
 function ngName(){NG.n++;NG.nm=rndName(NG.app.g,NG.n);const i=$("ng-nm");if(i)i.value=NG.nm;navUp();pvUp()}
-function ngRand(){NG.n++;const g=NG.app.g;NG.app=lkRand(NG.seed0+NG.n*131,g);stpUp();pvUp()}
-function ngReset(){const g=NG.app.g;NG.app=lkRand(NG.seed0,g);stpUp();pvUp()}
+function ngRand(){NG.n++;const g=NG.app.g;NG.app=lkRand(NG.seed0+NG.n*131,g);NG.pl=0;stpUp();pvUp()}
+function ngReset(){const g=NG.app.g;NG.app=lkRand(NG.seed0,g);NG.pl=0;stpUp();pvUp()}
 function ngTab(t){MN.tab=t;stpUp()}
 // ---- beliefs
 const stOf=x=>x[4]>=.4?1:x[4]<=-.25?-1:0;
@@ -77,11 +77,18 @@ function ngSeat(k){NG.se=k;stpUp();pvUp()}
 function ngStart(k){NG.start=k;stpUp();pvUp();render()}
 const STARTS=[["office","Sitting legislator","You already hold a seat in the state legislature and begin with a desk, a budget, staff and a chamber to work. The traditional path."],["organizer","Community organizer","No office, but you have a volunteer base and a coalition that backs you. You build standing, then run for a seat that belongs to someone else."],["citizen","Private citizen","Nobody knows your name and nobody owes you anything. You build a network, win allies and money, and earn a place on the ballot from the ground up."]];
 // ---- the preview side-panel
-function ngMe(yrs){return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
+function ngMe(yrs){if(pfOn()&&!NG.app.pid){const c=pfChoices(NG.app,1)[0];if(c)NG.app.pid=c.i}return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
+// The creator's portrait: the painted one when the library is in use (what you choose is what you keep), otherwise the drawn one.
+function ngPort(sz,yrs,named){const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||lkSvg(NG.app,{age:NG.age+(yrs||0),sz,nm:named?NG.nm:undefined,p:effP()})}
+const PFKEYS={g:1,sk:1,hairC:1,facial:1,glasses:1};
+function ngPid(i){NG.app.pid=i;NG.pl=1;pfgUp();pvUp()}
+function pfgUp(){const e=$("pfg");if(e)e.innerHTML=pfGridH()}
+function pfGridH(){const L=pfChoices(NG.app,12),cur=NG.app.pid,b=NG.age;if(cur&&!L.some(e=>e.i==cur)){const e=pfIdx().get(cur);if(e)L.unshift(e),L.pop()}
+ return L.map(e=>`<button class="pfo${e.i==cur?" on":""}" data-g="pid" data-v="${e.i}" aria-pressed="${e.i==cur}" aria-label="Choose this face" onclick="ngPid('${e.i}')">${pfThumb(e,b,84)}</button>`).join("")}
 function pvH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||["OH",11,0];
- return`<div class="band ${effP()}"></div><div class="pvp">${lkSvg(NG.app,{age:NG.age,sz:224,nm:NG.nm,p:effP()})}</div><div class="pvn">${esc(NG.nm.trim()||"Your name")}</div><div class="pvt">${partyLab()} · ${esc(bg.job)} · age ${NG.age}</div>
+ return`<div class="band ${effP()}"></div><div class="pvp">${ngPort(224,0,1)}</div><div class="pvn">${esc(NG.nm.trim()||"Your name")}</div><div class="pvt">${partyLab()} · ${esc(bg.job)} · age ${NG.age}</div>
  <div class="pvf"><div><span>Beliefs</span><b>${wzFac(effP(),ix,NG.pa)}</b></div><div><span>${NG.start=="office"?"Seat":"Start"}</span><b>${NG.start=="citizen"?"Citizen · ":NG.start=="organizer"?"Organizer · ":""}${sn(NG.st)} · ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]}</b></div><div><span>Platform</span><b>${NG.pri.length?NG.pri.map(k=>CATS[k]).join(", "):"none yet"}</b></div></div>
- <div style="width:100%;border-top:1px solid #243145;padding-top:10px"><div class="fld2" style="margin:0 0 8px">Through the years</div><div style="display:flex;justify-content:space-between;gap:6px">${[0,8,18,30].map(y=>`<div style="text-align:center">${lkSvg(NG.app,{age:NG.age+y,sz:58,p:effP()})}<small class="m" style="display:block">${NG.age+y}</small></div>`).join("")}</div></div>`}
+ <div style="width:100%;border-top:1px solid #243145;padding-top:10px"><div class="fld2" style="margin:0 0 8px">Through the years</div><div style="display:flex;justify-content:space-between;gap:6px">${[0,8,18,30].map(y=>`<div style="text-align:center">${ngPort(58,y)}<small class="m" style="display:block">${NG.age+y}</small></div>`).join("")}</div></div>`}
 // ---- wizard steps
 const wzOpts=(g,arr,cur)=>`<div class="chips2">${arr.map((l,i)=>`<button class="cp${cur==i?" on":""}" data-g="${g}" data-v="${i}" aria-pressed="${cur==i}" onclick="ngA('${g}',${i})">${l}</button>`).join("")}</div>`;
 const sws=(g,n,cur)=>`<div class="sw">${Array.from({length:n},(_,i)=>`<button class="${cur==i?"on":""}" data-g="${g}" data-v="${i}" aria-pressed="${cur==i}" title="${swL[g](i)}" aria-label="${swL[g](i)}" style="background:${swC[g](i)}" onclick="ngA('${g}',${i})"></button>`).join("")}</div>`;
@@ -92,6 +99,10 @@ function stepH(){const a=NG.app,s=MN.step;
   ${fl("Age at the start of your career: <b id='ng-agev' style='color:#f0d68e;letter-spacing:0'>"+NG.age+"</b>")}<input type="range" id="ng-age" min="25" max="70" value="${NG.age}" style="width:100%;--p:${(NG.age-25)/45*100}%" oninput="ngAge(this)"><small class="m">Younger candidates have more years ahead of them; older ones arrive with more history. You will visibly age as quarters pass.</small>
   ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>
   <p class="m" style="margin-top:26px">Next you will design your look, set your beliefs and choose where to run. The portrait on the right updates as you go.</p>`;
+ if(s==1&&pfOn())return`<h2>Your look</h2><p class="lede">Choose the face voters will see. It is painted once and stays yours for the whole career; it ages as you do, and you will still be recognizable at seventy.</p>
+  <div style="display:flex;gap:10px;margin-bottom:14px"><button onclick="ngRand()">${ic("star",14)} Randomize</button><button class="s" onclick="ngReset()">Reset</button></div>
+  ${fl("Skin tone")}${sws("sk",8,a.sk)}${fl("Hair color")}${sws("hairC",10,a.hairC)}${fl("Facial hair")}${wzOpts("facial",LK.facial,a.facial)}${fl("Glasses")}${wzOpts("glasses",LK.glasses,a.glasses)}
+  ${fl("Faces that match your choices")}<div class="pfgrid" id="pfg">${pfGridH()}</div><small class="m" style="display:block;margin-top:8px">Pick one: the person you choose is yours for the whole career. The choices above only filter the faces on offer; changing them never swaps the face you picked. Hairstyle, clothing and expression belong to the portrait.</small>`;
  if(s==1){const T=MN.tab,tabs=["Face","Hair","Attire","Backdrop"];
   return`<h2>Your look</h2><p class="lede">Design the face voters will see. It is yours for the whole career.</p>
   <div style="display:flex;gap:10px;margin-bottom:14px"><button onclick="ngRand()">${ic("star",14)} Randomize</button><button class="s" onclick="ngReset()">Reset</button></div>
@@ -126,7 +137,7 @@ ${fl("How does your career begin?")}<div class="fgrid g3">${STARTS.map(x=>`<butt
  <p class="m" style="margin-top:10px">${home?"The state leans your way, so most districts are friendly.":`The state leans ${opp}, so even a “safe” seat is a smaller margin than it sounds.`} The exact district — its neighborhoods, economy and concerns — is drawn when your career starts; you will see its full profile in your office.</p>`}
 function sumH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||["OH",11,0],N=SIZES[NG.st],g=grpOf(NG.pos);
  return`<h2>Your candidate file</h2><p class="lede">Check the file below. When you begin, the quarters start to move.</p>
- <div class="dossier"><div class="stamp">Confidential</div><div>${lkSvg(NG.app,{age:NG.age,sz:150,nm:NG.nm,p:effP()})}</div><div><h3>${esc(NG.nm.trim()||"You")}</h3><div class="m">${partyLab()} · ${wzFac(effP(),ix,NG.pa)} · age ${NG.age}</div>
+ <div class="dossier"><div class="stamp">Confidential</div><div>${ngPort(150,0,1)}</div><div><h3>${esc(NG.nm.trim()||"You")}</h3><div class="m">${partyLab()} · ${wzFac(effP(),ix,NG.pa)} · age ${NG.age}</div>
  <div class="kk">Before politics</div><p style="margin:0">${esc(bg.n)}. ${esc(bg.d)}</p>
  <div class="kk">Beliefs</div><p style="margin:0">${posBrief(NG.pos,5).join("; ")}. Style: ${STYL.find(x=>x[3]==NG.sty)[1].toLowerCase()}.</p>
  <div class="kk">Platform</div><p style="margin:0">${NG.pri.length?NG.pri.map(k=>CATS[k]).join(", "):"No promises made."}</p>
@@ -136,7 +147,7 @@ function navH(){const s=MN.step,ok=!!NG.nm.trim();return`<button class="s" oncli
 function wzGo(d){MN.wip=1;const n=MN.step+d;if(n<0||n>=WST.length)return;if(n>0&&!NG.nm.trim()){msg="Enter a name first.";MN.step=0;render();return}MN.step=n;render()}
 function wzSet(n){if(n>0&&!NG.nm.trim()){MN.step=0;render();return}MN.step=n;render()}
 const partyLab=()=>NG.pa=="I"?"Independent":NG.pa=="D"?"Democrat":"Republican";
-function cfgOf(){const pos=NG.pos.slice();return{start:NG.start||"office",st:NG.st,pt:effP(),aff:NG.pa=="I"?"I":"",sd:NG.sd,se:NG.se,nm:NG.nm,ix:ixOf(pos),bg:NG.bg,app:{...NG.app},age:NG.age,pos,idn:NG.idn,pri:NG.pri.slice(),grp:grpOf(pos),loy:-NG.sty*.12,rsk:NG.sty*.12}}
+function cfgOf(){const pos=NG.pos.slice();return{start:NG.start||"office",st:NG.st,pt:effP(),aff:NG.pa=="I"?"I":"",sd:NG.sd,se:NG.se,nm:NG.nm,ix:ixOf(pos),bg:NG.bg,app:{...NG.app,...(pfOn()?{pid:(ngMe(),NG.app.pid)}:{})},age:NG.age,pos,idn:NG.idn,pri:NG.pri.slice(),grp:grpOf(pos),loy:-NG.sty*.12,rsk:NG.sty*.12}}
 // starting a career never silently replaces a running one: the player is asked, and can save it first
 function wzBegin(ok){if(G&&ok!==1){MN.on=1;MN.v="ask";MN.ask="replace";render();return}
  try{localStorage.setItem("rpsLast",JSON.stringify({...NG,app0:null}))}catch(e){}
@@ -164,7 +175,7 @@ function wzH(){return`<div class="wz">${skySvg(9).replace('class="sky"','class="
 function slotMeta(k){const raw=localStorage.getItem("rps"+k);if(raw==null)return null;let m=null;try{m=JSON.parse(localStorage.getItem("rpm"+k)||"null")}catch(e){}
  if(!m){try{const g=JSON.parse(raw).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:"State legislator",home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
 function metaOf(){const m=G.me;return{nm:m.nm,off:OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:appr(),ts:Date.now()}}
-function metaPort(m,sz){return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
+function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
 function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc" style="opacity:.55"><div class="t"><b>${lab}</b><small class="m">Empty</small></div></div>`;if(m.bad)return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.</small></div></div>`;
  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
 const mnGo=v=>{MN.on=1;MN.v=v;render()};
@@ -189,6 +200,7 @@ function setH(){return`<div class="mn">${skySvg(6)}<button class="s back" onclic
  ${setRow("Fit large screens","On screens wider than 1920 pixels, enlarge the interface automatically so text stays comfortable.",swc(ST.au,"stSet('au',"+(ST.au?0:1)+")"))}
  ${setRow("Text size","Scales text on top of the interface scale.",`<input type="range" min="85" max="140" step="5" value="${ST.ts}" style="--p:${(ST.ts-85)/55*100}%" aria-label="Text size" oninput="stRange('ts',this)"><b id="sv-ts" style="min-width:48px">${ST.ts}%</b>`)}
  ${setRow("Animations","Moving clouds, twinkling stars and gentle transitions.",swc(ST.fx,"stSet('fx',"+(ST.fx?0:1)+")"))}
+ ${PFL.length?setRow("Painted portraits","Use the painted portrait library for people’s faces. Turn off to use the drawn portraits.",swc(ST.pf,"stSet('pf',"+(ST.pf?0:1)+")")):""}
  ${setRow("Reduce motion","Turns off all animation and transitions, whatever the setting above.",swc(ST.rm,"stSet('rm',"+(ST.rm?0:1)+")"))}
  ${setRow("Fullscreen","Fill the whole screen (the F key does the same).",`<button class="s" onclick="fsToggle()">Toggle fullscreen</button>`)}
  ${setRow("Pop-up notices","Show short notices in the corner after actions.",swc(ST.toast,"stSet('toast',"+(ST.toast?0:1)+")"))}

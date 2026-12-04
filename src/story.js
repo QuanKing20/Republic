@@ -10,7 +10,7 @@
 // ============================================================================================================
 const STY={},BN1=["Apex","Harbor","Meridian","Liberty","Granite","Summit","Prairie","Atlas","Keystone","Beacon","Frontier","Crescent","Heritage","Cardinal"],
  BN2={0:["Energy","Grain Cooperative","Farms"],1:["Steel","Motors","Machinery","Fabrication"],3:["Foods","Logistics","Markets"],5:["Software","Labs","Systems"],6:["Medical Group","Health"],7:["Resorts","Hospitality"],2:["Builders","Homes"],4:["Bancorp","Credit"]},
- SXC={clo:["#c9863e","fire","Employer"],site:["#5b9a6a","coin","Investment"],hou:["#7aa7d9","office","Housing"],cor:["#b55a5a","gavel","Integrity"],agf:["#b55a5a","bell","Agency failure"],inf:["#d9a441","chart","Infrastructure"],crt:["#9a8ac9","laws","Courts"],fed:["#c97a9a","flag","Federal-state"],chr:["#c9a24e","star","Career"],int:["#7aa7d9","mic","Press"],con:["#b08968","people","Constituent"],out:["#8a93a6","flag","Rebuilding"]},
+ SXC={clo:["#c9863e","fire","Employer"],site:["#5b9a6a","coin","Investment"],hou:["#7aa7d9","office","Housing"],cor:["#b55a5a","gavel","Integrity"],agf:["#b55a5a","bell","Agency failure"],inf:["#d9a441","chart","Infrastructure"],crt:["#9a8ac9","laws","Courts"],fed:["#c97a9a","flag","Federal-state"],chr:["#c9a24e","star","Career"],int:["#7aa7d9","mic","Press"],con:["#b08968","people","Constituent"],rvl:["#b55a5a","people","Rivalry"],ald:["#6aa58a","people","Ally"],out:["#8a93a6","flag","Rebuilding"]},
  OUTX={led:{beat:["economy","government"],aud:"the whole state",w:{clo:1,site:1,hou:1,cor:1,agf:1,inf:1,crt:1,fed:1,int:1}},her:{beat:["labor","housing","corruption"],aud:"cities and union halls",w:{clo:1.4,site:.7,hou:1.5,cor:1.3,agf:1.3,inf:1,crt:1,fed:.9,int:1}},dis:{beat:["taxes","regulation","spending"],aud:"small towns and business owners",w:{clo:.9,site:1.3,hou:.7,cor:1.3,agf:1.2,inf:.9,crt:1,fed:1.3,int:1}}};
 const sxs=()=>G.sx.st,sxOpen=()=>G.sx.st.filter(s=>s.open),sxLv=()=>[0,1,3].includes(G.off)?"S":[2,4,5].includes(G.off)?"F":"N",sxExec=()=>G.off==1||G.off==2,
  sxM=m=>"$"+(m>=1000?f1(m/1000)+" billion":Math.round(m)+" million"),sxSlot=()=>{if(G.cap<1){msg="Your schedule is full this quarter.";return false}G.cap--;return true},
@@ -24,7 +24,7 @@ function sxInit0(X){
    const ind=pick([1,1,0,3,5,5,6,7,2]);sxNewBiz(st,ind)}}
  if(!X.jr.length){const outs=["led","her","dis","led","her","dis","led"],beats=["economy","labor","taxes","government","corruption","regulation","housing"];
   outs.forEach((o,i)=>X.jr.push({id:"J"+(i+1),nm:pick(FN)+" "+pick(LN),out:o,beat:beats[i],skep:+(.3+.6*rnd()).toFixed(2),mem:[],log:[],scoops:0,reg:i%3}))}
- for(const id in G.S){if(id==G.home||X.gv[id]&&who(X.gv[id]))continue;const s=G.S[id],p=rnd()<.5+s.lean/100?"D":"R",m=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+id,st:id,ag:rnd(),hi:2,yrs:Math.floor(rnd()*6),gv:1,ap:50+gs()*8,tm:G.n.q+4*(1+Math.floor(rnd()*4)),cmp:.5});
+ for(const id in G.S){if(id==G.home||X.gv[id]&&who(X.gv[id]))continue;const s=G.S[id],p=rnd()<.5+s.lean/100?"D":"R",m=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+id,st:id,ag:rnd(),hi:2,yrs:Math.floor(rnd()*6),gv:1,ap:50+gs()*8,gq:G.n.q+4*(1+Math.floor(rnd()*4)),cmp:.5});
   G.pool=G.pool||{};G.pool[m.id]=m;X.gv[id]=m.id;chron(m,`Took office as governor of ${id}`)}
  return X}
 function sxNewBiz(st,ind){const X=G.sx,s=G.S[st],b={id:"B"+X.bid++,nm:pick(BN1)+" "+pick(BN2[ind]||["Group"]),st,ind,emp:Math.round(s.pop*1e6*s.ls*.0006*(.4+rnd()*1.6)/10)*10,mood:0,mem:[],log:[],ceo:pick(FN)+" "+pick(LN),since:G.n.q};X.biz.push(b);return b}
@@ -81,7 +81,7 @@ function sxInbox(it,oid,done){if(oid=="go"){it.st="open";tab="Stories";SXV=it.si
 function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)return;if(s.pend){s.pend=0;if(s.acted){it.res="You handled it.";return}s.ign++;const T=STY[s.k];const r=T.auto?T.auto(s):"";if(s.k!="out")sxLog(s,"You let the moment pass"+(r?": "+r:"."),1);it.res="You let it pass."}}
 // ---- the quarterly tick
 function sxTick(){sxInit();return sxRng(sxTick0)}
-function sxTick0(){const X=G.sx;X.halt=null;const q=G.n.q;
+function sxTick0(){const X=G.sx;X.halt=null;if(typeof pfAssign=="function")pfAssign();const q=G.n.q;
  govTick();bizTick();ooTick();crewTick();grTick();enTick();frTick();alTick();
  for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home)s.pend=0;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
  if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
@@ -102,15 +102,16 @@ function bizTick(){const X=G.sx;for(const b of X.biz){const s=G.S[b.st],z=s.ec.i
 // ---- governors of every other state: approval follows the state's real conditions; elections; scandals; agendas; disputes with the President
 function govTick(){const X=G.sx,q=G.n.q;for(const st in X.gv){const m=who(X.gv[st]);if(!m)continue;const s=G.S[st];
   m.ap=cl((m.ap||50)*.85+.15*(50-3.2*(s.u-5)+4*s.mood-1.2*(s.h-5.2)+(m.p==(G.n.pp||"R")?1.5*G.n.mood:-1.5*G.n.mood)+gs()*3),15,85);
-  if(q>=m.tm){const lose=m.ap<44&&rnd()<.75||rnd()<.12+Math.max(0,s.lean*(m.p=="D"?-1:1))/200,term=(m.tr||0)>=1&&rnd()<.5;
-   if(lose||term){const old=m.nm,p=lose?(m.p=="D"?"R":"D"):m.p;m.out={q,how:lose?"defeated":"retired"};delete m.now;chron(m,lose?"Lost the governorship":"Left the governorship");const n=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+st,st,hi:2,gv:1,ap:55,yrs:0,tm:q+16,cmp:.5,tr:0});G.pool[n.id]=n;X.gv[st]=n.id;chron(n,`Elected governor of ${st}`);
-    alog('state',`${n.nm} (${n.p}) is elected governor of ${sn(st)}${lose?`, ousting ${old}`:`, succeeding ${old}`}.`,{w:2,st,ids:[n.id,m.id]});news(`${n.nm} elected governor of ${sn(st)}`,`${lose?`${old} lost with ${Math.round(m.ap)}% approval`:`${old} stepped aside`}; ${n.p=="D"?"Democrat":"Republican"} ${n.nm} takes over a state with ${f1(s.u)}% unemployment and housing at ${f2(s.h)}× income.`)}
-   else{m.tr=(m.tr||0)+1;m.tm=q+16;alog('state',`Gov. ${m.nm} (${m.p}) wins another term in ${sn(st)}.`,{w:1,st,ids:[m.id]});news(`${m.nm} wins another term in ${sn(st)}`,`The governor was returned with ${Math.round(m.ap)}% approval, helped by ${s.u<5?"a tight job market":"a divided opposition"}.`)}}
+  if(q>=(m.gq!=null?m.gq:m.tm)){const lose=m.ap<44&&rnd()<.75||rnd()<.12+Math.max(0,s.lean*(m.p=="D"?-1:1))/200,term=(m.tr||0)>=1&&rnd()<.5,
+    up=m===G.prs||m===G.gov||!!m.now&&!/^Governor of/.test(m.now); // a governor who now holds higher office keeps it; only the state's seat changes hands
+   if(lose||term||up){const old=m.nm,p=!up&&lose?(m.p=="D"?"R":"D"):m.p;if(up){chron(m,"Left the governorship of "+sn(st)+" for higher office")}else{m.out={q,how:lose?"defeated":"retired"};delete m.now;chron(m,lose?"Lost the governorship":"Left the governorship")}const n=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+st,st,hi:2,gv:1,ap:55,yrs:0,gq:q+16,cmp:.5,tr:0});G.pool[n.id]=n;X.gv[st]=n.id;chron(n,`Elected governor of ${st}`);
+    alog('state',`${n.nm} (${n.p}) is elected governor of ${sn(st)}${lose&&!up?`, ousting ${old}`:`, succeeding ${old}`}.`,{w:2,st,ids:[n.id,m.id]});news(`${n.nm} elected governor of ${sn(st)}`,`${lose&&!up?`${old} lost with ${Math.round(m.ap)}% approval`:up?`${old} left for higher office`:`${old} stepped aside`}; ${n.p=="D"?"Democrat":"Republican"} ${n.nm} takes over a state with ${f1(s.u)}% unemployment and housing at ${f2(s.h)}× income.`)}
+   else{m.tr=(m.tr||0)+1;m.gq=q+16;alog('state',`Gov. ${m.nm} (${m.p}) wins another term in ${sn(st)}.`,{w:1,st,ids:[m.id]});news(`${m.nm} wins another term in ${sn(st)}`,`The governor was returned with ${Math.round(m.ap)}% approval, helped by ${s.u<5?"a tight job market":"a divided opposition"}.`)}}
   // a governor's quarter: agendas are in almanac.js (alAgenda); here only the reaction to the White House
   if(q%4==(m.id%4)&&rnd()<.3&&m.p!=(G.n.pp||"R")&&G.n.q>8&&(G.n.tf>4||G.F&&G.F.def>7)){const t=`Gov. ${m.nm} of ${sn(st)} attacks the President’s ${G.n.tf>4?"tariffs":"deficits"}`;news(t,`The ${m.p=="D"?"Democratic":"Republican"} governor says ${sn(st)} is paying the price: unemployment ${f1(s.u)}%.`);chron(m,t);alog('state',`${t}.`,{w:1,st,ids:[m.id]})}
   if(!m.sc&&rnd()<.004){m.sc=1;const sn2=s.ec.ind.length;chron(m,"Ethics investigation opened");news(`Ethics probe targets Gov. ${m.nm}`,`Investigators in ${sn(st)} are examining campaign donations and a state contract; the governor denies wrongdoing.`);m.ap=cl(m.ap-8,15,85)}}
  // governor scandal resolution
- for(const st in X.gv){const m=who(X.gv[st]);if(m&&m.sc&&G.n.q%4==2&&rnd()<.35){m.sc=0;if(rnd()<.4+(1-m.int)*.3){news(`Gov. ${m.nm} resigns`,`Prosecutors in ${sn(st)} reached a deal; the lieutenant governor takes over.`);m.tm=G.n.q;m.ap=20}else news(`Gov. ${m.nm} cleared in ${sn(st)}`,"The probe ended without charges.")}}}
+ for(const st in X.gv){const m=who(X.gv[st]);if(m&&m.sc&&G.n.q%4==2&&rnd()<.35){m.sc=0;if(rnd()<.4+(1-m.int)*.3){news(`Gov. ${m.nm} resigns`,`Prosecutors in ${sn(st)} reached a deal; the lieutenant governor takes over.`);m.gq=G.n.q;m.ap=20}else news(`Gov. ${m.nm} cleared in ${sn(st)}`,"The probe ended without charges.")}}}
 // ---- the player's profile with the press: journalists keep their own memories of how you treat them
 function intTick(){const X=G.sx,q=G.n.q;if(q<4||q%12!=3||sxOpen().some(s=>s.k=="int"))return;const j=X.jr.slice().sort((a,b)=>(b.skep*rnd())-(a.skep*rnd()))[0];if(!j)return;
  const s=sxMake("int",G.home,{j:{k:"j",id:j.id}},{j:j.id,top:null},"A journalist is writing about your record and wants to hear from you.");s.t=STY.int.title(s);sxAsk(s,0)}

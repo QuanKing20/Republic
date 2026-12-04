@@ -1,115 +1,57 @@
 {
- "_note": "Findings already triaged into docs/BACKLOG.md. A finding matching an entry is shown as 'known' and does not fail CI. `check` is the diagnostic id; `key` (optional) is a prefix of the finding key. Remove an entry when the defect is fixed; the report then fails if it comes back.",
- "issues": [
-  {
-   "check": "elec.chambers",
-   "id": "BL-001",
-   "key": "ush-state"
-  },
-  {
-   "check": "play.exception",
-   "id": "BL-002",
-   "key": "tick|career.js"
-  },
-  {
-   "check": "leg.bill-state",
-   "id": "BL-003",
-   "key": "sponsor"
-  },
-  {
-   "check": "leg.duplicate-bills",
-   "id": "BL-004",
-   "key": "dup"
-  },
-  {
-   "check": "ref.people",
-   "id": "BL-005",
-   "key": "cau-mem"
-  },
-  {
-   "check": "static.terms",
-   "id": "BL-006",
-   "key": "terms:congress.js:1 capital"
-  },
-  {
-   "check": "static.terms",
-   "id": "BL-006",
-   "key": "terms:office.js:1 capital"
-  },
-  {
-   "check": "disp.render-pure",
-   "id": "BL-007"
-  },
-  {
-   "check": "pos.eligible",
-   "id": "BL-008",
-   "key": "gov-terms"
-  },
-  {
-   "check": "mem.entries",
-   "id": "BL-009",
-   "key": "text"
-  },
-  {
-   "check": "save.roundtrip",
-   "id": "BL-010"
-  },
-  {
-   "check": "obs.progress",
-   "id": "BL-011"
-  },
-  {
-   "check": "obs.repeat-*",
-   "id": "BL-012"
-  },
-  {
-   "check": "gui.dialog",
-   "id": "BL-013"
-  },
-  {
-   "check": "gui.no-name",
-   "id": "BL-013"
-  },
-  {
-   "check": "gui.focus-ring",
-   "id": "BL-014"
-  },
-  {
-   "check": "gui.tooltip",
-   "id": "BL-015"
-  },
-  {
-   "check": "gui.clipped",
-   "id": "BL-016"
-  },
-  {
-   "check": "gui.duplicate-id",
-   "id": "BL-017"
-  },
-  {
-   "check": "gui.small-target",
-   "id": "BL-017"
-  },
-  {
-   "check": "gui.tiny-text",
-   "id": "BL-017"
-  },
-  {
-   "check": "static.terms",
-   "id": "BL-018",
-   "key": "terms:scenes.js:centre"
-  },
-  {
-   "check": "obs.easy-*",
-   "id": "BL-019"
-  },
-  {
-   "check": "gui.dialog-focus",
-   "id": "BL-013"
-  },
-  {
-   "check": "mem.premature",
-   "id": "BL-020"
-  }
- ]
+  "_note": "Findings already triaged into docs/BACKLOG.md. A finding matching an entry is shown as 'known' and does not fail CI. `check` is the diagnostic id; `key` (optional) is a prefix of the finding key. Remove an entry when the defect is fixed; the report then fails if it comes back.",
+  "issues": [
+    {
+      "check": "obs.progress",
+      "id": "BL-011"
+    },
+    {
+      "check": "obs.repeat-*",
+      "id": "BL-012"
+    },
+    {
+      "check": "gui.dialog",
+      "id": "BL-013"
+    },
+    {
+      "check": "gui.no-name",
+      "id": "BL-013"
+    },
+    {
+      "check": "gui.focus-ring",
+      "id": "BL-014"
+    },
+    {
+      "check": "gui.tooltip",
+      "id": "BL-015"
+    },
+    {
+      "check": "gui.clipped",
+      "id": "BL-016"
+    },
+    {
+      "check": "gui.duplicate-id",
+      "id": "BL-017"
+    },
+    {
+      "check": "gui.small-target",
+      "id": "BL-017"
+    },
+    {
+      "check": "gui.tiny-text",
+      "id": "BL-017"
+    },
+    {
+      "check": "obs.easy-*",
+      "id": "BL-019"
+    },
+    {
+      "check": "gui.dialog-focus",
+      "id": "BL-013"
+    },
+    {
+      "check": "mem.premature",
+      "id": "BL-020"
+    }
+  ]
 }
