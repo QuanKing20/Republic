@@ -283,3 +283,12 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Portraits: nose modelling (bridge shadows, wings, tip highlight) and smaller, shaped lips with a cupid's bow and a teeth hint for smiles.
 - Tests: `tests/audit4.test.js` (13), additions to `tests/drafting.test.js`. QA: `tools/qa-odd.js`.
 - Still open: verify the placeholder ballot-access and calendar cells; hairlines and portrait anatomy are still a stylised painting, not photoreal; gameplay between elections; opposition and negotiation moments.
+
+## Gameplay redesign: the crew (2026-12, third reviewer report)
+- Problem: a six-year citizen career was the same four chores every quarter (doors, meetings, fundraisers, petitions) and lost three primaries. Routine work is now delegated and the player's slots are kept for decisions.
+- `src/crew.js` (state `G.me.crew`, optional field, no save bump): named persistent **leaders** (ids from 50000, skill/loyalty/ambition/fatigue) run four standing programs (canvass, finance, press, coalition) every quarter without slots (`crewTick`, called from `sxTick0` on the story stream). Hiring is a 1-slot choice among three candidates per offer (veteran, friend, rising organizer); the number of programs follows the volunteer organization (`crewMax`). Yields feed the same `ooC/ooOrg/cash/signature` model as manual work; they fall with fatigue and when the organization is stretched. Canvass leaders also collect petition signatures.
+- Decisions (`STY.crw`): burn-out, feuds, ambition (campaign manager or run for local office), poaching by the rival, a public attack by the rival, local meetings (go yourself or send a leader), and the rival's arrival. Ignored leaders lose loyalty and leave.
+- The rival organizer (`crewRival`, `crewRivTick`, `crewRivalEnter` in `ensureCamp`): a persistent person who grows over time and files against the player in the primary once strong enough; meeting them early can soften the contest.
+- `STY.out` no longer offers doors/house meetings when a canvass leader exists, or fundraisers when a finance leader exists. The desk shows "Your crew" (`crewH`). Guide topic `crew`.
+- Balance check (`node tools/crewsim.js 8`): manual and crew careers win the same share of races (3 of 8) but the crew career involves about twice as many consequential decisions; delegation does not make elections easier.
+- Tests: `tests/crew.test.js` (10).

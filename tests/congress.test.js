@@ -155,10 +155,10 @@ const earn = g => g.run(`(()=>{const me=G.me;me.acc=[1,2,3,4].map(i=>({q:0,t:"x"
 const rig = g => g.run("(()=>{ensureCamp();const C=G.camp;C.hid.nz=60*(G.me.p=='D'?1:-1);C.hop[G.me.p]=[G.me];C.hop[G.me.p=='D'?'R':'D'].splice(1)})()");
 test("career: winning a federal race moves the player into Congress", () => {
   const g = fresh(); g.run("tick(1)"); earn(g);
-  g.run("G.run='ush';G.USH.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); rig(g);
+  g.run("G.cash=60;G.run='ush';G.USH.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); rig(g);
   ticks(g, 7); assert.equal(g.run("G.off"), 4); assert.ok(g.run("G.USH.some(m=>m.P)")); assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("OFFN()"), "U.S. Representative");
   assert.equal(g.run("G.leg.some(m=>m.P)"), false); // one office at a time: the state seat is filled by someone else
-  earn(g); g.run("G.run='uss';G.USS.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); const q = g.run("G.n.q");
+  earn(g); g.run("G.cash=60;G.run='uss';G.USS.filter(m=>m.st=='OH').forEach(m=>{m.dl=100})"); const q = g.run("G.n.q");
   for (let i = 0; i < 17; i++) { g.run("tick(1)"); if (g.run("G.camp&&G.camp.k=='uss'")) rig(g); } assert.ok([4, 5].includes(g.run("G.off"))); assert.equal(g.run("G.USS.length"), 100); assert.equal(g.run("G.USH.length"), 435);
   const kinds = g.run("CHALL.filter(c=>members(c).some(m=>m.P))"); assert.ok(kinds.includes("USH") || kinds.includes("USS"));
 });

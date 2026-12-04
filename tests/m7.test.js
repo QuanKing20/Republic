@@ -35,7 +35,7 @@ test("vote shares are always valid: no negatives, sum to 100%, in every state an
 });
 test("choosing the campaign you already have changes nothing; switching away and back restores the same nominees", () => {
   const g = fresh(6); earn(g); tickN(g, 1);
-  g.run("setRun('ush')"); const a = g.run("(()=>{const C=G.camp;return{id:C.id,hid:JSON.stringify(C.hid),d:C.hop.D.map(c=>c.id),r:C.hop.R.map(c=>c.id),hist:C.hist.length}})()");
+  g.run("G.cash=80;setRun('ush')"); const a = g.run("(()=>{const C=G.camp;return{id:C.id,hid:JSON.stringify(C.hid),d:C.hop.D.map(c=>c.id),r:C.hop.R.map(c=>c.id),hist:C.hist.length}})()");
   g.run("G.cash=500;G.cap=4;adBuy('rec',1)"); const ad1 = g.run("cs(G.camp,G.me).ad"); assert.ok(ad1 > 0);
   g.run("setRun('ush')"); assert.equal(g.run("G.camp.id"), a.id); assert.equal(g.run("cs(G.camp,G.me).ad"), ad1, "ad stock survives re-selecting the same race");
   g.run("setRun('seat')"); assert.notEqual(g.run("G.camp.id"), a.id); g.run("setRun('ush')");
@@ -44,7 +44,7 @@ test("choosing the campaign you already have changes nothing; switching away and
   assert.equal(g.run("cs(G.camp,G.me).ad"), ad1, "the campaign's progress is restored, not rerolled");
 });
 test("once you hold a party's nomination you cannot switch races to reroll rivals", () => {
-  const g = fresh(7); earn(g); tickN(g, 1); g.run("setRun('ush')");
+  const g = fresh(7); earn(g); tickN(g, 1); g.run("G.cash=80;setRun('ush')");
   g.run("(()=>{const C=G.camp;C.hop[G.me.p]=[G.me];C.ph='prim';primResolve(C)})()"); assert.equal(g.run("G.camp.ph"), "gen");
   g.run("render=function(){}"); const id = g.run("G.camp.id"); g.run("setRun('seat')"); assert.equal(g.run("G.camp.id"), id); assert.equal(g.run("G.camp.k"), "ush"); assert.ok(/nomination/.test(g.run("msg")));
 });
