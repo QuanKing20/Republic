@@ -19,12 +19,13 @@ def finish(path):
     keep = cv2.morphologyEx(keep, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); keep = cv2.dilate(keep, np.ones((3, 3), np.uint8)).astype(np.float32)   # the dilation eats the colour fringe around hair
     soft = cv2.GaussianBlur(keep, (0, 0), 1.6)[..., None]
     out = im.astype(np.float32) * (1 - soft) + navy() * soft
-    return out.clip(0, 255).astype(np.uint8), float(keep.mean())
+    band = np.concatenate([keep[:int(H * .08), :].ravel(), keep[:int(H * .55), :int(W * .14)].ravel(), keep[:int(H * .55), int(W * .86):].ravel()])
+    return out.clip(0, 255).astype(np.uint8), float(keep.mean()), float(1 - band.mean())   # last: share of the outer upper picture that is NOT backdrop (patches, hair or hands near the edge)
 if __name__ == "__main__":
     d, cj, od = sys.argv[1:4]; bb = sys.argv[4] if len(sys.argv) > 4 else 'b'; os.makedirs(od, exist_ok=True); cur = json.load(open(cj)); n = 0
     for k, v in cur.items():
         if not v["ok"]: continue
-        img, bg = finish(os.path.join(d, k + ".png"))
-        if not (.12 < bg < .75): continue   # backdrop not found, or it swallowed the figure
+        img, bg, leak = finish(os.path.join(d, k + ".png"))
+        if not (.12 < bg < .75) or leak > .12: print("rejected", k, round(bg, 2), round(leak, 2)); continue   # backdrop not found, or it swallowed the figure
         cv2.imwrite(os.path.join(od, (k.replace("_", "") if "_" in k else k + bb) + ".webp"), img, [cv2.IMWRITE_WEBP_QUALITY, 88]); n += 1
     print(n, "portraits written")
