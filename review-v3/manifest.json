@@ -1,0 +1,162 @@
+{
+  "published_utc": "2026-12-04T19:45:21.967044+00:00",
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "adapter": "ip-adapter-plus_sdxl_vit-h.safetensors",
+  "stage": "cast diversity pilot; no aging or integration yet",
+  "script_sha256": "85f1cd013e24142be70fa4b7ba7db6ec8577b3a94fb2e4f0775dc9d8bb25c9ca",
+  "count": 18,
+  "identities": [
+    {
+      "id": "unique01",
+      "description": "28-year-old woman, deep brown skin, round face, natural short coils, slate blazer, slight smile"
+    },
+    {
+      "id": "unique02",
+      "description": "37-year-old man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit"
+    },
+    {
+      "id": "unique03",
+      "description": "52-year-old woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses"
+    },
+    {
+      "id": "unique04",
+      "description": "69-year-old man, dark brown skin, bald head, broad nose, full cheeks, brown suit, gentle expression"
+    },
+    {
+      "id": "unique05",
+      "description": "44-year-old woman, warm tan skin, long face, straight dark hair tied back, cream jacket"
+    },
+    {
+      "id": "unique06",
+      "description": "33-year-old man, pale skin, square jaw, ginger beard, short auburn hair, olive suit"
+    }
+  ],
+  "settings": [
+    {
+      "id": "unique01a",
+      "style_strength": 0.3,
+      "seed": 42000,
+      "face_free_reference": false,
+      "label": "full reference / low"
+    },
+    {
+      "id": "unique01b",
+      "style_strength": 0.3,
+      "seed": 42000,
+      "face_free_reference": true,
+      "label": "face-free reference / low"
+    },
+    {
+      "id": "unique01c",
+      "style_strength": 0.6,
+      "seed": 42000,
+      "face_free_reference": true,
+      "label": "face-free reference / medium"
+    },
+    {
+      "id": "unique02a",
+      "style_strength": 0.3,
+      "seed": 42173,
+      "face_free_reference": false,
+      "label": "full reference / low"
+    },
+    {
+      "id": "unique02b",
+      "style_strength": 0.3,
+      "seed": 42173,
+      "face_free_reference": true,
+      "label": "face-free reference / low"
+    },
+    {
+      "id": "unique02c",
+      "style_strength": 0.6,
+      "seed": 42173,
+      "face_free_reference": true,
+      "label": "face-free reference / medium"
+    },
+    {
+      "id": "unique03a",
+      "style_strength": 0.3,
+      "seed": 42346,
+      "face_free_reference": false,
+      "label": "full reference / low"
+    },
+    {
+      "id": "unique03b",
+      "style_strength": 0.3,
+      "seed": 42346,
+      "face_free_reference": true,
+      "label": "face-free reference / low"
+    },
+    {
+      "id": "unique03c",
+      "style_strength": 0.6,
+      "seed": 42346,
+      "face_free_reference": true,
+      "label": "face-free reference / medium"
+    },
+    {
+      "id": "unique04a",
+      "style_strength": 0.3,
+      "seed": 42519,
+      "face_free_reference": false,
+      "label": "full reference / low"
+    },
+    {
+      "id": "unique04b",
+      "style_strength": 0.3,
+      "seed": 42519,
+      "face_free_reference": true,
+      "label": "face-free reference / low"
+    },
+    {
+      "id": "unique04c",
+      "style_strength": 0.6,
+      "seed": 42519,
+      "face_free_reference": true,
+      "label": "face-free reference / medium"
+    },
+    {
+      "id": "unique05a",
+      "style_strength": 0.3,
+      "seed": 42692,
+      "face_free_reference": false,
+      "label": "full reference / low"
+    },
+    {
+      "id": "unique05b",
+      "style_strength": 0.3,
+      "seed": 42692,
+      "face_free_reference": true,
+      "label": "face-free reference / low"
+    },
+    {
+      "id": "unique05c",
+      "style_strength": 0.6,
+      "seed": 42692,
+      "face_free_reference": true,
+      "label": "face-free reference / medium"
+    },
+    {
+      "id": "unique06a",
+      "style_strength": 0.3,
+      "seed": 42865,
+      "face_free_reference": false,
+      "label": "full reference / low"
+    },
+    {
+      "id": "unique06b",
+      "style_strength": 0.3,
+      "seed": 42865,
+      "face_free_reference": true,
+      "label": "face-free reference / low"
+    },
+    {
+      "id": "unique06c",
+      "style_strength": 0.6,
+      "seed": 42865,
+      "face_free_reference": true,
+      "label": "face-free reference / medium"
+    }
+  ]
+}
