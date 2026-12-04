@@ -35,3 +35,19 @@ def build(per=3, seed0=1000, tag='a'):
     return out
 if __name__ == "__main__":
     s = build(int(sys.argv[2]) if len(sys.argv) > 2 else 3, int(sys.argv[3]) if len(sys.argv) > 3 else 1000, sys.argv[4] if len(sys.argv) > 4 else 'a'); json.dump(s, open(sys.argv[1], "w"), indent=1); print(len(s), "specs")
+
+# ---- sketch-guided library (current method): middle-aged bases (band 1) painted over a layout sketch; the other two ages come from image-to-image.
+def build_sketch(per=5, seed0=5000, tag='p'):
+    global R
+    out = []; n = 0
+    for s in build(per, seed0, tag):
+        t = s["tags"]
+        if t["band"] != 1: continue
+        sk = R.choice(t["sk"]); hc = t["hc"] if t["hc"] != "grey" else "brown"
+        s = dict(s); s["id"] = f"{tag}{n:04d}"; n += 1
+        s["sketch"] = {"sk": sk, "hc": hc, "g": t["g"], "blur": 14}; s["strength"] = .9
+        s["prompt"] = s["prompt"].replace("formal oil painting portrait, realistic face, subtle brush strokes", "photorealistic oil painting portrait, detailed realistic skin texture, natural facial features, visible brush strokes")
+        s["tags"] = dict(t, hc=hc); out.append(s)
+    return out
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "--sketch":
+    pass
