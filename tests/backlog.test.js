@@ -86,3 +86,12 @@ test("BL-029: building a story's cast list does not change saved state", () => {
    const s0=JSON.stringify([j.rel,b.rel]);sxEnt({k:'j',id:j.id});sxEnt({k:'b',id:b.id});return JSON.stringify({s0,s1:JSON.stringify([j.rel,b.rel])})})()`));
   assert.equal(r.s1, r.s0);
 });
+test("BL-028b: the player's U.S. House seat keeps its state and district after save and load", () => {
+  const { Bot } = require("../tools/qa/play/bot"), { STRATEGIES } = require("../tools/qa/play/strategies");
+  const S = STRATEGIES.congress, bot = new Bot({ st: "OH", pt: "D", sd: 107, start: S.start, se: S.se || "comp" }, { label: "t", controlled: S.controlled }); if (S.setup) S.setup(bot);
+  assert.equal(bot.g.run("G.off"), 4);
+  const seat = () => bot.g.run("JSON.stringify((m=>({st:m.st,dist:m.dist,cls:m.cls}))(members('USH').find(m=>m.P)))"), n = () => bot.g.run("members('USH').filter(m=>m.st==G.home).length");
+  const s0 = seat(), n0 = n(); assert.match(s0, /"st":"OH"/); bot.g.run("loadText(saveText())");
+  assert.equal(seat(), s0, "seat record intact"); assert.equal(n(), n0, "the delegation count is unchanged");
+  assert.equal(bot.g.run("(()=>{const a=saveText();loadText(a);return saveText()==a})()"), true, "a second save is identical to the first");
+});

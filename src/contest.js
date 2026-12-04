@@ -23,7 +23,7 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
  else if(k=="ush"){C.ch="USH";C.seat=G.USH.filter(m=>m.st==G.home&&!m.P).sort(cl2)[0];C.dl=C.seat.dl}
  else if(k=="uss"){C.ch="USS";C.seat=G.USS.find(m=>m.st==G.home&&m.cls==clsOf(yr))||null;C.dl=h.lean}
  else if(k=="gov"){C.ch="GOV";C.seat=G.gov;C.dl=h.lean}else{C.ch="PRES";C.seat=G.prs;C.dl=0}
- if(C.seat&&C.seat.P)C.seat=me;const hd=o.npc&&C.seat&&C.seat.P?null:C.seat;let runs=true;if(o.npc&&C.seat&&C.seat.P)C.seat=null;if(hd&&!hd.P){const pr=k=="gov"||k=="pres"?((hd.tm||1)>=2?1:.1*(1-hd.amb)):cl(.011*Math.max(0,hd.yrs-4)+(1-hd.amb)*.05+(hd.sc?.1:0),0,.3);runs=eligible(hd,k)&&hn(hd.id,yr)>pr}C.runs=runs;
+ if(C.seat&&C.seat.P)C.seat=me;const hd=o.npc&&C.seat&&C.seat.P?null:C.seat;let runs=true;if(o.npc&&C.seat&&C.seat.P)C.seat=null;if(hd&&!hd.P){const pr=k=="gov"||k=="pres"?((hd.tm||1)>=(k=="gov"?govCap(C.st):2)?1:.1*(1-hd.amb)):cl(.011*Math.max(0,hd.yrs-4)+(1-hd.amb)*.05+(hd.sc?.1:0),0,.3);runs=eligible(hd,k)&&hn(hd.id,yr)>pr}C.runs=runs;
  for(const p of["D","R"]){const L=C.hop[p];if(hd&&runs&&hd.p==p&&!hd.P&&hd.aff!="I")L.push(hd);
   if(!o.npc&&hd&&hd.P&&me.p==p&&me.aff!="I")L.push(me);
   if(!o.npc&&me.p==p&&me.aff!="I"&&!L.includes(me))L.push(me);

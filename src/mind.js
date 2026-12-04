@@ -1,0 +1,53 @@
+// NPC political decision architecture (docs/research/npc-decision.md). Utility-based, explainable, deterministic.
+// Every NPC option gets a utility made of NAMED terms (like the vote model V()), so a decision can be shown to the player and tested. Nothing here uses rnd():
+// ties and chance come from hn(id, quarter). Reading functions (mdGoals, mdUtil, mdWhy) are pure; only mdPlanTick writes (m.pl), and only from the tick.
+// Rungs: SH "seat", SS "ss", USH "ush", USS "uss", governor "gov", President "pres". Eligibility (age, term limits, filing) is law and is never overridden here.
+const MDV={seat:1,ss:2,ush:3.2,uss:4.5,gov:4.2,pres:6.5},MDN={seat:"the state House",ss:"the state Senate",ush:"the U.S. House",uss:"the U.S. Senate",gov:"the governor’s office",pres:"the presidency"},
+ MDCH={SH:"seat",SS:"ss",USH:"ush",USS:"uss"},MDK=["seat","ss","ush","uss","gov","pres"];
+// the rung a person holds now: a number on the MDV scale (0 when out of office)
+function mdRank(m){if(!m)return 0;const c=typeof chOf=="function"?chOf(m):"";if(c)return MDV[MDCH[c]];if(m===G.prs)return MDV.pres;if(m===G.gov||(m.now&&/^Governor/.test(m.now)))return MDV.gov;return 0}
+const mdAge=m=>typeof ageOf=="function"?ageOf(m):45;
+// how safe the party's hold on a place is, -1..1 in the person's favor (state lean for statewide and federal races, district lean for the seat they hold)
+function mdLean(m,k){const sg=m.p=="D"?1:-1;let l=0;if(k!="pres"){const s=G.S[m.st||G.home];l=((k=="seat"||k=="ss"||k=="ush")&&m.dl!=null?m.dl:(s&&s.lean))||0}return Math.max(-1,Math.min(1,sg*l/25))}
+// persistent goals, a pure function of stored traits and beliefs (so they never change by themselves and need no storage); events add stored ones in m.gl
+function mdGoals(m){const out=[],a=m.amb||0,y=m.yrs||0,L=m.gl||[];
+ const r=mdRank(m);
+ if(a>.55){const tgt=a>.9&&r<MDV.gov?"gov":a>.78&&r<MDV.uss?"uss":r<MDV.ush?"ush":r<MDV.uss?"uss":"gov";out.push({k:"office",t:tgt,w:Math.min(1,.4+a*.6)})}
+ if(m.obj&&m.obj.k=="chair")out.push({k:"chair",t:m.obj.com,w:.6});
+ if(m.cat&&(m.loy||0)<.45)out.push({k:"policy",t:m.cat,w:.5+(.45-(m.loy||0))});
+ out.push({k:"survive",t:"seat",w:cl(.55+(1-(m.rsk||.5))*.4+Math.max(0,y-6)*.02,.4,1)});
+ if(y>=14)out.push({k:"legacy",t:"career",w:cl(.3+(y-14)*.04,.3,.9)});
+ for(const g of L)out.push(g);return out}
+// the utility of running for rung k from where the person stands: explainable terms, each [label, value]; u is their sum
+function mdUtil(m,k,ctx){ctx=ctx||{};const T=[],cur=mdRank(m),gain=MDV[k]-cur,a=m.amb||0,age=mdAge(m),rs=m.rsk==null?.5:m.rsk;
+ if(MDV[k]==null)return{u:-99,T:[["No such office",-99]],p:0};
+ const hz=cl((72-age)/26,.12,1);                                  // years of career left to enjoy a higher office
+ const drive=.5+1.5*a;                                            // how much the person wants more
+ const G0=mdGoals(m).find(g=>g.k=="office"&&g.t==k);
+ T.push([`Appetite for ${MDN[k]}`,+(drive*gain*hz*.55).toFixed(2)]);
+ if(G0)T.push(["A goal they have held",+(G0.w*1.1).toFixed(2)]);
+ const lean=mdLean(m,k),open=ctx.open!==false,
+  p=cl(.5+lean*.38+(open?.06:-.12)+(a-.5)*.12+Math.min(.1,(m.hi||0)*.03+(m.yrs||0)*.004)+((m.cash||30)-30)/600-(m.sc?.14:0),.04,.92);
+ T.push(["Chance of winning",+((p-.5)*2.2).toFixed(2)]);
+ const holdsSeat=cur>0&&(ctx.up!==true),seatV=cur*(.3+.7*(1-rs));
+ if(holdsSeat)T.push(["Giving up the seat they hold",+(-seatV*(1-p)*.7).toFixed(2)]);
+ if(cur>0)T.push(["Experience for the step",+(cl(((m.yrs||0)-2)/6,-.5,0.15)).toFixed(2)]); else T.push(["Out of office: little to lose",.25]);
+ if(m.sc)T.push(["A scandal at home",-.5]);
+ T.push(["Caution",+(-(rs<.35?.35:0)).toFixed(2)]);
+ const u=T.reduce((x,t)=>x+t[1],0);return{u:+u.toFixed(2),T,p:+p.toFixed(2)}}
+// does this person want to run for rung k now? Needs a positive utility, and the law's eligibility is checked by the caller (eligible()).
+function mdWants(m,k,ctx){if(!m||m.P)return false;const r=mdUtil(m,k,ctx);return r.u>.55&&(m.amb||0)>.4}
+// the single best rung to aim for, with the reason (used by the dossier and by plans)
+function mdBest(m){let best=null;for(const k of MDK){if(MDV[k]<=mdRank(m)+.5)continue;if(typeof eligible=="function"&&!eligible(m,k))continue;const r=mdUtil(m,k);if(!best||r.u>best.u)best={k,u:r.u,T:r.T,p:r.p}}return best&&best.u>.2?best:null}
+// two-step lookahead: the person's likely path (first rung, then the one after it), discounted; used to show a plan and to prefer stepping stones
+function mdPlan(m){const a=mdBest(m);if(!a)return[];const steps=[{k:a.k,u:a.u}];const nxt=MDK.filter(k=>MDV[k]>MDV[a.k]+.5).map(k=>({k,u:mdUtil({...m,hi:(m.hi||0)+1,yrs:(m.yrs||0)+2,now:a.k=="gov"?"Governor":m.now},k).u*.6})).sort((x,y)=>y.u-x.u)[0];if(nxt&&nxt.u>.35)steps.push(nxt);return steps}
+// retirement: the chance a sitting member does not seek re-election this cycle, from age, years, scandal, ambition for nothing higher, and a legacy goal
+function mdRetire(m){const age=mdAge(m),y=m.yrs||0,L=mdGoals(m).find(g=>g.k=="legacy");
+ return cl(.011*Math.max(0,y-4)+(1-(m.amb||0))*.05+(m.sc?.1:0)+Math.max(0,age-68)*.012+(L?L.w*.02:0),0,.35)}
+// "why" text for the dossier: the person's ambition in plain words, from their stored goal and plan (pure)
+function mdWhy(m){if(!m||m.P)return"";const g=mdGoals(m),off=g.find(x=>x.k=="office"),parts=[];
+ if(off&&typeof eligible=="function"&&eligible(m,off.t))parts.push(`has their eye on ${MDN[off.t]}`);
+ const ch=g.find(x=>x.k=="chair");if(ch&&typeof cmName=="function")parts.push(`wants to chair the ${cmName(ch.t)} Committee`);
+ const po=g.find(x=>x.k=="policy");if(po&&typeof CATS!="undefined")parts.push(`is set on passing ${CATS[po.t]||po.t} reform`);
+ if(!parts.length){const lg=g.find(x=>x.k=="legacy");parts.push(lg?"is thinking about their legacy":"wants to keep the seat and serve the district")}
+ return parts.join("; ")}

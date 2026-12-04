@@ -44,21 +44,24 @@ function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor"
  alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null}
 // eligibility: constitutional age, executive term limits (two terms as governor in a row; two elected presidential terms for life), one executive office at a time
 const MINAGE={seat:21,ss:25,ush:25,uss:30,gov:30,pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
+// Governors' terms (Ballotpedia, "States with gubernatorial term limits", read 2026-12-04): thirteen states set no limit; the others limit consecutive terms, which the game
+// simplifies to two in a row everywhere (docs/research/candidacy.md). The same rule applies to the player and to every NPC governor.
+const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA","WI"]),govCap=st=>GVNL.has(st)?99:2;
 function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;
  if(k=="pres"){if((m.pt||0)>=2||(m===G.prs&&(m.tm||1)>=2))return false}
- if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=2)return false;if(m.now=="Governor"&&m!==G.gov)return false}
+ if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false}
  return true}
 function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE[k]} to run for ${kn(k)}`;
  if(k=="pres"&&(me.pt||0)>=2)return"the Twenty-Second Amendment bars a third presidential term";
  if(k=="pres"&&G.off==2&&(me.tm||1)>=2)return"you have served two terms as President";
- if(k=="gov"&&G.off==1&&(me.tm||1)>=2)return"your state limits governors to two consecutive terms";
+ if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return"your state limits governors to two consecutive terms";
  if(k=="gov"&&G.off==2)return"a sitting President cannot also be governor";return""}
 function hopeScore(m){return m.amb*(1+m.yrs/10)+(m.hi||0)*.4+(m.cash||30)/120-(m.sc?.6:0)}
 function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&eligible(x,k))out.push(x)};
  if(k=="gov"){[...G.leg,...G.sen,...G.USH.filter(m=>m.st==G.home),...G.USS.filter(m=>m.st==G.home)].forEach(m=>{if(m.amb>.55&&m.yrs>=3)add(m)})}
  else{G.USS.forEach(m=>{if(m.amb>.62&&m.yrs>=4)add(m)});add(G.gov)}
  Object.values(pool()).forEach(m=>{if(m.p==p&&m.amb>.5&&(k=="pres"?(m.hi||0)>=2:(m.hi||0)>=1||m.yrs>=3)&&!(m.out&&m.out.q>=G.n.q-1))add(m)});
- if(k=="gov"&&out.some(m=>m===G.gov)&&(G.gov.tm||1)>=2)out.splice(out.indexOf(G.gov),1);
+ if(k=="gov"&&out.some(m=>m===G.gov)&&(G.gov.tm||1)>=govCap(G.home))out.splice(out.indexOf(G.gov),1);
  out.sort((a,b)=>hopeScore(b)-hopeScore(a)||a.id-b.id);const l=out.slice(0,n);
  while(generate&&l.length<2){const o=Object.assign(nmem(k=="gov"?G.S[G.home].lean:0,p),{yrs:3+Math.floor(rnd()*8),hi:k=="pres"?2:0,amb:.6+rnd()*.35,out:{q:G.n.q-8,how:"outsider"},lv:"USS",st:k=="pres"?pick(Object.keys(G.S).filter(s=>s!=G.home)):undefined,q:.4+rnd()*.5});
   o.job=k=="pres"?pick(["governor of "+(o.st||"Texas"),"senator from "+(o.st||"Ohio"),"former cabinet secretary","billionaire businessperson","big-city mayor"]):pick(["mayor of "+pick([TOWN(),TOWN()]),"county executive","business owner","state attorney"]);pool()[o.id]=o;l.push(o)}

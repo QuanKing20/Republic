@@ -25,7 +25,8 @@ define({ id: "leg.bill-state", system: "legislature", sev: "high", title: "Bill 
   } });
 
 // Provision signature with bookkeeping fields removed: two bills with the same signature do the same thing.
-const sigOf = b => JSON.stringify((b.p || []).map(p => { const q = { ...p }; delete q.o; delete q.id; return JSON.stringify(Object.keys(q).sort().map(k => [k, q[k]])); }).sort());
+// the text a bill carries now: committees amend it, so two bills filed with the same text are only duplicates while their live versions in the chamber are still identical
+const sigOf = b => JSON.stringify(((b.ver && b.ver[b.ch]) || b.p || []).map(p => { const q = { ...p }; delete q.o; delete q.id; return JSON.stringify(Object.keys(q).sort().map(k => [k, q[k]])); }).sort());
 define({ id: "leg.duplicate-bills", system: "legislature", sev: "medium", title: "Two live bills in the same chamber do exactly the same thing",
   src: ["src/congress.js:fileBill", "src/drafting.js"], expect: "Filing a bill whose provisions are identical to one already moving through the same chamber is blocked or merged, whatever its title or sponsor.",
   run(P, R) {
