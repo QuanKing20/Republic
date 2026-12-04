@@ -27,3 +27,10 @@ test("a missed filing deadline leaves a notice the player can read and dismiss",
   assert.doesNotThrow(() => g.run("tab='Office';render0()"));
   g.run(`inboxAct(${it.id},'ok')`); assert.ok(!g.run("openI().some(i=>i.t=='Test notice')"), "the notice is dismissed");
 });
+test("executives are not handed the legislator's first-term checklist, and national income is not compared with a state", () => {
+  const g = load(); g.run("newGame({st:'OH',pt:'D',sd:'21',se:'comp',nm:'T',ix:-40,start:'office',pri:['edu']})"); g.run("render=function(){}");
+  assert.match(g.run("guideH()"), /first term/i, "a legislator gets the checklist");
+  g.run("G.off=2;G.prs=G.me;G.me.P=1;syncSeat()");
+  assert.equal(g.run("guideH()"), "", "a President does not");
+  const h = g.run("distH()"); assert.ok(!/state average/.test(h), "the nation has no state average: " + h.slice(-400));
+});
