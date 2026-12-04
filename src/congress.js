@@ -192,7 +192,7 @@ function introOpts(){const o=G.off;return o==0?["SH"]:o==3?["SS"]:o==4?["USH"]:o
 const OFFN=()=>({0:G.home=="NE"?"State Senator":"State Representative",3:"State Senator",4:"U.S. Representative",5:"U.S. Senator",1:"Governor",2:"President"})[G.off]||(G.me&&G.me.cit&&!G.me.held?(G.me.cit==2?"Community organizer":"Private citizen"):"Former official");
 function whip(b,ch){ch=ch||b.ch||introOpts()[0]||"SH";const M=members(ch),yes=M.filter(m=>!m.P&&vote(m,b)>0).length+(pch()==ch?1:0);return{yy:yes,tot:M.length}}
 // ---- elections for the other chambers and player career moves
-const clsOf=yr=>((yr-2028)/2%3+3)%3,NEXTY=()=>{const y=2027+Math.floor(G.n.q/4);return y%2==0?(G.n.q%4<3?y:y+2):y+1};
+const clsOf=yr=>((yr-2028)/2%3+3)%3,NEXTY=()=>{let y=2027+Math.floor(G.n.q/4);if(G.n.q%4>=3)y++;while(y%2!=0&&!calOdd(G.home,y))y++;return y};
 function raceSeat(k,yr){const me=G.me,cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl);
  if(k=="ss")return G.sen.filter(m=>!m.P).sort(cl2)[0];if(k=="ush")return G.USH.filter(m=>m.st==G.home&&!m.P).sort(cl2)[0];
  if(k=="uss")return G.USS.filter(m=>m.st==G.home&&m.cls==clsOf(yr)&&!m.P)[0]}

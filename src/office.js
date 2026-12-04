@@ -336,7 +336,7 @@ function pollEx(){const s1=G.me.p=="D"?1:-1,gs2=Object.values(G.grp).reduce((a,g
 function calendar(){const e=[],q=G.n.q;
  for(const b of G.bills.filter(x=>x.sp.id==0&&!x.req)){if(b.hd&&b.hd>=q&&!b.hn)e.push([b.hd,`Hearing on ${b.t}`,"hear"]);if(b.fv&&b.fv>=q&&b.st=="calendar")e.push([b.fv,`Floor vote on ${b.t}`,"floor"]);if(b.st=="exec")e.push([q,`${b.t} awaits signature`,"exec"])}
  for(const d of G.dl)if(d.st=="open"&&d.due)e.push([d.due,`Promise due: ${d.t}`,"deal"]);
- const yr=2027+Math.floor(q/4),ey=yr%2==0&&q%4<3?yr:yr%2==0?yr+2:yr+1;e.push([(ey-2027)*4+3,`General election, November ${ey}`,"elect"]);
+ const ey=NEXTY();e.push([(ey-2027)*4+3,`General election, November ${ey}`,"elect"]);
  for(const s of G.snap)if(!s.done)e.push([s.q+6,`Voters judge your ${s.t}`,"review"]);
  return e.sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>({q:x[0],t:x[1],k:x[2],lab:x[0]<=q?"this quarter":qlab(x[0])}))}
 const whipN=(b,ch)=>{const M=members(ch),P=b.ver[ch]||b.p,bb=bv(b,P);let y=0,n=0,u=0;for(const m of M){const v=m.P?vote(G.me,bb):vote(m,bb);if(Math.abs(v)<.12)u++;v>0?y++:n++}return{y,n,u,tot:M.length,need:Math.floor(M.length/2)+1}};

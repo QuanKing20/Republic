@@ -7,11 +7,18 @@
 let TTLX=0;
 const dfTitle=()=>String(TTL||"").replace(/\s+/g," ").trim().slice(0,60);
 // a "Title:" line typed or generated into the text is moved into the title field
-function dfSplit(){const m=String(TXT||"").match(/^\s*(?:title|name)\s*:\s*([^\n;]+)\n?/i);if(m){TTL=m[1].trim().slice(0,60);TTLX=1;TXT=TXT.slice(m[0].length)}else if(TTLX){TTL="";TTLX=0}}
+function dfSplit(){const m=String(TXT||"").match(/^\s*(?:title|name)\s*:\s*([^\n;]+)\n?/i);if(m){TTL=m[1].trim().slice(0,60);TXT=TXT.slice(m[0].length)}}
+// Everything on the desk belongs to one career. A new game or a loaded save starts with a clean desk; unfinished text never travels between careers.
+const DFTXT="Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 2 years.";
+function dfReset(){TTL="";TTLX=0;TXT=DFTXT;DR=null;DRC=0;DFID=0;ICH="";CHV="SH";CD={sel:null,ask:null};PRO=null;SXV=null;sel=null}
+// An analysis is a snapshot of the world. It stays valid only while the draft, the chamber, the quarter, the office, the laws in force and
+// the bill numbering are what they were when it was made. Time passing changes the economy and the legislature, so it ends the analysis.
+function dfCtx(){const h=G.S[G.home];return[G.n.q,G.home,G.off,G.bid,(h.laws||[]).length].join("|")}
+const dfSame=()=>!!DR&&DR.sig==draftSig(),dfTimeOk=()=>!!DR&&DR.ctx==dfCtx();
 function curDraft(){dfSplit();const t=dfTitle();return(t?"Title: "+t+"\n":"")+String(TXT||"")}
 function draftCh(){const o=introOpts();return ICH||o[0]||"SH"}
-const draftSig=()=>curDraft()+"\u0001"+draftCh(),dfFresh=()=>!!DR&&DR.sig==draftSig();
-function dfStatus(){return!DR?["none","Not analyzed yet. Analyze the draft to see what it would do."]:dfFresh()?["ok","The analysis below matches this draft."]:["old","You changed the draft after the last analysis. Analyze it again before you introduce it."]}
+const draftSig=()=>curDraft()+"\u0001"+draftCh(),dfFresh=()=>dfSame()&&dfTimeOk();
+function dfStatus(){return!DR?["none","Not analyzed yet. Analyze the draft to see what it would do."]:dfFresh()?["ok","The analysis below matches this draft."]:dfSame()?["old","Time has passed or the law has changed since this analysis. Economic and political conditions have moved on. Analyze it again before you introduce it."]:["old","You changed the draft after the last analysis. Analyze it again before you introduce it."]}
 // updates the status line and the introduce button in place: typing must never re-render the page
 function dfTouch(){const s=$("dst"),b=$("dbtn");if(s){const[c,t]=dfStatus();s.className="dfst "+c;s.textContent=t}if(b)b.disabled=!dfReady()}
 function dfReady(){return!!DR&&dfFresh()&&DR.P.length>0&&(!DR.bad.length||!!DR.acc)&&introOpts().length>0}
@@ -61,10 +68,10 @@ function dfLegal(){const{P,bad,warn,fed}=DR,h=G.S[G.home],opt=introOpts().length
  ${bad.length&&opt?(DR.acc?`<p class="up"><b>Revision accepted.</b> The bill will be filed under its title without the rejected provisions.</p>`:`<p class="n">A bill is not filed under its original title with only some of its provisions. Correct the text and analyze again, or <button class="s" onclick="dfAccept()" ${dfFresh()?"":"disabled"}>Accept the revised bill</button>.</p>`):""}
  ${inForce.length?`<p class="m">Already in force here: ${inForce.map(l=>esc(l.title)).join(", ")}. A new provision of the same kind stacks on the old one unless you repeal or amend it.</p>`:""}</div>`}
 function rD(){const fresh=dfFresh();
- return`<div class="doc dfhead"><div class="ch">${ic("draft",13)} ${esc(DR.title||autoTitle(DR.txt)||"Untitled bill")} <small class="m" style="margin-left:auto;text-transform:none;letter-spacing:0">${DR.fed?"Federal law":"State law · "+esc(sn(G.home))} · ${esc(CHN[DR.ch])}</small></div>${fresh?"":`<p class="dn"><b>This analysis is out of date.</b> The draft has changed since it was analyzed. Analyze it again before you introduce it.</p>`}</div>`+dfLegal()+dfCompare()+rDfiscal()}
+ return`<div class="doc dfhead"><div class="ch">${ic("draft",13)} ${esc(DR.title||autoTitle(DR.txt)||"Untitled bill")} <small class="m" style="margin-left:auto;text-transform:none;letter-spacing:0">${DR.fed?"Federal law":"State law · "+esc(sn(G.home))} · ${esc(CHN[DR.ch])}</small></div>${fresh?"":`<p class="dn"><b>This analysis is out of date.</b> ${dfSame()?"Time has passed or the law has changed since it was made, so the economy and the chamber may differ.":"The draft has changed since it was analyzed."} Analyze it again before you introduce it.</p>`}</div>`+dfLegal()+dfCompare()+rDfiscal()}
 function rDside(){const{P}=DR,h=G.S[G.home],me=G.me,mem=introOpts().length>0,fed=DR.fed,v=fed?natView(h):h,b={id:DR.bid,p:P,sp:{id:0,p:me.p},i:bi(P),def:fed?0:stat(h,P)/rev(h)},{yy,tot}=whip(b,DR.ch),i=bi(P),
   hist=[...G.done,...(G.arch||[])].filter(x=>x.p&&x.p.some(p=>P.some(q=>q.t==p.t))).slice(0,4);
- const why=!mem?"You hold no lawmaking office.":!P.length?"Nothing in the draft is understood yet.":!dfFresh()?"The draft changed after the analysis; analyze again.":DR.bad.length&&!DR.acc?"Correct the rejected provisions or accept the revised bill.":"";
+ const why=!mem?"You hold no lawmaking office.":!P.length?"Nothing in the draft is understood yet.":!dfFresh()?(dfSame()?"Conditions changed since the analysis; analyze again.":"The draft changed after the analysis; analyze again."):DR.bad.length&&!DR.acc?"Correct the rejected provisions or accept the revised bill.":"";
  const net=DR.net||0;
  const intro_=!mem?`<div class="c"><h3>${ic("quill",14)} Introduction</h3><p class="m">Only a member can file a bill. Win a seat, then bring this draft with you: saved drafts stay with your career.</p></div>`:
   DRC&&!why?`<div class="c dfconf"><h3>${ic("quill",14)} Final check before filing</h3><div class="n"><b>${esc(DR.title||autoTitle(DR.txt)||"Custom Act")}</b>${DR.title?"":` <small class="m">(title taken from the text; type one to choose your own)</small>`}</div><div class="n">${DR.fed?"Federal law":"State law"} · introduced in the ${esc(CHN[DR.ch])} · ${P.length} provision${P.length==1?"":"s"}</div><div class="n">Net annual effect: ${net>0?"cost":"surplus"} $${Math.abs(net)}M</div>${DR.bad.length?`<div class="n dn">Filed without ${DR.bad.length} rejected provision${DR.bad.length==1?"":"s"}: ${DR.bad.map(x=>esc(x.c)).join("; ")}</div>`:""}<div class="n m">Filing uses one of your ${fileMax()-(G.fl||0)} remaining bill slots this quarter. Once filed, the title and text are the record.</div><p><button class="big" onclick="intro()">File this bill</button> <button class="s" onclick="DRC=0;render()">Return to editing</button></p></div>`:

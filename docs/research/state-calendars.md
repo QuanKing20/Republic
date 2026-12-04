@@ -1,6 +1,6 @@
 # State election calendars, terms and ballot access
 
-Code: `src/calendar.js` (tables, `seatUpC`, `chUpC`, `govUpC`, `calNext`, `balOf`), used by `sim.js` (`seatUp`), `career.js` (`kindFor`, `campElection`), `candidacy.js` (`avail`, `legal`), `congress.js` (`runOpts`).
+Code: `src/calendar.js` (tables, `seatUpC`, `chUpC`, `govUpC`, `calOdd`, `calNext`, `balOf`) and `src/candidacy.js` (`balRoute`, `balFile`), used by `sim.js` (`seatUp`), `career.js` (`kindFor`, `campElection`), `candidacy.js` (`avail`, `legal`), `congress.js` (`runOpts`).
 Games created after this change store `G.cal = 1` and use these schedules. Older saves keep the original calendar (state House every even year, state Senate in presidential years, governor in midterm years) so that an election already scheduled in a saved career never moves.
 
 ## Why this exists
@@ -12,6 +12,8 @@ The first version used one calendar for every state. A reviewer found that Alaba
 - Ballotpedia, [Length of terms of state representatives](https://ballotpedia.org/Length_of_terms_of_state_representatives): lower-house members serve four-year terms in five states (Alabama, Louisiana, Maryland, Mississippi, North Dakota) and two-year terms in the other 44 bicameral states. Read through a search summary (August 2025 data).
 - Ballotpedia, [Length of terms of state senators](https://ballotpedia.org/Length_of_terms_of_state_senators): senators serve two-year terms in 12 states, four-year terms in 30 states, and a 2-4-4 pattern in eight states (Arkansas, Delaware, Florida, Hawaii, Illinois, Minnesota, New Jersey, Texas).
 - NCSL, [Number of legislators and length of terms](https://www.ncsl.org/resources/details/number-of-legislators-and-length-of-terms-in-years): the per-state table. The session could not open this page directly (the network allows search only), so the table was not read in full.
+- NCSL, [For an odd year, 2025 packs big elections](https://www.ncsl.org/resources/details/for-an-odd-year-2025-packs-big-elections) and [Odd ones out: just four states hold off-year elections](https://www.ncsl.org/resources/details/odd-ones-out-just-4-states-hold-off-year-elections); Ballotpedia, [State legislative elections, 2027](https://ballotpedia.org/State_legislative_elections,_2027) and [Gubernatorial elections, 2027](https://ballotpedia.org/Gubernatorial_elections,_2027): New Jersey and Virginia elect governors and lower houses in 2025, and in 2027 their senates; Kentucky, Louisiana and Mississippi elect governors in 2027; Louisiana and Mississippi legislatures in 2027. Read through search summaries.
+- Ballotpedia, [An overview of ballot access requirements for candidates running in 2026](https://news.ballotpedia.org/2025/12/01/an-overview-of-ballot-access-requirements-for-candidates-running-in-2026-2/): forty states require or allow signatures for the U.S. House and forty-two a filing fee; among set U.S. House fees Florida's is the highest ($10,440) and New Hampshire's the lowest ($50); U.S. Senate fees range from $100 (Alaska, New Hampshire) to $10,440 (Delaware, Florida). State officials and statutes quoted: North Carolina State Board of Elections (1 percent of salary, $1,740 for Congress in 2026), Kansas Secretary of State and statute ($1,740; governor $1,740 plus $430), West Virginia Code 3-5-8 (1 percent of salary), Delaware Department of Elections (1 percent of the aggregate term salary: $10,440 Senate, $3,480 House, $7,404 governor in 2024), California Secretary of State (governor 2 percent of salary, $4,918.58), Florida Division of Elections 2026 qualifying fees (governor $8,484 partisan; 6 percent of salary for partisan offices; Florida House example $1,781.82), Georgia (governor $5,250, Ballotpedia).
 - Ballotpedia, [Signature requirements and deadlines for 2026 state government elections](https://ballotpedia.org/Signature_requirements_and_deadlines_for_2026_state_government_elections) and NCSL, [Petition requirements to run for the state legislature](https://www.ncsl.org/elections-and-campaigns/petition-requirements-to-run-for-the-state-legislature): ballot access differs by state; many states let major-party candidates pay a filing fee, some let them petition instead, some require both. Examples read from search summaries: Texas (fee $750 for the House, $1,250 for the Senate, or 500 and 1,000 signatures), New Hampshire (fee $2 for the House, $10 for the Senate), Illinois (about 500 to 1,500 signatures for the House), Washington (fee of 1 percent of the annual salary, or signatures equal to that dollar amount), Iowa (petition in lieu of a fee).
 
 ## Modeled facts
@@ -22,32 +24,49 @@ The first version used one calendar for every state. A reviewer found that Alaba
 | Lower house, other states | Two-year terms, every even year | Verified (Ballotpedia: 44 states) |
 | Senate, two-year terms | AZ, CT, GA, ID, ME, MA, NH, NY, NC, RI, SC, VT, every even year | To verify: AZ, CT, GA, ID, ME, NH confirmed; the other six from memory |
 | Senate, four-year terms | Staggered halves (one class each even year), except AL, MD, MI, LA, MS, VA, NJ (all at once in midterm years) | Term lengths: partly verified. Patterns: to verify |
-| Governor, four-year terms | Midterm years, except DE, IN, MO, MT, NH, NC, ND, UT, VT, WA, WV (presidential years) | To verify against each state constitution |
+| Governor, four-year terms | Midterm years, except DE, IN, MO, MT, NH, NC, ND, UT, VT, WA, WV (presidential years); KY, LA, MS (odd years, 2027, 2031); NJ, VA (odd years, 2029, 2033) | Odd-year states: verified (NCSL, Ballotpedia). Others: to verify against each state constitution |
+| Lower house, odd years | NJ and VA (two-year terms, every odd year: 2025, 2027); LA and MS (four-year terms, 2027, 2031) | Verified (Ballotpedia, NCSL) |
+| Senate, odd years | NJ, VA (2027, 2031), LA, MS (2027, 2031) | NJ and VA verified; LA and MS from NCSL summary |
+| Kentucky legislature | Even years (House every two years, Senate staggered). Only the governor is elected in odd years | NCSL; one Ballotpedia piece states otherwise, so this is flagged as a conflict |
 | Governor, two-year terms | NH, VT (every even year) | To verify |
 | Staggered seats | Each seat belongs to class 0 (presidential years) or 1 (midterm years), fixed by member id and state | Documented simplification: real chambers stagger by district number |
 
 ## Documented simplifications
 
-- **Odd-year elections.** Kentucky (governor), Louisiana and Mississippi (all state offices), New Jersey and Virginia (legislatures and governor) vote in odd-numbered years. The game's calendar advances through even election years only, so these five states are held on the even-year cycle. This is a known limitation, listed in `docs/COMPLETION.md`; the Elections screen says so when the player's home state is one of them.
+- **Odd-year elections (implemented).** Kentucky, Louisiana, Mississippi, New Jersey and Virginia hold state elections in odd-numbered years, when no federal office is on the ballot. The game follows them: `NEXTY()` returns an odd year for a player whose home state has a state election that year (`calOdd`), `elect(yr)` runs a state-only election (no U.S. House, Senate or presidential contest, no other-state elections), and the player's campaign uses the same quarterly phases (filing, primary, general election in the fourth quarter). The game begins in 2027, so a player in one of these states faces a state election in November 2027.
+- **Louisiana** uses a different calendar in reality (a primary in October and a general election in November, with a runoff for some races, and closed party primaries for some offices from 2026). The game uses the common Tuesday general election for all states.
 - **2-4-4 senates** are modeled as ordinary four-year staggered senates. (Real terms shorten to two years in the election after each census.)
 - **Special elections** keep the existing rules.
 - **Other states.** The 49 states other than the player's home state still change party control on the shared biennial cycle (`alElecState`); their individual calendars are not simulated.
 
-## Ballot access
+## Ballot access and filing fees
 
-A first-time candidate for the lower house of the home state qualifies by petition, by filing fee, or by either, depending on the state. The model records the number of signatures (`sig`), the fee in thousands of dollars (`fee`) and whether the entry has been read from a source (`v`).
+Ballot access is data by state **and office** (`CAL_BA`, `CAL_BAD` in `calendar.js`): the number of valid petition signatures (`sig`), the filing fee in thousands of dollars (`fee`) and whether the figure has been read from a source (`v`). A fee stated as a share of the office's salary is converted into dollars. Where a state is not in the table the game uses a typical value for the office and says "a typical figure; the statute has not yet been checked".
 
-| State | Signatures | Fee | Source status |
-|---|---|---|---|
-| Texas | 500 | $750 | Read from a search summary of Ballotpedia and the Texas Legislature |
-| New Hampshire | none | $2 | Read from a Ballotpedia summary |
-| Illinois | 500 | none | Low end of a 500 to 1,500 range; to verify |
-| Washington | about 580 | none | Derived from the rule "1 percent of salary"; to verify |
-| All others | 100 | none | **Not verified.** A placeholder; the interface says "approximate" |
+| State | Office | Signatures | Fee | Status |
+|---|---|---|---|---|
+| Texas | State House / State Senate | 500 / 1,000 | $750 / $1,250 | Read from a Ballotpedia summary |
+| New Hampshire | State House / Senate / U.S. House / U.S. Senate | none | $2 / $10 / $50 / $100 | Read from Ballotpedia summaries |
+| Illinois | State House | 500 | none | Low end of a range; to verify |
+| Washington | State House | about 580 | none | Derived from the 1-percent-of-salary rule; to verify |
+| Florida | State House / U.S. House / U.S. Senate / Governor | none | $1,782 / $10,440 / $10,440 / $8,484 | Read from Florida Division of Elections |
+| North Carolina, Kansas, West Virginia, Montana | U.S. House (and U.S. Senate) | none | $1,740 | Read from state sources |
+| Kansas | Governor | none | $2,170 | Read from Kansas statute |
+| Delaware | U.S. House / U.S. Senate / Governor | none | $3,480 / $10,440 / $7,404 | Read from the Department of Elections (2024) |
+| Idaho | U.S. House | 500 | $300 | Read from Ballotpedia |
+| California / Georgia | Governor | none | $4,919 / $5,250 | Read from state sources |
+| Alaska | U.S. Senate | none | $100 | Read from Ballotpedia |
+| Every other state | State House / Senate | 100 / 150 | none | **Not verified.** Typical placeholder |
+| Every other state | U.S. House / U.S. Senate / Governor | none | $1,740 / $1,740 / $3,500 | **Not verified.** Typical placeholder |
+| All states | President | none | none | Presidential access is won through party nomination; state fees and electors are handled by the parties. Documented simplification |
 
-Two kinds of signature are kept apart. Names gathered on a *community petition* (the local fight in the Stories tab) show support for a cause and never count toward ballot access. Only names collected for the candidate's own petition count, and they can be gathered only while the petition drive is open.
+**How the game applies it** (`balRoute`, `balFile`):
+
+- A **first-time candidate** (a citizen who has never held office) qualifies for the state House with their own candidate petition or pays the fee from their own campaign funds. Names on a *community petition* (a cause in the Stories tab) never count.
+- An **established candidate** (a sitting or former official) pays the filing fee from campaign funds the moment the campaign is opened. If funds fall short, the state party committee covers the rest. The amount actually paid and the amount covered are recorded on the campaign (`fee`, `pty`) and in its log. Where a state offers only a petition, the party organization gathers it. This is a deliberate simplification: the game does not simulate petition drives for established candidates.
+- The fee is not refunded if the candidate withdraws or switches offices.
 
 ## Open work
 
 - Read the NCSL table and each state's constitution and election code to verify every "to verify" cell; replace the placeholder signature figure for the other 45 states; add minimum ages by state (the model uses 21 for the lower house and 25 for the senate everywhere).
-- Odd-year elections.
+- Verify the placeholder ballot-access figures for the other states and for state senators; per-office minimum ages; the 2-4-4 senate cycle; the Louisiana primary system.
