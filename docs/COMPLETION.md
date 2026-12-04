@@ -66,6 +66,7 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Menu and opening art | **Complete for the title screen** | Capitol with colonnade, ribbed dome, lit windows, reflecting pool and lamps replaces the block silhouette and circular trees; the title menu no longer offers "Exit to main menu" (now "Save and quit") (`tools/qa-menu.js`) | Section banners audit at every width |
 | Office agenda | **New** | Each platform promise shows where the member's own legislation stands and what to do next (`agendaH`) | Opposition and negotiation moments tied to the agenda |
 | Portraits | In progress | Lasting per-person skull and jaw proportions, calmer backdrops, softer lips | Semi-realistic anatomy beyond the painted-vector style; expressions |
+| Portraits: offline 3D pipeline | **Tried and rejected for shipping** (2026-12-04) | `tools/portraits/` (MakeHuman CC0 + Blender Cycles) renders credible 3D heads, but the 66-character contact sheet shows one shared face, wig-like hair, floating beards, mask-like geometry on some women and plain clothing; see `docs/research/portrait-pipeline.md` and `portrait-contact-sheet-66.jpg`. The game keeps the painted SVG portraits. Needs: per-feature face variation, real hair assets, photographic CC0 textures, more clothing, a new review. |
 
 ## Audit 4 pass (2026-12)
 | Item | State |

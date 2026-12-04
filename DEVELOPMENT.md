@@ -301,3 +301,7 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Crew panel shows named offers with portraits and a Hire button (`crewHire`).
 - Tools: `tools/fuzz.js` (random but legal behaviour across starts, states and parties; checks every screen each quarter), `tools/qa-crew.js`, `tools/crewsim.js`.
 - Portraits: `tools/portraits/pack.py` converts renders to WebP; checkpoints in `assets/portraits_wip/` (not used by the game yet; the contact sheet has not been accepted).
+
+### Session notes (fuzz with governors and Presidents)
+- `tools/fuzz.js` now promotes some careers to governor or President, so executive, court and agency decisions are exercised. It found a crash: the "You missed the filing deadline" notice had no actions and broke the Office tab. `post()` now gives every inbox item at least one action (`Noted`) and an empty "why" is not drawn.
+- The first-day briefing closes when the first quarter advances (it stayed open for years when the player skipped it).
