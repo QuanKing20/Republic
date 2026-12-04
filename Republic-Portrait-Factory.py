@@ -296,7 +296,7 @@ def frame(im,boxes):
         if not credible_box(boxes[0],W,H):flags.append('implausibly small or invalid detection; original framing preserved')
         elif ratio>.56 or y<.10*H:flags.append('tight face or insufficient headroom; review')
         elif ratio<.36:
-            cw=min(W,max(round(.75*W),round(w/.40)));ch=round(cw*1.25)
+            cw=min(W//4*4,max(math.ceil(.75*W/4)*4,math.ceil(w/.40/4)*4));ch=cw//4*5
             if ch<=H:
                 left=max(0,min(W-cw,round(x+w/2-cw/2)));top=max(0,min(H-ch,round(y-.52*h)))
                 # Ensure space above hair and below chin; reject a crop that violates this.
@@ -305,7 +305,8 @@ def frame(im,boxes):
                 else:flags.append('wide framing; safe crop unavailable')
             else:flags.append('wide framing; safe crop unavailable')
     # Keep the whole image if aspect differs: no destructive crop or stretching.
-    im.thumbnail((640,800),Image.Resampling.LANCZOS)
+    if crop is not None:im=im.resize((640,800),Image.Resampling.LANCZOS)
+    else:im.thumbnail((640,800),Image.Resampling.LANCZOS)
     return im,flags,crop
 
 def frame_self_test():
