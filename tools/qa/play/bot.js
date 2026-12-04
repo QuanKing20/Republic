@@ -1,0 +1,99 @@
+"use strict";
+// A scripted player. It drives the game only through the same functions the interface calls (newGame, inboxAct, sxDo, setRun, intro, fund, tick ...),
+// never by editing G, except in clearly labeled CONTROLLED scenarios (promotion to higher office) that exist because natural play cannot reach them in a test run.
+const { load } = require("../../../tests/harness.js");
+const D = require("../diag");
+
+const OFFICES = { "-1": "Citizen", 0: "State House", 3: "State Senate", 4: "U.S. House", 5: "U.S. Senate", 1: "Governor", 2: "President" };
+const norm = s => String(s || "").replace(/\$[\d.,]+\s?(million|billion|k|M|B)?/g, "$#").replace(/\d+(\.\d+)?/g, "#").replace(/\b[A-Z][a-z]+(\s[A-Z][a-z]+)+/g, "@").replace(/\s+/g, " ").trim().slice(0, 90);
+
+class Bot {
+  /** cfg: {st, pt, sd, start, se, nm, ix, pri}; opts: {label, controlled} */
+  constructor(cfg, opts = {}) {
+    this.cfg = { st: "OH", pt: "D", sd: 1, start: "office", se: "comp", nm: "QA Player", ix: -40, pri: ["edu", "hlt"], ...cfg };
+    this.opts = opts; this.label = opts.label || "play"; this.controlled = !!opts.controlled;
+    this.g = load(); this.errors = []; this.seenErr = new Set(); this.col = new D.Collector();
+    this.m = { quarters: 0, office: [], elections: [], bills: { filed: 0, enacted: 0, died: 0, tried: 0 }, decisions: { n: 0, multi: 0, kinds: {} }, idleSlots: 0, slotQuarters: 0, texts: [], actions: {}, reach: {}, ladder: {}, stuck: [] };
+    this.trace = []; this.lastEn = null; this.lastOff = null;
+    try { this.g.run(`newGame(${JSON.stringify(this.cfg)})`); this.g.run("render=function(){}"); }
+    catch (e) { this.exception("newGame", e); this.dead = true; }
+  }
+  repro(extra) { return { ...this.cfg, start: this.cfg.start, label: this.label, controlled: this.controlled, ...(extra || {}) }; }
+  get q() { try { return this.g.run("G.n.q"); } catch (e) { return -1; } }
+  /** run game code; exceptions become findings (with the place they happened) and never stop the whole run */
+  call(where, code) {
+    try { return this.g.run(code); }
+    catch (e) { this.exception(where, e); return undefined; }
+  }
+  exception(where, e) {
+    const stack = String(e && e.stack || e).split("\n"), msg = String(e && e.message || e);
+    const frame = (stack.find(l => /\w+\.js:\d+/.test(l)) || "").match(/(\w+\.js):(\d+)/);
+    const key = (frame ? frame[1] : "?") + ":" + msg.slice(0, 60);
+    const f = { check: "play.exception", key: where + "|" + key, system: "game code", sev: "high", title: "Unhandled exception while playing",
+      expect: "No player action or quarter advance throws.", actual: `${where}: ${msg} (${stack.slice(1, 4).map(s => s.trim()).join(" <- ")})`,
+      src: frame ? ["src/" + frame[1] + ":" + frame[2]] : [], fix: "Reproduce with the command below, add a regression test, guard the failing access.", cfg: this.repro(), q: this.q, label: this.label, extra: null };
+    this.col.add([f]);
+    this.errors.push(f);
+  }
+  state() { return this.call("state", `(()=>({q:G.n.q,off:G.off,run:G.run,cash:G.cash,cap:G.cap,max:slotMax(),camp:G.camp&&!G.camp.dead?G.camp.k:null,ph:G.camp&&!G.camp.dead?G.camp.ph:null,cit:G.me.cit||0,held:!!G.me.held,age:plAge(),yr:Y0(),nx:NEXTY()}))()`) || {}; }
+  // ---------------------------------------------------------------- generic actions
+  /** answer open inbox and story decisions with a policy (item) => option id or null */
+  answerInbox(policy) {
+    let done = 0;
+    const items = this.call("openI", "openI().filter(i=>i.opts&&i.opts.length&&i.k!='sx').map(i=>({id:i.id,k:i.k,t:i.t,opts:i.opts.map(o=>o.id),lk:i.opts.filter(o=>o.lock).map(o=>o.id)}))") || [];
+    for (const it of items.slice(0, 6)) { const pick = policy(it); if (!pick) continue; this.call("inboxAct " + it.k, `inboxAct(${it.id},${JSON.stringify(pick)})`); this.decided(it.k, it.opts.length - it.lk.length); done++; }
+    return done;
+  }
+  answerStories(policy) {
+    let done = 0;
+    for (let round = 0; round < 4; round++) {
+      const ids = this.call("sxOpen", "sxOpen().filter(s=>s.pend&&s.sc==G.home).map(s=>s.id)") || []; let any = 0;
+      for (const id of ids) {
+        const ask = this.call("sxLiveAsk", `(()=>{const s=G.sx.st.find(x=>x.id==${id});const a=s&&sxLiveAsk(s);return a?{k:s.k,opts:a.opts.filter(o=>!o.lock).map(o=>o.id),all:a.opts.length}:null})()`);
+        if (!ask || !ask.opts.length) continue; const pick = policy({ id, k: ask.k, opts: ask.opts }); if (!pick) continue;
+        this.call("sxDo " + ask.k, `sxDo(${id},${JSON.stringify(pick)})`); this.decided("sx." + ask.k, ask.opts.length); done++; any++;
+      }
+      if (!any) break;
+    }
+    return done;
+  }
+  decided(kind, n) { this.m.decisions.n++; if (n > 1) this.m.decisions.multi++; this.m.decisions.kinds[kind] = (this.m.decisions.kinds[kind] || 0) + 1; }
+  act(name, code) { this.m.actions[name] = (this.m.actions[name] || 0) + 1; return this.call(name, code); }
+  /** write and file a bill; returns true if filed */
+  file(text, title) {
+    const ok = this.call("draft", `(()=>{TXT=${JSON.stringify((title ? "Title: " + title + "\n" : "") + text)};if(typeof dfSplit=="function")dfSplit();G.cap=Math.max(G.cap,1);tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()`);
+    this.m.bills.tried++; if (ok) this.m.bills.filed++; return !!ok;
+  }
+  /** run for the next office up the ladder if legally open now */
+  climb(order = ["pres", "gov", "uss", "ush", "ss", "seat"]) {
+    const r = this.call("climb", `(()=>{const nx=NEXTY();for(const k of ${JSON.stringify(order)}){const a=avail(k,nx);if(a.ok&&!eligP(k)&&filingOpen()){const was=G.run;setRun(k);return{k,ok:G.camp&&!G.camp.dead&&G.camp.k==k}}}return null})()`);
+    if (r) this.act("declare:" + r.k, "0");
+    return r;
+  }
+  /** advance one quarter; a throw inside tick leaves the game half-updated, so the run stops there (later findings would only be consequences) */
+  tick() { const s = this.state(); if (s.max) { this.m.slotQuarters++; this.m.idleSlots += Math.max(0, s.cap || 0) / s.max; } const before = this.errors.length; this.call("tick", "tick(1)"); if (this.errors.length > before) { this.crashed = true; return; } this.after(); }
+  // ---------------------------------------------------------------- measurement after every quarter
+  after() {
+    const s = this.state(); this.m.quarters++;
+    const lvl = s.off === undefined ? "?" : s.off;
+    if (this.lastOff !== lvl) { this.m.office.push({ q: s.q, off: lvl, name: OFFICES[lvl] }); if (!(lvl in this.m.reach)) this.m.reach[lvl] = s.q; this.lastOff = lvl; }
+    const en = this.call("en", "G.en&&{yr:G.en.yr,pl:G.en.pl,w:G.en.w,k:G.en.k,t:G.en.title,none:G.en.none,seen:G.en.seen}");
+    if (en && en.yr && (!this.lastEn || this.lastEn.yr !== en.yr || this.lastEn.k !== en.k)) { this.lastEn = en; if (en.pl) this.m.elections.push({ yr: en.yr, office: en.k, title: en.t, won: en.w === this.cfg.nm, q: s.q }); if (!en.seen) this.call("enClose", "(()=>{try{enSkip();enClose()}catch(e){}})()"); }
+    // opportunity tracking for the ladder (is each rung ever open, and why not)
+    const lad = this.call("ladder", `(()=>{const o={};for(const k of ["seat","ss","ush","uss","gov","pres"]){let a,l;try{a=avail(k,NEXTY());l=legal(k)}catch(e){continue}o[k]={ok:!!a.ok,legal:!!l.ok,why:a.ok?(l.ok?"":l.bar||""):a.why||""}}return o})()`) || {};
+    for (const [k, v] of Object.entries(lad)) { const L = this.m.ladder[k] || (this.m.ladder[k] = { open: 0, legal: 0, seen: 0, why: {} }); L.seen++; if (v.ok) L.open++; if (v.ok && v.legal) L.legal++; if (!v.ok || !v.legal) { const w = norm(v.why || "n/a").slice(0, 70); L.why[w] = (L.why[w] || 0) + 1; } }
+    // texts for the repetition measure
+    const t = this.call("texts", `(()=>{const o=[];for(const i of G.inbox.filter(x=>x.q==G.n.q))o.push('inbox:'+i.k+':'+i.t,'inbox-body:'+i.k+':'+i.body);for(const n of G.news.slice(0,8))if(n.q==dt())o.push('news:'+n.h);return o})()`) || [];
+    for (const x of t) this.m.texts.push(norm(x));
+  }
+  /** end-of-run: law results and bill outcomes */
+  finish() {
+    const b = this.call("bills", "(()=>{const d=G.done.filter(b=>b.sp&&b.sp.id==0);return{enacted:d.filter(b=>b.st=='law').length,died:d.filter(b=>b.st=='dead').length,live:G.bills.filter(b=>b.sp&&b.sp.id==0).length}})()");
+    if (b) { this.m.bills.enacted = b.enacted; this.m.bills.died = b.died; this.m.bills.live = b.live; }
+    const seen = new Map(); for (const t of this.m.texts) seen.set(t, (seen.get(t) || 0) + 1);
+    const total = this.m.texts.length, uniq = seen.size, top = [...seen].sort((a, b) => b[1] - a[1]).slice(0, 5);
+    this.m.repeat = { total, unique: uniq, ratio: total ? +(uniq / total).toFixed(3) : 1, top }; delete this.m.texts;
+    this.m.finalOffice = this.lastOff; this.m.slotUse = this.m.slotQuarters ? +(1 - this.m.idleSlots / this.m.slotQuarters).toFixed(2) : 0;
+  }
+}
+module.exports = { Bot, OFFICES, norm };
