@@ -20,10 +20,13 @@ function draftCh(){const o=introOpts();return ICH||o[0]||"SH"}
 const draftSig=()=>curDraft()+"\u0001"+draftCh(),dfFresh=()=>dfSame()&&dfTimeOk();
 function dfStatus(){return!DR?["none","Not analyzed yet. Analyze the draft to see what it would do."]:dfFresh()?["ok","The analysis below matches this draft."]:dfSame()?["old","Time has passed or the law has changed since this analysis. Economic and political conditions have moved on. Analyze it again before you introduce it."]:["old","You changed the draft after the last analysis. Analyze it again before you introduce it."]}
 // updates the status line and the introduce button in place: typing must never re-render the page
-function dfTouch(){const s=$("dst"),b=$("dbtn");if(s){const[c,t]=dfStatus();s.className="dfst "+c;s.textContent=t}if(b)b.disabled=!dfReady()}
+function dfTouch(){const s=$("dst"),b=$("dbtn");if(s){const[c,t]=dfStatus();s.className="dfst "+c;s.textContent=t}if(b)b.disabled=!dfReady();if(typeof document!=="undefined"&&document.querySelectorAll)document.querySelectorAll("[data-tpl]").forEach(b=>{const i=Number(b.dataset.tpl);b.textContent=dfTplLabel(i);b.title=dfTplRange(TXT,i)?"Highlight this existing example to edit it.":"Insert a sample provision and select it for editing."})}
 function dfReady(){return!!DR&&dfFresh()&&DR.P.length>0&&(!DR.bad.length||!!DR.acc)&&introOpts().length>0}
 function provFin(P,h,fed){const v=fed?natView(h):h;return P.map(p=>({p,v:Math.round(stat(v,[p])*v.pop)}))}
-const addTpl=i=>{TXT=($("tx")?$("tx").value:TXT).replace(/\s+$/,"")+(TXT.trim()?" ":"")+TPL[i][0];render()};
+function dfTplRange(text,i){const t=TPL[i];if(!t)return null;const src=String(text||""),needle=t[0].trim().split(/\s+/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s+");const m=new RegExp("(^|[.!?;]\\s*|\\n\\s*)("+needle+")(?=\\s|$)","i").exec(src);return m?[m.index+m[1].length,m.index+m[0].length]:null}
+const dfTplLabel=(i,text=TXT)=>(dfTplRange(text,i)?"Find ":"+ ")+TPL[i][1];
+function addTpl(i){if(!TPL[i])return;const box=$("tx");TXT=String(box?box.value:TXT).replace(/\s+$/,"");let range=dfTplRange(TXT,i);if(!range){const sep=TXT.trim()?(/[.!?;]$/.test(TXT)?" ":". "):"";const start=TXT.length+sep.length;TXT+=sep+TPL[i][0];range=[start,TXT.length]}
+ if(box){box.value=TXT;dfTouch();if(box.focus&&box.setSelectionRange){box.focus({preventScroll:true});box.setSelectionRange(...range)}}else render()}
 // ---- saved drafts
 function dfSave(){dfSplit();const t=dfTitle()||autoTitle(TXT)||"Untitled draft";if(!String(TXT||"").trim()){msg="There is nothing to save yet.";return render()}
  G.drafts=G.drafts||[];let d=G.drafts.find(x=>x.id==DFID);if(!d){if(G.drafts.length>=20){msg="You can keep 20 saved drafts. Delete one first.";return render()}d={id:(G.dfi=(G.dfi||0)+1)};G.drafts.push(d);DFID=d.id}
@@ -50,7 +53,7 @@ function vD(){dfSplit();const o=introOpts(),cit=!o.length;if(o.length&&!o.includ
  ${cit?`<div class="dfnote"><b>Practice desk.</b> You hold no lawmaking office, so nothing here can be introduced. Drafting and analyzing still show what a law would cost and do. Win a seat to file it.</div>`:""}
  <label class="dfl" for="ttl">Bill title</label><input id="ttl" class="dft" maxlength="60" autocomplete="off" placeholder="${esc(sug&&sug.length>2?"Suggested: "+sug:"For example, Classroom Capacity Act")}" value="${esc(TTL)}" oninput="TTL=this.value;TTLX=0;dfTouch()">
  <label class="dfl" for="tx">Legislative text</label><p class="m" style="margin:0 0 6px">One provision per sentence. The desk returns anything it cannot model as rejected, with the reason.</p>
- <textarea id="tx" oninput="TXT=this.value;dfTouch()" spellcheck="false">${esc(TXT)}</textarea><div style="margin:8px 0">${TPL.map((t,i)=>`<button class="s" style="margin:2px 3px 2px 0;padding:3px 10px;font-size:12px" onclick="addTpl(${i})">+ ${t[1]}</button>`).join("")}</div>
+ <textarea id="tx" oninput="TXT=this.value;dfTouch()" spellcheck="false">${esc(TXT)}</textarea><div style="margin:8px 0">${TPL.map((t,i)=>`<button class="s" style="margin:2px 3px 2px 0;padding:3px 10px;font-size:12px" data-tpl="${i}" onclick="addTpl(${i})" title="${dfTplRange(TXT,i)?"Highlight this existing example to edit it.":"Insert a sample provision and select it for editing."}">${dfTplLabel(i)}</button>`).join("")}<small class="m" style="display:block;margin:4px 0">Suggestions insert one editable example. Select Find to highlight an example already in your draft.</small></div>
  <p>${sel} <button onclick="an()">Analyze bill</button> <button class="s" onclick="dfSave()">Save draft</button> <button class="s" onclick="dfNew()">New draft</button></p>
  <div id="dst" class="dfst ${sc}">${esc(st)}</div></div>
  ${dfListH()}${DR?rD():`<div class="c"><p class="m">Analyze a draft to see its legal review, what it costs, who wins and loses, and how the chamber would vote today.</p></div>`}</div>

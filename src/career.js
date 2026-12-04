@@ -30,6 +30,10 @@ const rivals=C=>{const me=G.me,L=C.ph=="prim"?(me.aff=="I"?[]:C.hop[me.p].filter
 const inRace=C=>C&&!C.out&&!C.dead&&(C.ph=="prim"?C.hop[G.me.p].includes(G.me)||C.ind===G.me:(C.nom[G.me.p]===G.me||C.ind===G.me));
 function snapTerms(C){const x=shareOf(C,{poll:1});return{sh:x.sh,t:Object.fromEntries(x.P.map(p=>[p[0],p[1]]))}}
 function moved(C){if(!C.snap)return[];const n=snapTerms(C),s1=G.me.p=="D"?1:-1,o=[];for(const k in n.t){const d=(n.t[k]-(C.snap.t[k]||0))*s1;if(Math.abs(d)>=.15)o.push([k,d])}return o.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3)}
+function hqQuote(r,C=G.camp){if(!Object.hasOwn(HQN,r))return null;const salary=Math.round(HQN[r][2]*Math.max(1,(FS[C?C.k:"seat"]||1)*.6)*1000)/1000;return{salary,hire:salary*2}}
+function hqPayroll(C=G.camp){return Object.keys(HQN).filter(r=>HQ()[r]).reduce((a,r)=>a+hqQuote(r,C).salary,0)}
+const hqMoney=k=>"$"+Math.round(k*1000).toLocaleString("en-US");
+function hqPay(C){let sal=hqPayroll(C),dismissed=[];while(sal>G.cash+1e-9){const r=Object.keys(HQN).find(r=>HQ()[r]);if(!r)break;HQ()[r]=0;dismissed.push(HQN[r][0]);sal=hqPayroll(C)}G.cash=Math.max(0,G.cash-sal);if(dismissed.length){const t=`Campaign payroll: ${dismissed.join(", ")} ${dismissed.length==1?"left":"left"} because campaign funds could not cover salaries.`;C.log.unshift({q:G.n.q,t});msg=t}return sal}
 function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fame()-(me.nid||fame()))*.12,3,98);if(G.off>=0)me.hi=Math.max(me.hi||0,{0:0,3:1,4:1,5:2,1:2,2:3}[G.off]||0);
  if(G.cash<0)G.cash=0;ensureCamp();const C=G.camp;if(!C)return;
  const ey=C.yr==yr,qy=q%4;if(ey&&qy>=1&&C.fl===0&&!C.dead)balDeadline(C);C.mv=moved(C);C.snap=snapTerms(C);C.hist.push([G.n.q,pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{}).sh]);if(C.hist.length>14)C.hist.shift();
@@ -37,7 +41,7 @@ function campTick(){const me=G.me,yr=Y0(),q=G.n.q;me.nid=cl((me.nid||fame())+(fa
  if(C.ph=="gen"&&ey&&qy==2)debateRun(C);
  aiAct(C,ey?[.12,.2,.28,.4][qy]:.05);campEvents(C);
  // staff are paid from campaign funds
- const sal=Object.keys(HQ()).filter(r=>HQ()[r]).reduce((a,r)=>a+HQN[r][2],0)*Math.max(1,FS[C.k]*.6);if(sal){if(G.cash>=sal)G.cash-=sal;else{const r=Object.keys(HQ()).find(r=>HQ()[r]);HQ()[r]=0;msg=`You could not afford the ${HQN[r][0].toLowerCase()} and had to let them go.`}}
+ hqPay(C);
  for(const id in C.cs){const s=C.cs[id];s.ad*=.5;s.gnd*=.65;s.fav*=.85;for(const b in s.pr)s.pr[b]*=.6}
  decayStock(C)
  if(C.log.length>30)C.log.length=30}
@@ -94,7 +98,7 @@ function endTargets(){const me=G.me,C=G.camp,have=C?cs(C,me).el||[]:[],out=[];if
 function askEnd(id){const C=inC();if(!C)return;const m=who(id),me=G.me,s=cs(C,me),t=endTargets().find(x=>x.id==id);if(!m||!t)return;const free=m.rel>=30;if(!free&&!campSlot(C))return;
  const yes=m.rel>=15||(m.p==me.p&&m.rel>=3&&Math.abs(m.ideo-me.ideo)<.45&&!(m.fd==0));if(yes){s.end=Math.min(3,s.end+t.v);s.el=(s.el||[]).concat(id);remember(m,"help",2,"endorsed your campaign",0);msg=`${m.nm} endorses you (${t.t}).`}
  else{remember(m,"slight",-.8,"you asked for an endorsement they were unwilling to give",0);msg=`${m.nm} declines to endorse you${m.rel<0?"; the relationship is too strained":"; you have not given them enough reason yet"}.`}render()}
-function hqHire(r){const C=G.camp,c=HQN[r][2]*Math.max(1,FS[C?C.k:"seat"]*.6)*2;if(HQ()[r]){HQ()[r]=0;msg=`${HQN[r][0]} let go.`;return render()}if(G.cash<c){msg=`Hiring a ${HQN[r][0].toLowerCase()} costs $${c}k up front and about $${c/2}k a quarter.`;return render()}G.cash-=c;HQ()[r]=1;msg=`${HQN[r][0]} hired.`;render()}
+function hqHire(r,on){const C=G.camp,q=hqQuote(r,C);if(!q||!C||C.dead||!inRace(C)){msg="Staff changes require an active campaign.";return render()}if(on==null)on=!HQ()[r];if(!!HQ()[r]===!!on)return render();if(!on){HQ()[r]=0;msg=`${HQN[r][0]} released. Quarterly payroll is now ${hqMoney(hqPayroll(C))}.`;return render()}if(G.cash+1e-9<q.hire){msg=`Hiring a ${HQN[r][0].toLowerCase()} costs ${hqMoney(q.hire)} up front and ${hqMoney(q.salary)} each quarter.`;return render()}G.cash=Math.max(0,G.cash-q.hire);HQ()[r]=1;msg=`${HQN[r][0]} hired for ${hqMoney(q.hire)}. Quarterly payroll is now ${hqMoney(hqPayroll(C))}.`;render()}
 function fundRaise(){const C=G.camp,k=C?C.k:"seat",ally=CHALL.flatMap(members).filter(m=>!m.P&&m.rel>20).length,gs2=GROUPS.reduce((a,g)=>a+Math.max(0,G.grp[g[0]].rel)/25,0),a=Math.round((12+rnd()*18+ally*1.2+gs2)*FS[k]*(G.off<0?.7:1)*(G.n.pp==G.me.p&&k=="pres"?1.1:1));G.cash+=a;if(C&&G.off>=0&&pch())C.abs+=0;return a}
 // ---- the election itself
 function npcRun(k,yr){const C=buildContest(k,yr,{npc:1});C.ph="prim";aiAct(C,.15);aiAct(C,.25);primStage(C);for(const c of[C.nom.D,C.nom.R])if(c)cs(C,c).deb=gs()*.5;aiAct(C,.3);blitz(C);resolve(C);return C}
