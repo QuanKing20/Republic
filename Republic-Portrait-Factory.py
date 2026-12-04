@@ -135,6 +135,8 @@ def age_prompt(p,age,editing=False):
     if p.get('design_version')==6:
         if editing:
             return f'{age}-year-old {p["face"]}, {hair_at(p,age)}{beard}, {cue}, same identity, same clothing, matte painted portrait'
+        if p['seed']>=81000+109*197:
+            return f'upper torso, whole head, space above hair, {age}-year-old {p["face"]}, {hair_at(p,age)}, {p["build"]}, {p["clothing"]}, {p["expression"]}, modern matte oil painting, neutral backdrop'
         return f'{age}-year-old {p["face"]}, {hair_at(p,age)}, {p["build"]}, {p["clothing"]}, {p["expression"]}, {V6_STYLE}'
     if editing:
         return f'{age}-year-old {p["face"]}, {hair_at(p,age)}{beard}, {cue}, same identity, matte oil painting, taupe backdrop'
@@ -154,6 +156,7 @@ def negative_for(p,age,editing=False):
         return age_negative(age) if editing else NEG
     neg=V6_NEG
     if not p['glasses']:neg+=', glasses, spectacles'
+    if p['seed']>=81000+109*197 and not editing:neg+=', extreme close-up, cut-off shoulders'
     if editing and age==28:neg+=', elderly face, gray hair, deep wrinkles'
     if editing and age>=72:neg+=', youthful skin, dyed hair'
     return neg
@@ -278,6 +281,11 @@ def render_many(groups,offline,limit,complete):
 def render(rows,out,offline,limit):
     render_many([(rows,out,1)],offline,limit,lambda *_:None)
 
+def credible_box(box,W,H):
+    x,y,w,h=map(int,box)
+    return (w>=.25*W and h>=.20*H and x>=0 and y>=0 and
+            x+w<=W and y+h<=H and .70<=w/max(h,1)<=1.40)
+
 def frame(im,boxes):
     # Conservative face-based crop, never invent pixels. Detector failure is a REVIEW flag, not rejection.
     from PIL import Image
@@ -285,9 +293,10 @@ def frame(im,boxes):
     if len(boxes)!=1:flags.append('face detector: '+str(len(boxes))+' faces; manually review')
     else:
         x,y,w,h=map(int,boxes[0]);ratio=w/W
-        if ratio>.56 or y<.10*H:flags.append('tight face or insufficient headroom; review')
+        if not credible_box(boxes[0],W,H):flags.append('implausibly small or invalid detection; original framing preserved')
+        elif ratio>.56 or y<.10*H:flags.append('tight face or insufficient headroom; review')
         elif ratio<.36:
-            cw=min(W,round(w/.40));ch=round(cw*1.25)
+            cw=min(W,max(round(.75*W),round(w/.40)));ch=round(cw*1.25)
             if ch<=H:
                 left=max(0,min(W-cw,round(x+w/2-cw/2)));top=max(0,min(H-ch,round(y-.52*h)))
                 # Ensure space above hair and below chin; reject a crop that violates this.
@@ -298,6 +307,21 @@ def frame(im,boxes):
     # Keep the whole image if aspect differs: no destructive crop or stretching.
     im.thumbnail((640,800),Image.Resampling.LANCZOS)
     return im,flags,crop
+
+def frame_self_test():
+    from PIL import Image
+    im=Image.new('RGB',(768,960),'gray')
+    # Batch 9 cast108-42: tiny false detection must never become a portrait.
+    for box in [(506,168,102,102),(0,0,30,30),(-10,140,240,240)]:
+        result,flags,crop=frame(im.copy(),[box])
+        assert crop is None and flags and result.size==(640,800),box
+    result,flags,crop=frame(im.copy(),[(250,160,250,250)])
+    assert crop is not None and crop[2]-crop[0]>=576 and result.size==(640,800)
+    for boxes in [[],[(100,120,300,300),(400,120,300,300)],[(100,200,530,530)]]:
+        result,flags,crop=frame(im.copy(),boxes)
+        assert crop is None and flags and result.size==(640,800)
+    assert catalog()[:96]==catalog_v5()[:96]
+    print('SELF TEST PASS: false detections, bounded crop, missing/multiple/tight faces, V5 catalog preserved',flush=True)
 
 def anchor_screen(rows,out,batch,cascade):
     # Lightweight local HOG similarity: triage visually repetitive fictional faces.
@@ -311,6 +335,7 @@ def anchor_screen(rows,out,batch,cascade):
                 gray=cv2.cvtColor(np.asarray(im.convert('RGB')),cv2.COLOR_RGB2GRAY)
             boxes=cascade.detectMultiScale(gray,scaleFactor=1.1,minNeighbors=5,minSize=(45,45))
             if len(boxes)!=1:return None
+            if not credible_box(boxes[0],gray.shape[1],gray.shape[0]):return None
             x,y,w,h=map(int,boxes[0]);face=gray[y:y+h,x:x+w]
             small=cv2.equalizeHist(cv2.resize(face,(64,64),interpolation=cv2.INTER_AREA))
             v=hog.compute(small).reshape(-1)
@@ -366,6 +391,7 @@ def review(rows,out,batch):
     meta=dict(published_utc=datetime.now(timezone.utc).isoformat(),status='Unreviewed artwork; face detector does not verify age, identity or style. Do not merge.',model=MODEL,adapter=WEIGHT,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),batch=batch,planned_catalog_size=300,identities=rows,age_targets=AGES,images=results,sheets=[p.name for p in sheets],flagged=sum(bool(a['flags']) for a in results))
     if screening is not None:
         meta['factory_version']=6
+        meta['review_revision']='6.1: reject implausible detections and bound crop zoom'
         meta['similarity_screen']=screening
         meta['design_summary']={'glasses_requested':sum(p['glasses'] for p in rows),'unique_wardrobes':len({p['clothing'] for p in rows}),'unique_shapes':len({p['shape'] for p in rows}),'unique_builds':len({p['build'] for p in rows})}
     (out/'manifest.json').write_text(json.dumps(meta,indent=2),encoding='utf-8')
@@ -416,10 +442,13 @@ def main():
     ap.add_argument('--batch',type=int,default=1,choices=range(1,26))
     ap.add_argument('--through',type=int,choices=range(1,26),help='Last batch inclusive; default is --batch only')
     ap.add_argument('--offline',action='store_true');ap.add_argument('--online',action='store_true')
+    ap.add_argument('--self-test',action='store_true',help='Run CPU framing regression checks without GPU or publication')
     ap.add_argument('--plan-only',action='store_true',help='Print and validate planned specs without rendering or publishing')
     ap.add_argument('--publish-only',action='store_true');ap.add_argument('--local-only',action='store_true')
     ap.add_argument('--max-temp',type=int,default=0,help='Optional pause between images; 0 disables software cooling pauses')
     a=ap.parse_args()
+    if a.self_test:
+        frame_self_test();return
     if not 0<=a.max_temp<=86:ap.error('max-temp must be 0 to 86')
     last=a.through if a.through is not None else a.batch
     if last<a.batch:ap.error('--through must be at least --batch')
