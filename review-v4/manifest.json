@@ -1,0 +1,703 @@
+{
+  "published_utc": "2026-12-04T20:18:43.183784+00:00",
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "adapter": "ip-adapter-plus_sdxl_vit-h.safetensors",
+  "script_sha256": "ddb322e6f0af53589afd42f614de77527918ecaa7f4f38528dca0743a775485b",
+  "status": "Review only; age targets are not verified apparent ages; no game integration.",
+  "anchor_count": 6,
+  "new_identity_count": 24,
+  "aging_candidate_count": 48,
+  "age_targets": [
+    28,
+    42,
+    57,
+    72,
+    85
+  ],
+  "base_settings": {
+    "strength": 0.3,
+    "steps": 32,
+    "size": [
+      768,
+      960
+    ]
+  },
+  "anchors": [
+    [
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      1
+    ],
+    [
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      0
+    ],
+    [
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      1
+    ],
+    [
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      2
+    ],
+    [
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      1
+    ],
+    [
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      0
+    ]
+  ],
+  "new_cast": [
+    [
+      "new01",
+      "woman, 26, pale freckled skin, round face, long red hair, navy blazer, warm smile",
+      1,
+      51000
+    ],
+    [
+      "new02",
+      "man, 31, dark skin, broad jaw, short twists, clean shaven, charcoal suit, relaxed smile",
+      2,
+      51197
+    ],
+    [
+      "new03",
+      "woman, 39, East Asian features, long oval face, straight black pixie cut, white blazer, confident",
+      1,
+      51394
+    ],
+    [
+      "new04",
+      "man, 45, olive skin, heavy eyebrows, receding curly hair, stubble, navy suit, thoughtful",
+      0,
+      51591
+    ],
+    [
+      "new05",
+      "woman, 61, deep brown skin, prominent cheekbones, silver braids, plum jacket, composed",
+      1,
+      51788
+    ],
+    [
+      "new06",
+      "man, 73, fair skin, heavyset face, white hair, rimless glasses, brown jacket, genial",
+      0,
+      51985
+    ],
+    [
+      "new07",
+      "woman, 33, medium brown skin, heart-shaped face, black shoulder-length waves, teal blazer",
+      1,
+      52182
+    ],
+    [
+      "new08",
+      "man, 56, East Asian features, square face, salt-and-pepper hair, round glasses, black suit",
+      0,
+      52379
+    ],
+    [
+      "new09",
+      "woman, 47, fair skin, broad nose, short brown curls, charcoal jacket, reserved expression",
+      1,
+      52576
+    ],
+    [
+      "new10",
+      "man, 28, warm tan skin, narrow jaw, black buzz cut, dark green jacket, slight smile",
+      2,
+      52773
+    ],
+    [
+      "new11",
+      "woman, 77, fair skin, angular jaw, white bob, burgundy blazer, gentle smile",
+      1,
+      52970
+    ],
+    [
+      "new12",
+      "man, 40, deep brown skin, long face, shaved head, short beard, slate suit, serious",
+      2,
+      53167
+    ],
+    [
+      "new13",
+      "woman, 36, warm tan skin, wide-set eyes, dark ponytail, beige jacket, determined",
+      1,
+      53364
+    ],
+    [
+      "new14",
+      "man, 62, pale skin, round cheeks, sandy gray hair, thick glasses, gray suit, approachable",
+      0,
+      53561
+    ],
+    [
+      "new15",
+      "woman, 51, East Asian features, round face, graying cropped hair, forest green blazer",
+      1,
+      53758
+    ],
+    [
+      "new16",
+      "man, 35, brown skin, prominent nose, wavy black hair, full beard, navy blazer, smiling",
+      2,
+      53955
+    ],
+    [
+      "new17",
+      "woman, 29, dark brown skin, oval face, close-cropped hair, rust jacket, thoughtful",
+      1,
+      54152
+    ],
+    [
+      "new18",
+      "man, 81, tan skin, lean face, white mustache, thinning white hair, dark suit",
+      0,
+      54349
+    ],
+    [
+      "new19",
+      "woman, 43, pale skin, square jaw, straight blond hair, black glasses, blue jacket",
+      1,
+      54546
+    ],
+    [
+      "new20",
+      "man, 50, medium brown skin, full cheeks, short black hair, clean shaven, burgundy tie",
+      2,
+      54743
+    ],
+    [
+      "new21",
+      "woman, 68, medium brown skin, deep-set eyes, gray curls, cream jacket, composed",
+      1,
+      54940
+    ],
+    [
+      "new22",
+      "man, 27, fair skin, narrow face, dark curly hair, no beard, modern gray blazer",
+      0,
+      55137
+    ],
+    [
+      "new23",
+      "woman, 55, olive skin, broad cheekbones, dark bob, navy blazer, friendly expression",
+      1,
+      55334
+    ],
+    [
+      "new24",
+      "man, 66, dark brown skin, angular face, gray beard, bald, charcoal blazer, dignified",
+      2,
+      55531
+    ]
+  ],
+  "age_jobs": [
+    [
+      "unique01-42-l",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      42,
+      "l",
+      0.46,
+      62031
+    ],
+    [
+      "unique01-42-h",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      42,
+      "h",
+      0.64,
+      62031
+    ],
+    [
+      "unique01-57-l",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      57,
+      "l",
+      0.46,
+      62062
+    ],
+    [
+      "unique01-57-h",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      57,
+      "h",
+      0.64,
+      62062
+    ],
+    [
+      "unique01-72-l",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      72,
+      "l",
+      0.46,
+      62093
+    ],
+    [
+      "unique01-72-h",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      72,
+      "h",
+      0.64,
+      62093
+    ],
+    [
+      "unique01-85-l",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      85,
+      "l",
+      0.46,
+      62124
+    ],
+    [
+      "unique01-85-h",
+      "unique01",
+      28,
+      "woman, deep brown skin, round face, natural short coils, slate blazer",
+      85,
+      "h",
+      0.64,
+      62124
+    ],
+    [
+      "unique02-28-l",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      28,
+      "l",
+      0.46,
+      63000
+    ],
+    [
+      "unique02-28-h",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      28,
+      "h",
+      0.64,
+      63000
+    ],
+    [
+      "unique02-57-l",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      57,
+      "l",
+      0.46,
+      63062
+    ],
+    [
+      "unique02-57-h",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      57,
+      "h",
+      0.64,
+      63062
+    ],
+    [
+      "unique02-72-l",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      72,
+      "l",
+      0.46,
+      63093
+    ],
+    [
+      "unique02-72-h",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      72,
+      "h",
+      0.64,
+      63093
+    ],
+    [
+      "unique02-85-l",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      85,
+      "l",
+      0.46,
+      63124
+    ],
+    [
+      "unique02-85-h",
+      "unique02",
+      37,
+      "man, East Asian features, wide jaw, straight black hair, clean shaven, gray suit",
+      85,
+      "h",
+      0.64,
+      63124
+    ],
+    [
+      "unique03-28-l",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      28,
+      "l",
+      0.46,
+      64000
+    ],
+    [
+      "unique03-28-h",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      28,
+      "h",
+      0.64,
+      64000
+    ],
+    [
+      "unique03-42-l",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      42,
+      "l",
+      0.46,
+      64031
+    ],
+    [
+      "unique03-42-h",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      42,
+      "h",
+      0.64,
+      64031
+    ],
+    [
+      "unique03-72-l",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      72,
+      "l",
+      0.46,
+      64093
+    ],
+    [
+      "unique03-72-h",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      72,
+      "h",
+      0.64,
+      64093
+    ],
+    [
+      "unique03-85-l",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      85,
+      "l",
+      0.46,
+      64124
+    ],
+    [
+      "unique03-85-h",
+      "unique03",
+      52,
+      "woman, fair skin, narrow face, short silver-blond hair, burgundy jacket, glasses",
+      85,
+      "h",
+      0.64,
+      64124
+    ],
+    [
+      "unique04-28-l",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      28,
+      "l",
+      0.46,
+      65000
+    ],
+    [
+      "unique04-28-h",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      28,
+      "h",
+      0.64,
+      65000
+    ],
+    [
+      "unique04-42-l",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      42,
+      "l",
+      0.46,
+      65031
+    ],
+    [
+      "unique04-42-h",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      42,
+      "h",
+      0.64,
+      65031
+    ],
+    [
+      "unique04-57-l",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      57,
+      "l",
+      0.46,
+      65062
+    ],
+    [
+      "unique04-57-h",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      57,
+      "h",
+      0.64,
+      65062
+    ],
+    [
+      "unique04-85-l",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      85,
+      "l",
+      0.46,
+      65124
+    ],
+    [
+      "unique04-85-h",
+      "unique04",
+      69,
+      "man, dark brown skin, bald head, broad nose, full cheeks, brown suit",
+      85,
+      "h",
+      0.64,
+      65124
+    ],
+    [
+      "unique05-28-l",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      28,
+      "l",
+      0.46,
+      66000
+    ],
+    [
+      "unique05-28-h",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      28,
+      "h",
+      0.64,
+      66000
+    ],
+    [
+      "unique05-57-l",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      57,
+      "l",
+      0.46,
+      66062
+    ],
+    [
+      "unique05-57-h",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      57,
+      "h",
+      0.64,
+      66062
+    ],
+    [
+      "unique05-72-l",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      72,
+      "l",
+      0.46,
+      66093
+    ],
+    [
+      "unique05-72-h",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      72,
+      "h",
+      0.64,
+      66093
+    ],
+    [
+      "unique05-85-l",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      85,
+      "l",
+      0.46,
+      66124
+    ],
+    [
+      "unique05-85-h",
+      "unique05",
+      44,
+      "woman, warm tan skin, long face, dark hair tied back, cream jacket",
+      85,
+      "h",
+      0.64,
+      66124
+    ],
+    [
+      "unique06-42-l",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      42,
+      "l",
+      0.46,
+      67031
+    ],
+    [
+      "unique06-42-h",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      42,
+      "h",
+      0.64,
+      67031
+    ],
+    [
+      "unique06-57-l",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      57,
+      "l",
+      0.46,
+      67062
+    ],
+    [
+      "unique06-57-h",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      57,
+      "h",
+      0.64,
+      67062
+    ],
+    [
+      "unique06-72-l",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      72,
+      "l",
+      0.46,
+      67093
+    ],
+    [
+      "unique06-72-h",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      72,
+      "h",
+      0.64,
+      67093
+    ],
+    [
+      "unique06-85-l",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      85,
+      "l",
+      0.46,
+      67124
+    ],
+    [
+      "unique06-85-h",
+      "unique06",
+      33,
+      "man, pale skin, square jaw, ginger beard, short auburn hair, olive suit",
+      85,
+      "h",
+      0.64,
+      67124
+    ]
+  ],
+  "sheets": [
+    "aging-unique01.jpg",
+    "aging-unique02.jpg",
+    "aging-unique03.jpg",
+    "aging-unique04.jpg",
+    "aging-unique05.jpg",
+    "aging-unique06.jpg",
+    "new-cast-1.jpg",
+    "new-cast-2.jpg",
+    "new-cast-3.jpg",
+    "new-cast-4.jpg"
+  ]
+}
