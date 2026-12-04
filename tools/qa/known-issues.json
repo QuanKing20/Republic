@@ -10,24 +10,8 @@
       "id": "BL-012"
     },
     {
-      "check": "gui.dialog",
-      "id": "BL-013"
-    },
-    {
-      "check": "gui.no-name",
-      "id": "BL-013"
-    },
-    {
-      "check": "gui.focus-ring",
-      "id": "BL-014"
-    },
-    {
       "check": "gui.tooltip",
       "id": "BL-015"
-    },
-    {
-      "check": "gui.clipped",
-      "id": "BL-016"
     },
     {
       "check": "gui.duplicate-id",
@@ -44,10 +28,6 @@
     {
       "check": "obs.easy-*",
       "id": "BL-019"
-    },
-    {
-      "check": "gui.dialog-focus",
-      "id": "BL-013"
     },
     {
       "check": "mem.premature",
