@@ -65,7 +65,7 @@ function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&
  return l}
 function campInit(){G.pool=G.pool||{};G.hq=G.hq||{mgr:0,pol:0,fld:0,com:0};G.cid=G.cid||0;
  for(const k of["gov","prs"]){const e=G[k];if(e&&!e.P&&!e.id){const n=Object.assign(nmem(0,e.p),{nm:e.nm,ideo:e.ideo,int:e.int,now:k=="gov"?"Governor":"President",yrs:2+Math.floor(rnd()*6),tm:1,amb:.55+rnd()*.4,hi:k=="gov"?2:3});G.pool[n.id]=n;G[k]=n}else if(e&&e.id&&!e.P){if(G.pool[e.id])G[k]=G.pool[e.id];else G.pool[e.id]=e}}
- G.me.eff=G.me.eff||{};G.me.acc=G.me.acc||[];IX=null;const f=x=>x?(x.id===0?G.me:who(x.id)||x):x,rb=C=>{C.seat=f(C.seat);for(const p of['D','R'])C.hop[p]=C.hop[p].map(f);C.nom.D=f(C.nom.D);C.nom.R=f(C.nom.R);C.ind=f(C.ind)};if(G.camp)rb(G.camp);if(G.cst)for(const k in G.cst)rb(G.cst[k])}
+ G.me.eff=G.me.eff||{};G.me.acc=G.me.acc||[];IX=null;const f=x=>x?(x.id===0?G.me:who(x.id)||x):x,rb=C=>{C.seat=f(C.seat);for(const p of['D','R'])C.hop[p]=C.hop[p].map(f);C.nom.D=f(C.nom.D);C.nom.R=f(C.nom.R);C.ind=f(C.ind)};if(G.camp)rb(G.camp);if(G.cst)for(const k in G.cst)rb(G.cst[k]);const r=G.me.crew&&G.me.crew.riv;if(r&&r.m)r.m=f(r.m)}
 
 // ---- independents keep their own identity (aff "I", their own label); only their legislative caucus follows a party
 function caucus(w,C){const sup=Math.abs(w.ideo)<.15?(G.n.pp||"D"):w.ideo<0?"D":"R";w.aff="I";w.ind=1;w.cau=sup;w.p=sup;if(!w.pl)w.pl=C&&C.indN||"Independent";chron(w,`Won as an independent and caucuses with the ${PN(sup)}s`);

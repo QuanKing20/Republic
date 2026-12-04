@@ -125,7 +125,7 @@ function firstDay(){const h=h0(),me=G.me,ch=pch(),ld=ch?G.ld[ch]:null,N=SIZES[G.
 
 // ---- the desk of someone who holds no office yet (private citizen or community organizer): a real path to the ballot
 const orgWord=o=>o<3?"almost nothing":o<9?"small":o<18?"solid":"formidable";
-function citMeters(){const me=G.me,o=oo(),st=ooStand(),nid=Math.round(me.nid!=null?me.nid:fame()),
+function citMeters(){const me=G.me,o=oo(),st=ooStand(),nid=Math.round(pwNid()),
  m=(lab,v,max,txt,tip)=>`<div class="pwr"><span>${lab}</span><span class="mtb" data-t="${esc(tip)}" tabindex="0"><i style="left:0;width:${Math.min(100,v/max*100)}%;background:var(--br)"></i></span><small class="m w9">${txt}</small></div>`;
  return m("Name recognition",nid,60,nid+"% know you","The share of voters in your district who have heard of you. Door-knocking, press, coalition work and past campaigns raise it; it fades if you go quiet.")
   +m("Volunteer organization",o.org,20,orgWord(o.org),"Volunteers who knock doors and make calls. Organization decays about 6% a quarter, so it has to be kept up.")
