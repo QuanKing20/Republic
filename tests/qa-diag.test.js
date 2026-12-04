@@ -18,6 +18,26 @@ function expectFires(name, id, mutate, keyPart) {
   });
 }
 
+// ------------------------------------------------------------------ courts, energy, justice, foreign, stale labels (BL-101/102/104)
+expectFires("a Supreme Court with eight seats", "ct.bench", g => g.run("G.ct.sc.F.pop()"), "size");
+expectFires("a justice who sits on two benches", "ct.bench", g => g.run("G.ct.sc.S[0]=G.ct.sc.F[0]"), "dup");
+expectFires("a vacant seat with no vacancy recorded", "ct.bench", g => g.run("G.ct.sc.F[2]=null;G.ct.vac=[]"), "empty");
+expectFires("a justice who is also a legislator", "ct.bench", g => g.run("(()=>{const j=who(G.ct.sc.F[1]);const m=members('SH');m[3]=j})()"), "also-legislator");
+expectFires("an open case that cites a law that was never enacted", "ct.cases", g => g.run("G.ct.cs.push({id:9001,lv:'S',src:'law',t:'Ghost',st:'trial',tier:1,refs:[['OH',987654]],hist:[]})"), "ref-law");
+expectFires("a case with an invalid status", "ct.cases", g => g.run("G.ct.cs.push({id:9002,lv:'S',src:'law',t:'Odd',st:'limbo',tier:1,refs:[],hist:[]})"), "status");
+expectFires("a negative generation value", "en.grid", g => g.run("G.S.OH.en.c.coal=-4"), "gen");
+expectFires("a plant that has spent far more than its cost", "en.grid", g => g.run("G.S.OH.en.pj=[{id:99,gw:.5,cost:100,spent:400,nm:'Overrun Plant'}]"), "overspend");
+expectFires("NaN national emissions", "en.grid", g => g.run("G.nrg.c=NaN"), "nrg");
+expectFires("a clearance rate of 140%", "jus.state", g => g.run("G.S.TX.jx.clr.v=1.4"), "clr");
+expectFires("negative inmates", "jus.state", g => g.run("G.S.TX.jx.inm.v=-3"), "count");
+expectFires("tension of 140", "for.state", g => g.run("G.fr.tn=140"), "tn");
+test("diagnostic disp.stale: quiet on a healthy game, and reports a promise of a past election year", () => {
+  const g = healthy(); assert.deepEqual(ids(fire(g, "disp.stale")), [], "quiet on a healthy game");
+  const real = D.REGISTRY.find(c => c.id === "disp.stale"), probe = html => ({ G: g.run("G"), _g: { run: c => /^Y0\(\)$/.test(c) ? 2040 : /TABS/.test(c) ? ["Office"] : html } });
+  const hit = [], R = (k, a) => hit.push([k, a]); real.run(probe("<p>The next general election is in 2031.</p>"), R);
+  assert.equal(hit.length, 1, JSON.stringify(hit)); assert.match(hit[0][1], /2031/);
+  const none = []; real.run(probe("<p>The next general election is in 2042.</p>"), (k, a) => none.push(a)); assert.deepEqual(none, [], "a future year is fine");
+});
 // ------------------------------------------------------------------ economy and finance
 expectFires("NaN unemployment in a state", "eco.finite", g => g.run("G.S.OH.u=NaN"));
 expectFires("Infinity in the federal ledger", "eco.finite", g => g.run("G.F.debt=Infinity"));
@@ -185,4 +205,27 @@ test("reports are produced in three formats, escape HTML, and mark known finding
 test("every known issue points at an item in docs/BACKLOG.md, and no backlog id is missing from the list", () => {
   const known = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/known-issues.json"), "utf8")).issues, md = fs.readFileSync(path.join(__dirname, "../docs/BACKLOG.md"), "utf8");
   for (const k of known) { assert.ok(md.includes(k.id), `${k.id} must be described in docs/BACKLOG.md`); assert.ok(D.REGISTRY.some(c => c.id === k.check) || /^(play|det|tool|obs)\./.test(k.check) || /^gui\./.test(k.check) || /^static\./.test(k.check), `${k.id}: unknown check ${k.check}`); }
+});
+
+test("publish.js writes a report to a results branch of a remote without touching the working tree and keeps one row per mode", () => {
+  const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
+  const run = (c, a, o = {}) => cp.execFileSync(c, a, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pubtest-")), bare = path.join(tmp, "remote.git"), repo = path.join(tmp, "repo");
+  run("git", ["init", "--bare", "-q", bare]); fs.mkdirSync(repo); run("git", ["init", "-q", repo]);
+  const g = (...a) => run("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd: repo });
+  fs.writeFileSync(path.join(repo, "a.txt"), "game"); g("add", "-A"); g("commit", "-qm", "init"); g("remote", "add", "origin", bare);
+  const rd = path.join(repo, "qa-report", "quick"); fs.mkdirSync(path.join(rd, "screens"), { recursive: true });
+  fs.writeFileSync(path.join(rd, "report.json"), JSON.stringify({ findings: [{ sev: "high" }, { sev: "low" }] })); fs.writeFileSync(path.join(rd, "REPORT.md"), "# r1"); fs.writeFileSync(path.join(rd, "screens", "x.png"), "png");
+  const pub = (...a) => run("node", [path.join(__dirname, "..", "tools", "qa", "publish.js"), ...a], { cwd: repo });
+  assert.match(pub("--dir=qa-report/quick"), /pushed quick \(2 findings, 1 screenshots\)/);
+  fs.writeFileSync(path.join(rd, "REPORT.md"), "# r2"); pub("--dir=qa-report/quick");
+  const rd2 = path.join(repo, "qa-report", "full"); fs.mkdirSync(rd2, { recursive: true }); fs.writeFileSync(path.join(rd2, "report.json"), JSON.stringify({ findings: [] })); pub("--dir=qa-report/full");
+  const show = f => run("git", ["--git-dir", bare, "show", "qa-results:" + f]);
+  assert.equal(show("runs/quick/REPORT.md"), "# r2"); assert.ok(/^\| quick \|/m.test(show("LATEST.md")) && /^\| full \|/m.test(show("LATEST.md")));
+  assert.equal((show("LATEST.md").match(/^\| quick \|/gm) || []).length, 1, "one row per mode");
+  assert.equal(run("git", ["--git-dir", bare, "log", "--oneline", "qa-results"]).trim().split("\n").length, 3);
+  assert.throws(() => run("git", ["--git-dir", bare, "show", "qa-results:a.txt"]), "no game source on the results branch");
+  assert.equal(g("status", "--porcelain").replace(/.*qa-report.*\n?/g, "").trim(), "", "working tree untouched");
+  assert.equal(g("branch", "--list", "qa-results-pub").trim(), "", "no leftover local branch");
+  fs.writeFileSync(path.join(rd, "stray.exe"), "x"); assert.throws(() => pub("--dir=qa-report/quick"), /unexpected file/);
 });

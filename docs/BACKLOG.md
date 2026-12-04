@@ -20,7 +20,6 @@ How to use it
 | BL-005 | P1 | Caucuses | A caucus member id (118 in "Infrastructure Caucus") does not resolve to a person. | `ref.people` key `cau-mem` | Same cause family as BL-003: caucus rosters keep ids of people who left; drop or look up retired members. | core |
 | BL-006 | P1 | Text | Stale currency wording: two decision buttons say "Reach out (1 capital)" and "Reintroduce it (1 capital)", but the game has no political capital (CLAUDE.md, `docs/help.js` says so). Expected: cost expressed as the real cost (schedule slot). | `static.terms`; `src/office.js:276`, `src/congress.js:49` | Reword to "(1 slot)" if that is what the action uses; confirm the action does use a slot. | core |
 | BL-007 | P2 | Interface | Rendering the Stories tab changes saved state (`disp.render-pure`): rendering must be a pure function of state (CLAUDE.md). The diff shows the story/scoops counters moving. | `disp.render-pure` key `mutate:Stories`; `src/ui.js:render0`, `src/storyui.js` | Move whatever writes `scoops`/seen-flags from the renderer to an explicit action or the tick. | core |
-| BL-008 | P2 | Elections | A governor is reported serving "term 40" (the `gov-terms` check counts terms per person, 18 occurrences). Either term counting is wrong or term limits never bind for NPC governors in states that have them. | `pos.eligible` key `gov-terms`; `src/campaign.js:46-47`, `src/calendar.js` | Compare with `docs/research/state-calendars.md`: count consecutive terms, apply the state's limit or document that none exists. | core |
 | BL-009 | P2 | Memory | Over a thousand memories have no text (`{"k":"note","w":-1,"t":""}`), e.g. for Noor Reyes. A memory with no text cannot be shown or explained. | `mem.entries` key `text`; `src/office.js:remember` | Make `remember()` refuse empty text, or find the caller passing `""`. | core |
 | BL-010 | P2 | Saves | A save → load round trip is not an exact copy: `dst0` (the district a legislator was first drawn in) is present before saving and absent after. Harmless today if nothing reads it after a reload, but it breaks the "compare saved JSON of an original and a loaded game" rule in CLAUDE.md. | `save.roundtrip` key `diff`; `src/sim.js:saveCore/loadText/relinkMe` | Include `dst0` in the saved shape, or stop creating it lazily at render. | core |
 | BL-011 | P2 | Progression | Natural (non-controlled) climbers stay in their first office over 40 quarters: 0 of 6 careers reached a higher office. Blockers: "you must be N to run for U.S. House" (age), Senate/Governor fees and age. Expected: a player who starts young and plays well can reach at least Governor/Congress inside a normal long career; document the intended pace. | `obs.progress`, `node tools/qa/qa.js long` | Decide the intended career pace (a design call for core); then tune start ages/fees or add ladder rungs. Do not add success guarantees. | core |
@@ -34,10 +33,37 @@ How to use it
 | BL-019 | P3 | Balance | Easy paths: the safe-seat "climber" strategy won 30 of 30 races, the organizer 22 of 23. Review whether re-election is too safe once district lean strongly favors the player. This is an observation, not proof of a defect (the bots are not skilled players). | `obs.easy-climber`, `obs.easy-organizer` | Human playtest of a safe seat vs a competitive seat; compare with `docs/research/polling.md`. | core |
 | BL-020 | P2 | Memory | **Project memory recorded before success.** In a community project the opening decision ("share the stage", "open it without them") stores a memory about the opening immediately; the project can still stall afterward (`finish()` rolls success later). A stalled project would leave people remembering an opening that never happened. | Source reading: `src/projects.js:43-44` vs `finish`; check `mem.premature` (fires only if it happens in a run) | Record those memories inside `finish()` on success only. | core |
 | BL-021 | P2 | Legislature | Executive-requested legislation credit is only partly verifiable: `leg.credit` reports a bill with `req=1` that was counted in the player's record, and an enacted player bill missing from it. No violation has been seen in natural runs; governor/president bots are controlled scenarios. | `leg.credit` | Playtest governor/president careers that ask the legislature for a bill; confirm who is credited and in which news line. | any |
+| BL-022 | P1 | Elections | **A special election can seat the player a second time.** `STY.spe.step` (`src/stories.js:~347`) seats `me` again when the player already returned to office by another route, so the player appears twice (`pos.unique` key `multi:S*`, `pos.player-seat`, `leg.committees` key `mem-dup`). Found by the natural `statesman` career. | `pos.unique`, `pos.player-seat`, `leg.committees` | Guard the special-election step with `G.off>=0 && seatOf(G.me)` before seating; add a regression test. Root cause `RC-spe-unguarded`. | core |
+| BL-023 | P2 | Elections | Election-night state share is not clamped: a state shows 103.63 % for one candidate (DC). `src/contest.js:51` returns `sh:d` unclamped. | `elec.night` key `state-sh` | Clamp shares to 0–100 and renormalize the field. Root cause `RC-share-unclamped`. | core |
 
 ## Fixed
 
-None yet.
+| ID | What | How it was verified |
+|---|---|---|
+| BL-008 | **Withdrawn: false positive in the QA check.** `pos.eligible` read the story engine's `tm` (a quarter deadline) as a term count. It now uses `tr` (terms served). | `tests/qa-diag.test.js` (governor in a third consecutive term). |
+| BL-006 | Fixed in PR #32 (verified on its head: `static.terms` finds none). The known-issue entries stay until PR #32 merges so `main` stays green. | `node tools/qa/qa.js verify` on the merged tree. |
+
+
+## Round 2 verification (newest code: PR #32 head merged into main, `node tools/qa/qa.js verify`)
+
+`verify` runs the full matrix plus the browser audit and lists, for every `known-issues.json` entry, whether it **reproduces** or was **not seen**. "Not seen" is not proof of a fix when the run's random stream changed; the entry is only removed after the cause is read in the source or a targeted repro passes.
+
+| ID | Status on PR #32 head | Root cause (`tools/qa/diag/roots.js`) |
+|---|---|---|
+| BL-001, BL-002 | reproduce | `RC-seat-state`: the player incumbent's seat/`G.me` has no `st`, so the replacement member gets `st:undefined` (wrong seat count, then `G.S[m.st].mood` throws). |
+| BL-003, BL-005 | reproduce | `RC-prune-pool`: `campaign.js:14 prunePool` deletes retired people 28 quarters later while bills and caucuses still name them. |
+| BL-004 | **still reproduces** (10 654 occurrences) although PR #32 reports it fixed: the fix appears to cover only the player-side detector, not NPC `genBill`. | `RC-npc-bill-flood` (suspected). |
+| BL-006 | **fixed** (verified). | |
+| BL-007 | reproduces | `RC-relof-cache`: `relOf` writes `m.rel` while rendering. |
+| BL-009 | reproduces | `RC-empty-memory`: `remember(..., "")` at `stories.js:121,124,229`. |
+| BL-010 | reproduces | `RC-dst0-lazy`: `refreshDist` lazily creates `dst0`. |
+| BL-013, BL-014 | reproduce | `RC-dialog-semantics`, `RC-focus-cascade`. |
+| BL-015 .. BL-019 | reproduce | (interface/text/balance, no single cause) |
+| BL-020 | not seen (consistent with the fix and `tests/projectmemory.test.js`). | |
+| BL-011 | partly closed: natural `statesman` careers reach a higher office in 7 to 11 of 12 runs (80 quarters) but none reach governor or president yet. | |
+| BL-022, BL-023 | new, found by the natural `statesman` career. | `RC-spe-unguarded`, `RC-share-unclamped` |
+
+Coverage gaps closed in round 2: BL-101 (`ct.bench`, `ct.cases`), BL-102 (`en.grid`, `jus.state`, `for.state`), BL-103 (browser audit walks every wizard step, Back/Continue, name persistence, every option group, then starts the career), BL-104 (`disp.stale`). BL-100 remains open: no natural run reaches the presidency. The browser audit now also types in the drafting desk, answers a negotiation conversation, and clicks about 110 to 135 distinct controls per scenario (including a labeled governor scenario), flagging controls that change nothing.
 
 ## Not covered by automation (needs a person)
 
@@ -52,7 +78,7 @@ None yet.
 | ID | Pri | Gap | Note |
 |---|---|---|---|
 | BL-100 | P2 | Presidential careers are reached only by a controlled scenario; no natural run gets there. | Clearly labeled "controlled" in reports. Revisit after BL-011. |
-| BL-101 | P2 | Courts: no check that decisions of a court cite a law/order that exists, or that justices' seats are unique. | Add to `checks-world.js` (`auth.*`). |
-| BL-102 | P3 | Energy, criminal justice and foreign systems are covered only by finite/range checks, not by rule checks. | Add invariants as the research notes define them. |
-| BL-103 | P3 | GUI audit does not drive the full new-career wizard on every starting option, only step 1. | Extend `tools/qa/gui/gui.js` scenarios. |
-| BL-104 | P3 | No text check for "stale labels" (a label that no longer matches state) beyond `disp.header`/`disp.seats`. | Add per-tab comparisons as tabs stabilize. |
+| BL-101 | done | Courts: bench, seat uniqueness and case references are checked (`ct.bench`, `ct.cases`). | Closed in round 2. |
+| BL-102 | done | Energy, justice and foreign systems have rule checks (`en.grid`, `jus.state`, `for.state`). | Closed in round 2; deepen as research notes add rules. |
+| BL-103 | done | The browser audit walks all wizard steps (Back/Continue, name, every option group) and starts the career. | Closed in round 2. |
+| BL-104 | done | Stale labels: `disp.stale` compares tab text with the calendar. | Closed in round 2; add per-tab comparisons as tabs stabilize. |
