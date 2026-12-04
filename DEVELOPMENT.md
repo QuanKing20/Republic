@@ -272,4 +272,14 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Calendars: `src/calendar.js` (new module, after congress.js). `G.cal=1` for new games. Odd-year states are a documented limitation. Ballot access per state in `CAL_BAL`; community-petition names are `gr.cs`, candidate signatures `gr.sig`.
 - Art: new title scene in `skySvg`; main menu button renamed "Save and quit".
 - Tests: `tests/calendar.test.js`, additions to `drafting`, `grassroots`, `ui18`, `m12`, `congress`, `m14` (the justice counterfactual test pins the original calendar so its chaotic seeds stay comparable).
-- Still open: odd-year elections, verification of calendar and ballot-access tables, portrait realism, more gameplay between elections, opposition moments.
+- Still open (carried into the next pass): verification of calendar and ballot-access tables, portrait realism, more gameplay between elections, opposition moments.
+
+## Audit 4 (2026-12, second reviewer report)
+- Drafting: `dfSplit` no longer clears a pasted "Title:" on later calls; an analysis stamps `ctx` (`dfCtx`: quarter, home state, office, bill counter, laws in force) and expires with time or law changes (`dfFresh = dfSame && dfTimeOk`); `dfReset()` runs in `newGame` and `loadText` so unsaved text, title, chamber, candidacy and story selections never leak between careers.
+- Executive authority: `exCan(level, what)` guards `xOrder`, `xRevoke`, `xFire`, `xNom`, `xNomAll`, `bSet`, `bSubmit`, `bAccept`; `exAct` expires a stale inbox decision when the player no longer holds that level's office.
+- Filing: `balOf(state, office)` data per office (`CAL_BA`, `CAL_BAD`), `balRoute`/`balFile` in candidacy.js; the fee is deducted from `G.cash` when a campaign is opened (`C.fee`, `C.pty` for any shortfall covered by the party committee for established candidates; first-time citizens must qualify themselves).
+- Not seeking re-election: `G.me.nr = {yr, q}` names the election; `seatYr()`, `sitOut(yr)`, honored by `kindFor` and `elect`; cleared only when that election has passed or the player declares again. Optional field, no save-version change.
+- Odd-year elections: `calOdd`, patterns `o`, `o3`, `o1`; `NEXTY()` returns an odd year for KY, LA, MS, NJ and VA when a state election falls in it; `elect(yr)` runs state-only elections in odd years.
+- Portraits: nose modelling (bridge shadows, wings, tip highlight) and smaller, shaped lips with a cupid's bow and a teeth hint for smiles.
+- Tests: `tests/audit4.test.js` (13), additions to `tests/drafting.test.js`. QA: `tools/qa-odd.js`.
+- Still open: verify the placeholder ballot-access and calendar cells; hairlines and portrait anatomy are still a stylised painting, not photoreal; gameplay between elections; opposition and negotiation moments.
