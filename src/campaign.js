@@ -54,13 +54,13 @@ function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE
  if(k=="gov"&&G.off==1&&(me.tm||1)>=2)return"your state limits governors to two consecutive terms";
  if(k=="gov"&&G.off==2)return"a sitting President cannot also be governor";return""}
 function hopeScore(m){return m.amb*(1+m.yrs/10)+(m.hi||0)*.4+(m.cash||30)/120-(m.sc?.6:0)}
-function hopefuls(k,p,n){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&eligible(x,k))out.push(x)};
+function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&eligible(x,k))out.push(x)};
  if(k=="gov"){[...G.leg,...G.sen,...G.USH.filter(m=>m.st==G.home),...G.USS.filter(m=>m.st==G.home)].forEach(m=>{if(m.amb>.55&&m.yrs>=3)add(m)})}
  else{G.USS.forEach(m=>{if(m.amb>.62&&m.yrs>=4)add(m)});add(G.gov)}
  Object.values(pool()).forEach(m=>{if(m.p==p&&m.amb>.5&&(k=="pres"?(m.hi||0)>=2:(m.hi||0)>=1||m.yrs>=3)&&!(m.out&&m.out.q>=G.n.q-1))add(m)});
  if(k=="gov"&&out.some(m=>m===G.gov)&&(G.gov.tm||1)>=2)out.splice(out.indexOf(G.gov),1);
  out.sort((a,b)=>hopeScore(b)-hopeScore(a)||a.id-b.id);const l=out.slice(0,n);
- while(l.length<2){const o=Object.assign(nmem(k=="gov"?G.S[G.home].lean:0,p),{yrs:3+Math.floor(rnd()*8),hi:k=="pres"?2:0,amb:.6+rnd()*.35,out:{q:G.n.q-8,how:"outsider"},lv:"USS",st:k=="pres"?pick(Object.keys(G.S).filter(s=>s!=G.home)):undefined,q:.4+rnd()*.5});
+ while(generate&&l.length<2){const o=Object.assign(nmem(k=="gov"?G.S[G.home].lean:0,p),{yrs:3+Math.floor(rnd()*8),hi:k=="pres"?2:0,amb:.6+rnd()*.35,out:{q:G.n.q-8,how:"outsider"},lv:"USS",st:k=="pres"?pick(Object.keys(G.S).filter(s=>s!=G.home)):undefined,q:.4+rnd()*.5});
   o.job=k=="pres"?pick(["governor of "+(o.st||"Texas"),"senator from "+(o.st||"Ohio"),"former cabinet secretary","billionaire businessperson","big-city mayor"]):pick(["mayor of "+pick([TOWN(),TOWN()]),"county executive","business owner","state attorney"]);pool()[o.id]=o;l.push(o)}
  return l}
 function campInit(){G.pool=G.pool||{};G.hq=G.hq||{mgr:0,pol:0,fld:0,com:0};G.cid=G.cid||0;
