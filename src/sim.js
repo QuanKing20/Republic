@@ -6,7 +6,10 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
   if(rnd()<s.risk**3*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();fedPolitics();fedStep();natAgg();procTick();officeTick();econEvents();worldTick();exTick();ctTick();sxTick();
- if(h.cutq>.01)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${f1(h.cutq*100)}%. Weaker programs feed back into jobs, poverty and housing.`);
+ if(h.cutq>.01){h.cutn=(h.cutn||0)+1;const k=h.cutn,pc=f1(h.cutq*100);
+  if(k==1)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${pc}%. Weaker programs feed back into jobs, poverty and housing.`);
+  else if(k%4==0)news(`${G.home} budget cuts enter a ${k}th quarter`,`The reserve is still empty and programs were cut another ${pc}% this quarter. Agencies report longer waits, and the cuts keep weighing on jobs, poverty and housing.`)}
+ else if(h.cutn){if(h.cutn>=3)news(`${G.home} budget back in balance`,`After ${h.cutn} quarters of automatic cuts, revenue again covers commitments and programs stop shrinking.`);h.cutn=0}
  if(!G.sto.some(s=>s.k=="scandal"&&s.st=="open")&&rnd()<.09){const pool=CHALL.flatMap(c=>members(c).filter(m=>!m.P&&!m.sc).map(m=>[m,c,(1.3-m.int)*(.5+m.rsk)*(FEDQ(c)?.5:1)])),T=pool.reduce((a,x)=>a+x[2],0);let r=rnd()*T;for(const x of pool){r-=x[2];if(r<=0){scandal(x[0],x[1]);break}}}
  if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"});if(b.p.some(p=>p.t=="mw"&&p.d>0)&&s.mw>=14)continue;if(!alBg(id,s,b))continue;if(b.p.some(p=>p.t=="mw"))news(`${sn(id)} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
  const yr=2027+Math.floor(n.q/4);
