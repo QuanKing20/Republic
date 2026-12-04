@@ -134,4 +134,4 @@ const lkCache=new Map();
 function lookOf(m){if(m.P&&m.app)return m.app;if(m.ap2)return m.ap2;const id=m.id||0,k=id+(isF(m)?"f":"m");let a=lkCache.get(k);if(!a){a=lkRand(id*7+13,isF(m)?0:2);lkCache.set(k,a)}return a}
 function ageFor(m){if(m.agx!=null)return m.agx;if(m.P&&m.age0!=null)return m.age0+Math.floor(((G&&G.n&&G.n.q)||0)/4);return ageOf(m)}
 const lkMem=new Map();
-function portraitSvg(m,sz,cls){const a=lookOf(m),age=ageFor(m),key=[m.id||0,m.P?JSON.stringify(a):"",age,m.p,sz,cls].join("|");let v=lkMem.get(key);if(!v){v=lkSvg(a,{age,p:m.p,sz,cls,nm:m.nm});if(lkMem.size>600)lkMem.clear();lkMem.set(key,v)}return v}
+function portraitSvg(m,sz,cls){const pi=typeof pfImg=="function"?pfImg(m,sz,cls):null;if(pi)return pi;const a=lookOf(m),age=ageFor(m),key=[m.id||0,m.P?JSON.stringify(a):"",age,m.p,sz,cls].join("|");let v=lkMem.get(key);if(!v){v=lkSvg(a,{age,p:m.p,sz,cls,nm:m.nm});if(lkMem.size>600)lkMem.clear();lkMem.set(key,v)}return v}

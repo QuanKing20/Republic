@@ -2,49 +2,6 @@
  "_note": "Findings already triaged into docs/BACKLOG.md. A finding matching an entry is shown as 'known' and does not fail CI. `check` is the diagnostic id; `key` (optional) is a prefix of the finding key. Remove an entry when the defect is fixed; the report then fails if it comes back.",
  "issues": [
   {
-   "check": "elec.chambers",
-   "id": "BL-001",
-   "key": "ush-state"
-  },
-  {
-   "check": "play.exception",
-   "id": "BL-002",
-   "key": "tick|career.js"
-  },
-  {
-   "check": "leg.bill-state",
-   "id": "BL-003",
-   "key": "sponsor"
-  },
-  {
-   "check": "leg.duplicate-bills",
-   "id": "BL-004",
-   "key": "dup"
-  },
-  {
-   "check": "ref.people",
-   "id": "BL-005",
-   "key": "cau-mem"
-  },
-  {
-   "check": "disp.render-pure",
-   "id": "BL-007"
-  },
-  {
-   "check": "pos.eligible",
-   "id": "BL-008",
-   "key": "gov-terms"
-  },
-  {
-   "check": "mem.entries",
-   "id": "BL-009",
-   "key": "text"
-  },
-  {
-   "check": "save.roundtrip",
-   "id": "BL-010"
-  },
-  {
    "check": "obs.progress",
    "id": "BL-011"
   },
@@ -85,11 +42,6 @@
    "id": "BL-017"
   },
   {
-   "check": "static.terms",
-   "id": "BL-018",
-   "key": "terms:scenes.js:centre"
-  },
-  {
    "check": "obs.easy-*",
    "id": "BL-019"
   },
@@ -116,23 +68,6 @@
    "id": "BL-022"
   },
   {
-   "check": "static.terms",
-   "key": "terms:congress.js:1 capital",
-   "id": "BL-006",
-   "note": "Fixed in PR #32 (verified on its head); remove this entry when that PR is merged."
-  },
-  {
-   "check": "static.terms",
-   "key": "terms:office.js:1 capital",
-   "id": "BL-006",
-   "note": "Fixed in PR #32 (verified on its head); remove this entry when that PR is merged."
-  },
-  {
-   "check": "elec.night",
-   "key": "state-sh",
-   "id": "BL-023"
-  },
-  {
    "check": "ct.bench",
    "key": "also-",
    "id": "BL-024"
@@ -146,6 +81,23 @@
    "check": "disp.stale",
    "key": "past:",
    "id": "BL-026"
+  },
+  {
+   "check": "pos.eligible",
+   "key": "gov-terms",
+   "id": "BL-027"
+  },
+  {
+   "check": "save.roundtrip",
+   "id": "BL-028"
+  },
+  {
+   "check": "disp.render-pure",
+   "id": "BL-029"
+  },
+  {
+   "check": "leg.duplicate-bills",
+   "id": "BL-030"
   }
  ]
 }

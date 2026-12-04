@@ -106,7 +106,8 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
  const losers=[C.nom.D,C.nom.R,C.ind].filter(c=>c&&c!==w&&!c.P);
  for(const c of[...C.hop.D,...C.hop.R,C.ind].filter(Boolean)){if(c.P)continue;const x=pool()[c.id];if(x&&x.out&&x.out.how=="candidate"&&c!==w)x.out={q:G.n.q,how:"defeated"};if(c===C.nom.D||c===C.nom.R||c===C.ind){if(c!==w)chron(c,`Lost the race for ${kn(k)}`)}}
  if(pl)for(const c of losers.concat(C.seat&&!C.seat.P&&C.seat!==w?[C.seat]:[]).concat(w&&!w.P&&!won?[w]:[]))if(c&&!c.P){remember(c,"rival",won?-4:-1,`you ${won?"defeated them":"ran against them"} for ${kn(k)}`,0);c.rv=1}
- if(["seat","ss","ush","uss"].includes(k)){const M=members(C.ch),i=C.seat&&C.seat.P?M.findIndex(m=>m.P):M.indexOf(C.seat),s={st:C.seat&&C.seat.st,dist:C.seat&&C.seat.dist,cls:C.seat&&C.seat.cls,dl:C.seat&&C.seat.dl};
+ if(["seat","ss","ush","uss"].includes(k)){const M=members(C.ch),i=C.seat&&C.seat.P?M.findIndex(m=>m.P):M.indexOf(C.seat),sc=i>=0&&M[i]?M[i]:C.seat,s={st:sc&&sc.st,dist:sc&&sc.dist,cls:sc&&sc.cls,dl:sc&&sc.dl}; // the seat's own record (the player's contest seat is G.me, which carries no state or district)
+ 
   if(w===C.seat){if(!w.P){w.yrs+=2;w.sc=0}}
   else if(won){if(C.seat&&!C.seat.P)retire(C.seat,"defeated",`Lost the ${CHN[C.ch]} seat to ${me.nm}`);if(C.ch=="SH"){const j=G.leg.indexOf(C.seat);if(j>=0)G.leg[j]=me;G.off=0}else{seatPlayer(C.ch,C.seat);G.off=CHOFF[C.ch]}}
   else if(i>=0){if(C.seat.P)G.off=-1;else retire(C.seat,"defeated",`Lost the ${CHN[C.ch]} seat to ${w.nm}`);
@@ -120,20 +121,25 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
  if(pl&&won)refreshDist();
  if(pl){G.cash=0;G.me.nid=cs(C,me).nid;G.me.fav=0;G.me.acc=G.me.acc||[];if(won){milestone("won"+k+C.yr,`Won the ${kn(k)} race`);if(me.lost){milestone("back"+C.yr,`Comeback: back in office after ${me.lost} defeat${me.lost>1?"s":""}`);me.lost=0}}else{pchron(`Lost the ${C.yr} race for ${kn(k)}`);me.lost=(me.lost||0)+1}if(won)pchron(`Elected: ${kn(k)}, ${C.yr}`)}
  if(!pl){const D=C.nom.D,R=C.nom.R,pn=p=>{const x=C.prim&&C.prim[p],n=C.hop[p].length;if(!x||n<2)return"";const r=x.rounds[x.rounds.length-1];return`${C.nom[p].nm} won a ${n}-way ${PN(p)} primary`+(x.rounds.some(q=>q.drop)?` after ${x.rounds.filter(q=>q.drop).map(q=>who(q.drop[0]).nm).join(" and ")} withdrew`:"")},tag=c=>c?`${c.nm} (${c.p=="I"?"ind.":c.p}${c===C.seat?", incumbent":""})`:"";
-  const body=`${tag(D)} faced ${tag(R)}${C.ind?` and independent ${C.ind.nm}`:""}. ${[pn("D"),pn("R")].filter(Boolean).join("; ")}${[pn("D"),pn("R")].some(Boolean)?". ":""}${k=="pres"?`Closest states: ${res.close.join(", ")}. `:""}${why(res.P||[],w.p=="D"?1:-1)}`;
-  out.push([k=="pres"?`${C.yr} presidential election: ${w.p=="D"?"Democrat":"Republican"} ${w.nm} wins ${Math.max(res.ev.D,res.ev.R)} to ${Math.min(res.ev.D,res.ev.R)} electoral votes`:`${w.nm} (${w.p}${w.ind?", independent":""}) wins the governorship`,body])}
+  const body=`${tag(D)} faced ${tag(R)}${C.ind?` and independent ${C.ind.nm}`:""}. Result: ${ctLine(C,res)}. ${[pn("D"),pn("R")].filter(Boolean).join("; ")}${[pn("D"),pn("R")].some(Boolean)?". ":""}${k=="pres"?`Closest states: ${res.close.join(", ")}. `:""}${why(res.P||[],w.p=="D"?1:-1)}`;
+  out.push([k=="pres"?`${C.yr} presidential election: ${PN(w.p)} ${w.nm} wins with ${res.ev[w.p]||0} electoral votes`:`${w.nm} (${w.p}${w.ind?", independent":""}) wins the governorship`,body])}
  return won}
+// Who got what, every total attributed to its candidate by name, the winner first. A presidential result never leads with the loser's electoral total.
+function ctLine(C,r){const c=[[C.nom.D,"D"],[C.nom.R,"R"],...(C.ind?[[C.ind,"I"]]:[])].filter(x=>x[0]);let pv=r.V||{};
+ if(C.k=="pres"){let d=0,rr=0,i=0,t=0;for(const id in r.st){const w=id=="DC"?.7:G.S[id].pop,V=r.st[id].V;d+=V.D*w;rr+=V.R*w;i+=(V.I||0)*w;t+=w}pv={D:d/t,R:rr/t,I:i/t}}
+ const rows=c.map(([m,p])=>({m,p,ev:C.k=="pres"?(r.ev&&r.ev[p])||0:0,pv:(pv[p]||0)*100}));rows.sort((a,b)=>C.k=="pres"?b.ev-a.ev||b.pv-a.pv:b.pv-a.pv);
+ return rows.map(x=>`${x.m.nm} (${x.p=="I"?"independent":x.p}) ${C.k=="pres"?`${x.ev} electoral votes and `:""}${f1(x.pv)}% of the vote`).join("; ")}
 const pchron=t=>{const m=G.me;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>12)m.car.shift()};
-function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*G.S[m.st].mood+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
+function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*((G.S[m.st]||h).mood)+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
  if(C&&C.ph=="prim")primResolve(C);
  const hs=G.home,R={SH:chUpC(hs,"SH",yr)?chamberRace("SH",()=>mood,G.gov.p,m=>seatUpC(hs,"SH",yr,m)&&sk(m)):{t:{D:0,R:0},ev:[],ret:0,def:0,back:0,up:0,none:1}};if(chUpC(hs,"SS",yr)&&G.sen.length)R.SS=chamberRace("SS",()=>mood,G.gov.p,m=>seatUpC(hs,"SS",yr,m)&&sk(m));if(yr%2==0){R.USH=chamberRace("USH",fm,n.pp,sk);R.USS=chamberRace("USS",fm,n.pp,m=>m.cls==clsOf(yr)&&sk(m))}
  const ex=[];
  if(C){aiAct(C,.4);blitz(C);resolve(C);if(C.k=="gov"||C.k=="pres")done[C.k]=1}
  for(const k of[...(govUpC(hs,yr)?["gov"]:[]),...(yr%4==0?["pres"]:[])])if(!done[k]){const N=npcRun(k,yr);applyContest(N,out);ex.push(N)}
  let pt=null;if(C){const won=applyContest(C,out),me=G.me;pt=won;const r=C.res,w=r.winner;
-  const v=C.k=="pres"?`${r.ev.D} to ${r.ev.R} electoral votes${r.ev.I?` (${r.ev.I} independent)`:""}`:`${f1(r.V.D*100)}% to ${f1(r.V.R*100)}%${r.V.I?` (independent ${f1(r.V.I*100)}%)`:""}`;
+  const v=ctLine(C,r);
   const pv=C.k=="pres"?(()=>{let d=0,rr=0,i=0,t=0;for(const id in r.st){const w=id=="DC"?.7:G.S[id].pop;d+=r.st[id].V.D*w;rr+=r.st[id].V.R*w;i+=r.st[id].V.I*w;t+=w}return{D:d/t,R:rr/t,I:i/t}})():r.V,mine=C.nom[me.p]===me||C.ind===me,sh=C.ind===me?pv.I*100:me.p=="D"?pv.D*100:pv.R*100;
-  out.push([won?`You win the ${kn(C.k)} race`:mine?`You lose the ${kn(C.k)} race`:`You are not on the November ballot`,mine?`${w.nm} (${w.p=="D"?"D":w.p=="R"?"R":"ind."}) wins ${v}. You finished with ${f1(sh)}%. ${why(r.P||[],me.p=="D"?1:-1)}`:`You lost the primary, so ${w.nm} won the seat in November (${v}).`])}
+  out.push([won?`You win the ${kn(C.k)} race`:mine?`You lose the ${kn(C.k)} race`:`You are not on the November ballot`,mine?`${w.nm} (${w.p=="D"?"D":w.p=="R"?"R":"ind."}) wins. Result: ${v}. You finished with ${f1(sh)}%. ${why(r.P||[],me.p=="D"?1:-1)}`:`You lost the primary, so ${w.nm} won the seat in November. Result: ${v}.`])}
  G.camp=null;G.en=mkNight(C,ex,R,yr,out);return R}
 function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.find(x=>x.k=="pres")||ex[0];if(!c||!c.res){en.none=1;return en}
  const r=c.res,mine=!!C&&c===C;en.k=c.k;en.title=`${yr} ${KN[c.k]} election`;en.pl=mine;en.D=r.D&&r.D.nm;en.R=r.R&&r.R.nm;en.I=r.I&&r.I.nm;en.w=r.winner.nm;en.wp=r.w;

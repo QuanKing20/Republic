@@ -76,6 +76,7 @@ function mkOrder(l,o){const E=G.ex,c=chief(l),au=ordAuth(l,o.key,o.proc,o.doc),r
  if(typeof ctQueue=="function")ctQueue({src:"order",ord:r.id,lv:l,t:o.nm,P:o.P(G.S[G.home]),doc:o.doc,au:au.v,par:c.p,ag:o.ag});
  return r}
 function xOrder(k,a){const l=exLv();if(!l){exCan(null,"Signing an executive order");return}const O=ORD[k];if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const ag=k=="surge"?a:"com",r=mkOrder(l,{nm:O.nm(a),doc:O.doc,key:O.key(a),P:s=>O.P(s,a),proc:O.proc,dir:O.dir(a),g:O.g(a),ag});
+ G.me.eff=G.me.eff||{};for(const k of Object.keys(CATS))if(ordHas(r,k))G.me.eff[k]=(G.me.eff[k]||0)+1;
  const c=chief(l);news(`${chN(l)} ${c.nm} signs an order: ${r.nm}`,`${r.bs.replace(/^./,x=>x.toUpperCase())}. ${r.au<.4?"Legal experts expect a challenge.":r.au<.7?"The administration says the order rests on firm ground.":"The order rests on explicit statutory authority."}`);digest(`You issued an order: ${r.nm}`);msg=`Order signed: ${r.nm}. Legal authority ${Math.round(r.au*100)}%.`;render()}
 function xRevoke(id){const E=G.ex,r=E.ord.find(x=>x.id==id);if(!r||r.st!="active")return;if(!exCan(r.l,"Revoking an executive order"))return;for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="revoked";r.end=G.n.q;for(const g of r.g||[])G.grp[g[0]].rel=cl(G.grp[g[0]].rel-g[1]*.5,-100,100);
  news(`${chN(r.l)} revokes: ${r.nm}`,`The order issued in ${qlab(r.q)} is rescinded.`);if(typeof ctMoot=="function")ctMoot(r.id,"order");msg=`Revoked: ${r.nm}.`;render()}
@@ -109,6 +110,10 @@ function exAct(it,oid,exp){if(!exLv()||it.l&&it.l!==exLv()){it.st="expired";it.r
  if(sub=="cab"){const l2=chief("F").P?"F":"S";const res=[];for(const n of E.nom.filter(n=>n.st=="pick"&&!n.jud&&n.l==l2))res.push(appoint(n.id,null));return done(`Staff nominated ${res.length}: ${res.filter(r=>/confirmed/.test(r)).length} confirmed.`)}
  if(sub=="cvote"){resolveVote(it,oid);return done("You cast your vote.")}
  if(sub=="bud")return done("The budget desk is open.");
+ if(sub=="adr"){if(oid.startsWith("k:")){const k=oid.slice(2);if(!CATS[k])return done("Noted.");if(!slot())return;E.adr={q,k,l,y:2027+Math.floor(q/4)};G.sal=G.sal||{};G.sal[k]=cl((G.sal[k]||0)+1.4,0,3);
+   news(`${chN(l)} ${chief(l).nm} makes ${CATS[k]} the priority of the year`,`In the annual address, ${chief(l).nm} (${chief(l).p}) asked ${l=="F"?"Congress":"the legislature"} to act on ${CATS[k]} and said the administration would be judged on it.`);digest(`You named ${CATS[k]} the year’s priority.`);
+   return done(`You named ${CATS[k]} the year’s priority. Members will hear from voters, and the press will check what you do about it.`)}
+  return done("You gave a general report and set no priority.")}
  if(sub=="rule"){const R=it.rule;if(oid=="shelve"||oid=="auto"){if(h&&Math.sign(h.ideo)==Math.sign(R[1]||0)-0)a.mor=Math.max(0,a.mor-4);return done(`You shelved “${R[0]}”.`)}
   const f=oid=="soft"?.5:1,gr=R[2].map(x=>[x[0],Math.round(x[1]*f)]);if(Math.abs(R[1])*f>.15){const r=mkOrder(l,{nm:(f<1?"Revised rule: ":"Rule: ")+R[0],doc:"ultra",key:"reg",P:()=>[{t:"reg",d:+(R[1]*f).toFixed(2),len:16,o:1}],proc:1,ag:a.id,dir:R[1]>0?-.5:.5,kind:"rule",g:gr});news(`${agNm(l,a.id)} finalizes: ${R[0]}`,`${AGT[l][a.id]} ${h.nm} announced the rule after notice and comment. ${GNAME(R[2][0][0])} and ${GNAME(R[2][1][0])} reacted sharply.`);return done(`Rule finalized: legal authority ${Math.round(r.au*100)}%.`)}
   for(const g of gr)G.grp[g[0]].rel=cl(G.grp[g[0]].rel+g[1],-100,100);return done(`${agNm(l,a.id)} finalized the rule.`)}
@@ -215,6 +220,14 @@ function exExpire(){const E=G.ex,q=G.n.q;for(const r of E.ord){if(r.st!="active"
  if(!Ls.every(L=>L.st=="expired")&&G.ct&&G.ct.cs.some(c=>c.ord==r.id&&c.st!="closed"))continue;
  r.st=Ls.every(L=>L.st=="expired")?"expired":Ls.some(L=>L.st=="struck")?"struck":"revoked";r.end=q;if(typeof ctMoot=="function")ctMoot(r.id,"order");
  if(r.st=="expired"&&(r.by==0||(chief(r.l)||{}).P))news(`Order expires: ${r.nm}`,`The order issued in ${qlab(r.q)} reached its end date and no longer has effect.`)}}
+// The annual address (the first quarter of each year): the executive names one priority. It raises public attention to that issue (the vote model's pressure and
+// issue terms read G.sal) and the press then checks what the administration did about it a year later. A pledge is kept by a request to the legislature, an
+// executive order or a law on that issue, not by words.
+function adrKept(a){const l=a.l,k=a.k;return[...G.bills,...G.done].some(b=>b.req&&b.lvl==l&&(b.qn||0)>=a.q&&bx(b).iss.has(k))||(G.ex.ord||[]).some(o=>o.l==l&&!o.by&&o.q>=a.q&&ordHas(o,k))}
+function exAddress(){const E=G.ex,q=G.n.q,l=exLv();if(!l||q%4!=0||q<1||(E.adrQ||-9)==q)return;E.adrQ=q;
+ const a=E.adr;if(a&&a.l==l&&q-a.q>=3){if(adrKept(a)){pub("promise",.5,`You made ${CATS[a.k]} your priority and acted on it`);digest(`You acted on your priority, ${CATS[a.k]}.`)}else{pub("promise",-.8,`You called ${CATS[a.k]} your priority and did nothing`);news(`${chN(l)} ${chief(l).nm} named ${CATS[a.k]} a priority and delivered nothing`,`A year after the annual address, the administration has sent no request and signed no order on ${CATS[a.k]}, critics say.`)}E.adr=null}
+ const ks=[...new Set([...(G.plat||[]),...Object.keys(CATS).sort((x,y)=>((G.sal||{})[y]||0)-((G.sal||{})[x]||0))])].filter(k=>CATS[k]).slice(0,3);
+ post("exec",{key:"adr"+q,sub:"adr",l,t:`The annual address`,body:`It is time for your annual address to ${l=="F"?"Congress and the country":"the legislature and the state"}. You can make one issue the priority of the year. It will draw attention and pressure to it, and the press will check next year what you actually did about it.`,why:"Naming a priority costs a slot and draws public attention to the issue; members hear from their voters. A priority you neglect is held against you a year later. Choosing none keeps your options open.",opts:[...ks.map(k=>({id:"k:"+k,l:`Make ${CATS[k]} the priority of the year (1 slot)${(G.plat||[]).includes(k)?" · on your platform":""}`})),{id:"none",l:"Give a general report"}],dl:2,pri:3})}
 function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire();
  for(const l of["F","S"])for(const a of E.ag[l]){agStep(l,a);const h=headOf(a);
   if(!h&&!E.nom.some(n=>n.l==l&&n.ag==a.id&&(n.st=="pick"||n.st=="vote"))&&q-a.lq>=2){if(chief(l).P)openNom(l,a);else npcAppoint(l,a)}
@@ -223,6 +236,6 @@ function exTick(){if(!G.ex)exInit();const E=G.ex,q=G.n.q;exTransition();exExpire
  if(q%4==0){E.aid.y=0;}
  for(const l of["F","S"]){const e=E.em[l];if(e&&q>=e.q1&&!e.done){e.done=1;if(chief(l).P)post("exec",{key:"em"+q,sub:"emx",l,t:"Your emergency powers expire",body:`The ${e.k.toLowerCase()} emergency declaration runs out. Orders issued under it end with it unless the legislature agrees to extend it.`,why:"Extending needs the legislature; if the other party runs it, expect a refusal and a public fight.",opts:[{id:"ext",l:"Ask the legislature to extend"},{id:"lapse",l:"Let it lapse"}],dl:1,pri:4});else exEmAct({l},((G.ld[lowerOf(l)]||{}).maj==chief(l).p)?"ext":"lapse",()=>0)}}
  exCr();for(const l of["F","S"])if(!chief(l).P&&rnd()<.07)npcOrder(l);
- exProbes();exOutbreak();if(exLv())exBrief();
+ exProbes();exOutbreak();if(exLv())exBrief();if(exLv())exAddress();
  if(exLv()&&q%4==2)bOpen();if(q%4==2&&!exLv()){const l=chief("S");news(`Governor ${l.nm} unveils a budget for FY${fyOf()}`,`The ${l.p=="D"?"Democratic":"Republican"} governor asks the legislature for ${l.p=="D"?"higher spending on health, schools and welfare":"restraint and lower taxes"}.`)}
  if(G.ex.bud&&G.ex.bud.st!="done"&&q%4==0)bAuto();if(G.ex.sd&&q>(G.ex.sd.end!=null?G.ex.sd.end:G.ex.sd.q+1)){sdBackPay();G.ex.sd=null}}

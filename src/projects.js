@@ -19,7 +19,7 @@ STY.prj={gap:0,once:0,title:s=>s.d.tt||"A project of your own",scan:()=>[],
  step(s){const d=s.d;if(G.off>=0){sxEnd(s,"You took office, and the project passed to the volunteers.");return}
   if(!d.done)return;d.done=0;if(s.stg>=3){STY.prj.finish(s);return}sxStage(s,s.stg+1);sxLog(s,PJS[s.stg][0])},
  finish(s){const d=s.d,o=oo(),me=G.me,g=G.grp[prjG(s)],inc=d.inc!=null?who(d.inc):null,p=cl(.32+.11*d.q+.012*o.org+(g?.002*g.rel:0),.1,.92);
-  if(rnd()<p){o.proj=(o.proj||0)+1;ooC("fav",4+d.q*.6);ooC("nid",2.5+(d.shared?0:1.5));ooOrg(1.5);if(g)g.rel=cl(g.rel+4,-100,100);pub("service",1,`You led ${d.nm} at home`);pchron(`Opened ${d.nm} in ${d.dn}`);alog("local",`${me.nm} opened ${d.nm} in ${d.dn}`,{w:1,st:G.home,ids:[0]});
+  if(rnd()<p){o.proj=(o.proj||0)+1;ooC("fav",4+d.q*.6);ooC("nid",2.5+(d.shared?0:1.5));ooOrg(1.5);if(g)g.rel=cl(g.rel+4,-100,100);pub("service",1,`You led ${d.nm} at home`);pchron(`Opened ${d.nm} in ${d.dn}`);if(inc&&d.sg==1)remember(inc,"help",2.5,`you shared the stage when ${d.nm} opened`,0);else if(inc&&d.sg==-1)remember(inc,"slight",-1.5,`you opened ${d.nm} without them`,0);alog("local",`${me.nm} opened ${d.nm} in ${d.dn}`,{w:1,st:G.home,ids:[0]});
    moment("prj"+s.id,"Something you built",`${prjUp(d.nm)} opened in ${d.dn}`,[["What it took",`A year, four hard decisions and ${d.q>=2?"more goodwill than you expected":"a lot of favors"}.`],[inc&&d.shared?"Who stood beside you":"Who remembers",inc&&d.shared?`${inc.nm} cut the ribbon with you. They will not forget that you shared the stage.`:"Residents know whose project it was, and who showed up."]]);
    sxEnd(s,`${prjUp(d.nm)} opened.`)}
   else{ooC("fav",-1);ooC("nid",1.5);ooOrg(.5);pchron(`Led an unfinished project in ${d.dn}`);sxEnd(s,"The project stalled before opening. People remember that you tried, and what went wrong.")}},
@@ -40,7 +40,7 @@ STY.prj={gap:0,once:0,title:s=>s.d.tt||"A project of your own",scan:()=>[],
   if(oid=="kit"){if(!sxSlot())return false;d.q+=1;ooC("fav",1.2);return ok("You sat in six kitchens. Two people changed their minds, and one of them is now helping.")}
   if(oid=="rally"){const delegated=cn&&prjEffort(cn)>0;if(!delegated&&!sxSlot())return false;const f=delegated?prjEffort(cn):.5;if(rnd()<.35+.5*f){d.q+=.9;ooC("nid",1.5);return ok("Supporters outnumbered the opponents at the next meeting, and the room felt it.")}d.q+=.1;return ok("The turnout was thin and the opponents had the louder voices.")}
   if(oid=="push"){d.q-=.8;ooC("fav",-.8);return ok("You kept building. The neighbors who opposed it feel they were not heard.")}
-  if(oid=="share"){d.shared=1;d.q+=.5;if(inc)remember(inc,"help",2.5,"you shared the stage at the opening",0);return ok(`${inc?inc.nm:"The county"} stood beside you and took part of the applause.`)}
-  if(oid=="own"){d.shared=0;d.q+=.3;if(inc)remember(inc,"slight",-1.5,"you opened your project without them",0);return ok("The volunteers and neighbors opened it themselves. Everyone knew whose project it was.")}
+  if(oid=="share"){d.shared=1;d.q+=.5;d.sg=inc?1:0;return ok(`${inc?inc.nm:"The county"} has agreed to stand beside you if it opens. Nothing is promised to anyone until opening day comes.`)}
+  if(oid=="own"){d.shared=0;d.q+=.3;d.sg=inc?-1:0;return ok("You will hold the opening with the volunteers and neighbors only, if it gets that far.")}
   return false},
  auto(s){s.d.q-=.6;s.d.done=1;return"the decision was made for you, and not well."}};

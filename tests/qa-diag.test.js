@@ -82,11 +82,9 @@ expectFires("an agency whose head does not exist", "auth.exec", g => g.run("G.ex
 expectFires("a bill in an impossible stage", "leg.bill-state", g => g.run("G.bills[0].st='frozen'"), "frozen");
 expectFires("a bill whose sponsor vanished", "leg.bill-state", g => g.run("G.bills[0].sp={id:555555,p:'D'}"), "sponsor");
 expectFires("a committee with no chair who exists", "leg.bill-state", g => { g.run("const b=G.bills.find(b=>b.st=='committee');cmte(b.ch,b.cm).chair=909090"); }, "chair");
-test("diagnostic leg.duplicate-bills: finds the real NPC duplicate-bill flood, and fires on an injected duplicate", () => {
-  const g = healthy(); const real = fire(g, "leg.duplicate-bills").filter(x => x.check === "leg.duplicate-bills");
-  assert.ok(real.length >= 1, "the unmodified game really does carry identical live bills (BL-004)");
-  g.run("const seen=new Set();G.bills=G.bills.filter(b=>{const k=b.ch+JSON.stringify(b.p.map(p=>{const q={...p};delete q.o;return q}));if(seen.has(k))return false;seen.add(k);return true})");
-  assert.deepEqual(ids(fire(g, "leg.duplicate-bills")), [], "quiet once duplicates are removed");
+test("diagnostic leg.duplicate-bills: is quiet in a healthy game and fires on an injected duplicate", () => {
+  const g = healthy();
+  assert.deepEqual(ids(fire(g, "leg.duplicate-bills")), [], "the unmodified game no longer floods the chambers with identical live bills (BL-004 fixed)");
   g.run("const o=G.bills.find(b=>b.st!='dead'&&b.st!='law');const c=JSON.parse(JSON.stringify(o));c.id=987001;c.t='Another Name Act';G.bills.push(c)");
   assert.ok(fire(g, "leg.duplicate-bills").some(x => /identical provisions/.test(x.actual)), "injected duplicate is reported");
 });
