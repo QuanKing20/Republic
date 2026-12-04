@@ -50,4 +50,7 @@ jobs:
         run: test -f qa-report/REPORT.md && head -c 60000 qa-report/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: qa-report-${{ inputs.mode }}, path: qa-report, retention-days: 30 }
+        with:
+          name: qa-report-${{ inputs.mode }}
+          path: qa-report
+          retention-days: 30
