@@ -1,0 +1,96 @@
+{
+  "published_utc": "2026-12-04T19:34:18.931500+00:00",
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "adapter": "ip-adapter-plus_sdxl_vit-h.safetensors",
+  "stage": "base identity style pilot only; no aging or integration yet",
+  "script_sha256": "50822aa375a36ad38f4076f0adcc87af8b3f0bc20fbfcd1b05490501a912492a",
+  "count": 12,
+  "identities": [
+    {
+      "id": "xl01",
+      "description": "35-year-old woman, deep brown skin, rounded cheeks, short natural curls, dark olive blazer, cream blouse"
+    },
+    {
+      "id": "xl02",
+      "description": "42-year-old man, fair skin, long narrow face, prominent nose, wavy auburn hair, charcoal suit, burgundy tie"
+    },
+    {
+      "id": "xl03",
+      "description": "56-year-old woman, East Asian features, angular cheekbones, short black bob, thin spectacles, muted burgundy blazer"
+    },
+    {
+      "id": "xl04",
+      "description": "64-year-old man, medium brown skin, broad face, deep-set eyes, salt-and-pepper hair, navy suit, muted gold tie"
+    },
+    {
+      "id": "xl05",
+      "description": "29-year-old woman, warm tan skin, wide-set eyes, dark wavy hair, slate blue jacket"
+    },
+    {
+      "id": "xl06",
+      "description": "49-year-old man, dark brown skin, square jaw, high forehead, close-cropped black hair, brown suit, muted tie"
+    }
+  ],
+  "settings": [
+    {
+      "id": "xl01a",
+      "style_strength": 0.65,
+      "seed": 41000
+    },
+    {
+      "id": "xl01b",
+      "style_strength": 1.0,
+      "seed": 41000
+    },
+    {
+      "id": "xl02a",
+      "style_strength": 0.65,
+      "seed": 41173
+    },
+    {
+      "id": "xl02b",
+      "style_strength": 1.0,
+      "seed": 41173
+    },
+    {
+      "id": "xl03a",
+      "style_strength": 0.65,
+      "seed": 41346
+    },
+    {
+      "id": "xl03b",
+      "style_strength": 1.0,
+      "seed": 41346
+    },
+    {
+      "id": "xl04a",
+      "style_strength": 0.65,
+      "seed": 41519
+    },
+    {
+      "id": "xl04b",
+      "style_strength": 1.0,
+      "seed": 41519
+    },
+    {
+      "id": "xl05a",
+      "style_strength": 0.65,
+      "seed": 41692
+    },
+    {
+      "id": "xl05b",
+      "style_strength": 1.0,
+      "seed": 41692
+    },
+    {
+      "id": "xl06a",
+      "style_strength": 0.65,
+      "seed": 41865
+    },
+    {
+      "id": "xl06b",
+      "style_strength": 1.0,
+      "seed": 41865
+    }
+  ]
+}
