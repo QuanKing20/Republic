@@ -94,3 +94,16 @@ test("the guide opens on the topic of the current screen and does not change the
   g.run("openGuide()"); assert.equal(g.run("GCUR"), "s-draft"); assert.equal(g.run("HLP"), 1);
   assert.match(g.run("drawerH()"), /How to Play/); assert.equal(g.run("JSON.stringify(G)"), s0); assert.equal(g.run("R"), r0);
 });
+
+test("the handbook starts closed: no category and no section is open until the player asks", () => {
+  const g = load(); g.run(`newGame(${cfg("office")})`); g.run("tab='Draft'");
+  const open = h => (h.match(/<details[^>]*\sopen[\s>]/g) || []).length;
+  g.run('openGuide("welcome",0)'); g.run('GOPEN={}'); g.run('GCUR="welcome"'); g.run("GOPEN[gCatOf('welcome')]=false");
+  assert.equal(open(g.run("gListH()")), 0, "every category is closed in the plain index");
+  for (const id of g.run("GT.map(t=>t.id)")) { g.run("GMODE=0"); assert.equal(open(g.run(`gBodyH(${JSON.stringify(id)},0)`)), 0, id + " has no open section by default"); }
+  // contextual help opens the sections of the current screen's topic; search opens only matching sections
+  const t = g.run("GTAB.Draft"); assert.ok(open(g.run(`gBodyH(${JSON.stringify(t)},"ctx")`)) >= 1, "contextual help opens sections");
+  g.run('GQ="quorum"'); assert.ok(open(g.run("gListH()")) >= 1, "a search opens the categories that match");
+  g.run('GQ="quorum"'); const gl = g.run("GT.find(x=>/quorum/i.test(x.h)).id"); assert.ok(open(g.run(`gBodyH(${JSON.stringify(gl)},"search")`)) >= 1, "a search result opens the matching section");
+  g.run('GQ=""'); g.run("openGuide()"); assert.equal(g.run("GMODE"), "ctx", "the H key and top-bar button are contextual help"); g.run('openGuide("welcome",0)'); assert.equal(g.run("GMODE"), 0, "the rail entry is the plain handbook");
+});

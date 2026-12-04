@@ -29,7 +29,7 @@ const enTpl=s=>{const E=s.en,pop=s.pop,m=x=>Math.max(1,Math.round(x)),gm=Math.ma
  ["Retire coal","Coal Phase-out Act","Phase out coal power plants by 2036.","Closing plants on a schedule works only if replacements are permitted and built first; otherwise spare capacity vanishes."],
  ["Grid investment","Grid Modernization Act","Invest $20 per person a year in the electric grid.","Fewer outages and less wasted wind and solar, but it is slow and the spending is yours."],
  ["Cap rate increases","Ratepayer Protection Act","Limit increases in electricity rates to 3 percent a year.","Popular, but a utility that cannot recover its costs builds less and maintains less; reliability slips years later."]]};
-function eDraft(i){const s=G.S[G.home],t=enTpl(s)[i];TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
+function eDraft(i){const s=G.S[G.home],t=enTpl(s)[i];TTL="";DFID=0;TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
 function enPeopleH(s){const E=s.en,A=E.act||{},row=(r,id,t)=>{const m=id!=null&&who(id);if(!m)return"";return`<div class="n"><b>${esc(m.nm)}</b> <small class="m">${esc(t)}</small><br><small class="m">${esc(r)}</small></div>`};
  const biz=G.sx&&G.sx.biz.filter(b=>b.st==s.id&&[1,0].includes(b.ind)).slice(0,2);
  return row(`${E.ut}: owns the wires and most plants, earns a return on a rate base of ${sxM(E.rb)}`,A.ceo,"President and CEO of "+E.ut)+row("Sets rates through hearings; a new party in the governor’s office usually brings a new chair",A.puc,"Chair, Public Utilities Commission")+row("Speaks for residential customers in every rate case",A.adv,"Consumer advocate")+row("Files comments and lawsuits against new plants and permits",A.env,"Clean Air Alliance")

@@ -197,9 +197,9 @@ function raceSeat(k,yr){const me=G.me,cl2=(a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b
  if(k=="ss")return G.sen.filter(m=>!m.P).sort(cl2)[0];if(k=="ush")return G.USH.filter(m=>m.st==G.home&&!m.P).sort(cl2)[0];
  if(k=="uss")return G.USS.filter(m=>m.st==G.home&&m.cls==clsOf(yr)&&!m.P)[0]}
 function runOpts(nx){const o=[],c=pch(),me=G.me,add=(k,l)=>{const r=ready(k);o.push([k,l,r.ok?null:r.items.filter(x=>!x.ok)])};
- o.push(["seat",c?`${CHN[c]} seat (re-election${c=="SS"&&nx%4!=0||c=="USS"&&!G.USS.find(m=>m.P&&m.cls==clsOf(nx))?" — not on the ballot this cycle":""})`:"State legislative seat"]);
- if(G.sen.length&&nx%4==0&&(!c||c=="SH"))add("ss","State Senate");if(nx%2==0&&(!c||c=="SH"||c=="SS"))add("ush","U.S. House");if(raceSeat("uss",nx)&&c!="USS")add("uss","U.S. Senate");
- if(nx%4==2)add("gov","Governor");if(nx%4==0)add("pres","President");o.push(["none","Not running"]);return o}
+ o.push(["seat",c?`${CHN[c]} seat (re-election${c=="SS"&&!seatUpC(G.home,"SS",nx,G.me)||c=="SH"&&!seatUpC(G.home,"SH",nx,G.me)||c=="USS"&&!G.USS.find(m=>m.P&&m.cls==clsOf(nx))?" — not on the ballot this cycle":""})`:"State legislative seat"]);
+ if(G.sen.length&&seatUpC(G.home,"SS",nx,calSeatM("ss",nx))&&(!c||c=="SH"))add("ss","State Senate");if(nx%2==0&&(!c||c=="SH"||c=="SS"))add("ush","U.S. House");if(raceSeat("uss",nx)&&c!="USS")add("uss","U.S. Senate");
+ if(govUpC(G.home,nx))add("gov","Governor");if(nx%4==0)add("pres","President");o.push(["none","Not running"]);return o}
 
 // the player's constituency follows the office (M12 fix): own legislative district, a congressional or senate district, a whole state, or the nation
 function refreshDist(){const me=G.me;if(!me||!me.P||G.off<0||!G.S[G.home])return;

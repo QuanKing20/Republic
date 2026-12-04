@@ -13,22 +13,22 @@ const GRI={
 const GRK=["edu","hlt","hou","inf","wel"];
 const grS=()=>{const me=G.me;return me.gr||(me.gr={sig:0,acc:[],ev:{}})};
 const grCit=()=>G.me&&G.me.cit&&!G.me.held&&G.off<0;
-const grSigNeed=()=>100;
+const grSigNeed=()=>balOf(G.home).sig;
 function grIssue(){const dk=DK.find(k=>k.k==(G.me.dst&&G.me.dst.ar))||DK[1],pl=(G.plat||[]).find(k=>GRK.includes(k));return pl||GRK.find(k=>dk.pri.includes(k))||"edu"}
 function grStart(){const g=grS();if(g.ev.gra)return null;const t=STY.gra.mk();if(t){g.ev.gra=1;sxAsk(t,0)}return t}
 const grInc=()=>{try{return incOf("seat",NEXTY())}catch(e){return null}};
 const grDone=k=>!!grS().ev[k];
 // called each quarter from the story tick
 function grTick(){if(!grCit())return;const g=grS(),q=G.n.q,o=oo(),st=ooStand(),open=k=>sxOpen().some(s=>s.k==k),go=(k,T)=>{if(g.ev[k]||open(k))return;const t=STY[k].mk();if(t){g.ev[k]=q+1;sxAsk(t,0)}};
- g.sig=Math.round((g.sig||0)+o.org*.6);
+ if(open("grd"))g.sig=Math.round((g.sig||0)+o.org*.6);
  if(!open("gra")&&(g.ev.gra||0)<4&&(!g.ev.gra||q-(g.gend||0)>=2)){const t=STY.gra.mk();if(t){g.ev.gra=(g.ev.gra||0)+1;sxAsk(t,0)}}
  if(q>=3&&(st.al>=1||o.org>=5))go("grb");
  if(q>=4&&(Math.round(G.me.nid||fame())>=14))go("grc");
- if(q>=2&&G.run!="seat"&&filingSoon())go("grd");
+ if(q>=2&&G.run!="seat"&&filingSoon()&&grSigNeed()>0)go("grd");
  const C=G.camp;if(C&&!C.dead&&inRace(C)&&G.run=="seat"){if(!g.ev["gre"+C.yr]&&!open("gre")&&C.ph=="gen"){g.ev["gre"+C.yr]=1;const t=STY.gre.mk();if(t)sxAsk(t,0)}
   if(!g.ev["grf"+C.yr]&&!open("grf")){g.ev["grf"+C.yr]=1;const t=STY.grf.mk();if(t)sxAsk(t,0)}}}
 // quarters left before the filing deadline (the end of the first quarter of the election year); null when no window is open
-function filingLeft(){if(!filingOpen())return null;return(NEXTY()-2027)*4-G.n.q}
+function filingLeft(){if(!filingOpen()||!seatUpC(G.home,"SH",NEXTY(),calSeatM("seat",NEXTY())))return null;return(NEXTY()-2027)*4-G.n.q}
 const filingSoon=()=>{const l=filingLeft();return l!=null&&l>=0&&l<=4};
 // ---- A local fight: the first thing that gives a stranger a reason to be known
 STY.gra={gap:0,once:0,title:s=>"A fight at "+(GRI[s.d.pk]?GRI[s.d.pk][s.d.i][0]:"home"),scan:()=>[],
@@ -50,7 +50,7 @@ STY.gra={gap:0,once:0,title:s=>"A fight at "+(GRI[s.d.pk]?GRI[s.d.pk][s.d.i][0]:
   return{t:`${pl[0][0].toUpperCase()+pl[0].slice(1)}`,body:`${pl[0][0].toUpperCase()+pl[0].slice(1)} ${pl[1]}. ${L?L.nm+" is organizing neighbors. ":""}${left} quarter${left==1?"":"s"} remain before the decision. ${lvl}`,why:"A local fight is how a stranger earns a name: people remember who showed up. Each action builds support for the cause and standing for you in different ways, and the other side has its own strength. Winning is not guaranteed, and losing publicly still earns respect.",dl:3,opts}},
  act(s,oid){const d=s.d,pl=GRI[d.pk][d.i],me=G.me,o=oo(),L=who(d.lid),g=grS(),inc=d.iid!=null?who(d.iid):null,gp=G.grp[OOG[d.pk]];
   if(oid=="speak"){if(!sxSlot())return false;d.sup+=1.2+Math.min(1.2,(me.nid||5)/40);ooC("nid",2.2);ooC("fav",.8);if(L)remember(L,"help",2,"you spoke up for their cause",0);return`You spoke for ${pl[0]} at the public meeting. People who had never heard your name asked how to help${L?`, and ${L.nm} introduced you around`:""}.`}
-  if(oid=="pet"){if(!sxSlot())return false;const n=30+Math.round(o.org*2);d.sup+=1.5+o.org*.06;g.sig=(g.sig||0)+n;ooOrg(.8);return`You and a few volunteers gathered ${n} signatures in a weekend. The names are yours too: they count toward your own petition to run.`}
+  if(oid=="pet"){if(!sxSlot())return false;const n=30+Math.round(o.org*2);d.sup+=1.5+o.org*.06;g.cs=(g.cs||0)+n;ooOrg(.8);return`You and a few volunteers gathered ${n} signatures on the community petition in a weekend. They show how many neighbors stand with the cause. They do not count toward your own candidate petition: ballot access needs signatures collected for you.`}
   if(oid=="press"){if(!sxSlot())return false;const j=d.jid!=null?sxJr(d.jid):null;d.sup+=1.1;ooC("nid",2.6);if(j)remember(j,"help",1.5,"you gave them a local story",0);return`${j?j.nm+" ran":"The local paper ran"} a story on ${pl[0]} with your quote in the second paragraph.`}
   if(oid=="coal"){if(!sxSlot())return false;d.sup+=1.5;if(gp)gp.rel=cl(gp.rel+3,-100,100);ooC("nid",1);return`The ${GNAME(OOG[d.pk])} sent organizers and a statement. Their members now know who brought them in.`}
   if(oid=="inc"){d.asked=1;if(inc&&(inc.rel||0)>=4&&inc.p==me.p||rnd()<.45){d.sup+=1;d.inc=1;if(inc)remember(inc,"note",.5,"you asked for their help on a local fight",0);return`${inc?inc.nm+"’s":"Your representative’s"} office sent a letter to the county. It helps, and it also lets them say they were involved.`}
@@ -92,7 +92,7 @@ STY.grc={gap:0,once:0,title:s=>"Opposition research",scan:()=>[],
   return""},auto:()=>"You did not return the call."};
 // ---- Ballot access: a real legal requirement for a first-time candidate
 STY.grd={gap:0,once:0,title:s=>"Petition drive",scan:()=>[],
- mk(){const t=sxMake("grd",G.home,{},{},`State law requires ${grSigNeed()} valid signatures from voters in your district before a first-time candidate may appear on the ballot. The filing period closes at the end of the first quarter of the election year.`);t.t="Gathering signatures";sxLog(t,`${grSigNeed()} signatures required`);return t},
+ mk(){const t=sxMake("grd",G.home,{},{},`In ${sn(G.home)}, a first-time candidate qualifies with ${balText()}, collected from voters in the district. The filing period closes at the end of the first quarter of the election year.`);t.t="Gathering signatures";sxLog(t,`${grSigNeed()} signatures required`);return t},
  urgent:()=>false,
  step(s){const g=grS();s.stg=(s.stg||0)+1;if(G.run=="seat")sxEnd(s,"You filed with your signatures.");else if(!filingOpen())sxEnd(s,"The filing period closed.")},
  ask(s){const g=grS(),o=oo(),need=grSigNeed();return{t:"Gathering signatures",body:`You have ${Math.round(g.sig||0)} of the ${need} valid signatures you need. Volunteers bring in more each quarter.${g.sig>=need?" You have enough to file. A cushion protects you from challenges to invalid names.":""}`,why:"A first-time candidate must collect signatures to reach the ballot. Doing it yourself builds name recognition and organization; hiring a petition firm is faster but voters notice paid circulators. Roughly one name in five is invalid, so a cushion matters.",dl:2,opts:[

@@ -12,7 +12,7 @@ function jTpl(s){const J=s.jx||jxInit(s),m=x=>Math.max(1,Math.round(x));
   ["Longer violent sentences","Truth in Sentencing Act","Lengthen sentences for violent crime by 20%.","Offenders stay inside longer: crime falls a little and prison numbers climb for years."],
   ["End mandatory minimums","Sentencing Discretion Act","End mandatory minimum sentences for drug offenses.","Judges decide. Fewer and shorter sentences, lower costs, and a political target."],
   ["Decriminalise drugs","Decriminalization Act","Decriminalize possession of drugs.","Possession stops producing arrests and admissions. Treatment funding decides whether use falls."]]}
-function jDraft(i){const s=G.S[G.home],t=jTpl(s)[i];TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
+function jDraft(i){const s=G.S[G.home],t=jTpl(s)[i];TTL="";DFID=0;TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
 const JLAW=["jus","prison","sent","mand","decrim","divert"];
 function jActive(s){const o=[];for(const L of s.laws)if(L.st!="repealed")for(const it of L.items)if(JLAW.includes(it.p.t)&&it.st!="ended"&&it.st!="void"){o.push([L.title,it]);break}return o}
 function vJust(){const s=G.S[G.home],J=s.jx;if(!J)return`<div class="c"><p class="m">The justice system fills in after your first quarter.</p></div>`;

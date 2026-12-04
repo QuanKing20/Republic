@@ -81,3 +81,18 @@ test("campaign offers that are still open on election night are closed, not carr
   g.run("campElection(Y0(),null,0)");
   assert.equal(g.run("G.inbox.find(i=>i.id==9999).st"), "expired");
 });
+
+test("Poll Watch: a sitting member is never shown as their own opponent", () => {
+  const g = load(); g.run('newGame({st:"OH",pt:"D",sd:8,nm:"Sit",ix:-40,start:"office",pri:["edu"],se:"comp"})'); g.run("render=function(){}");
+  const B = g.run("pwBallot()"); assert.equal(B.field.filter(c => c.you).length, 1, "you appear once");
+  assert.match(B.field.find(c => !c.you).nm, /Challenger/, "a sitting member faces a challenger who has not filed yet");
+  g.run("G.pw=[];pwRecord()"); const h = g.run("pollWatchH()"); assert.doesNotMatch(h, /Sit \(D\)[^]*Sit \(D\)[^]*against Sit/); assert.match(h, /your legislative seat, 2028/);
+});
+test("Poll Watch: polls are kept per race, and an independent faces a three-way field", () => {
+  const g = load(); g.run('newGame({st:"OH",pt:"D",aff:"I",sd:8,nm:"Ind",ix:-40,start:"citizen",pri:["edu"],se:"comp"})'); g.run("render=function(){}");
+  const B = g.run("pwBallot()"); assert.equal(JSON.stringify(B.field.map(c => c.p).sort()), JSON.stringify(["D", "I", "R"]), "independent, Democratic and Republican candidates");
+  assert.ok(Math.abs(B.field.reduce((a, c) => a + c.sh, 0) + B.und - 100) < 1e-6, "shares and undecided add up to 100");
+  g.run("G.pw=[];pwRecord()"); const p = g.run("G.pw[0]"); assert.ok(p.rk && p.yr && p.sc && p.f.length == 3, "a poll records its race, year, constituency and field");
+  g.run("G.pw.push({q:G.n.q+1,p:0,n:400,moe:4.9,nid:10,fav:5,unf:3,job:null,you:30,opp:30,und:20,k:'gov',rk:'gov|2030|Ohio|pre',yr:2030,ph:'pre',sc:'Ohio',f:[['A','D',30,1],['B','R',30]]})");
+  assert.equal(g.run("pwAvg(x=>x.you)"), p.you, "the average uses only polls of the race being measured"); assert.match(g.run("pollWatchH()"), /Earlier polls of other races \(1\)/);
+});
