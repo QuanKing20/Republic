@@ -1,9 +1,9 @@
 {
-  "published_utc": "2026-12-04T23:30:54.002006+00:00",
+  "published_utc": "2026-12-04T23:34:01.845120+00:00",
   "status": "Unreviewed artwork; face detector does not verify age, identity or style. Do not merge.",
   "model": "stabilityai/stable-diffusion-xl-base-1.0",
   "adapter": "ip-adapter-plus_sdxl_vit-h.safetensors",
-  "script_sha256": "11d28b9aee53ba2ea27a6e5607d29a0e7234acd222e78e06defe5c53c0a7c29b",
+  "script_sha256": "eb76ddebd0026ea4d4ff88f00bd02c124dda5a693fb478d4edc1170289bafb21",
   "batch": 9,
   "planned_catalog_size": 300,
   "identities": [
@@ -679,10 +679,10 @@
       "anchor": false,
       "flags": [],
       "crop": [
-        108,
+        107,
         18,
-        758,
-        830
+        759,
+        833
       ],
       "status": "unreviewed",
       "geometry": {
@@ -699,10 +699,10 @@
       "anchor": true,
       "flags": [],
       "crop": [
-        106,
+        105,
         17,
-        751,
-        823
+        753,
+        827
       ],
       "status": "unreviewed",
       "geometry": {
@@ -739,10 +739,10 @@
       "anchor": false,
       "flags": [],
       "crop": [
-        122,
+        121,
         22,
-        752,
-        810
+        753,
+        812
       ],
       "status": "unreviewed",
       "geometry": {
@@ -1093,13 +1093,10 @@
       "target_age": 42,
       "original_age": 42,
       "anchor": true,
-      "flags": [],
-      "crop": [
-        430,
-        115,
-        685,
-        434
+      "flags": [
+        "implausibly small or invalid detection; original framing preserved"
       ],
+      "crop": null,
       "status": "unreviewed",
       "geometry": {
         "face_width": 0.133,
@@ -1158,12 +1155,13 @@
     "cast-03.jpg",
     "cast-04.jpg"
   ],
-  "flagged": 23,
+  "flagged": 24,
   "factory_version": 6,
+  "review_revision": "6.1: reject implausible detections and bound crop zoom",
   "similarity_screen": {
     "method": "equalized grayscale face HOG cosine; uncalibrated, not identity verification",
     "anchors_available": 108,
-    "anchors_screened": 95,
+    "anchors_screened": 94,
     "results": {
       "cast097": {
         "status": "not screened: no unique detected face",
@@ -1340,21 +1338,8 @@
         ]
       },
       "cast108": {
-        "status": "heuristic review only",
-        "nearest": [
-          {
-            "id": "cast024",
-            "score": 0.8006
-          },
-          {
-            "id": "cast048",
-            "score": 0.7843
-          },
-          {
-            "id": "new16",
-            "score": 0.7776
-          }
-        ]
+        "status": "not screened: no unique detected face",
+        "nearest": []
       }
     }
   },
