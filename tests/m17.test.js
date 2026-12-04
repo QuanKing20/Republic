@@ -115,3 +115,10 @@ test("M17 editorial: counts use the right plural and a deficit is never printed 
   g.run("G.S[G.home].res=-6;tab='State';render0()");
   const h = g.el("app").innerHTML; assert.ok(!/\$-\d/.test(h), "no $-6"); assert.match(h, /\$6 in debt each/);
 });
+
+test("M17 editorial: an enacted minimum-wage law reports the wage it set, not the wage plus the change again", () => {
+  const g = fresh(42, "VT", "D");
+  const r = JSON.parse(g.run(`(()=>{const s=G.S[G.home],m0=s.mw,L=enact(s,{t:"Wage Test",p:[{t:"mw",d:-3}]},"Wage Test",G.n.q);sched(s,G.n.q);return JSON.stringify([m0,s.mw,D(L.items[0].p,s),D({t:"mw",d:-30},{mw:8})])})()`));
+  assert.equal(r[1], r[0] - 3); assert.equal(r[2], `cut minimum wage by $3.00 (to $${(r[0] - 3).toFixed(2)})`);
+  assert.ok(!/\$-/.test(r[3]), "a preview never prints a negative wage: " + r[3]);
+});
