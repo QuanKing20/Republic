@@ -15,7 +15,7 @@ def judge(path):
         m.update(cx=round(cx, 2), cy=round(cy, 2), fw=round(fw / w, 2))
         if abs(cx - .5) > .13: why.append("off-center")
         if not (.14 < cy < .50): why.append("face height")
-        if not (.26 < fw / w < .64): why.append("face size")
+        if not (.20 < fw / w < .75): why.append("face size")
         face = g[y:y + fh, x:x + fw]; sharp = cv2.Laplacian(face, cv2.CV_64F).var(); m["sharp"] = round(sharp, 1)
         if sharp < 25: why.append("blurry")
     b = np.concatenate([im[:int(h * .12), :].reshape(-1, 3), im[:, :int(w * .06)].reshape(-1, 3), im[:, int(w * .94):].reshape(-1, 3)]).astype(float)
