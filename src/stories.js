@@ -264,6 +264,32 @@ STY.rvl={gap:8,title:s=>`${sxWho(s,"r").nm} has made opposing you personal`,
   if(oid=="ans"){if(!sxSlot())return false;d.pb=1;d.esc++;remember(r,"slight",-5,"you answered them in public",0);pub("press",.5,`You answered ${r.nm} on the record`);sxCover(s,`${me.nm} answers ${r.nm}`,`${me.nm} told reporters the attacks were “about me, not about the bills.”`,"","");return`You made your case in public. ${r.nm} will not forget it.`}
   if(oid=="bloc"){if(!sxSlot())return false;d.cov=1;const M=members(d.ch).filter(x=>!x.P&&x.id!=r.id&&x.p==r.p).slice(0,3);for(const x of M)remember(x,"met",1.5,"you made your case before the rival did",0);return`You spoke with ${M.length} colleagues. The doubts will spread more slowly.`}
   return""},auto:s=>{s.d.esc++;return"They took your silence for weakness."}};
+// ============================================================ an ally under fire: the positive counterpart of a rivalry. The attack is about something they did for you.
+STY.ald={gap:10,title:s=>`${sxWho(s,"a").nm} is under attack for backing you`,
+ scan(){if(!PLLEG()||!G.me||!G.me.P)return[];const ch=pch();if(!ch||sxOpen().some(s=>s.k=="ald"))return[];const X=G.sx;X.ad=X.ad||{};
+  return members(ch).filter(m=>!m.P&&(m.rel||0)>=25&&(m.yrs>=2||m.bt)&&(m.mem||[]).some(x=>wt(x)>0&&x.t)&&G.n.q-(X.ad[m.id]==null?-99:X.ad[m.id])>=24).sort((a,b)=>b.rel-a.rel).slice(0,2).map(m=>({key:"ald"+m.id,sc:G.home,w:.45+Math.min(1.2,m.rel/60),cool:20,go:()=>STY.ald.mk(m)}))},
+ mk(m){const X=G.sx,ch=pch(),me=G.me,e=(m.mem||[]).filter(x=>wt(x)>0&&x.t).sort((a,b)=>wt(b)-wt(a))[0];X.ad=X.ad||{};X.ad[m.id]=G.n.q;
+  const t=sxMake("ald",G.home,{a:{k:"p",id:m.id}},{ch,why:e.t,st:0},
+   `${m.nm} (${PN(m.p)}, ${CHN[ch]}) is being attacked at home for ${e.t.replace(/^(you|they)\s+/,"")}. Their opponents say they are your creature. They have not asked for anything yet; they are waiting to see whether you will.`,
+   {her:`${m.nm} is catching heat for standing with ${me.nm}.`,dis:`${m.nm}’s opponents say ${me.nm} has captured them.`});
+  sxLog(t,`The attack on ${m.nm} began after “${e.t}”.`);return t},
+ urgent:()=>false,
+ step(s){const d=s.d,a=who(s.cast.a.id),age=G.n.q-s.t0;if(!a||!PLLEG()||!members(d.ch).includes(a)){sxEnd(s,"The matter passed.");return}
+  if(d.st==2){sxEnd(s,`${a.nm} took the silence as an answer.`);return}
+  if(!d.st&&age>=3){remember(a,"slight",-3,"you said nothing while they were attacked for backing you",0);sxEnd(s,`${a.nm} weathered the attack without you. They noticed.`);return}
+  if(d.st==1&&age>=(d.at||0)+2){const bl=G.bills.find(b=>b.sp.id==0&&!b.req&&b.ch==d.ch&&(b.st=="committee"||b.st=="calendar")&&!(b.cmt&&b.cmt[a.id]));
+   if(d.st1&&bl&&V(a,bv(bl,bl.ver[bl.ch]||bl.p))>-.9){bl.cmt=bl.cmt||{};bl.cmt[a.id]=1;mkDeal({k:"vote",by:"them",mid:a.id,bill:bl.id,t:bl.t,why:"they remember who stood with them"});remember(a,"help",3,"repaid you by committing to your bill",bl.id);sxEnd(s,`${a.nm} came to you unprompted: “You stood with me when it cost you. I will vote for ${bl.t}.”`)}
+   else{remember(a,"help",2,"remembers who stood with them",0);sxEnd(s,`${a.nm} came through it. “I will not forget who was there.”`)}}},
+ ask(s){const d=s.d,a=who(s.cast.a.id);if(!a||d.st||G.off<0)return null;
+  return{t:`Ally under fire: ${a.nm}`,body:`${a.nm} (${PN(a.p)}) is attacked at home over “${d.why}”. ${relLbl(a)}. Standing with them in public will cost you with their opponents; saying nothing costs them.`,why:"Allies are made when helping them costs something. A public defence is remembered by the ally and held against you by their opponents; quiet advice costs little and earns less; staying away is also remembered.",dl:3,
+   opts:[{id:"stand",l:`Stand with ${a.nm} in public (1 slot)`},{id:"quiet",l:`Advise ${a.nm} privately (1 slot)`},{id:"away",l:"Keep your distance"}]}},
+ act(s,oid){const d=s.d,a=who(s.cast.a.id),me=G.me;if(!a)return"";
+  if(oid=="stand"){if(!sxSlot())return false;d.st=1;d.at=G.n.q-s.t0;d.st1=1;remember(a,"help",6,"you stood with them in public when it cost something",0);
+   const foes=members(d.ch).filter(x=>!x.P&&x.p!=a.p&&x.id!=a.id).slice(0,3);for(const x of foes)remember(x,"slight",-1.5,`you defended ${a.nm}`,0);
+   sxCover(s,`${me.nm} defends ${a.nm}`,`${me.nm} told reporters the attack on ${a.nm} was “about punishing people for doing their jobs.”`,"","");pub("press",.3,`You defended ${a.nm}`);return`You put your name next to ${a.nm}’s. Their opponents took note.`}
+  if(oid=="quiet"){if(!sxSlot())return false;d.st=1;d.at=G.n.q-s.t0;remember(a,"help",3,"you advised them privately",0);return`${a.nm} was grateful for the advice.`}
+  if(oid=="away"){d.st=2;remember(a,"slight",-4,"you kept your distance when they were attacked for backing you",0);return`You stayed out of it.`}
+  return""},auto:s=>{return"The moment passed without you."}};
 // ============================================================ a constituent with a real problem at a real agency (the human scale of government)
 const CON_JOB=["retired machinist","home health aide","small-bakery owner","night-shift nurse","veteran","community college student","truck driver","widowed schoolteacher","dairy farmer","line cook"],
  CON_ISS={wel:["a disability benefit appeal","benefits"],hlt:["a health coverage renewal","coverage"],hou:["a rent-assistance application","housing aid"],edu:["a student-aid hearing","student aid"],inf:["a driveway and road-access permit","permits"]};

@@ -28,6 +28,8 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Negotiation | Talk to members; deals and commitments; amendments; hearings with testimony; discharge petitions | `office.js`, `screens.js` | Playable |
 | Caucuses and factions | Caucuses form around shared concerns and enter votes through one explainable term | `world.js` | Playable |
 | Rivalries | A colleague with real grievances becomes a marked rival: votes against your bills, spreads doubts, refuses meetings; mend it, answer it publicly or work the colleagues they court | `stories.js` (`STY.rvl`), `office.js` | Playable |
+| Blocs (coalition view) | Open any bill you carry: factions among the deciding members with Yea/undecided/Nay counts, the most common stated concern, and a button to talk to the most movable member | `screens.js` (`blocsOf`) | Playable |
+| Allies under fire | A close ally is attacked at home for something they did for you; stand with them (costs with their opponents), advise quietly, or stay away; a defended ally later commits to your bill | `stories.js` (`STY.ald`) | Playable |
 | Bill path panel | Every bill you carry or request shows where it stands, who blocks it, the objections members actually cite and the best next step | `screens.js` (`pathOf`) | Playable |
 | Relationships and memory | Dated, decaying memories drive every attitude; no flat bonuses | `office.js` (`remember`, `V`) | Playable |
 

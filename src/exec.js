@@ -76,6 +76,7 @@ function mkOrder(l,o){const E=G.ex,c=chief(l),au=ordAuth(l,o.key,o.proc,o.doc),r
  if(typeof ctQueue=="function")ctQueue({src:"order",ord:r.id,lv:l,t:o.nm,P:o.P(G.S[G.home]),doc:o.doc,au:au.v,par:c.p,ag:o.ag});
  return r}
 function xOrder(k,a){const l=exLv();if(!l){exCan(null,"Signing an executive order");return}const O=ORD[k];if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;const ag=k=="surge"?a:"com",r=mkOrder(l,{nm:O.nm(a),doc:O.doc,key:O.key(a),P:s=>O.P(s,a),proc:O.proc,dir:O.dir(a),g:O.g(a),ag});
+ G.me.eff=G.me.eff||{};for(const k of Object.keys(CATS))if(ordHas(r,k))G.me.eff[k]=(G.me.eff[k]||0)+1;
  const c=chief(l);news(`${chN(l)} ${c.nm} signs an order: ${r.nm}`,`${r.bs.replace(/^./,x=>x.toUpperCase())}. ${r.au<.4?"Legal experts expect a challenge.":r.au<.7?"The administration says the order rests on firm ground.":"The order rests on explicit statutory authority."}`);digest(`You issued an order: ${r.nm}`);msg=`Order signed: ${r.nm}. Legal authority ${Math.round(r.au*100)}%.`;render()}
 function xRevoke(id){const E=G.ex,r=E.ord.find(x=>x.id==id);if(!r||r.st!="active")return;if(!exCan(r.l,"Revoking an executive order"))return;for(const[sid,lid]of r.refs)repealLaw(G.S[sid],lid);r.st="revoked";r.end=G.n.q;for(const g of r.g||[])G.grp[g[0]].rel=cl(G.grp[g[0]].rel-g[1]*.5,-100,100);
  news(`${chN(r.l)} revokes: ${r.nm}`,`The order issued in ${qlab(r.q)} is rescinded.`);if(typeof ctMoot=="function")ctMoot(r.id,"order");msg=`Revoked: ${r.nm}.`;render()}
