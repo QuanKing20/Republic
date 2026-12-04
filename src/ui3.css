@@ -113,3 +113,13 @@ button:disabled,button.big:disabled{opacity:1;background:#cfc7b0!important;color
 
 /* locked decision buttons: keep the reason readable (the button itself stays dimmed) */
 .case .dec button.lk{opacity:1;color:#8d97a8;background:#151c28;border-color:#263246}.case .dec button.lk small{color:#aab3c2;font-size:11.5px;margin-top:2px}
+
+/* painted portraits (assets/portraits): same frame as the drawn ones */
+img.pt.pf{object-fit:cover;object-position:50% 20%;border:2px solid #b8903a;border-radius:9px;box-shadow:0 2px 10px rgba(0,0,0,.4),0 0 0 1px #0d121a inset;background:#101828;vertical-align:middle}
+img.pt.pf.sq{border-radius:50%}img.pt.pfm{transform:scaleX(-1)}
+.top .who img.pt{width:42px;height:50px}
+.pvp img.pt.pf{border-radius:14px;border-width:3px;box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px #0d121a inset}
+.pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.pfo{padding:0;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;line-height:0}
+.pfo img.pt.pf{width:100%;height:auto;aspect-ratio:4/5}
+.pfo:hover img.pt.pf{filter:brightness(1.1)}.pfo.on{border-color:#f0d68e;box-shadow:0 0 0 3px rgba(240,214,142,.25)}

@@ -46,7 +46,7 @@ Update this table when you start or finish a stream of work. A stream is claimed
 ## Environment and network access
 The cloud environment blocks outbound hosts by default. Access is granted per need, never wholesale, and removed when the need ends.
 - Granted for art work: only the Hugging Face model hosts (`huggingface.co` and its CDN hosts).
-- When the art generation is finished, remove those hosts (see `docs/research/portrait-ai.md`, "Network access").
+- Status: the Hugging Face hosts were removed from the environment on 2026-12-04 (weights cached; generation runs offline). Grant them again only to download weights on a new machine, then remove them.
 
 ## Handoff checklist (end of every session)
 - Everything is committed and pushed; the branch builds and `npm test` is green.

@@ -1,4 +1,6 @@
-import sys, json, time, torch
+import os, sys, json, time
+os.environ.setdefault('HF_HUB_OFFLINE', '1')   # weights are cached after the first download; generation needs no network
+import torch
 from diffusers import StableDiffusionPipeline, LCMScheduler
 torch.set_num_threads(4)
 pipe=StableDiffusionPipeline.from_pretrained("stable-diffusion-v1-5/stable-diffusion-v1-5",torch_dtype=torch.float32,safety_checker=None,variant="fp16" if False else None)
