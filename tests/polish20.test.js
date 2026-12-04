@@ -14,3 +14,9 @@ test("the crew panel offers named candidates with a button that hires them", () 
   const h = g.run("crewH()"); assert.match(h, /Offers to lead a program/); assert.match(h, /crewHire\(\d+\)/); assert.doesNotMatch(h, /Opens when your volunteer organization/);
   const id = g.run("G.me.crew.cd.l[0].m.id"); g.run(`G.cap=3;crewHire(${id})`); assert.equal(g.run("G.me.crew.ld.length"), 1); assert.equal(g.run("G.me.crew.ld[0].m.id"), id);
 });
+test("the first-day briefing closes once the player advances a quarter", () => {
+  const g = load(); g.run("newGame({st:'AL',pt:'R',sd:'21',se:'comp',nm:'T',ix:-40,start:'office',pri:['edu']})"); g.run("render=function(){}");
+  assert.equal(g.run("G.intro"), 1, "a new office career opens with the briefing");
+  g.run("nq(1)");
+  assert.ok(!g.run("G.intro"), "advancing a quarter closes the briefing");
+});

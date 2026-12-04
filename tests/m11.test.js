@@ -126,7 +126,7 @@ test("M11 special elections: sitting out leaves the seat to someone else, once",
 // ---------- district identity and realignment ----------
 test("M11 districts: the player has an identifiable constituency, shown on the Office tab", () => {
   const g = fresh(5, "OH", "D"), d = g.run("G.me.dst"); assert.ok(d && d.nm && d.ar && Number.isFinite(d.dl) && d.inc > .7 && d.inc < 1.4 && Number.isInteger(d.ind), JSON.stringify(d));
-  const h = g.run("distH()"); assert.ok(h.includes(d.nm) && /constituents care about/.test(h) && /(safe|leaning|competitive)/.test(h), h.slice(0, 200));
+  const h = g.run("distH()"); assert.ok(h.includes(d.nm) && /constituents care about/.test(h) && /(safe|leaning|competitive)/i.test(h) && /(by \d+ points? \((your|the other) party’s ground\)|evenly split)/.test(h), h.slice(0, 200));
   assert.ok(g.run("firstDay()").includes(d.nm), "the first-day memo introduces the district");
   g.run("G.me.dst.nm='<img src=x onerror=alert(1)>'"); assert.ok(!g.run("distH()").includes("<img"), "district name is escaped");
   const seats = ["safe", "comp", "up"].map(se => { const x = seatGame(se); return Math.abs(x.run("G.me.dl")) * (x.run("(G.me.dl>0)==(G.me.p=='D')") ? 1 : -1) });
