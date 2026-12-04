@@ -19,8 +19,15 @@ function reproCmd(f) {
 function annotate(findings, known) {
   return findings.map(f => {
     const mergeKey = String(f.key), k = (known || []).find(x => (x.check === f.check || (x.check.endsWith("*") && f.check.startsWith(x.check.slice(0, -1)))) && (!x.key || mergeKey.startsWith(x.key)));
-    return { ...f, id: sid(f), repro: f.repro || reproCmd(f), known: k ? { id: k.id, status: k.status || "open", note: k.note || "" } : null };
+    const root = (() => { try { const r = require("./diag/roots").rootOf(f); return r ? { id: r.id, title: r.title, status: r.status } : null; } catch (e) { return null; } })();
+    return { ...f, root, id: sid(f), repro: f.repro || reproCmd(f), known: k ? { id: k.id, status: k.status || "open", note: k.note || "" } : null };
   });
+}
+
+/** For every triaged backlog entry: does this run still reproduce it? An entry with no hits is a candidate for removal, but only after a larger confirmation run (qa.js verify). */
+function knownStatus(findings, known) {
+  return (known || []).map(k => { const hits = findings.filter(f => f.known && f.known.id === k.id && f.check.startsWith(k.check.replace(/\*$/, "")) && (!k.key || String(f.key).startsWith(k.key))); const n = hits.reduce((a, f) => a + (f.count || 1), 0);
+    return { id: k.id, check: k.check, key: k.key || "", findings: hits.length, occurrences: n, status: hits.length ? "reproduces" : "not seen in this run" }; });
 }
 
 function summarize(findings) {
@@ -35,6 +42,8 @@ function md(rep) {
   L.push(`> Automated checks find contradictions, crashes and implausible numbers. They are **not** evidence that the game is enjoyable, balanced, fair or visually polished; those judgements need a human playtest (see docs/QA.md, "What this does not prove").`, ``);
   L.push(`**${S.total} findings**: ${S.new} new, ${S.known} already in the backlog. ` + Object.keys(SEV).filter(k => S.bySeverity[k]).map(k => `${S.bySeverity[k]} ${k}`).join(", "), ``);
   if (rep.coverage) { L.push(`## Coverage`, ``, rep.coverage.map(c => `- ${c}`).join("\n"), ``); }
+  { const by = new Map(); for (const f of rep.findings) if (f.root) { const e = by.get(f.root.id) || { root: f.root, n: 0, ids: [] }; e.n += f.count || 1; e.ids.push(f.id); by.set(f.root.id, e); }
+    if (by.size) { const RT = require("./diag/roots").ROOTS; L.push(`## Root causes`, ``, `Findings that share one defect. Fix the cause once; the symptoms disappear together.`, ``); for (const e of by.values()) { const r = RT.find(x => x.id === e.root.id); L.push(`### ${r.id} · ${r.title} (${r.status}; ${e.n} occurrences, ${e.ids.length} findings: ${e.ids.join(", ")})`, ``, r.cause, ``, `- **Where:** ${r.where.map(x => "`" + x + "`").join(", ")}`, `- **Evidence:** ${r.evidence}`, `- **Fix:** ${r.fix}`, `- **Backlog:** ${r.backlog.join(", ")}`, ``); } } }
   const sec = (title, list) => { if (!list.length) return; L.push(`## ${title}`, ``); for (const f of list) { L.push(`### ${f.id} · ${f.sev.toUpperCase()} · ${f.system} · ${f.title}`, ``, `- **Check:** \`${f.check}\`${f.count > 1 ? ` (seen ${f.count} times)` : ""}${f.known ? ` · **Known:** ${f.known.id} (${f.known.status})` : ""}`, `- **Expected:** ${f.expect}`, `- **Actual:** ${String(f.actual).slice(0, 600)}`);
       if (f.src && f.src.length) L.push(`- **Source:** ${f.src.map(s => "`" + s + "`").join(", ")}`);
       L.push(`- **Reproduce:** \`${f.repro}\``); if (f.examples && f.examples.length > 1) L.push(`- **Other occurrences:** ${f.examples.slice(1).map(e => (e.cfg ? [e.cfg.strategy, e.cfg.st, e.cfg.pt, e.cfg.sd].filter(Boolean).join("/") : "") + (e.q != null ? " q" + e.q : "")).join("; ")}`);
@@ -42,6 +51,7 @@ function md(rep) {
   const real = rep.findings.filter(f => !f.extra || !f.extra.observation), obs = rep.findings.filter(f => f.extra && f.extra.observation);
   sec("New findings (not yet in the backlog)", real.filter(f => !f.known)); sec("Known findings (tracked in docs/BACKLOG.md)", real.filter(f => f.known)); sec("Gameplay observations (signals for human review, not defects)", obs);
   if (rep.table && rep.table.length) { L.push(`## Strategy comparison`, ``, `| Strategy | Runs | Quarters | Races won | Win % | Bills filed | Enacted | Decisions/yr (multi-option) | Slot use | Distinct text |`, `|---|---|---|---|---|---|---|---|---|---|`); for (const t of rep.table) L.push(`| ${t.strategy}${t.controlled ? " (controlled)" : ""} | ${t.runs} | ${t.quarters} | ${t.won}/${t.elections} | ${t.winRate} | ${t.billsFiled} | ${t.billsEnacted} | ${t.decisionsPerYear} (${t.multiPerYear}) | ${Math.round(t.slotUse * 100)}% | ${Math.round(t.uniqueText * 100)}% |`); L.push(``); }
+  if (rep.backlog && rep.backlog.length) { L.push(`## Backlog items against this run`, ``, `| Item | Check | Key | Status | Occurrences |`, `|---|---|---|---|---|`, ...rep.backlog.map(b => `| ${b.id} | \`${b.check}\` | ${b.key ? "`" + b.key + "`" : ""} | ${b.status} | ${b.occurrences} |`), ``, `"Not seen" is not proof of a fix: it is a candidate for removal from tools/qa/known-issues.json once \`node tools/qa/qa.js verify\` confirms it on the wider matrix and the cause has been read in the source.`, ``); }
   if (rep.timings) { L.push(`## Time per stage`, ``, Object.entries(rep.timings).map(([k, v]) => `- ${k}: ${v}s`).join("\n"), ``); }
   L.push(`## Limits of this run`, ``, ...(rep.limits || []).map(x => `- ${x}`), ``);
   return L.join("\n");
@@ -60,6 +70,7 @@ function html(rep) {
 ${rep.coverage ? `<h2>Coverage</h2><ul>${rep.coverage.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
 <h2>Findings</h2>${real.map(card).join("") || "<p>None.</p>"}<h2>Gameplay observations (signals, not defects)</h2>${obs.map(card).join("") || "<p>None.</p>"}
 ${rep.table && rep.table.length ? `<h2>Strategy comparison</h2><table><tr><th>Strategy</th><th>Runs</th><th>Quarters</th><th>Won</th><th>Win %</th><th>Filed</th><th>Enacted</th><th>Decisions/yr</th><th>Slot use</th><th>Distinct text</th></tr>${rep.table.map(t => `<tr><td>${esc(t.strategy)}${t.controlled ? " (controlled)" : ""}</td><td>${t.runs}</td><td>${t.quarters}</td><td>${t.won}/${t.elections}</td><td>${t.winRate}</td><td>${t.billsFiled}</td><td>${t.billsEnacted}</td><td>${t.decisionsPerYear} (${t.multiPerYear})</td><td>${Math.round(t.slotUse * 100)}%</td><td>${Math.round(t.uniqueText * 100)}%</td></tr>`).join("")}</table>` : ""}
+${rep.backlog && rep.backlog.length ? `<h2>Backlog items against this run</h2><table><tr><th>Item</th><th>Check</th><th>Key</th><th>Status</th><th>Occurrences</th></tr>${rep.backlog.map(b => `<tr><td>${esc(b.id)}</td><td><code>${esc(b.check)}</code></td><td>${esc(b.key)}</td><td>${esc(b.status)}</td><td>${b.occurrences}</td></tr>`).join("")}</table>` : ""}
 <h2>Limits of this run</h2><ul>${(rep.limits || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 <script>function f(m){document.querySelectorAll('details.f').forEach(d=>{d.style.display=(m=='all'||(m=='new'&&d.classList.contains('new'))||d.dataset.sev==m)?'':'none'})}</script>`;
 }
@@ -70,4 +81,4 @@ function write(dir, rep) {
   fs.writeFileSync(path.join(dir, "REPORT.md"), md(rep));
   fs.writeFileSync(path.join(dir, "report.html"), html(rep));
 }
-module.exports = { annotate, summarize, write, md, html, sid, reproCmd, SEV };
+module.exports = { knownStatus, annotate, summarize, write, md, html, sid, reproCmd, SEV };

@@ -32,6 +32,52 @@
     {
       "check": "mem.premature",
       "id": "BL-020"
+    },
+    {
+      "check": "pos.unique",
+      "key": "multi:S",
+      "id": "BL-022"
+    },
+    {
+      "check": "pos.player-seat",
+      "id": "BL-022"
+    },
+    {
+      "check": "leg.committees",
+      "key": "mem-dup",
+      "id": "BL-022"
+    },
+    {
+      "check": "ct.bench",
+      "key": "also-",
+      "id": "BL-024"
+    },
+    {
+      "check": "ct.cases",
+      "key": "ref-law",
+      "id": "BL-025"
+    },
+    {
+      "check": "disp.stale",
+      "key": "past:",
+      "id": "BL-026"
+    },
+    {
+      "check": "pos.eligible",
+      "key": "gov-terms",
+      "id": "BL-027"
+    },
+    {
+      "check": "save.roundtrip",
+      "id": "BL-028"
+    },
+    {
+      "check": "disp.render-pure",
+      "id": "BL-029"
+    },
+    {
+      "check": "leg.duplicate-bills",
+      "id": "BL-030"
     }
   ]
 }

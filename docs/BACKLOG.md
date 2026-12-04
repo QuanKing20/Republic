@@ -20,6 +20,14 @@ How to use it
 | BL-019 | P3 | Balance | Easy paths: the safe-seat "climber" strategy won 30 of 30 races, the organizer 22 of 23. Review whether re-election is too safe once district lean strongly favors the player. This is an observation, not proof of a defect (the bots are not skilled players). | `obs.easy-climber`, `obs.easy-organizer` | Human playtest of a safe seat vs a competitive seat; compare with `docs/research/polling.md`. | core |
 | BL-020 | P2 | Memory | **Project memory recorded before success.** In a community project the opening decision ("share the stage", "open it without them") stores a memory about the opening immediately; the project can still stall afterward (`finish()` rolls success later). A stalled project would leave people remembering an opening that never happened. | Source reading: `src/projects.js:43-44` vs `finish`; check `mem.premature` (fires only if it happens in a run) | Record those memories inside `finish()` on success only. | core |
 | BL-021 | P2 | Legislature | Executive-requested legislation credit is only partly verifiable: `leg.credit` reports a bill with `req=1` that was counted in the player's record, and an enacted player bill missing from it. No violation has been seen in natural runs; governor/president bots are controlled scenarios. | `leg.credit` | Playtest governor/president careers that ask the legislature for a bill; confirm who is credited and in which news line. | any |
+| BL-022 | P1 | Elections | **A special election can seat the player a second time.** `STY.spe.step` (`src/stories.js`, ~line 347) seats `me` again when the player already returned to office by another route, so the player appears twice (`pos.unique` key `multi:S*`, `pos.player-seat`, `leg.committees` key `mem-dup`). Found by the natural `statesman` career. | `pos.unique`, `pos.player-seat`, `leg.committees` | Guard the step: end the story when `G.off>=0`. Root cause `RC-spe-unguarded`. | core |
+| BL-024 | P1 | Courts | **A sitting justice became President while keeping the Supreme Court seat.** A federal justice appointed in quarter 7 (Devon Xiong, id 1603) is the sitting President at quarter 24 and still listed on the bench (`ct.bench` key `also-exec`). Justices are ordinary persistent people who can be drawn as candidates. | `ct.bench` | Exclude `jlv` people from candidate generation or vacate the seat when a justice wins another office. Root cause `RC-justice-in-pool` (suspected). | core |
+| BL-025 | P2 | Courts | An open Supreme Court case keeps citing laws that are no longer in the states' law lists (case 4 cites law 92 of AL). `ctSet` skips a missing law silently, so a ruling can have no effect. | `ct.cases` key `ref-law` | Keep laws that open cases cite; report a missing law. `congress.js:172` is the suspected pruning. Root cause `RC-law-pruned-in-case` (suspected). | core |
+| BL-026 | P3 | Interface | A "Supporters urge you to run again" inbox prompt names the election year 2036 while the game is in 2037 (prompts from q8 to q36 are still open for an idle player). Decision items must expire (CLAUDE.md audit 4). | `disp.stale` key `past:` | End the item when its election passes or office is lost. Root cause `RC-run-prompt-persists` (suspected). | core |
+| BL-027 | P3 | Elections | NPC governors can serve a third and later consecutive term (e.g. Beth Carver of IL, term 3) because `govTick` retires a governor with `tr>=1` only half the time, while the player is limited to two in a row. Decide the rule (states differ) and apply it to everyone. Reopens the idea behind withdrawn BL-008 with the right field (`tr`). | `pos.eligible` key `gov-terms` | Per-state term limits from the research notes; apply in `govTick`. Root cause `RC-npc-terms-stochastic`. | core |
+| BL-028 | P2 | Saves | **Loading a save changes the player's district.** For a U.S. House member the district name and industry differ after save and load ("Fox Run" industry 3 becomes "Cedar Ridge" industry 2); `loadText` calls `refreshDist()`, which re-derives the district differently from the one assigned at seating. BL-010 (`dst0`) is fixed; this is a different asymmetry. | `save.roundtrip` | Derive the district once at seating; on load only validate. Root cause `RC-load-rederives-district`. | core |
+| BL-029 | P2 | Interface | Rendering the Stories tab still changes saved state: the story card builder `story.js:34-35` calls `relOf` on journalists and businesses, which stores `rel` (journalist J5 `rel` 1 becomes 0). The BL-007 fix covered only the direct call. | `disp.render-pure` | Use `relPeek` in `story.js:34-35`. Root cause `RC-relof-cache`. | core |
+| BL-030 | P3 | Legislature | Residual duplicates after the BL-004 fix: 4 pairs of identical NPC bills in 77 runs (e.g. "Taxpayer Relief Act" 233 and 241 with different sponsors; was 10,654 occurrences). Likely bills filed in the same quarter or the second-chamber transfer. | `leg.duplicate-bills` | Compare against bills filed earlier in the same tick too. | core |
 
 ## Fixed
 
@@ -39,6 +47,21 @@ How to use it
 - **BL-018** — Spelling fixed to American English.
 - **elec.night (found by `qa full`, no BL id)** — a landslide jurisdiction (DC, lean 78) reported a 102.2% share; `shareOf` now clamps the two-party share to 0.5–99.5. Test: `tests/backlog.test.js`.
 
+## Round 2 verification (merged `main` with PR #32; `node tools/qa/qa.js verify`: 77 jobs plus browser at 4 sizes, 458 s)
+
+Session 1 listed BL-001..010 and BL-018 as fixed and removed their `known-issues.json` entries, so any recurrence fails CI. Independent result:
+
+| ID | Verified | Note |
+|---|---|---|
+| BL-001, 002, 003, 005, 006, 009, 018 | **confirmed fixed** | No finding anywhere in the matrix; static checks clean. |
+| BL-008 | closed | Was a bug in the QA check (withdrawn). The real remainder is BL-027. |
+| BL-004 | **mostly fixed** | 10,654 duplicates became 4 pairs; remainder is BL-030. |
+| BL-007 | **partly fixed** | Stories still mutates state through `story.js:34-35`: BL-029. |
+| BL-010 | **partly fixed** | `dst0` now exists, but save/load still changes the district: BL-028. |
+| BL-020 | not seen | Source reads as fixed; keep the entry until a natural project run exercises it. |
+| BL-022, BL-025 | not reproduced with the old repro, but the code is unchanged and the random stream has moved, so they stay open until the source is changed. |
+| BL-011..017, 019 | reproduce | Unchanged. BL-024 reproduces 22 times. |
+
 ## Not covered by automation (needs a person)
 
 - Whether a career is enjoyable, tense, fair and understandable; whether decisions feel meaningful; whether text reads well beyond the style-guide patterns we check.
@@ -52,7 +75,7 @@ How to use it
 | ID | Pri | Gap | Note |
 |---|---|---|---|
 | BL-100 | P2 | Presidential careers are reached only by a controlled scenario; no natural run gets there. | Clearly labeled "controlled" in reports. Revisit after BL-011. |
-| BL-101 | P2 | Courts: no check that decisions of a court cite a law/order that exists, or that justices' seats are unique. | Add to `checks-world.js` (`auth.*`). |
-| BL-102 | P3 | Energy, criminal justice and foreign systems are covered only by finite/range checks, not by rule checks. | Add invariants as the research notes define them. |
-| BL-103 | P3 | GUI audit does not drive the full new-career wizard on every starting option, only step 1. | Extend `tools/qa/gui/gui.js` scenarios. |
-| BL-104 | P3 | No text check for "stale labels" (a label that no longer matches state) beyond `disp.header`/`disp.seats`. | Add per-tab comparisons as tabs stabilize. |
+| BL-101 | done | Courts: bench, seat uniqueness and case references are checked (`ct.bench`, `ct.cases`). | Closed in round 2; found BL-024 and BL-025. |
+| BL-102 | done | Energy, justice and foreign systems have rule checks (`en.grid`, `jus.state`, `for.state`). | Closed in round 2; deepen as research notes add rules. |
+| BL-103 | done | The browser audit walks all wizard steps (Back/Continue, name, every option group), types in the drafting desk, answers a negotiation, and clicks every distinct control once per tab (also as a labeled governor). | Closed in round 2. |
+| BL-104 | done | Stale labels: `disp.stale` compares tab text with the calendar (found BL-026). | Closed in round 2. |
