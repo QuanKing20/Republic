@@ -11,7 +11,7 @@ const dir = process.argv[2] || "crew", out = path.resolve(__dirname, "../qa/scre
   await adv(1); await p.screenshot({ path: path.join(out, "1-office.png"), fullPage: true });
   await p.click('.nv[title="Stories"]'); await p.waitForTimeout(300); await p.screenshot({ path: path.join(out, "2-stories.png"), fullPage: true });
   await adv(5); await p.evaluate(() => { tab = "Office"; render() }); await p.screenshot({ path: path.join(out, "3-office-later.png"), fullPage: true });
-  await p.evaluate(() => { const s = sxOpen().find(x => x.k == "crw"); if (s) { tab = "Stories"; render() } });
+  await p.evaluate(() => { G.cap = 4; const o = sxOpen().find(x => x.k == "out"); if (o) sxDo(o.id, "proj"); tab = "Stories"; render() });
   await p.screenshot({ path: path.join(out, "4-event.png"), fullPage: true });
   console.log("errors:", errs.length ? errs : "none"); await b.close();
 })();
