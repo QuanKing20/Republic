@@ -106,7 +106,8 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
  const losers=[C.nom.D,C.nom.R,C.ind].filter(c=>c&&c!==w&&!c.P);
  for(const c of[...C.hop.D,...C.hop.R,C.ind].filter(Boolean)){if(c.P)continue;const x=pool()[c.id];if(x&&x.out&&x.out.how=="candidate"&&c!==w)x.out={q:G.n.q,how:"defeated"};if(c===C.nom.D||c===C.nom.R||c===C.ind){if(c!==w)chron(c,`Lost the race for ${kn(k)}`)}}
  if(pl)for(const c of losers.concat(C.seat&&!C.seat.P&&C.seat!==w?[C.seat]:[]).concat(w&&!w.P&&!won?[w]:[]))if(c&&!c.P){remember(c,"rival",won?-4:-1,`you ${won?"defeated them":"ran against them"} for ${kn(k)}`,0);c.rv=1}
- if(["seat","ss","ush","uss"].includes(k)){const M=members(C.ch),i=C.seat&&C.seat.P?M.findIndex(m=>m.P):M.indexOf(C.seat),s={st:C.seat&&C.seat.st,dist:C.seat&&C.seat.dist,cls:C.seat&&C.seat.cls,dl:C.seat&&C.seat.dl};
+ if(["seat","ss","ush","uss"].includes(k)){const M=members(C.ch),i=C.seat&&C.seat.P?M.findIndex(m=>m.P):M.indexOf(C.seat),sc=i>=0&&M[i]?M[i]:C.seat,s={st:sc&&sc.st,dist:sc&&sc.dist,cls:sc&&sc.cls,dl:sc&&sc.dl}; // the seat's own record (the player's contest seat is G.me, which carries no state or district)
+ 
   if(w===C.seat){if(!w.P){w.yrs+=2;w.sc=0}}
   else if(won){if(C.seat&&!C.seat.P)retire(C.seat,"defeated",`Lost the ${CHN[C.ch]} seat to ${me.nm}`);if(C.ch=="SH"){const j=G.leg.indexOf(C.seat);if(j>=0)G.leg[j]=me;G.off=0}else{seatPlayer(C.ch,C.seat);G.off=CHOFF[C.ch]}}
   else if(i>=0){if(C.seat.P)G.off=-1;else retire(C.seat,"defeated",`Lost the ${CHN[C.ch]} seat to ${w.nm}`);
@@ -129,7 +130,7 @@ function ctLine(C,r){const c=[[C.nom.D,"D"],[C.nom.R,"R"],...(C.ind?[[C.ind,"I"]
  const rows=c.map(([m,p])=>({m,p,ev:C.k=="pres"?(r.ev&&r.ev[p])||0:0,pv:(pv[p]||0)*100}));rows.sort((a,b)=>C.k=="pres"?b.ev-a.ev||b.pv-a.pv:b.pv-a.pv);
  return rows.map(x=>`${x.m.nm} (${x.p=="I"?"independent":x.p}) ${C.k=="pres"?`${x.ev} electoral votes and `:""}${f1(x.pv)}% of the vote`).join("; ")}
 const pchron=t=>{const m=G.me;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>12)m.car.shift()};
-function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*G.S[m.st].mood+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
+function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*((G.S[m.st]||h).mood)+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
  if(C&&C.ph=="prim")primResolve(C);
  const hs=G.home,R={SH:chUpC(hs,"SH",yr)?chamberRace("SH",()=>mood,G.gov.p,m=>seatUpC(hs,"SH",yr,m)&&sk(m)):{t:{D:0,R:0},ev:[],ret:0,def:0,back:0,up:0,none:1}};if(chUpC(hs,"SS",yr)&&G.sen.length)R.SS=chamberRace("SS",()=>mood,G.gov.p,m=>seatUpC(hs,"SS",yr,m)&&sk(m));if(yr%2==0){R.USH=chamberRace("USH",fm,n.pp,sk);R.USS=chamberRace("USS",fm,n.pp,m=>m.cls==clsOf(yr)&&sk(m))}
  const ex=[];

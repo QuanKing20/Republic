@@ -133,7 +133,9 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
  if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?" The Vice President voted Nay on the tie.":quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
  log(b,ch,"passage",`Passed the ${CHN[ch]}${isFedCh(ch)?"":" on third reading"}${path=="susp"?" under suspension of the rules (40 minutes of debate, no amendments, two thirds needed)":path=="rule"?" under a special rule from the Rules Committee":""}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?" Brought up by discharge petition.":""}`);afterPass(b,ch,V)}
 function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
- if(ch==b.org&&o&&members(o).length){b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);return}
+ if(ch==b.org&&o&&members(o).length){b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);
+  // a companion bill with identical provisions already waiting in that chamber is set aside: the chamber takes up the bill the other chamber passed
+  {const key=provSig(V);for(const x of G.bills.filter(x=>x!==b&&x.ch==o&&["committee","calendar"].includes(x.st)&&!(x.sp.id==0&&!x.req)&&provSig(x.ver[o]||x.p)==key)){kill(x,o,`Set aside: the ${CHN[ch]} passed an identical bill (${b.t}) and the ${CHN[o]} took that one up instead.`);log(b,o,"companion",`${x.sp.id?nmOf(x.sp.id)+"’s":"A"} identical companion bill was set aside in favor of this one.`)}}return}
  if(o&&ch!=b.org&&JSON.stringify(b.ver[b.org])!=JSON.stringify(V)){b.st="conference";log(b,ch,"transfer",`The ${CHN[ch]} passed a different version; a conference committee is needed.`);return}
  b.st="exec";b.fin=V}
 function conference(b){const a=b.ver[b.org],o=oth(b.org),B=b.ver[o],Cs=[b.org,o].map(c=>{const C=cmte(c,b.cm),ms=members(c);return[who(C.chair),who(C.rank),...ms.filter(m=>C.mem.includes(m.id)).sort((x,y)=>Math.abs(x.ideo)-Math.abs(y.ideo)).slice(0,2)].filter(Boolean)}),conf=[...new Set(Cs.flat())];
@@ -183,12 +185,12 @@ const slimB=b=>({id:b.id,t:b.t,sp:b.sp,st:b.st,why:b.why,q0:b.q0,lvl:b.lvl,org:b
 function leaderWhy(b){if(b.idle)return`No momentum: the leader sees no urgency because you have not pressed the bill. Lobby the leader or colleagues.`;const ld=G.ld[b.ch],L=who(ld.lead),s=b.sc||{};return `${CHN[b.ch]} ${ld.maj=="D"?"Democratic":"Republican"} leader ${L.P?"you":L.nm} did not schedule it (leader support ${sg(s.lv||0)}, ${Math.round((s.ym||0)*100)}% of the majority caucus in favor${b.sp.p!=ld.maj?"; sponsor is in the minority party":""}).`}
 // ---- generation of ordinary legislative business
 function lbills(){if(G.bills.length>60)return;const plan=[["SH",1],["SS",1],["USH",2],["USS",1]];
- for(const[ch,k]of plan){const M=members(ch).filter(m=>!m.P);if(!M.length)continue;for(let i=0;i<k;i++){let r=rnd()*M.reduce((a,m)=>a+m.amb+.1,0),m=M[0];for(const x of M){r-=x.amb+.1;if(r<=0){m=x;break}}fileBill(npcBill(ch,m),ch)}}}
+ for(const[ch,k]of plan){const M=members(ch).filter(m=>!m.P);if(!M.length)continue;for(let i=0;i<k;i++){let r=rnd()*M.reduce((a,m)=>a+m.amb+.1,0),m=M[0];for(const x of M){r-=x.amb+.1;if(r<=0){m=x;break}}{const nb=npcBill(ch,m),key=provSig(nb.p);if(G.bills.some(b=>b.ch==ch&&["committee","calendar","conference"].includes(b.st)&&provSig(b.p)==key))continue;fileBill(nb,ch)}}}}
 // ---- player seats, introduction
-function seatPlayer(ch,target){const M=members(ch),me=G.me,i=M.indexOf(target);if(i<0)return;M[i]={...me,id:0,P:1,st:target.st,dist:target.dist,cls:target.cls,dl:target.dl,mem:[],cash:0};IX=null}
+function seatPlayer(ch,target){const M=members(ch),me=G.me,i=M.indexOf(target);if(i<0)return;if(target&&!target.P&&target.id&&!(pool()[target.id]&&pool()[target.id].out))retire(target,"defeated",`Lost the ${CHN[ch]} seat to ${me.nm}`);M[i]={...me,id:0,P:1,st:target.st,dist:target.dist,cls:target.cls,dl:target.dl,mem:[],cash:0};IX=null}
 function unseat(ch){const M=members(ch);const i=M.findIndex(m=>m.P);if(i>=0&&ch!="SH"){M[i]=Object.assign(nmem(M[i].dl),{st:M[i].st,dist:M[i].dist,cls:M[i].cls});IX=null}}
 function seatSH(){const me=G.me,i=G.leg.findIndex(m=>m.P);
- if(G.off==0&&i<0){const j=G.leg.map((m,k)=>[Math.abs(m.dl-me.dl),k]).sort((a,b)=>a[0]-b[0])[0][1];G.leg[j]=me;IX=null}
+ if(G.off==0&&i<0){const j=G.leg.map((m,k)=>[Math.abs(m.dl-me.dl),k]).sort((a,b)=>a[0]-b[0])[0][1];{const old=G.leg[j];if(old&&!old.P&&old.id&&!(pool()[old.id]&&pool()[old.id].out))retire(old,"retired",`Gave up the House seat when ${me.nm} took it`);G.leg[j]=me;IX=null}}
  else if(G.off!=0&&i>=0){G.leg[i]=Object.assign(nmem(me.dl,me.p),{yrs:0});IX=null}}
 function abandonBills(){const c=pch();for(const b of G.bills)if(b.sp.id==0&&!b.req&&b.st!="exec"&&c!=b.org&&b.st!="law"&&b.st!="dead")kill(b,b.ch,"The bill lost its sponsor when you left that chamber.")}
 function syncSeat(){seatSH();abandonBills();const c=pch();for(const ch of ["SS","USH","USS"])if(ch!=c)unseat(ch);

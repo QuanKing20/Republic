@@ -23,3 +23,9 @@ test("a different bill is filed, and the true duplicate is refused with a reason
   const n3 = file("Raise the minimum wage to $9.50 an hour"); assert.equal(n3, 2, "the exact same provisions are blocked");
   assert.match(g.run("msg"), /already have/);
 });
+test("members' own bills are never duplicates of a bill already moving in the same chamber (BL-004)", () => {
+  const g = newGame("OH", "D", 91); g.run("render=function(){}");
+  for (let i = 0; i < 14; i++) g.run("tick(1)");
+  const dup = g.run(`(()=>{const seen={},d=[];for(const b of G.bills.filter(b=>['committee','calendar','conference'].includes(b.st))){const k=b.ch+'|'+provSig(b.p);if(seen[k])d.push(b.t+' '+b.ch);seen[k]=1}return JSON.stringify(d)})()`);
+  assert.equal(dup, "[]");
+});

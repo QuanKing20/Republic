@@ -4,8 +4,11 @@
 // ---- memory: every relationship is the decayed sum of things that actually happened
 const HL={vote:10,help:12,slight:12,betray:30,kept:20,sw:20,end:12,note:8,met:6};
 const decay=e=>Math.pow(.5,(G.n.q-e.q)/(HL[e.k]||10)),wt=e=>e.w*decay(e);
+// the same standing as relOf, without storing it: for screens, which must not change the game
+function relPeek(m){let s=0;for(const e of m.mem||[])s+=wt(e);return cl(Math.round(s),-100,100)}
 function relOf(m){let s=0;for(const e of m.mem||[])s+=wt(e);m.rel=cl(Math.round(s),-100,100);return m.rel}
-function remember(m,k,w,t,b){if(!m||m.P)return;m.mem=m.mem||[];m.mem.push({q:G.n.q,k,w,t,b:b||0});
+function remember(m,k,w,t,b){if(!m||m.P)return;if(!t){if(!w)return;t=w<0?"something that went badly between you":"something you did for them"} // a memory with no text cannot be shown or explained (BL-009)
+ m.mem=m.mem||[];m.mem.push({q:G.n.q,k,w,t,b:b||0});
  if(m.mem.length>100){m.mem.sort((a,c)=>Math.abs(wt(c))-Math.abs(wt(a)));m.mem.length=70;m.mem.sort((a,c)=>a.q-c.q)}if(k=="betray"&&w<0)m.bt=(m.bt||0)+1;relOf(m)}
 const relLbl=m=>m.bt&&m.rel<0?"feels betrayed by you":m.rel>=40?"close ally":m.rel>=15?"friendly":m.rel>-15?(m.mem&&m.mem.length?"cordial":"has not dealt with you"):m.rel>-40?"wary of you":"hostile to you";
 function pub(k,w,t){G.pub=G.pub||[];G.pub.unshift({q:G.n.q,k,w,t});if(G.pub.length>150)G.pub.length=150}
@@ -269,7 +272,7 @@ function scandal(m,ch){m.sc=1;const known=pch()==ch||m.rel!=0,s=storyOpen({id:G.
  news(`Ethics probe targets ${m.nm} (${m.p})`,`Reports allege undisclosed donor ties. If on the ballot, the member loses about 3 points.`);
  if(known&&pch()==ch)post("sto",{key:"sc"+m.id,sid:s.id,mid:m.id,t:`Ethics probe: ${m.nm}`,body:`${m.nm} (${m.p}, ${FNAME(m.fac)}), your colleague in the ${CHN[ch]}, is under investigation over undisclosed donor ties. Reporters are asking where you stand.`,why:"If they’re guilty, standing by them costs you. If they’re cleared, calling for their head makes an enemy.",dl:2,opts:[{id:"call",l:"Call for resignation"},{id:"defend",l:"Defend them publicly"},{id:"quiet",l:"Stay out of it"}],pri:2})}
 function scandalEnd(s){const m=who(s.mid);if(!m)return s.st="done";const guilty=hn(m.id,s.q)<(1-m.int)*.7+.1;s.st="done";m.sc=0;const st=s.stance;
- if(guilty){const ch=s.ch,i=members(ch).indexOf(m);if(i>=0){members(ch)[i]=Object.assign(nmem(m.dl,m.p),{st:m.st,dist:m.dist,cls:m.cls});IX=null;organize(ch)}news(`${m.nm} resigns amid scandal`,`The ${CHN[ch]} member leaves after the ethics probe found the donor ties were concealed.`);s.lines.push({q:dt(),t:`${m.nm} resigned after the probe.`});
+ if(guilty){const ch=s.ch,i=members(ch).indexOf(m);if(i>=0){retire(m,"retired",`Resigned from the ${CHN[ch]} amid scandal`);members(ch)[i]=Object.assign(nmem(m.dl,m.p),{st:m.st,dist:m.dist,cls:m.cls});IX=null;organize(ch)}news(`${m.nm} resigns amid scandal`,`The ${CHN[ch]} member leaves after the ethics probe found the donor ties were concealed.`);s.lines.push({q:dt(),t:`${m.nm} resigned after the probe.`});
   if(st=="defend")pub("scandal",-4,`You stood by ${m.nm} before the scandal was proven`);else if(st=="call")pub("scandal",2,`You called out ${m.nm} early`)}
  else{news(`${m.nm} cleared by ethics panel`,"The investigators found no violation.");s.lines.push({q:dt(),t:`${m.nm} was cleared.`});
   if(st=="call"){remember(m,"slight",-12,"called for their resignation before they were cleared",0);pub("scandal",-.8,"You rushed to judgment on a colleague who was cleared")}else if(st=="defend"){remember(m,"help",10,"stood by them during the ethics probe",0);pub("scandal",.5,`You stood by ${m.nm}, who was cleared`)}}}

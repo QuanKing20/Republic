@@ -1,6 +1,6 @@
 # Character portraits: alternatives to the 3D pipeline (prototype note)
 
-Status: **integrated in code; library curation in progress.** Updated 2026-12-04.
+Status: **superseded by `portrait-identity.md`.** The CPU/SD 1.5 library described below was paused; the owner approved the SDXL painted direction (branch `art-review/local-gpu`). The code path (`src/pface.js`) now supports five age stages and permanent identities. Updated 2026-12-04.
 
 ## Why another approach
 The 3D pipeline (MakeHuman + Blender, `tools/portraits/`) was reviewed on a 66-character contact sheet and rejected

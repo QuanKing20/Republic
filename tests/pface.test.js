@@ -47,9 +47,20 @@ test("the creator fixes a portrait for the career: what is chosen is what the ga
   const a = g.run("NG.app.pid"); assert.equal(a, undefined, "nothing is fixed until the preview asks for it");
   g.run("pvH()"); const pid = g.run("NG.app.pid"); assert.ok(pid, "the preview fixes the best match");
   g.run("ngPid('t010')"); assert.equal(g.run("NG.app.pid"), "t010"); assert.match(g.run("pvH()"), /t010[abc]\.webp/);
-  g.run("ngA('sk',1)"); assert.notEqual(g.run("NG.app.pid"), "t010", "changing the look asks for a new match");
-  assert.ok(g.run("pfIdx().get(NG.app.pid).sk.some(x=>Math.abs(x-1)<=1)"), "and the new face suits the new skin tone");
+  g.run("ngA('sk',1);ngA('hairC',4);ngA('facial',1);ngA('glasses',1)"); assert.equal(g.run("NG.app.pid"), "t010", "a chosen face is permanent: cosmetic filters never swap it");
+  assert.equal(g.run("pfGridH().includes('data-v=\"t010\"')"), true, "and it stays on offer, marked as chosen");
+  g.run("ngRand()"); assert.ok(!g.run("NG.pl"), "randomizing starts over, deliberately: nothing is chosen any more");
+  g.run("ngA('sk',0);pvH()"); assert.ok(g.run("NG.app.pid"), "an unchosen preview follows the look");
+  assert.ok(g.run("pfIdx().get(NG.app.pid).sk.some(x=>Math.abs(x-0)<=1)"), "and the match suits the new skin tone");
   g.run("ngPid('t010')"); assert.equal(g.run("cfgOf().app.pid"), "t010");
   g.run("NG.nm='Test';"); g.run("PFL=" + JSON.stringify([]));
   assert.match(g.run("(MN.step=1,stepH())"), /Face shape/, "without a library the drawn designer is used");
+});
+test("a five-stage identity ages through five bands with one face, beside three-stage identities", () => {
+  const g = game(); g.run("PFL.push({i:'c001',g:2,sk:[3],hc:1,fh:0,gl:0,b:[0,1,2,3,4],n:5});G.me.app.pid='c001'");
+  const f = age => g.run(`G.me.age0=${age};pfFile(G.me)`);
+  assert.deepEqual([28, 34, 35, 49, 50, 64, 65, 78, 79, 95].map(f), ["c001a", "c001a", "c001b", "c001b", "c001c", "c001c", "c001d", "c001d", "c001e", "c001e"]);
+  g.run("PFL.find(e=>e.i=='c001').b=[0,2,4]"); assert.equal(f(42), "c001a", "a missing stage falls back to the nearest one present");
+  g.run("G.me.app.pid='t005'"); assert.equal(f(52), "t005b", "three-stage identities keep their own bands");
+  assert.match(g.run("pfThumb(pfIdx().get('c001'),85,64)"), /c001e\.webp/);
 });

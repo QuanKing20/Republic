@@ -58,7 +58,7 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Interface | Tabs for every system, banners with procedural scenes, tooltips, keyboard shortcuts, settings | `ui.js`, `ui3.css`, `menu.js`, `scenes.js` | Playable |
 | Guide | Searchable in-game handbook and encyclopedia, contextual help | `help.js`, `encyc.js` | Playable |
 | Portraits (shipped) | Painted SVG portraits derived from each person's appearance | `look.js`, `paint.js` | Playable, art quality below target |
-| Portraits (AI-painted library) | Pre-rendered painted portraits matched to appearance, identity-preserving ageing, creator face picker, distinct faces for prominent people | `src/pface.js`, `tools/portraits_ai/`, `docs/research/portrait-ai.md` | Paused: code integrated but dormant; the drawn portraits are used. Resume notes in `docs/research/portrait-ai.md` |
+| Portraits (AI-painted library) | Pre-rendered painted portraits matched to appearance, identity-preserving ageing, creator face picker, distinct faces for prominent people | `src/pface.js`, `tools/portraits_ai/`, `docs/research/portrait-ai.md` | Loader ready (five age stages, permanent chosen identity), no art installed: the drawn portraits are used. See `docs/research/portrait-identity.md` |
 | Maps and charts | US map from public-domain boundaries, hemicycles, economic charts | `art.js`, `mapdata.js` | Playable |
 
 ## Tooling and quality
