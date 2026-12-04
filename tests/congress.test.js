@@ -65,7 +65,7 @@ test("process: a state bill passes committee, both chambers, and the governor wi
   assert.equal(b.st, "law"); const e = evs(b);
   for (const k of ["intro", "hearing", "markup", "passage", "transfer", "law"]) assert.ok(e.includes(k), k + " in " + e);
   assert.ok(e.filter(x => x == "passage").length == 2); assert.ok(b.hist.some(h => h.ch == "SS")); assert.ok(b.rc.length >= 2);
-  assert.ok(g.run("G.laws[0].t").includes("Raise sales")); assert.ok(g.run("G.S.OH.laws.length") >= 1);
+  assert.ok(g.run("G.laws[0].t").includes("Sales Tax Increase Act")); assert.ok(g.run("G.S.OH.laws.length") >= 1);
 });
 test("process: a chair from the other party can bottle a bill in committee, and the history says why", () => {
   const g = fresh(); draft(g, CHEAP); g.run("intro()");

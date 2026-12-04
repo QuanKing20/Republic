@@ -55,8 +55,15 @@ function kill(b,ch,why){b.st="dead";b.why=why;b.end=G.n.q;log(b,ch,"dead",why);i
 const tally=(M,yes)=>{const t={D:[0,0],R:[0,0]};M.forEach(m=>{if(m.v===2||m.v===3||!t[m.p])return;t[m.p][1]++;if(yes.has(m.id))t[m.p][0]++});return t},ts=t=>`D ${t.D[0]}–${t.D[1]-t.D[0]}, R ${t.R[0]}–${t.R[1]-t.R[0]}`,
  isFedCh=ch=>ch=="USH"||ch=="USS",
  // does a vote carry? simple majority rules by chamber
- carried=(ch,r)=>isFedCh(ch)?(r.y+r.n+r.p>=Math.floor(r.M.length/2)+1&&r.y>r.n):r.y>=Math.floor(r.M.length/2)+1,
- overrides=(ch,r)=>isFedCh(ch)?(r.y+r.n>0&&r.y*3>=(r.y+r.n)*2):r.y*3>=r.M.length*2,
+ // does a vote carry? Congress: quorum and Yeas over Nays. States: a majority of members elected (PASSP: of members present, with a quorum)
+ quorum=r=>r.y+r.n+r.p>=Math.floor(r.M.length/2)+1,
+ carried=(ch,r)=>isFedCh(ch)?(quorum(r)&&r.y>r.n):PASSP[G.home]?(quorum(r)&&r.y>=Math.floor((r.y+r.n+r.p)/2)+1):r.y>=Math.floor(r.M.length/2)+1,
+ // Senate: the Vice President votes only on a tie and only when a quorum is present; no tie-break on cloture or overrides
+ vpTie=(ch,r,b)=>ch=="USS"&&quorum(r)&&r.y==r.n&&r.y>0,
+ vpYea=(b,bb)=>{const gap=Math.abs((G.prs?G.prs.ideo:0)-bb.i);return gap<.45||(b.sp.p==G.n.pp&&gap<1)},
+ ovRule=ch=>isFedCh(ch)?[2,3,"p"]:(OVR[G.home]||[2,3,"e"]),
+ ovLab=ch=>{const [a,d,bs]=ovRule(ch);return(a==1?"a majority":a==3?"three-fifths":"two-thirds")+(bs=="p"?" of those present and voting":isFedCh(ch)?"":" of the members elected")},
+ overrides=(ch,r)=>{const [a,d,bs]=ovRule(ch);if(bs=="p")return quorum(r)&&r.y+r.n>0&&r.y*d>=(r.y+r.n)*a;const len=r.M.length;return r.y>=(a==1?Math.floor(len/2)+1:Math.ceil(len*a/d))},
  rcNote=r=>(r.p||r.nv?` (${[r.p?r.p+" Present":"",r.nv?r.nv+" Not Voting":""].filter(Boolean).join(", ")})`:"");
 function ballots(M,bb,b){const yes=new Set(),L={y:[],n:[],p:[],nv:[]},V=[];
  for(const m of M){let v;if(m.P){const a=G.act["v"+b.id],d=G.dl.find(x=>x.st=="open"&&x.by=="me"&&x.bill==b.id);v=a!==undefined?a:d?(d.side==0?0:1):vote(G.me,bb)>0?1:0}
@@ -69,10 +76,13 @@ function ballots(M,bb,b){const yes=new Set(),L={y:[],n:[],p:[],nv:[]},V=[];
   m.v=v;if(v==1){yes.add(m.id);L.y.push(m.id)}else if(v==2)L.p.push(m.id);else if(v==3)L.nv.push(m.id);else L.n.push(m.id)}
  b._bl=L;return yes}
 function notable(b){return b.sp.id==0||b.lvl=="F"&&b.req}
-function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);cauVote(M,b,yes);grpVote(M,bv(b,b.ver[b.ch]||b.p),yes);if(b.sp.id==0){for(const m of M)if(!m.P){const y=yes.has(m.id),close=Math.abs(m.ideo-b.i)<.6;
+function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);cauVote(M,b,yes);grpVote(M,bv(b,b.ver[b.ch]||b.p),yes);
+ // Not Voting means no position was taken; Present is a position, but it is neither support nor opposition
+ if(b.sp.id==0){for(const m of M)if(!m.P&&m.v!==3){const y=m.v===1,pr=m.v===2,close=Math.abs(m.ideo-b.i)<.6;
   if(b.cmt&&b.cmt[m.id]>0&&!y){remember(m,"betray",0,"",b.id);brokeBy(m,b)}
-  else remember(m,"vote",y?3:(close?-2:-.5),`${y?"voted for":"voted against"} your ${b.t}`,b.id)}}
- else{const sp=who(b.sp.id),v=yes.has(0);if(b.fv&&M.some(m=>m.P))pub("vote",v?.3:-.2,`You voted ${v?"for":"against"} ${b.t}`);if(sp&&!sp.P&&M.some(m=>m.P)){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",v?2:(close?-1.5:-.5),`you voted ${v?"for":"against"} their ${b.t}`,b.id)}}}
+  else remember(m,"vote",y?3:pr?(close?-1:-.3):(close?-2:-.5),`${y?"voted for":pr?"voted Present on":"voted against"} your ${b.t}`,b.id)}}
+ else{const me=M.find(m=>m.P);if(!me)return;const sp=who(b.sp.id),pv=me.v,w=pv===1?"for":pv===2?"Present on":"against";if(b.fv)pub("vote",pv===1?.3:pv===2?0:-.2,`You voted ${w} ${b.t}`);
+  if(sp&&!sp.P){const close=Math.abs(G.me.ideo-b.i)<.6;remember(sp,"vote",pv===1?2:pv===2?(close?-.6:-.2):(close?-1.5:-.5),`you voted ${w} their ${b.t}`,b.id)}}}
 // ---- committee
 const chairOK=(c,b,k)=>c&&(c.P?G.act["h"+b.id]!==0&&(G.act["h"+b.id]===1||vote(G.me,bv(b,b.p))>k):vote(c,bv(b,b.ver[b.ch]||b.p))+(c.p==b.sp.p?.25:-.15)+(b.fast?.3:0)>k);
 function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.mem.map(who).filter(Boolean),mine=b.sp.id==0&&!b.req;
@@ -80,7 +90,7 @@ function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.m
  if(!b.hn){const waive=b.pass[b.org]&&ch!=b.org;
   if(b.hd&&G.n.q<b.hd)return;
   if(!b.hd){
-   if(!waive&&!chairOK(chair,b,0)){b.hs=(b.hs||0)+1;if(b.hs==1||b.hs%4==0)log(b,ch,"hearing",`Chair ${chair.nm} (${chair.p}) declined to schedule a hearing${b.sp.p!=chair.p?" on an opposing party's bill":""}; the bill is stalled in the ${C.nm} Committee.${mine?" Meet the chair or build support among committee members to change that.":""}`);return}
+   if(!waive&&!chairOK(chair,b,0)){b.hs=(b.hs||0)+1;if(b.hs==1||b.hs%4==0)log(b,ch,"hearing",`Chair ${chair.nm} (${chair.p}) declined to schedule a hearing${b.sp.p!=chair.p?" on an opposing party’s bill":""}; the bill is stalled in the ${C.nm} Committee.${mine?" Meet the chair or build support among committee members to change that.":""}`);return}
    if(mine&&!waive&&!b.fast&&(b.att||0)<.3&&chair.rel<25){b.ix=(b.ix||0)+1;if(b.ix==1||b.ix%3==0)log(b,ch,"idle",`No momentum: you have not pressed this bill lately, so Chair ${chair.nm} has other priorities. Talk to the chair or committee members to get it scheduled.`);return}
    if(mine&&!waive&&!b.fast){b.hd=G.n.q+1;log(b,ch,"hearing",`Chair ${chair.nm} set a hearing for next quarter (${qlab(b.hd)}). You can choose the witnesses.`);
     post("hear",{key:"h"+b.id,bill:b.id,t:`Hearing on your ${b.t}`,body:`Chair ${chair.nm} (${chair.p}) will hold the hearing next quarter. You may invite up to three witnesses; the chair adds one of their own.`,why:"Testimony moves members. A witness backed by the state’s own projections can win votes; an overstated claim can backfire.",dl:1,opts:[{id:"go",l:"Choose witnesses"},{id:"staff",l:"Let staff choose"}],pri:2});return}}
@@ -90,7 +100,7 @@ function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.m
  if(orig<need){const c=compromise(b,V0,M,need);P2=c.P;names=c.names}
  const y=yesN(M,b,P2);
  if(y>=need){if(P2!==V0)b.am=(b.am||0)+names.length;b.ver[ch]=P2;b.st="calendar";b.cal=0;log(b,ch,"markup",`${names.length?names.join(" ")+" ":""}Markup: ${C.nm} Committee voted ${y}–${M.length-y} to report the bill to the floor.`)}
- else kill(b,ch,`${C.nm} Committee voted ${y}–${M.length-y} against reporting; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.`)}
+ else kill(b,ch,`${C.nm} Committee ${y*2==M.length?`tied ${y}–${y}, so the motion to report failed`:`voted ${y}–${M.length-y} against reporting`}; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.`)}
 const me0=m=>m?"you":"a member";
 // ---- floor
 function schedule(ch){const cal=G.bills.filter(b=>b.st=="calendar"&&b.ch==ch);if(!cal.length)return;const ld=G.ld[ch],L=who(ld.lead),M=members(ch),maj=M.filter(m=>m.p==ld.maj),out=[];
@@ -106,7 +116,7 @@ function schedule(ch){const cal=G.bills.filter(b=>b.st=="calendar"&&b.ch==ch);if
   b.sched=1})}
 function chamberVote(b,ch,P,kind,need){const M=members(ch),bb=bv(b,P),yes=ballots(M,bb,b),L=b._bl,y=L.y.length,n=L.n.length,p=L.p.length,nv=L.nv.length,t=tally(M,yes);
  const rc={q:dt(),ch,kind,y,n,p,nv,t:ts(t)};b.rc.push(rc);b.rcl={ch,kind,y:[...L.y],n:[...L.n],p:[...L.p],nv:[...L.nv]};if(b.rc.length>12)b.rc.shift();return{yes,y,n,p,nv,t,M,rc}}
-function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch];b.sched=0;const r=chamberVote(b,ch,V,"passage"),pass=carried(ch,r)||(ch=="USS"&&r.y==r.n&&b.sp.p==G.n.pp);
+function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch];b.sched=0;const r=chamberVote(b,ch,V,"passage"),tie=vpTie(ch,r,b)&&vpYea(b,bv(b,V)),pass=carried(ch,r)||tie;
  if(ch=="USS"&&r.y<60&&r.n>=41-r.nv&&!b.clo){const nays=r.M.filter(m=>m.v===0),np=nays.filter(m=>m.p=="D").length*2>=nays.length?"D":"R",gap=Math.abs(nays.reduce((a,m)=>a+m.ideo,0)/Math.max(1,nays.length)-bv(b,V).i);
   if(np!=b.sp.p||gap>.35){
    if(r.y>=60){b.clo=1;log(b,ch,"cloture",`Cloture invoked, Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (60 Yeas needed).`)}
@@ -117,8 +127,8 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch];b.sched=0;const r=c
       log(b,ch,"reconciliation",`Budget reconciliation avoids the filibuster (simple majority). The Byrd rule ${st.length?"struck non-budget provisions ("+st.join(", ")+")":"left every provision intact"}; passed, Yeas ${R.y}, Nays ${R.n}.`);return afterPass(b,ch,fisc)}}
     if(b.cf>=3)kill(b,ch,`Abandoned after ${b.cf} failed cloture votes; the minority could block with 41 votes.`);return}}}
  relUpdate(r.M,b,r.yes);
- if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
- log(b,ch,"passage",`Passed the ${CHN[ch]}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${b.disch?" Brought up by discharge petition.":""}`);afterPass(b,ch,V)}
+ if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?" The Vice President voted Nay on the tie.":quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
+ log(b,ch,"passage",`Passed the ${CHN[ch]}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?" Brought up by discharge petition.":""}`);afterPass(b,ch,V)}
 function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
  if(ch==b.org&&o&&members(o).length){b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);return}
  if(o&&ch!=b.org&&JSON.stringify(b.ver[b.org])!=JSON.stringify(V)){b.st="conference";log(b,ch,"transfer",`The ${CHN[ch]} passed a different version; a conference committee is needed.`);return}
@@ -143,8 +153,8 @@ function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off=
  if(sign)return lawOf(b,false);
  log(b,b.ch,"veto",`${f?"President":"Governor"} ${mine?"you":x.nm} (${mine?G.me.p:x.p}) vetoed the bill (ideology gap ${f2(Math.abs(x.ideo-bb.i))}).`);
  const cs=chs(f).filter(c=>members(c).length),rs=cs.map(c=>chamberVote(b,c,P,"override"));
- if(rs.every((r,i)=>overrides(cs[i],r))){log(b,b.ch,"override",`Veto overridden: ${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")} (two-thirds needed).`);lawOf(b,true)}
- else{kill(b,b.ch,`Veto sustained: override failed (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; two-thirds needed).`);news(`${b.t} vetoed`,b.why)}}
+ if(rs.every((r,i)=>overrides(cs[i],r))){log(b,b.ch,"override",`Veto overridden: ${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")} (${ovLab(cs[0])} needed in each chamber).`);lawOf(b,true)}
+ else{kill(b,b.ch,`Veto sustained: override failed (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber).`);news(`${b.t} vetoed`,b.why)}}
 function lawOf(b,ov){const f=b.lvl=="F",P=b.fin,bill={...b,p:P};if(b.sp.id==0&&!b.req){const x=bx(bv(b,P)),h=h0();G.trk=(G.trk||0)+1.5;(G.me.acc=G.me.acc||[]).push({q:G.n.q,t:b.t,iss:[...x.iss],ch:b.ch});pub("law",3,`Your ${b.t} became law`);if((G.plat||[]).some(k=>x.iss.has(k)))pub("platform",1.2,`Your ${b.t} delivered on a platform promise`);if(x.tup>0)pub("tax",-Math.min(5,.9*x.tup),`Your ${b.t} raised taxes`);G.snap.push({q:G.n.q,t:b.t,iss:[...x.iss],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:b.id});const first=!G.ms.some(x=>x.k=="law1");milestone("law1",`Your first bill became law: ${b.t}`);{const rcs=(b.rc||[]).filter(r=>r.kind!="override").slice(-3),allies=((b.rcl&&b.rcl.y)||[]).map(id=>who(id)).filter(m=>m&&!m.P&&m.rel>=5).slice(0,3).map(m=>m.nm),plat=[...x.iss].filter(k=>(G.plat||[]).includes(k)).map(k=>CATS[k]||k);
  moment("law"+b.id,first?"Your first law":"Signed into law",b.t,[["What it does:",P.map(p=>D(p,h0(),f)).slice(0,4).join("; ")+"."],(()=>{const o=JSON.stringify(b.p.map(p=>[p.t,p.d,p.v,p.len,p.k]));const n=JSON.stringify(P.map(p=>[p.t,p.d,p.v,p.len,p.k]));return o==n?null:["Changed from your draft:",`the final text differs from what you introduced (${P.map(p=>D(p,h0(),f)).slice(0,3).join("; ")}). Check the Laws tab before assuming it does what you intended.`]})(),rcs.length?["The vote:",rcs.map(r=>`${CHN[r.ch]} ${r.y}–${r.n}`).join("; ")+(ov?" (veto overridden)":"")+"."]:null,["The road:",`${Math.max(1,G.n.q-(b.qn||G.n.q))} quarter(s) from filing to signature${b.am?`, with ${b.am} amendment(s) along the way`:""}.`],allies.length?["Who carried it with you:",allies.join(", ")+" will remember."]:null,plat.length?["A promise kept:",`you pledged action on ${plat.join(" and ")}. Voters will notice.`]:null,["What next:","Watch the Economy and Laws tabs: effects phase in as provisions take effect, and a court challenge is possible."]])}((b.rcl&&b.rcl.y)||[]).forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",3,`stood with you to pass ${b.t}`,b.id)})}
  if(ov&&b.sp.id==0)milestone("ovr",`Congress or the legislature overrode a veto on ${b.t}`);b.st="law";b.why=`Became law${ov?" over a veto":""}${b.why?"":""}.`;

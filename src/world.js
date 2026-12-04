@@ -12,10 +12,14 @@ function careerOf(m){const out=[],ch=chOf(m),y0=2027+Math.floor(G.n.q/4)-(m.yrs|
  if(ch){const ld=G.ld[ch];if(ld.lead==m.id)out.push([G.n.q-1,`${CHN[ch]} ${LEADN[ch]}`]);else if(ld.min==m.id)out.push([G.n.q-1,`${CHN[ch]} minority leader`]);for(const c of G.cm[ch||"SH"]||[]){if(c.chair==m.id)out.push([G.n.q-1,`Chairs the ${c.nm} committee`]);else if(c.rank==m.id)out.push([G.n.q-1,`Ranking member, ${c.nm}`]);else if(c.mem.includes(m.id)&&out.length<7)out.push([G.n.q-2,`Sits on ${c.nm}`])}}
  (m.car||[]).forEach(e=>out.push([e.q,e.t]));for(const s of G.sto||[])if(s.mid==m.id&&s.lines&&s.lines[0])out.push([s.q||0,s.lines[0].t]);return out.sort((a,b)=>b[0]-a[0]).slice(0,9)}
 function chron(m,t){if(!m||m.P)return;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>8)m.car.shift()}
-// voting record: [quarter, bill id, 1 yes / 0 no]
-function recVote(M,b,yes){for(const m of M){if(m.P)continue;const r=m.vr=m.vr||[];r.push([G.n.q,b.id,m.v===2||m.v===3?m.v:yes.has(m.id)?1:0]);if(r.length>14)r.shift()}}
+// Voting record: rows [quarter, bill id, code, title] with code 1 Yea / 0 Nay / 2 Present / 3 Not Voting (older saves hold 0/1 only). Legislators keep their last 120 roll calls,
+// the player keeps 800 (rows carry the bill title because old bills leave the archive); every person also keeps lifetime totals m.vs=[Yeas,Nays,Present,Not Voting].
+function recVote(M,b,yes){const pm={};for(const m of M){if(!pm[m.p])pm[m.p]=[0,0];if(m.v===1)pm[m.p][0]++;else if(m.v===0)pm[m.p][1]++}
+ for(const m of M){const c=m.v===0||m.v===1||m.v===2||m.v===3?m.v:yes.has(m.id)?1:0,r=m.vr=m.vr||[],vs=m.vs=m.vs||[0,0,0,0];vs[c===1?0:c===0?1:c]++;
+  if(m.P){const t=pm[m.p]||[0,0],maj=t[0]>t[1]?1:t[1]>t[0]?0:-1,u=c>1||maj<0?2:c===maj?1:0;m.vu=m.vu||[0,0];if(u<2)m.vu[u?0:1]++;r.push([G.n.q,b.id,c,String(b.t).slice(0,70),u])}else r.push([G.n.q,b.id,c]);
+  const cap=m.P?800:120;if(r.length>cap)r.splice(0,r.length-cap)}}
 function billBy(id){return G.bills.find(b=>b.id==id)||G.done.find(b=>b.id==id)||(G.arch||[]).find(b=>b.id==id)}
-function recOf(m){const out=[];for(const [q,id,y] of (m.vr||[]).slice().reverse()){const b=billBy(id);if(b)out.push({q,id,y,t:b.t,sp:b.sp,own:b.sp.id==m.id,law:b.st=="law"})}return out}
+function recOf(m){const out=[];for(const [q,id,y,t0,u] of (m.vr||[]).slice().reverse()){const b=billBy(id);if(b)out.push({q,id,y,u,t:b.t,sp:b.sp,own:b.sp.id==m.id,law:b.st=="law",st:b.st});else if(t0)out.push({q,id,y,u,t:t0,sp:null,own:false,law:false,st:"gone"})}return out}
 // ---- Alliances, favors, whip operations, feuds
 const buzzOf=()=>{G.buzz=G.buzz||[];return G.buzz};
 function buzz(k,t,ids){const B=buzzOf();B.unshift({q:G.n.q,k,t,ids:ids||[]});if(B.length>80)B.length=80}
@@ -35,8 +39,8 @@ function worldTick(){platTick();cauTick();G.fav=G.fav||[];G.apH=G.apH||[];G.apH.
  // 2) the opposition whips against your bills
  for(const b of G.bills){if(b.sp.id!=0||b.req||!["committee","calendar"].includes(b.st)||(b.wq&&G.n.q-b.wq<2))continue;const M=members(b.ch),bb=bv(b,b.ver[b.ch]||b.p),opp=M.filter(m=>!m.P&&m.p!=G.me.p&&m.loy>.5).map(m=>({m,v:V(m,bb)})).sort((a,c)=>a.v-c.v)[0];
   if(!opp||opp.v>-.2||hs(b.id,G.n.q+31)>.34)continue;const tgt=M.filter(m=>!m.P&&!(b.cmt&&b.cmt[m.id])&&m.p!=G.me.p&&m.loy<.7).map(m=>({m,v:V(m,bb)})).filter(x=>x.v>-.5&&x.v<.5).sort((a,c)=>Math.abs(a.v)-Math.abs(c.v))[0];
-  if(!tgt)continue;b.wq=G.n.q;b.cmt=b.cmt||{};b.cmt[tgt.m.id]=-1;buzz("whip",`${nm2(opp.m)} is working against “${b.t}” and has pressed ${nm2(tgt.m)} to vote no.`,[opp.m.id,tgt.m.id]);
-  post("sto",{key:"wh"+b.id+"-"+G.n.q,bill:b.id,mid:tgt.m.id,t:`${opp.m.nm} is whipping against “${b.t}”`,body:`${opp.m.nm} (${opp.m.p}) has told ${tgt.m.nm} that a yes vote on your bill will be remembered by the caucus. ${tgt.m.nm} is now leaning no.`,why:"A promise to oppose counts against you until you answer it. Meet them and ask what it would take, or change the bill.",dl:2,opts:[{id:"go",l:"Open the bill"},{id:"ok",l:"Noted"}],pri:3})}
+  if(!tgt)continue;b.wq=G.n.q;b.cmt=b.cmt||{};b.cmt[tgt.m.id]=-1;buzz("whip",`${nm2(opp.m)} is working against “${b.t}” and has pressed ${nm2(tgt.m)} to vote against it.`,[opp.m.id,tgt.m.id]);
+  post("sto",{key:"wh"+b.id+"-"+G.n.q,bill:b.id,mid:tgt.m.id,t:`${opp.m.nm} is whipping against “${b.t}”`,body:`${opp.m.nm} (${opp.m.p}) has told ${tgt.m.nm} that a Yea vote on your bill will be remembered by the caucus. ${tgt.m.nm} is now leaning against it.`,why:"A promise to oppose counts against you until you answer it. Meet them and ask what it would take, or change the bill.",dl:2,opts:[{id:"go",l:"Open the bill"},{id:"ok",l:"Noted"}],pri:3})}
  // 3) feuds between rival members; they last and cost each other votes
  G.fd=G.fd||[];G.fd=G.fd.filter(f=>G.n.q-f.q<12&&who(f.a)&&who(f.b));
  if(G.fd.length<3&&hs(G.n.q,77)<.22){const ch=CHALL[Math.floor(hs(G.n.q,78)*4)];const M=members(ch).filter(m=>!m.P&&m.amb>.55&&m.fd==null);const a=M[Math.floor(hs(G.n.q,79)*M.length)];
@@ -76,7 +80,7 @@ function cauTick(){G.cau=G.cau||[];const ch=pch(),q=G.n.q;if(!ch)return;const M=
 function cauEval(ch){for(const c of G.cau){const L=who(c.lead);if(!L)continue;for(const b of G.bills){if(b.ch!=ch||b.req||!["committee","calendar","floor"].includes(b.st))continue;const P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!bx(bb).iss.has(c.k))continue;
   const v=V(L,bb),s=v>.25?1:v<-.3?-1:0,old=(b.cau&&b.cau[c.id])||0;if(s==old)continue;b.cau=b.cau||{};b.cau[c.id]=s;
   const t=`the ${c.nm} ${s>0?"now backs":s<0?"now opposes":"has withdrawn its position on"} “${b.t}”`;buzz("caucus",`${cauUp(t)}.`,[L.id]);if(b.sp.id==0){digest(`${cauUp(t)}.`);pub("press",s*.2,`The ${c.nm} ${s>0?"backed":"opposed"} your bill`)}}}}
-function cauVote(M,b,yes){if(!M.some(m=>m.P)||!b.cau)return;const y=yes.has(0);for(const c of G.cau||[]){const s=b.cau[c.id];if(!s||!c.mem.includes(0))continue;const L=who(c.lead);if(!L||L.P)continue;const ok=y==(s>0);remember(L,ok?"help":"slight",ok?1.5:-3,ok?`you stood with the ${c.nm} on “${b.t}”`:`you voted against the ${c.nm} on “${b.t}”`,b.id);if(!ok)pub("lead",-.3,`You broke with the ${c.nm}`)}}
+function cauVote(M,b,yes){const me=M.find(m=>m.P);if(!me||me.v>1||!b.cau)return;const y=me.v===1;for(const c of G.cau||[]){const s=b.cau[c.id];if(!s||!c.mem.includes(0))continue;const L=who(c.lead);if(!L||L.P)continue;const ok=y==(s>0);remember(L,ok?"help":"slight",ok?1.5:-3,ok?`you stood with the ${c.nm} on “${b.t}”`:`you voted against the ${c.nm} on “${b.t}”`,b.id);if(!ok)pub("lead",-.3,`You broke with the ${c.nm}`)}}
 function cauJoin(id){const c=(G.cau||[]).find(x=>x.id==id),L=c&&who(c.lead);if(!c||!L||c.mem.includes(0))return;if(G.cap<1){msg="Your schedule is full this quarter.";return render()}
  if(L.rel<0||(L.p!=G.me.p&&L.rel<8&&!(G.plat||[]).includes(c.k))){remember(L,"note",-.5,"you asked to join their caucus before earning their trust",0);msg=`${L.nm} says the caucus is not ready to take you yet; work with its members first.`;return render()}
  G.cap--;c.mem.push(0);remember(L,"help",2,`you joined their ${c.nm}`,0);pub("lead",.4,`You joined the ${c.nm}`);msg=`You joined the ${c.nm}. Its members will lean toward your ${CATS[c.k]} bills, and ${L.nm} will expect you to stand with the caucus on its priorities.`;render()}

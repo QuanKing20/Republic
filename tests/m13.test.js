@@ -67,7 +67,7 @@ test("M13 conversations: the opening lines cite what really happened between you
 test("M13 the History tab renders, filters, searches without re-rendering, and escapes names", () => {
   const g = newGame("OH", "D", 5); idle(g, 12);
   g.run(`alog('law','Fake <img src=x onerror=alert(1)> law',{w:3})`);
-  g.run("tab='History';render()"); const html = g.el("app").innerHTML;
+  g.run("HSUB='world';tab='History';render()"); const html = g.el("app").innerHTML;
   assert.match(html, /The record/); assert.doesNotMatch(html, /<img src=x onerror/);
   g.run("alSet('f','law')"); assert.ok(!/class="alk" title="Courts"/.test(g.el("app").innerHTML));
   g.run("ALF='all';ALQ='';alSearch('zzzz-nothing')"); assert.match(g.el("al-list").innerHTML, /Nothing matches/);

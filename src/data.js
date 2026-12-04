@@ -30,3 +30,9 @@ const DK=[{k:"core",n:"urban core",off:34,tr:.1,inc:.92,pri:["hou","wel","hlt"],
  {k:"farm",n:"farm country",off:-30,tr:-1.1,inc:.84,pri:["inf","hlt","edu"],ind:[0,1],dem:"farm families, small-town workers and an aging population",nm:["Prairie County","Red Hill","Oak Valley","Dry Fork","the Bottomlands"]},
  {k:"resort",n:"retirement and resort communities",off:-12,tr:-.2,inc:1.0,pri:["hlt","hou","inf"],ind:[7,2],dem:"retirees, seasonal workers and second-home owners",nm:["Sandy Point","Lake Haven","Pelican Bay","Summit Springs","Eagle Shore"]}];
 const DSIG=28; // spread of district leans around the state lean: calibrated so chambers resemble real ones (AL House ~ 75% R, CA Senate ~ 80% D), not 100%
+// VETO OVERRIDE AND PASSAGE RULES BY STATE (docs/research/legislative-procedure.md).
+// OVR[state] = [numerator, denominator, basis]; basis "e" = members elected to each chamber, "p" = members present and voting with a quorum.
+// Default is two-thirds of members elected. Majority of members elected: AL AR IN KY TN WV. Three-fifths: DE IL MD NE OH (elected); NC RI (present).
+const OVR={AL:[1,2,"e"],AR:[1,2,"e"],IN:[1,2,"e"],KY:[1,2,"e"],TN:[1,2,"e"],WV:[1,2,"e"],DE:[3,5,"e"],IL:[3,5,"e"],MD:[3,5,"e"],NE:[3,5,"e"],OH:[3,5,"e"],NC:[3,5,"p"],RI:[3,5,"p"]};
+// States whose constitution passes a bill by a majority of members PRESENT (with a quorum); every other state needs a majority of members elected.
+const PASSP={NM:1,WI:1};

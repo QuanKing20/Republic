@@ -145,7 +145,7 @@ function alListH(){const L=alRows().slice(0,120);if(!L.length)return`<p class="m
 function alSet(k,v){if(k=="f")ALF=v;else if(k=="w")ALW=v;else if(k=="s")ALS_=v;render()}
 function alSearch(v){ALQ=v;const e=document.getElementById("al-list");if(e)e.innerHTML=alListH()}
 function alEras(){const A=alInit(),by={};for(const e of A.ev){const y=alYear(e.q);(by[y]=by[y]||{law:0,court:0,elect:0,state:0,n:0}).n++;if(by[y][e.k]!=null)by[y][e.k]++}return Object.keys(by).sort().map(y=>({y:+y,...by[y]}))}
-function vHist(){const A=alInit(),ev=A.ev,you=ev.filter(e=>e.ids.includes(0)).length,sts=Object.keys(G.S).filter(s=>s!=G.home);
+function vHist0(){const A=alInit(),ev=A.ev,you=ev.filter(e=>e.ids.includes(0)).length,sts=Object.keys(G.S).filter(s=>s!=G.home);
  const kinds=[["all","Everything"],...Object.entries(ALK).map(([k,v])=>[k,v[0]])];
  const rec=sts.map(alState).filter(x=>x.m).sort((a,b)=>(b.acts[0]?b.acts[0].q:-1)-(a.acts[0]?a.acts[0].q:-1)).slice(0,10);
  const bl=alBlocs(),eras=alEras().slice(-6);
@@ -177,3 +177,22 @@ function ctxLines(m,b,bb){const out=[],q=G.n.q;let best=null,bw=0;
  const pv=bx(bb).pv,p=posOf(m),s=salOf(m);let ai=-1,sc=0;for(let a=0;a<POLN;a++){const c=Math.abs(pv[a])*s[a]*(.4+Math.abs(p[a])/2);if(c>sc){sc=c;ai=a}}
  if(ai>=0&&sc>.55&&Math.abs(p[ai])>=.8){const side=Math.sign(p[ai])*pv[ai]>0;out.push(side?`On ${POL[ai][1].toLowerCase()} I’ve never hidden where I stand: ${stLab(ai,p[ai]).toLowerCase()}. This bill is on my side of that.`:`On ${POL[ai][1].toLowerCase()} I’ve never hidden where I stand: ${stLab(ai,p[ai]).toLowerCase()}. This bill pulls the other way, and my voters know my record.`)}
  return out.slice(0,2)}
+
+// ---- Your record: votes, bills, laws and what they did, promises, relationships and the milestones of your career (the other half of the History tab)
+let HSUB="me";
+function hSet(v){HSUB=v;render()}
+function vHist(){return`<div class="seg" style="margin-bottom:10px"><label class="${HSUB=="me"?"on":""}" onclick="hSet('me')">Your career</label><label class="${HSUB!="me"?"on":""}" onclick="hSet('world')">The world</label></div>${HSUB=="me"?vRec():vHist0()}`}
+function vRec(){const me=G.me,rec=recOf(me),vs=me.vs||[0,0,0,0],tot=vs[0]+vs[1]+vs[2]+vs[3],vu=me.vu||[0,0],att=tot?Math.round(100*(tot-vs[3])/tot):null,un=vu[0]+vu[1]?Math.round(100*vu[0]/(vu[0]+vu[1])):null;
+ const mine=[...G.bills,...G.done,...(G.arch||[])].filter(b=>b.sp&&b.sp.id==0&&!b.req),laws=(me.acc||[]).slice().reverse(),snap=s=>(G.snap||[]).find(x=>x.t==s.t&&x.q==s.q),k=G.rep||{k:0,b:0};
+ const tile=(v,l)=>`<div style="text-align:center;min-width:90px"><b class="big" style="display:block">${v}</b><small class="m">${l}</small></div>`,off=typeof OFFN=="function"?OFFN():"Legislator";
+ const rv=rec.slice(0,14).map(r=>`<div class="vr"><b class="${r.y==1?"y":"nn"}">${["NAY","YEA","PRESENT","NOT VOTING"][r.y]||"NAY"}</b><span style="flex:1">${esc(r.t)}${r.own?" <small class='m'>(your bill)</small>":""}</span><small class="m">${r.u===0?"against your party · ":""}${r.st=="law"?"became law · ":r.st=="dead"?"failed · ":""}${qlab(r.q)}</small></div>`).join("");
+ const lw=laws.length?laws.map(a=>{const s=snap(a),r=s&&s.res,ln=r?`Six quarters on: unemployment ${sg(r.du)} points against the national trend, poverty ${sg(r.dp)}, housing costs ${sg(r.dh)}.`:s?`Voters will weigh its effects around ${qlab(s.q+6)}.`:"";return`<div class="n"><b>${esc(a.t)}</b> <small class="m">${qlab(a.q)} · ${CHN[a.ch]||""}</small>${ln?`<br><small class="m">${ln}</small>`:""}</div>`}).join(""):"<p class='m'>No bill of yours has become law yet. Bills move when the chair likes them, the leader schedules them and the votes are there.</p>";
+ const all=CHALL.flatMap(members).filter(m=>!m.P),ally=all.filter(m=>m.rel>15).sort((a,b)=>b.rel-a.rel).slice(0,4),foe=all.filter(m=>m.rel<-15).sort((a,b)=>a.rel-b.rel).slice(0,4);
+ const pl=m=>`<button class="k s" onclick="openPro(${m.id})" style="display:flex;gap:9px;align-items:center;margin:3px 6px 3px 0">${portrait(m,34)}<span style="text-align:left"><b>${esc(m.nm)}</b><br><small class="m">${m.p} · ${m.rel>0?"+":""}${Math.round(m.rel)}</small></span></button>`;
+ const ms=[...(G.ms||[]).map(x=>[x.q,x.t]),...(me.car||[]).map(x=>[qlab(x.q),x.t])].slice(-14).reverse();
+ return`<div class="c"><h3>${ic("quill",14)} ${esc(me.nm)}: your record</h3><p class="m" style="margin:0 0 8px">${esc(off)} · ${Math.floor(G.yrs||0)} year${Math.floor(G.yrs||0)==1?"":"s"} in public life · ${mine.length} bill${mine.length==1?"":"s"} introduced.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 4px">${tile(laws.length,"laws enacted")}${tile(tot,"roll calls")}${tile(att==null?"–":att+"%","attendance")}${tile(un==null?"–":un+"%","with your party")}${tile(k.k+" / "+k.b,"promises kept / broken")}</div></div>
+ <div class="cols"><div><div class="c"><h3>Voting record</h3><p class="m" style="margin:0 0 6px">Yeas ${vs[0]}, Nays ${vs[1]}, Present ${vs[2]}, Not Voting ${vs[3]}. The most recent roll calls first.</p>${rv||"<p class='m'>No roll calls yet. Your votes will be recorded here for as long as you serve.</p>"}</div>
+ <div class="c"><h3>Laws you sponsored</h3>${lw}</div></div>
+ <div><div class="c"><h3>Allies and rivals</h3><p class="m" style="margin:0 0 4px">People who would help you, and people who would not. Open a name to see why.</p><b class="m">Allies</b><div style="display:flex;flex-wrap:wrap">${ally.map(pl).join("")||"<small class='m'>None yet. Talk to colleagues about their bills.</small>"}</div><b class="m">Rivals</b><div style="display:flex;flex-wrap:wrap">${foe.map(pl).join("")||"<small class='m'>No one holds a grudge yet.</small>"}</div></div>
+ <div class="c"><h3>Career timeline</h3>${ms.length?ms.map(x=>`<div class="n"><small class="m">${esc(String(x[0]))}</small> ${esc(x[1])}</div>`).join(""):"<p class='m'>Your career is just beginning.</p>"}</div></div></div>`}

@@ -7,7 +7,7 @@ const LK={
  eye:[["#5a3a22","Brown"],["#2a1b12","Dark"],["#7a6030","Hazel"],["#3f7a50","Green"],["#4a7aa8","Blue"],["#7a8794","Gray"]],
  cloth:[["#1f2c4a","Navy"],["#2b2f38","Charcoal"],["#15171c","Black"],["#5a1f2a","Burgundy"],["#1f3f33","Forest"],["#8a735a","Tan"],["#6b7280","Slate"],["#2f5d9e","Blue"],["#a8392f","Red"],["#d8cdb2","Cream"]],
  faces:["Oval","Round","Square","Long","Heart"],eyes:["Almond","Round","Narrow","Wide","Hooded"],brows:["Soft","Straight","Arched","Thick","Thin"],noses:["Narrow","Medium","Broad"],mouths:["Neutral","Warm smile","Serious"],
- hairs:["Bald","Crop","Side part","Buzz cut","Slicked back","Curls","Afro","Bob","Long straight","Long waves","Updo","Ponytail"],
+ hairs:["Bald","Crop","Side part","Buzz cut","Slicked back","Curls","Afro","Bob","Long straight","Long waves","Updo","Ponytail","Short fade","Pixie cut","Shoulder layers","Locs"],
  facial:["Clean-shaven","Stubble","Moustache","Goatee","Short beard","Full beard"],
  clothes:["Suit and tie","Blazer and blouse","Cardigan","Open collar","Vest","Turtleneck"],glasses:["None","Round","Rectangular","Half-rim"],accs:["None","Flag pin","Pearls","Earrings","Ribbon"],
  bgs:["Navy","Capitol","Flag","Library","Sage"],gender:["Feminine","Neutral","Masculine"]
@@ -25,7 +25,9 @@ function lkRand(seed,g){const r=k=>hs(seed,k+200),n=(k,m)=>Math.floor(r(k)*m),gd
  return{g:gd,sk,face:n(6,5),eyes:n(7,5),eyeC:r(8)<.5?n(9,2):n(9,6),brows:n(10,5),nose:n(11,3),mouth:n(12,3),hair:gd==0?[1,2,2,4,5,7,7,8,9,10,11][n(13,11)]:gd==1?[1,2,4,5,7,8,9][n(13,7)]:[1,1,2,2,3,4,4,5,6,0][n(13,10)],hairC,facial:gd==2&&r(14)<.34?1+n(15,5):0,
   cloth:gd==0?[1,1,2,5,1][n(16,5)]:[0,0,0,3,4,5][n(16,6)],clothC:[0,1,2,3,4,6,7][n(17,7)],glasses:r(18)<.28?1+n(19,3):0,acc:gd==0&&r(20)<.5?[2,3,1,4][n(21,4)]:r(22)<.2?1:0,bg:n(23,5),gr:+r(24).toFixed(2),age:40}}
 const lkFace=s=>[{w:46,jw:40,cw:15,t:46,y:164,d:6},{w:52,jw:49,cw:25,t:50,y:158,d:3},{w:50,jw:49,cw:31,t:48,y:160,d:-1},{w:42,jw:37,cw:15,t:42,y:172,d:6},{w:48,jw:34,cw:10,t:46,y:168,d:6}][s%5];
-function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,uid="k"+a.sk+"_"+a.hairC+"_"+(a.bg),S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,
+// Gradient ids must be unique per rendered face: two faces on one page (or one person at two ages) sharing ids would borrow each other's colors.
+const lkHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,uid="k"+lkHash(JSON.stringify([a,Math.round(age),o.p])),S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,
   grey=lkClamp((age-38)/34+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
   cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.35),ec=LK.eye[a.eyeC%6][0],P=o.p,tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
   w=f.w*(fem?.93:mas?1.04:1),jw=f.jw*(fem?.88:mas?1.1:1),cw=f.cw*(fem?.85:mas?1.1:1),t=f.t,cy=f.y,cdp=f.d,cx=100,sh=lkBlend(S[2],"#000000",.0);
@@ -75,6 +77,9 @@ function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.a
  // ---- wrinkles with age
  const wr=lkClamp((age-42)/40,0,1);
  if(wr>.02)s+=`<g stroke="${S[2]}" stroke-width="1.2" fill="none" opacity="${(.2+.5*wr).toFixed(2)}" stroke-linecap="round"><path d="M${100-w*.62} 66Q100 ${61-wr*2} ${100+w*.62} 66"/>${wr>.25?`<path d="M${100-w*.55} 72Q100 ${69-wr*2} ${100+w*.55} 72"/>`:""}<path d="M${100-w*.72} ${ey+8}q-5 5-3 12M${100+w*.72} ${ey+8}q5 5 3 12"/>${wr>.4?`<path d="M${100-18} ${ey+30}q-4 12 2 24M${100+18} ${ey+30}q4 12-2 24"/>`:""}</g>`;
+
+ // deeper aging: under-eye bags, nasolabial folds, jowls, a third forehead line and neck creases
+ if(wr>.22){const o2=(.18+.5*wr).toFixed(2);s+=`<g fill="none" stroke="${S[2]}" stroke-linecap="round" opacity="${o2}"><path d="M${100-w*.43-9} ${ey+9}q9 5 18 0M${100+w*.43-9} ${ey+9}q9 5 18 0" stroke-width="1"/><path d="M${100-21} ${ey+24}q-5 11-3 22M${100+21} ${ey+24}q5 11 3 22" stroke-width="1.5"/>${wr>.4?`<path d="M${100-w*.5} 79Q100 ${76-wr*2} ${100+w*.5} 79" stroke-width="1"/><path d="M${100-nw} 162Q100 168 ${100+nw} 162" stroke-width="1.2"/>`:""}</g><path d="M${100-jw+3} ${cy-18}Q${100-cw-6} ${cy+2} ${100-cw+2} ${cy+3}M${100+jw-3} ${cy-18}Q${100+cw+6} ${cy+2} ${100+cw-2} ${cy+3}" fill="none" stroke="${S[2]}" stroke-width="2.4" opacity="${(wr*.45).toFixed(2)}" stroke-linecap="round"/>`}
  // ---- nose, mouth
  const nz=[8,10.5,14][a.nose%3];
  s+=`<path d="M${100-2.2} ${ey+4}Q${100-3} ${ey+20} ${100-nz*.55} ${ey+26}Q100 ${ey+31} ${100+nz*.55} ${ey+26}Q${100+3} ${ey+20} ${100+2.2} ${ey+4}" fill="none" stroke="${S[2]}" stroke-width="2.4" stroke-linecap="round" opacity=".62"/><path d="M${100-nz*.5} ${ey+27}Q100 ${ey+31} ${100+nz*.5} ${ey+27}" stroke="${lkBlend(S[2],"#000000",.3)}" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"/>`;
@@ -109,14 +114,19 @@ function lkSvg(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.a
   `<path d="M${100-w-8} 150C${100-w-12} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+12} 54 ${100+w+8} 150Q${100+w+2} 100 ${100+w*.1} ${hy+10}Q${100-w*.4} 82 ${100-w+6} 90Q${100-w-4} 120 ${100-w-8} 150Z" fill="url(#hr${uid})"/>`,
   `<path d="M${100-w-10} 190C${100-w-14} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+14} 54 ${100+w+10} 190Q${100+w+2} 100 100 ${hy+12}Q${100-w-2} 100 ${100-w-10} 190Z" fill="url(#hr${uid})"/>`,
   `<path d="M${100-w-2} 92C${100-w-6} 48 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+6} 48 ${100+w+2} 92Q${100+w-8} 62 100 ${hy+6}Q${100-w+8} 62 ${100-w+2} 92Z" fill="url(#hr${uid})"/><path d="M${100-w+6} 70Q100 ${hy+2} ${100+w-6} 70" stroke="${hh}" stroke-width="1.6" fill="none" opacity=".5"/>`,
-  `<path d="M${100-w-2} 94C${100-w-6} 48 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+6} 48 ${100+w+2} 94Q${100+w-8} 60 100 ${hy+8}Q${100-w+8} 60 ${100-w+2} 94Z" fill="url(#hr${uid})"/>`][gnd]||"";
+  `<path d="M${100-w-2} 94C${100-w-6} 48 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+6} 48 ${100+w+2} 94Q${100+w-8} 60 100 ${hy+8}Q${100-w+8} 60 ${100-w+2} 94Z" fill="url(#hr${uid})"/>`,
+  `<path d="M${100-w+2} 86C${100-w-1} 56 ${100-w*.4} ${hy-14} ${100+w*.2} ${hy-15}C${100+w*.8} ${hy-14} ${100+w+1} 58 ${100+w-2} 86Q${100+w-5} 64 100 ${hy+2}Q${100-w+5} 64 ${100-w+2} 86Z" fill="url(#hr${uid})"/><path d="M${100-w+1} 94Q${100-w-3} 74 ${100-w+2} 84L${100-w+8} 98ZM${100+w-1} 94Q${100+w+3} 74 ${100+w-2} 84L${100+w-8} 98Z" fill="${hc}" opacity=".4"/>`,
+  `<path d="M${100-w-1} 98C${100-w-6} 48 ${100-w*.4} ${hy-9} ${100+w*.1} ${hy-10}C${100+w*.7} ${hy-10} ${100+w+6} 52 ${100+w+1} 98Q${100+w-4} 76 ${100+w*.45} ${hy+10}Q${100-w*.05} ${hy+20} ${100-w+12} 80Q${100-w+4} 90 ${100-w-1} 98Z" fill="url(#hr${uid})"/>`,
+  `<path d="M${100-w-8} 174C${100-w-13} 54 ${100-w*.5} ${hy-8} 100 ${hy-8}C${100+w*.5} ${hy-8} ${100+w+13} 54 ${100+w+8} 174Q${100+w+3} 168 ${100+w-6} 176Q${100+w} 110 ${100+w*.4} ${hy+12}Q${100-w*.3} 86 ${100-w+6} 96Q${100-w} 150 ${100-w+6} 176Q${100-w-3} 168 ${100-w-8} 174Z" fill="url(#hr${uid})"/>`,
+  `<path d="M${100-w-5} 100C${100-w-9} 46 ${100-w*.4} ${hy-14} 100 ${hy-14}C${100+w*.4} ${hy-14} ${100+w+9} 46 ${100+w+5} 100Q${100+w-6} 70 100 ${hy+4}Q${100-w+6} 70 ${100-w-5} 100Z" fill="url(#hr${uid})"/>${[-.9,-.55,-.2,.2,.55,.9].map(k=>`<path d="M${100+w*k} ${hy+6}Q${100+w*k*1.05} ${hy-8} ${100+w*k*.9} ${hy-14}" stroke="${hh}" stroke-width="2.4" fill="none" opacity=".5"/>`).join("")}`][gnd]||"";
  s+=front;
+ if(hv>0&&hv!=3&&hv!=6){const hy2=hy,sg=[-.55,-.2,.2,.55].map(i=>`<path d="M${100+w*i*1.25} ${hy2+16}Q${100+w*i*.85} ${hy2+1} ${100+w*i*.35} ${hy2-6}"/>`).join(""),sd=hv==8||hv==9||hv==14?[-1,1].map(k=>`<path d="M${100+k*(w+3)} 104Q${100+k*(w+6)} 140 ${100+k*(w+4)} 166"/>`).join(""):"";s+=`<g fill="none" stroke="${hh}" stroke-width="1.4" stroke-linecap="round" opacity=".34">${sg}${sd}</g><path d="M${100-w+4} ${hy2+14}Q100 ${hy2+4} ${100+w-4} ${hy2+14}" fill="none" stroke="#000" stroke-width="5" opacity=".06"/>`}
  if(hv==0&&age>45&&a.g!=0)s+=`<path d="M${100-w+2} 86Q${100-w} 66 ${100-w*.6} 58M${100+w-2} 86Q${100+w} 66 ${100+w*.6} 58" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>`;
  // ---- glasses
  const gl=a.glasses;if(gl){const gx=[ex[0],ex[1]],gw=gl==1?13:15,gh=gl==1?13:10.5,fr=gl==3?"#6a5a3a":"#222a35";s+=`<g fill="rgba(180,210,240,.12)" stroke="${fr}" stroke-width="2.2">${gx.map(x=>gl==1?`<circle cx="${x}" cy="${ey}" r="${gw}"/>`:`<rect x="${x-gw}" y="${ey-gh+1}" width="${gw*2}" height="${gh*2-2}" rx="${gl==2?4:6}"${gl==3?` stroke-dasharray="${gw*2+gh} ${gw+gh*2}"`:""}/>`).join("")}</g><path d="M${ex[0]+gw} ${ey}Q100 ${ey-4} ${ex[1]-gw} ${ey}M${ex[0]-gw} ${ey-1}L${100-w-3} ${ey-3}M${ex[1]+gw} ${ey-1}L${100+w+3} ${ey-3}" stroke="${fr}" stroke-width="2" fill="none"/><path d="M${ex[0]-6} ${ey-6}l5 -2M${ex[1]-6} ${ey-6}l5 -2" stroke="#fff" stroke-width="1.4" opacity=".5" stroke-linecap="round"/>`}
  // soft vignette
  s+=`<rect width="200" height="240" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10"/>`;
- const h=Math.round(sz*1.2);return`<svg class="pt ${o.cls||""}" width="${sz}" height="${h}" viewBox="10 12 180 216" role="img" aria-label="${esc(o.nm?"Portrait of "+o.nm:"Portrait")}">${s}</svg>`}
+ const h=Math.round(sz*1.2);return`<svg class="pt ${o.cls||""}" width="${sz}" height="${h}" viewBox="24 14 152 188" role="img" aria-label="${esc(o.nm?"Portrait of "+o.nm:"Portrait")}">${s}</svg>`}
 // ---- who looks like what: the player's chosen look, or a stable one derived from an NPC's id
 const lkCache=new Map();
 function lookOf(m){if(m.P&&m.app)return m.app;if(m.ap2)return m.ap2;const id=m.id||0,k=id+(isF(m)?"f":"m");let a=lkCache.get(k);if(!a){a=lkRand(id*7+13,isF(m)?0:2);lkCache.set(k,a)}return a}
