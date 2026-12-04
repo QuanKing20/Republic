@@ -64,7 +64,7 @@ function fund(){if(G.cap<1){msg="Your schedule is full this quarter.";return ren
 function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEach(m=>{if(!m.P&&m.p!=me.p)remember(m,'sw',-6*(.5+m.loy),'you switched parties',0)});news(`${me.nm} switches to the ${me.p=="D"?"Democratic":"Republican"} Party`,"Former colleagues call it opportunism and trust drops, most among loyal partisans. The new caucus is wary but welcomes the vote.");render()}
 function res(){G.off=-1;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
 function an(){const h=G.S[G.home],ch=ICH||introOpts()[0],fed=FEDQ(ch||""),r=parse(TXT,h,fed);
- if(!fed){const t=r.P.filter(p=>p.t=="tariff");if(t.length){r.P=r.P.filter(p=>p.t!="tariff");for(const p of t)r.bad.push({c:D(p,h),why:"only Congress and the President can set tariffs; a state legislature cannot"})}}
+ if(!fed){const FO=["tariff","immig","defense"],t=r.P.filter(p=>FO.includes(p.t));if(t.length){r.P=r.P.filter(p=>!FO.includes(p.t));for(const p of t)r.bad.push({c:D(p,h),why:p.t=="immig"?"only Congress can set immigration levels; a state legislature cannot":p.t=="defense"?"only Congress and the President set defense spending; a state legislature cannot":"only Congress and the President can set tariffs; a state legislature cannot"})}}
  const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}DR={...r,A,B,fed,rng,bid:G.bid++,ch};render()}
 function intro(){const d=DR;if(!d||!d.P.length)return;const opts=introOpts(),ch=d.ch||opts[0];
  if(!opts.length){msg="You hold no office with lawmaking powers; win a seat first.";return render()}

@@ -35,6 +35,11 @@ function seg1(c,dir,cur){ // one segment -> {P:[],W:[],bad?}
  if(NEG.test(c)&&!(/\brents?\b/.test(c)&&/\b(increases?|hikes?|growth)\b/.test(c)&&/\b(ban|bans|prohibit\w*|forbid\w*|outlaw\w*|stop|prevent\w*)\b/.test(c)&&!/\b(not|never|no longer|without|except|unless)\b/.test(c)))return fail("negated or prohibitive instructions are not modeled; say what the law should do (e.g. cut, cap, repeal)");
  const hv=DN.test(c)||UP.test(c);let verb=DN.test(c)?-1:UP.test(c)?1:0;if(!verb)verb=dir;const dn=verb<0,zr=ZERO.test(c),to=/\bto\s+\$?\d/.test(c);
  const el=elOf(c);if(el.c)c=el.c;const ctx={cur,el,dn,zr,to,dir,hv},has=r=>r.test(c);
+
+ if(/\b(defense|defence|military|armed forces|pentagon)\b/.test(c)&&/\b(spending|budget|funding|appropriations?)\b/.test(c)){ // federal: the filing step rejects it at state level
+  const pc=pctOf(c);if(!pc||!pc.v||!pc.rel)return fail("no size given for the defense change (for example “raise defense spending by 10 percent”)");return{P:[{t:"defense",d:+(dn?-pc.v:pc.v).toFixed(1)}],W:[]}}
+ if(/\b(immigration|immigrants?|visas?|green cards?|refugees?)\b/.test(c)){ // federal: the filing step rejects it at state level
+  const pc=pctOf(c);if(!pc||!pc.v)return fail("no size given for the immigration change (for example “raise legal immigration by 20 percent”)");return{P:[{t:"immig",d:+(dn?-pc.v:pc.v).toFixed(1)}],W:[]}}
  if(/\b(tariffs?|import dut(?:y|ies)|duties on imports|customs dut(?:y|ies))\b/.test(c)){ // trade policy is federal; the filing step rejects it at state level
   const pc=pctOf(c);if(!pc||!pc.v)return fail("no size given for the tariff change (for example “raise tariffs by 5 points”)");return{P:[{t:"tariff",d:+(dn?-pc.v:pc.v).toFixed(1)}],W:[]}}
  if(/\bcontractors?\b/.test(c)&&/\b(wage|wages|paid|pay)\b/.test(c)){ // narrow: only workers on government contracts; never silently the general minimum wage

@@ -34,6 +34,18 @@ PROV.tariff={sup:"full",val:(p,x)=>{const nv=(x.tar||0)+p.d;if(Math.abs(p.d)>25)
  on:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.tar=cl((G.F.tar||0)+it.p.d,-2.5,45)},off:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.tar=cl((G.F.tar||0)-it.p.d,-2.5,45)},
  tk:(s,it)=>{if(s===G.S[G.home]){it.out.rate=+(G.n.tf||0).toFixed(1);it.out.retaliation=+(G.n.rt||0).toFixed(2)}},
  msg:(p,s,A,B)=>`A ${p.d>0?"higher":"lower"} tariff ${p.d>0?"shields import-competing industries and raises customs revenue, but":"lowers prices and import costs, but exposes"} ${p.d>0?"raises prices, invites retaliation against exporters and makes inputs dearer":"protected industries"}. Here: pay ${sg(B.w-A.w)}k, unemployment ${sg(B.u-A.u)} points.`};
+// Immigration: a FEDERAL provision. Legal immigration levels (G.F.imm, percent change from today's level, smoothed into G.n.im) scale net migration in every state (econ.js), so wages, housing, tax receipts and population respond.
+PROV.immig={sup:"full",val:(p,x)=>{const nv=(x.imm||0)+p.d;if(Math.abs(p.d)>100)return"legal immigration may not change by more than 100 percent in one provision";if(nv<-100||nv>200)return"immigration levels in one bill may not total below −100 or above +200 percent of today’s";x.imm=nv;return null},lean:p=>p.d>0?-.4:.4,stat:()=>0,
+ desc:p=>`${p.d>0?"raise":"cut"} legal immigration levels by ${Math.abs(p.d)} percent`,
+ on:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.imm=cl((G.F.imm||0)+it.p.d,-100,200)},off:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.imm=cl((G.F.imm||0)-it.p.d,-100,200)},
+ tk:(s,it)=>{if(s===G.S[G.home])it.out.level=+((G.n.im||0)).toFixed(1)},
+ msg:(p,s,A,B)=>`${p.d>0?"More newcomers fill jobs, raise demand for housing and widen the tax base, but compete with some workers for wages and strain local services":"Fewer newcomers tighten the labor market and ease housing demand, but slow population growth and the tax base"}. Here: pay ${sg(B.w-A.w)}k, unemployment ${sg(B.u-A.u)} points, population ${sg((B.pop/A.pop-1)*100)}%.`};
+// Defense: a FEDERAL provision. It moves the defense spending index (G.F.dfx), which builds readiness (G.fr.rd, foreign.js) and costs money in the federal ledger.
+PROV.defense={sup:"full",val:(p,x)=>{const nv=(x.dfx||0)+p.d;if(Math.abs(p.d)>40)return"defense spending may not change by more than 40 percent in one provision";if(Math.abs(nv)>60)return"defense changes in one bill may not total more than 60 percent";x.dfx=nv;return null},lean:p=>p.d>0?.4:-.4,stat:()=>0,
+ desc:p=>`${p.d>0?"raise":"cut"} defense spending by ${Math.abs(p.d)} percent`,
+ on:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.dfx=cl(G.F.dfx*(1+it.p.d/100),.6,1.9)},off:(s,it)=>{if(it.fed&&s===G.S[G.home]&&G.F)G.F.dfx=cl(G.F.dfx/(1+it.p.d/100),.6,1.9)},
+ tk:(s,it)=>{if(s===G.S[G.home]&&G.F)it.out.index=+G.F.dfx.toFixed(2)},
+ msg:(p,s,A,B)=>`${p.d>0?"More defense spending builds readiness and deters crises over several years, and raises federal borrowing unless offset":"Less defense spending saves federal money, but readiness slowly erodes and crises can become more dangerous"}. It does not change this state's economy directly; contractors and bases feel it through federal outlays.`};
 const D=(p,s,f)=>PROV[p.t].desc(p,f?natView(s):s)+(p.aud?", with audits and enforcement":"");
 // ---- enacted-law engine
 function mkLaw(id,title,P,now,dl){return{id,title,q:now,st:"active",items:P.map(p=>{const start=now+(p.dl??dl??0);let len=p.len;

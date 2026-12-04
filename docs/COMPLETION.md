@@ -34,3 +34,11 @@ Priority order: core political career first. "Evidence" names the test or playte
 M16 additional fixes: header no longer labels independents as Democrat or Republican; Energy tab shows the inherited grid before the first quarter (computed on a copy, game state untouched); voting record has search and filters (title, Yea/Nay/Present/Not Voting, against party, own bills, became law). Interaction audit (found and fixed: the 30-year stress test broke committee chairs; Energy map crashed before the first quarter; two narrow-screen overflows): `tools/audit-m16.js` (all tabs, three sizes, repeated clicks), results in `qa/screenshots/m16/audit/audit.txt`.
 
 Status changes are recorded in DEVELOPMENT.md with the date.
+
+## M17 additions
+| System | Status | Done (with evidence) | Open acceptance items |
+| --- | --- | --- | --- |
+| House and Senate floor procedure | In progress | Suspension of the rules (two thirds, 40 minutes, no amendments) versus special rule (majority); a failed suspension returns under a rule; readings language in state chambers; research in `docs/research/legislative-procedure.md`; `tests/m16c.test.js` | Rules Committee special rules are not separate recorded votes; Senate unanimous-consent passage and holds; state-by-state reading rules still search-level |
+| Immigration | In progress, now a real federal lever | `PROV.immig` changes net migration in all states; bill desk, state rejection, votes through beliefs, repeal; `tests/m17.test.js`; `docs/research/foreign-defense-immigration.md` | One national lever: no enforcement, asylum or unauthorized immigration; no per-state allocation |
+| Defense and foreign affairs | In progress, first real model | `PROV.defense`; readiness, allied confidence, world tension; crisis stories with presidential decisions that act on debt, supply shock and opinion; never consumes random streams; `tests/m17.test.js` | No named countries or wars, war powers votes, treaties or foreign aid; crisis story not yet played graphically as President |
+| Healthcare and education | Not yet extended | State spending, Medicaid and school programs exist from earlier milestones | Federal health insurance design; outcomes beyond spending |
