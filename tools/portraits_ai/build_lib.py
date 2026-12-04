@@ -1,10 +1,14 @@
 """Assembles the shipped portrait library.
-
-  python3 build_lib.py index   <identities.json> <finished_dir> <out_index.js>
-The identity list is written by hand-review: {"id": {"spec": {...}, "bands": {"0":"file.png"...}}}. Only identities with at least one finished band ship."""
+  python3 build_lib.py bases <specs.json> <png_dir> <curation.json> <out_bases.json>   accepted bases, as input for age_specs.py
+  python3 build_lib.py index <identities.json> <finished_dir> <out_index.js>            writes assets/portraits/index.js
+identities.json is {"id": {"spec": {...}}}; only identities with at least one finished image ship."""
 import json, os, sys
 def main():
     cmd = sys.argv[1]
+    if cmd == "bases":   # build_lib.py bases <specs.json> <png_dir> <curation.json> <out.json>: the accepted bases, for age_specs.py
+        specs = {s["id"]: s for s in json.load(open(sys.argv[2]))}; cur = json.load(open(sys.argv[4]))
+        out = [{"id": k, "png": os.path.join(sys.argv[3], k + ".png"), "spec": specs[k]} for k, v in cur.items() if v["ok"] and k in specs]
+        json.dump(out, open(sys.argv[5], "w"), indent=1); print(len(out), "bases"); return
     if cmd == "index":
         ids = json.load(open(sys.argv[2])); fin = sys.argv[3]; out = []
         for i, v in ids.items():
