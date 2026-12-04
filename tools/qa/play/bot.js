@@ -15,7 +15,7 @@ class Bot {
     this.g = load(); this.errors = []; this.seenErr = new Set(); this.col = new D.Collector();
     this.m = { quarters: 0, office: [], elections: [], bills: { filed: 0, enacted: 0, died: 0, tried: 0 }, decisions: { n: 0, multi: 0, kinds: {} }, idleSlots: 0, slotQuarters: 0, texts: [], actions: {}, reach: {}, ladder: {}, stuck: [] };
     this.trace = []; this.lastEn = null; this.lastOff = null;
-    try { this.g.run(`newGame(${JSON.stringify(this.cfg)})`); this.g.run("render=function(){}"); }
+    try { if (this.cfg.age) this.cfg.app = this.g.run(`lkRand(${+this.cfg.sd || 1},0)`); this.g.run(`newGame(${JSON.stringify(this.cfg)})`); this.g.run("render=function(){}"); }
     catch (e) { this.exception("newGame", e); this.dead = true; }
   }
   repro(extra) { return { ...this.cfg, start: this.cfg.start, label: this.label, controlled: this.controlled, ...(extra || {}) }; }
@@ -64,6 +64,31 @@ class Bot {
     const ok = this.call("draft", `(()=>{TXT=${JSON.stringify((title ? "Title: " + title + "\n" : "") + text)};if(typeof dfSplit=="function")dfSplit();G.cap=Math.max(G.cap,1);tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()`);
     this.m.bills.tried++; if (ok) this.m.bills.filed++; return !!ok;
   }
+  /** work the votes on the player's own bills the way a player would: meet the nearest swing members, accept the fix that wins them, ask for a commitment, or trade.
+   *  Uses only talk()/cvAct(); returns how many conversations were held. */
+  negotiate(maxTalks = 3) {
+    const targets = this.call("neg-scan", `(()=>{const o=[];for(const b of G.bills){if(b.sp.id!=0||b.req||b.st=="dead"||b.st=="law"||b.st=="exec")continue;const P=b.ver[b.ch]||b.p,bb=bv(b,P);
+      const ok=m=>m&&!m.P&&!(b.cmt&&b.cmt[m.id]>0)&&(!G.met||G.met[m.id]!=G.n.q),gate=b.st=="committee"?who((cmte(b.ch,b.cm)||{}).chair):G.ld[b.ch]&&who(G.ld[b.ch].lead);
+      if(ok(gate)&&gate.p!=G.me.p||ok(gate)&&V(gate,bb)<.3)o.push({bid:b.id,mid:gate.id,v:V(gate,bb),gate:1});
+      const M=members(b.ch).filter(ok);const sc=M.map(m=>[m.id,V(m,bb)]).filter(x=>x[1]<=.3&&x[1]>-.9).sort((a,c)=>c[1]-a[1]).slice(0,${maxTalks});
+      for(const x of sc)if(!o.some(y=>y.mid==x[0]&&y.bid==b.id))o.push({bid:b.id,mid:x[0],v:x[1]})}return o.slice(0,${maxTalks})})()`) || [];
+    let n = 0;
+    for (const t of targets) {
+      if (this.call("neg-slot", "G.cap")<1) { const rel = this.call("neg-rel", `(who(${t.mid})||{}).rel||0`); if (rel < 30) break; }
+      this.call("talk", `talk(${t.mid},${t.bid})`);
+      const opts = this.call("cv", "G.cv&&G.cv.opts?G.cv.opts.map(o=>o.id):[]") || [];
+      const pick = opts.find(o => o.startsWith("fix:")) || (opts.includes("ask") ? "ask" : null) || (opts.includes("trade") ? "trade" : null) || (opts.includes("thanks") ? "thanks" : null) || (opts.includes("leave") ? "leave" : null);
+      if (pick) { this.act("negotiate:" + pick.split(":")[0], `cvAct(${JSON.stringify(pick)})`); this.m.neg = this.m.neg || { talks: 0, deals: 0 }; this.m.neg.talks++; if (pick.startsWith("fix:") || pick === "ask" || pick === "trade") this.m.neg.deals++; n++; }
+      this.call("cvclose", "G.cv=null");
+    }
+    return n;
+  }
+  /** raise money and collect petition signatures until the office's ballot-access requirement is met; returns {ready, why} */
+  prepare(key) {
+    return this.call("prepare", `(()=>{const b=balOf(G.home,${JSON.stringify(key)}),r={fee:b.fee||0,sig:b.sig||0};
+      let guard=0;while(G.cap>=1&&guard++<4){if(b.sig&&((G.me.pet||{})[${JSON.stringify(key)}]||0)<b.sig){balDrive(${JSON.stringify(key)});continue}if(b.fee&&G.cash<b.fee){fund();continue}break}
+      r.ready=(b.sig&&((G.me.pet||{})[${JSON.stringify(key)}]||0)>=b.sig)||(b.fee&&G.cash>=b.fee)||(!b.sig&&!b.fee);return r})()`);
+  }
   /** run for the next office up the ladder if legally open now */
   climb(order = ["pres", "gov", "uss", "ush", "ss", "seat"]) {
     const r = this.call("climb", `(()=>{const nx=NEXTY();for(const k of ${JSON.stringify(order)}){const a=avail(k,nx);if(a.ok&&!eligP(k)&&filingOpen()){const was=G.run;setRun(k);return{k,ok:G.camp&&!G.camp.dead&&G.camp.k==k}}}return null})()`);
@@ -80,15 +105,16 @@ class Bot {
     const en = this.call("en", "G.en&&{yr:G.en.yr,pl:G.en.pl,w:G.en.w,k:G.en.k,t:G.en.title,none:G.en.none,seen:G.en.seen}");
     if (en && en.yr && (!this.lastEn || this.lastEn.yr !== en.yr || this.lastEn.k !== en.k)) { this.lastEn = en; if (en.pl) this.m.elections.push({ yr: en.yr, office: en.k, title: en.t, won: en.w === this.cfg.nm, q: s.q }); if (!en.seen) this.call("enClose", "(()=>{try{enSkip();enClose()}catch(e){}})()"); }
     // opportunity tracking for the ladder (is each rung ever open, and why not)
-    const lad = this.call("ladder", `(()=>{const o={};for(const k of ["seat","ss","ush","uss","gov","pres"]){let a,l;try{a=avail(k,NEXTY());l=legal(k)}catch(e){continue}o[k]={ok:!!a.ok,legal:!!l.ok,why:a.ok?(l.ok?"":l.bar||""):a.why||""}}return o})()`) || {};
-    for (const [k, v] of Object.entries(lad)) { const L = this.m.ladder[k] || (this.m.ladder[k] = { open: 0, legal: 0, seen: 0, why: {} }); L.seen++; if (v.ok) L.open++; if (v.ok && v.legal) L.legal++; if (!v.ok || !v.legal) { const w = norm(v.why || "n/a").slice(0, 70); L.why[w] = (L.why[w] || 0) + 1; } }
+    const lad = this.call("ladder", `(()=>{const o={};for(const k of ["seat","ss","ush","uss","gov","pres"]){let a,l;try{a=avail(k,NEXTY());l=legal(k)}catch(e){continue}let v=null;try{v=viab(k).s}catch(e){}o[k]={ok:!!a.ok,legal:!!l.ok,v,why:a.ok?(l.ok?"":l.bar||""):a.why||""}}return o})()`) || {};
+    for (const [k, v] of Object.entries(lad)) { const L = this.m.ladder[k] || (this.m.ladder[k] = { open: 0, legal: 0, seen: 0, why: {} }); L.seen++; if (v.ok) L.open++; if (v.ok && v.legal) L.legal++; if (v.v != null) { L.vmax = Math.max(L.vmax || 0, v.v); if (v.v >= 0.65 && L.ready === undefined) L.ready = s.q; }
+      if (!v.ok || !v.legal) { const w = norm(v.why || "n/a").slice(0, 70); L.why[w] = (L.why[w] || 0) + 1; } }
     // texts for the repetition measure
     const t = this.call("texts", `(()=>{const o=[];for(const i of G.inbox.filter(x=>x.q==G.n.q))o.push('inbox:'+i.k+':'+i.t,'inbox-body:'+i.k+':'+i.body);for(const n of G.news.slice(0,8))if(n.q==dt())o.push('news:'+n.h);return o})()`) || [];
     for (const x of t) this.m.texts.push(norm(x));
   }
   /** end-of-run: law results and bill outcomes */
   finish() {
-    const b = this.call("bills", "(()=>{const d=G.done.filter(b=>b.sp&&b.sp.id==0);return{enacted:d.filter(b=>b.st=='law').length,died:d.filter(b=>b.st=='dead').length,live:G.bills.filter(b=>b.sp&&b.sp.id==0).length}})()");
+    const b = this.call("bills", "(()=>{const d=G.done.concat(G.arch||[]).filter(b=>b.sp&&b.sp.id==0&&!b.req);return{enacted:Math.max((G.me.acc||[]).length,d.filter(b=>b.st=='law').length),died:d.filter(b=>b.st=='dead').length,live:G.bills.filter(b=>b.sp&&b.sp.id==0).length}})()");
     if (b) { this.m.bills.enacted = b.enacted; this.m.bills.died = b.died; this.m.bills.live = b.live; }
     const seen = new Map(); for (const t of this.m.texts) seen.set(t, (seen.get(t) || 0) + 1);
     const total = this.m.texts.length, uniq = seen.size, top = [...seen].sort((a, b) => b[1] - a[1]).slice(0, 5);

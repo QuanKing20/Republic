@@ -8,7 +8,7 @@ const D = require("../diag");
 function playthrough(spec) {
   const t0 = Date.now(), S = STRATEGIES[spec.strategy]; if (!S) throw new Error("unknown strategy " + spec.strategy);
   const label = `${spec.strategy}/${spec.st}/${spec.pt}/${spec.sd}`;
-  const bot = new Bot({ st: spec.st, pt: spec.pt, sd: spec.sd, start: S.start, se: S.se || spec.se || "comp" }, { label, controlled: S.controlled });
+  const bot = new Bot({ st: spec.st, pt: spec.pt, sd: spec.sd, start: S.start, se: S.se || spec.se || "comp", ...(S.age ? { age: S.age } : {}) }, { label, controlled: S.controlled });
   const col = bot.col, every = spec.every || 4, heavyEvery = spec.heavyEvery || 12, Q = spec.quarters || 24;
   const sweep = (q, light) => col.add(D.sweep(bot.g, { cfg: bot.repro({ strategy: spec.strategy }), q, label, only: spec.only, skip: spec.skip, light }));
   if (!bot.dead) {

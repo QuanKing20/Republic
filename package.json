@@ -9,6 +9,8 @@
     "qa:long": "node tools/qa/qa.js long --gui",
     "qa:static": "node tools/qa/qa.js static",
     "qa:gui": "node tools/qa/qa.js gui --quick",
-    "test:qa": "node --test tests/qa-diag.test.js"
+    "test:qa": "node --test tests/qa-diag.test.js",
+    "qa:publish": "node tools/qa/qa.js quick && node tools/qa/publish.js --dir=qa-report/quick --name=quick",
+    "qa:verify": "node tools/qa/qa.js verify"
   }
 }

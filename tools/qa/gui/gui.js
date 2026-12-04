@@ -78,7 +78,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
     try {
       await page.goto(URL); await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" }); await page.waitForTimeout(350); await flush("menu"); await audit("Main menu");
       // the real new-career wizard once per size (what a first-time player does)
-      if (w === views[0][0] || w <= 500) { try { await page.click("text=New career"); await page.waitForTimeout(150); await audit("Wizard step 1"); await page.fill("#ng-nm", "GUI Tester"); for (let i = 0; i < 2; i++) await page.click("#wnext"); await audit("Wizard step 3"); await page.click('[data-g="pa"][data-v="D"]'); await page.click("#wnext"); await page.click('[data-g="bg"]').catch(() => { }); for (let i = 0; i < 3; i++) await page.click("#wnext"); await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { }); await flush("Wizard"); cov.push(`new-career wizard walked through at ${w}px`); } catch (e) { await record(page, "gui.wizard", { sev: "high", msg: "the new-career wizard could not be completed by clicking: " + String(e.message).split("\n")[0], sel: "#wnext" }, { w, tab: "Wizard" }); } }
+      if (w === views[0][0] || w <= 500) await wizard(page, w, record, flush, cov, t => audit(t));
       await page.evaluate(c => { newGame(c); tick(3); tab = "Office"; render(); }, cfg); await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { }); await flush("start");
       const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
       for (const [id, label] of tabs) {
@@ -92,6 +92,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
       }
       cov.push(`${tabs.length} tabs audited at ${w}px (images, overflow, clipping, names, keyboard reach, duplicate ids, placeholders, top-bar-versus-state, tooltips)`);
       await dialogs(page, w, record, flush, cov);
+      if (w === views[0][0] || w <= 500) await flows(page, w, record, flush, cov, cfg);
       await page.evaluate(() => { tab = "Office"; render(); });
       await flush("end");
     } catch (e) { await record(page, "gui.runner", { sev: "high", msg: "graphical run aborted: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "run" }); }
@@ -124,6 +125,106 @@ async function keyboard(page, tab, w, record) {
   }
   for (const r of noRing) await record(page, "gui.focus-ring", { sev: "medium", msg: "keyboard focus lands here but nothing changes visually (no focus indicator)", sel: r.id, text: r.text }, { w, tab });
   if (reached.size < Math.min(res.want, 6)) await record(page, "gui.keyboard", { sev: "high", msg: `only ${reached.size} of ${res.want} controls can be reached with the Tab key`, sel: "#app" }, { w, tab });
+}
+
+/** Real-player flows: the new-career wizard step by step, typing in the drafting desk, a negotiation conversation, and an executive screen, followed by a generic
+ *  explorer that clicks every distinct control once and reports the ones that do nothing at all (no state change, no screen change, no message). */
+async function wizard(page, w, record, flush, cov, audit) {
+  const step = () => page.evaluate(() => ({ h: (document.querySelector("#app h2, h2") || {}).textContent || "", next: !!document.querySelector("#wnext"), last: /begin/i.test((document.querySelector("#wnext")||{}).textContent||""), dis: !!(document.querySelector("#wnext") || {}).disabled, nm: (document.querySelector("#ng-nm") || {}).value }));
+  const back = async () => { const b = await page.$("button:text-is('← Back')"); if (!b) return false; await b.click(); await page.waitForTimeout(100); return true; };
+  try {
+    await page.click("text=New career"); await page.waitForTimeout(150);
+    let s = await step(), steps = [s.h];
+    if (s.next && !s.dis) await record(page, "gui.wizard", { sev: "medium", msg: "the first wizard step lets the player continue with no name typed", sel: "#wnext" }, { w, tab: "Wizard step 1" });
+    await page.fill("#ng-nm", "GUI Tester"); await page.waitForTimeout(80);
+    s = await step(); if (s.dis) await record(page, "gui.wizard", { sev: "high", msg: "Continue stays disabled after a name is typed", sel: "#wnext" }, { w, tab: "Wizard step 1" });
+    await audit("Wizard step 1");
+    // forward through each step; on each step go Back once and Forward again, the name must survive
+    for (let i = 1; i < 9; i++) {
+      s = await step(); if (!s.next || s.last) break;
+      await page.click("#wnext"); await page.waitForTimeout(120); const t = await step(); steps.push(t.h);
+      if (!t.next) break;
+      await audit("Wizard step " + (i + 1) + ": " + t.h.slice(0, 24));
+      if (i === 1 || i === 3) { if (await back()) { const b = await step(); if (b.h !== steps[steps.length - 2]) await record(page, "gui.wizard", { sev: "medium", msg: `Back from "${t.h}" does not return to the previous step (shows "${b.h}")`, sel: "button" }, { w, tab: "Wizard" }); await page.click("#wnext"); await page.waitForTimeout(100); } }
+    }
+    // go back to the start: the typed name must still be there
+    for (let i = 0; i < 8 && await back(); i++) { }
+    const nm = await page.evaluate(() => (document.querySelector("#ng-nm") || {}).value);
+    if (nm !== "GUI Tester") await record(page, "gui.wizard", { sev: "medium", msg: `the typed name is lost when the player goes back through the wizard (field shows "${nm || ""}")`, sel: "#ng-nm" }, { w, tab: "Wizard" });
+    // choose every option of the choice groups on the way and check each marks itself selected
+    for (let i = 0; i < 9; i++) {
+      const groups = await page.evaluate(() => { const o = {}; for (const e of document.querySelectorAll("[data-g]")) if (e.offsetParent) (o[e.dataset.g] = o[e.dataset.g] || []).push(e.dataset.v); return o });
+      for (const [g, vals] of Object.entries(groups)) { if (vals.length > 12) continue; const v = vals[vals.length - 1]; const el = await page.$(`[data-g="${g}"][data-v="${v}"]`); if (!el) continue; await el.click().catch(() => { }); await page.waitForTimeout(40); const on = await page.evaluate(([g, v]) => { const e = document.querySelector(`[data-g="${g}"][data-v="${v}"]`); return !!e && (/\bon\b|\bsel\b|\bact/.test(e.className) || e.getAttribute("aria-pressed") === "true" || e.getAttribute("aria-checked") === "true" || e.classList.contains("on")) }, [g, v]); if (!on) await record(page, "gui.wizard", { sev: "low", msg: `choosing "${g}=${v}" gives no visible or announced selected state`, sel: `[data-g=${g}]` }, { w, tab: "Wizard" }); }
+      const s2 = await step(); if (!s2.next || s2.last) break; await page.click("#wnext"); await page.waitForTimeout(100);
+    }
+    if (await page.$("#wnext")) { await page.click("#wnext"); await page.waitForTimeout(250); }
+    await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { }); await flush("Wizard");
+    const made = await page.evaluate(() => typeof G !== "undefined" && G && G.me && G.me.nm);
+    if (made !== "GUI Tester") await record(page, "gui.wizard", { sev: "high", msg: `finishing the wizard did not create the career with the typed name (got ${JSON.stringify(made)})`, sel: "#wnext" }, { w, tab: "Wizard" });
+    cov.push(`new-career wizard: ${steps.length} steps walked at ${w}px with Back/Continue, name persistence and every option group`);
+  } catch (e) { await record(page, "gui.wizard", { sev: "high", msg: "the new-career wizard could not be completed by clicking: " + String(e.message).split("\n")[0], sel: "#wnext" }, { w, tab: "Wizard" }); }
+}
+
+async function flows(page, w, record, flush, cov, cfg) {
+  await page.evaluate(c => { try { closeDw() } catch (e) { } newGame(c); tick(3); tab = "Office"; render(); }, cfg); await page.waitForTimeout(250); await page.click("text=Got it").catch(() => { });
+  // 1. drafting desk: typing must keep focus and the text typed
+  try {
+    await page.evaluate(() => { tab = "Draft"; PRO = null; HLP = 0; MNU = 0; render(); }); await page.waitForTimeout(150);
+    const ta = await page.$("#tx");
+    if (!ta) await record(page, "gui.flow", { sev: "high", msg: "the Drafting tab has no text area to type a bill into", sel: "#tx" }, { w, tab: "Drafting" });
+    else {
+      await ta.click(); await page.evaluate(() => { window.__tx = document.getElementById("tx") }); await page.keyboard.type("Title: GUI test act\nSection 1. Increase the state minimum wage to $9.50 an hour.", { delay: 4 }); await page.waitForTimeout(120);
+      const r = await page.evaluate(() => { const t = document.getElementById("tx"); return { same: t === window.__tx, focus: document.activeElement === t, val: t && t.value } });
+      if (!r.same || !r.focus) await record(page, "gui.flow", { sev: "high", msg: "typing in the drafting desk re-renders the page and drops keyboard focus (the player loses their place after a few characters)", sel: "#tx" }, { w, tab: "Drafting" });
+      if (!/minimum wage/.test(r.val || "")) await record(page, "gui.flow", { sev: "high", msg: "text typed into the drafting desk is lost", sel: "#tx" }, { w, tab: "Drafting" });
+      cov.push(`drafting desk typing keeps focus and text at ${w}px`);
+    }
+  } catch (e) { await record(page, "gui.flow", { sev: "medium", msg: "drafting typing flow failed: " + String(e.message).split("\n")[0], sel: "#tx" }, { w, tab: "Drafting" }); }
+  await flush("Drafting");
+  // 2. negotiation conversation: file a bill the way the desk does, open a conversation with a member and answer it by clicking
+  try {
+    const filed = await page.evaluate(() => { try { if (typeof dfReset == "function") dfReset(); TXT = "Title: GUI negotiation act\nSpend $120 million on schools."; if (typeof dfSplit == "function") dfSplit(); G.cap = Math.max(G.cap, 3); tab = "Draft"; const n = G.bills.length + G.done.length; an(); intro(); return G.bills.length + G.done.length > n } catch (e) { return false } });
+    const tgt = await page.evaluate(() => { const b = G.bills.find(b => b.sp && b.sp.id == 0 && b.st != "dead" && b.st != "law"); if (!b) return null; const m = members(b.ch).find(m => !m.P && m.p != G.me.p) || members(b.ch).find(m => !m.P); return m ? { bid: b.id, mid: m.id } : null });
+    if (!filed || !tgt) cov.push(`negotiation flow skipped at ${w}px (no bill could be filed: ${filed ? "no target" : "filing refused"})`);
+    else {
+      await page.evaluate(([m, b]) => { G.cap = Math.max(G.cap, 3); if (G.met) delete G.met[m]; tab = "Legislature"; talk(m, b) }, [tgt.mid, tgt.bid]); await page.waitForTimeout(150);
+      const cv = await page.evaluate(() => { const c = document.querySelector(".cvx,.conv,[class*=cv]"); return { has: !!c, opts: [...document.querySelectorAll("[onclick^='cvAct']")].filter(e => e.offsetParent).map(e => e.textContent.trim().slice(0, 40)), model: !!G.cv } });
+      if (!cv.model) await record(page, "gui.flow", { sev: "medium", msg: "talk() opened no conversation", sel: "" }, { w, tab: "Negotiation" });
+      else if (!cv.opts.length) await record(page, "gui.flow", { sev: "high", msg: "a conversation is open but the screen offers no reply buttons (the player cannot answer or leave)", sel: "" }, { w, tab: "Negotiation" });
+      else {
+        const before = await page.evaluate(() => JSON.stringify({ l: G.cv.lines.length, o: G.cv.opts.map(o => o.id) }));
+        await page.click("[onclick^='cvAct']:visible >> nth=0").catch(() => { }); await page.waitForTimeout(150);
+        const after = await page.evaluate(() => JSON.stringify({ l: G.cv ? G.cv.lines.length : -1, o: G.cv ? G.cv.opts.map(o => o.id) : [] }));
+        if (before === after) await record(page, "gui.inert-control", { sev: "high", msg: "clicking a reply in a negotiation conversation changes nothing", sel: "[onclick^=cvAct]" }, { w, tab: "Negotiation" });
+        await page.evaluate(() => { try { cvAct("leave") } catch (e) { } }); await flush("Negotiation"); cov.push(`negotiation conversation opened and answered by clicking at ${w}px`);
+      }
+    }
+  } catch (e) { await record(page, "gui.flow", { sev: "medium", msg: "negotiation flow failed: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "Negotiation" }); }
+  let dlgs = 0; const onDlg = d => { dlgs++; d.accept().catch(() => { }) }; page.on("dialog", onDlg);
+  const explore = async (scn) => {
+  const SKIP = /mnGo\(|new career|delete|erase|reset|load|import|export|download|save|quit|exit|retire|resign|menu/i;
+  let clicked = 0, inert = 0, failed = 0, miss = 0, listed = 0, why = {};
+  const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
+  for (const [id, label] of tabs) {
+    await page.evaluate(i => { tab = i; PRO = null; HLP = 0; MNU = 0; try { closeDw() } catch (e) { } render() }, id).catch(() => { }); await page.waitForTimeout(80);
+    const list = await page.evaluate(() => { document.querySelectorAll("#app details").forEach(d => { d.open = true }); const seen = new Set(), o = []; for (const e of document.querySelectorAll("#app [onclick]:not([disabled]):not(a)")) { if (!e.offsetParent) continue; const k = e.getAttribute("onclick"); if (seen.has(k) || /^tab=/.test(k) || /nq\(|tick\(/.test(k)) continue; seen.add(k); if (/(^|\s)(on|sel|selected|act|active|cur|current)(\s|$)/.test(e.className) || e.getAttribute("aria-pressed") === "true" || e.getAttribute("aria-selected") === "true" || e.getAttribute("aria-current")) continue; o.push({ k, t: (e.innerText || e.getAttribute("aria-label") || "").trim().slice(0, 40) }) } return o.slice(0, 30) });
+    listed += list.length;
+    for (const c of list) {
+      if (SKIP.test(c.t) || SKIP.test(c.k)) continue;
+      const st = () => page.evaluate(() => { let g = ""; try { g = JSON.stringify(G) } catch (e) { g = String(Math.random()) } let h = 0; for (let i = 0; i < g.length; i += 7) h = (h * 31 + g.charCodeAt(i)) | 0; return { h, len: g.length, dom: (document.getElementById("app") || document.body).innerHTML.length + "|" + document.querySelectorAll("aside.drawer").length, msg: String(typeof msg !== "undefined" ? msg : ""), tab }; });
+      await page.evaluate(() => document.querySelectorAll("#app details").forEach(d => { d.open = true })).catch(() => { }); const sel = `#app [onclick="${c.k.replace(/"/g, '\\"')}"]`; let el = await page.$(sel + ":visible"); if (!el) { await page.evaluate(i => { try { closeDw() } catch (e) { } tab = i; PRO = null; HLP = 0; MNU = 0; render(); document.querySelectorAll("#app details").forEach(d => { d.open = true }) }, id).catch(() => { }); el = await page.$(sel + ":visible"); } if (!el || !(await el.isVisible().catch(() => false))) { miss++; if (miss <= 3) why["miss:" + c.k.slice(0, 40)] = 1; continue; }
+      const a = await st(); try { await el.click({ timeout: 1500 }); } catch (e) { failed++; const m = String(e.message).split("\n")[0].slice(0, 60); why[m] = (why[m] || 0) + 1; await page.evaluate(() => { try { closeDw() } catch (x) { } }).catch(() => { }); continue; } await page.waitForTimeout(90); clicked++;
+      const b = await st();
+      if (a.h === b.h && a.len === b.len && a.dom === b.dom && a.msg === b.msg && a.tab === b.tab) { inert++; await record(page, "gui.inert-control", { sev: "medium", msg: `clicking this button changes nothing: no game state, no screen change, no message`, sel: c.k.slice(0, 50), text: c.t || c.k.slice(0, 30) }, { w, tab: label }); }
+      await page.evaluate(() => { try { closeDw() } catch (e) { } }).catch(() => { }); await flush(label);
+    }
+  }
+  cov.push(`generic explorer (${scn}) clicked ${clicked} distinct controls across ${tabs.length} tabs at ${w}px (${inert} did nothing, ${failed} could not be clicked, ${miss} not found again, ${listed} listed${Object.keys(why).length ? ": " + JSON.stringify(why) : ""})`);
+  };
+  await explore("state representative");
+  // 4. executive scenario (controlled: the player is promoted to governor, then every executive control is clicked)
+  try { await page.evaluate(c => { newGame(c); tick(2); G.off = 1; setExec("gov", G.me); G.me.P = 1; syncSeat(); refreshDist(); CHALL.forEach(organize); G.cap = slotMax(); tab = "Executive"; render() }, cfg); await page.waitForTimeout(250); await page.click("text=Got it").catch(() => { }); await explore("controlled: governor"); } catch (e) { await record(page, "gui.flow", { sev: "medium", msg: "executive scenario failed: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "Executive" }); }
+  page.off("dialog", onDlg); if (dlgs) cov.push(`${dlgs} native confirm/alert dialogs were accepted during exploration at ${w}px`);
 }
 
 async function dialogs(page, w, record, flush, cov) {
@@ -167,7 +268,7 @@ async function dialogs(page, w, record, flush, cov) {
   cov.push(`dialogs at ${w}px: guide, save/load, person dossier, nested dialogs, Escape, focus entry and trap, H shortcut`);
 }
 
-const TITLES = { "gui.console": "Browser console error or uncaught exception", "gui.image": "Broken image", "gui.overflow-x": "Page scrolls sideways", "gui.clipped": "Text or content is cut off", "gui.truncated": "Text shortened with no way to read it", "gui.no-name": "Control without an accessible name", "gui.mouse-only": "Control that works only with a mouse", "gui.small-target": "Touch target too small", "gui.duplicate-id": "Duplicate element id", "gui.document": "Document basics missing", "gui.placeholder-text": "Placeholder text visible to the player", "gui.tiny-text": "Text too small to read", "gui.misleading": "Interface contradicts the game state", "gui.tooltip": "Tooltip fault", "gui.focus-ring": "Keyboard focus is invisible", "gui.keyboard": "Controls unreachable by keyboard", "gui.dialog": "Dialog fault", "gui.dialog-focus": "Dialog does not manage keyboard focus", "gui.shortcut": "Keyboard shortcut missing", "gui.wizard": "New-career wizard cannot be completed", "gui.runner": "Graphical run problem" };
-const EXPECT = { "gui.console": "No console errors or uncaught exceptions while using the game.", "gui.image": "Every visible image loads.", "gui.overflow-x": "No horizontal scrolling at any supported window width.", "gui.clipped": "Visible text is fully readable.", "gui.no-name": "Every button, link and field has a name a screen reader can speak.", "gui.mouse-only": "Everything clickable is also reachable and operable by keyboard.", "gui.misleading": "Numbers on screen equal the game state.", "gui.tooltip": "Tooltips appear on hover and focus and stay inside the window.", "gui.focus-ring": "Keyboard focus is always visible.", "gui.dialog": "Dialogs have a role and a name, fit the window, close with Escape, and do not stack.", "gui.dialog-focus": "Focus moves into a dialog when it opens and stays there until it closes.", "gui.placeholder-text": "No undefined, NaN, [object Object] or similar on screen." };
+const TITLES = { "gui.console": "Browser console error or uncaught exception", "gui.image": "Broken image", "gui.overflow-x": "Page scrolls sideways", "gui.clipped": "Text or content is cut off", "gui.truncated": "Text shortened with no way to read it", "gui.no-name": "Control without an accessible name", "gui.mouse-only": "Control that works only with a mouse", "gui.small-target": "Touch target too small", "gui.duplicate-id": "Duplicate element id", "gui.document": "Document basics missing", "gui.placeholder-text": "Placeholder text visible to the player", "gui.tiny-text": "Text too small to read", "gui.misleading": "Interface contradicts the game state", "gui.tooltip": "Tooltip fault", "gui.focus-ring": "Keyboard focus is invisible", "gui.keyboard": "Controls unreachable by keyboard", "gui.dialog": "Dialog fault", "gui.dialog-focus": "Dialog does not manage keyboard focus", "gui.shortcut": "Keyboard shortcut missing", "gui.wizard": "New-career wizard fault", "gui.flow": "A real player flow fails", "gui.inert-control": "Control that does nothing", "gui.runner": "Graphical run problem" };
+const EXPECT = { "gui.inert-control": "Every visible button changes the game, the screen or tells the player why it cannot.", "gui.wizard": "The wizard can be walked forward and back, keeps what was typed, and creates the career.", "gui.flow": "Typing, negotiating and similar everyday actions work by mouse and keyboard.", "gui.console": "No console errors or uncaught exceptions while using the game.", "gui.image": "Every visible image loads.", "gui.overflow-x": "No horizontal scrolling at any supported window width.", "gui.clipped": "Visible text is fully readable.", "gui.no-name": "Every button, link and field has a name a screen reader can speak.", "gui.mouse-only": "Everything clickable is also reachable and operable by keyboard.", "gui.misleading": "Numbers on screen equal the game state.", "gui.tooltip": "Tooltips appear on hover and focus and stay inside the window.", "gui.focus-ring": "Keyboard focus is always visible.", "gui.dialog": "Dialogs have a role and a name, fit the window, close with Escape, and do not stack.", "gui.dialog-focus": "Focus moves into a dialog when it opens and stays there until it closes.", "gui.placeholder-text": "No undefined, NaN, [object Object] or similar on screen." };
 const FIX = { "gui.console": "Open the browser developer console at the stated step; fix the failing call and add a regression test.", "gui.clipped": "Allow wrapping (min-width:0; overflow-wrap:anywhere) or give the container room; check the narrow layout in src/ui3.css.", "gui.no-name": "Add aria-label to icon-only controls.", "gui.mouse-only": "Use <button> or add tabindex=0, role=button and a keydown handler for Enter and Space.", "gui.focus-ring": "Add a :focus-visible outline in src/ui3.css (the player cannot see where the keyboard is).", "gui.dialog-focus": "On open: focus the dialog's close button or heading; trap Tab inside; on close: return focus to the opener.", "gui.dialog": "Give the drawer role=dialog and aria-modal=true, an aria-label, and close the previous overlay before opening a new one." };
 module.exports = { run, VIEWS };

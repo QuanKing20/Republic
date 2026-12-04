@@ -14,6 +14,8 @@ Needs Node.js 22 (the same as `npm test`). No installation for the simulation ch
 | Pull-request validation (what GitHub runs) | `npm run test:qa` then `npm run qa` | about 1.5 min |
 | Deeper integration: about 60 careers × 40 quarters, 11 strategies, determinism, save migrations, fuzz/soak, browser checks | `npm run qa:full` | 5–6 min with 4 workers |
 | Long stress: 160-quarter careers, 200-quarter idle worlds, 30-quarter determinism, browser checks at 6 sizes | `npm run qa:long` | an hour or more |
+| Verify the backlog against the newest code: full matrix plus browser audit, then one line per `known-issues.json` entry saying *reproduces* or *not seen* (candidates for removal) | `npm run qa:verify` | 6–8 min |
+| Run and publish the report to GitHub (branch `qa-results`) | `npm run qa:publish`, or on Windows `scripts\windows\qa-publish.ps1 [quick|full|verify]` | quick + a few seconds |
 | Only the browser checks | `npm run qa:gui` (add `--tab=Office`, `--width=420`) | about 1 min |
 | Only the repository checks (syntax, module lists, forbidden calls, style terms, migrations) | `npm run qa:static` | 2 s |
 | List every diagnostic | `node tools/qa/qa.js checks` | instant |
@@ -23,7 +25,15 @@ Useful options: `--jobs=N` (parallel workers; default is cores − 1), `--out=DI
 
 Output goes to `qa-report/<mode>/`: `report.html` (open in a browser), `REPORT.md`, `report.json`, and `gui/` screenshots. `qa-report/` is git-ignored.
 
-Windows: `scripts\windows\qa.ps1 quick|pr|full|long|gui|tests` runs the same commands and opens the HTML report. GPU tools: `scripts\windows\check-gpu.ps1`.
+Windows: `scripts\windows\qa.ps1 quick|pr|full|long|gui|verify|tests` runs the same commands and opens the HTML report; add `-Publish` to publish the result as well (`scripts\windows\qa-publish.ps1 full` is the one-command form).
+
+**Publishing results.** `tools/qa/publish.js` builds the `qa-results` branch in a temporary git worktree (your folder is untouched), writes `runs/<mode>/REPORT.md`, `report.json`, `report.html` and up to 40 screenshots, keeps a one-row-per-mode `LATEST.md` (when, commit tested, counts, machine) and pushes. The branch holds only QA output, never game source, and the script refuses to publish a folder with unrecognised files. It uses only `git push` (no other service); if the repository is public the branch is public too, and the files contain game output only. ChatGPT and Claude read it with `git fetch origin qa-results` or on GitHub. `--dry-run` commits locally without pushing. GPU tools: `scripts\windows\check-gpu.ps1`.
+
+## Natural careers, root causes and browser flows
+
+- **`statesman` strategy** (natural, no state edits): a 45-year-old in a competitive seat answers the inbox and stories, files bills, negotiates through `talk`/`cvAct` (committee chair or floor leader first, then swing members; accept the fix, ask for a commitment, trade, thank), fundraises, buys ads and field work, and runs for a higher office only when it is legal, filing is open, ballot access is met (`balDrive`, fee) and `viab` is at least .65. It reports enacted bills, negotiations and the first quarter it was ready. A career is natural only if no state was edited; controlled scenarios (governor, president, congress, comeback) are labeled.
+- **Root causes.** `tools/qa/diag/roots.js` maps findings to root causes (`RC-*`, each marked confirmed or suspected, with the source line). Reports group findings under "Root causes" and show "Backlog items against this run" (reproduces / not seen).
+- **Browser flows** (`tools/qa/gui/gui.js`): every wizard step with Back/Continue, name persistence and each option group; typing in the drafting desk must keep focus; a negotiation conversation answered by clicking; a generic explorer that opens every `<details>`, clicks each distinct control once per tab and reports controls that change nothing (state, screen and message identical; already-active tabs and pills are skipped) in a normal career and in a labeled governor scenario. Native `confirm()` dialogs are accepted during exploration and counted.
 
 ## What a finding contains
 
