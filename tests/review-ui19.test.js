@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{load}=require('./harness');
+function begin(start='citizen'){const g=load();g.run(`newGame({st:'AL',pt:'D',sd:'21',se:'comp',nm:'Citizen Test',ix:-40,start:'${start}',pri:['edu','hlt','inf']})`);g.run('render=function(){}');return g}
+test('citizens are not members of committees or legislative leadership',()=>{for(const start of ['citizen','organizer']){const g=begin(start);assert.equal(g.run('G.off'),-1);assert.ok(g.run('G.cm.SH.every(c=>!c.mem.includes(0)&&c.chair!==0&&c.rank!==0)'));assert.ok(g.run('G.ld.SH.lead!==0&&G.ld.SH.min!==0'));assert.ok(g.run('G.ld.SH.seats.D+G.ld.SH.seats.R===G.leg.length'))}});
+test('citizen not punished for failing to file legislation',()=>{const g=begin();for(let i=0;i<3;i++)g.run('tick(1)');assert.ok(g.run('G.pub.every(e=>e.k!=="platform")'))});
+test('sitting legislator is still accountable for legislative promises',()=>{const g=begin('office');for(let i=0;i<3;i++)g.run('tick(1)');assert.ok(g.run('G.pub.some(e=>e.k==="platform")'))});
+test('Poll Watch uses the district rather than state political lean',()=>{const g=begin();assert.ok(Math.abs(g.run('G.me.dst.dl'))<.5);assert.match(g.run('pollWatchH()'),/is evenly divided/);assert.doesNotMatch(g.run('pollWatchH()'),/leans Republican by 26 points/)});
+test('citizen candidacy briefing names the same incumbent as the actual contest',()=>{const g=begin();const id=g.run('incOf("seat",NEXTY()).id');g.run('G.me.gr={sig:500,acc:[],ev:{}}');g.run('setRun("seat")');assert.equal(g.run('G.camp.seat.id'),id)});

@@ -88,3 +88,17 @@ textarea::placeholder{color:#7a6e55}
 button:disabled{opacity:.55}
 .tb th{color:#c8d2e0}
 .c .tb th{background:#141d2a;color:#c8d2e0}.paper .tb th,.doc .tb th{background:#e8dfc6;color:#3b3426}
+
+/* ---- Poll Watch: four measurements */
+.pwcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.pwc{background:var(--pan,#141d2a);border:1px solid #243248;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.pwc small{font:600 11px/1.2 inherit;letter-spacing:.1em;text-transform:uppercase;color:#d4b45a}.pwc b{font:700 26px/1.1 Georgia,serif;color:#fff}.pwc span{font-size:13px;color:var(--mut)}
+.pwc.na b{color:#8f9bad;font-size:20px}.pwc.na{border-style:dashed}
+.stk{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#1a2433;margin:6px 0 8px}.stk i{display:block;height:100%}
+.rate{margin:10px 0 0;padding:10px 14px;border-radius:10px;border:1px solid #33445f;background:#101826;display:flex;flex-direction:column;gap:3px}.rate b{font-size:16px;color:#fff}.rate span{font-size:13px;color:var(--mut)}
+.rate.tossup{border-color:#d4b45a}.rate.lean{border-color:#8aa0c8}.rate.likely{border-color:#5d8fd4}.rate.safe{border-color:#3f6a9a}
+.pwt td,.pwt th{padding:6px 8px;font-size:13px;white-space:nowrap}.pwt{display:block;overflow-x:auto}
+@media(max-width:900px){.pwcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* guide: worked examples */
+.gbd .wk{margin:4px 0 14px;padding:12px 14px 12px 16px;border-left:3px solid #d4b45a;background:#161f2e;border-radius:0 8px 8px 0;color:#e2e8f2}.gbd .wk b:first-child{color:#d4b45a}.gbd .wk ol{margin:8px 0 0;padding-left:20px}.gbd .wk li{margin:0 0 6px}.gbd ol.ex{padding-left:22px}.gbd ol.ex li{margin:0 0 8px}

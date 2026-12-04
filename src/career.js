@@ -1,7 +1,7 @@
 "use strict";
 // The player's campaign: ladder, headquarters, activities, events, election resolution and election night.
 const HQ=()=>G.hq||(G.hq={mgr:0,pol:0,fld:0,com:0}),NEED={ss:{yrs:1,laws:1,ally:3},ush:{yrs:1.5,laws:1,ally:4},uss:{yrs:5,laws:2,ally:7,par:5,alt:1},gov:{yrs:5,laws:2,ally:7,par:5,alt:1},pres:{yrs:9,laws:3,ally:10,par:10,hi2:1,fame:35}},ORDER_="VT NH ME MA RI CT NY NJ PA DE MD DC VA WV OH NC SC GA FL MI IN KY TN AL MS WI IL MN MO IA LA AR KS OK NE SD ND TX NM CO WY MT AZ UT ID NV OR WA CA AK HI".split(" ");
-function fame(){const me=G.me;return cl(8+(me.hi||0)*14+G.yrs*1.4+(me.acc||[]).length*3+(appr()-50)*.25,3,95)}
+function fame(){const me=G.me;return cl(8+(me.hi||0)*14+G.yrs*1.4+(me.acc||[]).length*3+(appr()-50)*.25+(G.off<0&&G.me.cit&&!G.me.held?Math.min(25,oo().org*.7+((G.me.gr&&G.me.gr.acc)||[]).filter(a=>!a.lost).length*5):0),3,95)}
 function standing(){const me=G.me,all=CHALL.flatMap(c=>members(c)).filter(m=>!m.P),leads=CHALL.map(c=>G.ld[c]).filter(Boolean).map(l=>who(l.maj==me.p?l.lead:l.min)).filter(m=>m&&!m.P);
  return{laws:(me.acc||[]).length,ally:all.filter(m=>m.p==me.p&&m.rel>=8).length,par:leads.length?leads.reduce((a,m)=>a+m.rel,0)/leads.length:0,fame:fame(),hi:me.hi||0,yrs:G.yrs}}
 function ready(k){const n=NEED[k];if(!n)return{ok:1,items:[]};const s=standing(),it=[],bar=eligP(k),add=(t,have,need,ok)=>it.push({t,have,need,ok:ok!=null?ok:have>=need});
@@ -115,7 +115,7 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
   out.push([k=="pres"?`${C.yr} presidential election: ${w.p=="D"?"Democrat":"Republican"} ${w.nm} wins ${Math.max(res.ev.D,res.ev.R)} to ${Math.min(res.ev.D,res.ev.R)} electoral votes`:`${w.nm} (${w.p}${w.ind?", independent":""}) wins the governorship`,body])}
  return won}
 const pchron=t=>{const m=G.me;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>12)m.car.shift()};
-function campElection(yr,out,mood){const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*G.S[m.st].mood+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
+function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*G.S[m.st].mood+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
  if(C&&C.ph=="prim")primResolve(C);
  const R={SH:chamberRace("SH",()=>mood,G.gov.p,sk)};if(yr%4==0&&G.sen.length)R.SS=chamberRace("SS",()=>mood,G.gov.p,sk);R.USH=chamberRace("USH",fm,n.pp,sk);R.USS=chamberRace("USS",fm,n.pp,m=>m.cls==clsOf(yr)&&sk(m));
  const ex=[];
