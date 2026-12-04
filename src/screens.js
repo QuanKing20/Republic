@@ -60,6 +60,8 @@ function deskH(b){const f=b.lvl=="F",L=[],xs=[];
   xs.push(`${CHN[c]}: ${r.y} Yea, ${r.n} Nay; ${ok?"enough to override a veto":`${need-r.y} short of overriding a veto`}`)}
  if(xs.length)L.push(`Passed: ${xs.join(" · ")}. A veto needs ${ovLab(chs(f)[0])} in each chamber to be overridden.`);
  const pr=G.dl.filter(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id);for(const d of pr){const m=who(d.mid);L.push(`You promised ${m?m.nm:"a member"} you would sign it. Vetoing breaks your word.`)}
+ try{const l=f?"F":"S";for(const k of [...bx(b).iss].slice(0,2)){const a=typeof ags=="function"&&G.ex?ags(l).find(x=>x.iss==k):null;if(!a)continue;const h=headOf(a);
+   L.push(`${AGT[l][a.id]}${h?" "+h.nm:" (acting head)"}: performance ${Math.round(a.perf)}/100, staffing ${Math.round(a.stf)}%. ${a.perf<50?"Expect slow, uneven implementation; the law will deliver less than it promises.":a.stf<50?"Staffing is thin; results will lag the law.":"The department can carry it out."}`)}}catch(e){}
  if(!L.length)return"";return`<div class="path"><small class="pk">On your desk</small>${L.map(t=>`<div>${esc(t)}</div>`).join("")}</div>`}
 function witPanel(b){const V0=b.ver[b.ch]||b.p,c=witCands(b,V0);b.wit=b.wit||[];
  return`<div class="n"><b>Choose your witnesses</b> <small>(up to three; the chair adds one more)</small>${c.map(w=>`<label class="wt"><input type="checkbox" ${b.wit.includes(w.id)?"checked":""} onchange="setWit(${b.id},'${w.id}')"> <b>${esc(w.nm)}</b> <small>${w.side>0?"▲ for":w.side<0?"▼ against":"● neutral"} · ${esc(w.sup)}</small><br><small>${esc(w.say)}</small></label>`).join("")}${b.wit.length?"":"<p class='m'>If you choose none, your staff picks one advocate, the budget office, and one critic.</p>"}</div>`}
@@ -89,6 +91,8 @@ function bCard(b){const ch=b.ch,pl=pch(),mine=b.sp.id==0&&!b.req,C=b.cm&&G.cm[ch
  if(b.st=="calendar"&&leader)B.push(`<button onclick="setAct('f${b.id}',1)">Schedule</button> <button class="s" onclick="setAct('f${b.id}',0)">Hold back</button>${ch=="USS"?` <button class="s" onclick="setAct('r${b.id}',${a["r"+b.id]===0?1:0})">${a["r"+b.id]===0?"Allow":"Forbid"} reconciliation</button>`:""}`);
  if(b.st=="calendar"&&pl==ch&&!leader)B.push(`<button class="s" onclick="discharge(${b.id})">Discharge petition (the leadership will remember)</button>`);
  if(pl==ch&&(b.st=="calendar"||b.st=="committee")&&!mine)B.push(`<button class="s" onclick="setAct('v${b.id}',1)">Vote yea${st===1?" ✓":""}</button> <button class="s" onclick="setAct('v${b.id}',0)">Vote nay${st===0?" ✓":""}</button>`);
+ if((b.st=="committee"||b.st=="calendar")&&!b.req&&b.sp.id!=0&&G.off==(b.lvl=="F"?2:1)&&!b.vt)B.push(`<button class="s" onclick="vetoWarn(${b.id})" title="Members of your party weigh the threat; the sponsor will remember it. Signing afterwards is remembered as backing down.">Threaten a veto (1 slot)</button>`);
+ if(b.vt&&(b.st=="committee"||b.st=="calendar"))B.push(`<small class="m">You have threatened a veto.</small>`);
  if(b.st=="exec"&&G.off==(b.lvl=="F"?2:1))B.push(`<button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button>`);
  const open=G.foc==b.id||(mine&&G.foc==null&&false),att=mine?Math.round((b.att||0)*100):null;
  return`<div class="bc p${b.sp.p}"><div class="row"><span class="pf" style="gap:10px">${portrait(who(b.sp.id)||G.me,34)}<b>${esc(b.t)}</b></span><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":nmOf(b.sp.id)+" ("+b.sp.p+")"}${b.req?" · executive request":""}${b.cm?" · "+cmName(b.cm):""}</small></div>

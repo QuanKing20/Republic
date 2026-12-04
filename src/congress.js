@@ -154,6 +154,7 @@ const exOf=b=>b.lvl=="F"?G.prs:G.gov,vetoes=(x,b,bb)=>Math.abs(x.ideo-bb.i)>1.15
 // sponsor remembers the decision. Only the player's own decisions are recorded; the sponsor of an executive request is the leadership carrying it, not a grievance.
 function deskTell(b,sign){const sp=b.sp&&b.sp.id?who(b.sp.id):null;
  for(const d of G.dl.filter(x=>x.st=="open"&&x.k=="sign"&&x.bill==b.id&&x.by=="me"))closeDeal(d,sign,sign?"":"vetoed");
+ if(sign&&b.vt){pub("press",-.3,`You signed ${b.t} after threatening a veto`);if(sp&&!sp.P)remember(sp,"note",1,"you backed down from your veto threat",b.id)}
  if(sp&&!sp.P&&!b.req){if(sign)remember(sp,"help",2.5,`you signed their ${b.t}`,b.id);else remember(sp,"slight",-5,`you vetoed their ${b.t}`,b.id)}}
 function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off==(f?2:1),a=G.act["x"+b.id];let sign;
  if(mine){if(a===undefined&&!b.wait){b.wait=1;log(b,b.ch,"exec",`Awaiting your decision as ${f?"President":"Governor"}.`);return}sign=a!==undefined?a==1:vote(G.me,bb)>0;deskTell(b,sign)}

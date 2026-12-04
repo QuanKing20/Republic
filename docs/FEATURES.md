@@ -40,7 +40,7 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Courts | Persistent justices, cases from enacted laws and orders, injunction to Supreme Court, precedent, partial invalidation, nominations | `courts.js`, `govui.js` | Playable |
 | Criminal justice | State justice systems, policing, corrections, ready-made drafts, state comparison | `justice.js`, `justui.js` | Playable |
 | Foreign affairs and defense | Defense readiness, world tension, alliances, tariffs, immigration (federal only) | `foreign.js` | Partial |
-| Executive legislative program | Governor and President work requests through leaders, promise to sign members' bills, decide at the desk with override margins shown; sponsors remember | `govui.js` (`progH`), `congress.js` (`deskTell`), `screens.js` (`deskH`) | Playable |
+| Executive legislative program | Governor and President work requests through leaders, promise to sign members' bills, decide at the desk with override margins shown; sponsors remember; veto threats move the executive's own party; trust in the executive is a visible term in members' votes | `govui.js` (`progH`), `congress.js` (`deskTell`), `screens.js` (`deskH`) | Playable |
 | State and federal conflict | Disputes between a state and Washington, disaster aid, oversight | `exec.js` | Playable |
 
 ## Economy and world

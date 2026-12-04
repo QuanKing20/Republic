@@ -61,3 +61,11 @@ test("player text in a bill title is escaped in the program", () => {
   g.run(`(function(){const lead=who(${spId});const b=mkB('<img src=x>',[{t:'sp',k:'inf',d:1}],{id:lead.id,p:lead.p},h0(),G.bid++);fileBill(b,'SH',true);G.bills.push(b)})()`);
   assert.ok(!/<img src=x>/.test(g.run("progH('S')")));
 });
+test("the desk panel reports the implementing department's capacity", () => {
+  const { g, bid } = setup(38);
+  g.run("agOf('S','inf').perf=40;agOf('S','inf').stf=70");
+  const h = g.run(`deskH(G.bills.find(b=>b.id==${bid}))`);
+  assert.match(h, /performance 40\/100, staffing 70%\. Expect slow, uneven implementation/);
+  g.run("agOf('S','inf').perf=80");
+  assert.match(g.run(`deskH(G.bills.find(b=>b.id==${bid}))`), /can carry it out/);
+});
