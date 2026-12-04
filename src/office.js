@@ -170,7 +170,7 @@ function witCands(b,V0){const bb=bv(b,V0),x=bx(bb),ev=evidence(b,V0),w=[],net=st
  for(const[g,nm]of GROUPS){const st=x.gs[g];if(Math.abs(st)<.35)continue;const side=st>0?1:-1,sup=side>0?ev.good:ev.bad,t=x.bad[g]||"the bill";
   w.push({id:"g:"+g,nm,g,side,kind:"group",pow:+(.5*(sup?1.25:.55)).toFixed(2),sup:sup?"backed by the projections":ev.have?"claims the projections do not support":"unverified",
    say:side>0?`Supports it because of ${t}${sup?`, pointing to the state’s own projections`:""}.`:`Opposes ${t}, warning of harm${sup?" that the projections partly bear out":" the projections do not show"}.`})}
- w.push({id:"lbo",nm:"Legislative Budget Office",kind:"expert",side:0,pow:.8,sup:"nonpartisan",say:`Scores the bill at $${Math.round(net)} per person a year (${f1(net/rev(h0())*100)}% of revenue); ${net>0?"the net cost must come from the reserve or cuts":"it raises more than it spends"}.`});
+ w.push({id:"lbo",nm:"Legislative Budget Office",kind:"expert",side:0,pow:.8,sup:"nonpartisan",say:`Scores the bill at a net ${net>0?"cost":"gain"} of $${Math.abs(Math.round(net))} per person a year (${f1(Math.abs(net)/rev(h0())*100)}% of revenue); ${net>0?"the net cost must come from the reserve or cuts":"it raises more than it spends"}.`});
  if(ev.have)w.push({id:"eco",nm:"State economists",kind:"expert",side:ev.good&&!ev.bad?1:ev.bad&&!ev.good?-1:0,pow:.9,sup:"nonpartisan",say:`Project over two years: unemployment ${sg(ev.du)} points, poverty ${sg(ev.dpov)} points, housing cost ratio ${sg(ev.dh*1)}.`});
  const c=(G.con||[]).find(k=>x.iss.has(k.iss));if(c)w.push({id:"c:"+c.id,nm:`${c.nm}, ${c.job} from ${c.town}`,kind:"resident",side:1,pow:.55,sup:"personal story",iss:c.iss,say:`Describes how ${CATS[c.iss]} problems hit their family, and urges the committee to act.`});
  return w}
@@ -295,7 +295,7 @@ function storyTick(){for(const s of G.sto){if(s.st!="open")continue;
  G.sto=G.sto.filter(s=>s.st=="open"||G.n.q-(s.q||0)<24).slice(-30);
  if(rnd()<.5)rivalCheck();leadChallenge()}
 // ---- consequences that arrive later: pledges come due, laws are judged by what actually happened
-const qlab=q=>"Q"+(q%4+1)+" "+(2027+Math.floor(q/4));
+const qlab=q=>"Q"+(((q%4)+4)%4+1)+" "+(2027+Math.floor(q/4));
 // a memorable moment: a full-screen dossier card for the achievements that matter (laws, leadership, saved jobs), with the concrete consequences
 function moment(k,kicker,title,lines){G.mm=G.mm||[];if(G.mm.some(x=>x.k==k))return;G.mm.push({k,kicker,title,lines:lines.filter(Boolean),q:dt()})}
 function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render()}

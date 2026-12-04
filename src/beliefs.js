@@ -59,6 +59,8 @@ function pvOf(P,pc){const v=new Array(POLN).fill(0),add=(k,x)=>{v[POLX[k]]+=x},m
   else if(t=="rentcap"){add("housing",-.8);add("reg",-.2)}
   else if(t=="housing"){add("housing",-.35);add("spend",-.2)}
   else if(t=="tariff"){add("foreign",sg>0?.8:-.8)}
+  else if(t=="immig"){add("immig",sg>0?-.8:.8)}
+  else if(t=="defense"){add("foreign",sg>0?.7:-.7);add("spend",sg>0?-.2:.2)}
   else if(t=="jus"){const sg2=p.d>0?1:-1;if(p.k=="police")add("crime",.55*sg2);else if(p.k=="rehab"||p.k=="prev"){add("crime",-.45*sg2);add("spend",-.1*sg2)}else add("spend",-.1*sg2)}
   else if(t=="ctax"){add("env",-.7);add("tax",-.3)}
   else if(t=="ecredit"){const f=p.src.some(k=>k=="coal"||k=="gas")&&!p.src.some(k=>k=="sol"||k=="win"||k=="nuc");add("env",f?.5:-.45);add("spend",-.1)}

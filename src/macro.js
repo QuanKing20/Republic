@@ -31,7 +31,7 @@ function natStep(n){natInit(n);const F=G.F,f=G.fed;fedTick();
  const df=G.S?Object.values(G.S).reduce((a,s)=>a+(s.ec?s.ec.hard:0)*s.pop,0)/Math.max(1,Object.values(G.S).reduce((a,s)=>a+s.pop,0)):.1;n.df=df;
  n.bk=cl(n.bk+.1*(1-n.bk)-.9*Math.max(0,df-.2)*.25,.3,1.05);n.cr=cl(.3+.7*n.bk-.025*Math.max(0,n.mr-7.5),.4,1.15);
  // trade: the effective tariff follows laws/orders with a lag; partners retaliate in proportion to how high it is
- const T=F&&F.tar!=null?F.tar:0;n.tf+=.35*(T-n.tf);n.rt=cl(n.rt+.12*(.35+1.4*Math.min(.4,n.tf/40)-n.rt),.2,1);n.ex=cl(1-.012*n.tf*n.rt*2.2,.7,1.05);
+ const T=F&&F.tar!=null?F.tar:0;n.tf+=.35*(T-n.tf);n.im=(n.im||0)+.3*((F&&F.imm||0)-(n.im||0));n.rt=cl(n.rt+.12*(.35+1.4*Math.min(.4,n.tf/40)-n.rt),.2,1);n.ex=cl(1-.012*n.tf*n.rt*2.2,.7,1.05);
  if(n.gap<-1.8&&!n.rec){n.rec=1;news("Recession begins",`Output sits ${f1(-n.gap)}% below trend after policy rates reached ${f1(n.r)}% (inflation ${f1(n.inf)}%). Rate-sensitive states with cyclical industries shed jobs first.`)}
  else if(n.rec&&n.gap>-.4){n.rec=0;news("Recovery takes hold","Output is back near trend as credit eases and firms resume hiring.")}}
 // ---- national aggregates after the states have stepped: GDP, growth, history for charts

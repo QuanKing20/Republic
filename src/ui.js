@@ -11,7 +11,7 @@ const STN={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",C
 const sn=id=>STN[id]||id;
 // ---- nation: map, state conditions, charts
 function vO(){const h=G.S[G.home],H=h.hist,sid=SSEL&&G.S[SSEL]?SSEL:G.home,s=G.S[sid],mets={lean:"Partisan lean",u:"Unemployment",pov:"Poverty",h:"Housing costs",hd:"Financial hardship",mig:"Net migration",mood:"Voter mood"},
- K=[["u","Unemployment",f1(h.u)+"%",0],["w","Average pay",`$${f1(h.w)}k`,1],["pov","Poverty",f1(h.pov)+"%",3],["h","Housing cost ratio",f2(h.h),4],["pop","Population",f2(h.pop)+"M",2],["b","Rainy-day fund",`$${Math.round(h.res)} each`,5]],cg=h.w/h.w0,qs=H.map((_,i)=>qlab(G.n.q-H.length+1+i)),kk=K.find(k=>k[0]==kp)||K[0];
+ K=[["u","Unemployment",f1(h.u)+"%",0],["w","Average pay",`$${f1(h.w)}k`,1],["pov","Poverty",f1(h.pov)+"%",3],["h","Housing cost ratio",f2(h.h),4],["pop","Population",f2(h.pop)+"M",2],["b","Rainy-day fund",(h.res<0?`$${Math.abs(Math.round(h.res))} in debt each`:`$${Math.round(h.res)} each`),5]],cg=h.w/h.w0,qs=H.map((_,i)=>qlab(G.n.q-H.length+1+i)),kk=K.find(k=>k[0]==kp)||K[0];
  const rv=Object.keys(TX).map(k=>[TX[k],y(h)*RF[k]*h.tx[k]/100*(k=="corp"?h.inv:1)]),sp=[...Object.keys(CATS).map(k=>[CATS[k],h.sp[k]*cg]),["other",h.oth*cg]],ser=H.map(x=>x[kk[3]]);
  return`<div class="cols"><div><div class="c"><h3>${ic("map",14)} The United States <select onchange="MET=this.value;render()" style="margin-left:auto">${Object.keys(mets).map(k=>`<option value="${k}" ${k==MET?"selected":""}>${mets[k]}</option>`).join("")}</select></h3>
  ${usMap({fill:mapCol,sel:SSEL,home:G.home,click:"selSt",tip:id=>G.S[id]?`${sn(id)}: ${f1(G.S[id][MET])}${MET=="lean"?" (+ is Democratic)":""}`:sn(id)})}

@@ -76,3 +76,30 @@ test("M16 the 30-year stress test leaves the live game, its people and committee
   assert.match(g.run("STX"), /30 years from this save/);
   g.run("tick(1)"); assert.equal(g.run("G.n.q"), 1, "the game still advances");
 });
+
+test("M16 losing a multi-round primary in an early round is reported, not a crash", () => {
+  const g = fresh(1); g.run("render=function(){}");
+  g.run("G.me.age0=45;G.n.q=12;setRun('gov')");
+  assert.equal(g.run("G.camp&&G.camp.k"), "gov");
+  // force a primary in which the player was eliminated in round one and absent from the final round
+  g.run(`(()=>{const C=G.camp,me=G.me,w=C.hop[me.p].find(x=>x!==me)||C.hop[me.p][0];
+    C.prim=C.prim||{};C.prim[me.p]={rounds:[{n:"Round 1",res:[{id:w.id,sh:55},{id:me.id,sh:20}],drop:[me.id]},{n:"Final",res:[{id:w.id,sh:100}]}]};
+    primStage=function(){C.nom[me.p]=w};primResolve(C)})()`);
+  assert.equal(g.run("G.camp.out"), "primary");
+  assert.match(g.run("G.news[0]?G.news[0].b||G.news[0].t||JSON.stringify(G.news[0]):''"), /you finish with 20\.0%/);
+});
+
+test("M16 House floor paths: suspension needs two thirds and a failed suspension returns under a rule; state bills carry readings", () => {
+  const g = fresh(31); g.run("render=function(){}");
+  assert.equal(g.run("fpath({ch:'USH',sc:{all:.8}})"), "susp");
+  assert.equal(g.run("fpath({ch:'USH',sc:{all:.5}})"), "rule");
+  assert.equal(g.run("fpath({ch:'USH',sc:{all:.8},susp:1})"), "rule", "after a failed suspension the bill goes by rule");
+  assert.equal(g.run("fpath({ch:'USH',sc:{all:.8},disch:1})"), null, "discharged bills are not scheduled by leaders");
+  assert.equal(g.run("fpath({ch:'USS',sc:{all:.9}})"), null);
+  assert.equal(g.run("suspOK({y:290,n:145,p:0,nv:0,M:new Array(435)})"), true);
+  assert.equal(g.run("suspOK({y:280,n:155,p:0,nv:0,M:new Array(435)})"), false, "280 of 435 is under two thirds");
+  assert.equal(g.run("suspOK({y:2,n:1,p:0,nv:0,M:new Array(435)})"), false, "no quorum, no suspension");
+  // a state bill's history uses the chamber's reading language; a federal one does not
+  const h = g.run("G.bills.filter(b=>!FEDQ(b.ch)).map(b=>b.hist.map(x=>x.t||x).join(' ')).join(' | ')");
+  assert.match(h, /read the first time/);
+});

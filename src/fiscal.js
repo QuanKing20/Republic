@@ -20,7 +20,7 @@ function fedOut(r){const F=G.F,n=G.n,A=Object.values(G.S),GDP=r.GDP;let ss=0,mc=
  mc=F.mcu*old;
  const o={ss,mc,gr,def:FSH.def*GDP*F.dfx,om:FSH.om*GDP+.004*GDP*Math.max(0,(n.u-3.8))/2,nd:F.nd0*(GDP/F.gdp0)*F.ndx,pol:fx,int:F.ar/100*F.debt,bp:F.bp||0};
  // a debt reckoning: when borrowing runs far ahead of the economy, Congress eventually trims defense, nondefense programs and grants (never interest or entitlements)
- const k=F.cons||0;if(k>0){o.def*=1-.6*k;o.nd*=1-k;o.gr*=1-.5*k}
+ const k=F.cons||0;if(k>0){o.def*=1-.6*k;o.nd*=1-k;o.gr*=1-.5*k;o.ss*=1-.3*k;o.mc*=1-.3*k} // as in 1983, a true fiscal crisis also forces entitlement reform (never interest)
  o.tot=o.ss+o.mc+o.gr+o.def+o.om+o.nd+o.pol+o.int+o.bp;return o}
 const fedSust=d=>d<90?"comfortable":d<120?"watchful":d<160?"strained":"unsustainable";
 function fedInit(){const A=Object.values(G.S),r=fedRev(),F=G.F={ar:FSH.ar0,tar:0,tpx:0,dfx:1,ndx:1,bp:0,debt:FSH.debt0*r.GDP,gdp0:r.GDP,nd0:0,mcu:0,def:FSH.def0,def0:FSH.def0,dpt:FSH.debt0*100,deals:0,yr:{}};
@@ -40,7 +40,7 @@ function fedPolitics(){const F=G.F,n=G.n,q=n.q;if(q%4!=0||q==0)return;const E=G.
    news("Federal government shutdown",`The ${pr=="D"?"Democratic":"Republican"} President and the ${hm==pr?"Senate":"House"} majority deadlocked over spending. Nonessential agencies close, federal workers are furloughed and contractors stop work until a deal passes.`)}}
   else news("Congress passes a stopgap",`A continuing resolution freezes federal spending at last year’s levels for months while the parties argue. Agencies cannot start new programs.`);return}
  const d=pr=="D"?1:-1,g=.012+.01*gs();F.ndx=cl(F.ndx*(1+d*.012+(div?-.004:0)+g*.3),.55,1.7);F.dfx=cl(F.dfx*(1-d*.01+.004+g*.2),.6,1.9);
- if(F.dpt>105&&F.def>3&&rnd()<(F.dpt>130?.9:.5)){const c=cl((F.def-2.5)/6,.15,1),rich=F.rev.tot/F.gdp>.225;if(!rich)for(const id in G.S){const f=G.S[id].ftx;f.inc=cl(f.inc+2.5*c,5,45);f.corp=cl(f.corp+1.5*c,5,45);f.pay=cl(f.pay+.4*c,5,30)}F.ndx=Math.max(.5,F.ndx*(1-.08*c*(rich?1.4:1)));F.dfx=Math.max(.55,F.dfx*(1-.06*c*(rich?1.4:1)));F.deals++;
+ if(F.dpt>105&&F.def>3&&rnd()<(F.dpt>130?.9:.5)){const c=cl((F.def-2.5)/6,.15,1),rich=F.rev.tot/F.gdp>.225+Math.max(0,F.dpt-150)/900;if(!rich)for(const id in G.S){const f=G.S[id].ftx;f.inc=cl(f.inc+2.5*c,5,50);f.corp=cl(f.corp+1.5*c,5,45);f.pay=cl(f.pay+.4*c,5,34)}F.ndx=Math.max(.5,F.ndx*(1-.08*c*(rich?1.4:1)));F.dfx=Math.max(.55,F.dfx*(1-.06*c*(rich?1.4:1)));F.deals++;
   if(c>.35)news("Bipartisan deficit deal",`With debt at ${Math.round(F.dpt)}% of GDP and borrowing costs rising, leaders ${rich?"agree to deep trims in defense and domestic programs":"trade higher taxes for trims to defense and domestic programs"}.`)}
  else if(F.dpt<75&&F.def<3&&rnd()<.25){for(const id in G.S){const f=G.S[id].ftx;f.inc=cl(f.inc-.4,5,40)}news("Tax cut passes on a smaller deficit",`Lower debt (${Math.round(F.dpt)}% of GDP) lets Congress trim income taxes.`)}}
 // ---- shutdown consequences beyond morale: backlog, performance, back pay (see exec.js exFx/agStep)

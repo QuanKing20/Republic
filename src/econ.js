@@ -38,7 +38,7 @@ const NATD=()=>({gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mr:6.5,cr:1,tf:0,rt:.6
 function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NATD(),...n},cw=X.cw||s.cmw||0,sdn=G&&G.ex&&G.ex.sd,sdF=sdn&&sdn.l=="F",sdS=sdn&&sdn.l=="S"&&G.home==s.id,R={};
  // ---- 1. demography: births, deaths, ageing and migration move people between three age groups
  const afford=cl(1-.05*(s.h-H0)+.02*(E("wel")-1),.8,1.1),br=dm.br*afford/1000*q,dY=.0006*q,dW=.004*q*(1-.08*(E("hlt")-1)),dO=.05*q*(1-.12*(E("hlt")-1));
- const tb=rev(s)/y(s)*100,mig=cl(.0025*(s.w/N.aw-1)-.0007*(s.u-N.u)-.0008*(s.h-N.h)-.00012*(tb-N.tb)*Em+dm.imm,-.004,.006);
+ const tb=rev(s)/y(s)*100,mig=cl(.0025*(s.w/N.aw-1)-.0007*(s.u-N.u)-.0008*(s.h-N.h)-.00012*(tb-N.tb)*Em+dm.imm*(1+(N.im||0)/100),-.004,.006);
  const yo0=dm.yo,wk0=dm.wk,ol0=dm.ol,fYW=yo0*q/18,fWO=wk0*q/47;
  const yo1=yo0+br-fYW-yo0*dY+.12*mig,wk1=wk0+fYW-fWO-wk0*dW+.88*mig,ol1=ol0+fWO-ol0*dO,tt=yo1+wk1+ol1,gr=tt-1;
  s.pop*=tt;dm.yo=yo1/tt;dm.wk=wk1/tt;dm.ol=ol1/tt;dm.nat=(br-yo0*dY-wk0*dW-ol0*dO)*400;dm.mig=mig*400;s.mig=mig*400;

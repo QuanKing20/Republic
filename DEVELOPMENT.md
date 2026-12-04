@@ -240,3 +240,13 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Header shows "Independent, caucuses with ..." for independents. Energy shows an opening grid report on day one. Voting record is searchable (`vrList`, in-place update).
 - Tests: `tests/m16.test.js`, `tests/m16c.test.js`. QA: `tools/qa-candidacy.js`, `tools/audit-m16.js`.
 - Known gaps: state-specific filing and resign-to-run rules are simplified; legislative readings/motions/calendars still open (see docs/COMPLETION.md).
+
+## Milestone 17: completing the legislative, federal and fiscal systems (2026-12)
+- Independent reviewer corrections integrated (candidacy previews no longer create people or consume `rnd()`; the player's real chamber, Nebraska's unicameral legislature, filing deadline on every switch). Tests in `tests/completion-review.test.js`.
+- House floor: suspension of the rules vs special rule (`fpath`, `suspOK`); readings language for state chambers. Research updated.
+- Immigration (`PROV.immig`, `G.F.imm`, `G.n.im`) and defense (`PROV.defense`) are federal laws; `src/foreign.js` adds readiness, allied confidence, world tension and presidential crisis stories (`STY.frc`), all driven by hashes of a per-game seed (no random-stream use).
+- Fiscal robustness: 50 idle years could end at 680% debt; Congress now raises taxes further as debt grows and a crisis trims entitlements (`fedOut`, `fedPolitics`). Tests on the formerly spiraling seeds.
+- Fixed: primary loss in an early round crashed; stress test corrupted the live game; Energy map before the first quarter; two narrow-screen overflows.
+- Tools: `tools/soak.js` (many careers, every tab rendered, invariants), `tools/audit-m16.js`.
+- Still open (see docs/COMPLETION.md): Senate unanimous-consent passage and holds, named foreign powers and war powers, federal health insurance, deeper constituent casework, party conventions, text audit of every string.
+- Soak lint (`tools/soak.js`, also `CFG=ST,P,SEED` replays one career) found and fixed: a candidate seated in two seats of one chamber (player contests now substitute a newcomer when the winner already won another seat), amendments pushing a minimum-wage level below the legal floor, "1 promises/quarters" plurals (`cnt()`), a deficit printed as "$-6 each".
