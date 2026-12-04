@@ -120,7 +120,7 @@ test("campaigning has a price in governing: missed days are attacked", () => {
 });
 test("campaign staff are real people with salaries; unaffordable staff leave", () => {
   const g = campFor(fresh(27), "ush"); g.run("G.cash=500"); g.run("hqHire('mgr');hqHire('pol')"); assert.equal(g.run("HQ().mgr+HQ().pol"), 2); assert.ok(g.run("G.cash") < 500);
-  g.run("G.cash=0;tick(1)"); assert.equal(g.run("HQ().mgr+HQ().pol"), 1, "someone had to go"); const p0 = g.run("HQ().pol"); g.run("G.cash=50;hqHire('pol')"); assert.notEqual(g.run("HQ().pol"), p0, "hiring toggles");
+  g.run("G.cash=0;tick(1)"); assert.equal(g.run("HQ().mgr+HQ().pol"), 0, "no unfunded staff remain"); const p0 = g.run("HQ().pol"); g.run("G.cash=50;hqHire('pol')"); assert.notEqual(g.run("HQ().pol"), p0, "hiring toggles");
 });
 test("election night shows reporting progress, a result and its consequences", () => {
   const g = campFor(fresh(28), "ush"); g.run("render=function(){}");
