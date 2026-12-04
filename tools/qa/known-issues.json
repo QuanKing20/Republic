@@ -131,6 +131,21 @@
    "check": "elec.night",
    "key": "state-sh",
    "id": "BL-023"
+  },
+  {
+   "check": "ct.bench",
+   "key": "also-",
+   "id": "BL-024"
+  },
+  {
+   "check": "ct.cases",
+   "key": "ref-law",
+   "id": "BL-025"
+  },
+  {
+   "check": "disp.stale",
+   "key": "past:",
+   "id": "BL-026"
   }
  ]
 }
