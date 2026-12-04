@@ -140,7 +140,7 @@ test("M14 phase 2 justice scope: substances, categories, places and zero units a
   assert.deepEqual(P("Decriminalize possession of hard drugs.").p.map(p => p.sub), ["h"]);
   assert.deepEqual(P("Decriminalize possession of drugs.").p.map(p => p.sub), ["all"]);
   assert.ok(/cannot tell cocaine/.test(P("Decriminalize possession of cocaine.").bad.join()), "a single hard drug is refused, not widened");
-  assert.ok(/possession can be decriminalised/.test(P("Decriminalize drug trafficking.").bad.join()));
+  assert.ok(/possession can be decriminalized/.test(P("Decriminalize drug trafficking.").bad.join()));
   assert.deepEqual(P("Divert violent offenders to probation.").p.map(p => p.cats), [["v"]], "violent diversion is violent only");
   assert.deepEqual(P("Divert non-violent offenders to treatment.").p.map(p => p.cats), [["p", "d"]]);
   assert.deepEqual(P("Increase sentences for violent and property crimes by 20%.").p.map(p => p.cat), ["v", "p"], "both categories are changed");

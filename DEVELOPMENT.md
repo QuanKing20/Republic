@@ -250,3 +250,8 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Tools: `tools/soak.js` (many careers, every tab rendered, invariants), `tools/audit-m16.js`.
 - Still open (see docs/COMPLETION.md): Senate unanimous-consent passage and holds, named foreign powers and war powers, federal health insurance, deeper constituent casework, party conventions, text audit of every string.
 - Soak lint (`tools/soak.js`, also `CFG=ST,P,SEED` replays one career) found and fixed: a candidate seated in two seats of one chamber (player contests now substitute a newcomer when the winner already won another seat), amendments pushing a minimum-wage level below the legal floor, "1 promises/quarters" plurals (`cnt()`), a deficit printed as "$-6 each".
+
+## UI completion pass (2026-12)
+- Contrast, tooltips (`#tip`, `data-t`), grouped navigation and top-bar chips (`chip`, `slotPips`), new scene art (`sceneArt2/3`), improved portraits, labeled trust meters (`rbar`/`.rb2`), Poll Watch (`src/pollwatch.js`), a real citizen/organizer start (`citizenStart`, `vCit`, `STY.out` options door/meet/fund), a structured searchable guide (`src/help.js`), first-day checklist (`fdOK`). Styles live in `src/ui3.css` (linked last).
+- Tests: `tests/ui18.test.js`. QA: `tools/qa-ui.js`, `tools/qa-citizen.js`, `tools/contrast.js`. Findings and fixes: `docs/UI-AUDIT.md`.
+- Still open: a full graphical playthrough of a citizen career through election; more guide topics as systems grow; further portrait refinement.

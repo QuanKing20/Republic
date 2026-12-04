@@ -78,3 +78,13 @@ textarea::placeholder{color:#7a6e55}
 .gn{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:12px;border-top:1px solid #223046}
 .chip.gbtn{cursor:pointer;background:none;color:inherit;font:inherit}.chip.gbtn:hover{border-color:var(--br)}
 @media(max-width:760px){.gw{grid-template-columns:1fr}.gl{border-right:0;padding-right:0;border-bottom:1px solid #223046;padding-bottom:10px}.gdw .gl #gl{max-height:180px}.gb{max-height:none}.drawer.gdw{overflow:auto}}
+/* ---- contrast pass 2: controls and labels that sit on paper */
+.paper .hp,.doc .hp,.dossier .hp,.memo .hp,.front .hp{color:#4a4231;border-color:#7d704f}
+.dossier .kk,.doc .kk,.paper .kk{color:#6b5216}
+.paper button.lnk,.doc button.lnk,.dossier button.lnk,.memo button.lnk,.front button.lnk{color:#5b4210}
+.paper button.lnk:hover,.doc button.lnk:hover,.memo button.lnk:hover{color:#2a1d04}
+.dossier .step.done span,.doc .step.done span{color:#3b3426}.dossier .step small.m,.doc .step small.m{color:#4a4231}
+.step.done i{background:#23703c}
+button:disabled{opacity:.55}
+.tb th{color:#c8d2e0}
+.c .tb th{background:#141d2a;color:#c8d2e0}.paper .tb th,.doc .tb th{background:#e8dfc6;color:#3b3426}

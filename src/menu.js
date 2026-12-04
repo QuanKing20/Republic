@@ -213,6 +213,13 @@ function banner(){if(!G||!G.me)return"";const me=G.me,p=portrait(me,52,"sq"),ap=
   case"Courts":return sceneH("court","The judiciary","The courts","Challenges, injunctions and the justices who decide them.","",8);
   case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",p,11);
   case"Stories":return sceneH(ni>3?"crisis":"people","Developing situations","The week’s stories","What is unfolding, and what it asks of you.","",13);
-  case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17)}
+  case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
+  case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);
+  case"Laws":return sceneH("laws","The lawbook","Laws in force","Every enacted law, its provisions, its effects and its challenges.","",9);
+  case"Justice":return sceneH("justice","Criminal justice",sn(G.home)+" justice system","Crime, policing, courts, prisons and the laws that govern them.","",12);
+  case"State":return sceneH("nation","The Nation","The fifty states","Click a state to see who governs it and what it has done.","",4);
+  case"Economy":return sceneH("econ","The economy","Jobs, prices and budgets","Your state, the nation and the ledger that connects them.","",6);
+  case"Energy":return sceneH("grid","Power and environment",sn(G.home)+" energy","Plants, fuels, rates and the policies that change them.","",14);
+  case"News":return sceneH("press","The press","Newspapers and polls","What the papers say, and what the numbers show.","",15)}
  return""}
 function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}

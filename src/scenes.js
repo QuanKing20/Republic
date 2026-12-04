@@ -61,3 +61,34 @@ function sceneArt2(kind,seed=1){const W=1200,H=240;let b="",d="";
  else return null;
  return SCN(b,kind,d)}
 const sceneArt1=sceneArt;sceneArt=function(kind,seed){return sceneArt2(kind,seed)||sceneArt1(kind,seed)};
+
+// ---- more scene kinds: economy, grid, nation, justice, drafting, lawbook (procedural, no assets)
+function sceneArt3(kind,seed=1){const W=1200,H=240;let b="",d="";
+ const bg=(id,a,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+ if(kind=="econ"){ // a skyline whose towers rise like a bar chart, with a trend line
+  d=bg("ecg","#10243a","#0a121c");let t="",pts=[];
+  for(let i=0;i<13;i++){const x=600+i*46,h=50+i*9+hs(seed,i)*34,y=H-h;pts.push([x+18,y-14]);t+=`<rect x="${x}" y="${y}" width="36" height="${h}" fill="#1c3350" stroke="#3f6a9a" stroke-width="1"/>`;for(let r=0;r<Math.floor(h/18);r++)for(let c=0;c<2;c++)if(hs(seed,i*30+r*3+c)>.35)t+=`<rect x="${x+7+c*14}" y="${y+7+r*17}" width="8" height="8" fill="#e6c878" opacity=".75"/>`}
+  b=`<rect width="${W}" height="${H}" fill="url(#ecg)"/>${SC.stars(24,seed,1200,120)}${t}<path d="M${pts.map(p=>p.join(" ")).join("L")}" fill="none" stroke="#e6c878" stroke-width="2.5"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#e6c878"/>`).join("")}`}
+ else if(kind=="grid"){ // pylons carrying wires across a dusk sky, a cooling tower and a turbine
+  d=bg("grg","#16233c","#3a2f3f")+`<radialGradient id="grs" cx=".8" cy="1" r=".7"><stop offset="0" stop-color="#e6b35a" stop-opacity=".45"/><stop offset="1" stop-color="#e6b35a" stop-opacity="0"/></radialGradient>`;let p="",w="";
+  for(let i=0;i<5;i++){const x=640+i*130,y=70+i*6;p+=`<path d="M${x} ${H}L${x+10} ${y}L${x+20} ${H}M${x+4} ${y+40}H${x+16}M${x-18} ${y+8}H${x+38}M${x-12} ${y+22}H${x+32}" fill="none" stroke="#9fb0c6" stroke-width="2"/>`;if(i)w+=`<path d="M${x-120} ${y-4}Q${x-55} ${y+22} ${x+10} ${y+8}M${x-120} ${y+8}Q${x-55} ${y+34} ${x+10} ${y+22}" fill="none" stroke="#c9d4e4" stroke-width="1.2" opacity=".8"/>`}
+  const fan=`<g transform="translate(1135 120)"><path d="M0 0V120" stroke="#cfd8e6" stroke-width="4"/>${[0,120,240].map(a=>`<path d="M0 0L${(Math.cos((a-90)*Math.PI/180)*52).toFixed(1)} ${(Math.sin((a-90)*Math.PI/180)*52).toFixed(1)}" stroke="#e8edf5" stroke-width="3" stroke-linecap="round"/>`).join("")}<circle r="5" fill="#e6c878"/></g>`;
+  b=`<rect width="${W}" height="${H}" fill="url(#grg)"/><rect width="${W}" height="${H}" fill="url(#grs)"/>${SC.stars(18,seed,1200,90)}<path d="M520 240C530 170 560 120 574 70H606C620 120 650 170 660 240Z" fill="#2b3447" opacity=".0"/>${w}${p}${fan}<rect y="226" width="${W}" height="14" fill="#0b0f16"/>`}
+ else if(kind=="nation"){ // a dotted map of the country under a night sky
+  d=bg("nag","#14223a","#0a1019");let dots="";
+  for(let y=0;y<9;y++)for(let x=0;x<22;x++){const px=640+x*24,py=40+y*20,ex=(x-10.5)/10.5,ey=(y-4)/4.6;if(ex*ex+ey*ey*1.1<1&&hs(seed,y*30+x)>.12){const c=hs(seed,y*30+x+700)<.5?"#5d8fd4":"#d0605a";dots+=`<circle cx="${px}" cy="${py}" r="5" fill="${c}" opacity="${(.45+hs(seed,y*30+x+300)*.5).toFixed(2)}"/>`}}
+  b=`<rect width="${W}" height="${H}" fill="url(#nag)"/>${SC.stars(30,seed,1200,100)}${dots}`}
+ else if(kind=="justice"){ // the scales of justice on a column
+  d=bg("jug","#1b2236","#0b0f18");
+  b=`<rect width="${W}" height="${H}" fill="url(#jug)"/>${SC.stars(20,seed,1200,100)}<g transform="translate(900 0)" stroke="#e6c878" stroke-width="3" fill="none" stroke-linecap="round"><path d="M0 40V212M-40 212H40M-26 222H26"/><path d="M-130 66L130 52"/><path d="M-130 66L-170 140M-130 66L-90 140M130 52L90 126M130 52L170 126"/><path d="M-176 140Q-130 176 -84 140Z" fill="#2b3a56"/><path d="M84 126Q130 162 176 126Z" fill="#2b3a56"/><circle cx="0" cy="38" r="8" fill="#e6c878"/></g>`}
+ else if(kind=="draft"){ // a sheet of paper, a quill and an inkwell by lamplight
+  d=bg("drg","#2a2217","#100c07")+`<radialGradient id="drl" cx=".78" cy=".1" r=".55"><stop offset="0" stop-color="#f1d28a" stop-opacity=".4"/><stop offset="1" stop-color="#f1d28a" stop-opacity="0"/></radialGradient>`;let l="";
+  for(let r=0;r<8;r++)l+=`<rect x="740" y="${58+r*17}" width="${220-hs(seed,r)*70}" height="3" rx="1.5" fill="#7a6e55"/>`;
+  b=`<rect width="${W}" height="${H}" fill="url(#drg)"/><rect width="${W}" height="${H}" fill="url(#drl)"/><rect x="716" y="34" width="270" height="176" rx="3" fill="#efe7d3" stroke="#8a6a1f" transform="rotate(-2 850 120)"/><g transform="rotate(-2 850 120)">${l}</g><path d="M1010 30C1090 70 1100 150 1040 200C1060 130 1040 80 1010 30Z" fill="#e8dec3" stroke="#8a6a1f"/><path d="M1040 200L1020 226" stroke="#8a6a1f" stroke-width="2"/><rect x="1080" y="176" width="40" height="34" rx="6" fill="#1b2433" stroke="#c9a24e"/>`}
+ else if(kind=="laws"){ // a shelf of bound volumes of statutes
+  d=bg("lwg","#2a1d16","#0f0a07");let v="";
+  for(let r=0;r<2;r++){let x=620;for(let i=0;i<14;i++){const w=22+hs(seed,r*20+i)*16,h=70+hs(seed,r*20+i+90)*26,y=(r?208:112)-h,c=["#6b2a2a","#2a3f6b","#3a5a3a","#5a4a2a","#4a2a5a"][Math.floor(hs(seed,r*20+i+5)*5)];v+=`<rect x="${x}" y="${y}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${c}" stroke="#c9a24e" stroke-width="1"/><rect x="${x}" y="${y+10}" width="${w.toFixed(0)}" height="3" fill="#c9a24e"/>`;x+=w+4}v+=`<rect x="610" y="${r?208:112}" width="560" height="6" fill="#4a3320"/>`}
+  b=`<rect width="${W}" height="${H}" fill="url(#lwg)"/>${v}`}
+ else return null;
+ return SCN(b,kind,d)}
+const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,seed)||sceneArt2b(kind,seed)};
