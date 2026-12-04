@@ -1,0 +1,70 @@
+"use strict";
+// Scripted player strategies. Each has a stable id, a description, whether it is CONTROLLED (touches state to reach a rare situation), and a quarter() routine.
+// Natural strategies only use the interface's own functions from the starting conditions the new-game screen offers.
+const hash = (...a) => { let h = 2166136261; for (const c of a.join("|")) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+
+const BILLS = [
+  ["Schools Investment Act", "Spend $120 million on schools."], ["Sales Tax Relief Act", "Cut sales tax by 0.3 points."], ["Living Wage Act", "Increase the minimum wage by $1."],
+  ["Income Tax Cut Act", "Cut income tax by 0.5 points."], ["Roads and Transit Act", "Spend $80 million on roads. Raise sales tax by 0.1 points."], ["Health Access Act", "Spend $90 million on health care."],
+  ["Corporate Tax Act", "Raise corporate tax by 1 point."], ["Housing Supply Act", "Loosen business regulation by 1 point. Spend $40 million on housing."],
+];
+const pickOpt = (item, pref) => { const ok = item.opts.filter(o => !(item.lk || []).includes(o)); for (const p of pref) if (ok.includes(p)) return p; return ok[0] || null; };
+const AFFIRM = ["yes", "y", "go", "accept", "mend", "reach", "call", "ok", "swap"], CAUTIOUS = ["no", "ok", "n", "quiet", "auto", "defend", "ign"];
+const SXPRI = ["speak", "pet", "coal", "press", "walk", "vol", "cap", "pledge", "story", "plan", "disc", "expl", "g1", "g2", "ed", "door", "meet", "fund", "party", "adv", "paper", "proj", "inc", "end", "hit", "pos"];
+const storyPick = pref => it => { for (const p of pref) if (it.opts.includes(p)) return p; return it.opts.find(o => o !== "ign") || it.opts[0]; };
+
+const STRATEGIES = {
+  idle: { label: "Idle: only advances time (baseline for world stability and the cost of doing nothing)", controlled: false, start: "office",
+    quarter(b) { } },
+  legislator: { label: "Legislator: works the State House — files varied bills, answers every decision, raises money, seeks re-election", controlled: false, start: "office",
+    quarter(b, i) {
+      b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
+      const s = b.state(); if (s.off >= 0 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file(x, t); }
+      if (s.cap > 0 && s.off >= 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
+    } },
+  climber: { label: "Climber: legislator who runs for the highest office legally open every cycle", controlled: false, start: "office",
+    quarter(b, i) {
+      b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
+      const s = b.state(); if (s.off >= 0 && i % 3 === 0) { const [t, x] = BILLS[(i + b.cfg.sd) % BILLS.length]; b.file(x, t); }
+      if (i % 4 === 3) b.call("age", "G.me.age0=Math.max(G.me.age0||0,0)");
+      if (s.cap > 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
+      if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
+      if (!s.camp && i % 4 === 1) b.climb();
+    } },
+  grassroots: { label: "Grassroots: starts as a private citizen, builds a base through the out-of-office arc, petitions, runs for the State House", controlled: false, start: "citizen", se: "comp",
+    quarter(b, i) {
+      b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
+      const s = b.state();
+      if (s.off < 0) {
+        b.call("crew", `(()=>{try{const c=(G.me.crew&&G.me.crew.offer)||null;if(typeof crewHire=="function"&&c&&c.length)crewHire(0)}catch(e){throw e}})()`);
+        if (!s.camp && s.q >= 8 && i % 2 === 0) b.call("declare", "(()=>{if(legal('seat').ok&&avail('seat',NEXTY()).ok&&filingOpen())setRun('seat')})()");
+        if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
+      } else { const [t, x] = BILLS[(i + b.cfg.sd) % BILLS.length]; if (i % 3 === 0) b.file(x, t); }
+    } },
+  organizer: { label: "Organizer: starts with a small volunteer network and delegates routine work to crew leaders", controlled: false, start: "organizer", se: "comp",
+    quarter(b, i) { STRATEGIES.grassroots.quarter(b, i); } },
+  cautious: { label: "Cautious: declines asks and trades, files one bill a year, never runs for higher office (tests whether passivity is punished or ignored)", controlled: false, start: "office",
+    quarter(b, i) { b.answerInbox(it => pickOpt(it, CAUTIOUS)); b.answerStories(it => it.opts.includes("ign") ? "ign" : it.opts[0]); if (i % 4 === 0 && b.state().off >= 0) { const [t, x] = BILLS[(i / 4) % BILLS.length | 0]; b.file(x, t); } } },
+  chaos: { label: "Chaos: random legal choices with a seeded stream (exercises odd combinations)", controlled: false, start: "office",
+    quarter(b, i) {
+      const r = (k) => hash(b.cfg.sd, i, k);
+      b.answerInbox(it => { const ok = it.opts.filter(o => !(it.lk || []).includes(o)); return ok.length ? ok[Math.floor(r(it.id) * ok.length)] : null; });
+      b.answerStories(it => it.opts[Math.floor(r(it.id + 7) * it.opts.length)]);
+      const s = b.state(); if (r(1) < .5 && s.off >= 0) { const [t, x] = BILLS[Math.floor(r(2) * BILLS.length)]; b.file(x, t); }
+      if (r(3) < .3 && !s.camp) b.climb(); if (r(4) < .4 && s.cap > 0) b.act("fund", "fund()");
+    } },
+  // ---- controlled scenarios: state is edited once, then the strategy plays as a normal player
+  governor: { label: "[controlled] Governor from the first quarter: executive decisions, agencies, budgets, state-federal disputes", controlled: true, start: "office",
+    setup(b) { b.call("promote", "G.off=1;setExec('gov',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },
+    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); if (i % 3 === 0) b.call("order", `(()=>{if(exLv())xOrder(${JSON.stringify(i % 2 ? "permit" : "surge")},${i % 2 ? "null" : JSON.stringify(["edu", "hlt", "inf"][i % 3])})})()`); } },
+  president: { label: "[controlled] President from the first quarter: cabinet, orders, crises, courts, federal budget", controlled: true, start: "office",
+    setup(b) { b.call("promote", "G.off=2;setExec('pres',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },
+    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); } },
+  congress: { label: "[controlled] U.S. House member from the first quarter: federal bills, committees, two-year elections", controlled: true, start: "office",
+    setup(b) { b.call("promote", "(()=>{const c='USH',M=members(c),t=M.find(m=>m.st==G.home&&m.p==G.me.p)||M.find(m=>m.st==G.home);const i=G.leg.indexOf(G.me);if(i>=0)G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:0});seatPlayer(c,t);G.off=4;IX=null;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()})()"); },
+    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); const s = b.state(); if (s.off >= 0 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file("Federal. " + x, "[Federal] " + t); } if (!s.camp && i % 4 === 1) b.climb(["pres", "uss", "ush"]); } },
+  comeback: { label: "[controlled] Defeated incumbent: out of office from the first quarter, rebuilding for a comeback", controlled: true, start: "office",
+    setup(b) { b.call("lose", "(()=>{const i=G.leg.indexOf(G.me);if(i>=0){G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:3});G.off=-1;G.run='none';IX=null;G.me.held=true;G.me.lost=1;syncSeat()}})()"); },
+    quarter(b, i) { STRATEGIES.grassroots.quarter(b, i); } },
+};
+module.exports = { STRATEGIES, BILLS };

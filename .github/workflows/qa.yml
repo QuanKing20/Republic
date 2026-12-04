@@ -1,0 +1,53 @@
+name: qa
+# Fast checks run on every pull request (about a minute). Deep and long runs are started by hand from the Actions tab ("Run workflow").
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = 40-quarter careers + browser checks (about 6 min); long = 160-quarter careers and idle worlds (an hour or more)"
+        type: choice
+        options: [full, long]
+        default: full
+      fail_on:
+        description: "Fail the run on findings at or above this severity (critical, high, medium, low, never)"
+        default: high
+
+jobs:
+  quick:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Diagnostics regression tests (the checks themselves)
+        run: node --test tests/qa-diag.test.js
+      - name: Quick inspection (static checks, 8 scripted careers, determinism, save migrations)
+        run: node tools/qa/qa.js quick --out=qa-report
+      - name: Add summary
+        if: always()
+        run: test -f qa-report/REPORT.md && head -c 60000 qa-report/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-report-quick, path: qa-report, retention-days: 14 }
+
+  deep:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install browser for graphical checks
+        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Inspection
+        run: node tools/qa/qa.js ${{ inputs.mode }} --gui --fail-on=${{ inputs.fail_on }} --out=qa-report
+      - name: Add summary
+        if: always()
+        run: test -f qa-report/REPORT.md && head -c 60000 qa-report/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: qa-report-${{ inputs.mode }}, path: qa-report, retention-days: 30 }
