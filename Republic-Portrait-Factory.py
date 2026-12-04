@@ -4,6 +4,7 @@ Never merges artwork or changes game files.
 import argparse, base64, io, json, os, shutil, subprocess, tempfile, time, hashlib, gc
 from pathlib import Path
 from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'Portrait-Lab-Factory'
 PREV=ROOT/'Portrait-Lab-Production'
@@ -72,7 +73,7 @@ def catalog():
 
 def hair_at(p,age):
     if p['hair']=='bald':return 'bald head'
-    col=p['color'];style=p['hair']
+    col=p['color'];style=p['hair'].replace('dark curls','short curls')
     if age>=80:col='white or silver'
     elif age>=65:col='predominantly gray'
     elif age>=50:col=f'{col} with gray temples'
@@ -84,16 +85,21 @@ def age_prompt(p,age,editing=False):
     if any(x in p['face'] for x in ('beard','mustache','stubble')):
         beard=', white facial hair' if age>=80 else ', graying facial hair' if age>=65 else ', natural-color facial hair'
     if editing:
-        return f'{age}-year-old {p["face"]}, {cue}, {hair_at(p,age)}{beard}, same identity, matte oil painting, taupe backdrop'
+        return f'{age}-year-old {p["face"]}, {hair_at(p,age)}{beard}, {cue}, same identity, matte oil painting, taupe backdrop'
     return f'{age}-year-old {p["face"]}, {hair_at(p,age)}, {p["clothing"]}, {p["expression"]}, {STYLE}'
 
 def age_strength(orig,age):
     gap=abs(orig-age)
     return .52 if gap<=15 else .64 if gap<=30 else .72
 
-def check_prompt(pipe,prompt):
+def age_negative(age):
+    if age==28:return NEG+', elderly face, age wrinkles, gray or silver hair'
+    if age>=72:return NEG+', youthful skin, artificially dyed hair'
+    return NEG
+
+def check_prompt(pipe,prompt,negative=NEG):
     for tok in (pipe.tokenizer,pipe.tokenizer_2):
-        for p in (prompt,NEG):
+        for p in (prompt,negative):
             n=len(tok(p,truncation=False,verbose=False).input_ids)
             if n>tok.model_max_length:raise RuntimeError(f'Prompt token limit exceeded: {n}: {p}')
 
@@ -122,7 +128,7 @@ def prepare(rows,out):
     for p in rows:
         if p['source']:
             dest=out/'raw'/f"{p['id']}-{AGES[band(p['age'])]}.png"
-            if not dest.exists():
+            if not valid_raw(dest):
                 s=source(p)
                 if not s.is_file():raise RuntimeError(f'Missing previous approved anchor: {s}')
                 with Image.open(s) as im:save_image(im.convert('RGB'),dest)
@@ -137,32 +143,79 @@ def temp_guard(limit):
         print(f'GPU at {t} C; cooling before next image (resume below {limit-5} C).',flush=True)
         while t is not None and t>=limit-5:time.sleep(10);t=get()
 
-def render(rows,out,offline,limit):
+def valid_raw(path):
+    if not path.is_file():return False
+    from PIL import Image
+    try:
+        with Image.open(path) as im:
+            if im.size!=(768,960):return False
+            im.verify()
+        return True
+    except (OSError,ValueError,SyntaxError):
+        return False
+
+def raw_path(p,age,out):
+    return out/'raw'/f"{p['id']}-{age}.png"
+
+def missing_jobs(groups):
+    bases=[];ages={}
+    for rows,out,batch in groups:
+        bases.extend((p,out) for p in rows if not valid_raw(raw_path(p,AGES[band(p['age'])],out)))
+        ages[batch]=[(p,a) for p in rows for a in AGES if a!=AGES[band(p['age'])] and not valid_raw(raw_path(p,a,out))]
+    return bases,ages
+
+def render_many(groups,offline,limit,complete):
+    # Keep at most one full pipeline loaded: safe for the 8 GB laptop GPU.
+    # The same pipeline is reused across all batches in a single invocation.
     os.environ['HF_HOME']=str(ROOT/'Republic-Model-Cache');os.environ['HF_HUB_OFFLINE']='1' if offline else '0'
     import torch
     from PIL import Image
+    base,jobs=missing_jobs(groups)
+    if not base and not any(jobs.values()):
+        for rows,out,batch in groups:complete(rows,out,batch)
+        return
     if not torch.cuda.is_available():raise RuntimeError('CUDA unavailable; use the existing Republic Python environment.')
     print('GPU:',torch.cuda.get_device_name(0),flush=True)
-    refs=[Image.open(io.BytesIO(base64.b64decode(s))).convert('RGB') for s in REFS]
-    base=[p for p in rows if not (out/'raw'/f"{p['id']}-{AGES[band(p['age'])]}.png").exists()]
+    total=len(base)+sum(map(len,jobs.values()));done=0;started=time.monotonic()
+    def progress(kind,p,age):
+        nonlocal done
+        done+=1
+        elapsed=time.monotonic()-started
+        print(f'Generated {done}/{total} | {kind} {p["id"]} age {age} | {elapsed:.0f}s elapsed',flush=True)
     if base:
+        refs=[Image.open(io.BytesIO(base64.b64decode(s))).convert('RGB') for s in REFS]
         pipe=load_pipe(False,offline);pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,.30,0.0]}})
-        for n,p in enumerate(base,1):
-            temp_guard(limit);age=AGES[band(p['age'])];prompt=age_prompt(p,age);check_prompt(pipe,prompt)
-            print(f'Base {n}/{len(base)}: {p["id"]}',flush=True)
-            im=pipe(prompt=prompt,negative_prompt=NEG,ip_adapter_image=refs[p['ref']],width=768,height=960,num_inference_steps=32,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed'])).images[0]
-            save_image(im,out/'raw'/f"{p['id']}-{age}.png")
-        del pipe;gc.collect();torch.cuda.empty_cache()
-    jobs=[(p,a) for p in rows for a in AGES if a!=AGES[band(p['age'])] and not (out/'raw'/f"{p['id']}-{a}.png").exists()]
-    if jobs:
-        pipe=load_pipe(True,offline);pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,.35,0.0]}})
-        for n,(p,age) in enumerate(jobs,1):
-            temp_guard(limit);prompt=age_prompt(p,age,True);check_prompt(pipe,prompt);strength=age_strength(p['age'],age)
-            with Image.open(out/'raw'/f"{p['id']}-{AGES[band(p['age'])]}.png") as im:anchor=im.convert('RGB')
-            print(f'Age {n}/{len(jobs)}: {p["id"]} -> {age} (strength {strength})',flush=True)
-            im=pipe(prompt=prompt,negative_prompt=NEG,image=anchor,ip_adapter_image=anchor,strength=strength,num_inference_steps=36,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed']+age*31)).images[0]
-            save_image(im,out/'raw'/f"{p['id']}-{age}.png")
-        del pipe;gc.collect();torch.cuda.empty_cache()
+        try:
+            for p,out in base:
+                temp_guard(limit);age=AGES[band(p['age'])];prompt=age_prompt(p,age);check_prompt(pipe,prompt)
+                print(f'Base {p["id"]} -> {age}',flush=True)
+                with torch.inference_mode():
+                    im=pipe(prompt=prompt,negative_prompt=NEG,ip_adapter_image=refs[p['ref']],width=768,height=960,num_inference_steps=32,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed'])).images[0]
+                save_image(im,raw_path(p,age,out));progress('base',p,age)
+        finally:
+            del pipe;gc.collect();torch.cuda.empty_cache()
+    pipe=None
+    try:
+        if any(jobs.values()):pipe=load_pipe(True,offline)
+        for rows,out,batch in groups:
+            print(f'Batch {batch:02d}: {len(jobs[batch])} age renders remaining',flush=True)
+            for p,age in jobs[batch]:
+                temp_guard(limit);prompt=age_prompt(p,age,True);negative=age_negative(age);check_prompt(pipe,prompt,negative);strength=age_strength(p['age'],age)
+                # Modestly relax reference strength for very large age changes; retain the established style.
+                scale=.25 if abs(p['age']-age)>=30 else .35
+                pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,scale,0.0]}})
+                with Image.open(raw_path(p,AGES[band(p['age'])],out)) as im:anchor=im.convert('RGB')
+                print(f'Age {p["id"]} -> {age} (strength {strength})',flush=True)
+                with torch.inference_mode():
+                    im=pipe(prompt=prompt,negative_prompt=negative,image=anchor,ip_adapter_image=anchor,strength=strength,num_inference_steps=36,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed']+age*31)).images[0]
+                save_image(im,raw_path(p,age,out));progress('age',p,age)
+            complete(rows,out,batch)
+    finally:
+        if pipe is not None:
+            del pipe;gc.collect();torch.cuda.empty_cache()
+
+def render(rows,out,offline,limit):
+    render_many([(rows,out,1)],offline,limit,lambda *_:None)
 
 def frame(im,boxes):
     # Conservative face-based crop, never invent pixels. Detector failure is a REVIEW flag, not rejection.
@@ -245,15 +298,47 @@ def publish(out,sheets,batch,remote=REMOTE):
         git(root,'push','origin','HEAD:refs/heads/'+BRANCH)
     print('PUBLISHED:',BRANCH+'/'+folder,flush=True);print('Tell ChatGPT: Check portrait factory batch '+str(batch)+' on GitHub.',flush=True)
 
-def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--batch',type=int,default=1,choices=range(1,26));ap.add_argument('--offline',action='store_true');ap.add_argument('--online',action='store_true');ap.add_argument('--publish-only',action='store_true');ap.add_argument('--local-only',action='store_true');ap.add_argument('--max-temp',type=int,default=86,help='Pause between images at this GPU temperature; 0 disables');a=ap.parse_args()
-    if not 0<=a.max_temp<=86:ap.error('max-temp must be 0 to 86')
-    rows=catalog()[(a.batch-1)*12:a.batch*12];out=OUT/f'batch-{a.batch:02d}'
-    prepare(rows,out)
-    if not a.publish_only:render(rows,out,not a.online,a.max_temp)
-    sheets=review(rows,out,a.batch)
-    if not a.local_only:
-        try:publish(out,sheets,a.batch)
+def finish_batch(rows,out,batch,local_only):
+    sheets=review(rows,out,batch)
+    if not local_only:
+        try:publish(out,sheets,batch)
         except (OSError,RuntimeError,subprocess.CalledProcessError) as exc:
-            print('Artwork saved locally; publication failed:',exc,flush=True);print(f'Retry with --batch {a.batch} --publish-only.',flush=True);raise SystemExit(1)
+            print('Artwork saved locally; publication failed:',exc,flush=True)
+            print(f'Retry with --batch {batch} --publish-only.',flush=True)
+            raise
+    return batch
+
+def main():
+    ap=argparse.ArgumentParser(description='Republic GPU factory: sequential GPU rendering with overlapped CPU review/publication')
+    ap.add_argument('--batch',type=int,default=1,choices=range(1,26))
+    ap.add_argument('--through',type=int,choices=range(1,26),help='Last batch inclusive; default is --batch only')
+    ap.add_argument('--offline',action='store_true');ap.add_argument('--online',action='store_true')
+    ap.add_argument('--publish-only',action='store_true');ap.add_argument('--local-only',action='store_true')
+    ap.add_argument('--max-temp',type=int,default=0,help='Optional pause between images; 0 disables software cooling pauses')
+    a=ap.parse_args()
+    if not 0<=a.max_temp<=86:ap.error('max-temp must be 0 to 86')
+    last=a.through if a.through is not None else a.batch
+    if last<a.batch:ap.error('--through must be at least --batch')
+    if a.online and a.offline:ap.error('choose either --online or --offline')
+    all_rows=catalog()
+    groups=[(all_rows[(b-1)*12:b*12],OUT/f'batch-{b:02d}',b) for b in range(a.batch,last+1)]
+    print(f'Production queue: batches {a.batch:02d}-{last:02d}; {sum(len(r) for r,_,_ in groups)} identities',flush=True)
+    for rows,out,batch in groups:prepare(rows,out)
+    # One worker serializes Git pushes; CPU export overlaps the next GPU batch.
+    # Wait for every submitted job before exit, including failures.
+    futures=[]
+    with ThreadPoolExecutor(max_workers=1,thread_name_prefix='republic-export') as executor:
+        def complete(rows,out,batch):
+            for f in futures:
+                if f.done():f.result()
+            futures.append(executor.submit(finish_batch,rows,out,batch,a.local_only))
+        if a.publish_only:
+            for rows,out,batch in groups:
+                missing=[str(raw_path(p,age,out)) for p in rows for age in AGES if not valid_raw(raw_path(p,age,out))]
+                if missing:raise RuntimeError(f'Batch {batch:02d} missing or corrupt raw images: {missing[:3]}')
+                complete(rows,out,batch)
+        else:render_many(groups,not a.online,a.max_temp,complete)
+        for f in futures:f.result()
+    print('QUEUE COMPLETE:',f'{a.batch:02d}-{last:02d}',flush=True)
+
 if __name__=='__main__':main()
