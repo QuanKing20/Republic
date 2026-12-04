@@ -85,3 +85,19 @@ test("M17 fiscal: fifty idle years stay bounded on the seeds that used to spiral
     const o = g.run("({dpt:G.F.dpt,def:G.F.def})"); assert.ok(o.dpt < 260 && o.def < 16, `seed ${seed}: ${JSON.stringify(o)}`);
   }
 });
+
+test("M17 editorial: quarter labels before the game starts are real quarters; the budget office never prints a negative dollar sign", () => {
+  const g = fresh(51);
+  assert.deepEqual(JSON.parse(g.run("JSON.stringify([qlab(-1),qlab(-4),qlab(-50),qlab(0),qlab(5)])")), ["Q4 2026", "Q1 2026", "Q3 2014", "Q1 2027", "Q2 2028"]);
+  const say = g.run("(()=>{const V0=parse('Cut the sales tax by 1 points',h0()).P;const b={id:99999,t:'Test',p:V0,sp:G.me,ch:'SH'};return JSON.stringify(witCands(b,V0).map(w=>w.say||''))})()");
+  assert.match(say, /Scores the bill at a net (cost|gain) of \$\d+ per person a year/, "the budget office witness speaks: " + say.slice(0, 200));
+  assert.ok(!/\$-\d/.test(say), "no $-6 style amounts");
+});
+
+test("M17 editorial: amending a bill that sets a level never pushes the minimum wage or a tax below its legal floor; committee chair race text uses a real plural", () => {
+  const g = fresh(52);
+  const r = JSON.parse(g.run(`JSON.stringify([scaleP([{t:"mw",d:-9.5,lvl:8.75}],2),scaleP([{t:"tax",k:"inc",d:-4,lvl:1}],3)])`));
+  assert.equal(r[0][0].lvl, 7.25); assert.equal(r[0][0].d, -11);
+  assert.equal(r[1][0].lvl, 0); assert.equal(r[1][0].d, -5);
+  assert.ok(!/quarter\(s\)/.test(require("fs").readFileSync(require("path").join(__dirname, "../src/stories.js"), "utf8")), "no quarter(s) shorthand");
+});

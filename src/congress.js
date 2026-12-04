@@ -39,7 +39,7 @@ const bv=(b,P)=>({...b,p:P,i:bi(P),def:stat(h0(),P)/rev(h0())});
 function scaleP(P,f){return P.map(p=>{const q={...p};if(f==1)return q;
  for(const k of NUMF)if(typeof q[k]=="number"&&k!="cap"&&k!="lvl")q[k]=+(q[k]*f).toFixed(2);
  if(q.t=="housing")q.units=Math.max(1,Math.round(q.units*f));if(q.t=="rentcap")q.cap=Math.min(15,+(q.cap/f).toFixed(1));
- if(q.lvl!=null&&p.d!=null)q.lvl=+(q.lvl-p.d+q.d).toFixed(2);return q})}
+ if(q.lvl!=null&&p.d!=null){const a=p.lvl-p.d,lo=q.t=="mw"?LIM.mw[0]:0;q.lvl=Math.max(lo,+(a+q.d).toFixed(2));q.d=+(q.lvl-a).toFixed(2)}return q})}
 function commOf(b){const c={};b.p.forEach(p=>{const k=TYCOM[p.t]||CAT2COM[p.k||p.area]||"fin";c[k]=(c[k]||0)+1});return Object.keys(c).sort((a,b2)=>c[b2]-c[a]||(a<b2?-1:1))[0]}
 const log=(b,ch,ev,t)=>{b.hist.push({q:dt(),ch,ev,t});if(b.sp.id==0&&!b.req&&!["intro","rally","amend","conference vote"].includes(ev))digest(`${b.t}: ${t.length>230?t.slice(0,227)+"…":t}`)};
 function fileBill(b,ch,req){b.org=b.ch=ch;b.lvl=FEDQ(ch)?"F":"S";b.st="committee";b.cm=commOf(b);b.age=0;b.hn=0;b.pass={};b.ver={};b.hist=[];b.rc=[];b.cal=0;b.cf=0;b.req=req?1:0;b.q0=dt();b.qn=G.n.q;b.p.forEach(p=>p.o=1);b.cmt={};b.am=0;b.att=b.sp.id==0&&!req?.55:1;

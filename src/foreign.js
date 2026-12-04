@@ -28,7 +28,7 @@ STY.frc={title:s=>s.d.t,gap:8,
  scan(){const f=frInit(),b=(f.tn-44)/10;if(G.off<0||G.n.q<8||b<.1||G.n.q-f.last<6)return[];return[{key:"fr"+Math.floor(G.n.q/4),sc:G.home,w:5+b*5,cool:6,go:()=>STY.frc.mk()}]},
  mk(){const f=frInit(),K=["border","cyber","oil","ally"][Math.floor(frH(f,2,G.n.q)*4)],sv=Math.round(cl(1+(f.tn-46)/20-(f.rd-50)/70,.5,2.5)*10)/10,k=FRK[K],p=frPres();
   f.last=G.n.q;f.n++;
-  const s=sxMake("frc",G.home,p?{p:{k:"p",id:p.id}}:{},{t:k.t,ty:K,sev:sv,res:0},k.why,{her:"Defense hawks demand a firm response.",dis:"Critics say the administration let tensions build."});
+  const s=sxMake("frc",G.home,p&&!p.P?{p:{k:"p",id:p.id}}:{},{t:k.t,ty:K,sev:sv,res:0},k.why,{her:"Defense hawks demand a firm response.",dis:"Critics say the administration let tensions build."});
   sxLog(s,k.t+".");sxCover(s,k.news,k.nb,"A foreign crisis tests Washington","A foreign crisis tests the administration");
   if(K=="oil")G.n.sk=(G.n.sk||0)+.3*sv;if(K=="cyber"){G.n.sk=(G.n.sk||0)+.12*sv;G.F.debt+=3*sv}
   return s},

@@ -10,7 +10,7 @@ function sxDecH(s){const st=sxStatus(s),a=st.a;if(!a)return st.k=="outcome"?"":`
 function sxPressH(s){const X=G.sx.pr.filter(p=>p.sid==s.id).slice(0,3);return X.length?`<div class="sxpr">${X.map(p=>`<div><small class="tag" style="color:${OUT[p.o].c}">${esc(OUT[p.o].n)}</small> <b>${esc(p.h)}</b><br><small class="m">${esc(p.d.slice(0,170))}${p.d.length>170?"…":""}</small></div>`).join("")}</div>`:""}
 function sxCaseH(s,full){const c=SXC[s.k]||SXC.clo,pastTense=!s.open;
  return`<div class="case ${s.open?"":"closed"}" style="--k:${c[0]}"><div class="tab">${ic(c[1],13)} ${c[2]}</div><span class="stamp ${s.open?"":"res"}">${sxStatus(s).stamp}</span>
- <h3>${esc(s.t||"")}</h3><small class="m">${esc(s.sc==G.home?"Your state":sn(s.sc))} · opened ${qlab(s.q)}${s.open?"":" · closed "+qlab(s.end)}</small>
+ <h3>${esc(s.t||"")}</h3><small class="m">${esc(s.k=="frc"?"National":s.sc==G.home?"Your state":sn(s.sc))} · opened ${qlab(s.q)}${s.open?"":" · closed "+qlab(s.end)}</small>
  <p class="cause"><b>How this started.</b> ${esc(s.why)}</p><div class="cast">${sxCastH(s)}</div>
  <ol class="tl">${s.log.map(e=>`<li class="${e.y?"you":""}"><small class="m">${esc(e.d)}</small> ${esc(e.t)}</li>`).join("")}</ol>
  ${full?sxDecH(s):""}${sxPressH(s)}${s.act.length&&!s.open?`<p class="m"><small>Your part: ${s.act.map(a=>esc(a.t)).join("; ")}.</small></p>`:""}
