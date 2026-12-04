@@ -58,7 +58,7 @@ test("saved drafts keep title and text, reopen, delete, and survive save and loa
 });
 test("the title survives committee, the floor and enactment", () => {
   const g = fresh(); g.run(`function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)members(c).forEach(m=>{if(!m.P){m.p=party;m.ideo=i;m.loy=1;m.rel=50}});G.gov.p=party;G.gov.ideo=i;G.prs.p=party;G.prs.ideo=i;G.n.pp=party;IX=null;CHALL.forEach(organize)}`);
-  set(g, "Fair Fees Act", "Raise sales tax by 0.2 points."); g.run("an()"); g.run("align(DR.P);intro()"); const id = last(g).id;
+  set(g, "Fair Fees Act", "Raise sales tax by 0.2 points."); g.run("an()"); g.run("align(DR.P);an();intro()"); const id = last(g).id;
   for (let i = 0; i < 16; i++) { const b = g.run(`(G.bills.concat(G.done)).find(b=>b.id==${id})`); if (b.st == "law" || b.st == "dead") break; g.run("G.bills.forEach(b=>{if(b.sp.id==0)b.att=1});tick(1)") }
   assert.equal(g.run(`(G.bills.concat(G.done)).find(b=>b.id==${id}).t`), "Fair Fees Act"); assert.ok(g.run("G.S.OH.laws.some(l=>l.title=='Fair Fees Act')"), "the enacted law carries the title");
 });
@@ -77,4 +77,37 @@ test("the Office agenda shows where legislation on each platform promise stands,
   g.run("TTL='Education Act';TXT='Spend $50 million on education.';an();intro()"); h = g.run("agendaH()"); assert.match(h, /In progress/); assert.match(h, /Education Act/); assert.equal((h.match(/Not started/g) || []).length, 1);
   g.run("G.bills.find(b=>b.sp.id==0).st='law'"); assert.match(g.run("agendaH()"), /Delivered/);
   const c = load(); c.run('newGame({st:"OH",pt:"D",sd:8,nm:"C",ix:-40,start:"citizen",pri:["edu"],se:"comp"})'); assert.equal(c.run("agendaH()"), "", "a citizen has no legislative agenda");
+});
+
+// ---- audit 3: pasted titles, analyses that outlive the quarter, drafts that leak between careers
+test("a pasted Title line survives repeated splitting, analysis and rendering", () => {
+  const g = fresh(); g.run('TTL="";TXT="Title: Harbor Act\\nSpend $100 million on education.";ICH="SH"');
+  for (let i = 0; i < 3; i++) g.run("dfSplit()");
+  assert.equal(g.run("TTL"), "Harbor Act", "later calls must not erase the extracted title");
+  g.run("an()"); assert.equal(g.run("DR.title"), "Harbor Act"); g.run("vD()"); g.run("an()");
+  assert.equal(g.run("TTL"), "Harbor Act"); assert.equal(g.run("DR.title"), "Harbor Act"); assert.equal(g.run("dfFresh()"), true);
+  g.run("G.off=1;syncSeat()"); g.run("an()"); g.run("intro()"); assert.equal(last(g).t, "Harbor Act");
+});
+test("an analysis expires when time passes, even though the draft is unchanged", () => {
+  const g = fresh(); g.run("G.off=1;syncSeat()"); set(g, "Education Act", "Spend $200 million on education."); g.run("an()");
+  assert.equal(g.run("dfFresh()"), true); const net0 = g.run("DR.net");
+  g.run("tick(1)"); assert.equal(g.run("dfFresh()"), false, "a quarter later the analysis is out of date");
+  assert.equal(g.run("dfReady()"), false); assert.match(g.run("dfStatus()[1]"), /Time has passed/); assert.match(g.run("rD()"), /out of date/);
+  const n = g.run("G.bills.length"); g.run("intro()"); assert.equal(g.run("G.bills.length"), n, "the stale bill is not filed");
+  assert.match(g.run("msg"), /Time has passed/);
+  g.run("an()"); assert.equal(g.run("dfFresh()"), true); assert.equal(typeof g.run("DR.net"), "number"); assert.ok(net0 !== undefined);
+});
+test("an analysis also expires when the bill numbering or the laws in force change", () => {
+  const g = fresh(); g.run("G.off=1;syncSeat()"); set(g, "Education Act", "Spend $200 million on education."); g.run("an()");
+  g.run("G.bid++"); assert.equal(g.run("dfFresh()"), false, "another bill took the next number");
+  g.run("an()"); assert.equal(g.run("dfFresh()"), true);
+  g.run("G.S[G.home].laws.push({id:99,title:'Test',items:[]})"); assert.equal(g.run("dfFresh()"), false, "a new law changes the baseline");
+});
+test("unsaved drafting state never leaks between careers or into a loaded save", () => {
+  const g = fresh("OH", "D", 21); set(g, "Secret Act", "Spend $999 million on education."); g.run("an()"); g.run("DFID=7;DRC=1");
+  g.run("newGame({st:'GA',pt:'R',sd:'33',nm:'Second',ix:30,start:'office',pri:['edu']})");
+  assert.equal(g.run("TTL"), ""); assert.ok(!/999/.test(g.run("TXT")), g.run("TXT")); assert.equal(g.run("DR"), null); assert.equal(g.run("DFID"), 0); assert.equal(g.run("DRC"), 0);
+  assert.deepEqual(JSON.parse(g.run("JSON.stringify(G.drafts||[])")), []);
+  set(g, "Third Act", "Raise sales tax by 2 points."); g.run("an()"); const t = g.run("saveText()"); g.run("TTL='Leftover';TXT='Leftover text'");
+  assert.equal(g.run(`loadText(${JSON.stringify(t)})`), true); assert.equal(g.run("TTL"), ""); assert.ok(!/Leftover/.test(g.run("TXT"))); assert.equal(g.run("DR"), null);
 });

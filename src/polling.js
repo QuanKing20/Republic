@@ -15,7 +15,7 @@ function pwTrue(){const nid=pwNid(),fa=pwFavAmong();return{nid,fav:nid*fa/100,un
 // ---- which race a poll measures: office, election year, constituency and phase are kept apart (a poll of one race is never averaged with another)
 // the office the player holds or would next contest
 const pwKey=()=>G.off==1?"gov":G.off==2?"pres":G.off>=0?({SS:"ss",USH:"ush",USS:"uss"}[pch()]||"seat"):"seat";
-function pwYear(k){const y0=NEXTY();for(let y=y0;y<y0+12;y+=2){let a=null;try{a=avail(k,y)}catch(e){}if(a&&a.ok)return y}return y0}
+function pwYear(k){const y0=NEXTY();for(let y=y0;y<y0+12;y++){let a=null;try{a=avail(k,y)}catch(e){}if(a&&a.ok)return y}return y0}
 function pwScopeOf(k){return k=="pres"?"Nationwide":k=="gov"||k=="uss"?sn(G.home):G.me.dst&&G.me.dst.nm?G.me.dst.nm:sn(G.home)}
 // the person who holds the office being measured, if that is somebody other than the player (the player is never their own opponent)
 function pwIncumbent(k,yr){let i=null;try{i=incOf(k||pwKey(),yr||pwYear(k||pwKey()))}catch(e){}return i&&!i.P?i:null}

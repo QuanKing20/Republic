@@ -2,7 +2,7 @@
 // It reports exceptions and broken invariants. Run: node tools/soak.js [quarters=48] [firstSeed=1] [count=6]
 const { newGame } = require("../tests/harness");
 const Q = +process.argv[2] || 48, S0 = +process.argv[3] || 1, N = +process.argv[4] || 6;
-const STATES = ["OH", "TX", "CA", "NE", "VT", "AL", "FL", "NY", "WY", "MI"], PARTIES = ["D", "R"], TABS = ["Office", "Stories", "Legislature", "People", "Draft", "State", "Economy", "Justice", "Energy", "Laws", "Elections", "News", "Executive", "Courts", "History"];
+const STATES = (process.env.SOAK_STATES ? process.env.SOAK_STATES.split(",") : ["OH", "TX", "CA", "NE", "VT", "AL", "FL", "NY", "WY", "MI"]), PARTIES = ["D", "R"], TABS = ["Office", "Stories", "Legislature", "People", "Draft", "State", "Economy", "Justice", "Energy", "Laws", "Elections", "News", "Executive", "Courts", "History"];
 const problems = new Map();
 // editorial lint (docs/STYLE.md), applied to the visible text of every rendered tab
 const LINT = [[/\b(\w{3,}) \1\b/i, "repeated word"], [/\s[,.;:!?](\s|$)/, "space before punctuation"], [/[a-z][.,;:][A-Z][a-z]/, "missing space after punctuation"], [/\$-\d|\+-\d|\+\+/, "malformed sign"],

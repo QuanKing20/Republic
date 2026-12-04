@@ -13,7 +13,7 @@ const GRI={
 const GRK=["edu","hlt","hou","inf","wel"];
 const grS=()=>{const me=G.me;return me.gr||(me.gr={sig:0,acc:[],ev:{}})};
 const grCit=()=>G.me&&G.me.cit&&!G.me.held&&G.off<0;
-const grSigNeed=()=>balOf(G.home).sig;
+const grSigNeed=()=>balOf(G.home,balKey("seat")).sig;
 function grIssue(){const dk=DK.find(k=>k.k==(G.me.dst&&G.me.dst.ar))||DK[1],pl=(G.plat||[]).find(k=>GRK.includes(k));return pl||GRK.find(k=>dk.pri.includes(k))||"edu"}
 function grStart(){const g=grS();if(g.ev.gra)return null;const t=STY.gra.mk();if(t){g.ev.gra=1;sxAsk(t,0)}return t}
 const grInc=()=>{try{return incOf("seat",NEXTY())}catch(e){return null}};

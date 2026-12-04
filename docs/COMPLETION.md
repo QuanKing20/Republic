@@ -65,3 +65,14 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Menu and opening art | **Complete for the title screen** | Capitol with colonnade, ribbed dome, lit windows, reflecting pool and lamps replaces the block silhouette and circular trees; the title menu no longer offers "Exit to main menu" (now "Save and quit") (`tools/qa-menu.js`) | Section banners audit at every width |
 | Office agenda | **New** | Each platform promise shows where the member's own legislation stands and what to do next (`agendaH`) | Opposition and negotiation moments tied to the agenda |
 | Portraits | In progress | Lasting per-person skull and jaw proportions, calmer backdrops, softer lips | Semi-realistic anatomy beyond the painted-vector style; expressions |
+
+## Audit 4 pass (2026-12)
+| Item | State |
+|---|---|
+| Pasted Title line, expiring analyses, drafting isolated per career | Done, regression tests in `tests/drafting.test.js` |
+| Executive-order revocation and other executive actions check the office held | Done (`exCan`), `tests/audit4.test.js` |
+| Filing fee deducted by state and office; first-time and established candidates distinguished | Done; placeholder fees for unverified states are flagged in the interface |
+| Decision not to seek re-election persists until the election it names | Done (`G.me.nr`) |
+| Odd-year state elections (KY, LA, MS, NJ, VA) | Done; Louisiana's primary system and Kentucky's legislature schedule are documented simplifications |
+| Calendar and ballot-access verification | Partly done: see `docs/research/state-calendars.md` "Open work" |
+| Portrait realism | Improved (nose, lips); still a painted vector style |

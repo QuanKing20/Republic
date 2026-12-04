@@ -10,23 +10,23 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  if(!G.sto.some(s=>s.k=="scandal"&&s.st=="open")&&rnd()<.09){const pool=CHALL.flatMap(c=>members(c).filter(m=>!m.P&&!m.sc).map(m=>[m,c,(1.3-m.int)*(.5+m.rsk)*(FEDQ(c)?.5:1)])),T=pool.reduce((a,x)=>a+x[2],0);let r=rnd()*T;for(const x of pool){r-=x[2];if(r<=0){scandal(x[0],x[1]);break}}}
  if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"});if(b.p.some(p=>p.t=="mw"&&p.d>0)&&s.mw>=14)continue;if(!alBg(id,s,b))continue;if(b.p.some(p=>p.t=="mw"))news(`${sn(id)} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
  const yr=2027+Math.floor(n.q/4);
- if(n.q%4==3){const o=h.hist[h.hist.length-5]||h.hist[0];news(`${yr} in review: ${sn(G.home)}`,`Unemployment ${f1(o[0])}% to ${f1(h.u)}%, pay $${f1(o[1])}k to $${f1(h.w)}k (inflation ${f1(n.inf)}%), poverty ${f1(o[3])}% to ${f1(h.pov)}%, housing ratio ${f2(o[4])} to ${f2(h.h)}. ${h.why.u}`);if(yr%2==0)elect(yr)}
+ if(n.q%4==3){const o=h.hist[h.hist.length-5]||h.hist[0];news(`${yr} in review: ${sn(G.home)}`,`Unemployment ${f1(o[0])}% to ${f1(h.u)}%, pay $${f1(o[1])}k to $${f1(h.w)}k (inflation ${f1(n.inf)}%), poverty ${f1(o[3])}% to ${f1(h.pov)}%, housing ratio ${f2(o[4])} to ${f2(h.h)}. ${h.why.u}`);if(yr%2==0||calOdd(G.home,yr))elect(yr)}
  if(G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}
  campTick();
  lbills();G.cap=Math.min(slotMax(),G.cap+3);if(!sim)sv("A",1)}
-const seatUp=(o,yr)=>(o==0&&seatUpC(G.home,"SH",yr,G.me))||o==4||(o==3&&seatUpC(G.home,"SS",yr,G.me))||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
+const seatUp=(o,yr)=>(o==0&&seatUpC(G.home,"SH",yr,G.me))||(o==4&&yr%2==0)||(o==3&&seatUpC(G.home,"SS",yr,G.me))||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
 function driftDist(){const seen=new Set(),f=m=>{if(!m||seen.has(m)||m.dl==null||!m.ar||(m.dst&&m.dst.sw))return;seen.add(m);const t=DK.find(k=>k.k==m.ar);if(!t)return;m.dl=cl(m.dl+t.tr*.7+(rnd()-.5)*.5,-85,85);if(m.dst)m.dst.dl=m.dl};for(const c of CHALL)members(c).forEach(f);f(G.me)}
-function elect(yr){driftDist();const h=G.S[G.home],n=G.n,me=G.me,mood=.6*h.mood+.4*n.mood,out=[],held=G.off,up0=seatUp(held,yr),C0=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,ran=C0?C0.k:G.run=="none"?"none":"seat";
+function elect(yr){driftDist();const h=G.S[G.home],n=G.n,me=G.me,mood=.6*h.mood+.4*n.mood,out=[],held=G.off,up0=seatUp(held,yr),C0=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,ran=C0?C0.k:G.run=="none"||sitOut(yr)?"none":"seat";
  const R=campElection(yr,out,mood);
  if(ran!="seat"&&G.off==held&&held!=1&&held!=2&&held>=0&&up0){G.off=-1;out.push([ran=="none"?"You leave office":"You are out of office",ran=="none"?"You did not seek re-election, so your term ended and a successor was chosen. You can run again at the next election.":"Your seat was on the ballot while you ran for another office, so you no longer hold it."])}
- G.run=G.off<0&&G.me.cit&&!G.me.held?"none":"seat";G.E=out;IX=null;syncSeat();prunePool();
+ G.run=G.off<0&&G.me.cit&&!G.me.held?"none":"seat";if(G.me.nr&&G.me.nr.yr<=yr)delete G.me.nr;G.E=out;IX=null;syncSeat();prunePool();
  const t=R.SH.t,L=G.leg.filter(act),d=L.filter(m=>m.p=="D").length;
  if(!R.SH.none)news(`${yr} state legislative elections`,`Democrats net ${t.D-t.R>=0?"+":""}${t.D-t.R} seats; the chamber is now D ${d}, R ${L.length-d}. ${R.SH.def} incumbents lost and ${R.SH.ret} retired${R.SH.back?`, with ${R.SH.back} comeback${R.SH.back>1?"s":""}`:""}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
  for(const ch of["SS","USH","USS"]){const r=R[ch];if(!r||!G.ld[ch])continue;const L2=G.ld[ch];news(`${yr} ${CHN[ch]} elections`,`Democrats net ${r.t.D-r.t.R>=0?"+":""}${r.t.D-r.t.R} seats; ${r.def} incumbents lost, ${r.ret} retired. The ${CHN[ch]} is now D ${L2.seats.D}, R ${L2.seats.R} (${L2.maj=="D"?"Democratic":"Republican"} majority; leader ${nmOf(L2.lead)}).`);r.ev.forEach(e=>news(e[0],e[1]))}
  R.SH.ev.forEach(e=>news(e[0],e[1]));alElect(yr,R);
  out.forEach(o=>news(o[0],o[1]))}
 const ngDom=()=>({st:$("st").value,pt:$("pt").value,sd:$("sd").value,se:$("se").value,nm:$("nm").value,ix:+$("ix").value,bg:$("bg").value});
-function newGame(c){c=c&&c.st?c:ngDom();const st=c.st,pt=c.pt;R=+c.sd||(Date.now()%99991);
+function newGame(c){c=c&&c.st?c:ngDom();const st=c.st,pt=c.pt;R=+c.sd||(Date.now()%99991);dfReset();
  const S={};RAW.split(",").forEach(a=>{const s=mk(a);S[s.id]=s});const h=S[st],N=SIZES[st][0];
  G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:4,bud:8,stf:0,fl:0,met:{},cash:0,news:[],laws:[],floor:[],bid:1,lid:1,run:"seat",P:null,E:null,cal:1};
  // districts: the state is a mix of places; the player gets a real one (safe, competitive or uphill for their party), chosen on the setup screen
@@ -47,7 +47,7 @@ function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&A(g.sen)&&A(g.USH
 function relinkMe(){const me=G.me,seen=new Set(),walk=o=>{if(!o||typeof o!="object"||seen.has(o))return;seen.add(o);for(const k in o){const v=o[k];if(v&&typeof v=="object"){if(v!==me&&v.P&&v.id===0&&v.nm===me.nm)o[k]=me;else walk(v)}}};walk(G)}
 function loadText(t){const oG=G,oR=R,oIX=IX,oDR=DR,back=m=>{G=oG;R=oR;IX=oIX;DR=oDR;msg=m;return false};DR=null;
  try{const x=JSON.parse(t);if(!x||typeof x!="object")throw 0;const m=migrate(x);if(m.err)return back(m.err);if(!saveCore(m.G))return back("That save is damaged; your current game is untouched.");
-  G=m.G;R=m.R;IX=null;MN.on=0;if(!G.inst)initInst();if(!G.of)initOffice();campInit();exInit();ctInit();if(!G.sx)sxInit();
+  G=m.G;R=m.R;IX=null;MN.on=0;dfReset();if(!G.inst)initInst();if(!G.of)initOffice();campInit();exInit();ctInit();if(!G.sx)sxInit();
   if(!saveOk(G)||!Number.isFinite(R))throw 0;relinkMe();refreshDist();vOf();dt();appr();openI();return true}catch(e){return back("That save could not be read; your current game is untouched.")}}
 function sv(k,q){try{localStorage.setItem("rps"+k,saveText());try{localStorage.setItem("rpm"+k,JSON.stringify(metaOf()))}catch(e){}if(!q){msg="Saved to slot "+k+".";render()}}catch(e){const full=e&&/quota|storage/i.test((e.name||"")+(e.message||""));if(!q||!SVWARN){SVWARN=1;msg=full?"Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your game.":"Saving is unavailable in this view.";render()}}}
 function ld(k){const t=localStorage.getItem("rps"+k);if(t==null)msg="That slot is empty.";else if(loadText(t))msg="Loaded slot "+k+".";render()}
@@ -66,11 +66,11 @@ function swp(){const me=G.me;me.p=me.p=="D"?"R":"D";CHALL.flatMap(members).forEa
 function res(){G.off=-1;syncSeat();news(G.me.nm+" resigns","You leave office. You can run for a seat again at the next election.");render()}
 function an(){const h=G.S[G.home],ch=draftCh(),fed=FEDQ(ch),txt=curDraft(),r=parse(txt,h,fed);
  if(!fed){const FO=["tariff","immig","defense"],t=r.P.filter(p=>FO.includes(p.t));if(t.length){r.P=r.P.filter(p=>!FO.includes(p.t));for(const p of t)r.bad.push({c:D(p,h),why:p.t=="immig"?"only Congress can set immigration levels; a state legislature cannot":p.t=="defense"?"only Congress and the President set defense spending; a state legislature cannot":"only Congress and the President can set tariffs; a state legislature cannot"})}}
- const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}const lines=r.P.map(p=>D(p,h,fed)),net=provFin(r.P,h,fed).reduce((a,x)=>a+x.v,0),prev=DR&&DR.lines?{lines:DR.lines,net:DR.net,title:DR.title}:null;DR={...r,A,B,fed,rng,bid:G.bid,ch,sig:draftSig(),txt,lines,net,prev};DRC=0;render()}
+ const{A,B}=proj(h,r.P,r.dl,r.title,fed);let rng=null;if(r.P.length){try{rng={lo:proj(h,r.P,r.dl,r.title,fed,.6).B,hi:proj(h,r.P,r.dl,r.title,fed,1.5).B}}catch(e){}}const lines=r.P.map(p=>D(p,h,fed)),net=provFin(r.P,h,fed).reduce((a,x)=>a+x.v,0),prev=DR&&DR.lines?{lines:DR.lines,net:DR.net,title:DR.title}:null;DR={...r,A,B,fed,rng,bid:G.bid,ch,sig:draftSig(),ctx:dfCtx(),txt,lines,net,prev};DRC=0;render()}
 function intro(){const d=DR;if(!d||!d.P.length)return;const opts=introOpts(),ch=d.ch||opts[0];
  if(!opts.length){msg="You hold no office with lawmaking powers; win a seat first.";return render()}
  if(!opts.includes(ch)){msg=`${G.off<0?"You hold no office, so you cannot introduce bills":`As ${OFFN()} you cannot introduce bills in the ${CHN[ch]}`}: ${FEDQ(ch)?"federal bills need a seat in Congress (or the Presidency)":"state bills need a state office"}.`;return render()}
- if(d.sig!=draftSig()){msg="You changed the draft after analyzing it. Analyze it again before you introduce it, so the bill that is filed is the bill you reviewed.";DRC=0;return render()}
+ if(!dfFresh()){msg=dfSame()?"Time has passed or the law has changed since you analyzed this draft. Analyze it again before you introduce it, so the bill that is filed is the bill you reviewed.":"You changed the draft after analyzing it. Analyze it again before you introduce it, so the bill that is filed is the bill you reviewed.";DRC=0;return render()}
  if(d.bad.length&&!d.acc){msg="This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it.";return render()}
  if(!canFile())return render();
  {const key=JSON.stringify(d.P.map(p=>[p.t,p.d,p.v,p.len,p.k])),dup=G.bills.find(b=>b.sp.id==0&&!b.req&&b.ch==ch&&["committee","calendar","conference"].includes(b.st)&&JSON.stringify(b.p.map(p=>[p.t,p.d,p.v,p.len,p.k]))==key);

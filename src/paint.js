@@ -61,6 +61,7 @@ function lkPaint(a,o={}){
   <filter id="st${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${Math.floor(sr()*90)+1}"/><feColorMatrix values="0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .05  13 0 0 0 -7.1"/></filter>
   <clipPath id="cf${uid}"><path d="${facePath}"/></clipPath>
   <mask id="hm${uid}"><g fill="#fff" stroke="none">${H.front.split(`url(#hr${uid})`).join("#fff")}</g></mask><mask id="hk${uid}"><g fill="#fff" stroke="none">${H.back.split(`url(#hr${uid})`).join("#fff")}</g></mask>
+  
   <pattern id="wv${uid}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="3" height="3" fill="none"/><path d="M0 0h3" stroke="#000" stroke-opacity=".16" stroke-width=".8"/></pattern>
  </defs>`;
  let s=d;
@@ -125,10 +126,12 @@ function lkPaint(a,o={}){
  // eye sockets, cheekbones, cheeks
  for(const sd of[-1,1]){const x=100+sd*sp;mid.push(Q(x,ey-1,13.5,8.5,dk,.34+wr*.18),Q(x+sd*2,ey+9,11,4.5,lkBlend(sk2,"#3a4a7a",.2),.22+wr*.22),Q(100+sd*w*.55,ey+13,12,6,"#fff",sd<0?.12:.05),Q(100+sd*w*.56,ey+27,13,8.5,fem?"#d9626a":"#cf6a5a",fem?.2:.13));
   if(mas||wr>.3)mid.push(Q(100+sd*w*.62,ey+36,10,7,dk,.16+wr*.1))}
- // nose: bridge light, shadow side, wings, nostrils, tip
- mid.push(`<path d="M${100+3} ${ey-8}Q${100+nz*.78} ${ey+10} ${100+nz*.9} ${ey+24}L${100+3} ${ey+24}Z" fill="${dk}" opacity=".3"/>`,Q(100-1.6,ey+6,2.8,17,"#fff",.17),Q(100,ey+32,nz*.9,3.4,dk,.4));
- fine.push(Q(100-nz*.7,ey+25,2.7,3.4,sk2,.5,-20),Q(100+nz*.7,ey+25,2.7,3.4,sk2,.5,20),Q(100-nz*.42,ey+28.5,2.4,1.3,"#1c0d0a",.5),Q(100+nz*.42,ey+28.5,2.4,1.3,"#1c0d0a",.5),Q(100-.8,ey+21.5,3,2.4,"#fff",.2));
- fine.push(`<path d="M${100-3} ${ey+4}Q${100-3.4} ${ey+19} ${100-nz*.75} ${ey+25}" stroke="${sk2}" stroke-opacity=".4" stroke-width="1.2" fill="none"/>`);
+ // nose: a modelled form. Bridge shadow on the dark side, a lit ridge, the soft shadow of each side wall, wings (alae), nostrils, columella and tip highlight
+ mid.push(`<path d="M${100+3.2} ${ey-9}Q${100+nz*.9} ${ey+9} ${100+nz*1.05} ${ey+24}L${100+2} ${ey+25}Z" fill="${dk}" opacity=".42"/>`,`<path d="M${100-3.4} ${ey-6}Q${100-nz*.8} ${ey+10} ${100-nz*.95} ${ey+24}L${100-2} ${ey+25}Z" fill="${dk}" opacity=".16"/>`,Q(100-1.3,ey+7,2.6,17,"#fff",.24),Q(100,ey+32,nz*.95,3.8,dk,.46),Q(100-.6,ey+22.5,nz*.55,5.2,"#fff",.16));
+ fine.push(Q(100-nz*.7,ey+25,2.9,3.6,sk2,.58,-20),Q(100+nz*.7,ey+25,2.9,3.6,sk2,.62,20),Q(100-nz*.42,ey+28.8,2.6,1.4,"#1c0d0a",.58),Q(100+nz*.42,ey+28.8,2.6,1.4,"#1c0d0a",.58),Q(100-.8,ey+21.3,3.2,2.6,"#fff",.34),Q(100,ey+26.6,1.9,1.1,dk,.34));
+ fine.push(`<path d="M${100-3} ${ey+4}Q${100-3.4} ${ey+19} ${100-nz*.75} ${ey+25}" stroke="${sk2}" stroke-opacity=".5" stroke-width="1.3" fill="none"/><path d="M${100+3.4} ${ey+4}Q${100+3.8} ${ey+19} ${100+nz*.78} ${ey+25}" stroke="${dk}" stroke-opacity=".4" stroke-width="1.5" fill="none"/>`);
+ // the nose is warmer than the cheeks, the brow ridge casts a shadow into the eye sockets, and the cheekbone catches the light on the lit side
+ mid.push(Q(100,ey+24,nz*1.15,7,warm,.2),Q(100,ey-7,w*.62,4.5,dk,.22),Q(100-w*.58,ey+17,10,5.5,"#fff",.16,-18),Q(100+w*.6,ey+19,9,10,dk,.18));
  // mouth: the philtrum, the shadow under the lower lip, the folds that run from nose to mouth
  const fold=(.2+wr*.4+(a.mouth==1?.12:0)).toFixed(2);
  fine.push(`<path d="M${100-nz*.95} ${ey+25}Q${100-mw*1.05} ${ey+34} ${100-mw-1.5-(a.mouth==1?2:0)} ${my-1.5}M${100+nz*.95} ${ey+25}Q${100+mw*1.05} ${ey+34} ${100+mw+1.5+(a.mouth==1?2:0)} ${my-1.5}" stroke="${dk}" stroke-opacity="${fold}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,Q(100,my+10.5,10.5,3.4,dk,.4),Q(100-w*.1,cy-3,8,5,"#fff",.1));
@@ -152,12 +155,13 @@ function lkPaint(a,o={}){
  if(fh==3)s+=`<path d="M${100-8} ${my+9}Q100 ${my+5} ${100+8} ${my+9}Q${100+7} ${cy+4} 100 ${cy+6}Q${100-7} ${cy+4} ${100-8} ${my+9}Z" fill="${fcol}"${roughOn}/>`;
  if(fh==4||fh==5){const dp=fh==5?16:7;s+=`<g clip-path="url(#cf${uid})"><g${roughOn}><path d="M${100-w-1} 102Q${100-w+3} ${cy+dp} 100 ${cy+dp+5}Q${100+w-3} ${cy+dp} ${100+w+1} 102L${100+w-7} 120Q${100+w-13} ${my-3} ${100+17} ${my-4}Q100 ${my-10} ${100-17} ${my-4}Q${100-w+13} ${my-3} ${100-w+7} 120Z" fill="url(#hr${uid})" opacity=".96"/></g></g>`;
   if(!lite)s+=`<g clip-path="url(#cf${uid})"><g stroke="${hh}" stroke-width=".7" stroke-opacity=".3" fill="none">${Array.from({length:26},(_,i)=>{const x=100-w+6+i*(2*w-12)/25,y0=my+8+Math.abs(x-100)*.1;return`<path d="M${F(x)} ${F(y0)}q${F((sr()-.5)*3)} ${F(8+sr()*8)} ${F((sr()-.5)*4)} ${F(14+sr()*8)}"/>`}).join("")}</g></g>`}
- // ---- mouth: modelled lips, not a line
- {const lipC=fem?lkBlend("#a8454c",sk1,.42):lkBlend(sk2,"#7a3434",.42),lipD=lkBlend(lipC,"#000000",.38),lipL=lkBlend(lipC,"#ffffff",.18),cl2=my-sm*.55;
-  s+=`<path d="M${100-mw} ${cl2}Q${100-mw*.55} ${my-5.2} ${100-3} ${my-4.6}Q100 ${my-3.2} ${100+3} ${my-4.6}Q${100+mw*.55} ${my-5.2} ${100+mw} ${cl2}Q${100+mw*.5} ${my+.9+sm*.1} 100 ${my+.6}Q${100-mw*.5} ${my+.9+sm*.1} ${100-mw} ${cl2}Z" fill="${lipC}" opacity=".96"/>`;
-  s+=`<path d="M${100-mw} ${cl2}Q${100-mw*.45} ${my+9.2} 100 ${my+9.4}Q${100+mw*.45} ${my+9.2} ${100+mw} ${cl2}Q${100+mw*.5} ${my+.9+sm*.1} 100 ${my+.6}Q${100-mw*.5} ${my+.9+sm*.1} ${100-mw} ${cl2}Z" fill="${lipL}"/>`;
-  s+=`<g filter="url(#b1${uid})"><ellipse cx="100" cy="${my+5.6}" rx="6" ry="1.5" fill="#fff" opacity=".28"/><path d="M${100-mw*.6} ${my+8.2}Q100 ${my+11} ${100+mw*.6} ${my+8.2}" stroke="${lipD}" stroke-opacity=".28" stroke-width="1.6" fill="none"/></g>`;
-  s+=`<path d="M${100-mw-.5} ${cl2}Q${100-mw*.5} ${my+.9+sm*.1} 100 ${my+.6}Q${100+mw*.5} ${my+.9+sm*.1} ${100+mw+.5} ${cl2}" stroke="${lipD}" stroke-width="1.15" fill="none" stroke-linecap="round"/><circle cx="${100-mw-1}" cy="${cl2-.4}" r="1" fill="${lipD}" opacity=".45"/><circle cx="${100+mw+1}" cy="${cl2-.4}" r="1" fill="${lipD}" opacity=".45"/>`}
+ // ---- mouth: modelled lips. The upper lip has a cupid's bow and sits in shadow; the lower lip is fuller and catches the light; the corners tuck into the cheek
+ {const lipC=fem?lkBlend("#a0505a",sk1,.5):lkBlend(sk2,"#7a3a38",.5),lipD=lkBlend(lipC,"#000000",.4),lipL=lkBlend(lipC,"#ffffff",.16),cl2=my-sm*.55,mh=fem?1.12:1,lw=mw*.94,
+   up=`M${100-lw} ${cl2}Q${100-lw*.6} ${my-5.4*mh} ${100-3.4} ${my-5.2*mh}Q${100-1.6} ${my-6.4*mh} 100 ${my-5*mh}Q${100+1.6} ${my-6.4*mh} ${100+3.4} ${my-5.2*mh}Q${100+lw*.6} ${my-5.4*mh} ${100+lw} ${cl2}Q${100+lw*.5} ${my+.5+sm*.1} 100 ${my+.3}Q${100-lw*.5} ${my+.5+sm*.1} ${100-lw} ${cl2}Z`,
+   lo=`M${100-lw} ${cl2}Q${100-lw*.5} ${my+.5+sm*.1} 100 ${my+.3}Q${100+lw*.5} ${my+.5+sm*.1} ${100+lw} ${cl2}Q${100+lw*.55} ${my+6.6*mh} 100 ${my+7*mh}Q${100-lw*.55} ${my+6.6*mh} ${100-lw} ${cl2}Z`;
+  s+=`<path d="${lo}" fill="${lipL}"/><path d="${up}" fill="${lipC}" opacity=".97"/><path d="${up}" fill="${lipD}" opacity=".22"/>`;
+  s+=`<g filter="url(#b1${uid})"><ellipse cx="${100-1.5}" cy="${my+3.6*mh}" rx="${5*mh}" ry="1.3" fill="#fff" opacity=".3"/><path d="M${100-lw*.55} ${my+8.4*mh}Q100 ${my+10.6*mh} ${100+lw*.55} ${my+8.4*mh}" stroke="${lipD}" stroke-opacity=".3" stroke-width="1.5" fill="none"/></g>`;
+  s+=`<path d="M${100-lw-.4} ${cl2}Q${100-lw*.5} ${my+.5+sm*.1} 100 ${my+.3}Q${100+lw*.5} ${my+.5+sm*.1} ${100+lw+.4} ${cl2}" stroke="${lipD}" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="${100-lw-1}" cy="${cl2-.2}" r=".9" fill="${lipD}" opacity=".4"/><circle cx="${100+lw+1}" cy="${cl2-.2}" r=".9" fill="${lipD}" opacity=".4"/>${sm>2?`<path d="M${100-lw*.45} ${my+.6}Q100 ${my+3.6} ${100+lw*.45} ${my+.6}Q100 ${my+1.3} ${100-lw*.45} ${my+.6}Z" fill="#f4efe6" opacity=".82"/>`:""}`}
  // ---- eyes
  const es=[[1.04,1.05],[.96,1.22],[1.08,.82],[1.1,1.15],[1.05,.92]][a.eyes%5],hw0=8.1*es[0],up0=5.1*es[1],lo0=3.6*es[1],ir0=Math.min(4.2,3.7*Math.min(1.1,es[1]+.15));
  const eye=(x,sd)=>{const hw=hw0,up=up0,lo=lo0,ox=x+sd*hw,ix=x-sd*hw,oy=ey-1.1-(a.eyes==0?1:0),iy=ey+.6,id="e"+(sd>0?1:0)+uid,

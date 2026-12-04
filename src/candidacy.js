@@ -23,12 +23,28 @@ function avail(k,nx){const c=pch(),o=G.off;
  if(k=="gov"){if(!govUpC(G.home,nx))return{ok:0,why:`${sn(G.home)} elects its governor in ${calNext("gov")||"a later year"}, not in ${nx}.`};return{ok:1,why:"The governorship is on the ballot."}}
  if(k=="pres"){if(nx%4!=0)return{ok:0,why:"Presidents are elected in years divisible by four."};return{ok:1,why:"The presidency is on the ballot."}}
  return{ok:1,why:""}}
+// How the player gets onto the ballot for office k. First-time candidates (citizens who have never held office) qualify with their own petition
+// or pay from their own campaign funds. Established candidates pay the filing fee from campaign funds; if the funds fall short, the state party
+// committee covers the difference. Nothing here depends on how much the candidate has achieved.
+const balKey=k=>k=="seat"?({SS:"ss",USH:"ush",USS:"uss"}[pch()]||"seat"):k;
+function balRoute(k){const key=balKey(k),b=balOf(G.home,key),first=k=="seat"&&!!(G.me.cit&&!G.me.held&&G.off<0),have=Math.round((G.me.gr&&G.me.gr.sig)||0),R=o=>({b,key,first,have,fee:0,...o});
+ if(first){if(b.sig&&have>=b.sig)return R({ok:true,route:"petition"});if(b.fee>0&&G.cash>=b.fee)return R({ok:true,route:"fee",fee:b.fee});return R({ok:false,route:null,fee:b.fee})}
+ if(b.fee>0)return R({ok:true,route:"fee",fee:b.fee,short:Math.max(0,b.fee-Math.max(0,G.cash))});
+ return R({ok:true,route:b.sig?"party":"none"})}
+// the moment of filing: the fee leaves the campaign account (and only that account); a petition costs nothing here
+function balFile(C){if(!C||C.fl||C.dead)return false;const r=balRoute(C.k);if(!r.ok)return false;C.fl=1;C.how=r.route;C.fee=0;C.pty=0;
+ if(r.route=="fee"){const pay=Math.min(Math.max(0,G.cash),r.fee);G.cash=Math.max(0,G.cash-pay);C.fee=pay;C.pty=Math.max(0,r.fee-pay);C.log&&C.log.unshift({q:G.n.q,t:C.pty>0?`you file for ${kn(C.k)}: ${balMon(pay)} filing fee paid from your campaign funds, ${balMon(C.pty)} covered by your party committee`:`you file for ${kn(C.k)} and pay the ${balMon(pay)} filing fee`})}
+ else if(r.route=="petition"&&C.log)C.log.unshift({q:G.n.q,t:`you file for ${kn(C.k)} with ${r.have} valid petition signatures`});
+ return true}
 // legal eligibility only: nothing here depends on how much you have achieved
 function legal(k){const it=[],key=k=="seat"?({SS:"ss",USH:"ush",USS:"uss"}[pch()]||k):k,bar=eligP(key),age=plAge(),m=MINAGE[key]||0,ageBar=bar&&/must be/.test(bar);
  it.push({t:"Minimum age",have:`${age}`,need:`${m}`,ok:age>=m});
  it.push({t:key=="pres"?"Natural-born citizen, 14 years a resident":key=="uss"?"Citizen for nine years, resident of "+sn(G.home):key=="ush"?"Citizen for seven years, resident of "+sn(G.home):"Resident of "+sn(G.home),have:"met",need:"",ok:true,note:"Your character is a lifelong resident of "+sn(G.home)+"."});
  if(k=="pres"||k=="gov")it.push({t:"Term limits",have:bar&&!ageBar?"barred":"none reached",need:"",ok:!(bar&&!ageBar),note:bar&&!ageBar?bar:""});
- if(k=="seat"&&G.me.cit&&!G.me.held&&G.off<0){const have=Math.round((G.me.gr&&G.me.gr.sig)||0),need=grSigNeed(),b=balOf(G.home),ok=balOk(have);it.push({t:b.sig?"Candidate petition signatures":"Filing fee",have:b.sig?String(have):"$"+Math.round(G.cash*1000).toLocaleString()+" in campaign funds",need:b.sig?String(need):"$"+Math.round(b.fee*1000).toLocaleString(),ok,note:ok?"You qualify for the ballot.":"In "+sn(G.home)+" a first-time candidate qualifies with "+balText()+". Signatures on community petitions do not count; only names on your own candidate petition do."});if(!ok)return{ok:false,bar:"you need "+balText()+(b.sig?" and have "+have:""),items:it,sig:1}}
+ const ba=balRoute(k);if(ba.b){const money=!ba.b.sig&&ba.b.fee>0||ba.first&&!ba.b.sig,t=ba.first?(ba.b.sig?"Candidate petition signatures":"Filing fee"):ba.b.fee>0?"Filing fee":ba.b.sig?"Candidate petition":"Ballot access";
+  if(ba.first)it.push({t,have:ba.b.sig?String(ba.have):balMon(G.cash)+" in campaign funds",need:ba.b.sig?String(ba.b.sig):balMon(ba.b.fee),ok:ba.ok,note:ba.ok?(ba.route=="petition"?"Your signatures qualify you for the ballot.":`The ${balMon(ba.fee)} fee will be paid from your campaign funds when you file.`):"In "+sn(G.home)+" a first-time candidate qualifies with "+balText(ba.key)+". Signatures on community petitions do not count; only names on your own candidate petition do."});
+  else if(ba.b.fee>0||ba.b.sig)it.push({t,have:ba.b.fee>0?balMon(G.cash)+" in campaign funds":"party petition",need:ba.b.fee>0?balMon(ba.b.fee):String(ba.b.sig)+" signatures",ok:true,note:ba.b.fee>0?(ba.short>0?`Your funds fall short by ${balMon(ba.short)}; your state party committee covers the difference.`:`The ${balMon(ba.fee)} filing fee is paid from your campaign funds when you file.`):"Your party organization gathers the signatures for an established candidate."});
+  if(ba.first&&!ba.ok)return{ok:false,bar:"you need "+balText(ba.key)+(ba.b.sig?" and have "+ba.have:""),items:it,sig:1}}
  return{ok:!bar,bar,items:it}}
 // political viability: what the electorate and your party will see. Never a lock.
 function viab(k){if(k=="seat"&&G.off<0&&G.me.cit&&!G.me.held){const o=oo(),al=ooStand().al,nid=Math.round(G.me.nid!=null?G.me.nid:fame()),it=[{t:"Name recognition (% of voters)",have:nid,need:25},{t:"Volunteer organization",have:Math.round(o.org),need:6},{t:"Party colleagues who back you",have:al,need:3},{t:"Campaign funds ($k)",have:Math.round(G.cash),need:10}],fr=it.map(i=>Math.min(1,i.have/i.need)),s=fr.reduce((a,b)=>a+b,0)/fr.length;return{s,lbl:s>=.9?"Strong challenger":s>=.65?"Credible challenger":s>=.4?"Underdog":"Long shot",items:it.map((i,x)=>({...i,fr:fr[x]}))}}
@@ -47,10 +63,11 @@ function distOf(k,nx){const h=G.S[G.home];
  if(k=="pres")return"The nation: 538 electoral votes";return`All of ${sn(G.home)} (${cdLean(h.lean)})`}
 function consequences(k){const nx=NEXTY(),o=[],c=pch(),C=G.camp,up=G.off>=0&&seatUp(G.off,nx),r=viab(k);
  if(C&&!C.dead&&C.k!=k&&k!="none"&&inRace(C))o.push(`Your campaign for ${kn(C.k)} is set aside.${filingOpen()?" You may return to it until the filing deadline.":" After the filing deadline you cannot return to it."}`);
- if(k=="none"){if(up&&G.off!=1&&G.off!=2)o.push("Your seat is on the ballot. If you do not run, your term ends and a successor is chosen.");else o.push("You will spend the year building your record and relationships.");return o}
+ if(k=="none"){const sy=G.off>=0?seatYr():nx;if(G.off>=0){o.push(`This applies to the ${sy} election for your ${G.off==1?"governorship":G.off==2?"presidency":"seat"}. It stays in force through every other election until then, and you may reverse it by declaring again before the filing deadline.`);o.push(`Your term ends in January after the ${sy} election and a successor is chosen. You keep your office until then.`)}else o.push("You will spend the year building your record and relationships.");return o}
  if(k!="seat"&&up&&G.off!=1&&G.off!=2)o.push(`Your ${c?CHN[c]:"current"} seat is on the same ballot. You cannot run for both, so a successor will hold it whatever happens in this race.`);
  if(k!="seat"&&(G.off==1||G.off==2)&&k!=G.run)o.push("You keep your current office until the election is decided.");
  if(r.s<.65&&k!="seat")o.push(`Voters and party leaders will see a ${r.lbl.toLowerCase()}. You can still win, but the race will be uphill until you build recognition, money and endorsements.`);
+ {const ba=balRoute(k);if(ba.route=="fee")o.push(`Filing fee: ${balMon(ba.fee)}, paid from your campaign funds the moment you file${ba.short>0?` (you have ${balMon(Math.max(0,G.cash))}, so your party committee covers ${balMon(ba.short)})`:""}. It is not refunded if you withdraw.`);else if(ba.route=="petition")o.push("Your candidate petition qualifies you; no filing fee is due.")}
  o.push(`Campaigning takes schedule slots away from your office${k=="seat"?"":"; absences are noticed at home"}.`);if(k!="seat")o.push(`Money matters: a modest advertising buy for this race costs about $${Math.round(TIERS[0]*UNT(k,G.home))}k.`);
  return o}
 function cdSel(k){CD.sel=k;CD.ask=null;render()}
@@ -83,8 +100,8 @@ function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),
  ${X?`<h3 class="ch">What party leaders told you <small class="m">(${esc(qlab(X.q))})</small></h3>${X.rep.map(r=>`<div class="n"><b>${esc(r.nm)}</b> ${esc(r.t)}.</div>`).join("")}`:""}
  ${act}</div>`}
 function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!="none"?G.run:"seat";
- const none=`<button class="k s cdc${G.run=="none"?" on":""}" onclick="cdAsk('none')" style="text-align:left"><b>Not running</b> <span class="tag" style="color:var(--mu)">${G.run=="none"?"Current plan":"Sit out"}</span><small class="m" style="display:block">Build your record and relationships instead.</small></button>`;
- const conf=CD.ask=="none"?`<div class="c" style="background:var(--p2)"><h3>${ic("ballot",14)} Sitting out the ${nx} election</h3>${consequences("none").map(t=>`<div class="n">• ${esc(t)}</div>`).join("")}<p><button onclick="cdFile('none')">Confirm</button> <button class="s" onclick="cdCancel()">Not yet</button></p></div>`:"";
+ const dec=G.off>=0&&G.me.nr,none=`<button class="k s cdc${G.run=="none"||dec?" on":""}" onclick="cdAsk('none')" style="text-align:left"><b>${G.off>=0?"Not seeking re-election":"Not running"}</b> <span class="tag" style="color:var(--mu)">${G.run=="none"||dec?"Your decision":"Sit out"}</span><small class="m" style="display:block">${dec?`Decided in ${esc(qlab(G.me.nr.q))}: you will not run in ${G.me.nr.yr}.`:"Build your record and relationships instead."}</small></button>`;
+ const conf=CD.ask=="none"?`<div class="c" style="background:var(--p2)"><h3>${ic("ballot",14)} Sitting out the ${G.off>=0?seatYr():nx} election</h3>${consequences("none").map(t=>`<div class="n">• ${esc(t)}</div>`).join("")}<p><button onclick="cdFile('none')">Confirm</button> <button class="s" onclick="cdCancel()">Not yet</button></p></div>`:"";
  return`<div class="c"><h3>${ic("ballot",14)} The ${nx} election</h3><p class="m">Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build.</p>
  ${calOn()?`<p class="m"><small>${esc(calNote(G.home))}</small></p>`:""}
  <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${CDO.map(k=>candCard(k,nx)).join("")}${none}</div></div>${conf}${detailH(CD.sel,nx)}`}
