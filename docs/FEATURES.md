@@ -27,6 +27,7 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Chambers and procedure | Four chambers, committees, calendars, floor votes, other chamber, conference, signature or veto, override | `congress.js`, `docs/research/legislative-procedure.md` | Partial |
 | Negotiation | Talk to members; deals and commitments; amendments; hearings with testimony; discharge petitions | `office.js`, `screens.js` | Playable |
 | Caucuses and factions | Caucuses form around shared concerns and enter votes through one explainable term | `world.js` | Playable |
+| Rivalries | A colleague with real grievances becomes a marked rival: votes against your bills, spreads doubts, refuses meetings; mend it, answer it publicly or work the colleagues they court | `stories.js` (`STY.rvl`), `office.js` | Playable |
 | Relationships and memory | Dated, decaying memories drive every attitude; no flat bonuses | `office.js` (`remember`, `V`) | Playable |
 
 ## Government
@@ -53,7 +54,7 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Interface | Tabs for every system, banners with procedural scenes, tooltips, keyboard shortcuts, settings | `ui.js`, `ui3.css`, `menu.js`, `scenes.js` | Playable |
 | Guide | Searchable in-game handbook and encyclopedia, contextual help | `help.js`, `encyc.js` | Playable |
 | Portraits (shipped) | Painted SVG portraits derived from each person's appearance | `look.js`, `paint.js` | Playable, art quality below target |
-| Portraits (AI-painted library) | Pre-rendered painted portraits matched to appearance, identity-preserving ageing | `tools/portraits_ai/`, `docs/research/portrait-ai.md` | Prototype |
+| Portraits (AI-painted library) | Pre-rendered painted portraits matched to appearance, identity-preserving ageing, creator face picker, distinct faces for prominent people | `src/pface.js`, `tools/portraits_ai/`, `docs/research/portrait-ai.md` | Code integrated; library curation in progress (drawn portraits are used until it ships) |
 | Maps and charts | US map from public-domain boundaries, hemicycles, economic charts | `art.js`, `mapdata.js` | Playable |
 
 ## Tooling and quality

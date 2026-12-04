@@ -305,3 +305,9 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 ### Session notes (fuzz with governors and Presidents)
 - `tools/fuzz.js` now promotes some careers to governor or President, so executive, court and agency decisions are exercised. It found a crash: the "You missed the filing deadline" notice had no actions and broke the Office tab. `post()` now gives every inbox item at least one action (`Noted`) and an empty "why" is not drawn.
 - The first-day briefing closes when the first quarter advances (it stayed open for years when the player skipped it).
+
+
+## 2026-12-04: painted portraits integration, rivalries
+- `src/pface.js` (painted portrait library: tag matching, age bands, `G.pf` for prominent people, creator picker, `ST.pf` setting), `assets/portraits/index.js` (empty until the library ships), `tools/package.js` copies `assets/`. Tests: `tests/pface.test.js`. Pipeline notes, licences and network access: `docs/research/portrait-ai.md`. Hugging Face hosts removed from the environment; generation runs offline (`HF_HUB_OFFLINE=1`).
+- Rivalries (`STY.rvl`, `tests/rivalry.test.js`): replaces the old two-button rival notice (`rivalCheck` is now a no-op kept for old saves).
+- Unfinished: library curation (men + `libC` bases, ageing variants, contact-sheet review), then `build_lib.py index`, screenshots of dossiers/creator at several sizes, `docs/COMPLETION.md` portrait row.
