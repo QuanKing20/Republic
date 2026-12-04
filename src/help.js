@@ -11,6 +11,19 @@ const GT=[
 <details open><summary>How time works</summary><p>The game runs in <b>quarters</b> (three months). Press <b>Advance a quarter</b> at the bottom of the screen to move time forward. Elections, hearings, scandals, budgets and the economy all happen on the calendar. <b>Advance a year</b> moves four quarters and stops early if something needs you.</p></details>
 <details><summary>What limits you</summary><p>There is no political capital or currency of favors. You are limited by your <b>schedule</b> (what you can do each quarter), your <b>office budget</b>, your <b>staff</b>, the <b>trust</b> others have in you and the institutions around you. Read <i>Time and resources</i> next.</p></details>
 <details><summary>Offline and saving</summary><p>Everything runs in your browser from the folder you unzipped. No internet, account or payment is needed. Your game saves to this browser every quarter (slot A); use <b>Save &amp; Load</b> to keep several saves or to export a file.</p></details>`)},
+{id:"time",c:"res",t:"How time passes",k:"time quarter year advance calendar date turn pause stops early inbox deadline",h:GU(`
+<p>Republic is turn-based. One turn is a <b>quarter</b>: three months. Nothing happens while you read, think or draft; time moves only when you advance it.</p>
+<details><summary>Advancing time</summary><p><b>Advance a quarter</b> (the <span class="kbd">N</span> key) moves one quarter. <b>Advance a year</b> (<span class="kbd">Y</span>) moves up to four quarters but stops early when something needs you: a decision with a deadline, an election night you have not seen, or a crisis.</p></details>
+<details><summary>What happens in a quarter</summary><p>Committees meet and bills move one step, the economy and the budgets update, other states legislate, campaigns spend, news is printed, people form new memories of you, and your schedule slots refill.</p></details>
+<details><summary>The calendar</summary><p>Elections are in November of the election year; filing windows open before them. The bottom bar always shows the date and the next event. An item in your inbox shows its deadline as a quarter.</p></details>
+<details><summary>Saving</summary><p>The game saves automatically each quarter to slot A in this browser. You can keep more saves, or export a file, under <b>Save &amp; Load</b>.</p></details>`)},
+{id:"trouble",c:"ref",t:"Troubleshooting",k:"problem help stuck cannot can't greyed out button disabled missing error load save slow blank freeze",h:GU(`
+<details><summary>A button is greyed out or missing</summary><p>Every unavailable action says why, in its tooltip or in the note beside it: no schedule slot, no authority, not your office, already done this stage, or not open until a later quarter. If the reason is not shown, look in <i>Time and resources</i>.</p></details>
+<details><summary>I cannot file a bill</summary><p>Check in order: you hold a seat that can introduce bills; the analysis is current (editing after analysis makes it out of date); rejected provisions have been corrected or accepted; your staff can still prepare a bill this quarter.</p></details>
+<details><summary>I cannot run for an office</summary><p>The Elections screen lists what is missing: age, residence, term limits or petition signatures. Only the law locks an office; your record affects how likely you are to win, not whether you may run.</p></details>
+<details><summary>Time will not advance</summary><p>An election night you have not viewed, or a decision with a deadline, can stop advancing. Open the item in the inbox or press <b>Skip</b> on election night.</p></details>
+<details><summary>The game will not load or looks wrong</summary><p>Open <b>index.html</b> from the unzipped folder, not from inside the zip file. Use a current version of Chrome, Edge, Firefox or Safari. If a save will not load, the old game stays as it was; try another slot. Zoom or text size can be changed under <b>Settings</b>.</p></details>
+<details><summary>The text looks cut off</summary><p>Use <b>Settings</b> to reduce the text size, or widen the window. Hover or press Tab on a chip or bar to read its full explanation.</p></details>`)},
 {id:"first",c:"start",t:"Your first quarter",k:"tutorial walkthrough begin first day checklist",h:GU(`
 <p>You do not have to follow a path, but this is a reliable first quarter for a sitting legislator.</p>
 <div class="step"><i>1</i><span><b>Choose a platform.</b> On the Office screen, pick up to three issues you promised to work on. Voters and groups judge you by it. Your starting choices from character creation are already filled in.</span></div>
@@ -19,6 +32,14 @@ const GT=[
 <div class="step"><i>4</i><span><b>Meet the members who matter.</b> In the <b>Chamber</b>, click a seat to open that member’s dossier. See what they care about before you ask for anything.</span></div>
 <div class="step"><i>5</i><span><b>Advance a quarter</b> and read what changed in <i>Last quarters</i> and the press.</span></div>
 <p class="m">The first-day card on the Office screen ticks these off for you and closes with <b>Close briefing</b>.</p>`)},
+{id:"walk-law",c:"start",t:"Walkthrough: passing your first law",k:"walkthrough tutorial first law bill committee vote pass example how to",h:GU(`
+<p>This follows one bill from idea to law, as a state legislator.</p>
+<details><summary>1. Decide what you want and whether it is realistic</summary><p>Open <b>People</b> and <b>Chamber</b>. Find the committee chair and the swing members, and read what they believe. A bill the chair opposes rarely leaves committee.</p></details>
+<details><summary>2. Draft and analyze</summary><p>On <b>Drafting</b>, give the bill a title, write a provision such as “Spend $50 million on education.” and press <b>Analyze bill</b>. Read the cost, the legal review and the projected vote.</p></details>
+<details><summary>3. Introduce it</summary><p>Press <b>Review for introduction</b>, check the title, text and chamber, then <b>File this bill</b>. It is now in the committee.</p></details>
+<details><summary>4. Build support</summary><p>Under <b>Chamber</b>, open the bill. Meet the swing votes; each tells you what it would take. A hearing with witnesses can move opinion. Compromise by amending the bill: the title and your name stay on it.</p></details>
+<details><summary>5. Advance and follow it</summary><p>Advance a quarter. Watch the bill’s stage: committee, calendar, floor, the other chamber, the executive. At each vote the roll call shows who voted Yea, Nay, Present or Not Voting.</p></details>
+<details><summary>6. After it passes</summary><p>The governor (or President) signs or vetoes. A signed bill appears in <b>Laws</b> with its effective date. Its effects arrive over the following quarters, and courts may hear challenges.</p></details>`)},
 {id:"interface",c:"start",t:"The screen and its controls",k:"interface navigation rail top bar banner bottom bar layout menu",h:GU(`
 <details open><summary>Navigation (left)</summary><p>The left rail groups the game’s screens: <b>Career</b> (Office, Stories, People, Elections), <b>Legislature</b> (Chamber, Drafting, Laws), <b>Government</b> (Executive, Courts, Justice), <b>The Nation</b> (Nation, Economy, Energy) and <b>Information</b> (Press, History). A gold number badge on Office counts the matters waiting for you. The lower buttons open this guide, Save &amp; Load, Settings and the main menu.</p></details>
 <details open><summary>Top bar</summary><p>The top bar shows who you are and your five working limits. Hover or tab to any of them for an explanation:</p>
@@ -59,15 +80,23 @@ const GT=[
 <details open><summary>Your word</summary><p>Your word is the share of commitments you kept. Members and groups hear when you break one, and every promise is remembered with its date.</p></details>
 <details><summary>Momentum</summary><p>Momentum is how hard you are pressing one bill. It fades every quarter; meeting members, amending and rallying keep it alive.</p></details>`)},
 
-{id:"draft",c:"law",t:"Drafting a bill",k:"draft bill write syntax examples analyze templates provisions tax spending rejected title",h:GU(`
-<p>Open <b>Drafting</b>. Write one provision per sentence. Put <b>Title: My Act</b> on the first line to name it. Anything the desk cannot model is returned to you as <b>rejected</b>, with the reason; nothing is silently dropped.</p>
-<details open><summary>Examples the desk understands</summary>
+{id:"draft",c:"law",t:"Drafting a bill",k:"draft bill write syntax examples analyze templates provisions tax spending rejected title title field stale review introduce save draft compare practice",h:GU(`
+<p>The <b>Drafting</b> screen is where an idea becomes a bill. A bill has two separate parts: a <b>Bill Title</b> (the name of the act) and the <b>text</b>, written one provision per sentence. Whatever you title it is the name it keeps through committee, amendments, floor votes, the lawbook and any court challenge.</p>
+<details><summary>Step by step: from idea to introduced bill</summary><ol>
+<li>Type a <b>Bill Title</b> (for example, “School Funding Act”). If you leave it blank the desk proposes a name from your text and shows you what it chose.</li>
+<li>Write the text, or use the template buttons under the box to add common provisions.</li>
+<li>Press <b>Analyze bill</b>. The desk reads every sentence, prices it, lists who gains and loses, and counts the likely vote.</li>
+<li>Read the <b>legal review</b>. Anything the desk could not model is listed as <b>not recognized</b>, with the reason.</li>
+<li>Press <b>Review for introduction</b>. This is the last check: it shows exactly what will be filed, under which title, in which chamber. Press <b>File this bill</b> to introduce it.</li></ol></details>
+<details><summary>What counts as a change</summary><p>The analysis belongs to the exact title, text and chamber you analyzed. Edit any of them and the analysis is marked <b>out of date</b>; you must analyze again before the bill can be introduced. An old analysis can never be filed with new text.</p><p>Analyzing is only a reading: it does not use a bill slot, does not use a bill number and does not change the game.</p></details>
+<details><summary>When part of the text is not recognized</summary><p>The desk never drops a sentence silently. If something cannot be modeled, you are asked to either <b>Return to editing</b> and fix the wording, or <b>Accept the revised bill</b>, which files only the recognized provisions and keeps the unrecognized wording out of the law. The bill’s record states which choice you made.</p></details>
+<details><summary>Examples the desk understands</summary>
 <ul class="ex"><li>Raise sales tax by 0.5 points.</li><li>Raise the income tax by 1 point on incomes over $200,000.</li><li>Spend $200 million on education.</li><li>Pay $500 a year to every veteran.</li><li>Create a $1,000 child tax credit.</li><li>Build 20,000 homes over 5 years at $200,000 each.</li><li>Raise the minimum wage by $1.</li><li>Cap rent increases at 3%.</li><li>Grant $100 million to schools over 3 years.</li><li>This program expires in 5 years.</li></ul>
-<p>Use the template buttons under the text box to add any of these.</p></details>
-<details><summary>Groups, lifetimes and dates</summary><p>Targeted programs name a group (seniors, veterans, children, students, disabled). Add a lifetime (“for 3 years”) or a date (“in 2 years”, “starting 2029”). Repeals and amendments to existing laws are supported.</p></details>
-<details><summary>Analyze, then introduce</summary><p><b>Analyze bill</b> shows each provision, what it costs, who gains and loses, and how the chamber would vote today. Revise the text and analyze again as often as you like. Introduce it only when you are ready; introduction uses one of your bill slots for the quarter.</p></details>
-<details><summary>Federal and state law</summary><p>Federal laws are titled “[Federal]”. Some subjects belong to one level only: tariffs, immigration and defense are federal; criminal justice is a state matter; Congress cannot authorize power plants or set retail rates. The desk tells you when a provision is at the wrong level.</p></details>
-<details><summary>If you hold no office</summary><p>Only members can introduce bills. A citizen or organizer can still draft and analyze to learn what a bill would do.</p></details>`)},
+<p>Targeted programs name a group (seniors, veterans, children, students, disabled). Add a lifetime (“for 3 years”) or a date (“in 2 years”, “starting 2029”). Repeals and amendments to existing laws are supported.</p></details>
+<details><summary>Saved drafts and comparing versions</summary><p><b>Save draft</b> keeps your title and text in the save file so you can return to it. <b>New draft</b> starts a clean sheet. After you revise and analyze again, the desk shows how the cost, the effects and the projected vote changed from the previous analysis.</p></details>
+<details><summary>Federal and state law</summary><p>Federal laws are titled “[Federal]” and are costed against the whole nation, not against your home state. Some subjects belong to one level only: tariffs, immigration and defense are federal; criminal justice is a state matter; Congress cannot authorize power plants or set retail rates. The desk tells you when a provision is at the wrong level and which chamber you are filing in.</p></details>
+<details><summary>If you hold no office</summary><p>Only sitting members can introduce bills. A citizen or organizer sees a <b>practice desk</b>: you can draft and analyze to learn what a bill would do, but there is no filing button. To have a bill introduced you must win a seat or persuade a member.</p></details>
+<details><summary>If something goes wrong</summary><ul><li><b>“Out of date” and the file button is gone:</b> analyze again.</li><li><b>A sentence is rejected:</b> read the reason. It usually needs a number, a group or a level (state or federal) the desk can price.</li><li><b>No chamber to choose:</b> you do not hold a seat. See <i>If you hold no office</i>.</li><li><b>Costs look too small or large:</b> check whether the bill is federal. Federal costs are shown at national scale.</li></ul></details>`)},
 {id:"floor",c:"law",t:"From committee to law",k:"committee floor roll call vote yea nay present pass veto governor conference procedure",h:GU(`
 <p>A bill follows the real order of business: introduction, committee, the floor of the first chamber, the other chamber, and then the executive. At each stage it can be amended, delayed or killed.</p>
 <details open><summary>Committees</summary><p>The committee decides whether a bill reaches the floor. Witnesses, hearings and the chair’s priorities matter. Work the chair and swing members before the vote, not after.</p></details>
@@ -124,21 +153,69 @@ const GT=[
 <details><summary>Other states</summary><p>All 50 states run their own politics. Governors and legislatures pass real laws that appear in the History screen and may be challenged in court.</p></details>`)},
 
 {id:"s-office",c:"scr",t:"Office",k:"office desk briefing attention inbox platform calendar first day",h:GU(`
-<p>Your desk. It opens with a banner, the first-day checklist (new careers only), your briefing, <i>Needs your attention</i>, your platform, the calendar and the last quarters. If you hold no office, the Office screen shows your <b>path to the ballot</b> and your standing instead.</p><p>Start here each quarter: answer what is waiting, then go where the work is.</p>`)},
-{id:"s-stories",c:"scr",t:"Stories",k:"stories",h:GU(`<p>Situations that need you, with the decision cards, newspaper clippings and what is happening around the country. See <i>Stories and decisions</i>.</p>`)},
-{id:"s-people",c:"scr",t:"People",k:"people",h:GU(`<p>Every politician and group that matters to you, with trust bars and dossiers. See <i>Reading the People screen</i>.</p>`)},
-{id:"s-elections",c:"scr",t:"Elections",k:"elections",h:GU(`<p>The calendar of races, the offices you may seek, your record, platform promises and the map. Declare here. After an election, review the results and the former officials list. See <i>Running for office</i>.</p>`)},
-{id:"s-chamber",c:"scr",t:"Chamber",k:"chamber legislature hemicycle seats",h:GU(`<p>The hemicycle of your chamber. Click any seat to open that member’s dossier. Open a bill to follow it through committee and the floor, call witnesses, meet swing votes and see roll calls. Switch chambers at the top.</p>`)},
-{id:"s-draft",c:"scr",t:"Drafting",k:"drafting",h:GU(`<p>Write and analyze bills. The text box is a sheet of paper; the right-hand cards show cost, effects and the projected vote. See <i>Drafting a bill</i>.</p>`)},
-{id:"s-laws",c:"scr",t:"Laws",k:"laws lawbook enacted",h:GU(`<p>The lawbook: every enacted law, with its provisions, dates and effects. Repeal or amend from here.</p>`)},
-{id:"s-exec",c:"scr",t:"Executive",k:"executive",h:GU(`<p>Agencies, the cabinet, executive orders, budgets, crises and oversight. See <i>The executive branch</i>. If you do not hold executive office, you can still read how it is run.</p>`)},
-{id:"s-courts",c:"scr",t:"Courts",k:"courts",h:GU(`<p>Justices, pending cases, rulings and precedents. See <i>Courts and constitutional law</i>.</p>`)},
-{id:"s-justice",c:"scr",t:"Justice",k:"justice",h:GU(`<p>Criminal justice in your state: crime, policing, courts, prisons and the laws that govern them, with the results of reforms over time.</p>`)},
-{id:"s-nation",c:"scr",t:"Nation",k:"nation map states",h:GU(`<p>The map of the country: each state’s lean, government and condition. Click a state to see its governor, legislature and recent laws.</p>`)},
-{id:"s-economy",c:"scr",t:"Economy",k:"economy",h:GU(`<p>Briefings, charts and tables for your state and the nation: jobs, incomes, prices, the budget and the national ledger. See <i>The economy and public finance</i>.</p>`)},
-{id:"s-energy",c:"scr",t:"Energy",k:"energy",h:GU(`<p>The power grid: plants, fuels, permits, rates and the policies that change them. Before any policy, the screen shows the grid you inherited.</p>`)},
-{id:"s-press",c:"scr",t:"Press",k:"press news poll watch",h:GU(`<p>Three newspapers and the <b>Poll Watch</b> report. See <i>The press and Poll Watch</i>.</p>`)},
-{id:"s-history",c:"scr",t:"History",k:"history almanac archive",h:GU(`<p>The almanac of the world: notable and landmark events from all 50 states, with the people involved. Landmark entries are kept permanently.</p>`)},
+<p>The Office screen is your desk. Open it first each quarter: it tells you what is waiting and where the work is.</p>
+<details><summary>What you see</summary><ul><li>The <b>banner</b>: your office, your party and the date.</li><li>The <b>first-day checklist</b> (new careers only).</li><li>The <b>briefing</b>: what changed in the quarter, in plain words.</li><li><b>Needs your attention</b>: requests from constituents, groups and colleagues, each with a deadline.</li><li>Your <b>platform</b> (up to three issues you promised to work on) and the <b>calendar</b>.</li></ul></details>
+<details><summary>What to do here</summary><p>Answer the items that have a deadline, choose your platform, then go to the screen where the work is: People for relationships, Drafting for bills, Elections for the next race. Then advance the quarter.</p></details>
+<details><summary>If you hold no office</summary><p>The desk shows your <b>path to the ballot</b>: name recognition, favorability, petition signatures and the filing deadline, in place of legislative duties.</p></details>`)},
+{id:"s-stories",c:"scr",t:"Stories",k:"stories decisions situations clippings cards",h:GU(`
+<p>Stories are situations that need a decision: a local fight, a scandal, a crisis, a committee fight. Each is told in several stages, and every choice has consequences that are remembered.</p>
+<details><summary>What you see</summary><p>Decision cards on the left, the newspaper clippings and the wider events on the right. A card shows who is involved, what the options are and what each costs in schedule slots, staff or goodwill.</p></details>
+<details><summary>What to do here</summary><p>Read the card, choose one option. Each option can be used once per stage. Options that are greyed out show the reason they are unavailable, such as “already done at this stage” or “you lack the authority”.</p></details>
+<details><summary>If a card has no button</summary><p>The story is waiting on someone else (a vote, a deadline or the next quarter). Advance time and it will come back.</p></details>`)},
+{id:"s-people",c:"scr",t:"People",k:"people dossier trust bars relationships groups",h:GU(`
+<p>Everyone who matters to you: members, leaders, groups, the press and your own staff.</p>
+<details><summary>Reading a row</summary><p>Each person has a portrait, an office and party, and a <b>trust</b> bar from −100 (hostile) to +100 (close ally). Open the dossier to see what they believe, their voting record, what they remember about you and what they want.</p></details>
+<details><summary>Working with people</summary><p>Meetings use a schedule slot unless the person already trusts you. People remember how you treated them, with memories that fade over time. A promise broken is remembered longer than a favor done.</p></details>
+<details><summary>Searching</summary><p>Use the search box to find a person by name. The list updates as you type without moving the page.</p></details>`)},
+{id:"s-elections",c:"scr",t:"Elections",k:"elections calendar races declare candidacy record platform map results",h:GU(`
+<p>The Elections screen shows the calendar of races, the offices you may seek and the results of past contests.</p>
+<details><summary>What you see</summary><ul><li>The <b>calendar</b>: each office and the year of its next election.</li><li>Your <b>eligibility</b> for each office (age, residence, term limits) and anything still missing, such as petition signatures.</li><li>Your <b>record</b> and the promises you made.</li><li>The <b>map</b> and, after an election, the results and the list of former officials.</li></ul></details>
+<details><summary>Declaring a run</summary><p>Choose the office and press <b>Declare</b>. The game first states the consequences (for example, giving up a seat that is not up for election) and asks you to confirm. Only the law decides whether you may run: age, residence, term limits and ballot access.</p></details>
+<details><summary>After election night</summary><p>The results screen shows the vote by county or district, the margin and who lost. Losing is not the end: see <i>Elections and campaigns</i>.</p></details>`)},
+{id:"s-chamber",c:"scr",t:"Chamber",k:"chamber legislature hemicycle seats committees bills roll call",h:GU(`
+<p>The hemicycle shows every seat in your chamber, colored by party. Switch chambers with the buttons at the top.</p>
+<details><summary>What to do here</summary><ul><li>Click a seat to open that member’s dossier. The menu above the hemicycle colors it by party, by trust in you, or by support for a chosen bill.</li><li>Open a bill to follow it through committee and the floor, to call witnesses and to see each roll call.</li><li>Check the committee list for who chairs what.</li></ul></details>
+<details><summary>Reading a roll call</summary><p>Votes are recorded as Yea, Nay, Present or Not Voting. See <i>From committee to law</i> for how many votes a bill needs in each chamber.</p></details>`)},
+{id:"s-draft",c:"scr",t:"Drafting",k:"drafting bill title analyze introduce",h:GU(`
+<p>Write and analyze bills. The page is a sheet of paper with a separate <b>Bill Title</b> field above the text, and cards on the right showing cost, effects and the projected vote.</p>
+<details><summary>What to do here</summary><p>Title the bill, write the text, press <b>Analyze bill</b>, read the legal review, then <b>Review for introduction</b>. Full instructions are in <i>Drafting a bill</i>.</p></details>
+<details><summary>What to check before filing</summary><p>That the analysis is current (not marked out of date), that nothing important was rejected, that the chamber is the one you want and that your staff can still prepare a bill this quarter (the screen tells you the limit).</p></details>`)},
+{id:"s-laws",c:"scr",t:"Laws",k:"laws lawbook enacted repeal amend",h:GU(`
+<p>The lawbook: every enacted law, with its title, provisions, effective date and effects.</p>
+<details><summary>What you see</summary><p>Laws are listed by level (federal or state) and by date. Open one to read its provisions, who sponsored it and what it has done to the budget and the economy since.</p></details>
+<details><summary>Changing a law</summary><p>To repeal or amend a law, draft a new bill that says so on the Drafting screen. A law in force is never repeated twice. If a court has struck part of a law, the lawbook says which provisions remain.</p></details>`)},
+{id:"s-exec",c:"scr",t:"Executive",k:"executive agencies cabinet orders budget crises oversight",h:GU(`
+<p>The executive branch: agencies, the cabinet, executive orders, budgets, crises and oversight.</p>
+<details><summary>If you hold executive office</summary><p>You can appoint and dismiss leaders, issue orders where the law gives you authority, and propose a budget. Each action states its legal authority first. Courts can overturn orders without one.</p></details>
+<details><summary>If you do not</summary><p>You can still read how the government is run: who leads each agency, how it is performing and what the governor or president has ordered.</p></details>
+<details><summary>Why an action is unavailable</summary><p>The button says why: not your office, no statutory authority, already used this quarter, or no schedule slot.</p></details>`)},
+{id:"s-courts",c:"scr",t:"Courts",k:"courts justices cases rulings precedent",h:GU(`
+<p>Justices, pending cases, rulings and precedents.</p>
+<details><summary>What you see</summary><p>The bench with each justice’s philosophy, the docket of cases by stage (injunction, trial, appeal, Supreme Court) and the precedents that now bind lower courts.</p></details>
+<details><summary>How cases arise</summary><p>Cases come from enacted laws and executive orders. Each justice’s likely vote comes from an explainable score; open a case to see the reasons.</p></details>`)},
+{id:"s-justice",c:"scr",t:"Justice",k:"justice crime policing prisons courts reform",h:GU(`
+<p>Criminal justice in your state: crime, policing, courts, prisons and the laws that govern them.</p>
+<details><summary>What you see</summary><p>Rates and trends, the prison population and budget, and the reforms enacted in your state, with their results over time.</p></details>
+<details><summary>What can you change</summary><p>Criminal justice is a state matter. Federal bills on it are rejected with a reason. Laws never raise approval directly; effects show up in crime, cost and public confidence over the following years.</p></details>`)},
+{id:"s-nation",c:"scr",t:"Nation",k:"nation state map states governors legislatures",h:GU(`
+<p>The map of the country: each state’s lean, government and condition.</p>
+<details><summary>What to do here</summary><p>Click a state to see its governor, its legislature, its recent laws and its economy. Other states run their own politics, and their laws can be challenged in court.</p></details>
+<details><summary>Reading the map</summary><p>Color shows each state’s partisan lean; darker means stronger.</p></details>`)},
+{id:"s-economy",c:"scr",t:"Economy",k:"economy briefings charts jobs prices budget national ledger",h:GU(`
+<p>Briefings, charts and tables for your state and the nation.</p>
+<details><summary>What you see</summary><p>Jobs and incomes, prices, the state budget, the national ledger and the Federal Reserve. Prices are in real (constant) dollars.</p></details>
+<details><summary>Using it</summary><p>Check it before you draft a tax or spending bill, and after a law takes effect. The economy responds slowly: effects appear over several quarters, not at once.</p></details>`)},
+{id:"s-energy",c:"scr",t:"Energy",k:"energy power grid plants fuels permits rates",h:GU(`
+<p>The power grid: plants, fuels, permits, rates and the policies that change them.</p>
+<details><summary>First visit</summary><p>Before any policy the screen shows the grid you inherited, so there is always something to read.</p></details>
+<details><summary>What policies do</summary><p>Policies change incentives, never capacity directly. A new plant is a project with a permit, a construction period and the risk of cost overruns.</p></details>`)},
+{id:"s-press",c:"scr",t:"Press",k:"press news newspapers poll watch",h:GU(`
+<p>Three newspapers and the Poll Watch report.</p>
+<details><summary>Newspapers</summary><p>Each paper has its own outlook and covers the same events differently. Coverage affects how people see you.</p></details>
+<details><summary>Poll Watch</summary><p>Published polls with pollster, sample and margin of error. See <i>The press and Poll Watch</i>.</p></details>`)},
+{id:"s-history",c:"scr",t:"History",k:"history almanac archive world events",h:GU(`
+<p>The almanac of the world: notable and landmark events from all 50 states, with the people involved.</p>
+<details><summary>Using it</summary><p>Filter by kind of event, search names, laws and places, pick a state, or show notable events only. Landmark entries are kept permanently.</p></details>`)},
 
 {id:"legend",c:"ref",t:"Icons and indicators",k:"icons indicators legend badge dots pips bars colors gold red green",h:GU(`
 <table class="gt"><tr><td><b>Gold number on Office</b></td><td>That many matters are waiting on your desk.</td></tr>
@@ -167,12 +244,22 @@ const GT=[
 let GCUR="welcome",GQ="";
 const gTxt=t=>(t.t+" "+t.k+" "+t.h.replace(/<[^>]+>/g," ")).toLowerCase().replace(/&amp;/g,"&");
 const gHit=(t,q)=>{const w=q.toLowerCase().split(/\s+/).filter(Boolean),x=gTxt(t);return w.every(a=>x.includes(a))};
-function gListH(){const q=GQ.trim();let n=0;const out=GCAT.map(c=>{const ts=GT.filter(t=>t.c==c[0]&&(!q||gHit(t,q)));n+=ts.length;return ts.length?`<div class="gc">${c[1]}</div>${ts.map(t=>`<button class="gi${t.id==GCUR?" on":""}" data-id="${t.id}" onclick="gGo('${t.id}')">${t.t}</button>`).join("")}`:""}).join("");return n?out:`<p class="m" style="padding:8px 4px">No topic matches “${esc(q)}”. Try a shorter word such as “vote”, “trust” or “budget”.</p>`}
-function gBodyH(id){const t=GT.find(x=>x.id==id)||GT[0],c=GCAT.find(x=>x[0]==t.c)[1],i=GT.indexOf(t),pv=GT[i-1],nx=GT[i+1];
- return`<div class="gk">${c}</div><h2>${t.t}</h2><div class="gbd">${t.h}</div><div class="gn">${pv?`<button class="s" onclick="gGo('${pv.id}')">← ${pv.t}</button>`:"<span></span>"}${nx?`<button class="s" onclick="gGo('${nx.id}')">${nx.t} →</button>`:""}</div>`}
-function gGo(id){GCUR=id;const b=$("gb");if(b){b.innerHTML=gBodyH(id);b.scrollTop=0}const l=$("gl");if(l){l.querySelectorAll?l.querySelectorAll(".gi").forEach(e=>e.classList.toggle("on",e.dataset.id==id)):0}}
+// Everything starts closed: categories in the index and sections in an article. Sections open by themselves only when the player deliberately
+// asks for them: contextual help for the current screen opens that topic's sections; choosing a search result opens the sections that match.
+let GOPEN={};
+const gCatOf=id=>(GT.find(x=>x.id==id)||{}).c;
+function gListH(){const q=GQ.trim();let n=0;const cur=gCatOf(GCUR),out=GCAT.map(c=>{const ts=GT.filter(t=>t.c==c[0]&&(!q||gHit(t,q)));n+=ts.length;
+ return ts.length?`<details class="gcd" data-c="${c[0]}" ontoggle="gTog(this)" ${q||GOPEN[c[0]]?"open":""}><summary class="gc">${c[1]} <small>${ts.length}</small></summary>${ts.map(t=>`<button class="gi${t.id==GCUR?" on":""}" data-id="${t.id}" onclick="gGo('${t.id}')">${t.t}</button>`).join("")}</details>`:""}).join("");
+ return n?out:`<p class="m" style="padding:8px 4px">No topic matches “${esc(q)}”. Try a shorter word such as “vote”, “trust” or “budget”.</p>`}
+function gTog(e){if(!GQ.trim())GOPEN[e.dataset.c]=e.open}
+function gBodyH(id,mode){const t=GT.find(x=>x.id==id)||GT[0],c=GCAT.find(x=>x[0]==t.c)[1],i=GT.indexOf(t),pv=GT[i-1],nx=GT[i+1],w=GQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const body=t.h.replace(/<details( open)?>([\s\S]*?)<\/details>/g,(m,o,inner)=>{const open=mode=="ctx"||(mode=="search"&&(!w.length||w.some(a=>inner.replace(/<[^>]+>/g," ").toLowerCase().includes(a))));return`<details${open?" open":""}>${inner}</details>`});
+ return`<div class="gk">${c}</div><h2>${t.t}</h2><div class="gbd">${body}</div><div class="gn">${pv?`<button class="s" onclick="gGo('${pv.id}')">← ${pv.t}</button>`:"<span></span>"}${nx?`<button class="s" onclick="gGo('${nx.id}')">${nx.t} →</button>`:""}</div>`}
+function gGo(id,mode){GCUR=id;if(mode===undefined)mode=GQ.trim()?"search":0;GMODE=mode;GOPEN[gCatOf(id)]=true;const b=$("gb");if(b){b.innerHTML=gBodyH(id,mode);b.scrollTop=0}const l=$("gl");if(l){const d=l.querySelector&&l.querySelector('.gcd[data-c="'+gCatOf(id)+'"]');if(d)d.open=true;l.querySelectorAll?l.querySelectorAll(".gi").forEach(e=>e.classList.toggle("on",e.dataset.id==id)):0}}
 function gSearch(v){GQ=v;const l=$("gl");if(l)l.innerHTML=gListH()}
 const gScore=(t,q)=>{q=q.toLowerCase();return(t.t.toLowerCase().includes(q)?4:0)+(t.k.includes(q)?2:0)+(gTxt(t).includes(q)?1:0)};
-function gEnter(e){if(e.key!="Enter")return;const q=GQ.trim(),h=GT.filter(x=>!q||gHit(x,q)).sort((a,b)=>gScore(b,q)-gScore(a,q));if(h[0])gGo(h[0].id)}
-function helpH(){return`<h2 class="gh">How to Play</h2><div class="gw"><nav class="gl" aria-label="Guide topics"><input id="gq" type="search" placeholder="Search the guide" aria-label="Search the guide" value="${esc(GQ)}" oninput="gSearch(this.value)" onkeydown="gEnter(event)" autocomplete="off"><div id="gl">${gListH()}</div></nav><article id="gb" class="gb">${gBodyH(GCUR)}</article></div>`}
-function openGuide(id){HLP=1;PRO=null;MNU=0;GQ="";GCUR=id||GTAB[tab]||GCUR;render();if(typeof setTimeout=="function")setTimeout(()=>{const e=document.querySelector&&document.querySelector(".gi.on");if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})},30)}
+function gEnter(e){if(e.key!="Enter")return;const q=GQ.trim(),h=GT.filter(x=>!q||gHit(x,q)).sort((a,b)=>gScore(b,q)-gScore(a,q));if(h[0])gGo(h[0].id,"search")}
+function helpH(){return`<h2 class="gh">Republic Handbook</h2><div class="gw"><nav class="gl" aria-label="Guide topics"><input id="gq" type="search" placeholder="Search the handbook" aria-label="Search the handbook" value="${esc(GQ)}" oninput="gSearch(this.value)" onkeydown="gEnter(event)" autocomplete="off"><div id="gl">${gListH()}</div></nav><article id="gb" class="gb">${gBodyH(GCUR,GMODE)}</article></div>`}
+let GMODE=0;
+// openGuide() is contextual help for the current screen (its sections open); openGuide("welcome",0) is the plain handbook index (everything closed)
+function openGuide(id,mode){HLP=1;PRO=null;MNU=0;GQ="";GMODE=mode===undefined?(id?0:"ctx"):mode;GCUR=id||GTAB[tab]||GCUR;GOPEN[gCatOf(GCUR)]=true;render();if(typeof setTimeout=="function")setTimeout(()=>{const e=document.querySelector&&document.querySelector(".gi.on");if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})},30)}

@@ -12,26 +12,46 @@ function pwNid(){const C=G.camp,me=G.me;return cl(C&&!C.dead&&C.k?cs(C,me).nid:(
 function pwFavAmong(){const me=G.me,C=G.camp,f=C&&!C.dead&&C.k?cs(C,me).fav:(me.fav||0),gr=Object.values(G.grp||{}),mean=gr.length?gr.reduce((a,g)=>a+g.rel,0)/gr.length:0,dl=me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h0().lean,al=cl((me.p=="D"?1:-1)*dl*.1,-3,3);
  return cl(50+f*.5+mean*.12+al+(pwJob()?(appr()-50)*.5:0),20,82)}
 function pwTrue(){const nid=pwNid(),fa=pwFavAmong();return{nid,fav:nid*fa/100,unf:nid*(100-fa)/100,nev:100-nid,favA:fa,job:pwJob()?appr():null}}
-function pwIncumbent(){try{return incOf("seat",NEXTY())}catch(e){return null}}
-// the race being measured: the live campaign if there is one, otherwise the legislative seat in the player's district
-function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C))return{k:C.k,C,opp:mainOpp(C)};return{k:"seat",C:null,opp:null}}
-// true ballot test (two-party share for the player, undecided share, opponent)
-function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),dl=me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h0().lean;let mine,opp=R.opp,und,src="model";
- if(R.C){const p=pollOf(R.C,R.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});mine=me.p=="D"?p.sh:100-p.sh;src="race";und=cl((100-t.nid)*.2+3,3,28)}
- else{if(!opp)opp=pwIncumbent();const sgn=me.p=="D"?1:-1,prim=!!(opp&&opp.p==me.p&&me.aff!="I"),party=prim?50:cl(50+sgn*dl/2,8,92),inc=opp,incFav=inc?cl(52+(inc.rel!=null?inc.rel*.1:0)+Math.min(6,(inc.yrs||2)*.6),40,70):55,incNid=inc?cl(60+(inc.yrs||2)*3,60,92):85,n=t.nid/100,
-  // voters who know you decide on impressions blended with party; the rest fall back on party and on the incumbent's image
-  you=n*(.55*party+.45*t.favA)+(1-n)*(.55*party*(1-(incNid/100)*.3)),opn=n*(.55*(100-party)+.45*(100-t.favA))+(1-n)*(.55*(100-party)+.45*incFav*(incNid/100));
-  und=cl((100-t.nid)*.3+4,4,40);mine=you/(you+opn)*100}
- const sc=1-und/100;return{you:mine*sc,opp:(100-mine)*sc,und,two:mine,src,oppP:opp,k:R.k,prim:src=="model"&&!!(opp&&opp.p==me.p&&me.aff!="I")}}
+// ---- which race a poll measures: office, election year, constituency and phase are kept apart (a poll of one race is never averaged with another)
+// the office the player holds or would next contest
+const pwKey=()=>G.off==1?"gov":G.off==2?"pres":G.off>=0?({SS:"ss",USH:"ush",USS:"uss"}[pch()]||"seat"):"seat";
+function pwYear(k){const y0=NEXTY();for(let y=y0;y<y0+12;y+=2){let a=null;try{a=avail(k,y)}catch(e){}if(a&&a.ok)return y}return y0}
+function pwScopeOf(k){return k=="pres"?"Nationwide":k=="gov"||k=="uss"?sn(G.home):G.me.dst&&G.me.dst.nm?G.me.dst.nm:sn(G.home)}
+// the person who holds the office being measured, if that is somebody other than the player (the player is never their own opponent)
+function pwIncumbent(k,yr){let i=null;try{i=incOf(k||pwKey(),yr||pwYear(k||pwKey()))}catch(e){}return i&&!i.P?i:null}
+function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C))return{k:C.k,C,opp:mainOpp(C),yr:C.yr,ph:C.ph,scope:pwScopeOf(C.k),rk:[C.k,C.yr,pwScopeOf(C.k),C.ph].join("|")};
+ const k=pwKey(),yr=pwYear(k);return{k,C:null,opp:pwIncumbent(k,yr),yr,ph:"pre",scope:pwScopeOf(k),rk:[k,yr,pwScopeOf(k),"pre"].join("|")}}
+// the polls that belong to the race now being measured (records saved before this existed fall back to the office)
+const pwHere=(R)=>(G.pw||[]).filter(x=>x.rk?x.rk==R.rk:x.k==R.k);
+// the field: every candidate with a share of the whole sample, and the undecided
+function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I",sgn=me.p=="D"?1:-1;
+ const dl=R.k=="gov"||R.k=="uss"?G.S[G.home].lean:R.k=="pres"?0:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;
+ if(R.C){const C=R.C,p=pollOf(C,C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{});src="race";und=cl((100-t.nid)*.2+3,3,28);
+  if(C.ph=="prim"&&!indep){const L=C.hop[me.p]||[],sc=L.map(c=>[c,pScore(C,c,me.p)]),T=sc.reduce((x,y)=>x+Math.exp(y[1]/1.5),0)||1;prim=true;und=cl(und+10,12,38);
+   cands=sc.map(x=>({id:x[0].id,nm:nm(x[0]),p:x[0].p,aff:x[0].aff,you:x[0]===me,sh:100*Math.exp(x[1]/1.5)/T}))}
+  else{const V=p.V||{D:p.sh/100,R:1-p.sh/100,I:0},D=cand(C,"D"),Rr=cand(C,"R");
+   if(D)cands.push({id:D.id,nm:nm(D),p:"D",you:D===me,sh:V.D*100});if(Rr)cands.push({id:Rr.id,nm:nm(Rr),p:"R",you:Rr===me,sh:V.R*100});if(C.ind)cands.push({id:C.ind.id,nm:nm(C.ind),p:"I",you:C.ind===me,sh:V.I*100})}}
+ else{const inc=R.opp,mi=G.off>=0&&!inc,n=t.nid/100,oNid=mi?22:inc?cl(60+(inc.yrs||2)*3,60,92):85,oFav=mi?50:inc?cl(52+(inc.rel!=null?inc.rel*.1:0)+Math.min(6,(inc.yrs||2)*.6),40,70):55,jobAdj=mi&&pwJob()?(appr()-50)*.2:0;
+  und=cl((100-t.nid)*.3+4,4,40);
+  if(indep){const iS=cl(2+.3*t.nid*t.favA/55,2,34),d=cl(50+dl/2,8,92),dS=(100-iS)*d/100,rS=100-iS-dS,ip=inc&&!inc.P?inc.p:null;
+   cands=[{nm:me.nm,p:"I",you:true,sh:iS},{nm:ip=="D"?nm(inc):"Democratic nominee",p:"D",sh:dS+(ip=="D"?2:0)},{nm:ip=="R"?nm(inc):"Republican nominee",p:"R",sh:rS+(ip=="R"?2:0)}];const tot=cands.reduce((x,y)=>x+y.sh,0);cands.forEach(c=>c.sh=c.sh/tot*100)}
+  else{prim=!mi&&!!(inc&&inc.p==me.p);const party=prim?50:cl(50+sgn*dl/2,8,92),
+   you=n*(.55*party+.45*(t.favA+jobAdj))+(1-n)*(.55*party*(1-(oNid/100)*.3)),opn=n*(.55*(100-party)+.45*(100-t.favA-jobAdj))+(1-n)*(.55*(100-party)+(mi?0:.45*oFav*(oNid/100))),m=you/(you+opn)*100;
+   cands=[{nm:me.nm,p:me.p,you:true,sh:m},{nm:inc?nm(inc):mi?"Challenger (none has filed yet)":"Incumbent",p:inc?inc.p:me.p=="D"?"R":"D",id:inc&&inc.id,sh:100-m}]}}
+ const tot=cands.reduce((x,y)=>x+y.sh,0)||1,sc=1-und/100;cands.forEach(c=>c.sh=c.sh/tot*100);
+ const mine=cands.find(c=>c.you),others=cands.filter(c=>!c.you).sort((x,y)=>y.sh-x.sh),top=R.C?R.opp:null,main=(top&&others.find(c=>c.id==top.id))||others[0]||null;
+ const two=mine?mine.sh:0;cands.forEach(c=>c.sh=c.sh*sc);
+ return{you:mine?mine.sh:0,opp:main?main.sh:0,und,two,src,oppP:R.opp||(main&&main.id?who(main.id):null),mainOpp:main,field:cands,k:R.k,yr:R.yr,ph:R.ph,scope:R.scope,rk:R.rk,prim:prim}}
 // the sample behind a poll
 function pwSample(){const wide=G.off==2||pwRace().k=="gov"||pwRace().k=="pres"||pwRace().k=="uss",n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
 // one published poll for this quarter (kept in G.pw, an optional field)
 function pwRecord(){if(!G||!G.me||!G.home)return;G.pw=G.pw||[];const q=G.n.q;if(G.pw.length&&G.pw[G.pw.length-1].q==q)return;
  const t=pwTrue(),b=pwBallot(),sm=pwSample(),pi=(q+pwSeed())%PWF.length,he=PWF[pi][1],nz=(k)=>pwNum(k)*sm.moe*.9,nzn=(k)=>pwNum(k)*sm.moe*.55;
  const nid=cl(Math.round(t.nid+nzn(1)),1,99),fa=cl(t.favA+nzn(2)*1.2,10,90),you=cl(b.two+nz(3)+he,2,98),und=cl(b.und+nzn(4),2,45),sc=1-und/100;
- G.pw.push({q,p:pi,n:sm.n,moe:sm.moe,nid,fav:Math.round(nid*fa/100),unf:Math.round(nid*(100-fa)/100),job:t.job!=null?cl(Math.round(t.job+nzn(5)),5,95):null,you:Math.round(you*sc),opp:Math.round((100-you)*sc),und:Math.round(und),k:b.k});if(G.pw.length>40)G.pw.shift()}
-const pwAvg=(f,n=3)=>{const L=(G.pw||[]).slice(-n);return L.length?L.reduce((a,x)=>a+f(x),0)/L.length:null};
+ const oth=b.field.filter(c=>!c.you),ot=oth.reduce((x,y)=>x+y.sh,0)||1,f=b.field.map(c=>c.you?[c.nm,c.p,Math.round(you*sc),1]:[c.nm,c.p,Math.round((100-you)*sc*c.sh/ot)]);
+ G.pw.push({q,p:pi,n:sm.n,moe:sm.moe,nid,fav:Math.round(nid*fa/100),unf:Math.round(nid*(100-fa)/100),job:t.job!=null?cl(Math.round(t.job+nzn(5)),5,95):null,you:Math.round(you*sc),opp:Math.round((100-you)*sc*(b.mainOpp?b.mainOpp.sh/ot:1)),und:Math.round(und),k:b.k,rk:b.rk,yr:b.yr,ph:b.ph,sc:b.scope,f});if(G.pw.length>60)G.pw.shift()}
+const pwAvg=(f,n=3)=>{const L=pwHere(pwRace()).slice(-n);return L.length?L.reduce((a,x)=>a+f(x),0)/L.length:null};
 // Cook-style race rating from the polling average: the cut points are a documented simplification
-function pwRating(){const P=(G.pw||[]).slice(-3).filter(x=>x.k==pwRace().k);if(!P.length)return null;const und=P.reduce((a,x)=>a+x.und,0)/P.length,m=P.reduce((a,x)=>a+(x.you-x.opp)/Math.max(1,x.you+x.opp)*100,0)/P.length,a=Math.abs(m);let w=a<3?"Toss-up":a<8?"Lean":a<15?"Likely":"Safe";if(w=="Safe"&&und>=20)w="Likely";return{m,a,lab:w=="Toss-up"?"Toss-up":`${w} ${m>=0?"you":"opponent"}`,w,who:m>=0?"you":"your opponent"}}
+function pwRating(){const P=pwHere(pwRace()).slice(-3);if(!P.length)return null;const und=P.reduce((a,x)=>a+x.und,0)/P.length,m=P.reduce((a,x)=>a+(x.you-x.opp)/Math.max(1,x.you+x.opp)*100,0)/P.length,a=Math.abs(m);let w=a<3?"Toss-up":a<8?"Lean":a<15?"Likely":"Safe";if(w=="Safe"&&und>=20)w="Likely";return{m,a,lab:w=="Toss-up"?"Toss-up":`${w} ${m>=0?"you":"opponent"}`,w,who:m>=0?"you":"your opponent"}}
 // the job approval line shown wherever approval used to be assumed
 const pwJobTxt=()=>pwJob()?appr()+"%":"No job rating";
