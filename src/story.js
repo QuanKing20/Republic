@@ -51,6 +51,17 @@ function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;new
 // every option is single-use within a stage (statements, endorsements, orders, promises and drafted bills can't be repeated for free; the draft stays in the Drafting tab); counted options opt out with rep
 const SXREP=["work","ign"];
 function sxAskOf(s){const a=STY[s.k].ask(s);if(!a)return a;for(const o of a.opts)if(!o.lock&&!o.rep&&!SXREP.includes(o.id)&&s.used&&s.used[s.stg+":"+o.id])o.lock="already done at this stage";for(const o of a.opts)if(!o.lock&&/\(1 slot\)/.test(o.l)&&G.cap<1)o.lock="your schedule is full this quarter";return a}
+// The single source of truth for what a story offers the player right now. Buttons, banners, notifications and the case file all read this.
+//  decide  - a live decision with at least one available option (deadline in due)
+//  wait    - you have acted and the world has not answered yet
+//  read    - nothing to decide; the file is a briefing (or an investigation for integrity cases)
+//  outcome - the story is over
+function sxLiveAsk(s){if(!s.open||!s.pend||s.sc!=G.home)return null;const a=sxAskOf(s);return a&&a.opts.some(o=>!o.lock)?a:null}
+function sxStatus(s){if(!s.open)return{k:"outcome",lbl:"View outcome",stamp:"CLOSED"};
+ const a=sxLiveAsk(s);if(a){const left=s.due-G.n.q;return{k:"decide",a,left,lbl:left<=0?"Decide now":"Review decision",stamp:s.urg?"BREAKING":"DEVELOPING"}}
+ if(s.sc!=G.home)return{k:"read",lbl:"Read briefing",stamp:"DEVELOPING"};
+ if(s.acted||s.act.some(x=>x.q==G.n.q))return{k:"wait",lbl:"Awaiting response",stamp:"AWAITING RESPONSE"};
+ return{k:"read",lbl:s.k=="cor"?"View investigation":"Read briefing",stamp:"DEVELOPING"}}
 function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
  const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
  if(it&&urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}
@@ -72,7 +83,7 @@ function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)retur
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;const q=G.n.q;
  govTick();bizTick();ooTick();enTick();alTick();
- for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
+ for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home)s.pend=0;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
  if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
  intTick();chrTick();
  X.st=X.st.filter(s=>s.open||q-(s.end||0)<20);X.pr=X.pr.filter(p=>q-p.q<24)}

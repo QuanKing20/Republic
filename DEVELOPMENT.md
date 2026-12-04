@@ -232,3 +232,11 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 6. ~~Interconnected economy v2: federal budget, debt, trade, sectors~~ (done in Milestone 8).
 7. ~~Primaries, campaigns, polling, careers~~ (done in Milestone 6); still open: districts/redistricting, runoffs, ranked choice.
 8. Modern graphics: SVG/canvas US map, charts, animations, themes.
+
+
+## Milestone 16: interaction design (2026-12)
+- Story decisions: `sxStatus(s)` is the single source of truth for every button, banner and case page (decide / read / wait / outcome). "Decide" appears only when a live ask has an available option; `sxTick` clears stale `pend`.
+- Candidacy: `src/candidacy.js` replaces the run-for dropdown (office cards, `legal(k)`, `viab(k)`, `avail(k)`, dates, declaration with confirmation, `sound(k)`). `ready()` is now a readiness report only; `eligP()` (law) is the only gate in `setRun`/`ensureCamp`. `G.exp` (optional) stores the last party sounding. Save version unchanged (11).
+- Header shows "Independent, caucuses with ..." for independents. Energy shows an opening grid report on day one. Voting record is searchable (`vrList`, in-place update).
+- Tests: `tests/m16.test.js`, `tests/m16c.test.js`. QA: `tools/qa-candidacy.js`, `tools/audit-m16.js`.
+- Known gaps: state-specific filing and resign-to-run rules are simplified; legislative readings/motions/calendars still open (see docs/COMPLETION.md).
