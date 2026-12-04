@@ -1,0 +1,2019 @@
+{
+ "backlog": [
+  {
+   "id": "BL-011",
+   "check": "obs.progress",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-012",
+   "check": "obs.repeat-*",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-013",
+   "check": "gui.dialog",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-013",
+   "check": "gui.no-name",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-014",
+   "check": "gui.focus-ring",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-015",
+   "check": "gui.tooltip",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-016",
+   "check": "gui.clipped",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-017",
+   "check": "gui.duplicate-id",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-017",
+   "check": "gui.small-target",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-017",
+   "check": "gui.tiny-text",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-019",
+   "check": "obs.easy-*",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-013",
+   "check": "gui.dialog-focus",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-020",
+   "check": "mem.premature",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-022",
+   "check": "pos.unique",
+   "key": "multi:S",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-022",
+   "check": "pos.player-seat",
+   "key": "",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-022",
+   "check": "leg.committees",
+   "key": "mem-dup",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-024",
+   "check": "ct.bench",
+   "key": "also-",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-025",
+   "check": "ct.cases",
+   "key": "ref-law",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-026",
+   "check": "disp.stale",
+   "key": "past:",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-027",
+   "check": "pos.eligible",
+   "key": "gov-terms",
+   "findings": 0,
+   "occurrences": 0,
+   "status": "not seen in this run"
+  },
+  {
+   "id": "BL-028",
+   "check": "save.roundtrip",
+   "key": "",
+   "findings": 1,
+   "occurrences": 3,
+   "status": "reproduces"
+  },
+  {
+   "id": "BL-029",
+   "check": "disp.render-pure",
+   "key": "",
+   "findings": 1,
+   "occurrences": 5,
+   "status": "reproduces"
+  },
+  {
+   "id": "BL-030",
+   "check": "leg.duplicate-bills",
+   "key": "",
+   "findings": 3,
+   "occurrences": 19,
+   "status": "reproduces"
+  }
+ ],
+ "mode": "quick",
+ "when": "2026-12-04 22:50:49",
+ "durationSec": 7.2,
+ "commit": "eda4d8f",
+ "jobs": 4,
+ "findings": [
+  {
+   "check": "disp.render-pure",
+   "key": "mutate:Stories",
+   "system": "interface",
+   "sev": "medium",
+   "title": "Rendering a screen changed the game or consumed random numbers",
+   "expect": "Rendering must not create people, consume rnd() or mutate G (CLAUDE.md rule).",
+   "actual": "rendering Stories changed saved state near: ...t\",\"skep\":0.6,\"mem\":[],\"log\":[],\"scoops\":0,\"reg\":0,\"rel\":0},{\"id\":\"J5\",\"nm\":\"Devon Nguyen\"",
+   "src": [
+    "src/ui.js:57"
+   ],
+   "fix": "",
+   "cfg": {
+    "st": "OH",
+    "pt": "D",
+    "sd": 103,
+    "start": "citizen",
+    "se": "comp",
+    "nm": "QA Player",
+    "ix": -40,
+    "pri": [
+     "edu",
+     "hlt"
+    ],
+    "label": "grassroots/OH/D/103",
+    "controlled": false,
+    "strategy": "grassroots"
+   },
+   "q": 0,
+   "label": "grassroots/OH/D/103",
+   "extra": null,
+   "count": 5,
+   "examples": [
+    {
+     "cfg": {
+      "st": "OH",
+      "pt": "D",
+      "sd": 103,
+      "start": "citizen",
+      "se": "comp",
+      "nm": "QA Player",
+      "ix": -40,
+      "pri": [
+       "edu",
+       "hlt"
+      ],
+      "label": "grassroots/OH/D/103",
+      "controlled": false,
+      "strategy": "grassroots"
+     },
+     "q": 0,
+     "actual": "rendering Stories changed saved state near: ...t\",\"skep\":0.6,\"mem\":[],\"log\":[],\"scoops\":0,\"reg\":0,\"rel\":0},{\"id\":\"J5\",\"nm\":\"Devon Nguyen\"",
+     "label": "grassroots/OH/D/103"
+    }
+   ],
+   "root": {
+    "id": "RC-relof-cache",
+    "title": "Rendering recomputes and stores relationships",
+    "status": "confirmed"
+   },
+   "id": "QA-660731",
+   "repro": "node tools/qa/qa.js repro --strategy=grassroots --st=OH --pt=D --sd=103 --q=0 --check=disp.render-pure",
+   "known": {
+    "id": "BL-029",
+    "status": "open",
+    "note": ""
+   }
+  },
+  {
+   "check": "leg.duplicate-bills",
+   "key": "dup:USS",
+   "system": "legislature",
+   "sev": "medium",
+   "title": "Two live bills in the same chamber do exactly the same thing",
+   "expect": "Filing a bill whose provisions are identical to one already moving through the same chamber is blocked or merged, whatever its title or sponsor.",
+   "actual": "bills 14 \"Health Access Act\" and 80 \"Health Access Act\" (sponsors 1071, 1331) carry identical provisions in USS",
+   "src": [
+    "src/congress.js:45",
+    "src/drafting.js"
+   ],
+   "fix": "",
+   "cfg": {
+    "st": "TX",
+    "pt": "R",
+    "sd": 102,
+    "start": "office",
+    "se": "comp",
+    "nm": "QA Player",
+    "ix": -40,
+    "pri": [
+     "edu",
+     "hlt"
+    ],
+    "label": "climber/TX/R/102",
+    "controlled": false,
+    "strategy": "climber"
+   },
+   "q": 12,
+   "label": "climber/TX/R/102",
+   "extra": {
+    "sev": "medium"
+   },
+   "count": 15,
+   "examples": [
+    {
+     "cfg": {
+      "st": "TX",
+      "pt": "R",
+      "sd": 102,
+      "start": "office",
+      "se": "comp",
+      "nm": "QA Player",
+      "ix": -40,
+      "pri": [
+       "edu",
+       "hlt"
+      ],
+      "label": "climber/TX/R/102",
+      "controlled": false,
+      "strategy": "climber"
+     },
+     "q": 12,
+     "actual": "bills 14 \"Health Access Act\" and 80 \"Health Access Act\" (sponsors 1071, 1331) carry identical provisions in USS",
+     "label": "climber/TX/R/102"
+    }
+   ],
+   "root": {
+    "id": "RC-npc-bill-flood",
+    "title": "NPC bill generation repeats the same agenda item",
+    "status": "suspected"
+   },
+   "id": "QA-1cf38f",
+   "repro": "node tools/qa/qa.js repro --strategy=climber --st=TX --pt=R --sd=102 --q=12 --check=leg.duplicate-bills",
+   "known": {
+    "id": "BL-030",
+    "status": "open",
+    "note": ""
+   }
+  },
+  {
+   "check": "leg.duplicate-bills",
+   "key": "dup:SH",
+   "system": "legislature",
+   "sev": "medium",
+   "title": "Two live bills in the same chamber do exactly the same thing",
+   "expect": "Filing a bill whose provisions are identical to one already moving through the same chamber is blocked or merged, whatever its title or sponsor.",
+   "actual": "bills 35 \"Infrastructure Jobs Act\" and 70 \"Infrastructure Jobs Act\" (sponsors 1536, 1543) carry identical provisions in SH",
+   "src": [
+    "src/congress.js:45",
+    "src/drafting.js"
+   ],
+   "fix": "",
+   "cfg": {
+    "st": "TX",
+    "pt": "R",
+    "sd": 104,
+    "start": "office",
+    "se": "comp",
+    "nm": "QA Player",
+    "ix": -40,
+    "pri": [
+     "edu",
+     "hlt"
+    ],
+    "label": "chaos/TX/R/104",
+    "controlled": false,
+    "strategy": "chaos"
+   },
+   "q": 12,
+   "label": "chaos/TX/R/104",
+   "extra": {
+    "sev": "medium"
+   },
+   "count": 2,
+   "examples": [
+    {
+     "cfg": {
+      "st": "TX",
+      "pt": "R",
+      "sd": 104,
+      "start": "office",
+      "se": "comp",
+      "nm": "QA Player",
+      "ix": -40,
+      "pri": [
+       "edu",
+       "hlt"
+      ],
+      "label": "chaos/TX/R/104",
+      "controlled": false,
+      "strategy": "chaos"
+     },
+     "q": 12,
+     "actual": "bills 35 \"Infrastructure Jobs Act\" and 70 \"Infrastructure Jobs Act\" (sponsors 1536, 1543) carry identical provisions in SH",
+     "label": "chaos/TX/R/104"
+    }
+   ],
+   "root": {
+    "id": "RC-npc-bill-flood",
+    "title": "NPC bill generation repeats the same agenda item",
+    "status": "suspected"
+   },
+   "id": "QA-ee127b",
+   "repro": "node tools/qa/qa.js repro --strategy=chaos --st=TX --pt=R --sd=104 --q=12 --check=leg.duplicate-bills",
+   "known": {
+    "id": "BL-030",
+    "status": "open",
+    "note": ""
+   }
+  },
+  {
+   "check": "leg.duplicate-bills",
+   "key": "dup:SS",
+   "system": "legislature",
+   "sev": "medium",
+   "title": "Two live bills in the same chamber do exactly the same thing",
+   "expect": "Filing a bill whose provisions are identical to one already moving through the same chamber is blocked or merged, whatever its title or sponsor.",
+   "actual": "bills 51 \"Safe Streets Act\" and 52 \"Safe Streets Act\" (sponsors 92, 1535) carry identical provisions in SS",
+   "src": [
+    "src/congress.js:45",
+    "src/drafting.js"
+   ],
+   "fix": "",
+   "cfg": {
+    "st": "TX",
+    "pt": "R",
+    "sd": 108,
+    "start": "office",
+    "se": "comp",
+    "nm": "QA Player",
+    "ix": -40,
+    "pri": [
+     "edu",
+     "hlt"
+    ],
+    "label": "comeback/TX/R/108",
+    "controlled": true,
+    "strategy": "comeback"
+   },
+   "q": 12,
+   "label": "comeback/TX/R/108",
+   "extra": {
+    "sev": "medium"
+   },
+   "count": 2,
+   "examples": [
+    {
+     "cfg": {
+      "st": "TX",
+      "pt": "R",
+      "sd": 108,
+      "start": "office",
+      "se": "comp",
+      "nm": "QA Player",
+      "ix": -40,
+      "pri": [
+       "edu",
+       "hlt"
+      ],
+      "label": "comeback/TX/R/108",
+      "controlled": true,
+      "strategy": "comeback"
+     },
+     "q": 12,
+     "actual": "bills 51 \"Safe Streets Act\" and 52 \"Safe Streets Act\" (sponsors 92, 1535) carry identical provisions in SS",
+     "label": "comeback/TX/R/108"
+    }
+   ],
+   "controlled": true,
+   "root": {
+    "id": "RC-npc-bill-flood",
+    "title": "NPC bill generation repeats the same agenda item",
+    "status": "suspected"
+   },
+   "id": "QA-59ac08",
+   "repro": "node tools/qa/qa.js repro --strategy=comeback --st=TX --pt=R --sd=108 --q=12 --check=leg.duplicate-bills",
+   "known": {
+    "id": "BL-030",
+    "status": "open",
+    "note": ""
+   }
+  },
+  {
+   "check": "save.roundtrip",
+   "key": "diff",
+   "system": "saves",
+   "sev": "medium",
+   "title": "Save and load do not reproduce the same game",
+   "expect": "Loading a save into a fresh game and saving again produces identical state; the save fits in browser storage.",
+   "actual": "reloaded game differs from the saved one at .G.me.dst.ind: 6 vs 5; .G.me.dst.nm: \"Lakeside\" vs \"Maple Heights\"; .G.me.dst.no: 4 vs 1",
+   "src": [
+    "src/sim.js:44",
+    "src/sim.js:51",
+    "src/sim.js:42"
+   ],
+   "fix": "",
+   "cfg": {
+    "st": "OH",
+    "pt": "D",
+    "sd": 107,
+    "start": "office",
+    "se": "comp",
+    "nm": "QA Player",
+    "ix": -40,
+    "pri": [
+     "edu",
+     "hlt"
+    ],
+    "label": "congress/OH/D/107",
+    "controlled": true,
+    "strategy": "congress"
+   },
+   "q": 0,
+   "label": "congress/OH/D/107",
+   "extra": {
+    "sev": "medium"
+   },
+   "count": 3,
+   "examples": [
+    {
+     "cfg": {
+      "st": "OH",
+      "pt": "D",
+      "sd": 107,
+      "start": "office",
+      "se": "comp",
+      "nm": "QA Player",
+      "ix": -40,
+      "pri": [
+       "edu",
+       "hlt"
+      ],
+      "label": "congress/OH/D/107",
+      "controlled": true,
+      "strategy": "congress"
+     },
+     "q": 0,
+     "actual": "reloaded game differs from the saved one at .G.me.dst.ind: 6 vs 5; .G.me.dst.nm: \"Lakeside\" vs \"Maple Heights\"; .G.me.dst.no: 4 vs 1",
+     "label": "congress/OH/D/107"
+    }
+   ],
+   "controlled": true,
+   "root": {
+    "id": "RC-load-rederives-district",
+    "title": "Loading a save re-derives a U.S. House or state-senate member's district and changes its name and industry",
+    "status": "confirmed"
+   },
+   "id": "QA-62baae",
+   "repro": "node tools/qa/qa.js repro --strategy=congress --st=OH --pt=D --sd=107 --q=0 --check=save.roundtrip",
+   "known": {
+    "id": "BL-028",
+    "status": "open",
+    "note": ""
+   }
+  }
+ ],
+ "summary": {
+  "total": 5,
+  "new": 0,
+  "known": 5,
+  "bySeverity": {
+   "medium": 5
+  },
+  "bySystem": {
+   "interface": 1,
+   "legislature": 3,
+   "saves": 1
+  }
+ },
+ "coverage": [
+  "9 careers, 108 simulated quarters (27 game years) across 9 strategies and 2 states",
+  "42 diagnostic checks run on each of 9 careers, repeatedly (every 4 quarters; render and save checks every 12)",
+  "static checks over 55 source files, determinism replays, synthetic save-migration loads"
+ ],
+ "limits": [
+  "Graphical checks were not run in this mode (use --gui or run full).",
+  "Controlled scenarios (governor, president, congress, comeback) edit state once to reach rare situations; their findings are labeled and need natural-play confirmation.",
+  "Careers are scripted by simple strategies, not people: unfun or confusing gameplay is invisible to them.",
+  "Migration tests use synthetic downgrades of current saves; real archived old saves are not available.",
+  "The headless game has no layout engine: visual and layout checks only happen in the graphical stage."
+ ],
+ "timings": {
+  "static checks": 1.9,
+  "careers and scenarios": 5.3
+ },
+ "table": [
+  {
+   "strategy": "legislator",
+   "controlled": false,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 1,
+   "won": 1,
+   "winRate": 100,
+   "billsFiled": 6,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 17.7,
+   "multiPerYear": 16,
+   "slotUse": 0.31,
+   "uniqueText": 0.68,
+   "reachedHigher": 0,
+   "reach": {
+    "0": 1
+   }
+  },
+  {
+   "strategy": "climber",
+   "controlled": false,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 1,
+   "won": 1,
+   "winRate": 100,
+   "billsFiled": 4,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 19.3,
+   "multiPerYear": 17.7,
+   "slotUse": 0.67,
+   "uniqueText": 0.69,
+   "reachedHigher": 0,
+   "reach": {
+    "0": 1
+   }
+  },
+  {
+   "strategy": "grassroots",
+   "controlled": false,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 0,
+   "won": 0,
+   "winRate": 0,
+   "billsFiled": 0,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 23.7,
+   "multiPerYear": 19.3,
+   "slotUse": 1,
+   "uniqueText": 0.65,
+   "reachedHigher": 0,
+   "reach": {
+    "0": 1,
+    "-1": 1
+   }
+  },
+  {
+   "strategy": "chaos",
+   "controlled": false,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 1,
+   "won": 1,
+   "winRate": 100,
+   "billsFiled": 3,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 24,
+   "multiPerYear": 22.3,
+   "slotUse": 0.31,
+   "uniqueText": 0.61,
+   "reachedHigher": 0,
+   "reach": {
+    "0": 1
+   }
+  },
+  {
+   "strategy": "governor",
+   "controlled": true,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 0,
+   "won": 0,
+   "winRate": 0,
+   "billsFiled": 0,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 20.7,
+   "multiPerYear": 18.3,
+   "slotUse": 0.17,
+   "uniqueText": 0.68,
+   "reachedHigher": 1,
+   "reach": {
+    "1": 1
+   }
+  },
+  {
+   "strategy": "president",
+   "controlled": true,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 1,
+   "won": 0,
+   "winRate": 0,
+   "billsFiled": 0,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 18,
+   "multiPerYear": 16,
+   "slotUse": 0.33,
+   "uniqueText": 0.78,
+   "reachedHigher": 1,
+   "reach": {
+    "2": 1,
+    "-1": 1
+   }
+  },
+  {
+   "strategy": "congress",
+   "controlled": true,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 1,
+   "won": 1,
+   "winRate": 100,
+   "billsFiled": 0,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 17.3,
+   "multiPerYear": 15.7,
+   "slotUse": 0.06,
+   "uniqueText": 0.71,
+   "reachedHigher": 1,
+   "reach": {
+    "4": 1
+   }
+  },
+  {
+   "strategy": "comeback",
+   "controlled": true,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 1,
+   "won": 0,
+   "winRate": 0,
+   "billsFiled": 0,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 14.3,
+   "multiPerYear": 13.7,
+   "slotUse": 0.79,
+   "uniqueText": 0.7,
+   "reachedHigher": 0,
+   "reach": {
+    "0": 1,
+    "-1": 1
+   }
+  },
+  {
+   "strategy": "statesman",
+   "controlled": false,
+   "runs": 1,
+   "quarters": 12,
+   "elections": 1,
+   "won": 1,
+   "winRate": 100,
+   "billsFiled": 2,
+   "billsEnacted": 0,
+   "enactRate": 0,
+   "decisionsPerYear": 16,
+   "multiPerYear": 14.7,
+   "slotUse": 0.98,
+   "uniqueText": 0.7,
+   "reachedHigher": 0,
+   "reach": {
+    "0": 1
+   }
+  }
+ ],
+ "metrics": {
+  "legislator/OH/D/101": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": 0,
+     "name": "State House"
+    }
+   ],
+   "elections": [
+    {
+     "yr": 2028,
+     "office": "seat",
+     "title": "2028 State legislative seat election",
+     "won": true,
+     "q": 7
+    }
+   ],
+   "bills": {
+    "filed": 6,
+    "enacted": 0,
+    "died": 2,
+    "tried": 6,
+    "live": 4
+   },
+   "decisions": {
+    "n": 53,
+    "multi": 48,
+    "kinds": {
+     "sto": 8,
+     "grp": 10,
+     "con": 5,
+     "sx.con": 3,
+     "ask": 6,
+     "sx.site": 5,
+     "vote": 4,
+     "hear": 2,
+     "obj": 2,
+     "camp": 1,
+     "fail": 1,
+     "sx.cor": 6
+    }
+   },
+   "idleSlots": 8.25,
+   "slotQuarters": 12,
+   "actions": {
+    "fund": 12
+   },
+   "reach": {
+    "0": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 12,
+     "legal": 12,
+     "seen": 12,
+     "why": {},
+     "vmax": 1,
+     "ready": 1
+    },
+    "ss": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "you need # valid petition signatures (a typical figure; the statute ha": 6,
+      "@ seats in Ohio are not on the ballot in #; the next election is #.": 6
+     },
+     "vmax": 0.3333333333333333
+    },
+    "ush": {
+     "open": 12,
+     "legal": 11,
+     "seen": 12,
+     "why": {
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.3333333333333333
+    },
+    "uss": {
+     "open": 6,
+     "legal": 5,
+     "seen": 12,
+     "why": {
+      "Neither of your state’s Senate seats is up this cycle.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.16
+    },
+    "gov": {
+     "open": 6,
+     "legal": 5,
+     "seen": 12,
+     "why": {
+      "Ohio elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.16
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.1246031746031746
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 191,
+    "unique": 130,
+    "ratio": 0.681,
+    "top": [
+     [
+      "news:@: @",
+      9
+     ],
+     [
+      "inbox:ask:@ asks you to back “@”",
+      5
+     ],
+     [
+      "inbox:vote:Close vote next quarter: @",
+      5
+     ],
+     [
+      "inbox:sto:@ is whipping against “@”",
+      3
+     ],
+     [
+      "inbox-body:sto:@ (R) has told @ that a Yea vote on your bill will be remembered by the cau",
+      3
+     ]
+    ]
+   },
+   "finalOffice": 0,
+   "slotUse": 0.31
+  },
+  "climber/TX/R/102": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": 0,
+     "name": "State House"
+    }
+   ],
+   "elections": [
+    {
+     "yr": 2028,
+     "office": "seat",
+     "title": "2028 State legislative seat election",
+     "won": true,
+     "q": 7
+    }
+   ],
+   "bills": {
+    "filed": 4,
+    "enacted": 0,
+    "died": 1,
+    "tried": 4,
+    "live": 3
+   },
+   "decisions": {
+    "n": 58,
+    "multi": 53,
+    "kinds": {
+     "grp": 10,
+     "sx.cor": 6,
+     "sx.con": 2,
+     "sto": 11,
+     "ask": 4,
+     "hear": 2,
+     "vote": 5,
+     "obj": 2,
+     "con": 4,
+     "sx.site": 5,
+     "camp": 1,
+     "fail": 1,
+     "sx.chr": 5
+    }
+   },
+   "idleSlots": 4,
+   "slotQuarters": 12,
+   "actions": {
+    "fund": 12
+   },
+   "reach": {
+    "0": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 12,
+     "legal": 3,
+     "seen": 12,
+     "why": {
+      "you must be # to run for legislative seat": 9
+     },
+     "vmax": 1,
+     "ready": 1
+    },
+    "ss": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "@ seats in Texas are not on the ballot in #; the next election is #.": 6,
+      "you need # valid petition signatures or a $#filing fee and have # sign": 1,
+      "you must be # to run for @": 5
+     },
+     "vmax": 0.4444444444444444
+    },
+    "ush": {
+     "open": 12,
+     "legal": 3,
+     "seen": 12,
+     "why": {
+      "you must be # to run for U.S. House": 7,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 2
+     },
+     "vmax": 0.4166666666666667
+    },
+    "uss": {
+     "open": 12,
+     "legal": 3,
+     "seen": 12,
+     "why": {
+      "you must be # to run for U.S. Senate": 7,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 2
+     },
+     "vmax": 0.22857142857142856
+    },
+    "gov": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "Texas elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1,
+      "you must be # to run for Governor": 5
+     },
+     "vmax": 0.22857142857142856
+    },
+    "pres": {
+     "open": 6,
+     "legal": 3,
+     "seen": 12,
+     "why": {
+      "you must be # to run for President": 3,
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.1626984126984127
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 201,
+    "unique": 138,
+    "ratio": 0.687,
+    "top": [
+     [
+      "news:@: @",
+      10
+     ],
+     [
+      "inbox:vote:Close vote next quarter: @",
+      5
+     ],
+     [
+      "inbox:sx:Corruption questions: @",
+      4
+     ],
+     [
+      "inbox-body:sx:@ has a record of cutting corners; the agency’s error rate is #% and morale ",
+      4
+     ],
+     [
+      "inbox:ask:@ asks you to back “@”",
+      4
+     ]
+    ]
+   },
+   "finalOffice": 0,
+   "slotUse": 0.67
+  },
+  "grassroots/OH/D/103": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": -1,
+     "name": "Citizen"
+    },
+    {
+     "q": 10,
+     "off": 0,
+     "name": "State House"
+    }
+   ],
+   "elections": [],
+   "bills": {
+    "filed": 0,
+    "enacted": 0,
+    "died": 0,
+    "tried": 0,
+    "live": 0
+   },
+   "decisions": {
+    "n": 71,
+    "multi": 58,
+    "kinds": {
+     "sx.out": 26,
+     "sx.gra": 21,
+     "sx.grd": 6,
+     "sx.crw": 3,
+     "sx.grb": 4,
+     "sx.grc": 1,
+     "sx.spe": 1,
+     "sx.grf": 4,
+     "sto": 3,
+     "grp": 1,
+     "con": 1
+    }
+   },
+   "idleSlots": 0,
+   "slotQuarters": 12,
+   "actions": {},
+   "reach": {
+    "0": 10,
+    "-1": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 12,
+     "legal": 8,
+     "seen": 12,
+     "why": {
+      "you need # valid petition signatures (a typical figure; the statute ha": 4
+     },
+     "vmax": 1,
+     "ready": 9
+    },
+    "ss": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "@ seats in Ohio are not on the ballot in #; the next election is #.": 6,
+      "you need # valid petition signatures (a typical figure; the statute ha": 6
+     },
+     "vmax": 0.16666666666666666
+    },
+    "ush": {
+     "open": 12,
+     "legal": 4,
+     "seen": 12,
+     "why": {
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 8
+     },
+     "vmax": 0.1111111111111111
+    },
+    "uss": {
+     "open": 6,
+     "legal": 4,
+     "seen": 12,
+     "why": {
+      "Neither of your state’s Senate seats is up this cycle.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 2
+     },
+     "vmax": 0.02
+    },
+    "gov": {
+     "open": 6,
+     "legal": 4,
+     "seen": 12,
+     "why": {
+      "Ohio elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 2
+     },
+     "vmax": 0.02
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.15714285714285714
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 176,
+    "unique": 115,
+    "ratio": 0.653,
+    "top": [
+     [
+      "inbox:sx:Build your base",
+      10
+     ],
+     [
+      "news:@: @",
+      10
+     ],
+     [
+      "inbox:sx:@",
+      5
+     ],
+     [
+      "inbox-body:sx:The next election is the next chance. What you do this year decides whether ",
+      4
+     ],
+     [
+      "news:Construction starts on @",
+      4
+     ]
+    ]
+   },
+   "finalOffice": 0,
+   "slotUse": 1
+  },
+  "chaos/TX/R/104": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": 0,
+     "name": "State House"
+    }
+   ],
+   "elections": [
+    {
+     "yr": 2028,
+     "office": "seat",
+     "title": "2028 State legislative seat election",
+     "won": true,
+     "q": 7
+    }
+   ],
+   "bills": {
+    "filed": 3,
+    "enacted": 0,
+    "died": 1,
+    "tried": 6,
+    "live": 2
+   },
+   "decisions": {
+    "n": 72,
+    "multi": 67,
+    "kinds": {
+     "hear": 3,
+     "grp": 11,
+     "sx.cor": 12,
+     "ask": 7,
+     "obj": 3,
+     "con": 5,
+     "sto": 10,
+     "sx.clo": 6,
+     "vote": 1,
+     "camp": 1,
+     "ecn": 1,
+     "sx.con": 1,
+     "sx.site": 5,
+     "sx.chr": 6
+    }
+   },
+   "idleSlots": 8.25,
+   "slotQuarters": 12,
+   "actions": {
+    "fund": 5
+   },
+   "reach": {
+    "0": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 12,
+     "legal": 12,
+     "seen": 12,
+     "why": {},
+     "vmax": 1,
+     "ready": 1
+    },
+    "ss": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "@ seats in Texas are not on the ballot in #; the next election is #.": 6
+     },
+     "vmax": 0.5555555555555555
+    },
+    "ush": {
+     "open": 12,
+     "legal": 11,
+     "seen": 12,
+     "why": {
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.5
+    },
+    "uss": {
+     "open": 12,
+     "legal": 11,
+     "seen": 12,
+     "why": {
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.2571428571428571
+    },
+    "gov": {
+     "open": 6,
+     "legal": 5,
+     "seen": 12,
+     "why": {
+      "Texas elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.2571428571428571
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.17460317460317462
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 214,
+    "unique": 131,
+    "ratio": 0.612,
+    "top": [
+     [
+      "news:@: @",
+      8
+     ],
+     [
+      "inbox:sx:Corruption questions: @",
+      6
+     ],
+     [
+      "inbox-body:sx:@ has a record of cutting corners; the agency’s error rate is #% and morale ",
+      6
+     ],
+     [
+      "inbox:con:Letter from @ of Maplefield",
+      6
+     ],
+     [
+      "inbox-body:con:@, a machinist, writes about infrastructure: “Unemployment is #% and the ro",
+      6
+     ]
+    ]
+   },
+   "finalOffice": 0,
+   "slotUse": 0.31
+  },
+  "governor/OH/D/105": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": 1,
+     "name": "Governor"
+    }
+   ],
+   "elections": [],
+   "bills": {
+    "filed": 0,
+    "enacted": 0,
+    "died": 0,
+    "tried": 0,
+    "live": 0
+   },
+   "decisions": {
+    "n": 62,
+    "multi": 55,
+    "kinds": {
+     "exec": 30,
+     "con": 6,
+     "sx.con": 2,
+     "sx.cor": 6,
+     "sto": 6,
+     "sx.site": 6,
+     "sx.agf": 5,
+     "ecn": 1
+    }
+   },
+   "idleSlots": 10,
+   "slotQuarters": 12,
+   "actions": {},
+   "reach": {
+    "1": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 0,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "You hold executive office; select your executive office to seek re-ele": 12
+     },
+     "vmax": 1,
+     "ready": 1
+    },
+    "ss": {
+     "open": 0,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "@ seats in Ohio are not on the ballot in #; the next election is #.": 6,
+      "You hold executive office.": 6
+     },
+     "vmax": 0.3333333333333333
+    },
+    "ush": {
+     "open": 0,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "You hold executive office.": 12
+     },
+     "vmax": 0.3333333333333333
+    },
+    "uss": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "Neither of your state’s Senate seats is up this cycle.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 6
+     },
+     "vmax": 0.3
+    },
+    "gov": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Ohio elects its governor in #, not in #.": 6
+     },
+     "vmax": 0.3
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.3796296296296296
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 207,
+    "unique": 141,
+    "ratio": 0.681,
+    "top": [
+     [
+      "news:@: @",
+      8
+     ],
+     [
+      "inbox-body:exec:@ challenges “Surge funding for education”, arguing money moved without an",
+      6
+     ],
+     [
+      "inbox:exec:Appeal: @ v. State of OH",
+      6
+     ],
+     [
+      "inbox:exec:Lawsuit: @ v. State of OH",
+      4
+     ],
+     [
+      "inbox-body:exec:@ challenges “Fast-track permits for construction and housing”, arguing an",
+      4
+     ]
+    ]
+   },
+   "finalOffice": 1,
+   "slotUse": 0.17
+  },
+  "president/TX/R/106": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": 2,
+     "name": "President"
+    },
+    {
+     "q": 7,
+     "off": -1,
+     "name": "Citizen"
+    }
+   ],
+   "elections": [
+    {
+     "yr": 2028,
+     "office": "pres",
+     "title": "2028 President election",
+     "won": false,
+     "q": 7
+    }
+   ],
+   "bills": {
+    "filed": 0,
+    "enacted": 0,
+    "died": 0,
+    "tried": 0,
+    "live": 0
+   },
+   "decisions": {
+    "n": 54,
+    "multi": 48,
+    "kinds": {
+     "exec": 19,
+     "con": 6,
+     "sx.con": 3,
+     "sx.site": 5,
+     "sx.cor": 6,
+     "sto": 2,
+     "sx.out": 9,
+     "sx.prj": 3,
+     "sx.crw": 1
+    }
+   },
+   "idleSlots": 8,
+   "slotQuarters": 12,
+   "actions": {},
+   "reach": {
+    "2": 1,
+    "-1": 7
+   },
+   "ladder": {
+    "seat": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "You hold executive office; select your executive office to seek re-ele": 6,
+      "you need # valid petition signatures or a $#filing fee and have # sign": 6
+     },
+     "vmax": 1,
+     "ready": 1
+    },
+    "ss": {
+     "open": 0,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "You hold executive office.": 6,
+      "@ seats in Texas are not on the ballot in #; the next election is #.": 6
+     },
+     "vmax": 0.3333333333333333
+    },
+    "ush": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "You hold executive office.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 6
+     },
+     "vmax": 0.3333333333333333
+    },
+    "uss": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "You are President.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 6
+     },
+     "vmax": 0.27199999999999996
+    },
+    "gov": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "Texas elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 6
+     },
+     "vmax": 0.27199999999999996
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.3666666666666667
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 184,
+    "unique": 144,
+    "ratio": 0.783,
+    "top": [
+     [
+      "news:@: @",
+      8
+     ],
+     [
+      "inbox:sx:Rebuild while out of office",
+      4
+     ],
+     [
+      "inbox:sx:Constituent case: @",
+      3
+     ],
+     [
+      "inbox:sx:Corruption questions: Secretary of Education",
+      3
+     ],
+     [
+      "inbox-body:sx:Secretary of @ has a record of cutting corners; the agency’s error rate is #",
+      3
+     ]
+    ]
+   },
+   "finalOffice": -1,
+   "slotUse": 0.33
+  },
+  "congress/OH/D/107": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": 4,
+     "name": "U.S. House"
+    }
+   ],
+   "elections": [
+    {
+     "yr": 2028,
+     "office": "seat",
+     "title": "2028 State legislative seat election",
+     "won": true,
+     "q": 7
+    }
+   ],
+   "bills": {
+    "filed": 0,
+    "enacted": 0,
+    "died": 0,
+    "tried": 6,
+    "live": 0
+   },
+   "decisions": {
+    "n": 52,
+    "multi": 47,
+    "kinds": {
+     "ask": 7,
+     "grp": 11,
+     "con": 7,
+     "sx.con": 1,
+     "sx.site": 5,
+     "vote": 5,
+     "sto": 8,
+     "sx.cor": 6,
+     "camp": 2
+    }
+   },
+   "idleSlots": 11.25,
+   "slotQuarters": 12,
+   "actions": {},
+   "reach": {
+    "4": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 12,
+     "legal": 12,
+     "seen": 12,
+     "why": {},
+     "vmax": 1,
+     "ready": 1
+    },
+    "ss": {
+     "open": 0,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "@ seats in Ohio are not on the ballot in #; the next election is #.": 6,
+      "You already sit in a higher chamber.": 6
+     },
+     "vmax": 0.3333333333333333
+    },
+    "ush": {
+     "open": 0,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "You already sit in Congress.": 12
+     },
+     "vmax": 0.3333333333333333
+    },
+    "uss": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "Neither of your state’s Senate seats is up this cycle.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 6
+     },
+     "vmax": 0.27199999999999996
+    },
+    "gov": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "Ohio elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 6
+     },
+     "vmax": 0.27199999999999996
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.15423280423280425
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 194,
+    "unique": 137,
+    "ratio": 0.706,
+    "top": [
+     [
+      "news:@: @",
+      8
+     ],
+     [
+      "inbox:vote:Close vote next quarter: @",
+      5
+     ],
+     [
+      "inbox:ask:@ asks you to back “@”",
+      4
+     ],
+     [
+      "news:Construction starts on @",
+      4
+     ],
+     [
+      "inbox:ask:@ wants your endorsement",
+      3
+     ]
+    ]
+   },
+   "finalOffice": 4,
+   "slotUse": 0.06
+  },
+  "comeback/TX/R/108": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": -1,
+     "name": "Citizen"
+    },
+    {
+     "q": 12,
+     "off": 0,
+     "name": "State House"
+    }
+   ],
+   "elections": [
+    {
+     "yr": 2028,
+     "office": "seat",
+     "title": "2028 State legislative seat election",
+     "won": false,
+     "q": 7
+    }
+   ],
+   "bills": {
+    "filed": 0,
+    "enacted": 0,
+    "died": 0,
+    "tried": 0,
+    "live": 0
+   },
+   "decisions": {
+    "n": 43,
+    "multi": 41,
+    "kinds": {
+     "sx.out": 22,
+     "run": 4,
+     "sx.prj": 9,
+     "sx.crw": 4,
+     "camp": 2,
+     "ecn": 1,
+     "sx.spe": 1
+    }
+   },
+   "idleSlots": 2.5,
+   "slotQuarters": 12,
+   "actions": {},
+   "reach": {
+    "0": 12,
+    "-1": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 12,
+     "legal": 12,
+     "seen": 12,
+     "why": {},
+     "vmax": 1,
+     "ready": 12
+    },
+    "ss": {
+     "open": 7,
+     "legal": 1,
+     "seen": 12,
+     "why": {
+      "you need # valid petition signatures or a $#filing fee and have # sign": 6,
+      "@ seats in Texas are not on the ballot in #; the next election is #.": 5
+     },
+     "vmax": 0
+    },
+    "ush": {
+     "open": 12,
+     "legal": 5,
+     "seen": 12,
+     "why": {
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 7
+     },
+     "vmax": 0
+    },
+    "uss": {
+     "open": 12,
+     "legal": 5,
+     "seen": 12,
+     "why": {
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 7
+     },
+     "vmax": 0
+    },
+    "gov": {
+     "open": 6,
+     "legal": 4,
+     "seen": 12,
+     "why": {
+      "Texas elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 2
+     },
+     "vmax": 0
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.04285714285714285
+    }
+   },
+   "stuck": [],
+   "repeat": {
+    "total": 149,
+    "unique": 104,
+    "ratio": 0.698,
+    "top": [
+     [
+      "inbox:sx:Rebuild while out of office",
+      9
+     ],
+     [
+      "news:@: @",
+      9
+     ],
+     [
+      "inbox:sx:A free tutoring program for @",
+      6
+     ],
+     [
+      "inbox:run:Supporters urge you to run again",
+      5
+     ],
+     [
+      "inbox-body:run:Local party members and a few of your old constituents say Texas deserves b",
+      5
+     ]
+    ]
+   },
+   "finalOffice": 0,
+   "slotUse": 0.79
+  },
+  "statesman/OH/D/109": {
+   "quarters": 12,
+   "office": [
+    {
+     "q": 1,
+     "off": 0,
+     "name": "State House"
+    }
+   ],
+   "elections": [
+    {
+     "yr": 2028,
+     "office": "seat",
+     "title": "2028 State legislative seat election",
+     "won": true,
+     "q": 7
+    }
+   ],
+   "bills": {
+    "filed": 2,
+    "enacted": 0,
+    "died": 2,
+    "tried": 2,
+    "live": 0
+   },
+   "decisions": {
+    "n": 48,
+    "multi": 44,
+    "kinds": {
+     "sto": 9,
+     "hear": 1,
+     "ask": 7,
+     "grp": 8,
+     "con": 6,
+     "sx.cor": 11,
+     "sx.con": 3,
+     "obj": 1,
+     "camp": 1,
+     "fail": 1
+    }
+   },
+   "idleSlots": 0.25,
+   "slotQuarters": 12,
+   "actions": {
+    "negotiate:ask": 1,
+    "negotiate:leave": 22,
+    "fund": 4
+   },
+   "reach": {
+    "0": 1
+   },
+   "ladder": {
+    "seat": {
+     "open": 12,
+     "legal": 12,
+     "seen": 12,
+     "why": {},
+     "vmax": 1,
+     "ready": 1
+    },
+    "ss": {
+     "open": 6,
+     "legal": 0,
+     "seen": 12,
+     "why": {
+      "you need # valid petition signatures (a typical figure; the statute ha": 6,
+      "@ seats in Ohio are not on the ballot in #; the next election is #.": 6
+     },
+     "vmax": 0.3333333333333333
+    },
+    "ush": {
+     "open": 12,
+     "legal": 11,
+     "seen": 12,
+     "why": {
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.3333333333333333
+    },
+    "uss": {
+     "open": 6,
+     "legal": 5,
+     "seen": 12,
+     "why": {
+      "Neither of your state’s Senate seats is up this cycle.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.03199999999999999
+    },
+    "gov": {
+     "open": 6,
+     "legal": 5,
+     "seen": 12,
+     "why": {
+      "Ohio elects its governor in #, not in #.": 6,
+      "you need a $#filing fee (a typical figure; the statute has not yet bee": 1
+     },
+     "vmax": 0.03199999999999999
+    },
+    "pres": {
+     "open": 6,
+     "legal": 6,
+     "seen": 12,
+     "why": {
+      "Presidents are elected in years divisible by four.": 6
+     },
+     "vmax": 0.06137566137566137
+    }
+   },
+   "stuck": [],
+   "neg": {
+    "talks": 23,
+    "deals": 1
+   },
+   "repeat": {
+    "total": 189,
+    "unique": 132,
+    "ratio": 0.698,
+    "top": [
+     [
+      "news:@: @",
+      8
+     ],
+     [
+      "inbox:sx:Corruption questions: @",
+      6
+     ],
+     [
+      "inbox-body:sx:@ has a record of cutting corners; the agency’s error rate is #% and morale ",
+      6
+     ],
+     [
+      "inbox:ask:@ asks you to back “@”",
+      5
+     ],
+     [
+      "inbox:grp:@ wants you against “@”",
+      4
+     ]
+    ]
+   },
+   "finalOffice": 0,
+   "slotUse": 0.98
+  }
+ }
+}
