@@ -67,9 +67,9 @@ test("M12 settings persist and apply; keyboard shortcuts navigate", () => {
   const g = newGame("OH", "D", 3); g.run('stSet("sc",125,1);stSet("rm",1,1);stSet("nt","all",1)');
   const sv = JSON.parse(g.store.rpsSet); assert.equal(sv.sc, 125); assert.equal(sv.rm, 1); assert.equal(sv.nt, "all");
   g.run('MN.on=1;MN.v="set";render()'); assert.match(g.el("app").innerHTML, /Interface scale/); assert.match(g.el("app").innerHTML, /Keyboard shortcuts/);
-  g.run("MN.on=0;render()"); g.run('onKey({key:"4",target:{tagName:"BODY"}})'); assert.equal(g.run("tab"), "People");
-  g.run('onKey({key:"]",target:{tagName:"BODY"}})'); assert.equal(g.run("tab"), g.run("TABS[4][0]"), "] moves to the next tab");
-  g.run('onKey({key:"4",target:{tagName:"INPUT",type:"text"}})'); assert.equal(g.run("tab"), g.run("TABS[4][0]"), "typing in a field never triggers shortcuts");
+  g.run("MN.on=0;render()"); g.run('onKey({key:"3",target:{tagName:"BODY"}})'); assert.equal(g.run("tab"), "People");
+  g.run('onKey({key:"]",target:{tagName:"BODY"}})'); assert.equal(g.run("tab"), g.run("TABS[3][0]"), "] moves to the next tab");
+  g.run('onKey({key:"4",target:{tagName:"INPUT",type:"text"}})'); assert.equal(g.run("tab"), g.run("TABS[3][0]"), "typing in a field never triggers shortcuts");
   g.run('onKey({key:"Escape",target:{tagName:"BODY"}})'); assert.equal(g.run("MN.on"), 1, "Escape opens the game menu");
 });
 test("M12 BUG: constituency follows the office, from state legislature to Congress, Senate, governor and back", () => {

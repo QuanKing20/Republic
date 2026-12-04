@@ -283,22 +283,31 @@ function ooTick(){const me=G.me;if(!me||!me.oo)return;const o=me.oo;o.org*=.94;
  if(o.brd){const a=agOf(o.brd.l,o.brd.ag);if(a){ooC("fav",cl((a.perf-50)/25,-1,1));ooC("nid",.4);if(a.perf<40&&rnd()<.2){news(`${me.nm} on the board of a failing agency`,`${AGT[o.brd.l][o.brd.ag]} is struggling, and critics ask what its board members knew.`);ooC("fav",-3);pub("integrity",-.5,"You sat on the board of an agency that failed")}}if(++o.brd.n>=8)o.brd=null}
  if(o.roles.includes("chair")){ooOrg(.9);ooC("nid",.3)}
  if(G.off>=0){o.adv=null;o.brd=null}}
+// ---- starting from nothing (UI completion pass): the player begins as a private citizen with no office, no budget and little name recognition.
+// The seat in the player's own district belongs to an incumbent; standing is earned through the same out-of-office work as a comeback (oo*), then a real candidacy.
+function citizenStart(k){const me=G.me,h=G.S[G.home],i=G.leg.indexOf(me),pp=me.dst;if(i<0)return;
+ const inc=Object.assign(mem(h,G.pid++,null,{...pp}),{yrs:2+Math.floor(rnd()*7)});G.leg[i]=inc;
+ G.off=-1;G.run="none";G.intro=0;G.cap=3;G.bud=0;G.stf=0;me.cit=k=="organizer"?2:1;me.hi=0;me.nid=k=="organizer"?13:5;me.fav=0;me.lost=0;
+ const o=oo(),dk=DK.find(x=>x.k==(pp&&pp.ar))||DK[1],pk=(G.plat||[]).map(x=>OOG[x]).filter(Boolean)[0]||"lab";
+ if(k=="organizer"){o.org=9;o.adv={g:pk,n:0};G.grp[pk].rel=cl(G.grp[pk].rel+14,-100,100)}
+ G.cash=k=="organizer"?4:1}
 STY.out={gap:2,once:0,title:s=>"Out of office: what now?",
  scan(){if(G.off>=0||sxOpen().some(x=>x.k=="out"))return[];return[{key:"out",sc:G.home,w:3,cool:2,go:()=>STY.out.mk()}]},
- mk(){const ex=sxOpen().find(x=>x.k=="out");if(ex)return null;const lost=G.me.lost||0,j=G.sx.jr.find(x=>x.beat=="government")||G.sx.jr[0];
-  const t=sxMake("out",G.home,{j:{k:"j",id:j.id}},{n:0},`You hold no office. ${lost?`You have lost ${lost} race${lost>1?"s":""}. `:""}Standing now comes from slow work: party colleagues who remember you, groups that trust you, reporters who quote you and voters who see you in the district. None of it is automatic and a comeback is never guaranteed.`,{});sxLog(t,"The seat belongs to someone else. The next election is the next chance.");return t},
- urgent:()=>false,step(s){if(G.off>=0)sxEnd(s,"You are back in office.");else if(G.n.q-s.t0>=4)sxEnd(s,`The off-year ended: you did ${s.act.length} thing${s.act.length==1?"":"s"} to rebuild.`)},
+ mk(){const ex=sxOpen().find(x=>x.k=="out");if(ex)return null;const lost=G.me.lost||0,cit=G.me.cit&&!G.me.held,j=G.sx.jr.find(x=>x.beat=="government")||G.sx.jr[0];
+  const t=sxMake("out",G.home,{j:{k:"j",id:j.id}},{n:0},`${cit?"You have never held office and almost nobody knows your name. ":"You hold no office. "}${lost?`You have lost ${lost} race${lost>1?"s":""}. `:""}Standing now comes from slow work: ${cit?"neighbors who know you, ":""}party colleagues who remember you, groups that trust you, reporters who quote you and voters who see you in the district. None of it is automatic and a comeback is never guaranteed.`,{});sxLog(t,cit?"You begin with nothing but a plan. The seat belongs to someone else.":"The seat belongs to someone else. The next election is the next chance.");return t},
+ urgent:()=>false,step(s){if(G.off>=0)sxEnd(s,"You are back in office.");else if(G.me.cit&&!G.me.held){s.used={}}else if(G.n.q-s.t0>=4)sxEnd(s,`The off-year ended: you did ${s.act.length} thing${s.act.length==1?"":"s"} to rebuild.`)},
  ask(s){if(G.off>=0)return null;const o=oo(),me=G.me,st=ooStand(),opts=[],plat=(G.plat||[]).map(k=>OOG[k]).filter(Boolean),dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],pk=dk.pri[0],okb=G.gov&&G.gov.p==me.p&&(G.yrs>=2||(me.hi||0)>=1);
+  if(me.cit&&!me.held){opts.push({id:"door",l:"Knock doors in your district (1 slot)"});opts.push({id:"meet",l:"Host a house meeting on your top issue (1 slot)"});opts.push({id:"fund",l:"Hold a kitchen-table fundraiser (1 slot)"})}
   opts.push({id:"party",l:"Work the county party committees (1 slot)"});
   if(!o.roles.includes("chair"))opts.push({id:"chair",l:"Run for county party chair (1 slot)",lock:sxLock(o.org>=4||st.al>=3,"you need either a volunteer organization or colleagues who back you")});
   opts.push({id:"camp",l:"Work a colleague’s hard race (1 slot)",lock:sxLock(st.own.length>0,"no one from your party is on the ballot")});
   opts.push({id:"adv",l:o.adv?"Your advocacy work continues":"Join an advocacy coalition on your platform (1 slot)",lock:sxLock(!o.adv&&plat.length,o.adv?"you are already working with a coalition":"choose a platform issue first")});
-  opts.push({id:"proj",l:`Lead a ${CATS[pk]} project in your old district (1 slot)`});
+  opts.push({id:"proj",l:`Lead ${/^[aeiou]/i.test(CATS[pk])?"an":"a"} ${CATS[pk]} project in ${me.cit&&!me.held?"your district":"your old district"} (1 slot)`});
   opts.push({id:"brd",l:o.brd?"You already hold a board seat":"Ask the governor for a board appointment (1 slot)",lock:sxLock(!o.brd&&okb,o.brd?"you already hold a seat":"the governor must be of your party and you need some record or years of service")});
   opts.push({id:"paper",l:"Write for the local paper (1 slot)"});opts.push({id:"ign",l:"Take the quarter off"});
-  return{t:"Rebuild while out of office",body:`${s.why}\n${st.txt}`,why:"Each choice builds a different resource: committee work and campaigns build colleagues who will endorse and give; chairing builds an organization that knocks on doors; coalitions bring groups and name recognition; a board seat brings visibility but also blame if the agency fails; a district project builds trust back home but can fail. Nothing buys votes directly and the quarter’s slots are limited.",dl:3,opts}},
+  return{t:me.cit&&!me.held?"Build your base":"Rebuild while out of office",body:`${s.why}\n${st.txt}`,why:"Each choice builds a different resource: committee work and campaigns build colleagues who will endorse and give; chairing builds an organization that knocks on doors; coalitions bring groups and name recognition; a board seat brings visibility but also blame if the agency fails; a district project builds trust back home but can fail. Nothing buys votes directly and the quarter’s slots are limited.",dl:3,opts}},
  act(s,oid){const me=G.me,o=oo(),st=ooStand();
-  if(oid=="party"){if(!sxSlot())return false;const M=st.own.slice(),pick3=[];for(let i=0;i<3&&M.length;i++)pick3.push(M.splice(Math.floor(rnd()*M.length),1)[0]);pick3.forEach(m=>remember(m,"help",2.5,"you worked their county committee while out of office",0));ooOrg(2.5);return`${pick3.map(m=>m.nm).join(", ")} noticed you were still working. Your committee organization grew.`}
+  if(oid=="party"){if(!sxSlot())return false;const M=st.own.slice().sort((x,y)=>y.rel-x.rel||x.id-y.id),pick3=M.filter(x=>x.rel>0).slice(0,2);for(const x of pick3)M.splice(M.indexOf(x),1);while(pick3.length<3&&M.length)pick3.push(M.splice(Math.floor(rnd()*M.length),1)[0]);pick3.forEach(m=>remember(m,"help",2.5,"you worked their county committee while out of office",0));ooOrg(2.5);return`${pick3.map(m=>m.nm).join(", ")} noticed you were still working. Your committee organization grew.`}
   if(oid=="chair"){if(!sxSlot())return false;const par=CHALL.map(c=>G.ld[c]).filter(Boolean).map(l=>who(l.maj==me.p?l.lead:l.min)).filter(m=>m&&!m.P),pl=par.length?par.reduce((a,m)=>a+m.rel,0)/par.length:0,p=cl(.22+.022*o.org+.03*st.al+.004*pl+.002*fame()-.07*(me.lost||0),.05,.85);
    if(rnd()<p){o.roles.push("chair");ooOrg(4);ooC("end",.4);chron(me,"Elected county party chair");pchron("Elected county party chair");pub("press",.4,"You were elected county party chair");return"You were elected county party chair. The party’s volunteer machinery now answers to you, and the party’s endorsement is easier to win."}
    const r=par[0];if(r)remember(r,"slight",-1,"you ran against their choice for county chair",0);ooOrg(1);return"You lost the chair vote to an establishment candidate. The volunteers you recruited stayed with you."}
@@ -310,7 +319,15 @@ STY.out={gap:2,once:0,title:s=>"Out of office: what now?",
   if(oid=="brd"){if(!sxSlot())return false;const gv=G.gov,p=cl(.2+.01*gv.rel+.03*st.al+.002*fame()+(me.hi?.1:0),.05,.8);const as=ags("S");
    if(rnd()<p&&as.length){const a=as[Math.floor(rnd()*as.length)];o.brd={l:"S",ag:a.id,n:0};remember(gv,"help",1,"you accepted a board seat",0);const h=headOf(a);if(h)remember(h,"note",1,"you joined their board",0);ooC("nid",2);ooOrg(1);chron(me,`Appointed to the ${AGT.S[a.id]} board`);return`Governor ${gv.nm} appointed you to the board of ${AGT.S[a.id]}. You will be judged by how it performs.`}
    remember(gv,"note",-.5,"you asked for an appointment and were turned down",0);return"The governor’s staff said there is no opening for you now."}
-  if(oid=="paper"){if(!sxSlot())return false;const j=sxJr(s.cast.j.id);remember(j,"help",2,"ran your column",0);ooC("nid",1.2);pub("press",.3,"You wrote for the local paper while out of office");return`${j.nm} ran your column and noted your name.`}return""},auto:()=>"The quarter passed quietly."};
+  if(oid=="paper"){if(!sxSlot())return false;const j=sxJr(s.cast.j.id);remember(j,"help",2,"ran your column",0);ooC("nid",1.2);pub("press",.3,"You wrote for the local paper while out of office");return`${j.nm} ran your column and noted your name.`}
+  if(oid=="door"){if(!sxSlot())return false;const dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],pk=dk.pri[0];ooOrg(1.2);ooC("nid",1.6+Math.min(1.6,o.org*.07));(G.con||[]).slice(0,3).forEach(c=>{c.mood=Math.min(2,(c.mood||0)+.3)});
+   return `You spent your evenings walking ${me.dst?me.dst.nm:"the district"}, a ${dk.n} area. People mostly raised ${CATS[pk]}, and a few promised to put up a sign. Name recognition rises, and volunteers who walked with you stayed on.`}
+  if(oid=="meet"){if(!sxSlot())return false;const dk=DK.find(k=>k.k==(me.dst&&me.dst.ar))||DK[1],pk=(G.plat||[])[0]||dk.pri[0],g=G.grp[OOG[pk]];if(g)g.rel=cl(g.rel+2.5,-100,100);ooC("nid",1.4);ooC("fav",.8);ooOrg(.8);
+   return `You hosted a house meeting on ${CATS[pk]}. About thirty neighbors came, argued about it, and left with your name and phone number.${g?` The ${GNAME(OOG[pk])} noticed.`:""}`}
+  if(oid=="fund"){if(!sxSlot())return false;const p=cl(.45+.02*o.org+.04*st.al+.002*fame(),.2,.9);
+   if(rnd()<p){const amt=Math.round(1+o.org*.18+st.al*.5+rnd()*2);G.cash+=amt;return `Friends, neighbors and a few small donors gave $${amt}k at a kitchen-table fundraiser.`}
+   G.cash+=1;return "The evening raised only $1k. People like you, but most have never given to a campaign."}
+return""},auto:()=>"The quarter passed quietly."};
 
 // a seat opens between elections: appointment, resignation or death. The special election is short, low-turnout and decided by organization and reputation.
 STY.spe={gap:6,once:0,title:s=>"Special election: "+(who(s.d.mid)?who(s.d.mid).nm+"’s seat":"a vacant seat"),

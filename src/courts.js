@@ -36,7 +36,7 @@ function ctPrec(doc,l){if(!G.ct)return 0;return cl(-.12*ctPrecN(doc,l),-.3,.3)}
 function argFit(c,a){const sup=c.src=="order"?statSupport(c.lv,(c.provs[0]||{}).k||"reg")>0:true;return a=="text"?(sup?.9:.15):a=="purp"?.5+.3*(c.jus/100):a=="prec"?cl(.2-ctPrecN(c.claim,c.lv)*.5,.1,1):.3+.55*((c.ag&&agOf(c.lv,c.ag)?agOf(c.lv,c.ag).perf:60)/100)*(c.src=="order"?1:.5)}
 function score(j,c,pv,arg){const T=[],ad=(n,v)=>T.push([n,+v.toFixed(2)]);ad("Strength of the claim",(pv.m-.42)*3.3);ad("Ideology",1.3*j.ph*pv.ln);ad("Deference to elected branches",-(j.rs-.42)*1.7*(c.src=="law"?1:.4));
  if(pv.cl=="taking")ad("Property-rights view",(j.pr-.5)*2);else if(pv.cl=="fed")ad("Federalism view",(j.fd-.5)*1.8);else if(pv.cl=="ultra"||pv.cl=="approp")ad("View of executive power",(.5-j.ed)*1.8);else if(pv.cl=="eqprot")ad("Equal-protection view",-j.ph*.5);
- const pn=ctPrecN(pv.cl,c.lv)*(j.me=="prec"?1.4:.7);if(Math.abs(pn)>.05)ad("Precedent",pn);const a=c.arg||ctAuto(c),f=argFit(c,a)*(j.me==a?1.15:.4);ad(c.side=="pl"?`Plaintiff’s argument (${a})`:`Defence argument (${a})`,c.side=="pl"?f*.9:-f);
+ const pn=ctPrecN(pv.cl,c.lv)*(j.me=="prec"?1.4:.7);if(Math.abs(pn)>.05)ad("Precedent",pn);const a=c.arg||ctAuto(c),f=argFit(c,a)*(j.me==a?1.15:.4);ad(c.side=="pl"?`Plaintiff’s argument (${a})`:`Defense argument (${a})`,c.side=="pl"?f*.9:-f);
  ad("The record",(hn(j.id,c.id*13+pv.i)-.5)*.5);return{s:T.reduce((x,t)=>x+t[1],0),T}}
 const ctAuto=c=>["text","purp","prec","def"].map(a=>[a,argFit(c,a)]).sort((a,b)=>b[1]-a[1])[0][0];
 function panel(c,tier){const lv=c.lv;return tier==0?[c.judge]:tier==1?[0,1,2].map(i=>mkJudgeFor(c,i)):sitting(lv)}

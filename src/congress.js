@@ -189,7 +189,7 @@ function syncSeat(){seatSH();abandonBills();const c=pch();for(const ch of ["SS",
  if(c&&c!="SH"&&!members(c).some(m=>m.P)){const me=G.me,pool=members(c).filter(m=>c=="SS"||m.st==G.home).sort((a,b)=>Math.abs(a.dl-me.dl)-Math.abs(b.dl-me.dl));if(pool[0])seatPlayer(c,pool[0])}
  const pm=c&&members(c).find(m=>m.P);if(pm){const me=G.me;Object.assign(pm,{p:me.p,ideo:me.ideo,loy:me.loy,int:me.int,amb:me.amb,nm:me.nm,yrs:me.yrs})}IX=null;refreshDist();CHALL.forEach(organize)}
 function introOpts(){const o=G.off;return o==0?["SH"]:o==3?["SS"]:o==4?["USH"]:o==5?["USS"]:o==1?chs(false):o==2?chs(true):[]}
-const OFFN=()=>({0:G.home=="NE"?"State Senator":"State Representative",3:"State Senator",4:"U.S. Representative",5:"U.S. Senator",1:"Governor",2:"President"})[G.off]||"Former official";
+const OFFN=()=>({0:G.home=="NE"?"State Senator":"State Representative",3:"State Senator",4:"U.S. Representative",5:"U.S. Senator",1:"Governor",2:"President"})[G.off]||(G.me&&G.me.cit&&!G.me.held?(G.me.cit==2?"Community organizer":"Private citizen"):"Former official");
 function whip(b,ch){ch=ch||b.ch||introOpts()[0]||"SH";const M=members(ch),yes=M.filter(m=>!m.P&&vote(m,b)>0).length+(pch()==ch?1:0);return{yy:yes,tot:M.length}}
 // ---- elections for the other chambers and player career moves
 const clsOf=yr=>((yr-2028)/2%3+3)%3,NEXTY=()=>{const y=2027+Math.floor(G.n.q/4);return y%2==0?(G.n.q%4<3?y:y+2):y+1};

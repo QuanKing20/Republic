@@ -42,3 +42,14 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Immigration | In progress, now a real federal lever | `PROV.immig` changes net migration in all states; bill desk, state rejection, votes through beliefs, repeal; `tests/m17.test.js`; `docs/research/foreign-defense-immigration.md` | One national lever: no enforcement, asylum or unauthorized immigration; no per-state allocation |
 | Defense and foreign affairs | In progress, first real model | `PROV.defense`; readiness, allied confidence, world tension; crisis stories with presidential decisions that act on debt, supply shock and opinion; never consumes random streams; `tests/m17.test.js` | No named countries or wars, war powers votes, treaties or foreign aid; crisis story not yet played graphically as President |
 | Healthcare and education | Not yet extended | State spending, Medicaid and school programs exist from earlier milestones | Federal health insurance design; outcomes beyond spending |
+
+## UI completion pass (2026-12)
+| System | Status | Done (with evidence) | Open acceptance items |
+| --- | --- | --- | --- |
+| Readability and contrast | In progress, much improved | Palette raised, paper inks, table heads; `tools/contrast.js` remaining items are false positives (see `docs/UI-AUDIT.md`) | Re-run after every new screen |
+| Tooltips and help marks | **Complete for current screens** | One floating tooltip, viewport-clamped, keyboard accessible | Check new screens as they are added |
+| Navigation and screen banners | **Complete for current screens** | Grouped rail, labeled chips, banner art on every main screen (`qa/screenshots/ui/after2/`) | None known |
+| How to Play guide | **Complete for current systems** | `src/help.js`: 10 categories, 40 topics, search, sections, contextual open; `tests/ui18.test.js` | Add topics when systems are added |
+| Poll Watch | In progress | Read-only report with labeled bars (`src/pollwatch.js`) | More breakdowns by constituency |
+| Start from scratch (citizen, organizer) | In progress | Wizard choice, desk, actions, viability, saves, tests | A full graphical citizen career to office and beyond |
+| Portraits | In progress | More natural shading and features, customization preserved | Further variety and expression |
