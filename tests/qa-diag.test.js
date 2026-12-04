@@ -202,7 +202,7 @@ test("reports are produced in three formats, escape HTML, and mark known finding
 });
 test("every known issue points at an item in docs/BACKLOG.md, and no backlog id is missing from the list", () => {
   const known = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/known-issues.json"), "utf8")).issues, md = fs.readFileSync(path.join(__dirname, "../docs/BACKLOG.md"), "utf8");
-  for (const k of known) { assert.ok(md.includes(k.id), `${k.id} must be described in docs/BACKLOG.md`); assert.ok(D.REGISTRY.some(c => c.id === k.check) || /^(play|det|tool|obs)\./.test(k.check) || /^gui\./.test(k.check) || /^static\./.test(k.check), `${k.id}: unknown check ${k.check}`); }
+  for (const k of known) { assert.ok(md.includes(k.id), `${k.id} must be described in docs/BACKLOG.md`); assert.ok(D.REGISTRY.some(c => c.id === k.check) || /^(play|det|tool|obs|prop|lab)\./.test(k.check) || /^gui\./.test(k.check) || /^static\./.test(k.check), `${k.id}: unknown check ${k.check}`); }
 });
 
 test("publish.js writes a report to a results branch of a remote without touching the working tree and keeps one row per mode", () => {
@@ -213,11 +213,11 @@ test("publish.js writes a report to a results branch of a remote without touchin
   const g = (...a) => run("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd: repo });
   fs.writeFileSync(path.join(repo, "a.txt"), "game"); g("add", "-A"); g("commit", "-qm", "init"); g("remote", "add", "origin", bare);
   const rd = path.join(repo, "qa-report", "quick"); fs.mkdirSync(path.join(rd, "screens"), { recursive: true });
-  fs.writeFileSync(path.join(rd, "report.json"), JSON.stringify({ findings: [{ sev: "high" }, { sev: "low" }] })); fs.writeFileSync(path.join(rd, "REPORT.md"), "# r1"); fs.writeFileSync(path.join(rd, "screens", "x.png"), "png");
+  const PV = require("../tools/qa/lab/provenance"), prov = PV.capture("test"); fs.writeFileSync(path.join(rd, "report.json"), JSON.stringify({ mode: "quick", provenance: prov, findings: [{ sev: "high" }, { sev: "low" }] })); fs.writeFileSync(path.join(rd, "REPORT.md"), "# r1"); fs.writeFileSync(path.join(rd, "screens", "x.png"), "png");
   const pub = (...a) => run("node", [path.join(__dirname, "..", "tools", "qa", "publish.js"), ...a], { cwd: repo });
   assert.match(pub("--dir=qa-report/quick"), /pushed quick \(2 findings, 1 screenshots\)/);
   fs.writeFileSync(path.join(rd, "REPORT.md"), "# r2"); pub("--dir=qa-report/quick");
-  const rd2 = path.join(repo, "qa-report", "full"); fs.mkdirSync(rd2, { recursive: true }); fs.writeFileSync(path.join(rd2, "report.json"), JSON.stringify({ findings: [] })); pub("--dir=qa-report/full");
+  const rd2 = path.join(repo, "qa-report", "full"); fs.mkdirSync(rd2, { recursive: true }); fs.writeFileSync(path.join(rd2, "report.json"), JSON.stringify({ mode: "full", provenance: prov, findings: [] })); pub("--dir=qa-report/full");
   const show = f => run("git", ["--git-dir", bare, "show", "qa-results:" + f]);
   assert.equal(show("runs/quick/REPORT.md"), "# r2"); assert.ok(/^\| quick \|/m.test(show("LATEST.md")) && /^\| full \|/m.test(show("LATEST.md")));
   assert.equal((show("LATEST.md").match(/^\| quick \|/gm) || []).length, 1, "one row per mode");
@@ -225,5 +225,17 @@ test("publish.js writes a report to a results branch of a remote without touchin
   assert.throws(() => run("git", ["--git-dir", bare, "show", "qa-results:a.txt"]), "no game source on the results branch");
   assert.equal(g("status", "--porcelain").replace(/.*qa-report.*\n?/g, "").trim(), "", "working tree untouched");
   assert.equal(g("branch", "--list", "qa-results-pub").trim(), "", "no leftover local branch");
-  fs.writeFileSync(path.join(rd, "stray.exe"), "x"); assert.throws(() => pub("--dir=qa-report/quick"), /unexpected file/);
+  fs.writeFileSync(path.join(rd, "stray.exe"), "x"); assert.throws(() => pub("--dir=qa-report/quick"), /unexpected file/); fs.unlinkSync(path.join(rd, "stray.exe"));
+  // history entry with provenance is on the branch
+  assert.ok(run("git", ["--git-dir", bare, "ls-tree", "--name-only", "qa-results", "history/"]).includes("history/"), "history written");
+  assert.match(show("LATEST.md"), /\| quick \| .* UTC \| [0-9a-f]{7}/, "provenance commit in the table");
+  // a report about other source is stale and must not be published (exit 4), unless explicitly forced
+  const stale = { ...prov, gameHash: "0000000000000000" }; fs.writeFileSync(path.join(rd, "report.json"), JSON.stringify({ mode: "quick", provenance: stale, findings: [] }));
+  const r = cp.spawnSync("node", [path.join(__dirname, "..", "tools", "qa", "publish.js"), "--dir=qa-report/quick"], { cwd: repo, encoding: "utf8" }); assert.equal(r.status, 4); assert.match(r.stderr, /stale/);
+  // no provenance at all counts as stale too
+  fs.writeFileSync(path.join(rd, "report.json"), JSON.stringify({ mode: "quick", findings: [] })); assert.equal(cp.spawnSync("node", [path.join(__dirname, "..", "tools", "qa", "publish.js"), "--dir=qa-report/quick"], { cwd: repo }).status, 4);
+  // an unreachable remote is reported as a publishing failure (exit 6) and recorded
+  fs.writeFileSync(path.join(rd, "report.json"), JSON.stringify({ mode: "quick", provenance: prov, findings: [] })); g("remote", "add", "nowhere", path.join(tmp, "missing.git"));
+  const r6 = cp.spawnSync("node", [path.join(__dirname, "..", "tools", "qa", "publish.js"), "--dir=qa-report/quick", "--remote=nowhere"], { cwd: repo, encoding: "utf8" }); assert.equal(r6.status, 6, r6.stderr);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(repo, "qa-report", "publish-status.json"), "utf8")).ok, false, "failure recorded");
 });

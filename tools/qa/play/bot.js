@@ -2,7 +2,7 @@
 // A scripted player. It drives the game only through the same functions the interface calls (newGame, inboxAct, sxDo, setRun, intro, fund, tick ...),
 // never by editing G, except in clearly labeled CONTROLLED scenarios (promotion to higher office) that exist because natural play cannot reach them in a test run.
 const { load } = require("../../../tests/harness.js");
-const D = require("../diag");
+const D = require("../diag"), FN = require("../lab/funnel");
 
 const OFFICES = { "-1": "Citizen", 0: "State House", 3: "State Senate", 4: "U.S. House", 5: "U.S. Senate", 1: "Governor", 2: "President" };
 const norm = s => String(s || "").replace(/\$[\d.,]+\s?(million|billion|k|M|B)?/g, "$#").replace(/\d+(\.\d+)?/g, "#").replace(/\b[A-Z][a-z]+(\s[A-Z][a-z]+)+/g, "@").replace(/\s+/g, " ").trim().slice(0, 90);
@@ -26,6 +26,7 @@ class Bot {
     catch (e) { this.exception(where, e); return undefined; }
   }
   exception(where, e) {
+    if (this.quiet) return; // inside a what-if trial (lab/fork.js): the real career is judged, not the question asked about it
     const stack = String(e && e.stack || e).split("\n"), msg = String(e && e.message || e);
     const frame = (stack.find(l => /\w+\.js:\d+/.test(l)) || "").match(/(\w+\.js):(\d+)/);
     const key = (frame ? frame[1] : "?") + ":" + msg.slice(0, 60);
@@ -57,8 +58,8 @@ class Bot {
     }
     return done;
   }
-  decided(kind, n) { this.m.decisions.n++; if (n > 1) this.m.decisions.multi++; this.m.decisions.kinds[kind] = (this.m.decisions.kinds[kind] || 0) + 1; }
-  act(name, code) { this.m.actions[name] = (this.m.actions[name] || 0) + 1; return this.call(name, code); }
+  decided(kind, n) { if (this.quiet) return; this.m.decisions.n++; if (n > 1) this.m.decisions.multi++; this.m.decisions.kinds[kind] = (this.m.decisions.kinds[kind] || 0) + 1; }
+  act(name, code) { if (this.quiet) return this.call(name, code); this.m.actions[name] = (this.m.actions[name] || 0) + 1; return this.call(name, code); }
   /** write and file a bill; returns true if filed */
   file(text, title) {
     const ok = this.call("draft", `(()=>{TXT=${JSON.stringify((title ? "Title: " + title + "\n" : "") + text)};if(typeof dfSplit=="function")dfSplit();G.cap=Math.max(G.cap,1);tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()`);
@@ -108,6 +109,7 @@ class Bot {
     const lad = this.call("ladder", `(()=>{const o={};for(const k of ["seat","ss","ush","uss","gov","pres"]){let a,l;try{a=avail(k,NEXTY());l=legal(k)}catch(e){continue}let v=null;try{v=viab(k).s}catch(e){}o[k]={ok:!!a.ok,legal:!!l.ok,v,why:a.ok?(l.ok?"":l.bar||""):a.why||""}}return o})()`) || {};
     for (const [k, v] of Object.entries(lad)) { const L = this.m.ladder[k] || (this.m.ladder[k] = { open: 0, legal: 0, seen: 0, why: {} }); L.seen++; if (v.ok) L.open++; if (v.ok && v.legal) L.legal++; if (v.v != null) { L.vmax = Math.max(L.vmax || 0, v.v); if (v.v >= 0.65 && L.ready === undefined) L.ready = s.q; }
       if (!v.ok || !v.legal) { const w = norm(v.why || "n/a").slice(0, 70); L.why[w] = (L.why[w] || 0) + 1; } }
+    FN.record(this.m, this.quiet ? null : this.call("funnel", FN.READ)); // where is this career stuck? (lab/funnel.js)
     // texts for the repetition measure
     const t = this.call("texts", `(()=>{const o=[];for(const i of G.inbox.filter(x=>x.q==G.n.q))o.push('inbox:'+i.k+':'+i.t,'inbox-body:'+i.k+':'+i.body);for(const n of G.news.slice(0,8))if(n.q==dt())o.push('news:'+n.h);return o})()`) || [];
     for (const x of t) this.m.texts.push(norm(x));

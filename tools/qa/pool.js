@@ -1,25 +1,39 @@
 "use strict";
-// Small process pool: N workers, per-job timeout, failures isolated and reported as results (never thrown).
+// Process pool: N workers, per-job timeout, failures isolated and reported as results (never thrown).
+// N may be a number or a function returning {workers, pause, why} (see lab/resources.js): it is re-read before every dispatch, so a run backs off
+// while the owner generates portraits or the RAM runs low, and speeds up again afterwards. Finished jobs are saved to a JobStore when one is given
+// (resume after a crash), and workers run at below-normal priority so the PC stays usable.
 const cp = require("node:child_process"), path = require("node:path"), os = require("node:os");
-function runPool(jobs, { jobs: n = Math.max(1, Math.min(8, os.cpus().length - 1)), timeoutMs = 600000, onDone } = {}) {
+function runPool(jobs, { jobs: n = Math.max(1, Math.min(8, os.cpus().length - 1)), timeoutMs = 600000, onDone, store, resume, onGovern, lowPriority = true, execArgv } = {}) {
   return new Promise(resolve => {
-    const results = new Array(jobs.length); let next = 0, active = 0, done = 0;
+    const results = new Array(jobs.length); let next = 0, active = 0, done = 0, lastW = -1, pausedSince = 0, timer = null;
     if (!jobs.length) return resolve(results);
+    const target = () => {
+      if (typeof n !== "function") return { workers: n, pause: false };
+      const b = n(false, active); if (onGovern && b.workers !== lastW) { lastW = b.workers; onGovern(b); } return b;
+    };
+    const finish = (i, r) => { results[i] = r; done++; if (onDone) onDone(r, done, jobs.length); if (done === jobs.length) { clearInterval(timer); resolve(results); } else launch(); };
     const launch = () => {
-      while (active < n && next < jobs.length) {
-        const i = next++, job = jobs[i]; active++;
-        const child = cp.fork(path.join(__dirname, "worker.js"), [], { stdio: ["ignore", "ignore", "pipe", "ipc"], execArgv: ["--max-old-space-size=3072"] });
+      const b = target();
+      if (b.pause && active > 0) return; // wait for running jobs to finish; the interval re-checks
+      if (b.pause && active === 0) { pausedSince = pausedSince || Date.now(); if (Date.now() - pausedSince < 300000) return; } else pausedSince = 0; // never wait more than 5 minutes
+      while (active < Math.max(1, b.workers) && next < jobs.length) {
+        const i = next++, job = jobs[i];
+        if (resume && store) { const hit = store.get(job); if (hit) { finish(i, { ok: true, job, res: hit.res, ms: hit.ms, wall: 0, resumed: true }); if (next >= jobs.length) return; continue; } }
+        active++;
+        const child = cp.fork(path.join(__dirname, "worker.js"), [], { stdio: ["ignore", "ignore", "pipe", "ipc"], execArgv: execArgv || ["--max-old-space-size=3072"] });
+        if (lowPriority) { try { os.setPriority(child.pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch (e) { } }
         let err = "", fin = false, t0 = Date.now();
         child.stderr.on("data", d => { err += d; if (err.length > 8000) err = err.slice(-8000); });
-        const end = r => { if (fin) return; fin = true; clearTimeout(timer); active--; done++; results[i] = { ...r, job, wall: Date.now() - t0 }; if (onDone) onDone(results[i], done, jobs.length); try { child.kill(); } catch (e) { } launch(); if (done === jobs.length) resolve(results); };
-        const timer = setTimeout(() => end({ ok: false, error: `timed out after ${Math.round(timeoutMs / 1000)}s (possible infinite loop)` }), timeoutMs);
+        const end = r => { if (fin) return; fin = true; clearTimeout(tm); active--; const full = { ...r, job, wall: Date.now() - t0 }; if (store) { try { store.put(job, full); } catch (e) { } } try { child.kill(); } catch (e) { } finish(i, full); };
+        const tm = setTimeout(() => end({ ok: false, error: `timed out after ${Math.round(timeoutMs / 1000)}s (possible infinite loop)` }), timeoutMs);
         child.on("message", m => end(m));
         child.on("exit", (code, sig) => end({ ok: false, error: `worker exited early (code ${code}, signal ${sig}) ${err.slice(-600)}` }));
         child.on("error", e => end({ ok: false, error: String(e) }));
         child.send(job);
       }
     };
-    launch();
+    timer = setInterval(launch, 3000); launch();
   });
 }
 module.exports = { runPool };

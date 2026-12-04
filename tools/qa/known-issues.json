@@ -98,6 +98,16 @@
   {
    "check": "leg.duplicate-bills",
    "id": "BL-030"
+  },
+  {
+   "check": "pos.unique",
+   "key": "multi:USH+President",
+   "id": "BL-031"
+  },
+  {
+   "check": "prop.career-sound",
+   "key": "career-sound|check leg.bill-state",
+   "id": "BL-032"
   }
  ]
 }
