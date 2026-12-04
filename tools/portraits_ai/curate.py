@@ -22,6 +22,8 @@ def judge(path):
     bgr = b.mean(0); lum = bgr.mean(); m["border"] = [int(v) for v in bgr[::-1]]
     r, gg, bb = bgr[2], bgr[1], bgr[0]
     m["lum"] = int(lum)
+    if lum > 110: why.append("backdrop too light")
+    if bb + 6 < r: why.append("backdrop warm, not navy")   # navy backdrops are blue-leaning; beige, red and olive are rejected
     bottom = im[int(h * .93):, int(w * .25):int(w * .75)].astype(float).mean(); m["bottom"] = int(bottom)
     return {"ok": not why, "why": why, "m": m}
 if __name__ == "__main__":

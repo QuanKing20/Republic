@@ -14,7 +14,9 @@ def frame(path):
     if len(f) != 1: return None
     x, y, fw, fh = f[0]; fcx, fcy = x + fw / 2, y + fh / 2 + fh * .05
     s = (W * .50) / fw  # scale so the face is 40% of the frame width
-    M = np.float32([[s, 0, W * .5 - fcx * s], [0, s, H * .44 - fcy * s]])
+    ty = H * .44 - fcy * s
+    ty = min(0, max(ty, H - s * h))   # keep the picture's bottom edge (the shoulders) on the frame bottom, and never leave a gap at the top
+    M = np.float32([[s, 0, W * .5 - fcx * s], [0, s, ty]])
     big = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0))
     cover = cv2.warpAffine(np.ones((h, w), np.float32), M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
     # vignette: the original backdrop fades into one navy backdrop toward the edges
@@ -23,7 +25,8 @@ def frame(path):
     keep = np.maximum(keep, 0)  # centre kept, edges navy
     # shoulders must not fade away at the bottom: keep the lower middle
     keep = np.maximum(keep, np.clip((yy - H * .70) / (H * .16), 0, 1)[..., None] * np.clip(1.5 - np.abs(xx - W * .5) / (W * .5) * 1.1, 0, 1)[..., None])
-    a = keep * cover[..., None]
+    soft = cv2.GaussianBlur(cv2.erode(cover, np.ones((9, 9), np.uint8)), (0, 0), 7)   # feather the picture's own edges into the navy
+    a = keep * soft[..., None]
     out = big.astype(np.float32) * a + navy() * (1 - a)
     return out.clip(0, 255).astype(np.uint8), float(cover.mean())
 if __name__ == "__main__":
@@ -31,6 +34,6 @@ if __name__ == "__main__":
     for k, v in cur.items():
         if not v["ok"]: continue
         r = frame(os.path.join(d, k + ".png"))
-        if r is None or r[1] < .80: continue   # not enough original picture to fill the frame without visible padding
+        if r is None or r[1] < .72: continue   # not enough original picture to fill the frame without visible padding
         cv2.imwrite(os.path.join(od, k + ".webp"), r[0], [cv2.IMWRITE_WEBP_QUALITY, 88]); n += 1
     print(n, "portraits written")
