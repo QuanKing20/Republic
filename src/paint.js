@@ -32,7 +32,7 @@ function lkPaint(a,o={}){
  a=Object.assign({},lkRand(1),a||{});
  const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,lite=sz<84,uid="k"+lkHash(JSON.stringify([a,Math.round(age),o.p,lite?1:0])),
   S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,P=o.p,
-  grey=lkClamp((age-38)/34+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
+  grey=lkClamp((age-46)/32+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
   cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.38),ec=LK.eye[a.eyeC%6][0],tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
   jr=n=>(((parseInt(lkHash(JSON.stringify(a)+"j"+n),36)||5)>>>0)%1000)/1000-.5,  // a lasting, personal variation of the skull and jaw: no two heads share the same proportions
   w=(f.w+jr(1)*5)*(fem?.93:mas?1.04:1),jw=(f.jw+jr(2)*7)*(fem?.88:mas?1.1:1),cw=Math.max(9,f.cw+jr(3)*9)*(fem?.85:mas?1.1:1),t=f.t+jr(4)*3,cy=f.y+jr(5)*5,cdp=f.d+jr(6)*3,
@@ -41,7 +41,7 @@ function lkPaint(a,o={}){
   F=(x)=>(+x).toFixed(1);
  const facePath=`M100 ${t}C${100+w*.62} ${t} ${100+w} ${t+24} ${100+w} 106C${100+w} 128 ${100+jw} ${cy-20} ${100+cw} ${cy-5}Q100 ${cy+cdp+3} ${100-cw} ${cy-5}C${100-jw} ${cy-20} ${100-w} 128 ${100-w} 106C${100-w} ${t+24} ${100-w*.62} ${t} 100 ${t}Z`;
  const bgs=[["#2a3b63","#0e1626","#5f7fb8"],["#3d4c70","#161e31","#d9b867"],["#5b2a31","#190f13","#d97a6c"],["#503c28","#18130d","#e0a85a"],["#3d5a4b","#121d18","#9ccfae"]][a.bg%5];
- const ey=fem?104:103,sp=w*.43,ex=[100-sp,100+sp],nw=fem?15:mas?20:17.5;
+ const ey=(fem?104:103)+jr(8)*3.2,sp=w*(.43+jr(7)*.07),ex=[100-sp,100+sp],nw=fem?15:mas?20:17.5;
  const H=lkHairParts(a,w,t,uid,hc,hh),hv=H.hv;
  const blur=(id,sd)=>`<filter id="${id}${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="${sd}"/></filter>`;
  let d=`<defs>
@@ -58,7 +58,7 @@ function lkPaint(a,o={}){
   ${blur("b9",9)}${blur("b5",4.6)}${blur("b2",2.1)}${blur("b1",.9)}${blur("b6",6)}
   <filter id="rg${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="${Math.floor(sr()*90)+1}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".28"/></filter>
   <filter id="gr${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${Math.floor(sr()*90)+1}"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .05  0 0 0 -1.5 .95"/></filter>
-  <filter id="st${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${Math.floor(sr()*90)+1}"/><feColorMatrix values="0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .05  13 0 0 0 -7.1"/></filter>
+  <filter id="st${uid}" x="0" y="0" width="200" height="240" filterUnits="userSpaceOnUse"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="${Math.floor(sr()*90)+1}"/><feColorMatrix values="0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .05  13 0 0 0 -7.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
   <clipPath id="cf${uid}"><path d="${facePath}"/></clipPath>
   <mask id="hm${uid}"><g fill="#fff" stroke="none">${H.front.split(`url(#hr${uid})`).join("#fff")}</g></mask><mask id="hk${uid}"><g fill="#fff" stroke="none">${H.back.split(`url(#hr${uid})`).join("#fff")}</g></mask>
   
@@ -115,8 +115,8 @@ function lkPaint(a,o={}){
   if(a.acc==3)s+=`<circle cx="${x}" cy="${earY+14}" r="3.4" fill="#d9b85e"/><circle cx="${x-.8}" cy="${earY+13}" r="1.1" fill="#fff" opacity=".7"/>`}
  // ---- the face: base, then layers of soft light and shade, each blurred to a different degree
  s+=`<path d="${facePath}" fill="url(#fc${uid})"/>`;
- const wr=lkClamp((age-42)/40,0,1),Q=(x,y,rx,ry,c,op,r)=>`<ellipse cx="${F(x)}" cy="${F(y)}" rx="${F(rx)}" ry="${F(ry)}" fill="${c}" opacity="${op}"${r?` transform="rotate(${r} ${F(x)} ${F(y)})"`:""}/>`;
- const nz=[8,10.5,14][a.nose%3],my=ey+44+(cy>166?3:0),sm=[0,4.2,-1.4][a.mouth%3],mw=fem?15.5:16.5;
+ const wr=lkClamp((age-47)/42,0,1),Q=(x,y,rx,ry,c,op,r)=>`<ellipse cx="${F(x)}" cy="${F(y)}" rx="${F(rx)}" ry="${F(ry)}" fill="${c}" opacity="${op}"${r?` transform="rotate(${r} ${F(x)} ${F(y)})"`:""}/>`;
+ const nz=[8,10.5,14][a.nose%3]+jr(10)*2.6,my=ey+44+(cy>166?3:0)+jr(9)*3,sm=[0,4.2,-1.4][a.mouth%3],mw=(fem?15.5:16.5)+jr(11)*2.6;
  const big=[],mid=[],fine=[],hi=[];
  // large forms: the dark side of the face, the jaw and chin, the hairline shadow, the forehead sheen
  big.push(`<path d="M${100+w*.45} ${t-4}Q${100+w+16} 90 ${100+w+10} 130L${100+jw} ${cy-4}Q${100+w*.7} 140 ${100+w*.5} 100Z" fill="${lkBlend(sk2,"#8a2c1c",.28)}" opacity=".5"/>`,Q(100,t+30,w*.7,22,warm,.12),Q(100-w*.55,ey+30,w*.45,26,warm,.1));

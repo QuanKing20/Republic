@@ -28,7 +28,7 @@ const lkFace=s=>[{w:46,jw:40,cw:15,t:46,y:164,d:6},{w:52,jw:49,cw:25,t:50,y:158,
 // Gradient ids must be unique per rendered face: two faces on one page (or one person at two ages) sharing ids would borrow each other's colors.
 const lkHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
 function lkSvgFlat(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp(o.age||a.age||40,21,95),sz=o.sz||64,uid="k"+lkHash(JSON.stringify([a,Math.round(age),o.p])),S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,
-  grey=lkClamp((age-38)/34+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
+  grey=lkClamp((age-46)/32+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
   cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.35),ec=LK.eye[a.eyeC%6][0],P=o.p,tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
   w=f.w*(fem?.93:mas?1.04:1),jw=f.jw*(fem?.88:mas?1.1:1),cw=f.cw*(fem?.85:mas?1.1:1),t=f.t,cy=f.y,cdp=f.d,cx=100,sh=lkBlend(S[2],"#000000",.0);
  const facePath=`M100 ${t}C${100+w*.62} ${t} ${100+w} ${t+24} ${100+w} 106C${100+w} 128 ${100+jw} ${cy-20} ${100+cw} ${cy-5}Q100 ${cy+cdp+3} ${100-cw} ${cy-5}C${100-jw} ${cy-20} ${100-w} 128 ${100-w} 106C${100-w} ${t+24} ${100-w*.62} ${t} 100 ${t}Z`;
@@ -75,7 +75,7 @@ function lkSvgFlat(a,o={}){a=Object.assign({},lkRand(1),a||{});const age=lkClamp
  s+=`<path d="${facePath}" fill="url(#fc${uid})"/><g clip-path="url(#cf${uid})"><rect x="0" y="0" width="200" height="240" fill="url(#lt${uid})"/><ellipse cx="${100-w*.18}" cy="${t+26}" rx="${w*.5}" ry="12" fill="#fff" opacity=".07"/><ellipse cx="${100-w*.5}" cy="${ey+14}" rx="10" ry="6" fill="#fff" opacity=".06"/><ellipse cx="${100-sp0}" cy="${ey-3}" rx="14" ry="7" fill="${S[2]}" opacity=".2"/><ellipse cx="${100+sp0}" cy="${ey-3}" rx="14" ry="7" fill="${S[2]}" opacity=".26"/><path d="M${100-3} ${ey-8}L${100-3.5} ${ey+22}" stroke="#fff" stroke-width="3" opacity=".07" stroke-linecap="round"/><path d="M${100+w-6} 78Q${100+w+2} 120 ${100+jw-4} ${cy-12}" stroke="#000" stroke-width="7" opacity=".1" fill="none"/></g>`;
  s+=`<g clip-path="url(#cf${uid})"><ellipse cx="100" cy="${cy+4}" rx="${cw+14}" ry="14" fill="${S[2]}" opacity=".35"/><path d="M${100+w-10} 70Q${100+w+4} 110 ${100+jw-6} ${cy-14}L${100+w+10} ${cy}L${100+w+10} 60Z" fill="${S[2]}" opacity=".28"/><ellipse cx="${100-w*.45}" cy="${ey+17}" rx="11" ry="7" fill="#e8756a" opacity="${fem?.16:.08}"/><ellipse cx="${100+w*.45}" cy="${ey+17}" rx="11" ry="7" fill="#e8756a" opacity="${fem?.16:.08}"/></g>`;
  // ---- wrinkles with age
- const wr=lkClamp((age-42)/40,0,1);
+ const wr=lkClamp((age-47)/42,0,1);
  if(wr>.02)s+=`<g stroke="${S[2]}" stroke-width="1.2" fill="none" opacity="${(.2+.5*wr).toFixed(2)}" stroke-linecap="round"><path d="M${100-w*.62} 66Q100 ${61-wr*2} ${100+w*.62} 66"/>${wr>.25?`<path d="M${100-w*.55} 72Q100 ${69-wr*2} ${100+w*.55} 72"/>`:""}<path d="M${100-w*.72} ${ey+8}q-5 5-3 12M${100+w*.72} ${ey+8}q5 5 3 12"/>${wr>.4?`<path d="M${100-18} ${ey+30}q-4 12 2 24M${100+18} ${ey+30}q4 12-2 24"/>`:""}</g>`;
 
  // deeper aging: under-eye bags, nasolabial folds, jowls, a third forehead line and neck creases

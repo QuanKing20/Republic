@@ -34,3 +34,10 @@ test("executives are not handed the legislator's first-term checklist, and natio
   assert.equal(g.run("guideH()"), "", "a President does not");
   const h = g.run("distH()"); assert.ok(!/state average/.test(h), "the nation has no state average: " + h.slice(-400));
 });
+test("stubble is drawn on the jaw only, and faces differ in more than their outline", () => {
+  const g = load(); const a = g.run("(()=>{for(let s=1;s<500;s++){const a=lkRand(s,2);if(a.facial==1)return a}})()");
+  const svg = g.run(`lkPaint(${JSON.stringify(a)},{age:45,sz:200})`);
+  assert.ok(/id="st[^"]*"[^>]*>.*?<feComposite in2="SourceGraphic" operator="in"\/><\/filter>/.test(svg), "the stubble noise is cut to the stubble shape");
+  const eyes = new Set(); for (let s = 1; s <= 12; s++) eyes.add(g.run(`(lkPaint(lkRand(${s},2),{age:45,sz:200}).match(/<ellipse[^>]*>/g)||[]).slice(0,40).join("").length`));
+  assert.ok(eyes.size >= 6, "twelve faces give at least six distinct feature layouts: " + eyes.size);
+});
