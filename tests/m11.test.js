@@ -78,8 +78,8 @@ test("M11 out of office: chair, coalition, project, board seat and colleague's r
   g.run("rnd=()=>0.5"); const m = g.run("CHALL.flatMap(members).filter(m=>!m.P&&m.p==G.me.p)[0]"), r0 = g.run(`who(${m.id}).rel`); outGame;
   g.run("G.sx.st.find(x=>x.k=='out').used={};G.cap=9"); const gr = (g.run("(G.plat=['edu'],G.grp.tea.rel)")); doOut(g, "adv"); assert.equal(g.run("oo().adv.g"), "tea"); assert.ok(g.run("G.grp.tea.rel") > gr + 3, "the union remembers"); g.run("tick(1)"); assert.ok(g.run("G.grp.tea.rel") > gr + 4);
   g.run("G.sx.st.find(x=>x.k=='out'&&x.open)&&(G.sx.st.find(x=>x.k=='out'&&x.open).used={})"); const f0 = g.run("cs(G.camp,G.me).fav");
-  g.run("rnd=()=>0"); doOut(g, "proj"); assert.ok(g.run("cs(G.camp,G.me).fav") > f0 + 2 && g.run("oo().proj") == 1, "a successful project raises favorability at home");
-  g.run("G.sx.st.find(x=>x.k=='out'&&x.open).used={};rnd=()=>0.99"); const f1 = g.run("cs(G.camp,G.me).fav"); doOut(g, "proj"); assert.ok(g.run("cs(G.camp,G.me).fav") < f1, "a stalled project costs a little");
+  g.run("rnd=()=>0"); doOut(g, "proj"); assert.ok(g.run("sxOpen().some(x=>x.k=='prj')"), "a project is now a year-long story, not a one-click reward"); assert.equal(g.run("G.cap"), 8, "starting it costs one slot");
+  assert.equal(g.run("cs(G.camp,G.me).fav"), f0, "nothing is paid out until the project actually opens"); assert.equal(g.run("(oo().proj||0)"), 0);
 });
 
 test("M11 out of office: a board seat ties your reputation to the agency's performance; unfriendly governors refuse", () => {

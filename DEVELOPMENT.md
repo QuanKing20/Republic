@@ -292,3 +292,12 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - `STY.out` no longer offers doors/house meetings when a canvass leader exists, or fundraisers when a finance leader exists. The desk shows "Your crew" (`crewH`). Guide topic `crew`.
 - Balance check (`node tools/crewsim.js 8`): manual and crew careers win the same share of races (3 of 8) but the crew career involves about twice as many consequential decisions; delegation does not make elections easier.
 - Tests: `tests/crew.test.js` (10).
+
+## Corrections integration and project/story polish (2026-12)
+- Independent corrections (ChatGPT zip) applied: crew productivity cannot go negative when fatigue is high (`crewQuarter`), the rival organizer is relinked to the canonical campaign identity on load (`campInit`), citizen office/banner use `pwNid()` like the header. Tests: `tests/review-crew.test.js`.
+- `src/projects.js`: **sustained community projects** (`STY.prj`): permits, money, opposition, opening; each choice changes the odds (`d.q`), crew leaders do their part without slots, the incumbent can share or lose credit; success is recorded as a moment, a chronicle entry and an almanac line; failure stalls and costs a little. Replaces the one-click project. Tests: `tests/projects.test.js` (incl. a statistical check that hard work opens more projects than shortcuts).
+- Objections on ideology are now direction-aware and varied (`objOf`); the canned "simply goes further" line is gone. Tests: `tests/polish20.test.js`.
+- Decision cards can group options (`o.g`, `sxOptsH`); the out-of-office menu is grouped (Your base / Your crew / Your party / In the community / Rest); locked buttons keep a readable reason; the out card no longer logs "You let the moment pass" every quarter.
+- Crew panel shows named offers with portraits and a Hire button (`crewHire`).
+- Tools: `tools/fuzz.js` (random but legal behaviour across starts, states and parties; checks every screen each quarter), `tools/qa-crew.js`, `tools/crewsim.js`.
+- Portraits: `tools/portraits/pack.py` converts renders to WebP; checkpoints in `assets/portraits_wip/` (not used by the game yet; the contact sheet has not been accepted).

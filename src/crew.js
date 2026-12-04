@@ -32,7 +32,7 @@ function crewYield(l,f){const o=oo(),pk=((G.plat||[]).map(k=>OOG[k]).filter(Bool
  return t}
 function crewQuarter(){const c=crewS(),o=oo(),out=[];
  for(const l of c.ld){if(l.rest>0){l.rest--;l.fat=Math.max(0,l.fat-1.5);l.y=`${l.m.nm} is resting`;continue}
-  const f=l.sk*(1-.16*l.fat)*cl(1.15-o.org/40,.45,1.1)*(l.push?1.5:1)*(c.cm&&c.cm!=l.m.id?1.15:1);l.y=crewYield(l,f);out.push(l.y);
+  const f=l.sk*Math.max(0,1-.16*l.fat)*cl(1.15-o.org/40,.45,1.1)*(l.push?1.5:1)*(c.cm&&c.cm!=l.m.id?1.15:1);l.y=f>0?crewYield(l,f):`${l.m.nm} is too exhausted to run the ${PRG[l.pr].n.toLowerCase()}`;out.push(l.y);
   l.fat=+(l.fat+.45+(l.push?.5:0)).toFixed(2);l.push=0;l.sk=+Math.min(.97,l.sk+.015).toFixed(3);l.loy=+cl(l.loy-.02,0,1).toFixed(2)}
  if(out.length)digest(out.join("; ")+".")}
 function crewLose(l,why){const c=crewS();c.ld.splice(c.ld.indexOf(l),1);if(c.cm==l.m.id)c.cm=0;c.hist.unshift({q:G.n.q,t:`${l.m.nm} left your ${PRG[l.pr].n.toLowerCase()}: ${why}`});c.hist.length=Math.min(c.hist.length,30);digest(`${l.m.nm} left your ${PRG[l.pr].n.toLowerCase()}: ${why}.`)}
@@ -134,6 +134,9 @@ function crewTick(){if(!crewOn())return;const c=G.me.crew;if(oo().org<3&&!(c&&c.
 function crewH(){if(!crewOn())return"";const c=G.me.crew||{ld:[],riv:null,hist:[]},mx=crewMax(),o=oo();
  const rows=PRGO.map((p,i)=>{const l=c.ld.find(x=>x.pr==p);
   if(l)return`<div class="row n" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none">${portrait(l.m,40)}</span><span><b>${PRG[p].n}</b> <small class="m">${esc(l.ar=="vet"?"veteran":l.ar=="fri"?"friend":"rising organizer")}</small><br>${esc(l.m.nm)} · <small class="m">${crewSk(l)}, ${crewLoy(l)}, ${crewFat(l)}${c.cm==l.m.id?" · campaign manager":""}</small><br><small class="m">${esc(l.y||PRG[p].d)}</small></span></span></div>`;
-  return`<div class="row n"><span><b>${PRG[p].n}</b><br><small class="m">${i<mx?"Open: ask someone to run it from the Stories tab.":"Opens when your volunteer organization is larger ("+[3,7,12,18][i]+"+ now "+Math.round(o.org)+")."}</small></span></div>`}).join("");
- const r=c.riv&&!c.riv.gone?c.riv:null;
- return`<div class="c"><h3>${ic("people",14)} Your crew</h3><p class="m" style="margin-top:0">Leaders run standing programs every quarter without using your schedule slots. Keep them busy, thanked and trusted, or they burn out, quarrel and leave.</p>${rows}${r?`<div class="row n"><span><b>Rival organizer</b><br>${esc(r.m.nm)} · <small class="m">${rivWord(r.str)}</small></span></div>`:""}${c.hist.length?`<p class="m" style="margin:8px 0 0"><small>${esc(c.hist[0].t)}</small></p>`:""}</div>`}
+  return`<div class="row n"><span><b>${PRG[p].n}</b><br><small class="m">${c.ld.length<mx?"No one runs it yet.":"Another leader needs a larger volunteer organization ("+[3,7,12,18][Math.min(3,c.ld.length)]+"+; now "+Math.round(o.org)+")."}</small></span></div>`}).join("");
+ const r=c.riv&&!c.riv.gone?c.riv:null,offers=c.cd&&c.ld.length<mx?c.cd.l.filter(x=>!c.ld.find(l=>l.pr==x.pr)):[],
+  offH=offers.length?`<h4 style="margin:12px 0 4px">Offers to lead a program</h4>`+offers.map(x=>`<div class="row n" style="align-items:flex-start;gap:10px"><span style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none">${portrait(x.m,40)}</span><span><b>${esc(x.m.nm)}</b> <small class="m">${esc(x.job)}</small><br><small class="m">Would run: ${PRG[x.pr].n.toLowerCase()} · ${crewSk(x)} · ${x.amb>.6?"ambitious":"content where they are"} · ${x.loy>.75?"loyal":"independent-minded"}</small></span></span><button class="s" onclick="crewHire(${x.m.id})">Ask (1 slot)</button></div>`).join(""):"";
+ return`<div class="c"><h3>${ic("people",14)} Your crew</h3><p class="m" style="margin-top:0">Leaders run standing programs every quarter without using your schedule slots. Keep them busy, thanked and trusted, or they burn out, quarrel and leave.</p>${rows}${offH}${r?`<div class="row n"><span><b>Rival organizer</b><br>${esc(r.m.nm)} · <small class="m">${rivWord(r.str)}</small></span></div>`:""}${c.hist.length?`<p class="m" style="margin:8px 0 0"><small>${esc(c.hist[0].t)}</small></p>`:""}</div>`}
+
+function crewHire(id){const s=sxOpen().find(x=>x.k=="out");if(!s){msg="Nothing to decide about the crew right now.";return render()}sxDo(s.id,"rc"+id)}

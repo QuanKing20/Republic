@@ -110,3 +110,6 @@ button:disabled{opacity:.55}
 .doc input.dft{background:#fffdf5!important;color:#1f1a10!important;border:1px solid #b9ab88!important}.doc input.dft::placeholder{color:#8a7f60;font-weight:400}
 button:disabled,button.big:disabled{opacity:1;background:#cfc7b0!important;color:#5a5136!important;border-color:#b9ab88!important;cursor:not-allowed;box-shadow:none!important}
 .pwold{margin-top:10px;border:1px solid #223046;border-radius:9px;background:#0f1722}.pwold summary{cursor:pointer;padding:9px 12px;color:#f1e7c6;font-weight:600}.pwold .pwr{padding:7px 12px}
+
+/* locked decision buttons: keep the reason readable (the button itself stays dimmed) */
+.case .dec button.lk{opacity:1;color:#8d97a8;background:#151c28;border-color:#263246}.case .dec button.lk small{color:#aab3c2;font-size:11.5px;margin-top:2px}
