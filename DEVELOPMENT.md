@@ -323,3 +323,9 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Bug found by the suite while adding these: `govTick` (other states' governors) retired a governor who had meanwhile become President, deleting the Presidency's `now` field. Fixed (`up` branch); `tests/ally.test.js` covers it. `tests/globals.test.js` now guards against two source files declaring the same global function (a `blocsOf` clash broke the contest engine).
 - Annual address (`exAddress`, `tests/address.test.js`): each January an executive may name one priority (a slot). It raises `G.sal` for the issue (read by the `pressure` and `issue` vote terms) and a year later the press reports whether a request, order or law on it followed (`adrKept`).
 - Portrait generation paused at the owner's request (about 60 of 100 bases made; they are in the build machine's scratch space and are not in the repository). Nothing in the game depends on them: with an empty library the drawn portraits are used. To resume, see `docs/research/portrait-ai.md`.
+
+## Session note (Session 1, backlog pass)
+- Fixed BL-001..010 and BL-018 (see `docs/BACKLOG.md` "Fixed"), plus the `elec.night` share above 100% (`shareOf` clamp). Regression tests in `tests/backlog.test.js`.
+- Portrait loader: five age stages and permanent chosen identities (`src/pface.js`, `src/menu.js`, `docs/research/portrait-identity.md`). No art integrated; the SDXL review sheets on `art-review/local-gpu` are unapproved.
+- Open: BL-011 (natural progression), BL-012 (repetition), BL-013..017 (accessibility, focus ring, tooltip, ticker, polish), BL-019..021.
+- PR #32: all checks green on `ebc4a8f`; the merge itself was blocked by the permission classifier, so it needs the owner (or an allow rule).
