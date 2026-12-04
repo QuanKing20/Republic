@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'Portrait-Lab-Factory'
+OUT_V6=ROOT/'Portrait-Lab-Factory-V6'
+V6_FIRST=9
 PREV=ROOT/'Portrait-Lab-Production'
 MODEL='stabilityai/stable-diffusion-xl-base-1.0'
 ADAPTER='h94/IP-Adapter'
@@ -48,7 +50,7 @@ EXISTING=[
 ]
 def band(age):return 0 if age<36 else 1 if age<50 else 2 if age<65 else 3 if age<80 else 4
 
-def catalog():
+def catalog_v5():
     rows=[dict(id=i,source=i,age=a,face=f,hair=h,color=c,clothing=o,expression=e,ref=r,seed=81000+k*197) for k,(i,a,f,h,c,o,e,r) in enumerate(EXISTING)]
     # Deterministic, varied descriptions of fictional people. No politics tied to appearance.
     tones=['fair freckled skin','pale skin','warm tan skin','olive skin','medium brown skin','deep brown skin','East Asian features, light skin','East Asian features, medium skin','South Asian features, warm brown skin','dark brown skin']
@@ -71,6 +73,52 @@ def catalog():
         rows.append(dict(id=f'cast{n:03d}',source=None,age=42,face=face,hair=hair,color=color,clothing=outfit,expression=exp,ref=1 if g=='woman' else (2 if 'brown skin' in tone else 0),seed=81000+n*197))
     return rows
 
+# V6 starts after the published V5 catalog. Preserve old IDs, seeds and descriptions.
+V6_STYLE='modern political oil painting, matte brushwork, neutral backdrop, chest-up, headroom'
+V6_NEG='cartoon, photo, glossy, antique clothing, vintage hairstyle, cropped head, full body, text, watermark, distorted face'
+
+def catalog():
+    old=catalog_v5()
+    rows=old[:96]
+    from collections import Counter
+    # A fresh deterministic RNG per identity; balanced choices favor underused traits
+    # instead of cycling the same three reference faces and round spectacles.
+    counts={k:Counter() for k in ('shape','hair','outfit','expression','build')}
+    tones=['fair freckled skin','pale skin','warm tan skin','olive skin','medium brown skin','deep brown skin','East Asian features, light skin','East Asian features, medium skin','South Asian features, warm brown skin','dark brown skin']
+    shapes=['round full face','square jaw, broad nose','long narrow face','wide-set eyes, oval face','angular cheekbones','soft heart-shaped face','broad forehead, small chin','strong jaw, long face','heavy brows, wide cheeks','asymmetric smile, strong nose','rounded jaw, small nose','high cheekbones, hooded eyes']
+    builds=['slender build','average build','stocky build','fuller cheeks, broad shoulders','lean face, narrow shoulders','full face, thick neck']
+    clothes=['navy suit, pale blue shirt','charcoal suit, white shirt','cobalt blazer','light gray blazer','burgundy blazer','navy knit jacket','cream jacket','forest green blazer','black blazer','blue open-collar shirt','modern denim jacket','maroon sweater','light blue blazer','gray business-casual jacket','plum blazer']
+    expressions=['warm smile','reserved expression','focused expression','gentle smile','confident expression','thoughtful expression','neutral expression','broad smile']
+    women=['natural coils','braided updo','straight shoulder-length hair','short pixie','low ponytail','long waves','asymmetric bob','short natural curls','sleek bun','locs tied back','layered bob']
+    men=['modern side part','short textured crop','close-cropped hair','wavy hair','bald','buzz cut','short twists','short natural coils','receding hairline','neat locs','crew cut']
+    def choose(rng,k,values):
+        least=min(counts[k][v] for v in values)
+        v=rng.choice([v for v in values if counts[k][v]==least])
+        counts[k][v]+=1
+        return v
+    for n in range(97,301):
+        rng=random.Random(104729*n+20261206)
+        g='woman' if n%2 else 'man'
+        tone=tones[(n//2)%len(tones)]
+        shape=choose(rng,'shape',shapes)
+        hair=choose(rng,'hair',women if g=='woman' else men)
+        build=choose(rng,'build',builds)
+        outfit=choose(rng,'outfit',clothes)
+        expression=choose(rng,'expression',expressions)
+        # Approximately one quarter of new anchors wear glasses; alternate frame styles.
+        glasses=n%8 in (1,4)
+        eyewear=rng.choice(['thin rectangular glasses','subtle oval glasses','modern square glasses']) if glasses else ''
+        beard=rng.choice(['clean shaven','clean shaven','short beard','trimmed mustache','light stubble']) if g=='man' else ''
+        color=rng.choice(['black','dark brown','brown','auburn','blond'] if tone.startswith(('fair','pale')) else ['black','dark brown','brown'])
+        if hair=='bald':color='black'
+        face=', '.join(x for x in (g,tone,shape,eyewear,beard) if x)
+        rows.append(dict(id=f'cast{n:03d}',source=None,age=42,face=face,hair=hair,color=color,clothing=outfit,expression=expression,ref=1 if g=='woman' else (2 if 'brown skin' in tone else 0),seed=81000+n*197,design_version=6,glasses=glasses,build=build,shape=shape))
+    assert len(rows)==300 and len({p['id'] for p in rows})==300
+    return rows
+
+def versioned_out(batch):
+    return (OUT_V6 if batch>=V6_FIRST else OUT)/f'batch-{batch:02d}'
+
 def hair_at(p,age):
     if p['hair']=='bald':return 'bald head'
     col=p['color'];style=p['hair'].replace('dark curls','short curls')
@@ -84,6 +132,10 @@ def age_prompt(p,age,editing=False):
     beard=''
     if any(x in p['face'] for x in ('beard','mustache','stubble')):
         beard=', white facial hair' if age>=80 else ', graying facial hair' if age>=65 else ', natural-color facial hair'
+    if p.get('design_version')==6:
+        if editing:
+            return f'{age}-year-old {p["face"]}, {hair_at(p,age)}{beard}, {cue}, same identity, same clothing, matte painted portrait'
+        return f'{age}-year-old {p["face"]}, {hair_at(p,age)}, {p["build"]}, {p["clothing"]}, {p["expression"]}, {V6_STYLE}'
     if editing:
         return f'{age}-year-old {p["face"]}, {hair_at(p,age)}{beard}, {cue}, same identity, matte oil painting, taupe backdrop'
     return f'{age}-year-old {p["face"]}, {hair_at(p,age)}, {p["clothing"]}, {p["expression"]}, {STYLE}'
@@ -96,6 +148,15 @@ def age_negative(age):
     if age==28:return NEG+', elderly face, age wrinkles, gray or silver hair'
     if age>=72:return NEG+', youthful skin, artificially dyed hair'
     return NEG
+
+def negative_for(p,age,editing=False):
+    if p.get('design_version')!=6:
+        return age_negative(age) if editing else NEG
+    neg=V6_NEG
+    if not p['glasses']:neg+=', glasses, spectacles'
+    if editing and age==28:neg+=', elderly face, gray hair, deep wrinkles'
+    if editing and age>=72:neg+=', youthful skin, dyed hair'
+    return neg
 
 def check_prompt(pipe,prompt,negative=NEG):
     for tok in (pipe.tokenizer,pipe.tokenizer_2):
@@ -187,10 +248,10 @@ def render_many(groups,offline,limit,complete):
         pipe=load_pipe(False,offline);pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,.30,0.0]}})
         try:
             for p,out in base:
-                temp_guard(limit);age=AGES[band(p['age'])];prompt=age_prompt(p,age);check_prompt(pipe,prompt)
+                temp_guard(limit);age=AGES[band(p['age'])];prompt=age_prompt(p,age);negative=negative_for(p,age);check_prompt(pipe,prompt,negative)
                 print(f'Base {p["id"]} -> {age}',flush=True)
                 with torch.inference_mode():
-                    im=pipe(prompt=prompt,negative_prompt=NEG,ip_adapter_image=refs[p['ref']],width=768,height=960,num_inference_steps=32,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed'])).images[0]
+                    im=pipe(prompt=prompt,negative_prompt=negative,ip_adapter_image=refs[p['ref']],width=768,height=960,num_inference_steps=32,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed'])).images[0]
                 save_image(im,raw_path(p,age,out));progress('base',p,age)
         finally:
             del pipe;gc.collect();torch.cuda.empty_cache()
@@ -200,7 +261,7 @@ def render_many(groups,offline,limit,complete):
         for rows,out,batch in groups:
             print(f'Batch {batch:02d}: {len(jobs[batch])} age renders remaining',flush=True)
             for p,age in jobs[batch]:
-                temp_guard(limit);prompt=age_prompt(p,age,True);negative=age_negative(age);check_prompt(pipe,prompt,negative);strength=age_strength(p['age'],age)
+                temp_guard(limit);prompt=age_prompt(p,age,True);negative=negative_for(p,age,True);check_prompt(pipe,prompt,negative);strength=age_strength(p['age'],age)
                 # Modestly relax reference strength for very large age changes; retain the established style.
                 scale=.25 if abs(p['age']-age)>=30 else .35
                 pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,scale,0.0]}})
@@ -238,12 +299,49 @@ def frame(im,boxes):
     im.thumbnail((640,800),Image.Resampling.LANCZOS)
     return im,flags,crop
 
+def anchor_screen(rows,out,batch,cascade):
+    # Lightweight local HOG similarity: triage visually repetitive fictional faces.
+    # No biometric recognition model, downloads, or automatic acceptance/rejection.
+    import cv2,numpy as np
+    from PIL import Image
+    hog=cv2.HOGDescriptor((64,64),(16,16),(8,8),(8,8),9)
+    def descriptor(path):
+        try:
+            with Image.open(path) as im:
+                gray=cv2.cvtColor(np.asarray(im.convert('RGB')),cv2.COLOR_RGB2GRAY)
+            boxes=cascade.detectMultiScale(gray,scaleFactor=1.1,minNeighbors=5,minSize=(45,45))
+            if len(boxes)!=1:return None
+            x,y,w,h=map(int,boxes[0]);face=gray[y:y+h,x:x+w]
+            small=cv2.equalizeHist(cv2.resize(face,(64,64),interpolation=cv2.INTER_AREA))
+            v=hog.compute(small).reshape(-1)
+            norm=float(np.linalg.norm(v))
+            return v/norm if norm>0 else None
+        except (OSError,ValueError,cv2.error):
+            return None
+    paths={}
+    for root in (OUT,OUT_V6):
+        for p in sorted(root.glob('batch-*/raw/*-42.png')):
+            try:b=int(p.parent.parent.name.split('-')[-1])
+            except ValueError:continue
+            if b<=batch:paths[p.stem.rsplit('-',1)[0]]=p
+    vectors={k:descriptor(p) for k,p in paths.items()}
+    result={}
+    for p in rows:
+        i=p['id'];v=vectors.get(i)
+        if v is None:
+            result[i]={'status':'not screened: no unique detected face','nearest':[]}
+            continue
+        candidates=sorted(((float(np.dot(v,w)),k) for k,w in vectors.items() if k!=i and w is not None),reverse=True)[:3]
+        result[i]={'status':'heuristic review only','nearest':[{'id':k,'score':round(score,4)} for score,k in candidates]}
+    return {'method':'equalized grayscale face HOG cosine; uncalibrated, not identity verification','anchors_available':len(paths),'anchors_screened':sum(v is not None for v in vectors.values()),'results':result}
+
 def review(rows,out,batch):
     from PIL import Image,ImageDraw
     import cv2,numpy as np
     cascade=cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_frontalface_default.xml')
     if cascade.empty():raise RuntimeError('OpenCV face detector missing; use the previously installed OpenCV 4.12.')
     results=[];sheets=[]
+    screening=anchor_screen(rows,out,batch,cascade) if batch>=V6_FIRST else None
     for p in rows:
         for age in AGES:
             name=f"{p['id']}-{age}";path=out/'raw'/(name+'.png')
@@ -251,7 +349,8 @@ def review(rows,out,batch):
                 im=img.convert('RGB');gray=cv2.cvtColor(np.asarray(im),cv2.COLOR_RGB2GRAY)
                 boxes=cascade.detectMultiScale(gray,scaleFactor=1.1,minNeighbors=5,minSize=(45,45))
                 im,flags,crop=frame(im,boxes);im.save(out/'framed'/(name+'.webp'),quality=86,method=6)
-            results.append(dict(id=p['id'],target_age=age,original_age=p['age'],anchor=age==AGES[band(p['age'])],flags=flags,crop=crop,status='unreviewed',strength=None if age==AGES[band(p['age'])] else age_strength(p['age'],age)))
+                geometry=None if len(boxes)!=1 else dict(face_width=round(float(boxes[0][2])/768,3),face_center_x=round(float(boxes[0][0]+boxes[0][2]/2)/768,3),face_top=round(float(boxes[0][1])/960,3))
+            results.append(dict(id=p['id'],target_age=age,original_age=p['age'],anchor=age==AGES[band(p['age'])],flags=flags,crop=crop,status='unreviewed',geometry=geometry,strength=None if age==AGES[band(p['age'])] else age_strength(p['age'],age)))
     for page in range(math.ceil(len(rows)/3)):
         group=rows[page*3:page*3+3];sheet=Image.new('RGB',(1250,36+len(group)*338),(32,29,25));d=ImageDraw.Draw(sheet)
         d.text((12,10),f'Republic | batch {batch:02d} | age targets only | original anchor marked *',fill='#eadac4')
@@ -265,6 +364,10 @@ def review(rows,out,batch):
                 d.text((x+5,y+303),label,fill='#eadac4')
         dest=out/'sheets'/f'cast-{page+1:02d}.jpg';sheet.save(dest,quality=88);sheets.append(dest)
     meta=dict(published_utc=datetime.now(timezone.utc).isoformat(),status='Unreviewed artwork; face detector does not verify age, identity or style. Do not merge.',model=MODEL,adapter=WEIGHT,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),batch=batch,planned_catalog_size=300,identities=rows,age_targets=AGES,images=results,sheets=[p.name for p in sheets],flagged=sum(bool(a['flags']) for a in results))
+    if screening is not None:
+        meta['factory_version']=6
+        meta['similarity_screen']=screening
+        meta['design_summary']={'glasses_requested':sum(p['glasses'] for p in rows),'unique_wardrobes':len({p['clothing'] for p in rows}),'unique_shapes':len({p['shape'] for p in rows}),'unique_builds':len({p['build'] for p in rows})}
     (out/'manifest.json').write_text(json.dumps(meta,indent=2),encoding='utf-8')
     cards=''.join(f'<h2>{p.stem}</h2><img src="sheets/{p.name}">' for p in sheets)
     (out/'Review.html').write_text('<!doctype html><meta charset="utf-8"><title>Republic cast review</title><style>body{background:#201d19;color:#eadac4;font:16px Georgia;max-width:1280px;margin:30px auto}img{width:100%}</style><h1>Republic cast review</h1><p>Unreviewed; age targets not verified. * original anchor.</p>'+cards,encoding='utf-8')
@@ -278,7 +381,7 @@ def git(root,*args,capture=False):
 
 
 def publish(out,sheets,batch,remote=REMOTE):
-    folder=f'review-v5/batch-{batch:02d}'
+    folder=f'review-v{6 if batch>=V6_FIRST else 5}/batch-{batch:02d}'
     with tempfile.TemporaryDirectory(prefix='republic-factory-') as td:
         root=Path(td);git(root,'init','-b',BRANCH);git(root,'remote','add','origin',remote)
         existing=git(root,'ls-remote','--heads','origin','refs/heads/'+BRANCH,capture=True)
@@ -313,6 +416,7 @@ def main():
     ap.add_argument('--batch',type=int,default=1,choices=range(1,26))
     ap.add_argument('--through',type=int,choices=range(1,26),help='Last batch inclusive; default is --batch only')
     ap.add_argument('--offline',action='store_true');ap.add_argument('--online',action='store_true')
+    ap.add_argument('--plan-only',action='store_true',help='Print and validate planned specs without rendering or publishing')
     ap.add_argument('--publish-only',action='store_true');ap.add_argument('--local-only',action='store_true')
     ap.add_argument('--max-temp',type=int,default=0,help='Optional pause between images; 0 disables software cooling pauses')
     a=ap.parse_args()
@@ -321,7 +425,15 @@ def main():
     if last<a.batch:ap.error('--through must be at least --batch')
     if a.online and a.offline:ap.error('choose either --online or --offline')
     all_rows=catalog()
-    groups=[(all_rows[(b-1)*12:b*12],OUT/f'batch-{b:02d}',b) for b in range(a.batch,last+1)]
+    groups=[(all_rows[(b-1)*12:b*12],versioned_out(b),b) for b in range(a.batch,last+1)]
+    if a.plan_only:
+        if all_rows[:96]!=catalog_v5()[:96]:raise RuntimeError('Legacy catalog changed')
+        if any(p.get('design_version')!=6 for p in all_rows[96:]):raise RuntimeError('V6 catalog missing')
+        for rows,out,batch in groups:
+            print(f'PLAN batch {batch:02d} -> {out}',flush=True)
+            for p in rows:print(p['id'],age_prompt(p,42),flush=True)
+        print('PLAN COMPLETE: no images generated or published',flush=True)
+        return
     print(f'Production queue: batches {a.batch:02d}-{last:02d}; {sum(len(r) for r,_,_ in groups)} identities',flush=True)
     for rows,out,batch in groups:prepare(rows,out)
     # One worker serializes Git pushes; CPU export overlaps the next GPU batch.
