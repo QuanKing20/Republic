@@ -1,0 +1,852 @@
+{
+  "published_utc": "2026-12-04T21:36:12.878770+00:00",
+  "status": "Unreviewed artwork; face detector does not verify age, identity or style. Do not merge.",
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "adapter": "ip-adapter-plus_sdxl_vit-h.safetensors",
+  "script_sha256": "c071f6511c833faec3a06fb291ace3786dfa18bf44ea2f46f7eac69facda14e2",
+  "batch": 4,
+  "planned_catalog_size": 300,
+  "identities": [
+    {
+      "id": "cast037",
+      "source": null,
+      "age": 42,
+      "face": "woman, South Asian features, warm brown skin, narrow face, prominent nose",
+      "hair": "straight bob",
+      "color": "brown",
+      "clothing": "navy blazer",
+      "expression": "gentle smile",
+      "ref": 1,
+      "seed": 88289
+    },
+    {
+      "id": "cast038",
+      "source": null,
+      "age": 42,
+      "face": "man, dark brown skin, broad forehead, small chin, short beard",
+      "hair": "buzz cut",
+      "color": "black",
+      "clothing": "rust-colored jacket",
+      "expression": "friendly smile",
+      "ref": 2,
+      "seed": 88486
+    },
+    {
+      "id": "cast039",
+      "source": null,
+      "age": 42,
+      "face": "woman, dark brown skin, square jaw, broad nose, round glasses",
+      "hair": "straight bob",
+      "color": "dark brown",
+      "clothing": "navy blazer",
+      "expression": "quiet confidence",
+      "ref": 1,
+      "seed": 88683
+    },
+    {
+      "id": "cast040",
+      "source": null,
+      "age": 42,
+      "face": "man, fair freckled skin, square jaw, broad nose, round glasses",
+      "hair": "wavy hair",
+      "color": "dark brown",
+      "clothing": "slate blue jacket",
+      "expression": "serious expression",
+      "ref": 0,
+      "seed": 88880
+    },
+    {
+      "id": "cast041",
+      "source": null,
+      "age": 42,
+      "face": "woman, fair freckled skin, long face, strong jaw",
+      "hair": "hair tied back",
+      "color": "blond",
+      "clothing": "slate blue jacket",
+      "expression": "gentle smile",
+      "ref": 1,
+      "seed": 89077
+    },
+    {
+      "id": "cast042",
+      "source": null,
+      "age": 42,
+      "face": "man, pale skin, narrow face, prominent nose, short beard",
+      "hair": "short curls",
+      "color": "brown",
+      "clothing": "muted teal jacket",
+      "expression": "friendly smile",
+      "ref": 0,
+      "seed": 89274
+    },
+    {
+      "id": "cast043",
+      "source": null,
+      "age": 42,
+      "face": "woman, pale skin, square jaw, broad nose, round glasses",
+      "hair": "short coils",
+      "color": "brown",
+      "clothing": "burgundy jacket",
+      "expression": "serious expression",
+      "ref": 1,
+      "seed": 89471
+    },
+    {
+      "id": "cast044",
+      "source": null,
+      "age": 42,
+      "face": "man, warm tan skin, round face, full cheeks, thin glasses",
+      "hair": "short curls",
+      "color": "dark brown",
+      "clothing": "black suit",
+      "expression": "thoughtful expression",
+      "ref": 0,
+      "seed": 89668
+    },
+    {
+      "id": "cast045",
+      "source": null,
+      "age": 42,
+      "face": "woman, warm tan skin, heart-shaped face, soft jaw, round glasses",
+      "hair": "short pixie cut",
+      "color": "dark brown",
+      "clothing": "gray blazer",
+      "expression": "friendly smile",
+      "ref": 1,
+      "seed": 89865
+    },
+    {
+      "id": "cast046",
+      "source": null,
+      "age": 42,
+      "face": "man, olive skin, angular cheeks, deep-set eyes, round glasses, clean shaven",
+      "hair": "bald",
+      "color": "black",
+      "clothing": "slate blue jacket",
+      "expression": "quiet confidence",
+      "ref": 0,
+      "seed": 90062
+    },
+    {
+      "id": "cast047",
+      "source": null,
+      "age": 42,
+      "face": "woman, olive skin, round face, full cheeks",
+      "hair": "shoulder-length waves",
+      "color": "dark brown",
+      "clothing": "gray blazer",
+      "expression": "reserved expression",
+      "ref": 1,
+      "seed": 90259
+    },
+    {
+      "id": "cast048",
+      "source": null,
+      "age": 42,
+      "face": "man, medium brown skin, narrow face, prominent nose, thin glasses",
+      "hair": "wavy hair",
+      "color": "black",
+      "clothing": "charcoal suit",
+      "expression": "composed expression",
+      "ref": 2,
+      "seed": 90456
+    }
+  ],
+  "age_targets": [
+    28,
+    42,
+    57,
+    72,
+    85
+  ],
+  "images": [
+    {
+      "id": "cast037",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast037",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast037",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast037",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast037",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast038",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast038",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast038",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast038",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast038",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast039",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast039",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast039",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast039",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": [
+        62,
+        8,
+        682,
+        783
+      ],
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast039",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": [
+        52,
+        0,
+        707,
+        819
+      ],
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast040",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 3 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast040",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast040",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast040",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast040",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast041",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": [
+        0,
+        67,
+        658,
+        889
+      ],
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast041",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": [
+        0,
+        63,
+        665,
+        894
+      ],
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast041",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": [
+        0,
+        56,
+        685,
+        912
+      ],
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast041",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": [
+        0,
+        54,
+        682,
+        906
+      ],
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast041",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": [
+        0,
+        57,
+        670,
+        895
+      ],
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast042",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast042",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast042",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast042",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast042",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast043",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast043",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast043",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "face detector: 2 faces; manually review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast043",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast043",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast044",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast044",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast044",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast044",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast044",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast045",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast045",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast045",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast045",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast045",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast046",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast046",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast046",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast046",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast046",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast047",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast047",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast047",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast047",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast047",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    },
+    {
+      "id": "cast048",
+      "target_age": 28,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast048",
+      "target_age": 42,
+      "original_age": 42,
+      "anchor": true,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": null
+    },
+    {
+      "id": "cast048",
+      "target_age": 57,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.52
+    },
+    {
+      "id": "cast048",
+      "target_age": 72,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.64
+    },
+    {
+      "id": "cast048",
+      "target_age": 85,
+      "original_age": 42,
+      "anchor": false,
+      "flags": [
+        "tight face or insufficient headroom; review"
+      ],
+      "crop": null,
+      "status": "unreviewed",
+      "strength": 0.72
+    }
+  ],
+  "sheets": [
+    "cast-01.jpg",
+    "cast-02.jpg",
+    "cast-03.jpg",
+    "cast-04.jpg"
+  ],
+  "flagged": 23
+}
