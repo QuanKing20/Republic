@@ -35,3 +35,16 @@ test("it fades into a cold war if nobody acts, and the mark is cleared at the en
   assert.equal(g.run(`sxOpen().some(x=>x.id==${s})`), false, "the story ended"); assert.equal(g.run(`who(${id}).rv`), 0, "the rival mark is cleared");
   assert.match(g.run(`G.sx.st.find(x=>x.id==${s}).log.map(l=>l.t).join(" ")`), /cold war/);
 });
+
+// Election results: every total is attributed to its candidate, the winner is named first, and a presidential result never leads with the loser's numbers.
+test("election result lines attribute every total to its candidate and lead with the winner", () => {
+  const g = game();
+  const line = g.run(`(()=>{const D={nm:'Ann Day',p:'D'},R={nm:'Bob Roe',p:'R'},I={nm:'Cy Lee',p:'I'};
+   const st=id=>({V:{D:id=='OH'?.48:.30,R:id=='OH'?.5:.45,I:id=='OH'?.02:.25}});
+   const r={ev:{D:100,R:300,I:138},st:{OH:st('OH'),TX:st('TX')},V:{D:.3,R:.45,I:.25}};
+   return ctLine({k:'pres',nom:{D,R:R},ind:I},r)})()`);
+  assert.match(line, /^Bob Roe \(R\) 300 electoral votes and [\d.]+% of the vote; Cy Lee \(independent\) 138 electoral votes/, line);
+  assert.ok(line.indexOf("Ann Day") > line.indexOf("Cy Lee"), "ordered by electoral votes: " + line);
+  const gov = g.run(`ctLine({k:'gov',nom:{D:{nm:'A',p:'D'},R:{nm:'B',p:'R'}}},{V:{D:.46,R:.54,I:0}})`);
+  assert.equal(gov, "B (R) 54.0% of the vote; A (D) 46.0% of the vote");
+});

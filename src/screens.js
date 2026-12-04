@@ -23,6 +23,44 @@ function statusOf(b){const C=b.cm&&G.cm[b.ch]?cmte(b.ch,b.cm):null,chair=C?who(C
  if(b.st=="dead")return b.why||"Failed.";if(b.st=="law")return"Became law.";if(b.st=="exec")return"Awaiting the signature.";if(b.st=="conference")return"A conference committee will reconcile the two versions.";
  if(b.st=="calendar")return b.fv&&b.fv>G.n.q?`A floor vote is set for next quarter.`:b.idle?"No momentum: the leader sees no urgency. Press the bill.":b.cal>0?leaderWhy(b):"Awaiting scheduling by the leader.";
  if(b.hd&&!b.hn)return`Hearing set for ${qlab(b.hd)}; choose your witnesses now.`;if(!b.hn)return b.ix?`No momentum: Chair ${chair.nm} has not scheduled a hearing because you have not pressed it.`:b.hs?`Chair ${chair.nm} (${chair.p}) has declined to schedule a hearing.`:"Awaiting the chair.";return"Markup is next; committee members are weighing objections."}
+// "Where it stands and what to do next" for the player's own bills and executive requests: the blocker, the count, the objections members actually cite, and the
+// most useful move available now. Pure: reads state, creates nothing, uses no random numbers.
+function objTally(M,b,P,raw){const bb=bv(b,P),c={};for(const m of M){if(m.P)continue;const parts=[];const v=V(m,bb,parts);if(v>=0)continue;const neg=parts.filter(p=>p[1]<-.1&&p[0]!="ideo"&&p[0]!="noise").sort((a,z)=>a[1]-z[1])[0];if(neg&&neg[2]){const t=raw?String(neg[2]):String(neg[2]).replace(/^their /,"");c[t]=(c[t]||0)+1}}
+ return Object.entries(c).sort((a,z)=>z[1]-a[1]).slice(0,2)}
+function pathOf(b){const ch=b.ch,C=b.cm&&G.cm[ch]?cmte(ch,b.cm):null,P=b.ver[ch]||b.p,me=pch()==ch,L=[],nx=[];
+ const whoN=m=>`${m.nm} (${m.p})`,more=n=>n==1?"1 more vote":n+" more votes";
+ if(b.st=="committee"&&C){const chair=who(C.chair),M=C.mem.map(who).filter(Boolean),need=Math.floor(M.length/2)+1;
+  if(!b.hn&&!b.hd){
+   if(chair&&chair.P)nx.push("You chair this committee: open the bill and schedule the hearing yourself.");
+   else if(chair&&!chairOK(chair,b,0)&&!b.fast){const acc=amendOpts(b,P).find(a=>chairOK(chair,{...b,ver:{...b.ver,[ch]:a.fn(P)}},0)),op=objTally([chair],b,P,1)[0];
+    L.push(`Chair ${whoN(chair)} will not hear it${chair.p!=b.sp.p?", because it comes from the other party":""}${op?`: ${op[0]}`:""}.`);
+    nx.push(acc?`A change the chair would accept: ${acc.d}${acc.kind=="strike"?" You would lose that provision.":""}`:"No single amendment wins the chair over yet.");nx.push(`Talk to the chair: a chair\u2019s view of you and of the bill decides whether it is heard. If it is never heard it dies in ${Math.max(1,9-(b.age||0))} quarter${9-(b.age||0)==1?"":"s"}.`)}
+   else if((b.att||0)<.3&&chair&&chair.rel<25)nx.push("The chair would hear it, but nobody is pushing: momentum is fading. Talk to the chair or committee members, or rally support.");
+   else nx.push("The chair is willing. A hearing should be set within a quarter.")}
+  else if(b.hd&&!b.hn)nx.push(`Hearing set for ${qlab(b.hd)}. Choose your witnesses: testimony moves members, and a claim your own projections do not support can backfire.`);
+  else{const y=yesN(M,b,P);L.push(`Committee count: ${y} Yea of ${M.length} (${need} needed).`);if(y>=need)nx.push("The committee has the votes. Markup is next; keep an eye on the deals you promised.");else{const ob=objTally(M,b,P);if(ob.length)L.push(`Most cited objections: ${ob.map(x=>`“${x[0]}” (${x[1]})`).join("; ")}.`);const best=amendOpts(b,P).map(a=>({a,n:yesN(M,b,a.fn(P))})).sort((x,z)=>z.n-x.n)[0];
+    nx.push(`You need ${more(need-y)}.${best&&best.n>y?` Offering this would bring the count to ${best.n}: ${best.a.d}`:""} Talk to the swing members: they will tell you what it would take.`)}}}
+ else if(b.st=="calendar"){const ld=G.ld[ch],M=members(ch),w=whipN(b,ch);L.push(`Floor count: ${w.y} lean Yea of ${w.tot} (${w.need} needed; ${w.u} within a hair of the line).`);
+  if(b.fv&&b.fv>G.n.q)nx.push("A floor vote is set for next quarter. Check your promises and whip the swing members now.");
+  else{if(!b.sched)L.push(`Not yet scheduled: ${leaderWhy(b).replace(/^[A-Z]/,c=>c)}`);
+   if(w.y<w.need){const ob=objTally(M,b,P);if(ob.length)L.push(`Most cited objections: ${ob.map(x=>`“${x[0]}” (${x[1]})`).join("; ")}.`);nx.push(`You are short by ${more(w.need-w.y)}. Work the swing members or offer an amendment; leaders do not schedule a bill that will fail.`)}
+   else nx.push(me&&ld&&ld.lead!=0?"You have the votes. Press the leader to schedule it, or file a discharge petition if the leadership stalls.":"You have the votes. The leader should schedule it soon.")}}
+ else if(b.st=="exec")nx.push(`It has passed both chambers and awaits the ${b.lvl=="F"?"President":"Governor"}’s signature.`);
+ else if(b.st=="conference")nx.push("The chambers passed different versions. A conference committee will reconcile them; there is little left for you to do but keep your promises.");
+ return{L,nx}}
+function pathH(b){if(!(b.st=="committee"||b.st=="calendar"||b.st=="exec"||b.st=="conference"))return"";let r;try{r=pathOf(b)}catch(e){return""}
+ return`<div class="path"><small class="pk">Where it stands</small>${r.L.map(t=>`<div>${esc(t)}</div>`).join("")}${r.nx.length?`<small class="pk">Next step</small>${r.nx.map(t=>`<div class="nx">${esc(t)}</div>`).join("")}`:""}</div>`}
+// The executive desk for a bill awaiting the player's signature: who carried it, how it passed against the override threshold, promises tied to it, and what the
+// decision will cost or earn with the people who worked on it. Pure; uses no random numbers.
+function deskH(b){const f=b.lvl=="F",L=[],xs=[];
+ const sp=b.sp&&b.sp.id?who(b.sp.id):null;
+ if(sp&&!b.req)L.push(`Carried by ${sp.nm} (${sp.p}). Signing it earns their goodwill; a veto will be remembered.`);else if(b.req)L.push(`Your own request, carried by ${sp?sp.nm:"the leadership"}.`);
+ for(const c of chs(f)){const r=[...(b.rc||[])].reverse().find(x=>x.ch==c&&x.kind!="override");if(!r)continue;
+  const[a,d,bs]=ovRule(c),len=r.y+r.n+(r.p||0)+(r.nv||0),need=bs=="p"?Math.ceil((r.y+r.n)*a/d):(a==1?Math.floor(len/2)+1:Math.ceil(len*a/d)),ok=bs=="p"?r.y*d>=(r.y+r.n)*a:r.y>=need;
+  xs.push(`${CHN[c]}: ${r.y} Yea, ${r.n} Nay; ${ok?"enough to override a veto":`${need-r.y} short of overriding a veto`}`)}
+ if(xs.length)L.push(`Passed: ${xs.join(" · ")}. A veto needs ${ovLab(chs(f)[0])} in each chamber to be overridden.`);
+ const pr=G.dl.filter(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id);for(const d of pr){const m=who(d.mid);L.push(`You promised ${m?m.nm:"a member"} you would sign it. Vetoing breaks your word.`)}
+ if(!L.length)return"";return`<div class="path"><small class="pk">On your desk</small>${L.map(t=>`<div>${esc(t)}</div>`).join("")}</div>`}
 function witPanel(b){const V0=b.ver[b.ch]||b.p,c=witCands(b,V0);b.wit=b.wit||[];
  return`<div class="n"><b>Choose your witnesses</b> <small>(up to three; the chair adds one more)</small>${c.map(w=>`<label class="wt"><input type="checkbox" ${b.wit.includes(w.id)?"checked":""} onchange="setWit(${b.id},'${w.id}')"> <b>${esc(w.nm)}</b> <small>${w.side>0?"▲ for":w.side<0?"▼ against":"● neutral"} · ${esc(w.sup)}</small><br><small>${esc(w.say)}</small></label>`).join("")}${b.wit.length?"":"<p class='m'>If you choose none, your staff picks one advocate, the budget office, and one critic.</p>"}</div>`}
 function swing(b){const ch=b.ch,C=b.cm&&G.cm[ch]?cmte(ch,b.cm):null,M=b.st=="committee"&&C?C.mem.map(who).filter(Boolean):members(ch),bb=bv(b,b.ver[ch]||b.p);return M.filter(m=>!m.P).map(m=>({m,v:V(m,bb)})).filter(x=>x.v<.3&&x.v>-.9).sort((a,c)=>Math.abs(a.v-.05)-Math.abs(c.v-.05)).slice(0,6)}
@@ -46,7 +84,7 @@ function bCard(b){const ch=b.ch,pl=pch(),mine=b.sp.id==0&&!b.req,C=b.cm&&G.cm[ch
  const open=G.foc==b.id||(mine&&G.foc==null&&false),att=mine?Math.round((b.att||0)*100):null;
  return`<div class="bc p${b.sp.p}"><div class="row"><span class="pf" style="gap:10px">${portrait(who(b.sp.id)||G.me,34)}<b>${esc(b.t)}</b></span><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":nmOf(b.sp.id)+" ("+b.sp.p+")"}${b.req?" · executive request":""}${b.cm?" · "+cmName(b.cm):""}</small></div>
 ${stages(b)}<small class="m">${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}.</small><p class="st">${esc(statusOf(b))}${mine&&(b.st=="committee"||b.st=="calendar")?` <span class="mo ${att>=55?"hi":att>=30?"mid":"lo"}" title="Momentum fades each quarter unless you work the bill.">momentum ${att>=55?"strong":att>=30?"fair":"fading"}</span>`:""}</p>
-<div>${B.join(" ")}</div>${mine&&(b.st=="committee"||b.st=="calendar")?`<button class="${open?"":"s"}" onclick="focusBill(${b.id})">${open?"Close campaign":"Run the campaign"}</button>${open?campaign(b):""}`:""}${histH(b)}</div>`}
+${mine||b.req?pathH(b):""}${b.st=="exec"&&G.off==(b.lvl=="F"?2:1)?deskH(b):""}<div>${B.join(" ")}</div>${mine&&(b.st=="committee"||b.st=="calendar")?`<button class="${open?"":"s"}" onclick="focusBill(${b.id})">${open?"Close campaign":"Run the campaign"}</button>${open?campaign(b):""}`:""}${histH(b)}</div>`}
 function convoH(){const cv=G.cv;if(!cv)return"";const m=who(cv.mid),b=G.bills.find(x=>x.id==cv.bid);if(!m||!b){G.cv=null;return""}
  const P=b.ver[b.ch]||b.p,v=V(m,bv(b,P)),lean=v>.3?"leaning yes":v>-.1?"undecided":v>-.6?"leaning no":"firmly opposed",pct=cl((v+1.2)/2.4,0,1)*100,
  bub=l=>{const me=l.startsWith("You: "),npc=l.startsWith(m.nm+": "),t=me?l.slice(5):npc?l.slice(m.nm.length+2):l;return me||npc?`<div class="bub ${me?"me":""}"><span class="who">${esc(me?G.me.nm:m.nm)}</span>${esc(t)}</div>`:`<p class="m" style="text-align:center;font-style:italic">${esc(t)}</p>`};

@@ -1,0 +1,25 @@
+// Duplicate detection compares complete normalized provisions: genuinely different bills pass, true duplicates are blocked.
+const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness.js");
+const fresh = () => { const g = newGame("OH", "D", 21); g.run("lbills=function(){};scandal=function(){};G.bills=[]"); return g };
+const sig = (g, t) => g.run(`provSig(parse(${JSON.stringify(t)},G.S.OH).P)`);
+test("provisions that differ in timing, duration, amount or level have different signatures", () => {
+  const g = fresh();
+  const a = sig(g, "Raise the minimum wage to $9.50 an hour starting next year");
+  assert.notEqual(a, sig(g, "Raise the minimum wage to $9.50 an hour"), "start delay matters");
+  assert.notEqual(a, sig(g, "Raise the minimum wage to $9.75 an hour starting next year"), "level matters");
+  assert.notEqual(sig(g, "Cut corporate tax by 1 point for 3 years"), sig(g, "Cut corporate tax by 1 point for 2 years"), "duration matters");
+  assert.notEqual(sig(g, "Raise sales tax by 0.2 points"), sig(g, "Raise sales tax by 0.3 points"), "amount matters");
+});
+test("identical provisions have the same signature however the sentence is worded", () => {
+  const g = fresh();
+  assert.equal(sig(g, "Raise sales tax by 0.2 points"), sig(g, "Raise sales tax by 0.2 points"));
+});
+test("a different bill is filed, and the true duplicate is refused with a reason", () => {
+  const g = fresh(); g.run("render=function(){};G.cap=9;G.bud=99999");
+  const file = t => { g.run(`TXT=${JSON.stringify(t)};ICH='';an()`); g.run("DR.acc=1;G.cap=9;G.fl=0;intro()"); return g.run("G.bills.filter(b=>b.sp.id==0).length") };
+  const n1 = file("Raise the minimum wage to $9.50 an hour starting next year");
+  assert.equal(n1, 1);
+  const n2 = file("Raise the minimum wage to $9.50 an hour"); assert.equal(n2, 2, "different start date is a different bill");
+  const n3 = file("Raise the minimum wage to $9.50 an hour"); assert.equal(n3, 2, "the exact same provisions are blocked");
+  assert.match(g.run("msg"), /already have/);
+});

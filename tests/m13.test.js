@@ -90,7 +90,7 @@ test("M13 independent player: no primary, on the general ballot as an independen
   assert.equal(g.run("inRace(G.camp)"), true);
   for (let i = 0; i < 4 && !g.run("!!(G.en&&!G.en.seen)"); i++) g.run("tick(1);G.inbox=[];G.cap=4");
   const body = g.run("(G.E||[]).map(e=>e[1]).join(' ')"); assert.match(body, /independent/);
-  const m = body.match(/independent (\d+(?:\.\d+)?)%|\(independent (\d+(?:\.\d+)?)%\)/); assert.ok(m && +(m[1] || m[2]) > 12, "a credible independent share: " + (m && (m[1] || m[2])));
+  const m = body.match(/\(independent\) (?:\d+ electoral votes and )?(\d+(?:\.\d+)?)% of the vote/); assert.ok(m && +(m[1] || m[2]) > 12, "a credible independent share: " + (m && (m[1] || m[2])));
 });
 
 test("M13 independents are a real force when voters dislike both parties and the candidate is known and organized", () => {

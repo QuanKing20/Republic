@@ -8,7 +8,8 @@ it at the end.
 | Who | Does | Does not |
 | --- | --- | --- |
 | Owner | Sets priorities, plays builds, merges or closes pull requests, approves anything outward-facing | Is never asked to edit code |
-| Claude Code | Implementation, graphical playtests, research notes, art pipelines, integration of other contributors' patches | Merges or approves pull requests |
+| Claude Code, Session 1 (gameplay and product) | Core gameplay, systems, content, UI refinement, art integration, graphical playtests, research notes | Merges or approves pull requests; rewrites QA tooling owned by Session 2 |
+| Claude Code, Session 2 (QA and infrastructure) | QA infrastructure, diagnostics, testing frameworks, reproducible reports and validation tools | Rewrites gameplay code owned by Session 1; merges pull requests |
 | ChatGPT | Independent review and QA, reproduced defects with regression tests, gameplay refinements, source corrections | Edits `main` directly; rewrites other branches |
 
 ## Branches and pull requests
@@ -30,10 +31,14 @@ Update this table when you start or finish a stream of work. A stream is claimed
 
 | Stream | Owner | State |
 | --- | --- | --- |
-| Portrait art (AI-painted library, `tools/portraits_ai/`) | Claude Code | Prototype, curation and integration in progress |
-| Gameplay depth (negotiation, amendments, committees, rivalries) | Claude Code | Ongoing |
+| Portrait art (AI-painted library, `tools/portraits_ai/`, `src/pface.js`) | Claude Code, Session 1 | Code integrated; library generation and curation in progress |
+| Gameplay depth (negotiation, amendments, committees, rivalries, executive roles) | Claude Code, Session 1 | Ongoing |
+| QA infrastructure, diagnostics, test frameworks, reproducible reports | Claude Code, Session 2 | Ongoing |
 | Community projects, crew, grassroots corrections | ChatGPT (reviewed by Claude Code) | Merged in #28 |
 | Independent QA of interactions | ChatGPT | Ongoing |
+
+## Rule for problems found in the other session's area
+Each session uses its own branch and pull requests and never overwrites the other's work. A problem found in the other's area is either fixed only when it is tightly coupled to the current work, or written down as a precise issue (what, where, how to reproduce) in `DEVELOPMENT.md` under "Open issues for Session 1/2" for the owner of that area.
 
 ## Shared rules that cause the most conflicts
 - Save version is 11. Optional fields need no bump; a changed state shape needs `SAVE_VER` plus a `MIGR` entry in `sim.js`.

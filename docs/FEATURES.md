@@ -28,6 +28,7 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Negotiation | Talk to members; deals and commitments; amendments; hearings with testimony; discharge petitions | `office.js`, `screens.js` | Playable |
 | Caucuses and factions | Caucuses form around shared concerns and enter votes through one explainable term | `world.js` | Playable |
 | Rivalries | A colleague with real grievances becomes a marked rival: votes against your bills, spreads doubts, refuses meetings; mend it, answer it publicly or work the colleagues they court | `stories.js` (`STY.rvl`), `office.js` | Playable |
+| Bill path panel | Every bill you carry or request shows where it stands, who blocks it, the objections members actually cite and the best next step | `screens.js` (`pathOf`) | Playable |
 | Relationships and memory | Dated, decaying memories drive every attitude; no flat bonuses | `office.js` (`remember`, `V`) | Playable |
 
 ## Government
@@ -37,6 +38,7 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Courts | Persistent justices, cases from enacted laws and orders, injunction to Supreme Court, precedent, partial invalidation, nominations | `courts.js`, `govui.js` | Playable |
 | Criminal justice | State justice systems, policing, corrections, ready-made drafts, state comparison | `justice.js`, `justui.js` | Playable |
 | Foreign affairs and defense | Defense readiness, world tension, alliances, tariffs, immigration (federal only) | `foreign.js` | Partial |
+| Executive legislative program | Governor and President work requests through leaders, promise to sign members' bills, decide at the desk with override margins shown; sponsors remember | `govui.js` (`progH`), `congress.js` (`deskTell`), `screens.js` (`deskH`) | Playable |
 | State and federal conflict | Disputes between a state and Washington, disaster aid, oversight | `exec.js` | Playable |
 
 ## Economy and world
