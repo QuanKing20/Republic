@@ -51,6 +51,7 @@ expectFires("a defeated member still holding a seat", "pos.pool", g => g.run("G.
 expectFires("a stale 'President' flag in the pool", "pos.pool", g => g.run("G.pool[777777]={id:777777,nm:'Old Pres',p:'D',now:'President',mem:[]}"));
 expectFires("a player claiming a Senate seat while in the House", "pos.player-seat", g => g.run("G.off=5"));
 expectFires("a president elected three times", "pos.eligible", g => g.run("G.prs.pt=3"));
+expectFires("a story-engine governor in a third consecutive term", "pos.eligible", g => g.run("(()=>{const n=Object.assign(sxPerson(0,'D'),{now:'Governor of OH',st:'OH',gv:1,tr:2,tm:99});G.pool[n.id]=n})()"), "consecutive");
 expectFires("a member with party X", "pos.eligible", g => g.run("G.leg[4].p='X'"));
 expectFires("a federal bill filed in a state chamber", "auth.bill-level", g => g.run("G.bills[0].ch='SH';G.bills[0].lvl='F'"));
 expectFires("a state bill with a tariff", "auth.bill-level", g => g.run("const b=G.bills.find(b=>b.lvl=='S');b.p.push({t:'tariff',d:5})"), "tariff");

@@ -133,7 +133,9 @@ define({ id: "pos.eligible", system: "people", sev: "medium", title: "Officehold
     const age = m => (m.age0 != null ? m.age0 : (m.age != null ? m.age : null));
     for (const m of P.G.USS) { const a = age(m); if (a !== null && a < 30 && m.P) R("uss-age", `player is ${a} and sits in the Senate`); }
     if (P.G.prs && P.G.prs.pt > 2) R("pres-terms", `President ${P.G.prs.nm} has been elected ${P.G.prs.pt} times`);
-    if (P.G.gov && !P.G.gov.P && P.G.gov.tm > 2) R("gov-terms", `Governor ${P.G.gov.nm} is serving term ${P.G.gov.tm}`);
+    // NPC governors: `tr` counts terms already returned for (the story engine reuses `tm` for the quarter a term ends; reading it as a term count was this check's own bug in BL-008)
+    if (P.G.gov && !P.G.gov.P && P.G.gov.tr >= 2) R("gov-terms", `Governor ${P.G.gov.nm} is serving a ${P.G.gov.tr + 1}th consecutive term; the game limits the player to two in a row (campaign.js:eligP)`);
+    for (const id in (P.G.pool || {})) { const m = P.G.pool[id]; if (m && m.gv && m.now && /^Governor/.test(m.now) && m.tr >= 2) R("gov-terms", `Governor ${m.nm} of ${m.st} is serving a ${m.tr + 1}th consecutive term; the game limits the player to two in a row`); }
     for (const ch of P.CHALL) for (const m of P.members(ch)) if (!["D", "R", "I"].includes(m.p)) R("party", `${ch} member ${m.id} has party ${m.p}`);
     for (const x of [P.G.gov, P.G.prs]) if (x && !["D", "R", "I"].includes(x.p)) R("party-exec", `executive ${x.id} has party ${x.p}`);
   } });

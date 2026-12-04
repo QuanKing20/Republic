@@ -1,0 +1,53 @@
+"use strict";
+// Root causes. Several symptoms (findings) often share one defect; reports group them so a developer fixes the cause once.
+// An entry is added only after the cause was read in the source and a probe or run showed it (`evidence`). `match(f)` selects the symptoms.
+// `status` is "confirmed" (reproduced the mechanism step by step) or "suspected" (consistent with the evidence, not yet isolated).
+const has = (f, re) => re.test(String(f.actual) + " " + String(f.key));
+const ROOTS = [
+  { id: "RC-seat-state", status: "confirmed", backlog: ["BL-001", "BL-002"], title: "A replacement member is seated with no state",
+    cause: "When the player is the incumbent, the contest's `C.seat` is the player object (G.me), which has no `st`, `dist` or `cls`: those live on the copy in the chamber. Reading career.js:applyContest, the seat description `s` is built from `C.seat`, so a successor seated after the player's defeat or exit gets `st: undefined`. (A probe confirmed the undefined-state member; that this line is the source is read from the code, not yet isolated by a fix.) The state then has one seat fewer than apportioned, and any code that reads `G.S[m.st]` (campElection's `fm`) throws.",
+    where: ["src/career.js:applyContest", "src/contest.js:buildContest", "src/campaign.js:seatIn"], evidence: "node tools/qa/qa.js repro --strategy=congress --st=TX --pt=R --sd=122 --q=16 (and a probe on seatIn results): after the player leaves the U.S. House, TX has 37 members and one member has st=undefined; the next quarter throws reading 'mood'.",
+    fix: "Take `s` from the chamber entry (`M[i]`) when `C.seat.P`, or copy st/dist/cls onto G.me when seating.",
+    match: f => (f.check === "elec.chambers" && /ush-state/.test(f.key)) || (f.check === "play.exception" && /mood/.test(f.actual)) },
+  { id: "RC-prune-pool", status: "confirmed", backlog: ["BL-003", "BL-005"], title: "Retired politicians are deleted while bills and caucuses still name them",
+    cause: "prunePool() (campaign.js) deletes retired people 28 quarters after they left unless they were high-profile or remembered. A Senate bill sponsored by a senator who retired seven years earlier is still in committee, and caucus rosters keep ids; neither is checked before deleting. This breaks CLAUDE.md 'people keep one id for life; never deleted'.",
+    where: ["src/campaign.js:prunePool", "src/world.js:cauTick"], evidence: "node tools/qa/qa.js repro --strategy=idle --st=OH --pt=D --sd=105 --q=28: bill 226 (Joan Ramirez, USS) loses its sponsor when she leaves the pool in quarter 25.",
+    fix: "Do not prune a person referenced by a live bill, a caucus, an alog entry or a story; or keep a minimal stub (id, name, party) forever.",
+    match: f => (f.check === "leg.bill-state" && /sponsor/.test(f.key)) || (f.check === "ref.people" && /cau-mem|sponsor|bill/.test(f.key)) },
+  { id: "RC-relof-cache", status: "confirmed", backlog: ["BL-007"], title: "Rendering recomputes and stores relationships",
+    cause: "relOf(m) (office.js) writes `m.rel` as a side effect and storyui.js calls it while drawing. Because memory weights decay with the quarter, the stored value changes between a tick and the next render, so drawing the Stories tab changes saved state.",
+    where: ["src/office.js:relOf", "src/storyui.js"], evidence: "Rendering the Stories tab on idle/OH/D/105 at quarter 21 changes journalist J5 `rel` from 1 to 0.",
+    fix: "Make relOf pure (return the value, do not store), or refresh `rel` for everyone once per tick.",
+    match: f => f.check === "disp.render-pure" },
+  { id: "RC-empty-memory", status: "confirmed", backlog: ["BL-009"], title: "Story steps record memories with no text",
+    cause: "Three story steps call remember(person, kind, weight, \"\") (stories.js lines for journalist scoops, defended officials and committee-chair losers) to move a relationship; remember() accepts the empty text, so the person's dossier has entries that cannot be displayed.",
+    where: ["src/stories.js:121", "src/stories.js:124", "src/stories.js:229", "src/office.js:remember"], evidence: "A wrapper on remember() over 14 quarters of idle/OH/D/105 logs those three call sites.",
+    fix: "Pass a sentence at each call site, and make remember() ignore or reject empty text.",
+    match: f => f.check === "mem.entries" && /text/.test(f.key) },
+  { id: "RC-dst0-lazy", status: "confirmed", backlog: ["BL-010"], title: "Loading a save creates district data that the saved game lacked",
+    cause: "refreshDist() (congress.js) creates `me.dst0` lazily; loadText calls syncSeat → refreshDist, so a game that never refreshed before saving gets a new field after loading. Harmless today, but it violates 'loading must not change the game' and hides real differences.",
+    where: ["src/congress.js:refreshDist", "src/sim.js:loadText"], evidence: "save.roundtrip diff `.G.leg.0.dst0: undefined vs {...}` on idle/OH/D/105 at quarter 0.",
+    fix: "Create dst0 in newGame (or at seat creation), never during load.",
+    match: f => f.check === "save.roundtrip" && /dst0/.test(f.actual) },
+  { id: "RC-camp-special", status: "suspected", backlog: ["BL-022"], title: "A player who returns by special election appears twice in the chamber at the next election",
+    cause: "Observed: after the player wins a special election (stories.js sets `G.camp=null`, places `me` in the vacated seat), the next regular election night leaves two entries with id 0 in the State House and in its committee lists. Not isolated beyond that: no seatIn/seatPlayer call involves the player, so the second entry is made by an election path that writes `me` into a stale seat index.",
+    where: ["src/stories.js:347", "src/career.js:applyContest", "src/sim.js:elect"], evidence: "node tools/qa/qa.js repro --strategy=statesman --st=TX --pt=R --sd=12 --q=56 --check=pos.unique",
+    fix: "Find the second write of `me` into members('SH') at election night; reconcile with the special-election seat.",
+    match: f => (f.check === "pos.unique" && /multi:SH/.test(f.key)) || (f.check === "leg.committees" && /mem-dup/.test(f.key)) },
+  { id: "RC-npc-bill-flood", status: "suspected", backlog: ["BL-004"], title: "NPC bill generation repeats the same agenda item",
+    cause: "genBill (world.js) chooses an agenda item from the sponsor's beliefs without checking what is already moving in the chamber, so members who share an issue file identical provisions; the drafting desk's duplicate warning only guards the player.",
+    where: ["src/world.js:genBill", "src/congress.js:fileBill"], evidence: "A healthy 14-quarter game holds five identical 'Minimum Wage Act' bills in the Senate.", fix: "Check the provision signature against live bills (the QA check shows the signature) and pick another item or cosponsor the existing bill.",
+    match: f => f.check === "leg.duplicate-bills" },
+  { id: "RC-focus-cascade", status: "confirmed", backlog: ["BL-014"], title: "The shared focus ring is overridden by later button rules",
+    cause: "ui2.css line 10 gives every control `:focus-visible { box-shadow: var(--focus) }`, but later rules of equal specificity reset it: `button.s{box-shadow:none}`, `.nv.on{box-shadow:none}`, `.lnk{box-shadow:none}` and the `.big`/`.k` variants. Keyboard users get no visible focus on the commonest buttons and on the active tab.",
+    where: ["src/ui2.css:10", "src/ui2.css:11", "src/ui2.css:12", "src/ui2.css:14"], evidence: "Playwright probe: focusing BUTTON.s, BUTTON.nv.on, BUTTON.big, BUTTON.k.s and BUTTON.lnk changes neither box-shadow, outline, border nor background (10 of 42 controls on the Office tab).",
+    fix: "Move the shared ring last in ui3.css with `!important`-free but higher specificity (`button:focus-visible:not(#x)` or a `--focus` shadow combined with the existing shadow), and keep `box-shadow:none` rules to `:not(:focus-visible)`.",
+    match: f => f.check === "gui.focus-ring" },
+  { id: "RC-dialog-semantics", status: "confirmed", backlog: ["BL-013"], title: "The Save and Load drawer has no dialog semantics and no drawer moves focus",
+    cause: "drawerH() (ui.js) renders the Profile and How-to-Play drawers with role=dialog and an aria-label, but the third branch (Save and Load) is a bare <aside>; none of the drawers moves keyboard focus into itself when it opens or back to the opener when closeDw() runs. Icon-only guide and vote buttons carry only a `title`/`data-t`.",
+    where: ["src/ui.js:drawerH", "src/ui.js:closeDw"], evidence: "gui.dialog on the Save and load drawer; gui.dialog-focus on Guide, Save and load, Person dossier at every width; gui.no-name on the guide topic buttons, Vote yea and Save & Load.",
+    fix: "Add role/aria-modal/aria-label to the Save and Load branch; focus the drawer's first control on open and restore focus on close; add aria-label to icon-only buttons.",
+    match: f => /^gui\.(dialog|dialog-focus|no-name)$/.test(f.check) },
+];
+function rootOf(f) { for (const r of ROOTS) { try { if (r.match(f)) return r; } catch (e) { } } return null; }
+module.exports = { ROOTS, rootOf };
