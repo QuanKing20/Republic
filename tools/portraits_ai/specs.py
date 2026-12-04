@@ -1,0 +1,36 @@
+"""Builds the prompt list for the AI portrait library (see docs/research/portrait-ai.md).
+Each entry carries tags the game uses to pick a portrait: g (0 feminine, 2 masculine), sk (skin group 0-4), band (age band 0-2),
+hc (hair colour group), fh (facial hair), gl (glasses). Usage: python3 specs.py out.json [per_cell=3]"""
+import json, sys, random
+R = random.Random(7)
+SKIN = [  # (label used in the prompt, game skin indexes it stands for)
+    ("a light-skinned white", [0, 1]), ("a tan Latino or Mediterranean", [2, 3]), ("a light brown South Asian or Middle Eastern", [3, 4]),
+    ("a East Asian", [1, 2]), ("a dark brown Black", [5, 6, 7])]
+BANDS = [("34 year old", 0), ("52 year old", 1), ("69 year old", 2)]
+HAIR_F = [("short brown hair", "brown"), ("shoulder-length auburn hair", "red"), ("long dark hair", "black"), ("a blonde bob", "blond"), ("short natural curls", "black"), ("a neat bun", "brown")]
+HAIR_M = [("short brown hair", "brown"), ("short black hair", "black"), ("short light brown hair", "blond"), ("a receding hairline", "brown"), ("short curly hair", "black"), ("a side part", "brown")]
+CLOTH_F = ["a navy blazer and white blouse", "a charcoal blazer", "a dark green jacket and a pearl necklace", "a black jacket and a grey blouse", "a burgundy blazer"]
+CLOTH_M = ["a navy suit, white shirt and blue tie", "a charcoal suit and red tie", "a grey suit and dark tie", "a dark blazer and open collar", "a black suit and white shirt"]
+STYLE = ("oil painting portrait, muted natural colors, desaturated palette, subtle brush strokes, realistic face, official portrait, "
+         "bust composition with shoulders and chest visible, centered, facing the camera, dark neutral gray-blue background, soft studio lighting")
+NEG = ("saturated, neon, green background, purple, pink, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, close-up, cropped head, "
+       "profile view, side view, extra limbs, ugly, smiling teeth")
+def build(per=3):
+    out = []; n = 0
+    for g in (0, 2):
+        for si, (sl, sks) in enumerate(SKIN):
+            for bi, (al, band) in enumerate(BANDS):
+                for k in range(per):
+                    hair, hc = R.choice(HAIR_F if g == 0 else HAIR_M); fh = 0; gl = 1 if R.random() < .25 else 0
+                    if g == 2 and band >= 1 and R.random() < .3: fh = 1
+                    if band == 2: hair, hc = ("white hair" if "bun" not in hair else "white hair in a bun"), "grey"
+                    elif band == 1 and R.random() < .5: hair, hc = ("grey-streaked " + hair), hc
+                    who = "woman" if g == 0 else "man"
+                    d = f"{sl} {who}, {al}, with {hair}" + (", wearing glasses" if gl else "") + (", with a short trimmed beard" if fh else "")
+                    cl = R.choice(CLOTH_F if g == 0 else CLOTH_M)
+                    out.append({"id": f"a{n:04d}", "prompt": f"head and shoulders portrait of {d}, wearing {cl}, neutral calm expression, looking at camera, {STYLE}",
+                                "neg": NEG, "seed": 1000 + n, "tags": {"g": g, "sk": sks, "band": band, "hc": hc if band < 2 else "grey", "fh": fh, "gl": gl}})
+                    n += 1
+    return out
+if __name__ == "__main__":
+    s = build(int(sys.argv[2]) if len(sys.argv) > 2 else 3); json.dump(s, open(sys.argv[1], "w"), indent=1); print(len(s), "specs")

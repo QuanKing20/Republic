@@ -41,3 +41,11 @@ test("stubble is drawn on the jaw only, and faces differ in more than their outl
   const eyes = new Set(); for (let s = 1; s <= 12; s++) eyes.add(g.run(`(lkPaint(lkRand(${s},2),{age:45,sz:200}).match(/<ellipse[^>]*>/g)||[]).slice(0,40).join("").length`));
   assert.ok(eyes.size >= 6, "twelve faces give at least six distinct feature layouts: " + eyes.size);
 });
+test("a member's goal reads as a goal, not as 'Wants: wants to'", () => {
+  const g = load(); g.run("newGame({st:'OH',pt:'D',sd:'12',se:'comp',nm:'T',ix:-40,start:'office',pri:['edu']})"); g.run("render=function(){}");
+  g.run("TXT='Title: School Act\\nSpend $300 million on education.';dfSplit();G.cap=4;an();intro()");
+  const out = ["wants to chair the Finance Committee", "is determined to pass housing reform", "hopes to move up to higher office"].map(t =>
+    g.run(`(()=>{const b=G.bills[G.bills.length-1],m=members(b.ch).find(x=>!x.P);m.obj={k:'x',t:${JSON.stringify(t)}};G.cv={bid:b.id,mid:m.id,opts:[],lines:[]};return convoH()})()`));
+  for (const h of out) { assert.match(h, /Goal: /); assert.doesNotMatch(h, /Goal: (wants|is determined|hopes)/); }
+  assert.match(out[0], /Goal: chair the Finance Committee/);
+});
