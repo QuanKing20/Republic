@@ -202,7 +202,7 @@ test("reports are produced in three formats, escape HTML, and mark known finding
 });
 test("every known issue points at an item in docs/BACKLOG.md, and no backlog id is missing from the list", () => {
   const known = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/known-issues.json"), "utf8")).issues, md = fs.readFileSync(path.join(__dirname, "../docs/BACKLOG.md"), "utf8");
-  for (const k of known) { assert.ok(md.includes(k.id), `${k.id} must be described in docs/BACKLOG.md`); assert.ok(D.REGISTRY.some(c => c.id === k.check) || /^(play|det|tool|obs)\./.test(k.check) || /^gui\./.test(k.check) || /^static\./.test(k.check), `${k.id}: unknown check ${k.check}`); }
+  for (const k of known) { assert.ok(md.includes(k.id), `${k.id} must be described in docs/BACKLOG.md`); assert.ok(D.REGISTRY.some(c => c.id === k.check) || /^(play|det|tool|obs|prop|lab)\./.test(k.check) || /^gui\./.test(k.check) || /^static\./.test(k.check), `${k.id}: unknown check ${k.check}`); }
 });
 
 test("publish.js writes a report to a results branch of a remote without touching the working tree and keeps one row per mode", () => {
