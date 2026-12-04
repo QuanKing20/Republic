@@ -74,6 +74,8 @@ const STRATEGIES = {
       if (s.camp) b.call("campaign", CAMPAIGN);
       if (b.call("cap", "G.cap") > 0) b.act("fund", "fund()");
     } },
+  planner: { label: "Adaptive planner: reads the game, picks a goal office, plans the missing prerequisites (GOAP) and chooses every action and decision by what-if trials on a rewound copy of the game; edits no state", controlled: false, start: "office", se: "comp", age: 45, heavy: true,
+    quarter(b, i) { const { Planner } = require("../lab/planner"); (b.__pl = b.__pl || new Planner(b)).quarter(i); } },
   // ---- controlled scenarios: state is edited once, then the strategy plays as a normal player
   governor: { label: "[controlled] Governor from the first quarter: executive decisions, agencies, budgets, state-federal disputes", controlled: true, start: "office",
     setup(b) { b.call("promote", "G.off=1;setExec('gov',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },
@@ -88,4 +90,4 @@ const STRATEGIES = {
     setup(b) { b.call("lose", "(()=>{const i=G.leg.indexOf(G.me);if(i>=0){G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:3});G.off=-1;G.run='none';IX=null;G.me.held=true;G.me.lost=1;syncSeat()}})()"); },
     quarter(b, i) { STRATEGIES.grassroots.quarter(b, i); } },
 };
-module.exports = { STRATEGIES, BILLS };
+module.exports = { STRATEGIES, BILLS, pickOpt, AFFIRM, CAUTIOUS, SXPRI, storyPick };

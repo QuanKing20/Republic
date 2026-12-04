@@ -7,6 +7,8 @@
 // Other commands: repro, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const ROOT = path.resolve(__dirname, "../.."), R = require("./report"), { runPool } = require("./pool");
+const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("./lab/history"), RES = require("./lab/resources"), { JobStore } = require("./lab/jobstore");
+const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require("./lab/witness");
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
@@ -23,11 +25,11 @@ function plan(mode) {
     const q = Q || 12; for (const s of S || ["legislator", "climber", "grassroots", "chaos", "governor", "president", "congress", "comeback", "statesman"]) add(s, MATRIX[jobs.length % 2 ? 1 : 0], sd0 + jobs.length, q, { heavyEvery: 12 });
     jobs.push({ type: "determinism", spec: { strategy: "legislator", st: "OH", pt: "D", sd: 3, quarters: 10 } }, { type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } });
   } else if (mode === "full") {
-    const q = Q || 40, n = +opt.seeds || 6; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0; i < n; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 13 + s.length, q, { heavyEvery: 20 });
+    const q = Q || 40, n = +opt.seeds || 6; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0, nn = s === "planner" ? Math.min(n, 2) : n; i < nn; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 13 + s.length, q, { heavyEvery: 20 });
     for (let i = 0; i < 3; i++) jobs.push({ type: "determinism", spec: { strategy: ["legislator", "grassroots", "chaos"][i], st: ["OH", "TX", "NE"][i], pt: i % 2 ? "R" : "D", sd: 3 + i, quarters: 14 } });
     jobs.push({ type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } }, { type: "migrations", spec: { st: "TX", pt: "R", sd: 9 } });
   } else if (mode === "long") {
-    const q = Q || 160, n = +opt.seeds || 8; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0; i < n; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 17 + s.length, q, { heavyEvery: 40, every: 8 });
+    const q = Q || 160, n = +opt.seeds || 8; for (const s of S || Object.keys(STRATEGIES)) for (let i = 0, nn = s === "planner" ? Math.min(n, 3) : n; i < nn; i++) add(s, MATRIX[i % MATRIX.length], sd0 + i * 17 + s.length, q, { heavyEvery: 40, every: 8 });
     for (let i = 0; i < 4; i++) add("idle", MATRIX[i], 900 + i, 200, { heavyEvery: 50, every: 8 });
     for (let i = 0; i < 4; i++) jobs.push({ type: "determinism", spec: { strategy: ["legislator", "grassroots", "chaos", "climber"][i], st: MATRIX[i][0], pt: MATRIX[i][1], sd: 30 + i, quarters: 30 } });
     jobs.push({ type: "migrations", spec: { st: "OH", pt: "D", sd: 4 } });
@@ -39,14 +41,18 @@ const now = () => new Date().toISOString().replace("T", " ").slice(0, 19);
 const say = (...a) => console.log(...a);
 
 async function runMode(mode) {
-  const t0 = Date.now(), timings = {}, col = new D.Collector(), all = [], coverage = [], limits = [];
+  const prov = P.capture("qa.js " + args.join(" ")), t0 = Date.now(), timings = {}, col = new D.Collector(), all = [], coverage = [], limits = [];
   const tick = (name, t) => { timings[name] = +((Date.now() - t) / 1000).toFixed(1); };
   // 1. static
   let t = Date.now(); const st = staticChecks(); col.add(st); tick("static checks", t); say(`static: ${st.length} findings`);
   // 2. careers in parallel
-  t = Date.now(); const jobs = plan(mode), n = +opt.jobs || Math.max(1, Math.min(8, os.cpus().length - 1));
-  say(`${mode}: ${jobs.length} jobs on ${n} workers`);
-  const res = await runPool(jobs, { jobs: n, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onDone: (r, d, tot) => { if (!opt.quiet) process.stdout.write(`\r  ${d}/${tot} done  `); } });
+  t = Date.now(); const jobs = plan(mode), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
+  const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"));
+  if (!opt.resume) store.clear(); const have = opt.resume ? store.count(jobs) : 0;
+  if (typeof gov === "function") say(`${mode}: ${jobs.length} jobs; ${RES.describe(gov())}`); else say(`${mode}: ${jobs.length} jobs on ${n} workers (fixed)`);
+  if (opt.resume) say(`resuming: ${have} of ${jobs.length} jobs already done by this exact source`);
+  store.manifest({ mode, jobs: jobs.length, stamp: store.stamp, started: new Date().toISOString(), prov: prov.short });
+  const res = await runPool(jobs, { jobs: gov, store, resume: !!opt.resume, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onGovern: b => { if (!opt.quiet) say(`\n  [resources] ${b.workers} workers${b.why && b.why.length ? " — " + b.why.join("; ") : ""}`); }, onDone: (r, d, tot) => { if (!opt.quiet) process.stdout.write(`\r  ${d}/${tot} done  `); } });
   say(""); tick("careers and scenarios", t);
   const runs = [], seen = new Set(); let quarters = 0, sweeps = 0;
   for (const r of res) {
@@ -56,19 +62,37 @@ async function runMode(mode) {
       for (const f of x.findings) { const ff = { ...f, controlled: x.controlled }; col.map.has(ff.check + "|" + ff.key.replace(/\d+/g, "#")) ? (col.map.get(ff.check + "|" + ff.key.replace(/\d+/g, "#")).count += f.count || 1) : col.map.set(ff.check + "|" + ff.key.replace(/\d+/g, "#"), { ...ff, count: f.count || 1, examples: f.examples && f.examples.length ? f.examples : [{ cfg: f.cfg, q: f.q, actual: f.actual, label: f.label }] }); }
     } else col.add(r.res.findings.map(f => ({ ...f })));
   }
-  const ag = aggregate(runs); col.add(ag.observations);
+  const ag = aggregate(runs); col.add(ag.observations); const funnel = FN.aggregate(runs); if (funnel.careers) coverage.push(...funnel.summary.lines.slice(0, 2));
   // a finding that only ever appeared in controlled scenarios is labeled so
   for (const e of col.map.values()) if (e.controlled && e.examples.every(x => x.cfg && STRATEGIES[x.cfg.strategy] && STRATEGIES[x.cfg.strategy].controlled)) e.controlled = true; else delete e.controlled;
   // 3. existing tools
   if (opt.tools || mode !== "quick" && !opt["no-tools"]) { t = Date.now(); for (const f of await existingTools(mode)) col.add([f]); tick("existing tools (fuzz, soak)", t); }
+  // 3a. property-based tests and the saved regression corpus
+  if (!opt["no-props"]) { t = Date.now(); const pr = PR.runAll({ runs: +opt["prop-runs"] || ({ quick: 2, full: 20, long: 60 }[mode] || 6), seed: +opt["prop-seed"] || (Date.now() % 9973), record: !!opt.record }); col.add(pr.findings); coverage.push(`property tests: ${pr.summary.map(x => x.id + " ×" + x.runs).join(", ")}; ${pr.corpus} saved regression case(s) replayed`); tick("property tests", t); }
+  // 3a'. the laboratory's own instruments: a planner is only trustworthy if rewinding the game is exact
+  if (!opt["no-props"]) { try { const { Bot } = require("./play/bot"), FK = require("./lab/fork"), b = new Bot({ st: "OH", pt: "D", sd: 12, start: "office", se: "comp" }, { label: "selftest" }); for (let i = 0; i < 6; i++) b.tick(); const r = FK.selfTest(b); if (!r.ok) col.add([{ check: "lab.fork-inexact", key: "fork", system: "harness", sev: "high", title: "The rewind used by the planning agent is not exact", expect: "Restoring a snapshot reproduces the game exactly, so what-if trials never leak into the real career.", actual: r.why, src: ["tools/qa/lab/fork.js"], fix: "A new piece of game state (a cache or module-level variable) is not covered by fork.js: add it to the UI/cache variable list.", cfg: null, q: null, label: "lab" }]); coverage.push("planner rewind self-test: " + (r.ok ? "exact" : "FAILED")); } catch (e) { limits.push("planner rewind self-test could not run: " + e.message); } }
+  // 3b. performance (serial and quiet, after the parallel jobs)
+  let perf = null; if (mode !== "quick" && !opt["no-perf"]) { t = Date.now(); const pr = await perfStage(false); perf = pr.perf; col.add(pr.findings); coverage.push(`performance: ${perf.qps} quarters/s (${perf.norm} normalized), 95th-percentile quarter ${perf.p95} ms, heap ${perf.heapMB} MB; ${perf.baselineRuns} earlier runs on this machine`); tick("performance", t); }
   // 4. GUI
   if (opt.gui || (mode !== "quick" && !opt["no-gui"])) { t = Date.now(); const g = await guiStage(mode); for (const f of g.findings) col.add([f]); coverage.push(...g.coverage); limits.push(...g.limits); tick("graphical checks", t); }
   else limits.push("Graphical checks were not run in this mode (use --gui or run full).");
   coverage.unshift(`${runs.length} careers, ${quarters} simulated quarters (${(quarters / 4).toFixed(0)} game years) across ${new Set(runs.map(r => r.spec.strategy)).size} strategies and ${new Set(runs.map(r => r.spec.st)).size} states`, `${D.REGISTRY.length} diagnostic checks run on each of ${sweeps} careers, repeatedly (every 4 quarters; render and save checks every ${mode === "full" ? 20 : mode === "long" ? 40 : 12})`, `static checks over ${fs.readdirSync(path.join(ROOT, "src")).length} source files, determinism replays, synthetic save-migration loads`);
   limits.push("Controlled scenarios (governor, president, congress, comeback) edit state once to reach rare situations; their findings are labeled and need natural-play confirmation.", "Careers are scripted by simple strategies, not people: unfun or confusing gameplay is invisible to them.", "Migration tests use synthetic downgrades of current saves; real archived old saves are not available.", "The headless game has no layout engine: visual and layout checks only happen in the graphical stage.");
-  const findings = R.annotate(col.list(), known), rep = { backlog: R.knownStatus(findings, known), mode, when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, jobs: n, findings, summary: R.summarize(findings), coverage, limits, timings, table: ag.table, metrics: Object.fromEntries(runs.slice(0, 200).map(r => [r.label, r.metrics])) };
-  const out = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)); R.write(out, rep);
+  const findings = R.annotate(col.list(), known), rep = { backlog: R.knownStatus(findings, known), mode, when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: n, perf, funnel: funnel.careers ? { careers: funnel.careers, dominant: funnel.dominant, lines: funnel.summary.lines, table: FN.table(funnel), byRung: funnel.byRung } : null, resources: typeof gov === "function" ? { workers: n, why: gov().why } : null, findings, summary: R.summarize(findings), coverage, limits, timings, table: ag.table, fixes: null, metrics: Object.fromEntries(runs.slice(0, 200).map(r => [r.label, r.metrics])) };
+  rep.fixes = WT.verdictsFromRuns(rep, known, runs);
+  const out = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)); R.write(out, rep); try { H.saveLocal(rep); } catch (e) { say("history not saved: " + e.message); }
   return { rep, out };
+}
+
+/** serial, quiet measurements (one worker at a time so jobs do not disturb each other); returns {perf, findings} */
+async function perfStage(quick) {
+  const cal = PF.calibrate(), sc = PF.SCENARIOS.map(x => ({ ...x, quarters: quick ? Math.min(x.quarters, 20) : x.quarters, profile: true }));
+  const res = await runPool(sc.map(spec => ({ type: "perf", spec })), { jobs: 1, timeoutMs: 900000, lowPriority: false, execArgv: ["--max-old-space-size=3072", "--expose-gc"] });
+  const ok = res.filter(r => r.ok).map(r => r.res), bad = res.filter(r => !r.ok);
+  const sum = PF.summarize(ok, cal), hist = H.loadAll({ remote: !!opt.remote }).filter(h => h.perf);
+  const f = PF.regressions(sum, hist, P.machine().id); for (const b of bad) f.push({ check: "perf.regression", key: "crash:" + JSON.stringify(b.job.spec).slice(0, 40), system: "performance", sev: "high", title: "A performance scenario crashed", expect: "Every scenario completes.", actual: String(b.error).slice(0, 400), src: [], fix: "Reproduce with node tools/qa/qa.js repro.", cfg: null, q: null, label: "perf" });
+  const agg = new Map(); for (const m of ok) for (const t of m.top) agg.set(t.fn, (agg.get(t.fn) || 0) + t.ms); const top = [...agg].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([fn, ms]) => ({ fn, ms }));
+  return { perf: { ...sum, top, history: hist.length, baselineRuns: hist.filter(h => h.prov && h.prov.machine && h.prov.machine.id === P.machine().id).length }, findings: f, detail: ok };
 }
 
 async function existingTools(mode) {
@@ -104,7 +128,42 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     opt.gui = opt.gui !== false; const { rep, out } = await runMode("full"); printSummary(rep, out);
     say("\nBacklog items against this run:"); for (const b of rep.backlog) say(`  ${b.id.padEnd(7)} ${b.check.padEnd(22)} ${(b.key || "").padEnd(18)} ${b.status}${b.occurrences ? " (" + b.occurrences + ")" : ""}`);
     const cand = [...new Set(rep.backlog.filter(b => !b.findings).map(b => b.id))].filter(id => !rep.backlog.some(b => b.id === id && b.findings)); say(cand.length ? `\nNot seen anywhere in this run: ${cand.join(", ")}. Read the source and the item's repro before removing the entry.` : "\nEvery triaged item still reproduces."); process.exit(exitCode(rep)); }
+  else if (cmd === "perf") { // performance laboratory only
+    const prov = P.capture("qa.js perf"), t0 = Date.now(), pr = await perfStage(!!opt.quick); const p = pr.perf;
+    say(`Performance on ${prov.machine.cpu} (${prov.machine.cores} cores, node ${prov.machine.node}), benchmark ${(PF.calibrate(1)).ms} ms`);
+    for (const x of p.scenarios) say(`  ${x.s.padEnd(18)} ${String(x.qps).padStart(6)} quarters/s   95th pct ${String(x.p95).padStart(6)} ms   state ${String(x.stateKB).padStart(5)} KB   late/early ${x.growth}x`);
+    say(`  total ${p.qps} quarters/s, normalized ${p.norm}, heap ${p.heapMB} MB, rss ${p.rssMB} MB; compared with ${p.baselineRuns} earlier runs on this machine`); say("  Where the time goes (self time, all scenarios):"); for (const t of p.top.slice(0, opt.profile ? 15 : 6)) say(`    ${String(t.ms).padStart(6)} ms  ${t.fn}`);
+    const findings = R.annotate(pr.findings, known), rep = { mode: "perf", when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: 1, findings, summary: R.summarize(findings), coverage: [`${p.scenarios.length} scenarios, ${p.quarters} quarters`], limits: ["Timing depends on what else the PC is doing; the governor does not run while this measures."], timings: {}, backlog: [], table: [], metrics: {}, perf: p };
+    R.write(path.resolve(opt.out || path.join(ROOT, "qa-report", "perf")), rep); try { H.saveLocal(rep); } catch (e) { }
+    for (const f of findings) say(`  ${f.sev} ${f.check} ${f.actual}`); process.exit(findings.some(f => R.SEV[f.sev] <= 1 && !f.known) ? 1 : 0);
+  }
   else if (cmd === "quick" || cmd === "full" || cmd === "long") { const { rep, out } = await runMode(cmd); printSummary(rep, out); process.exit(exitCode(rep)); }
+  else if (cmd === "doctor") { const DR = require("./lab/doctor"), d = DR.diagnose({ network: !!opt.network }); DR.print(d, say); process.exit(d.ok ? 0 : 1); }
+  else if (cmd === "compare") { // history by tested commit: qa.js compare [A] [B] [--mode=full] [--remote]
+    const refs = args.filter(a => !a.startsWith("--")).slice(1), mode = opt.mode || undefined, all = H.loadAll({ remote: !!opt.remote });
+    if (!all.length) { say("No QA history yet. Run `node tools/qa/qa.js quick` first (each run leaves a summary in qa-report/history)."); process.exit(0); }
+    if (refs.length === 0 || opt.trend) { const m = mode || (all[all.length - 1].mode); say(`History of ${m} runs (oldest first):`); for (const t of H.trend(all, m, +opt.last || 12)) say(`  ${String(t.commit).padEnd(10)} ${String(t.when || "").padEnd(20)} findings ${String(t.total).padStart(3)}  new ${t.new}  perf ${t.perf == null ? "-" : t.perf}`); if (refs.length === 0) process.exit(0); }
+    const B = H.pick(all, refs[1] || "latest", mode), A = H.pick(all, refs[0] && refs.length > 1 ? refs[0] : "previous", mode);
+    if (!A || !B) { say(`Need two runs to compare (found ${all.filter(e => !mode || e.mode === mode).length}).`); process.exit(0); }
+    const d = H.diff(A, B); say(`\nComparing ${H.show(A)}  ->  ${H.show(B)}`);
+    say(`  appeared: ${d.appeared.length}   resolved: ${d.resolved.length}   changed count: ${d.changed.length}   unchanged: ${d.unchanged}`);
+    for (const x of d.appeared.slice(0, 20)) say(`    + ${x.sev.padEnd(8)} ${x.k}${x.known ? "  (known " + x.known + ")" : "  NEW"}`); for (const x of d.resolved.slice(0, 20)) say(`    - ${x.sev.padEnd(8)} ${x.k}  (gone)`); for (const x of d.changed.slice(0, 10)) say(`    ~ ${x.k}: ${x.from} -> ${x.to}`);
+    if (d.perf) say(`  performance: ${d.perf.qpsFrom} -> ${d.perf.qpsTo} quarters/s, normalized ${d.perf.change > 0 ? "+" : ""}${d.perf.change}%`);
+    if (A.prov && B.prov && A.prov.commit && B.prov.commit && A.prov.commit !== B.prov.commit) { const gl = P.git(["log", "--oneline", `${A.prov.commit}..${B.prov.commit}`]); if (gl) say(`  commits between them:\n    ` + gl.split("\n").slice(0, 12).join("\n    ")); }
+    process.exit(0);
+  }
+  else if (cmd === "props") { // property-based testing: qa.js props [--runs=N] [--seed=N] [--only=id,id] [--record] [--replay='{"prop":..,"value":..}']
+    if (opt.replay) { const c = JSON.parse(opt.replay), p = PR.PROPS.find(x => x.id === c.prop); if (!p) { say("unknown property; available: " + PR.PROPS.map(x => x.id).join(", ")); process.exit(2); } const why = p.test(c.value); say(why ? "FAILS: " + why : "holds (the defect is not reproduced)"); process.exit(why ? 1 : 0); }
+    const seed = +opt.seed || (Date.now() % 9973); say(`Properties (seed ${seed}; rerun with --seed=${seed} to get the same inputs):`);
+    const r = PR.runAll({ runs: +opt.runs || 20, seed, only: opt.only ? opt.only.split(",") : undefined, record: !!opt.record, say }); for (const f of r.findings) say(`\n${f.sev} ${f.check}\n  ${f.actual}\n  repro: ${f.repro}`);
+    say(r.findings.length ? `\n${r.findings.length} property failure(s)${opt.record ? " saved to tools/qa/corpus/props.json" : " (add --record to keep them as permanent regression cases)"}.` : `\nall properties hold (${r.corpus} saved cases also replayed).`); process.exit(r.findings.length ? 1 : 0);
+  }
+  else if (cmd === "fixes") { // did the fixes work? plays enough natural careers of the right kinds, then judges every backlog item
+    const kinds = [...new Set(Object.values(WT.WIT).flatMap(w => w.kinds))].filter(k => STRATEGIES[k]); opt.strategies = opt.strategies || kinds.join(","); opt.quarters = opt.quarters || "30"; opt.seeds = opt.seeds || "4"; opt["no-gui"] = true; opt["no-tools"] = true; opt["no-perf"] = true;
+    const { rep, out } = await runMode("full"); printSummary(rep, out); say("\nGameplay fixes:\n" + WT.table(rep.fixes)); const ok = rep.fixes.filter(v => v.verdict === "VERIFIED").map(v => v.id);
+    say(ok.length ? `\nVerified fixed: ${ok.join(", ")}. They can be removed from tools/qa/known-issues.json (tell Session 1 or do it in a QA PR).` : "\nNo item could be verified as fixed yet.");
+    fs.writeFileSync(path.join(out, "FIXES.md"), "# Gameplay fix verification\n\n" + WT.table(rep.fixes) + "\n"); process.exit(0);
+  }
   else if (cmd === "static") { const f = R.annotate(staticChecks(), known); for (const x of f) say(x.sev, x.check, x.actual); say(f.length ? `${f.length} static findings` : "static checks: clean"); process.exit(f.some(x => !x.known && R.SEV[x.sev] <= 1) ? 1 : 0); }
   else if (cmd === "checks") { for (const c of D.REGISTRY) say(`${c.id.padEnd(22)} ${c.sev.padEnd(8)} ${c.system.padEnd(14)} ${c.heavy ? "heavy " : "      "}${c.title}`); say(`${D.REGISTRY.length} checks`); }
   else if (cmd === "determinism") { const { determinism, migrations } = require("./play/determinism"); const a = determinism({ strategy: opt.strategy || "legislator", st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 3, quarters: +opt.quarters || 12 }), b = migrations({}); const f = [...a.findings, ...b.findings]; for (const x of f) say(x.sev, x.check, x.title, "\n   ", x.actual.slice(0, 500)); say(f.length ? `${f.length} findings` : "determinism and migrations: clean"); process.exit(f.length ? 1 : 0); }
@@ -117,5 +176,5 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     if (opt.save) { fs.writeFileSync(opt.save, bot.g.run("saveText()")); say("Save written to " + opt.save + " (open the game, Save & Load, Import file)"); }
   }
   else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
-  else { say("commands: quick | full | long | verify | repro | static | determinism | checks | gui"); process.exit(2); }
+  else { say("commands: quick | full | long | verify | perf | doctor | compare | props | fixes | dashboard | repro | static | determinism | checks | gui"); process.exit(2); }
 })().catch(e => { console.error("QA runner failed:", e && e.stack || e); process.exit(3); });
