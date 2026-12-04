@@ -34,9 +34,11 @@ function enPeopleH(s){const E=s.en,A=E.act||{},row=(r,id,t)=>{const m=id!=null&&
  const biz=G.sx&&G.sx.biz.filter(b=>b.st==s.id&&[1,0].includes(b.ind)).slice(0,2);
  return row(`${E.ut}: owns the wires and most plants, earns a return on a rate base of ${sxM(E.rb)}`,A.ceo,"President and CEO of "+E.ut)+row("Sets rates through hearings; a new party in the governor’s office usually brings a new chair",A.puc,"Chair, Public Utilities Commission")+row("Speaks for residential customers in every rate case",A.adv,"Consumer advocate")+row("Files comments and lawsuits against new plants and permits",A.env,"Clean Air Alliance")
   +(biz||[]).map(b=>`<div class="n"><b>${esc(b.nm)}</b> <small class="m">${esc(b.ceo)}, ${b.emp.toLocaleString("en-US")} employees</small><br><small class="m">An energy-intensive employer; its margins move with electricity prices and reliability.</small></div>`).join("")}
-function vEnergy(s0){const s=G.S[G.home],E=s.en;if(!E)return`<div class="c"><p class="m">The grid report fills in after your first quarter.</p></div>`;
+function vEnergy(s0){let s=G.S[G.home],E=s.en,base="";
+ if(!E){s=JSON.parse(JSON.stringify(s));E=enInit(s);enStep(s,G.n);E=s.en;base=`<div class="c"><h3>${ic("bolt",14)} Opening grid report</h3><p class="m">This is the system you inherit in ${sn(G.home)}: the plants that exist today and how they serve the state. Quarterly measurements of prices, emissions and reliability begin when the first quarter closes.</p></div>`}
+
  const T=[["st","Your grid"],["map","The nation"],["law","Policy"]];
- return`<div class="subnav">${T.map(t=>`<button class="${t[0]==ENSUB?"on":""}" onclick="ENSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(ENSUB=="map"?enMapH():ENSUB=="law"?enLawH(s):enMine(s,E))}
+ return base+`<div class="subnav">${T.map(t=>`<button class="${t[0]==ENSUB?"on":""}" onclick="ENSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(ENSUB=="map"?(base?`<div class="c"><p class="m">The national comparison fills in after the first quarter, when every state’s grid has been measured. Until then only your own state’s inherited grid is shown (see Your grid).</p></div>`:enMapH()):ENSUB=="law"?enLawH(s):enMine(s,E))}
 function enMine(s,E){const g=E.g||{},H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),cap=ENS.map(k=>[k,E.c[k]]).filter(x=>x[1]>.005),pj=E.pj.filter(j=>j.st!="dead");
  const kp=[kpi("Electricity price",f1(E.p)+"¢","per kWh · bill $"+Math.round(E.bill).toLocaleString("en-US")+"/yr",E.p>E.p0*1.12?"bad":""),
   kpi("Spare capacity",Math.round(E.rm*100)+"%","at the summer peak",E.rm<.08?"bad":""),

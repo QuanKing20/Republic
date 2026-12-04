@@ -87,11 +87,13 @@ test("over a long career the ladder produces named transitions and returns", () 
   assert.ok(g.run("CHALL.some(c=>members(c).some(m=>(m.car||[]).some(e=>/Moved up|Comeback/.test(e.t))))") || g.run("former().some(m=>(m.car||[]).some(e=>/Moved up|Comeback|Became/.test(e.t)))"), "politicians move between offices");
   assert.ok(g.run("G.gov.id>0&&G.prs.id>0")); assert.equal(g.run("who(G.gov.id)===G.gov"), true);
 });
-test("higher office must be earned: laws, years, allies and party standing", () => {
-  const g = fresh(22); g.run("render=function(){}"); assert.equal(g.run("ready('gov').ok"), false); g.run("setRun('gov')"); assert.notEqual(g.run("G.run"), "gov"); assert.match(g.run("msg||''"), /not ready|filing/);
-  const o = g.run("runOpts(2030)"); assert.ok(o.some(x => x[0] == "gov" && x[2] && x[2].length), "locked options say what is missing");
+test("higher office is a matter of viability, not permission: law bars, inexperience only hurts", () => {
+  const g = fresh(22); g.run("render=function(){}"); assert.equal(g.run("ready('gov').ok"), false, "a newcomer is not ready for governor");
+  const o = g.run("runOpts(2030)"); assert.ok(o.some(x => x[0] == "gov" && x[2] && x[2].length), "the readiness report says what is missing");
+  assert.ok(["Long shot", "Underdog"].includes(g.run("viab('gov').lbl")));
   earn(g, 2); assert.ok(g.run("ready('gov').ok")); assert.ok(g.run("ready('uss').ok")); assert.equal(g.run("ready('pres').ok"), true);
-  const h = fresh(22); earn(h, 0); h.run("G.me.acc=[];"); assert.equal(h.run("ready('ush').ok"), false, "no laws, no run");
+  assert.ok(["Strong contender", "Competitive"].includes(g.run("viab('gov').lbl")), "a record raises viability");
+  const h = fresh(22); earn(h, 0); h.run("G.me.acc=[];"); assert.equal(h.run("ready('ush').ok"), false, "no laws: not ready");
   assert.equal(h.run("ready('seat').ok"), 1, "your own seat is always yours to defend");
 });
 test("a contested primary is decided by campaign activity and reported round by round", () => {
