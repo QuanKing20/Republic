@@ -16,20 +16,17 @@ A system is **Complete** only when every criterion in the Definition of Completi
 11. Graphical playtest done, screenshots reviewed.
 
 ## Systems
-Priority order: core political career first.
+Priority order: core political career first. "Evidence" names the test or playtest that shows the item.
 
-| System | Status | Done | Open acceptance items |
+| System | Status | Done (with evidence) | Open acceptance items |
 | --- | --- | --- | --- |
-| Character creation | In progress | Name suggestions by presentation; appearance presets (feminine/neutral/masculine) with per-feature freedom; portrait differences by presentation; tests | Playtest rapid preset/feature switching; review remaining wizard text against STYLE.md; confirm save/load keeps the chosen look |
-| Roll calls and legislative voting | In progress | Yea/Nay/Present/Not Voting model; federal quorum and Yeas>Nays; state majority of members elected; cloture 60; override thresholds; deterministic attendance; player may vote Present; voting records keep all four codes; tests | Per-state override thresholds (documented simplification); verify House/Senate rule wording against rules.house.gov / rules.senate.gov; audit inbox/news wording for old yes/no labels |
-| Bill procedure and committees | In progress | Procedure exists (fileBill→procTick) | Compare with real committee/Rules/floor flow; audit text |
-| Core legislative career (Office, Legislature, People) | In progress | Memories, relationships, deals, hearings | Full graphical playtest of a 4-year term; text audit |
-| Campaigns and elections | In progress | Contest engine, primaries, election night | Playtest; text audit |
-| Executive government | In progress | Agencies, orders, cabinet | Playtest; text audit |
-| Courts | In progress | Cases, precedent, nominations | Playtest; text audit |
-| Economy and fiscal | In progress | Cohort engine, macro, federal ledger | Research notes for baselines; text audit |
-| Justice (state) | In progress | Policing, courts, prisons | Replace scaled rates with BJS/FBI data |
-| Energy | In progress | Power sector, policies, stories | Replace rounded EIA baselines with downloaded values |
-| Stories and almanac | In progress | Engine, templates | Repetition review; text audit |
+| Roll calls and legislative voting | **Complete for the core career** | Four-code model; federal quorum, Yeas > Nays, 60-vote cloture, override with quorum, VP tie-break only on a tie with a quorum; per-state override and passage thresholds (`OVR`, `PASSP`); Present/Not Voting never read as Nay in deals, caucuses, groups or memories; player record kept (800) and legislator records (120) with lifetime totals (`tests/m15.test.js`, 20 tests) | Basis (elected vs. present) for the two-thirds states and the passage rule of every state are still "to verify" in `docs/research/legislative-procedure.md`; revenue-bill supermajorities not modeled |
+| Character creation | In progress, much improved | Names by presentation; presets; 16 hairstyles; per-face gradient ids (aging and colors were wrong before); stronger aging; tighter portrait crop; 120-step stress test and save/age test (`tests/m15.test.js`); wizard playtest (`tools/qa-wizard-m15.js`) | Clothing variety is still six styles; expression has three; no per-feature undo; judge portraits again after real-player feedback |
+| Your record (History tab) | **New, complete for the core career** | Votes, attendance, party unity, laws with measured results six quarters on, allies and rivals, career timeline; escaped names (`tests/m15.test.js`) | Voting record cannot yet be filtered or searched |
+| Bill procedure and committees | In progress | Procedure exists; duplicate filing refused; bills named by what they do ("Sales Tax Increase Act"); committee tie wording | Readings, motions and calendars are not modeled; compare with each chamber's rules (`docs/research/`) |
+| Core legislative career (Office, Chamber, People) | In progress | One natural 16-quarter safe-seat career played through the real UI with no page errors (`tools/playtest-m15.js safe`, log in `qa/screenshots/m15/career/`); save/load round trip identical | Opposition agendas and negotiations are deepest where they were already; district responsibilities are letters, town halls and casework only; the inbox can hold 10+ open items in a busy year |
+| Editorial pass | In progress | American spelling, Yea/Nay wording, apostrophes, plurals, state names instead of abbreviations, "undefined" text bug, mid-word title cuts; rendered-text lint in the playtest | Not every string in the game has been read; lint catches only mechanical errors |
+| Campaigns and elections | In progress | Played through in the four-year career (win and loss runs) | Text audit; balance of one-slot campaigning |
+| Executive government, courts, economy, justice, energy, stories and almanac | Not touched this milestone | See earlier milestones | Research notes for baselines; text audit; playtest |
 
 Status changes are recorded in DEVELOPMENT.md with the date.

@@ -159,8 +159,8 @@ test("M11 caucuses: joining binds you; standing with or against the caucus is re
   const g = fresh(24, "PA", "D"); g.run("G.cap=9;DR=null"); g.run(`TXT="Title: Schools Act\\nSpend $100 million on education.";ICH="SH";an();intro()`);
   g.run(`(()=>{const M=members('SH').filter(m=>!m.P);const L=M[0];L.rel=12;G.cau=[{id:1,k:'edu',nm:'Education Caucus',lead:L.id,mem:[L.id,M[1].id,M[2].id,M[3].id],q:0,bip:false}];globalThis.__L=L.id})()`);
   g.run("cauJoin(1)"); assert.ok(g.run("G.cau[0].mem.includes(0)"), "joined with a friendly chair"); const r0 = g.run("who(__L).rel");
-  g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);b.cau={1:1};cauVote(members('SH'),b,new Set([0]))})()"); const r1 = g.run("who(__L).rel"); assert.ok(r1 > r0, "voting with the caucus warms the chair");
-  g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);cauVote(members('SH'),b,new Set())})()"); assert.ok(g.run("who(__L).rel") < r1 - 2, "voting against it costs more than it earned");
+  g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);b.cau={1:1};members('SH').find(m=>m.P).v=1;cauVote(members('SH'),b,new Set([0]))})()"); const r1 = g.run("who(__L).rel"); assert.ok(r1 > r0, "voting with the caucus warms the chair");
+  g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);members('SH').find(m=>m.P).v=0;cauVote(members('SH'),b,new Set())})()"); assert.ok(g.run("who(__L).rel") < r1 - 2, "voting against it costs more than it earned");
   const n = g.run("G.cap"); g.run("cauJoin(1)"); assert.equal(g.run("G.cap"), n, "joining twice does nothing"); g.run("cauLeave(1)"); assert.ok(!g.run("G.cau[0].mem.includes(0)")); assert.ok(g.run("who(__L).rel") < r1 - 2 - 1.5, "and leaving is remembered");
   const h = fresh(24, "PA", "D"); h.run("G.cap=9;(()=>{const M=members('SH').filter(m=>!m.P);const L=M[0];L.rel=-20;G.cau=[{id:1,k:'edu',nm:'Education Caucus',lead:L.id,mem:[L.id,M[1].id,M[2].id,M[3].id],q:0}]})()"); h.run("cauJoin(1)"); assert.ok(!h.run("G.cau[0].mem.includes(0)"), "a chair who does not trust you turns you away");
   assert.match(g.run("cauH()"), /Education Caucus/);

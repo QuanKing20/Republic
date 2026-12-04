@@ -1,0 +1,40 @@
+{"q":1,"yr":0,"off":0,"ap":null,"inbox":4,"bills":1,"laws":0,"night":false}
+{"q":2,"yr":0,"off":0,"ap":null,"inbox":4,"bills":1,"laws":0,"night":false}
+{"q":3,"yr":0,"off":0,"ap":null,"inbox":8,"bills":2,"laws":0,"night":false}
+{"q":4,"yr":1,"off":0,"ap":null,"inbox":9,"bills":2,"laws":0,"night":false}
+{"q":5,"yr":1,"off":0,"ap":null,"inbox":6,"bills":2,"laws":0,"night":false}
+{"q":6,"yr":1,"off":0,"ap":null,"inbox":8,"bills":2,"laws":0,"night":false}
+{"q":7,"yr":1,"off":0,"ap":null,"inbox":9,"bills":2,"laws":0,"night":true}
+save/load q7: {"q":8,"yr":2,"off":0,"ap":null,"inbox":5,"bills":2,"laws":0,"night":true} -> {"q":8,"yr":2,"off":0,"ap":null,"inbox":5,"bills":2,"laws":0,"night":true}
+{"q":8,"yr":2,"off":0,"ap":null,"inbox":5,"bills":2,"laws":0,"night":true}
+{"q":9,"yr":2,"off":0,"ap":null,"inbox":6,"bills":1,"laws":0,"night":true}
+{"q":10,"yr":2,"off":0,"ap":null,"inbox":6,"bills":1,"laws":0,"night":true}
+{"q":11,"yr":2,"off":0,"ap":null,"inbox":9,"bills":1,"laws":0,"night":true}
+{"q":12,"yr":3,"off":0,"ap":null,"inbox":9,"bills":1,"laws":0,"night":true}
+{"q":13,"yr":3,"off":0,"ap":null,"inbox":6,"bills":2,"laws":0,"night":true}
+{"q":14,"yr":3,"off":0,"ap":null,"inbox":8,"bills":2,"laws":0,"night":true}
+{"q":15,"yr":3,"off":0,"ap":null,"inbox":8,"bills":2,"laws":1,"night":true}
+{"q":16,"yr":4,"off":0,"ap":null,"inbox":7,"bills":2,"laws":1,"night":true}
+DEFECTS:
+[space before punctuation] Office: Public approval ?
+[space before punctuation] Office: Your word ?
+[space before punctuation] Office: Office budget ?
+[space before punctuation] inbox con: Public approval ?
+[space before punctuation] inbox con: Your word ?
+[space before punctuation] inbox con: Office budget ?
+[space before punctuation] inbox grp: Public approval ?
+[space before punctuation] inbox grp: Your word ?
+[space before punctuation] inbox grp: Office budget ?
+[space before punctuation] inbox sx: Public approval ?
+[space before punctuation] inbox sx: Your word ?
+[space before punctuation] inbox sx: Office budget ?
+[space before punctuation] inbox ask: Public approval ?
+[space before punctuation] inbox ask: Your word ?
+[space before punctuation] inbox ask: Office budget ?
+[space before punctuation] inbox sto: Public approval ?
+[space before punctuation] inbox sto: Your word ?
+[space before punctuation] inbox sto: Office budget ?
+[space before punctuation] inbox fail: Public approval ?
+[space before punctuation] inbox fail: Your word ?
+[space before punctuation] inbox fail: Office budget ?
+PAGE ERRORS: none

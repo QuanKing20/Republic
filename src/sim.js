@@ -3,14 +3,14 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  n.q++;if(G.off>=0)G.yrs+=.25;
  natStep(n);
  for(const id in S){const s=S[id];
-  if(rnd()<s.risk**3*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${id}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
+  if(rnd()<s.risk**3*.02){const da=2+2*rnd(),dk=pick(["Hurricane","Wildfire","Flood","Tornado outbreak"]);s.sh+=da;if(G.ex)exDisaster(id,dk,da);news(`${dk} hits ${sn(id)}`,`Business closures lift joblessness about ${f1(s.sh)} points until rebuilding catches up; repair costs strain the state budget.`)}
   s.pend=s.pend.filter(x=>x.due>n.q||(ap(s,x.p),false));if(s.laws)sched(s,n.q);stepS(s,n);s.hist.push([s.u,s.w,s.pop,s.pov,s.h,s.res,s.rv,s.tot]);if(s.hist.length>60)s.hist.shift()}
  agg();fedPolitics();fedStep();natAgg();procTick();officeTick();econEvents();worldTick();exTick();ctTick();sxTick();
  if(h.cutq>.01)news(`${G.home} budget shortfall forces cuts`,`Commitments exceeded revenue and the reserve ran dry, so the balanced-budget rule cut programs ${f1(h.cutq*100)}%. Weaker programs feed back into jobs, poverty and housing.`);
  if(!G.sto.some(s=>s.k=="scandal"&&s.st=="open")&&rnd()<.09){const pool=CHALL.flatMap(c=>members(c).filter(m=>!m.P&&!m.sc).map(m=>[m,c,(1.3-m.int)*(.5+m.rsk)*(FEDQ(c)?.5:1)])),T=pool.reduce((a,x)=>a+x[2],0);let r=rnd()*T;for(const x of pool){r-=x[2];if(r<=0){scandal(x[0],x[1]);break}}}
- if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"});if(b.p.some(p=>p.t=="mw"&&p.d>0)&&s.mw>=14)continue;if(!alBg(id,s,b))continue;if(b.p.some(p=>p.t=="mw"))news(`${id} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
+ if(n.q%4==0)for(const id in S){if(id==G.home||rnd()>.12)continue;const s=S[id],b=genBill(s,-s.lean/45+gs()*.3,{id:-1,p:s.lean>0?"D":"R"});if(b.p.some(p=>p.t=="mw"&&p.d>0)&&s.mw>=14)continue;if(!alBg(id,s,b))continue;if(b.p.some(p=>p.t=="mw"))news(`${sn(id)} adopts: ${b.t}`,b.p.map(p=>D(p,s)).join("; ")+".")}
  const yr=2027+Math.floor(n.q/4);
- if(n.q%4==3){const o=h.hist[h.hist.length-5]||h.hist[0];news(`${yr} in review: ${G.home}`,`Unemployment ${f1(o[0])}% to ${f1(h.u)}%, pay $${f1(o[1])}k to $${f1(h.w)}k (inflation ${f1(n.inf)}%), poverty ${f1(o[3])}% to ${f1(h.pov)}%, housing ratio ${f2(o[4])} to ${f2(h.h)}. ${h.why.u}`);if(yr%2==0)elect(yr)}
+ if(n.q%4==3){const o=h.hist[h.hist.length-5]||h.hist[0];news(`${yr} in review: ${sn(G.home)}`,`Unemployment ${f1(o[0])}% to ${f1(h.u)}%, pay $${f1(o[1])}k to $${f1(h.w)}k (inflation ${f1(n.inf)}%), poverty ${f1(o[3])}% to ${f1(h.pov)}%, housing ratio ${f2(o[4])} to ${f2(h.h)}. ${h.why.u}`);if(yr%2==0)elect(yr)}
  campTick();
  lbills();G.cap=Math.min(slotMax(),G.cap+3);if(!sim)sv("A",1)}
 const seatUp=(o,yr)=>o==0||o==4||(o==3&&yr%4==0)||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
@@ -68,5 +68,7 @@ function intro(){const d=DR;if(!d||!d.P.length)return;const opts=introOpts(),ch=
  if(!opts.length){msg="You hold no office with lawmaking powers; win a seat first.";return render()}
  if(!opts.includes(ch)){msg=`As ${OFFN()} you cannot introduce bills in the ${CHN[ch]}: ${FEDQ(ch)?"federal bills need a seat in Congress (or the Presidency)":"state bills need a state office"}.`;return render()}
  if(!canFile())return render();
+ {const key=JSON.stringify(d.P.map(p=>[p.t,p.d,p.v,p.len,p.k])),dup=G.bills.find(b=>b.sp.id==0&&!b.req&&b.ch==ch&&["committee","calendar","conference"].includes(b.st)&&JSON.stringify(b.p.map(p=>[p.t,p.d,p.v,p.len,p.k]))==key);
+  if(dup){msg=`You already have “${dup.t}” moving through the ${CHN[ch]}: it is in ${dup.st=="committee"?"committee":"the floor queue"}. Amend that bill, or wait for a decision before filing the same provisions again.`;return render()}}
  G.fl=(G.fl||0)+1;const h=G.S[G.home],ex=G.off==1||G.off==2,me=G.me,ld=G.ld[ch],sid=ex?(ld.maj==me.p?ld.lead:ld.min):0,
-  b=mkB(esc(d.title||TXT.split(/[;\n]|\.(?!\d)/)[0].slice(0,40))||"Custom Act",d.P,{id:sid,p:me.p},h,d.bid);fileBill(b,ch,ex);{const x=bx(bv(b,d.P));G.me.eff=G.me.eff||{};x.iss.forEach(k=>G.me.eff[k]=(G.me.eff[k]||0)+1)}DR=null;tab="Legislature";CHV=ch;render()}
+  b=mkB(esc(d.title||autoTitle(TXT))||"Custom Act",d.P,{id:sid,p:me.p},h,d.bid);fileBill(b,ch,ex);{const x=bx(bv(b,d.P));G.me.eff=G.me.eff||{};x.iss.forEach(k=>G.me.eff[k]=(G.me.eff[k]||0)+1)}DR=null;tab="Legislature";CHV=ch;render()}

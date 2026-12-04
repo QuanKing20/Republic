@@ -65,7 +65,7 @@ STY.site={gap:5,title:s=>`${sxWho(s,"b").nm} shops a ${s.d.jobs.toLocaleString()
   b.siting=1;sxLog(t,`${b.nm} shortlists ${fin.map(sn).join(", ")}.`);sxCover(t,`${b.nm} shortlists ${fin.length} states for ${jobs.toLocaleString()}-job plant`,`${b.ceo} says the company “will go where it can grow.” Finalists: ${fin.map(sn).join(", ")}. ${t.why}`);return t},
  urgent:s=>s.sc==G.home&&s.stg==0,
  step(s){const b=sxBiz(s.cast.b.id),d=s.d,age=G.n.q-s.t0;
-  if(s.stg==0&&age>=1){// rivals raise their bids; each is a governor with their own state's money and ambition
+  if(s.stg==0&&age>=1){// rivals raise their bids; each is a governor with their own state’s money and ambition
    for(const k of d.fin){if(k==G.home)continue;const g=sxGov(k),cap=Math.max(0,sxRes(k)*.5),bid=Math.round(Math.min(cap,d.jobs*(8+30*(g.ag||.5))/1000)*(.6+.6*rnd())/5)*5;d.bid[k]=bid;if(bid>0)news(`${sn(k)} offers ${sxM(bid)} to land ${b.nm}`,`Gov. ${g.nm} is ${g.ag>.55?"personally courting the company":"counting on the state’s workforce"} for ${d.jobs.toLocaleString()} jobs.`)}
    sxStage(s,1);sxLog(s,`Rival governors bid: ${d.fin.filter(k=>k!=G.home).map(k=>sn(k)+" "+sxM(d.bid[k])).join(", ")}.`)}
   else if(s.stg==1&&age>=2){const sc=d.fin.map(k=>[k,sxSite(k,b,d.bid[k],d.jobs)+.12*gs()+(k==G.home&&d.term?.12:0)]).sort((a,c)=>c[1]-a[1]),w=sc[0][0];d.win=w;sxStage(s,2);
@@ -147,7 +147,7 @@ STY.agf={title:s=>`${sxWho(s,"a").nm} is failing`,
   if(a.perf>=58&&a.bk<10){sxEnd(s,`${sxWho(s,"a").nm} has recovered (performance ${Math.round(a.perf)}).`);if(sxAct(s)&&G.off>=0)pub("service",1,`${sxWho(s,"a").nm} improved after you pressed for reform`);return}
   if(age>=7){sxEnd(s,`The failures dragged on: performance ${Math.round(a.perf)}.`);if(!sxAct(s)&&G.off>=0)pub("service",-.7,`${sxWho(s,"a").nm} kept failing and you did nothing`)}},
  ask(s){const d=s.d,a=agOf(d.l,d.aid);if(!a||G.off<0)return null;const opts=[],h=headOf(a);
-  opts.push({id:"hear",l:"Hold an oversight hearing (1 slot)",lock:sxLock(PLLEG()&&sxLv()==d.l,"only a member of that government's legislature can call hearings")||sxLock(!d.hr,"already held")});opts.push({id:"case",l:"Send your own staff to clear constituent cases ($10k)",lock:sxLock((G.bud||0)>=10,"your office budget is too low")||sxLock(!d.cs,"already doing this")});
+  opts.push({id:"hear",l:"Hold an oversight hearing (1 slot)",lock:sxLock(PLLEG()&&sxLv()==d.l,"only a member of that government’s legislature can call hearings")||sxLock(!d.hr,"already held")});opts.push({id:"case",l:"Send your own staff to clear constituent cases ($10k)",lock:sxLock((G.bud||0)>=10,"your office budget is too low")||sxLock(!d.cs,"already doing this")});
   opts.push({id:"fire",l:`Replace ${h?h.nm:"the acting head"}`,lock:sxLock(PLGOV(),"only the governor appoints this agency head")||sxLock(!!h,"the post is already vacant")});opts.push({id:"fund",l:"Authorize emergency hiring (state funds)",lock:sxLock(PLGOV(),"only the governor can")||sxLock(!d.fd,"already done")});
   opts.push({id:"bill",l:"Draft a funding bill for this area",lock:sxLock(PLLEG()||PLGOV(),"you hold no lawmaking office")});opts.push({id:"ign",l:"Let the department sort it out"});
   return{t:`${sxWho(s,"a").nm}: backlog and complaints`,body:`${s.why} ${a.perf<s.d.p0?"It is getting worse.":""}`,why:"Agencies recover when staffing, morale and leadership recover. A hearing creates pressure; hiring and a new head change the numbers; casework helps individual people now.",dl:3,opts}},
@@ -276,7 +276,7 @@ const OOG={edu:"tea",hlt:"hos",wel:"sen",hou:"ten",inf:"cha"},OUTK=["out","spe"]
 function ooC(k,v){const C=G.camp,me=G.me,o=oo();if(C&&!C.dead){const s=cs(C,me);s[k]=k=="end"?Math.min(3,s[k]+v):cl(s[k]+v,k=="fav"?-60:0,k=="fav"?60:100)}else if(k=="nid")me.nid=cl((me.nid||fame())+v,3,98);else if(k=="fav")me.fav=cl((me.fav||0)+v,-60,60);else o[k]=(o[k]||0)+v}
 function ooOrg(v){const o=oo();o.org=cl(o.org+v,0,40);ooC("gnd",v*1.4)}
 function ooStand(){const me=G.me,o=oo(),own=CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p),al=own.filter(m=>m.rel>=8).length;let poll="";
- try{const C=G.camp;if(C&&!C.dead&&inRace(C)){const x=pollOf(C),mine=me.p=="D"?x.sh:100-x.sh;poll=` A poll today would put you at ${Math.round(mine)}% for ${kn(C.k)}.`}}catch(e){}
+ try{const C=G.camp;if(C&&!C.dead&&inRace(C)){const x=pollOf(C),mine=me.p=="D"?x.sh:100-x.sh;poll=` A poll today would put you at ${Math.round(mine)}% in the race for ${C.k=="gov"?"governor":C.k=="pres"?"president":"the "+kn(C.k)}.`}}catch(e){}
  return{al,own,txt:`Where you stand: ${al} party colleague${al==1?"":"s"} back you, your volunteer organization is ${o.org<3?"almost nothing":o.org<9?"small":o.org<18?"solid":"formidable"}${o.roles.length?`, you are ${o.roles.map(r=>r=="chair"?"county party chair":r).join(" and ")}`:""}${o.adv?`, you work with the ${GNAME(o.adv.g)}`:""}${o.brd?`, you sit on the ${AGT[o.brd.l][o.brd.ag]} board`:""}.${poll}`}}
 function ooTick(){const me=G.me;if(!me||!me.oo)return;const o=me.oo;o.org*=.94;
  if(o.adv){const g=G.grp[o.adv.g];if(g)g.rel=cl(g.rel+.8,-100,100);ooC("nid",.4);if(++o.adv.n>=8)o.adv=null}
