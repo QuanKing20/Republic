@@ -26,7 +26,7 @@ const NMF=()=>[...FEMN],NMM=()=>[...MALN],NMN=()=>FN.filter(x=>!FEMN.has(x)&&!MA
 function rndName(g,k){const f=g==0?NMF():g==2?NMM():NMN(),l=LN;return f[Math.floor(hs(k,41)*f.length)]+" "+l[Math.floor(hs(k,43)*l.length)]}
 function ngPreset(i){const P=LK.presets[NG.app.g||0],p=P[((i%P.length)+P.length)%P.length];NG.pst=i;Object.assign(NG.app,{hair:p.hair,facial:p.facial,cloth:p.cloth,acc:p.acc,brows:p.brows,mouth:p.mouth,face:p.face,glasses:p.glasses});stpUp();pvUp()}
 // a genuinely fresh character: new face, blank name, default beliefs of the default party
-function NGD(){const t=(Date.now()%90000)+13,g=hs(t,1)<.5?0:2,a=lkRand(t,g);return{nm:"",pa:"D",cp:"D",st:"OH",se:"comp",bg:"teacher",sd:"",age:30+Math.floor(hs(t,5)*25),idn:"mainD",pos:IDN.D[2][3].slice(),sty:0,pri:["edu","hlt"],app:a,app0:{...a},seed0:t,n:t}}
+function NGD(){const t=(Date.now()%90000)+13,g=hs(t,1)<.5?0:2,a=lkRand(t,g);return{nm:"",pa:"D",cp:"D",st:"OH",se:"comp",start:"office",bg:"teacher",sd:"",age:30+Math.floor(hs(t,5)*25),idn:"mainD",pos:IDN.D[2][3].slice(),sty:0,pri:["edu","hlt"],app:a,app0:{...a},seed0:t,n:t}}
 let NG=NGD();
 const effP=()=>NG.pa=="I"?NG.cp:NG.pa;
 // ---- helpers for targeted updates (typing never rebuilds the form)
@@ -73,11 +73,13 @@ function ngEcon(st){if(ngEc[st])return ngEc[st];const R0=R;R=17;let s;try{s=mk(s
 function ngState(id){if(RAW.split(",").some(a=>a.split(":")[0]==id)){NG.st=id;stpUp();pvUp()}}
 const suState=ngState;
 function ngSeat(k){NG.se=k;stpUp();pvUp()}
+function ngStart(k){NG.start=k;stpUp();pvUp();render()}
+const STARTS=[["office","Sitting legislator","You already hold a seat in the state legislature and begin with a desk, a budget, staff and a chamber to work. The traditional path."],["organizer","Community organizer","No office, but you have a volunteer base and a coalition that backs you. You build standing, then run for a seat that belongs to someone else."],["citizen","Private citizen","Nobody knows your name and nobody owes you anything. You build a network, win allies and money, and earn a place on the ballot from the ground up."]];
 // ---- the preview side-panel
 function ngMe(yrs){return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
 function pvH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||["OH",11,0];
  return`<div class="band ${effP()}"></div><div class="pvp">${lkSvg(NG.app,{age:NG.age,sz:224,nm:NG.nm,p:effP()})}</div><div class="pvn">${esc(NG.nm.trim()||"Your name")}</div><div class="pvt">${partyLab()} · ${esc(bg.job)} · age ${NG.age}</div>
- <div class="pvf"><div><span>Beliefs</span><b>${wzFac(effP(),ix,NG.pa)}</b></div><div><span>Seat</span><b>${sn(NG.st)} · ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]}</b></div><div><span>Platform</span><b>${NG.pri.length?NG.pri.map(k=>CATS[k]).join(", "):"none yet"}</b></div></div>
+ <div class="pvf"><div><span>Beliefs</span><b>${wzFac(effP(),ix,NG.pa)}</b></div><div><span>${NG.start=="office"?"Seat":"Start"}</span><b>${NG.start=="citizen"?"Citizen · ":NG.start=="organizer"?"Organizer · ":""}${sn(NG.st)} · ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]}</b></div><div><span>Platform</span><b>${NG.pri.length?NG.pri.map(k=>CATS[k]).join(", "):"none yet"}</b></div></div>
  <div style="width:100%;border-top:1px solid #243145;padding-top:10px"><div class="fld2" style="margin:0 0 8px">Through the years</div><div style="display:flex;justify-content:space-between;gap:6px">${[0,8,18,30].map(y=>`<div style="text-align:center">${lkSvg(NG.app,{age:NG.age+y,sz:58,p:effP()})}<small class="m" style="display:block">${NG.age+y}</small></div>`).join("")}</div></div>`}
 // ---- wizard steps
 const wzOpts=(g,arr,cur)=>`<div class="chips2">${arr.map((l,i)=>`<button class="cp${cur==i?" on":""}" data-g="${g}" data-v="${i}" aria-pressed="${cur==i}" onclick="ngA('${g}',${i})">${l}</button>`).join("")}</div>`;
@@ -112,13 +114,14 @@ if(s==2){const pa=NG.pa,themes=[["Economy",[0,1,2,12]],["Society",[3,4,5,6,7,8]]
  return sumH()}
 function conH(){const row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||RAW.split(",")[0].split(":"),pop=+row[1],ln=+row[2],N=SIZES[NG.st],u=URB[NG.st]||70,w=dkw(u/100),T=w.reduce((a,b)=>a+b,0),ec=ngEcon(NG.st),
   home=(effP()=="D")==(ln>0),opp=effP()=="D"?"Republican":"Democratic";
- return`<h2>Where will you serve?</h2><p class="lede">You start in your state legislature, in a seat shaped by the state around it.</p>
+ return`<h2>Where will you serve?</h2><p class="lede">Choose a state and how your career begins. Every start is a real path with its own early game.</p>
+${fl("How does your career begin?")}<div class="fgrid g3">${STARTS.map(x=>`<button class="opt${NG.start==x[0]?" on":""}" data-g="start" data-v="${x[0]}" onclick="ngStart('${x[0]}')"><b>${x[1]}</b><small>${x[2]}</small></button>`).join("")}</div>
  <div class="fgrid" style="grid-template-columns:minmax(240px,340px) minmax(0,1fr);align-items:start"><div><div class="c" style="margin:0;padding:10px">${usMap({fill:id=>col(((RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==id)||[0,0,0])[2]),"lean"),sel:NG.st,click:"ngState",labels:false,tip:id=>sn(id)})}</div>
   <select id="ng-st" style="width:100%;margin-top:10px" onchange="ngState(this.value)" aria-label="State">${RAW.split(",").map(a=>a.split(":")[0]).sort((a,b)=>sn(a).localeCompare(sn(b))).map(id=>`<option value="${id}"${id==NG.st?" selected":""}>${sn(id)}</option>`).join("")}</select></div>
  <div><h3 style="margin:0 0 4px;font-size:26px">${sn(NG.st)}</h3><div class="stat3"><div><small>People</small><b>${pop}M</b></div><div><small>Leans</small><b style="color:${ln>=0?"#7fa6e0":"#e08a82"}">${ln>=0?"D +"+Math.round(ln):"R +"+Math.round(-ln)}</b></div><div><small>Urban</small><b>${u}%</b></div><div><small>Legislature</small><b>${NG.st=="NE"?"Unicameral":N[0]+" seats"}</b></div></div>
  ${fl("The state economy")}<p class="m" style="margin:0">${ec.ind.map(x=>`${x[0]} (${Math.round(x[1]*100)}% of jobs)`).join(", ")}. Unemployment ${(+ec.u).toFixed(1)}%, poverty ${(+ec.pov).toFixed(1)}%.</p>
  ${fl("Where its people live")}<div class="mix">${DK.map((k,i)=>`<div class="rw"><span>${k.n}</span><div class="bar2"><i style="width:${Math.round(w[i]/T*100)}%;background:${k.off>=10?"#5d8fd4":k.off<=-8?"#d0605a":"#9a8ac4"}"></i></div><b>${Math.round(w[i]/T*100)}%</b></div>`).join("")}</div></div></div>
- ${fl("Your seat")}<div class="fgrid g3">${[["safe","Safe seat","Your party wins here comfortably. The work is in the chamber, not on the doorstep."],["comp","Competitive","A genuine contest every two years. Every vote and every promise matters."],["up","Uphill","The district leans the other way. Hard to hold, and a win means something."]].map(x=>`<button class="opt${NG.se==x[0]?" on":""}" data-g="se" data-v="${x[0]}" onclick="ngSeat('${x[0]}')"><b>${x[1]}</b><small>${x[2]}</small></button>`).join("")}</div>
+ ${fl(NG.start=="office"?"Your seat":"Your home district")}<div class="fgrid g3">${[["safe","Safe seat","Your party wins here comfortably. The work is in the chamber, not on the doorstep."],["comp","Competitive","A genuine contest every two years. Every vote and every promise matters."],["up","Uphill","The district leans the other way. Hard to hold, and a win means something."]].map(x=>`<button class="opt${NG.se==x[0]?" on":""}" data-g="se" data-v="${x[0]}" onclick="ngSeat('${x[0]}')"><b>${x[1]}</b><small>${x[2]}</small></button>`).join("")}</div>
  <p class="m" style="margin-top:10px">${home?"The state leans your way, so most districts are friendly.":`The state leans ${opp}, so even a “safe” seat is a smaller margin than it sounds.`} The exact district — its neighborhoods, economy and concerns — is drawn when your career starts; you will see its full profile in your office.</p>`}
 function sumH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||["OH",11,0],N=SIZES[NG.st],g=grpOf(NG.pos);
  return`<h2>Your candidate file</h2><p class="lede">Check the file below. When you begin, the quarters start to move.</p>
@@ -126,13 +129,13 @@ function sumH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RA
  <div class="kk">Before politics</div><p style="margin:0">${esc(bg.n)}. ${esc(bg.d)}</p>
  <div class="kk">Beliefs</div><p style="margin:0">${posBrief(NG.pos,5).join("; ")}. Style: ${STYL.find(x=>x[3]==NG.sty)[1].toLowerCase()}.</p>
  <div class="kk">Platform</div><p style="margin:0">${NG.pri.length?NG.pri.map(k=>CATS[k]).join(", "):"No promises made."}</p>
- <div class="kk">First office</div><p style="margin:0">${NG.st=="NE"?"State senator in the unicameral Legislature":"Member of the "+N[0]+"-seat State House"} of <b>${sn(NG.st)}</b>, in a ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]} seat.</p></div></div>
+ <div class="kk">${NG.start=="office"?"First office":"Where you start"}</div><p style="margin:0">${NG.start=="office"?`${NG.st=="NE"?"State senator in the unicameral Legislature":"Member of the "+N[0]+"-seat State House"} of <b>${sn(NG.st)}</b>, in a ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]} seat.`:`${NG.start=="citizen"?"A private citizen":"A community organizer"} in <b>${sn(NG.st)}</b>, living in a ${{safe:"safe",comp:"competitive",up:"uphill"}[NG.se]} district for your party. You hold no office yet and must earn a place on the ballot.`}</p></div></div>
  ${fl("World seed (optional)")}<input id="ng-sd" value="${esc(NG.sd)}" placeholder="Same seed, same world" size="20" maxlength="9" oninput="NG.sd=this.value.replace(/[^0-9]/g,'');this.value=NG.sd" inputmode="numeric"><small class="m" style="margin-left:10px">A number. Share it to replay the same world.</small>`}
 function navH(){const s=MN.step,ok=!!NG.nm.trim();return`<button class="s" onclick="${s?"wzGo(-1)":"mnGo('main')"}">${s?"← Back":"← Menu"}</button><span class="sp"></span><small>Step ${s+1} of ${WST.length}</small>${s<WST.length-1?`<button id="wnext" onclick="wzGo(1)"${ok?"":" disabled"}>Continue →</button>`:`<button class="big" id="wnext" onclick="wzBegin()"${ok?"":" disabled"}>Begin your career</button>`}`}
 function wzGo(d){MN.wip=1;const n=MN.step+d;if(n<0||n>=WST.length)return;if(n>0&&!NG.nm.trim()){msg="Enter a name first.";MN.step=0;render();return}MN.step=n;render()}
 function wzSet(n){if(n>0&&!NG.nm.trim()){MN.step=0;render();return}MN.step=n;render()}
 const partyLab=()=>NG.pa=="I"?"Independent":NG.pa=="D"?"Democrat":"Republican";
-function cfgOf(){const pos=NG.pos.slice();return{st:NG.st,pt:effP(),aff:NG.pa=="I"?"I":"",sd:NG.sd,se:NG.se,nm:NG.nm,ix:ixOf(pos),bg:NG.bg,app:{...NG.app},age:NG.age,pos,idn:NG.idn,pri:NG.pri.slice(),grp:grpOf(pos),loy:-NG.sty*.12,rsk:NG.sty*.12}}
+function cfgOf(){const pos=NG.pos.slice();return{start:NG.start||"office",st:NG.st,pt:effP(),aff:NG.pa=="I"?"I":"",sd:NG.sd,se:NG.se,nm:NG.nm,ix:ixOf(pos),bg:NG.bg,app:{...NG.app},age:NG.age,pos,idn:NG.idn,pri:NG.pri.slice(),grp:grpOf(pos),loy:-NG.sty*.12,rsk:NG.sty*.12}}
 // starting a career never silently replaces a running one: the player is asked, and can save it first
 function wzBegin(ok){if(G&&ok!==1){MN.on=1;MN.v="ask";MN.ask="replace";render();return}
  try{localStorage.setItem("rpsLast",JSON.stringify({...NG,app0:null}))}catch(e){}
@@ -179,7 +182,7 @@ function loadH(){return`<div class="mn">${skySvg(4)}<button class="s back" oncli
  <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">${G?`<button class="s" onclick="exportSave()">Export career to file</button>`:""}<button class="s" onclick="$('imp').click()">Import save file</button><input id="imp" type="file" accept=".json,application/json" hidden onchange="impPick(this)"></div><small class="m" style="display:block;margin-top:10px">${esc(msg)}</small></div></div>`}
 const setRow=(t,sub,ctl)=>`<div class="setr"><div><b>${t}</b><small>${sub}</small></div><div class="ctl">${ctl}</div></div>`;
 const swc=(on,fn)=>`<button class="sw2${on?" on":""}" role="switch" aria-checked="${!!on}" onclick="${fn}"></button>`;
-const SHORT=[["1 – 9, 0","Open a tab (Office, Stories, Legislature, People, Draft, State, Executive, Courts, Economy, Laws)"],["[  ]","Previous / next tab"],["N","Advance one quarter"],["Y","Advance one year"],["M","Save &amp; load drawer"],["H or ?","How to play"],[",","Settings"],["F","Toggle fullscreen"],["Esc","Close a panel, or open the game menu"]];
+const SHORT=[["1 – 9, 0","Open a screen in rail order (Office, Stories, People, Elections, Chamber, Drafting, Laws, Executive, Courts, Justice)"],["[  ]","Previous or next screen"],["N","Advance one quarter"],["Y","Advance one year"],["M","Save &amp; Load"],["H or ?","How to Play (opens the guide for the current screen)"],[",","Settings"],["F","Toggle fullscreen"],["Esc","Close a panel, or open the game menu"]];
 function setH(){return`<div class="mn">${skySvg(6)}<button class="s back" onclick="mnClose()">← Back</button><div class="pane"><h2>Settings</h2><p class="m">Saved in this browser. Changes apply immediately.</p>
  ${setRow("Interface scale","Makes everything larger or smaller. Try 125% on high-resolution screens.",`<input type="range" min="75" max="150" step="5" value="${ST.sc}" style="--p:${(ST.sc-75)/75*100}%" aria-label="Interface scale" oninput="stRange('sc',this)"><b id="sv-sc" style="min-width:48px">${ST.sc}%</b>`)}
  ${setRow("Fit large screens","On screens wider than 1920 pixels, enlarge the interface automatically so text stays comfortable.",swc(ST.au,"stSet('au',"+(ST.au?0:1)+")"))}
@@ -198,15 +201,15 @@ function onKey(e){if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t
  if(typing||MN.on||!G)return;const k=e.key,i="1234567890".indexOf(k);
  if(i>=0&&i<TABS.length){tab=TABS[i][0];PRO=null;render();return}
  if(k=="["||k=="]"){const j=Math.max(0,TABS.findIndex(x=>x[0]==tab)),n=(j+(k=="]"?1:-1)+TABS.length)%TABS.length;tab=TABS[n][0];PRO=null;render();return}
- if(k=="n"||k=="N"){nq(1);return}if(k=="y"||k=="Y"){nq(4);return}if(k=="m"||k=="M"){MNU=1;PRO=null;HLP=0;render();return}if(k=="h"||k=="H"||k=="?"){HLP=1;PRO=null;MNU=0;render();return}if(k==","){mnGo("set");return}if(k=="f"||k=="F"){fsToggle()}}
+ if(k=="n"||k=="N"){nq(1);return}if(k=="y"||k=="Y"){nq(4);return}if(k=="m"||k=="M"){MNU=1;PRO=null;HLP=0;render();return}if(k=="h"||k=="H"||k=="?"){openGuide();return}if(k==","){mnGo("set");return}if(k=="f"||k=="F"){fsToggle()}}
 
 // ---- scene banners: each major screen opens with its own atmosphere (procedural art, no assets)
 function banner(){if(!G||!G.me)return"";const me=G.me,p=portrait(me,52,"sq"),ap=appr(),ni=openI().length,nm=esc(me.nm),lv=G.off==2?"federal":G.off==1?"state":"";
  switch(tab){
-  case"Office":return sceneH("office",dt()+" · "+sn(G.home),esc(OFF())+" "+nm,`${ap}% approval · ${ni?ni+" matter"+(ni>1?"s":"")+" awaiting you":"nothing urgent on your desk"}`,p,G.home.charCodeAt(0));
+  case"Office":if(G.off<0&&me.cit&&!me.held)return sceneH("career",dt()+" · "+esc(OFF())+" · "+sn(G.home),nm,`${Math.round(me.nid!=null?me.nid:fame())}% name recognition · ${ni?ni+" matter"+(ni>1?"s":"")+" awaiting you":"nothing urgent on your desk"}`,p,G.home.charCodeAt(0));return sceneH("office",dt()+" · "+sn(G.home),esc(OFF())+" "+nm,`${ap}% approval · ${ni?ni+" matter"+(ni>1?"s":"")+" awaiting you":"nothing urgent on your desk"}`,p,G.home.charCodeAt(0));
   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
   case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
-  case"History":return HSUB=="me"?sceneH("ceremony","Your career","The public record","Every vote you have cast, every bill you carried and the people who remember them.","",21):sceneH("ceremony","The almanac","The record","Elections, laws, rulings and crises across the nation, and the other states’ own politics.","",21);
+  case"History":return HSUB=="me"?sceneH("career","Your career","The public record","Every vote you have cast, every bill you carried and the people who remember them.","",21):sceneH("almanac","The almanac","The record","Elections, laws, rulings and crises across the nation, and the other states’ own politics.","",21);
   case"Courts":return sceneH("court","The judiciary","The courts","Challenges, injunctions and the justices who decide them.","",8);
   case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",p,11);
   case"Stories":return sceneH(ni>3?"crisis":"people","Developing situations","The week’s stories","What is unfolding, and what it asks of you.","",13);
