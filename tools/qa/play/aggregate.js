@@ -1,0 +1,41 @@
+"use strict";
+// Turn the metrics of many reproducible careers into gameplay OBSERVATIONS.
+// These are signals for a human reviewer, never verdicts: automation cannot judge whether a game is fun, fair or polished.
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const pct = (n, d) => d ? Math.round(100 * n / d) : 0;
+const obs = (id, sev, area, title, evidence, why, suggest) => ({ check: "obs." + id, key: "obs." + id, system: area, sev, title, expect: why, actual: evidence, src: [], fix: suggest || "", cfg: null, q: null, label: "observation", extra: { observation: true } });
+
+function aggregate(runs) {
+  const by = {}; for (const r of runs) (by[r.spec.strategy] = by[r.spec.strategy] || []).push(r);
+  const table = Object.entries(by).map(([id, rs]) => {
+    const els = rs.flatMap(r => r.metrics.elections), won = els.filter(e => e.won).length;
+    const filed = rs.reduce((a, r) => a + r.metrics.bills.filed, 0), enacted = rs.reduce((a, r) => a + (r.metrics.bills.enacted || 0), 0);
+    const dec = rs.reduce((a, r) => a + r.metrics.decisions.n, 0), multi = rs.reduce((a, r) => a + r.metrics.decisions.multi, 0), qn = rs.reduce((a, r) => a + r.metrics.quarters, 0);
+    const reach = {}; for (const r of rs) for (const k of Object.keys(r.metrics.reach)) reach[k] = (reach[k] || 0) + 1;
+    return { strategy: id, controlled: rs[0].controlled, runs: rs.length, quarters: qn, elections: els.length, won, winRate: pct(won, els.length), billsFiled: filed, billsEnacted: enacted, enactRate: pct(enacted, filed),
+      decisionsPerYear: +(4 * dec / Math.max(1, qn)).toFixed(1), multiPerYear: +(4 * multi / Math.max(1, qn)).toFixed(1), slotUse: +mean(rs.map(r => r.metrics.slotUse)).toFixed(2), uniqueText: +mean(rs.map(r => r.metrics.repeat.ratio)).toFixed(2),
+      reachedHigher: rs.filter(r => Object.keys(r.metrics.reach).some(k => ["3", "4", "5", "1", "2"].includes(k) && r.metrics.office.some(o => o.off === +k && o.q > 0))).length, reach };
+  });
+  const T = Object.fromEntries(table.map(t => [t.strategy, t])), o = [];
+  const nat = table.filter(t => !t.controlled && t.strategy !== "idle");
+  // 1. agency: does doing nothing work as well as playing?
+  if (T.idle && T.legislator && T.idle.elections >= 6 && T.legislator.elections >= 6 && T.idle.winRate >= T.legislator.winRate - 10) o.push(obs("agency", "medium", "balance", "Playing does not improve election results over doing nothing", `Win rate when idle ${T.idle.winRate}% (${T.idle.elections} races) versus active legislator ${T.legislator.winRate}% (${T.legislator.elections} races).`, "Campaign money and activities should buy votes (CLAUDE.md); if idle play wins as often, choices do not matter.", "Compare idle vs active on the same seats with tools/qa/qa.js full --only-balance and inspect termsOf for the idle campaign."));
+  if (T.idle && T.idle.elections >= 6 && T.idle.winRate >= 90) o.push(obs("idle-wins", "low", "balance", "A player who does nothing keeps winning", `Idle win rate ${T.idle.winRate}% over ${T.idle.elections} races.`, "Incumbency should be an advantage, not a guarantee.", ""));
+  // 2. elections: too easy / too hard
+  for (const t of nat) { if (t.elections >= 8 && t.winRate >= 95) o.push(obs("easy-" + t.strategy, "low", "balance", `Elections are almost never lost with the "${t.strategy}" strategy`, `${t.won} of ${t.elections} races won (${t.winRate}%).`, "A career with no risk of losing has no tension.", "")); if (t.elections >= 8 && t.winRate <= 15) o.push(obs("hard-" + t.strategy, "medium", "accessibility", `Elections are almost never won with the "${t.strategy}" strategy`, `${t.won} of ${t.elections} races won (${t.winRate}%).`, "If a reasonable strategy cannot win, the player cannot progress.", "Inspect the contest terms for these seeds (qa.js repro).")); }
+  // 3. legislation: can the player pass laws?
+  for (const t of nat) { if (t.billsFiled >= 12 && t.billsEnacted === 0) o.push(obs("nolaw-" + t.strategy, "high", "legislation", `No bill became law in ${t.billsFiled} filed (strategy "${t.strategy}")`, `${t.billsFiled} bills filed across ${t.runs} careers; 0 enacted.`, "A legislator who cannot pass anything sees no consequence of their work.", "Check committee behavior and the whip count for the bills filed (qa.js repro, then Legislature tab).")); if (t.billsFiled >= 12 && t.enactRate >= 85) o.push(obs("lawseasy-" + t.strategy, "low", "legislation", `Almost every filed bill becomes law (strategy "${t.strategy}")`, `${t.billsEnacted} of ${t.billsFiled} (${t.enactRate}%).`, "Legislative friction should matter.", "")); }
+  // 4. progression
+  const climbers = runs.filter(r => r.spec.strategy === "climber"); if (climbers.length >= 3) { const up = climbers.filter(r => r.metrics.office.some(x => [3, 4, 5, 1, 2].includes(x.off))).length; if (up === 0) o.push(obs("progress", "medium", "progression", `No natural climber left the State House in ${Math.max(...climbers.map(r => r.metrics.quarters))} quarters`, `0 of ${climbers.length} careers held a higher office; offices held: ${[...new Set(climbers.flatMap(r => r.metrics.office.map(x => x.name)))].join(", ")}. Most common blockers: ${(() => { const w = {}; for (const r of climbers) for (const k of ["ush", "uss", "gov"]) for (const [t, n] of Object.entries((r.metrics.ladder[k] || { why: {} }).why)) w[k + ": " + t] = (w[k + ": " + t] || 0) + n; return Object.entries(w).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, n]) => `${t} (${n})`).join("; ") || "n/a"; })()}.`, "Higher offices must be reachable by natural play (limited by age and calendars, which is intended) within a reasonable horizon.", "Run qa.js long to extend the horizon before concluding; then list the ladder blockers below.")); }
+  // 5. opportunities that are never open
+  const lad = {}; for (const r of runs.filter(r => !r.controlled)) for (const [k, v] of Object.entries(r.metrics.ladder)) { const L = lad[k] = lad[k] || { seen: 0, open: 0, legal: 0, why: {} }; L.seen += v.seen; L.open += v.open; L.legal += v.legal; for (const [w, n] of Object.entries(v.why)) L.why[w] = (L.why[w] || 0) + n; }
+  for (const [k, L] of Object.entries(lad)) if (L.seen >= 40 && L.legal === 0) { const top = Object.entries(L.why).sort((a, b) => b[1] - a[1])[0]; o.push(obs("closed-" + k, "low", "progression", `The "${k}" rung of the ladder was never legally open in any natural career`, `${L.seen} quarter-samples, never open. Most common reason: ${top ? top[0] + " (" + top[1] + "x)" : "n/a"}.`, "May be correct (age, term timing); verify it can open within the horizon you expect.", "")); }
+  // 6. repetition
+  for (const t of nat) if (t.uniqueText < 0.42) o.push(obs("repeat-" + t.strategy, "low", "text", `Repetitive inbox and news text (strategy "${t.strategy}")`, `Only ${Math.round(t.uniqueText * 100)}% of ${"digit/name-normalized"} inbox and news lines are distinct.`, "Repeated paragraphs break immersion (CLAUDE.md design philosophy).", "See the most repeated templates in report.json -> metrics.repeat.top."));
+  // 7. decisions and slots
+  for (const t of nat) { if (t.quarters >= 40 && t.multiPerYear < 2) o.push(obs("fewdec-" + t.strategy, "medium", "gameplay", `Few real decisions per year (strategy "${t.strategy}")`, `${t.multiPerYear} multi-option decisions per game year.`, "Meaningful choices are the game; long stretches with none are dull.", "")); if (t.quarters >= 40 && t.slotUse < .15 && t.strategy !== "cautious") o.push(obs("slots-" + t.strategy, "medium", "gameplay", `Schedule slots mostly go unused (strategy "${t.strategy}")`, `Average slot use ${Math.round(t.slotUse * 100)}% of capacity even though the scripted player spends slots on the actions it knows.`, "Either the bot lacks actions or the game offers few things to spend slots on; check which.", "")); }
+  // 8. strategy dominance
+  if (T.cautious && T.legislator && T.cautious.elections >= 6 && T.legislator.elections >= 6 && T.cautious.winRate >= T.legislator.winRate && T.cautious.billsEnacted >= T.legislator.billsEnacted) o.push(obs("passive", "low", "balance", "The passive strategy does as well as the active one", `Cautious: ${T.cautious.winRate}% wins, ${T.cautious.billsEnacted} laws. Legislator: ${T.legislator.winRate}% wins, ${T.legislator.billsEnacted} laws.`, "Effort should pay.", ""));
+  return { table, observations: o };
+}
+module.exports = { aggregate };

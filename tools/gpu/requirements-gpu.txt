@@ -1,0 +1,17 @@
+# Python packages for Republic's GPU-assisted art tools (portrait generation, tools/portraits_ai/ on the art branch).
+# Installed by scripts/windows/setup-python-gpu.ps1 into .venv-gpu with the CUDA 12.8 PyTorch index.
+# RTX 5070 Laptop GPU (Blackwell, sm_120) needs PyTorch 2.7 or newer built for CUDA 12.8 or newer.
+# Versions are a set known to work together as of PyTorch 2.7; they were NOT installed or run on the owner's laptop by the author
+# (no GPU or Windows machine was available). The owner already has a working environment: record THAT set with scripts/windows/check-gpu.ps1 -Freeze (writes tools/gpu/requirements-lock.txt) and prefer it over these pins.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+diffusers==0.33.1
+transformers==4.52.4
+peft==0.15.2
+accelerate==1.7.0
+safetensors==0.5.3
+huggingface-hub==0.32.4
+numpy<2.3
+pillow>=10.4
+opencv-python-headless>=4.10
