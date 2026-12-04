@@ -9,12 +9,13 @@ SKIN = [  # (label used in the prompt, game skin indexes it stands for)
 BANDS = [("34 year old", 0), ("52 year old", 1), ("69 year old", 2)]
 HAIR_F = [("short brown hair", "brown"), ("shoulder-length auburn hair", "red"), ("long dark hair", "black"), ("a blonde bob", "blond"), ("short natural curls", "black"), ("a neat bun", "brown")]
 HAIR_M = [("short brown hair", "brown"), ("short black hair", "black"), ("short light brown hair", "blond"), ("a receding hairline", "brown"), ("short curly hair", "black"), ("a side part", "brown")]
-CLOTH_F = ["a navy blazer and white blouse", "a charcoal blazer", "a dark green jacket and a pearl necklace", "a black jacket and a grey blouse", "a burgundy blazer"]
-CLOTH_M = ["a navy suit, white shirt and blue tie", "a charcoal suit and red tie", "a grey suit and dark tie", "a dark blazer and open collar", "a black suit and white shirt"]
-STYLE = ("oil painting portrait, muted natural colors, desaturated palette, subtle brush strokes, realistic face, official portrait, "
-         "bust composition with shoulders and chest visible, centered, facing the camera, dark neutral gray-blue background, soft studio lighting")
-NEG = ("saturated, neon, green background, purple, pink, cartoon, anime, 3d render, deformed, blurry, text, signature, watermark, close-up, cropped head, "
-       "profile view, side view, extra limbs, ugly, smiling teeth")
+CLOTH_F = ["a dark navy blazer and white blouse", "a charcoal blazer and white blouse", "a black blazer and light blue blouse", "a dark grey jacket and a pearl necklace"]
+CLOTH_M = ["a dark navy suit, white shirt and blue tie", "a charcoal suit, white shirt and dark red tie", "a dark grey suit, white shirt and navy tie", "a black suit and white shirt with open collar"]
+STYLE = ("formal oil painting portrait, realistic face, subtle brush strokes, muted natural colors, "
+         "head and shoulders framing with the head centered and space above it, facing the camera straight on, "
+         "plain solid dark navy blue studio backdrop, soft even frontal lighting")
+NEG = ("green background, olive, yellow background, teal, purple, pink, orange background, saturated, neon, cartoon, anime, 3d render, deformed, blurry, "
+       "text, signature, watermark, frame, border, close-up, cropped head, profile view, side view, three-quarter view, arms, hands, extra limbs, ugly, teeth")
 def build(per=3):
     out = []; n = 0
     for g in (0, 2):
