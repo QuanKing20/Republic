@@ -11,7 +11,7 @@ const LINT = [[/\b(\w{3,}) \1\b/i, "repeated word"], [/\s[,.;:!?](\s|$)/, "space
 const lint = (tag, q, t, html) => { const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, "\n").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'); for (const line of text.split("\n")) if (line.trim()) for (const [re, why] of LINT) { const m = line.match(re); if (m) note(tag, q, "[" + why + "] " + t, line.trim().slice(Math.max(0, (m.index || 0) - 30), (m.index || 0) + 60)); } };
 const note = (cfg, q, what, e) => { const k = what + ": " + (e && e.message || e); if (!problems.has(k)) problems.set(k, { cfg, q, stack: e && e.stack ? e.stack.split("\n").slice(0, 4).join(" | ") : "" }); };
 for (let i = 0; i < N; i++) {
-  const cfg = { st: STATES[(S0 + i) % STATES.length], pt: PARTIES[(S0 + i) % 2], sd: S0 + i * 7 }, g = newGame(cfg.st, cfg.pt, cfg.sd);
+  const one = process.env.CFG && process.env.CFG.split(","), cfg = one ? { st: one[0], pt: one[1], sd: +one[2] } : { st: STATES[(S0 + i) % STATES.length], pt: PARTIES[(S0 + i) % 2], sd: S0 + i * 7 }, g = newGame(cfg.st, cfg.pt, cfg.sd);
   g.run("render=function(){}");
   try {
     for (let q = 0; q < Q; q++) {
@@ -25,7 +25,7 @@ for (let i = 0; i < N; i++) {
       try { g.run("tick(1);if(G.en)G.en.seen=1"); } catch (e) { note(tag, q, "tick", e); break; }
       // invariants
       try {
-        const bad = g.run(`(()=>{const o=[];for(const b of G.bills){const C=cmte(b.ch,b.cm);if(!C||!who(C.chair))o.push('chair '+b.id)}const ids=new Set();for(const c of CHALL)for(const m of members(c)){if(m.id&&ids.has(m.id+c))o.push('dup '+m.id);ids.add(m.id+c)}
+        const bad = g.run(`(()=>{const o=[];for(const b of G.bills){const C=cmte(b.ch,b.cm);if(!C||!who(C.chair))o.push('chair '+b.id)}const ids=new Set();for(const c of CHALL)for(const m of members(c)){if(m.id&&ids.has(m.id+c))o.push('dup '+m.id+' '+c+' '+(who(m.id)||{}).nm);ids.add(m.id+c)}
           if(!G.gov||!who(G.gov.id))o.push('governor');if(!G.prs)o.push('president');if(!Number.isFinite(G.cash)&&G.cash!==undefined)o.push('cash');if(!Number.isFinite(appr()))o.push('approval');if(!Number.isFinite(R))o.push('R');return o.slice(0,3).join(',')})()`);
         if (bad) note(tag, q, "invariant", bad);
         if (q % 12 == 11) { const j = g.run("JSON.stringify(G)"); if (j.length > 4.5e6) note(tag, q, "save size", j.length); if (!g.run("loadText(saveText())")) note(tag, q, "reload", "failed"); }

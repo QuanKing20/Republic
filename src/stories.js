@@ -165,7 +165,7 @@ STY.inf={title:s=>`${s.d.nm} is failing inspection`,
   sxLog(t,`Inspectors flag ${nm}.`);sxCover(t,`${nm} fails safety inspection`,t.why);return t},
  urgent:s=>s.stg==0&&s.sc==G.home,
  step(s){const S=G.S[s.sc],d=s.d,age=G.n.q-s.t0;if(d.fix){if(age>=3){sxEnd(s,`${d.nm} repairs finish.`);sxJobs(s.sc,2,40);news(`${d.nm} reopens`,`Repairs are done after ${d.fixes} work.`)}return}
-  if(!d.fail&&age>=1&&rnd()<.1+.1*Math.max(0,1-S.sp.inf*(S.w/S.w0)/S.b.inf)){d.fail=1;sxStage(s,1);S.sh+=1.1;sxJobs(s.sc,2,-60);sxLog(s,`${d.nm} fails.`);sxCover(s,`${d.nm} fails`,`Traffic and freight reroute for months; businesses along the corridor lose customers. Inspectors had warned ${Math.round(age)} quarters earlier.`);
+  if(!d.fail&&age>=1&&rnd()<.1+.1*Math.max(0,1-S.sp.inf*(S.w/S.w0)/S.b.inf)){d.fail=1;sxStage(s,1);S.sh+=1.1;sxJobs(s.sc,2,-60);sxLog(s,`${d.nm} fails.`);sxCover(s,`${d.nm} fails`,`Traffic and freight reroute for months; businesses along the corridor lose customers. Inspectors had warned ${cnt(Math.round(age),"quarter")} earlier.`);
    if(s.sc==G.home&&G.off>=0){const w=sxAct(s)?.8:2.2;pub("infrastructure",-w,`${d.nm} failed after it was flagged`);remember(sxBiz(s.cast.b.id),"note",-1,"",0)}}
   if(d.fail&&age>=5)sxEnd(s,"The state is rebuilding.")
   else if(!d.fail&&age>=8)sxEnd(s,"The inspection passed with a warning.")},
@@ -213,7 +213,7 @@ STY.int={title:s=>`${sxWho(s,"j").nm} is writing about you`,
  once:1,
  step(s){const age=G.n.q-s.t0;if(age>=3)sxEnd(s,"The profile ran.")},
  ask(s){const j=sxJr(s.d.j),me=G.me,acc=(me.acc||[]).length,br=G.rep.b,kp=G.rep.k,pl=(G.plat||[]).filter(k=>![...G.bills,...G.done].some(b=>b.sp.id==0&&!b.req&&bx(b).iss.has(k)));const rec=acc>0?`${acc} law${acc>1?"s":""} you passed`:"no laws passed yet",gap=br>kp||pl.length>0;
-  s.d.rec=rec;return{t:`Interview request: ${j.nm}, ${OUT[j.out].n}`,body:`${j.nm} covers ${j.beat} and is ${j.skep>.6?"known as a skeptic":"seen as fair"}. The profile will cover your record: ${rec}, ${kp} promises kept and ${br} broken${pl.length?`, and no action yet on ${pl.map(k=>CATS[k]).join(" and ")}`:""}. ${OUT[j.out].n} writes for ${OUTX[j.out].aud}.`,why:"Reporters remember whether you were straight. Candor about a weak record reads as integrity; a spin the reporter can disprove costs you more than silence.",dl:2,opts:[{id:"open",l:"Answer candidly, including the weak spots (1 slot)"},{id:"spin",l:"Stick to your best talking points (1 slot)"},{id:"off",l:"Decline"}]}},
+  s.d.rec=rec;return{t:`Interview request: ${j.nm}, ${OUT[j.out].n}`,body:`${j.nm} covers ${j.beat} and is ${j.skep>.6?"known as a skeptic":"seen as fair"}. The profile will cover your record: ${rec}, ${cnt(kp,"promise")} kept and ${br} broken${pl.length?`, and no action yet on ${pl.map(k=>CATS[k]).join(" and ")}`:""}. ${OUT[j.out].n} writes for ${OUTX[j.out].aud}.`,why:"Reporters remember whether you were straight. Candor about a weak record reads as integrity; a spin the reporter can disprove costs you more than silence.",dl:2,opts:[{id:"open",l:"Answer candidly, including the weak spots (1 slot)"},{id:"spin",l:"Stick to your best talking points (1 slot)"},{id:"off",l:"Decline"}]}},
  act(s,oid){const j=sxJr(s.d.j),me=G.me,acc=(me.acc||[]).length,weak=G.rep.b>G.rep.k||acc==0,fair=hn(me.id+j.id.length,G.n.q)<.5;
   if(oid=="off"){remember(j,"slight",-2,"declined an interview",0);pub("press",-.3,`You declined to talk to ${j.nm}`);return`${j.nm} wrote that you “declined to comment.”`}
   if(!sxSlot())return false;

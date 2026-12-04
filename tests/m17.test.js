@@ -101,3 +101,17 @@ test("M17 editorial: amending a bill that sets a level never pushes the minimum 
   assert.equal(r[1][0].lvl, 0); assert.equal(r[1][0].d, -5);
   assert.ok(!/quarter\(s\)/.test(require("fs").readFileSync(require("path").join(__dirname, "../src/stories.js"), "utf8")), "no quarter(s) shorthand");
 });
+
+test("M17 elections: a candidate who already holds another seat in the chamber cannot also win the player's contest (no one sits twice)", () => {
+  const g = fresh(55, "MI");
+  const r = JSON.parse(g.run(`(()=>{G.n.q=7;const C=buildContest('seat',2029),M=members(C.ch),w=M.find(m=>!m.P&&m!==C.seat&&m.p!=C.seat.p),at=M.indexOf(w);C.res={winner:w};C.player=false;applyContest(C,[]);
+    const ids=M.map(m=>m.id);return JSON.stringify({uniq:ids.length==new Set(ids).size,still:M.indexOf(w)==at,old:M.includes(C.seat),party:M.filter(m=>m.dist===C.seat.dist).length})})()`));
+  assert.ok(r.uniq, "every member id appears once"); assert.ok(r.still, "the winner keeps the seat already held"); assert.ok(!r.old, "the defeated incumbent no longer sits");
+});
+
+test("M17 editorial: counts use the right plural and a deficit is never printed as a negative dollar amount", () => {
+  const g = fresh(53);
+  assert.deepEqual(JSON.parse(g.run(`JSON.stringify([cnt(1,"promise"),cnt(2,"promise"),cnt(0,"quarter"),cnt(1,"quarter")])`)), ["1 promise", "2 promises", "0 quarters", "1 quarter"]);
+  g.run("G.S[G.home].res=-6;tab='State';render0()");
+  const h = g.el("app").innerHTML; assert.ok(!/\$-\d/.test(h), "no $-6"); assert.match(h, /\$6 in debt each/);
+});
