@@ -264,3 +264,12 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Fixes: loading a save no longer overwrote `G.ex.ch` (a stale transition marker made the load/save round trip differ and could skip a change of governor); open campaign offers expire on election night; `a/an` in special-election text; reviewer corrections integrated.
 - Tests: `tests/grassroots.test.js`, `tests/paint.test.js`, `tests/encyc.test.js`, `tests/review-ui19.test.js`.
 - Still open: more local-fight templates; head/jaw variety and expressions in portraits; crosstabs in Poll Watch.
+
+## Quality audit pass (2026-12)
+- Drafting rewritten (`src/drafting.js`): Bill Title field, stale-analysis guard, no bid use on analysis, rejected provisions need explicit acceptance, national costing for federal bills, saved drafts, practice desk for citizens. Draft globals: `TXT, TTL, TTLX, ICH, DR, DRC, DFID`; optional save fields `G.drafts`, `G.dfi`.
+- Handbook: closed by default (`GOPEN`, `GMODE`; `openGuide()` is contextual help, `openGuide("welcome",0)` is the plain index). New topics: time, walkthrough, troubleshooting; every `s-*` screen topic rewritten.
+- Polling: `pwRace()` returns office, year, constituency, phase and `rk` (race key); `pwBallot().field` lists every candidate; `G.pw` entries carry `rk/yr/ph/sc/f`; `mainOpp` handles independents; the player is never their own opponent.
+- Calendars: `src/calendar.js` (new module, after congress.js). `G.cal=1` for new games. Odd-year states are a documented limitation. Ballot access per state in `CAL_BAL`; community-petition names are `gr.cs`, candidate signatures `gr.sig`.
+- Art: new title scene in `skySvg`; main menu button renamed "Save and quit".
+- Tests: `tests/calendar.test.js`, additions to `drafting`, `grassroots`, `ui18`, `m12`, `congress`, `m14` (the justice counterfactual test pins the original calendar so its chaotic seeds stay comparable).
+- Still open: odd-year elections, verification of calendar and ballot-access tables, portrait realism, more gameplay between elections, opposition moments.

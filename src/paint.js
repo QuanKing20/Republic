@@ -34,7 +34,8 @@ function lkPaint(a,o={}){
   S=LK.skin[a.sk%8],f=lkFace(a.face),fem=a.g==0,mas=a.g==2,P=o.p,
   grey=lkClamp((age-38)/34+(a.gr-.5)*.35,0,1),hc0=LK.hair[a.hairC%10],hc=a.hairC>=8?hc0[0]:lkBlend(hc0[0],"#a9acb0",grey*.95),hh=a.hairC>=8?hc0[1]:lkBlend(hc0[1],"#e6e8ea",grey*.95),
   cc=LK.cloth[a.clothC%10][0],cd=lkBlend(cc,"#000000",.38),ec=LK.eye[a.eyeC%6][0],tie=P=="D"?"#2f5d9e":P=="R"?"#b13a30":"#8a7a4a",
-  w=f.w*(fem?.93:mas?1.04:1),jw=f.jw*(fem?.88:mas?1.1:1),cw=f.cw*(fem?.85:mas?1.1:1),t=f.t,cy=f.y,cdp=f.d,
+  jr=n=>(((parseInt(lkHash(JSON.stringify(a)+"j"+n),36)||5)>>>0)%1000)/1000-.5,  // a lasting, personal variation of the skull and jaw: no two heads share the same proportions
+  w=(f.w+jr(1)*5)*(fem?.93:mas?1.04:1),jw=(f.jw+jr(2)*7)*(fem?.88:mas?1.1:1),cw=Math.max(9,f.cw+jr(3)*9)*(fem?.85:mas?1.1:1),t=f.t+jr(4)*3,cy=f.y+jr(5)*5,cdp=f.d+jr(6)*3,
   sk0=S[0],sk1=S[1],sk2=S[2],dk=lkBlend(sk2,"#1a0c08",.35),warm=lkBlend(sk1,"#c4504a",.32),
   sr=(()=>{let h=parseInt(lkHash(JSON.stringify(a)),36)||7;return()=>{h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296}})(),
   F=(x)=>(+x).toFixed(1);
@@ -71,7 +72,7 @@ function lkPaint(a,o={}){
   if(a.bg==2){for(let i=0;i<8;i++)bgx.push(`<rect x="0" y="${i*32}" width="200" height="16" fill="${i%2?"#efe9da":"#c24b43"}" opacity=".26"/>`);bgx.push(`<rect width="92" height="124" fill="#2b4a8c" opacity=".4"/>`);for(let i=0;i<14;i++)bgx.push(`<circle cx="${10+(i%5)*17}" cy="${14+Math.floor(i/5)*34}" r="2.4" fill="#fff" opacity=".4"/>`)}
   if(a.bg==3){for(let r=0;r<3;r++){bgx.push(`<rect x="0" y="${30+r*52}" width="200" height="4" fill="#d6b266" opacity=".35"/>`);let x=2;while(x<200){const wd=7+Math.floor(sr()*10);bgx.push(`<rect x="${x}" y="${6+r*52}" width="${wd}" height="${24+Math.floor(sr()*8)}" fill="${["#8a3a34","#34588a","#3f6a4a","#9a7a3a","#5a4478"][Math.floor(sr()*5)]}" opacity=".5"/>`);x+=wd+1}}}
   if(a.bg==4){for(let i=0;i<6;i++)bgx.push(`<ellipse cx="${sr()*200}" cy="${40+sr()*160}" rx="${14+sr()*20}" ry="${22+sr()*30}" fill="${i%2?"#6aa57c":"#2f5a45"}" opacity=".4"/>`);}
-  s+=`<g filter="url(#b6${uid})" opacity=".8">${bgx.join("")}</g>`}
+  s+=`<g filter="url(#b6${uid})" opacity=".42">${bgx.join("")}</g>`}
  s+=`<rect width="200" height="240" fill="url(#bk${uid})"/>`;
  // ---- hair behind the head
  const roughOn=lite?"":` filter="url(#rg${uid})"`;
@@ -152,7 +153,7 @@ function lkPaint(a,o={}){
  if(fh==4||fh==5){const dp=fh==5?16:7;s+=`<g clip-path="url(#cf${uid})"><g${roughOn}><path d="M${100-w-1} 102Q${100-w+3} ${cy+dp} 100 ${cy+dp+5}Q${100+w-3} ${cy+dp} ${100+w+1} 102L${100+w-7} 120Q${100+w-13} ${my-3} ${100+17} ${my-4}Q100 ${my-10} ${100-17} ${my-4}Q${100-w+13} ${my-3} ${100-w+7} 120Z" fill="url(#hr${uid})" opacity=".96"/></g></g>`;
   if(!lite)s+=`<g clip-path="url(#cf${uid})"><g stroke="${hh}" stroke-width=".7" stroke-opacity=".3" fill="none">${Array.from({length:26},(_,i)=>{const x=100-w+6+i*(2*w-12)/25,y0=my+8+Math.abs(x-100)*.1;return`<path d="M${F(x)} ${F(y0)}q${F((sr()-.5)*3)} ${F(8+sr()*8)} ${F((sr()-.5)*4)} ${F(14+sr()*8)}"/>`}).join("")}</g></g>`}
  // ---- mouth: modelled lips, not a line
- {const lipC=fem?lkBlend("#a8454c",sk1,.18):lkBlend(sk2,"#7a3434",.42),lipD=lkBlend(lipC,"#000000",.38),lipL=lkBlend(lipC,"#ffffff",.18),cl2=my-sm*.55;
+ {const lipC=fem?lkBlend("#a8454c",sk1,.42):lkBlend(sk2,"#7a3434",.42),lipD=lkBlend(lipC,"#000000",.38),lipL=lkBlend(lipC,"#ffffff",.18),cl2=my-sm*.55;
   s+=`<path d="M${100-mw} ${cl2}Q${100-mw*.55} ${my-5.2} ${100-3} ${my-4.6}Q100 ${my-3.2} ${100+3} ${my-4.6}Q${100+mw*.55} ${my-5.2} ${100+mw} ${cl2}Q${100+mw*.5} ${my+.9+sm*.1} 100 ${my+.6}Q${100-mw*.5} ${my+.9+sm*.1} ${100-mw} ${cl2}Z" fill="${lipC}" opacity=".96"/>`;
   s+=`<path d="M${100-mw} ${cl2}Q${100-mw*.45} ${my+9.2} 100 ${my+9.4}Q${100+mw*.45} ${my+9.2} ${100+mw} ${cl2}Q${100+mw*.5} ${my+.9+sm*.1} 100 ${my+.6}Q${100-mw*.5} ${my+.9+sm*.1} ${100-mw} ${cl2}Z" fill="${lipL}"/>`;
   s+=`<g filter="url(#b1${uid})"><ellipse cx="100" cy="${my+5.6}" rx="6" ry="1.5" fill="#fff" opacity=".28"/><path d="M${100-mw*.6} ${my+8.2}Q100 ${my+11} ${100+mw*.6} ${my+8.2}" stroke="${lipD}" stroke-opacity=".28" stroke-width="1.6" fill="none"/></g>`;

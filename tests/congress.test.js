@@ -53,11 +53,11 @@ test("elections: chambers elect on independent cycles; senate classes are stagge
   const u1 = snap(), byId = a => Object.fromEntries(a.map(x => [x[0], x])), U0 = byId(u0);
   const kept = u1.filter(x => U0[x[0]]); assert.ok(kept.length >= 60);
   assert.ok(kept.every(x => x[2] - U0[x[0]][2] == (x[1] == 0 ? 2 : 0)), "only class 0 faced voters in 2028");
-  const s1 = sen(); assert.ok(s1.every(x => !byId(s0)[x[0]] || x[1] - byId(s0)[x[0]][1] == 2), "state senate faced voters in 2028");
-  ticks(g, 8); // 2030: only class 1, no state senate election
+  const cls = id => g.run(`calCls({id:${id}})`), s1 = sen(); assert.ok(s1.every(x => !byId(s0)[x[0]] || x[1] - byId(s0)[x[0]][1] == (cls(x[0]) == 0 ? 2 : 0)), "Ohio's state senate is staggered: only class 0 faced voters in 2028");
+  ticks(g, 8); // 2030: only class 1 federal seats, and the other half of the state senate
   const u2 = snap(), U1 = byId(u1); assert.ok(u2.filter(x => U1[x[0]]).every(x => x[2] - U1[x[0]][2] == (x[1] == 1 ? 2 : 0)), "only class 1 faced voters in 2030");
-  const s2 = sen(), S1 = byId(s1), kept2 = s2.filter(x => S1[x[0]]); assert.ok(s2.length == s1.length && kept2.length >= s1.length - 2, "only a promoted senator's seat can change in 2030");
-  assert.ok(kept2.every(x => x[1] == S1[x[0]][1]), "no state senator faced voters in 2030"); assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("G.USS.length"), 100);
+  const s2 = sen(), S1 = byId(s1), kept2 = s2.filter(x => S1[x[0]]); assert.ok(s2.length == s1.length, "size is stable"); assert.ok(s1.filter(x => cls(x[0]) == 0 && !s2.some(y => y[0] == x[0])).length <= 2, "only a promoted senator's seat can change among the class that did not face voters in 2030");
+  assert.ok(kept2.every(x => x[1] - S1[x[0]][1] == (cls(x[0]) == 1 ? 2 : 0)), "only class 1 state senators faced voters in 2030"); assert.equal(g.run("G.USH.length"), 435); assert.equal(g.run("G.USS.length"), 100);
 });
 test("process: a state bill passes committee, both chambers, and the governor with a recorded history", () => {
   const g = fresh(); draft(g, CHEAP); g.run("align(DR.P)"); g.run("intro()");

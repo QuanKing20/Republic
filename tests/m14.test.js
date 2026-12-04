@@ -75,7 +75,7 @@ test("M14 save and load keep the justice system and lawbook exactly", () => {
 });
 
 // identical seeded worlds, one structural change each, forty quarters later
-const jrun1 = (prov, seed) => { const g = newGame("OH", "D", seed); g.run("delete OVR.OH"); idle(g, 6); // the scenario compares justice policy, so the legislature's own veto rule must not change which laws pass
+const jrun1 = (prov, seed) => { const g = newGame("OH", "D", seed); g.run("delete OVR.OH;delete G.cal"); idle(g, 6); // the original election calendar keeps these long chaotic runs comparable; the scenario compares justice policy, so the legislature's own veto rule must not change which laws pass
   g.run(`(()=>{const s=G.S.OH;const P=${prov};if(P.length)enact(s,{p:P,dl:0},"Test law",G.n.q)})()`); idle(g, 40);
   return JSON.parse(g.run(`JSON.stringify((()=>{const J=G.S.OH.jx;return{v:J.O.v,p:J.O.p,d:J.O.d,inm:jsum(J.inm),oc:J.oc,rr:J.rr}})())`)); };
 // the world beyond the justice system is chaotic (elections, shocks), so each scenario is the mean of three identical-seed pairs

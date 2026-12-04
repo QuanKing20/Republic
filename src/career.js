@@ -14,8 +14,8 @@ function theme(){const me=G.me,c={};(me.acc||[]).forEach(a=>a.iss.forEach(k=>c[k
  const e=Object.keys(me.eff||{}).sort((a,b)=>me.eff[b]-me.eff[a])[0];if(e)return{k:e,cred:.5,t:`your effort on ${ISSN[e]||e}`,kind:"tried"};return{k:null,cred:.3,t:"your promise to listen",kind:"none"}}
 function promises(){const me=G.me;return(G.plat||[]).map(k=>({k,st:(me.acc||[]).some(a=>a.iss.includes(k))?"delivered":(me.eff||{})[k]?"tried":"nothing"}))}
 // ---- lifecycle
-function kindFor(yr){let k=G.run;if(G.off==1&&yr%4==2&&k=="seat")k="gov";if(G.off==2&&yr%4==0&&k=="seat")k="pres";if((k=="gov"&&yr%4!=2)||(k=="pres"&&yr%4!=0))k="seat";if(k=="ss"&&yr%4!=0)k="seat";
- if(k=="seat"&&G.off>=1&&G.off<=2)return"none";if(k=="seat"&&G.off>=3&&!seatUp(G.off,yr))return"none";return k}
+function kindFor(yr){let k=G.run;if(G.off==1&&govUpC(G.home,yr)&&k=="seat")k="gov";if(G.off==2&&yr%4==0&&k=="seat")k="pres";if((k=="gov"&&!govUpC(G.home,yr))||(k=="pres"&&yr%4!=0))k="seat";if(k=="ss"&&!seatUpC(G.home,"SS",yr,G.me))k="seat";
+ if(k=="seat"&&G.off>=1&&G.off<=2)return"none";if(k=="seat"&&G.off>=3&&!seatUp(G.off,yr))return"none";if(k=="seat"&&G.off==0&&!seatUp(0,yr))return"none";if(k=="seat"&&G.off<0&&!seatUpC(G.home,"SH",yr,calSeatM("seat",yr)))return"none";return k}
 function ensureCamp(){const yr=NEXTY();let k=kindFor(yr);if(k=="none"||!G.me){G.camp=null;return}if(G.camp&&G.camp.yr==yr&&G.camp.k==k&&!G.camp.dead)return;if(eligP(k)){G.run=k=G.off==0||G.off<0?"seat":"none";if(k=="none"){G.camp=null;return}}
  G.camp=buildContest(k,yr);const C=G.camp,s=cs(C,G.me);s.nid=cl(G.me.nid||fame(),4,97);s.cash=0;s.fav=cl(G.me.fav||0,-60,60);if(G.me.oo){s.gnd=cl(s.gnd+(G.me.oo.gnd||0),0,100);s.end=Math.min(3,s.end+(G.me.oo.end||0));G.me.oo.gnd=0;G.me.oo.end=0}G.me.eff=G.me.eff||{};C.hist=[];C.snap=null;C.log.unshift({q:G.n.q,t:`you open a campaign for ${kn(k)}`});[...C.hop.D,...C.hop.R].forEach(c=>{if(c!==G.me&&c.out&&c.out.how=="defeated")C.log.push({q:G.n.q,t:`${c.nm}, who lost office in ${2027+Math.floor(c.out.q/4)}, is running again`})})}
 function setRun(k){if(k!="none"){if(!OFC[k]){msg="Unknown office.";return render()}const a=avail(k,NEXTY());if(!a.ok){msg=a.why;return render()}}if(k!=G.run&&NEXTY()==Y0()&&G.n.q%4>=1&&k!="none"){msg="The filing deadline for this year’s election has passed.";return render()}if(k!="none"&&!legal(k).ok){msg=`You cannot run: ${legal(k).bar}.`;return render()}const cur=G.camp;if(cur&&!cur.dead&&cur.k==k&&cur.yr==NEXTY()&&G.run==k)return render();
@@ -117,10 +117,10 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
 const pchron=t=>{const m=G.me;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>12)m.car.shift()};
 function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.st=="open"){i.st="expired";i.end=G.n.q}});const C=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,h=h0(),n=G.n,fm=m=>.6*G.S[m.st].mood+.4*n.mood,sk=m=>!C||m!==C.seat,done={};
  if(C&&C.ph=="prim")primResolve(C);
- const R={SH:chamberRace("SH",()=>mood,G.gov.p,sk)};if(yr%4==0&&G.sen.length)R.SS=chamberRace("SS",()=>mood,G.gov.p,sk);R.USH=chamberRace("USH",fm,n.pp,sk);R.USS=chamberRace("USS",fm,n.pp,m=>m.cls==clsOf(yr)&&sk(m));
+ const hs=G.home,R={SH:chUpC(hs,"SH",yr)?chamberRace("SH",()=>mood,G.gov.p,m=>seatUpC(hs,"SH",yr,m)&&sk(m)):{t:{D:0,R:0},ev:[],ret:0,def:0,back:0,up:0,none:1}};if(chUpC(hs,"SS",yr)&&G.sen.length)R.SS=chamberRace("SS",()=>mood,G.gov.p,m=>seatUpC(hs,"SS",yr,m)&&sk(m));R.USH=chamberRace("USH",fm,n.pp,sk);R.USS=chamberRace("USS",fm,n.pp,m=>m.cls==clsOf(yr)&&sk(m));
  const ex=[];
  if(C){aiAct(C,.4);blitz(C);resolve(C);if(C.k=="gov"||C.k=="pres")done[C.k]=1}
- for(const k of(yr%4==2?["gov"]:yr%4==0?["pres"]:[]))if(!done[k]){const N=npcRun(k,yr);applyContest(N,out);ex.push(N)}
+ for(const k of[...(govUpC(hs,yr)?["gov"]:[]),...(yr%4==0?["pres"]:[])])if(!done[k]){const N=npcRun(k,yr);applyContest(N,out);ex.push(N)}
  let pt=null;if(C){const won=applyContest(C,out),me=G.me;pt=won;const r=C.res,w=r.winner;
   const v=C.k=="pres"?`${r.ev.D} to ${r.ev.R} electoral votes${r.ev.I?` (${r.ev.I} independent)`:""}`:`${f1(r.V.D*100)}% to ${f1(r.V.R*100)}%${r.V.I?` (independent ${f1(r.V.I*100)}%)`:""}`;
   const pv=C.k=="pres"?(()=>{let d=0,rr=0,i=0,t=0;for(const id in r.st){const w=id=="DC"?.7:G.S[id].pop;d+=r.st[id].V.D*w;rr+=r.st[id].V.R*w;i+=r.st[id].V.I*w;t+=w}return{D:d/t,R:rr/t,I:i/t}})():r.V,mine=C.nom[me.p]===me||C.ind===me,sh=C.ind===me?pv.I*100:me.p=="D"?pv.D*100:pv.R*100;

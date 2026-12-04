@@ -57,7 +57,7 @@ test("M12 begin career from the wizard leaves the menu and starts at the Office"
 });
 test("M12 main menu: Continue appears with a saved career; load screen shows slot cards; exit autosaves", () => {
   const g = newGame("OH", "D", 3); g.run('sv("1",1)'); assert.ok(g.store.rpm1, "save metadata is stored"); assert.match(g.store.rpm1, /Tester/);
-  g.run('mnGo("main")'); assert.match(g.el("app").innerHTML, /Resume career/); assert.match(g.el("app").innerHTML, /Exit to main menu/);
+  g.run('mnGo("main")'); assert.match(g.el("app").innerHTML, /Resume career/); assert.match(g.el("app").innerHTML, /Save and quit/); assert.doesNotMatch(g.el("app").innerHTML, /Exit to main menu/, "the main menu does not offer a way back to itself");
   g.run("mnExit()"); assert.equal(g.run("G"), null); assert.match(g.el("app").innerHTML, /Until next time/);
   g.run('mnGo("main")'); assert.match(g.el("app").innerHTML, /Continue/); assert.match(g.el("app").innerHTML, /Tester/);
   g.run('mnGo("load")'); assert.match(g.el("app").innerHTML, /Slot 1/); assert.match(g.el("app").innerHTML, /Autosave/);

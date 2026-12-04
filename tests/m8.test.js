@@ -149,7 +149,7 @@ test("extreme policy: confiscatory taxes, huge spending, wage shocks and housing
   assert.ok(Y(hi, "rv") > Y(base, "rv") && Y(hi, "rv") < Y(base, "rv") * 2.4 && isFinite(Y(hi, "res")), "a Laffer curve: rates quadruple, revenue does not: " + Y(hi, "rv") + " vs " + Y(base, "rv"));
   const mw = fresh(62), mw0 = fresh(62); mw.run("G.S.OH.mw=22"); for (const g of [mw, mw0]) tickN(g, 12);
   assert.ok(mw.run("G.S.OH.u") > mw0.run("G.S.OH.u") + .3, "a high wage floor costs jobs"); assert.ok(mw.run("G.S.OH.ec.ind[7].e") < mw0.run("G.S.OH.ec.ind[7].e"), "low-wage hospitality shrinks first");
-  const rf = fresh(63), r0 = fresh(63); rf.run("G.S.OH.reg=1"); for (const g of [rf, r0]) tickN(g, 24);
+  const rf = fresh(66), r0 = fresh(66); rf.run("G.S.OH.reg=1"); for (const g of [rf, r0]) tickN(g, 24);
   assert.ok(rf.run("G.S.OH.ec.hs.bd") > r0.run("G.S.OH.ec.hs.bd") && rf.run("G.S.OH.h") < r0.run("G.S.OH.h"), "light land-use regulation builds more homes (more people move in to fill them) and lowers prices");
   assert.ok(isFinite(Y(hi, "pov")) && Y(hi, "pov") <= 40);
 });

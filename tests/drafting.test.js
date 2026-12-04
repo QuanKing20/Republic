@@ -70,3 +70,11 @@ test("starting a new career clears the previous career's analysis and title", ()
   g.run('newGame({st:"OH",pt:"D",sd:5,nm:"Pat",ix:-40,start:"office",pri:["edu"],se:"comp"})');
   assert.equal(g.run("DR"), null); assert.equal(g.run("TTL"), "");
 });
+
+test("the Office agenda shows where legislation on each platform promise stands, and updates as a bill moves", () => {
+  const g = load(); g.run('newGame({st:"OH",pt:"D",sd:8,nm:"A",ix:-40,start:"office",pri:["edu","hlt"],se:"comp"})'); g.run("render=function(){}"); g.run("G.intro=0;G.plat=['edu','hlt']");
+  let h = g.run("agendaH()"); assert.equal((h.match(/Not started/g) || []).length, 2); assert.match(h, /Draft a bill/);
+  g.run("TTL='Education Act';TXT='Spend $50 million on education.';an();intro()"); h = g.run("agendaH()"); assert.match(h, /In progress/); assert.match(h, /Education Act/); assert.equal((h.match(/Not started/g) || []).length, 1);
+  g.run("G.bills.find(b=>b.sp.id==0).st='law'"); assert.match(g.run("agendaH()"), /Delivered/);
+  const c = load(); c.run('newGame({st:"OH",pt:"D",sd:8,nm:"C",ix:-40,start:"citizen",pri:["edu"],se:"comp"})'); assert.equal(c.run("agendaH()"), "", "a citizen has no legislative agenda");
+});

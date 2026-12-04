@@ -14,21 +14,21 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  if(G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}
  campTick();
  lbills();G.cap=Math.min(slotMax(),G.cap+3);if(!sim)sv("A",1)}
-const seatUp=(o,yr)=>o==0||o==4||(o==3&&yr%4==0)||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
+const seatUp=(o,yr)=>(o==0&&seatUpC(G.home,"SH",yr,G.me))||o==4||(o==3&&seatUpC(G.home,"SS",yr,G.me))||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
 function driftDist(){const seen=new Set(),f=m=>{if(!m||seen.has(m)||m.dl==null||!m.ar||(m.dst&&m.dst.sw))return;seen.add(m);const t=DK.find(k=>k.k==m.ar);if(!t)return;m.dl=cl(m.dl+t.tr*.7+(rnd()-.5)*.5,-85,85);if(m.dst)m.dst.dl=m.dl};for(const c of CHALL)members(c).forEach(f);f(G.me)}
 function elect(yr){driftDist();const h=G.S[G.home],n=G.n,me=G.me,mood=.6*h.mood+.4*n.mood,out=[],held=G.off,up0=seatUp(held,yr),C0=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,ran=C0?C0.k:G.run=="none"?"none":"seat";
  const R=campElection(yr,out,mood);
  if(ran!="seat"&&G.off==held&&held!=1&&held!=2&&held>=0&&up0){G.off=-1;out.push([ran=="none"?"You leave office":"You are out of office",ran=="none"?"You did not seek re-election, so your term ended and a successor was chosen. You can run again at the next election.":"Your seat was on the ballot while you ran for another office, so you no longer hold it."])}
  G.run=G.off<0&&G.me.cit&&!G.me.held?"none":"seat";G.E=out;IX=null;syncSeat();prunePool();
  const t=R.SH.t,L=G.leg.filter(act),d=L.filter(m=>m.p=="D").length;
- news(`${yr} state legislative elections`,`Democrats net ${t.D-t.R>=0?"+":""}${t.D-t.R} seats; the chamber is now D ${d}, R ${L.length-d}. ${R.SH.def} incumbents lost and ${R.SH.ret} retired${R.SH.back?`, with ${R.SH.back} comeback${R.SH.back>1?"s":""}`:""}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
+ if(!R.SH.none)news(`${yr} state legislative elections`,`Democrats net ${t.D-t.R>=0?"+":""}${t.D-t.R} seats; the chamber is now D ${d}, R ${L.length-d}. ${R.SH.def} incumbents lost and ${R.SH.ret} retired${R.SH.back?`, with ${R.SH.back} comeback${R.SH.back>1?"s":""}`:""}. Statewide mood ${sg(h.mood)} (real pay ${sg(h.rwg)}%, unemployment change ${sg(h.du*4)} points a year) favored the ${(G.gov.p=="D")==(mood>0)?"Democrats":"Republicans"}.`);
  for(const ch of["SS","USH","USS"]){const r=R[ch];if(!r||!G.ld[ch])continue;const L2=G.ld[ch];news(`${yr} ${CHN[ch]} elections`,`Democrats net ${r.t.D-r.t.R>=0?"+":""}${r.t.D-r.t.R} seats; ${r.def} incumbents lost, ${r.ret} retired. The ${CHN[ch]} is now D ${L2.seats.D}, R ${L2.seats.R} (${L2.maj=="D"?"Democratic":"Republican"} majority; leader ${nmOf(L2.lead)}).`);r.ev.forEach(e=>news(e[0],e[1]))}
  R.SH.ev.forEach(e=>news(e[0],e[1]));alElect(yr,R);
  out.forEach(o=>news(o[0],o[1]))}
 const ngDom=()=>({st:$("st").value,pt:$("pt").value,sd:$("sd").value,se:$("se").value,nm:$("nm").value,ix:+$("ix").value,bg:$("bg").value});
 function newGame(c){c=c&&c.st?c:ngDom();const st=c.st,pt=c.pt;R=+c.sd||(Date.now()%99991);
  const S={};RAW.split(",").forEach(a=>{const s=mk(a);S[s.id]=s});const h=S[st],N=SIZES[st][0];
- G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:4,bud:8,stf:0,fl:0,met:{},cash:0,news:[],laws:[],floor:[],bid:1,lid:1,run:"seat",P:null,E:null};
+ G={S,home:st,n:{q:0,gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mood:0,pp:"R",rec:0},leg:[],off:0,yrs:0,cap:4,bud:8,stf:0,fl:0,met:{},cash:0,news:[],laws:[],floor:[],bid:1,lid:1,run:"seat",P:null,E:null,cal:1};
  // districts: the state is a mix of places; the player gets a real one (safe, competitive or uphill for their party), chosen on the setup screen
  const PF=distBuild(h.lean,N,st),sg=pt=="D"?1:-1,tgt=({safe:20,up:-10}[c.se])||0;let bi=0,bd=1e9;PF.forEach((x,i)=>{const d=Math.abs(x.dl*sg-tgt)+rnd()*3;if(d<bd){bd=d;bi=i}});const pp=PF.splice(bi,1)[0];
  G.leg.push({id:0,P:1,nm:esc(String(c.nm||"You").trim().slice(0,30)||"You"),p:pt,ideo:c.ix/100,amb:.7,loy:.5+(c.loy||0),int:.6,rsk:.5+(c.rsk||0),yrs:0,cash:0,rel:0,mem:[],cat:"edu",dl:pp.dl,sc:0,ar:pp.ar,dst:{...pp,no:1+Math.floor(rnd()*N)}});

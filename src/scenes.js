@@ -10,7 +10,45 @@ const SC={
 };
 const SCN=(body,id,defs="")=>`<svg class="bgs" viewBox="0 0 1200 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
 // the night sky behind the main menu and character creation
-function skySvg(seed=3){const W=1600,H=900;return`<svg class="sky" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050912"/><stop offset=".55" stop-color="#14213a"/><stop offset=".85" stop-color="#3b3a52"/><stop offset="1" stop-color="#6b4a3a"/></linearGradient><radialGradient id="gl" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#e6b35a" stop-opacity=".55"/><stop offset="1" stop-color="#e6b35a" stop-opacity="0"/></radialGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1018"/><stop offset="1" stop-color="#05080d"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>${SC.stars(120,seed,W,H*.6)}<ellipse cx="${W*.5}" cy="${H}" rx="${W*.5}" ry="${H*.5}" fill="url(#gl)"/><g class="cloud" fill="#8a7a9a" opacity=".16"><ellipse cx="300" cy="520" rx="260" ry="26"/><ellipse cx="1180" cy="470" rx="320" ry="22"/><ellipse cx="760" cy="580" rx="220" ry="18"/></g><g transform="translate(0 ${H-250})">${SC.dome(W*.5,250,3.1,"#0b1018","#1a2332")}<rect x="0" y="236" width="${W}" height="${14}" fill="#0b1018"/></g><rect y="${H-40}" width="${W}" height="40" fill="url(#gr)"/><g fill="#0b1018">${[.08,.18,.82,.92].map((x,i)=>`<path d="M${W*x} ${H-40}l-9 -${70+i*10}l9 -${30}l9 ${30}z"/><circle cx="${W*x}" cy="${H-100-i*10}" r="30"/>`).join("")}</g><g opacity=".5">${Array.from({length:14},(_,i)=>`<rect x="${W*.5-300+i*46}" y="${H-60}" width="2" height="14" fill="#e6c878"/>`).join("")}</g></svg>`}
+function skySvg(seed=3){const W=1600,H=900,cx=800,gy=700,L=(a,b)=>a+(b-a)*0.5;
+ // the Capitol building (drawn once, used again upside down as its reflection)
+ const lit=(x,y,w,h,n,s)=>Array.from({length:n},(_,i)=>`<rect x="${x+i*(w+9)}" y="${y}" width="${w}" height="${h}" fill="${hs(seed,s+i)<.42?"#e6b35a":"#0e1624"}" opacity="${hs(seed,s+i)<.42?".78":".9"}"/>`).join("");
+ const cols=(x0,x1,n,y,h,w)=>Array.from({length:n},(_,i)=>{const x=x0+i*(x1-x0)/(n-1);return`<rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" fill="#26324a"/><rect x="${x-w/2}" y="${y}" width="${w*.28}" height="${h}" fill="#3a4866" opacity=".7"/>`}).join("");
+ const ribs=Array.from({length:9},(_,i)=>{const x=708+i*23;return`<path d="M${x} 440Q${L(x,cx)} 350 ${cx} 306" fill="none" stroke="#3a4866" stroke-width="1.4" opacity=".6"/>`}).join("");
+ const cap=`<g>
+  <rect x="360" y="${gy-14}" width="880" height="14" fill="#1a2336"/><rect x="380" y="${gy-26}" width="840" height="12" fill="#222d45"/>
+  <rect x="396" y="590" width="250" height="${gy-26-590}" fill="#18213a"/><rect x="954" y="590" width="250" height="${gy-26-590}" fill="#18213a"/>
+  <rect x="390" y="582" width="262" height="10" fill="#26324a"/><rect x="948" y="582" width="262" height="10" fill="#26324a"/>
+  ${lit(412,606,10,16,10,11)}${lit(412,640,10,16,10,41)}${lit(970,606,10,16,10,71)}${lit(970,640,10,16,10,101)}
+  <rect x="640" y="552" width="320" height="${gy-26-552}" fill="#1c2640"/>
+  ${cols(664,936,11,566,gy-26-566,9)}
+  <path d="M628 552L972 552L800 504Z" fill="#26324a"/><path d="M652 548L948 548L800 512Z" fill="#1c2640"/><rect x="628" y="550" width="344" height="8" fill="#2f3c58"/>
+  <rect x="690" y="470" width="220" height="36" fill="#1c2640"/><rect x="682" y="${504-12}" width="236" height="10" fill="#26324a"/>
+  <rect x="706" y="432" width="188" height="42" fill="#1a2338"/>${cols(716,884,17,438,32,4)}<rect x="698" y="426" width="204" height="8" fill="#2f3c58"/>
+  <path d="M704 428C704 352 748 312 ${cx} 304C852 312 896 352 896 428Z" fill="url(#dm)"/>${ribs}
+  <rect x="${cx-13}" y="276" width="26" height="30" fill="#26324a"/><rect x="${cx-9}" y="284" width="4" height="14" fill="#e6b35a" opacity=".7"/><rect x="${cx+5}" y="284" width="4" height="14" fill="#e6b35a" opacity=".7"/>
+  <path d="M${cx-15} 276Q${cx} 252 ${cx+15} 276Z" fill="#3a4866"/><rect x="${cx-1.5}" y="236" width="3" height="20" fill="#3a4866"/><circle cx="${cx}" cy="234" r="3" fill="#e6b35a"/>
+  <rect x="650" y="${gy-26}" width="300" height="3" fill="#e6b35a" opacity=".45"/>
+ </g>`;
+ // a ridge of trees: an irregular crown line, not a row of circles
+ const ridge=(y,amp,col,off)=>{let d=`M-20 ${gy+4}`;for(let x=-20;x<=W+40;x+=10){const a=Math.sin(x/(61+off*3)+off)*.5+Math.sin(x/23+off*2)*.28+Math.sin(x/9.5+off)*.12+(hs(seed+off,x/10)-.5)*.12;d+=`L${x} ${(y-amp*(.62+a)).toFixed(1)}`}return`<path d="${d}L${W+40} ${gy+4}Z" fill="${col}"/>`};
+ const lamps=[-1,1].flatMap(sd=>[0,1,2,3,4].map(i=>{const t=(i+1)/5,y=gy+36+t*t*150,x=cx+sd*(330+t*t*280),s=.5+t*1.1;return`<g transform="translate(${x} ${y}) scale(${s.toFixed(2)})"><rect x="-1.5" y="-46" width="3" height="46" fill="#0c1220"/><circle cy="-48" r="9" fill="#e6b35a" opacity=".16"/><circle cy="-48" r="3.4" fill="#f3d58a"/></g>`})).join("");
+ return`<svg class="sky" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+ <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050912"/><stop offset=".5" stop-color="#101c34"/><stop offset=".8" stop-color="#32344f"/><stop offset="1" stop-color="#7a5240"/></linearGradient>
+ <radialGradient id="gl" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#e6b35a" stop-opacity=".5"/><stop offset="1" stop-color="#e6b35a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="dm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#18213a"/><stop offset=".62" stop-color="#26324a"/><stop offset="1" stop-color="#4a4c64"/></linearGradient>
+ <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1420"/><stop offset="1" stop-color="#05080d"/></linearGradient>
+ <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2840"/><stop offset="1" stop-color="#0a101c"/></linearGradient>
+ <clipPath id="rf"><rect x="0" y="${gy+4}" width="${W}" height="${H-gy-4}"/></clipPath></defs>
+ <rect width="${W}" height="${H}" fill="url(#sk)"/>${SC.stars(130,seed,W,H*.55)}
+ <ellipse cx="${cx}" cy="${gy+10}" rx="${W*.55}" ry="${H*.42}" fill="url(#gl)"/>
+ <g fill="#8a7a9a"><path class="cloud" opacity=".06" d="M120 470C320 440 520 452 700 470C560 486 300 490 120 470Z"/><path class="cloud" opacity=".05" d="M980 430C1180 404 1400 416 1540 440C1380 458 1120 462 980 430Z"/><path class="cloud" opacity=".04" d="M360 560C560 540 800 548 980 566C800 580 540 584 360 560Z"/></g>
+ ${ridge(gy-6,34,"#0c1626",1)}${ridge(gy+2,22,"#0a111d",5)}
+ <g transform="translate(60 0) translate(${cx} ${gy}) scale(.84) translate(${-cx} ${-gy})">${cap}</g>
+ <rect y="${gy}" width="${W}" height="${H-gy}" fill="url(#gr)"/>
+ <g clip-path="url(#rf)"><rect x="500" y="${gy+4}" width="600" height="120" fill="url(#pl)"/><g transform="translate(60 0) translate(${cx} ${gy+4}) scale(.84 -.84) translate(${-cx} ${-gy})" opacity=".16">${cap}</g>${Array.from({length:12},(_,i)=>`<rect x="${540+hs(seed,i+300)*460}" y="${gy+12+i*9}" width="${30+hs(seed,i+330)*80}" height="1.5" fill="#e6c878" opacity="${(.12+hs(seed,i+360)*.14).toFixed(2)}"/>`).join("")}</g>
+ ${lamps}
+ </svg>`}
 // banner scenes by kind
 function sceneArt(kind,seed=1){const W=1200,H=240,wall="#16202e";let b="",d="";
  if(kind=="office"){ // a legislator's office at dusk: window onto the Capitol, bookshelf, flag, desk lamp
