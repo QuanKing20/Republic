@@ -78,8 +78,8 @@ test("M14 save and load keep the justice system and lawbook exactly", () => {
 const jrun1 = (prov, seed) => { const g = newGame("OH", "D", seed); g.run("delete OVR.OH;delete G.cal"); idle(g, 6); // the original election calendar keeps these long chaotic runs comparable; the scenario compares justice policy, so the legislature's own veto rule must not change which laws pass
   g.run(`(()=>{const s=G.S.OH;const P=${prov};if(P.length)enact(s,{p:P,dl:0},"Test law",G.n.q)})()`); idle(g, 40);
   return JSON.parse(g.run(`JSON.stringify((()=>{const J=G.S.OH.jx;return{v:J.O.v,p:J.O.p,d:J.O.d,inm:jsum(J.inm),oc:J.oc,rr:J.rr}})())`)); };
-// the world beyond the justice system is chaotic (elections, shocks), so each scenario is the mean of three identical-seed pairs
-const jrun = (prov) => { const R = (process.env.JSEEDS ? process.env.JSEEDS.split(",").map(Number) : [7, 8, 9]).map(sd => jrun1(prov, sd)), o = {}; for (const k of Object.keys(R[0])) o[k] = R.reduce((a, r) => a + r[k], 0) / R.length; return o; };
+// the world beyond the justice system is chaotic (elections, shocks), so each scenario is the mean of five identical-seed pairs
+const jrun = (prov) => { const R = (process.env.JSEEDS ? process.env.JSEEDS.split(",").map(Number) : [7, 8, 10, 11, 12]).map(sd => jrun1(prov, sd)), o = {}; for (const k of Object.keys(R[0])) o[k] = R.reduce((a, r) => a + r[k], 0) / R.length; return o; };
 test("M14 justice counterfactuals: police, prevention, sentencing, beds and decriminalisation do different things", () => {
   const base = jrun("[]"), police = jrun(`[{t:"jus",k:"police",d:jb(s,"p",.3)}]`),
     prev = jrun(`[{t:"jus",k:"prev",d:jb(s,"v",.8)},{t:"jus",k:"rehab",d:jb(s,"r",.8)}]`),
