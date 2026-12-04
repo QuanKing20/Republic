@@ -9,6 +9,9 @@ const note = (tag, e) => { const k = tag + String(e && e.message).slice(0, 80); 
 for (let s = 0; s < SEEDS; s++) {
   const st = pick(STS), start = pick(STARTS), pt = pick(["D", "R"]), tag = `${st}/${start}/${pt}/${s}`;
   const g = load(); try { g.run(`newGame({st:'${st}',pt:'${pt}',sd:'${40 + s}',se:'${pick(["safe", "comp", "up"])}',nm:'Fuzz ${s}',ix:-40,start:'${start}',pri:['edu','hlt']})`); g.run("render=function(){}"); } catch (e) { note(tag + " newGame", e); continue }
+  // some careers govern: promote the player to governor or President so executive, court and agency decisions are exercised too
+  const rank = start == "office" && s % 3 == 2 ? "pres" : start == "office" && s % 3 == 1 ? "gov" : "";
+  if (rank) try { g.run(rank == "pres" ? "G.off=2;G.prs=G.me;G.me.P=1;syncSeat();G.cap=slotMax()" : "G.off=1;syncSeat();G.cap=slotMax()"); } catch (e) { note(tag + " promote " + rank, e); }
   for (let q = 0; q < QS; q++) {
     // answer open decisions at random
     for (let k = 0; k < 6; k++) {

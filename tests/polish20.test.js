@@ -20,3 +20,10 @@ test("the first-day briefing closes once the player advances a quarter", () => {
   g.run("nq(1)");
   assert.ok(!g.run("G.intro"), "advancing a quarter closes the briefing");
 });
+test("a missed filing deadline leaves a notice the player can read and dismiss", () => {
+  const g = load(); g.run("newGame({st:'KY',pt:'R',sd:'41',se:'comp',nm:'F',ix:-40,start:'office',pri:['edu']})"); g.run("render=function(){}");
+  g.run("post('camp',{key:'zz',sub:'info',t:'Test notice',body:'Body'})");
+  const it = g.run("openI().find(i=>i.t=='Test notice')"); assert.ok(it && it.opts.length >= 1, "every inbox item has at least one action");
+  assert.doesNotThrow(() => g.run("tab='Office';render0()"));
+  g.run(`inboxAct(${it.id},'ok')`); assert.ok(!g.run("openI().some(i=>i.t=='Test notice')"), "the notice is dismissed");
+});
