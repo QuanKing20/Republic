@@ -13,7 +13,7 @@ function tick(sim){const n=G.n,S=G.S,h=S[G.home];
  if(n.q%4==3){const o=h.hist[h.hist.length-5]||h.hist[0];news(`${yr} in review: ${sn(G.home)}`,`Unemployment ${f1(o[0])}% to ${f1(h.u)}%, pay $${f1(o[1])}k to $${f1(h.w)}k (inflation ${f1(n.inf)}%), poverty ${f1(o[3])}% to ${f1(h.pov)}%, housing ratio ${f2(o[4])} to ${f2(h.h)}. ${h.why.u}`);if(yr%2==0||calOdd(G.home,yr))elect(yr)}
  if(G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}
  campTick();
- lbills();G.cap=Math.min(slotMax(),G.cap+3);if(!sim)sv("A",1)}
+ lbills();G.cap=slotMax();if(!sim)sv("A",1)}
 const seatUp=(o,yr)=>(o==0&&seatUpC(G.home,"SH",yr,G.me))||(o==4&&yr%2==0)||(o==3&&seatUpC(G.home,"SS",yr,G.me))||(o==5&&((members("USS").find(m=>m.P)||{}).cls==clsOf(yr)));
 function driftDist(){const seen=new Set(),f=m=>{if(!m||seen.has(m)||m.dl==null||!m.ar||(m.dst&&m.dst.sw))return;seen.add(m);const t=DK.find(k=>k.k==m.ar);if(!t)return;m.dl=cl(m.dl+t.tr*.7+(rnd()-.5)*.5,-85,85);if(m.dst)m.dst.dl=m.dl};for(const c of CHALL)members(c).forEach(f);f(G.me)}
 function elect(yr){driftDist();const h=G.S[G.home],n=G.n,me=G.me,mood=.6*h.mood+.4*n.mood,out=[],held=G.off,up0=seatUp(held,yr),C0=G.camp&&G.camp.yr==yr&&!G.camp.dead?G.camp:null,ran=C0?C0.k:G.run=="none"||sitOut(yr)?"none":"seat";

@@ -113,8 +113,7 @@ pt,.pt{border-radius:8px}svg.pt{border:2px solid #b8903a;border-radius:9px;box-s
 /* policy selections (M13) */
 .pol{padding:12px 14px;border:1px solid #28364b;border-radius:12px;background:rgba(255,255,255,.02)}.pol .pt2{display:flex;justify-content:space-between;align-items:center;gap:10px}.pol .pt2 b{font:600 calc(15px*var(--ts)) var(--serif)}
 .pol .pl{color:#f0d68e;font:600 calc(13.5px*var(--ts)) var(--serif);margin:7px 0 2px;min-height:2.5em}.pol small{color:#7f8ea5;font-size:calc(12px*var(--ts))}
-.seg5{display:inline-flex;gap:3px;background:#101722;border:1px solid #2c3a4f;border-radius:20px;padding:3px}.seg5 button{width:22px;height:22px;border-radius:50%;padding:0;background:#243145;border:0;box-shadow:none}.seg5 button:hover{background:#44546c;filter:none;box-shadow:none}.seg5 button.on{background:var(--gold);box-shadow:0 0 0 2px rgba(201,162,78,.35)}
-.seg5 button:nth-child(1),.seg5 button:nth-child(5){width:26px}
+.stance-options{display:grid;gap:5px;margin:10px 0 4px}.stance-options .stance-option{display:block;width:100%;text-align:left;white-space:normal;min-height:36px;padding:7px 10px;font:500 calc(12.5px*var(--ts))/1.4 var(--sans);letter-spacing:normal;color:#cbd5e3;background:#151e2b;border:1px solid #334258;box-shadow:none}.stance-options .stance-option:hover{background:#233045;border-color:#8191a9;filter:none}.stance-options .stance-option.on{color:#f4dfa2;background:#302819;border-color:#c9a24e;font-weight:650;box-shadow:inset 3px 0 0 #c9a24e}.pol .pl{min-height:0;margin-top:9px}.pol .pl:before{content:"Selected: ";color:#a6b3c6;font-family:var(--sans);font-weight:500}
 /* M13 almanac */
 .aly{font:700 22px var(--serif);color:var(--br2);padding:14px 0 4px;border-bottom:1px solid var(--ln);margin-bottom:2px}.aly:first-child{padding-top:2px}
 .ale{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0 9px 8px;border-bottom:1px solid rgba(42,54,71,.55);border-left:2px solid transparent}
@@ -123,3 +122,7 @@ pt,.pt{border-radius:8px}svg.pt{border:2px solid #b8903a;border-radius:9px;box-s
 .ale.w3 .alk{border-color:var(--br)}
 .alp{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.alp button.sm{padding:2px 9px;font-size:12px;width:auto;min-height:0}
 .chk{display:flex;gap:6px;align-items:center;color:var(--mut);white-space:nowrap}
+
+/* Campaign finances and chamber filters: meaningful values before action, full-height text. */
+select.chamber-filter{font:500 calc(13px*var(--ts))/1.45 var(--sans);letter-spacing:normal;text-transform:none;min-height:calc(38px*var(--ts));padding-block:8px}
+.hq-finances{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}.hq-finances>div{padding:11px;border:1px solid var(--ln);border-radius:8px;background:var(--pan2)}.hq-finances b{display:block;margin-top:4px;color:var(--tx);font-size:calc(17px*var(--ts));font-variant-numeric:tabular-nums}.hq-role dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px;margin:10px 0;font-size:calc(12px*var(--ts))}.hq-role dt{color:var(--mut)}.hq-role dd{margin:0;text-align:right;color:var(--tx);font-variant-numeric:tabular-nums}.hq-role>small{display:block;margin-top:6px}.hq-role button{margin-top:4px}
