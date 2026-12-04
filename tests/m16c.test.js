@@ -5,7 +5,7 @@ const html = g => g.el("app").innerHTML;
 const fresh = seed => { const g = newGame("OH", "D", seed); g.run("render=function(){}"); return g; };
 
 test("M16 legal eligibility never depends on achievements; viability is reported separately", () => {
-  const g = fresh(22); g.run("G.me.acc=[];G.yrs=0");
+  const g = fresh(22); g.run("G.me.acc=[];G.yrs=0;G.cash=60");
   const lg = J(g, "legal('ush')"), age = g.run("plAge()");
   assert.equal(lg.ok, age >= 25, "the House needs only the constitutional age");
   assert.equal(J(g, "eligP('ush')")==="", age >= 25);
@@ -17,7 +17,7 @@ test("M16 legal eligibility never depends on achievements; viability is reported
 test("M16 a legally eligible newcomer may declare for higher office; inexperience only lowers viability", () => {
   const g = fresh(22); g.run("G.me.acc=[];G.yrs=0;G.me.age0=Math.max(G.me.age0||0,40)");
   const el = J(g, "eligP('gov')===''"); assert.equal(el, true, "age 40 is eligible for governor");
-  g.run("G.n.q=12"); assert.equal(g.run("NEXTY()"), 2030, "a governor's election year");
+  g.run("G.n.q=12;G.cash=60"); assert.equal(g.run("NEXTY()"), 2030, "a governor's election year");
   assert.equal(J(g, "viab('gov')").lbl === "Long shot" || J(g, "viab('gov')").lbl === "Underdog", true, "newcomer is an underdog, not locked out");
   g.run("setRun('gov')"); assert.equal(g.run("G.run"), "gov", "declaring is accepted");
   assert.equal(g.run("G.camp&&G.camp.k"), "gov", "a real campaign for governor exists");
@@ -79,7 +79,7 @@ test("M16 the 30-year stress test leaves the live game, its people and committee
 
 test("M16 losing a multi-round primary in an early round is reported, not a crash", () => {
   const g = fresh(1); g.run("render=function(){}");
-  g.run("G.me.age0=45;G.n.q=12;setRun('gov')");
+  g.run("G.me.age0=45;G.n.q=12;G.cash=60;setRun('gov')");
   assert.equal(g.run("G.camp&&G.camp.k"), "gov");
   // force a primary in which the player was eliminated in round one and absent from the final round
   g.run(`(()=>{const C=G.camp,me=G.me,w=C.hop[me.p].find(x=>x!==me)||C.hop[me.p][0];

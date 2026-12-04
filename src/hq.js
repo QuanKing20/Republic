@@ -8,7 +8,7 @@ function candH(C,c,o={}){const s=cs(C,c),w=weak(C,c),known=C.rev>0||HQ().pol||c.
  <small class="m" style="display:block">${known?(w[1]?"Weak point: "+esc(w[1])+".":"No obvious weakness."):"Weak point: unknown (hold town halls or hire a pollster)."}${o.prim?` Standing in the party: ${o.prim}`:""}</small></span></button>`}
 function phaseH(C){const q=G.n.q,b=(C.yr-2027)*4,steps=[["Campaign",b-4],["Primary",b+1],["Debate",b+2],["Election",b+3]],cur=q>=b+3?3:q>=b+2?2:q>=b+1?1:0;
  return`<div class="phase">${steps.map((s,i)=>`<span class="${i<cur?"dn":i==cur?"on":""}">${s[0]}<small>${i==0?"now":qlab(s[1])}</small></span>`).join("")}</div>`}
-function vE(){ensureCamp();const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).slice(-24),tr=theme(),h=HQ();
+function vE(){const C=G.camp,me=G.me,nx=NEXTY(),o=runOpts(nx),ap=(G.apH||[]).slice(-24),tr=theme(),h=HQ();
  const head=`${cdView()}${C&&!C.dead?`<div class="c">${phaseH(C)}</div>`:""}`;
  if(!C)return`<div class="cols"><div>${head}<div class="c"><p class="m">${G.run=="none"?"You are not running this cycle. Use the time to build your record and relationships. Any office you are legally eligible for stays open to you; a thin record only makes the race harder.":"You are not on the ballot this cycle."}</p><button onclick="fund()">Fundraise <small>(a slot in your schedule)</small></button></div>${ladderH()}</div><div>${recordH()}${lastH()}</div></div>`;
  const pr=C.ph=="prim",inR=inRace(C),p=C.k=="pres"?null:pollOf(C),mine=C.nom[me.p],gp=C.k=="pres"?presPoll(C):null,s=cs(C,me),sh=C.k=="pres"?gp.nat:(me.p=="D"?p.sh:100-p.sh),opp=mainOpp(C),pe=C.ind===me;

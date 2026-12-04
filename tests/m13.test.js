@@ -84,7 +84,7 @@ test("M13 saves: the record survives save and load, and older saves start a fres
 
 test("M13 independent player: no primary, on the general ballot as an independent with a real vote share", () => {
   const g = newGame("OH", "D", 5); g.run("G.me.aff='I';G.me.p='D';G.cash=500;G.yrs=12;G.me.hi=2;G.me.nid=60");
-  idle(g, 6); g.run("ensureCamp()");
+  idle(g, 6); g.run("G.cash=500;ensureCamp(1)");
   assert.equal(g.run("G.camp.ind===G.me"), true, "the player is the independent candidate");
   assert.equal(g.run("G.camp.hop.D.includes(G.me)||G.camp.hop.R.includes(G.me)"), false, "not entered in a party primary");
   assert.equal(g.run("inRace(G.camp)"), true);

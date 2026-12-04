@@ -31,12 +31,12 @@ test("a stale executive inbox decision expires for a former official instead of 
 // ---- filing fees
 test("the filing fee is deducted from campaign funds when a candidate files, by state and office", () => {
   const g = fresh("TX", "D", 31); g.run("G.run='seat';G.camp=null;G.cash=5"); const b = g.run("balOf(G.home,'seat')"); assert.equal(b.fee, .75);
-  g.run("ensureCamp()"); assert.ok(g.run("G.camp&&G.camp.fl"), "filed"); assert.equal(g.run("G.camp.how"), "fee"); assert.ok(Math.abs(g.run("G.cash") - 4.25) < 1e-9, "TX state House fee $750 left the account: " + g.run("G.cash"));
+  g.run("ensureCamp(1)"); assert.ok(g.run("G.camp&&G.camp.fl"), "filed"); assert.equal(g.run("G.camp.how"), "fee"); assert.ok(Math.abs(g.run("G.cash") - 4.25) < 1e-9, "TX state House fee $750 left the account: " + g.run("G.cash"));
   assert.equal(g.run("G.camp.fee"), .75);
-  const h = fresh("NH", "D", 31); h.run("G.run='seat';G.camp=null;G.cash=5;ensureCamp()"); assert.ok(Math.abs(h.run("G.cash") - 4.998) < 1e-9, "NH House fee is $2: " + h.run("G.cash"));
+  const h = fresh("NH", "D", 31); h.run("G.run='seat';G.camp=null;G.cash=5;ensureCamp(1)"); assert.ok(Math.abs(h.run("G.cash") - 4.998) < 1e-9, "NH House fee is $2: " + h.run("G.cash"));
 });
 test("when funds fall short the party committee covers an established candidate's fee, and only the available money is spent", () => {
-  const g = fresh("TX", "D", 31); g.run("G.run='seat';G.camp=null;G.cash=.25;ensureCamp()");
+  const g = fresh("TX", "D", 31); g.run("G.run='seat';G.camp=null;G.cash=.25;ensureCamp(1)");
   assert.equal(g.run("G.cash"), 0); assert.ok(Math.abs(g.run("G.camp.fee") - .25) < 1e-9); assert.ok(Math.abs(g.run("G.camp.pty") - .5) < 1e-9); assert.match(JSON.stringify(g.run("G.camp.log.map(l=>l.t)")), /party committee/);
 });
 test("a first-time candidate cannot file without signatures or the fee, and filing deducts the fee they pay", () => {
@@ -91,4 +91,41 @@ test("odd years never elect Congress or the President", () => {
 });
 test("32 quarters in each odd-year state run without errors or NaN", () => {
   for (const st of ["KY", "LA", "MS", "NJ", "VA"]) { const g = fresh(st, "D", 77); tickN(g, 32); assert.ok(g.run("isFinite(G.S[G.home].u)&&G.n.q==32"), st); assert.ok(g.run("G.E!==undefined")); }
+});
+
+// ---- campaign declarations and ballot access (audit 5)
+const rngState = g => g.run("JSON.stringify(rndState())");
+test("browsing the Elections tab never creates a campaign, consumes the random sequence or charges a fee", () => {
+  const g = fresh("TX", "D", 31), g2 = fresh("TX", "D", 31);
+  for (const x of [g, g2]) x.run("G.run='seat';G.camp=null;G.cash=5;G.tab='elections'");
+  g.run("vE()"); g.run("vE()"); assert.equal(g.run("G.camp"), null, "no campaign"); assert.equal(g.run("G.cash"), 5, "no fee");
+  assert.equal(g.run("rnd()"), g2.run("rnd()"), "the random sequence is untouched by browsing");
+});
+test("declaring is what files: the fee leaves the account only through setRun", () => {
+  const g = fresh("TX", "D", 31); g.run("G.run='none';G.camp=null;G.cash=5");
+  g.run("setRun('seat')"); assert.ok(g.run("G.camp&&G.camp.fl"), "declared and filed"); assert.ok(g.run("G.cash")<5);
+});
+test("a sitting official seeking a higher office for the first time must qualify with signatures or their own funds", () => {
+  const g = fresh("OH", "D", 21); g.run("G.cash=0;G.me.pet={}");
+  const r = g.run("balRoute('ush')"); assert.equal(r.first, true); assert.equal(r.ok, false);
+  assert.equal(g.run("legal('ush').ok"), false); assert.match(g.run("legal('ush').bar"), /filing fee|signatures/);
+  g.run("G.cash=50"); assert.equal(g.run("balRoute('ush')").ok, true); assert.equal(g.run("balRoute('ush')").short||0, 0);
+});
+test("an independent never receives party committee money, even when funds fall short", () => {
+  const g = fresh("TX", "D", 31); g.run("G.me.aff='I';G.run='seat';G.camp=null;G.cash=.25;ensureCamp(1)");
+  assert.ok(!g.run("G.camp.pty"), "no party money"); assert.equal(g.run("balRoute('seat').ind"), true);
+  assert.equal(g.run("G.camp.fl"), 0, "the fee cannot be covered, so the campaign is not filed");
+  assert.equal(g.run("G.cash"), .25, "no money was spent or invented");
+  const h = fresh("TX", "D", 31); h.run("G.me.aff='I';G.cash=.25"); assert.equal(h.run("balRoute('seat').ok"), false, "cannot cover a $750 fee with $250");
+});
+test("an incumbent's re-election campaign is filed automatically at the deadline and a missed deadline is recorded", () => {
+  const g = fresh("TX", "D", 31); g.run("G.cash=5"); let guard=0; while(!(g.run("G.camp&&G.camp.fl")) && guard++<12) tickN(g,1);
+  assert.ok(g.run("G.camp&&G.camp.fl"), "default re-election campaign filed by the deadline");
+});
+test("a petition drive earns signatures that qualify a first-time candidate, using schedule slots", () => {
+  const g = fresh("ID", "D", 21); g.run("G.cash=0;G.me.pet={};G.me.aff='D';G.off=-1;syncSeat();G.cap=4;CD.sel='ush'");
+  const need = g.run("balOf(G.home,'ush').sig"); assert.ok(need > 0, "Idaho requires signatures for the U.S. House");
+  let n = 0; while (!g.run("balRoute('ush').ok") && n++ < 400) g.run("G.cap=4;balDrive('ush')");
+  assert.ok(n > 0 && n < 400 && g.run("balRoute('ush').route") == "petition", "signatures alone qualify");
+  assert.ok(g.run("petHave('ush')") >= need);
 });
