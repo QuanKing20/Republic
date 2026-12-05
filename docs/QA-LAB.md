@@ -63,3 +63,22 @@ Add a property: append to `PROPS` in `lab/props.js` (`gen`, `shrinks`, `test` re
 Measured here (headless Chromium, 1440x900, file://, 300 identities): painted portraits are **cheaper** than the drawn SVG faces to render (People: 27 ms vs 117-140 ms; Executive 11-15 vs 35-39), every screen settles within about 50 ms, scroll p95 stays at 17-28 ms (about 60 fps), no long tasks, 16 MB heap, 34 faces on the busiest screen. The library size does not matter to the page because only the images on screen are fetched. Limits (fail the run): render over 400 ms, settle over 4 s, any broken image, a task over 400 ms. Local files only: a real network or very large images would change the settle time, not the render time.
 
 `--missing=N` deletes N files from the copy first: it shows that a missing file leaves a **broken image** instead of falling back to the drawn face (BL-035, ChatGPT's area).
+
+
+## Browser QA: triage of the 85 graphical findings (round 4)
+
+Re-run of `qa.js gui` (full: 1440/1024/768/420 px) after the check engine fixes: **85 -> 16 findings**, none suppressed. How the 69 went:
+
+| Group | Count | Verdict | What changed |
+|---|---|---|---|
+| "No accessible name" on controls inside the collapsed handbook (`<details>` closed) | ~47 | **False positive** (not rendered, not focusable) | Elements that are not rendered (`checkVisibility`, closed `<details>`) are no longer audited. A second pass that opens the sections and audits them is still open (coverage gap). |
+| Accessible names read from `textContent` only | several | **False positive** | The name is now computed like a browser: `aria-labelledby`, `aria-label`, text of children (incl. `img alt`, svg `title`), `title`, value. |
+| The same horizontal overflow reported up to 3 times per screen | ~6 | **Redundant** | One grouped finding per screen with the widest offender. |
+| Tooltip "showed nothing" at 1440 px (JOB APPROVAL chip) | 3 | **Harness artifact** | The pointer sat still while the page redrew; the check now moves the pointer away and retries once before reporting. Gone at 1440. |
+| Tooltip at 420 px on the first top-bar chip (3 screens) | 3 | **Open, not reproduced by hand**: hovering the same chip at 420 px shows the tip (box 92,52 to 412,150). Kept as a finding until the cause is known. |
+| 10 px labels (`small`, `.tag`, `.kick`) | 8 groups (hundreds of elements) | **Real, low** (BL-017). PR #42 raises them to 11 px in `ui3.css`; re-measure after it merges. |
+| Duplicate SVG ids from the same person drawn twice on a screen (gradients/clip paths) | 2 | **Real, low**: the later copy's gradient points at the first one; harmless while identical, a defect if two drawings ever differ. |
+| Focus ring missing on the Elections `button.k` | 1 | **Real, medium** (keyboard users cannot see where they are). |
+| 340x22 px age slider in the wizard at 420 px | 1 | **Real, low** (touch target). |
+
+Findings carry the element's HTML and up to five samples so a developer can find them without the screenshot. Not covered by the engine: contrast (use `tools/contrast.js`), screenshots are not judged for beauty, nested dialogs beyond the ones scripted in `dialogs()`, and the CI-only Executive overflow at 420 px (432 px wide in CI, not reproduced here).
