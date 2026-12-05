@@ -329,3 +329,5 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Portrait loader: five age stages and permanent chosen identities (`src/pface.js`, `src/menu.js`, `docs/research/portrait-identity.md`). No art integrated; the SDXL review sheets on `art-review/local-gpu` are unapproved.
 - Open: BL-011 (natural progression), BL-012 (repetition), BL-013..017 (accessibility, focus ring, tooltip, ticker, polish), BL-019..021.
 - PR #32: all checks green on `ebc4a8f`; the merge itself was blocked by the permission classifier, so it needs the owner (or an allow rule).
+- Root causes: BL-027 (rival/other-state seat mix-ups), BL-028 (`relinkMe` replaced the player's chamber-seat copy), BL-029 and BL-030 (stale-text false positives, real duplicates were already prevented) fixed with regression tests.
+- NPC decision layer (`src/mind.js`): slices 1 and 2 done (ambition, plans, retirement, comebacks, rivalry-driven feuds, goal-driven favor trading). Next: scandal/vacancy/crisis reactions, governor agendas, cross-caucus coalitions.

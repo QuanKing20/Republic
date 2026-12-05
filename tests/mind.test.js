@@ -53,3 +53,26 @@ test("over twenty years people climb through the usual stepping stones and not f
     assert.equal(g.run("[...Object.values(pool()),...CHALL.flatMap(members)].some(m=>(m.car||[]).some(c=>/Elected president/i.test(typeof c=='string'?c:(c.t||''))&&(m.car||[]).some(d=>/Elected to the State House/.test(typeof d=='string'?d:(d.t||''))&&!(m.car||[]).some(e=>/Governor|Senate|U\\.S\\. House/.test(typeof e=='string'?e:(e.t||''))))))"), false); }
   assert.ok(climbs >= 8, "NPCs move up the ladder on their own: " + climbs);
 });
+test("rivals come from shared ambition: same party, same state, same target office, never the player, never already feuding", () => {
+  const g = game(3); for (let i = 0; i < 8; i++) g.run("tick()");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{let n=0,bad=[];for(const c of CHALL)for(const a of members(c)){if(a.P)continue;const v=mdRival(a);if(!v)continue;n++;const o=v.o,ba=mdBest(a),bo=mdBest(o);
+    if(o===a||o.P||o.p!=a.p||(o.st||G.home)!==(a.st||G.home)||o.fd!=null||!ba||!bo||ba.k!=bo.k||v.k!=ba.k)bad.push([a.nm,o.nm])}
+   return{n,bad}})())`));
+  assert.ok(r.n > 20, "rivalries exist among ambitious people: " + r.n); assert.deepEqual(r.bad, []);
+});
+test("feuds form deterministically, between members of the same chamber group who compete", () => {
+  const run = sd => { const g = game(sd); for (let i = 0; i < 60; i++) g.run("tick()"); return JSON.parse(g.run(`JSON.stringify(G.fd.map(f=>({a:f.a,b:f.b,q:f.q})))`)); };
+  const a = run(41), b = run(41);
+  assert.deepEqual(a, b, "same seed, same feuds");
+  assert.ok(a.length >= 1, "feuds form over 15 years: " + a.length);
+});
+test("deals follow goals: rivals for one office give each other nothing, an ambitious member courts a senior colleague, and asking changes nothing", () => {
+  const g = game(36); for (let i = 0; i < 6; i++) g.run("tick()");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const M=members('SH').filter(x=>!x.P);let riv=null,sen=null;
+   for(const a of M){const v=mdRival(a);if(v){riv=[a,v.o];break}}
+   const c=M.find(x=>!x.P&&(x.amb||0)>.6&&mdBest(x)==null);
+   const senior=M.filter(x=>x.p==M[0].p).sort((a,b)=>b.yrs-a.yrs)[0],jr=M.find(x=>x.p==senior.p&&x!==senior);jr.amb=.9;jr.yrs=0;senior.yrs=10;senior.loy=.8;senior.amb=.2;
+   const before=JSON.stringify(G);const t1=riv?mdTie(riv[0],riv[1]):null,t2=mdTie(jr,senior);return{t1,t2,same:before==JSON.stringify(G)}})())`));
+  assert.ok(r.t1 && r.t1[0] < 0 && /rivals/.test(r.t1[1]), "rivals: " + JSON.stringify(r.t1));
+  assert.ok(r.t2[0] > 0 && r.t2[1].length > 5, "an ambitious junior courts a senior: " + JSON.stringify(r.t2)); assert.ok(r.same);
+});

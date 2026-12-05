@@ -81,7 +81,9 @@ test("M14b contrasting policies on identical seeded worlds do different, underst
 test("M14b rate caps starve the utility: approvals fall, credit weakens, building slows", () => {
   const frz = erun(`[{t:"erate",cap:0}]`, 100, [7, 8, 9]), base = erun(null, 100, [7, 8, 9]);
   assert.ok(frz.cr < base.cr - .05, `a frozen rate weakens the utility's credit: ${frz.cr} vs ${base.cr}`);
-  assert.ok(frz.p < base.p, `customers pay less meanwhile: ${frz.p} vs ${base.p}`);
+  // prices are compared early, before the two worlds drift apart through unrelated chance events; over a century the frozen rate can end higher because the starved utility builds too little
+  const f24 = erun(`[{t:"erate",cap:0}]`, 24, [7, 8, 9, 10]), b24 = erun(null, 24, [7, 8, 9, 10]);
+  assert.ok(f24.p < b24.p, `customers pay less meanwhile: ${f24.p} vs ${b24.p}`);
 });
 
 test("M14b jurisdiction: Congress can tax and subsidize, only states authorize plants, set rates and permit", () => {

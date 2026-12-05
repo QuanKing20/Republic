@@ -1,6 +1,6 @@
 # NPC political decision architecture (research and design note)
 
-Status: **design written 2026-12-04; first slice implemented in `src/mind.js`.** Facts marked *to verify* have not been read from a primary source.
+Status: **design written 2026-12-04; slices 1 and 2 implemented in `src/mind.js`.** Facts marked *to verify* have not been read from a primary source.
 
 ## Goal
 Every NPC politician (legislators, governors, members of Congress, officials in the pool) pursues a career of their own: they hold persistent goals, weigh options by utility, respect institutional limits, plan several steps ahead, and revise when events change their circumstances. The player meets these people as rivals, allies and competitors for the same offices; nothing is guaranteed to the player and no election requirement is lowered for them.
@@ -25,7 +25,9 @@ Each candidate option (run for an office, stay, retire, seek a committee chair, 
 1. Who runs for governor, Senate and President: `hopefuls()` uses `mdWants(m,k)` (utility above a threshold) in place of `amb > .5` gates.
 2. Retirement from a chamber seat: `mdRetire(m)` replaces the flat probability in `chamberRace`, depending on age, years in office, goals, scandal and ambition for other rungs.
 3. Dossier: the person's stated ambition and current plan ("Wants to run for the U.S. Senate once the seat opens") appear in the People view; text is generated from the goal, never from random flavor.
-Planned next slices: NPC-to-NPC negotiation and coalition formation inside `worldTick` (goals decide who trades with whom), reaction to events (scandal, defeat, vacancy, crises) through `mdEvent`, executive agenda setting by NPC governors from their goals.
+Slice 2 (implemented): `mdRival(m)` picks a primary rival (same party, same state, same target rung) and `worldTick` feuds use it before falling back to the old random pairing; `mdTie(c,sp)` adds a named goal term to NPC favor-trading (rivals for one office give each other nothing, ambitious members court senior party colleagues, sponsors who can help a climb are worth backing). Both are pure reads.
+Remaining: event reactions through `mdEvent` beyond defeat (scandal, vacancy, crises), executive agenda setting by NPC governors from their goals, coalition formation across caucuses.
+Original plan: NPC-to-NPC negotiation and coalition formation inside `worldTick` (goals decide who trades with whom), reaction to events (scandal, defeat, vacancy, crises) through `mdEvent`, executive agenda setting by NPC governors from their goals.
 
 ## Performance and determinism rules
 - Profile (2026-12-04, 40 quarters, `tests/harness.js`): about 85 ms per quarter overall; autosave serialization 23 %, the legislator vote model `V` 6 %, economy about 8 %. The decision layer has a budget of 10 ms per quarter: only people who face a decision this quarter are evaluated (election year for their chamber, vacancy, leadership race), and results are cached on the person for the quarter.

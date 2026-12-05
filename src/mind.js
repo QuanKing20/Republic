@@ -62,3 +62,16 @@ function mdEvent(m,how,ch){if(!m||m.P||ch==null)return;const k=MDCH[ch];if(!k)re
  if(m.gl.length>4)m.gl=m.gl.slice(-4)}
 // what a person is preparing to do, in words ("is preparing to run for the U.S. Senate, then perhaps the presidency"); empty when they have no such aim
 function mdAim(m){const b=mdBest(m);if(!b)return"";const P=mdPlan(m);return`is preparing to run for ${MDN[b.k]}${P[1]?`, and may aim for ${MDN[P[1].k]} after that`:""}`}
+// who a person competes with: another officeholder of their own party in the same state who aims at the same rung (a primary rival for the nomination), best-matched first.
+// A rivalry that comes from shared ambition is the most believable kind of feud.
+function mdRival(a){const ba=mdBest(a);if(!ba)return null;let best=null;
+ for(const c of CHALL)for(const o of members(c)){if(o===a||o.P||o.p!=a.p||(o.st||G.home)!==(a.st||G.home)||o.fd!=null)continue;const bo=mdBest(o);if(!bo||bo.k!=ba.k)continue;const s=bo.u+(o.fac!=a.fac?.3:0)+hn(a.id+o.id,G.n.q)*.1;if(!best||s>best.s)best={o,s,k:ba.k}}
+ return best}
+// how goals shape a deal between a sponsor and a colleague they are courting: [value, reason]. Ambitious members trade with people who can help their climb (a senior colleague of
+// their party who already holds a higher or equal rung is worth cultivating); two people after the same office, in the same party and state, are rivals and give each other nothing.
+function mdTie(c,sp){if(!c||!sp||c.P||sp.P)return[0,""];
+ const bc=mdBest(c),bs=mdBest(sp);
+ if(bc&&bs&&bc.k==bs.k&&c.p==sp.p&&(c.st||G.home)==(sp.st||G.home))return[-.18,"rivals for the same office"];
+ if((c.amb||0)>.55&&c.p==sp.p&&(sp.yrs||0)>(c.yrs||0)+3&&(sp.loy||0)>.4)return[.14,"courting a senior colleague"];
+ if(bc&&c.p==sp.p&&mdRank(sp)>=MDV[bc.k])return[.1,"a sponsor who can help their climb"];
+ return[0,""]}
