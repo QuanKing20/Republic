@@ -54,3 +54,12 @@ All QA output is under `qa-report/` (git-ignored) and the `qa-results` branch; n
 ## For developers
 
 Add a property: append to `PROPS` in `lab/props.js` (`gen`, `shrinks`, `test` returning `null` or a failure string). Add a fix witness: one line in `WIT` in `lab/witness.js`. Add a performance scenario: `SCENARIOS` in `lab/perf.js`. Tests: `tests/qa-lab.test.js`.
+
+
+## Portrait-library rendering (`qa.js portraits`)
+
+`node tools/qa/qa.js portraits [--ids=300] [--lib=DIR] [--missing=N]` copies the game to a temporary folder, builds a **synthetic** library (default 300 identities x 5 age stages = 1,500 real webp files, 12 MB, drawn with canvas; it says nothing about the art) or uses `--lib` (a folder with `index.js` and the images, e.g. a curated release), and measures every main screen with painted portraits ON and OFF: `render()` time, time until the visible faces are loaded and decoded, broken images, scroll frame times (p95), long tasks, heap. It never reads or changes the artwork engine; lazy images below the fold and inside closed `<details>` are not waited for.
+
+Measured here (headless Chromium, 1440x900, file://, 300 identities): painted portraits are **cheaper** than the drawn SVG faces to render (People: 27 ms vs 117-140 ms; Executive 11-15 vs 35-39), every screen settles within about 50 ms, scroll p95 stays at 17-28 ms (about 60 fps), no long tasks, 16 MB heap, 34 faces on the busiest screen. The library size does not matter to the page because only the images on screen are fetched. Limits (fail the run): render over 400 ms, settle over 4 s, any broken image, a task over 400 ms. Local files only: a real network or very large images would change the settle time, not the render time.
+
+`--missing=N` deletes N files from the copy first: it shows that a missing file leaves a **broken image** instead of falling back to the drawn face (BL-035, ChatGPT's area).

@@ -57,10 +57,13 @@ async function synthLibrary(browser, dir, n) {
 const MEASURE = `(async (tabName) => {
   const t0 = performance.now(); tab = tabName; render(); const renderMs = performance.now() - t0;
   const imgs = [...document.querySelectorAll("img.pf")], faces = imgs.length, svgFaces = document.querySelectorAll("svg.pt").length;
-  const s0 = performance.now(); await Promise.all(imgs.map(i => i.complete ? i.decode().catch(() => 0) : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })));
+  // lazy images far below the fold are never fetched until scrolled to: only the ones the browser will load now are waited for (and never longer than 8 s)
+  const near = imgs.filter(i => !i.closest("details:not([open])") && i.getBoundingClientRect().width > 0 && i.getBoundingClientRect().top < innerHeight + 1200), s0 = performance.now();
+  await Promise.race([Promise.all(near.map(i => i.complete ? i.decode().catch(() => 0) : new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 8000))]);
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); const settleMs = performance.now() - s0;
-  const broken = imgs.filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute("src")), lazy = imgs.filter(i => !i.complete).length;
-  return { renderMs, settleMs, faces, svgFaces, broken, pending: lazy, nodes: document.getElementsByTagName("*").length, heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1048576 : null };
+  const broken = imgs.filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute("src")), lazy = imgs.filter(i => !i.complete).length, nearCount = near.length;
+  const stuck = near.filter(i => !i.complete).slice(0, 3).map(i => { const r = i.getBoundingClientRect(), cs = getComputedStyle(i); return i.getAttribute('src') + ' top=' + Math.round(r.top) + ' w=' + Math.round(r.width) + ' display=' + cs.display + ' vis=' + cs.visibility + ' in=' + (i.closest('details:not([open])') ? 'closed-details' : i.parentElement.tagName); });
+  return { renderMs, settleMs, faces, near: nearCount, stuck, svgFaces, broken, pending: lazy, nodes: document.getElementsByTagName("*").length, heapMB: performance.memory ? performance.memory.usedJSHeapSize / 1048576 : null };
 })`;
 
 const SCROLL = `(async () => { const el = document.scrollingElement; const h = el.scrollHeight - innerHeight; if (h < 50) return { frames: 0 };
@@ -101,7 +104,7 @@ async function main(o = args(process.argv.slice(2))) {
     for (const t of tabs) {
       const a = on.find(r => r.tab === t), b = off.find(r => r.tab === t); rep.tabs[t] = { faces: a.faces, drawnFaces: b.svgFaces, renderPainted: +a.renderMs.toFixed(1), renderDrawn: +b.renderMs.toFixed(1), settlePainted: +a.settleMs.toFixed(0), settleDrawn: +b.settleMs.toFixed(0), broken: a.broken.length, scrollP95: a.scroll.p95 && +a.scroll.p95.toFixed(1), scrollP95Drawn: b.scroll.p95 && +b.scroll.p95.toFixed(1), heapMB: a.heapMB && +a.heapMB.toFixed(0) };
       if (a.renderMs > LIMITS.renderMs) rep.findings.push(`${t}: render() takes ${a.renderMs.toFixed(0)} ms with painted portraits (limit ${LIMITS.renderMs})`);
-      if (a.settleMs > LIMITS.settleMs) rep.findings.push(`${t}: ${a.faces} faces need ${a.settleMs.toFixed(0)} ms to load and decode (limit ${LIMITS.settleMs})`);
+      if (a.settleMs > LIMITS.settleMs) rep.findings.push(`${t}: ${a.faces} faces need ${a.settleMs.toFixed(0)} ms to load and decode (limit ${LIMITS.settleMs})` + (a.stuck && a.stuck.length ? `; never loaded: ${a.stuck.join(" | ")}` : ""));
       if (a.broken.length) rep.findings.push(`${t}: ${a.broken.length} broken portrait image(s), e.g. ${a.broken[0]}: a missing file must fall back to the drawn face`);
     }
     if (rep.longTasks.worst > LIMITS.longTaskMs) rep.findings.push(`a main-thread task blocked the page for ${rep.longTasks.worst} ms`);
