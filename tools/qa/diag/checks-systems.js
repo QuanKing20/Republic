@@ -81,6 +81,12 @@ define({ id: "leg.committees", system: "legislature", sev: "high", title: "Commi
       const seen = new Set(); for (const id of C.mem || []) { if (!ids.has(id)) R("mem-out:" + ch, `${ch} ${C.id}: member ${id} is not in the chamber`); if (seen.has(id)) R("mem-dup:" + ch, `${ch} ${C.id}: member ${id} listed twice`); seen.add(id); } } }
   } });
 
+define({ id: "rel.mentor-office", system: "relationships", sev: "medium", title: "A mentor tie survives the player's loss of office, and its Meet button then throws",
+  src: ["src/alliance.js:mtMeet", "src/alliance.js:wrCard"], expect: "Without a seat the mentor tie is ended (mtEnd) or every mentor action works without a chamber.", when: P => P.G.me && P.G.me.al && P.G.me.al.mt,
+  run(P, R) {
+    if (P.G.off < 0) R("mentor-out", `the player holds no seat (office ${P.G.off}) but still has mentor ${P.G.me.al.mt.id} after ${P.G.me.al.mt.n} meeting(s); "Meet" is shown and its second meeting reads G.cm[pch()] and there is no chamber to read committees from`);
+  } });
+
 // ------------------------------------------------------------------ memories and relationships
 define({ id: "mem.entries", system: "relationships", sev: "medium", title: "Political memory is malformed",
   src: ["src/office.js:remember", "src/office.js:wt"], expect: "Each memory has an integer quarter no later than now, a finite bounded weight, a kind and a text; a person's memory list stays bounded; the stored relationship is finite and within -100..100.",
