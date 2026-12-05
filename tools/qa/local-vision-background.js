@@ -9,7 +9,7 @@ function alive(pid){if(!Number.isInteger(pid)||pid<=0)return false;try{process.k
 function tail(file){try{const fd=fs.openSync(file,"r");try{const size=fs.fstatSync(fd).size,b=Buffer.alloc(Math.min(6000,size));fs.readSync(fd,b,0,b.length,size-b.length);return b.toString("utf8").split(/\r?\n/).slice(-12).join("\n")}finally{fs.closeSync(fd)}}catch{return "(no output yet)"}}
 async function main(args){
  const cmd=args.shift()||"status";
- if(!["start","status","stop"].includes(cmd))throw Error("Use start, status or stop");
+ if(!["start","status","stop","publish"].includes(cmd))throw Error("Use start, status, stop or publish");
  fs.mkdirSync(root,{recursive:true});
  if(cmd==="start"){
   const opts=args.length?args:["--steps=100"];const parsed=parse(opts);
@@ -31,12 +31,18 @@ async function main(args){
  }else{
   if(args.length)throw Error("No extra options for "+cmd);
   const r=latest();if(!r){console.log("No background run yet.");return}
+  if(cmd==="publish"){
+   if(alive(r.pid))throw Error("Worker is active; use automatic publishing on future runs or publish when it finishes.");
+   const x=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));
+   const commit=await require("./local-vision-report").publish(x);
+   console.log("Sanitized report published:",commit,"\nhttps://github.com/QuanKing20/Republic/blob/qa-local-reports/latest.json");return;
+  }
   if(cmd==="stop"){
    fs.writeFileSync(path.join(r.dir,"STOP"),"stop requested\n");
    console.log("Stop requested. Worker will cancel inference or stop at next safe boundary. No process was forcibly killed.");return;
   }
   console.log("PID:",r.pid,"Process present:",alive(r.pid),"\nEvidence:",r.dir);
-  try{const x=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));console.log(JSON.stringify({state:x.state,stage:x.stage,step:x.step,updatedAt:x.updatedAt,actions:x.history?.filter(h=>h.action).length,changedActions:x.changedActions,unchangedActions:x.unchangedActions,distinctObservedStates:x.distinctObservedStates,novelActions:x.novelActions,quarterAdvances:x.quarterAdvances,scrollActions:x.scrollActions,assistedActions:x.assistedActions||0,actionFailures:x.history?.filter(h=>h.result?.startsWith("action failed:")).length,recentActionFailures:x.history?.filter(h=>h.result?.startsWith("action failed:")).slice(-4).map(h=>({step:h.step,kind:h.action?.kind,control:h.control,result:h.result})),careerStarted:x.careerStarted||false,currentCareer:x.currentCareer,startCareer:x.startCareer,setupActions:x.setupActions?.length,recoveryActions:x.recoveryActions||0,modelErrors:x.history?.filter(h=>h.stage==='model/validation').length,errors:x.errors?.length,failure:x.failure,endedAt:x.endedAt},null,2))}catch{console.log("Report not initialized. Check logs below.")}
+  try{const x=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));console.log(JSON.stringify({state:x.state,stage:x.stage,step:x.step,updatedAt:x.updatedAt,actions:x.history?.filter(h=>h.action).length,changedActions:x.changedActions,unchangedActions:x.unchangedActions,distinctObservedStates:x.distinctObservedStates,novelActions:x.novelActions,quarterAdvances:x.quarterAdvances,scrollActions:x.scrollActions,assistedActions:x.assistedActions||0,actionFailures:x.history?.filter(h=>h.result?.startsWith("action failed:")).length,recentActionFailures:x.history?.filter(h=>h.result?.startsWith("action failed:")).slice(-4).map(h=>({step:h.step,kind:h.action?.kind,control:h.control,result:h.result})),careerStarted:x.careerStarted||false,currentCareer:x.currentCareer,startCareer:x.startCareer,setupActions:x.setupActions?.length,recoveryActions:x.recoveryActions||0,modelErrors:x.history?.filter(h=>h.stage==='model/validation').length,errors:x.errors?.length,failure:x.failure,publishedAt:x.publishedAt,reportCommit:x.reportCommit,publishFailure:x.publishFailure,endedAt:x.endedAt},null,2))}catch{console.log("Report not initialized. Check logs below.")}
   console.log("\nRecent output:\n"+tail(path.join(r.dir,"stdout.log"))+"\nRecent errors:\n"+tail(path.join(r.dir,"stderr.log")));
  }
 }
