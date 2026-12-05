@@ -2,7 +2,7 @@ name: art-coherence-preview
 on:
   push:
     branches: [chatgpt/art-coherence-preview]
-    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py']
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py','tools/qa/style-recovery.py']
 permissions:
   contents: read
 jobs:
@@ -65,4 +65,6 @@ jobs:
           path: |
             qa-report/visual-style/neural-screening.json
             qa-report/visual-style/neural-repair-queue.json
+            qa-report/visual-style/recovery-plan
+            qa-report/visual-style/recovery-drill
           retention-days: 7

@@ -105,7 +105,56 @@ def main(root):
         valid=report['validation'];painted=[r for r in valid if r['label']=='painted'];legacy=[r for r in valid if r['label']=='legacy']
         report['summary']={'paintedCorrect':sum(r['correct'] for r in painted),'paintedTotal':len(painted),'legacyCorrect':sum(r['correct'] for r in legacy),'legacyTotal':len(legacy),'candidatesPassed':sum(r['pass'] for r in report['candidates']),'candidateTotal':len(candidates),'uncertainNegatives':sum(r['decision']=='uncertain' for r in legacy),'newHoldoutCorrect':sum(r['correct'] for r in legacy if r['variant'] in ('97','113','noisy-97','noisy-113')),'newHoldoutTotal':sum(r['variant'] in ('97','113','noisy-97','noisy-113') for r in legacy)}
         if not all(r['correct'] for r in valid):raise RuntimeError('Held-out reference calibration failed; no neural certification')
-        if not all(r['pass'] for r in report['candidates']):raise RuntimeError('Candidate rejected by neural reference gate')
+        # Automatic correction is evidence-bound and stages only scene assets. Re-examine
+        # the recovered bytes with the real neural model before offering a patch to the sprint.
+        import copy
+        from importlib.util import spec_from_file_location,module_from_spec
+        spec=spec_from_file_location('scene_recovery',root/'tools/qa/style-recovery.py')
+        recovery=module_from_spec(spec);spec.loader.exec_module(recovery)
+        def examine_dir(directory):
+            batch=[]
+            for k in REFERENCE:
+                raw=(directory/(k+'.webp')).read_bytes()
+                batch.append(record('candidate',k,'current',Image.open(io.BytesIO(raw)),sha(raw)))
+            vv=features(model,processor,batch,torch);result=[]
+            for i,r in enumerate(batch):
+                p=[j for j in pos if records[j]['sourceHash']!=r['sourceHash']]
+                result.append({k:v for k,v in r.items() if k!='image'}|score(vv[i],vec[p],vec[neg]))
+            return result
+        def recover_and_retest(source,evidence,destination):
+            plan=recovery.stage(root,source,evidence,destination,REFERENCE,report['commit'],report['weightsSha256'])
+            retest=examine_dir(destination/'assets/scenes')
+            plan['retest']=retest
+            plan['status']='recovered-and-retested' if all(r['pass'] for r in retest) else 'recovery-rejected'
+            (destination/'plan.json').write_text(json.dumps(plan,indent=2)+'\n',encoding='utf-8')
+            if plan['status']!='recovered-and-retested':raise RuntimeError('Recovered candidate failed re-examination')
+            return plan
+        if not all(r['pass'] for r in report['candidates']):
+            report['recovery']=recover_and_retest(root/'assets/scenes',report,out/'recovery-plan')
+            raise RuntimeError('Candidate rejected; verified recovery patch staged, original revision remains blocked')
+        # Real negative injection, in a temporary directory only. Use the held-out old
+        # People vector and recompute features after conversion to WebP. This is not
+        # a fabricated score or a mutation of the current production manifest.
+        import tempfile, shutil
+        with tempfile.TemporaryDirectory(prefix='art-recovery-drill-') as td:
+            source=Path(td)/'scenes';shutil.copytree(root/'assets/scenes',source)
+            cat=recovery.read_manifest((source/'index.js').read_bytes())
+            original_hashes={k:sha((source/(k+'.webp')).read_bytes()) for k in REFERENCE}
+            neg_img=next(r['image'] for r in records if r['label']=='legacy' and r['group']=='people' and r['variant']=='113')
+            path=source/'legislative-office.webp';neg_img.save(path,format='WEBP',quality=85)
+            raw=path.read_bytes();cat['legislative-office']=recovery.image_meta(raw,'legislative-office')
+            (source/'index.js').write_bytes(recovery.manifest_bytes(cat))
+            fixture=copy.deepcopy(report);fixture['manifestSha256']=sha((source/'index.js').read_bytes());fixture['candidates']=examine_dir(source)
+            bad=[r['group'] for r in fixture['candidates'] if not r['pass']]
+            if bad!=['legislative-office']:raise RuntimeError('Recovery drill did not isolate the actual injected legacy scene: '+str(bad))
+            destination=out/'recovery-drill'
+            plan=recover_and_retest(source,fixture,destination)
+            for k,h in original_hashes.items():
+                if sha((root/'assets/scenes'/(k+'.webp')).read_bytes())!=h:raise RuntimeError('Recovery drill modified production assets')
+            if sha(path.read_bytes())!=cat['legislative-office']['sha256']:raise RuntimeError('Recovery drill changed rejected source')
+            report['recoveryDrill']={'injected':'legislative-office','rejectedHash':cat['legislative-office']['sha256'],'recovered':plan['status'],'retested':len(plan['retest']),'productionUnchanged':True}
+        print('STYLE RECOVERY:',json.dumps(report['recoveryDrill']))
+
         report['status']='neural-reference-pass'
     except Exception as e:report['error']=str(e)
     finally:
