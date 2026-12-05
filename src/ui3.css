@@ -154,3 +154,11 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 /* the top bar of a narrow window: the player's name keeps its own line and the chips wrap beneath it (they used to overlap the name) */
 @media(max-width:620px){.top{flex-wrap:wrap;gap:6px 10px;padding:8px 12px}.top .who{flex:1 1 100%}.chips{margin-left:0;justify-content:flex-start;flex:1 1 100%}}
 html,body{overflow-x:hidden}
+/* the road to a race: one verdict, then what is missing in slots */
+.road{margin:10px 0 4px;padding:10px 12px;border:1px solid #2c3a4f;border-left:4px solid #8a97ab;border-radius:8px;background:rgba(255,255,255,.025)}
+.road.ok{border-left-color:#2e7a47}.road.warn{border-left-color:#c9a24e}.road.bad{border-left-color:#c0584a}
+.road .rv{font-size:14px;line-height:1.5;margin-bottom:6px}
+.road .rd{display:flex;gap:9px;padding:3px 0;align-items:flex-start}.road .rd i{flex:none;width:16px;font-style:normal;color:#8a97ab}.road .rd.ok i{color:#5fbf80}.road .rs{color:#e6c878;font-weight:600;margin-left:6px}
+.road .rf{margin-top:6px;border-top:1px solid #223046;padding-top:6px}
+.doc .road,.paper .road{background:rgba(0,0,0,.04);border-color:#c9bfa0}.doc .road .rv,.paper .road .rv{color:#2b2418}
+.road .rn{margin:2px 0 8px;font-size:13px;color:#e6c878;line-height:1.45}.doc .road .rn,.paper .road .rn{color:#7a5a12}
