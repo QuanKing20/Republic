@@ -19,11 +19,10 @@ test("storage that fills: the autosave fails, the player is told once, the store
   const roomy = LC.quota(C, { q: 6, limit: 50 * 1024 * 1024 }); assert.equal(roomy.firstFail, null, "with room the autosave never fails"); assert.equal(roomy.messages.length, 0);
 });
 
-test("damaged saves are refused and leave the running career unchanged; a missing version number is read as the oldest format", () => {
-  const { b } = { b: LC.growth(C, { q: 6, every: 6 }).bot }, rows = LC.corrupt(b.g), by = Object.fromEntries(rows.map(r => [r.name, r]));
-  for (const r of rows.filter(r => !/no version/.test(r.name))) { assert.equal(r.refused, true, r.name + " must be refused"); assert.equal(r.intact, true, r.name + " must leave the game intact"); assert.equal(r.thrown, "", r.name + " must not throw"); }
-  assert.equal(by["no version number (read as the oldest format)"].refused, false, "characterisation of BL-046: a save without a version is migrated from version 1");
-  assert.ok(by["no version number (read as the oldest format)"].poolAfter < by["no version number (read as the oldest format)"].poolBefore, "BL-046: MIGR[6] empties the retired-people pool of a current save");
+test("damaged or unversioned saves are refused without changing the running career", () => {
+  const { b } = { b: LC.growth(C, { q: 6, every: 6 }).bot }, rows = LC.corrupt(b.g);
+  assert.ok(rows.length >= 18, "exercise absent, zero, negative, fractional, string and null versions");
+  for (const r of rows) { assert.equal(r.refused, true, r.name + " must be refused"); assert.equal(r.intact, true, r.name + " must leave the game intact"); assert.equal(r.thrown, "", r.name + " must not throw"); }
 });
 
 test("older saves (current save with later fields removed) load, migrate and advance", () => {
