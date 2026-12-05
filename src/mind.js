@@ -89,3 +89,14 @@ function mdChallenger(ch,p,inc){const k=MDCH[ch],low=ch=="SS"?[["SH",G.leg]]:ch=
  const v=mdVuln(inc);let best=null;
  for(const[lc,L]of low)for(const m of L){if(m.P||m.p!=p||m.yrs<2||m.mv==Y0()||m.cq==Y0()||m===inc||!eligible(m,k))continue;const r=mdUtil(m,k,{open:false,inc:v,dl:inc?inc.dl:null});if(r.u>.55&&(m.amb||0)>.4&&(!best||r.u>best.u))best={w:m,u:r.u,from:{ch:lc},T:r.T}}
  if(best)best.w.q=best.w.q||+(.4+best.w.amb*.4).toFixed(2);return best}
+// who fills a seat that falls vacant between elections (a resignation after a scandal). Not a stranger: a governor appoints a U.S. Senator from his or her own party (the Seventeenth
+// Amendment lets a state legislature authorize this, and most do; docs/research/npc-decision.md), choosing the member of the rung below who wants the step most and whom they trust;
+// any other seat goes to the party's strongest figure from the rung below. Only the home state has persons below the chamber, so other states' vacancies stay with newcomers.
+// Returns {w,from,how} like mdChallenger, or null. Pure: deterministic from stored fields (no rnd()).
+function mdSucceed(m,ch){const k=MDCH[ch];if(!k||!m||m.P||(m.st&&m.st!=G.home&&(ch=="USH"||ch=="USS")))return null;
+ const gov=G.gov,app=ch=="USS"&&gov&&!gov.P?gov:null,p=app?app.p:m.p;
+ if(ch=="USS"&&gov&&gov.P)return null; // the player governor appoints through the desk, not here
+ const low=ch=="SS"?[["SH",G.leg]]:ch=="USH"?[["SH",G.leg],["SS",G.sen]]:ch=="USS"?[["USH",G.USH.filter(x=>x.st==G.home)],["SS",G.sen]]:[];let best=null;
+ for(const[lc,L]of low)for(const c of L){if(c.P||c===m||c.p!=p||(c.yrs||0)<2||c.sc||(c.amb||0)<=.3||!eligible(c,k))continue;
+  const r=mdUtil(c,k,{open:true,inc:0}),tie=app?mdTie(app,c)[0]+(c.fac&&c.fac==app.fac?.1:0)+((c.loy||0)-.5)*.2:0,u=r.u+tie;if(u>.45&&(!best||u>best.u))best={w:c,u,from:{ch:lc},T:r.T,app}}
+ if(!best)return null;best.how=app?`appointed by Governor ${app.nm} (${app.p})`:`chosen to fill the vacancy`;return best}

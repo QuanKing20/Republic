@@ -60,9 +60,12 @@ function alActive(st){const s=G.S[st];return alLaws(st).filter(e=>e.r!="failed"&
 function alNote(st,e){const B=alLaws(st);B.unshift(e);if(B.length>30){let i=B.length-1;while(i>0&&B[i].st=="active"&&B[i].r!="failed"&&B[i].r!="vetoed")i--;B.splice(i,1)}}
 const alSide=(m,a,need,key)=>{const p=posOf(m)[a];return p>.3?1:p<-.3?0:(need>.5?(key=="tax"||key=="spend"?0:(m.p=="D"?0:1)):m.p=="D"?0:1)};
 // what a person wants to move, from their beliefs and what is going wrong in the state
-function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),
+// what a governor's own prospects do to their agenda (goals, not a modifier): one who can run again within two years avoids new taxes; one who is term-limited pushes the
+// signature issues of a legacy; both only for the governor of the state (m is the governor's id in G.sx.gv)
+function alMood(m,st){const gv=G.sx&&G.sx.gv&&G.sx.gv[st];if(!gv||gv!==m.id||typeof govUpC!="function")return{};const y=Y0(),soon=govUpC(st,y)||govUpC(st,y+1);if(!soon)return{};const bar=typeof govBar=="function"&&govBar(m,st);return bar?{lame:1}:{elec:1}}
+function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),mood=alMood(m,st),
  need={tax:s.res<.05*rev(s)?.9:0,housing:s.h>6.2?.9:0,labor:s.pov>14?.5:0,edu:s.sp.edu<s.b.edu*.95?.4:0,health:s.pov>13?.3:0,spend:s.u>6?.5:0,crime:s.jx&&s.jx.O&&s.jx.O.v>s.jx.V0*1.12?.8:0};
- let best=-9,a=sig[0];for(const i of sig.concat(POL.map((x,i)=>need[x[0]]>.5?i:-1).filter(i=>i>=0))){const sc=salOf(m)[i]*(.4+Math.abs(pos[i]))+(need[POL[i][0]]||0)+hs(m.id,G.n.q+i)*.3;if(sc>best){best=sc;a=i}}
+ let best=-9,a=sig[0];for(const i of sig.concat(POL.map((x,i)=>need[x[0]]>.5?i:-1).filter(i=>i>=0))){const sc=salOf(m)[i]*(.4+Math.abs(pos[i]))+(need[POL[i][0]]||0)+hs(m.id,G.n.q+i)*.3-(mood.elec&&POL[i][0]=='tax'&&!(need.tax>.5)?.8:0)+(mood.lame&&sig.includes(i)?.3:0);if(sc>best){best=sc;a=i}}
  let key=POL[a][0],side=alSide(m,a,need[key]||0,key);if(key=="tax"&&s.res<.05*rev(s)&&Math.abs(pos[a])<1.2)side=0;
  // a pragmatist with a real crime problem acts on it, whatever the label
  if(key=="crime"&&need.crime>.5&&Math.abs(pos[a])<1.2)side=1;return{a,key,side}}

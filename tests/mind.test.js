@@ -103,3 +103,27 @@ test("careers answer the economy: a sour national mood cools ambition in the par
   assert.ok(r.inGood.u > r.inBad.u, "the party in power gains from a good mood"); assert.ok(r.outBad.u > r.outGood.u, "the opposition gains from a bad mood");
   assert.equal(r.inBad.t.length, 1); assert.match(r.inBad.t[0][0], /against their party/); assert.ok(r.inBad.t[0][1] < 0 && r.outBad.t[0][1] > 0);
 });
+test("a scandal resignation is filled by the party's strongest figure from the rung below, who keeps their identity and history", () => {
+  const g = game(41);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=G.sen.find(x=>!x.P);const pick=mdSucceed(m,'SS');if(!pick)return{none:1};const c=pick.w;
+   const s={k:'scandal',mid:m.id,ch:'SS',q:0,st:'open',lines:[],stance:null};m.int=0;while(hn(m.id,s.q)>=.1)s.q++;G.sto.push(s);const id=c.id,nm=c.nm;scandalEnd(s);
+   const now=G.sen.find(x=>x.id==id);return{moved:!!now,still:G.leg.some(x=>x.id==id),gone:!G.sen.some(x=>x.id==m.id),seat:now&&now.dist==m.dist,pool:!!who(m.id),chron:now&&JSON.stringify(now.car||now.ch||[]).includes('Moved up'),news:G.news.some(n=>/resigns amid scandal/.test(n.h||n.t||''))}})())`));
+  assert.equal(r.none, undefined, "someone ambitious exists to take the seat"); assert.equal(r.gone, true); assert.equal(r.moved, true, "the ambitious state House member took the Senate seat"); assert.equal(r.still, false, "and left the House seat to a newcomer");
+  assert.equal(r.seat, true); assert.equal(r.pool, true, "the resigned member is still a person");
+});
+test("a governor appoints a U.S. Senator from their own party, and the choice is deterministic", () => {
+  const out = [];
+  for (let i = 0; i < 2; i++) {
+    const g = game(42); out.push(JSON.parse(g.run(`JSON.stringify((()=>{const gv=G.gov;gv.p=gv.p=='D'?'R':'D';const m=G.USS.find(x=>x.st==G.home);const a=mdSucceed(m,'USS');return a&&{id:a.w.id,p:a.w.p,gp:gv.p,how:a.how,from:a.from.ch}})())`)));
+  }
+  assert.deepEqual(out[0], out[1]); assert.ok(out[0], "the governor finds someone to appoint"); assert.equal(out[0].p, out[0].gp); assert.match(out[0].how, /appointed by Governor/);
+});
+test("a governor who can run again avoids new taxes; outside an election window nothing changes", () => {
+  const g = game(43);
+  const r = JSON.parse(g.run(`JSON.stringify(Object.keys(G.sx.gv).filter(s=>s!=G.home&&govCap(s)<99).map(st=>{const m=who(G.sx.gv[st]),s=G.S[st],res={st};
+   const run=(lab,up,bar)=>{govUpC=()=>up;m.now='Governor';m.tm=bar?govCap(st):1;let tax=0;for(let q=0;q<80;q++){G.n.q=q;if(alWant(m,s,st).key=='tax')tax++}res[lab]=tax};
+   run('off',false,false);run('elec',true,false);run('lame',true,true);return res}))`));
+  const taxers = r.filter(x => x.off > 3 && x.off < 80); assert.ok(taxers.length >= 1, "some governors make tax an issue, so the comparison can fail: " + JSON.stringify(r.slice(0, 5)));
+  for (const x of taxers) assert.ok(x.elec < x.off, `an election-year governor in ${x.st} raises tax issues less often: ${JSON.stringify(x)}`);
+  assert.ok(r.every(x => x.lame >= x.elec), "a term-limited governor is never more cautious than one seeking re-election");
+});

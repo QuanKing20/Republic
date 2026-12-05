@@ -28,3 +28,24 @@ test("NPC governors in other states never exceed their state's consecutive limit
   assert.equal(r.length >= 45, true); const bad = r.filter(x => x.n > x.cap); assert.deepEqual(bad, []);
   assert.ok(r.some(x => x.cap < 99), "limited states exist");
 });
+test("Indiana/Oregon/Kentucky: after two consecutive terms a governor sits out one term; Montana/Wyoming: two terms (constitution/statute, docs/research/candidacy.md)", () => {
+  const out = {};
+  for (const [st, years] of [["IN", 0], ["IN", 3], ["IN", 4], ["MT", 4], ["MT", 7], ["MT", 8], ["OH", 0]]) {
+    const g = game(st, 10);
+    out[st + years] = g.run(`(()=>{const m=G.USS.find(x=>!x.P);m.amb=1;m.yrs=10;m.tm=2;m.gz={q:G.n.q-${years * 4},tm:2,st:G.home};return eligible(m,'gov')})()`);
+  }
+  assert.equal(out.IN0, false); assert.equal(out.IN3, false); assert.equal(out.IN4, true, "one term out is enough in Indiana");
+  assert.equal(out.MT4, false); assert.equal(out.MT7, false); assert.equal(out.MT8, true);
+  assert.equal(out.OH0, true, "Ohio has no gap rule: a former governor may return after leaving");
+});
+test("an ex-governor who served only one term has no gap, and the gap is recorded when a governor leaves office", () => {
+  const g = game("IN", 11);
+  assert.equal(g.run(`(()=>{const m=G.USS.find(x=>!x.P);m.amb=1;m.yrs=10;m.gz={q:G.n.q,tm:1,st:G.home};return eligible(m,'gov')})()`), true);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const old=G.gov;old.tm=2;const w=G.USS.find(x=>!x.P);setExec('gov',w,'defeated');return{gz:old.gz,q:G.n.q}})())`));
+  assert.deepEqual(r.gz, { q: r.q, tm: 2, st: "IN" });
+});
+test("the player faces the gap and is told how long", () => {
+  const g = game("OR", 12);
+  const a = g.run("G.off=-1;G.me.gz={q:G.n.q-4,tm:2,st:G.home};eligP('gov')"), b = g.run("G.me.gz={q:G.n.q-16,tm:2,st:G.home};eligP('gov')");
+  assert.match(a, /sit out 3 more year/); assert.ok(!/sit out/.test(b), "gap served: " + b);
+});
