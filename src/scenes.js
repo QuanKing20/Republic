@@ -141,5 +141,5 @@ function scenePaintH(key,cls="scene-paint"){
 }
 function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
 // Keep the retired vector renderer available solely as a negative calibration fixture.
-function decorativeSceneH(kind){const key=kind==="people"?officeSceneKey(G.off):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(G.off):null;return key?scenePaintH(key):""}
-function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(G.off),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
+function decorativeSceneH(kind){const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
+function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?G.off:-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
