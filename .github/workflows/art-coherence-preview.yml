@@ -2,7 +2,7 @@ name: art-coherence-preview
 on:
   push:
     branches: [chatgpt/art-coherence-preview]
-    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','index.html','assets/scenes/**']
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js']
 permissions:
   contents: read
 jobs:
@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/scene-art-integrity.js
       - run: node tools/qa/gui/art-coherence-preview.js
       - run: node tools/qa/gui/gameplay-art-preview.js
       - uses: actions/upload-artifact@v4
