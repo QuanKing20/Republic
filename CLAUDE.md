@@ -17,6 +17,13 @@ The owner has NO programming experience and a Claude Pro budget only. Act indepe
 - sim: `tick` (one quarter), elections, `newGame`, save/load, player actions. ui: all rendering. main: starts the app.
 - `legacy/Republic_original_v0.html` is the untouched original backup. Never edit it.
 
+## Team coordination (permanent; applies to every session)
+- Read `docs/COORDINATION.md` and GitHub issues **#65** (cross-agent record) and **#63** (ChatGPT evidence ledger) at the start of every assignment and before changing scope.
+- At each safe checkpoint (after a meaningful test run, before a scope change, at handoff) post to **#65**: worker and model, branch, base and head SHA, task/defect IDs, changed paths, tests run with pass/fail counts, measured results, next step and blockers. Use the authenticated `gh` CLI. Never post credentials, raw terminal logs, personal names or paths, or save files.
+- Work only on your own branch; push verified commits without force-pushing; never merge into `main` and never edit another agent's branch. `main` changes only by an owner-merged pull request.
+- A posted checkpoint is a snapshot, not live access: when an agent has posted nothing for a while, record its state as unknown/stale, never as failed or complete.
+- Before building something another agent owns (save storage, portraits, QA tooling), read their branch and make the change complementary; document the integration path in the report and the pull request.
+
 ## Rules
 - Run `npm test` before every commit; all tests must pass. Add a test with each bug fix or feature.
 - Any player-typed text shown in HTML must go through `esc()`.

@@ -70,3 +70,6 @@ The cloud environment blocks outbound hosts by default. Access is granted per ne
 ## Open questions for the owner
 - Which pull request to merge next, and whether the AI-painted portraits replace the shipped painter once the library passes review.
 - Whether the OpenRAIL-M model licence use restrictions are acceptable for the release (read `docs/research/portrait-ai.md`).
+
+## Freebuff sessions (2026-12-05)
+Freebuff works on `freebuff/development` and follows the same protocol through GitHub issues #65 (cross-agent record) and #63 (ChatGPT evidence ledger): read both at the start, claim scope by comment, and post worker/model, branch, base and head SHA, changed paths, test counts, measurements, next step and blockers at each safe checkpoint. It never merges into `main`, never force-pushes, never edits another agent's branch, and treats a stale checkpoint as unknown rather than failed. Its storage work is the lossless layer beneath PR #51's IndexedDB adapter (`packText`/`unpackText` inside `sgPut`/`sgGet`), not a competing adapter. Report: `reports/FREEBUFF_DEVELOPMENT_REPORT.md`.
