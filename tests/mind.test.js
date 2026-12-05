@@ -143,3 +143,17 @@ test("a law of the player's that backfired makes strong challengers more likely,
    G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9)}];const bad=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(-.9),res:{}}];const good=mdVuln(G.me);G.snap=[{q:G.n.q-30,t:'A',lg:lg(.9)}];const old=mdVuln(G.me);G.snap=[];return{base,bad,good,old}})())`));
   assert.ok(r.bad > r.base + .1, JSON.stringify(r)); assert.ok(r.good < r.base - .05, JSON.stringify(r)); assert.equal(r.old, r.base, "an old law no longer matters");
 });
+test("NPC governors live with their own laws: a law that clearly worked raises their standing, a backfiring one lowers it and a pragmatist repeals it, an ideologue holds on", () => {
+  const g = game(46);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.sx.gv).find(s=>s!=G.home);const gv=who(G.sx.gv[st]),s=G.S[st],L=alLeg(st,1);gv.p=L.p;
+   const mk=(i,a)=>({i:900+i,q:G.n.q-6,a,sd:0,sp:gv.id,gv:gv.id,y:60,n:20,par:gv.p,st:'active',r:'signed',t:'Test Law '+i,x:'x',lid:s.laws.length?s.laws[0].id:1});
+   const ids=gbRec(),B=G.gb;const out={};
+   const run=(lab,R,ab)=>{const e=mk(lab.length,'tax');alLaws(st).push(e);const orig=gbRel,po=posOf;gbRel=()=>R;posOf=()=>Array(14).fill(ab);const ap0=gv.ap=50;G.gb=[{q:G.n.q}];
+    alReview();gbRel=orig;posOf=po;out[lab]={vd:e.vd,ap:gv.ap-ap0,st:e.st,rr:e.rr}};
+   const good={u:{v:-.9,b:.3},p:{v:-.8,b:.3},h:{v:0,b:.2}},bad={u:{v:.9,b:.3},p:{v:.8,b:.3},h:{v:0,b:.2}},none={u:{v:.1,b:.3},p:{v:-.1,b:.3},h:{v:0,b:.2}};
+   run('good',good,.2);run('none',none,.2);gv.id=gv.id;let prag=null;for(let t=0;t<40&&!(out.pragmatist&&out.pragmatist.st=='repealed');t++){G.n.q+=1;run('pragmatist',bad,.5)}
+   run('ideologue',bad,2.8);return out})())`));
+  assert.equal(r.good.vd, 1); assert.equal(r.good.ap, 3); assert.equal(r.none.vd, 0); assert.equal(r.none.ap, 0, "noise changes nothing");
+  assert.equal(r.pragmatist.vd, -1); assert.equal(r.pragmatist.st, "repealed", "a pragmatist backs away from a failed law (within a few tries of the deterministic draw)"); assert.equal(r.pragmatist.rr, "regret");
+  assert.equal(r.ideologue.vd, -1); assert.equal(r.ideologue.ap, -3); assert.equal(r.ideologue.st, "active", "an ideologue holds on");
+});

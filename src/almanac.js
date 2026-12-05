@@ -151,7 +151,23 @@ function alChallenge(st,s){const L=alActive(st).filter(e=>e.lid&&e.r!="statement
  const it=law.items.find(i=>ALCH[i.p.t]&&CLB[i.p.t]);if(!it||rnd()>.5)return false;const w=CLB[it.p.t][1],court=s.lean>0?"D":"R",against=e.par&&e.par!=court,pr=cl(w*(against?.9:.35)+.04,.03,.55),struck=rnd()<pr;e.ch={q:G.n.q,r:struck?"struck":"upheld",by:ALCH[it.p.t][0]};
  if(struck){repealLaw(s,e.lid);e.st="struck";e.rq=G.n.q}
  alog("state",`${sn(st)}: ${ALCH[it.p.t][0]} sue over the ${e.t}, arguing ${ALCH[it.p.t][1]}. The state’s courts ${struck?"strike it down":"uphold it"}.`,{w:struck?2:1,st});return true}
-function alTick(){alInit();stTick();alBlocs();alPartyShift()}
+// NPC politicians live with their own laws. Each quarter the conditions of every state are recorded (G.gb, sixteen quarters); six quarters after a governor signs a binding law the state's change in
+// unemployment, poverty and housing costs is compared with the other states, with the same placebo band as the player's ledger. A governor whose law clearly worked gains standing; one whose law
+// clearly backfired loses it, and a pragmatist (weak belief in that area) may repeal it, while an ideologue holds on. Bounded, deterministic, logged in the world history.
+function gbRec(){const B=G.gb=G.gb||[];if(B.length&&B[B.length-1].q==G.n.q)return;const ids=Object.keys(G.S).filter(i=>G.S[i].ec),r=x=>+x.toFixed(2);B.push({q:G.n.q,ids,u:ids.map(i=>r(G.S[i].u)),p:ids.map(i=>r(G.S[i].pov)),h:ids.map(i=>r(G.S[i].h))});if(B.length>16)B.shift()}
+function gbRel(st,q0){const B=G.gb||[],a=B.find(x=>x.q==q0),b=B[B.length-1];if(!a||!b||a.ids.length!=b.ids.length)return null;const i=b.ids.indexOf(st);if(i<0)return null;const out={};
+ for(const m of["u","p","h"]){const ot=b.ids.map((_,j)=>j).filter(j=>j!=i),d=j=>b[m][j]-a[m][j],mean=ot.reduce((t,j)=>t+d(j),0)/ot.length,pl=ot.map(j=>d(j)-mean),sd=Math.sqrt(pl.reduce((t,x)=>t+x*x,0)/pl.length);out[m]={v:d(i)-mean,b:2*sd}}return out}
+// good, bad or unclear from the three measures (lower is better for all): two signals outside the band on one side, or one beyond twice its band
+function gbVerdict(R){let g=0,b=0,big=0;for(const m of["u","p","h"]){const x=R[m];if(Math.abs(x.v)<Math.max(x.b,m=="h"?.1:.2))continue;if(x.v<0)g++;else b++;if(Math.abs(x.v)>=2*x.b)big=x.v<0?1:-1}return g>=2&&!b||(g==1&&!b&&big>0)?1:b>=2&&!g||(b==1&&!g&&big<0)?-1:0}
+function alReview(){gbRec();const A=alInit(),q=G.n.q;
+ for(const st in G.S){if(st==G.home)continue;const gv=(G.sx&&G.sx.gv||{})[st],m=gv&&who(gv),s=G.S[st];if(!m||!s.ec)continue;
+  for(const e of alLaws(st)){if(e.rv||e.st!="active"||e.q+6>q||!e.lid||!e.gv||e.bg||e.q+6<q-4)continue;e.rv=1;const R=gbRel(st,e.q);if(!R)continue;const v=gbVerdict(R);e.vd=v;
+   const gvm=who(e.gv)||m;if(!v)continue;gvm.ap=cl((gvm.ap||50)+(v>0?3:-3),15,85);
+   const dsc=["u","p","h"].filter(k=>Math.abs(R[k].v)>=R[k].b).map(k=>({u:"unemployment",p:"poverty",h:"housing costs"})[k]+(R[k].v<0?" fell":" rose")).join(" and ");
+   alog("state",`${sn(st)}: the ${e.t} ${v>0?"looks to be working":"looks to be backfiring"}: ${dsc||"conditions"} against the other states six quarters on. Gov. ${gvm.nm} (${gvm.p}) ${v>0?"gains standing":"loses standing"}.`,{w:1,st,ids:[gvm.id]});chron(gvm,`The ${e.t} ${v>0?"worked":"backfired"}`);
+   const ab=Math.abs((posOf(gvm)[POLX[e.a]])||0);
+   if(v<0&&gvm.p==alLeg(st,1).p&&hn(gvm.id,q+23)<cl(.7-.3*ab,.03,.6)){repealLaw(s,e.lid);e.st="repealed";e.rq=q;e.rr="regret";alog("state",`${sn(st)}: Gov. ${gvm.nm} (${gvm.p}) admits the ${e.t} has not worked and signs its repeal.`,{w:2,st,ids:[gvm.id]});chron(gvm,`Repealed the ${e.t}, which had not worked`)}}}}
+function alTick(){alInit();stTick();alBlocs();alPartyShift();alReview()}
 // who controls the presidency / Congress, recorded when it changes
 function alPartyShift(){const A=alInit(),k=(G.prs&&!G.prs.P?G.prs.p:(G.me.p||""))+"|"+(G.ld&&G.ld.USH?G.ld.USH.maj:"")+"|"+(G.ld&&G.ld.USS?G.ld.USS.maj:"");
  if(A.ctl&&A.ctl!=k){const [p,h,s]=k.split("|"),[p0,h0_,s0]=A.ctl.split("|");const ch=[];if(p!=p0)ch.push(`the presidency passes to the ${p=="D"?"Democrats":"Republicans"}`);if(h!=h0_)ch.push(`the ${p?"House":"House"} flips to the ${h=="D"?"Democrats":"Republicans"}`);if(s!=s0)ch.push(`the Senate flips to the ${s=="D"?"Democrats":"Republicans"}`);
