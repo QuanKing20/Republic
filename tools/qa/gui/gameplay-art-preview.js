@@ -21,6 +21,25 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    }
    // Deliberately absent file: original fallback must survive. Do not modify real assets.
    const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest did not preserve vector fallback");
+   // Actual portrait assets: preserve their resolved identity and use real, filterable chamber members.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;PCH="SH";PPF="all";PRF="all";PSORT="role";PQ="";tab="People";render()});
+   const initial=await page.evaluate(()=>({count:members("SH").filter(m=>!m.P).length,visible:[...document.querySelectorAll(".person-card")].map(e=>({id:+e.dataset.person,src:e.querySelector("img.pt")?.getAttribute("src"),expected:pfFile(who(+e.dataset.person))})),state:saveText()}));
+   assert.ok(initial.visible.length>0);for(const p of initial.visible)if(p.src)assert.equal(p.src,"assets/portraits/"+p.expected+".webp");
+   const cards=page.locator(".person-card");await cards.first().locator("img.pt").evaluate(i=>{i.loading="eager";return i.decode()});
+   await page.screenshot({path:path.join(out,width+"-people.png")});
+   await page.locator("#people-party").selectOption("R");
+   assert.ok(await cards.count()>0);assert.ok((await cards.evaluateAll(els=>els.map(e=>e.dataset.party))).every(p=>p==="R"));
+   await page.locator("#people-trust").selectOption("neutral");
+   assert.ok((await cards.evaluateAll(els=>els.map(e=>e.dataset.trust))).every(p=>p==="neutral"));
+   await page.getByRole("button",{name:"Clear filters",exact:true}).click();assert.equal(await cards.count(),initial.visible.length);
+   await page.locator("#people-sort").selectOption("name");
+   const names0=await cards.evaluateAll(els=>els.map(e=>who(+e.dataset.person).nm));assert.deepEqual(names0,[...names0].sort((a,b)=>a.localeCompare(b)));
+   await page.getByRole("button",{name:"Clear filters",exact:true}).click();
+   assert.equal(await page.evaluate(()=>saveText()),initial.state,"directory view or filters mutated saved simulation");
+   await cards.first().click();await page.getByRole("dialog",{name:"Profile"}).waitFor();await page.getByRole("dialog",{name:"Profile"}).getByRole("button",{name:"Close",exact:true}).click();
+   await page.getByRole("button",{name:"Former & candidates",exact:true}).click();assert.ok(await page.locator(".former-grid .person-card").count()>0);
+   await page.getByRole("button",{name:"State House",exact:true}).click();assert.ok(await page.locator(".people-layout").count()===1);
+   report.push({width,case:"people",colleagues:initial.count,cards:initial.visible.length,exactPortraitFiles:initial.visible.filter(p=>p.src).length,filters:true,profile:true,former:true});
    // Actual talk() and cvAct() handlers, with a controlled filed-bill setup.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;const bill=mkB("Education opportunity bill",[{t:"sp",k:"edu",d:44,o:1}],G.me,h0(),G.bid++);fileBill(bill,"SH",false);CHV="SH";G.foc=bill.id;tab="Legislature";render()});
    const talk=page.locator('button[onclick^="talk("]').first();await talk.click({timeout:5000});
