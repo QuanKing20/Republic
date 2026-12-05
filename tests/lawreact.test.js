@@ -24,3 +24,11 @@ test("the real review path applies the judgment once and shows it in the record"
   assert.equal(s.done, 1); assert.ok(Array.isArray(s.rx), "reactions recorded after the review"); assert.ok(s.res && typeof s.res.du == "number");
   const rec = g.run("(()=>{const a=G.me.acc[G.me.acc.length-1];return JSON.stringify({a:a.t})})()"); assert.ok(rec.includes("Wage Act"));
 });
+test("side effects come from the economy model, not a script: a big minimum wage cut hospitality jobs against other states, and a harmless law names nothing", () => {
+  const run = prov => { const g = newGame("PA", "D", 7); g.run("G.cap=9;render=function(){}");
+    g.run("for(let i=0;i<4;i++){tick(1);G.inbox=[]}");
+    g.run(`(()=>{const s=G.S.PA,P=${prov};if(P.length)enact(s,{p:P,dl:0},"Law",G.n.q);G.snap.push({q:G.n.q,t:"Probe",iss:[],u:s.u,pov:s.pov,h:s.h,nu:G.n.u,id:999,gs:{},ie:indNow()})})()`);
+    g.run("for(let i=0;i<8;i++){tick(1);G.inbox=[]}"); return JSON.parse(g.run("JSON.stringify(G.snap.find(x=>x.id==999).se||null)")); };
+  const mw = run(`[{t:"mw",d:4,o:1}]`), none = run("[]");
+  assert.ok(Array.isArray(mw) && mw.some(x => /Hospitality/.test(x[0]) && x[1] < -4), "hospitality shrinks: " + JSON.stringify(mw)); assert.deepEqual(none, [], "a world with no new law shows no side effects");
+});
