@@ -107,3 +107,27 @@ test("BL-031: a person who becomes President or governor leaves the seat they he
     return{held:CHALL.some(c=>members(c).some(o=>o.id===m.id)),pres:G.prs.id===m.id}})())`));
   assert.equal(r.pres, true); assert.equal(r.held, false, "no one holds a seat and the presidency");
 });
+
+test("BL-025: inactive laws referenced by open or queued proceedings survive other-state pruning", () => {
+  const g = newGame("OH", "D", 95);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.S.AL;
+    s.laws=[{id:90001,st:"struck",items:[]},{id:90002,st:"expired",items:[]},{id:90003,st:"active",items:[]},{id:90004,st:"repealed",items:[]},{id:90005,st:"struck",items:[]}];
+    G.ct.cs=[{st:"appeal",refs:[["AL",90001]]},{st:"closed",refs:[["AL",90005]]}];
+    G.ct.pend=[{src:"law",refs:[["AL",90002]]}];
+    pruneOtherStateLaws();const first=s.laws.map(l=>l.id);
+    G.ct.cs[0].st="closed";G.ct.pend=[];pruneOtherStateLaws();
+    return{first,after:s.laws.map(l=>l.id)};
+  })())`));
+  assert.deepEqual(r.first,[90001,90002,90003]);
+  assert.deepEqual(r.after,[90003]);
+});
+test("BL-025: an appeal can restore a provision previously struck in another state", () => {
+  const g = newGame("OH", "D", 96);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.S.AL;
+    const L={id:99001,st:"struck",items:[{p:{t:"sp",k:"inf",d:1},st:"void",was:"active",blk:[{c:999,m:"void"}]}]};
+    s.laws=[L];const c={id:999,st:"appeal",refs:[["AL",99001]]};G.ct.cs=[c];G.ct.pend=[];
+    pruneOtherStateLaws();ctSet(c,[0],"act");
+    return{exists:s.laws.includes(L),law:L.st,item:L.items[0].st,blocks:L.items[0].blk.length};
+  })())`));
+  assert.deepEqual(r,{exists:true,law:"active",item:"active",blocks:0});
+});
