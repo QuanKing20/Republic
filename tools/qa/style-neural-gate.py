@@ -11,6 +11,7 @@ import numpy as np
 
 MODEL='facebook/dinov2-small'
 REVISION='150c8e7bb7cef2d30ec31b13a517af14840ee3f7'
+MIN_MARGIN=.025 # conservative promotion buffer; near-ties are quarantined, never certified
 REFERENCE={
  'citizen-office':'fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22',
  'governor-office':'273d034b49ae81b168f5922d81d843472631a18a2347e05224b82b91b49fafdd',
@@ -44,10 +45,11 @@ def features(model,processor,records,torch):
 def score(vec, positive, negative):
     # Nearest-reference cosine margin: not a probability. No fit on holdout images.
     p=float((positive@vec).max());n=float((negative@vec).max())
-    return {'paintedSimilarity':round(p,6),'legacySimilarity':round(n,6),'margin':round(p-n,6),'pass':p>n}
+    margin=p-n
+    return {'paintedSimilarity':round(p,6),'legacySimilarity':round(n,6),'margin':round(margin,6),'pass':margin>=MIN_MARGIN,'decision':'painted' if margin>=MIN_MARGIN else 'legacy' if margin<=-MIN_MARGIN else 'uncertain'}
 def main(root):
     start=time.perf_counter();out=root/'qa-report/visual-style';out.mkdir(parents=True,exist_ok=True)
-    report={'mode':'neural-reference-screening','model':MODEL,'modelRevision':REVISION,'status':'blocked','referenceHashes':REFERENCE,'validation':[],'candidates':[],'repairQueue':[],'limitations':['DINOv2 is a general visual encoder, not an aesthetic expert; features can encode content as well as style.','Four painted environments and generated legacy variants are a narrow benchmark, not independent generalization evidence.','Leave-one-environment-family-out excludes all variants of a tested original.','Pinned reference weights and images, no paid inference or external image upload.']}
+    report={'mode':'neural-reference-screening','model':MODEL,'modelRevision':REVISION,'minimumPromotionMargin':MIN_MARGIN,'status':'blocked','referenceHashes':REFERENCE,'validation':[],'candidates':[],'repairQueue':[],'limitations':['DINOv2 is a general visual encoder, not an aesthetic expert; features can encode content as well as style.','Four painted environments and generated legacy variants are a narrow benchmark, not independent generalization evidence.','Leave-one-environment-family-out excludes all variants of a tested original.','The 0.025 buffer was selected after the first benchmark exposed a near tie; seeds 97 and 113 are newly generated holdout variants.','Pinned reference weights and images, no paid inference or external image upload.']}
     try:
         import torch
         from transformers import AutoImageProcessor, AutoModel
@@ -68,16 +70,17 @@ def main(root):
             im=Image.open(io.BytesIO(raw)).convert('RGB')
             for variant,v in [('original',im),('darkened',ImageEnhance.Brightness(im).enhance(.55)),('blurred',im.filter(ImageFilter.GaussianBlur(2)))]:records.append(record('painted',key,variant,v,h))
         px=pixel_module(root)
-        fixtures=json.loads(subprocess.check_output(['node','-e',px.FIXTURES,str(root/'src/scenes.js'),json.dumps(px.LEGACY)],timeout=30,text=True))
+        fixtures=json.loads(subprocess.check_output(['node','-e',px.FIXTURES.replace('[17,3,42]','[17,3,42,97,113]'),str(root/'src/scenes.js'),json.dumps(px.LEGACY)],timeout=30,text=True))
         for f in fixtures:
             raw=cairosvg.svg2png(bytestring=f['svg'].encode(),output_width=768,output_height=144)
             im=Image.open(io.BytesIO(raw)).convert('RGB');records.append(record('legacy',f['k'],str(f['seed']),im,sha(raw)))
-            if f['seed']==42:
+            if f['seed'] in (42,97,113):
                 # Hard negatives: noise can fool pixel-flatness metrics, but should not
                 # magically turn flat vector illustration into a painterly environment.
-                rng=np.random.default_rng(4102);a=np.asarray(im,dtype=np.float32)
-                noisy=Image.fromarray(np.clip(a+rng.normal(0,12,a.shape),0,255).astype(np.uint8))
-                records.append(record('legacy',f['k'],'noisy-42',noisy,sha(raw)))
+                rng=np.random.default_rng(4102+f['seed']);a=np.asarray(im,dtype=np.float32)
+                sigma={42:12,97:8,113:18}[f['seed']]
+                noisy=Image.fromarray(np.clip(a+rng.normal(0,sigma,a.shape),0,255).astype(np.uint8))
+                records.append(record('legacy',f['k'],'noisy-'+str(f['seed']),noisy,sha(raw)))
         vec=features(model,processor,records,torch)
         pos=[i for i,r in enumerate(records) if r['label']=='painted' and r['variant']=='original']
         neg=[i for i,r in enumerate(records) if r['label']=='legacy' and r['variant']=='17']
@@ -100,7 +103,7 @@ def main(root):
             if not s['pass']:
                 report['repairQueue'].append({'key':r['group'],'sha256':r['sourceHash'],'action':'regenerate-environment-and-retest','reason':'Neural embedding closer to rejected vector art than painted references','evidence':s,'instructions':'Keep original portrait assets and career identities unchanged. Replace only this environment with a credible contemporary painted interior, natural lighting, textured materials and restrained palette.'})
         valid=report['validation'];painted=[r for r in valid if r['label']=='painted'];legacy=[r for r in valid if r['label']=='legacy']
-        report['summary']={'paintedCorrect':sum(r['correct'] for r in painted),'paintedTotal':len(painted),'legacyCorrect':sum(r['correct'] for r in legacy),'legacyTotal':len(legacy),'candidatesPassed':sum(r['pass'] for r in report['candidates']),'candidateTotal':len(candidates)}
+        report['summary']={'paintedCorrect':sum(r['correct'] for r in painted),'paintedTotal':len(painted),'legacyCorrect':sum(r['correct'] for r in legacy),'legacyTotal':len(legacy),'candidatesPassed':sum(r['pass'] for r in report['candidates']),'candidateTotal':len(candidates),'uncertainNegatives':sum(r['decision']=='uncertain' for r in legacy),'newHoldoutCorrect':sum(r['correct'] for r in legacy if r['variant'] in ('97','113','noisy-97','noisy-113')),'newHoldoutTotal':sum(r['variant'] in ('97','113','noisy-97','noisy-113') for r in legacy)}
         if not all(r['correct'] for r in valid):raise RuntimeError('Held-out reference calibration failed; no neural certification')
         if not all(r['pass'] for r in report['candidates']):raise RuntimeError('Candidate rejected by neural reference gate')
         report['status']='neural-reference-pass'

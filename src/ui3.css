@@ -305,3 +305,11 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .xhero{min-height:110px;isolation:isolate}.xhero>.scene-paint{z-index:-1}.xhero:has(>.scene-paint.is-ready){min-height:150px}
 .office-context .xhero{min-height:0}.office-context .xhero>.scene-paint{display:none}
 @media(max-width:700px){.scene .cap{background:linear-gradient(90deg,#0c151ee8,#0c151e9e)}}
+
+/* Cinematic art belongs to the scene, not a duplicated wallpaper behind every card. */
+body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transparent 70%);}
+.view[data-screen="People"]>.scene .cap{background:linear-gradient(90deg,#0c151ef7 0%,#0c151ed9 30%,#0c151e35 80%)}
+.view[data-screen="Office"] .c,.view[data-screen="People"] .c{background:linear-gradient(145deg,#17222d,#111b25)}
+.office-context .xhero:has(>.scene-paint.is-ready){min-height:0}
+.meeting-room .meeting-stage.is-ready{opacity:.42}
+.meeting-dialogue{background:#111b26f3}

@@ -2,8 +2,22 @@
 // Real browser captures of the implementation, not generated concept images.
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{pathToFileURL}=require("node:url");
 const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
+// Wait for actual in-viewport portrait painting, not merely the first image request.
+// Record screenshot crop coordinates for an independent raster-level QA pass.
+async function portraitProof(page,screenshot,selector){
+ const nodes=page.locator(selector),count=await nodes.count();assert.ok(count,"No portrait images in "+screenshot);
+ const ready=await nodes.evaluateAll(async imgs=>{
+  const vis=imgs.filter(i=>{const r=i.getBoundingClientRect(),top=document.querySelector(".top")?.getBoundingClientRect().bottom||0,bar=document.querySelector("#bar")?.getBoundingClientRect().top||innerHeight;return r.width>=24&&r.height>=24&&r.left>=0&&r.right<=innerWidth&&r.top>=top-1&&r.bottom<=bar+1&&getComputedStyle(i).visibility==="visible"});
+  for(const i of vis)i.loading="eager";await Promise.all(vis.map(i=>i.decode()));
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  return vis.map(i=>{const r=i.getBoundingClientRect();return {src:i.getAttribute("src"),x:r.x,y:r.y,w:r.width,h:r.height,decoded:i.complete&&i.naturalWidth>0}});
+ });
+ assert.ok(ready.length>0,"No fully visible portrait to prove "+screenshot);
+ assert.ok(ready.every(r=>r.decoded&&/^assets\/portraits\/[A-Za-z0-9_-]+\.webp$/.test(r.src)),"Visible portrait did not decode");
+ return {screenshot,portraits:ready};
+}
 (async()=>{
- fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,args:["--no-sandbox"]}),report=[];
+ fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,args:["--no-sandbox"]}),report=[],proof=[];
  try{
   for(const width of [1440,420]){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
@@ -27,7 +41,10 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    assert.ok(initial.visible.length>0);for(const p of initial.visible)if(p.src)assert.equal(p.src,"assets/portraits/"+p.expected+".webp");
    const cards=page.locator(".person-card");await cards.first().locator("img.pt").evaluate(i=>{i.loading="eager";return i.decode()});
    if(process.env.REQUIRE_SCENE_PAINT==="1"){const im=page.locator("main[data-screen=People]>.scene img.scene-paint");await im.waitFor();await im.evaluate(i=>i.decode());assert.ok(await im.evaluate(i=>i.naturalWidth>0&&i.classList.contains("is-ready")),"People painting did not decode");assert.equal(await im.getAttribute("data-scene"),"legislative-office")}
-   await page.screenshot({path:path.join(out,width+"-people.png")});
+   // Capture desktop from the top; mobile may need to scroll to the first person card.
+   if(width<700)await cards.first().scrollIntoViewIfNeeded();
+   const peopleShot=width+"-people.png";proof.push(await portraitProof(page,peopleShot,".person-card img.pt"));
+   await page.screenshot({path:path.join(out,peopleShot)});
    await page.locator("#people-party").selectOption("R");
    assert.ok(await cards.count()>0);assert.ok((await cards.evaluateAll(els=>els.map(e=>e.dataset.party))).every(p=>p==="R"));
    await page.locator("#people-trust").selectOption("neutral");
@@ -49,7 +66,9 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    const meeting=await page.evaluate(()=>{const e=document.querySelector(".meeting-room"),r=e.getBoundingClientRect();return {opts:G.cv.opts.map(o=>o.l),visible:[...e.querySelectorAll(".cho button")].map(x=>x.textContent),portrait:!!e.querySelector(".meeting-portrait .pt"),transcript:e.querySelector(".meeting-transcript").textContent,lines:G.cv.lines.length,right:r.right,viewport:innerWidth,bill:document.querySelector(".meeting-heading h2").textContent}});
    assert.deepEqual(meeting.visible,meeting.opts);assert.ok(meeting.portrait&&meeting.lines&&meeting.transcript);assert.ok(meeting.right<=meeting.viewport+1);assert.equal(meeting.bill,"Education opportunity bill");
    const beforeMeeting=await page.evaluate(()=>saveText());await page.evaluate(()=>render());assert.equal(await page.evaluate(()=>saveText()),beforeMeeting,"rendering negotiation changed save");
-   await room.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,width+"-negotiation.png")});
+   await room.scrollIntoViewIfNeeded();
+   const meetingShot=width+"-negotiation.png";proof.push(await portraitProof(page,meetingShot,".meeting-portrait img.pt"));
+   await page.screenshot({path:path.join(out,meetingShot)});
    const counter=room.locator("button[onclick=\"cvAct('counter')\"]");
    let counterTested=false;
    if(await counter.count()){await counter.click();assert.equal(await page.evaluate(()=>G.cv.pick),1);await room.locator("button[onclick=\"cvAct('back')\"]").click();assert.equal(await page.evaluate(()=>G.cv.pick),0);counterTested=true}
@@ -90,5 +109,6 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    assert.deepEqual(errors,[]);await page.close();
   }
  }finally{await browser.close()}
+ fs.writeFileSync(path.join(out,"portrait-raster-proof.json"),JSON.stringify(proof,null,2));
  fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("Gameplay art verification:",JSON.stringify(report));
 })().catch(e=>{console.error(e);process.exitCode=1});

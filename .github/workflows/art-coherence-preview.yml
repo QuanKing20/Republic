@@ -2,7 +2,7 @@ name: art-coherence-preview
 on:
   push:
     branches: [chatgpt/art-coherence-preview]
-    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**']
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py']
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,7 @@ jobs:
       - run: node tools/qa/gui/visual-style-gate.js --structural-only
       - run: node tools/qa/gui/art-coherence-preview.js
       - run: node tools/qa/gui/gameplay-art-preview.js
+      - run: python tools/qa/portrait-screen-proof.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
