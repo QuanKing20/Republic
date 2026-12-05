@@ -235,7 +235,7 @@ async function wizard(page, w, record, flush, cov, audit) {
     if(painted)await page.click("#wnext");
     const nm = await page.evaluate(() => (document.querySelector("#ng-nm") || {}).value);
     if (nm !== "GUI Tester") await record(page, "gui.wizard", { sev: "medium", msg: `the typed name is lost when the player goes back through the wizard (field shows "${nm || ""}")`, sel: "#ng-nm" }, { w, tab: "Wizard" });
-    // choose every option of the choice groups on the way and check each marks itself selected
+    // Sample ordinary choice groups at each viewport; exhaustive painted-wizard option coverage runs in portrait-preview.
     for (let i = 0; i < 9; i++) {
       const groups = await page.evaluate(() => { const o = {}; for (const e of document.querySelectorAll("[data-g]")) if (e.offsetParent) (o[e.dataset.g] = o[e.dataset.g] || []).push(e.dataset.v); return o });
       for (const [g, vals] of Object.entries(groups)) { if (vals.length > 12) continue; const v = vals[vals.length - 1]; const el = await page.$(`[data-g="${g}"][data-v="${v}"]`); if (!el) continue; await el.click().catch(() => { }); await page.waitForTimeout(40); const on = await page.evaluate(([g, v]) => { const e = document.querySelector(`[data-g="${g}"][data-v="${v}"]`); return !!e && (/\bon\b|\bsel\b|\bact/.test(e.className) || e.getAttribute("aria-pressed") === "true" || e.getAttribute("aria-checked") === "true" || e.classList.contains("on")) }, [g, v]); if (!on) await record(page, "gui.wizard", { sev: "low", msg: `choosing "${g}=${v}" gives no visible or announced selected state`, sel: `[data-g=${g}]` }, { w, tab: "Wizard" }); }
@@ -245,7 +245,7 @@ async function wizard(page, w, record, flush, cov, audit) {
     await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { }); await flush("Wizard");
     const made = await page.evaluate(() => typeof G !== "undefined" && G && G.me && G.me.nm);
     if (made !== "GUI Tester") await record(page, "gui.wizard", { sev: "high", msg: `finishing the wizard did not create the career with the typed name (got ${JSON.stringify(made)})`, sel: "#wnext" }, { w, tab: "Wizard" });
-    cov.push(`new-career wizard: ${steps.length} steps walked at ${w}px with Back/Continue, name persistence and every option group`);
+    cov.push(`new-career wizard: ${steps.length} steps walked at ${w}px with Back/Continue, name persistence and sampled option groups (exhaustive painted-wizard options tested separately)`);
   } catch (e) { await record(page, "gui.wizard", { sev: "high", msg: "the new-career wizard could not be completed by clicking: " + String(e.message).split("\n")[0], sel: "#wnext" }, { w, tab: "Wizard" }); }
 }
 
