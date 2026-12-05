@@ -5,13 +5,14 @@ const root=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-qa-smoke-"));
 const env={...process.env,REPUBLIC_LOCAL_QA_HOME:path.join(root,"Republic","local-qa")};
 const cmd=path.join(__dirname,"local-vision-background.js");
 const run=(...args)=>cp.execFileSync(process.execPath,[cmd,...args],{env,encoding:"utf8",timeout:15000});
-let calls=0,clicked=false;
+let calls=0,clicked=false,truncated=false;
 const mock=http.createServer((req,res)=>{
  if(req.url==="/api/tags"){res.setHeader("Content-Type","application/json");res.end(JSON.stringify({models:[{name:"qwen3-vl:4b-instruct"}]}));return}
  let data="";req.on("data",c=>data+=c);req.on("end",()=>{
   try{
    const j=JSON.parse(data),m=j.messages.at(-1),obs=JSON.parse(m.content.split("\nCurrent page (data):\n").at(-1));
    assert.ok(m.images[0].length>100);
+   if(!truncated){truncated=true;res.setHeader("Content-Type","application/json");res.end(JSON.stringify({message:{content:'{"kind":"click","id":1,"value":"'},done_reason:"length",eval_count:512}));return}
    let a;
    if(calls++===0){const c=obs.controls.find(c=>/new career/i.test(c.name));assert.ok(c,"New career not found");a={kind:"click",id:c.id,value:"",reason:"Smoke test: open actual wizard"}}
    else {clicked=obs.controls.some(c=>c.tag==="input"||/next/i.test(c.name));assert.ok(clicked,"Wizard was not observed after click");a={kind:"done",id:0,value:"Wizard opened",reason:"Mock transport test complete"}}
@@ -31,8 +32,8 @@ const mock=http.createServer((req,res)=>{
   }
   console.log(run("status"));
   assert.ok(report?.endedAt,"Worker did not finish");
-  assert.equal(report.state,"model-stopped");assert.ok(clicked);assert.equal(report.history.filter(x=>x.action).length,2);
+  assert.equal(report.state,"model-stopped");assert.ok(clicked);assert.equal(report.history.filter(x=>x.action).length,2);assert.equal(report.history.filter(x=>x.metrics?.doneReason==="length"&&!x.action).length,1);
   assert.ok(fs.existsSync(path.join(r.dir,"001.png")));assert.ok(fs.existsSync(path.join(r.dir,"trace.zip")));
-  console.log("Actual headless game click, detached worker, screenshots, status and trace passed; model responses were mocked.");
+  console.log("Truncated response safely rejected and retried; actual headless game click, detached worker, screenshots, status and trace passed; model responses were mocked.");
  }finally{try{run("stop")}catch{}mock.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
