@@ -132,13 +132,33 @@ async function auditSelfTest(browser) {
   } finally { await page.close(); }
 }
 
+// Verify the actual rendered command bar at phone widths, not a mock of its CSS.
+async function commandBarSelfTest(browser) {
+  const page=await browser.newPage({viewport:{width:360,height:640}});
+  try{
+    await page.goto(URL);
+    await page.evaluate(c=>{newGame(c);G.intro=0;tab="Office";render()},CFG);
+    for(const width of [360,420,600,768,1440]){
+      await page.setViewportSize({width,height:800});
+      const buttons=page.locator("#bar button");
+      if(await buttons.count()!==2)throw Error("command bar lost an advance action");
+      for(const btn of await buttons.all()){
+        const r=await btn.boundingBox();
+        if(!r||r.x<0||r.x+r.width>width+0.5||r.y<0||r.y+r.height>800.5)throw Error("command bar clipped at "+width+"px: "+JSON.stringify(r));
+        await btn.click({trial:true,timeout:3000});
+      }
+    }
+    console.log("Command bar: both actions reachable at 360, 420, 600, 768 and 1440px");
+  }finally{await page.close()}
+}
+
 async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = {}) {
   const { chromium } = require("playwright");
   const shots = path.join(outDir, "screens"); fs.mkdirSync(shots, { recursive: true });
   const F = new Map(), cov = [], limits = [], log = (...a) => { if (!quiet) console.log("  gui:", ...a); };
   let shotN = 0;
   const views = width ? [[width, 900]] : VIEWS[mode] || VIEWS.quick;
-  const browser = await chromium.launch({ headless: !headed, args: ["--no-sandbox"] }); await auditSelfTest(browser);
+  const browser = await chromium.launch({ headless: !headed, args: ["--no-sandbox"] }); await auditSelfTest(browser); await commandBarSelfTest(browser);
   const cfg = { ...CFG, sd: sd || CFG.sd };
   const repro = (tab, w, extra) => `Open index.html at ${w}px wide. Start a career (State: Ohio, party: Democrat, seed ${cfg.sd}; console shortcut: newGame(${JSON.stringify({ st: cfg.st, pt: cfg.pt, sd: cfg.sd, nm: cfg.nm, ix: cfg.ix, start: cfg.start, se: cfg.se })})). ${tab ? `Open the "${tab}" tab. ` : ""}${extra || ""}Or run: node tools/qa/qa.js gui --tab="${tab || ""}" --width=${w} --sd=${cfg.sd} --headed`;
   async function record(page, check, d, ctx) {
