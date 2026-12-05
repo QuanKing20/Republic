@@ -159,3 +159,23 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .pfidentity{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:start;padding:20px;background:#141a21;border:1px solid #343a43;border-radius:5px}
 .pfidentity .pt{border-radius:4px;max-width:100%}
 @media(max-width:820px){.wz .main{padding:18px 14px 12px}.pf-gallery{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.pfidentity{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px}.pfidentity .big-in{min-width:0;width:100%}}
+
+/* Candidate-dossier finish: plates matted like the paintings, a registration form for the identity page, a gilt frame on the file preview. */
+.pf-gallery{gap:16px}
+.pf-gallery .pfo{padding:5px 5px 0;background:linear-gradient(#2b2519,#1b1710);border:1px solid #6b5a38;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.5);transition:transform .15s var(--ease),border-color .15s,box-shadow .15s}
+.pf-gallery .pfo .pt{border:1px solid #0d0b07;border-radius:1px}
+.pf-gallery .pfo:hover{transform:translateY(-2px);border-color:#c9a24e}
+.pf-gallery .pfo.on{border-color:#f0d68e;background:linear-gradient(#4a3c1c,#2f2610);box-shadow:0 0 0 2px #f0d68e,0 10px 26px rgba(240,214,142,.25)}
+.pfnum{font:600 11.5px/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;padding:9px 4px 8px;color:#bfae86}
+.pf-gallery .pfo.on .pfnum{background:none;color:#f5dca1}.pf-gallery .pfo.on .pfnum::before{content:"✓ "}
+.pfpages{border-top:1px solid #3a3320;padding-top:12px}
+.pfpages [aria-live]{font:600 12px var(--serif);letter-spacing:.1em;text-transform:uppercase;color:#bfae86}
+.pf-kicker{display:flex;align-items:center;gap:10px}.pf-kicker::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#6b5a38,transparent)}
+.pfidentity{position:relative;padding:44px 22px 22px;background:linear-gradient(#1a1912,#12110c);border:1px solid #6b5a38;border-radius:3px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.pfidentity::before{content:"Candidate registration";position:absolute;left:0;right:0;top:0;padding:10px 22px;border-bottom:1px solid #4a3e24;background:rgba(201,162,78,.1);font:700 11px/1 var(--serif);letter-spacing:.26em;text-transform:uppercase;color:#d5bb7f}
+.pfidentity .pt{border:3px solid #b8903a;border-radius:2px}
+.pfidentity .big-in{background:transparent;border:0;border-bottom:1px solid #6b5a38;border-radius:0}
+.pfidentity .big-in:focus{border-bottom-color:#f0d68e}
+.pvh{font:600 11px/1 var(--serif);letter-spacing:.28em;text-transform:uppercase;color:#c9a24e;border-bottom:1px solid #3a3320;padding-bottom:8px;width:100%;text-align:center}
+.pvp img.pt.pf{border-radius:3px;border:6px solid transparent;border-image:linear-gradient(135deg,#f0d68e,#8c6c25 50%,#e0bd66) 1;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.pvp .pfempty{border:1px dashed #6b5a38;background:repeating-linear-gradient(135deg,#171510 0 10px,#1b1812 10px 20px);color:#bfae86;font-style:italic;border-radius:3px}
