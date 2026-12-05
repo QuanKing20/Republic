@@ -2,7 +2,7 @@ name: save-storage-benchmark
 on:
   push:
     branches: [chatgpt/save-storage-benchmark]
-    paths: ['.github/workflows/save-storage-benchmark.yml','tools/qa/lab/save-storage-benchmark.js']
+    paths: ['.github/workflows/save-storage-benchmark.yml','tools/qa/lab/save-storage-benchmark.js','src/save-store.js','tools/qa/lab/save-store-browser.js']
 permissions:
   contents: read
 concurrency:
@@ -20,6 +20,7 @@ jobs:
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - run: node tools/qa/lab/save-storage-benchmark.js
+      - run: node tools/qa/lab/save-store-browser.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:
