@@ -1,0 +1,38 @@
+"use strict";
+// CI transport smoke: mock the local model only; real browser, actual game, real process and logs.
+const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process"),assert=require("node:assert/strict");
+const root=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-qa-smoke-"));
+const env={...process.env,LOCALAPPDATA:root};
+const cmd=path.join(__dirname,"local-vision-background.js");
+const run=(...args)=>cp.execFileSync(process.execPath,[cmd,...args],{env,encoding:"utf8",timeout:15000});
+let calls=0,clicked=false;
+const mock=http.createServer((req,res)=>{
+ if(req.url==="/api/tags"){res.setHeader("Content-Type","application/json");res.end(JSON.stringify({models:[{name:"qwen3-vl:4b-instruct"}]}));return}
+ let data="";req.on("data",c=>data+=c);req.on("end",()=>{
+  try{
+   const j=JSON.parse(data),m=j.messages.at(-1),obs=JSON.parse(m.content.split("\nCurrent page (data):\n").at(-1));
+   assert.ok(m.images[0].length>100);
+   let a;
+   if(calls++===0){const c=obs.controls.find(c=>/new career/i.test(c.name));assert.ok(c,"New career not found");a={kind:"click",id:c.id,value:"",reason:"Smoke test: open actual wizard"}}
+   else {clicked=obs.controls.some(c=>c.tag==="input"||/next/i.test(c.name));assert.ok(clicked,"Wizard was not observed after click");a={kind:"done",id:0,value:"Wizard opened",reason:"Mock transport test complete"}}
+   res.setHeader("Content-Type","application/json");res.end(JSON.stringify({message:{content:JSON.stringify(a)}}));
+  }catch(e){res.writeHead(500);res.end(String(e))}
+ })
+});
+(async()=>{
+ await new Promise((resolve,reject)=>{mock.once("error",reject);mock.listen(11434,"127.0.0.1",resolve)});
+ try{
+  console.log(run("start","--steps=3"));
+  const r=JSON.parse(fs.readFileSync(path.join(root,"Republic","local-qa","latest.json"),"utf8"));
+  let report;
+  for(let i=0;i<120;i++){
+   try{report=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));if(report.endedAt&&fs.existsSync(path.join(r.dir,"trace.zip")))break}catch{}
+   await new Promise(ok=>setTimeout(ok,500));
+  }
+  console.log(run("status"));
+  assert.ok(report?.endedAt,"Worker did not finish");
+  assert.equal(report.state,"model-stopped");assert.ok(clicked);assert.equal(report.history.filter(x=>x.action).length,2);
+  assert.ok(fs.existsSync(path.join(r.dir,"001.png")));assert.ok(fs.existsSync(path.join(r.dir,"trace.zip")));
+  console.log("Actual headless game click, detached worker, screenshots, status and trace passed; model responses were mocked.");
+ }finally{try{run("stop")}catch{}mock.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
