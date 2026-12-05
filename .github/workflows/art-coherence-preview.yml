@@ -2,7 +2,7 @@ name: art-coherence-preview
 on:
   push:
     branches: [chatgpt/art-coherence-preview]
-    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/screens.js','src/hq.js','src/ui3.css']
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','index.html','assets/scenes/**']
 permissions:
   contents: read
 jobs:
