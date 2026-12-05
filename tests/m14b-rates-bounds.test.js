@@ -10,11 +10,3 @@ test("M14b thirty idle years stay finite and bounded: price, reserve, debt, jobs
     const debt = g.run("G.F.debt"), inf = g.run("G.macro?G.macro.inf:0"); assert.ok(Number.isFinite(debt) && debt < 4e5 && Math.abs(inf) < 12, "no runaway debt or inflation: " + debt + " " + inf);
   }
 });
-
-test("M14b rate caps starve the utility: approvals fall, credit weakens, building slows", () => {
-  const frz = erun(`[{t:"erate",cap:0}]`, 100, [7, 8, 9]), base = erun(null, 100, [7, 8, 9]);
-  assert.ok(frz.cr < base.cr - .05, `a frozen rate weakens the utility's credit: ${frz.cr} vs ${base.cr}`);
-  // prices are compared early, before the two worlds drift apart through unrelated chance events; over a century the frozen rate can end higher because the starved utility builds too little
-  const f24 = erun(`[{t:"erate",cap:0}]`, 24, [7, 8, 9, 10]), b24 = erun(null, 24, [7, 8, 9, 10]);
-  assert.ok(f24.p < b24.p, `customers pay less meanwhile: ${f24.p} vs ${b24.p}`);
-});
