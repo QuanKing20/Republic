@@ -49,10 +49,17 @@ function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&A(g.sen)&&A(g.USH
 // JSON writes the player once per place they appear (chamber seat, candidate list, executive office...). After loading, every copy must be the one live object again,
 // otherwise votes, campaigns and the chamber read a stale player that no longer changes (this was the source of saved games drifting from the same game played straight through).
 function relinkMe(){const me=G.me,seen=new Set(),walk=o=>{if(!o||typeof o!="object"||seen.has(o))return;seen.add(o);for(const k in o){const v=o[k];if(v&&typeof v=="object"){if(v!==me&&v.P&&v.id===0&&v.nm===me.nm&&v.st==null&&v.cls==null&&v.dist==null)o[k]=me;else walk(v)/* a federal or state-senate seat is its own record (it carries st, dist and cls: a state senator has no st but has cls and dist); only plain duplicates of the player are re-linked */}}};walk(G)}
+// A higher-office seat is a distinct district record, but seatPlayer() shallow-copies
+// some career-owned objects. JSON duplicates them, losing alias identity. Restore only
+// the known career fields when both serialized values agree. Never discard unequal
+// old-save histories or overwrite distinct district, class, or constituency records.
+function relinkSeatCareer(){const me=G.me,ch=pch();if(!ch||ch==="SH")return;const seat=members(ch).find(m=>m.P&&m.id===0);if(!seat||seat===me)return;
+ for(const k of ["vr","vs","vu","sv","al","oo"]){const a=me[k],b=seat[k];if(a&&b&&typeof a==="object"&&typeof b==="object"&&a!==b&&JSON.stringify(a)===JSON.stringify(b))seat[k]=a}
+}
 function loadText(t){const oG=G,oR=R,oIX=IX,oDR=DR,back=m=>{G=oG;R=oR;IX=oIX;DR=oDR;msg=m;return false};DR=null;
  try{const x=JSON.parse(t);if(!x||typeof x!="object")throw 0;const m=migrate(x);if(m.err)return back(m.err);if(!saveCore(m.G))return back("That save is damaged; your current game is untouched.");
   G=m.G;R=m.R;IX=null;MN.on=0;dfReset();if(!G.inst)initInst();if(!G.of)initOffice();campInit();exInit();ctInit();if(!G.sx)sxInit();
-  if(!saveOk(G)||!Number.isFinite(R))throw 0;relinkMe();refreshDist(1);vOf();dt();appr();openI();SVWARN=0;SVFAIL="";return true}catch(e){return back("That save could not be read; your current game is untouched.")}}
+  if(!saveOk(G)||!Number.isFinite(R))throw 0;relinkMe();relinkSeatCareer();refreshDist(1);vOf();dt();appr();openI();SVWARN=0;SVFAIL="";return true}catch(e){return back("That save could not be read; your current game is untouched.")}}
 function sv(k,q){try{localStorage.setItem("rps"+k,saveText());if(k==="A"){SVWARN=0;SVFAIL=""}try{localStorage.setItem("rpm"+k,JSON.stringify(metaOf()))}catch(e){}if(!q){msg="Saved to slot "+k+".";render()}}catch(e){const full=e&&/quota|storage/i.test((e.name||"")+(e.message||""));const reason=full?"Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your game.":"Saving is unavailable in this view.";if(k==="A")SVFAIL=reason;if(!q||!SVWARN){SVWARN=1;msg=reason;render()}}}
 function ld(k){const t=localStorage.getItem("rps"+k);if(t==null)msg="That slot is empty.";else if(loadText(t))msg="Loaded slot "+k+".";render()}
 function exportSave(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([saveText()],{type:"application/json"}));a.download=`republic-${G.home}-${dt().replace(" ","-")}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
