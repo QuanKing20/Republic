@@ -319,7 +319,7 @@ const GCON={lab:["du",.6],cha:["du",.6],ten:["dh",.25]};
 function grpLaw(x,xr){const gs={},rx=[];for(const[g]of GROUPS){const v=x.gs[g];if(Math.abs(v)<.25)continue;gs[g]=+v.toFixed(2);G.grp[g].rel=cl(G.grp[g].rel+v*(xr?4:7),-100,100);rx.push(`${GNAME(g)} ${v>0?"welcomed":"opposed"} it`)}
  if(rx.length)digest(`${rx.slice(0,3).join("; ")}.`);return gs}
 function grpJudge(s,m){const rx=[];for(const g in (s.gs||{})){const c=GCON[g];if(!c)continue;const v=s.gs[g];if(Math.abs(v)<.3)continue;const o=cl(-m[c[0]]/c[1],-1,1);if(Math.abs(o)<.2)continue;
-  const d=Math.abs(v)*o*(v>0?4:2);G.grp[g].rel=cl(G.grp[g].rel+d,-100,100);rx.push(`${GNAME(g)} ${v>0?(o>0?"credit you with delivering":"say it is not delivering"):(o>0?"concede it worked":"say they warned you")}`)}
+  const d=Math.abs(v)*o*(v>0?4:2);G.grp[g].rel=cl(G.grp[g].rel+d,-100,100);rx.push(`${GNAME(g)} ${v>0?(o>0?"credits you with delivering":"says it is not delivering"):(o>0?"concedes it worked":"says it warned you")}`)}
  s.rx=rx;if(rx.length)digest(`${s.t}: ${rx.join("; ")}.`);return rx}
 function lawReview(){for(const s of G.snap){if(s.done||G.n.q<s.q+6)continue;s.done=1;const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h;s.res={du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};grpJudge(s,{du,dp,dh});
   const good=s.iss.includes("hou")?-dh:s.iss.includes("wel")?-dp:-du,w=cl(good*(s.iss.includes("hou")?4:s.iss.includes("wel")?.9:1.2),-4,4);

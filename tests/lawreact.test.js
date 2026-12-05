@@ -13,8 +13,8 @@ test("six quarters later the groups judge results: a supporter turns on the spon
   const out = {};
   for (const [name, du] of [["worse", 1.2], ["better", -1.2]]) { const g = newGame("PA", "D", 21); enactOwn(g, "Title: Wage Act\nRaise the minimum wage by $1.50 an hour.");
     out[name] = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap[G.snap.length-1],before=G.grp.lab.rel;const rx=grpJudge(s,{du:${du},dp:0,dh:0});return{d:G.grp.lab.rel-before,rx,cha:G.grp.cha.rel,saved:s.rx}})())`)); }
-  assert.ok(out.worse.d < -2, "labor blames you when unemployment rose: " + out.worse.d); assert.match(out.worse.rx[0], /not delivering/);
-  assert.ok(out.better.d > 2, "labor credits you when unemployment fell"); assert.match(out.better.rx[0], /credit you/);
+  assert.ok(out.worse.d < -2, "labor blames you when unemployment rose: " + out.worse.d); assert.match(out.worse.rx[0], /says it is not delivering/);
+  assert.ok(out.better.d > 2, "labor credits you when unemployment fell"); assert.match(out.better.rx[0], /credits you/);
   assert.deepEqual(out.worse.saved, out.worse.rx, "the record keeps what was said");
 });
 test("the real review path applies the judgment once and shows it in the record", () => {
