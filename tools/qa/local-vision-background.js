@@ -2,7 +2,7 @@
 // Local background supervisor. No task scheduler installation, no external listener, no process killing.
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process");
 const {parse}=require("./local-vision-playtest");
-const root=path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa");
+const root=process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa");
 const pointer=path.join(root,"latest.json");
 function latest(){try{return JSON.parse(fs.readFileSync(pointer,"utf8"))}catch{return null}}
 function alive(pid){if(!Number.isInteger(pid)||pid<=0)return false;try{process.kill(pid,0);return true}catch(e){return e.code==="EPERM"}}
