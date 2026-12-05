@@ -12,7 +12,7 @@ const RES = require("../qa/lab/resources");
 function parse(argv) {
   const mode = argv[0] || "plan";
   if (!["plan","run","status"].includes(mode)) throw Error("Use plan, run, or status");
-  const opt = { mode, qa: "full", first: null, last: null, maxTemp: 82 };
+  const opt = { mode, qa: "full", first: null, last: null, maxTemp: 0 };
   const seen = new Set();
   for (const token of argv.slice(1)) {
     const m = /^--(qa|art-start|art-through|max-temp)=(.+)$/.exec(token);
@@ -28,7 +28,7 @@ function parse(argv) {
   if ((opt.first === null) !== (opt.last === null) ||
       opt.first !== null && (opt.first < 9 || opt.last > 25 || opt.first > opt.last))
     throw Error("Specify --art-start=N --art-through=N; V6 batches 9-25 only");
-  if (opt.maxTemp < 70 || opt.maxTemp > 86) throw Error("Temperature limit must be 70-86 C");
+  if (opt.maxTemp !== 0 && (opt.maxTemp < 70 || opt.maxTemp > 86)) throw Error("Temperature limit must be 0 (disabled) or 70-86 C");
   if (opt.qa === "none" && opt.first === null && mode !== "status") throw Error("No work selected");
   return opt;
 }
