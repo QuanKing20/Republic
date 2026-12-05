@@ -76,3 +76,22 @@ test("deals follow goals: rivals for one office give each other nothing, an ambi
   assert.ok(r.t1 && r.t1[0] < 0 && /rivals/.test(r.t1[1]), "rivals: " + JSON.stringify(r.t1));
   assert.ok(r.t2[0] > 0 && r.t2[1].length > 5, "an ambitious junior courts a senior: " + JSON.stringify(r.t2)); assert.ok(r.same);
 });
+test("incumbent weakness is explainable: low approval, scandal and a sour national mood against their party make a seat look beatable", () => {
+  const g = game(3); for (let i = 0; i < 4; i++) g.run("tick(1);G.inbox=[]"); g.run("G.off=3;syncSeat()");
+  const v = a => +g.run(`(()=>{G.pub=[{q:G.n.q,k:'x',w:${a - 50},t:'t'}];return mdVuln(G.sen.find(m=>m.P))})()`);
+  assert.ok(v(25) > v(50) && v(50) > v(75), `weaker with worse approval: ${v(25)} ${v(50)} ${v(75)}`);
+  const sc = JSON.parse(g.run(`JSON.stringify((()=>{const m=G.USH.find(x=>!x.P);const a=mdVuln(m);m.sc=1;const b=mdVuln(m);return{a,b}})())`)); assert.ok(sc.b > sc.a + .3, "a scandal weakens an NPC incumbent");
+  const mood = JSON.parse(g.run(`JSON.stringify((()=>{const m=G.USH.find(x=>!x.P&&x.p==G.n.pp);G.n.mood=-1;const a=mdVuln(m);G.n.mood=1;const b=mdVuln(m);return{a,b}})())`)); assert.ok(mood.a > mood.b, "a bad mood hurts the party in power");
+});
+test("quality challengers come from the rung below and run against weak incumbents, not strong ones", () => {
+  let weak = 0, strong = 0;
+  for (const sd of [3, 5, 8]) { const g = game(sd); for (let i = 0; i < 8; i++) g.run("tick(1);G.inbox=[]"); g.run("G.off=3;syncSeat()");
+    const r = a => JSON.parse(g.run(`JSON.stringify((()=>{G.pub=[{q:G.n.q,k:'x',w:${a - 50},t:'t'}];const inc=G.sen.find(m=>m.P),c=mdChallenger('SS',inc.p=='D'?'R':'D',inc);return c?{from:c.from.ch,inHouse:G.leg.includes(c.w),p:c.w.p,el:eligible(c.w,'ss'),terms:c.T.map(t=>t[0])}:null})())`));
+    const w = r(20), s = r(80); if (w) { weak++; assert.equal(w.from, "SH"); assert.equal(w.inHouse, true); assert.equal(w.el, true); assert.ok(w.terms.includes("The incumbent looks beatable"), "the reason is named"); } if (s) strong++; }
+  assert.equal(weak, 3, "an unpopular incumbent draws an experienced challenger in every sampled game"); assert.equal(strong, 0, "a very popular incumbent does not");
+});
+test("a state legislator who wins a higher seat leaves the lower one, and nobody holds two seats", () => {
+  const g = game(5); const dup = () => JSON.parse(g.run(`JSON.stringify((()=>{const c=new Map(),out=[];for(const ch of CHALL)for(const m of members(ch)){if(m.P)continue;const k=m.id;if(c.has(k))out.push([k,c.get(k),ch]);else c.set(k,ch)}return out})())`));
+  let moved = 0; for (let q = 0; q < 100; q++) { g.run("tick(1);G.inbox=[]"); assert.deepEqual(dup(), [], "no person in two seats at quarter " + q); }
+  moved = g.run("[...Object.values(pool()),...CHALL.flatMap(members)].filter(m=>(m.car||[]).some(c=>/Moved up from/.test(typeof c=='string'?c:(c.t||'')))).length"); assert.ok(moved >= 2, "members move up: " + moved);
+});

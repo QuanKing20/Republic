@@ -12,7 +12,7 @@ const MDREACH={seat:["ss","ush"],ss:["ush","uss","gov"],ush:["uss","gov"],uss:["
 function mdKey(m){const r=mdRank(m);return MDK.find(k=>MDV[k]==r)||"out"}
 const mdReach=(m,k)=>(MDREACH[mdKey(m)]||[]).includes(k);
 // how safe the party's hold on a place is, -1..1 in the person's favor (state lean for statewide and federal races, district lean for the seat they hold)
-function mdLean(m,k){const sg=m.p=="D"?1:-1;let l=0;if(k!="pres"){const s=G.S[m.st||G.home];l=((k=="seat"||k=="ss"||k=="ush")&&m.dl!=null?m.dl:(s&&s.lean))||0}return Math.max(-1,Math.min(1,sg*l/25))}
+function mdLean(m,k,dl){const sg=m.p=="D"?1:-1;let l=0;if(k!="pres"){const s=G.S[m.st||G.home];l=dl!=null?dl:((k=="seat"||k=="ss"||k=="ush")&&m.dl!=null?m.dl:(s&&s.lean))||0}return Math.max(-1,Math.min(1,sg*l/25))}
 // persistent goals, a pure function of stored traits and beliefs (so they never change by themselves and need no storage); events add stored ones in m.gl
 function mdGoals(m){const out=[],a=m.amb||0,y=m.yrs||0,L=m.gl||[];
  const r=mdRank(m);
@@ -30,9 +30,10 @@ function mdUtil(m,k,ctx){ctx=ctx||{};const T=[],cur=mdRank(m),gain=MDV[k]-cur,a=
  const G0=mdGoals(m).find(g=>(g.k=="office"||g.k=="comeback")&&g.t==k);
  T.push([`Appetite for ${MDN[k]}`,+(drive*Math.max(gain,.4)*hz*.55).toFixed(2)]);
  if(G0)T.push([G0.k=="comeback"?"Unfinished business: they lost it before":"A goal they have held",+(G0.w*1.1).toFixed(2)]);
- const lean=mdLean(m,k),open=ctx.open!==false,
+ const lean=mdLean(m,k,ctx.dl),open=ctx.open!==false,
   p=cl(.5+lean*.38+(open?.06:-.12)+(a-.5)*.12+Math.min(.1,(m.hi||0)*.03+(m.yrs||0)*.004)+((m.cash||30)-30)/600-(m.sc?.14:0),.04,.92);
  T.push(["Chance of winning",+((p-.5)*2.2).toFixed(2)]);
+ if(ctx.inc!=null)T.push([ctx.inc>0?"The incumbent looks beatable":"The incumbent looks strong",+(ctx.inc*1.4).toFixed(2)]);
  const holdsSeat=cur>0&&(ctx.up!==true),seatV=cur*(.3+.7*(1-rs));
  if(holdsSeat)T.push(["Giving up the seat they hold",+(-seatV*(1-p)*.7).toFixed(2)]);
  if(cur>0)T.push(["Experience for the step",+(cl(((m.yrs||0)-2)/6,-.5,0.15)).toFixed(2)]); else T.push(["Out of office: little to lose",.25]);
@@ -75,3 +76,15 @@ function mdTie(c,sp){if(!c||!sp||c.P||sp.P)return[0,""];
  if((c.amb||0)>.55&&c.p==sp.p&&(sp.yrs||0)>(c.yrs||0)+3&&(sp.loy||0)>.4)return[.14,"courting a senior colleague"];
  if(bc&&c.p==sp.p&&mdRank(sp)>=MDV[bc.k])return[.1,"a sponsor who can help their climb"];
  return[0,""]}
+// how beatable a sitting officeholder looks, -1 (strong) to 1 (weak): scandal, the national mood against their party, a long tenure that has worn thin, and for the player the public's job approval.
+// Pure. Strategic politicians (Jacobson) run when the incumbent is weak; this is the number they weigh.
+function mdVuln(h){if(!h)return 0;let v=0;
+ if(h.P||h===G.me){const a=typeof appr=="function"?appr():50;v+=(50-a)/45}else{if(h.sc)v+=.5;v-=Math.min(.25,(h.cash||30)/200-.05)}
+ const pp=G.n&&G.n.pp,md=(G.n&&G.n.mood)||0;if(pp)v+=(h.p==pp?-1:1)*Math.max(-1,Math.min(1,md))*.25;
+ v+=Math.max(0,(h.yrs||0)-14)*.015;return Math.max(-1,Math.min(1,+v.toFixed(3)))}
+// the best experienced challenger from the rung below for an incumbent's seat: a member of the challenger party, in the home state, who gains from the step by their own utility given how weak the incumbent looks.
+// Returns {w,from:{ch}} like nominee(), or null when no one with a real appetite exists (then an unknown runs).
+function mdChallenger(ch,p,inc){const k=MDCH[ch],low=ch=="SS"?[["SH",G.leg]]:ch=="USH"&&(!inc||!inc.st||inc.st==G.home)?[["SH",G.leg],["SS",G.sen]]:ch=="USS"&&(!inc||!inc.st||inc.st==G.home)?[["USH",G.USH.filter(m=>m.st==G.home)],["SS",G.sen]]:[];
+ const v=mdVuln(inc);let best=null;
+ for(const[lc,L]of low)for(const m of L){if(m.P||m.p!=p||m.yrs<2||m.mv==Y0()||m.cq==Y0()||m===inc||!eligible(m,k))continue;const r=mdUtil(m,k,{open:false,inc:v,dl:inc?inc.dl:null});if(r.u>.55&&(m.amb||0)>.4&&(!best||r.u>best.u))best={w:m,u:r.u,from:{ch:lc},T:r.T}}
+ if(best)best.w.q=best.w.q||+(.4+best.w.amb*.4).toFixed(2);return best}
