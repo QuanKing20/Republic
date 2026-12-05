@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'Portrait-Lab-Factory'
 OUT_V6=ROOT/'Portrait-Lab-Factory-V6'
+OUT_NEUTRAL=ROOT/'Portrait-Lab-Neutral-V1'
 V6_FIRST=9
 PREV=ROOT/'Portrait-Lab-Production'
 MODEL='stabilityai/stable-diffusion-xl-base-1.0'
@@ -116,7 +117,28 @@ def catalog():
     assert len(rows)==300 and len({p['id'] for p in rows})==300
     return rows
 
+def neutral_catalog():
+    # Supplemental candidates only; never rewrite old IDs, seeds or batches.
+    tones=['pale skin','fair skin','light warm skin','olive skin','medium tan skin','medium brown skin','deep brown skin','dark brown skin']
+    shapes=['oval face','angular face','round face','long face','broad cheeks','soft jaw','high cheekbones','straight brows']
+    hair=['short textured crop','side swept hair','short curls','neat bob','short waves','close cropped hair','short locs','layered short hair']
+    clothes=['navy blazer','charcoal jacket','gray blazer','forest green jacket','cream blazer','blue open collar shirt']
+    rows=[]
+    for j in range(24):
+        t=j%8
+        rows.append(dict(id=f'neutral{j+1:03d}',source=None,age=42,
+            face=f'androgynous adult person, {tones[t]}, {shapes[(j*3+j//8)%8]}',
+            hair=hair[(j*5+j//8)%8],color=['black','brown','dark brown','auburn'][j%4],
+            clothing=clothes[j%6],expression=['calm expression','warm smile','focused expression'][j%3],
+            ref=j%3,seed=990000+j*197,design_version=6,glasses=False,
+            build=['slender build','average build','broad shoulders'][j%3],
+            shape=shapes[(j*3+j//8)%8],presentation_target='neutral',skin_tone_target=t))
+    assert len(rows)==24 and len({p['id'] for p in rows})==24
+    assert {p['skin_tone_target'] for p in rows}==set(range(8))
+    return rows
+
 def versioned_out(batch):
+    if batch>=31:return OUT_NEUTRAL/f'batch-{batch:02d}'
     return (OUT_V6 if batch>=V6_FIRST else OUT)/f'batch-{batch:02d}'
 
 def hair_at(p,age):
@@ -132,6 +154,9 @@ def age_prompt(p,age,editing=False):
     beard=''
     if any(x in p['face'] for x in ('beard','mustache','stubble')):
         beard=', white facial hair' if age>=80 else ', graying facial hair' if age>=65 else ', natural-color facial hair'
+    if p.get('presentation_target')=='neutral':
+        if editing:return f'{age}-year-old {p["face"]}, {hair_at(p,age)}, {cue}, same face, same clothing, matte oil painting'
+        return f'upper torso, whole head, {age}-year-old {p["face"]}, {hair_at(p,age)}, {p["clothing"]}, {p["expression"]}, matte political oil painting, neutral backdrop'
     if p.get('design_version')==6:
         if editing:
             return f'{age}-year-old {p["face"]}, {hair_at(p,age)}{beard}, {cue}, same identity, same clothing, matte painted portrait'
@@ -252,6 +277,7 @@ def render_many(groups,offline,limit,complete):
         try:
             for p,out in base:
                 temp_guard(limit);age=AGES[band(p['age'])];prompt=age_prompt(p,age);negative=negative_for(p,age);check_prompt(pipe,prompt,negative)
+                pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,.15 if p.get('presentation_target')=='neutral' else .30,0.0]}})
                 print(f'Base {p["id"]} -> {age}',flush=True)
                 with torch.inference_mode():
                     im=pipe(prompt=prompt,negative_prompt=negative,ip_adapter_image=refs[p['ref']],width=768,height=960,num_inference_steps=32,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed'])).images[0]
@@ -345,7 +371,7 @@ def anchor_screen(rows,out,batch,cascade):
         except (OSError,ValueError,cv2.error):
             return None
     paths={}
-    for root in (OUT,OUT_V6):
+    for root in (OUT,OUT_V6,OUT_NEUTRAL):
         for p in sorted(root.glob('batch-*/raw/*-42.png')):
             try:b=int(p.parent.parent.name.split('-')[-1])
             except ValueError:continue
@@ -389,7 +415,7 @@ def review(rows,out,batch):
                 label=f"{p['id']} | {age}"+(' *' if record['anchor'] else '')+(' | REVIEW' if record['flags'] else '')
                 d.text((x+5,y+303),label,fill='#eadac4')
         dest=out/'sheets'/f'cast-{page+1:02d}.jpg';sheet.save(dest,quality=88);sheets.append(dest)
-    meta=dict(published_utc=datetime.now(timezone.utc).isoformat(),status='Unreviewed artwork; face detector does not verify age, identity or style. Do not merge.',model=MODEL,adapter=WEIGHT,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),batch=batch,planned_catalog_size=300,identities=rows,age_targets=AGES,images=results,sheets=[p.name for p in sheets],flagged=sum(bool(a['flags']) for a in results))
+    meta=dict(published_utc=datetime.now(timezone.utc).isoformat(),status='Unreviewed artwork; face detector does not verify age, identity or style. Do not merge.',model=MODEL,adapter=WEIGHT,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),batch=batch,planned_catalog_size=24 if batch>=31 else 300,identities=rows,age_targets=AGES,images=results,sheets=[p.name for p in sheets],flagged=sum(bool(a['flags']) for a in results))
     if screening is not None:
         meta['factory_version']=6
         meta['review_revision']='6.1: reject implausible detections and bound crop zoom'
@@ -408,7 +434,7 @@ def git(root,*args,capture=False):
 
 
 def publish(out,sheets,batch,remote=REMOTE):
-    folder=f'review-v{6 if batch>=V6_FIRST else 5}/batch-{batch:02d}'
+    folder=f'review-neutral-v1/batch-{batch:02d}' if batch>=31 else f'review-v{6 if batch>=V6_FIRST else 5}/batch-{batch:02d}'
     with tempfile.TemporaryDirectory(prefix='republic-factory-') as td:
         root=Path(td);git(root,'init','-b',BRANCH);git(root,'remote','add','origin',remote)
         existing=git(root,'ls-remote','--heads','origin','refs/heads/'+BRANCH,capture=True)
@@ -434,12 +460,13 @@ def finish_batch(rows,out,batch,local_only):
         try:publish(out,sheets,batch)
         except (OSError,RuntimeError,subprocess.CalledProcessError) as exc:
             print('Artwork saved locally; publication failed:',exc,flush=True)
-            print(f'Retry with --batch {batch} --publish-only.',flush=True)
+            print(f'Retry with --neutral --batch {batch-30} --publish-only.' if batch>=31 else f'Retry with --batch {batch} --publish-only.',flush=True)
             raise
     return batch
 
 def main():
     ap=argparse.ArgumentParser(description='Republic GPU factory: sequential GPU rendering with overlapped CPU review/publication')
+    ap.add_argument('--neutral',action='store_true',help='Supplemental neutral presentation candidates; batch 1 or 2 only, separate output')
     ap.add_argument('--batch',type=int,default=1,choices=range(1,26))
     ap.add_argument('--through',type=int,choices=range(1,26),help='Last batch inclusive; default is --batch only')
     ap.add_argument('--offline',action='store_true');ap.add_argument('--online',action='store_true')
@@ -455,7 +482,13 @@ def main():
     if last<a.batch:ap.error('--through must be at least --batch')
     if a.online and a.offline:ap.error('choose either --online or --offline')
     all_rows=catalog()
-    groups=[(all_rows[(b-1)*12:b*12],versioned_out(b),b) for b in range(a.batch,last+1)]
+    if a.neutral:
+        if last>2:ap.error('--neutral accepts batch 1 or 2 only')
+        candidates=neutral_catalog()
+        assert not {p['id'] for p in candidates}.intersection(p['id'] for p in all_rows)
+        groups=[(candidates[(b-1)*12:b*12],versioned_out(b+30),b+30) for b in range(a.batch,last+1)]
+    else:
+        groups=[(all_rows[(b-1)*12:b*12],versioned_out(b),b) for b in range(a.batch,last+1)]
     if a.plan_only:
         if all_rows[:96]!=catalog_v5()[:96]:raise RuntimeError('Legacy catalog changed')
         if any(p.get('design_version')!=6 for p in all_rows[96:]):raise RuntimeError('V6 catalog missing')
