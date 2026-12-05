@@ -18,6 +18,21 @@ fs.mkdirSync(out,{recursive:true});
   if(requirePainted)assert.ok(result.painted>0,label+": no painted portraits");
   await page.screenshot({path:path.join(out,label+".png")});
  };
+ // Every ordinary choice is clicked through the actual UI and checked against wizard state.
+ const exercised={};
+ const choice=async(g,v)=>{
+  const selector="[data-g="+JSON.stringify(g)+"][data-v="+JSON.stringify(v)+"]:visible";
+  const el=page.locator(selector);await el.click();
+  const got=await page.evaluate(([g,v])=>{
+    const e=[...document.querySelectorAll("[data-g]")].find(e=>e.dataset.g===g&&e.dataset.v===v);
+    const value=g==="pid"?NG.app.pid:g.startsWith("pol")?NG.pos[Number(g.slice(3))]:NG[g];
+    return {value:String(value),selected:!!e&&(e.classList.contains("on")||e.getAttribute("aria-checked")==="true"||e.getAttribute("aria-pressed")==="true")};
+  },[g,v]);
+  assert.deepEqual(got,{value:v,selected:true},"wizard choice "+g+"="+v);
+  (exercised[g]??=new Set()).add(v);
+ };
+ const values=g=>page.locator("[data-g="+JSON.stringify(g)+"]:visible").evaluateAll(es=>es.map(e=>e.dataset.v));
+ const allChoices=async g=>{const vals=await values(g);assert.ok(vals.length,g+" options missing");for(const v of vals)await choice(g,v);};
  const checkMissing=async(selector,label)=>{
   const loc=page.locator(selector).first();
   await loc.waitFor({state:"visible"});
@@ -60,7 +75,8 @@ fs.mkdirSync(out,{recursive:true});
   const visited=[];
   while(true){
    const cards=page.locator("#pfg .pfo");await cards.first().waitFor();
-   visited.push(...await cards.evaluateAll(es=>es.map(e=>e.dataset.v)));
+   const ids=await cards.evaluateAll(es=>es.map(e=>e.dataset.v));visited.push(...ids);
+   for(const id of ids)await choice("pid",id);
    await checkImages("01-gallery-page-"+String(visited.length).padStart(3,"0"));
    const next=page.locator('[data-k="pf-next"]');
    if(await next.isDisabled())break;
@@ -83,18 +99,54 @@ fs.mkdirSync(out,{recursive:true});
   await page.click("#wnext");
   assert.equal(await page.locator("#ng-nm").inputValue(),"Preview Tester");
   assert.equal(await page.locator("#ng-age").inputValue(),"57");
-  await page.click("#wnext");await page.click('[data-g="pa"][data-v="D"]');await page.click("#wnext");
+  await page.click("#wnext");
+  for(const p of await values("pa")){
+   await choice("pa",p);
+   await allChoices("idn");
+   if(p==="I")for(const c of ["D","R"]){
+    await page.locator('button[onclick="ngCp(\''+c+'\')"]').click();
+    assert.equal(await page.evaluate(()=>NG.cp),c);
+    assert.equal(await page.evaluate(()=>cfgOf().pt),c);
+    (exercised.cp??=new Set()).add(c);
+   }
+  }
+  await choice("pa","D");
+  const policyGroups=await page.locator('[data-g^="pol"]:visible').evaluateAll(es=>[...new Set(es.map(e=>e.dataset.g))]);
+  assert.ok(policyGroups.length>0,"policy choices missing");
+  for(const g of policyGroups)await allChoices(g);
+  await allChoices("sty");
+  await page.click("#wnext");
   // Choose a non-default background so an inert click cannot pass the test.
   const initialBg=await page.evaluate(()=>NG.bg);
   const bg=page.locator('[data-g="bg"]:visible');
   const choices=await bg.evaluateAll(es=>es.map(e=>e.dataset.v));
   const selectedBg=choices.find(v=>v!==initialBg);
   assert.ok(selectedBg,"no alternative background available");
-  await page.locator('[data-g="bg"][data-v="'+selectedBg+'"]').click();
+  await allChoices("bg");
+  await choice("bg",selectedBg);
+  const initialPriorities=await page.evaluate(()=>NG.pri.slice());
+  const togglePriority=async(v,on)=>{
+   const el=page.locator('[data-g="pri"][data-v="'+v+'"]');await el.click();
+   const state=await page.evaluate(v=>NG.pri.includes(v),v);
+   assert.equal(state,on,"platform "+v+" did not toggle");
+   assert.equal(await el.evaluate(e=>e.classList.contains("on")),on);
+   (exercised.pri??=new Set()).add(v);
+  };
+  for(const v of initialPriorities)await togglePriority(v,false);
+  for(const v of await values("pri")){await togglePriority(v,true);await togglePriority(v,false)}
+  for(const v of initialPriorities)await togglePriority(v,true);
   assert.equal(await page.evaluate(()=>NG.bg),selectedBg,"background click did not update wizard state");
   assert.equal(await page.evaluate(()=>cfgOf().bg),selectedBg,"background lost from career configuration");
   await page.click("#wnext");
-  await page.click('.usmap path[data-id="PA"]');await page.click("#wnext");await page.click("#wnext");
+  await allChoices("start");await choice("start","office");
+  await allChoices("se");await choice("se","comp");
+  const states=await page.locator("#ng-st option").evaluateAll(es=>es.map(e=>e.value));
+  assert.equal(states.length,50,"state selector must offer 50 states");
+  for(const state of states){await page.locator("#ng-st").selectOption(state);assert.equal(await page.evaluate(()=>NG.st),state);assert.equal(await page.evaluate(()=>cfgOf().st),state);(exercised.st??=new Set()).add(state)}
+  await page.click('.usmap path[data-id="PA"]');
+  assert.equal(await page.evaluate(()=>cfgOf().st),"PA");
+  observations.push({label:"wizard-choice-coverage",groups:Object.fromEntries(Object.entries(exercised).map(([k,v])=>[k,v.size]))});
+  await page.click("#wnext");await page.click("#wnext");
   await page.locator("button.nv").first().waitFor();
   assert.equal(await page.evaluate(()=>G.me.app.pid),picked,"career lost chosen identity");
   await checkImages("03-office-painted");
