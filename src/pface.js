@@ -33,9 +33,18 @@ function pfPick(m){if(!PFL.length)return null;const a=lookOf(m),ix=pfIdx();
 pfPick.memo=new Map();
 function pfBand(age,e){const w=pfBandOf(age,e.n||3);let best=e.b[0],d=9;for(const b of e.b){const x=Math.abs(b-w);if(x<d){d=x;best=b}}return best}
 function pfFile(m){const e=pfPick(m);if(!e)return null;return e.i+"abcde"[pfBand(ageFor(m),e)]}
+// Store a compact immutable appearance snapshot; only draw the procedural fallback on load failure.
+function pfFallbackAttr(a,o){return ' data-pf-fallback="'+esc(encodeURIComponent(JSON.stringify([a,o])))+'" onerror="pfRecover(this)"'}
+function pfRecover(img){
+ if(!img||!img.isConnected)return;
+ const data=img.getAttribute("data-pf-fallback");if(!data)return;
+ img.removeAttribute("onerror");img.removeAttribute("data-pf-fallback");
+ const [a,o]=JSON.parse(decodeURIComponent(data));
+ img.outerHTML=lkSvg(a,{...o,cls:((o.cls||"")+" pf-fallback").trim()});
+}
 // The <img> used wherever portraitSvg would have drawn a portrait; null means "use the painter".
 function pfImg(m,sz,cls){if(!pfOn()||!m)return null;const f=pfFile(m);if(!f)return null;const e=pfPick(m),mir=!(m.P||(typeof G!="undefined"&&G&&G.pf&&G.pf[m.id]))&&pfHash(m.id||0,"mirror")>.5;
- return`<img class="pt pf ${cls||""}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="lazy" decoding="async" draggable="false">`}
+ return`<img class="pt pf ${cls||""}${mir?" pfm":""}" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.2)}" alt="${esc(m.nm?"Portrait of "+m.nm:"Portrait")}" loading="lazy" decoding="async" draggable="false"${pfFallbackAttr(lookOf(m),{age:ageFor(m),p:m.p,sz,cls,nm:m.nm})}>`}
 // People who are seen by everyone (leaders, governors, the President, justices, department heads) get distinct faces. Assignments are recorded once in G.pf, so a
 // face never changes later. Called at the start of each quarter; uses no random numbers.
 function pfProminent(){const ids=[];const add=x=>{if(x!=null&&typeof x!="object")ids.push(x);else if(x&&x.id!=null)ids.push(x.id)};
@@ -48,4 +57,4 @@ function pfAssign(){if(!PFL.length||typeof G=="undefined"||!G||!G.me)return;G.pf
 // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
 function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
 // One identity's image at an age band, for the creator's grid.
-function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false">`}
+function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)],a={...lkRand(Math.floor(pfHash(e.i,"fallback")*2147483647),e.g),sk:e.sk[0],hairC:Math.max(0,PFHC.indexOf(e.hc)),facial:e.fh?1:0,glasses:e.gl?1:0};return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false"${pfFallbackAttr(a,{age,sz,nm:"Portrait option"})}>`}
