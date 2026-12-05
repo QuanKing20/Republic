@@ -1,8 +1,9 @@
 "use strict";
+// REPRODUCTION EVIDENCE ONLY: these contracts describe the filter-based creator that PR #52 replaced with the portrait-first gallery. They run with QA_REPRO=1 against the pre-redesign branch (chatgpt/portrait-catalog-integration) to show that the QA system detects the original Neutral-wildcard defect. The current creator is covered by creator-portrait.spec.js.
 // Character-creator portrait contracts (issue #53, PR #52). Every contract drives real buttons and compares what the player sees with facts read from the portrait catalog
 // (PLIB). Expectations are written here from the written requirement ("what you choose is what you keep"), not copied from the game's own matching code.
 const fs = require("fs"), path = require("path");
-const { test, expect, ROOT } = require("./lib/app"), { Creator, PRESENTATIONS } = require("./lib/creator");
+const { test, expect, ROOT } = require("../lib/app"), { Creator, PRESENTATIONS } = require("../lib/creator-filter");
 const SKINS = [0, 1, 2, 3, 4, 5, 6, 7], NAME = { 0: "Feminine", 1: "Neutral", 2: "Masculine" };
 const fmt = f => f ? `${f.id}${f.band} (presentation ${NAME[f.g]}, skin ${JSON.stringify(f.sk)})` : "none";
 const bandFor = (age, e) => { const n = e.n || 3, w = n === 5 ? (age < 35 ? 0 : age < 50 ? 1 : age < 65 ? 2 : age < 79 ? 3 : 4) : (age < 44 ? 0 : age < 62 ? 1 : 2); return "abcde"[e.b.reduce((best, b) => Math.abs(b - w) < Math.abs(best - w) ? b : best, e.b[0])]; };

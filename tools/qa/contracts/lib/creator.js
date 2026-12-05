@@ -1,35 +1,53 @@
 "use strict";
-// Page object for the character creator. It drives the real buttons and reads what the player SEES (the preview image, the face grid, the message) next to the
-// read-only catalog (PLIB) so a contract can say what was expected without trusting the game's own matching code.
+// Page object for the PORTRAIT-FIRST character creator (PR #52): step 1 is a paged gallery of every painted identity, step 2 the name and age, then beliefs, background,
+// constituency and summary. It drives the real buttons and reads what the player SEES (thumbnails, labels, preview, buttons) next to the read-only catalog (PLIB).
+// When the painted library is off (catalog missing, or the setting off) the game falls back to the older name-first flow; `procedural` tells which one is on screen.
+const STEPS = ["Portrait", "Identity", "Beliefs", "Background", "Constituency", "Summary"];
 class Creator {
   constructor(page) { this.page = page; }
-  async open(name = "Contract Tester") { const p = this.page; await p.getByRole("button", { name: /New career/ }).first().click(); await p.fill("#ng-nm", name); return this; }
-  async presentation(label) { await this.page.getByRole("button", { name: label, exact: true }).click(); }
-  async next() { await this.page.getByRole("button", { name: /Continue/ }).click(); }
-  async back() { await this.page.getByRole("button", { name: "← Back", exact: true }).click(); }
-  async toLook() { if ((await this.state()).step === 0) await this.next(); }
-  async skin(i) { await this.page.locator(`.sw button[data-g="sk"][data-v="${i}"]`).click(); }
-  async hair(i) { await this.page.locator(`.sw button[data-g="hairC"][data-v="${i}"]`).click(); }
-  async chip(group, i) { await this.page.locator(`.chips2 button[data-g="${group}"][data-v="${i}"]`).click(); }
-  async pick(id) { await this.page.locator(`#pfg button[data-v="${id}"]`).click(); }
-  async randomize() { await this.page.getByRole("button", { name: /Randomize/ }).click(); }
-  async reset() { await this.page.getByRole("button", { name: "Reset", exact: true }).click(); }
-  async age(v) { await this.page.locator("#ng-age").fill(String(v)); }
+  async open() { const p = this.page; await p.getByRole("button", { name: /New career/ }).first().click(); const fresh = p.getByRole("button", { name: /Create a new character/ }); if (await fresh.count()) await fresh.first().click(); await p.waitForFunction(() => typeof MN !== "undefined" && MN.v === "new" || document.querySelector("#stp")); return this; }
   /** everything visible to the player plus the catalog facts about it */
   async state() {
     return this.page.evaluate(() => {
       const cat = new Map((typeof PLIB !== "undefined" ? PLIB : []).map(e => [e.i, e]));
-      const face = src => { const m = /portraits\/([^/]+?)([a-e])\.webp/.exec(src || ""); if (!m) return null; const e = cat.get(m[1]); return { id: m[1], band: m[2], g: e ? e.g : null, sk: e ? e.sk : null, known: !!e }; };
-      const pv = document.querySelector(".pvp"), im = pv && pv.querySelector("img"), grid = [...document.querySelectorAll("#pfg button")].map(b => { const f = face(b.querySelector("img") && b.querySelector("img").src); return { id: b.dataset.v, on: b.classList.contains("on"), pressed: b.getAttribute("aria-pressed"), g: f && f.g, sk: f && f.sk, img: !!(f) }; });
-      const yrs = [...document.querySelectorAll("#pv img.pf")].map(i => face(i.src));
-      return { step: MN.step, a: JSON.parse(JSON.stringify(NG.app)), age: NG.age, painted: pfOn(), previewFace: im ? face(im.src) : null, previewDrawn: !!(pv && pv.querySelector("svg")), previewFallback: !!(pv && pv.querySelector(".pf-fallback")), grid,
-        message: (document.querySelector("#pfg") || { innerText: "" }).innerText.trim(), years: yrs, catalog: cat.size };
+      const face = el => { if (!el) return null; const src = el.getAttribute("src") || "", m = /portraits\/([^/]+?)([a-e])\.webp/.exec(src); if (m) return { id: m[1], band: m[2], g: cat.has(m[1]) ? cat.get(m[1]).g : null, loaded: el.complete && el.naturalWidth > 0, painted: true }; return null; };
+      const fb = el => !!(el && (el.matches(".pf-fallback") || el.querySelector && el.querySelector(".pf-fallback") || el.matches("svg")));
+      const thumbs = [...document.querySelectorAll("#pfg .pfo")].map(b => { const im = b.querySelector("img"), f = face(im), r = b.getBoundingClientRect(); return { id: b.dataset.v, label: b.getAttribute("aria-label"), text: (b.querySelector(".pfnum") || { innerText: "" }).innerText.trim(), on: b.classList.contains("on"), pressed: b.getAttribute("aria-pressed"), face: f, fallback: !f && !!b.querySelector("svg"), w: Math.round(r.width), h: Math.round(r.height) }; });
+      const pv = document.querySelector(".pvp"), pim = pv && pv.querySelector("img.pf, img"), prev = face(pim);
+      const idp = document.getElementById("pf-identity-preview"), idim = idp && idp.querySelector("img");
+      const next = document.getElementById("wnext"), pages = document.querySelector(".pfpages"), pn = document.querySelector('[data-k="pf-next"]'), pp = document.querySelector('[data-k="pf-prev"]');
+      const nm = document.getElementById("ng-nm"), age = document.getElementById("ng-age");
+      return { step: MN.step, painted: pfOn(), procedural: !pfOn(), gallery: !!document.getElementById("pfg") && thumbs.length > 0, thumbs, pagesLabel: pages ? (pages.querySelector("span") || {}).innerText : null, prevDisabled: pp ? pp.disabled : null, nextDisabled: pn ? pn.disabled : null,
+        page: NG.pgp || 0, selected: NG.pl ? NG.app.pid : null, pid: NG.app.pid || null, g: NG.app.g, name: NG.nm, nameInput: nm ? nm.value : null, age: NG.age, ageInput: age ? +age.value : null, ageLabel: (document.getElementById("ng-agev") || { innerText: null }).innerText,
+        continueDisabled: next ? next.disabled : null, continueText: next ? next.innerText.trim() : null,
+        preview: pv ? { empty: !!pv.querySelector(".pfempty"), face: prev, fallback: !prev && !!pv.querySelector("svg") } : null, identityPreview: idp ? { face: face(idim), empty: !!idp.querySelector(".pfempty") } : null,
+        previewName: (document.querySelector(".pvn") || { innerText: "" }).innerText, years: [...document.querySelectorAll("#pv img.pf")].slice(1).map(i => face(i)), yearLabels: [...document.querySelectorAll("#pv div[style*=\"text-align:center\"] small")].map(x => x.innerText.trim()).filter(x => /^\d+$/.test(x)),
+        railActive: (document.querySelector(".stp-i.on") || { innerText: "" }).innerText.replace(/\s+/g, " ").trim(), msg: typeof msg === "string" ? msg : "", catalog: cat.size, overflowX: document.documentElement.scrollWidth - innerWidth };
     });
   }
-  /** one catalog fact table, read-only: [{i,g,sk,hc,fh,gl,b,n}] */
   async catalog() { return this.page.evaluate(() => JSON.parse(JSON.stringify(typeof PLIB !== "undefined" ? PLIB : []))); }
-  /** finish the wizard with real clicks and begin the career */
-  async begin() { for (let i = 0; i < 5; i++) { const s = (await this.state()).step; if (s >= 5) break; await this.next(); } await this.page.getByRole("button", { name: "Begin your career" }).click(); await this.page.waitForFunction(() => typeof G !== "undefined" && G && G.me && !MN.on, null, { timeout: 15000 }).catch(() => {}); }
+  thumb(id) { return this.page.locator(`#pfg .pfo[data-v="${id}"]`); }
+  async nextPage() { await this.page.locator('[data-k="pf-next"]').click(); }
+  async prevPage() { await this.page.locator('[data-k="pf-prev"]').click(); }
+  async toPage(n) { for (let i = 0; i < 40; i++) { const s = await this.state(); if (s.page === n) return; await (s.page < n ? this.nextPage() : this.prevPage()); } throw new Error("could not reach gallery page " + n); }
+  async pickOnPage(k) { const t = this.page.locator("#pfg .pfo").nth(k); const id = await t.getAttribute("data-v"); await t.click(); return id; }
+  async pickId(id) { const cat = await this.catalog(), i = cat.findIndex(e => e.i === id); await this.toPage(Math.floor(i / 12)); await this.thumb(id).click(); return id; }
+  async continue() { await this.page.locator("#wnext").click(); }
+  async back() { await this.page.getByRole("button", { name: /← Back/ }).click(); }
+  async rail(n) { await this.page.locator(".stp-i").nth(n).click(); }
+  async name(t) { await this.page.fill("#ng-nm", t); }
+  async suggest() { await this.page.getByRole("button", { name: /Suggest a name|Suggest/ }).first().click(); }
+  async age(v) { await this.page.locator("#ng-age").fill(String(v)); }
+  /** walk the whole creator to the end with real clicks and press "Begin your career". Portrait-first: pick a portrait if none, then a name if none, then Continue to the summary. */
+  async begin(o = {}) {
+    for (let i = 0; i < 12; i++) {
+      const s = await this.state(); if (s.step >= 5) break;
+      if (!s.procedural && s.step === 0 && !s.selected) { if (o.id) await this.pickId(o.id); else await this.pickOnPage(o.index || 0); }
+      if (s.nameInput !== null && !s.name.trim()) await this.name(o.name || "Contract Tester");
+      if (o.age && s.ageInput !== null && s.age !== o.age) await this.age(o.age);
+      await this.continue();
+    }
+    await this.page.getByRole("button", { name: "Begin your career" }).click(); await this.page.waitForFunction(() => typeof G !== "undefined" && G && G.me && !MN.on, null, { timeout: 15000 }).catch(() => {});
+  }
 }
-const PRESENTATIONS = [["Feminine", 0], ["Neutral", 1], ["Masculine", 2]];
-module.exports = { Creator, PRESENTATIONS };
+module.exports = { Creator, STEPS };

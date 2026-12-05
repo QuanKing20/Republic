@@ -5,7 +5,7 @@
 const path = require("path");
 const OUT = process.env.QA_OUT || path.join(__dirname, "out");
 module.exports = {
-  testDir: __dirname, testMatch: /.*\.spec\.js$/, outputDir: path.join(OUT, "artifacts"),
+  testDir: __dirname, testMatch: process.env.QA_REPRO ? /[\\/]repro[\\/].*\.spec\.js$/ : /.*\.spec\.js$/, testIgnore: process.env.QA_REPRO ? [] : /[\\/]repro[\\/]/, outputDir: path.join(OUT, "artifacts"),
   snapshotPathTemplate: path.join(__dirname, "baselines", "{testFileName}", "{arg}{ext}"),
   // a baseline that does not exist is a failure, never an automatic acceptance: pass --update-snapshots (qa.js contracts --update-visual) to write one, then a person reviews it
   updateSnapshots: "none",

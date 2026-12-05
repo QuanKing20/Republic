@@ -1,12 +1,13 @@
 "use strict";
+// REPRODUCTION EVIDENCE ONLY: these contracts describe the filter-based creator that PR #52 replaced with the portrait-first gallery. They run with QA_REPRO=1 against the pre-redesign branch (chatgpt/portrait-catalog-integration) to show that the QA system detects the original Neutral-wildcard defect. The current creator is covered by creator-portrait.spec.js.
 // Model-based creator sequences (issue #53). fast-check generates random but reproducible sequences of REAL clicks on the character creator; after every command the page is
 // checked against invariants stated from the requirement, not copied from the game. A failing sequence is shrunk to the shortest one that still fails and printed with the seed
 // and path, so it can be replayed exactly (QA_SEED=<seed> QA_PATH=<path>) and added to corpus/creator-sequences.json.
 //   QA_SEED   fixed seed (default 20260101: a pull request runs the same exploration every time; a scheduled run passes a new seed)
 //   QA_RUNS   number of generated sequences (default 25), QA_LEN maximum commands per sequence (default 14)
 const fc = require("fast-check"), fs = require("fs"), path = require("path");
-const { test, expect, wire } = require("./lib/app"), { Creator } = require("./lib/creator");
-const NAME = { 0: "Feminine", 1: "Neutral", 2: "Masculine" }, CORPUS = JSON.parse(fs.readFileSync(path.join(__dirname, "corpus", "creator-sequences.json"), "utf8")).sequences;
+const { test, expect, wire } = require("../lib/app"), { Creator } = require("../lib/creator-filter");
+const NAME = { 0: "Feminine", 1: "Neutral", 2: "Masculine" }, CORPUS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "corpus", "creator-filter-sequences.json"), "utf8")).sequences;
 
 /** the invariants. `m` is the model (what the sequence has asked for so far); everything else is read from the page the player sees */
 async function invariants(c, m, after) {
