@@ -18,6 +18,21 @@ fs.mkdirSync(out,{recursive:true});
   if(requirePainted)assert.ok(result.painted>0,label+": no painted portraits");
   await page.screenshot({path:path.join(out,label+".png")});
  };
+ const checkMissing=async(selector,label)=>{
+  const loc=page.locator(selector).first();
+  await loc.waitFor({state:"visible"});
+  const result=await loc.evaluate(async(img)=>{
+   const parent=img.parentElement, count=parent.querySelectorAll("svg.pf-fallback").length;
+   img.loading="eager";
+   img.src="assets/portraits/__qa_missing_portrait__.webp";
+   await new Promise((resolve,reject)=>{
+    let tries=0;function check(){if(!img.isConnected)return resolve();if(++tries>180)return reject(Error("missing image was not replaced"));requestAnimationFrame(check)}check();
+   });
+   return {replaced:!img.isConnected,drawn:parent.querySelectorAll("svg.pf-fallback").length===count+1};
+  });
+  assert.deepEqual(result,{replaced:true,drawn:true},label);
+  observations.push({label,...result});
+ };
  try {
   await page.goto(pathToFileURL(path.join(root,"index.html")).href);
   assert.equal(await page.evaluate(()=>PFL.length),12);
@@ -26,6 +41,7 @@ fs.mkdirSync(out,{recursive:true});
   await page.click("#wnext");
   await page.locator("#pfg .pfo").first().waitFor();
   await checkImages("01-creator-painted");
+  await checkMissing("#pfg img.pf","creator missing-file recovery");
   const before=await page.locator("#pfg .pfo").evaluateAll(es=>es.map(e=>e.dataset.v));
   const opposite=await page.evaluate(()=>NG.app.sk>=4?0:7);
   await page.click('[data-g="sk"][data-v="'+opposite+'"]');
@@ -42,6 +58,8 @@ fs.mkdirSync(out,{recursive:true});
   await page.locator("button.nv").first().waitFor();
   assert.equal(await page.evaluate(()=>G.me.app.pid),picked,"career lost chosen identity");
   await checkImages("03-office-painted");
+  await checkMissing("img.pf","office missing-file recovery");
+  assert.equal(await page.evaluate(()=>G.me.app.pid),picked,"missing file changed identity");
   const ageFiles=await page.evaluate(()=>[28,42,57,72,85].map(agx=>pfFile({...G.me,agx})));
   assert.deepEqual(ageFiles,"abcde".split("").map(x=>picked+x),"five stages must use one identity");
   const saved=await page.evaluate(()=>{const s=saveText();loadText(s);render();return G.me.app.pid});
