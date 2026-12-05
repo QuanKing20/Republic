@@ -196,3 +196,31 @@ html,body{overflow-x:hidden}
 .road .rf{margin-top:6px;border-top:1px solid #223046;padding-top:6px}
 .doc .road,.paper .road{background:rgba(0,0,0,.04);border-color:#c9bfa0}.doc .road .rv,.paper .road .rv{color:#2b2418}
 .road .rn{margin:2px 0 8px;font-size:13px;color:#e6c878;line-height:1.45}.doc .road .rn,.paper .road .rn{color:#7a5a12}
+
+/* Career setup: the political landscape of the world you would start in (read from the real preview, never decorative). */
+.fgrid .opt .wpl{display:block;margin-top:8px;padding-top:7px;border-top:1px solid rgba(201,162,78,.28);color:#d8c690;font-size:12px;line-height:1.45}
+.wpc{margin:14px 0;padding:14px 16px;border:1px solid #6b5a38;border-radius:4px;background:linear-gradient(#1a1912,#12110c);box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.wpc .kk{font:700 11px/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#d5bb7f;margin:0 0 10px}.wpc .kk small{letter-spacing:.04em;text-transform:none;font-weight:400}
+.wph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:12px}.wph>div small{display:block;color:#9aa7ba;font-size:11.5px}.wph>div b{display:block;font:600 17px/1.25 var(--serif);color:#f0e8d0;margin:2px 0}
+.wpb{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:10px;align-items:center;margin:5px 0;font-size:12.5px;color:#b9bec5}.wpb b{text-align:right;color:#e8dcb8;font-variant-numeric:tabular-nums}
+.wpb .bar2{display:flex;height:10px;background:#0d0b07;border:1px solid #3a3320;border-radius:2px;overflow:hidden}.wpb .bar2 i{position:static;display:block;height:100%;border-radius:0}.wpb .bar2 .d{background:#5d8fd4}.wpb .bar2 .r{background:#d0605a;margin-left:auto}
+@media(max-width:620px){.wph{grid-template-columns:1fr}.wpb{grid-template-columns:100px minmax(0,1fr) 48px}}
+.fgrid .stat3{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Main menu as a career hub: the latest career is a matted portrait card, the menu sits beside it. */
+.mn.hub{align-items:center}
+.hbox{position:relative;z-index:2;width:min(1100px,94vw);display:flex;flex-direction:column;gap:22px}
+.hhd{display:flex;align-items:center;gap:18px}.hhd .seal{width:58px;height:58px;flex:none}.hhd h1{font-size:clamp(30px,4vw,46px);margin:0;letter-spacing:.22em}.hhd .tag-l{margin:2px 0 0;font-size:16px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:28px;align-items:start}
+.hc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;padding:22px;border:1px solid #6b5a38;border-radius:4px;background:linear-gradient(rgba(26,25,18,.94),rgba(16,15,10,.94));box-shadow:0 18px 50px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.hcp img.pt,.hcp svg.pt{border:5px solid transparent;border-image:linear-gradient(135deg,#f0d68e,#8c6c25 50%,#e0bd66) 1;border-radius:0;box-shadow:0 10px 28px rgba(0,0,0,.6)}
+.hck{font:700 11px/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:#d5bb7f;margin-bottom:8px}
+.hct h2{font:600 clamp(26px,3vw,36px)/1.1 var(--serif);margin:0 0 4px;color:#f6efdc}.hco{margin:0 0 12px;color:#bfae86;font-size:15px}
+.hcf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:0 0 16px}.hcf>div{border-top:1px solid #3a3320;padding-top:6px}.hcf dt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8f8566}.hcf dd{margin:2px 0 0;color:#ece3c8;font-weight:600;font-size:14px}
+.hca{display:flex;gap:10px;flex-wrap:wrap}
+.hco2{margin-top:16px;display:grid;gap:8px}.hcs{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 12px;background:rgba(10,15,24,.72);border:1px solid #2d3b52;border-radius:8px;color:var(--tx);font-weight:400}
+.hcs span{flex:1;min-width:0}.hcs b{display:block;font-weight:600}.hcs small{display:block;opacity:.75}.hcs i{font:700 10.5px var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#c9a24e;font-style:normal}.hcs:hover{border-color:#c9a24e}.hcs.bad{opacity:.7}
+.hce{margin-top:16px;color:#d8c690;font-style:italic}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.mn.hub{align-items:flex-start;overflow:auto}}
+@media(max-width:560px){.hc{grid-template-columns:1fr;justify-items:center;text-align:center}.hcf{text-align:left}.hca{justify-content:center}.hhd{flex-direction:column;text-align:center}}
+@media(max-width:900px){.mn.hub{height:100vh;overflow-y:auto;padding:22px 0 56px}.mn.hub .ver{position:static;padding:18px 16px 0;text-align:center}.mn.hub .hbox{margin:0 auto}}
