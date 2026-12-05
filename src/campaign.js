@@ -5,29 +5,29 @@ const SCL={seat:1,ss:1.5,ush:2.5,uss:4,gov:4,pres:15},KN={seat:"State legislativ
 const pool=()=>G.pool||(G.pool={}),Y0=()=>2027+Math.floor(G.n.q/4),sgn=p=>p=="D"?1:-1,kn=k=>k=="seat"?"legislative seat":KN[k],PN=p=>p=="D"?"Democratic":p=="R"?"Republican":"Independent";
 // ---- identities
 function tierOf(m){const c=chOf(m);return m.now=="President"?3:m.now=="Governor"?2:c=="USS"?2:c=="SS"||c=="USH"?1:0}
-function retire(m,how,t,now){if(!m||m.P||!m.id)return;m.hi=Math.max(m.hi||0,tierOf(m),now=="Governor"?2:now=="President"?3:0);m.lv=chOf(m)||m.lv;m.out={q:G.n.q,how};if(now)m.now=now;else delete m.now;pool()[m.id]=m;chron(m,t||how);IX=null}
+function retire(m,how,t,now){if(!m||m.P||!m.id)return;if(typeof mdEvent=="function")mdEvent(m,how,chOf(m));m.hi=Math.max(m.hi||0,tierOf(m),now=="Governor"?2:now=="President"?3:0);m.lv=chOf(m)||m.lv;m.out={q:G.n.q,how};if(now)m.now=now;else delete m.now;pool()[m.id]=m;chron(m,t||how);IX=null}
 function reinstate(m){delete pool()[m.id];delete m.out;delete m.now;IX=null;return m}
 function mkExec(now,p,dl){const e=Object.assign(nmem(dl,p),{now,yrs:2+Math.floor(rnd()*6),tm:1,amb:.55+rnd()*.4,hi:now=="President"?3:2});pool()[e.id]=e;return e}
 function heir(o,ch){const ap=ch=='USS'&&o.st==G.home&&G.gov&&G.gov!==o&&!G.gov.P?G.gov.p:o.p,f=freshFor(ch,o.dl,ap);if(ap!=o.p)f.appt=1;if(o.st!==undefined)f.st=o.st;if(o.dist!==undefined)f.dist=o.dist;if(o.cls!==undefined)f.cls=o.cls;return f}
 function freshFor(ch,dl,p){return ch=="SH"?Object.assign(mem(h0(),G.pid++,p,{...distBuild(h0().lean,1,G.home)[0],dl}),{dl,yrs:0,q:.25+rnd()*.6}):Object.assign(nmem(dl,p),{yrs:0,q:.25+rnd()*.6,ideo:ideoFor(p||(dl>0?"D":"R"),dl)})}
-function enthrone(w,now){const c=chOf(w);if(c){const L=members(c),j=L.indexOf(w);if(j>=0)L[j]=heir(w,c)}w.lv=c||w.lv;w.hi=Math.max(w.hi||0,now=="President"?3:2);w.now=now;delete w.out;pool()[w.id]=w;IX=null}
+function enthrone(w,now){/* by identity first, then by id: a copy of the person (a story copy, a saved-game relink) must still leave the seat they held */let c=chOf(w);if(!c&&w.id)c=CHALL.find(x=>members(x).some(o=>o.id===w.id))||"";if(c){const L=members(c);let j=L.indexOf(w);if(j<0)j=L.findIndex(o=>o.id===w.id);if(j>=0)L[j]=heir(L[j],c)}w.lv=c||w.lv;w.hi=Math.max(w.hi||0,now=="President"?3:2);w.now=now;delete w.out;pool()[w.id]=w;IX=null}
 function prunePool(){const p=pool(),keep=m=>(m.hi||0)>=2||m.now||(m.mem||[]).some(e=>Math.abs(e.w)>1)||m.rv;for(const id in p){const m=p[id];if(m.out&&m.out.q<G.n.q-28&&!keep(m)){m.mem=[];m.pz=1;if(m.car&&m.car.length>3)m.car=m.car.slice(-3)}} // people keep one id for life: long-retired ones are shrunk, never deleted
  IX=null;CHALL.forEach(c=>members(c).forEach(m=>{if(m.fd!=null&&!who(m.fd))delete m.fd}))}
 const former=()=>Object.values(pool()).filter(m=>m.out&&!m.now&&m.out.how!="candidate"&&m.out.how!="outsider").sort((a,b)=>(b.hi||0)-(a.hi||0)||b.out.q-a.out.q);
-function comebacks(p,ch,st){return Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.amb>.45&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==FEDQ(ch)&&(!FEDQ(ch)||m.st==st)&&m.mv!=Y0()).sort((a,b)=>b.amb-a.amb||a.id-b.id)}
+function comebacks(p,ch,st){return Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&mdWants(m,MDCH[ch]||ch)&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==FEDQ(ch)&&(!FEDQ(ch)||m.st==st)&&m.mv!=Y0()).sort((a,b)=>b.amb-a.amb||a.id-b.id)}
 const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+m.amb*.5+(m.cash||30)/100+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
 // ---- NPC chamber elections: incumbents retire, face named challengers (some are comebacks), open seats are decided in primaries
 function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}
 function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out,home=s.st==G.home;
  const low=ch=="SS"?[["SH",G.leg]]:ch=="USH"&&home?[["SH",G.leg],["SS",G.sen]]:ch=="USS"&&home?[["USH",G.USH.filter(m=>m.st==G.home)],["SS",G.sen]]:[];
- for(const[lc,L]of low){const q=L.filter(m=>!bad(m)&&m.p==p&&m.obj.k=="higher"&&m.yrs>=2).sort((a,b)=>b.amb*(1+b.yrs/10)-a.amb*(1+a.yrs/10)||a.id-b.id)[0];if(q){q.q=q.q||.4+q.amb*.4;c.push({w:q,from:{ch:lc}})}}
+ for(const[lc,L]of low){const q=L.filter(m=>!bad(m)&&m.p==p&&m.yrs>=2&&mdWants(m,MDCH[ch])&&eligible(m,MDCH[ch])).sort((a,b)=>b.amb*(1+b.yrs/10)-a.amb*(1+a.yrs/10)||a.id-b.id)[0];if(q){q.q=q.q||.4+q.amb*.4;c.push({w:q,from:{ch:lc}})}}
  const cb=comebacks(p,ch,s.st);if(cb.length&&rnd()<.3){cb[0].q=.45+cb[0].amb*.4;c.push({w:cb[0],back:1})}
  c.push({w:freshFor(ch,s.dl,p)});if(rnd()<.5)c.push({w:freshFor(ch,s.dl,p)});
  return c.map(x=>[x,primScore(x.w,p)]).sort((a,b)=>b[1]-a[1])[0][0]}
 function seatIn(M,i,w,s,ch){const o=w.w;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0)L[j]=heir(o,w.from.ch);chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
  if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=Object.assign(o,s);chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`)}
 function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let ret=0,def=0,back=0,up=0;
- for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=cl(.011*Math.max(0,m.yrs-4)+(1-m.amb)*.05+(m.sc?.1:0),0,.3),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
+ for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=mdRetire(m),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
   if(rnd()<pr){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;
    retire(m,"retired",`Retired from the ${CHN[ch]}`);ret++;seatIn(M,i,w,s,ch);if(w.w.p!=m.p)t[w.w.p]++;if(w.from)up++;if(w.back)back++;
    if(m.yrs>=8||lead)ev.push([lead?`${m.nm}, ${CHN[ch]} leader, steps aside`:m.yrs>=20?`${m.nm} ends a ${m.yrs}-year career in the ${CHN[ch]}`:[`${m.nm} retires`,`${m.nm} will not seek re-election`,`${m.nm} retires from the ${CHN[ch]}`,`${m.nm} calls it a career after ${m.yrs} years`][Math.floor(hn(m.id,G.n.q)*4)],`${m.nm} (${m.p}), ${m.yrs} years in the ${CHN[ch]}${lead?" and a party leader":""}, does not seek re-election. ${w.w.nm} (${w.w.p}) wins the open seat${w.from?`, moving up from the ${CHN[w.from.ch]}`:w.back?" in a comeback":""}.`]);continue}
@@ -44,21 +44,24 @@ function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor"
  alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null}
 // eligibility: constitutional age, executive term limits (two terms as governor in a row; two elected presidential terms for life), one executive office at a time
 const MINAGE={seat:21,ss:25,ush:25,uss:30,gov:30,pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
-function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);const age=ageOf(m);if(age<MINAGE[k])return false;
+// Governors' terms (Ballotpedia, "States with gubernatorial term limits", read 2026-12-04): thirteen states set no limit; the others limit consecutive terms, which the game
+// simplifies to two in a row everywhere (docs/research/candidacy.md). The same rule applies to the player and to every NPC governor.
+const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA","WI"]),govCap=st=>GVNL.has(st)?99:2;
+function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;
  if(k=="pres"){if((m.pt||0)>=2||(m===G.prs&&(m.tm||1)>=2))return false}
- if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=2)return false;if(m.now=="Governor"&&m!==G.gov)return false}
+ if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false}
  return true}
 function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE[k]} to run for ${kn(k)}`;
  if(k=="pres"&&(me.pt||0)>=2)return"the Twenty-Second Amendment bars a third presidential term";
  if(k=="pres"&&G.off==2&&(me.tm||1)>=2)return"you have served two terms as President";
- if(k=="gov"&&G.off==1&&(me.tm||1)>=2)return"your state limits governors to two consecutive terms";
+ if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return"your state limits governors to two consecutive terms";
  if(k=="gov"&&G.off==2)return"a sitting President cannot also be governor";return""}
 function hopeScore(m){return m.amb*(1+m.yrs/10)+(m.hi||0)*.4+(m.cash||30)/120-(m.sc?.6:0)}
 function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&eligible(x,k))out.push(x)};
- if(k=="gov"){[...G.leg,...G.sen,...G.USH.filter(m=>m.st==G.home),...G.USS.filter(m=>m.st==G.home)].forEach(m=>{if(m.amb>.55&&m.yrs>=3)add(m)})}
- else{G.USS.forEach(m=>{if(m.amb>.62&&m.yrs>=4)add(m)});add(G.gov)}
+ if(k=="gov"){[...G.leg,...G.sen,...G.USH.filter(m=>m.st==G.home),...G.USS.filter(m=>m.st==G.home)].forEach(m=>{if(m.yrs>=3&&mdWants(m,"gov"))add(m)})}
+ else{G.USS.forEach(m=>{if(m.yrs>=4&&mdWants(m,k))add(m)});add(G.gov)}
  Object.values(pool()).forEach(m=>{if(m.p==p&&m.amb>.5&&(k=="pres"?(m.hi||0)>=2:(m.hi||0)>=1||m.yrs>=3)&&!(m.out&&m.out.q>=G.n.q-1))add(m)});
- if(k=="gov"&&out.some(m=>m===G.gov)&&(G.gov.tm||1)>=2)out.splice(out.indexOf(G.gov),1);
+ if(k=="gov"&&out.some(m=>m===G.gov)&&(G.gov.tm||1)>=govCap(G.home))out.splice(out.indexOf(G.gov),1);
  out.sort((a,b)=>hopeScore(b)-hopeScore(a)||a.id-b.id);const l=out.slice(0,n);
  while(generate&&l.length<2){const o=Object.assign(nmem(k=="gov"?G.S[G.home].lean:0,p),{yrs:3+Math.floor(rnd()*8),hi:k=="pres"?2:0,amb:.6+rnd()*.35,out:{q:G.n.q-8,how:"outsider"},lv:"USS",st:k=="pres"?pick(Object.keys(G.S).filter(s=>s!=G.home)):undefined,q:.4+rnd()*.5});
   o.job=k=="pres"?pick(["governor of "+(o.st||"Texas"),"senator from "+(o.st||"Ohio"),"former cabinet secretary","billionaire businessperson","big-city mayor"]):pick(["mayor of "+pick([TOWN(),TOWN()]),"county executive","business owner","state attorney"]);pool()[o.id]=o;l.push(o)}

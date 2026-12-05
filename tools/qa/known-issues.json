@@ -10,24 +10,8 @@
    "id": "BL-012"
   },
   {
-   "check": "gui.dialog",
-   "id": "BL-013"
-  },
-  {
-   "check": "gui.no-name",
-   "id": "BL-013"
-  },
-  {
-   "check": "gui.focus-ring",
-   "id": "BL-014"
-  },
-  {
    "check": "gui.tooltip",
    "id": "BL-015"
-  },
-  {
-   "check": "gui.clipped",
-   "id": "BL-016"
   },
   {
    "check": "gui.duplicate-id",
@@ -46,31 +30,8 @@
    "id": "BL-019"
   },
   {
-   "check": "gui.dialog-focus",
-   "id": "BL-013"
-  },
-  {
    "check": "mem.premature",
    "id": "BL-020"
-  },
-  {
-   "check": "pos.unique",
-   "key": "multi:S",
-   "id": "BL-022"
-  },
-  {
-   "check": "pos.player-seat",
-   "id": "BL-022"
-  },
-  {
-   "check": "leg.committees",
-   "key": "mem-dup",
-   "id": "BL-022"
-  },
-  {
-   "check": "ct.bench",
-   "key": "also-",
-   "id": "BL-024"
   },
   {
    "check": "ct.cases",
@@ -81,33 +42,6 @@
    "check": "disp.stale",
    "key": "past:",
    "id": "BL-026"
-  },
-  {
-   "check": "pos.eligible",
-   "key": "gov-terms",
-   "id": "BL-027"
-  },
-  {
-   "check": "save.roundtrip",
-   "id": "BL-028"
-  },
-  {
-   "check": "disp.render-pure",
-   "id": "BL-029"
-  },
-  {
-   "check": "leg.duplicate-bills",
-   "id": "BL-030"
-  },
-  {
-   "check": "pos.unique",
-   "key": "multi:USH+President",
-   "id": "BL-031"
-  },
-  {
-   "check": "prop.career-sound",
-   "key": "career-sound|check leg.bill-state",
-   "id": "BL-032"
   }
  ]
 }

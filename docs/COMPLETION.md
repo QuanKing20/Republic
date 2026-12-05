@@ -79,3 +79,10 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Odd-year state elections (KY, LA, MS, NJ, VA) | Done; Louisiana's primary system and Kentucky's legislature schedule are documented simplifications |
 | Calendar and ballot-access verification | Partly done: see `docs/research/state-calendars.md` "Open work" |
 | Portrait realism | Improved (nose, lips); still a painted vector style |
+
+## NPC decision architecture (2026-12-04)
+| Item | State |
+|---|---|
+| Utility-based ambition (explainable terms), stepping-stone ladder, persistent goals and comeback goals, utility-driven retirement | Done: `src/mind.js`, `tests/mind.test.js`, `docs/research/npc-decision.md` |
+| Rivalry from shared ambition (feuds), goal-driven favor trading (`mdRival`, `mdTie`) | Done (slice 2) |
+| Event reactions beyond defeat (scandal, vacancy, crises), governor agenda from goals, coalition formation across caucuses | Open (slice 3) |

@@ -69,6 +69,9 @@ playthrough), **Partial** (works, with known gaps listed in COMPLETION.md), **Pr
 | Graphical playtests and audits | Playwright runs with screenshots; interface audit | `tools/playtest*.js`, `tools/qa-*.js`, `tools/audit-m16.js` |
 | Packaging | Offline zip with no build step | `tools/package.js` |
 
+## NPC careers
+- NPC politicians hold persistent goals, weigh each next office by a named-term utility, climb through realistic stepping stones, retire for reasons, plan comebacks after defeat, feud with rivals for the same office and trade favors according to their goals (`src/mind.js`). The People dossier states each person's aim in plain words.
+
 ## Planned (not in the game)
 - AI-painted portrait library integrated with save persistence and identity-preserving ageing.
 - Deeper committee proceedings (readings, motions, calendars): see "Bill procedure and committees" in COMPLETION.md.

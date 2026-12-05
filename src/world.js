@@ -32,7 +32,7 @@ function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{gr
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
   const cand=M.filter(m=>!m.P&&m.id!=sp.id&&!(b.cmt&&b.cmt[m.id])).map(m=>({m,v:V(m,bb)})).filter(x=>x.v<.15&&x.v>-.7).sort((a,c)=>c.v-a.v).slice(0,5);if(!cand.length)continue;
-  const pick1=cand[Math.floor(hs(b.id,G.n.q)*cand.length)],c=pick1.m,close=(c.p==sp.p?.25:-.15)+(c.fac==sp.fac?.2:0)+(b.ag!=null?.3-.18*Math.abs(posOf(c)[b.ag]-posOf(sp)[b.ag]):0)+(c.al==sp.id||sp.al==c.id?.3:0)+(c.int-.5)*.1;
+  const pick1=cand[Math.floor(hs(b.id,G.n.q)*cand.length)],c=pick1.m,close=(c.p==sp.p?.25:-.15)+(c.fac==sp.fac?.2:0)+(b.ag!=null?.3-.18*Math.abs(posOf(c)[b.ag]-posOf(sp)[b.ag]):0)+(c.al==sp.id||sp.al==c.id?.3:0)+(c.int-.5)*.1+mdTie(c,sp)[0];
   if(hs(c.id,b.id+G.n.q)<.45+close){b.cmt=b.cmt||{};b.cmt[c.id]=1;n++;const owed=G.fav.find(f=>f.c==sp.id&&f.d==c.id);
    if(owed){G.fav.splice(G.fav.indexOf(owed),1);buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
    else{G.fav.push({c:c.id,d:sp.id,q:G.n.q});if(G.fav.length>60)G.fav.shift();buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}}}
@@ -44,7 +44,7 @@ function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{gr
  // 3) feuds between rival members; they last and cost each other votes
  G.fd=G.fd||[];G.fd=G.fd.filter(f=>G.n.q-f.q<12&&who(f.a)&&who(f.b));
  if(G.fd.length<3&&hs(G.n.q,77)<.22){const ch=CHALL[Math.floor(hs(G.n.q,78)*4)];const M=members(ch).filter(m=>!m.P&&m.amb>.55&&m.fd==null);const a=M[Math.floor(hs(G.n.q,79)*M.length)];
-  if(a){const b2=M.filter(o=>o!==a&&o.fac!=a.fac&&(o.p!=a.p||Math.abs(o.ideo-a.ideo)>.35)).sort((x,y)=>hs(x.id,G.n.q)-hs(y.id,G.n.q))[0];
+  if(a){const rv=mdRival(a),b2=rv?rv.o:M.filter(o=>o!==a&&o.fac!=a.fac&&(o.p!=a.p||Math.abs(o.ideo-a.ideo)>.35)).sort((x,y)=>hs(x.id,G.n.q)-hs(y.id,G.n.q))[0];
    if(b2){a.fd=b2.id;b2.fd=a.id;G.fd.push({a:a.id,b:b2.id,q:G.n.q});chron(a,`Feud with ${b2.nm}`);chron(b2,`Feud with ${a.nm}`);buzz("feud",`${nm2(a)} and ${nm2(b2)} are feuding over ${CATS[a.cat]}. Expect them to vote against each other’s bills.`,[a.id,b2.id]);
     news(`${a.nm} and ${b2.nm} clash`,`The ${CHN[ch]} members, ${a.p==b2.p?"both "+a.p+" but of rival wings":a.p+" and "+b2.p}, are in a public feud over ${CATS[a.cat]}. Colleagues say it is now personal.`)}}}
  for(const m of CHALL.flatMap(members))if(m.fd!=null&&!G.fd.some(f=>f.a==m.id||f.b==m.id))m.fd=null}

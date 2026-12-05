@@ -1,0 +1,78 @@
+// NPC decision architecture (src/mind.js): explainable utility, stepping stones, persistent goals, constraints, determinism and cost.
+const test = require("node:test"), assert = require("node:assert/strict");
+const { newGame } = require("./harness.js");
+const game = (sd = 31) => { const g = newGame("OH", "D", sd); g.run("render=function(){};lbills=function(){}"); return g; };
+test("a decision is a sum of named terms and is the same every time it is asked", () => {
+  const g = game(); const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=members('SH').filter(x=>!x.P).sort((a,b)=>b.amb-a.amb)[0];m.yrs=6;const a=mdUtil(m,'ush'),b=mdUtil(m,'ush');return{a,b,sum:a.T.reduce((x,t)=>x+t[1],0),amb:m.amb}})())`));
+  assert.deepEqual(r.a, r.b); assert.ok(Math.abs(r.sum - r.a.u) < 0.02, "u is the sum of its terms"); assert.ok(r.a.T.length >= 5 && r.a.T.every(t => typeof t[0] == "string" && t[0].length > 3 && Number.isFinite(t[1])));
+});
+test("people aim only at realistic next rungs: nobody jumps from a state House seat to the presidency", () => {
+  const g = game(); const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=members('SH').filter(x=>!x.P).sort((a,b)=>b.amb-a.amb)[0];m.amb=1;m.yrs=8;return{pres:mdUtil(m,'pres').u,uss:mdUtil(m,'uss').u,ush:mdUtil(m,'ush').u>0,plan:mdPlan(m).map(s=>s.k),best:mdBest(m).k}})())`));
+  assert.equal(r.pres, -99); assert.equal(r.uss, -99); assert.equal(r.ush, true); assert.ok(["ss", "ush"].includes(r.best)); assert.ok(r.plan.length >= 1 && !r.plan.includes("pres"));
+});
+test("ambition raises the appetite for office, caution lowers it, and an old member has less career left to spend", () => {
+  const g = game(); const u = JSON.parse(g.run(`JSON.stringify((()=>{const m=members('USH').filter(x=>!x.P)[0];m.yrs=8;m.sc=0;m.hi=0;const f=(o)=>mdUtil({...m,...o},'uss').u;return{lo:f({amb:.45}),hi:f({amb:1}),bold:f({amb:.8,rsk:.9}),shy:f({amb:.8,rsk:.1}),young:f({amb:.8,yrs:8,id:1}),scandal:f({amb:.8,sc:1}),base:f({amb:.8})}})())`));
+  assert.ok(u.hi > u.lo + 0.4, `ambition: ${u.lo} -> ${u.hi}`); assert.ok(u.bold > u.shy, `risk appetite: ${u.shy} -> ${u.bold}`); assert.ok(u.scandal < u.base, "a scandal at home dampens ambition");
+});
+test("age shrinks the appetite for a long climb", () => {
+  const g = game(); const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=members('USH').filter(x=>!x.P)[0];m.amb=.9;const f=y=>mdUtil({...m,yrs:y},'uss').u;return{younger:f(6),older:f(40)}})())`));
+  assert.ok(r.older < r.younger, JSON.stringify(r));
+});
+test("a defeat leaves a persistent comeback goal that fades, and it raises the wish to return", () => {
+  const g = game(); const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=members('SS').filter(x=>!x.P&&x.amb>.6)[0];const before=mdUtil({...m,now:null},'ss',{any:1}).u;retire(m,'defeated','Lost the State Senate seat');const goal=m.gl.map(x=>x.k+':'+x.t);
+    const M=members('SS');M.splice(M.indexOf(m),1);IX=null;const out=mdRank(m),after=mdUtil(m,'ss').u,why=mdWhy(m);G.n.q+=21;return{goal,out,after,why,gone:!mdGoals(m).some(x=>x.k=='comeback'),before}})())`));
+  assert.deepEqual(r.goal, ["comeback:ss"]); assert.equal(r.out, 0); assert.match(r.why, /wants to win back the state Senate/); assert.ok(r.gone, "the goal fades after five years");
+});
+test("law and ability still decide who may run: ineligible people never become candidates, and the player is never given a free pass", () => {
+  const g = game(); const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=G.USS.find(x=>!x.P);m.amb=1;m.yrs=-10;const age=ageOf(m);
+    return{age,e:eligible(m,'pres'),h:hopefuls('pres',m.p,60,false).includes(m),w:mdUtil(m,'pres').u,pl:mdWants(G.me,'gov'),minPres:MINAGE.pres,minUss:MINAGE.uss}})())`));
+  assert.ok(r.age < 35, "the test person is under the presidential minimum age: " + r.age);
+  assert.equal(r.e, false); assert.equal(r.h, false, "wanting it is not enough: the law excludes them");
+  assert.equal(r.pl, false, "the decision layer never acts for the player"); assert.equal(r.minPres, 35); assert.equal(r.minUss, 30);
+});
+test("a governor at the term limit of a limited state is not a candidate to succeed themself, and in an unlimited state the same governor may be", () => {
+  const g = game(); const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=G.gov;m.amb=1;m.tm=2;m.yrs=8;const a=hopefuls('gov',m.p,60,false).includes(m);const home=G.home;G.home='TX';const b=eligible(m,'gov');G.home=home;return{player:!!m.P,cap:govCap(G.home),limited:a,txEligible:b}})())`));
+  assert.equal(r.player, false); assert.equal(r.cap, 2); assert.equal(r.limited, false); assert.equal(r.txEligible, true);
+});
+test("asking never changes the world: no random numbers, no new people, no saved-state change", () => {
+  const g = game(33); for (let i = 0; i < 6; i++) g.run("tick()");
+  const s0 = g.run("JSON.stringify(G)"), r0 = g.run("(()=>{const a=rnd();return a})()");
+  const g2 = game(33); for (let i = 0; i < 6; i++) g2.run("tick()");
+  g2.run("(()=>{for(const c of CHALL)for(const m of members(c))if(!m.P){mdBest(m);mdPlan(m);mdWhy(m);mdAim(m);mdGoals(m);mdUtil(m,'gov',{any:1})}})()");
+  assert.equal(g2.run("JSON.stringify(G)"), s0, "state unchanged by reading decisions"); assert.equal(g2.run("rnd()"), r0, "random stream untouched");
+});
+test("deciding for every legislator costs little", () => {
+  const g = game(34); for (let i = 0; i < 4; i++) g.run("tick()");
+  const t = Date.now(); g.run("(()=>{for(let r=0;r<5;r++)for(const c of CHALL)for(const m of members(c))if(!m.P)mdBest(m)})()"); const ms = Date.now() - t, n = g.run("CHALL.reduce((a,c)=>a+members(c).length,0)");
+  assert.ok(n > 400, "chambers: " + n); assert.ok(ms < 400, `${n} members x5 took ${ms} ms`);
+});
+test("over twenty years people climb through the usual stepping stones and not from the bottom to the top", () => {
+  let climbs = 0;
+  for (const sd of [31, 32]) { const g = game(sd); for (let i = 0; i < 80; i++) g.run("tick()");
+    climbs += g.run("[...Object.values(pool()),...CHALL.flatMap(members)].reduce((a,m)=>a+((m.car||[]).filter(c=>/Moved up/.test(typeof c=='string'?c:(c.t||''))).length),0)");
+    assert.equal(g.run("[...Object.values(pool()),...CHALL.flatMap(members)].some(m=>(m.car||[]).some(c=>/Elected president/i.test(typeof c=='string'?c:(c.t||''))&&(m.car||[]).some(d=>/Elected to the State House/.test(typeof d=='string'?d:(d.t||''))&&!(m.car||[]).some(e=>/Governor|Senate|U\\.S\\. House/.test(typeof e=='string'?e:(e.t||''))))))"), false); }
+  assert.ok(climbs >= 8, "NPCs move up the ladder on their own: " + climbs);
+});
+test("rivals come from shared ambition: same party, same state, same target office, never the player, never already feuding", () => {
+  const g = game(3); for (let i = 0; i < 8; i++) g.run("tick()");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{let n=0,bad=[];for(const c of CHALL)for(const a of members(c)){if(a.P)continue;const v=mdRival(a);if(!v)continue;n++;const o=v.o,ba=mdBest(a),bo=mdBest(o);
+    if(o===a||o.P||o.p!=a.p||(o.st||G.home)!==(a.st||G.home)||o.fd!=null||!ba||!bo||ba.k!=bo.k||v.k!=ba.k)bad.push([a.nm,o.nm])}
+   return{n,bad}})())`));
+  assert.ok(r.n > 20, "rivalries exist among ambitious people: " + r.n); assert.deepEqual(r.bad, []);
+});
+test("feuds form deterministically, between members of the same chamber group who compete", () => {
+  const run = sd => { const g = game(sd); for (let i = 0; i < 60; i++) g.run("tick()"); return JSON.parse(g.run(`JSON.stringify(G.fd.map(f=>({a:f.a,b:f.b,q:f.q})))`)); };
+  const a = run(41), b = run(41);
+  assert.deepEqual(a, b, "same seed, same feuds");
+  assert.ok(a.length >= 1, "feuds form over 15 years: " + a.length);
+});
+test("deals follow goals: rivals for one office give each other nothing, an ambitious member courts a senior colleague, and asking changes nothing", () => {
+  const g = game(36); for (let i = 0; i < 6; i++) g.run("tick()");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const M=members('SH').filter(x=>!x.P);let riv=null,sen=null;
+   for(const a of M){const v=mdRival(a);if(v){riv=[a,v.o];break}}
+   const c=M.find(x=>!x.P&&(x.amb||0)>.6&&mdBest(x)==null);
+   const senior=M.filter(x=>x.p==M[0].p).sort((a,b)=>b.yrs-a.yrs)[0],jr=M.find(x=>x.p==senior.p&&x!==senior);jr.amb=.9;jr.yrs=0;senior.yrs=10;senior.loy=.8;senior.amb=.2;
+   const before=JSON.stringify(G);const t1=riv?mdTie(riv[0],riv[1]):null,t2=mdTie(jr,senior);return{t1,t2,same:before==JSON.stringify(G)}})())`));
+  assert.ok(r.t1 && r.t1[0] < 0 && /rivals/.test(r.t1[1]), "rivals: " + JSON.stringify(r.t1));
+  assert.ok(r.t2[0] > 0 && r.t2[1].length > 5, "an ambitious junior courts a senior: " + JSON.stringify(r.t2)); assert.ok(r.same);
+});
