@@ -71,6 +71,7 @@ function V(m,b,out){const x=bx(b),sp=b.sp;_v=0;_o=out||null;
  if(sp.id==0){add("sponsor",.005*m.rel+(m.p==sp.p?.3*m.loy:-.1*m.loy),m.rel<-10?"their strained relationship with you":m.rel>10?"their trust in you":"party ties to you");const w=word();if(w<.45)add("word",(w-.5)*.8,"your record of broken commitments")}
  else add("sponsor",(m.p==sp.p?.25:-.25)*(.5+m.loy/2)*(m.aff=="I"?.35:1),m.p==sp.p?"loyalty to the sponsor’s party":"party opposition");
  if(m.id==sp.id)add("author",1,"authorship");
+ if(b.cos&&b.cos.length)cosTerm(m,b,sp,add);
  if(b.req&&G.me&&sp.id!=0){const xp=G.me.p==m.p;add("executive",.006*cl(m.rel||0,-60,60)+(xp?.12*m.loy:-.08*m.loy),()=>(m.rel||0)<-10?`their poor standing with the ${b.lvl=="F"?"President":"Governor"}`:(m.rel||0)>10?`their trust in the ${b.lvl=="F"?"President":"Governor"}`:`${xp?"loyalty to":"distance from"} the ${b.lvl=="F"?"President":"Governor"}’s administration`)}
  if(b.vt&&G.me&&m.p==G.me.p&&sp.id!=0&&!b.req)add("veto",-.55*(.35+.65*m.loy),()=>`the ${b.lvl=="F"?"President":"Governor"}’s veto threat`);
  if(x.iss.has(m.cat))add("issue",.25,()=>`it addresses ${CATS[m.cat]}, the concern in their district`);
@@ -220,6 +221,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
  else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
  else if(it.k=="vote"){if(oid=="y"||oid=="n"||oid=="p")G.act["v"+it.bill]=oid=="y"?1:oid=="p"?2:0;done(oid=="auto"?"You left it to your own judgment.":`You decided to vote ${oid=="y"?"Yea":oid=="p"?"Present":"Nay"}.`)}
  else if(it.k=="ask"){
+  if(it.sub=="mentee")return wrMentee(it,oid,m,done);
   if(oid=="yes"){if(it.sub=="trade"&&b){mkDeal({k:"trade",by:"me",mid:m.id,bill:b.id,t:`vote for ${b.t}`,side:1});remember(m,"help",3,`you agreed to back their ${b.t}`,b.id);done(`You promised to vote for ${b.t}.`)}
     else if(it.sub=="endorse"){mkDeal({k:"endorse",by:"me",mid:m.id,t:`endorse ${m.nm}`});remember(m,"help",5,"you endorsed their campaign",0);done("You endorsed them.")}}
   else if(oid=="swap"&&b){const mine=G.bills.filter(x=>x.sp.id==0&&x.st!="dead"&&x.st!="law"&&x.ch==b.ch).sort((p,q)=>V(m,bv(q,q.ver[q.ch]||q.p))-V(m,bv(p,p.ver[p.ch]||p.p)))[0];
