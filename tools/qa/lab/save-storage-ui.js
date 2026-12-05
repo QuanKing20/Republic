@@ -3,6 +3,15 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),{pathToFileURL}=require("node:url");
 const {chromium}=require("playwright"),{newGame}=require("../../../tests/harness");
 const ROOT=path.resolve(__dirname,"../../.."),URL=pathToFileURL(path.join(ROOT,"index.html")).href;
+// A multi-megabyte equality failure must identify the changed fields rather than dump the save.
+function compare(label,a,b){
+ if(a===b){console.log("STORAGE EXACT:",label,a.length);return}
+ const paths=[],groups={};let count=0;
+ function walk(x,y,p){if(Object.is(x,y))return;if(!x||!y||typeof x!=="object"||typeof y!=="object"){count++;const k=p.split(".").slice(0,3).join(".");groups[k]=(groups[k]||0)+1;if(paths.length<24)paths.push({path:p,beforeType:typeof x,afterType:typeof y,before:typeof x==="number"||typeof x==="boolean"?x:undefined,after:typeof y==="number"||typeof y==="boolean"?y:undefined});return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))walk(x[k],y[k],p+"."+k)}
+ walk(JSON.parse(a),JSON.parse(b),"save");
+ console.log("STORAGE DIFF:",JSON.stringify({label,bytesBefore:a.length,bytesAfter:b.length,semanticChanges:count,groups,paths}));
+ assert.ok(a===b,label+" differs: "+count+" semantic changes");
+}
 (async()=>{
  const g=newGame("OH","D",42);g.run("render=function(){}");for(let i=0;i<8;i++)g.run("tick(1)");
  const old=g.run("saveText()");for(let i=8;i<160;i++)g.run("tick(1)");const large=g.run("saveText()");
@@ -34,10 +43,18 @@ const ROOT=path.resolve(__dirname,"../../.."),URL=pathToFileURL(path.join(ROOT,"
   const queued=await p.evaluate(async()=>{const a=sv("A",1);tick(1);const b=sv("A",1);return Promise.all([a,b])});assert.deepEqual(queued,[true,true]);
   const latest=await p.evaluate(()=>saveText());assert.equal(await p.evaluate(()=>G.n.q),162);
   await p.evaluate(()=>{MN.on=1;MN.v="main";render()});await p.getByRole("button",{name:/Save and quit/}).click();await p.waitForFunction(()=>MN.v==="bye"&&!SB.busy);
-  assert.equal(await p.evaluate(()=>G),null);await ctx.close();ctx=null;
+  assert.equal(await p.evaluate(()=>G),null);
+  const persisted=await p.evaluate(async()=> (await SB.store.read("A")).text);
+  compare("live before quit vs committed on quit",latest,persisted);
+  await ctx.close();ctx=null;
   p=await start();await boot(p);
+  const reopened=await p.evaluate(async()=> (await SB.store.read("A")).text);
+  compare("committed bytes vs reopened bytes",persisted,reopened);
+  await p.evaluate(()=>{const real=loadText;globalThis.__loadProof=null;loadText=function(t){const ok=real(t);globalThis.__loadProof={ok,raw:saveText()};return ok}});
   await p.getByRole("button",{name:/Continue/}).click();await p.waitForFunction(()=>G&&G.n.q===162&&!SB.busy);
-  assert.equal(await p.evaluate(()=>saveText()),latest,"restart/load exact save");
+  const loaded=await p.evaluate(()=>__loadProof);assert.equal(loaded.ok,true);
+  compare("reopened bytes vs loadText result",reopened,loaded.raw);
+  compare("loadText result vs rendered career",loaded.raw,await p.evaluate(()=>saveText()));
   assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true,"legacy never overwritten");
   const m=await p.evaluate(()=>({quarter:G.n.q,people:Object.keys(G.pool||{}).length,slots:["A","1","2","3"].map(k=>!!slotMeta(k)),pending:SB.pending}));
   assert.deepEqual(m.slots,[true,true,true,false]);assert.equal(m.pending,0);assert.deepEqual(errors,[]);
