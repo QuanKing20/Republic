@@ -65,13 +65,15 @@ function sxStatus(s){if(!s.open)return{k:"outcome",lbl:"View outcome",stamp:"CLO
 function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=sxAskOf(s);if(!a||!a.opts.some(o=>!o.lock)||s.pend)return;s.pend=1;s.asked=1;s.acted=0;s.due=G.n.q+(a.dl==null?2:a.dl);s.urg=urg?1:0;
  const e=a.mid?{mid:a.mid}:{},it=post("sx",{key:"sx"+s.id+"-"+s.stg,sid:s.id,t:a.t,body:a.body,why:a.why,dl:a.dl==null?2:a.dl,opts:a.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]),pri:urg?3:1,...e});
  if(it&&urg&&!G.sx.halt)G.sx.halt={sid:s.id,t:a.t}}
+// choosing "Wait" means wait: the same stage does not ask again for three quarters (a new stage always may)
+function sxMuted(s){return !!(s.mute&&s.mute.stg==s.stg&&G.n.q<s.mute.q)}
 function sxDo(sid,oid){return sxRng(()=>sxDo0(sid,oid))}
 function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
  const res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[s.stg+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
  // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
  const nx=s.open?sxAskOf(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;
- if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
+ if(oid=="ign"||!more||!s.open||T.once){s.pend=0;if(oid=="ign")s.mute={stg:s.stg,q:G.n.q+4};if(it){it.st="done";it.res=res||o.l;it.end=G.n.q}}else if(it){it.opts=nx.opts.filter(o=>!o.lock).map(o=>({id:o.id,l:o.l})).concat([{id:"go",l:"Open the case file"}]);it.body=nx.body}
  msg=res||"";render();return res||o.l}
 // optional involvement in stories elsewhere: no inbox pressure, just a call or a statement if you want it
 function sxOther(sid,oid){return sxRng(()=>{const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||s.oth||G.off<0)return;const g=s.cast.g&&s.cast.g.id!=null?who(s.cast.g.id):sxGov(s.sc);
@@ -83,7 +85,7 @@ function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)retur
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;if(typeof pfAssign=="function")pfAssign();const q=G.n.q;
  govTick();bizTick();ooTick();crewTick();grTick();enTick();frTick();alTick();
- for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home)s.pend=0;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
+ for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home)s.pend=0;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length)&&!sxMuted(s))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
  if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
  intTick();chrTick();
  X.st=X.st.filter(s=>s.open||q-(s.end||0)<20);X.pr=X.pr.filter(p=>q-p.q<24)}

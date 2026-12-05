@@ -174,3 +174,13 @@ test("answering a whip notice with 'Talk to …' opens the negotiation with the 
    return{st:it.st,res:it.res,foc:G.foc==b.id,met:!!(G.met&&Object.keys(G.met).length)||G.cap<9}})())`));
   assert.equal(r.st, "done"); assert.match(r.res, /You went to speak with/); assert.ok(r.foc);
 });
+test("choosing 'Wait' on a story does not bring the same prompt back every quarter, and a new stage still asks", () => {
+  const g = game(47);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{G.home=G.home;sxInit();const k='housing';const t=STY.fed.mk('hou',.2);t.pend=0;sxAsk(t,0);
+   const first=G.inbox.filter(i=>i.k=='sx'&&i.sid==t.id).length;sxDo(t.id,'ign');
+   const seq=[];for(let q=0;q<4;q++){G.n.q++;sxTick();seq.push(G.inbox.filter(i=>i.k=='sx'&&i.sid==t.id).length)}
+   return{first,seq,s:t.mute&&t.mute.q-G.n.q}})())`));
+  assert.equal(r.first, 1);
+  assert.deepEqual(r.seq.slice(0, 3), [1, 1, 1], "no new prompt during the mute: " + r.seq);
+  assert.equal(r.seq[3], 2, "after the quiet period the question returns: " + r.seq);
+});
