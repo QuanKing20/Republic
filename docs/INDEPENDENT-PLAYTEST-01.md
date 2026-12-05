@@ -1,0 +1,20 @@
+# Independent ChatGPT playtest 01
+
+Game source pinned to main c7b435c562fd366e23ed7b38127bb34b685cc4bd. Review-only branch; no game source changes. Direct clone in ChatGPT runtime failed DNS; independent authored scripts executed on GitHub-hosted Linux and real Chromium, not Claude's planner. Natural careers use normal newGame and player action functions with no direct simulation state edits. Engine runs replace render with no-op while advancing; separate browser run exercises real UI. Controlled governor/president starts explicitly edit initial office. This is scripted exploratory testing, not a human enjoyment study.
+
+Evidence: https://github.com/QuanKing20/Republic/actions/runs/47484449208 and https://github.com/QuanKing20/Republic/actions/runs/47484578900 (both jobs completed successfully; the exploratory scripts record defects rather than treating every finding as a process failure).
+
+## Natural careers (extended run)
+- OH Republican citizen, seed 314, Morgan Ellis: 48 quarters, reached State Representative, final former official, 1 law, 5.75 service years, 1 ally, party leader standing -2.5, approval 34. Save loaded and was byte-identical twice.
+- PA Democrat officeholder, seed 271, Alex Rivera: 64 quarters, U.S. House q23, Governor q47, filed for presidency 2040, lost to Victor Moreno, retained governorship, re-elected 2042, filed again for 2044. Final q64: 7 laws, 16 years in office, 0 allies, party leadership standing -2.25, name recognition 95, approval 40. No natural presidential victory demonstrated. At q48 allies=84 and at q56=5, q64=0. Investigate whether decay, office transitions, membership turnover or another mechanism drives this loss; not proof of a specific root cause. Readiness is not a hard legal bar.
+- 112 natural quarters in the extended run, plus 16 explicitly controlled executive quarters. No recorded engine action exceptions. Controlled executive requests were filed; not proof of enactment or realistic executive election history.
+- The presidential path now reaches a real election, not just a controlled presidency. Preserve loss and recovery; do not guarantee success.
+
+## Save discrepancy
+PA governor's 4,476,376-byte save loaded but had 33 structured field differences. Examples: previously absent G.gov.amb, loy, rsk, yrs, cash, rel, mem, dst, eff, acc, app, age0, bg and nid appear after reload. Second save/load is identical. Potential canonicalization/relinking of a partial executive record to full player; verify object identity, actual outcomes and future deterministic replay before classifying as data corruption. Preserve initial and post-reload state in a targeted regression. Citizen save 3,156,943 bytes identical.
+
+## Actual Chromium interaction
+First run browser report has 25 completed actions, no page errors, 15 navigation screens. Wizard created private citizen; knock-door action consumed exactly one slot; advancing moved q0 to q1. Politician dossier and handbook opened and Escape closed them. Citizen analyzed a valid school spending provision but had no filing offices. Save/reload preserved state. At 420px document widths were 420 for Office, Executive and Elections. Downloaded and visually inspected real screenshot artifacts: fixed bottom action bar visibly cuts off the Advance a year button at narrow width despite document overflow test reporting false; top name is clipped. Test element bounds and visibility, not just scrollWidth; capture after transitions to assess contrast reliably. Desktop shows coherent dark/gold hierarchy but shipping portrait index remains empty and screenshots are not full aesthetic approval.
+
+## Merge state
+PR #46 portrait-preview passed but regression and quick QA failed due to law.ledger-null on the merged game (a placebo/no-provision law was judged Working in 2 of 8 worlds and Mixed in 5). Do not merge until core fixes this and updated branch passes. No test suppression. Existing Claude assignments remain; feed these new witnesses at the next safe checkpoint. No paid services, no changes to running portrait generation.
