@@ -9,10 +9,29 @@ concurrency:
   group: tests-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
+  regression:
+    name: Regression shard ${{ matrix.shard }}/2
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm test
+      - name: Run regression test shard
+        run: node --test --test-shard=${{ matrix.shard }}/2 "tests/*.test.js"
+  test:
+    # Preserve the existing stable check name. Both shards must pass.
+    needs: regression
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all regression shards
+        env:
+          SHARD_RESULT: ${{ needs.regression.result }}
+        run: test "$SHARD_RESULT" = success
