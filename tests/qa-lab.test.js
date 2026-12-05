@@ -172,8 +172,11 @@ test("portrait performance tool: arguments, limits and the report table", () => 
   const pp = require("../tools/qa/gui/portrait-perf");
   assert.deepEqual(pp.args(["--ids=300", "--missing", "--lib=/x"]), { ids: "300", missing: true, lib: "/x" });
   assert.ok(pp.LIMITS.renderMs > 0 && pp.LIMITS.brokenImages === 0, "a missing portrait file is never acceptable");
-  const rep = { kind: "synthetic", library: { ids: 2 }, tabs: { People: { faces: 34, drawnFaces: 37, renderPainted: 27, renderDrawn: 140, settlePainted: 49, settleDrawn: 34, broken: 3, scrollP95: 17, scrollP95Drawn: 20 } }, cold: { People: [] }, longTasks: { n: 0, worst: 0 }, heapMB: 16, findings: ["People: 3 broken portrait image(s)"] };
+  const rep = { kind: "synthetic", library: { ids: 2 }, tabs: { People: { faces: 34, drawnFaces: 37, renderPainted: 27, renderDrawn: 140, settlePainted: 49, settleDrawn: 34, broken: 3, scrollP95: 17, scrollP95Drawn: 20 } }, cold: { People: [] }, longTasks: { n: 0, worst: 0 }, heapMB: 16, requests: { failed: 4, expectedMissing: 4, unexpected: [] }, recovery: { failedLoads: 4, fallbackSvgs: 4, connectedBroken: 0 }, errors: [], quality: { minSourcePerDisplayPx: 7.4, decodedMBWorstScreen: 24 }, save: { kb: 900, saveMs: 7, loadMs: 21, sameIdentity: true }, findings: ["People: 3 broken portrait image(s)"] };
   const t = pp.table(rep); assert.match(t, /\| People \| 34 \(drawn 37\) \| 27 \/ 140 \|/); assert.match(t, /FINDINGS:\n- People: 3 broken/);
+  // three kinds of evidence stay apart: failed requests, recoveries (replaced images), and images still broken on screen
+  assert.match(t, /requests failed 4 \(4 expected: files this run removed\); recovered by drawn face 4 \(drawn fallbacks on screen: 4\); broken still visible 0; page errors 0/);
+  assert.match(t, /identity kept true/);
 });
 
 test("history: summaries compare by commit and report what appeared, resolved and changed", () => {

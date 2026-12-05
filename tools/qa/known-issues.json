@@ -37,6 +37,10 @@
    "check": "ct.cases",
    "key": "ref-law",
    "id": "BL-025"
+  },
+  {
+   "check": "law.ledger-null",
+   "id": "BL-036"
   }
  ]
 }
