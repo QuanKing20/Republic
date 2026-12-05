@@ -197,7 +197,9 @@ function mergeTwins(){const seen=new Map();for(const b of G.bills){if(!["committ
  if(!f){seen.set(k,b);continue}const keep=f.req&&!b.req?f:b.req&&!f.req?b:f.id<b.id?f:b,drop=keep===f?b:f;seen.set(k,keep);kill(drop,drop.ch,`Set aside: it became identical to ${keep.t} (bill ${keep.id}) already in the ${CHN[drop.ch]}, which the chamber took up instead.`)}}
 // ---- generation of ordinary legislative business
 // a bill identical to one already moving through the chamber (as introduced or as amended, including one that has passed and waits for the executive) adds nothing: no one files it
-function billDup(ch,P,skip){const key=provSig(P);return G.bills.some(b=>b!==skip&&b.ch==ch&&["committee","calendar","conference","exec"].includes(b.st)&&(provSig(b.p)==key||provSig((b.ver&&b.ver[b.ch])||b.p)==key))}
+const LIVE_ST=["committee","calendar","conference","exec"];
+function liveTwin(ch,P,skip){const key=provSig(P);return G.bills.find(b=>b!==skip&&b.ch==ch&&LIVE_ST.includes(b.st)&&(provSig(b.p)==key||provSig((b.ver&&b.ver[b.ch])||b.p)==key))||null}
+function billDup(ch,P,skip){return!!liveTwin(ch,P,skip)}
 // a sponsor whose bill failed remembers it (m.try): a few quarters later the same sponsor may bring back a narrower version, the way real members do, scaled down each time (at most three tries)
 function learnFrom(b){const sp=who(b.sp.id);if(!sp||sp.P||!sp.id||(b.rn||0)>=3||!b.org||!b.p||!b.p.some(p=>typeof p.d=="number"&&p.d!=0)||!members(b.org).some(m=>m.id==sp.id))return;sp.try={t:b.t,p:b.p.map(x=>({...x})),ag:b.ag,def:b.def,ch:b.org,q:G.n.q,n:(b.rn||0)+1}}
 function narrower(P,f){return P.map(p=>{if(typeof p.d!="number"||p.d==0)return{...p};const d=p.d*f;return{...p,d:Math.abs(p.d)>=10?Math.round(d):+d.toFixed(2)}})}

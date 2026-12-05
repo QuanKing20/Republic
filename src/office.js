@@ -211,7 +211,7 @@ function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{p
 const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto"];
 function post(k,o){if(G.off<0&&OFFK.includes(k))return null;if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return null;const it={id:G.iid++,k,q:G.n.q,due:G.n.q+(o.dl||2),st:"open",...o};if(!Array.isArray(it.opts)||!it.opts.length)it.opts=[{id:"ok",l:"Noted"}];if(it.why==null)it.why="";G.inbox.push(it);if(G.inbox.length>60)G.inbox=G.inbox.filter(i=>i.st=="open").concat(G.inbox.filter(i=>i.st!="open").slice(-20));return it}
 const openI=()=>G.inbox.filter(i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k))).sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
-function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)):null;let res="";
+function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null;let res="";
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
  if(it.k=="sx"){return sxInbox(it,oid,done)}
  if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
@@ -238,7 +238,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
  else if(it.k=="sto"){storyAct(it,oid)}
  else if(it.k=="camp"){campAct(it,oid)}
  else if(it.k=="exec"){exAct(it,oid,0)}
- else if(it.k=="fail"){if(oid=="refile"&&b)refile(b);else done("You moved on.")}
+ else if(it.k=="fail"){if(oid=="refile"&&b){const r=refile(b);if(r==null)return render();done(r)}else done("You moved on.")}
  render()}
 // when you do nothing, the item resolves by default (and sometimes that has a cost)
 // a decision about an election ends with that election, and a prompt to win office back ends when office is held again (CLAUDE.md audit 4: decision items must not outlive their cause)
@@ -266,8 +266,12 @@ function genCon(){if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)retur
  post("con",{key:"c"+c.id,cid:c.id,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} What are you going to do about it?”`,why:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
 function genGrp(){const c=pch();if(!c||G.inbox.some(i=>i.k=="grp"&&i.st=="open"))return;const bs=G.bills.filter(b=>b.ch==c&&(b.st=="committee"||b.st=="calendar")&&!G.dl.some(d=>d.bill==b.id&&d.grp)&&!G.inbox.some(i=>i.bill==b.id&&i.k=="grp"));
  for(const b of bs){const x=bx(bv(b,b.ver[b.ch]||b.p));for(const[g,nm]of GROUPS){if(Math.abs(x.gs[g])>=.7&&rnd()<.6){post("grp",{key:"g"+g+b.id,g,side:x.gs[g]>0?1:-1,bill:b.id,t:`The ${nm} wants you ${x.gs[g]>0?"for":"against"} “${b.t}”`,body:`The ${nm} says it is ${x.gs[g]>0?"for":"against"} “${b.t}” because of ${x.bad[g]||"what it does"}. Relationship with them: ${G.grp[g].rel>=20?"strong":G.grp[g].rel<=-20?"poor":"neutral"}.`,why:"Groups endorse and fund candidates they trust. A public pledge wins their backing and binds you to the vote.",dl:2,opts:[{id:"pledge",l:`Pledge to ${x.gs[g]>0?"support":"oppose"} it`},{id:"hear",l:"Hear them out, no promise"},{id:"ign",l:"Ignore"}]});return}}}}
-function refile(b){if(!canFile())return render();const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return render()}
- G.fl=(G.fl||0)+1;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;render()}
+// reintroduce a failed bill (BL-033). Returns the result line that closes the prompt, or null when the schedule has no room (the prompt stays open and nothing is filed).
+// An identical bill that is already live in that chamber is refused with its name, whoever sponsors it; an amended text is a new bill and is welcome.
+function refile(b){const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return"You no longer sit in that chamber, so the bill could not be reintroduced."}
+ const tw=liveTwin(b.org,b.p);if(tw){msg=`“${tw.t}” is already moving through that chamber${tw.sp.id==0?" as your own bill":""}.`;return`Not reintroduced: “${tw.t}” (bill ${tw.id}) already does exactly this in the ${CHN[b.org]}.`}
+ if(!canFile())return null;
+ G.fl=(G.fl||0)+1;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;return`You reintroduced “${b.t}” (bill ${nb.id}).`}
 // ---- stories: threads that emerge from simulation events and carry consequences
 function storyOpen(s){G.sto.push(s);return s}
 function scandal(m,ch){m.sc=1;const known=pch()==ch||m.rel!=0,s=storyOpen({id:G.iid++,k:"scandal",mid:m.id,ch,q:G.n.q,st:"open",lines:[{q:dt(),t:`An ethics probe targets ${m.nm} (${m.p}).`}],stance:null});

@@ -187,3 +187,22 @@ test("BL-031b: the player's own bill is never merged away", () => {
    const a=mkB('Roads Act',P(),{id:m.id,p:m.p},h0(),G.bid++),b=mkB('My Roads Act',P(),G.me,h0(),G.bid++);fileBill(a,'SH',false);fileBill(b,'SH',false);mergeTwins();return [a.st,b.st]})()`);
   assert.deepEqual(st, ["committee", "committee"]);
 });
+test("BL-033: reintroducing a failed bill closes its prompt, files it once, and refuses an identical live twin (an amended text is allowed)", () => {
+  const g = newGame("OH", "D", 99); g.run("render=function(){};lbills=function(){};G.cap=9;G.stf=3");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const P=[{t:'sp',k:'inf',d:44,o:1}];const b=mkB('Road Safety Act',P,G.me,h0(),G.bid++);fileBill(b,'SH',false);kill(b,'SH','Failed on the House floor: Yeas 30, Nays 60.');
+   const it=G.inbox.find(i=>i.k=='fail'&&i.bill==b.id);const live=()=>G.bills.filter(x=>x.t=='Road Safety Act'&&x.st!='dead').length;const l0=live();
+   inboxAct(it.id,'refile');const st1=it.st,l1=live(),res1=it.res;inboxAct(it.id,'refile');inboxAct(it.id,'refile');const l2=live();
+   // the same failed bill again (a second prompt for the same text) must not file a twin of the live one
+   const c=mkB('Road Safety Act',P.map(p=>({...p})),G.me,h0(),G.bid++);c.org='SH';c.b2=1;const msgBefore=G.bills.length;const out=refile(c);const twinAdded=G.bills.length-msgBefore;
+   // an amended text is a different bill and is accepted
+   const d=mkB('Road Safety Act',[{t:'sp',k:'inf',d:20,o:1}],G.me,h0(),G.bid++);d.org='SH';const out2=refile(d);
+   return{l0,st1,l1,res1,l2,twin:out,twinAdded,amended:out2,after:G.bills.filter(x=>x.t=='Road Safety Act'&&x.st!='dead').length}})())`));
+  assert.equal(r.l0, 0); assert.equal(r.st1, "done"); assert.equal(r.l1, 1); assert.match(r.res1, /reintroduced/); assert.equal(r.l2, 1, "later clicks and quarters never file it again");
+  assert.match(r.twin, /already does exactly this/); assert.equal(r.twinAdded, 0, "no twin was filed");
+  assert.match(r.amended, /reintroduced/); assert.equal(r.after, 2, "the amended version is a legitimate new bill");
+});
+test("BL-033: with no room in the schedule the prompt stays open and nothing is filed", () => {
+  const g = newGame("OH", "D", 99); g.run("render=function(){};lbills=function(){}");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const b=mkB('Road Safety Act',[{t:'sp',k:'inf',d:44,o:1}],G.me,h0(),G.bid++);fileBill(b,'SH',false);kill(b,'SH','Failed on the House floor.');const it=G.inbox.find(i=>i.k=='fail'&&i.bill==b.id);G.fl=99;inboxAct(it.id,'refile');return{st:it.st,live:G.bills.filter(x=>x.t=='Road Safety Act'&&x.st!='dead').length}})())`));
+  assert.equal(r.st, "open"); assert.equal(r.live, 0);
+});
