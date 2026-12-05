@@ -53,11 +53,12 @@ async function publish(r){
  try{
   await git(["init","-q"]);
   let parent=null;
-  try{const remote=await git(["ls-remote","--exit-code",REMOTE,REF]);if(!/^[a-f0-9]{40}\s+refs\/heads\/qa-local-reports$/.test(remote))throw Error("Unexpected remote response");await git(["fetch","--no-tags","--depth=1",REMOTE,REF]);parent=await git(["rev-parse","FETCH_HEAD"]);}
-  catch(e){if(e.code!==2)throw e}
+  let remote=null;
+  try{remote=await git(["ls-remote","--exit-code",REMOTE,REF]);}catch(e){if(e.code!==2)throw e}
+  if(remote!==null){if(!/^[a-f0-9]{40}\s+refs\/heads\/qa-local-reports$/.test(remote))throw Error("Unexpected remote response");await git(["fetch","--no-tags","--depth=1",REMOTE,REF]);parent=await git(["rev-parse","FETCH_HEAD"]);}
   fs.writeFileSync(path.join(dir,"latest.json"),JSON.stringify(summary(r),null,2)+"\n");
   await git(["-c","core.hooksPath="+path.join(dir,"no-hooks"),"add","--","latest.json"]);
-  const tree=await git(["write-tree"]),args=["commit-tree",tree];
+  const tree=await git(["write-tree"]),args=["-c","commit.gpgsign=false","commit-tree",tree];
   if(parent)args.push("-p",parent);
   args.push("-m","Republic local QA diagnostic snapshot");
   const commit=await git(args);
