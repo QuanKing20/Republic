@@ -47,3 +47,30 @@ test("an older save whose law was reviewed before the ledger existed still shows
   const html = g.run(`lgRows({q:0,t:'Old Act',done:1,res:{du:-0.4,dp:0.2,dh:0},rx:[]})`);
   assert.match(html, /−0\.4 pts|-0\.4 pts/); assert.match(html, /not yet/);
 });
+test("the ledger tells a story: verdict, who gained and who lost, household fifths, and the follow-up opens the drafting desk", () => {
+  const g = newGame("PA", "D", 21); enactOwn(g, "Title: Wage Act\nRaise the minimum wage by $1.50 an hour.");
+  g.run("for(let i=0;i<14;i++){tick(1);G.inbox=[]}G.en=null");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Wage Act');return{hq:s.lg[12].hq,story:lgStory(s),html:lgRows(s)}})())`));
+  assert.equal(r.hq.length, 5); assert.ok(r.hq.every(Number.isFinite), "five household fifths measured");
+  assert.ok(["good", "bad", "mixed", "flat"].includes(r.story.v.k), "a verdict after twelve quarters: " + r.story.v.k); assert.equal(r.story.early, false);
+  assert.ok(r.story.g.length + r.story.b.length > 0 || r.story.v.k == "flat", "a verdict other than 'flat' names its winners or losers");
+  assert.match(r.html, /measured against other states/); assert.match(r.html, /Draft a repeal/); assert.match(r.html, /take-home pay by income fifth/);
+  g.run("lgFollow(G.snap.find(x=>x.t=='Wage Act').id,'repeal')");
+  assert.equal(g.run("tab"), "Draft"); assert.equal(g.run("TXT"), "Repeal the Wage Act."); assert.equal(g.run("TTL"), "Repeal of the Wage Act");
+  // the drafted text is understood by the parser as a repeal of that very law
+  const a = JSON.parse(g.run("JSON.stringify((()=>{dfSplit();const r=an();return DR?{p:DR.P.map(p=>p.t),bad:DR.bad.length}:null})())")); assert.ok(a && a.p.includes("repeal"), JSON.stringify(a));
+});
+test("a law enacted six quarters ago is 'too early' at two quarters and the ledger offers no follow-up yet", () => {
+  const g = newGame("PA", "D", 21); enactOwn(g, "Title: Wage Act\nRaise the minimum wage by $1.50 an hour.");
+  g.run("for(let i=0;i<3;i++){tick(1);G.inbox=[]}");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Wage Act');return{early:lgStory(s).early,v:lgStory(s).v.l,html:lgRows(s)}})())`));
+  assert.equal(r.early, true); assert.equal(r.v, "Too early to judge"); assert.ok(!/Draft a repeal/.test(r.html));
+});
+test("verdicts: a treasury gain alone is not 'working'; losses without gains are 'backfiring'; mixed results name both sides", () => {
+  const g = newGame("PA", "D", 21), V = lg => JSON.parse(g.run(`JSON.stringify(lgStory({lg:${JSON.stringify(lg)}}))`));
+  const base = { du: 0, dp: 0, dh: 0, hq: [0, 0, 0, 0, 0], se: [] };
+  const t = V({ 2: base, 6: { ...base, dr: 3 } }); assert.equal(t.v.k, "flat"); assert.match(t.v.l, /No visible effect on jobs or households/); assert.equal(t.g.length, 1);
+  const b = V({ 6: { ...base, du: 0.8, hq: [-2, -1, 0, 0, 0] } }); assert.equal(b.v.k, "bad"); assert.ok(b.b.some(x => /lowest fifth/.test(x)), JSON.stringify(b.b));
+  const m = V({ 6: { ...base, dp: -1, du: 0.6 } }); assert.equal(m.v.k, "mixed"); assert.equal(m.g.length, 1); assert.equal(m.b.length, 1);
+  assert.equal(V({ 2: base }).v.k, "early");
+});

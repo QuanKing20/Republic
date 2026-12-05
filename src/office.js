@@ -320,10 +320,12 @@ const GCON={lab:["du",.6],cha:["du",.6],ten:["dh",.25]};
 const indNow=()=>{const o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec);return{h:h0().ec.ind.map(x=>x.e),o:IND.map((_,i)=>o.reduce((t,s)=>t+s.ec.ind[i].e,0)/Math.max(1,o.length))}};
 // public finances: a state's reserves as a share of one year's revenue, against the average of the other states (the same difference-in-differences logic as jobs)
 const fiNow=()=>{const f=s=>s.res/Math.max(1,s.rv||rev(s)),o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec);return{h:f(h0()),o:o.reduce((t,s)=>t+f(s),0)/Math.max(1,o.length)}};
+// households: disposable income of each income fifth against the average of the other states
+const hhNow=()=>{const f=s=>s.ec.hh.map(z=>z.disp),o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec&&s.ec.hh),a=f(h0());return{h:a,o:a.map((_,c)=>o.reduce((t,s)=>t+s.ec.hh[c].disp,0)/Math.max(1,o.length))}};
 // the ledger of one law: what it did to households (jobs, poverty, housing), businesses (industry jobs against other states), interest groups, voters and the treasury, at 2, 6 and 12 quarters
 // (the 6-quarter review also moves public opinion and group standing; the other horizons only record, so the player can watch effects build or fade)
 function lawLedger(s,k){const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h,e={q:k,du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};
- if(s.fi){const n=fiNow();e.dr=+(((n.h-s.fi.h)-(n.o-s.fi.o))*100).toFixed(1)}if(s.ie)e.se=sideFx(s);(s.lg=s.lg||{})[k]=e;return e}
+ if(s.fi){const n=fiNow();e.dr=+(((n.h-s.fi.h)-(n.o-s.fi.o))*100).toFixed(1)}if(s.hq){const n=hhNow();e.hq=n.h.map((v,c)=>+(100*((v/Math.max(1,s.hq.h[c]))/(n.o[c]/Math.max(1,s.hq.o[c]))-1)).toFixed(1))}if(s.ie)e.se=sideFx(s);(s.lg=s.lg||{})[k]=e;return e}
 function sideFx(s0){if(!s0.ie)return[];const n=indNow(),out=[];IND.forEach((r,i)=>{if(r[0]=="gov"||s0.ie.h[i]<.02)return;const pc=100*(((n.h[i]-s0.ie.h[i])-(n.o[i]-s0.ie.o[i]))/s0.ie.h[i]);if(Math.abs(pc)>=4)out.push([r[1],+pc.toFixed(1)])});
  return out.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2)}
 function grpLaw(x,xr){const gs={},rx=[];for(const[g]of GROUPS){const v=x.gs[g];if(Math.abs(v)<.25)continue;gs[g]=+v.toFixed(2);G.grp[g].rel=cl(G.grp[g].rel+v*(xr?4:7),-100,100);rx.push(`${GNAME(g)} ${v>0?"welcomed":"opposed"} it`)}
