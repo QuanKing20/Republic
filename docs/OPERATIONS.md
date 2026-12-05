@@ -24,6 +24,8 @@ node tools/orchestrator/run.js plan --qa=full --art-start=11 --art-through=12
 node tools/orchestrator/run.js run --qa=full --art-start=11 --art-through=12
 ```
 
+Owner policy: always default to --max-temp=0, disabling only the portrait factory software cooling pauses. Never set a positive cap unless the owner explicitly requests it. Leave OEM/NVIDIA hardware protections intact.
+
 The established Python environment and D:\Documents\Republic\Run-Portraits.py launcher are reused. No GPU job is started by plan. Heavy QA and art run sequentially to avoid invalidating performance measurements. The QA lab selects the CPU worker count; no fixed override. Existing GPU work is checked before starting heavy stages, and the next stage is refused if RAM is low. These heuristics are not a guarantee against all competing work; avoid running another heavy program during the baseline.
 
 ## Progress and stopping
