@@ -130,3 +130,12 @@ function sceneArt3(kind,seed=1){const W=1200,H=240;let b="",d="";
  else return null;
  return SCN(b,kind,d)}
 const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,seed)||sceneArt2b(kind,seed)};
+
+// Optional original painted office assets. Never store art in a career save.
+// Strict names + manifest allow clean offline use and a vector fallback on missing/corrupt art.
+const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":"legislative-office";
+function officeSceneH(off,kind,seed){
+ const key=officeSceneKey(off),asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key],fallback=sceneArt(kind,seed);
+ if(!asset||asset.file!==key+".webp")return fallback;
+ return fallback+`<img class="scene-paint" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
+}
