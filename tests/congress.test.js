@@ -130,10 +130,10 @@ test("distinct powers: state officials cannot make federal law and vice versa", 
   const g = fresh(); g.run("var M='';render=function(){M=msg}"); draft(g, CHEAP, "USH"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 0); assert.match(g.run("M"), /cannot introduce/);
   g.run("G.off=4;syncSeat()"); draft(g, CHEAP, "SH"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 0);
   draft(g, CHEAP, "USH"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 1); assert.equal(g.run("G.bills[0].lvl"), "F");
-  g.run("G.off=1;syncSeat();G.fl=0"); draft(g, CHEAP, "SS"); g.run("intro()"); const b = g.run("G.bills[1]");
+  g.run("G.off=1;syncSeat();G.fl=0"); draft(g, CHEAP, "SS"); g.run("intro()"); const b = g.run("G.bills[G.bills.length-1]"); /* the earlier U.S. House bill lost its sponsor when the seat changed and is archived */ assert.equal(g.run("G.done.some(x=>x.lvl=='F'&&x.st=='dead')"), true);
   assert.ok(b.req && b.lvl == "S" && b.sp.id != 0); assert.equal(g.run("G.fl"), 1);
-  g.run("G.off=1"); draft(g, CHEAP, "USS"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 2);
-  g.run("G.off=2;G.fl=0"); draft(g, CHEAP, "USS"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 3);
+  g.run("G.off=1"); draft(g, CHEAP, "USS"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 1);
+  g.run("G.off=2;G.fl=0"); draft(g, CHEAP, "USS"); g.run("intro()"); assert.equal(g.run("G.bills.length"), 2);
   g.run("G.off=-1;syncSeat()"); assert.deepEqual(g.run("introOpts()"), []);
 });
 test("federal laws apply to every state; state laws only to the home state", () => {

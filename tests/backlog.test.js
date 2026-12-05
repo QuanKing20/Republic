@@ -95,3 +95,15 @@ test("BL-028b: the player's U.S. House seat keeps its state and district after s
   assert.equal(seat(), s0, "seat record intact"); assert.equal(n(), n0, "the delegation count is unchanged");
   assert.equal(bot.g.run("(()=>{const a=saveText();loadText(a);return saveText()==a})()"), true, "a second save is identical to the first");
 });
+test("BL-032: bills that lose their sponsor leave the live calendar and are archived", () => {
+  const g = newGame("OH", "D", 1); g.run("render=function(){}");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const b=G.bills.find(x=>x.sp.id!=0);const mine=JSON.parse(JSON.stringify(b));mine.id=990001;mine.sp={id:0,p:G.me.p};mine.st="committee";mine.org=G.off==0?'SH':'SS';mine.ch=mine.org;mine.ver=mine.ver||{};mine.log=mine.log||[];
+    G.bills.push(mine);const was=G.bills.includes(mine);G.off=-1;abandonBills();return{was,live:G.bills.some(x=>x.id==990001),done:G.done.some(x=>x.id==990001),st:(G.done.find(x=>x.id==990001)||{}).st}})())`));
+  assert.equal(r.was, true); assert.equal(r.live, false, "not left on the calendar"); assert.equal(r.done, true); assert.equal(r.st, "dead");
+});
+test("BL-031: a person who becomes President or governor leaves the seat they held, even when the winner is a copy of the member", () => {
+  const g = newGame("OH", "D", 3); g.run("render=function(){}");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=G.USH.find(x=>!x.P&&ageOf(x)>=35);const copy={...m};setExec('pres',copy,'defeated');
+    return{held:CHALL.some(c=>members(c).some(o=>o.id===m.id)),pres:G.prs.id===m.id}})())`));
+  assert.equal(r.pres, true); assert.equal(r.held, false, "no one holds a seat and the presidency");
+});
