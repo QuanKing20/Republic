@@ -75,6 +75,12 @@ b.big,span.big{font:600 28px/1 var(--serif);display:block;margin:3px 0}.mo.hi{co
 /* conversation */
 .cvx{border-color:var(--br);background:linear-gradient(#1a2432,#141c28)}
 .cvh{display:flex;gap:16px;align-items:center;margin-bottom:12px}.cvh .meter{flex:1}
+.conversation-stance{width:150px;overflow-wrap:anywhere}
+@media (max-width:600px){
+ .cvh{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+ .conversation-stance{width:auto;grid-column:1/-1}
+ .cvh>button{grid-column:2;justify-self:end}
+}
 .bub{max-width:82%;padding:10px 14px;border-radius:4px 14px 14px 14px;background:var(--pan2);border:1px solid var(--ln);margin:8px 0;font-family:var(--serif);font-size:15px;line-height:1.55;animation:fade .35s ease}.bub.me{margin-left:auto;border-radius:14px 4px 14px 14px;background:rgba(201,162,78,.15);border-color:rgba(201,162,78,.45)}
 .bub .who{display:block;font:700 10px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--br);margin-bottom:2px}
 .cho{display:grid;gap:7px;margin-top:10px}.cho button{background:var(--pan);color:var(--tx);border:1px solid var(--ln);text-align:left;font-weight:500;padding:9px 14px;font-family:var(--serif);font-size:14.500px}.cho button:before{content:"“";color:var(--br);margin-right:2px}.cho button:hover{border-color:var(--br);background:var(--pan2)}.cho button.s{opacity:.8}
