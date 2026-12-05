@@ -79,3 +79,54 @@ test("render stays short enough for a vision prompt and mentions closed offices 
   const b = career("OH", "D", 1, 20), a = A.adviseWith(e => b.g.run(e)), t = A.render(a);
   assert.ok(t.length < 1800, "prompt block is " + t.length + " characters"); assert.match(t, /Quarter 20/); assert.match(t, /Useful now:/);
 });
+
+// ---------------------------------------------------------------- round 9: citizens, requirements, filing, the guided agent, the scorecard
+const { AdvisorAgent } = require("../tools/qa/lab/advisor-agent.js"), H = require("../tools/qa/lab/hybrid-bench.js");
+function citizen(st, pt, sd) { return new Bot({ st, pt, sd, start: "citizen", se: "comp" }, { label: "advisor-citizen" }); }
+
+test("a private citizen gets the weakest requirement, the control that works on it, the filing window and an engaging story choice", () => {
+  const b = citizen("OH", "R", 314); for (let i = 0; i < 6; i++) b.tick();
+  const a = A.adviseWith(e => b.g.run(e)); assert.equal(a.citizen, true); assert.equal(a.office, "no office");
+  assert.ok(a.requirements.length >= 1 && a.requirements.every(r => r.fr >= 0 && r.fr < 1), "only unmet requirements are listed"); assert.ok(a.requirements.some(r => r.lever === "funds" && /Raise money/.test(r.how.ui)), "funds map to the Raise money control");
+  assert.ok(a.requirements.find(r => r.lever === "allies").how.kind === "story", "a citizen's allies come from Stories, not from a chamber they do not sit in");
+  assert.equal(a.filing.office, "State House"); assert.ok(a.filing.quartersToWindow >= 0 && Number.isFinite(a.filing.quartersToWindow), "the window is counted in quarters: " + a.filing.quartersToWindow); assert.equal(a.filing.steps.length, 2);
+  for (const x of a.actions) if (x.match) assert.doesNotThrow(() => new RegExp(x.match), x.kind + " has a usable control matcher");
+  const sx = a.inbox.filter(i => i.kind === "sx"); assert.ok(sx.length >= 1, "story decisions are listed"); for (const i of sx) assert.notEqual(i.recommend, "ign", "the advisor never recommends skipping a story that can be opened");
+  assert.ok(a.priorities.length >= 1 && a.priorities[0].do === "decide", "open decisions come first"); assert.match(A.render(a), /Unmet for State House/);
+});
+
+test("a viable but unfinished run may be declared with a warning, a long shot may not; nothing is a lock but the law", () => {
+  const rungs = { seat: rung({ v: 0.5, vi: [{ t: "Name recognition (% of voters)", have: 10, need: 25, fr: 0.4 }] }) }, cit = raw({ off: -1, cit: true, rungs, fo: true });
+  const a = A.advise(cit), v = A.vet(a, { kind: "declare", k: "seat" }); assert.equal(v.ok, true); assert.match(v.warn, /50% viable/);
+  const low = A.advise(raw({ off: -1, cit: true, fo: true, rungs: { seat: rung({ v: 0.2 }) } })); assert.equal(A.vet(low, { kind: "declare", k: "seat" }).ok, false);
+});
+
+test("following the recommendations is actionable: a citizen reaches a seat and one who only advances does not", () => {
+  const guided = citizen("OH", "R", 314), idle = citizen("OH", "R", 314), ag = new AdvisorAgent(guided); let first = null;
+  for (let i = 0; i < 24; i++) { ag.quarter(i); guided.tick(); idle.tick(); if (first === null && guided.g.run("G.off") >= 0) first = i + 1; }
+  assert.ok(first !== null && first <= 24, "the guided citizen holds a seat by quarter 24: " + first); assert.equal(idle.g.run("G.off") < 0, true, "advancing alone does not produce a seat");
+  assert.equal(guided.m.advisor.vetoes, 0, "the agent only does what vet() allows"); assert.equal(guided.errors.length, 0, "no exception: " + JSON.stringify(guided.errors.slice(0, 1)).slice(0, 200)); assert.ok(guided.m.advisor.kinds.declare >= 1);
+});
+
+test("the stored reference careers are current: re-measuring one reproduces its first-office quarter", () => {
+  const refs = require("../tools/qa/lab/hybrid-refs.json"), i = refs.careers.indexOf("OH/R/314"), b = citizen("OH", "R", 314), ag = new AdvisorAgent(b); let first = null;
+  for (let q = 0; q < refs.citizen.advisor[i] + 2 && first === null; q++) { ag.quarter(q); b.tick(); if (b.g.run("G.off") >= 0) first = q + 1; }
+  assert.equal(first, refs.citizen.advisor[i], "hybrid-refs.json is stale: regenerate with node tools/qa/qa.js hybrid --refs"); assert.equal(refs.citizen.idle.filter(x => x != null).length, 0, "idle citizens never reach office in the reference set");
+});
+
+test("scorecard separates autonomous decisions, scripted assistance, outcome, interface coverage and visual defects", () => {
+  const rep = { schema: 1, revision: "abcdef1234", model: "m", state: "step-budget-reached", actions: 100, changedActions: 60, novelActions: 40, distinctObservedStates: 50, assistedActions: 5, recoveryActions: 10, modelErrors: 2, actionFailures: 1, medianInferenceMs: 900, browserErrors: 3, quarterAdvances: 20, scrollActions: 4,
+    career: { quarter: 20, office: "Private citizen", filing: true, campaign: null, home: "OH" }, handlerCounts: { fund: 5, cdAsk: 0, tab: 9, nq: 20, outreach: 0, sxDo: 1 }, recentActions: [{ source: "model", changed: true }, { source: "model", changed: false }, { source: "recovery", changed: true }], recentFailures: [{ category: "invalid-action-value" }] };
+  const s = H.score(rep, { citizen: { idle: [null, null], grassroots: [15, 23], advisor: [15, 31] } }, { file: "g.json", findings: 4 });
+  assert.equal(s.autonomous.actions, 85); assert.equal(s.autonomous.changedRate, 60); assert.equal(s.assistance.sharePct, 15); assert.equal(s.outcome.office, "Private citizen"); assert.equal(s.outcome.vsReference.behind, true, "20 quarters as a citizen is behind a reference that held a seat at 15");
+  assert.deepEqual(s.coverage.never.sort(), ["cdAsk", "outreach"]); assert.equal(s.coverage.areas.campaign.used, 1); assert.equal(s.visual.browserErrors, 3); assert.equal(s.visual.graphicalAudit.findings, 4); assert.equal(s.autonomous.bySource.model.n, 2);
+  const text = H.lines(s).join("\n"); for (const k of ["1 AUTONOMOUS", "2 SCRIPTED", "3 GAMEPLAY", "4 INTERFACE", "5 VISUAL"]) assert.match(text, new RegExp(k));
+  const held = H.score({ ...rep, career: { ...rep.career, office: "State Representative" } }, { citizen: { idle: [], grassroots: [], advisor: [15] } }); assert.match(held.outcome.vsReference.note, /holds an office/);
+});
+
+test("recommendations map onto the controls a browser observer lists, skipping covered and stale ones", () => {
+  const o = raw({ off: -1, cit: true, cap: 2, fo: true, camp: { k: "seat", ph: 1 }, rungs: { seat: rung({ v: 0.7 }) }, inbox: [{ id: 5, k: "con", t: "Resident asks", opts: [{ id: "pledge", l: "Pledge to act on roads", lock: false }, { id: "help", l: "Help with the case", lock: false }] }] });
+  const a = A.advise(o), ctl = [{ id: 1, tag: "button", name: "Pledge to act on roads" }, { id: 2, tag: "button", name: "Help with the case" }, { id: 3, tag: "button", name: "Raise money" }, { id: 4, tag: "button", name: "Advance a quarter", obstructed: true }, { id: 5, tag: "input", name: "Raise money" }];
+  const s = A.suggestControls(a, ctl); assert.deepEqual(s.map(x => x.id).slice(0, 2), [2, 3], JSON.stringify(s)); assert.equal(s[0].kind, "answer"); assert.ok(!s.some(x => x.id === 1 || x.id === 4 || x.id === 5), "never the binding pledge, a covered control or a non-button");
+  const h = new A.History(1); h.record("fund", "a", "a"); assert.ok(!A.suggestControls(A.advise(o, { history: h }), ctl).some(x => x.kind === "fund"), "a stale action is not suggested");
+});

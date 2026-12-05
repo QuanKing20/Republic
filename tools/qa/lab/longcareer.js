@@ -49,12 +49,14 @@ function quota(c, o = {}) {
 }
 
 /** PHASE 3 (CONTROLLED): damaged saves. The game must refuse and carry on with the career it already had. */
-function corrupt(g) {
-  const text = g.run("saveText()"), snap = () => g.run("JSON.stringify(G)"), before = snap(), obj = JSON.parse(text), rows = [];
+function corrupt(g0) {
+  // every case runs on a disposable copy of the career: restoring an accepted case by parsing JSON would leave plain duplicates of the player behind (the BL-038 shape) and corrupt the career being measured
+  const text = g0.run("saveText()"), g = load(); g.run("render=function(){}"); if (!g.run(`loadText(${j(text)})`)) throw new Error("the career's own save did not load");
+  const snap = () => g.run("JSON.stringify(G)"), before = snap(), obj = JSON.parse(text), rows = [];
   const cases = [["empty text", ""], ["not JSON", "this is not a save"], ["truncated at half", text.slice(0, text.length >> 1)], ["truncated at the last 100 characters", text.slice(0, -100)], ["JSON null", "null"], ["an array", "[1,2,3]"],
     ["no G", j({ v: obj.v })], ["G without the home state", j({ v: obj.v, G: { ...obj.G, S: {} } })], ["no player (me)", j({ v: obj.v, G: { ...obj.G, me: null } })], ["quarter is NaN", j({ v: obj.v, G: { ...obj.G, n: { ...obj.G.n, q: "x" } } }).replace('"q":"x"', '"q":null')],
     ["chamber is an object", j({ v: obj.v, G: { ...obj.G, leg: {} } })], ["from a newer game", j({ ...obj, v: obj.v + 5 })], ["no version number (read as the oldest format)", j({ ...obj, v: 0 })]];
-  for (const [name, t] of cases) { let r, thrown = ""; try { r = g.run(`loadText(${j(t)})`); } catch (e) { thrown = e.message; } const row = { name, refused: r === false, thrown, intact: snap() === before }; if (r === true) { row.poolBefore = Object.keys(JSON.parse(before).pool || {}).length; row.poolAfter = g.run("Object.keys(G.pool||{}).length"); g.run(`G=JSON.parse(${j(before)})`); } rows.push(row); }
+  for (const [name, t] of cases) { let r, thrown = ""; try { r = g.run(`loadText(${j(t)})`); } catch (e) { thrown = e.message; } const row = { name, refused: r === false, thrown, intact: snap() === before }; if (r === true) { row.poolBefore = Object.keys(JSON.parse(before).pool || {}).length; row.poolAfter = g.run("Object.keys(G.pool||{}).length"); g.run(`loadText(${j(text)})`); } rows.push(row); }
   return rows;
 }
 

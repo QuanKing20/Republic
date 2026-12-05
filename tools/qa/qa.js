@@ -4,7 +4,7 @@
 //   node tools/qa/qa.js quick      ~30 s   static checks, 8 short careers, determinism, migrations      (pull requests)
 //   node tools/qa/qa.js full       ~5 min  every strategy x 6 states, 40 quarters, GUI sweep, fuzz/soak   (before merging a milestone)
 //   node tools/qa/qa.js long       hours   40-year careers, 50-year idle worlds, GUI at all sizes        (nightly / manual)
-// Other commands: repro, reload, advise, longcareer, profile, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
+// Other commands: repro, reload, advise, longcareer, hybrid, profile, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const ROOT = path.resolve(__dirname, "../.."), R = require("./report"), { runPool } = require("./pool");
 const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("./lab/history"), RES = require("./lab/resources"), { JobStore } = require("./lab/jobstore");
@@ -195,6 +195,12 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     if (ph.includes("migrate")) { const rows = LC.migrations(gr.bot.g); out.migrate = rows; say("Older saves (controlled): " + rows.map(r => `v${r.from}->v${r.to}: ${r.loaded ? "loads" : "REFUSED"}${r.loaded ? (r.played ? " and plays" : " but does not advance") : ""}${r.err ? " " + r.err : ""}`).join("; ")); }
     if (ph.includes("reload")) { const r = LC.reload(gr.bot, 8); out.reload = r; say("Reload at quarter " + q + ": " + (r.loaded ? `${r.fields} stored fields differ at load; ${r.visible ? "VISIBLE DIFFERENCE: " + JSON.stringify(r.visible).slice(0, 200) : "nothing a player can see differs over 8 quarters"}` : "THE SAVE DID NOT LOAD")); }
     if (opt.out) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(path.resolve(opt.out), JSON.stringify({ ...out, commit }, null, 1)); } process.exit(0);
+  }
+  else if (cmd === "hybrid") { // scorecard for a local vision playtest report: qa.js hybrid [--report=FILE | latest.json on origin/qa-local-reports] [--refs] [--gui=qa-report/gui/report.json]
+    const H = require("./lab/hybrid-bench"), refFile = path.join(__dirname, "lab", "hybrid-refs.json");
+    if (opt.refs) { const r = H.reference({ engine: commit }); fs.writeFileSync(refFile, JSON.stringify(r, null, 1)); say("Reference careers written to " + path.relative(ROOT, refFile)); say(JSON.stringify(r.citizen)); process.exit(0); }
+    const rep = H.load(opt.report), refs = fs.existsSync(refFile) ? JSON.parse(fs.readFileSync(refFile, "utf8")) : null; let gui = null; try { const gp = path.resolve(opt.gui || path.join(ROOT, "qa-report", "gui", "report.json")); if (fs.existsSync(gp)) { const g = JSON.parse(fs.readFileSync(gp, "utf8")); gui = { file: path.relative(ROOT, gp), findings: (g.findings || g.items || []).length }; } } catch (e) { /* none */ }
+    const sc = H.score(rep, refs, gui); for (const l of H.lines(sc)) say(l); if (opt.json) say(JSON.stringify(sc, null, 1)); process.exit(0);
   }
   else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
   else if (cmd === "profile") { // player-facing speed in a real browser: qa.js profile [--q=120] [--st=OH] [--pt=D] [--sd=42] [--game=DIR]
