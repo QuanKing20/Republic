@@ -1,0 +1,53 @@
+name: windows-compatibility
+on:
+  pull_request:
+    paths:
+      - 'scripts/windows/**'
+      - 'QA/**'
+      - 'tools/orchestrator/**'
+      - 'tools/qa/**'
+      - 'tests/orchestrator.test.js'
+      - '.github/workflows/windows-compatibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-compatibility-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Windows PowerShell 5.1 syntax validation
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem scripts/windows -Filter *.ps1 -Recurse | ForEach-Object {
+              $tokens = $null
+              $errors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+              if ($errors.Count -gt 0) { throw ("PowerShell parse failed: " + $_.Name + ": " + ($errors -join "; ")) }
+          }
+      - name: Coordinator plan tests
+        run: node --test tests/orchestrator.test.js
+      - name: Actual Windows QA launcher smoke run
+        shell: powershell
+        run: |
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/windows/qa-lab.ps1 -Task quick -NoOpen -Jobs 2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path qa-report/quick/report.json)) { throw "QA report missing" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-quick-report
+          path: |
+            qa-report/quick/REPORT.md
+            qa-report/quick/report.json
+          retention-days: 7
