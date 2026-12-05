@@ -104,7 +104,7 @@ function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),
  else if(!open&&k!=G.run)act=`<p class="m">The filing deadline has passed for this year’s election.</p>`;
  else if(CD.ask==k)act=`<div class="c" style="background:var(--p2);margin:8px 0"><h3>${ic("ballot",14)} Declaring for ${esc(o.t)}</h3>${consequences(k).map(t=>`<div class="n">• ${esc(t)}</div>`).join("")}<p><button onclick="cdFile('${k}')">File as a candidate</button> <button class="s" onclick="cdCancel()">Not yet</button></p></div>`;
  else act=`<p><button onclick="cdAsk('${k}')">${k=="seat"&&G.off>=0?"Seek re-election":"Declare candidacy"}…</button> ${k!="seat"?`<button class="s" onclick="sound('${k}')">Sound out party leaders <small>(1 slot)</small></button> <button class="s" onclick="fund()">Raise money <small>(1 slot)</small></button>`:""}</p>`;
- return`<div class="c"><h3>${esc(o.t)} <small class="m">${esc(calTerm(G.home,k)||o.term)}</small></h3><p class="m">${esc(a.why)}</p>
+ return`<div class="c"><h3>${esc(o.t)} <small class="m">${esc(calTerm(G.home,k)||o.term)}</small></h3><p class="m">${esc(a.why)}</p>${a.ok?roadH(k):""}
  <div class="cols"><div><h3 class="ch">What the office does</h3>${o.pw.map(t=>`<div class="n">• ${esc(t)}</div>`).join("")}<h3 class="ch" style="margin-top:12px">Legal eligibility <small class="m">(not a measure of ability)</small></h3>${lg.items.map(ck).join("")}<small class="m">${esc(o.law)}</small></div>
  <div><h3 class="ch">Political viability: <b>${esc(v.lbl)}</b></h3>${v.items.length?v.items.map(i=>`<div class="n"><small class="${i.fr>=1?"up":"dn"}">${i.fr>=1?"✓":"○"}</small> ${esc(i.t)} <small class="m">${i.need?`${esc(String(i.have))} / ${esc(String(i.need))}`:esc(String(i.have))}</small></div>`).join("")+`<small class="m">Nothing here is required. Experience, recognition, money and endorsements decide how voters see you, and a thin record makes the race uphill.</small>`:`<small class="m">${k=="seat"?"Incumbency and your record carry into the race.":""}</small>`}
  <h3 class="ch" style="margin-top:12px">The race</h3><div class="n"><b>Constituency:</b> ${esc(distOf(k,nx))}</div><div class="n"><b>Incumbent:</b> ${who2}</div>${fld.length?`<div class="n"><b>${G.camp&&G.camp.k==k&&G.camp.yr==nx&&!G.camp.dead?"Current opponents":"Potential opponents"}:</b> ${fld.map(x=>`${esc(x.nm)} <small class="m">(${esc(x.p)})</small>`).join(", ")}</div>`:`<div class="n"><b>Rivals:</b> <small class="m">${k=="gov"||k=="pres"?"No one has said anything yet.":"No named challengers are known yet."}</small></div>`}
@@ -117,3 +117,46 @@ function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!
  return`<div class="c"><h3>${ic("ballot",14)} The ${nx} election</h3><p class="m">Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build.</p>
  ${calOn()?`<p class="m"><small>${esc(calNote(G.home))}</small></p>`:""}
  <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${CDO.map(k=>candCard(k,nx)).join("")}${none}</div></div>${conf}${detailH(CD.sel,nx)}`}
+// ---- the road to a race (read-only: it never changes the game, creates people or draws random numbers)
+// What stands between you and a place on the ballot, in the one unit every player shares: schedule slots, before a deadline that does not move. All figures come from the rules the
+// game itself uses (signature yield per slot, expected fundraising, the filing window), so the estimate is the same arithmetic the actions will perform. It never lowers a requirement.
+function fundExp(k){const C=G.camp,kk=C?C.k:k,ally=CHALL.flatMap(members).filter(m=>!m.P&&m.rel>20).length,gs2=GROUPS.reduce((a,g)=>a+Math.max(0,G.grp[g[0]].rel)/25,0);return Math.max(1,(12+9+ally*1.2+gs2)*(FS[kk]||1)*(G.off<0?.7:1))}
+function sigYield(){return Math.round(30+(G.stf||0)*18+(G.me.nid||0)*.5)}
+function roadOf(k){const a=avail(k,NEXTY()),lg=legal(k),v=viab(k),key=balKey(k),ba=balRoute(k),cit=k=="seat"&&G.off<0&&G.me.cit&&!G.me.held,
+ yr=(k=="seat"?(calNext("seat",calSeatM("seat",NEXTY()))||NEXTY()):(calNext(k)||NEXTY())),open=a.ok&&filingOpen()&&yr==NEXTY(),
+ qLeft=open?Math.max(0,(yr-2027)*4-G.n.q+1):0,slots=open?Math.max(0,G.cap)+Math.max(0,qLeft-1)*slotMax():0,rows=[];
+ let blocked=null;
+ for(const i of lg.items){if(/petition|fee|Ballot access/i.test(i.t))continue;if(!i.ok){blocked=i.t=="Minimum age"?`you must be ${i.need} (you are ${i.have})`:(i.note||i.t);rows.push({t:i.t,have:String(i.have),need:String(i.need||""),ok:false,note:blocked})}}
+ let access=0;
+ if(ba.b&&key!="pres"){const b=ba.b;if(ba.ok)rows.push({t:"Ballot access",ok:true,note:ba.route=="petition"?"your petition qualifies you":ba.route=="fee"?`filing fee ${balMon(ba.fee)} from your campaign funds`:"your party handles it"});
+  else{const sg=b.sig&&!ba.ind||b.sig&&ba.ind?Math.max(0,b.sig-ba.have):0,yS=Math.max(1,sigYield()),sS=b.sig?Math.ceil(sg/yS):Infinity,fe=b.fee?Math.max(0,b.fee-Math.max(0,G.cash)):0,sF=b.fee?Math.ceil(fe/fundExp(k)):Infinity;access=Math.min(sS,sF);
+   rows.push({t:"Ballot access",ok:false,have:b.sig?`${ba.have} of ${b.sig} signatures`:balMon(Math.max(0,G.cash))+" of "+balMon(b.fee),slots:access,note:[b.sig?`${Math.max(0,sg)} more signatures at about ${yS} per slot is ${sS} slot${sS==1?"":"s"}`:"",b.fee?`or raise ${balMon(fe)} (about ${balMon(fundExp(k))} per slot) in ${sF} slot${sF==1?"":"s"}`:""].filter(Boolean).join(", ")})}}
+ let base=0,slowAl=false;
+ if(cit){const o=oo(),nid0=Math.round(G.me.nid!=null?G.me.nid:fame()),
+  // forecast: every quarter spent on the four base-building choices the Stories tab offers (each once a quarter: doors, a house meeting, the party committees, a fundraiser),
+  // using the same formulas those choices use; volunteers fade 6% a quarter. Measured against real play (doors + meeting + committees + fundraiser every quarter) it is slightly cautious.
+  S={nid:nid0,org:o.org||0,al:ooStand().al,cash:G.cash},hit={},T={nid:25,org:6,al:3,cash:10},ok=()=>Object.keys(T).every(x=>S[x]>=T[x]);
+  for(let q=1;q<=12&&!ok();q++){const f=cl((100-S.nid)/75,.1,1.2),p=cl(.45+.02*S.org+.04*S.al+.002*S.nid,.2,.9);
+   S.nid=Math.min(98,S.nid+(1.6+Math.min(1.6,S.org*.07)+1.4)*f);S.org=(S.org+1.2+.8+2.5)*.94;S.al=Math.min(S.al<2?2:S.al,S.al+.5);S.cash+=p*(2+S.org*.18+S.al*.5+S.nid*.05)+(1-p)+(S.org>=3?1.5:0);
+   for(const x in T)if(hit[x]==null&&S[x]>=T[x])hit[x]=q}
+  const qs=x=>hit[x]==null?(S[x]>=T[x]?0:12):hit[x],al=ooStand().al,
+  add=(t,have,need,q,how)=>{if(have>=need)rows.push({t,ok:true,have:String(have),need:String(need)});else rows.push({t,ok:false,have:String(have),need:String(need),q,note:how})};
+  slowAl=al<3&&qs("al")>=12;base=4*Math.max(qs("nid"),qs("org"),qs("cash"),slowAl||al>=3?0:qs("al"));
+  add("Name recognition",nid0,25,qs("nid"),"door-knocking and house meetings raise it, and it fades if you go quiet");
+  add("Volunteer organization",Math.round(o.org||0),6,qs("org"),"doors, meetings and county committee work build it; volunteers drift away about 6% a quarter");
+  add("Party colleagues who back you",al,3,qs("al"),al>=2?"routine committee work stops at about two backers; the third comes from chairing the county party, a colleague's hard race or an advocacy coalition":"county committee work and a colleague's hard race earn the goodwill of colleagues, about one every two quarters at first");
+  add("Campaign funds",Math.round(G.cash),10,qs("cash"),"kitchen-table fundraisers, and a finance committee once you have volunteers to lead one")}
+ else if(k!="seat"||G.off>=0)for(const i of v.items)if(i.fr<1)rows.push({t:i.t,ok:false,have:String(i.have),need:i.need?String(i.need):"",note:i.need?"":"" });
+ const credible=v.s>=.65,total=access+base;let kind,line;
+ if(!a.ok){kind="off";line=a.why}
+ else if(blocked){kind="blocked";line=`You cannot run for this office yet: ${blocked}.`}
+ else if(!open){kind="closed";line=`Filing for the ${NEXTY()} election has closed. The next window for this office opens for the ${yr} election; filing closes at the end of March ${yr}.`}
+ else if(access>slots){kind="wait";line=`Ballot access alone needs about ${access} slots and only ${slots} remain before filing closes in March ${yr}. You cannot qualify this cycle at this pace; use the time to build name recognition and money, which also shortens the next attempt.`}
+ else if(cit&&total>slots){kind="thin";line=`Qualifying takes about ${access} slots, and a credible challenge about ${base} more (${base/4} focused quarters): about ${total} slots against the ${slots} you will have before filing closes in March ${yr}.${slowAl?" Backers take longer than routine work: plan to chair the county party, work a colleague's race or join a coalition.":""} You may file with less, but you would be a ${v.lbl.toLowerCase()}. Waiting a cycle costs two years; the work you do now carries over.`}
+ else if(cit&&total>0){kind="go";line=`About ${total} slots of work (${access} for the ballot, ${base} to be credible) against the ${slots} you will have before filing closes in March ${yr}: ${slots-total} to spare for crises, rivals and chance.`}
+ else{kind="ready";line=credible?`You meet the requirements and read as a ${v.lbl.toLowerCase()}. Filing closes in March ${yr} (${qLeft} quarter${qLeft==1?"":"s"}).`:`You can file now, but voters and party leaders see a ${v.lbl.toLowerCase()}.`}
+ const sq=Math.max(1,Math.ceil(access/slotMax())),next=!open||blocked?"":cit&&base>0?`This quarter: knock doors, host a house meeting, work the county committees and hold a fundraiser, each once a quarter. Keep the last ${access>0?sq+" quarter"+(sq==1?"":"s"):"quarter"} before March ${yr} for signatures.`:access>0?`Collect signatures: about ${sigYield()} valid ones a slot.`:"";
+ return{k,kind,line,next,rows,yr,open,qLeft,slots,access,base,total,yield:sigYield()}}
+function roadH(k){const R=roadOf(k),cls={go:"ok",ready:"ok",thin:"warn",wait:"warn",closed:"warn",blocked:"bad",off:"warn"}[R.kind]||"";
+ const row=r=>`<div class="rd ${r.ok?"ok":"no"}"><i>${r.ok?"✓":"○"}</i><span><b>${esc(r.t)}</b>${r.have?` <small class="m">${esc(r.have)}${r.need?" of "+esc(r.need):""}</small>`:""}${r.slots!=null&&!r.ok?` <small class="rs">~${r.slots} slot${r.slots==1?"":"s"}</small>`:""}${r.q!=null&&!r.ok?` <small class="rs">~${r.q} focused quarter${r.q==1?"":"s"}</small>`:""}${r.note&&!r.ok?`<small class="m" style="display:block">${esc(r.note)}</small>`:""}</span></div>`;
+ return`<div class="road ${cls}"><div class="rv">${esc(R.line)}</div>${R.next?`<div class="rn"><b>Next:</b> ${esc(R.next)}</div>`:""}${R.rows.map(row).join("")}${R.open?`<div class="rf"><small class="m">Filing closes at the end of March ${R.yr}: ${R.qLeft} quarter${R.qLeft==1?"":"s"}, about ${R.slots} slots, of which ${G.cap} are open this quarter.</small></div>`:""}</div>`}

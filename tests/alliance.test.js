@@ -136,3 +136,22 @@ test("the endorsement slate draws on every chamber and the governors, not only t
    const C={},s={end:0};const out=wrSlate(C,s);return{out,end:s.end,n:out.length}`);
   assert.ok(r.n >= 3, "senators and others speak for a governor: " + JSON.stringify(r)); assert.ok(r.end > 0 && r.end <= .9);
 });
+test("a broken promise reaches the people it touched, not the world: audience is bounded by how public it was, and made of colleagues, the injured person's circle, the other party's leaders and the player's rivals (BL-039)", () => {
+  const g = game(70);
+  const r = J(g, `const all=CHALL.flatMap(c=>members(c)).filter(m=>!m.P),N=all.length;const heard=()=>all.filter(m=>(m.mem||[]).some(e=>/heard that you broke/.test(e.t)));
+   const m=members('SH').find(x=>!x.P&&x.p==G.me.p);const d1=mkDeal({k:'trade',by:'me',mid:m.id,bill:0,t:'vote for x',side:1});closeDeal(d1,false,'');const a=heard().length;
+   all.forEach(x=>{x.mem=(x.mem||[]).filter(e=>!/heard that you broke/.test(e.t))});
+   const d2=mkDeal({k:'pledge',by:'me',mid:0,cid:1,iss:'edu',t:'act on education for the district'});closeDeal(d2,false,'');const hs=heard();const b=hs.length;
+   const lead=G.ld.SH,opp=hs.filter(x=>x.p!=G.me.p).length;const inHome=hs.filter(x=>x.st==G.home).length,chs=[...new Set(hs.map(x=>chOf(x)))];
+   const w=hs.map(x=>x.mem.find(e=>/heard that you broke/.test(e.t)).w);
+   return{N,a,b,opp,inHome,chs,wmin:Math.min(...w),wmax:Math.max(...w),priv:a<b}`);
+  assert.ok(r.N > 600 && r.b <= 12 && r.b >= 3, "a public pledge reaches a dozen people at most, out of " + r.N + ": " + r.b);
+  assert.ok(r.a <= 6, "a private vote trade stays among a handful: " + r.a); assert.ok(r.priv, "the more public promise travels further");
+  assert.ok(r.opp >= 1, "the other party makes sure it is heard"); assert.ok(r.wmin <= -1.4 && r.wmax >= -4, "weights depend on closeness: " + r.wmin + " " + r.wmax);
+});
+test("running against your party's nominee angers the party's leaders and home-state members, not every member of the party (BL-039)", () => {
+  const g = game(71);
+  const r = J(g, `const all=CHALL.flatMap(c=>members(c)).filter(m=>!m.P&&m.p==G.me.p);const L=repDefect();const hit=all.filter(m=>(m.mem||[]).some(e=>/ran against their party/.test(e.t)));
+   return{party:all.length,hit:hit.length,leaders:L.filter(x=>{const ld=G.ld[chOf(x.x)];return ld&&(ld.lead==x.x.id||ld.min==x.x.id)}).length,off:hit.filter(m=>m.st!=G.home&&!["SH","SS"].includes(chOf(m))&&!(G.ld[chOf(m)]&&(G.ld[chOf(m)].lead==m.id||G.ld[chOf(m)].min==m.id))).length}`);
+  assert.ok(r.party > 300 && r.hit >= 6 && r.hit < r.party / 2, "a fraction of the party: " + JSON.stringify(r)); assert.equal(r.off, 0, "only leaders and home-state members"); assert.ok(r.leaders >= 2);
+});

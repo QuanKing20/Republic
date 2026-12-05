@@ -148,3 +148,26 @@ function wrAskAct(it,oid,m,done){const A=wrS();
   const L=wrTies().filter(x=>x.role=="gov"||x.role=="ldr"||x.m.p==G.me.p).slice(0,5);for(const x of L)remember(x.m,"ally",+(2.4*cl(1-x.r/45,.25,1)).toFixed(2),"you met at the party’s gathering",0);return done(`You spent two days with the party. ${L.length} people you already knew now know you better.`)}
  if(it.sub=="deleg"){A.dg=G.n.q;if(oid!="yes")return done("You declined.");if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;
   const d=members("USH").concat(members("USS")).filter(x=>!x.P&&x.st==G.home&&relPeek(x)>=-5).sort((a,b)=>relPeek(b)-relPeek(a)).slice(0,6);for(const x of d)remember(x,"ally",+(2.2*cl(1-relPeek(x)/45,.25,1)).toFixed(2),"you hosted the delegation",0);return done(`The delegation came to the mansion: ${d.length} members of Congress left knowing where you stand.`)}}
+// ---- reputation: who hears of it (BL-039)
+// A broken promise used to be gossiped to 12% of every member of every chamber, wherever they sat and whatever had been promised. People hear about a betrayal because it touched them:
+// they work with the person who was let down, sit on their committee, share their home state, speak for the group that was promised something, or are the player's rivals and the
+// other party's leaders, who make sure it is repeated. How far it travels depends on how public the promise was (a pledge to voters and groups travels; a private trade stays among those in the room).
+const REPUB={pledge:.9,vote:.35,trade:.3,endorse:.5,sign:.4,favor:.25};
+function repHear(x,c){const xc=chOf(x),m=c.m;let w=0;
+ if(m){const mc=c.mc;if(xc&&xc==mc){w+=.25;const C=G.cm[mc]||[];if(C.some(k=>k.mem.includes(m.id)&&k.mem.includes(x.id)))w+=.3;if(x.fac&&m.fac&&x.fac==m.fac)w+=.15}
+  if(x.fd==m.id||m.fd==x.id)w+=.6;if(x.p==m.p&&x.st&&x.st==m.st)w+=.1}
+ if(c.g&&x.ties&&x.ties[c.g]>=.3)w+=.3+.4*x.ties[c.g];
+ if(c.st&&(x.st==c.st||(c.st==G.home&&(xc=="SH"||xc=="SS"))))w+=.15;if(c.ch&&xc==c.ch)w+=.12;
+ const ld=G.ld[xc],lead=!!ld&&(x.id==ld.lead||x.id==ld.min);
+ if(x.p!=G.me.p){w+=.12;if(lead)w+=.3}else if(lead)w+=.12;
+ if(x.rv)w+=.25;
+ return w*(.55+.9*c.pub)}
+// the people a piece of news about the player reaches, most relevant first: [{x,w}]
+function repNet(c,n){const out=[];for(const ch of CHALL)for(const x of members(ch)){if(x.P||!x.id||x===c.m)continue;const w=repHear(x,c);if(w>=.45)out.push({x,w})}
+ return out.sort((a,b)=>b.w-a.w||a.x.id-b.x.id).slice(0,n)}
+// a broken promise: the person let down remembers it fully; the others hear it in proportion to how close they stand to it
+function repBroke(d,m){const pub=REPUB[d.k]!=null?REPUB[d.k]:.4,c={m,mc:m?chOf(m):"",g:d.grp||null,st:m&&m.st||G.home,ch:pch(),pub},n=3+Math.round(9*pub),L=repNet(c,n);
+ for(const r of L)remember(r.x,"betray",-+(1.4+2.6*Math.min(1,r.w)).toFixed(2),`heard that you broke your word to ${m?m.nm:"a constituency"}`,d.bill);return L}
+// running against one's own party's nominee: party leaders and the people of the home state take it personally; the rest of the party does not
+function repDefect(){const me=G.me,L=[];for(const ch of CHALL)for(const x of members(ch)){if(x.P||!x.id||x.p!=me.p)continue;const ld=G.ld[ch],lead=!!ld&&(x.id==ld.lead||x.id==ld.min),w=(lead?.6:0)+(x.st==G.home?.4:0)+((ch=="SH"||ch=="SS")?.2:0)+(ch==pch()?.2:0);if(w>=.4)L.push({x,w})}
+ for(const r of L)remember(r.x,"sw",-+(4*(.4+.6*Math.min(1,r.w))*(.5+(r.x.loy||.5))).toFixed(2),"you ran against their party’s nominee",0);return L}
