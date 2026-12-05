@@ -185,12 +185,16 @@ function pruneOtherStateLaws(){
 function procTick(){G.slots={};CHALL.forEach(schedule);
  for(const b of [...G.bills]){if(b.st=="committee"){b.age++;stepCommittee(b)}else if(b.st=="calendar"){if(b.sched)floor(b);else if(b.fv&&b.fv>G.n.q){}else{b.cal++;if(b.cal==1||b.cal==5)log(b,b.ch,"calendar",`Not scheduled: ${leaderWhy(b)}`);if(b.cal>8)kill(b,b.ch,`Never reached the floor: ${leaderWhy(b)}`)}}
   else if(b.st=="conference")conference(b);else if(b.st=="exec")execStep(b)}
+ mergeTwins()
  pruneOtherStateLaws()
  const keep=[];for(const b of G.bills){if(b.st=="dead"||b.st=="law"){delete b.ver;G.done.unshift(b)}else keep.push(b)}G.bills=keep;for(const b of G.done.slice(60))G.arch.unshift(slimB(b));G.done=G.done.slice(0,60);if(G.arch.length>800)G.arch.length=800;
  for(const d of G.dl)if(d.st=='open'&&d.bill&&!G.bills.some(x=>x.id==d.bill))d.st='void';
  for(const k in G.act){const id=+k.slice(1);if(!G.bills.some(b=>b.id==id))delete G.act[k]}}
 const slimB=b=>({id:b.id,t:b.t,sp:b.sp,st:b.st,why:b.why,q0:b.q0,lvl:b.lvl,org:b.org,hist:b.sp.id==0?b.hist:b.hist.filter(e=>/passage|law|veto|override|dead/.test(e.ev)),hr:b.sp.id==0?b.hr:undefined,p:b.p,rc:[],slim:1});
 function leaderWhy(b){if(b.idle)return`No momentum: the leader sees no urgency because you have not pressed the bill. Lobby the leader or colleagues.`;const ld=G.ld[b.ch],L=who(ld.lead),s=b.sc||{};return `${CHN[b.ch]} ${ld.maj=="D"?"Democratic":"Republican"} leader ${L.P?"you":L.nm} did not schedule it (leader support ${sg(s.lv||0)}, ${Math.round((s.ym||0)*100)}% of the majority caucus in favor${b.sp.p!=ld.maj?"; sponsor is in the minority party":""}).`}
+// committees amend bills independently, so two NPC bills can converge on the same text in one chamber: the chamber keeps the older and sets the later one aside
+function mergeTwins(){const seen=new Map();for(const b of G.bills){if(!["committee","calendar"].includes(b.st)||(b.sp.id==0&&!b.req))continue;const k=b.ch+"|"+provSig((b.ver&&b.ver[b.ch])||b.p),f=seen.get(k);
+ if(!f){seen.set(k,b);continue}const keep=f.req&&!b.req?f:b.req&&!f.req?b:f.id<b.id?f:b,drop=keep===f?b:f;seen.set(k,keep);kill(drop,drop.ch,`Set aside: it became identical to ${keep.t} (bill ${keep.id}) already in the ${CHN[drop.ch]}, which the chamber took up instead.`)}}
 // ---- generation of ordinary legislative business
 // a bill identical to one already moving through the chamber (as introduced or as amended, including one that has passed and waits for the executive) adds nothing: no one files it
 function billDup(ch,P,skip){const key=provSig(P);return G.bills.some(b=>b!==skip&&b.ch==ch&&["committee","calendar","conference","exec"].includes(b.st)&&(provSig(b.p)==key||provSig((b.ver&&b.ver[b.ch])||b.p)==key))}

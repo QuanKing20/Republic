@@ -172,3 +172,18 @@ test("nobody is both President and governor, and the governor of another state c
   assert.match(r.before.now, /^Governor of /); assert.equal(r.before.el, false, "a sitting governor of another state is not eligible for this state's governorship");
   assert.equal(r.pres, true); assert.equal(r.govSame, false, "the President was not also installed as governor"); assert.equal(r.gov, true);
 });
+test("BL-031b: two NPC bills that committees amend into the same text are merged (the later one is set aside)", () => {
+  const g = newGame("OH", "D", 97); g.run("render=function(){};lbills=function(){}");
+  const r = g.run(`(()=>{const m=members('SH').filter(x=>!x.P);const P=()=>[{t:'sp',k:'inf',d:77,o:1}];
+   const a=mkB('Roads Act',P(),{id:m[0].id,p:m[0].p},h0(),G.bid++),b=mkB('Roads Act',[{t:'sp',k:'inf',d:99,o:1}],{id:m[1].id,p:m[1].p},h0(),G.bid++);
+   fileBill(a,'SH',false);fileBill(b,'SH',false);G.bills.forEach(x=>{x.age=0});
+   const before=[a.st,b.st];b.ver.SH=P();mergeTwins();return {before,a:a.st,b:b.st,why:b.why}})()`);
+  assert.deepEqual(r.before, ["committee", "committee"]);
+  assert.equal(r.a, "committee"); assert.equal(r.b, "dead"); assert.match(r.why, /Set aside/);
+});
+test("BL-031b: the player's own bill is never merged away", () => {
+  const g = newGame("OH", "D", 98); g.run("render=function(){};lbills=function(){}");
+  const st = g.run(`(()=>{const m=members('SH').find(x=>!x.P);const P=()=>[{t:'sp',k:'inf',d:77,o:1}];
+   const a=mkB('Roads Act',P(),{id:m.id,p:m.p},h0(),G.bid++),b=mkB('My Roads Act',P(),G.me,h0(),G.bid++);fileBill(a,'SH',false);fileBill(b,'SH',false);mergeTwins();return [a.st,b.st]})()`);
+  assert.deepEqual(st, ["committee", "committee"]);
+});
