@@ -10,7 +10,7 @@ const OUT = path.resolve(arg("--out", path.join(__dirname, "out", "mutation"))),
 const CONFIG = path.join(__dirname, "playwright.config.js");
 function run(label, env) {
   const out = path.join(OUT, label); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-  const r = spawnSync("npx", ["playwright", "test", "-c", CONFIG, "--trace", "off"], { env: { ...process.env, REPUBLIC_ROOT: ROOT, QA_OUT: out, QA_MUTANT: "", ...env }, encoding: "utf8", maxBuffer: 1 << 26 });
+  const r = spawnSync("npx", ["playwright", "test", "-c", CONFIG, "--trace", "off"], { env: { ...process.env, REPUBLIC_ROOT: ROOT, QA_OUT: out, QA_MUTANT: "", QA_RUNS: process.env.QA_RUNS || "8", ...env }, encoding: "utf8", maxBuffer: 1 << 26 });
   const f = path.join(out, "ledger.json"); if (!fs.existsSync(f)) return { error: "no ledger written: " + (r.stderr || r.stdout || "").slice(-400) };
   const d = JSON.parse(fs.readFileSync(f, "utf8")); return { rows: d.rows, failed: d.rows.filter(x => x.status === "failed").map(x => x.id), total: d.total };
 }
