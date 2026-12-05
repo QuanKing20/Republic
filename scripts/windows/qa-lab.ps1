@@ -73,7 +73,8 @@ switch ($Task) {
 }
 
 if ($Publish -and $report) {
-  $null = Publish-Report $report
+  $pubCode = Publish-Report $report
+  if ($pubCode -ne 0 -and $code -eq 0) { $code = $pubCode }
 }
 if ($report -and -not $NoOpen) {
   $html = Join-Path $root ("qa-report\" + $report + "\report.html")
