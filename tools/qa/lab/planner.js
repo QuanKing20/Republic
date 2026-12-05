@@ -18,7 +18,7 @@ const OBS = ks => `(()=>{const o={q:G.n.q,off:G.off,cap:G.cap,max:slotMax(),cash
  try{const b=pwBallot();o.poll=b&&b.you!=null?(b.opp>0?b.two:b.you):null}catch(x){}return o})()`;
 const UTIL = (goal) => `(()=>{let u=0;const O={"-1":0,0:1,3:2,4:3,5:4,1:4.6,2:6};u+=10*(O[G.off]||0);try{u+=${goal ? `20*viab(${j(goal)}).s` : "0"}}catch(e){}
  {const W={committee:.35,floor:.8,exec:1.6};for(const b of G.bills)if(b.sp&&b.sp.id==0&&!b.req&&b.st!='dead'&&b.st!='law')u+=(W[b.st]||.6)}
- u+=.12*(G.me.fav||0)+.08*(G.me.nid||0)+2.5*Math.log10(1+Math.max(0,G.cash)/1000)+1.2*(G.me.acc||[]).length+.2*appr();
+ u+=.12*(G.me.fav||0)+.08*(G.me.nid||0)+2.5*Math.log10(1+Math.max(0,G.cash)/1000)+1.2*(G.me.acc||[]).length+.06*appr();
  try{if(G.camp&&!G.camp.dead){const b=pwBallot();const s=b&&b.you!=null?(b.opp>0?b.two:b.you):50;u+=.35*(s-50)}}catch(e){}return u})()`;
 
 /** quarters until the window opens, read from the game's own sentence ("the next election is 2032") */

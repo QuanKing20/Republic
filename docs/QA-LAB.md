@@ -82,3 +82,24 @@ Re-run of `qa.js gui` (full: 1440/1024/768/420 px) after the check engine fixes:
 | 340x22 px age slider in the wizard at 420 px | 1 | **Real, low** (touch target). |
 
 Findings carry the element's HTML and up to five samples so a developer can find them without the screenshot. Not covered by the engine: contrast (use `tools/contrast.js`), screenshots are not judged for beauty, nested dialogs beyond the ones scripted in `dialogs()`, and the CI-only Executive overflow at 420 px (432 px wide in CI, not reproduced here).
+
+
+## Natural careers beyond the legislature: why the presidency is not reached (round 5, current main with PR #42)
+
+Planner agents (`planner-citizen` Ohio Republican seed 3, `planner-organizer` Texas Republican seed 5, 72-100 quarters, no state edits, deterministic) on the engine after PR #42:
+
+| Career | Path | Where it stalls |
+|---|---|---|
+| Citizen, OH/R | lost State House races 2028 and 2032, **State House q32** (won 2034), ran for U.S. House 2038 and lost (q47) | out of office from q47 to q100; its re-run campaigns never leave the primary phase |
+| Organizer, TX/R | **State House q16 -> U.S. House q40** -> lost q48 -> State House q52 -> lost q56 -> State House q64 -> **U.S. House q72** | in and out of office; approval 23-36 |
+
+The earlier "Ohio citizen reaches Governor at q47" result was measured on the engine **before** PR #42; the strategic challengers added there are the likely reason it no longer repeats (not proven: the two engines also differ in other ways). A different world, not a better or worse agent: the agent code is unchanged.
+
+Presidency requirements (`NEED.pres`: 9 years in office, 3 laws, 10 colleagues who back you, standing 10 with party leaders, governor or senator or a national profile, 35 national recognition) against what these careers reached:
+
+1. **Elections are lost at every rung** (about one in two): each defeat resets "years in public office" and drops the career back a rung. Approval while in office was 23-43. Raising the weight of job approval in the agent's what-if utility from 0.06 to 0.2 changed nothing (trajectories identical), so approval is not what the agent's trials can move in one quarter; the agent also declares for higher office at viability 0.65 without looking at its own standing in the race.
+2. **Relationships do not accumulate.** Standing is the sum of dated memories that halve every 6-12 quarters (`HL` in office.js); a meeting adds about 2-3 points and an ally needs 8. The only action that creates memories with colleagues is negotiating a bill, and the negotiation list contains swing and opposing members, never supporters. Allies peaked at 4 of the 10 needed; standing with party leaders never exceeded 3 of 10.
+3. **Laws: 1 enacted in 60-100 quarters** (3 needed).
+4. **The chain is long**: a president must first have been governor or senator (`hi2`); neither was reached, so no run for president was ever legal in practice.
+
+What would change the picture (for Claude 1 to judge as design, not a QA call): a way to work with supportive colleagues (co-sponsoring, endorsements) that creates lasting memories; the rate at which an unaided newcomer wins a first seat; and whether a loss should cost all accumulated years. For QA: the agent should read the poll before declaring and spend more than one slot a quarter on relationships; neither is done yet. No career was manipulated; BL-100 stays open.

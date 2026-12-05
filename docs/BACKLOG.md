@@ -77,7 +77,7 @@ Session 1 listed BL-001..010 and BL-018 as fixed and removed their `known-issues
 
 | ID | Pri | Gap | Note |
 |---|---|---|---|
-| BL-100 | P2 | Presidential careers are reached only by a controlled scenario; no natural run gets there. | Clearly labeled "controlled" in reports. Revisit after BL-011. |
+| BL-100 | P2 | Natural careers are not reaching the presidency (a controlled scenario does). Round 5, current main: planners from citizen and organizer starts reach the State House and U.S. House but lose about half of their elections, hold 1 enacted law, 0-4 of 10 allies and standing 0-3 of 10 with party leaders; no governor or senator office was reached, so a presidential run was never legal in practice. See docs/QA-LAB.md "Natural careers beyond the legislature". | Clearly labeled "controlled" in reports; agent improvements pending (read the poll before declaring, more than one slot a quarter on relationships). Design questions for core: no action builds lasting ties with supportive colleagues; a defeat resets years in office. |
 | BL-101 | done | Courts: bench, seat uniqueness and case references are checked (`ct.bench`, `ct.cases`). | Closed in round 2; found BL-024 and BL-025. |
 | BL-102 | done | Energy, justice and foreign systems have rule checks (`en.grid`, `jus.state`, `for.state`). | Closed in round 2; deepen as research notes add rules. |
 | BL-103 | done | The browser audit walks all wizard steps (Back/Continue, name, every option group), types in the drafting desk, answers a negotiation, and clicks every distinct control once per tab (also as a labeled governor). | Closed in round 2. |
