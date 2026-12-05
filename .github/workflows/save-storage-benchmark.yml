@@ -2,7 +2,7 @@ name: save-storage-benchmark
 on:
   push:
     branches: [chatgpt/save-storage-benchmark]
-    paths: ['.github/workflows/save-storage-benchmark.yml','tools/qa/lab/save-storage-benchmark.js','src/save-store.js','tools/qa/lab/save-store-browser.js','tools/qa/lab/save-storage-active-stress.js']
+    paths: ['.github/workflows/save-storage-benchmark.yml','tools/qa/lab/save-storage-benchmark.js','src/save-store.js','tools/qa/lab/save-store-browser.js','tools/qa/lab/save-storage-active-stress.js','src/sim.js','tests/qa-longcareer.test.js']
 permissions:
   contents: read
 concurrency:
@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node --test --test-name-pattern='higher-office seat reload' tests/qa-longcareer.test.js
       - run: node tools/qa/lab/save-storage-benchmark.js
       - run: node tools/qa/lab/save-store-browser.js
       - run: node tools/qa/lab/save-storage-active-stress.js
