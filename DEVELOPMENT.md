@@ -351,3 +351,5 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Law ledger as a game system: verdict, gained/lost lists, household income fifths against other states, follow-up drafts (amend or repeal), colleagues' memories of the outcome. Guide text added (help.js).
 - NPC sponsors remember failed bills and bring back narrower versions (about 11 % of NPC bills); tests in tests/mind.test.js.
 - Open: crisis reactions, cross-caucus coalitions, player governor appointment decision, ledger for NPC-enacted laws, opponents using a backfiring law in campaigns.
+
+- Core loop (priority 4, first slice): opposition whipping on a bill is now one open inbox item per bill that counts the pressure (instead of one new prompt per quarter) and offers 'Talk to <target>' (opens the negotiation conversation). Tests in tests/mind.test.js. Still repetitive and to be reworked: federal-dispute prompts ('Dispute with Washington over housing grants'), failed-bill prompts, group asks.
