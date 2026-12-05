@@ -43,3 +43,27 @@ The tests workflow runs on pull requests and pushes to main only. Superseded run
 ## Validation
 
 New argument/plan tests are in tests/orchestrator.test.js. CI validates the branch. Actual Windows execution and GPU availability must be verified on the owner's machine. No automatic main merge.
+
+## Public repository operating policy (owner directive, 2026-12-04)
+
+The game remains the priority: benchmark against professional strategy/simulation titles, prioritize depth, meaningful consequences, believable independent NPCs, natural career progression, interface polish and long-term replayability. Do not trade any of these for faster green checks. Independent human-style playthroughs and controlled scenarios must be labeled separately. Automate repeatable work, not creative judgment.
+
+- Additional paid subscriptions, cloud overages, larger paid runners and paid APIs: zero by default. Only consider an explicitly approved one-time purchase of at most USD 20 with demonstrated major benefit.
+- Use standard public GitHub-hosted runners for legitimate project CI; avoid redundant or unrelated workloads. Keep billing budgets at zero. Local GPU artwork remains local, with software cooling pauses disabled by default (--max-temp=0); never disable hardware protections.
+- Preserve the existing offline game, saves, approved assets and working local Python environment; never auto-merge or execute untrusted contributor code on the owner's laptop.
+- Split independent tests between hosted runners. Required regression aggregate succeeds only when every shard passes; keep quick QA independent. Obsolete runs cancel. Deep integration runs once per relevant main-branch change, simulation and browser checks run in parallel, and performance baselines are isolated from GPU work. Retain manual full/long investigations.
+- Use real wall-clock timing and complete test counts before declaring a speedup. Keep test coverage intact; compare equivalent commits, runner sizes and workloads when possible. Benchmark the game engine separately from test orchestration. Avoid permanent extra machinery without demonstrated benefit.
+- Public branches, Actions logs and artifacts are visible to others. Use synthetic game data in cloud QA; never upload credentials, personal screenshots or private environment dumps. Use read-only workflow tokens, avoid pull_request_target execution of fork code and do not persist checkout credentials. Keep report artifacts small and short-lived; do not upload resumable job caches.
+- Review all GitHub changes, publish actionable evidence, provide the next executable PowerShell 5.1 command without requiring the owner to coordinate every developer. ChatGPT owns artwork tooling, orchestration integration and independent review; Claude 1 owns game systems; Claude 2 owns QA engineering. Owner retains merge approval.
+
+### Measured regression baseline
+
+PR #38 (single runner): 652/652 passing, test execution 1020.4 seconds. PR #39 (two shards): 289/289 in 471.44 seconds and 363/363 in 729.86 seconds; slower shard sets the critical path. Both passed, all 652 tests accounted for. About 28.5% less test execution wall time, excluding provisioning/aggregate gate; total shard execution was 1201.30 seconds, so speedup was not compute savings. The four-shard public configuration is a pilot, not a measured result yet. See Actions runs 47462052285 and 47464299079. Because runner sizing may change with repository visibility, do not attribute later gains entirely to sharding.
+
+### Next milestones
+
+1. Inspect four-shard results and identify file-level imbalance; only adopt more shards or historical-duration balancing when measured to help. Preserve complete coverage and stable merge check.
+2. Validate Windows PowerShell smoke test on hosted Windows; owner's local GPU and publication still require real-machine verification.
+3. Inspect integrated simulation and browser artifacts; fix real defects and retain targeted regressions. Profile slow simulation mechanisms before redesign.
+4. Audit public branches, reachable history and security alerts; repository-wide historical credential safety is not established by a syntax scan.
+5. Prefer cloud QA to repeated local full runs when equivalent reports are already available. Keep local GPU and measured hardware benchmarks distinct.
