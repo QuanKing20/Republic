@@ -127,3 +127,13 @@ test("a governor who can run again avoids new taxes; outside an election window 
   for (const x of taxers) assert.ok(x.elec < x.off, `an election-year governor in ${x.st} raises tax issues less often: ${JSON.stringify(x)}`);
   assert.ok(r.every(x => x.lame >= x.elec), "a term-limited governor is never more cautious than one seeking re-election");
 });
+test("a sponsor whose bill failed brings back a narrower version of it later, and not more than three times", () => {
+  const g = game(44);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=members('USH').find(x=>!x.P&&x.st==G.home)||members('USH').find(x=>!x.P);const P=[{t:'sp',k:'inf',d:80,o:1}];const b=mkB('Roads Act',P,{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'USH',false);const ch=b.org;kill(b,b.ch,'Failed on the floor');
+   const had=!!m.try;m.loy=1;m.amb=1;let nb=null;for(let q=0;q<300&&!nb;q++){G.n.q+=1;if(m.try)m.try.q=G.n.q-4;nb=refiles()[0]}
+   const out={had,n:m.try==null,nb:nb&&{d:nb.p[0].d,rn:nb.rn,sp:nb.sp.id,t:nb.t},mid:m.id,buzz:(G.buzz||[]).some(x=>/narrower form/.test(x.t||x.x||JSON.stringify(x)))};
+   // three failures end the campaign
+   const c=mkB('Roads Act',nb?nb.p:P,{id:m.id,p:m.p},h0(),G.bid++);c.rn=3;c.org=ch;learnFrom(c);out.cap=!!m.try;return out})())`));
+  assert.equal(r.had, true, "the failure is remembered"); assert.ok(r.nb, "the sponsor comes back"); assert.equal(r.nb.d, 48); assert.equal(r.nb.rn, 1); assert.equal(r.nb.sp, r.mid); assert.equal(r.nb.t, "Roads Act");
+  assert.equal(r.cap, false, "after the third try the sponsor lets it go"); assert.equal(r.buzz, true);
+});
