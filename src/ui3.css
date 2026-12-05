@@ -129,3 +129,13 @@ img.pt.pf.sq{border-radius:50%}img.pt.pfm{transform:scaleX(-1)}
 button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
 /* the press ticker wraps instead of cutting items off */
 .ticker{flex-wrap:wrap;overflow:visible;white-space:normal;gap:4px 26px;line-height:1.4}
+
+/* Compact portrait-bearing government cards and election stages at narrow widths.
+   Keep the existing wide-screen layout; reflow instead of hiding content. */
+@media(max-width:500px){
+ .ag{grid-template-columns:44px minmax(0,1fr);gap:8px}
+ .ag>div{min-width:0;overflow-wrap:anywhere}
+ .ag>div:last-child{grid-column:2}
+ .phase{flex-wrap:wrap}
+ .phase span{flex:1 1 40%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
