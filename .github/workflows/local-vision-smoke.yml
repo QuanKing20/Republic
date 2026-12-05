@@ -5,6 +5,11 @@ on:
     paths:
       - 'tools/qa/local-vision-*.js'
       - '.github/workflows/local-vision-smoke.yml'
+  pull_request:
+    branches: [chatgpt/local-vision-playtester]
+    paths:
+      - 'tools/qa/local-vision-*.js'
+      - '.github/workflows/local-vision-smoke.yml'
 permissions:
   contents: read
 jobs:
