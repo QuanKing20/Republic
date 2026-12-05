@@ -186,3 +186,14 @@ test("history: summaries compare by commit and report what appeared, resolved an
   const all = [{ name: "1", mode: "quick", prov: { commit: "abc123" } }, { name: "2", mode: "quick", prov: { commit: "def456" } }, { name: "3", mode: "full", prov: { commit: "ghi789" } }];
   assert.equal(H.pick(all, "abc", "quick").name, "1"); assert.equal(H.pick(all, "latest", "quick").name, "2"); assert.equal(H.pick(all, "previous", "quick").name, "1"); assert.equal(H.pick(all, "zzz"), null);
 });
+
+test("reload equivalence: a controlled partial copy of the player as governor is reported, a consistent game is not", () => {
+  const RL = L("reload"), { load } = require("./harness.js"), mk = () => { const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:5,start:"office",se:"comp",nm:"Reload Tester",ix:-40})`); g.run("render=function(){}"); for (let i = 0; i < 2; i++) g.run("tick(1)"); return g; };
+  const clean = RL.compare({ g: mk() }, 3);
+  assert.equal(clean.loaded, true); assert.equal(clean.atLoad.paths, 0, "a consistent game stores nothing new at load: " + clean.atLoad.sample); assert.equal(clean.visible, null);
+  // CONTROLLED (labeled): the stand-in career.js builds when the player wins the governorship (BL-038); the office is assigned, not won
+  const g = mk(); g.run("G.off=1;G.gov=Object.assign({nm:G.me.nm,p:G.me.p,ideo:G.me.ideo,int:G.me.int,id:0,P:1})");
+  const bad = RL.compare({ g }, 3);
+  assert.ok(bad.atLoad.paths > 10, "relinking the copy adds the player's fields: " + bad.atLoad.paths);
+  assert.match(RL.lines(bad).join("\n"), /stored fields differ from the save just written/);
+});

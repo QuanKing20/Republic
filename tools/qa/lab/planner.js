@@ -91,8 +91,13 @@ class Planner {
   // ---------------------------------------------------------------- layer 3: decisions
   decide(goal) {
     const b = this.b; let n = 0;
-    const items = b.call("openI", "openI().filter(i=>i.opts&&i.opts.length&&i.k!='sx').map(i=>({id:i.id,k:i.k,opts:i.opts.map(o=>o.id),lk:i.opts.filter(o=>o.lock).map(o=>o.id)}))") || [];
-    for (const it of items.slice(0, 5)) { const ok = it.opts.filter(o => !it.lk.includes(o)); if (!ok.length) continue; let pick = ok[0];
+    const items = b.call("openI", "openI().filter(i=>i.opts&&i.opts.length&&i.k!='sx').map(i=>({id:i.id,k:i.k,t:i.t||'',opts:i.opts.map(o=>o.id),lk:i.opts.filter(o=>o.lock).map(o=>o.id)}))") || [], lawmaker = [0, 3, 4, 5].includes(b.state().off);
+    for (const it of items.slice(0, 5)) { let ok = it.opts.filter(o => !it.lk.includes(o)); if (!ok.length) continue;
+      // Promise discipline. A one-quarter trial cannot see what a promise costs: it pays at once (a favour, a group's goodwill) and is collected six quarters later, when a promise
+      // that was not kept is gossiped to colleagues in every chamber (BL-039). A careful player does not promise what they cannot deliver: a vote when they hold no vote, an
+      // act-on-it pledge to a constituent or a group they will not follow up. Binding options stay only when nothing else is open.
+      const binding = o => (it.k === "con" || it.k === "grp") && o === "pledge" || it.k === "ask" && (o === "yes" || o === "swap") && /back/.test(it.t) && !lawmaker;
+      const free = ok.filter(o => !binding(o)); if (free.length) ok = free; let pick = ok[0];
       if (ok.length > 1 && this.opts.rollouts) { const snap = F.save(b); try { let bu = -1e18; for (const o of ok) { const u = this.trial(snap, () => b.g.run(`inboxAct(${it.id},${j(o)})`), goal); if (u > bu) { bu = u; pick = o; } } } finally { F.drop(b, snap); } this.m.decisions++; }
       b.call("inboxAct " + it.k, `inboxAct(${it.id},${j(pick)})`); b.decided(it.k, ok.length); n++; }
     for (let round = 0; round < 3; round++) { let any = 0;
