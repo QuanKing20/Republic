@@ -283,3 +283,14 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 @media(min-width:1760px){.g.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1050px){.office-front,.people-layout{grid-template-columns:minmax(0,1fr)}.command-office-inner{grid-template-columns:1fr;min-height:0}.people-summary-note{border-left:0;padding-left:0}.people-summary{gap:12px}}
 @media(max-width:760px){.office-news-grid,.people-summary,.meeting-grid{grid-template-columns:1fr}.meeting-person{display:grid;grid-template-columns:84px minmax(0,1fr);gap:7px 12px}.meeting-portrait .pt{width:80px;height:auto}.meeting-heading,.meeting-dialogue{padding:12px}.meeting-person h3{font-size:21px}.meeting-transcript .bub{font-size:15px}.command-portrait .pt{width:94px;height:113px}.command-office-inner{padding:14px;gap:14px}.command-identity{gap:12px}.command-identity h2{font-size:26px}.command-next{grid-template-columns:minmax(0,1fr)}.command-date{text-align:left}.people-grid.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.person-art .pt{max-height:136px}.people-summary-note{font-size:12px}.view-stage{height:min(100%,640px);opacity:.65}.view[data-screen="People"]>.scene .cap h2{font-size:30px}}
+
+/* Keep an empty inbox from creating a large dead column; the real press and briefing fill it. */
+.office-front .office-news-grid{grid-template-columns:1fr;gap:4px}
+.office-front .office-news-grid article{display:block;padding:8px 0}
+.office-front .doc{margin-bottom:16px}
+.view[data-screen="People"]>.scene,.view[data-screen="People"]>.scene .cap{min-height:104px}
+.view[data-screen="People"]>.scene .cap{padding:14px 20px}
+.people-summary{padding:11px 15px;gap:16px}
+.people-summary h3{margin:2px 0 5px;font-size:21px}
+.people-summary-note{font-size:12px}
+.people-tabs{margin-bottom:8px}.people-filters{margin:4px 0 10px}
