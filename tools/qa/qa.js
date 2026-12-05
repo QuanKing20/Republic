@@ -4,7 +4,7 @@
 //   node tools/qa/qa.js quick      ~30 s   static checks, 8 short careers, determinism, migrations      (pull requests)
 //   node tools/qa/qa.js full       ~5 min  every strategy x 6 states, 40 quarters, GUI sweep, fuzz/soak   (before merging a milestone)
 //   node tools/qa/qa.js long       hours   40-year careers, 50-year idle worlds, GUI at all sizes        (nightly / manual)
-// Other commands: repro, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
+// Other commands: repro, reload, profile, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const ROOT = path.resolve(__dirname, "../.."), R = require("./report"), { runPool } = require("./pool");
 const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("./lab/history"), RES = require("./lab/resources"), { JobStore } = require("./lab/jobstore");
@@ -175,7 +175,17 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     say(`Replayed ${i} quarters (quarter ${bot.q}, office ${bot.lastOff}).`); for (const x of f) say(`${x.sev} ${x.check} ${x.key}: ${x.actual}`); say(f.length ? `${f.length} findings` : "no findings at this point");
     if (opt.save) { fs.writeFileSync(opt.save, bot.g.run("saveText()")); say("Save written to " + opt.save + " (open the game, Save & Load, Import file)"); }
   }
+  else if (cmd === "reload") { // does saving and loading change what happens next? qa.js reload --strategy=climber --st=PA --pt=D --sd=271 --q=48 --more=16
+    const { Bot } = require("./play/bot"), RL = require("./lab/reload"), S = STRATEGIES[opt.strategy || "climber"]; if (!S) { say("unknown strategy; available: " + Object.keys(STRATEGIES).join(", ")); process.exit(2); }
+    const bot = new Bot({ st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 1, start: S.start, se: S.se || "comp", ...(S.age ? { age: S.age } : {}) }, { label: "reload", controlled: S.controlled }); if (S.setup) S.setup(bot);
+    const Q = opt.q !== undefined ? +opt.q : 24; for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
+    say(`Played ${Q} quarters (quarter ${bot.q}, office ${bot.lastOff}${S.controlled ? ", CONTROLLED scenario" : ", natural play"}).`); const rep = RL.compare(bot, +opt.more || 16); for (const l of RL.lines(rep)) say(l); process.exit(rep.visible ? 1 : 0);
+  }
   else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
+  else if (cmd === "profile") { // player-facing speed in a real browser: qa.js profile [--q=120] [--st=OH] [--pt=D] [--sd=42] [--game=DIR]
+    const pr = require("./gui/profile"), rep = await pr.main({ q: opt.q, st: opt.st, pt: opt.pt, sd: opt.sd, tabs: opt.tabs, game: opt.game }); say(pr.table(rep));
+    const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "profile.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);
+  }
   else if (cmd === "portraits") { // render performance with a populated portrait library (synthetic by default; --lib=DIR to measure a real one)
     const pp = require("./gui/portrait-perf"), rep = await pp.main({ ids: opt.ids, lib: opt.lib, missing: opt.missing, seed: opt.seed, tabs: opt.tabs }); say(pp.table(rep));
     const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "portraits.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);

@@ -172,8 +172,11 @@ test("portrait performance tool: arguments, limits and the report table", () => 
   const pp = require("../tools/qa/gui/portrait-perf");
   assert.deepEqual(pp.args(["--ids=300", "--missing", "--lib=/x"]), { ids: "300", missing: true, lib: "/x" });
   assert.ok(pp.LIMITS.renderMs > 0 && pp.LIMITS.brokenImages === 0, "a missing portrait file is never acceptable");
-  const rep = { kind: "synthetic", library: { ids: 2 }, tabs: { People: { faces: 34, drawnFaces: 37, renderPainted: 27, renderDrawn: 140, settlePainted: 49, settleDrawn: 34, broken: 3, scrollP95: 17, scrollP95Drawn: 20 } }, cold: { People: [] }, longTasks: { n: 0, worst: 0 }, heapMB: 16, findings: ["People: 3 broken portrait image(s)"] };
+  const rep = { kind: "synthetic", library: { ids: 2 }, tabs: { People: { faces: 34, drawnFaces: 37, renderPainted: 27, renderDrawn: 140, settlePainted: 49, settleDrawn: 34, broken: 3, scrollP95: 17, scrollP95Drawn: 20 } }, cold: { People: [] }, longTasks: { n: 0, worst: 0 }, heapMB: 16, requests: { failed: 4, expectedMissing: 4, unexpected: [] }, recovery: { failedLoads: 4, fallbackSvgs: 4, connectedBroken: 0 }, errors: [], quality: { minSourcePerDisplayPx: 7.4, decodedMBWorstScreen: 24 }, save: { kb: 900, saveMs: 7, loadMs: 21, sameIdentity: true }, findings: ["People: 3 broken portrait image(s)"] };
   const t = pp.table(rep); assert.match(t, /\| People \| 34 \(drawn 37\) \| 27 \/ 140 \|/); assert.match(t, /FINDINGS:\n- People: 3 broken/);
+  // three kinds of evidence stay apart: failed requests, recoveries (replaced images), and images still broken on screen
+  assert.match(t, /requests failed 4 \(4 expected: files this run removed\); recovered by drawn face 4 \(drawn fallbacks on screen: 4\); broken still visible 0; page errors 0/);
+  assert.match(t, /identity kept true/);
 });
 
 test("history: summaries compare by commit and report what appeared, resolved and changed", () => {
@@ -182,4 +185,15 @@ test("history: summaries compare by commit and report what appeared, resolved an
   assert.deepEqual(d.appeared.map(x => x.k), ["c|z"]); assert.deepEqual(d.resolved.map(x => x.k), ["a|x"]); assert.equal(d.perf.change, -25);
   const all = [{ name: "1", mode: "quick", prov: { commit: "abc123" } }, { name: "2", mode: "quick", prov: { commit: "def456" } }, { name: "3", mode: "full", prov: { commit: "ghi789" } }];
   assert.equal(H.pick(all, "abc", "quick").name, "1"); assert.equal(H.pick(all, "latest", "quick").name, "2"); assert.equal(H.pick(all, "previous", "quick").name, "1"); assert.equal(H.pick(all, "zzz"), null);
+});
+
+test("reload equivalence: a controlled partial copy of the player as governor is reported, a consistent game is not", () => {
+  const RL = L("reload"), { load } = require("./harness.js"), mk = () => { const g = load(); g.run(`newGame({st:"OH",pt:"D",sd:5,start:"office",se:"comp",nm:"Reload Tester",ix:-40})`); g.run("render=function(){}"); for (let i = 0; i < 2; i++) g.run("tick(1)"); return g; };
+  const clean = RL.compare({ g: mk() }, 3);
+  assert.equal(clean.loaded, true); assert.equal(clean.atLoad.paths, 0, "a consistent game stores nothing new at load: " + clean.atLoad.sample); assert.equal(clean.visible, null);
+  // CONTROLLED (labeled): the stand-in career.js builds when the player wins the governorship (BL-038); the office is assigned, not won
+  const g = mk(); g.run("G.off=1;G.gov=Object.assign({nm:G.me.nm,p:G.me.p,ideo:G.me.ideo,int:G.me.int,id:0,P:1})");
+  const bad = RL.compare({ g }, 3);
+  assert.ok(bad.atLoad.paths > 10, "relinking the copy adds the player's fields: " + bad.atLoad.paths);
+  assert.match(RL.lines(bad).join("\n"), /stored fields differ from the save just written/);
 });
