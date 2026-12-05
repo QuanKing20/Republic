@@ -198,16 +198,19 @@ define({ id: "law.ledger-null", heavy: true, system: "legislation", sev: "high",
   } });
 const LEDGER_NULL = {};
 function ledgerNull(prep) {
-    const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6], ["MI", 7], ["GA", 8]], tally = {}; let n = 0, ex = [];
+    // Real snapshot fields (trend slope, other-state averages, baseline values) and 40 yes-voters, as a signed law would carry; 12 quarters of history first so the trend record exists.
+    const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6]], tally = {}; let n = 0, mem = 0, vul = 0, weak = 0, ex = [];
     for (const [st, sd] of worlds) {
-      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 3; i++) g.run("tick(1);G.inbox=[]");
-      g.run(`(()=>{const h=h0();G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:[]})})()`);
+      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
+      g.run(`(()=>{const h=h0(),f=n=>typeof n=="function"?n():undefined;G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:members('SH').filter(m=>!m.P).slice(0,40).map(m=>m.id),pt:f(typeof trSlope=="function"&&trSlope),o0:f(typeof othersAvg=="function"&&othersAvg),bv:f(typeof lgVals=="function"&&lgVals)})})()`);
       for (let i = 0; i < 14; i++) g.run("tick(1);G.inbox=[];G.cap=4");
-      const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);return t?{k:t.v.k,l:t.v.l,g:t.g,b:t.b}:null})())`)); if (!r) continue; n++; const lab = r.k === "thin" ? "No visible effect" : r.l; /* "inconclusive" is not a causal claim */ tally[lab] = (tally[lab] || 0) + 1;
-      if (r.k !== "flat" && r.k !== "early" && ex.length < 2) ex.push(`${st}: ${r.l} (${[...r.g, ...r.b].slice(0, 1).join("")})`);
+      const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);if(!t)return null;let m=0;for(const c of ["SH","SS"])for(const p of members(c))for(const e of (p.mem||[]))if(/voted for Null Act/.test(e.t))m++;const v1=typeof mdVuln=="function"?mdVuln(G.me):0,keep=G.snap;G.snap=G.snap.filter(x=>x.id!=99999);const v0=typeof mdVuln=="function"?mdVuln(G.me):0;G.snap=keep;return{k:t.v.k,l:t.v.l,g:t.g,b:t.b,m,dv:+(v1-v0).toFixed(3),ev:t.ev?t.ev.n:0}})())`)); if (!r) continue; n++; const lab = r.k === "thin" ? "No visible effect" : r.l; /* an "inconclusive" verdict is not a causal claim */ tally[lab] = (tally[lab] || 0) + 1;
+      if (r.m > 0 || r.dv !== 0) weak++; mem += r.m; vul += Math.abs(r.dv);
+      if (r.k !== "flat" && r.k !== "early" && r.k !== "thin" && ex.length < 2) ex.push(`${st}: ${r.l} (${[...r.g, ...r.b].slice(0, 1).join("")})`);
     }
+    ledgerNull.last = { n, mem, vul: +vul.toFixed(3), weak, tally };
     const quiet = (tally["No visible effect"] || 0) + (tally["No visible effect on jobs or households"] || 0) + (tally["Too early to judge"] || 0);
-    return n && quiet / n < 0.8 ? `a law with no provisions was judged ${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(", ")} in ${n} worlds after 14 quarters (e.g. ${ex.join("; ")})` : null;
+    return n && quiet / n < 0.8 ? `a law with no provisions was judged ${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(", ")} in ${n} worlds after 14 quarters (e.g. ${ex.join("; ")}); colleagues formed ${mem} "voted for it" memories and the player's vulnerability moved in ${weak} of ${n} worlds` : null;
 }
 
 module.exports = { ledgerNull };

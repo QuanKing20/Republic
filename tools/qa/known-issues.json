@@ -39,9 +39,14 @@
    "id": "BL-025"
   },
   {
-   "check": "leg.duplicate-bills",
-   "key": "dup:",
-   "id": "BL-033"
+   "check": "leg.committees",
+   "key": "mem-out",
+   "id": "BL-042"
+  },
+  {
+   "check": "disp.render-pure",
+   "key": "mutate:Legislature",
+   "id": "BL-043"
   }
  ]
 }
