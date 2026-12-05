@@ -145,3 +145,13 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .lgv{display:block;width:max-content;max-width:100%;margin:6px 0 2px;padding:2px 9px;border-radius:10px;font-size:12px;border:1px solid rgba(128,128,128,.4)}.lgv.good{background:rgba(46,122,71,.25);border-color:#2e7a47}.lgv.bad{background:rgba(168,54,47,.25);border-color:#a8362f}.lgv.mixed{background:rgba(190,150,50,.2);border-color:#b99a32}
 .lgv.thin{background:rgba(120,130,150,.18);border-color:#7d879a;font-style:italic}
 .lgw{font-size:12px;margin:2px 0}.lgn{font-size:11px;margin:3px 0}.lgb{margin:6px 0 2px}.lgc{display:inline-block;margin-right:8px;font-size:11px}table.lg .up{color:#4caf76}table.lg .dn{color:#e0645a}
+
+/* BL-041: narrow screens need two rows, not a fixed bar wider than the viewport. */
+@media(max-width:600px){
+ .cmd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;padding:8px 10px max(8px,env(safe-area-inset-bottom));}
+ .cmd .when{min-width:0;font-size:15px;white-space:nowrap}
+ .cmd .nx{min-width:0;text-align:right}
+ .cmd button,.cmd button.big{width:100%;min-width:0;min-height:44px;padding:6px 4px;font-size:13px;line-height:1.25;white-space:normal}
+ .shell>.main{padding-bottom:130px}
+ html{scroll-padding-bottom:130px}
+}
