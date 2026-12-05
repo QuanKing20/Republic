@@ -22,6 +22,7 @@ async function run(){
  selfTest();const structuralOnly=process.argv.includes("--structural-only"),report={mode:structuralOnly?"structural-only":"calibrated-vision",model:structuralOnly?null:MODEL,structural:[],vision:[],calibration:null,status:"blocked",limitations:["Scores are provisional, not a validated universal art classifier.","Repeated calls to the same model are not independent models.","Only rendered decorative environments are evaluated; no portrait modifications."]};
  fs.mkdirSync(OUT,{recursive:true});let browser;
  try{
+ const {execFileSync}=require("node:child_process");report.commit=execFileSync("git",["rev-parse","HEAD"],{cwd:ROOT,encoding:"utf8"}).trim();report.assetManifestSha256=hash(fs.readFileSync(path.join(ROOT,"assets/scenes/index.js")));
  const {chromium}=require("playwright");browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));await page.goto(pathToFileURL(path.join(ROOT,"index.html")).href);
  await page.evaluate(()=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Style QA",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;render()});
@@ -39,6 +40,7 @@ async function run(){
  }
  assert.deepEqual(errors,[]);report.structuralPassed=true;
  if(structuralOnly){report.status="structural-pass-vision-not-run";return}
+ const tags=await fetch("http://127.0.0.1:11434/api/tags",{signal:AbortSignal.timeout(5000)});if(!tags.ok)throw Error("Local model inventory unavailable");const models=(await tags.json()).models||[],entry=models.find(m=>m.name===MODEL||m.model===MODEL);if(!entry||typeof entry.digest!=="string"||!entry.digest)throw Error("Required local vision model missing");report.modelDigest=entry.digest;
  // Raw approved original portraits, sampled across different identities (never retrained/overwritten).
  await page.evaluate(()=>{tab="People";PCH="SH";render();scrollTo(0,0)});
  const paths=await page.locator(".person-card img.pt").evaluateAll(els=>els.slice(0,3).map(e=>e.getAttribute("src")));
@@ -50,7 +52,7 @@ async function run(){
  const manifest=await page.evaluate(()=>typeof SCENE_PAINT==="undefined"?{}:SCENE_PAINT);
  const required=["citizen-office","legislative-office","governor-office","president-office"];
  for(const k of required)assert.equal(manifest[k]?.file,k+".webp","Missing required painted reference: "+k);
- const positive=fs.readFileSync(path.join(ROOT,"assets/scenes/governor-office.webp"));
+ const positive=fs.readFileSync(path.join(ROOT,"tools/qa/style-reference/positive/governor-office.webp"));
  const p=await evaluate(positive,refs),n=await evaluate(neg,refs);report.calibration={positive:p,negative:n,pass:calibration(p,n)};
  assert.equal(report.calibration.pass,true,"Model failed known-good/known-bad calibration; block promotion");
  // All four environments, plus actual rendered header crops from four role-specific office screens.

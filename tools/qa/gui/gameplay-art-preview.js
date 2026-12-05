@@ -26,6 +26,7 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    const initial=await page.evaluate(()=>({count:members("SH").filter(m=>!m.P).length,visible:[...document.querySelectorAll(".person-card")].map(e=>({id:+e.dataset.person,src:e.querySelector("img.pt")?.getAttribute("src"),expected:pfFile(who(+e.dataset.person))})),state:saveText()}));
    assert.ok(initial.visible.length>0);for(const p of initial.visible)if(p.src)assert.equal(p.src,"assets/portraits/"+p.expected+".webp");
    const cards=page.locator(".person-card");await cards.first().locator("img.pt").evaluate(i=>{i.loading="eager";return i.decode()});
+   if(process.env.REQUIRE_SCENE_PAINT==="1"){const im=page.locator("main[data-screen=People]>.scene img.scene-paint");await im.waitFor();await im.evaluate(i=>i.decode());assert.ok(await im.evaluate(i=>i.naturalWidth>0&&i.classList.contains("is-ready")),"People painting did not decode");assert.equal(await im.getAttribute("data-scene"),"legislative-office")}
    await page.screenshot({path:path.join(out,width+"-people.png")});
    await page.locator("#people-party").selectOption("R");
    assert.ok(await cards.count()>0);assert.ok((await cards.evaluateAll(els=>els.map(e=>e.dataset.party))).every(p=>p==="R"));
@@ -44,6 +45,7 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;const bill=mkB("Education opportunity bill",[{t:"sp",k:"edu",d:44,o:1}],G.me,h0(),G.bid++);fileBill(bill,"SH",false);CHV="SH";G.foc=bill.id;tab="Legislature";render()});
    const talk=page.locator('button[onclick^="talk("]').first();await talk.click({timeout:5000});
    const room=page.locator(".meeting-room");await room.waitFor();
+   if(process.env.REQUIRE_SCENE_PAINT==="1"){const im=room.locator("img.meeting-stage");await im.waitFor();await im.evaluate(i=>i.decode());assert.ok(await im.evaluate(i=>i.naturalWidth>0&&i.classList.contains("is-ready")),"Meeting painting did not decode");assert.equal(await im.getAttribute("data-scene"),"legislative-office")}
    const meeting=await page.evaluate(()=>{const e=document.querySelector(".meeting-room"),r=e.getBoundingClientRect();return {opts:G.cv.opts.map(o=>o.l),visible:[...e.querySelectorAll(".cho button")].map(x=>x.textContent),portrait:!!e.querySelector(".meeting-portrait .pt"),transcript:e.querySelector(".meeting-transcript").textContent,lines:G.cv.lines.length,right:r.right,viewport:innerWidth,bill:document.querySelector(".meeting-heading h2").textContent}});
    assert.deepEqual(meeting.visible,meeting.opts);assert.ok(meeting.portrait&&meeting.lines&&meeting.transcript);assert.ok(meeting.right<=meeting.viewport+1);assert.equal(meeting.bill,"Education opportunity bill");
    const beforeMeeting=await page.evaluate(()=>saveText());await page.evaluate(()=>render());assert.equal(await page.evaluate(()=>saveText()),beforeMeeting,"rendering negotiation changed save");

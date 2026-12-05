@@ -4,7 +4,7 @@ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),cryp
 const root=path.resolve(__dirname,"../.."),dir=path.join(root,"assets","scenes"),keys=["citizen-office","legislative-office","governor-office","president-office"];
 const catalog=vm.runInNewContext(fs.readFileSync(path.join(dir,"index.js"),"utf8")+"\nSCENE_PAINT;",Object.create(null),{timeout:1000});
 const names=Object.keys(catalog),required=process.env.REQUIRE_SCENE_PAINT==="1";
-if(!names.length&&!required){console.log("Scene art: empty optional manifest; vector fallback only.");process.exit(0)}
+if(!names.length&&!required){console.log("Scene art: empty optional manifest; neutral fallback only.");process.exit(0)}
 assert.deepEqual(names.sort(),keys.slice().sort(),"Scene manifest must contain all four role assets");
 let bytes=0;
 for(const k of keys){

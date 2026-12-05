@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Independent DINOv2 reference-based visual examination, CPU inference, no external API.
+No learned classifier on people. This narrow environment-style benchmark is deliberately
+fail-closed: one missed negative or flagged original blocks neural certification.
+"""
+import argparse, hashlib, importlib.util, io, json, os, subprocess, sys, time
+from pathlib import Path
+from PIL import Image, ImageEnhance, ImageFilter
+import cairosvg
+import numpy as np
+
+MODEL='facebook/dinov2-small'
+REVISION='150c8e7bb7cef2d30ec31b13a517af14840ee3f7'
+REFERENCE={
+ 'citizen-office':'fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22',
+ 'governor-office':'273d034b49ae81b168f5922d81d843472631a18a2347e05224b82b91b49fafdd',
+ 'legislative-office':'a6ff111d0cf96d739d0fa78ccbdd1d698c7a1e221ba128d5f979be422e092a16',
+ 'president-office':'1a774f1f19a32ef77e11d65e6ef7c35687c65e996e63986bce23f414300d3335',
+}
+def sha(raw):return hashlib.sha256(raw).hexdigest()
+def pixel_module(root):
+    spec=importlib.util.spec_from_file_location('pixel_gate',root/'tools/qa/style-pixel-gate.py')
+    mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+def record(label,group,variant,image,source_hash=None):
+    return {'label':label,'group':group,'variant':variant,'image':image.convert('RGB'),'sourceHash':source_hash}
+def normalize(x):
+    return x / max(float(np.linalg.norm(x)),1e-12)
+def features(model,processor,records,torch):
+    # Content-biased late CLS is not the only signal: summarize middle-layer patch
+    # means and standard deviations to represent texture/material statistics.
+    chunks=[]
+    for i in range(0,len(records),8):
+        ims=[r['image'].resize((224,224),Image.Resampling.BILINEAR) for r in records[i:i+8]]
+        inputs=processor(images=ims,return_tensors='pt',do_resize=False,do_center_crop=False)
+        with torch.inference_mode():
+            out=model(**inputs,output_hidden_states=True)
+        for j in range(len(ims)):
+            parts=[]
+            for layer in (3,6,9):
+                x=out.hidden_states[layer][j,1:].float().cpu().numpy()
+                parts.extend([normalize(x.mean(axis=0)),normalize(x.std(axis=0))])
+            chunks.append(normalize(np.concatenate(parts)))
+    return np.stack(chunks)
+def score(vec, positive, negative):
+    # Nearest-reference cosine margin: not a probability. No fit on holdout images.
+    p=float((positive@vec).max());n=float((negative@vec).max())
+    return {'paintedSimilarity':round(p,6),'legacySimilarity':round(n,6),'margin':round(p-n,6),'pass':p>n}
+def main(root):
+    start=time.perf_counter();out=root/'qa-report/visual-style';out.mkdir(parents=True,exist_ok=True)
+    report={'mode':'neural-reference-screening','model':MODEL,'modelRevision':REVISION,'status':'blocked','referenceHashes':REFERENCE,'validation':[],'candidates':[],'repairQueue':[],'limitations':['DINOv2 is a general visual encoder, not an aesthetic expert; features can encode content as well as style.','Four painted environments and generated legacy variants are a narrow benchmark, not independent generalization evidence.','Leave-one-environment-family-out excludes all variants of a tested original.','Pinned reference weights and images, no paid inference or external image upload.']}
+    try:
+        import torch
+        from transformers import AutoImageProcessor, AutoModel
+        from huggingface_hub import hf_hub_download
+        torch.set_num_threads(min(4,max(1,os.cpu_count() or 1)))
+        report['commit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+        report['manifestSha256']=sha((root/'assets/scenes/index.js').read_bytes())
+        report['legacyGeneratorSha256']=sha((root/'src/scenes.js').read_bytes())
+        weights=Path(hf_hub_download(MODEL,'model.safetensors',revision=REVISION))
+        report['weightsSha256']=sha(weights.read_bytes())
+        model=AutoModel.from_pretrained(MODEL,revision=REVISION,use_safetensors=True,trust_remote_code=False).eval()
+        processor=AutoImageProcessor.from_pretrained(MODEL,revision=REVISION,trust_remote_code=False)
+        records=[]
+        for key,h in REFERENCE.items():
+            path=root/'tools/qa/style-reference/positive'/(key+'.webp')
+            raw=path.read_bytes()
+            if sha(raw)!=h:raise RuntimeError('Pinned reference mismatch '+key)
+            im=Image.open(io.BytesIO(raw)).convert('RGB')
+            for variant,v in [('original',im),('darkened',ImageEnhance.Brightness(im).enhance(.55)),('blurred',im.filter(ImageFilter.GaussianBlur(2)))]:records.append(record('painted',key,variant,v,h))
+        px=pixel_module(root)
+        fixtures=json.loads(subprocess.check_output(['node','-e',px.FIXTURES,str(root/'src/scenes.js'),json.dumps(px.LEGACY)],timeout=30,text=True))
+        for f in fixtures:
+            raw=cairosvg.svg2png(bytestring=f['svg'].encode(),output_width=768,output_height=144)
+            im=Image.open(io.BytesIO(raw)).convert('RGB');records.append(record('legacy',f['k'],str(f['seed']),im,sha(raw)))
+            if f['seed']==42:
+                # Hard negatives: noise can fool pixel-flatness metrics, but should not
+                # magically turn flat vector illustration into a painterly environment.
+                rng=np.random.default_rng(4102);a=np.asarray(im,dtype=np.float32)
+                noisy=Image.fromarray(np.clip(a+rng.normal(0,12,a.shape),0,255).astype(np.uint8))
+                records.append(record('legacy',f['k'],'noisy-42',noisy,sha(raw)))
+        vec=features(model,processor,records,torch)
+        pos=[i for i,r in enumerate(records) if r['label']=='painted' and r['variant']=='original']
+        neg=[i for i,r in enumerate(records) if r['label']=='legacy' and r['variant']=='17']
+        for i,r in enumerate(records):
+            p=[j for j in pos if records[j]['group']!=r['group']]
+            n=[j for j in neg if records[j]['group']!=r['group']]
+            s=score(vec[i],vec[p],vec[n])
+            correct=s['pass']==(r['label']=='painted')
+            report['validation'].append({k:v for k,v in r.items() if k!='image'}|s|{'correct':correct})
+        candidates=[]
+        for key in REFERENCE:
+            path=root/'assets/scenes'/(key+'.webp');raw=path.read_bytes()
+            candidates.append(record('candidate',key,'current',Image.open(io.BytesIO(raw)),sha(raw)))
+        feats=features(model,processor,candidates,torch)
+        for i,r in enumerate(candidates):
+            # An exact original must pass a leave-one-family-out test, not compare to itself.
+            p=[j for j in pos if records[j]['sourceHash']!=r['sourceHash']]
+            s=score(feats[i],vec[p],vec[neg])
+            report['candidates'].append({k:v for k,v in r.items() if k!='image'}|s)
+            if not s['pass']:
+                report['repairQueue'].append({'key':r['group'],'sha256':r['sourceHash'],'action':'regenerate-environment-and-retest','reason':'Neural embedding closer to rejected vector art than painted references','evidence':s,'instructions':'Keep original portrait assets and career identities unchanged. Replace only this environment with a credible contemporary painted interior, natural lighting, textured materials and restrained palette.'})
+        valid=report['validation'];painted=[r for r in valid if r['label']=='painted'];legacy=[r for r in valid if r['label']=='legacy']
+        report['summary']={'paintedCorrect':sum(r['correct'] for r in painted),'paintedTotal':len(painted),'legacyCorrect':sum(r['correct'] for r in legacy),'legacyTotal':len(legacy),'candidatesPassed':sum(r['pass'] for r in report['candidates']),'candidateTotal':len(candidates)}
+        if not all(r['correct'] for r in valid):raise RuntimeError('Held-out reference calibration failed; no neural certification')
+        if not all(r['pass'] for r in report['candidates']):raise RuntimeError('Candidate rejected by neural reference gate')
+        report['status']='neural-reference-pass'
+    except Exception as e:report['error']=str(e)
+    finally:
+        report['elapsedSeconds']=round(time.perf_counter()-start,2)
+        (out/'neural-screening.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+        (out/'neural-repair-queue.json').write_text(json.dumps(report['repairQueue'],indent=2)+'\n',encoding='utf-8')
+        print('NEURAL STYLE:',json.dumps({k:report.get(k) for k in ('status','summary','elapsedSeconds','error','weightsSha256','commit')}))
+    return 0 if report['status']=='neural-reference-pass' else 1
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);a=p.parse_args();sys.exit(main(a.root.resolve()))
