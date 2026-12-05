@@ -21,7 +21,11 @@ const fail = (code, m, extra) => { console.error("publish: " + m); record({ ok: 
 
 if (!fs.existsSync(path.join(dir, "report.json"))) fail(2, `no report in ${dir}. Run a QA pass first (for example: node tools/qa/qa.js quick).`);
 const ALLOWED = /^(REPORT\.md|report\.json|report\.html|screens|screens-.*|[\w.-]+\.(json|md|html|png|txt))$/;
-for (const f of fs.readdirSync(dir)) if (!ALLOWED.test(f)) fail(2, `unexpected file "${f}" in the report folder; remove it or publish by hand.`);
+for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+  // The lab's resumable job cache is local-only; it is never copied to the results branch.
+  if (f.name === "jobs" && f.isDirectory()) continue;
+  if (f.isSymbolicLink() || !ALLOWED.test(f.name)) fail(2, `unexpected file "${f.name}" in the report folder; remove it or publish by hand.`);
+}
 const rep = JSON.parse(fs.readFileSync(path.join(dir, "report.json"), "utf8")), prov = rep.provenance;
 let repoTop; try { repoTop = git(["rev-parse", "--show-toplevel"]); statusFile = path.join(repoTop, "qa-report", "publish-status.json"); } catch (e) { fail(2, "run this inside the Republic git repository"); }
 const st = PV.staleness(prov);
