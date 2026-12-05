@@ -33,3 +33,22 @@ Use a new folder if the existing one is not the intended worktree; do not reset 
 ## Verification and next milestones
 
 Exact committed source compiled and passed 10 isolated checks of arguments/actions and rejected paths with mocked Node imports. Actual Windows, Ollama, browser behavior, task completion rate and visual usefulness remain unverified. The built-in --self-test exercises the Node versions of these checks; this is not full integration coverage. If successful, add robust repeated-state/loop recovery, bounded context and screenshot selection, task coverage, reproducible evidence publishing after review and compare against the existing scripted QA. Keep normal regression/engine tests in existing GitHub infrastructure. No new paid dependencies, automatic merges, changes to game source or claims of unlimited GPT/Claude service access.
+
+## Background operation (preferred)
+
+Stop the old foreground pilot with Ctrl+C in its own terminal before upgrading. If the existing portrait job is active, let it finish before using GPU inference. No new installations are required if the original setup succeeded.
+
+```powershell
+Set-Location "$HOME\Projects\Republic-LocalQA"
+git fetch origin chatgpt/local-vision-playtester
+if ($LASTEXITCODE -ne 0) { throw "Fetch failed" }
+git merge --ff-only FETCH_HEAD
+if ($LASTEXITCODE -ne 0) { throw "Update failed; preserve local changes" }
+node tools/qa/local-vision-playtest.js --self-test
+if ($LASTEXITCODE -ne 0) { throw "Self-test failed" }
+node tools/qa/local-vision-background.js start --steps=100
+```
+
+The browser is headless by default. The detached process can continue while the terminal closes, provided Windows is running, Ollama remains available and the machine does not sleep. It is a bounded job, not a permanent service or ChatGPT remote access. Monitor with `node tools/qa/local-vision-background.js status`; request a graceful stop with `node tools/qa/local-vision-background.js stop`. Logs, reports, screenshots and trace stay in LOCALAPPDATA/Republic/local-qa/run-*; no upload. Status includes actual completed actions and inference heartbeats every ten seconds. If local inference fails twice, the worker fails explicitly. If four browser actions fail consecutively, it stops rather than looping indefinitely. No automatic hardware temperature limits.
+
+CI smoke test uses a mock Ollama server but a real headless browser and real worker process; it does not prove actual model intelligence or Windows GPU performance. Use actual local status evidence to diagnose remaining failures. No claim of error-free operation.
