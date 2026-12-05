@@ -147,3 +147,11 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .lgw{font-size:12px;margin:2px 0}.lgn{font-size:11px;margin:3px 0}.lgb{margin:6px 0 2px}.lgc{display:inline-block;margin-right:8px;font-size:11px}table.lg .up{color:#4caf76}table.lg .dn{color:#e0645a}
 .sgalert{margin:0 0 12px;padding:10px 14px;border:1px solid #c0584a;border-left-width:5px;border-radius:8px;background:rgba(192,88,74,.14);color:var(--tx,#f1ece0);font-size:14px;line-height:1.5}
 .sgalert b{color:#ffb4a8}.sgalert button{margin-left:8px}
+/* BL-041: on a narrow window the fixed bottom bar wraps (date and next event on one line, both buttons share the next) instead of pushing "Advance a year" off the screen */
+@media(max-width:620px){.cmd{flex-wrap:wrap;gap:6px 10px;padding:8px 12px}.cmd .when{min-width:0;font-size:16px}.cmd .nx{flex:1 1 0;min-width:0}.cmd button{flex:1 1 40%;min-width:0;white-space:nowrap}.main{padding-bottom:118px}}
+@media(max-width:360px){.cmd button{flex:1 1 100%}.main{padding-bottom:150px}}
+/* interactive labels that act as tabs are keyboard reachable too */
+label[onclick][tabindex]:focus-visible{outline:2px solid #e6c878;outline-offset:2px}
+/* the top bar of a narrow window: the player's name keeps its own line and the chips wrap beneath it (they used to overlap the name) */
+@media(max-width:620px){.top{flex-wrap:wrap;gap:6px 10px;padding:8px 12px}.top .who{flex:1 1 100%}.chips{margin-left:0;justify-content:flex-start;flex:1 1 100%}}
+html,body{overflow-x:hidden}

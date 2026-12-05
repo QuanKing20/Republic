@@ -114,7 +114,7 @@ function mkDeal(o){G.did=G.did||1;const d={id:G.did++,q:G.n.q,st:"open",...o};G.
 function closeDeal(d,ok,why){if(d.st!="open")return;d.st=ok?"kept":"broken";d.end=G.n.q;d.why=why||"";const m=d.mid?who(d.mid):null;
  if(d.by=="me"){G.rep=G.rep||{k:0,b:0};if(ok){G.rep.k++;if(m)remember(m,"kept",6,`you kept your word: ${d.t}`,d.bill);pub("kept",.8,`You kept your word: ${d.t}`);digest(`You kept your word: ${d.t}.`)}
   else{G.rep.b++;if(m)remember(m,"betray",-14,`you broke your word: ${d.t}`,d.bill);pub("betray",-3,`You broke your word: ${d.t}`);
-   const rum=CHALL.flatMap(members).filter(x=>!x.P&&x!==m&&hn(x.id,d.id)<.12);rum.forEach(x=>remember(x,"betray",-3,`heard that you broke your word to ${m?m.nm:"a constituency"}`,d.bill));
+   repBroke(d,m);
    if(d.grp)G.grp[d.grp].rel=cl(G.grp[d.grp].rel-12,-100,100);digest(`You broke a commitment: ${d.t}. Word spreads: it will cost you with others, too.`)}}
  else if(m){if(ok){m.kept=(m.kept||0)+1}else{m.wb=(m.wb||0)+1;remember(m,"betray",-8,`broke their promise on your ${d.t}`,d.bill);digest(`${m.nm} broke their commitment to vote for your bill.`)}}}
 function brokeBy(m,b){const d=G.dl.find(x=>x.st=="open"&&x.by=="them"&&x.mid==m.id&&x.bill==b.id);if(d)closeDeal(d,false);else remember(m,"betray",-8,`broke their promise on your ${b.t}`,b.id)}
