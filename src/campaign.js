@@ -14,10 +14,14 @@ function enthrone(w,now){/* by identity first, then by id: a copy of the person 
 function prunePool(){const p=pool(),keep=m=>(m.hi||0)>=2||m.now||(m.mem||[]).some(e=>Math.abs(e.w)>1)||m.rv;for(const id in p){const m=p[id];if(m.out&&m.out.q<G.n.q-28&&!keep(m)){m.mem=[];m.pz=1;if(m.car&&m.car.length>3)m.car=m.car.slice(-3)}} // people keep one id for life: long-retired ones are shrunk, never deleted
  IX=null;CHALL.forEach(c=>members(c).forEach(m=>{if(m.fd!=null&&!who(m.fd))delete m.fd}))}
 const former=()=>Object.values(pool()).filter(m=>m.out&&!m.now&&m.out.how!="candidate"&&m.out.how!="outsider").sort((a,b)=>(b.hi||0)-(a.hi||0)||b.out.q-a.out.q);
-function comebacks(p,ch,st){return Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&mdWants(m,MDCH[ch]||ch)&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==FEDQ(ch)&&(!FEDQ(ch)||m.st==st)&&m.mv!=Y0()).sort((a,b)=>b.amb-a.amb||a.id-b.id)}
+let CBC={g:null,k:"",v:null};
+// the former officeholders who want a seat back, best first. Built once per quarter and race kind (the election code asks hundreds of times); the checks that change within the quarter are applied on every call.
+function comebacks(p,ch,st){const pl=pool(),k=G.n.q+"|"+Object.keys(pl).length+"|"+p+"|"+ch+"|"+st;
+ if(CBC.g!==G||CBC.k!==k)CBC={g:G,k,v:Object.values(pl).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==FEDQ(ch)&&(!FEDQ(ch)||m.st==st)&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id)};
+ return CBC.v.filter(m=>m.out&&!m.now&&m.mv!=Y0())}
 const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+m.amb*.5+(m.cash||30)/100+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
 // ---- NPC chamber elections: incumbents retire, face named challengers (some are comebacks), open seats are decided in primaries
-function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}
+function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",ex=mdChallenger(ch,p,m);if(ex){ex.w.cq=Y0();return ex}const cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}
 function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out,home=s.st==G.home;
  const low=ch=="SS"?[["SH",G.leg]]:ch=="USH"&&home?[["SH",G.leg],["SS",G.sen]]:ch=="USS"&&home?[["USH",G.USH.filter(m=>m.st==G.home)],["SS",G.sen]]:[];
  for(const[lc,L]of low){const q=L.filter(m=>!bad(m)&&m.p==p&&m.yrs>=2&&mdWants(m,MDCH[ch])&&eligible(m,MDCH[ch])).sort((a,b)=>b.amb*(1+b.yrs/10)-a.amb*(1+a.yrs/10)||a.id-b.id)[0];if(q){q.q=q.q||.4+q.amb*.4;c.push({w:q,from:{ch:lc}})}}
@@ -25,7 +29,7 @@ function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out,home=s.st
  c.push({w:freshFor(ch,s.dl,p)});if(rnd()<.5)c.push({w:freshFor(ch,s.dl,p)});
  return c.map(x=>[x,primScore(x.w,p)]).sort((a,b)=>b[1]-a[1])[0][0]}
 function seatIn(M,i,w,s,ch){const o=w.w;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0)L[j]=heir(o,w.from.ch);chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
- if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=Object.assign(o,s);chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`)}
+ if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`)}
 function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let ret=0,def=0,back=0,up=0;
  for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=mdRetire(m),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
   if(rnd()<pr){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;
@@ -38,23 +42,37 @@ function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let 
   else m.yrs+=2}
  IX=null;return{t,ev:ev.slice(0,3),ret,def,back,up}}
 // ---- executives are people too
-function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor":"President";if(old===w){if(!w.P){w.tm=(w.tm||1)+1;if(k=="pres")w.pt=(w.pt||0)+1;chron(w,`Re-elected ${now.toLowerCase()}`)}return}
+function setExec(k,w,why){const old=k=="gov"?G.gov:G.prs,now=k=="gov"?"Governor":"President";if(k=="gov"&&w&&!w.P&&G.prs&&w!==G.gov&&(G.prs===w||G.prs.id===w.id)&&w.id)w=mkExec("Governor",w.p,h0().lean);/* the President cannot also be governor: the party fields someone else */
+ if(old===w){if(!w.P){w.tm=(w.tm||1)+1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;chron(w,`Re-elected ${now.toLowerCase()}`)}return}
+ if(k=="gov"&&old)gzMark(old);
  if(old&&!old.P){retire(old,w&&why?why:"defeated",`${now==="Governor"?"Governor":"President"} until ${Y0()}`)}
- if(w&&!w.P){w.tm=1;if(k=="pres")w.pt=(w.pt||0)+1;enthrone(w,now);chron(w,`Became ${now.toLowerCase()}`)}
+ if(w&&!w.P){w.tm=1;if(k=="pres")w.pt=(w.pt||0)+1;if(k=="gov")w.gn=(w.gn||0)+1;enthrone(w,now);chron(w,`Became ${now.toLowerCase()}`)}
  alExec(k,w,old);if(k=="gov")G.gov=w;else G.prs=w;if(k=="pres"&&w&&G.gov===w)G.gov=mkExec("Governor",w.p,h0().lean);IX=null}
 // eligibility: constitutional age, executive term limits (two terms as governor in a row; two elected presidential terms for life), one executive office at a time
 const MINAGE={seat:21,ss:25,ush:25,uss:30,gov:30,pres:35},plAge=()=>ageOf({...G.me,yrs:G.yrs});
 // Governors' terms (Ballotpedia, "States with gubernatorial term limits", read 2026-12-04): thirteen states set no limit; the others limit consecutive terms, which the game
 // simplifies to two in a row everywhere (docs/research/candidacy.md). The same rule applies to the player and to every NPC governor.
-const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA","WI"]),govCap=st=>GVNL.has(st)?99:2;
+const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA","WI"]),
+ GVLIFE=new Set(["AR","CA","DE","MI","MS","MO","NV","ND","OK"]), // two terms in a lifetime (Ballotpedia, "States with gubernatorial term limits": nine states have a lifetime limit)
+ // terms a governor may serve in a row: none in 13 states; Virginia bars succeeding oneself; everywhere else two.
+ // Indiana and Oregon constitutions: no more than eight years in any twelve (two terms, then one term out); Montana (constitution, CI-64) and Wyoming (statute): eight in sixteen (two terms, then two out); Kentucky: out for the next term. GVGAP = years out after a second consecutive term.
+ GVGAP={IN:4,OR:4,KY:4,MT:8,WY:8},
+ govCap=st=>GVNL.has(st)?99:st=="VA"?1:2,govLife=st=>GVLIFE.has(st),
+ // an ex-governor who left office after a second consecutive term must sit out the gap before running again (m.gz is set whenever a governor leaves office)
+ govGapLeft=(m,st)=>{const g=GVGAP[st];if(!g||!m||!m.gz||(m.gz.tm||1)<govCap(st)||m.gz.st!=st)return 0;return Math.max(0,g-Math.floor((G.n.q-m.gz.q)/4))},
+ gzMark=m=>{if(m)m.gz={q:G.n.q,tm:m.tm||1,st:G.home}},
+ // has this person already used up the governorship in this state? A sitting governor is barred at the consecutive cap; in a lifetime-limit state anyone who has won twice is barred for good.
+ govBar=(m,st)=>{const n=govCap(st);if(n>=99)return false;if(m.now=="Governor"&&(m.tm||1)>=n)return true;if(govLife(st)&&(m.gn||0)>=2)return true;return false};
 function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;
  if(k=="pres"){if((m.pt||0)>=2||(m===G.prs&&(m.tm||1)>=2))return false}
- if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false}
+ if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false;if(/^Governor of /.test(m.now||""))return false;/* the sitting governor of another state cannot also run for this one */if(govLife(G.home)&&(m.gn||0)>=2)return false;if(govGapLeft(m,G.home))return false}
  return true}
 function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE[k]} to run for ${kn(k)}`;
  if(k=="pres"&&(me.pt||0)>=2)return"the Twenty-Second Amendment bars a third presidential term";
  if(k=="pres"&&G.off==2&&(me.tm||1)>=2)return"you have served two terms as President";
- if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return"your state limits governors to two consecutive terms";
+ if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return govCap(G.home)==1?"Virginia does not let a governor succeed themself":`your state limits governors to ${govLife(G.home)?"two terms":"two consecutive terms"}`;
+ if(k=="gov"&&govLife(G.home)&&(me.gn||0)>=2)return"your state limits governors to two terms in a lifetime";
+ if(k=="gov"&&G.off!=1&&govGapLeft(me,G.home))return`after two consecutive terms ${kn(k)} must sit out ${govGapLeft(me,G.home)} more year(s) in ${G.home}`;
  if(k=="gov"&&G.off==2)return"a sitting President cannot also be governor";return""}
 function hopeScore(m){return m.amb*(1+m.yrs/10)+(m.hi||0)*.4+(m.cash||30)/120-(m.sc?.6:0)}
 function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&eligible(x,k))out.push(x)};

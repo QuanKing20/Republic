@@ -129,6 +129,9 @@ img.pt.pf.sq{border-radius:50%}img.pt.pfm{transform:scaleX(-1)}
 button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
 /* the press ticker wraps instead of cutting items off */
 .ticker{flex-wrap:wrap;overflow:visible;white-space:normal;gap:4px 26px;line-height:1.4}
+/* BL-017: labels were 10 px; 11 px is the smallest size used for text */
+.chip .cx small,.brand small,.tag,.pb,.xhero .ht small,.stg span,.kp small,.path .pk,.wz .brand small{font-size:11px}
+table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}table.lg th,table.lg td{padding:2px 6px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left}table.lg th{font-weight:600}
 
 /* Compact portrait-bearing government cards and election stages at narrow widths.
    Keep the existing wide-screen layout; reflow instead of hiding content. */

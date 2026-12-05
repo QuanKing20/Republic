@@ -11,3 +11,13 @@ Status: constitutional age and residency rules read from the Constitution; state
 
 ## Verification status
 Constitutional qualifications: verified from the Constitution text. State filing rules, resign-to-run specifics: **to verify** per state.
+
+## Governors' term limits (2026-12-05)
+Source: Ballotpedia, [States with gubernatorial term limits](https://ballotpedia.org/States_with_gubernatorial_term_limits) (37 states limit governors; nine of them by lifetime limit), cross-read with World Population Review's lifetime list and the NGA roster. The sitting-governor constitutional clauses were not read one by one: *to verify* per state.
+| Rule | States |
+|---|---|
+| No limit (13) | CT, IA, ID, IL, MA, MN, NH, NY, TX, UT, VT, WA, WI |
+| Two terms in a lifetime (9) | AR, CA, DE, MI, MO, MS, ND, NV, OK |
+| May not succeed themself (one consecutive term; may run again after a gap) | VA |
+| Two consecutive terms, then a gap | every other state |
+Verified 2026-12-05: **Indiana** Constitution Art. 5 §1 ([Justia](https://law.justia.com/constitution/indiana/art5.html)) and **Oregon** Constitution Art. 5 §1 ([Ballotpedia](https://ballotpedia.org/Article_V,_Oregon_Constitution)) say no person is eligible for more than eight years in any twelve (two terms, then one term out); **Montana** Const. Art. 4 §8 (initiative CI-64, 1992; [Ballotpedia](https://ballotpedia.org/Montana_Term_Limits,_CI-64_(1992))) and **Wyoming** statute (kept for the governor after *Cathcart v. Meyer*, 2004, struck the legislative limits; [Wikipedia](https://en.wikipedia.org/wiki/Term_limits_in_Wyoming)) allow eight in sixteen (two terms, then two out). Montana's verbatim governor clause and Wyoming's statute number were not read: *to verify*. Kentucky: out for the next term (Ballotpedia). The game models these as `GVGAP` (years out after a second consecutive term: IN/OR/KY 4, MT/WY 8) with `m.gz` (set when a governor leaves office; `gzMark`), for the player (`eligP`) and every NPC (`eligible`) alike. Other simplification: the exact partial-term arithmetic of "eight in twelve" is not tracked (a governor who served one term has no gap).
