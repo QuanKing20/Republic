@@ -56,7 +56,7 @@ const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA",
  GVLIFE=new Set(["AR","CA","DE","MI","MS","MO","NV","ND","OK"]), // two terms in a lifetime (Ballotpedia, "States with gubernatorial term limits": nine states have a lifetime limit)
  // terms a governor may serve in a row: none in 13 states; Virginia bars succeeding oneself; everywhere else two.
  // Indiana and Oregon constitutions: no more than eight years in any twelve (two terms, then one term out); Montana (constitution, CI-64) and Wyoming (statute): eight in sixteen (two terms, then two out); Kentucky: out for the next term. GVGAP = years out after a second consecutive term.
- GVGAP={IN:4,OR:4,KY:4,MT:8,WY:8},
+ GVGAP={IN:4,OR:4,KY:4,TN:4,NE:4,MT:8,WY:8},
  govCap=st=>GVNL.has(st)?99:st=="VA"?1:2,govLife=st=>GVLIFE.has(st),
  // an ex-governor who left office after a second consecutive term must sit out the gap before running again (m.gz is set whenever a governor leaves office)
  govGapLeft=(m,st)=>{const g=GVGAP[st];if(!g||!m||!m.gz||(m.gz.tm||1)<govCap(st)||m.gz.st!=st)return 0;return Math.max(0,g-Math.floor((G.n.q-m.gz.q)/4))},

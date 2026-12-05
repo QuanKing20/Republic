@@ -127,3 +127,61 @@ test("a governor who can run again avoids new taxes; outside an election window 
   for (const x of taxers) assert.ok(x.elec < x.off, `an election-year governor in ${x.st} raises tax issues less often: ${JSON.stringify(x)}`);
   assert.ok(r.every(x => x.lame >= x.elec), "a term-limited governor is never more cautious than one seeking re-election");
 });
+test("a sponsor whose bill failed brings back a narrower version of it later, and not more than three times", () => {
+  const g = game(44);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const m=members('USH').find(x=>!x.P&&x.st==G.home)||members('USH').find(x=>!x.P);const P=[{t:'sp',k:'inf',d:80,o:1}];const b=mkB('Roads Act',P,{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'USH',false);const ch=b.org;kill(b,b.ch,'Failed on the floor');
+   const had=!!m.try;m.loy=1;m.amb=1;let nb=null;for(let q=0;q<300&&!nb;q++){G.n.q+=1;if(m.try)m.try.q=G.n.q-4;nb=refiles()[0]}
+   const out={had,n:m.try==null,nb:nb&&{d:nb.p[0].d,rn:nb.rn,sp:nb.sp.id,t:nb.t},mid:m.id,buzz:(G.buzz||[]).some(x=>/narrower form/.test(x.t||x.x||JSON.stringify(x)))};
+   // three failures end the campaign
+   const c=mkB('Roads Act',nb?nb.p:P,{id:m.id,p:m.p},h0(),G.bid++);c.rn=3;c.org=ch;learnFrom(c);out.cap=!!m.try;return out})())`));
+  assert.equal(r.had, true, "the failure is remembered"); assert.ok(r.nb, "the sponsor comes back"); assert.equal(r.nb.d, 48); assert.equal(r.nb.rn, 1); assert.equal(r.nb.sp, r.mid); assert.equal(r.nb.t, "Roads Act");
+  assert.equal(r.cap, false, "after the third try the sponsor lets it go"); assert.equal(r.buzz, true);
+});
+test("a law of the player's that backfired makes strong challengers more likely, and one that worked makes them less likely", () => {
+  const g = game(45);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const lg=du=>({6:{q:6,du,dp:du,dh:0,hq:[0,0,0,0,0],se:[]}});G.snap=[];const base=mdVuln(G.me);
+   G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9)}];const bad=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(-.9),res:{}}];const good=mdVuln(G.me);G.snap=[{q:G.n.q-30,t:'A',lg:lg(.9)}];const old=mdVuln(G.me);G.snap=[];return{base,bad,good,old}})())`));
+  assert.ok(r.bad > r.base + .1, JSON.stringify(r)); assert.ok(r.good < r.base - .05, JSON.stringify(r)); assert.equal(r.old, r.base, "an old law no longer matters");
+});
+test("NPC governors live with their own laws: a law that clearly worked raises their standing, a backfiring one lowers it and a pragmatist repeals it, an ideologue holds on", () => {
+  const g = game(46);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.sx.gv).find(s=>s!=G.home);const gv=who(G.sx.gv[st]),s=G.S[st],L=alLeg(st,1);gv.p=L.p;
+   const mk=(i,a)=>({i:900+i,q:G.n.q-6,a,sd:0,sp:gv.id,gv:gv.id,y:60,n:20,par:gv.p,st:'active',r:'signed',t:'Test Law '+i,x:'x',lid:s.laws.length?s.laws[0].id:1});
+   const ids=gbRec(),B=G.gb;const out={};
+   const run=(lab,R,ab)=>{const e=mk(lab.length,'tax');alLaws(st).push(e);const orig=gbRel,po=posOf;gbRel=()=>R;posOf=()=>Array(14).fill(ab);const ap0=gv.ap=50;G.gb=[{q:G.n.q}];
+    alReview();gbRel=orig;posOf=po;out[lab]={vd:e.vd,ap:gv.ap-ap0,st:e.st,rr:e.rr}};
+   const good={u:{v:-.9,b:.3},p:{v:-.8,b:.3},h:{v:0,b:.2}},bad={u:{v:.9,b:.3},p:{v:.8,b:.3},h:{v:0,b:.2}},none={u:{v:.1,b:.3},p:{v:-.1,b:.3},h:{v:0,b:.2}};
+   run('good',good,.2);run('none',none,.2);gv.id=gv.id;let prag=null;for(let t=0;t<40&&!(out.pragmatist&&out.pragmatist.st=='repealed');t++){G.n.q+=1;run('pragmatist',bad,.5)}
+   run('ideologue',bad,2.8);return out})())`));
+  assert.equal(r.good.vd, 1); assert.equal(r.good.ap, 3); assert.equal(r.none.vd, 0); assert.equal(r.none.ap, 0, "noise changes nothing");
+  assert.equal(r.pragmatist.vd, -1); assert.equal(r.pragmatist.st, "repealed", "a pragmatist backs away from a failed law (within a few tries of the deterministic draw)"); assert.equal(r.pragmatist.rr, "regret");
+  assert.equal(r.ideologue.vd, -1); assert.equal(r.ideologue.ap, -3); assert.equal(r.ideologue.st, "active", "an ideologue holds on");
+});
+test("opposition whipping on one bill is one open item that counts the pressure, with a real way to answer it (talk to the target)", () => {
+  const g = game(47); g.run("G.cap=9");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const P=[{t:'sp',k:'inf',d:44,o:1}];const b=mkB('Road Safety Act',P,G.me,h0(),G.bid++);fileBill(b,'SH',false);
+   let posts=0;for(let q=0;q<60;q++){G.n.q++;b.wq=0;const before=G.inbox.length;worldTick();posts+=G.inbox.length-before}
+   const items=G.inbox.filter(i=>i.key=='wh'+b.id);const it=items[0];if(it){it.st='done'}for(let q=0;q<4;q++){G.n.q++;b.wq=0;worldTick()}const again=G.inbox.filter(i=>i.key=='wh'+b.id).length;return{n:items.length,again,count:it&&it.n,opts:it&&it.opts.map(o=>o.id),mid:it&&it.mid,buzz:(G.buzz||[]).filter(x=>x.k=='whip').length}})())`));
+  assert.equal(r.n, 1, "exactly one item per bill after many quarters of whipping: " + r.n);
+  assert.ok(r.count >= 2, "later pressure is counted in the same item: " + r.count);
+  assert.deepEqual(r.opts, ["talk", "go", "ok"]);
+  assert.equal(r.again, 1, "an answered notice is not re-posted for the same bill within eight quarters: " + r.again);
+});
+test("answering a whip notice with 'Talk to …' opens the negotiation with the targeted member and closes the item", () => {
+  const g = game(47); g.run("G.cap=9");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const P=[{t:'sp',k:'inf',d:44,o:1}];const b=mkB('Road Safety Act',P,G.me,h0(),G.bid++);fileBill(b,'SH',false);
+   for(let q=0;q<60;q++){G.n.q++;b.wq=0;worldTick()}
+   const it=G.inbox.find(i=>i.key=='wh'+b.id);const mid=it.mid;inboxAct(it.id,'talk');
+   return{st:it.st,res:it.res,foc:G.foc==b.id,met:!!(G.met&&Object.keys(G.met).length)||G.cap<9}})())`));
+  assert.equal(r.st, "done"); assert.match(r.res, /You went to speak with/); assert.ok(r.foc);
+});
+test("choosing 'Wait' on a story does not bring the same prompt back every quarter, and a new stage still asks", () => {
+  const g = game(47);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{G.home=G.home;sxInit();const k='housing';const t=STY.fed.mk('hou',.2);t.pend=0;sxAsk(t,0);
+   const first=G.inbox.filter(i=>i.k=='sx'&&i.sid==t.id).length;sxDo(t.id,'ign');
+   const seq=[];for(let q=0;q<4;q++){G.n.q++;sxTick();seq.push(G.inbox.filter(i=>i.k=='sx'&&i.sid==t.id).length)}
+   return{first,seq,s:t.mute&&t.mute.q-G.n.q}})())`));
+  assert.equal(r.first, 1);
+  assert.deepEqual(r.seq.slice(0, 3), [1, 1, 1], "no new prompt during the mute: " + r.seq);
+  assert.equal(r.seq[3], 2, "after the quiet period the question returns: " + r.seq);
+});

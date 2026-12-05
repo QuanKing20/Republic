@@ -211,9 +211,10 @@ function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{p
 const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto"];
 function post(k,o){if(G.off<0&&OFFK.includes(k))return null;if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return null;const it={id:G.iid++,k,q:G.n.q,due:G.n.q+(o.dl||2),st:"open",...o};if(!Array.isArray(it.opts)||!it.opts.length)it.opts=[{id:"ok",l:"Noted"}];if(it.why==null)it.why="";G.inbox.push(it);if(G.inbox.length>60)G.inbox=G.inbox.filter(i=>i.st=="open").concat(G.inbox.filter(i=>i.st!="open").slice(-20));return it}
 const openI=()=>G.inbox.filter(i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k))).sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
-function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)):null;let res="";
+function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null;let res="";
  const done=t=>{it.st="done";it.res=t||res;it.end=G.n.q};
  if(it.k=="sx"){return sxInbox(it,oid,done)}
+ if(oid=="talk"&&b&&it.mid&&who(it.mid)){it.st="done";it.res=`You went to speak with ${who(it.mid).nm}.`;tab="Legislature";CHV=b.ch;G.foc=b.id;return talk(it.mid,b.id)}
  if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
  else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
@@ -238,7 +239,7 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
  else if(it.k=="sto"){storyAct(it,oid)}
  else if(it.k=="camp"){campAct(it,oid)}
  else if(it.k=="exec"){exAct(it,oid,0)}
- else if(it.k=="fail"){if(oid=="refile"&&b)refile(b);else done("You moved on.")}
+ else if(it.k=="fail"){if(oid=="refile"&&b){const r=refile(b);if(r==null)return render();done(r)}else done("You moved on.")}
  render()}
 // when you do nothing, the item resolves by default (and sometimes that has a cost)
 // a decision about an election ends with that election, and a prompt to win office back ends when office is held again (CLAUDE.md audit 4: decision items must not outlive their cause)
@@ -266,8 +267,12 @@ function genCon(){if(G.inbox.filter(i=>i.k=="con"&&i.st=="open").length>=2)retur
  post("con",{key:"c"+c.id,cid:c.id,t:`Letter from ${c.nm} of ${c.town}`,body:`${c.nm}, a ${c.job}, writes about ${CATS[c.iss]}: “${T} What are you going to do about it?”`,why:"Constituents remember whether you answered. A pledge is a promise you can be held to; a case you take on is a favor that costs you nothing but attention.",dl:3,opts:[{id:"pledge",l:`Pledge to act on ${CATS[c.iss]}`},{id:"help",l:"Have your office take their case"},{id:"ign",l:"Don’t reply"}]})}
 function genGrp(){const c=pch();if(!c||G.inbox.some(i=>i.k=="grp"&&i.st=="open"))return;const bs=G.bills.filter(b=>b.ch==c&&(b.st=="committee"||b.st=="calendar")&&!G.dl.some(d=>d.bill==b.id&&d.grp)&&!G.inbox.some(i=>i.bill==b.id&&i.k=="grp"));
  for(const b of bs){const x=bx(bv(b,b.ver[b.ch]||b.p));for(const[g,nm]of GROUPS){if(Math.abs(x.gs[g])>=.7&&rnd()<.6){post("grp",{key:"g"+g+b.id,g,side:x.gs[g]>0?1:-1,bill:b.id,t:`The ${nm} wants you ${x.gs[g]>0?"for":"against"} “${b.t}”`,body:`The ${nm} says it is ${x.gs[g]>0?"for":"against"} “${b.t}” because of ${x.bad[g]||"what it does"}. Relationship with them: ${G.grp[g].rel>=20?"strong":G.grp[g].rel<=-20?"poor":"neutral"}.`,why:"Groups endorse and fund candidates they trust. A public pledge wins their backing and binds you to the vote.",dl:2,opts:[{id:"pledge",l:`Pledge to ${x.gs[g]>0?"support":"oppose"} it`},{id:"hear",l:"Hear them out, no promise"},{id:"ign",l:"Ignore"}]});return}}}}
-function refile(b){if(!canFile())return render();const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return render()}
- G.fl=(G.fl||0)+1;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;render()}
+// reintroduce a failed bill (BL-033). Returns the result line that closes the prompt, or null when the schedule has no room (the prompt stays open and nothing is filed).
+// An identical bill that is already live in that chamber is refused with its name, whoever sponsors it; an amended text is a new bill and is welcome.
+function refile(b){const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return"You no longer sit in that chamber, so the bill could not be reintroduced."}
+ const tw=liveTwin(b.org,b.p);if(tw){msg=`“${tw.t}” is already moving through that chamber${tw.sp.id==0?" as your own bill":""}.`;return`Not reintroduced: “${tw.t}” (bill ${tw.id}) already does exactly this in the ${CHN[b.org]}.`}
+ if(!canFile())return null;
+ G.fl=(G.fl||0)+1;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;return`You reintroduced “${b.t}” (bill ${nb.id}).`}
 // ---- stories: threads that emerge from simulation events and carry consequences
 function storyOpen(s){G.sto.push(s);return s}
 function scandal(m,ch){m.sc=1;const known=pch()==ch||m.rel!=0,s=storyOpen({id:G.iid++,k:"scandal",mid:m.id,ch,q:G.n.q,st:"open",lines:[{q:dt(),t:`An ethics probe targets ${m.nm} (${m.p}).`}],stance:null});
@@ -320,10 +325,43 @@ const GCON={lab:["du",.6],cha:["du",.6],ten:["dh",.25]};
 const indNow=()=>{const o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec);return{h:h0().ec.ind.map(x=>x.e),o:IND.map((_,i)=>o.reduce((t,s)=>t+s.ec.ind[i].e,0)/Math.max(1,o.length))}};
 // public finances: a state's reserves as a share of one year's revenue, against the average of the other states (the same difference-in-differences logic as jobs)
 const fiNow=()=>{const f=s=>s.res/Math.max(1,s.rv||rev(s)),o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec);return{h:f(h0()),o:o.reduce((t,s)=>t+f(s),0)/Math.max(1,o.length)}};
+// households: disposable income of each income fifth against the average of the other states
+const hhNow=()=>{const f=s=>s.ec.hh.map(z=>z.disp),o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec&&s.ec.hh),a=f(h0());return{h:a,o:a.map((_,c)=>o.reduce((t,s)=>t+s.ec.hh[c].disp,0)/Math.max(1,o.length))}};
 // the ledger of one law: what it did to households (jobs, poverty, housing), businesses (industry jobs against other states), interest groups, voters and the treasury, at 2, 6 and 12 quarters
 // (the 6-quarter review also moves public opinion and group standing; the other horizons only record, so the player can watch effects build or fade)
-function lawLedger(s,k){const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h,e={q:k,du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};
- if(s.fi){const n=fiNow();e.dr=+(((n.h-s.fi.h)-(n.o-s.fi.o))*100).toFixed(1)}if(s.ie)e.se=sideFx(s);(s.lg=s.lg||{})[k]=e;return e}
+// ---- evidence for the ledger (docs/research/law-ledger.md). A law is never credited with what the whole country, an earlier trend or other laws did.
+// quarterly record of the home state against the national trend (unemployment) and against the other states (poverty, housing): the baseline for pre-enactment trends and the normal size of swings
+function trRec(){const T=G.tr=G.tr||[];if(T.length&&T[T.length-1].q==G.n.q)return;const h=h0(),o=othersAvg();T.push({q:G.n.q,u:+(h.u-G.n.u).toFixed(3),p:+(h.pov-o.p).toFixed(3),h:+(h.h-o.h).toFixed(3)});if(T.length>48)T.shift()}
+const othersAvg=()=>{const o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec),av=f=>o.reduce((t,s)=>t+f(s),0)/Math.max(1,o.length);return{p:av(s=>s.pov),h:av(s=>s.h)}};
+// slope per quarter of each measure over the (up to) eight quarters before now, or null with fewer than four records: what the state was already doing before the law
+function trSlope(){const T=(G.tr||[]).slice(-8);if(T.length<4)return null;const a=T[0],b=T[T.length-1],n=Math.max(1,b.q-a.q);return{u:(b.u-a.u)/n,p:(b.p-a.p)/n,h:(b.h-a.h)/n}}
+// the normal size of a quarter-to-quarter swing in each measure (standard deviation of changes), or null with fewer than six records
+function trNoise(){const T=G.tr||[];if(T.length<6)return null;const sd=f=>{const d=[];for(let i=1;i<T.length;i++)d.push(f(T[i])-f(T[i-1]));const m=d.reduce((a,b)=>a+b,0)/d.length;return Math.sqrt(d.reduce((a,b)=>a+(b-m)*(b-m),0)/d.length)};return{u:sd(x=>x.u),p:sd(x=>x.p),h:sd(x=>x.h)}}
+// what else was going on: how much of the law was in force, which other laws took effect in the same window, whether a national swing hit
+function lgContext(s,k){const h=h0(),L=(h.laws||[]).filter(l=>l.title==s.t).sort((a,b)=>Math.abs(a.q-s.q)-Math.abs(b.q-s.q))[0],c={impl:null,court:0,ov:[],shock:null};
+ if(L){const it=L.items.filter(x=>x.p&&x.p.t!="repeal");if(it.length){c.impl=+(it.filter(x=>(x.start==null?L.q:x.start)<=s.q+k&&x.st!="void"&&x.st!="enj").length/it.length).toFixed(2);c.court=it.filter(x=>x.st=="enj"||x.st=="void").length}}
+ c.ov=(h.laws||[]).filter(l=>l!==L&&l.st!="repealed"&&l.q>=s.q-1&&l.q<=s.q+k).map(l=>l.title.replace(/^\[Federal\]\s*/,(l.fed?"Federal: ":""))).slice(0,4);
+ const sw=G.n.u-s.nu;if(Math.abs(sw)>=1.2)c.shock=+sw.toFixed(1);return c}
+// Placebo bands. Every measure is the home state's change since enactment against the pack (unemployment: the national trend; others: the average of the other states). To know how big a
+// change is by chance alone, the same figure is computed for each of the other states, which passed no such law: twice the spread of those placebo changes is the band. A change inside
+// the band is not evidence of anything. Measures: unemployment, poverty, housing costs, reserves (points of a year's revenue) and disposable income of the five income fifths.
+const LGM=[["u",s=>s.u],["p",s=>s.pov],["h",s=>s.h],["r",s=>100*s.res/Math.max(1,s.rv||rev(s))],...[0,1,2,3,4].map(c=>["c"+c,s=>s.ec.hh[c].disp])];
+function lgVals(){const ids=Object.keys(G.S).filter(id=>G.S[id].ec&&G.S[id].ec.hh),v={};for(const[m,f]of LGM)v[m]=ids.map(id=>+f(G.S[id]).toFixed(3));return{ids,v}}
+function lgRel(b0,nu0){const b1=lgVals(),hi=b1.ids.indexOf(G.home),out={};if(hi<0||b0.ids.length!=b1.ids.length||b0.ids.some((x,i)=>x!=b1.ids[i]))return null;
+ for(const[m]of LGM){const a0=b0.v[m],a1=b1.v[m],ot=a0.map((_,j)=>j).filter(j=>j!=hi),mean=a=>ot.reduce((t,j)=>t+a[j],0)/ot.length,ratio=m[0]=="c",X0=m=="u"?nu0:mean(a0),X1=m=="u"?G.n.u:mean(a1);
+  const rel=j=>ratio?100*((a1[j]/Math.max(1e-9,a0[j]))/(X1/Math.max(1e-9,X0))-1):(a1[j]-a0[j])-(X1-X0),pl=ot.map(rel),mu=pl.reduce((a,b)=>a+b,0)/pl.length,sd=Math.sqrt(pl.reduce((a,b)=>a+(b-mu)*(b-mu),0)/pl.length);
+  out[m]={v:rel(hi),b:2*sd}}return out}
+function lawLedger(s,k){const h=h0(),nat=G.n,o=othersAvg(),sl=s.pt,nz=trNoise(),pre=!!(sl&&s.o0),R=s.bv?lgRel(s.bv,s.nu):null,r2=x=>+x.toFixed(2);
+ // measures: unemployment against the national trend; poverty and housing costs against the other states; each net of the state's own pre-enactment drift
+ const raw={u:R?R.u.v:(h.u-s.u)-(nat.u-s.nu),p:R?R.p.v:s.o0?(h.pov-s.pov)-(o.p-s.o0.p):h.pov-s.pov,h:R?R.h.v:s.o0?(h.h-s.h)-(o.h-s.o0.h):h.h-s.h},adj=m=>raw[m]-(sl?sl[m]*k:0),e={q:k,du:r2(adj("u")),dp:r2(adj("p")),dh:r2(adj("h")),raw:{u:r2(raw.u),p:r2(raw.p),h:r2(raw.h)}};
+ if(R)e.bd={u:r2(R.u.b),p:r2(R.p.b),h:r2(R.h.b),r:r2(R.r.b),c:[0,1,2,3,4].map(c=>r2(R["c"+c].b))};else if(nz)e.bd={u:r2(1.5*nz.u*Math.sqrt(k)),p:r2(1.5*nz.p*Math.sqrt(k)),h:r2(1.5*nz.h*Math.sqrt(k))};
+ const cx=lgContext(s,k);e.cx=cx;let sc=3;const why=[];if(cx.impl!=null&&cx.impl<1){sc--;why.push(`only ${Math.round(cx.impl*100)}% of its provisions were in force by then`)}if(cx.court){sc--;why.push("a court has blocked part of it")}if(cx.ov.length){sc-=cx.ov.length>=3?2:1;why.push(`${cx.ov.length} other law${cx.ov.length>1?"s":""} took effect in the same period (${cx.ov.slice(0,3).join(", ")})`)}if(cx.shock){sc--;why.push(`a national swing of ${Math.abs(cx.shock)} points in unemployment hit during this period`)}if(!pre){sc--;why.push("there is no record of the state’s trend before the law")}if(!R&&!nz){sc--;why.push("too little history to tell normal swings from effects")}if(k<6){sc--;why.push("it is early")}
+ e.ev={n:Math.max(0,sc),why};
+ if(R){e.dr=r2(R.r.v);e.hq=[0,1,2,3,4].map(c=>+R["c"+c].v.toFixed(1))}
+ else{if(s.fi){const n=fiNow();e.dr=+(((n.h-s.fi.h)-(n.o-s.fi.o))*100).toFixed(1)}if(s.hq){const n=hhNow();e.hq=n.h.map((v,c)=>+(100*((v/Math.max(1,s.hq.h[c]))/(n.o[c]/Math.max(1,s.hq.o[c]))-1)).toFixed(1))}}
+ if(s.ie)e.se=sideFx(s);(s.lg=s.lg||{})[k]=e;if(k>=6)lgRemember(s,k);return e}
+// the colleagues who voted for the law remember how it turned out (through remember(), so the vote model sees it): a law that worked is credit, one that backfired is blame; a verdict that changes at twelve quarters is felt again at half strength
+function lgRemember(s,k){const st=lgStory(s);if(!st||st.early||!s.vy||!s.vy.length)return;const c=st.v.k=='good'?1:st.v.k=='bad'?-1:0;if(!c||s.vc===c)return;const w=s.vc?c*.75:c*1.5;s.vc=c;for(const id of s.vy){const m=who(id);if(m&&!m.P)remember(m,c>0?'help':'slight',w,c>0?`voted for ${s.t}, and it worked`:`voted for ${s.t}, and it backfired`,s.id||0)}}
 function sideFx(s0){if(!s0.ie)return[];const n=indNow(),out=[];IND.forEach((r,i)=>{if(r[0]=="gov"||s0.ie.h[i]<.02)return;const pc=100*(((n.h[i]-s0.ie.h[i])-(n.o[i]-s0.ie.o[i]))/s0.ie.h[i]);if(Math.abs(pc)>=4)out.push([r[1],+pc.toFixed(1)])});
  return out.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2)}
 function grpLaw(x,xr){const gs={},rx=[];for(const[g]of GROUPS){const v=x.gs[g];if(Math.abs(v)<.25)continue;gs[g]=+v.toFixed(2);G.grp[g].rel=cl(G.grp[g].rel+v*(xr?4:7),-100,100);rx.push(`${GNAME(g)} ${v>0?"welcomed":"opposed"} it`)}
@@ -331,7 +369,7 @@ function grpLaw(x,xr){const gs={},rx=[];for(const[g]of GROUPS){const v=x.gs[g];i
 function grpJudge(s,m){const rx=[];for(const g in (s.gs||{})){const c=GCON[g];if(!c)continue;const v=s.gs[g];if(Math.abs(v)<.3)continue;const o=cl(-m[c[0]]/c[1],-1,1);if(Math.abs(o)<.2)continue;
   const d=Math.abs(v)*o*(v>0?4:2);G.grp[g].rel=cl(G.grp[g].rel+d,-100,100);rx.push(`${GNAME(g)} ${v>0?(o>0?"credits you with delivering":"says it is not delivering"):(o>0?"concedes it worked":"says it warned you")}`)}
  s.rx=rx;if(rx.length)digest(`${s.t}: ${rx.join("; ")}.`);return rx}
-function lawReview(){for(const s of G.snap){for(const k of[2,12])if(!(s.lg&&s.lg[k])&&G.n.q>=s.q+k)lawLedger(s,k);if(s.done||G.n.q<s.q+6)continue;s.done=1;lawLedger(s,6);const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h;s.res={du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};grpJudge(s,{du,dp,dh});s.se=sideFx(s);if(s.se.length)digest(`${s.t}: ${s.se.map(x=>`${x[0].toLowerCase()} jobs ${x[1]>0?"up":"down"} ${Math.abs(Math.round(x[1]))}% against other states`).join("; ")}.`);
+function lawReview(){trRec();for(const s of G.snap){for(const k of[2,12])if(!(s.lg&&s.lg[k])&&G.n.q>=s.q+k)lawLedger(s,k);if(s.done||G.n.q<s.q+6)continue;s.done=1;lawLedger(s,6);const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h;s.res={du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};grpJudge(s,{du,dp,dh});s.se=sideFx(s);if(s.se.length)digest(`${s.t}: ${s.se.map(x=>`${x[0].toLowerCase()} jobs ${x[1]>0?"up":"down"} ${Math.abs(Math.round(x[1]))}% against other states`).join("; ")}.`);
   const good=s.iss.includes("hou")?-dh:s.iss.includes("wel")?-dp:-du,w=cl(good*(s.iss.includes("hou")?4:s.iss.includes("wel")?.9:1.2),-4,4);
   const txt=`${s.t}, ${6} quarters on: unemployment ${sg(du)} points against the national trend, poverty ${sg(dp)}, housing costs ${sg(dh)}.`;
   s.w=+w.toFixed(1);pub("review",+w.toFixed(1),`Voters weigh your ${s.t}: ${w>=0?"conditions improved":"conditions worsened"} since it passed`);digest(txt);if(Math.abs(w)>1)news(`How is ${s.t} working?`,txt)}}

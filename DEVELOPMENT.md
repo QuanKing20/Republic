@@ -345,3 +345,12 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Decision layer slice 4: scandal vacancies are filled by appointment or promotion (`mdSucceed`); NPC governors' agendas respond to their own election prospects (`alMood`).
 - Law-consequence ledger (History tab): jobs, poverty, housing, treasury, industries, groups and the voters' verdict at 2, 6 and 12 quarters.
 - Open: crisis reactions and cross-caucus coalitions for NPCs; player-governor appointment decision; per-state governor-limit text for the remaining states; BL-011/012/015/017/019/020/025.
+
+## Session note (Session 1, ledger and learning, branch `claude/ledger-gameplay`, 2026-12-05)
+- PR #42 (`claude/engine-integrity-2`): CI green on `4a66ea7`, 687 of 687 tests pass locally; held for the owner's merge decision (OWNER-DIRECTIVE.md).
+- Law ledger as a game system: verdict, gained/lost lists, household income fifths against other states, follow-up drafts (amend or repeal), colleagues' memories of the outcome. Guide text added (help.js).
+- NPC sponsors remember failed bills and bring back narrower versions (about 11 % of NPC bills); tests in tests/mind.test.js.
+- Open: crisis reactions, cross-caucus coalitions, player governor appointment decision, ledger for NPC-enacted laws, opponents using a backfiring law in campaigns.
+
+- Core loop (priority 4, first slice): opposition whipping on a bill is now one open inbox item per bill that counts the pressure (instead of one new prompt per quarter) and offers 'Talk to <target>' (opens the negotiation conversation). Tests in tests/mind.test.js. Still repetitive and to be reworked: federal-dispute prompts ('Dispute with Washington over housing grants'), failed-bill prompts, group asks.
+- Core loop slice 2: story 'Wait' mutes the same stage for three quarters (`sxMuted`, `s.mute`); whip notices are not re-posted for a bill within eight quarters of an answered one. 40-quarter legislator career inbox: 57 → 34 items. Verified: npm test 701/701, qa quick 0 findings, CI green on cb9e88b.

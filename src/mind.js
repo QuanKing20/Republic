@@ -80,7 +80,7 @@ function mdTie(c,sp){if(!c||!sp||c.P||sp.P)return[0,""];
 // how beatable a sitting officeholder looks, -1 (strong) to 1 (weak): scandal, the national mood against their party, a long tenure that has worn thin, and for the player the public's job approval.
 // Pure. Strategic politicians (Jacobson) run when the incumbent is weak; this is the number they weigh.
 function mdVuln(h){if(!h)return 0;let v=0;
- if(h.P||h===G.me){const a=typeof appr=="function"?appr():50;v+=(50-a)/45}else{if(h.sc)v+=.5;v-=Math.min(.25,(h.cash||30)/200-.05)}
+ if(h.P||h===G.me){const a=typeof appr=="function"?appr():50;v+=(50-a)/45;/* opponents point at laws that backfired and cannot attack ones that worked: the ledger of the player's recent laws (docs/research/npc-decision.md) */for(const x of G.snap||[]){if(G.n.q-x.q>16||typeof lgStory!="function")continue;const k=((lgStory(x)||{}).v||{}).k;v+=k=="bad"?.12:k=="good"?-.08:0}}else{if(h.sc)v+=.5;v-=Math.min(.25,(h.cash||30)/200-.05)}
  const pp=G.n&&G.n.pp,md=(G.n&&G.n.mood)||0;if(pp)v+=(h.p==pp?-1:1)*Math.max(-1,Math.min(1,md))*.25;
  v+=Math.max(0,(h.yrs||0)-14)*.015;return Math.max(-1,Math.min(1,+v.toFixed(3)))}
 // the best experienced challenger from the rung below for an incumbent's seat: a member of the challenger party, in the home state, who gains from the step by their own utility given how weak the incumbent looks.
