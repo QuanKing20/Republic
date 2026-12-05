@@ -1,7 +1,8 @@
 name: qa
-# Fast checks run on every pull request (about a minute). Deep and long runs are started by hand from the Actions tab ("Run workflow").
+# Fast checks run on pull requests. Opt in to full QA with the full-qa PR label, or dispatch full/long from Actions.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main]
     paths:
@@ -59,7 +60,7 @@ jobs:
           retention-days: 7
 
   deep:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'full-qa'))
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -72,8 +73,8 @@ jobs:
         run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - name: Inspection
         env:
-          QA_MODE: ${{ inputs.mode }}
-          FAIL_ON: ${{ inputs.fail_on }}
+          QA_MODE: ${{ inputs.mode || 'full' }}
+          FAIL_ON: ${{ inputs.fail_on || 'high' }}
         shell: bash
         run: |
           case "$QA_MODE" in full|long) ;; *) exit 2 ;; esac
