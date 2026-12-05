@@ -81,11 +81,7 @@ define({ id: "leg.committees", system: "legislature", sev: "high", title: "Commi
       const seen = new Set(); for (const id of C.mem || []) { if (!ids.has(id)) R("mem-out:" + ch, `${ch} ${C.id}: member ${id} is not in the chamber`); if (seen.has(id)) R("mem-dup:" + ch, `${ch} ${C.id}: member ${id} listed twice`); seen.add(id); } } }
   } });
 
-define({ id: "rel.mentor-office", system: "relationships", sev: "medium", title: "A mentor tie outlives the player's seat in a chamber (governor, president or no office), and its Meet button then throws",
-  src: ["src/alliance.js:mtMeet", "src/alliance.js:wrCard"], expect: "Without a seat the mentor tie is ended (mtEnd) or every mentor action works without a chamber.", when: P => P.G.me && P.G.me.al && P.G.me.al.mt,
-  run(P, R) {
-    if (![0, 3, 4, 5].includes(P.G.off)) R("mentor-out", `the player holds no legislative seat (office ${P.G.off}: -1 none, 1 governor, 2 president) but still has mentor ${P.G.me.al.mt.id} after ${P.G.me.al.mt.n} meeting(s); "Meet" is shown and its second meeting reads G.cm[pch()] and there is no chamber to read committees from`);
-  } });
+// BL-045: mentors may persist outside a legislature. Behavior is verified in tests/alliance.test.js.
 
 // ------------------------------------------------------------------ memories and relationships
 define({ id: "mem.entries", system: "relationships", sev: "medium", title: "Political memory is malformed",
