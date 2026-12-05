@@ -1,0 +1,71 @@
+name: art-coherence-preview
+on:
+  push:
+    branches: [chatgpt/art-coherence-preview]
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py','tools/qa/style-recovery.py','tests/a11y.test.js','tests/review-crew.test.js','tests/polish20.test.js']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      REQUIRE_SCENE_PAINT: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Package exact game source for offline review
+        run: git archive --format=zip --output=game-source.zip HEAD index.html src assets tools/qa/gui/gameplay-art-preview.js tools/qa/scene-art-integrity.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-source-for-review
+          path: game-source.zip
+          retention-days: 7
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0 CairoSVG==2.8.2
+      - run: python tools/qa/style-pixel-gate.py --strict-painted
+      - run: node --test tests/a11y.test.js tests/review-crew.test.js tests/polish20.test.js
+      - run: node tools/qa/scene-art-integrity.js
+      - run: node tools/qa/gui/visual-style-gate.js --structural-only
+      - run: node tools/qa/gui/art-coherence-preview.js
+      - run: node tools/qa/gui/gameplay-art-preview.js
+      - run: python tools/qa/portrait-screen-proof.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: art-before-after
+          path: |
+            qa-report/art-coherence
+            qa-report/gameplay-art
+            qa-report/visual-style
+          retention-days: 14
+  neural-reference:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+      - run: python -m pip install transformers==4.52.4 Pillow==12.3.0 CairoSVG==2.8.2 numpy==2.2.6
+      - run: python tools/qa/style-neural-gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-style-evidence
+          path: |
+            qa-report/visual-style/neural-screening.json
+            qa-report/visual-style/neural-repair-queue.json
+            qa-report/visual-style/recovery-plan
+            qa-report/visual-style/recovery-drill
+          retention-days: 7

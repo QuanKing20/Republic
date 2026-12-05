@@ -1,0 +1,117 @@
+"use strict";
+// Real browser captures of the implementation, not generated concept images.
+const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{pathToFileURL}=require("node:url");
+const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
+// Wait for actual in-viewport portrait painting, not merely the first image request.
+// Record screenshot crop coordinates for an independent raster-level QA pass.
+async function portraitProof(page,screenshot,selector){
+ const nodes=page.locator(selector),count=await nodes.count();assert.ok(count,"No portrait images in "+screenshot);
+ const ready=await nodes.evaluateAll(async imgs=>{
+  const vis=imgs.filter(i=>{const r=i.getBoundingClientRect(),top=document.querySelector(".top")?.getBoundingClientRect().bottom||0,bar=document.querySelector("#bar")?.getBoundingClientRect().top||innerHeight;return r.width>=24&&r.height>=24&&r.left>=0&&r.right<=innerWidth&&r.top>=top-1&&r.bottom<=bar+1&&getComputedStyle(i).visibility==="visible"});
+  for(const i of vis)i.loading="eager";await Promise.all(vis.map(i=>i.decode()));
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  return vis.map(i=>{const r=i.getBoundingClientRect();return {src:i.getAttribute("src"),x:r.x,y:r.y,w:r.width,h:r.height,decoded:i.complete&&i.naturalWidth>0}});
+ });
+ assert.ok(ready.length>0,"No fully visible portrait to prove "+screenshot);
+ assert.ok(ready.every(r=>r.decoded&&/^assets\/portraits\/[A-Za-z0-9_-]+\.webp$/.test(r.src)),"Visible portrait did not decode");
+ return {screenshot,portraits:ready};
+}
+(async()=>{
+ fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,args:["--no-sandbox"]}),report=[],proof=[];
+ try{
+  for(const width of [1440,420]){
+   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto(url);await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
+   for(const office of [-1,0,1,2]){
+    // Office transitions are controlled, not a claim of naturally winning these races.
+    await page.evaluate(off=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:off===-1?"citizen":"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;if(off===1||off===2){G.off=off;setExec(off===2?"pres":"gov",G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()}tab="Office";render();scrollTo(0,0)},office);
+    const before=await page.evaluate(()=>saveText());
+    const header=page.locator(".command-office");await header.waitFor();
+    await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
+    const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}
+    const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
+    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.stats.length,3);assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
+    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d});
+   }
+   // A missing asset must leave a mature neutral surface, not rejected illustration.
+   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   // Actual portrait assets: preserve their resolved identity and use real, filterable chamber members.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;PCH="SH";PPF="all";PRF="all";PSORT="role";PQ="";tab="People";render()});
+   const initial=await page.evaluate(()=>({count:members("SH").filter(m=>!m.P).length,visible:[...document.querySelectorAll(".person-card")].map(e=>({id:+e.dataset.person,src:e.querySelector("img.pt")?.getAttribute("src"),expected:pfFile(who(+e.dataset.person))})),state:saveText()}));
+   assert.ok(initial.visible.length>0);for(const p of initial.visible)if(p.src)assert.equal(p.src,"assets/portraits/"+p.expected+".webp");
+   const cards=page.locator(".person-card");await cards.first().locator("img.pt").evaluate(i=>{i.loading="eager";return i.decode()});
+   if(process.env.REQUIRE_SCENE_PAINT==="1"){const im=page.locator("main[data-screen=People]>.scene img.scene-paint");await im.waitFor();await im.evaluate(i=>i.decode());assert.ok(await im.evaluate(i=>i.naturalWidth>0&&i.classList.contains("is-ready")),"People painting did not decode");assert.equal(await im.getAttribute("data-scene"),"legislative-office")}
+   // Capture desktop from the top; mobile may need to scroll to the first person card.
+   if(width<700)await cards.first().scrollIntoViewIfNeeded();
+   const peopleShot=width+"-people.png";proof.push(await portraitProof(page,peopleShot,".person-card img.pt"));
+   await page.screenshot({path:path.join(out,peopleShot)});
+   // Check real keyboard focus, not just CSS source order. No gameplay actions.
+   await page.locator("#people-party").focus();await page.keyboard.press("Tab");
+   const focus=await page.evaluate(()=>{const e=document.activeElement,c=getComputedStyle(e);return {id:e.id,outline:c.outlineStyle,width:parseFloat(c.outlineWidth)}});assert.equal(focus.id,"people-trust");assert.notEqual(focus.outline,"none");assert.ok(focus.width>=2,"Keyboard focus lacks visible outline");
+   await page.locator("#people-party").selectOption("R");
+   assert.ok(await cards.count()>0);assert.ok((await cards.evaluateAll(els=>els.map(e=>e.dataset.party))).every(p=>p==="R"));
+   await page.locator("#people-trust").selectOption("neutral");
+   assert.ok((await cards.evaluateAll(els=>els.map(e=>e.dataset.trust))).every(p=>p==="neutral"));
+   await page.getByRole("button",{name:"Clear filters",exact:true}).click();assert.equal(await cards.count(),initial.visible.length);
+   await page.locator("#people-sort").selectOption("name");
+   const names0=await cards.evaluateAll(els=>els.map(e=>who(+e.dataset.person).nm));assert.deepEqual(names0,[...names0].sort((a,b)=>a.localeCompare(b)));
+   await page.getByRole("button",{name:"Clear filters",exact:true}).click();
+   assert.equal(await page.evaluate(()=>saveText()),initial.state,"directory view or filters mutated saved simulation");
+   await cards.first().click();await page.getByRole("dialog",{name:"Profile"}).waitFor();await page.getByRole("dialog",{name:"Profile"}).getByRole("button",{name:"Close",exact:true}).click();
+   await page.getByRole("button",{name:"Former & candidates",exact:true}).click();assert.ok(await page.locator(".former-grid .person-card").count()>0);
+   await page.getByRole("button",{name:"State House",exact:true}).click();assert.ok(await page.locator(".people-layout").count()===1);
+   report.push({width,case:"people",colleagues:initial.count,cards:initial.visible.length,exactPortraitFiles:initial.visible.filter(p=>p.src).length,filters:true,profile:true,former:true});
+   // Actual talk() and cvAct() handlers, with a controlled filed-bill setup.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;const bill=mkB("Education opportunity bill",[{t:"sp",k:"edu",d:44,o:1}],G.me,h0(),G.bid++);fileBill(bill,"SH",false);CHV="SH";G.foc=bill.id;tab="Legislature";render()});
+   const talk=page.locator('button[onclick^="talk("]').first();await talk.click({timeout:5000});
+   const room=page.locator(".meeting-room");await room.waitFor();
+   if(process.env.REQUIRE_SCENE_PAINT==="1"){const im=room.locator("img.meeting-stage");await im.waitFor();await im.evaluate(i=>i.decode());assert.ok(await im.evaluate(i=>i.naturalWidth>0&&i.classList.contains("is-ready")),"Meeting painting did not decode");assert.equal(await im.getAttribute("data-scene"),"legislative-office")}
+   const meeting=await page.evaluate(()=>{const e=document.querySelector(".meeting-room"),r=e.getBoundingClientRect();return {opts:G.cv.opts.map(o=>o.l),visible:[...e.querySelectorAll(".cho button")].map(x=>x.textContent),portrait:!!e.querySelector(".meeting-portrait .pt"),transcript:e.querySelector(".meeting-transcript").textContent,lines:G.cv.lines.length,right:r.right,viewport:innerWidth,bill:document.querySelector(".meeting-heading h2").textContent}});
+   assert.deepEqual(meeting.visible,meeting.opts);assert.ok(meeting.portrait&&meeting.lines&&meeting.transcript);assert.ok(meeting.right<=meeting.viewport+1);assert.equal(meeting.bill,"Education opportunity bill");
+   const beforeMeeting=await page.evaluate(()=>saveText());await page.evaluate(()=>render());assert.equal(await page.evaluate(()=>saveText()),beforeMeeting,"rendering negotiation changed save");
+   await room.scrollIntoViewIfNeeded();
+   const meetingShot=width+"-negotiation.png";proof.push(await portraitProof(page,meetingShot,".meeting-portrait img.pt"));
+   await page.screenshot({path:path.join(out,meetingShot)});
+   const counter=room.locator("button[onclick=\"cvAct('counter')\"]");
+   let counterTested=false;
+   if(await counter.count()){await counter.click();assert.equal(await page.evaluate(()=>G.cv.pick),1);await room.locator("button[onclick=\"cvAct('back')\"]").click();assert.equal(await page.evaluate(()=>G.cv.pick),0);counterTested=true}
+   await room.getByRole("button",{name:"End meeting",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv),null);assert.equal(await room.count(),0);
+   report.push({width,case:"negotiation",lines:meeting.lines,options:meeting.opts.length,counterTested,closed:true});
+   // Controlled scenario selection, real handlers: find a colleague whose actual bill
+   // objection produces counteroffer options. Don't manufacture dialogue or inject G.cv.
+   const target=await page.evaluate(()=>{const b=G.bills.find(x=>x.t==="Education opportunity bill"),P=b.ver[b.ch]||b.p,bb=bv(b,P);
+    const candidate=members(b.ch).find(m=>{if(m.P||G.met[m.id]===G.n.q||m.rv&&m.rel<-30||m.rel<30&&G.cap<1||b.cmt&&b.cmt[m.id]>0)return false;const v=V(m,bb);if(v>.45)return false;const f=fixesFor(m,b,P,objOf(m,b,P).key);return f.length>0&&(v>=-.5||f.some(x=>x.ok))});
+    if(!candidate)return null;G.foc=b.id;talk(candidate.id,b.id);return {id:candidate.id,options:G.cv?.opts.map(o=>o.id)||[]}
+   });
+   assert.ok(target&&target.options.includes("counter"),"fixture did not reach an actual counteroffer");
+   await room.locator("button[onclick=\"cvAct('counter')\"]").click();
+   const offers=await page.evaluate(()=>({pick:G.cv.pick,count:G.cv.fx.length,visible:[...document.querySelectorAll(".meeting-offers button")].length,lines:G.cv.lines.length}));
+   assert.equal(offers.pick,1);assert.ok(offers.count>0);assert.equal(offers.visible,offers.count);
+   await room.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,width+"-counteroffer.png")});
+   await room.locator("button[onclick=\"cvAct('back')\"]").click();assert.equal(await page.evaluate(()=>G.cv.pick),0);
+   await room.locator("button[onclick=\"cvAct('counter')\"]").click();
+   await room.getByRole("button",{name:"Offer",exact:true}).first().click();
+   const outcome=await page.evaluate(()=>({lines:G.cv.lines.length,pick:G.cv.pick,options:G.cv.opts.length,answer:G.cv.lines.at(-1)}));
+   assert.ok(outcome.lines>offers.lines,"offer did not generate actual dialogue");
+   await room.getByRole("button",{name:"End meeting",exact:true}).click();assert.equal(await room.count(),0);
+   report.push({width,case:"counteroffer",offers:offers.count,reply:outcome.answer,closed:true});
+   // Controlled election display fixture: all state names and electoral votes come from game data.
+   // Deliberately hide some states in the first reporting frame; never reveal the final result early.
+   const fixture=await page.evaluate(()=>{enTimer=()=>{};const ids=ORDER_.filter(id=>id==="DC"||G.S[id]),res={},ev={D:0,R:0,I:0},half={D:0,R:0,I:0},called=ids.slice(0,12);
+    ids.forEach((id,i)=>{const w=i%2?"R":"D",n=id==="DC"?3:ev_(G.S[id]);res[id]={w,sh:w==="D"?50.5+i/10:49.5-i/10};ev[w]+=n;if(called.includes(id))half[w]+=n});
+    G.en={yr:2028,k:"pres",title:"2028 presidential election",D:"Jordan Ellis",R:"Morgan Hayes",w:"Jordan Ellis",wp:"D",seen:0,t:1,fr:[{ids:called,ev:half,pct:24,note:"States are reporting."},{ids,ev,pct:100,note:"All states reporting."}],res,ev,close:[],sum:[],cons:"Controlled visual test"};tab="Elections";render();return {half,called:called.map(id=>sn(id)||id),ev,ids:ids.length}});
+   const overlay=page.locator(".night");await overlay.waitFor();const scores=()=>page.locator(".election-score strong").allTextContents();
+   assert.deepEqual(await scores(),[String(fixture.half.D),String(fixture.half.R)]);
+   const names=await page.locator(".election-state>span").allTextContents();assert.ok(names.length>0&&names.every(n=>fixture.called.includes(n)),"uncalled results leaked");
+   await page.screenshot({path:path.join(out,width+"-election-reporting.png")});
+   await page.getByRole("button",{name:"Skip to results"}).click();
+   assert.deepEqual(await scores(),[String(fixture.ev.D),String(fixture.ev.R)]);
+   await page.screenshot({path:path.join(out,width+"-election-final.png")});
+   await page.getByRole("button",{name:"Continue",exact:true}).click();assert.equal(await overlay.count(),0);
+   report.push({width,case:"election",partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
+   assert.deepEqual(errors,[]);await page.close();
+  }
+ }finally{await browser.close()}
+ fs.writeFileSync(path.join(out,"portrait-raster-proof.json"),JSON.stringify(proof,null,2));
+ fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("Gameplay art verification:",JSON.stringify(report));
+})().catch(e=>{console.error(e);process.exitCode=1});
