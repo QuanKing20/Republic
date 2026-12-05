@@ -12,7 +12,7 @@ const PFHC=[0,1,1,1,2,2,3,3,4,4];            // game hair colour (0-9) -> librar
 const pfOn=()=>PFL.length>0&&!(typeof ST!="undefined"&&ST&&ST.pf===0);
 const pfBandOf=(age,n)=>n==5?(age<35?0:age<50?1:age<65?2:age<79?3:4):(age<44?0:age<62?1:2);
 const pfHash=(a,b)=>{let h=2166136261;const s=a+"|"+b;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
-const pfIdx=()=>{if(pfIdx.src!==PFL){pfIdx.src=PFL;pfIdx.m=new Map(PFL.map(e=>[e.i,e]))}return pfIdx.m};
+const pfIdx=()=>{if(pfIdx.src!==PFL){pfIdx.src=PFL;pfIdx.m=new Map(PFL.map(e=>[e.i,e]));if(typeof pfPick==="function"&&pfPick.memo)pfPick.memo.clear()}return pfIdx.m};
 // how far an identity is from what a look asks for; 0 is a perfect match. Presentation and skin tone matter most, then hair colour, beard and glasses.
 function pfCost(a,e){let c=0;const g=a.g==null?0:a.g;if(g!==1&&e.g!==g)c+=100;
  const sk=a.sk==null?3:a.sk;if(!e.sk.includes(sk))c+=6*Math.min(...e.sk.map(x=>Math.abs(x-sk)));
@@ -20,8 +20,10 @@ function pfCost(a,e){let c=0;const g=a.g==null?0:a.g;if(g!==1&&e.g!==g)c+=100;
  if(e.g===2)c+=((a.facial||0)>0)===!!e.fh?0:5;
  c+=((a.glasses||0)>0)===!!e.gl?0:3;return c}
 // The identities that suit a look, best first. `taken` (a Set of identity ids) is skipped while anything else remains.
-function pfRank(a,id,taken){const L=PFL.map(e=>({e,c:pfCost(a,e)+pfHash(id,e.i)*.9}));L.sort((x,y)=>x.c-y.c);
- if(taken){const free=L.filter(x=>!taken.has(x.e.i));if(free.length)return free.map(x=>x.e)}return L.map(x=>x.e)}
+// Do not sacrifice a compatible look merely to allocate a unique portrait.
+const pfCompatible=(a,e)=>{const g=a.g==null?0:a.g,sk=a.sk==null?3:a.sk;return (g===1||e.g===g)&&Array.isArray(e.sk)&&e.sk.some(x=>Math.abs(x-sk)<=1)};
+function pfRank(a,id,taken){const L=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)+pfHash(id,e.i)*.9}));L.sort((x,y)=>x.c-y.c);
+ if(taken&&L.length){const best=pfCost(a,L[0].e),free=L.filter(x=>!taken.has(x.e.i)&&pfCost(a,x.e)<=best+6);if(free.length)return free.map(x=>x.e)}return L.map(x=>x.e)}
 // A few near-equal matches per person: the winner is chosen by the person's id, so two people with the same look rarely share a face.
 function pfBest(a,id,taken){const R=pfRank(a,id,taken);if(!R.length)return null;const top=pfCost(a,R[0]);let n=1;while(n<R.length&&n<6&&pfCost(a,R[n])<=top+2.5)n++;return R[Math.floor(pfHash(id,"pick")*n)]}
 function pfPick(m){if(!PFL.length)return null;const a=lookOf(m),ix=pfIdx();
@@ -42,8 +44,8 @@ function pfProminent(){const ids=[];const add=x=>{if(x!=null&&typeof x!="object"
   ((G.ex&&G.ex.ag)||[]).forEach(a=>{try{add(headOf(a))}catch(e){}})}catch(e){}
  return[...new Set(ids)].filter(i=>i!=null).sort((a,b)=>a-b)}
 function pfAssign(){if(!PFL.length||typeof G=="undefined"||!G||!G.me)return;G.pf=G.pf||{};const taken=new Set(Object.values(G.pf));const pa=G.me.app&&G.me.app.pid;if(pa)taken.add(pa);
- for(const id of pfProminent()){if(G.pf[id]!=null)continue;const m=who(id);if(!m||m.P)continue;const e=pfBest(lookOf(m),id,taken);if(e){G.pf[id]=e.i;taken.add(e.i)}}}
+ for(const id of pfProminent()){if(G.pf[id]!=null&&pfIdx().has(G.pf[id]))continue;const m=who(id);if(!m||m.P)continue;const e=pfBest(lookOf(m),id,taken);if(e){G.pf[id]=e.i;taken.add(e.i)}}}
 // The identities that suit a look, for the character creator: what you see is what you will have for the whole career.
-function pfChoices(a,n){const R=PFL.map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
+function pfChoices(a,n){const R=PFL.filter(e=>pfCompatible(a,e)).map(e=>({e,c:pfCost(a,e)}));R.sort((x,y)=>x.c-y.c||(x.e.i<y.e.i?-1:1));return R.slice(0,n||8).map(x=>x.e)}
 // One identity's image at an age band, for the creator's grid.
 function pfThumb(e,age,sz){const f=e.i+"abcde"[pfBand(age,e)];return`<img class="pt pf" src="assets/portraits/${f}.webp" width="${sz}" height="${Math.round(sz*1.25)}" alt="Portrait option" loading="lazy" decoding="async" draggable="false">`}
