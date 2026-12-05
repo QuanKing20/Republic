@@ -103,3 +103,21 @@ Presidency requirements (`NEED.pres`: 9 years in office, 3 laws, 10 colleagues w
 4. **The chain is long**: a president must first have been governor or senator (`hi2`); neither was reached, so no run for president was ever legal in practice.
 
 What would change the picture (for Claude 1 to judge as design, not a QA call): a way to work with supportive colleagues (co-sponsoring, endorsements) that creates lasting memories; the rate at which an unaided newcomer wins a first seat; and whether a loss should cost all accumulated years. For QA: the agent should read the poll before declaring and spend more than one slot a quarter on relationships; neither is done yet. No career was manipulated; BL-100 stays open.
+
+
+## CI critical path, measured (PR #44; `tools/ci/shard.js`)
+
+Longest regression shard job on standard public runners (4 vCPU, 3 test files at a time per shard), complete suite each time:
+
+| Configuration | Longest shard | Run wall time | Notes |
+|---|---|---|---|
+| Original, one runner, serial | 1,020 s | – | baseline from PR #40 |
+| Four runners, hash sharding (PR #40) | 382 s | – | one file (`m14b`) decided the path |
+| Duration-balanced, `m14b` split in 4 files | 321 s | – | first balanced run; recorded times were from the old layout |
+| + one slow test per file, shared world cache, times refit from run 1 | 184 s | 192 s | shard 4 carried 440 s of contended work |
+| + times refit from run 2 and `qa-diag` fixture restore | 168 s | 198 s | shard 1 held the heaviest six files |
+| + times refit from run 3 | **115 s** (86 / 114 / 111 / 115) | **147 s** | measured on commit d05d3e4 |
+
+So 1,020 s -> 382 s -> **115 s** (-70% against the four-runner baseline, -89% against the original). The predicted 145 s was a prediction and not reached by its own model: file durations recorded under one shard layout do not carry over to another (three files compete for four cores, and a file that runs alone is about 2.5x faster than the same file beside others); a refit from the latest logs (`node tools/ci/shard.js ingest <shard logs>`) was needed twice. Remaining spread between shards is 29 s; each further refit has diminishing value, and sharding does not change what any test checks (72 files, every file in exactly one shard, verified by `shard.js verify` and `tests/ci-shard.test.js`; the 15 tests and 80 assertions of the old `m14b` file are all still present, split across files).
+
+Separately from scheduling, two test files were made cheaper without changing what they assert: the energy tests share one simulated world per (law, seed) instead of re-simulating the same 100 quarters (cached and uncached runs are identical, `tests/m14b-fixture.test.js`), and `qa-diag` restores a saved healthy world into a fresh game context instead of replaying 14 quarters for each of 60 injections (about 80 s to 18 s). Engine speed is a different question: see BL-034 (autosave once per multi-quarter advance in PR #42 cut the cost of `nq(4)` by about 10-20% per quarter, measured; one-quarter advances are unchanged).
