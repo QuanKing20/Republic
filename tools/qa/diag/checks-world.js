@@ -197,10 +197,10 @@ define({ id: "law.ledger-null", heavy: true, system: "legislation", sev: "high",
     if (!LEDGER_NULL.done) LEDGER_NULL.done = true, LEDGER_NULL.res = ledgerNull(); if (LEDGER_NULL.res) R("verdict", LEDGER_NULL.res);
   } });
 const LEDGER_NULL = {};
-function ledgerNull() {
+function ledgerNull(prep) {
     const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6], ["MI", 7], ["GA", 8]], tally = {}; let n = 0, ex = [];
     for (const [st, sd] of worlds) {
-      const g = newGame(st, "D", sd); g.run("render=function(){}"); for (let i = 0; i < 3; i++) g.run("tick(1);G.inbox=[]");
+      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 3; i++) g.run("tick(1);G.inbox=[]");
       g.run(`(()=>{const h=h0();G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:[]})})()`);
       for (let i = 0; i < 14; i++) g.run("tick(1);G.inbox=[];G.cap=4");
       const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);return t?{k:t.v.k,l:t.v.l,g:t.g,b:t.b}:null})())`)); if (!r) continue; n++; tally[r.l] = (tally[r.l] || 0) + 1;
@@ -209,3 +209,5 @@ function ledgerNull() {
     const quiet = (tally["No visible effect"] || 0) + (tally["No visible effect on jobs or households"] || 0) + (tally["Too early to judge"] || 0);
     return n && quiet / n < 0.8 ? `a law with no provisions was judged ${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(", ")} in ${n} worlds after 14 quarters (e.g. ${ex.join("; ")})` : null;
 }
+
+module.exports = { ledgerNull };
