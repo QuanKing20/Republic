@@ -28,8 +28,8 @@ function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out,home=s.st
  const cb=comebacks(p,ch,s.st);if(cb.length&&rnd()<.3){cb[0].q=.45+cb[0].amb*.4;c.push({w:cb[0],back:1})}
  c.push({w:freshFor(ch,s.dl,p)});if(rnd()<.5)c.push({w:freshFor(ch,s.dl,p)});
  return c.map(x=>[x,primScore(x.w,p)]).sort((a,b)=>b[1]-a[1])[0][0]}
-function seatIn(M,i,w,s,ch){const o=w.w;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0)L[j]=heir(o,w.from.ch);chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
- if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`)}
+function seatIn(M,i,w,s,ch){const o=w.w;let vacated=null;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0){L[j]=heir(o,w.from.ch);vacated=w.from.ch}chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
+ if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));IX=null;chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`);if(vacated&&vacated!==ch)organize(vacated)}
 function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let ret=0,def=0,back=0,up=0;
  for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=mdRetire(m),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
   if(rnd()<pr){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;

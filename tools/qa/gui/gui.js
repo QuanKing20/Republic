@@ -19,21 +19,23 @@ const PAGE_AUDIT = `(() => {
   const add = (check, e, msg, sev) => out.push({ check, sel: sel(e), text: txt(e), msg, sev: sev || "medium", detail: detail(e) });
   const inScroller = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/(auto|scroll|hidden|clip)/.test(s.overflowX)) return true } return false };
   // 1. broken images
-  document.querySelectorAll("img").forEach(i => { if (vis(i) && (!i.complete || i.naturalWidth === 0)) add("gui.image", i, "image failed to load: " + (i.getAttribute("src") || "").slice(0, 80), "high") });
+  document.querySelectorAll("img").forEach(i => { if (vis(i) && i.complete && i.naturalWidth === 0) add("gui.image", i, "image failed to load: " + (i.getAttribute("src") || "").slice(0, 80), "high") });
   // 2. horizontal overflow of the page and elements beyond the right edge
   if (document.documentElement.scrollWidth > W + 3) { const bad = []; document.querySelectorAll("main *, #app *").forEach(e => { if (bad.length > 3 || e.closest("svg") || !vis(e)) return; const r = e.getBoundingClientRect(); if (r.right > W + 3 && !inScroller(e)) bad.push(e) }); { const l = (bad.length ? bad : [document.body]).slice(0, 3); add("gui.overflow-x", l[0], "page is wider than the window (" + document.documentElement.scrollWidth + " > " + W + ")" + (l.length > 1 ? "; also past the edge: " + l.slice(1).map(x => sel(x) + " (" + txt(x).slice(0, 20) + ")").join(", ") : ""), "high") } }
   // 2b. controls a person cannot actually reach: cut off by the window edge, cut off by a container that hides overflow, or covered by something else.
   // document.scrollWidth does not see a fixed bar that is wider than the window (fixed elements do not widen the page), so the real boxes are tested.
   {
     const CTL = "button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=menuitem],[tabindex]:not([tabindex='-1'])", seen = new Set(), fixedOf = e => { for (let p = e; p && p !== document.documentElement; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === "fixed" || ps === "sticky") return p } return null };
+    const modal = [...document.querySelectorAll('.drawer[role="dialog"], .drawer[aria-modal="true"], dialog[open], .night')].filter(vis).at(-1) || ([...document.querySelectorAll('.scrim')].some(vis) ? [...document.querySelectorAll('aside.drawer')].filter(vis).at(-1) : null);
+    const inScope = e => !modal || modal.contains(e);
     const related = (a, b) => a === b || a.contains(b) || b.contains(a), label = e => (e.getAttribute("aria-label") || txt(e) || e.getAttribute("title") || e.tagName.toLowerCase()).slice(0, 36);
     const cands0 = 0, check = (phase) => document.querySelectorAll(CTL).forEach(e => {
-      if (seen.has(e) || !vis(e) || e.closest("svg") || e.closest("[aria-hidden=true]") || e.disabled) return; const r = e.getBoundingClientRect(), fx = fixedOf(e); if (r.width < 4 || r.height < 4) return;
+      if (seen.has(e) || !vis(e) || !inScope(e) || e.closest("svg") || e.closest("[aria-hidden=true]") || e.disabled) return; const r = e.getBoundingClientRect(), fx = fixedOf(e); if (r.width < 4 || r.height < 4) return;
       // (a) past the left or right edge of the window; a fixed or sticky bar cannot be scrolled into view, so this is a real loss of the control
       const inW = Math.min(r.right, W) - Math.max(r.left, 0), fracW = inW / r.width;
       if (fracW < 0.98 && (fx || !inScroller(e)) && !(r.left >= W || r.right <= 0 && !fx)) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is cut off by the window edge: " + Math.round(fracW * 100) + "% of its width is inside a " + W + " px window (box " + Math.round(r.left) + " to " + Math.round(r.right) + ")" + (fx ? " and it sits in a " + (getComputedStyle(fx).position) + " bar (" + sel(fx) + "), which cannot be scrolled sideways" : ""), fx ? "high" : "medium"); return }
       // (b) clipped by an ancestor that hides its overflow
-      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (!/(hidden|clip)/.test(ps.overflowX + ps.overflowY)) continue; const pr = p.getBoundingClientRect(), ix = Math.min(r.right, pr.right) - Math.max(r.left, pr.left), iy = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top); if (pr.width > 1 && pr.height > 1 && (ix / r.width < 0.9 || iy / r.height < 0.9) && ix > -1) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is clipped by " + sel(p) + " (" + Math.round(Math.max(0, ix) / r.width * 100) + "% across, " + Math.round(Math.max(0, iy) / r.height * 100) + "% down visible)", "medium"); return } }
+      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (!/(hidden|clip)/.test(ps.overflowX + ps.overflowY)) continue; const pr = p.getBoundingClientRect(), ix = Math.min(r.right, pr.right) - Math.max(r.left, pr.left), iy = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top); if (pr.width > 1 && pr.height > 1 && ((/(hidden|clip)/.test(ps.overflowX) && ix / r.width < 0.9) || (/(hidden|clip)/.test(ps.overflowY) && iy / r.height < 0.9)) && ix > -1) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is clipped by " + sel(p) + " (" + Math.round(Math.max(0, ix) / r.width * 100) + "% across, " + Math.round(Math.max(0, iy) / r.height * 100) + "% down visible)", "medium"); return } }
       // (c) covered: the element on top at five points inside the control is something else (a fixed bar over content, an overlay left open)
       if (r.top < H && r.bottom > 0 && r.left < W && r.right > 0) { const px = [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]].map(([a, b]) => [r.left + r.width * a, r.top + r.height * b]).filter(([x, y]) => x >= 0 && y >= 0 && x < W && y < H);
         // only the part of the control that a person can see right now is judged: inside every scrolling container it sits in (a menu that scrolls is reached by scrolling it)
@@ -81,6 +83,29 @@ const FIXTURE = `<!doctype html><html lang="en"><head><title>fixture</title><sty
 .under{height:1200px}#ok{margin:20px}#over{position:fixed;left:10px;top:60px;width:200px;height:60px;background:#c00;z-index:5}#hidden{position:absolute;left:10px;top:70px}
 #clip{width:80px;height:30px;overflow:hidden}#clip button{margin-left:60px;width:90px}</style></head><body><main id="app"><button id="ok">Reachable control</button><div id="clip"><button>Clipped control</button></div><button id="hidden">Covered control</button><div id="over"></div><div class="under">
 <button id="deep" style="margin-top:700px">Reachable after scrolling</button></div></main><div id="bar"><button>One</button><button>Two</button><button>Three</button><button id="adv">Advance a year</button></div></body></html>`;
+// Force layout-visible lazy images to load in the test browser; preserve a failure even if onerror replaces the image.
+// Bound the wait once per batch, not once per image. Restore loading on surviving nodes.
+async function auditImages(page) {
+  return page.evaluate(async () => {
+    const imgs = [...document.images].filter(i => {
+      const r=i.getBoundingClientRect(), s=getComputedStyle(i);
+      return r.width>1&&r.height>1&&s.display!=="none"&&s.visibility!=="hidden";
+    });
+    const pending = imgs.filter(i=>!i.complete||!i.naturalWidth);
+    return (await Promise.all(pending.map(async i=>{
+      const src=i.getAttribute("src")||"", label=i.alt||"", loading=i.getAttribute("loading");
+      let timer;
+      try {
+        i.loading="eager";
+        await Promise.race([i.decode(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("decode timeout")),5000)})]);
+        if(!i.naturalWidth)throw Error("no decoded pixels");
+        return null;
+      } catch(e) { return {check:"gui.image",sev:"high",sel:"img",text:label,msg:"image could not decode: "+src+" ("+String(e.message||e)+")"}; }
+      finally {clearTimeout(timer);if(i.isConnected){if(loading===null)i.removeAttribute("loading");else i.setAttribute("loading",loading)}}
+    }))).filter(Boolean);
+  });
+}
+
 async function auditSelfTest(browser) {
   const page = await browser.newPage({ viewport: { width: 420, height: 700 } });
   try {
@@ -88,7 +113,33 @@ async function auditSelfTest(browser) {
     const need = [["Advance a year", /cut off by the window edge/], ["Covered control", /covered/], ["Clipped control", /clipped by/]], miss = need.filter(([t, re]) => !un.some(u => u.startsWith(t) && re.test(u)));
     const noisy = un.filter(u => /^(Reachable control|Reachable after scrolling)/.test(u));
     if (miss.length || noisy.length) throw new Error("the graphical audit self-test failed: " + (miss.length ? "missed " + miss.map(m => m[0]).join(", ") : "") + (noisy.length ? " flagged reachable controls: " + noisy.join(" | ") : "") + " (found: " + (un.join(" | ") || "nothing") + ")");
+    await page.setContent('<button id="background" style="position:absolute;top:20px">Background button</button><div class="scrim" style="position:fixed;inset:0;z-index:10;background:#0008"></div><aside class="drawer" role="dialog" aria-modal="true" style="position:fixed;inset:10px;z-index:11;background:white"><button id="front" style="position:absolute;top:20px">Dialog button</button><div style="position:absolute;top:10px;width:200px;height:60px;background:#222;z-index:12"></div></aside>');
+    const scoped=await page.evaluate(PAGE_AUDIT);
+    if(scoped.some(d=>d.check==="gui.unreachable"&&d.sel==="#background")||!scoped.some(d=>d.check==="gui.unreachable"&&d.sel==="#front"))throw Error("modal audit must ignore background but catch blocked dialog controls");
+    await page.setContent('<img alt="Valid lazy image" loading="lazy" style="width:20px;height:20px;margin-top:3000px" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2220%22%20height=%2220%22/%3E"><img alt="Broken image" style="width:20px;height:20px" src="data:image/png;base64,AAAA">');
+    const images=await auditImages(page);
+    if(images.length!==1||images[0].text!=="Broken image")throw Error("image audit must decode lazy images and reject corrupt images: "+JSON.stringify(images));
   } finally { await page.close(); }
+}
+
+// Verify the actual rendered command bar at phone widths, not a mock of its CSS.
+async function commandBarSelfTest(browser) {
+  const page=await browser.newPage({viewport:{width:360,height:640}});
+  try{
+    await page.goto(URL);
+    await page.evaluate(c=>{newGame(c);G.intro=0;tab="Office";render()},CFG);
+    for(const width of [360,420,600,768,1440]){
+      await page.setViewportSize({width,height:800});
+      const buttons=page.locator("#bar button");
+      if(await buttons.count()!==2)throw Error("command bar lost an advance action");
+      for(const btn of await buttons.all()){
+        const r=await btn.boundingBox();
+        if(!r||r.x<0||r.x+r.width>width+0.5||r.y<0||r.y+r.height>800.5)throw Error("command bar clipped at "+width+"px: "+JSON.stringify(r));
+        await btn.click({trial:true,timeout:3000});
+      }
+    }
+    console.log("Command bar: both actions reachable at 360, 420, 600, 768 and 1440px");
+  }finally{await page.close()}
 }
 
 async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = {}) {
@@ -97,7 +148,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
   const F = new Map(), cov = [], limits = [], log = (...a) => { if (!quiet) console.log("  gui:", ...a); };
   let shotN = 0;
   const views = width ? [[width, 900]] : VIEWS[mode] || VIEWS.quick;
-  const browser = await chromium.launch({ headless: !headed, args: ["--no-sandbox"] }); await auditSelfTest(browser);
+  const browser = await chromium.launch({ headless: !headed, args: ["--no-sandbox"] }); await auditSelfTest(browser); await commandBarSelfTest(browser);
   const cfg = { ...CFG, sd: sd || CFG.sd };
   const repro = (tab, w, extra) => `Open index.html at ${w}px wide. Start a career (State: Ohio, party: Democrat, seed ${cfg.sd}; console shortcut: newGame(${JSON.stringify({ st: cfg.st, pt: cfg.pt, sd: cfg.sd, nm: cfg.nm, ix: cfg.ix, start: cfg.start, se: cfg.se })})). ${tab ? `Open the "${tab}" tab. ` : ""}${extra || ""}Or run: node tools/qa/qa.js gui --tab="${tab || ""}" --width=${w} --sd=${cfg.sd} --headed`;
   async function record(page, check, d, ctx) {
@@ -116,7 +167,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
     page.on("requestfailed", r => { const u = r.url(); if (!/^data:/.test(u)) errs.push("request failed: " + u.slice(-80)); });
     page.on("response", r => { if (r.status() >= 400) errs.push("HTTP " + r.status() + " " + r.url().slice(-80)); });
     const flush = async (tab, extra) => { while (errs.length) { const m = errs.shift(); await record(page, "gui.console", { sev: /page error/.test(m) ? "high" : "medium", msg: m, text: "" }, { w, tab, extra }); } };
-    const audit = async (tab, extra) => { for (const d of await page.evaluate(PAGE_AUDIT).catch(e => [{ check: "gui.runner", sev: "info", msg: "audit failed: " + e.message, sel: "" }])) await record(page, d.check, d, { w, tab, extra }); for (const m of await page.evaluate(STATE_AUDIT).catch(() => [])) await record(page, "gui.misleading", { sev: "high", msg: m, sel: ".chips" }, { w, tab, extra }); await flush(tab, extra); };
+    const audit = async (tab, extra) => { for (const d of await auditImages(page)) await record(page,d.check,d,{w,tab,extra}); for (const d of await page.evaluate(PAGE_AUDIT).catch(e => [{ check: "gui.runner", sev: "info", msg: "audit failed: " + e.message, sel: "" }])) await record(page, d.check, d, { w, tab, extra }); for (const m of await page.evaluate(STATE_AUDIT).catch(() => [])) await record(page, "gui.misleading", { sev: "high", msg: m, sel: ".chips" }, { w, tab, extra }); await flush(tab, extra); };
     try {
       await page.goto(URL); await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" }); await page.waitForTimeout(350); await flush("menu"); await audit("Main menu");
       // the real new-career wizard once per size (what a first-time player does)
@@ -204,7 +255,7 @@ async function wizard(page, w, record, flush, cov, audit) {
     if(painted)await page.click("#wnext");
     const nm = await page.evaluate(() => (document.querySelector("#ng-nm") || {}).value);
     if (nm !== "GUI Tester") await record(page, "gui.wizard", { sev: "medium", msg: `the typed name is lost when the player goes back through the wizard (field shows "${nm || ""}")`, sel: "#ng-nm" }, { w, tab: "Wizard" });
-    // choose every option of the choice groups on the way and check each marks itself selected
+    // Sample ordinary choice groups at each viewport; exhaustive painted-wizard option coverage runs in portrait-preview.
     for (let i = 0; i < 9; i++) {
       const groups = await page.evaluate(() => { const o = {}; for (const e of document.querySelectorAll("[data-g]")) if (e.offsetParent) (o[e.dataset.g] = o[e.dataset.g] || []).push(e.dataset.v); return o });
       for (const [g, vals] of Object.entries(groups)) { if (vals.length > 12) continue; const v = vals[vals.length - 1]; const el = await page.$(`[data-g="${g}"][data-v="${v}"]`); if (!el) continue; await el.click().catch(() => { }); await page.waitForTimeout(40); const on = await page.evaluate(([g, v]) => { const e = document.querySelector(`[data-g="${g}"][data-v="${v}"]`); return !!e && (/\bon\b|\bsel\b|\bact/.test(e.className) || e.getAttribute("aria-pressed") === "true" || e.getAttribute("aria-checked") === "true" || e.classList.contains("on")) }, [g, v]); if (!on) await record(page, "gui.wizard", { sev: "low", msg: `choosing "${g}=${v}" gives no visible or announced selected state`, sel: `[data-g=${g}]` }, { w, tab: "Wizard" }); }
@@ -214,7 +265,7 @@ async function wizard(page, w, record, flush, cov, audit) {
     await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { }); await flush("Wizard");
     const made = await page.evaluate(() => typeof G !== "undefined" && G && G.me && G.me.nm);
     if (made !== "GUI Tester") await record(page, "gui.wizard", { sev: "high", msg: `finishing the wizard did not create the career with the typed name (got ${JSON.stringify(made)})`, sel: "#wnext" }, { w, tab: "Wizard" });
-    cov.push(`new-career wizard: ${steps.length} steps walked at ${w}px with Back/Continue, name persistence and every option group`);
+    cov.push(`new-career wizard: ${steps.length} steps walked at ${w}px with Back/Continue, name persistence and sampled option groups (exhaustive painted-wizard options tested separately)`);
   } catch (e) { await record(page, "gui.wizard", { sev: "high", msg: "the new-career wizard could not be completed by clicking: " + String(e.message).split("\n")[0], sel: "#wnext" }, { w, tab: "Wizard" }); }
 }
 
@@ -300,7 +351,7 @@ async function dialogs(page, w, record, flush, cov) {
     if (still) { await record(page, "gui.dialog", { sev: "high", msg: "Escape does not close the dialog", sel: "aside.drawer" }, { w, tab: name }); await page.evaluate(() => closeDw()).catch(() => { }); }
     await flush(name);
   };
-  const audit = async (page, tab, w, record) => { for (const d of await page.evaluate(PAGE_AUDIT).catch(() => [])) if (!["gui.clipped", "gui.truncated"].includes(d.check)) await record(page, d.check, d, { w, tab }); };
+  const audit = async (page, tab, w, record) => { for (const d of await auditImages(page)) await record(page,d.check,d,{w,tab}); for (const d of await page.evaluate(PAGE_AUDIT).catch(() => [])) if (!["gui.clipped", "gui.truncated"].includes(d.check)) await record(page, d.check, d, { w, tab }); };
   await page.evaluate(() => { tab = "Office"; PRO = null; HLP = 0; MNU = 0; render(); }); 
   await open("Guide dialog", "openGuide()");
   await open("Save and load dialog", "MNU=1;PRO=null;HLP=0;render()");
