@@ -294,3 +294,14 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 .people-summary h3{margin:2px 0 5px;font-size:21px}
 .people-summary-note{font-size:12px}
 .people-tabs{margin-bottom:8px}.people-filters{margin:4px 0 10px}
+
+/* Mature fallback: no illustrative SVG when a painting is unavailable.
+   Functional maps, charts, chamber seating, icons and existing portraits are unaffected. */
+.scene,.shell .command-office,.xhero{background:linear-gradient(115deg,#0c151e 0%,#202b35 75%,#282b2b 100%);border-color:#625b4c}
+.scene{position:relative;isolation:isolate;overflow:hidden}
+.scene>.scene-paint,.xhero>.scene-paint{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;opacity:0;pointer-events:none}
+.scene>.scene-paint.is-ready,.xhero>.scene-paint.is-ready{opacity:1}
+.scene .cap{background:linear-gradient(90deg,#0c151ef2,#0c151e9e 45%,#0c151e15)}
+.xhero{min-height:110px;isolation:isolate}.xhero>.scene-paint{z-index:-1}.xhero:has(>.scene-paint.is-ready){min-height:150px}
+.office-context .xhero{min-height:0}.office-context .xhero>.scene-paint{display:none}
+@media(max-width:700px){.scene .cap{background:linear-gradient(90deg,#0c151ee8,#0c151e9e)}}
