@@ -95,3 +95,11 @@ test("a state legislator who wins a higher seat leaves the lower one, and nobody
   let moved = 0; for (let q = 0; q < 100; q++) { g.run("tick(1);G.inbox=[]"); assert.deepEqual(dup(), [], "no person in two seats at quarter " + q); }
   moved = g.run("[...Object.values(pool()),...CHALL.flatMap(members)].filter(m=>(m.car||[]).some(c=>/Moved up from/.test(typeof c=='string'?c:(c.t||'')))).length"); assert.ok(moved >= 2, "members move up: " + moved);
 });
+test("careers answer the economy: a sour national mood cools ambition in the party in power and warms it in the opposition, in named terms", () => {
+  const g = game(36); for (let i = 0; i < 6; i++) g.run("tick(1);G.inbox=[]");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const pp=G.n.pp,a=members('USH').find(x=>!x.P&&x.p==pp&&(x.amb||0)>.4),b=members('USH').find(x=>!x.P&&x.p!=pp&&(x.amb||0)>.4);
+   const u=(m,mood)=>{G.n.mood=mood;const r=mdUtil(m,'uss',{any:1});return{u:r.u,t:r.T.filter(t=>/national mood/.test(t[0])).map(t=>[t[0],t[1]])}};
+   return{inBad:u(a,-1),inGood:u(a,1),outBad:u(b,-1),outGood:u(b,1)}})())`));
+  assert.ok(r.inGood.u > r.inBad.u, "the party in power gains from a good mood"); assert.ok(r.outBad.u > r.outGood.u, "the opposition gains from a bad mood");
+  assert.equal(r.inBad.t.length, 1); assert.match(r.inBad.t[0][0], /against their party/); assert.ok(r.inBad.t[0][1] < 0 && r.outBad.t[0][1] > 0);
+});

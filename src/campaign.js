@@ -14,7 +14,11 @@ function enthrone(w,now){/* by identity first, then by id: a copy of the person 
 function prunePool(){const p=pool(),keep=m=>(m.hi||0)>=2||m.now||(m.mem||[]).some(e=>Math.abs(e.w)>1)||m.rv;for(const id in p){const m=p[id];if(m.out&&m.out.q<G.n.q-28&&!keep(m)){m.mem=[];m.pz=1;if(m.car&&m.car.length>3)m.car=m.car.slice(-3)}} // people keep one id for life: long-retired ones are shrunk, never deleted
  IX=null;CHALL.forEach(c=>members(c).forEach(m=>{if(m.fd!=null&&!who(m.fd))delete m.fd}))}
 const former=()=>Object.values(pool()).filter(m=>m.out&&!m.now&&m.out.how!="candidate"&&m.out.how!="outsider").sort((a,b)=>(b.hi||0)-(a.hi||0)||b.out.q-a.out.q);
-function comebacks(p,ch,st){return Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&mdWants(m,MDCH[ch]||ch)&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==FEDQ(ch)&&(!FEDQ(ch)||m.st==st)&&m.mv!=Y0()).sort((a,b)=>b.amb-a.amb||a.id-b.id)}
+let CBC={g:null,k:"",v:null};
+// the former officeholders who want a seat back, best first. Built once per quarter and race kind (the election code asks hundreds of times); the checks that change within the quarter are applied on every call.
+function comebacks(p,ch,st){const pl=pool(),k=G.n.q+"|"+Object.keys(pl).length+"|"+p+"|"+ch+"|"+st;
+ if(CBC.g!==G||CBC.k!==k)CBC={g:G,k,v:Object.values(pl).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==FEDQ(ch)&&(!FEDQ(ch)||m.st==st)&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id)};
+ return CBC.v.filter(m=>m.out&&!m.now&&m.mv!=Y0())}
 const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+m.amb*.5+(m.cash||30)/100+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
 // ---- NPC chamber elections: incumbents retire, face named challengers (some are comebacks), open seats are decided in primaries
 function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",ex=mdChallenger(ch,p,m);if(ex){ex.w.cq=Y0();return ex}const cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}

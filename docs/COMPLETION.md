@@ -85,4 +85,6 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 |---|---|
 | Utility-based ambition (explainable terms), stepping-stone ladder, persistent goals and comeback goals, utility-driven retirement | Done: `src/mind.js`, `tests/mind.test.js`, `docs/research/npc-decision.md` |
 | Rivalry from shared ambition (feuds), goal-driven favor trading (`mdRival`, `mdTie`) | Done (slice 2) |
+| Strategic challengers answer incumbent weakness, the economy and the player's approval (`mdVuln`, `mdChallenger`) | Done (slice 3) |
+| Interest groups react to the player's laws at passage and by results six quarters later (`grpLaw`, `grpJudge`) | Done; tests/lawreact.test.js |
 | Event reactions beyond defeat (scandal, vacancy, crises), governor agenda from goals, coalition formation across caucuses | Open (slice 3) |

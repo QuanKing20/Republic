@@ -33,6 +33,7 @@ function mdUtil(m,k,ctx){ctx=ctx||{};const T=[],cur=mdRank(m),gain=MDV[k]-cur,a=
  const lean=mdLean(m,k,ctx.dl),open=ctx.open!==false,
   p=cl(.5+lean*.38+(open?.06:-.12)+(a-.5)*.12+Math.min(.1,(m.hi||0)*.03+(m.yrs||0)*.004)+((m.cash||30)-30)/600-(m.sc?.14:0),.04,.92);
  T.push(["Chance of winning",+((p-.5)*2.2).toFixed(2)]);
+ {const md=((G.n&&G.n.mood)||0)*(m.p==(G.n&&G.n.pp)?1:-1);if(Math.abs(md)>.15)T.push([md>0?"A national mood that favors their party":"A national mood against their party",+(cl(md,-1.5,1.5)*.3).toFixed(2)])}
  if(ctx.inc!=null)T.push([ctx.inc>0?"The incumbent looks beatable":"The incumbent looks strong",+(ctx.inc*1.4).toFixed(2)]);
  const holdsSeat=cur>0&&(ctx.up!==true),seatV=cur*(.3+.7*(1-rs));
  if(holdsSeat)T.push(["Giving up the seat they hold",+(-seatV*(1-p)*.7).toFixed(2)]);
