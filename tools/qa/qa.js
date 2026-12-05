@@ -4,7 +4,7 @@
 //   node tools/qa/qa.js quick      ~30 s   static checks, 8 short careers, determinism, migrations      (pull requests)
 //   node tools/qa/qa.js full       ~5 min  every strategy x 6 states, 40 quarters, GUI sweep, fuzz/soak   (before merging a milestone)
 //   node tools/qa/qa.js long       hours   40-year careers, 50-year idle worlds, GUI at all sizes        (nightly / manual)
-// Other commands: repro, reload, profile, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
+// Other commands: repro, reload, advise, longcareer, profile, static, determinism, checks, gui, report. Options: --jobs=N --out=DIR --quarters=N --seeds=N --strategies=a,b --fail-on=high|medium|never --gui --tools --no-gui
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const ROOT = path.resolve(__dirname, "../.."), R = require("./report"), { runPool } = require("./pool");
 const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("./lab/history"), RES = require("./lab/resources"), { JobStore } = require("./lab/jobstore");
@@ -180,6 +180,21 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const bot = new Bot({ st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 1, start: S.start, se: S.se || "comp", ...(S.age ? { age: S.age } : {}) }, { label: "reload", controlled: S.controlled }); if (S.setup) S.setup(bot);
     const Q = opt.q !== undefined ? +opt.q : 24; for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
     say(`Played ${Q} quarters (quarter ${bot.q}, office ${bot.lastOff}${S.controlled ? ", CONTROLLED scenario" : ", natural play"}).`); const rep = RL.compare(bot, +opt.more || 16); for (const l of RL.lines(rep)) say(l); process.exit(rep.visible ? 1 : 0);
+  }
+  else if (cmd === "advise") { // what the planner advisor tells a vision model: qa.js advise [--st=OH --pt=D --sd=1 --q=24] (one career, prints the prompt block) or --bench [--q=80]
+    if (opt.bench) { const B = require("./lab/advisor-bench"), rep = B.run({ q: opt.q && +opt.q, strategy: opt.strategy }); say(B.table(rep)); process.exit(rep.disagree ? 1 : 0); }
+    const { Bot } = require("./play/bot"), A = require("./lab/advisor"), S = STRATEGIES[opt.strategy || "climber"], bot = new Bot({ st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 1, start: S.start, se: S.se || "comp" }, { label: "advise" });
+    const Q = opt.q !== undefined ? +opt.q : 24; for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
+    const a = A.adviseWith(e => bot.g.run(e)); say(A.render(a)); if (opt.json) say(JSON.stringify(a, null, 1)); process.exit(0);
+  }
+  else if (cmd === "longcareer") { // BL-040: qa.js longcareer [--q=200] [--every=20] [--strategy=climber] [--st=OH --pt=D --sd=42] [--phase=growth,quota,corrupt,migrate,reload]
+    const LC = require("./lab/longcareer"), ph = String(opt.phase || "growth,quota,corrupt,migrate,reload").split(","), c = { st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 42 }, q = +opt.q || 200, out = {};
+    const gr = LC.growth(c, { q, every: +opt.every || 20, strategy: opt.strategy }); say(LC.table(gr)); out.growth = { ...gr, bot: undefined };
+    if (ph.includes("quota")) { const r = LC.quota(c, { q: Math.max(q, 220), strategy: opt.strategy }); out.quota = r; say(`Storage fills at 5 MB (simulated): first failed autosave at quarter ${r.firstFail}; messages the player saw: ${r.messages.map(m => `q${m.q} "${m.text}"`).join(" | ") || "none"}; stored save behind by ${r.staleAt.map(s => `${s.behind} quarters at q${s.q}`).join(", ") || "n/a"}; manual save then says: "${r.manualMessage}"`); }
+    if (ph.includes("corrupt")) { const rows = LC.corrupt(gr.bot.g); out.corrupt = rows; say("Damaged saves (controlled): " + rows.map(r => `${r.name}: ${r.refused ? "refused" : "ACCEPTED" + (r.poolBefore !== undefined ? ` (people kept: ${r.poolBefore} before, ${r.poolAfter} after)` : "")}${r.thrown ? " THREW " + r.thrown : ""}${r.refused && !r.intact ? " GAME CHANGED" : ""}`).join("; ")); }
+    if (ph.includes("migrate")) { const rows = LC.migrations(gr.bot.g); out.migrate = rows; say("Older saves (controlled): " + rows.map(r => `v${r.from}->v${r.to}: ${r.loaded ? "loads" : "REFUSED"}${r.loaded ? (r.played ? " and plays" : " but does not advance") : ""}${r.err ? " " + r.err : ""}`).join("; ")); }
+    if (ph.includes("reload")) { const r = LC.reload(gr.bot, 8); out.reload = r; say("Reload at quarter " + q + ": " + (r.loaded ? `${r.fields} stored fields differ at load; ${r.visible ? "VISIBLE DIFFERENCE: " + JSON.stringify(r.visible).slice(0, 200) : "nothing a player can see differs over 8 quarters"}` : "THE SAVE DID NOT LOAD")); }
+    if (opt.out) { fs.mkdirSync(path.dirname(path.resolve(opt.out)), { recursive: true }); fs.writeFileSync(path.resolve(opt.out), JSON.stringify({ ...out, commit }, null, 1)); } process.exit(0);
   }
   else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
   else if (cmd === "profile") { // player-facing speed in a real browser: qa.js profile [--q=120] [--st=OH] [--pt=D] [--sd=42] [--game=DIR]

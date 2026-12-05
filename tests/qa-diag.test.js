@@ -101,7 +101,7 @@ expectFires("a project opening remembered when no project opened", "mem.prematur
 expectFires("a passed bill whose recorded vote lost", "leg.rollcall", g => g.run("const b=G.bills[0];b.pass={SH:1};b.ch='SH';b.rc=[{q:'Q1 2027',ch:'SH',kind:'passage',y:10,n:80,p:0,nv:9,t:''}]"));
 expectFires("a vote code of 7", "leg.rollcall", g => g.run("G.USH[0].v=7"));
 expectFires("a committee chair outside the chamber", "leg.committees", g => g.run("G.cm.SH[0].chair=868686"));
-expectFires("a mentor kept after the player left office", "rel.mentor-office", g => g.run("const m=members('SH').find(x=>!x.P);G.off=-1;G.me.al=G.me.al||{xp:0,pr:[],mt:null};G.me.al.mt={id:m.id,q:1,n:2,mq:-9,in:[]}"));
+expectFires("a mentor kept after the player became governor", "rel.mentor-office", g => g.run("const m=members('SH').find(x=>!x.P);G.off=1;G.me.al=G.me.al||{xp:0,pr:[],mt:null};G.me.al.mt={id:m.id,q:1,n:2,mq:-9,in:[]}"));
 test("BL-045 (controlled, labeled): the second mentor meeting of a player without a seat throws", () => {
   const g = healthy(); g.run("const m=members('SH').find(x=>!x.P);G.off=-1;G.cap=3;G.me.al=G.me.al||{xp:0,pr:[],mt:null};G.me.al.mt={id:m.id,q:1,n:1,mq:-9,in:[]};render=function(){}");
   assert.throws(() => g.run("mtMeet()"), /reading 'map'/, "the defect is present: this assertion is to be inverted when Claude 1 fixes it");
