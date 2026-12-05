@@ -51,8 +51,8 @@ function navUp(){const e=$("wnav");if(e)e.innerHTML=navH()}
 // ---- appearance
 const swC={sk:i=>LK.skin[i][1],hairC:i=>LK.hair[i][1],eyeC:i=>LK.eye[i][0],clothC:i=>LK.cloth[i][0]};
 const swL={sk:i=>"Skin tone "+(i+1),hairC:i=>LK.hair[i][2],eyeC:i=>LK.eye[i][1],clothC:i=>LK.cloth[i][1]};
-function ngA(k,v){NG.app[k]=v;if(PFKEYS[k]&&pfOn()&&!NG.pl)delete NG.app.pid;if(k=="g"){ngPreset(0);return}wzMark(k,v);pvUp()}
-function ngAge(el){NG.age=+el.value;const l=$("ng-agev");if(l)l.textContent=NG.age;el.style.setProperty("--p",(el.value-el.min)/(el.max-el.min)*100+"%");pvUp()}
+function ngA(k,v){NG.app[k]=v;if(PFKEYS[k]&&pfOn()&&!NG.pl)delete NG.app.pid;if(k=="g"){ngPreset(0);return}wzMark(k,v);pvUp();if(PFKEYS[k]&&pfOn())pfgUp()}
+function ngAge(el){NG.age=+el.value;const l=$("ng-agev");if(l)l.textContent=NG.age;el.style.setProperty("--p",(el.value-el.min)/(el.max-el.min)*100+"%");pvUp();if(pfOn())pfgUp()}
 function ngNm(el){MN.wip=1;NG.nm=el.value;const b=$("wnext");if(b)b.disabled=!NG.nm.trim();pvUp()}
 function ngName(){NG.n++;NG.nm=rndName(NG.app.g,NG.n);const i=$("ng-nm");if(i)i.value=NG.nm;navUp();pvUp()}
 function ngRand(){NG.n++;const g=NG.app.g;NG.app=lkRand(NG.seed0+NG.n*131,g);NG.pl=0;stpUp();pvUp()}
@@ -87,9 +87,10 @@ function ngMe(yrs){if(pfOn()&&!NG.app.pid){const c=pfChoices(NG.app,1)[0];if(c)N
 // The creator's portrait: the painted one when the library is in use (what you choose is what you keep), otherwise the drawn one.
 function ngPort(sz,yrs,named){const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||lkSvg(NG.app,{age:NG.age+(yrs||0),sz,nm:named?NG.nm:undefined,p:effP()})}
 const PFKEYS={g:1,sk:1,hairC:1,facial:1,glasses:1};
-function ngPid(i){NG.app.pid=i;NG.pl=1;pfgUp();pvUp()}
+function ngPid(i){if(!pfIdx().has(i))return;NG.app.pid=i;NG.pl=1;pfgUp();pvUp()}
 function pfgUp(){const e=$("pfg");if(e)e.innerHTML=pfGridH()}
-function pfGridH(){const L=pfChoices(NG.app,12),cur=NG.app.pid,b=NG.age;if(cur&&!L.some(e=>e.i==cur)){const e=pfIdx().get(cur);if(e)L.unshift(e),L.pop()}
+function pfGridH(){ngMe(0);const L=pfChoices(NG.app,12),cur=NG.app.pid,b=NG.age;if(cur&&!L.some(e=>e.i==cur)){const e=pfIdx().get(cur);if(e){L.unshift(e);if(L.length>12)L.pop()}}
+ if(!L.length)return `<p class="m">No painted face matches these filters yet. Change the filters or use the drawn portrait.</p>`;
  return L.map(e=>`<button class="pfo${e.i==cur?" on":""}" data-g="pid" data-v="${e.i}" aria-pressed="${e.i==cur}" aria-label="Choose this face" onclick="ngPid('${e.i}')">${pfThumb(e,b,84)}</button>`).join("")}
 function pvH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||["OH",11,0];
  return`<div class="band ${effP()}"></div><div class="pvp">${ngPort(224,0,1)}</div><div class="pvn">${esc(NG.nm.trim()||"Your name")}</div><div class="pvt">${partyLab()} · ${esc(bg.job)} · age ${NG.age}</div>
