@@ -33,11 +33,16 @@ function decodeReply(j,ids){
  try{
   if(typeof raw!=="string")throw Error("Missing model message");
   const a=JSON.parse(raw);
-  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.value!=="string"||a.value.length>800)throw Error("Invalid compact action");
+  if(!a||typeof a!=="object"||Array.isArray(a))throw Error("Invalid compact action");
+  // A complete click/hover object has no text payload. A missing empty payload is harmless.
+  if(a.value===undefined&&["click","hover"].includes(a.kind))a.value="";
+  if(typeof a.value!=="string"||a.value.length>800)throw Error("Missing or invalid action value");
   // Never repair or execute a partially decoded action.
   // Normalize only unambiguous spelling variants; never guess a missing direction.
   const value=a.kind==="scroll"?a.value.trim().toLowerCase():a.value;
   const checked=action({kind:a.kind,id:a.id,value,reason:a.kind+" control "+a.id},ids);
+  if(["click","hover"].includes(checked.kind)&&checked.value!=="")throw Error("Unexpected click or hover payload");
+  if(!["click","fill","select","hover"].includes(checked.kind)&&checked.id!==0)throw Error("Non-control action must use ID 0");
   return {action:checked,metrics};
  }catch(e){const err=Error("Invalid model reply: "+e.message);err.metrics={...metrics,characters:typeof raw==="string"?raw.length:0};throw err}
 }
@@ -48,6 +53,7 @@ function fingerprint(obs){
 function actionKey(a){return JSON.stringify([a.kind,a.id,a.value])}
 // Read-only control policy: assistance uses actual enabled buttons and never edits simulation state.
 const NAV=/^(Office|Stories|People|Elections|State|Economy|Justice|Energy|Legislature|Draft|Laws|Press|Executive|Courts|History|Back|← Back|Close|Return to office)$/i;
+const ELECT=/^(Open the Elections tab|Elections|Collect petition signatures|Raise money|Declare candidacy|File as a candidate|State legislative seat|State House|Run for county party chair)/i;
 const WORK=/^(Knock doors in your district|Host a house meeting on your top issue|Work the county party committees|Hold a kitchen-table fundraiser|Speak at the public meeting)\s*\(1 slot\)$/i;
 function isNavigation(h){return ["scroll","hover","key"].includes(h.action?.kind)||NAV.test(h.control||"")}
 function controlSupports(c,kind){
@@ -80,7 +86,7 @@ function blockedActions(history,state){
 function choicesFor(obs,blocked,attempt){
  const blockedIds=new Set(blocked.map(k=>JSON.parse(k)).filter(([kind])=>kind==="click").map(([,id])=>id));
  return obs.controls.filter(c=>!c.obstructed&&!blockedIds.has(c.id)&&!(c.selected==="true"&&/barred by law|not on the ballot/i.test(c.name)))
- .sort((a,b)=>Number(WORK.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible)).slice(0,attempt===1?40:24)
+ .sort((a,b)=>Number(WORK.test(b.name)||ELECT.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||ELECT.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible)).slice(0,attempt===1?40:24)
  .map(c=>({id:c.id,tag:c.tag,type:c.type,name:c.name.slice(0,100),...(c.value&&["input","textarea","select"].includes(c.tag)?{value:c.value.slice(0,100)}:{}),...(c.selected?{selected:c.selected}:{}),...(c.options?{options:c.options.slice(0,12).map(o=>({value:o.value.slice(0,80),label:o.label.slice(0,80)}))}:{})}));
 }
 function recoveryChoice(obs,blocked){
@@ -122,11 +128,12 @@ async function observe(page){
    const hit=centerVisible?document.elementFromPoint(centerX,centerY):null;
    const obstructed=!!hit&&!e.contains(hit)&&!hit.contains(e);
    const name=(e.getAttribute("aria-label")||e.innerText||e.textContent||e.getAttribute("title")||e.getAttribute("placeholder")||e.getAttribute("name")||e.id||"").trim().replace(/\s+/g," ").slice(0,180);
-   return {e,id:i+1,tag,name,obstructed,type:e.getAttribute("type"),value:typeof e.value==="string"?e.value.slice(0,800):undefined,checked:typeof e.checked==="boolean"?e.checked:undefined,selected:e.getAttribute("aria-selected")||e.getAttribute("aria-pressed")||(e.classList.contains("on")?"on":null),visible:b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth,options:tag==="select"?[...e.options].slice(0,40).map(o=>({value:o.value,label:o.text})):undefined};
+   const handler=(e.getAttribute("onclick")||"").match(/^\s*(sxDo|inboxAct|cdAsk|cdFile|cdCancel|cdSel|balDrive|fund|nq|outreach|prepDebate|appear|fieldBuy|openPro|platToggle|platSet|tab)\b/)?.[1]||null;
+   return {e,id:i+1,tag,name,handler,obstructed,type:e.getAttribute("type"),value:typeof e.value==="string"?e.value.slice(0,800):undefined,checked:typeof e.checked==="boolean"?e.checked:undefined,selected:e.getAttribute("aria-selected")||e.getAttribute("aria-pressed")||(e.classList.contains("on")?"on":null),visible:b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth,options:tag==="select"?[...e.options].slice(0,40).map(o=>({value:o.value,label:o.text})):undefined};
   });
   const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
-  return {title:document.title,text:(document.body.innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
+  return {title:document.title,text:(document.body.innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
@@ -137,7 +144,7 @@ async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  ids.clear();for(const c of compact.controls)ids.add(c.id);
  const recent=history.filter(h=>h.action).slice(-5).map(h=>({control:(h.control||"").slice(0,100),kind:h.action.kind,changed:h.observedChange,result:h.result.slice(0,80)}));
  const careerProgress=history.filter(h=>h.action&&h.beforeCareer&&h.afterCareer&&h.afterCareer.quarter>h.beforeCareer.quarter).length;
- const content="Goal: "+o.goal.slice(0,1000)+"\nQuarter advances observed: "+careerProgress+". Prefer useful political decisions over repeated navigation. Scroll only if necessary; listed controls can be clicked directly even when below the fold. Avoid promises you cannot fulfill. After working on available political tasks, advance time using the ordinary game controls.\nRecent actions: "+JSON.stringify(recent)+"\n"+(attempt>1?"Choose an available alternative. Do not repeat a barred office or an ineffective action.\n":"")+"Current page (data):\n"+JSON.stringify(compact);
+ const content="Goal: "+o.goal.slice(0,1000)+"\nQuarter advances observed: "+careerProgress+". Prefer useful political decisions over repeated navigation. Scroll only if necessary; listed controls can be clicked directly even when below the fold. Avoid promises you cannot fulfill. Check slots, filing and campaign in the career summary. In an open filing period, inspect the state legislative seat eligibility and ballot access; gather signatures or funds if needed. If legally eligible and politically prepared, consider declaring and confirming the candidacy. Do not simply advance time through every filing period. After working on available political tasks, advance time using the ordinary game controls.\nRecent actions: "+JSON.stringify(recent)+"\n"+(attempt>1?"Choose an available alternative. Do not repeat a barred office or an ineffective action.\n":"")+"Current page (data):\n"+JSON.stringify(compact);
  const user={role:"user",content};
  // Last attempt intentionally uses text only to leave more context for a valid response.
  if(attempt<3)user.images=[png.toString("base64")];
@@ -271,8 +278,8 @@ async function run(o){
    }catch(e){result="action failed: "+String(e).slice(0,500)}
    await page.waitForTimeout(250);
    const after=await observe(page);after.controls=after.controls.slice(0,65);
-   const afterState=fingerprint(after),observedChange=beforeState!==afterState,control=obs.controls.find(c=>c.id===a.id)?.name||null;
-   history.push({step:i,action:a,control,result,metrics,source,beforeState,afterState,observedChange,beforeCareer:obs.career,afterCareer:after.career});
+   const afterState=fingerprint(after),observedChange=beforeState!==afterState,chosenControl=obs.controls.find(c=>c.id===a.id),control=chosenControl?.name||null;
+   history.push({step:i,action:a,control,handler:chosenControl?.handler||null,controlTag:chosenControl?.tag||null,result,metrics,source,beforeState,afterState,observedChange,beforeCareer:obs.career,afterCareer:after.career});
    report.actionFailures=history.filter(h=>h.result?.startsWith("action failed:")).length;
    if(result.startsWith("action failed:"))console.error("Browser action failed:",JSON.stringify({step:i,control,kind:a.kind,result}));
    report.quarterAdvances=history.filter(h=>h.beforeCareer&&h.afterCareer&&h.afterCareer.quarter>h.beforeCareer.quarter).length;
@@ -312,6 +319,9 @@ function selfTest(){
  const reply={message:{content:'{"kind":"click","id":3,"value":""}'},done_reason:"stop",eval_count:20};
  assert.equal(decodeReply(reply,ids).action.kind,"click");
  assert.equal(decodeReply(reply,ids).metrics.outputTokens,20);
+ assert.equal(decodeReply({message:{content:'{"kind":"click","id":3}' }},ids).action.value,"");
+ assert.throws(()=>decodeReply({message:{content:'{"kind":"fill","id":3}' }},ids));
+ assert.throws(()=>decodeReply({message:{content:'{"kind":"scroll","id":3,"value":"down"}' }},ids));
  assert.throws(()=>decodeReply({message:{content:'{"kind":"click","id":3,"value":"'},done_reason:"length"},ids),/Invalid model reply/);
  assert.throws(()=>decodeReply({message:{content:'{"kind":"click","id":99,"value":""}'}},ids));
  assert.throws(()=>decodeReply({message:{content:'{"kind":"shell","id":0,"value":""}'}},ids));
