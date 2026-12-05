@@ -45,12 +45,12 @@ test("[CR-031] creator: an explicit pick stays the preview when only the hair co
   expect(s.previewFace.id, "the picked face after a filter change").toBe(s0.grid[2].id);
   expect(s.grid.filter(f => f.on).map(f => f.id), "highlighted grid face").toEqual([s0.grid[2].id]);
 });
-test("[CR-032] creator: filters rank matching faces first (facial hair and glasses) @semantic", async ({ app }) => {
-  const c = await look(app, 2); const cat = await c.catalog(), wrong = [];
+test("[CR-032] creator: the facial-hair and glasses choices put a face that has them first when one exists (weights: hair colour, then beard, then glasses) @semantic", async ({ app }) => {
+  const c = await look(app, 2); const cat = await c.catalog(), wrong = []; await c.skin(3); await c.hair(1); test.exec("creator:skin:3", "creator:hair:1");   // fixed skin and hair group so only the two filters vary
   for (const [fa, gl] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
     await c.chip("facial", fa); await c.chip("glasses", gl); test.exec("creator:facial:" + fa, "creator:glasses:" + gl); const s = await c.state();
-    const sk = s.a.sk, exists = cat.some(e => e.g === 2 && e.sk.some(x => Math.abs(x - sk) <= 1) && !!e.fh === !!fa && !!e.gl === !!gl), first = s.grid[0] && cat.find(e => e.i === s.grid[0].id);
-    if (exists && !(first && !!first.fh === !!fa && !!first.gl === !!gl)) wrong.push(`facial=${fa} glasses=${gl}: first offered ${first && first.i} (fh ${first && first.fh}, gl ${first && first.gl}) although a matching face exists`);
+    const exists = cat.some(e => e.g === 2 && e.sk.includes(3) && e.hc === 1 && !!e.fh === !!fa && !!e.gl === !!gl), first = s.grid[0] && cat.find(e => e.i === s.grid[0].id);
+    if (exists && !(first && first.hc === 1 && !!first.fh === !!fa && !!first.gl === !!gl)) wrong.push(`facial=${fa} glasses=${gl}: first offered ${first && first.i} (hair group ${first && first.hc}, beard ${first && first.fh}, glasses ${first && first.gl}) although a face with all of them exists`);
   }
   expect(wrong).toEqual([]);
 });
@@ -98,6 +98,16 @@ test("[CR-051] creator: Reset returns to the same starting face every time and c
 test("[CR-052] creator: changing presentation twice and returning gives the same face as before (no hidden state) @semantic", async ({ app }) => {
   const c = await look(app, 0); const a = await c.state(); await c.back(); await c.presentation("Masculine"); await c.presentation("Feminine"); await c.toLook(); test.exec("creator:back", "creator:presentation:Masculine");
   const b = await c.state(); expect(b.previewFace.id, "face after Feminine → Masculine → Feminine").toBe(a.previewFace.id);
+});
+
+test("[CR-053] creator: going back and choosing the other presentation shows a face of the new presentation at once @semantic", async ({ app }) => {
+  const c = await look(app, 0), bad = [];
+  for (const [label, g] of [["Masculine", 2], ["Feminine", 0], ["Masculine", 2]]) { await c.back(); await c.presentation(label); await c.toLook(); test.exec("creator:back", "creator:presentation:" + label); const s = await c.state(); if (!s.previewFace || s.previewFace.g !== g) bad.push(`${label}: preview ${fmt(s.previewFace)}`); if (s.grid.some(f => f.g !== g)) bad.push(`${label}: grid has other presentations`); if (s.grid.filter(f => f.on).length !== 1) bad.push(`${label}: ${s.grid.filter(f => f.on).length} highlighted faces`); }
+  expect(bad).toEqual([]);
+});
+test("[CR-054] creator: after Reset, changing the skin tone changes the offered faces (a forgotten pick does not freeze the preview) @semantic", async ({ app }) => {
+  const c = await look(app, 2); await c.pick((await c.state()).grid[3].id); test.exec("creator:pick-face"); await c.reset(); test.exec("creator:reset"); await c.skin(0); await c.skin(7); test.exec("creator:skin:0", "creator:skin:7");
+  const s = await c.state(); expect(s.previewFace.sk.some(x => Math.abs(x - 7) <= 1), `preview ${fmt(s.previewFace)} after Reset then skin tone 7`).toBe(true);
 });
 
 // ---------------------------------------------------------------- ages
