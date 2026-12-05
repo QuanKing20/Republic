@@ -1,0 +1,28 @@
+name: save-storage-benchmark
+on:
+  push:
+    branches: [chatgpt/save-storage-benchmark]
+    paths: ['.github/workflows/save-storage-benchmark.yml','tools/qa/lab/save-storage-benchmark.js']
+permissions:
+  contents: read
+concurrency:
+  group: save-storage-benchmark-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/lab/save-storage-benchmark.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: storage-benchmark
+          path: qa-report/storage-benchmark.json
+          retention-days: 14
