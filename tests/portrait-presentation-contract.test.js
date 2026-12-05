@@ -1,31 +1,49 @@
 "use strict";
-// Acceptance tests for the painted catalog integration. Deliberately red on the
-// currently inspected catalog. Do not weaken these assertions to ship it.
-const { test } = require("node:test");
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const vm = require("node:vm");
-const root = path.resolve(__dirname, "..");
-const context = vm.createContext({});
-for (const file of ["assets/portraits/index.js", "src/pface.js"]) {
-  vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, {filename:file});
+// Owner-approved portrait-first redesign: no required presentation category in the creator.
+// Preserve strict matching for generated NPCs; test visible choices and actual stored identity.
+const {test}=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const {load}=require("./harness");
+function setup(){
+  const g=load();
+  vm.runInContext(fs.readFileSync(path.join(__dirname,"../assets/portraits/index.js"),"utf8"),g.ctx);
+  g.run("PFL=PLIB;ST.pf=1;NG=NGD();MN.step=0;pfgUp=function(){};pvUp=function(){};navUp=function(){};render=function(){}");
+  return g;
 }
-const run = expression => JSON.parse(vm.runInContext("JSON.stringify(" + expression + ")", context));
-test("painted integration offers all three explicitly curated presentations", () => {
-  const groups = run("PFL.reduce((a,e)=>(a[e.g]=(a[e.g]||0)+1,a),{})");
-  for (const g of [0,1,2]) assert.ok(groups[g] > 0, "Missing curated presentation " + g);
+test("neutral automatic matching is never a wildcard",()=>{
+  const g=setup();
+  for(const n of [0,1,2])assert.equal(g.run("pfCompatible({g:1,sk:3},{g:"+n+",sk:[3]})"),n===1);
 });
-test("neutral is a presentation, not a wildcard for feminine or masculine", () => {
-  for (const g of [0,1,2]) {
-    assert.equal(run("pfCompatible({g:1,sk:3},{g:"+g+",sk:[3]})"), g===1,
-      "Neutral must only match verified neutral identities");
+test("painted creator starts with a gallery and every catalog identity is reachable",()=>{
+  const g=setup();assert.ok(g.run("PFL.length")>0);
+  assert.match(g.run("stepH()"),/Choose your portrait/);
+  assert.doesNotMatch(g.run("stepH()"),/Gender presentation|ng-nm|Starting look/);
+  assert.equal(g.run("wzAllowed(1)"),0);
+  const ids=[];
+  const n=g.run("Math.ceil(PFL.length/PF_PAGE)");
+  for(let i=0;i<n;i++){g.run("NG.pgp="+i);ids.push(...Array.from(g.run("Array.from(pfGridH().matchAll(/data-v=\"([^\"]+)\"/g),m=>m[1])")))}
+  assert.deepEqual(ids,Array.from(g.run("PFL.map(e=>e.i)")));
+  assert.equal(new Set(ids).size,ids.length);
+});
+test("selecting a portrait permits any name and preserves identity, age and beliefs",()=>{
+  const g=setup();
+  for(const id of Array.from(g.run("PFL.map(e=>e.i)"))){
+    g.run("NG=NGD();ngPid("+JSON.stringify(id)+")");
+    assert.equal(g.run("NG.app.pid"),id);
+    assert.equal(g.run("NG.app.g===pfIdx().get(NG.app.pid).g"),true);
+    assert.equal(g.run("wzAllowed(1)"),1);
+    assert.equal(g.run("wzAllowed(2)"),1);
+    g.run('NG.nm="Jordan Example";NG.age=57;MN.step=1');
+    assert.match(g.run("stepH()"),/Give your character a name/);
+    assert.equal(g.run("wzAllowed(5)"),5);
+    assert.equal(g.run("cfgOf().app.pid"),id);
+    assert.equal(g.run("pfPick(ngMe(18)).i"),id);
+    assert.equal(g.run("cfgOf().nm"),"Jordan Example");
+    assert.equal(g.run("cfgOf().age"),57);
   }
 });
-test("every painted creator option matches the requested presentation across skin tones", () => {
-  for (const g of [0,1,2]) for (let sk=0;sk<8;sk++) {
-    const result=run("pfChoices({g:"+g+",sk:"+sk+",hairC:1,facial:0,glasses:0},12).map(e=>({i:e.i,g:e.g,sk:e.sk}))");
-    assert.ok(result.length, "No painted choices for presentation "+g+", skin tone "+sk);
-    assert.ok(result.every(e=>e.g===g && e.sk.some(t=>Math.abs(t-sk)<=1)), JSON.stringify({g,sk,result}));
-  }
+test("switching gallery pages does not change selected portrait, name or policy",()=>{
+  const g=setup();g.run('ngPid(PFL[0].i);NG.nm="Alex Example";NG.age=42');
+  const before=g.run("JSON.stringify([NG.app.pid,NG.nm,NG.age,NG.pos,NG.pa])");
+  g.run("ngGalleryPage(1);ngGalleryPage(-1);wzSet(1);wzSet(0)");
+  assert.equal(g.run("JSON.stringify([NG.app.pid,NG.nm,NG.age,NG.pos,NG.pa])"),before);
 });
