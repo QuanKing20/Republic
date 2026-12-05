@@ -2,7 +2,7 @@ name: art-coherence-preview
 on:
   push:
     branches: [chatgpt/art-coherence-preview]
-    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js']
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py']
 permissions:
   contents: read
 jobs:
@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install Pillow==12.3.0 CairoSVG==2.8.2
+      - run: python tools/qa/style-pixel-gate.py
       - run: node tools/qa/scene-art-integrity.js
       - run: node tools/qa/gui/visual-style-gate.js --structural-only
       - run: node tools/qa/gui/art-coherence-preview.js
