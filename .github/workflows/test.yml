@@ -25,9 +25,18 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Run regression test shard
-        run: node --test --test-shard=${{ matrix.shard }}/4 "tests/*.test.js"
+        shell: bash
+        run: |
+          node --test --test-shard=${{ matrix.shard }}/4 "tests/*.test.js" | tee regression-timing.log
+      - name: Record measured shard results
+        if: always()
+        shell: bash
+        run: |
+          if test -f regression-timing.log; then
+            { echo '### Regression shard timing and counts'; echo '```text'; grep -E '^# (tests|pass|fail|skipped|duration_ms) ' regression-timing.log || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
   test:
-    # Preserve the existing stable check name. Both shards must pass.
+    # Preserve the existing stable check name. All shards must pass.
     needs: regression
     if: ${{ always() }}
     runs-on: ubuntu-latest
