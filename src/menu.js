@@ -180,14 +180,14 @@ function wzH(){return`<div class="wz">${skySvg(9).replace('class="sky"','class="
  <div class="main" id="stp">${stepH()}</div><aside class="pv" id="pv">${pvH()}</aside><div class="nav" id="wnav">${navH()}</div></div>`}
 // ---- main menu, load, settings
 function slotMeta(k){const raw=localStorage.getItem("rps"+k);if(raw==null)return null;let m=null;try{m=JSON.parse(localStorage.getItem("rpm"+k)||"null")}catch(e){}
- if(!m){try{const g=JSON.parse(raw).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:"State legislator",home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
+ if(!m){try{const txt=unpackText(raw);if(txt==null)return{bad:1};const g=JSON.parse(txt).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:"State legislator",home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
 function metaOf(){const m=G.me;return{nm:m.nm,off:OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:appr(),ts:Date.now()}}
 function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
 function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc" style="opacity:.55"><div class="t"><b>${lab}</b><small class="m">Empty</small></div></div>`;if(m.bad)return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.</small></div></div>`;
  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
 const mnGo=v=>{MN.on=1;MN.v=v;render()};
 function mnClose(){if(G){MN.on=0}else MN.v="main";render()}
-function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}const t=localStorage.getItem("rps"+k);if(t==null){msg="That slot is empty.";render();return}if(loadText(t)){MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
+function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}const raw=localStorage.getItem("rps"+k);if(raw==null){msg="That slot is empty.";render();return}const t=unpackText(raw);if(t==null){msg="That save could not be read; your current career is untouched.";render();return}if(loadText(t)){MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
 function mnExit(){if(G){sv("A",1);G=null}MN.on=1;MN.v="bye";render()}
 function bestSlot(){let b=null;for(const k of["A","1","2","3"]){const m=slotMeta(k);if(m&&!m.bad&&(!b||(m.ts||0)>(b[1].ts||0)))b=[k,m]}return b}
 const mbtn=(ico,t,sub,on,cls)=>`<button class="${cls||"s"}" onclick="${on}">${ic(ico,22)}<span>${t}${sub?`<small>${sub}</small>`:""}</span></button>`;

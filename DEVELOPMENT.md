@@ -358,3 +358,25 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - BL-100 relationships (PR on `claude/careers-relationships`): `src/alliance.js` adds the cumulative/consecutive service record (`svTick`; `me.sv`), co-sponsorship (`b.cos`, V term `cosTerm`), mentorship/protégés (`me.al`), cross-party record and defeat fade as contest terms, and the endorsement slate (`wrSlate`, now from every chamber and the governors). Measured cause of the 84 -> 5 -> 0 ally collapse in the governor career: votes and favors have half-lives of 10-12 quarters and a governor has no chamber to renew them. Fix: leaving a chamber converts working ties into `bond` memories (half-life 80 quarters); `wrTies/wrReach/wrRound` keep the national network warm for a slot; executives receive summit, delegation and campaign-appearance asks (`wrAsk`). Tests in `tests/alliance.test.js`.
 - BL-036/037: evidence gates reactions. `lgStory` returns an "Inconclusive" verdict when evidence is thin; `lgRemember`/`mdVuln`/`grpJudge`/`lawReview` scale by `lgConf`; this also clears `law.ledger-null`. Failed NPC bills are refiled by identified cause (`failCause`/`refiles`).
 - Executive relinking: after a governor's election `setExec` now installs the player object itself; the earlier partial copy diverged from a reload in term-gap marks (`gz`), a latent term-limit difference, so the 33 save/load field differences were not all harmless. Regression test in `tests/alliance.test.js`.
+
+## Session note (Freebuff, save reliability for long careers / BL-040, branch `freebuff/development`, 2026-12-05)
+- **BL-040 fixed as a storage layer, not by deleting history.** A career's autosave died at about q132 when the JSON
+  passed the ~5 MB `localStorage` quota, and the one warning toast was overwritten by the next screen. New
+  `src/pack.js` packs the save on the way into storage and unpacks it on the way out: LZSS over UTF-8, 15 bits per
+  character (no lone surrogates), a length header and an FNV-1a checksum, all synchronous and deterministic, so it
+  works from `file://` and changes no seed. Plain JSON slots still load, exports stay plain JSON, and damaged packed
+  data is refused instead of half-loaded.
+- Measured (Chrome 158, `file://`): q140 save 5.29 MB → **0.886 MB stored (6.26×)**, pack 87 ms, unpack 44 ms;
+  q400 (100 years) 11.93 MB → **1.54 MB**, reload identical in every field (identity, 4,495 people and their
+  records, 244 laws, almanac, archived roll calls). Native gzip on the same save is 1.23 MB, so the codec is 28 %
+  smaller as well as synchronous. `tools/save-bench.js` reproduces this and exits non-zero on failure.
+- A failed autosave is now visible: `nq()` says so in its result line and the top bar keeps an "Autosave · Blocked"
+  chip (opens Save & Load) until a save succeeds. Tests: `tests/pack.test.js` (8, including a wrapped
+  `localStorage.setItem` that throws above 5.2 M characters), `tests/autosave.test.js` updated to read through
+  `slotText()`. Full suite 743/743.
+- **Deliberately not done:** pruning long-retired vote records (0.14 MB saved at q400, deletes history — coordination
+  issue #65 forbids it; `src/campaign.js` is unchanged from the base commit), and no replacement of the IndexedDB work
+  in PR #51. Compression sits inside `sgPut`/`sgGet` on merge; the exact patch, conflicts and test edits are in
+  `reports/FREEBUFF_DEVELOPMENT_REPORT.md` §6.
+- Open after this: BL-039 (gossip audience), BL-025 (cases citing pruned laws), BL-042 (committee rosters), BL-012
+  (narrative repetition); incremental/chunked packing if 12 MB saves ever feel slow.

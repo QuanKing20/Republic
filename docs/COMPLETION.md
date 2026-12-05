@@ -91,3 +91,8 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Crisis reactions, cross-caucus coalitions among NPC legislators, the player governor's own Senate appointment decision | Open |
 | Law-consequence ledger: each enacted law is tracked at 2, 6 and 12 quarters for jobs, poverty, housing, the treasury (against other states), industries, groups and the voters' verdict (`lawLedger`, `lgRows`, History tab) | Done; tests/lawreact.test.js. Open: ledger for laws NPCs enact, effects on households by income cohort |
 | Governors' term limits: IN/OR/KY sit out one term, MT/WY two, per constitution/statute (`GVGAP`, `m.gz`) | Done; tests/govlimits.test.js. Per-state constitutional text still *to verify* for the other 30 states |
+
+## Save reliability for long careers (2026-12-05, candidate on `freebuff/development`)
+| Item | State |
+| --- | --- |
+| BL-040: the autosave outgrows browser storage in a long career | **Candidate fix, not merged.** `src/pack.js` stores saves packed (LZSS, 15-bit text, length + FNV-1a checksum, synchronous, deterministic) and reads them back transparently; plain saves still load, damaged packed saves are refused. Measured in Chrome 158 from `file://`: q140 5.29 MB → 0.886 MB (6.26×), pack 87 ms, unpack 44 ms; q400 (100 years) 11.93 MB → 1.54 MB with a reload identical in identity, people, records, laws and almanac. A failed autosave now shows in the advance message and a persistent top-bar "Autosave · Blocked" chip. Evidence: `tests/pack.test.js` (8), `tools/save-bench.js`, `reports/screenshots/save-fix/`, full suite 743/743. Open: merge with PR #51's IndexedDB adapter (`sgPut`/`sgGet`), another browser, and the cost at 12 MB (~190 ms). |
