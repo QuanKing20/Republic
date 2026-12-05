@@ -68,7 +68,16 @@ fs.mkdirSync(out,{recursive:true});
   assert.equal(await page.locator("#ng-nm").inputValue(),"Preview Tester");
   assert.equal(await page.locator("#ng-age").inputValue(),"57");
   await page.click("#wnext");await page.click('[data-g="pa"][data-v="D"]');await page.click("#wnext");
-  await page.click('[data-g="bg"][data-v="teacher"]').catch(()=>{});await page.click("#wnext");
+  // Choose a non-default background so an inert click cannot pass the test.
+  const initialBg=await page.evaluate(()=>NG.bg);
+  const bg=page.locator('[data-g="bg"]:visible');
+  const choices=await bg.evaluateAll(es=>es.map(e=>e.dataset.v));
+  const selectedBg=choices.find(v=>v!==initialBg);
+  assert.ok(selectedBg,"no alternative background available");
+  await page.locator('[data-g="bg"][data-v="'+selectedBg+'"]').click();
+  assert.equal(await page.evaluate(()=>NG.bg),selectedBg,"background click did not update wizard state");
+  assert.equal(await page.evaluate(()=>cfgOf().bg),selectedBg,"background lost from career configuration");
+  await page.click("#wnext");
   await page.click('.usmap path[data-id="PA"]');await page.click("#wnext");await page.click("#wnext");
   await page.locator("button.nv").first().waitFor();
   assert.equal(await page.evaluate(()=>G.me.app.pid),picked,"career lost chosen identity");
@@ -76,7 +85,18 @@ fs.mkdirSync(out,{recursive:true});
   await checkMissing("img.pf","office missing-file recovery");
   assert.equal(await page.evaluate(()=>G.me.app.pid),picked,"missing file changed identity");
   const ageFiles=await page.evaluate(()=>[28,42,57,72,85].map(agx=>pfFile({...G.me,agx})));
-  assert.ok(ageFiles.every(x=>x&&x.startsWith(picked)),"all age stages must use one identity");
+  const stageCount=await page.evaluate(id=>pfIdx().get(id).n||3,picked);
+  const expectedAgeFiles=(stageCount===5?["a","b","c","d","e"]:["a","a","b","c","c"]).map(stage=>picked+stage);
+  assert.deepEqual(ageFiles,expectedAgeFiles,"each age must map to the correct stage of the chosen identity");
+  assert.equal(new Set(ageFiles).size,stageCount,"portrait ages must use distinct stage files");
+  const missingAgeFiles=await page.evaluate(async files=>{
+    const results=await Promise.all([...new Set(files)].map(async f=>{
+      const img=new Image();img.src="assets/portraits/"+f+".webp";
+      try{await img.decode();return img.naturalWidth?null:f}catch(_){return f}
+    }));
+    return results.filter(Boolean);
+  },ageFiles);
+  assert.deepEqual(missingAgeFiles,[],"all age-stage images must decode successfully");
   const saved=await page.evaluate(()=>{const s=saveText();loadText(s);render();return G.me.app.pid});
   assert.equal(saved,picked,"save/load lost chosen identity");
   for(const label of ["People","Chamber","Courts"]){
