@@ -126,7 +126,7 @@ img.pt.pf.sq{border-radius:50%}img.pt.pfm{transform:scaleX(-1)}
 .path{margin:8px 0;padding:8px 12px;border-left:3px solid #c9a24e;background:rgba(201,162,78,.07);border-radius:0 8px 8px 0;font-size:13px;line-height:1.45}
 .path .pk{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:#c9a24e;margin:4px 0 2px}.path .nx{color:#f0d68e}
 /* keyboard focus is always visible, even on controls whose own styles remove shadows (active tab, text links, briefing close) */
-button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
 /* the press ticker wraps instead of cutting items off */
 .ticker{flex-wrap:wrap;overflow:visible;white-space:normal;gap:4px 26px;line-height:1.4}
 /* BL-017: labels were 10 px; 11 px is the smallest size used for text */
@@ -313,3 +313,6 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .office-context .xhero:has(>.scene-paint.is-ready){min-height:0}
 .meeting-room .meeting-stage.is-ready{opacity:.42}
 .meeting-dialogue{background:#111b26f3}
+
+/* Keep the final keyboard-focus guard after every presentation override. */
+button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}

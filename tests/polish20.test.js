@@ -46,6 +46,5 @@ test("a member's goal reads as a goal, not as 'Wants: wants to'", () => {
   g.run("TXT='Title: School Act\\nSpend $300 million on education.';dfSplit();G.cap=4;an();intro()");
   const out = ["wants to chair the Finance Committee", "is determined to pass housing reform", "hopes to move up to higher office"].map(t =>
     g.run(`(()=>{const b=G.bills[G.bills.length-1],m=members(b.ch).find(x=>!x.P);m.obj={k:'x',t:${JSON.stringify(t)}};G.cv={bid:b.id,mid:m.id,opts:[],lines:[]};return convoH()})()`));
-  for (const h of out) { assert.match(h, /Goal: /); assert.doesNotMatch(h, /Goal: (wants|is determined|hopes)/); }
-  assert.match(out[0], /Goal: chair the Finance Committee/);
+  for (const [i,h] of out.entries()) { const goal=h.match(/<small>Political goal<\/small><span>([^<]+)<\/span>/); assert.ok(goal, "goal field present"); assert.equal(goal[1],["chair the Finance Committee","pass housing reform","move up to higher office"][i]); assert.doesNotMatch(goal[1], /^(wants|is determined|hopes)/); }
 });

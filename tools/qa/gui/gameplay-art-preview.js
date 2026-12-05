@@ -45,6 +45,9 @@ async function portraitProof(page,screenshot,selector){
    if(width<700)await cards.first().scrollIntoViewIfNeeded();
    const peopleShot=width+"-people.png";proof.push(await portraitProof(page,peopleShot,".person-card img.pt"));
    await page.screenshot({path:path.join(out,peopleShot)});
+   // Check real keyboard focus, not just CSS source order. No gameplay actions.
+   await page.locator("#people-party").focus();await page.keyboard.press("Tab");
+   const focus=await page.evaluate(()=>{const e=document.activeElement,c=getComputedStyle(e);return {id:e.id,outline:c.outlineStyle,width:parseFloat(c.outlineWidth)}});assert.equal(focus.id,"people-trust");assert.notEqual(focus.outline,"none");assert.ok(focus.width>=2,"Keyboard focus lacks visible outline");
    await page.locator("#people-party").selectOption("R");
    assert.ok(await cards.count()>0);assert.ok((await cards.evaluateAll(els=>els.map(e=>e.dataset.party))).every(p=>p==="R"));
    await page.locator("#people-trust").selectOption("neutral");
