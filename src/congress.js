@@ -201,10 +201,27 @@ const LIVE_ST=["committee","calendar","conference","exec"];
 function liveTwin(ch,P,skip){const key=provSig(P);return G.bills.find(b=>b!==skip&&b.ch==ch&&LIVE_ST.includes(b.st)&&(provSig(b.p)==key||provSig((b.ver&&b.ver[b.ch])||b.p)==key))||null}
 function billDup(ch,P,skip){return!!liveTwin(ch,P,skip)}
 // a sponsor whose bill failed remembers it (m.try): a few quarters later the same sponsor may bring back a narrower version, the way real members do, scaled down each time (at most three tries)
-function learnFrom(b){const sp=who(b.sp.id);if(!sp||sp.P||!sp.id||(b.rn||0)>=3||!b.org||!b.p||!b.p.some(p=>typeof p.d=="number"&&p.d!=0)||!members(b.org).some(m=>m.id==sp.id))return;sp.try={t:b.t,p:b.p.map(x=>({...x})),ag:b.ag,def:b.def,ch:b.org,q:G.n.q,n:(b.rn||0)+1}}
-function narrower(P,f){return P.map(p=>{if(typeof p.d!="number"||p.d==0)return{...p};const d=p.d*f;return{...p,d:Math.abs(p.d)>=10?Math.round(d):+d.toFixed(2)}})}
-function refiles(){const out=[];for(const ch of CHALL){const M=members(ch);for(const m of M){const t=m.try;if(!m.id||m.P||!t||t.ch!=ch)continue;if(G.n.q-t.q>20){delete m.try;continue}if(G.n.q-t.q<3||hn(m.id,G.n.q+17)>.015+.05*((m.loy||.5)+(m.amb||.5))/2)continue;
-   const P=narrower(t.p,.6),nb=Object.assign(mkB(t.t,P,{id:m.id,p:m.p},h0(),G.bid++),{ag:t.ag,rn:t.n,def:(t.def||0)*.6});if(billDup(ch,nb.p)){delete m.try;continue}delete m.try;fileBill(nb,ch);buzz("refile",`${nm2(m)} brings back “${t.t}” in a narrower form after it failed${t.n>1?` (try ${t.n+1})`:""}.`,[m.id]);out.push(nb);break}}return out}
+// why a bill failed decides what its sponsor takes from it (BL-037): a bill that never got a hearing is not a bad bill, a few votes short is not a reason to shrink it, and a veto is about the executive, not the text
+function failCause(b,why){const w=String(why||"");
+ if(/Stalled in the|Never reached the floor/.test(w))return{k:"stall"};
+ if(/Committee (tied|voted)/.test(w))return{k:"cmte"};
+ if(/cloture|filibuster/i.test(w))return{k:"cloture"};
+ if(/Veto sustained/.test(w))return{k:"veto"};
+ const r=/Yeas (\d+), Nays (\d+)/.exec(w);if(r){const y=+r[1],n=+r[2],t=y+n,mg=t?(n-y)/t:1;return{k:mg<=.08?"narrow":"wide",mg:+mg.toFixed(2)}}
+ return{k:"other"}}
+function learnFrom(b){const sp=who(b.sp.id);if(!sp||sp.P||!sp.id||(b.rn||0)>=3||!b.org||!b.p||!b.p.some(p=>typeof p.d=="number"&&p.d!=0)||!members(b.org).some(m=>m.id==sp.id))return;const c=failCause(b,b.why),ex=b.lvl=="F"?G.prs:G.gov;sp.try={t:b.t,p:b.p.map(x=>({...x})),ag:b.ag,def:b.def,ch:b.org,q:G.n.q,n:(b.rn||0)+1,c,ex:ex&&(ex.id!=null?ex.id:ex.nm),lv:b.lvl}}
+function narrower(P,f){return f>=1?P.map(p=>({...p})):P.map(p=>{if(typeof p.d!="number"||p.d==0)return{...p};const d=p.d*f;return{...p,d:Math.abs(p.d)>=10?Math.round(d):+d.toFixed(2)}})}
+// the response to each cause: quarters before trying again, how much of the bill to keep, and how likely the sponsor is to try at all
+const RFC={stall:{wait:8,f:1,pr:.8,say:"unchanged, after it never got a hearing"},cmte:{wait:4,f:.85,fix:1,say:"reworked to answer the committee’s objections"},narrow:{wait:3,f:1,pr:2.2,say:"unchanged: it fell only a few votes short"},wide:{wait:8,f:.5,pr:.6,say:"in a pared-down form after a heavy defeat"},cloture:{wait:4,f:.75,bip:1,say:"to win 60 votes"},veto:{wait:6,f:1,exec:1,say:"now that the executive has changed"},other:{wait:3,f:.6,say:"in a narrower form"}};
+function refiles(){const out=[];for(const ch of CHALL){const M=members(ch);for(const m of M){const t=m.try;if(!m.id||m.P||!t||t.ch!=ch)continue;if(G.n.q-t.q>24){delete m.try;continue}
+   const c=t.c||{k:"other"},R=RFC[c.k]||RFC.other;if(G.n.q-t.q<R.wait)continue;
+   if(c.k=="wide"&&c.mg>.55){delete m.try;chron(m,`Gave up on “${t.t}” after it was heavily defeated`);continue}
+   if(hn(m.id,G.n.q+17)>(.015+.05*((m.loy||.5)+(m.amb||.5))/2)*(R.pr||1))continue;
+   if(R.exec){const ex=t.lv=="F"?G.prs:G.gov,id=ex&&(ex.id!=null?ex.id:ex.nm);if(id==t.ex&&G.n.q-t.q<16)continue}
+   let P=narrower(t.p,R.f);if(R.fix)P=P.map(p=>["program","credit","exempt"].includes(p.t)&&!p.cap?{...p,cap:40000}:p);
+   const nb=Object.assign(mkB(t.t,P,{id:m.id,p:m.p},h0(),G.bid++),{ag:t.ag,rn:t.n,def:(t.def||0)*(R.f<1?R.f:1)});if(billDup(ch,nb.p)){delete m.try;continue}delete m.try;
+   let who2="";if(R.bip){const bb=bv(nb,nb.p),o=M.filter(x=>!x.P&&x.p!=m.p&&x.id!=m.id).map(x=>({x,v:V(x,bb)})).sort((a,b)=>b.v-a.v||a.x.id-b.x.id)[0];if(o&&o.v>-.3){nb.cos=[o.x.id];who2=` with ${nm2(o.x)} (${o.x.p}) as co-sponsor`}}
+   fileBill(nb,ch);buzz("refile",`${nm2(m)} brings back “${t.t}” ${R.say}${who2}${t.n>1?` (try ${t.n+1})`:""}.`,[m.id]);out.push(nb);break}}return out}
 function lbills(){if(G.bills.length>60)return;refiles();const plan=[["SH",1],["SS",1],["USH",2],["USS",1]];
  for(const[ch,k]of plan){const M=members(ch).filter(m=>!m.P);if(!M.length)continue;for(let i=0;i<k;i++){let r=rnd()*M.reduce((a,m)=>a+m.amb+.1,0),m=M[0];for(const x of M){r-=x.amb+.1;if(r<=0){m=x;break}}{const nb=npcBill(ch,m);if(billDup(ch,nb.p))continue;fileBill(nb,ch)}}}}
 // ---- player seats, introduction
