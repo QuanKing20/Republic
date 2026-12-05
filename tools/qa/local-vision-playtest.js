@@ -6,15 +6,15 @@ const crypto=require("node:crypto");
 const MODELS=new Set(["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]);
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 function parse(args){
- const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false};
+ const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided"};
  for(const arg of args){
   if(arg==="--self-test"){o.selfTest=true;continue}
   if(arg==="--headed"){o.headed=true;continue}
-  const m=/^--(model|steps|goal)=(.+)$/.exec(arg);
+  const m=/^--(model|steps|goal|setup)=(.+)$/.exec(arg);
   if(!m)throw Error("Unknown option: "+arg);
   o[m[1]]=m[1]==="steps"?Number(m[2]):m[2];
  }
- if(!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, step count (1-500), or goal");
+ if(!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, step count (1-500), or goal");
  return o;
 }
 function action(a,ids){
@@ -40,12 +40,12 @@ function decodeReply(j,ids){
 }
 // A successful browser click is not necessarily a meaningful state transition.
 function fingerprint(obs){
- return crypto.createHash("sha256").update(JSON.stringify([obs.title,obs.text,obs.controls.map(c=>[c.id,c.tag,c.name,c.value,c.checked,c.selected,c.visible]),obs.scroll])).digest("hex").slice(0,24);
+ return crypto.createHash("sha256").update(JSON.stringify([obs.title,obs.text,obs.controls.map(c=>[c.id,c.tag,c.name,c.value,c.checked,c.selected,c.visible]),obs.scroll,obs.career])).digest("hex").slice(0,24);
 }
 function actionKey(a){return JSON.stringify([a.kind,a.id,a.value])}
 function blockedActions(history,state){
  const counts=new Map();
- for(const h of history)if(h.beforeState===state&&h.observedChange===false&&h.action&&h.action.kind!=="note"&&h.action.kind!=="done"){
+ for(const h of history)if(h.beforeState===state&&h.action&&h.action.kind!=="note"&&h.action.kind!=="done"){
   const k=actionKey(h.action);counts.set(k,(counts.get(k)||0)+1);
  }
  return [...counts].filter(([,n])=>n>=2).map(([k])=>k);
@@ -60,7 +60,7 @@ function choicesFor(obs,blocked,attempt){
 function recoveryChoice(obs,blocked){
  // Only known ordinary navigation, never an arbitrary political decision or state mutation.
  const available=choicesFor(obs,blocked,2);
- const c=available.find(c=>/^(Office|Stories|Back|← Back|Close|Return to office)$/i.test(c.name)&&c.tag==="button"&&c.selected!=="true"&&c.selected!=="on");
+ const c=available.find(c=>/^(Continue(?: →)?|Begin your career|Office|Stories|Back|← Back|Close|Return to office)$/i.test(c.name)&&c.tag==="button"&&c.selected!=="true"&&c.selected!=="on");
  return c?{kind:"click",id:c.id,value:"",reason:"Recovery navigation: "+c.name}:null;
 }
 function allowedPath(url,root){
@@ -96,12 +96,12 @@ async function observe(page){
   });
   const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
-  return {title:document.title,text:(document.body.innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scroll:[Math.round(scrollX),Math.round(scrollY)]};
+  return {title:document.title,text:(document.body.innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  const controls=choicesFor(obs,blocked,attempt),ids=new Set(controls.map(c=>c.id));
- const compact={title:obs.title,text:obs.text.slice(0,attempt===1?1400:700),controls};
+ const compact={title:obs.title,career:obs.career,text:obs.text.slice(0,attempt===1?1400:700),controls};
  // Trim large option lists before they can dominate the context.
  while(JSON.stringify(compact).length>6500&&compact.controls.length>5)compact.controls.pop();
  ids.clear();for(const c of compact.controls)ids.add(c.id);
@@ -116,6 +116,32 @@ async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  })});
  if(!response.ok)throw Error("Ollama HTTP "+response.status+": "+(await response.text()).slice(0,400));
  return decodeReply(await response.json(),ids);
+}
+// Explicit scripted setup through the real wizard, separate from AI play. No state injection.
+async function guidedSetup(page,out,report,stopped){
+ const steps=report.setupActions=[];
+ const doStep=async(label,fn)=>{
+  if(stopped())throw Error("Setup stopped");
+  await fn();steps.push(label);
+  fs.writeFileSync(path.join(out,"setup.json"),JSON.stringify(steps,null,2));
+ };
+ const click=selector=>page.locator(selector).click();
+ await doStep("Open New career",()=>page.getByRole("button",{name:/^New career/}).click());
+ await doStep("Enter fictional candidate name",()=>page.locator("#ng-nm").fill("Morgan Ellis"));
+ await doStep("Identity: continue",()=>click("#wnext"));
+ await doStep("Appearance: retain defaults",()=>click("#wnext"));
+ await doStep("Beliefs: retain defaults",()=>click("#wnext"));
+ await doStep("Background: retain defaults",()=>click("#wnext"));
+ await doStep("Choose private citizen",()=>click('[data-g="start"][data-v="citizen"]'));
+ await doStep("Choose Ohio",()=>page.locator("#ng-st").selectOption("OH"));
+ await doStep("Constituency: continue",()=>click("#wnext"));
+ await doStep("Set world seed 314",()=>page.locator("#ng-sd").fill("314"));
+ await page.screenshot({path:path.join(out,"setup-summary.png")});
+ await doStep("Begin career",()=>click("#wnext"));
+ const check=await page.evaluate(()=>({active:!!G&&!MN.on,quarter:G?.n?.q,off:G?.off,home:G?.home,name:G?.me?.nm}));
+ if(!check.active||check.quarter!==0||check.off>=0||check.home!=="OH"||check.name!=="Morgan Ellis")throw Error("Guided setup did not reach expected citizen career: "+JSON.stringify(check));
+ report.careerStarted=true;report.startCareer=check;
+ await page.screenshot({path:path.join(out,"setup-career.png")});
 }
 async function run(o){
  console.log("Checking Playwright and local Ollama at 127.0.0.1:11434");
@@ -142,17 +168,22 @@ async function run(o){
   page.on("pageerror",e=>errors.push({kind:"pageerror",message:e.message}));
   page.on("console",m=>{if(m.type()==="error")errors.push({kind:"console",message:m.text().slice(0,500)})});
   page.on("dialog",d=>d.dismiss().catch(()=>{}));
-  await page.goto(host.url);progress("Game loaded; starting exploratory actions");
+  await page.goto(host.url);progress("Game loaded");
+  if(o.setup==="guided"){progress("Guided citizen setup (scripted, not AI)");await guidedSetup(page,out,report,stopped);}
+  progress("Starting AI exploratory actions");
   for(let i=1;i<=o.steps;i++){
    if(stopped()){report.state="stopped";break}
    progress("Step "+i+"/"+o.steps+": observing game",{step:i});
    const name=String(i).padStart(3,"0"),obs=await observe(page);obs.controls=obs.controls.slice(0,65);
    const beforeState=fingerprint(obs),blocked=blockedActions(history,beforeState);
+   if(obs.career){report.careerStarted=true;report.currentCareer=obs.career;}
    await page.screenshot({path:path.join(out,name+".png")});
    const png=await page.screenshot({type:"jpeg",quality:65});
    fs.writeFileSync(path.join(out,name+".json"),JSON.stringify(obs,null,2));
    let a,metrics;
-   for(let attempt=1;attempt<=3&&!stopped();attempt++){
+   const last=history.filter(h=>h.action).slice(-12);
+   if(last.length===12&&new Set(last.flatMap(h=>[h.beforeState,h.afterState])).size<=3){a=recoveryChoice(obs,blocked);if(a){report.recoveryActions=(report.recoveryActions||0)+1;console.log("Cycle recovery:",a.reason)}else{report.state="stalled";report.failure="Repeated cycle without safe navigation alternative";break}}
+   for(let attempt=1;attempt<=3&&!stopped()&&!a;attempt++){
     const started=Date.now();progress("Step "+i+": local model thinking (attempt "+attempt+")");
     const heartbeat=setInterval(()=>console.log(new Date().toISOString(),"Step",i,"waiting for local model:",Math.round((Date.now()-started)/1000),"seconds"),10000);
     try{const reply=await ask(o,obs,png,history,stop.signal,attempt,blocked);if(blocked.includes(actionKey(reply.action)))throw Error("Repeated ineffective action; choose a different control");a=reply.action;metrics=reply.metrics;console.log("Inference:",JSON.stringify(metrics));break}
@@ -183,6 +214,8 @@ async function run(o){
    const after=await observe(page);after.controls=after.controls.slice(0,65);
    const afterState=fingerprint(after),observedChange=beforeState!==afterState,control=obs.controls.find(c=>c.id===a.id)?.name||null;
    history.push({step:i,action:a,control,result,metrics,beforeState,afterState,observedChange});
+   if(after.career){report.careerStarted=true;report.currentCareer=after.career;}
+   report.novelActions=history.filter((h,i,all)=>h.action&&h.observedChange&&!all.slice(0,i).some(p=>p.beforeState===h.afterState||p.afterState===h.afterState)).length;
    report.changedActions=history.filter(h=>h.action&&h.observedChange).length;
    report.unchangedActions=history.filter(h=>h.action&&h.observedChange===false).length;
    report.distinctObservedStates=new Set(history.flatMap(h=>[h.beforeState,h.afterState]).filter(Boolean)).size;
@@ -224,14 +257,16 @@ function selfTest(){
  const state=fingerprint(sample),h={beforeState:state,action:a,observedChange:false};
  assert.deepEqual(blockedActions([h],state),[]);
  assert.deepEqual(blockedActions([h,h],state),[actionKey(a)]);
- assert.deepEqual(blockedActions([h,{...h,observedChange:true}],state),[]);
+ assert.deepEqual(blockedActions([h,{...h,observedChange:true}],state),[actionKey(a)]);
+ assert.deepEqual(blockedActions([{...h,observedChange:true},{...h,observedChange:true}],state),[actionKey(a)]);
+ assert.equal(parse([]).setup,"guided");assert.equal(parse(["--setup=explore"]).setup,"explore");
  assert.deepEqual(blockedActions([h,h],"another state"),[]);
  const options={...sample,controls:[{id:3,tag:"button",name:"State legislative seat BARRED BY LAW",visible:true},{id:4,tag:"button",name:"Office",visible:true},{id:5,tag:"button",name:"Governor Barred by law",selected:"true",visible:true}]};
  assert.deepEqual(choicesFor(options,[actionKey(a)],1).map(c=>c.id),[4]);
  assert.equal(recoveryChoice(options,[actionKey(a)]).id,4);
  assert.equal(recoveryChoice(options,[actionKey(a),actionKey({kind:"click",id:4,value:""})]),null);
  assert.equal(choicesFor({...sample,controls:Array.from({length:65},(_,i)=>({id:i+1,name:"Control",tag:"button",visible:true}))},[],1).length,40);
- console.log("29 local playtester validation, context selection and recovery checks passed.");
+ console.log("32 local playtester validation, cycle, context selection and recovery checks passed.");
 }
 if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else run(o).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
 module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice};
