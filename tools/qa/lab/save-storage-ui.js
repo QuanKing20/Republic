@@ -1,0 +1,46 @@
+"use strict";
+// Test the actual opt-in UI, not merely the detached storage adapter.
+const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),{pathToFileURL}=require("node:url");
+const {chromium}=require("playwright"),{newGame}=require("../../../tests/harness");
+const ROOT=path.resolve(__dirname,"../../.."),URL=pathToFileURL(path.join(ROOT,"index.html")).href;
+(async()=>{
+ const g=newGame("OH","D",42);g.run("render=function(){}");for(let i=0;i<8;i++)g.run("tick(1)");
+ const old=g.run("saveText()");for(let i=8;i<160;i++)g.run("tick(1)");const large=g.run("saveText()");
+ assert.ok(large.length>5*1024*1024,"long career must exceed ordinary localStorage capacity");
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-storage-ui-"));let ctx;const errors=[];
+ const start=async()=>{ctx=await chromium.launchPersistentContext(dir,{headless:true,args:["--no-sandbox"]});const p=ctx.pages()[0]||await ctx.newPage();p.on("pageerror",e=>errors.push(e.message));return p};
+ const boot=async p=>{await p.goto(URL+"?storage=idb");await p.waitForFunction(()=>SB.ready&&!SB.busy)};
+ try{
+  let p=await start();await p.goto(URL);
+  await p.evaluate(old=>{localStorage.setItem("rps1",old);localStorage.removeItem("rpm1")},old);
+  await boot(p);
+  assert.equal(await p.evaluate(()=>slotMeta(1).when),"Q1 2029");
+  await p.getByRole("button",{name:/Continue/}).click();await p.waitForFunction(()=>G&&G.n.q===8&&!SB.busy);
+  assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true);
+  assert.equal(await p.evaluate(raw=>loadText(raw),large),true);
+  await p.evaluate(()=>{MN.on=0;render()});
+  assert.equal(await p.evaluate(()=>sv("A",1)),true);
+  assert.equal(await p.evaluate(()=>sv("2",0)),true);
+  const saved=await p.evaluate(async()=>{const a=await SB.store.read("A"),b=await SB.store.read("2");return {same:a.text===b.text&&a.text===saveText(),q:JSON.parse(a.text).G.n.q,source:a.source}});
+  assert.deepEqual(saved,{same:true,q:160,source:"indexeddb"});
+  await p.evaluate(()=>{tick(1);globalThis.__savePut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw Error("controlled failed write")}});
+  assert.equal(await p.evaluate(()=>sv("A",1)),false);
+  assert.match(await p.locator('[role="alert"]').first().innerText(),/Save failed/);
+  assert.equal(await p.evaluate(async()=>JSON.parse((await SB.store.read("A")).text).G.n.q),160);
+  await p.evaluate(()=>{MN.on=1;MN.v="main";render()});
+  await p.getByRole("button",{name:/Save and quit/}).click();await p.waitForFunction(()=>!SB.busy);
+  assert.equal(await p.evaluate(()=>G.n.q),161,"failed save-and-quit must retain live career");
+  await p.evaluate(()=>{IDBObjectStore.prototype.put=__savePut;MN.on=0;render()});
+  const queued=await p.evaluate(async()=>{const a=sv("A",1);tick(1);const b=sv("A",1);return Promise.all([a,b])});assert.deepEqual(queued,[true,true]);
+  const latest=await p.evaluate(()=>saveText());assert.equal(await p.evaluate(()=>G.n.q),162);
+  await p.evaluate(()=>{MN.on=1;MN.v="main";render()});await p.getByRole("button",{name:/Save and quit/}).click();await p.waitForFunction(()=>MN.v==="bye"&&!SB.busy);
+  assert.equal(await p.evaluate(()=>G),null);await ctx.close();ctx=null;
+  p=await start();await boot(p);
+  await p.getByRole("button",{name:/Continue/}).click();await p.waitForFunction(()=>G&&G.n.q===162&&!SB.busy);
+  assert.equal(await p.evaluate(()=>saveText()),latest,"restart/load exact save");
+  assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true,"legacy never overwritten");
+  const m=await p.evaluate(()=>({quarter:G.n.q,people:Object.keys(G.pool||{}).length,slots:["A","1","2","3"].map(k=>!!slotMeta(k)),pending:SB.pending}));
+  assert.deepEqual(m.slots,[true,true,true,false]);assert.equal(m.pending,0);assert.deepEqual(errors,[]);
+  console.log("STORAGE UI:",JSON.stringify({chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true}));
+ }finally{if(ctx)await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1});

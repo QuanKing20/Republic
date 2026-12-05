@@ -1,6 +1,7 @@
 "use strict";
 stApply();
 render();
+saveBrowserInit();
 document.addEventListener("keydown",onKey);
 window.addEventListener("resize",stApply);
 // floating tooltip for every element with data-t: lives on <html> (outside the zoomed body), clamped to the viewport, flips below when there is no room above

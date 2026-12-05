@@ -1,0 +1,19 @@
+name: storage-ui-integration
+on:
+  push:
+    branches: [chatgpt/storage-ui-integration]
+permissions:
+  contents: read
+jobs:
+  storage-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/lab/save-storage-ui.js
+      - run: node --test tests/qa-longcareer.test.js
