@@ -41,6 +41,16 @@
   {
    "check": "law.ledger-null",
    "id": "BL-036"
+  },
+  {
+   "check": "leg.committees",
+   "key": "mem-out",
+   "id": "BL-042"
+  },
+  {
+   "check": "disp.render-pure",
+   "key": "mutate:Legislature",
+   "id": "BL-043"
   }
  ]
 }
