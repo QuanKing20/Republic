@@ -126,7 +126,7 @@ img.pt.pf.sq{border-radius:50%}img.pt.pfm{transform:scaleX(-1)}
 .path{margin:8px 0;padding:8px 12px;border-left:3px solid #c9a24e;background:rgba(201,162,78,.07);border-radius:0 8px 8px 0;font-size:13px;line-height:1.45}
 .path .pk{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px;color:#c9a24e;margin:4px 0 2px}.path .nx{color:#f0d68e}
 /* keyboard focus is always visible, even on controls whose own styles remove shadows (active tab, text links, briefing close) */
-button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible,label[tabindex]:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
 /* the press ticker wraps instead of cutting items off */
 .ticker{flex-wrap:wrap;overflow:visible;white-space:normal;gap:4px 26px;line-height:1.4}
 /* BL-017: labels were 10 px; 11 px is the smallest size used for text */
@@ -151,7 +151,6 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 @media(max-width:620px){.cmd{flex-wrap:wrap;gap:6px 10px;padding:8px 12px}.cmd .when{min-width:0;font-size:16px}.cmd .nx{flex:1 1 0;min-width:0}.cmd button{flex:1 1 40%;min-width:0;white-space:nowrap}.main{padding-bottom:118px}}
 @media(max-width:360px){.cmd button{flex:1 1 100%}.main{padding-bottom:150px}}
 /* interactive labels that act as tabs are keyboard reachable too */
-label[onclick][tabindex]:focus-visible{outline:2px solid #e6c878;outline-offset:2px}
 /* the top bar of a narrow window: the player's name keeps its own line and the chips wrap beneath it (they used to overlap the name) */
 @media(max-width:620px){.top{flex-wrap:wrap;gap:6px 10px;padding:8px 12px}.top .who{flex:1 1 100%}.chips{margin-left:0;justify-content:flex-start;flex:1 1 100%}}
 html,body{overflow-x:hidden}
