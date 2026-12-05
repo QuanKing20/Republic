@@ -38,6 +38,22 @@ fs.mkdirSync(out,{recursive:true});
   const expected=Number(process.env.REPUBLIC_PORTRAIT_COUNT||0);
   const catalog=await page.evaluate(()=>PFL.map(e=>e.i));
   assert.ok(catalog.length>0,"painted catalog missing");if(expected)assert.equal(catalog.length,expected);
+  // Validate every catalog-declared age file, not just the selected character.
+  const allStages=await page.evaluate(()=>PFL.flatMap(e=>e.b.map(b=>e.i+"abcde"[b])));
+  assert.equal(new Set(allStages).size,allStages.length,"duplicate catalog stage");
+  const failures=await page.evaluate(async files=>{
+   const bad=[];
+   for(let i=0;i<files.length;i+=20){
+    await Promise.all(files.slice(i,i+20).map(async f=>{
+     const img=new Image();img.src="assets/portraits/"+f+".webp";let timer;
+     try{await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("timeout")),5000)})]);if(!img.naturalWidth)bad.push(f)}
+     catch(_){bad.push(f)}finally{clearTimeout(timer)}
+    }));
+   }
+   return bad;
+  },allStages);
+  assert.deepEqual(failures,[],"catalog age-stage files must all decode");
+  observations.push({label:"catalog-all-stages",decoded:allStages.length});
   await page.click("text=New career");
   if(await page.getByText("Create a new character",{exact:true}).isVisible())await page.getByText("Create a new character",{exact:true}).click();
   assert.equal(await page.locator("#wnext").isDisabled(),true,"portrait must be explicitly chosen");
