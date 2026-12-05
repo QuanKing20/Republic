@@ -139,7 +139,7 @@ test("a sponsor whose bill failed brings back a narrower version of it later, an
 });
 test("a law of the player's that backfired makes strong challengers more likely, and one that worked makes them less likely", () => {
   const g = game(45);
-  const r = JSON.parse(g.run(`JSON.stringify((()=>{const lg=du=>({6:{q:6,du,dp:0,dh:0,hq:[0,0,0,0,0],se:[]}});G.snap=[];const base=mdVuln(G.me);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const lg=du=>({6:{q:6,du,dp:du,dh:0,hq:[0,0,0,0,0],se:[]}});G.snap=[];const base=mdVuln(G.me);
    G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9)}];const bad=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(-.9),res:{}}];const good=mdVuln(G.me);G.snap=[{q:G.n.q-30,t:'A',lg:lg(.9)}];const old=mdVuln(G.me);G.snap=[];return{base,bad,good,old}})())`));
   assert.ok(r.bad > r.base + .1, JSON.stringify(r)); assert.ok(r.good < r.base - .05, JSON.stringify(r)); assert.equal(r.old, r.base, "an old law no longer matters");
 });
