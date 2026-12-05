@@ -53,3 +53,16 @@ test("failed autosave remains visible across renders; previous slot survives and
   assert.doesNotMatch(g.el("app").innerHTML,/Autosave unsuccessful/);
   assert.equal(JSON.parse(g.store.rpsA).G.n.q,g.run("G.n.q"));
 });
+
+test("higher-office seat reload restores equal shared career objects and preserves district and divergent legacy history",()=>{
+ const {newGame,load}=require("./harness"),g=newGame("OH","D",42);
+ g.run(`render=function(){};G.me.vr=[[1,99,1,"Example",1]];G.me.vs=[1,0,0,0];G.me.vu=[1,0];G.me.sv={tot:4,run:4,gap:0,lq:null,d:0};G.me.al={xp:2};G.me.oo={org:3};G.off=4;syncSeat()`);
+ const aliases='(()=>{const p=members("USH").find(x=>x.P);return ["vr","vs","vu","sv","al","oo"].every(k=>p[k]===G.me[k])&&p!==G.me&&p.st===G.home})()';
+ assert.equal(g.run(aliases),true);const raw=g.run("saveText()"),re=load();re.run("render=function(){}");
+ assert.equal(re.run("loadText("+JSON.stringify(raw)+")"),true);assert.equal(re.run(aliases),true);
+ assert.equal(re.run("saveText()"),raw,"restoring aliases must preserve every serialized value");
+ const unequal=JSON.parse(raw);unequal.G.USH.find(x=>x.P).vr=[[2,100,0,"Earlier seat record",0]];
+ assert.equal(re.run("loadText("+JSON.stringify(JSON.stringify(unequal))+")"),true);
+ assert.equal(re.run('members("USH").find(x=>x.P).vr===G.me.vr'),false);
+ assert.equal(re.run('members("USH").find(x=>x.P).vr[0][1]'),100);
+});
