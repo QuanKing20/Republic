@@ -2,7 +2,7 @@ name: art-coherence-preview
 on:
   push:
     branches: [chatgpt/art-coherence-preview]
-    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js']
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js']
 permissions:
   contents: read
 jobs:
@@ -13,6 +13,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Package exact game source for offline review
+        run: git archive --format=zip --output=game-source.zip HEAD index.html src assets tools/qa/gui/gameplay-art-preview.js tools/qa/scene-art-integrity.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-source-for-review
+          path: game-source.zip
+          retention-days: 7
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
