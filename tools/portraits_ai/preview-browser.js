@@ -57,6 +57,12 @@ fs.mkdirSync(out,{recursive:true});
   await page.evaluate(()=>{ST.pf=1;render()});
   await page.setViewportSize({width:420,height:860});
   await checkImages("06-office-painted-narrow");
+  for(const label of ["Executive","Elections"]){
+   await page.locator('button.nv[aria-label="'+label+'"]').click();
+   await checkImages("07-"+label.toLowerCase()+"-narrow",false);
+   assert.equal(observations.at(-1).overflow,false,label+" overflows at 420px");
+   if(label==="Elections")assert.equal(await page.evaluate(()=>[...document.querySelectorAll(".phase")].some(e=>e.scrollWidth>e.clientWidth+3)),false,"campaign timeline clips text");
+  }
   assert.equal(errors.length,0,errors.join("; "));
   console.log(JSON.stringify({passed:true,picked,ageFiles,observations,errors},null,2));
  } finally {
