@@ -34,6 +34,24 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    if(await counter.count()){await counter.click();assert.equal(await page.evaluate(()=>G.cv.pick),1);await room.getByRole("button",{name:"Back",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv.pick),0);counterTested=true}
    await room.getByRole("button",{name:"End meeting",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv),null);assert.equal(await room.count(),0);
    report.push({width,case:"negotiation",lines:meeting.lines,options:meeting.opts.length,counterTested,closed:true});
+   // Controlled scenario selection, real handlers: find a colleague whose actual bill
+   // objection produces counteroffer options. Don't manufacture dialogue or inject G.cv.
+   const target=await page.evaluate(()=>{const b=G.bills.find(x=>x.t==="Education opportunity bill"),P=b.ver[b.ch]||b.p,bb=bv(b,P);
+    const candidate=members(b.ch).find(m=>{if(m.P||G.met[m.id]===G.n.q||m.rv&&m.rel<-30||m.rel<30&&G.cap<1||b.cmt&&b.cmt[m.id]>0)return false;const v=V(m,bb);if(v>.45)return false;const f=fixesFor(m,b,P,objOf(m,b,P).key);return f.length>0&&(v>=-.5||f.some(x=>x.ok))});
+    if(!candidate)return null;G.foc=b.id;talk(candidate.id,b.id);return {id:candidate.id,options:G.cv?.opts.map(o=>o.id)||[]}
+   });
+   assert.ok(target&&target.options.includes("counter"),"fixture did not reach an actual counteroffer");
+   await room.getByRole("button",{name:"Counteroffer…",exact:true}).click();
+   const offers=await page.evaluate(()=>({pick:G.cv.pick,count:G.cv.fx.length,visible:[...document.querySelectorAll(".meeting-offers button")].length,lines:G.cv.lines.length}));
+   assert.equal(offers.pick,1);assert.ok(offers.count>0);assert.equal(offers.visible,offers.count);
+   await room.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,width+"-counteroffer.png")});
+   await room.getByRole("button",{name:"Back",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv.pick),0);
+   await room.getByRole("button",{name:"Counteroffer…",exact:true}).click();
+   await room.getByRole("button",{name:"Offer",exact:true}).first().click();
+   const outcome=await page.evaluate(()=>({lines:G.cv.lines.length,pick:G.cv.pick,options:G.cv.opts.length,answer:G.cv.lines.at(-1)}));
+   assert.ok(outcome.lines>offers.lines,"offer did not generate actual dialogue");
+   await room.getByRole("button",{name:"End meeting",exact:true}).click();assert.equal(await room.count(),0);
+   report.push({width,case:"counteroffer",offers:offers.count,reply:outcome.answer,closed:true});
    // Controlled election display fixture: all state names and electoral votes come from game data.
    // Deliberately hide some states in the first reporting frame; never reveal the final result early.
    const fixture=await page.evaluate(()=>{enTimer=()=>{};const ids=ORDER_.filter(id=>id==="DC"||G.S[id]),res={},ev={D:0,R:0,I:0},half={D:0,R:0,I:0},called=ids.slice(0,12);
