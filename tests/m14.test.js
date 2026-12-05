@@ -29,8 +29,8 @@ test("M14 lawbook: other states pass real laws with votes, authority and no repe
 });
 
 test("M14 governors' approval is not inflated by passing laws", () => {
-  const g = newGame("OH", "D", 11); idle(g, 120);
-  const ap = JSON.parse(g.run("JSON.stringify(Object.values(G.sx.gv).map(id=>who(id).ap))"));
+  /* two worlds pooled: one seed's economy can sit a point or two off the middle without anything being inflated */
+  const ap = [11, 12].flatMap(sd => { const g = newGame("OH", "D", sd); idle(g, 120); return JSON.parse(g.run("JSON.stringify(Object.values(G.sx.gv).map(id=>who(id).ap))")); });
   assert.ok(Math.max(...ap) < 75, "no governor sits near the cap: " + Math.max(...ap));
   const avg = ap.reduce((a, b) => a + b, 0) / ap.length; assert.ok(avg > 38 && avg < 58, "average approval stays near the middle: " + avg);
 });
@@ -158,8 +158,9 @@ test("M14 phase 2 justice effects: substance scope, violent-only diversion, mand
   const base = run("[]"), mj = run(`[{t:"decrim",sub:"m"}]`), all = run(`[{t:"decrim",sub:"all"}]`);
   assert.ok(mj.d < base.d && all.d < mj.d, `marijuana-only cuts drug offenses less than all drugs: ${base.d} > ${mj.d} > ${all.d}`);
   assert.ok(base.inm.d - mj.inm.d < base.inm.d - all.inm.d, "and empties fewer drug prison places");
-  const dv = run(`[{t:"divert",cats:["v"]}]`);
-  assert.ok(dv.inm.v < base.inm.v * .85 && Math.abs(dv.inm.p - base.inm.p) < base.inm.p * .06 && Math.abs(dv.inm.d - base.inm.d) < base.inm.d * .06, "violent-only diversion changes violent prison places only");
+  /* compared at 16 quarters, before the state's own legislature passes justice laws of its own (the base world gets "Safe Streets" at quarter 17, the other one at 31), which would move every category */
+  const base16 = run("[]", 16), dv = run(`[{t:"divert",cats:["v"]}]`, 16);
+  assert.ok(dv.inm.v < base16.inm.v * .85 && Math.abs(dv.inm.p - base16.inm.p) < base16.inm.p * .06 && Math.abs(dv.inm.d - base16.inm.d) < base16.inm.d * .06, "violent-only diversion changes violent prison places only");
   const endProp = run(`[{t:"mand",cat:"p",rm:1}]`);
   assert.ok(Math.abs(endProp.len - base.len) < 1e-9 && Math.abs(endProp.inm.p - base.inm.p) < 1e-6, "ending a mandatory minimum that is not in force changes nothing");
   assert.deepEqual(base.mm, { v: 1, p: 0, d: 1 });

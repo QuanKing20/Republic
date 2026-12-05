@@ -39,8 +39,10 @@ test("BL-008: other states' governors keep their next-election quarter apart fro
 });
 test("BL-001: losing a U.S. House seat seats the winner in that seat, so the state's delegation stays at its apportionment", () => {
   const { Bot } = require("../tools/qa/play/bot"), { STRATEGIES } = require("../tools/qa/play/strategies");
-  const S = STRATEGIES.congress, bot = new Bot({ st: "TX", pt: "R", sd: 122, start: S.start, se: S.se || "comp" }, { label: "t", controlled: S.controlled }); if (S.setup) S.setup(bot);
-  for (let i = 0; i < 8; i++) { try { S.quarter(bot, i); } catch (e) {} bot.tick(); }
+  const S = STRATEGIES.congress; let bot = null;
+  /* the scenario needs a lost election; which seed loses depends on the whole world, so the first seed that does is used */
+  for (const sd of [122, 123, 124, 125, 126, 127, 128, 129]) { bot = new Bot({ st: "TX", pt: "R", sd, start: S.start, se: S.se || "comp" }, { label: "t", controlled: S.controlled }); if (S.setup) S.setup(bot);
+    for (let i = 0; i < 8; i++) { try { S.quarter(bot, i); } catch (e) {} bot.tick(); } if (bot.g.run("G.off") == -1) break; }
   assert.equal(bot.g.run("G.off"), -1, "the scenario ends with the player out of the House");
   assert.equal(bot.g.run("members('USH').filter(m=>m.st=='TX').length"), bot.g.run("G.ap.TX"));
   assert.equal(bot.g.run("members('USH').every(m=>m.st)"), true, "no seated member has lost their state");
@@ -130,4 +132,58 @@ test("BL-025: an appeal can restore a provision previously struck in another sta
     return{exists:s.laws.includes(L),law:L.st,item:L.items[0].st,blocks:L.items[0].blk.length};
   })())`));
   assert.deepEqual(r,{exists:true,law:"active",item:"active",blocks:0});
+});
+test("save roundtrip keeps the player's own seat record in every chamber (state senate seat has no st but carries dist and cls)", () => {
+  for (const off of [0, 3, 4, 5]) {
+    const g = newGame("OH", "D", 5); g.run("render=function(){}");
+    g.run(`G.off=${off};syncSeat();G.me.nid=60;G.me.hi=2`); for (let i = 0; i < 4; i++) g.run("tick(1);G.inbox=[]");
+    const seat = x => x.run("JSON.stringify(CHALL.flatMap(c=>members(c).filter(m=>m.P)))"), a = seat(g), txt = g.run("saveText()");
+    const g2 = newGame("OH", "D", 9); g2.run("render=function(){}"); assert.equal(g2.run(`loadText(${JSON.stringify(txt)})`), true);
+    assert.equal(seat(g2), a, "seat record for office " + off + " is unchanged by load"); assert.equal(g2.run("saveText()"), txt, "a second save is identical for office " + off);
+  }
+});
+test("no two live bills in one chamber carry identical provisions, including bills waiting for the executive and bills sent over from the other chamber", () => {
+  const g = newGame("OH", "D", 3); g.run("render=function(){}");
+  const dups = () => JSON.parse(g.run(`JSON.stringify((()=>{const S=b=>JSON.stringify(((b.ver&&b.ver[b.ch])||b.p||[]).map(p=>{const q={...p};delete q.o;delete q.id;return JSON.stringify(Object.keys(q).sort().map(k=>[k,q[k]]))}).sort()),seen=new Map(),out=[];
+    for(const b of G.bills){if(b.st=='dead'||b.st=='law'||!b.p||!b.p.length)continue;const k=b.ch+'|'+S(b),f=seen.get(k);if(f)out.push([f.id,b.id,f.st,b.st,b.ch]);else seen.set(k,b)}return out})())`));
+  const all = []; for (let q = 0; q < 45; q++) { g.run("tick(1);G.inbox=[];G.cap=4"); all.push(...dups()); }
+  assert.deepEqual(all, [], "duplicate live bills: " + JSON.stringify(all.slice(0, 3)));
+});
+test("BL-026: election prompts end with their election and run prompts end when office is held again", () => {
+  const g = newGame("TX", "R", 118); g.run("render=function(){}"); g.run("G.off=-1;G.me.held=1");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const a=post('run',{key:'runA',yr:NEXTY(),t:'Supporters urge you to run again',dl:30}),b=post('run',{key:'runB',yr:NEXTY()+4,t:'later',dl:30}),c=(G.off=0,post('ask',{key:'enX',mid:1,sub:'endorse',yr:NEXTY(),t:'x wants your endorsement',dl:30}));G.off=-1;
+    staleInbox();const s0=[a.st,b.st,c.st];G.n.q+=8;staleInbox();const s1=[a.st,b.st,c.st,a.res];G.off=0;staleInbox();return{s0,s1,s2:b.st,res:b.res}})())`));
+  assert.deepEqual(r.s0, ["open", "open", "open"], "nothing ends while its election is ahead");
+  assert.deepEqual(r.s1.slice(0, 3), ["expired", "open", "expired"]); assert.equal(r.s1[3], "That election has passed.");
+  assert.equal(r.s2, "expired"); assert.equal(r.res, "You hold office again.");
+});
+test("a loaded game continues exactly like the game that was never saved, including members who moved up from the state senate (no undefined keys in records)", () => {
+  const { determinism } = require("../tools/qa/play/determinism");
+  const r = determinism({ strategy: "grassroots", st: "TX", pt: "R", sd: 4, quarters: 12 });
+  assert.deepEqual(r.findings.map(f => f.check + ": " + f.actual.slice(0, 120)), []);
+  const g = newGame("OH", "D", 5); g.run("render=function(){}");
+  const k = JSON.parse(g.run(`JSON.stringify((()=>{const M=members('USH'),i=3,sen=G.sen.find(m=>!m.P);const o=Object.assign(sen,{st:undefined,dist:5,cls:2});seatIn(M,i,{w:o,from:{ch:'SS'}},{st:'OH',dist:7,cls:undefined,dl:.1},'USH');return Object.keys(M[i]).filter(k=>M[i][k]===undefined)})())`));
+  assert.deepEqual(k, [], "no key keeps an undefined value");
+});
+test("nobody is both President and governor, and the governor of another state cannot run for this state's governorship", () => {
+  const g = newGame("VT", "D", 161); g.run("render=function(){}");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const x=Object.values(G.sx.gv).map(id=>who(id)).find(m=>m&&m.p=='D');x.amb=1;const before={now:x.now,el:eligible(x,'gov')};
+    setExec('pres',x,'defeated');const pid=G.prs.id;setExec('gov',G.prs,'defeated');return{before,pres:G.prs.id===x.id,govSame:G.gov.id===pid,gov:G.gov.nm!=null}})())`));
+  assert.match(r.before.now, /^Governor of /); assert.equal(r.before.el, false, "a sitting governor of another state is not eligible for this state's governorship");
+  assert.equal(r.pres, true); assert.equal(r.govSame, false, "the President was not also installed as governor"); assert.equal(r.gov, true);
+});
+test("BL-031b: two NPC bills that committees amend into the same text are merged (the later one is set aside)", () => {
+  const g = newGame("OH", "D", 97); g.run("render=function(){};lbills=function(){}");
+  const r = g.run(`(()=>{const m=members('SH').filter(x=>!x.P);const P=()=>[{t:'sp',k:'inf',d:77,o:1}];
+   const a=mkB('Roads Act',P(),{id:m[0].id,p:m[0].p},h0(),G.bid++),b=mkB('Roads Act',[{t:'sp',k:'inf',d:99,o:1}],{id:m[1].id,p:m[1].p},h0(),G.bid++);
+   fileBill(a,'SH',false);fileBill(b,'SH',false);G.bills.forEach(x=>{x.age=0});
+   const before=[a.st,b.st];b.ver.SH=P();mergeTwins();return {before,a:a.st,b:b.st,why:b.why}})()`);
+  assert.deepEqual(r.before, ["committee", "committee"]);
+  assert.equal(r.a, "committee"); assert.equal(r.b, "dead"); assert.match(r.why, /Set aside/);
+});
+test("BL-031b: the player's own bill is never merged away", () => {
+  const g = newGame("OH", "D", 98); g.run("render=function(){};lbills=function(){}");
+  const st = g.run(`(()=>{const m=members('SH').find(x=>!x.P);const P=()=>[{t:'sp',k:'inf',d:77,o:1}];
+   const a=mkB('Roads Act',P(),{id:m.id,p:m.p},h0(),G.bid++),b=mkB('My Roads Act',P(),G.me,h0(),G.bid++);fileBill(a,'SH',false);fileBill(b,'SH',false);mergeTwins();return [a.st,b.st]})()`);
+  assert.deepEqual(st, ["committee", "committee"]);
 });

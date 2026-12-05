@@ -128,14 +128,16 @@ define({ id: "pos.pool", system: "people", sev: "high", title: "Retired or defea
   } });
 
 define({ id: "pos.eligible", system: "people", sev: "medium", title: "Officeholder fails a constitutional qualification",
-  src: ["src/campaign.js:eligible", "src/campaign.js:MINAGE"], expect: "Presidents are at least 35, governors 30, senators 30, representatives 25; no governor beyond two consecutive terms; no one elected President more than twice.",
+  src: ["src/campaign.js:eligible", "src/campaign.js:MINAGE"], expect: "Presidents are at least 35, governors 30, senators 30, representatives 25; no governor beyond the state's limit on terms (13 states have none); no one elected President more than twice.",
   run(P, R) {
     const age = m => (m.age0 != null ? m.age0 : (m.age != null ? m.age : null));
     for (const m of P.G.USS) { const a = age(m); if (a !== null && a < 30 && m.P) R("uss-age", `player is ${a} and sits in the Senate`); }
     if (P.G.prs && P.G.prs.pt > 2) R("pres-terms", `President ${P.G.prs.nm} has been elected ${P.G.prs.pt} times`);
     // NPC governors: `tr` counts terms already returned for (the story engine reuses `tm` for the quarter a term ends; reading it as a term count was this check's own bug in BL-008)
-    if (P.G.gov && !P.G.gov.P && P.G.gov.tr >= 2) R("gov-terms", `Governor ${P.G.gov.nm} is serving consecutive term number ${P.G.gov.tr + 1}; the game limits the player to two in a row (campaign.js:eligP)`);
-    for (const id in (P.G.pool || {})) { const m = P.G.pool[id]; if (m && m.gv && m.now && /^Governor/.test(m.now) && m.tr >= 2) R("gov-terms", `Governor ${m.nm} of ${m.st} is serving consecutive term number ${m.tr + 1}; the game limits the player to two in a row`); }
+    // the limit is state law and differs by state (campaign.js:govCap, govLife); ask the game, never assume two
+    const cap = st => (P._g ? P._g.run(`govCap(${JSON.stringify(st)})`) : 2);
+    if (P.G.gov && !P.G.gov.P && P.G.gov.tr + 1 > cap(P.G.home)) R("gov-terms", `Governor ${P.G.gov.nm} is serving consecutive term number ${P.G.gov.tr + 1}; ${P.G.home} allows ${cap(P.G.home)} in a row (campaign.js:govCap)`);
+    for (const id in (P.G.pool || {})) { const m = P.G.pool[id]; if (m && m.gv && m.now && /^Governor/.test(m.now) && m.tr + 1 > cap(m.st)) R("gov-terms", `Governor ${m.nm} of ${m.st} is serving consecutive term number ${m.tr + 1}; ${m.st} allows ${cap(m.st)} in a row`); }
     for (const ch of P.CHALL) for (const m of P.members(ch)) if (!["D", "R", "I"].includes(m.p)) R("party", `${ch} member ${m.id} has party ${m.p}`);
     for (const x of [P.G.gov, P.G.prs]) if (x && !["D", "R", "I"].includes(x.p)) R("party-exec", `executive ${x.id} has party ${x.p}`);
   } });

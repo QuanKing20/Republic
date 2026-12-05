@@ -331,3 +331,17 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - PR #32: all checks green on `ebc4a8f`; the merge itself was blocked by the permission classifier, so it needs the owner (or an allow rule).
 - Root causes: BL-027 (rival/other-state seat mix-ups), BL-028 (`relinkMe` replaced the player's chamber-seat copy), BL-029 and BL-030 (stale-text false positives, real duplicates were already prevented) fixed with regression tests.
 - NPC decision layer (`src/mind.js`): slices 1 and 2 done (ambition, plans, retirement, comebacks, rivalry-driven feuds, goal-driven favor trading). Next: scandal/vacancy/crisis reactions, governor agendas, cross-caucus coalitions.
+
+## Session note (Session 1, engine integrity and political intelligence, 2026-12-05)
+- QA run 47467074424 findings fixed at the root: `save.roundtrip` (the state-senate seat record was replaced by the live player object on load; `relinkMe` now keeps seats that carry `dist` or `cls`), duplicate NPC bills (`billDup` covers bills waiting for the executive and amended versions; a bill sent over is set aside when an identical bill already passed both chambers), governor term limits (per-state rule table in `campaign.js`: 13 none, nine lifetime, Virginia one, the rest two; `m.gn` counts wins; same rule for player, home governor, other states' governors), BL-026 (election prompts carry `yr` and expire with their election), BL-031/032. The QA check `pos.eligible` now asks the game for each state's cap.
+- NPC decision layer slice 3: strategic challengers (`mdVuln`, `mdChallenger`), national mood in ambition, comebacks cached per quarter. Interest groups answer enacted laws (`grpLaw`, `grpJudge`). One autosave per advance (`nq`), a measured 18 % of tick time. Game state after 60 quarters is byte-identical before and after the speedups (checked with md5 of `G` on two seeds).
+- Tests that depended on chance were made controlled experiments (price comparison at 24 quarters; first seed that loses a House race; more seeds for grid stories; pooled governor approval).
+- Open: BL-011 natural progression, BL-012 repetition remainder, BL-015, BL-017, BL-019, BL-020, BL-025; slice 4 of the decision layer (scandal and vacancy reactions, governor agendas, cross-caucus coalitions); a law-consequence ledger with unintended effects (docs/research/benchmarks.md).
+
+## Session note (Session 1, continued, 2026-12-05)
+- Owner directive adopted: `docs/OWNER-DIRECTIVE.md` on branch `chatgpt/permanent-project-handbook` (read, not copied, to avoid touching that branch). It makes owner approval of merges mandatory, so earlier "merge when green" practice is superseded: PRs are left open for the owner.
+- BL-031b: NPC bills that committees amend into the same text are merged (`mergeTwins`); the last three `leg.duplicate-bills` repros are clean.
+- Governors: Indiana, Oregon, Kentucky (one term out) and Montana, Wyoming (two terms out) are modeled with `GVGAP`/`m.gz`, for the player and every NPC (docs/research/candidacy.md has the sources).
+- Decision layer slice 4: scandal vacancies are filled by appointment or promotion (`mdSucceed`); NPC governors' agendas respond to their own election prospects (`alMood`).
+- Law-consequence ledger (History tab): jobs, poverty, housing, treasury, industries, groups and the voters' verdict at 2, 6 and 12 quarters.
+- Open: crisis reactions and cross-caucus coalitions for NPCs; player-governor appointment decision; per-state governor-limit text for the remaining states; BL-011/012/015/017/019/020/025.

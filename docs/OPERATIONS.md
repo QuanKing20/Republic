@@ -1,5 +1,7 @@
 # Republic operations: phase 1
 
+> [Permanent owner directive and team handbook](OWNER-DIRECTIVE.md) is the canonical cross-agent policy. This file describes the operating implementation and historical measurements; consult current reports for status. The handbook's cost, thermal, safe-checkpoint handoff and merge policies apply to all operations.
+
 This branch adds an owner-invoked coordinator; it is NOT an installed background scheduler. No additional subscriptions, package installs, remote shell, automatic merges, or automatic updates to the game. See the existing QA lab dashboard for live diagnostics. The art launcher continues its existing verified GitHub-fetch workflow, with explicitly chosen batch boundaries.
 
 ## After review and merge
