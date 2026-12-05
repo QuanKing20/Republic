@@ -8,6 +8,7 @@ const WORK = path.join(ROOT, "qa-report", "orchestrator");
 const PY = path.join(ROOT, ".venv", "Scripts", "python.exe");
 const ART = "D:\\Documents\\Republic\\Run-Portraits.py";
 const PV = require("../qa/lab/provenance");
+const RES = require("../qa/lab/resources");
 function parse(argv) {
   const mode = argv[0] || "plan";
   if (!["plan","run","status"].includes(mode)) throw Error("Use plan, run, or status");
@@ -87,6 +88,10 @@ function main(argv) {
       if (git(["rev-parse","HEAD"])!==commit || git(["status","--porcelain","--untracked-files=no"])) throw Error("Code changed during the operation; stop and rerun on a clean revision.");
       if (fs.existsSync(path.join(WORK,"PAUSE"))) { status.state="paused"; writeStatus(status); return 3; }
       if (os.freemem()<2*1024**3) throw Error("Less than 2 GB free RAM; no new heavy stage started.");
+      if (s.id === "art" || s.id === "qa-full" || s.id === "qa-long") {
+        const p=RES.probe();
+        if (p.portrait.running || (p.gpu && p.gpu.util >= 25)) throw Error("GPU or portrait work is active; no competing heavy stage started. Run after it finishes, or use quick QA separately.");
+      }
       const row={id:s.id,state:"running",startedAt:new Date().toISOString()};
       status.stages.push(row); writeStatus(status);
       if (s.id.startsWith("qa-")) qaStarted=Date.now();
