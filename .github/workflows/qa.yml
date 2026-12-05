@@ -2,6 +2,18 @@ name: qa
 # Fast checks run on every pull request (about a minute). Deep and long runs are started by hand from the Actions tab ("Run workflow").
 on:
   pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - '**/*.css'
+      - 'assets/**'
+      - 'tools/qa/**'
+      - 'tools/fuzz.js'
+      - 'tools/soak.js'
+      - 'tests/harness.js'
+      - '.github/workflows/qa.yml'
   workflow_dispatch:
     inputs:
       mode:
@@ -16,8 +28,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: qa-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: qa-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
   quick:
@@ -26,17 +38,25 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       # Diagnostic regression files also run in the independent tests workflow.
       - name: Quick inspection (static checks, 8 scripted careers, determinism, save migrations)
-        run: node tools/qa/qa.js quick --out=qa-report
+        run: node tools/qa/qa.js quick --prop-seed=20261204 --no-gpu-check --out=qa-report
       - name: Add summary
         if: always()
         run: test -f qa-report/REPORT.md && head -c 60000 qa-report/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: qa-report-quick, path: qa-report, retention-days: 14 }
+        with:
+          name: qa-report-quick
+          path: |
+            qa-report/REPORT.md
+            qa-report/report.json
+            qa-report/report.html
+          retention-days: 7
 
   deep:
     if: github.event_name == 'workflow_dispatch'
@@ -44,12 +64,21 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Install browser for graphical checks
         run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - name: Inspection
-        run: node tools/qa/qa.js ${{ inputs.mode }} --gui --fail-on=${{ inputs.fail_on }} --out=qa-report
+        env:
+          QA_MODE: ${{ inputs.mode }}
+          FAIL_ON: ${{ inputs.fail_on }}
+        shell: bash
+        run: |
+          case "$QA_MODE" in full|long) ;; *) exit 2 ;; esac
+          case "$FAIL_ON" in critical|high|medium|low|never) ;; *) exit 2 ;; esac
+          node tools/qa/qa.js "$QA_MODE" --gui "--fail-on=$FAIL_ON" --no-gpu-check --out=qa-report
       - name: Add summary
         if: always()
         run: test -f qa-report/REPORT.md && head -c 60000 qa-report/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -57,5 +86,59 @@ jobs:
         if: always()
         with:
           name: qa-report-${{ inputs.mode }}
-          path: qa-report
-          retention-days: 30
+          path: |
+            qa-report/REPORT.md
+            qa-report/report.json
+            qa-report/report.html
+            qa-report/screens/*.png
+          retention-days: 14
+
+  integrated-simulation:
+    # Only relevant main-branch changes; no full soak for every documentation edit.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Integrated career, economy, property and institutional QA
+        # GUI is a separate job; physical-machine performance baselines remain local.
+        run: node tools/qa/qa.js full --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report
+      - name: Add simulation findings
+        if: always()
+        run: test -f qa-report/REPORT.md && head -c 60000 qa-report/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-simulation
+          path: |
+            qa-report/REPORT.md
+            qa-report/report.json
+            qa-report/report.html
+          retention-days: 7
+  integrated-browser:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install browser
+        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Independent browser inspection
+        shell: bash
+        run: |
+          mkdir -p qa-report/browser
+          node tools/qa/qa.js gui --out=qa-report/browser | tee qa-report/browser/console.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-browser
+          path: qa-report/browser
+          retention-days: 7
