@@ -1,56 +1,57 @@
 {
-  "_note": "Findings already triaged into docs/BACKLOG.md. A finding matching an entry is shown as 'known' and does not fail CI. `check` is the diagnostic id; `key` (optional) is a prefix of the finding key. Remove an entry when the defect is fixed; the report then fails if it comes back.",
-  "issues": [
-    {
-      "check": "obs.progress",
-      "id": "BL-011"
-    },
-    {
-      "check": "obs.repeat-*",
-      "id": "BL-012"
-    },
-    {
-      "check": "gui.tooltip",
-      "id": "BL-015"
-    },
-    {
-      "check": "gui.duplicate-id",
-      "id": "BL-017"
-    },
-    {
-      "check": "gui.small-target",
-      "id": "BL-017"
-    },
-    {
-      "check": "gui.tiny-text",
-      "id": "BL-017"
-    },
-    {
-      "check": "obs.easy-*",
-      "id": "BL-019"
-    },
-    {
-      "check": "mem.premature",
-      "id": "BL-020"
-    },
-    {
-      "check": "ct.cases",
-      "key": "ref-law",
-      "id": "BL-025"
-    },
-    {
-      "check": "disp.stale",
-      "key": "past:",
-      "id": "BL-026"
-    },
-    {
-      "check": "pos.eligible",
-      "key": "gov-terms",
-      "id": "BL-027"
-    },
-    {
-      "check": "leg.duplicate-bills",
-      "id": "BL-030"
-    }
-  ]
+ "_note": "Findings already triaged into docs/BACKLOG.md. A finding matching an entry is shown as 'known' and does not fail CI. `check` is the diagnostic id; `key` (optional) is a prefix of the finding key. Remove an entry when the defect is fixed; the report then fails if it comes back.",
+ "issues": [
+  {
+   "check": "obs.progress",
+   "id": "BL-011"
+  },
+  {
+   "check": "obs.repeat-*",
+   "id": "BL-012"
+  },
+  {
+   "check": "gui.tooltip",
+   "id": "BL-015"
+  },
+  {
+   "check": "gui.duplicate-id",
+   "id": "BL-017"
+  },
+  {
+   "check": "gui.small-target",
+   "id": "BL-017"
+  },
+  {
+   "check": "gui.tiny-text",
+   "id": "BL-017"
+  },
+  {
+   "check": "obs.easy-*",
+   "id": "BL-019"
+  },
+  {
+   "check": "mem.premature",
+   "id": "BL-020"
+  },
+  {
+   "check": "ct.cases",
+   "key": "ref-law",
+   "id": "BL-025"
+  },
+  {
+   "check": "disp.stale",
+   "key": "past:",
+   "id": "BL-026"
+  },
+  {
+   "check": "pos.unique",
+   "key": "multi:USH+President",
+   "id": "BL-031"
+  },
+  {
+   "check": "prop.career-sound",
+   "key": "career-sound|check leg.bill-state",
+   "id": "BL-032"
+  }
+ ]
 }

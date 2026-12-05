@@ -4,6 +4,8 @@ Owner of this area: the QA session (`tools/qa/`, `tests/qa-diag.test.js`, `scrip
 
 **Automated checks do not show that Republic is fun, fair or polished.** They find broken facts: impossible numbers, wrong totals, dangling references, crashes, unreproducible saves, clipped text, controls a keyboard cannot reach. A person must still play it (see "Human review" at the end).
 
+> **New (Round 3):** the laboratory — planning agents, bottleneck analysis, performance regression, property tests, fix verification, resumable runs, provenance and a local dashboard — is described for the owner in [`docs/QA-LAB.md`](QA-LAB.md). On Windows, double-click the files in the `QA` folder.
+
 ## Run it
 
 Needs Node.js 22 (the same as `npm test`). No installation for the simulation checks. The browser checks need Playwright once (`npm install --no-save playwright && npx playwright install chromium`; on Windows run `scripts\windows\setup-qa-tools.ps1`).

@@ -40,6 +40,13 @@ Update this table when you start or finish a stream of work. A stream is claimed
 ## Rule for problems found in the other session's area
 Each session uses its own branch and pull requests and never overwrites the other's work. A problem found in the other's area is either fixed only when it is tightly coupled to the current work, or written down as a precise issue (what, where, how to reproduce) in `DEVELOPMENT.md` under "Open issues for Session 1/2" for the owner of that area.
 
+## QA laboratory (Session 2) — what Session 1 can rely on
+- Reports are provenance-stamped (commit, game hash). To check a fix: `node tools/qa/qa.js fixes` (verdict per backlog item; VERIFIED means enough suitable natural careers ran clean) and `node tools/qa/qa.js compare` (appeared/resolved by commit). Remove a known issue from `tools/qa/known-issues.json` only after VERIFIED.
+- `node tools/qa/qa.js props --runs=30` generates starting configurations/inputs and shrinks failures; findings are `prop.*` with a one-line replay. Real defects must be fixed in `src/`; the corpus (`tools/qa/corpus/props.json`) keeps them as regression cases.
+- The planning agent never edits state; if you add game state outside `G` (module-level caches/UI variables), add it to `tools/qa/lab/fork.js` (`lab.fork-inexact` fires otherwise).
+- `Career bottlenecks` in the report is the measured obstacle (age, window, viability ...) between a natural player and each office; use it when tuning the ladder, term limits and calendars.
+- Do not edit `QA/`, `tools/qa/`, `scripts/windows/qa*.ps1`; ask in the backlog instead.
+
 ## Shared rules that cause the most conflicts
 - Save version is 11. Optional fields need no bump; a changed state shape needs `SAVE_VER` plus a `MIGR` entry in `sim.js`.
 - New modules need a `<script>` tag in `index.html` and an entry in `ORDER` in `tests/harness.js`.

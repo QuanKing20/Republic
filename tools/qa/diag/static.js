@@ -4,6 +4,19 @@ const fs = require("node:fs"), path = require("node:path"), cp = require("node:c
 const ROOT = path.resolve(__dirname, "../../..");
 const mk = (check, sev, title, expect, actual, src, fix, key) => ({ check, key: key || check, system: "repository", sev, title, expect, actual, src: src || [], fix: fix || "", cfg: null, q: null, label: "static", extra: null });
 
+/** Windows launchers must run in Windows PowerShell 5.1 (the one that ships with Windows): no PowerShell-7-only syntax, ASCII only, CRLF .cmd files */
+function launcherChecks(root, out) {
+  const files = [], walk = d => { try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) { if (!/^(node_modules|\.git|qa-report|portraits_ai)$/.test(e.name)) walk(f); } else if (/\.(ps1|cmd|bat)$/i.test(e.name)) files.push(f); } } catch (e) { } };
+  walk(path.join(root, "scripts")); walk(path.join(root, "QA"));
+  const PS7 = [[/&&|\|\|/, "pipeline chain operator (&& or ||) exists only in PowerShell 7"], [/\?\?=?|\?\./, "null-coalescing / null-conditional operator exists only in PowerShell 7"], [/\)\s*\?\s*[^\s].*:\s/, null], [/-Parallel\b/, "ForEach-Object -Parallel exists only in PowerShell 7"], [/\$IsWindows|\$IsLinux|\$IsMacOS/, "$IsWindows and friends exist only in PowerShell 6+"], [/Get-Content[^\n]*-AsByteStream|ConvertFrom-Json[^\n]*-AsHashtable|-Depth\s+\d+\s*\|\s*ConvertFrom/, "parameter that PowerShell 5.1 does not have"], [/Join-Path\s+\S+\s+\S+\s+\S+(?!\s*-)/, null]];
+  for (const f of files) {
+    const rel = path.relative(root, f).replace(/\\/g, "/"), buf = fs.readFileSync(f), txt = buf.toString("utf8");
+    const bad = [...buf].findIndex(b => b > 127); if (bad >= 0 && !(buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF)) out.push(mk("static.launcher", "high", "A Windows script contains non-ASCII characters", "Scripts are ASCII only (Windows PowerShell 5.1 reads BOM-less files as ANSI and garbles other characters).", `${rel}: byte ${bad}`, [rel], "Replace the character with plain ASCII.", "ascii:" + rel));
+    if (/\.(cmd|bat)$/i.test(f)) { if (/[^\r]\n/.test(txt)) out.push(mk("static.launcher", "medium", "A .cmd file has Unix line endings", "Batch files use CRLF line endings.", rel, [rel], "Convert to CRLF.", "crlf:" + rel)); if (!/\bpause\b/i.test(txt)) out.push(mk("static.launcher", "low", "A .cmd launcher does not pause at the end", "Double-click launchers keep the window open so the owner can read the result.", rel, [rel], "Add `pause` as the last line.", "pause:" + rel)); continue; }
+    const lines = txt.replace(/<#[\s\S]*?#>/g, m => m.replace(/[^\n]/g, " ")).split(/\r?\n/); lines.forEach((l, i) => { const code = l.replace(/"[^"]*"|'[^']*'/g, '""').replace(/#.*/, ""); for (const [re, why] of PS7) if (why && re.test(code)) out.push(mk("static.launcher", "high", "A PowerShell script uses syntax that Windows PowerShell 5.1 does not support", "Scripts run in the PowerShell that ships with Windows 10/11 (5.1).", `${rel}:${i + 1}: ${why}`, [rel + ":" + (i + 1)], "Rewrite with if/else, -and/-or and separate statements.", `ps7:${rel}:${i + 1}`)); });
+  }
+}
+
 function staticChecks(root = ROOT) {
   const out = [], src = path.join(root, "src");
   const files = fs.readdirSync(src).filter(f => f.endsWith(".js"));
@@ -30,6 +43,7 @@ function staticChecks(root = ROOT) {
   // 6. workflow files: a ${{ }} expression inside a { flow mapping } is invalid YAML and silently disables the whole workflow (found on PR #30)
   const wf = path.join(root, ".github/workflows");
   if (fs.existsSync(wf)) for (const f of fs.readdirSync(wf).filter(x => /\.ya?ml$/.test(x))) fs.readFileSync(path.join(wf, f), "utf8").split("\n").forEach((l, i) => { if (/:\s*\{[^}]*\$\{\{/.test(l)) out.push(mk("static.workflow", "high", "Workflow line is invalid YAML", "No ${{ }} expression inside an inline { } mapping.", `${f}:${i + 1}: ${l.trim().slice(0, 100)}`, [`.github/workflows/${f}:${i + 1}`], "Write the mapping on separate lines.", "wf:" + f + ":" + (i + 1))); });
+  try { launcherChecks(root, out); } catch (e) { }
   return out;
 }
-module.exports = { staticChecks };
+module.exports = { staticChecks, launcherChecks };

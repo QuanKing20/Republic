@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Diagnostics regression tests (the checks themselves)
-        run: node --test tests/qa-diag.test.js
+        run: node --test tests/qa-diag.test.js tests/qa-lab.test.js
       - name: Quick inspection (static checks, 8 scripted careers, determinism, save migrations)
         run: node tools/qa/qa.js quick --out=qa-report
       - name: Add summary
