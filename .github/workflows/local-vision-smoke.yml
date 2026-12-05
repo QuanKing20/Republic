@@ -1,0 +1,24 @@
+name: local-vision-smoke
+on:
+  push:
+    branches: [chatgpt/local-vision-playtester]
+    paths:
+      - 'tools/qa/local-vision-*.js'
+      - '.github/workflows/local-vision-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/qa/local-vision-playtest.js --self-test
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium
+      - run: node tools/qa/local-vision-smoke.js
