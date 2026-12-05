@@ -16,6 +16,7 @@ const WIT = {
   "BL-027": { kinds: ["idle", "governor", "statesman", "legislator"], min: 8, q: 40, what: "NPC governors serving beyond the term rule" },
   "BL-028": { kinds: ["climber", "planner", "statesman", "comeback"], min: 8, q: 24, what: "a changed district after save and load" },
   "BL-029": { kinds: ["legislator", "statesman", "grassroots", "climber"], min: 8, q: 12, what: "the Stories tab changing saved state when drawn" },
+  "BL-033": { kinds: ["planner", "legislator", "chaos", "climber"], min: 8, q: 28, what: "the same failed bill refiled again and again (identical live bills by the player)" },
   "BL-030": { kinds: ["legislator", "chaos", "idle", "climber"], min: 12, q: 24, what: "identical NPC bills" },
 };
 const GUI = /^gui\.|^obs\./;
