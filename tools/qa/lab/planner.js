@@ -14,7 +14,7 @@ const j = x => JSON.stringify(x);
 /** one in-game read of everything the agent plans with */
 const OBS = ks => `(()=>{const o={q:G.n.q,off:G.off,cap:G.cap,max:slotMax(),cash:G.cash,yr:Y0(),nx:NEXTY(),fo:filingOpen(),appr:appr(),fav:G.me.fav||0,nid:G.me.nid||0,enacted:(G.me.acc||[]).length,
  camp:G.camp&&!G.camp.dead?{k:G.camp.k,ph:G.camp.ph}:null,live:G.bills.filter(x=>x.sp.id==0&&!x.req&&x.st!='dead'&&x.st!='law').length,rungs:{}};
- for(const k of ${j(ks)}){let a={},l={items:[]},e="",v=0;try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,why:a.why||"",legal:!!l.ok,bar:l.bar||"",items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need})),elig:e,v}}
+ for(const k of ${j(ks)}){let a={},l={items:[]},e="",v=0,rd=[];try{rd=ready(k).items.map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need}))}catch(x){}try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,why:a.why||"",legal:!!l.ok,bar:l.bar||"",items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need})),rd,elig:e,v}}
  try{const b=pwBallot();o.poll=b&&b.you!=null?(b.opp>0?b.two:b.you):null}catch(x){}return o})()`;
 const UTIL = (goal) => `(()=>{let u=0;const O={"-1":0,0:1,3:2,4:3,5:4,1:4.6,2:6};u+=10*(O[G.off]||0);try{u+=${goal ? `20*viab(${j(goal)}).s` : "0"}}catch(e){}
  {const W={committee:.35,floor:.8,exec:1.6};for(const b of G.bills)if(b.sp&&b.sp.id==0&&!b.req&&b.st!='dead'&&b.st!='law')u+=(W[b.st]||.6)}
@@ -70,6 +70,7 @@ class Planner {
   /** spend the quarter's slots: rank candidates by what a rewound trial says they do, then do the best while it helps */
   spend(o, goal) {
     const b = this.b; let rounds = 0;
+    this.invest(o, goal);
     while (rounds++ < 2 && (b.g.run("G.cap") || 0) >= 1) {
       const cands = this.candidates(this.obs(goal ? [goal] : []), goal).filter(c => c.n !== "gather" || goal); if (!cands.length) break;
       const snap = F.save(b); let base, scored = [];
@@ -78,6 +79,14 @@ class Planner {
       const cap0 = b.g.run("G.cap"); top.c.run(); if (top.c.n === "file") this.m.filed = (this.m.filed || 0) + 1; this.m.steps[top.c.n] = (this.m.steps[top.c.n] || 0) + 1;
       if (b.g.run("G.cap") >= cap0) break; // the action cost nothing: do not loop on it
     }
+  }
+  /** long-horizon preparation: a rung's readiness items (laws enacted, allied colleagues, standing with party leaders) move over years, so a one-quarter trial never
+   *  sees them pay off. When the goal's own checklist says one is missing, reserve one slot a quarter for the work that builds it - talking to colleagues about live
+   *  bills (allies, standing, and the votes the bills need). It is the same action a player would take; nothing is edited. */
+  invest(o, goal) {
+    const b = this.b, r = goal && o.rungs[goal]; if (!r || o.off < 0 || o.off === 2) return;
+    const need = (r.rd || []).filter(i => !i.ok && /laws|colleagues|leaders/i.test(i.t)); if (!need.length || (b.g.run("G.cap") || 0) < 2) return;
+    const n = b.negotiate(1); if (n) { this.m.steps.invest = (this.m.steps.invest || 0) + 1; this.m.invest = need.map(i => i.t.split(" ")[0] + (i.have != null ? " " + i.have + "/" + i.need : "")).join("; "); }
   }
   // ---------------------------------------------------------------- layer 3: decisions
   decide(goal) {
