@@ -1,0 +1,51 @@
+name: portrait-preview
+on:
+  pull_request:
+    paths:
+      - 'src/pface.js'
+      - 'src/menu.js'
+      - 'src/look.js'
+      - 'src/paint.js'
+      - 'src/ui*.css'
+      - 'assets/portraits/**'
+      - 'tools/portraits_ai/**'
+      - '.github/workflows/portrait-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portrait-preview-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    # A review-only visual build; no push, deployment, or shipping art changes.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: QuanKing20/Republic
+          ref: 72995de41d5db7f90c80ed6cc0c6d617bfbf0cae
+          path: art-preview-source
+          sparse-checkout: |
+            review-v6/batch-11
+            review-v6/batch-12
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Prepare real candidate portraits in isolated checkout
+        run: node tools/portraits_ai/prepare-preview.js art-preview-source
+      - name: Execute in-game portrait review
+        run: node tools/portraits_ai/preview-browser.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portrait-in-game-preview
+          path: qa-report/portrait-preview/
+          retention-days: 7

@@ -132,3 +132,13 @@ button:focus-visible,a:focus-visible,[role=button]:focus-visible,[tabindex]:focu
 /* BL-017: labels were 10 px; 11 px is the smallest size used for text */
 .chip .cx small,.brand small,.tag,.pb,.xhero .ht small,.stg span,.kp small,.path .pk,.wz .brand small{font-size:11px}
 table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}table.lg th,table.lg td{padding:2px 6px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left}table.lg th{font-weight:600}
+
+/* Compact portrait-bearing government cards and election stages at narrow widths.
+   Keep the existing wide-screen layout; reflow instead of hiding content. */
+@media(max-width:500px){
+ .ag{grid-template-columns:44px minmax(0,1fr);gap:8px}
+ .ag>div{min-width:0;overflow-wrap:anywhere}
+ .ag>div:last-child{grid-column:2}
+ .phase{flex-wrap:wrap}
+ .phase span{flex:1 1 40%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+}
