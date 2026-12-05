@@ -30,8 +30,10 @@ function compare(label,a,b){
   await p.evaluate(()=>{MN.on=0;render()});
   assert.equal(await p.evaluate(()=>sv("A",1)),true);
   assert.equal(await p.evaluate(()=>sv("2",0)),true);
-  const saved=await p.evaluate(async()=>{const a=await SB.store.read("A"),b=await SB.store.read("2");return {same:a.text===b.text&&a.text===saveText(),q:JSON.parse(a.text).G.n.q,source:a.source}});
-  assert.deepEqual(saved,{same:true,q:160,source:"indexeddb"});
+  const saved=await p.evaluate(async()=>{const a=await SB.store.read("A"),b=await SB.store.read("2");return {a:a.text,b:b.text,live:saveText(),q:JSON.parse(a.text).G.n.q,source:a.source}});
+  assert.equal(saved.q,160);assert.equal(saved.source,"indexeddb");
+  compare("autosave vs manual save at q160",saved.a,saved.b);
+  compare("manual save vs current rendered state",saved.b,saved.live);
   await p.evaluate(()=>{tick(1);globalThis.__savePut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw Error("controlled failed write")}});
   assert.equal(await p.evaluate(()=>sv("A",1)),false);
   assert.match(await p.locator('[role="alert"]').first().innerText(),/Save failed/);
