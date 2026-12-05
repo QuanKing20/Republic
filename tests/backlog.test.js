@@ -157,3 +157,18 @@ test("BL-026: election prompts end with their election and run prompts end when 
   assert.deepEqual(r.s1.slice(0, 3), ["expired", "open", "expired"]); assert.equal(r.s1[3], "That election has passed.");
   assert.equal(r.s2, "expired"); assert.equal(r.res, "You hold office again.");
 });
+test("a loaded game continues exactly like the game that was never saved, including members who moved up from the state senate (no undefined keys in records)", () => {
+  const { determinism } = require("../tools/qa/play/determinism");
+  const r = determinism({ strategy: "grassroots", st: "TX", pt: "R", sd: 4, quarters: 12 });
+  assert.deepEqual(r.findings.map(f => f.check + ": " + f.actual.slice(0, 120)), []);
+  const g = newGame("OH", "D", 5); g.run("render=function(){}");
+  const k = JSON.parse(g.run(`JSON.stringify((()=>{const M=members('USH'),i=3,sen=G.sen.find(m=>!m.P);const o=Object.assign(sen,{st:undefined,dist:5,cls:2});seatIn(M,i,{w:o,from:{ch:'SS'}},{st:'OH',dist:7,cls:undefined,dl:.1},'USH');return Object.keys(M[i]).filter(k=>M[i][k]===undefined)})())`));
+  assert.deepEqual(k, [], "no key keeps an undefined value");
+});
+test("nobody is both President and governor, and the governor of another state cannot run for this state's governorship", () => {
+  const g = newGame("VT", "D", 161); g.run("render=function(){}");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const x=Object.values(G.sx.gv).map(id=>who(id)).find(m=>m&&m.p=='D');x.amb=1;const before={now:x.now,el:eligible(x,'gov')};
+    setExec('pres',x,'defeated');const pid=G.prs.id;setExec('gov',G.prs,'defeated');return{before,pres:G.prs.id===x.id,govSame:G.gov.id===pid,gov:G.gov.nm!=null}})())`));
+  assert.match(r.before.now, /^Governor of /); assert.equal(r.before.el, false, "a sitting governor of another state is not eligible for this state's governorship");
+  assert.equal(r.pres, true); assert.equal(r.govSame, false, "the President was not also installed as governor"); assert.equal(r.gov, true);
+});
