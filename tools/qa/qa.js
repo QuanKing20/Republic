@@ -8,7 +8,7 @@
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const ROOT = path.resolve(__dirname, "../.."), R = require("./report"), { runPool } = require("./pool");
 const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("./lab/history"), RES = require("./lab/resources"), { JobStore } = require("./lab/jobstore");
-const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require("./lab/witness");
+const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require("./lab/witness"), SH = require("./lab/shards");
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
@@ -40,6 +40,22 @@ function plan(mode) {
 const now = () => new Date().toISOString().replace("T", " ").slice(0, 19);
 const say = (...a) => console.log(...a);
 
+// CI-only optional preparation: the same plan, independent processes, existing JobStore.
+async function prepareCareerShard(mode) {
+  if (!["quick", "full", "long"].includes(mode) || opt.resume || opt["require-resume"]) throw Error("Career preparation needs quick/full/long and a fresh output directory");
+  const prov = P.capture("qa.js " + args.join(" ")), all = plan(mode), jobs = SH.partition(all, opt["career-shard"]), t0 = Date.now();
+  if (prov.dirty) throw Error("Distributed QA needs a clean source checkout");
+  const out = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(out, "jobs"), SH.stamp(prov, process.version));
+  store.clear();
+  const workers = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, gpu: !opt["no-gpu-check"] });
+  say("Career shard " + opt["career-shard"] + ": " + jobs.length + " of " + all.length + " cases");
+  const res = await runPool(jobs, { jobs: workers, store, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onDone: (r, d, tot) => say(d + "/" + tot, r.job.type, JSON.stringify(r.job.spec), r.ok ? "ok" : "FAILED", r.wall + "ms") });
+  const failed = res.filter(r => !r.ok);
+  if (failed.length) throw Error(failed.length + " career workers failed: " + String(failed[0].error).slice(0, 500));
+  SH.requireComplete(jobs, store);
+  say("Career shard complete: " + jobs.length + " cases, " + ((Date.now() - t0) / 1000).toFixed(1) + "s");
+}
+
 async function runMode(mode) {
   const prov = P.capture("qa.js " + args.join(" ")), t0 = Date.now(), timings = {}, col = new D.Collector(), all = [], coverage = [], limits = [];
   const tick = (name, t) => { timings[name] = +((Date.now() - t) / 1000).toFixed(1); };
@@ -47,13 +63,18 @@ async function runMode(mode) {
   let t = Date.now(); const st = staticChecks(); col.add(st); tick("static checks", t); say(`static: ${st.length} findings`);
   // 2. careers in parallel
   t = Date.now(); const jobs = plan(mode), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
-  const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"));
+  if (opt["require-resume"] && (!opt.resume || prov.dirty)) throw Error("--require-resume needs --resume and a clean checkout");
+  const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"), opt["require-resume"] ? SH.stamp(prov, process.version) : undefined);
+  if (opt["require-resume"]) { SH.requireComplete(jobs, store); limits.push("Career cases were executed in separate runners on the same commit and Node version; report duration is assembly time, not end-to-end CI time."); }
   if (!opt.resume) store.clear(); const have = opt.resume ? store.count(jobs) : 0;
   if (typeof gov === "function") say(`${mode}: ${jobs.length} jobs; ${RES.describe(gov())}`); else say(`${mode}: ${jobs.length} jobs on ${n} workers (fixed)`);
   if (opt.resume) say(`resuming: ${have} of ${jobs.length} jobs already done by this exact source`);
   store.manifest({ mode, jobs: jobs.length, stamp: store.stamp, started: new Date().toISOString(), prov: prov.short });
   const res = await runPool(jobs, { jobs: gov, store, resume: !!opt.resume, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onGovern: b => { if (!opt.quiet) say(`\n  [resources] ${b.workers} workers${b.why && b.why.length ? " — " + b.why.join("; ") : ""}`); }, onDone: (r, d, tot) => { if (!opt.quiet) process.stdout.write(`\r  ${d}/${tot} done  `); } });
   say(""); tick("careers and scenarios", t);
+  if (opt["require-resume"] && res.some(r => !r.resumed)) throw Error("Distributed assembly unexpectedly executed a case");
+  const slow = res.slice().sort((a,b)=>(b.ms||0)-(a.ms||0)).slice(0,8);
+  for (const r of slow) say("case timing:", r.job.type, JSON.stringify(r.job.spec), r.ms || 0, "ms" + (r.resumed ? " (reused)" : ""));
   const runs = [], seen = new Set(); let quarters = 0, sweeps = 0;
   for (const r of res) {
     if (!r.ok) { col.add([{ check: "play.worker", key: "worker:" + JSON.stringify(r.job.spec || {}).slice(0, 80), system: "harness", sev: "high", title: "A QA job crashed or timed out", expect: "Every job finishes.", actual: String(r.error).slice(0, 700), src: [], fix: "Run the job alone: node tools/qa/qa.js repro with the same spec.", cfg: r.job.spec && r.job.spec.strategy ? { strategy: r.job.spec.strategy, st: r.job.spec.st, pt: r.job.spec.pt, sd: r.job.spec.sd } : null, q: null, label: "worker", extra: null }]); continue; }
@@ -124,7 +145,8 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
 
 // ---------------------------------------------------------------------------------------------------------------- commands
 (async () => {
-  if (cmd === "verify") { // full matrix + the per-item status of every triaged backlog entry (used to decide which exemptions can be removed)
+  if (opt["career-shard"]) { await prepareCareerShard(cmd); process.exit(0); }
+  else if (cmd === "verify") { // full matrix + the per-item status of every triaged backlog entry (used to decide which exemptions can be removed)
     opt.gui = opt.gui !== false; const { rep, out } = await runMode("full"); printSummary(rep, out);
     say("\nBacklog items against this run:"); for (const b of rep.backlog) say(`  ${b.id.padEnd(7)} ${b.check.padEnd(22)} ${(b.key || "").padEnd(18)} ${b.status}${b.occurrences ? " (" + b.occurrences + ")" : ""}`);
     const cand = [...new Set(rep.backlog.filter(b => !b.findings).map(b => b.id))].filter(id => !rep.backlog.some(b => b.id === id && b.findings)); say(cand.length ? `\nNot seen anywhere in this run: ${cand.join(", ")}. Read the source and the item's repro before removing the entry.` : "\nEvery triaged item still reproduces."); process.exit(exitCode(rep)); }
@@ -181,6 +203,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const Q = opt.q !== undefined ? +opt.q : 24; for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
     say(`Played ${Q} quarters (quarter ${bot.q}, office ${bot.lastOff}${S.controlled ? ", CONTROLLED scenario" : ", natural play"}).`); const rep = RL.compare(bot, +opt.more || 16); for (const l of RL.lines(rep)) say(l); process.exit(rep.visible ? 1 : 0);
   }
+  else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
   else if (cmd === "advise") { // what the planner advisor tells a vision model: qa.js advise [--st=OH --pt=D --sd=1 --q=24] (one career, prints the prompt block) or --bench [--q=80]
     if (opt.bench) { const B = require("./lab/advisor-bench"), rep = B.run({ q: opt.q && +opt.q, strategy: opt.strategy }); say(B.table(rep)); process.exit(rep.disagree ? 1 : 0); }
     const { Bot } = require("./play/bot"), A = require("./lab/advisor"), S = STRATEGIES[opt.strategy || "climber"], bot = new Bot({ st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 1, start: S.start, se: S.se || "comp" }, { label: "advise" });
@@ -211,5 +234,5 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const pp = require("./gui/portrait-perf"), rep = await pp.main({ ids: opt.ids, lib: opt.lib, missing: opt.missing, seed: opt.seed, tabs: opt.tabs }); say(pp.table(rep));
     const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "portraits.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);
   }
-  else { say("commands: quick | full | long | verify | perf | doctor | compare | props | fixes | dashboard | repro | static | determinism | checks | gui | portraits"); process.exit(2); }
+  else { say("commands: quick | full | long | verify | perf | doctor | compare | props | fixes | dashboard | repro | static | determinism | checks | gui | advise | longcareer | hybrid | portraits"); process.exit(2); }
 })().catch(e => { console.error("QA runner failed:", e && e.stack || e); process.exit(3); });
