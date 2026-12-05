@@ -64,3 +64,18 @@ test("a five-stage identity ages through five bands with one face, beside three-
   g.run("G.me.app.pid='t005'"); assert.equal(f(52), "t005b", "three-stage identities keep their own bands");
   assert.match(g.run("pfThumb(pfIdx().get('c001'),85,64)"), /c001e\.webp/);
 });
+
+test("BL-035: missing painted files recover to a deterministic drawn face without changing identity or RNG",()=>{
+ const g=game(),control=game();
+ const result=JSON.parse(g.run(`JSON.stringify((()=>{
+   G.me.app.pid="t005";const before=saveText();
+   const data=encodeURIComponent(JSON.stringify([lookOf(G.me),{age:ageFor(G.me),sz:64,cls:"test",nm:"O'Neil <test>"}]));
+   const img={isConnected:true,getAttribute:k=>k==="data-pf-fallback"?data:null,removeAttribute:()=>{},outerHTML:""};
+   pfRecover(img);
+   return {html:img.outerHTML,same:saveText()===before,pid:G.me.app.pid,markup:pfImg(G.me,64),thumb:pfThumb(PFL[0],42,64)};
+ })())`));
+ assert.match(result.html,/^<svg/);assert.match(result.html,/pf-fallback/);
+ assert.match(result.html,/&lt;test&gt;/);assert.equal(result.same,true);assert.equal(result.pid,"t005");
+ assert.match(result.markup,/onerror="pfRecover\(this\)"/);assert.match(result.thumb,/data-pf-fallback=/);
+ assert.equal(g.run("rnd()"),control.run("rnd()"));
+});
