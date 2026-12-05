@@ -89,7 +89,7 @@ function ngPort(sz,yrs,named){const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||lkS
 const PFKEYS={g:1,sk:1,hairC:1,facial:1,glasses:1};
 function ngPid(i){if(!pfIdx().has(i))return;NG.app.pid=i;NG.pl=1;pfgUp();pvUp()}
 function pfgUp(){const e=$("pfg");if(e)e.innerHTML=pfGridH()}
-function pfGridH(){ngMe(0);const L=pfChoices(NG.app,12),cur=NG.app.pid,b=NG.age;if(cur&&!L.some(e=>e.i==cur)){const e=pfIdx().get(cur);if(e){L.unshift(e);if(L.length>12)L.pop()}}
+function pfGridH(){const L=pfChoices(NG.app,12),cur=NG.app.pid||(L[0]&&L[0].i),b=NG.age;if(cur&&!L.some(e=>e.i==cur)){const e=pfIdx().get(cur);if(e){L.unshift(e);if(L.length>12)L.pop()}}
  if(!L.length)return `<p class="m">No painted face matches these filters yet. Change the filters or use the drawn portrait.</p>`;
  return L.map(e=>`<button class="pfo${e.i==cur?" on":""}" data-g="pid" data-v="${e.i}" aria-pressed="${e.i==cur}" aria-label="Choose this face" onclick="ngPid('${e.i}')">${pfThumb(e,b,84)}</button>`).join("")}
 function pvH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||["OH",11,0];
