@@ -51,7 +51,7 @@ function navUp(){const e=$("wnav");if(e)e.innerHTML=navH()}
 // ---- appearance
 const swC={sk:i=>LK.skin[i][1],hairC:i=>LK.hair[i][1],eyeC:i=>LK.eye[i][0],clothC:i=>LK.cloth[i][0]};
 const swL={sk:i=>"Skin tone "+(i+1),hairC:i=>LK.hair[i][2],eyeC:i=>LK.eye[i][1],clothC:i=>LK.cloth[i][1]};
-function ngA(k,v){NG.app[k]=v;if(PFKEYS[k]&&pfOn()&&!NG.pl)delete NG.app.pid;if(k=="g"){ngPreset(0);return}wzMark(k,v);pvUp();if(PFKEYS[k]&&pfOn())pfgUp()}
+function ngA(k,v){const changed=NG.app[k]!==v;NG.app[k]=v;if(k==="g"&&changed){delete NG.app.pid;NG.pl=0}if(PFKEYS[k]&&pfOn()&&!NG.pl)delete NG.app.pid;if(k=="g"){ngPreset(0);return}wzMark(k,v);pvUp();if(PFKEYS[k]&&pfOn())pfgUp()}
 function ngAge(el){NG.age=+el.value;const l=$("ng-agev");if(l)l.textContent=NG.age;el.style.setProperty("--p",(el.value-el.min)/(el.max-el.min)*100+"%");pvUp();if(pfOn())pfgUp()}
 function ngNm(el){MN.wip=1;NG.nm=el.value;const b=$("wnext");if(b)b.disabled=!NG.nm.trim();pvUp()}
 function ngName(){NG.n++;NG.nm=rndName(NG.app.g,NG.n);const i=$("ng-nm");if(i)i.value=NG.nm;navUp();pvUp()}
@@ -83,14 +83,14 @@ function ngSeat(k){NG.se=k;stpUp();pvUp()}
 function ngStart(k){NG.start=k;stpUp();pvUp();render()}
 const STARTS=[["office","Sitting legislator","You already hold a seat in the state legislature and begin with a desk, a budget, staff and a chamber to work. The traditional path."],["organizer","Community organizer","No office, but you have a volunteer base and a coalition that backs you. You build standing, then run for a seat that belongs to someone else."],["citizen","Private citizen","Nobody knows your name and nobody owes you anything. You build a network, win allies and money, and earn a place on the ballot from the ground up."]];
 // ---- the preview side-panel
-function ngMe(yrs){if(pfOn()&&!NG.app.pid){const c=pfChoices(NG.app,1)[0];if(c)NG.app.pid=c.i}return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
+function ngMe(yrs){if(pfOn()){const old=pfIdx().get(NG.app.pid);if(!old||old.g!==NG.app.g){delete NG.app.pid;NG.pl=0}if(!NG.app.pid){const c=pfChoices(NG.app,1)[0];if(c)NG.app.pid=c.i}}return{id:0,P:1,app:NG.app,agx:NG.age+(yrs||0),p:effP(),nm:NG.nm}}
 // The creator's portrait: the painted one when the library is in use (what you choose is what you keep), otherwise the drawn one.
 function ngPort(sz,yrs,named){const m=ngMe(yrs),pi=pfImg(m,sz,"");return pi||lkSvg(NG.app,{age:NG.age+(yrs||0),sz,nm:named?NG.nm:undefined,p:effP()})}
 const PFKEYS={g:1,sk:1,hairC:1,facial:1,glasses:1};
-function ngPid(i){if(!pfIdx().has(i))return;NG.app.pid=i;NG.pl=1;pfgUp();pvUp()}
+function ngPid(i){const e=pfIdx().get(i);if(!e||e.g!==NG.app.g)return;NG.app.pid=i;NG.pl=1;pfgUp();pvUp()}
 function pfgUp(){const e=$("pfg");if(e)e.innerHTML=pfGridH()}
-function pfGridH(){const L=pfChoices(NG.app,12),cur=NG.app.pid||(L[0]&&L[0].i),b=NG.age;if(cur&&!L.some(e=>e.i==cur)){const e=pfIdx().get(cur);if(e){L.unshift(e);if(L.length>12)L.pop()}}
- if(!L.length)return `<p class="m">No painted face matches these filters yet. Change the filters or use the drawn portrait.</p>`;
+function pfGridH(){ngMe();const L=pfChoices(NG.app,12),cur=NG.app.pid||(L[0]&&L[0].i),b=NG.age;if(cur&&!L.some(e=>e.i==cur)){const e=pfIdx().get(cur);if(e){L.unshift(e);if(L.length>12)L.pop()}}
+ if(!L.length)return `<p class="m">No painted portrait matches this presentation and skin tone yet. Your preview uses the drawn portrait instead. Change the skin tone to see other painted options.</p>`;
  return L.map(e=>`<button class="pfo${e.i==cur?" on":""}" data-g="pid" data-v="${e.i}" aria-pressed="${e.i==cur}" aria-label="Choose this face" onclick="ngPid('${e.i}')">${pfThumb(e,b,84)}</button>`).join("")}
 function pvH(){const bg=BGS.find(b=>b.id==NG.bg)||BGS[0],ix=ixOf(NG.pos),row=RAW.split(",").map(a=>a.split(":")).find(a=>a[0]==NG.st)||["OH",11,0];
  return`<div class="band ${effP()}"></div><div class="pvp">${ngPort(224,0,1)}</div><div class="pvn">${esc(NG.nm.trim()||"Your name")}</div><div class="pvt">${partyLab()} · ${esc(bg.job)} · age ${NG.age}</div>
@@ -104,12 +104,12 @@ function stepH(){const a=NG.app,s=MN.step;
  if(s==0)return`<h2>Who are you?</h2><p class="lede">Your name will be on ballots, bills and headlines for a long career. Everything you choose here stays with you, and your face will age with you.</p>
   ${fl("Full name")}<div style="display:flex;gap:10px"><input id="ng-nm" class="big-in" value="${esc(NG.nm)}" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Your name" oninput="ngNm(this)" onkeydown="if(event.key=='Enter'&&this.value.trim())wzGo(1)"><button class="s" onclick="ngName()" title="Suggest a name">${ic("star",14)} Suggest</button></div>
   ${fl("Age at the start of your career: <b id='ng-agev' style='color:#f0d68e;letter-spacing:0'>"+NG.age+"</b>")}<input type="range" id="ng-age" min="25" max="70" value="${NG.age}" style="width:100%;--p:${(NG.age-25)/45*100}%" oninput="ngAge(this)"><small class="m">Younger candidates have more years ahead of them; older ones arrive with more history. You will visibly age as quarters pass.</small>
-  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>
+  ${fl("Gender presentation")}${wzOpts("g",LK.gender,a.g)}${pfOn()?`<p class="m">Choose a presentation to browse matching painted faces on the next page. If none are available, the preview uses a drawn face.</p>`:`${fl("Starting look")}<div class="chips2">${LK.presets[a.g||0].map((p,i)=>`<button class="cp${(NG.pst||0)==i?" on":""}" onclick="ngPreset(${i})">${p.n}</button>`).join("")}</div><small class="m" style="display:block;margin-top:6px">A starting point for hair, clothing and expression. Skin, eyes and hair color stay as you set them, and every feature can be changed on the next page.</small>`}
   <p class="m" style="margin-top:26px">Next you will design your look, set your beliefs and choose where to run. The portrait on the right updates as you go.</p>`;
  if(s==1&&pfOn())return`<h2>Your look</h2><p class="lede">Choose the face voters will see. It is painted once and stays yours for the whole career; it ages as you do, and you will still be recognizable at seventy.</p>
   <div style="display:flex;gap:10px;margin-bottom:14px"><button onclick="ngRand()">${ic("star",14)} Randomize</button><button class="s" onclick="ngReset()">Reset</button></div>
   ${fl("Skin tone")}${sws("sk",8,a.sk)}${fl("Hair color")}${sws("hairC",10,a.hairC)}${fl("Facial hair")}${wzOpts("facial",LK.facial,a.facial)}${fl("Glasses")}${wzOpts("glasses",LK.glasses,a.glasses)}
-  ${fl("Faces that match your choices")}<div class="pfgrid" id="pfg">${pfGridH()}</div><small class="m" style="display:block;margin-top:8px">Pick one: the person you choose is yours for the whole career. The choices above only filter the faces on offer; changing them never swaps the face you picked. Hairstyle, clothing and expression belong to the portrait.</small>`;
+  ${fl("Faces that match your choices")}<div class="pfgrid" id="pfg">${pfGridH()}</div><small class="m" style="display:block;margin-top:8px">Pick one: the person you choose is yours for the whole career. The choices above filter the gallery. Changing presentation clears an incompatible selection; other filters preserve your chosen face. Hairstyle, clothing and expression belong to the painting.</small>`;
  if(s==1){const T=MN.tab,tabs=["Face","Hair","Attire","Backdrop"];
   return`<h2>Your look</h2><p class="lede">Design the face voters will see. It is yours for the whole career.</p>
   <div style="display:flex;gap:10px;margin-bottom:14px"><button onclick="ngRand()">${ic("star",14)} Randomize</button><button class="s" onclick="ngReset()">Reset</button></div>
