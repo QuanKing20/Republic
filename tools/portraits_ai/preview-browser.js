@@ -35,7 +35,9 @@ fs.mkdirSync(out,{recursive:true});
  };
  try {
   await page.goto(pathToFileURL(path.join(root,"index.html")).href);
-  assert.equal(await page.evaluate(()=>PFL.length),12);
+  const expected=Number(process.env.REPUBLIC_PORTRAIT_COUNT||12);
+  assert.ok(Number.isInteger(expected)&&expected>0);
+  assert.equal(await page.evaluate(()=>PFL.length),expected);
   await page.click("text=New career");
   await page.fill("#ng-nm","Preview Tester");
   await page.click("#wnext");
