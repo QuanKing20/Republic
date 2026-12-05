@@ -353,3 +353,4 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Open: crisis reactions, cross-caucus coalitions, player governor appointment decision, ledger for NPC-enacted laws, opponents using a backfiring law in campaigns.
 
 - Core loop (priority 4, first slice): opposition whipping on a bill is now one open inbox item per bill that counts the pressure (instead of one new prompt per quarter) and offers 'Talk to <target>' (opens the negotiation conversation). Tests in tests/mind.test.js. Still repetitive and to be reworked: federal-dispute prompts ('Dispute with Washington over housing grants'), failed-bill prompts, group asks.
+- Core loop slice 2: story 'Wait' mutes the same stage for three quarters (`sxMuted`, `s.mute`); whip notices are not re-posted for a bill within eight quarters of an answered one. 40-quarter legislator career inbox: 57 → 34 items. Verified: npm test 701/701, qa quick 0 findings, CI green on cb9e88b.
