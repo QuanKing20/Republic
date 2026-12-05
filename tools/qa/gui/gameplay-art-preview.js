@@ -1,0 +1,39 @@
+"use strict";
+// Real browser captures of the implementation, not generated concept images.
+const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{pathToFileURL}=require("node:url");
+const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
+(async()=>{
+ fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,args:["--no-sandbox"]}),report=[];
+ try{
+  for(const width of [1440,420]){
+   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto(url);await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
+   for(const office of [-1,0,1,2]){
+    // Office transitions are controlled, not a claim of naturally winning these races.
+    await page.evaluate(off=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:off===-1?"citizen":"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;if(off===1||off===2){G.off=off;setExec(off===2?"pres":"gov",G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()}tab="Office";render();scrollTo(0,0)},office);
+    const before=await page.evaluate(()=>saveText());
+    const header=page.locator(".command-office");await header.waitFor();
+    await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
+    const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
+    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.stats.length,3);assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
+    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d});
+   }
+   // Controlled election display fixture: all state names and electoral votes come from game data.
+   // Deliberately hide some states in the first reporting frame; never reveal the final result early.
+   const fixture=await page.evaluate(()=>{enTimer=()=>{};const ids=ORDER_.filter(id=>id==="DC"||G.S[id]),res={},ev={D:0,R:0,I:0},half={D:0,R:0,I:0},called=ids.slice(0,12);
+    ids.forEach((id,i)=>{const w=i%2?"R":"D",n=id==="DC"?3:ev_(G.S[id]);res[id]={w,sh:w==="D"?50.5+i/10:49.5-i/10};ev[w]+=n;if(called.includes(id))half[w]+=n});
+    G.en={yr:2028,k:"pres",title:"2028 presidential election",D:"Jordan Ellis",R:"Morgan Hayes",w:"Jordan Ellis",wp:"D",seen:0,t:1,fr:[{ids:called,ev:half,pct:24,note:"States are reporting."},{ids,ev,pct:100,note:"All states reporting."}],res,ev,close:[],sum:[],cons:"Controlled visual test"};tab="Elections";render();return {half,called:called.map(id=>sn(id)||id),ev,ids:ids.length}});
+   const overlay=page.locator(".night");await overlay.waitFor();const scores=()=>page.locator(".election-score strong").allTextContents();
+   assert.deepEqual(await scores(),[String(fixture.half.D),String(fixture.half.R)]);
+   const names=await page.locator(".election-state>span").allTextContents();assert.ok(names.length>0&&names.every(n=>fixture.called.includes(n)),"uncalled results leaked");
+   await page.screenshot({path:path.join(out,width+"-election-reporting.png")});
+   await page.getByRole("button",{name:"Skip to results"}).click();
+   assert.deepEqual(await scores(),[String(fixture.ev.D),String(fixture.ev.R)]);
+   await page.screenshot({path:path.join(out,width+"-election-final.png")});
+   await page.getByRole("button",{name:"Continue",exact:true}).click();assert.equal(await overlay.count(),0);
+   report.push({width,case:"election",partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
+   assert.deepEqual(errors,[]);await page.close();
+  }
+ }finally{await browser.close()}
+ fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("Gameplay art verification:",JSON.stringify(report));
+})().catch(e=>{console.error(e);process.exitCode=1});
