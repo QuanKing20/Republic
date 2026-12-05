@@ -137,7 +137,25 @@ def neutral_catalog():
     assert {p['skin_tone_target'] for p in rows}==set(range(8))
     return rows
 
+def neutral_pilot_catalog():
+    tones=['pale skin','fair skin','light tan skin','olive skin','medium tan skin','medium brown skin','deep brown skin','dark brown skin']
+    hair=['short textured crop','short swept hair','short curls','close-cropped hair','short waves','short natural coils','short locs','short layered hair']
+    shapes=['straight brows, oval jaw','broad brows, soft jaw','angular cheeks, round jaw','straight nose, narrow jaw']
+    rows=[]
+    for j in range(12):
+        t=j%8
+        rows.append(dict(id=f'neutralv2_{j+1:03d}',source=None,age=42,
+            face=f'androgynous adult, {tones[t]}, {shapes[j%4]}',
+            hair=hair[(j+j//8)%8],color=['black','brown','dark brown'][j%3],
+            clothing=['charcoal blazer','navy blazer','gray jacket','olive blazer'][j%4],
+            expression='calm expression',ref=j%3,seed=1200000+j*199,
+            design_version=6,glasses=False,build='average build',shape=shapes[j%4],
+            presentation_target='neutral',skin_tone_target=t,anchor_pilot=True,
+            base_adapter_scale=0.0 if j<8 else 0.05))
+    return rows
+
 def versioned_out(batch):
+    if batch==33:return ROOT/'Portrait-Lab-Neutral-V2'/'anchor-pilot'
     if batch>=31:return OUT_NEUTRAL/f'batch-{batch:02d}'
     return (OUT_V6 if batch>=V6_FIRST else OUT)/f'batch-{batch:02d}'
 
@@ -150,6 +168,8 @@ def hair_at(p,age):
     return f'{col} {style}'
 
 def age_prompt(p,age,editing=False):
+    if p.get('anchor_pilot') and not editing:
+        return f'head and shoulders portrait, {age}-year-old {p["face"]}, {hair_at(p,age)}, {p["clothing"]}, buttoned shirt, minimal styling, matte political oil painting, whole head, plain gray background'
     cue={28:'youthful smooth skin, firm cheeks, no age wrinkles',42:'adult face, subtle expression lines',57:'mature face, visible crow’s feet, mild forehead lines',72:'older face, pronounced wrinkles, softened jaw',85:'very elderly face, deep wrinkles, aged cheeks and jaw'}[age]
     beard=''
     if any(x in p['face'] for x in ('beard','mustache','stubble')):
@@ -177,6 +197,8 @@ def age_negative(age):
     return NEG
 
 def negative_for(p,age,editing=False):
+    if p.get('anchor_pilot') and not editing:
+        return 'glamour makeup, lipstick, mascara, jewelry, earrings, long hair, beard, exaggerated jaw, fashion pose, full body, cropped head, hat, photograph, cartoon, text, watermark'
     if p.get('design_version')!=6:
         return age_negative(age) if editing else NEG
     neg=V6_NEG
@@ -253,13 +275,14 @@ def missing_jobs(groups):
         ages[batch]=[(p,a) for p in rows for a in AGES if a!=AGES[band(p['age'])] and not valid_raw(raw_path(p,a,out))]
     return bases,ages
 
-def render_many(groups,offline,limit,complete):
+def render_many(groups,offline,limit,complete,anchors_only=False):
     # Keep at most one full pipeline loaded: safe for the 8 GB laptop GPU.
     # The same pipeline is reused across all batches in a single invocation.
     os.environ['HF_HOME']=str(ROOT/'Republic-Model-Cache');os.environ['HF_HUB_OFFLINE']='1' if offline else '0'
     import torch
     from PIL import Image
     base,jobs=missing_jobs(groups)
+    if anchors_only:jobs={batch:[] for _,_,batch in groups}
     if not base and not any(jobs.values()):
         for rows,out,batch in groups:complete(rows,out,batch)
         return
@@ -277,7 +300,7 @@ def render_many(groups,offline,limit,complete):
         try:
             for p,out in base:
                 temp_guard(limit);age=AGES[band(p['age'])];prompt=age_prompt(p,age);negative=negative_for(p,age);check_prompt(pipe,prompt,negative)
-                pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,.15 if p.get('presentation_target')=='neutral' else .30,0.0]}})
+                pipe.set_ip_adapter_scale({'up':{'block_0':[0.0,p.get('base_adapter_scale',.15 if p.get('presentation_target')=='neutral' else .30),0.0]}})
                 print(f'Base {p["id"]} -> {age}',flush=True)
                 with torch.inference_mode():
                     im=pipe(prompt=prompt,negative_prompt=negative,ip_adapter_image=refs[p['ref']],width=768,height=960,num_inference_steps=32,guidance_scale=6.5,generator=torch.Generator(device='cpu').manual_seed(p['seed'])).images[0]
@@ -388,6 +411,7 @@ def anchor_screen(rows,out,batch,cascade):
     return {'method':'equalized grayscale face HOG cosine; uncalibrated, not identity verification','anchors_available':len(paths),'anchors_screened':sum(v is not None for v in vectors.values()),'results':result}
 
 def review(rows,out,batch):
+    if batch==33:return review_anchor_pilot(rows,out,batch)
     from PIL import Image,ImageDraw
     import cv2,numpy as np
     cascade=cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_frontalface_default.xml')
@@ -427,6 +451,32 @@ def review(rows,out,batch):
     print(f'{len(results)} portraits; {meta["flagged"]} framing flags (manual review required)',flush=True)
     return sheets
 
+def review_anchor_pilot(rows,out,batch):
+    from PIL import Image,ImageDraw
+    import cv2,numpy as np
+    cascade=cv2.CascadeClassifier(cv2.data.haarcascades+'haarcascade_frontalface_default.xml')
+    if cascade.empty():raise RuntimeError('OpenCV face detector missing')
+    sheet=Image.new('RGB',(1000,36+math.ceil(len(rows)/4)*338),(32,29,25));d=ImageDraw.Draw(sheet)
+    d.text((12,10),'Republic | neutral V2 | anchor-only candidates; not approved',fill='#eadac4')
+    results=[]
+    for i,p in enumerate(rows):
+        name=f"{p['id']}-42"
+        with Image.open(raw_path(p,42,out)) as img:
+            im=img.convert('RGB')
+            boxes=cascade.detectMultiScale(cv2.cvtColor(np.asarray(im),cv2.COLOR_RGB2GRAY),scaleFactor=1.1,minNeighbors=5,minSize=(45,45))
+            im,flags,crop=frame(im,boxes)
+            im.save(out/'framed'/(name+'.webp'),quality=86,method=6)
+            im.thumbnail((244,300))
+        x=(i%4)*250;y=36+(i//4)*338
+        sheet.paste(im,(x+(250-im.width)//2,y))
+        d.text((x+5,y+303),p['id']+(' | REVIEW' if flags else ''),fill='#eadac4')
+        results.append(dict(id=p['id'],target_age=42,anchor=True,flags=flags,crop=crop,status='unreviewed'))
+    dest=out/'sheets'/'anchors.jpg';sheet.save(dest,quality=90)
+    meta=dict(published_utc=datetime.now(timezone.utc).isoformat(),status='Anchor-only pilot, no presentation or age approval; do not integrate.',model=MODEL,adapter=WEIGHT,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),batch=batch,identities=rows,age_targets=[42],images=results,sheets=[dest.name],flagged=sum(bool(a['flags']) for a in results))
+    (out/'manifest.json').write_text(json.dumps(meta,indent=2),encoding='utf-8')
+    print(f'{len(results)} anchors; {meta["flagged"]} framing flags; no age renders started',flush=True)
+    return [dest]
+
 def git(root,*args,capture=False):
     cmd=['git','-C',str(root),*args]
     if capture:return subprocess.check_output(cmd,text=True,encoding='utf-8').strip()
@@ -434,7 +484,7 @@ def git(root,*args,capture=False):
 
 
 def publish(out,sheets,batch,remote=REMOTE):
-    folder=f'review-neutral-v1/batch-{batch:02d}' if batch>=31 else f'review-v{6 if batch>=V6_FIRST else 5}/batch-{batch:02d}'
+    folder='review-neutral-v2/anchor-pilot' if batch==33 else f'review-neutral-v1/batch-{batch:02d}' if batch>=31 else f'review-v{6 if batch>=V6_FIRST else 5}/batch-{batch:02d}'
     with tempfile.TemporaryDirectory(prefix='republic-factory-') as td:
         root=Path(td);git(root,'init','-b',BRANCH);git(root,'remote','add','origin',remote)
         existing=git(root,'ls-remote','--heads','origin','refs/heads/'+BRANCH,capture=True)
@@ -460,12 +510,13 @@ def finish_batch(rows,out,batch,local_only):
         try:publish(out,sheets,batch)
         except (OSError,RuntimeError,subprocess.CalledProcessError) as exc:
             print('Artwork saved locally; publication failed:',exc,flush=True)
-            print(f'Retry with --neutral --batch {batch-30} --publish-only.' if batch>=31 else f'Retry with --batch {batch} --publish-only.',flush=True)
+            print('Retry with --neutral-pilot --publish-only.' if batch==33 else f'Retry with --neutral --batch {batch-30} --publish-only.' if batch>=31 else f'Retry with --batch {batch} --publish-only.',flush=True)
             raise
     return batch
 
 def main():
     ap=argparse.ArgumentParser(description='Republic GPU factory: sequential GPU rendering with overlapped CPU review/publication')
+    ap.add_argument('--neutral-pilot',action='store_true',help='Render only 12 experimental anchor portraits for visual approval')
     ap.add_argument('--neutral',action='store_true',help='Supplemental neutral presentation candidates; batch 1 or 2 only, separate output')
     ap.add_argument('--batch',type=int,default=1,choices=range(1,26))
     ap.add_argument('--through',type=int,choices=range(1,26),help='Last batch inclusive; default is --batch only')
@@ -482,7 +533,10 @@ def main():
     if last<a.batch:ap.error('--through must be at least --batch')
     if a.online and a.offline:ap.error('choose either --online or --offline')
     all_rows=catalog()
-    if a.neutral:
+    if a.neutral_pilot:
+        if a.neutral or a.batch!=1 or a.through is not None:ap.error('--neutral-pilot runs independently; omit batch flags')
+        groups=[(neutral_pilot_catalog(),versioned_out(33),33)]
+    elif a.neutral:
         if last>2:ap.error('--neutral accepts batch 1 or 2 only')
         candidates=neutral_catalog()
         assert not {p['id'] for p in candidates}.intersection(p['id'] for p in all_rows)
@@ -509,10 +563,10 @@ def main():
             futures.append(executor.submit(finish_batch,rows,out,batch,a.local_only))
         if a.publish_only:
             for rows,out,batch in groups:
-                missing=[str(raw_path(p,age,out)) for p in rows for age in AGES if not valid_raw(raw_path(p,age,out))]
+                missing=[str(raw_path(p,age,out)) for p in rows for age in ([42] if a.neutral_pilot else AGES) if not valid_raw(raw_path(p,age,out))]
                 if missing:raise RuntimeError(f'Batch {batch:02d} missing or corrupt raw images: {missing[:3]}')
                 complete(rows,out,batch)
-        else:render_many(groups,not a.online,a.max_temp,complete)
+        else:render_many(groups,not a.online,a.max_temp,complete,anchors_only=a.neutral_pilot)
         for f in futures:f.result()
     print('QUEUE COMPLETE:',f'{a.batch:02d}-{last:02d}',flush=True)
 
