@@ -2,7 +2,7 @@
 // CI transport smoke: mock the local model only; real browser, actual game, real process and logs.
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process"),assert=require("node:assert/strict");
 const root=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-qa-smoke-"));
-const env={...process.env,LOCALAPPDATA:root};
+const env={...process.env,REPUBLIC_LOCAL_QA_HOME:path.join(root,"Republic","local-qa")};
 const cmd=path.join(__dirname,"local-vision-background.js");
 const run=(...args)=>cp.execFileSync(process.execPath,[cmd,...args],{env,encoding:"utf8",timeout:15000});
 let calls=0,clicked=false;
@@ -26,7 +26,7 @@ const mock=http.createServer((req,res)=>{
   const r=JSON.parse(fs.readFileSync(path.join(root,"Republic","local-qa","latest.json"),"utf8"));
   let report;
   for(let i=0;i<120;i++){
-   try{report=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));if(report.endedAt&&fs.existsSync(path.join(r.dir,"trace.zip")))break}catch{}
+   try{report=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));if(report.endedAt&&(report.state==="error"||fs.existsSync(path.join(r.dir,"trace.zip"))))break}catch{}
    await new Promise(ok=>setTimeout(ok,500));
   }
   console.log(run("status"));
