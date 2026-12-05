@@ -18,6 +18,19 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
     assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.stats.length,3);assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
     await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d});
    }
+   // Actual talk() and cvAct() handlers, with a controlled filed-bill setup.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;const bill=mkB("Education opportunity bill",[{t:"sp",k:"edu",d:44,o:1}],G.me,h0(),G.bid++);fileBill(bill,"SH",false);CHV="SH";G.foc=bill.id;tab="Legislature";render()});
+   const talk=page.locator('button[onclick^="talk("]').first();await talk.click({timeout:5000});
+   const room=page.locator(".meeting-room");await room.waitFor();
+   const meeting=await page.evaluate(()=>{const e=document.querySelector(".meeting-room"),r=e.getBoundingClientRect();return {opts:G.cv.opts.map(o=>o.l),visible:[...e.querySelectorAll(".cho button")].map(x=>x.textContent),portrait:!!e.querySelector(".meeting-portrait .pt"),transcript:e.querySelector(".meeting-transcript").textContent,lines:G.cv.lines.length,right:r.right,viewport:innerWidth,bill:document.querySelector(".meeting-heading h2").textContent}});
+   assert.deepEqual(meeting.visible,meeting.opts);assert.ok(meeting.portrait&&meeting.lines&&meeting.transcript);assert.ok(meeting.right<=meeting.viewport+1);assert.equal(meeting.bill,"Education opportunity bill");
+   const beforeMeeting=await page.evaluate(()=>saveText());await page.evaluate(()=>render());assert.equal(await page.evaluate(()=>saveText()),beforeMeeting,"rendering negotiation changed save");
+   await room.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,width+"-negotiation.png")});
+   const counter=room.getByRole("button",{name:"Counteroffer…",exact:true});
+   let counterTested=false;
+   if(await counter.count()){await counter.click();assert.equal(await page.evaluate(()=>G.cv.pick),1);await room.getByRole("button",{name:"Back",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv.pick),0);counterTested=true}
+   await room.getByRole("button",{name:"End meeting",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv),null);assert.equal(await room.count(),0);
+   report.push({width,case:"negotiation",lines:meeting.lines,options:meeting.opts.length,counterTested,closed:true});
    // Controlled election display fixture: all state names and electoral votes come from game data.
    // Deliberately hide some states in the first reporting frame; never reveal the final result early.
    const fixture=await page.evaluate(()=>{enTimer=()=>{};const ids=ORDER_.filter(id=>id==="DC"||G.S[id]),res={},ev={D:0,R:0,I:0},half={D:0,R:0,I:0},called=ids.slice(0,12);
