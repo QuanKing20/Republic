@@ -26,6 +26,9 @@ const PAGE_AUDIT = `(() => {
   // document.scrollWidth does not see a fixed bar that is wider than the window (fixed elements do not widen the page), so the real boxes are tested.
   {
     const CTL = "button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=menuitem],[tabindex]:not([tabindex='-1'])", seen = new Set(), fixedOf = e => { for (let p = e; p && p !== document.documentElement; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === "fixed" || ps === "sticky") return p } return null };
+    // a control under an open modal (a dialog, the election-night page, a help drawer: fixed or absolute, about half the window or more) is inert by design, not unreachable
+    const modal = o => { for (let p = o; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); if (s.position !== "fixed" && s.position !== "absolute") continue; const q = p.getBoundingClientRect(); if (q.width * q.height < 0.45 * W * H) continue; if (p.getAttribute("role") === "dialog" || p.getAttribute("aria-modal") === "true" || /night|drawer|modal|dossier|overlay|scrim|backdrop/i.test(String(p.className) + " " + p.id) || (s.position === "fixed" && (+s.zIndex || 0) > 0)) return p } return null };
+    const behind = (e, o) => { const m = modal(o); return !!m && !m.contains(e) };
     const related = (a, b) => a === b || a.contains(b) || b.contains(a), label = e => (e.getAttribute("aria-label") || txt(e) || e.getAttribute("title") || e.tagName.toLowerCase()).slice(0, 36);
     const cands0 = 0, check = (phase) => document.querySelectorAll(CTL).forEach(e => {
       if (seen.has(e) || !vis(e) || e.closest("svg") || e.closest("[aria-hidden=true]") || e.disabled) return; const r = e.getBoundingClientRect(), fx = fixedOf(e); if (r.width < 4 || r.height < 4) return;
@@ -39,11 +42,11 @@ const PAGE_AUDIT = `(() => {
         // only the part of the control that a person can see right now is judged: inside every scrolling container it sits in (a menu that scrolls is reached by scrolling it)
         const box = { l: 0, t: 0, r: W, b: H }; for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (!/(auto|scroll|hidden|clip)/.test(ps.overflowX + ps.overflowY)) continue; const q = p.getBoundingClientRect(); box.l = Math.max(box.l, q.left); box.t = Math.max(box.t, q.top); box.r = Math.min(box.r, q.right); box.b = Math.min(box.b, q.bottom) }
         px.splice(0, px.length, ...px.filter(([x, y]) => x >= box.l && x < box.r && y >= box.t && y < box.b)); if (px.length < 3) return;
-        const hit = px.map(([x, y]) => document.elementFromPoint(x, y)), blocked = hit.filter(h => h && !related(e, h)); if (blocked.length >= 3) cands.add(e) } 
+        const hit = px.map(([x, y]) => document.elementFromPoint(x, y)), blocked = hit.filter(h => h && !related(e, h) && !behind(e, h)); if (blocked.length >= 3) cands.add(e) } 
     });
     const y0 = scrollY, cands = new Set(); check(0); const max = document.documentElement.scrollHeight - H; if (max > 40) { scrollTo(0, max); check(1); }
     // a control that is covered where it first stood may only be under a sticky or fixed bar that scrolling moves away from: bring it to the middle of the window and judge again
-    for (const e of [...cands].slice(0, 40)) { e.scrollIntoView({ block: "center", inline: "center" }); const r = e.getBoundingClientRect(), px = [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]].map(([a, b]) => [r.left + r.width * a, r.top + r.height * b]).filter(([x, y]) => x >= 0 && y >= 0 && x < W && y < H), hit = px.map(([x, y]) => document.elementFromPoint(x, y)), blocked = hit.filter(h => h && !related(e, h)); if (px.length >= 3 && blocked.length >= 3 && !seen.has(e)) { seen.add(e); const o = blocked[0]; add("gui.unreachable", e, "\\"" + label(e) + "\\" stays covered even when scrolled to the middle of the window (" + blocked.length + " of " + px.length + " points) by " + sel(o), "high") } }
+    for (const e of [...cands].slice(0, 40)) { e.scrollIntoView({ block: "center", inline: "center" }); const r = e.getBoundingClientRect(), px = [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]].map(([a, b]) => [r.left + r.width * a, r.top + r.height * b]).filter(([x, y]) => x >= 0 && y >= 0 && x < W && y < H), hit = px.map(([x, y]) => document.elementFromPoint(x, y)), blocked = hit.filter(h => h && !related(e, h) && !behind(e, h)); if (px.length >= 3 && blocked.length >= 3 && !seen.has(e)) { seen.add(e); const o = blocked[0]; add("gui.unreachable", e, "\\"" + label(e) + "\\" stays covered even when scrolled to the middle of the window (" + blocked.length + " of " + px.length + " points) by " + sel(o), "high") } }
     scrollTo(0, y0);
   }
   // 3. clipped text and content hidden by overflow
@@ -88,6 +91,11 @@ async function auditSelfTest(browser) {
     const need = [["Advance a year", /cut off by the window edge/], ["Covered control", /covered/], ["Clipped control", /clipped by/]], miss = need.filter(([t, re]) => !un.some(u => u.startsWith(t) && re.test(u)));
     const noisy = un.filter(u => /^(Reachable control|Reachable after scrolling)/.test(u));
     if (miss.length || noisy.length) throw new Error("the graphical audit self-test failed: " + (miss.length ? "missed " + miss.map(m => m[0]).join(", ") : "") + (noisy.length ? " flagged reachable controls: " + noisy.join(" | ") : "") + " (found: " + (un.join(" | ") || "nothing") + ")");
+    // a control beneath an open modal is inert by design; one covered inside the modal itself is still a fault
+    await page.setContent(`<!doctype html><html lang="en"><body style="margin:0"><main id="app"><button>Under the modal</button></main><div role="dialog" style="position:fixed;left:0;top:0;width:100%;height:100%;background:#fff;z-index:9"><button style="position:absolute;left:0;top:0">Inside and reachable</button><button style="position:absolute;left:0;top:60px;width:120px;height:40px">Inside and covered</button><div style="position:absolute;left:0;top:60px;width:120px;height:40px;background:#ccc"></div></div></body></html>`);
+    const m = (await page.evaluate(PAGE_AUDIT)).filter(d => d.check === "gui.unreachable").map(d => d.text);
+    if (m.some(t => t.startsWith("Under the modal"))) throw new Error("the graphical audit self-test failed: a control under an open modal was reported as unreachable");
+    if (!m.some(t => t.startsWith("Inside and covered"))) throw new Error("the graphical audit self-test failed: a control covered inside a modal was not reported (found: " + (m.join(" | ") || "nothing") + ")");
   } finally { await page.close(); }
 }
 

@@ -26,7 +26,6 @@ const STRATEGIES = {
     quarter(b, i) {
       b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
       const s = b.state(); if (s.off >= 0 && i % 3 === 0) { const [t, x] = BILLS[(i + b.cfg.sd) % BILLS.length]; b.file(x, t); }
-      if (i % 4 === 3) b.call("age", "G.me.age0=Math.max(G.me.age0||0,0)");
       if (s.cap > 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
       if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
       if (!s.camp && i % 4 === 1) b.climb();
