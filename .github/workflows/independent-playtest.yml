@@ -1,0 +1,43 @@
+name: independent-playtest
+on:
+  push:
+    branches: [chatgpt/independent-playtest-01]
+    paths:
+      - 'tools/qa/independent-*.js'
+      - '.github/workflows/independent-playtest.yml'
+permissions:
+  contents: read
+jobs:
+  natural-and-controlled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/qa/independent-playtest.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-engine-evidence
+          path: qa-report/independent/engine.json
+          retention-days: 7
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/independent-browser.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-browser-evidence
+          path: qa-report/independent/
+          retention-days: 7
