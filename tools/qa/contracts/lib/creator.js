@@ -38,16 +38,19 @@ class Creator {
   async name(t) { await this.page.fill("#ng-nm", t); }
   async suggest() { await this.page.getByRole("button", { name: /Suggest a name|Suggest/ }).first().click(); }
   async age(v) { await this.page.locator("#ng-age").fill(String(v)); }
-  /** walk the whole creator to the end with real clicks and press "Begin your career". Portrait-first: pick a portrait if none, then a name if none, then Continue to the summary. */
+  /** walk the whole creator to the end with real clicks and press "Begin your career". Works for either creator: a gallery step is satisfied by picking a portrait (`o.id` or the `o.index`-th on the page),
+   *  a name box by typing a name, an age slider by `o.age`; every other step just needs Continue. */
   async begin(o = {}) {
-    for (let i = 0; i < 12; i++) {
-      const s = await this.state(); if (s.step >= 5) break;
-      if (!s.procedural && s.step === 0 && !s.selected) { if (o.id) await this.pickId(o.id); else await this.pickOnPage(o.index || 0); }
-      if (s.nameInput !== null && !s.name.trim()) await this.name(o.name || "Contract Tester");
+    const page = this.page;
+    for (let i = 0; i < 14; i++) {
+      if (await page.getByRole("button", { name: "Begin your career" }).count()) break;
+      const s = await this.state();
+      if (s.gallery && !s.selected) { if (o.id) await this.pickId(o.id); else await this.pickOnPage(o.index || 0); }
+      if (s.nameInput !== null && !String(s.nameInput).trim()) await this.name(o.name || "Contract Tester");
       if (o.age && s.ageInput !== null && s.age !== o.age) await this.age(o.age);
       await this.continue();
     }
-    await this.page.getByRole("button", { name: "Begin your career" }).click(); await this.page.waitForFunction(() => typeof G !== "undefined" && G && G.me && !MN.on, null, { timeout: 15000 }).catch(() => {});
+    await page.getByRole("button", { name: "Begin your career" }).click(); await page.waitForFunction(() => typeof G !== "undefined" && G && G.me && !MN.on, null, { timeout: 15000 }).catch(() => {});
   }
 }
 module.exports = { Creator, STEPS };
