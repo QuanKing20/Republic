@@ -11,7 +11,7 @@ async function wire(page) {
   const app = { page, root: ROOT, mutant: MUTANT, errors: [], consoleErrors: [], failedAssets: [], time: process.env.QA_TIME || "2027-03-05T12:00:00Z" };
   page.on("pageerror", e => app.errors.push(e.message)); page.on("console", m => { if (m.type() === "error") app.consoleErrors.push(m.text()); });
   page.on("requestfailed", r => { if (/assets\//.test(r.url())) app.failedAssets.push(r.url().replace(/^.*assets\//, "assets/")); });
-  if (MUTANT) { const m = MUTANTS[MUTANT]; await page.route("**/" + m.file, async route => { const text = fs.readFileSync(path.join(ROOT, m.file), "utf8"); await route.fulfill({ status: 200, contentType: "application/javascript", body: patch(MUTANT, m.file, text) }); }); }
+  if (MUTANT) { const m = MUTANTS[MUTANT]; await page.route("**/" + m.file, async route => { const text = fs.readFileSync(path.join(ROOT, m.file), "utf8"); await route.fulfill({ status: 200, contentType: m.file.endsWith(".css") ? "text/css" : "application/javascript", body: patch(MUTANT, m.file, text) }); }); }
   await page.clock.setFixedTime(new Date(app.time)); // the creator draws its first face from the clock: pinned, every run starts from the same face
   app.goto = async () => { await page.goto("file://" + ROOT + "/index.html"); await page.waitForFunction(() => typeof G !== "undefined" && typeof MN !== "undefined"); };
   return app;

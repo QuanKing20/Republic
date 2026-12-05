@@ -4,28 +4,31 @@
 // Mutants are applied to a game whose strict code is correct (PR #52's branch). On a branch that already has the defect, the contracts fail without any mutant.
 const fs = require("fs"), path = require("path");
 const MUTANTS = {
-  "neutral-wildcard-compat": { file: "src/pface.js", why: "PR #52 defect: Neutral counts as 'any presentation' when choosing which faces are compatible",
-    from: "return e.g===g&&Array.isArray(e.sk)", to: "return (g===1||e.g===g)&&Array.isArray(e.sk)" },
-  "compat-ignores-skin": { file: "src/pface.js", why: "equivalent defect: the face list ignores the chosen skin tone",
-    from: "&&Array.isArray(e.sk)&&e.sk.some(x=>Math.abs(x-sk)<=1)};", to: "};" },
-  "ranking-ignores-glasses": { file: "src/pface.js", why: "equivalent defect: glasses filter no longer affects which faces come first",
-    from: "c+=((a.glasses||0)>0)===!!e.gl?0:3;return c}", to: "return c}" },
-  "band-wrong-oldest": { file: "src/pface.js", why: "equivalent defect: the oldest age stage starts too late (wrong face for ages 75-78)",
-    from: "age<65?2:age<79?3:4", to: "age<65?2:age<75?3:4" },
-  "filter-keeps-stale-pid": { file: "src/menu.js", why: "equivalent defect: changing presentation or a filter never releases the previously assigned face",
-    from: "if(PFKEYS[k]&&pfOn()&&!NG.pl)delete NG.app.pid;", to: "" },
-  "reset-keeps-pick-flag": { file: "src/menu.js", why: "equivalent defect: Reset forgets the face but keeps the 'explicitly picked' flag, so later filters are ignored",
-    from: "function ngReset(){const g=NG.app.g;NG.app=lkRand(NG.seed0,g);NG.pl=0;", to: "function ngReset(){const g=NG.app.g;NG.app=lkRand(NG.seed0,g);" },
-  "randomize-changes-presentation": { file: "src/menu.js", why: "equivalent defect: Randomize also re-rolls the presentation",
-    from: "NG.app=lkRand(NG.seed0+NG.n*131,g);", to: "NG.app=lkRand(NG.seed0+NG.n*131,(g+1)%3);" },
-  "grid-highlights-first-not-pick": { file: "src/menu.js", why: "equivalent defect: the grid highlights the first face instead of the chosen one",
-    from: "cur=NG.app.pid||(L[0]&&L[0].i)", to: "cur=(L[0]&&L[0].i)" },
-  "begin-drops-face": { file: "src/menu.js", why: "equivalent defect: Begin your career does not carry the chosen face into the new game",
-    from: "app:{...NG.app,...(pfOn()?{pid:(ngMe(),NG.app.pid)}:{})}", to: "app:{...NG.app,pid:undefined}" },
-  "save-drops-face": { file: "src/sim.js", why: "equivalent defect: the saved game forgets the player's painted face",
-    from: "JSON.stringify({app:\"republic\",v:SAVE_VER,G,R})", to: "JSON.stringify({app:\"republic\",v:SAVE_VER,G,R},(k,v)=>k===\"pid\"?undefined:v)" },
-  "fallback-removed": { file: "src/pface.js", why: "equivalent defect: a missing painted image is left as a broken picture instead of the drawn face",
-    from: "return ' data-pf-fallback=\"'+esc(encodeURIComponent(JSON.stringify([a,o])))+'\" onerror=\"pfRecover(this)\"'}", to: "return ''}" },
+  // ---- the gallery
+  "gallery-page-size-11": { file: "src/menu.js", why: "the gallery pages hold 11 portraits instead of 12", from: "const PF_PAGE=12;", to: "const PF_PAGE=11;" },
+  "gallery-drops-last-item": { file: "src/menu.js", why: "every gallery page silently omits its last portrait", from: "PFL.slice(page*PF_PAGE,(page+1)*PF_PAGE)", to: "PFL.slice(page*PF_PAGE,(page+1)*PF_PAGE-1)" },
+  "gallery-last-page-unreachable": { file: "src/menu.js", why: "Next stops one page early, so the last portraits cannot be reached", from: "function ngGalleryPage(d){const n=Math.max(1,Math.ceil(PFL.length/PF_PAGE))", to: "function ngGalleryPage(d){const n=Math.max(1,Math.ceil(PFL.length/PF_PAGE)-1)" },
+  "thumbnails-lose-accessible-name": { file: "src/menu.js", why: "gallery buttons have no accessible name", from: 'aria-label="Choose portrait ${page*PF_PAGE+j+1}"', to: 'aria-label=""' },
+  "gallery-layout-overflows-phones": { file: "src/ui3.css", why: "the gallery's minimum column width is wider than a phone", from: ".pf-gallery{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))", to: ".pf-gallery{grid-template-columns:repeat(auto-fill,minmax(612px,1fr))" },
+  // ---- choosing and keeping a portrait
+  "pick-ignores-presentation": { file: "src/menu.js", why: "choosing a portrait does not update the character's presentation", from: "Object.assign(a,{pid:e.i,g:e.g,", to: "Object.assign(a,{pid:e.i," },
+  "portrait-gate-removed": { file: "src/menu.js", why: "the creator behaves as though a portrait were always chosen", from: "const ngHasPortrait=()=>!!(NG.pl&&pfIdx().has(NG.app.pid));", to: "const ngHasPortrait=()=>true;" },
+  "paging-clears-selection": { file: "src/menu.js", why: "changing gallery page forgets the chosen portrait", from: "(NG.pgp||0)+d));pfgUp()}", to: "(NG.pgp||0)+d));NG.pl=0;pfgUp()}" },
+  "stepper-to-portrait-clears-selection": { file: "src/menu.js", why: "returning to the portrait step through the stepper forgets the choice", from: "function wzSet(n){MN.step=wzAllowed(n);render()}", to: "function wzSet(n){MN.step=wzAllowed(n);if(MN.step===0)NG.pl=0;render()}" },
+  "reuse-forgets-selection": { file: "src/menu.js", why: "Reuse last character restores the portrait id but not the 'explicitly chosen' flag", from: "NG.pl=1;NG.pgp=Math.floor(", to: "NG.pgp=Math.floor(" },
+  // ---- name and age
+  "name-gate-removed": { file: "src/menu.js", why: "later steps open without a name", from: "if(n>1&&!NG.nm.trim())return 1", to: "" },
+  "name-not-escaped-in-preview": { file: "src/menu.js", why: "the typed name is put into the preview unescaped", from: '${esc(NG.nm.trim()||"Your name")}</div><div class="pvt">', to: '${(NG.nm.trim()||"Your name")}</div><div class="pvt">' },
+  "age-leaves-gallery-stale": { file: "src/menu.js", why: "changing age no longer refreshes the gallery's age stage", from: "if(pfOn()){pfgUp();const p=$(\"pf-identity-preview\")", to: "if(pfOn()){const p=$(\"pf-identity-preview\")" },
+  "age-band-boundary-wrong": { file: "src/pface.js", why: "the third age stage starts three years early (62 instead of 65)", from: "age<50?1:age<65?2:age<79?3:4", to: "age<50?1:age<62?2:age<79?3:4" },
+  // ---- carrying it into the game and saves
+  "begin-drops-face": { file: "src/menu.js", why: "Begin your career does not carry the chosen face into the new game", from: "app:{...NG.app,...(pfOn()?{pid:(ngMe(),NG.app.pid)}:{})}", to: "app:{...NG.app,pid:undefined}" },
+  "save-drops-face": { file: "src/sim.js", why: "the saved game forgets the player's painted face", from: "JSON.stringify({app:\"republic\",v:SAVE_VER,G,R})", to: "JSON.stringify({app:\"republic\",v:SAVE_VER,G,R},(k,v)=>k===\"pid\"?undefined:v)" },
+  "fallback-removed": { file: "src/pface.js", why: "a missing painted image is left as a broken picture instead of the drawn face", from: "return ' data-pf-fallback=\"'+esc(encodeURIComponent(JSON.stringify([a,o])))+'\" onerror=\"pfRecover(this)\"'}", to: "return ''}" },
+  "strict-matching-neutral-wildcard": { file: "src/pface.js", why: "the PR #52 original defect: Neutral counts as any presentation when the game places people", from: "return e.g===g&&Array.isArray(e.sk)", to: "return (g===1||e.g===g)&&Array.isArray(e.sk)" },
+  "save-writes-wrong-slot": { file: "src/sim.js", why: "saving to slot 2 writes slot 3", from: 'localStorage.setItem("rps"+k,saveText())', to: 'localStorage.setItem("rps"+(k=="2"?"3":k),saveText())' },
+  "load-skips-confirmation": { file: "src/menu.js", why: "loading a slot silently replaces the running career", from: "function mnLoad(k,ok){if(G&&ok!==1){", to: "function mnLoad(k,ok){if(false&&G&&ok!==1){" },
+  "settings-not-persisted": { file: "src/menu.js", why: "changed settings are applied but never stored", from: 'function stSet(k,v,quiet){ST[k]=v;try{localStorage.setItem("rpsSet",JSON.stringify(ST))}catch(e){}', to: "function stSet(k,v,quiet){ST[k]=v;" },
 };
 /** the patched text of one file, or throws when the mutant does not apply exactly once */
 function patch(id, file, text) {

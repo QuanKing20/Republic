@@ -88,3 +88,11 @@ test("[CR-329] seed: the world seed accepts digits only, the same seed and choic
     await c.begin(); worlds.push(await page.evaluate(() => JSON.stringify([G.me.dst, G.n.u, G.S[G.home].u, G.leg.slice(0, 5).map(m => m.id + m.p)]))); await page.reload(); }
   expect(worlds[0], "same seed, same choices").toBe(worlds[1]); expect(worlds[0], "different seed").not.toBe(worlds[2]);
 });
+
+test("[CR-330] name: a name with & < > and an apostrophe reads exactly as typed on every main screen, the menu and the load cards, never as entity text @semantic", async ({ app }, info) => {
+  const c = new Creator(app.page), page = app.page, typed = "Tom & Jerry <b>O'Neil"; await app.goto(); await c.open(); await c.pickOnPage(4); await c.continue(); await c.name(typed); await c.begin({ name: typed }); test.exec("identity:name", "creator:begin-career");
+  const tabs = await page.evaluate(() => [...document.querySelectorAll(".rail .nv")].map(b => b.getAttribute("aria-label")).filter(t => !/How to play|Save and load|Settings|Main menu/.test(t))), bad = [], seen = [];
+  for (const t of tabs) { await page.getByRole("button", { name: t, exact: true }).click(); await page.waitForTimeout(80); const txt = await page.evaluate(() => document.body.innerText); if (/&amp;|&lt;|&gt;|&#39;|&quot;/.test(txt)) bad.push(`${t}: shows entity text "${(txt.match(/.{0,20}(&amp;|&lt;|&gt;|&#39;|&quot;).{0,20}/) || [""])[0].replace(/\s+/g, " ")}"`); if (txt.includes(typed)) seen.push(t); }
+  await page.getByRole("button", { name: "Advance a quarter" }).click(); await page.waitForTimeout(300); await page.getByRole("button", { name: "Main menu", exact: true }).click(); const mt = await page.evaluate(() => document.body.innerText); if (/&amp;|&lt;|&#39;/.test(mt)) bad.push("main menu shows entity text"); await page.getByRole("button", { name: /Load career/ }).click(); const lt = await page.evaluate(() => document.body.innerText); if (/&amp;|&lt;|&#39;/.test(lt)) bad.push("load screen shows entity text"); if (!lt.includes(typed)) bad.push("load screen does not show the name as typed");
+  test.info().annotations.push({ type: "observation", description: `name shown as typed on: ${seen.join(", ")}; G.me.nm = ${JSON.stringify(await page.evaluate(() => G.me.nm))}` }); expect(seen.length, "screens that show the player's name").toBeGreaterThan(2); expect(bad).toEqual([]);
+});

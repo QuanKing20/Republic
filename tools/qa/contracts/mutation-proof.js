@@ -8,9 +8,9 @@ const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); retur
 const ROOT = path.resolve(arg("--root", process.env.REPUBLIC_ROOT || path.join(__dirname, "..", "..", "..")));
 const OUT = path.resolve(arg("--out", path.join(__dirname, "out", "mutation"))), only = arg("--only", "") ? arg("--only").split(",") : Object.keys(MUTANTS);
 const CONFIG = path.join(__dirname, "playwright.config.js");
-function run(label, env) {
+function run(label, env, extra = []) {
   const out = path.join(OUT, label); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-  const r = spawnSync("npx", ["playwright", "test", "-c", CONFIG, "--trace", "off"], { env: { ...process.env, REPUBLIC_ROOT: ROOT, QA_OUT: out, QA_MUTANT: "", QA_RUNS: process.env.QA_RUNS || "8", ...env }, encoding: "utf8", maxBuffer: 1 << 26 });
+  const r = spawnSync("npx", ["playwright", "test", "-c", CONFIG, "--trace", "off", ...extra], { env: { ...process.env, REPUBLIC_ROOT: ROOT, QA_OUT: out, QA_MUTANT: "", QA_RUNS: process.env.QA_RUNS || "8", ...env }, encoding: "utf8", maxBuffer: 1 << 26 });
   const f = path.join(out, "ledger.json"); if (!fs.existsSync(f)) return { error: "no ledger written: " + (r.stderr || r.stdout || "").slice(-400) };
   const d = JSON.parse(fs.readFileSync(f, "utf8")); return { rows: d.rows, failed: d.rows.filter(x => x.status === "failed").map(x => x.id), total: d.total };
 }
@@ -20,7 +20,8 @@ console.log(`  unmodified game: ${base.total} contracts, red already: ${base.fai
 const results = [];
 for (const id of only) {
   const ap = applies(id, ROOT); if (!ap.ok) { results.push({ id, status: "BROKEN", why: MUTANTS[id].why, detail: ap.error }); console.log(`  ${id}: BROKEN (${ap.error})`); continue; }
-  const r = run(id, { QA_MUTANT: id }); if (r.error) { results.push({ id, status: "ERROR", detail: r.error }); console.log(`  ${id}: ERROR`); continue; }
+  // contracts that are already red on the unmodified game cannot prove anything, so they are left out; the first contract that turns red proves the kill
+  const r = run(id, { QA_MUTANT: id }, ["--max-failures=1", ...(base.failed.length ? ["--grep-invert", "\\[(" + base.failed.join("|") + ")\\]"] : [])]); if (r.error) { results.push({ id, status: "ERROR", detail: r.error }); console.log(`  ${id}: ERROR`); continue; }
   const killed = r.failed.filter(x => !base.failed.includes(x)); results.push({ id, status: killed.length ? "KILLED" : "SURVIVED", why: MUTANTS[id].why, killedBy: killed, evidence: path.relative(OUT, path.join(OUT, id)) });
   console.log(`  ${id}: ${killed.length ? "killed by " + killed.join(", ") : "SURVIVED"}`);
 }
