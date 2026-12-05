@@ -8,13 +8,18 @@ const STATES=["running","stopped","model-stopped","step-budget-reached","stalled
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 const OFFICES=["Private citizen","Community organizer","Former official","State Representative","State Senator","U.S. Representative","U.S. Senator","Governor","President","State legislator"];
 const LABELS=["Office","Stories","People","Elections","State","Economy","Justice","Energy","Legislature","Draft","Laws","Press","Executive","Courts","History","Advance a quarter","Advance a year","Knock doors in your district (1 slot)","Host a house meeting on your top issue (1 slot)","Work the county party committees (1 slot)","Hold a kitchen-table fundraiser (1 slot)","Speak at the public meeting (1 slot)","Back","← Back","Close","Return to office"];
+const HANDLERS=["sxDo","inboxAct","cdAsk","cdFile","cdCancel","cdSel","balDrive","fund","nq","outreach","prepDebate","appear","fieldBuy","openPro","platToggle","platSet","tab"];
+const TAGS=["button","input","textarea","select","summary","a","path","g","div","span"];
 const n=x=>Number.isFinite(x)&&x>=0?Math.min(x,1e12):null;
 const allow=(x,list)=>list.includes(x)?x:null;
 const stamp=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)?x:null;
 function category(x){
  x=String(x||"");
- if(/unterminated|invalid model reply|malformed action/i.test(x))return "invalid-model-reply";
  if(/unsupported scroll/i.test(x))return "invalid-scroll";
+ if(/unknown current control/i.test(x))return "unknown-control-id";
+ if(/missing or invalid action value|unexpected click or hover payload/i.test(x))return "invalid-action-value";
+ if(/unterminated|unexpected end|expected property/i.test(x))return "malformed-json";
+ if(/invalid model reply|malformed action/i.test(x))return "invalid-model-reply";
  if(/incompatible with control/i.test(x))return "control-type-mismatch";
  if(/repeated ineffective|repeated cycle|navigation alternative/i.test(x))return "navigation-loop";
  if(/intercepts pointer|not receiving pointer/i.test(x))return "pointer-obstruction";
@@ -36,14 +41,16 @@ function summary(r){
  model:allow(r.model,["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]),
  startedAt:stamp(r.startedAt),updatedAt:stamp(r.updatedAt),endedAt:stamp(r.endedAt),
  state:allow(r.state,STATES),step:n(r.step),actions:a.length,careerStarted:r.careerStarted===true,
- career:{quarter:n(career.quarter),office:allow(career.office,OFFICES),home:typeof career.home==="string"&&/^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$/.test(career.home)?career.home:null},
+ career:{quarter:n(career.quarter),office:allow(career.office,OFFICES),slots:n(career.slots),filing:typeof career.filing==="boolean"?career.filing:null,campaign:allow(career.campaign,["none","seat","ss","ush","uss","gov","pres"]),home:typeof career.home==="string"&&/^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$/.test(career.home)?career.home:null},
  changedActions:n(r.changedActions),novelActions:n(r.novelActions),distinctObservedStates:n(r.distinctObservedStates),quarterAdvances:n(r.quarterAdvances),scrollActions:a.filter(x=>x.action.kind==="scroll").length,
  assistedActions:n(r.assistedActions)||0,recoveryActions:n(r.recoveryActions)||0,
  actionFailures:a.filter(x=>x.result?.startsWith("action failed:")).length,modelErrors:h.filter(x=>x.stage==="model/validation").length,browserErrors:Array.isArray(r.errors)?r.errors.length:0,
  medianInferenceMs:metrics.length?n(metrics[Math.floor(metrics.length/2)]):null,
  failure:r.failure?category(r.failure):null,
- recentActions:a.slice(-25).map(x=>({step:n(x.step),kind:allow(x.action.kind,KINDS),control:allow(x.control,LABELS),controlId:n(x.action.id),source:allow(x.source,["model","recovery","scripted-assist"]),changed:x.observedChange===true,quarter:n(x.afterCareer?.quarter),failed:!!x.result?.startsWith("action failed:")})),
- recentFailures:errors.map(x=>({step:n(x.step),kind:allow(x.action?.kind,KINDS),control:allow(x.control,LABELS),controlId:n(x.action?.id),category:category(x.error||x.result),inputTokens:n(x.metrics?.inputTokens),outputTokens:n(x.metrics?.outputTokens),doneReason:allow(x.metrics?.doneReason,["stop","length"])}))};
+ actionCounts:Object.fromEntries(KINDS.map(k=>[k,a.filter(x=>x.action.kind===k).length])),
+ handlerCounts:Object.fromEntries(HANDLERS.map(k=>[k,a.filter(x=>x.handler===k).length])),
+ recentActions:a.slice(-25).map(x=>({step:n(x.step),kind:allow(x.action.kind,KINDS),control:allow(x.control,LABELS),handler:allow(x.handler,HANDLERS),controlTag:allow(x.controlTag,TAGS),controlId:n(x.action.id),source:allow(x.source,["model","recovery","scripted-assist"]),changed:x.observedChange===true,quarter:n(x.afterCareer?.quarter),failed:!!x.result?.startsWith("action failed:")})),
+ recentFailures:errors.map(x=>({step:n(x.step),kind:allow(x.action?.kind,KINDS),control:allow(x.control,LABELS),handler:allow(x.handler,HANDLERS),controlTag:allow(x.controlTag,TAGS),controlId:n(x.action?.id),category:category(x.error||x.result),inputTokens:n(x.metrics?.inputTokens),outputTokens:n(x.metrics?.outputTokens),doneReason:allow(x.metrics?.doneReason,["stop","length"])}))};
 }
 async function publish(r){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-telemetry-"));
@@ -72,7 +79,8 @@ function selfTest(){
  const r={revision:"a".repeat(40),model:"qwen3-vl:4b-instruct",state:"error",goal:secret,currentCareer:{name:secret,office:"Private citizen",home:"OH",quarter:2},history:[{step:3,action:{kind:"fill",id:7,value:secret,reason:secret},control:secret,result:"action failed: timeout "+secret,metrics:{totalMs:300}},{step:4,stage:"model/validation",error:"Invalid model reply: "+secret,metrics:{inputTokens:4093,outputTokens:3,doneReason:"length"}}],errors:[{message:secret}],failure:"Four consecutive browser failures; "+secret};
  const s=summary(r),j=JSON.stringify(s);
  assert.ok(!j.includes(secret));assert.equal(s.career.quarter,2);assert.equal(s.actionFailures,1);assert.equal(s.modelErrors,1);assert.equal(s.recentFailures[0].category,"timeout");assert.equal(s.recentFailures[1].inputTokens,4093);assert.equal(s.failure,"consecutive-action-failures");assert.equal(s.browserErrors,1);assert.equal(s.recentActions[0].control,null);assert.equal(summary({currentCareer:{home:"XX",office:secret}}).career.home,null);
- console.log("10 public-report allowlist and diagnostic checks passed (no network).");
+ assert.equal(summary({history:[{action:{kind:"click",id:1},handler:secret,controlTag:secret,result:"action failed: timeout"}]}).recentFailures[0].handler,null);assert.equal(summary({history:[{action:{kind:"click",id:1},handler:"cdFile",controlTag:"button"}]}).handlerCounts.cdFile,1);
+ console.log("12 public-report allowlist and diagnostic checks passed (no network).");
 }
 if(require.main===module){
  if(process.argv[2]==="--self-test")selfTest();
