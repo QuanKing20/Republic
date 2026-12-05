@@ -5,7 +5,7 @@ const root=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-qa-smoke-"));
 const env={...process.env,REPUBLIC_LOCAL_QA_HOME:path.join(root,"Republic","local-qa")};
 const cmd=path.join(__dirname,"local-vision-background.js");
 const run=(...args)=>cp.execFileSync(process.execPath,[cmd,...args],{env,encoding:"utf8",timeout:15000});
-let calls=0,clicked=false,truncated=false;
+let calls=0,clicked=false,truncated=false,guided=false,guidedQuarter=false;
 const mock=http.createServer((req,res)=>{
  if(req.url==="/api/tags"){res.setHeader("Content-Type","application/json");res.end(JSON.stringify({models:[{name:"qwen3-vl:4b-instruct"}]}));return}
  let data="";req.on("data",c=>data+=c);req.on("end",()=>{
@@ -14,7 +14,8 @@ const mock=http.createServer((req,res)=>{
    assert.ok(m.images[0].length>100);
    if(!truncated){truncated=true;res.setHeader("Content-Type","application/json");res.end(JSON.stringify({message:{content:'{"kind":"click","id":1,"value":"'},done_reason:"length",eval_count:512}));return}
    let a;
-   if(calls++===0){const c=obs.controls.find(c=>/new career/i.test(c.name));assert.ok(c,"New career not found");a={kind:"click",id:c.id,value:"",reason:"Smoke test: open actual wizard"}}
+   if(guided){assert.equal(obs.career?.quarter,0);assert.equal(obs.career?.home,"OH");guidedQuarter=true;a={kind:"done",id:0,value:"Verified citizen setup",reason:"mock"}}
+   else if(calls++===0){const c=obs.controls.find(c=>/new career/i.test(c.name));assert.ok(c,"New career not found");a={kind:"click",id:c.id,value:"",reason:"Smoke test: open actual wizard"}}
    else {clicked=obs.controls.some(c=>c.tag==="input"||/next/i.test(c.name));assert.ok(clicked,"Wizard was not observed after click");a={kind:"done",id:0,value:"Wizard opened",reason:"Mock transport test complete"}}
    res.setHeader("Content-Type","application/json");res.end(JSON.stringify({message:{content:JSON.stringify(a)}}));
   }catch(e){res.writeHead(500);res.end(String(e))}
@@ -23,7 +24,7 @@ const mock=http.createServer((req,res)=>{
 (async()=>{
  await new Promise((resolve,reject)=>{mock.once("error",reject);mock.listen(11434,"127.0.0.1",resolve)});
  try{
-  console.log(run("start","--steps=3"));
+  console.log(run("start","--steps=3","--setup=explore"));
   const r=JSON.parse(fs.readFileSync(path.join(root,"Republic","local-qa","latest.json"),"utf8"));
   let report;
   for(let i=0;i<120;i++){
@@ -34,6 +35,16 @@ const mock=http.createServer((req,res)=>{
   assert.ok(report?.endedAt,"Worker did not finish");
   assert.equal(report.state,"model-stopped");assert.ok(clicked);assert.equal(report.history.filter(x=>x.action).length,2);assert.equal(report.history.filter(x=>x.metrics?.doneReason==="length"&&!x.action).length,1);
   assert.ok(fs.existsSync(path.join(r.dir,"001.png")));assert.ok(fs.existsSync(path.join(r.dir,"trace.zip")));
+  guided=true;
+  // Wait for the detached process to exit before launching the second session.
+  for(let i=0;i<30;i++){try{process.kill(r.pid,0)}catch{break}await new Promise(ok=>setTimeout(ok,500))}
+  console.log(run("start","--steps=2"));
+  const g=JSON.parse(fs.readFileSync(path.join(root,"Republic","local-qa","latest.json"),"utf8"));
+  let gr;
+  for(let i=0;i<120;i++){try{gr=JSON.parse(fs.readFileSync(path.join(g.dir,"report.json"),"utf8"));if(gr.endedAt&&(gr.state==="error"||fs.existsSync(path.join(g.dir,"trace.zip"))))break}catch{}await new Promise(ok=>setTimeout(ok,500))}
+  console.log(run("status"));
+  assert.ok(gr?.careerStarted);assert.equal(gr.startCareer.off,-1);assert.ok(guidedQuarter);assert.equal(gr.state,"model-stopped");
+  console.log("Guided real wizard reached a verified private citizen; model response mocked.");
   console.log("Truncated response safely rejected and retried; actual headless game click, detached worker, screenshots, status and trace passed; model responses were mocked.");
  }finally{try{run("stop")}catch{}mock.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
