@@ -177,12 +177,22 @@ async function wizard(page, w, record, flush, cov, audit) {
   try {
     await page.click("text=New career"); await page.waitForTimeout(150);
     let s = await step(), steps = [s.h];
-    if (s.next && !s.dis) await record(page, "gui.wizard", { sev: "medium", msg: "the first wizard step lets the player continue with no name typed", sel: "#wnext" }, { w, tab: "Wizard step 1" });
+    if (s.next && !s.dis) await record(page, "gui.wizard", { sev: "medium", msg: "the first wizard step allows proceeding without the required selection or name", sel: "#wnext" }, { w, tab: "Wizard step 1" });
+    const painted = await page.locator("#pfg .pfo").count() > 0;
+    if (painted) {
+      const first=page.locator("#pfg .pfo").first(), id=await first.getAttribute("data-v");
+      await first.click();
+      if(await page.evaluate(()=>NG.app.pid)!==id)throw Error("portrait click did not select identity");
+      await audit("Wizard portrait gallery");
+      await page.click("#wnext");
+      const t=await step();steps.push(t.h);
+      if(!t.dis)throw Error("identity step permits empty name");
+    }
     await page.fill("#ng-nm", "GUI Tester"); await page.waitForTimeout(80);
     s = await step(); if (s.dis) await record(page, "gui.wizard", { sev: "high", msg: "Continue stays disabled after a name is typed", sel: "#wnext" }, { w, tab: "Wizard step 1" });
     await audit("Wizard step 1");
     // forward through each step; on each step go Back once and Forward again, the name must survive
-    for (let i = 1; i < 9; i++) {
+    for (let i = painted ? 2 : 1; i < 9; i++) {
       s = await step(); if (!s.next || s.last) break;
       await page.click("#wnext"); await page.waitForTimeout(120); const t = await step(); steps.push(t.h);
       if (!t.next) break;
@@ -191,6 +201,7 @@ async function wizard(page, w, record, flush, cov, audit) {
     }
     // go back to the start: the typed name must still be there
     for (let i = 0; i < 8 && await back(); i++) { }
+    if(painted)await page.click("#wnext");
     const nm = await page.evaluate(() => (document.querySelector("#ng-nm") || {}).value);
     if (nm !== "GUI Tester") await record(page, "gui.wizard", { sev: "medium", msg: `the typed name is lost when the player goes back through the wizard (field shows "${nm || ""}")`, sel: "#ng-nm" }, { w, tab: "Wizard" });
     // choose every option of the choice groups on the way and check each marks itself selected
