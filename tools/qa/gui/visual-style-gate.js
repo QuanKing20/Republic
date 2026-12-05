@@ -66,6 +66,8 @@ async function run(){
  const key=await im.getAttribute("data-scene"),shot=await page.locator(".command-office").screenshot();fs.writeFileSync(path.join(OUT,key+"-rendered.png"),shot);
  const expected=await im.evaluate(e=>({src:e.getAttribute("src"),w:e.naturalWidth,h:e.naturalHeight}));assert.equal(expected.src,"assets/scenes/"+key+".webp");assert.ok(expected.w>0&&expected.h>0);report.structural.push({screen:key,decoded:true,renderedScreenshot:hash(shot)});
  }
+ report.repairQueue=report.vision.filter(r=>!r.pass).map(r=>({key:r.key,sha256:r.sha256,action:"regenerate-environment-and-retest",instructions:"Preserve existing portraits and career identities. Replace only this environmental illustration. Match the original painted portrait materials, understated palette, credible contemporary political room, natural directional light and textured rendering. No people, labels, statistics, icons or baked UI.",evidence:r.ratings.map(x=>x.reason),scores:r.scores}));
+ fs.writeFileSync(path.join(OUT,"repair-queue.json"),JSON.stringify(report.repairQueue,null,2)+"\n");
  assert.ok(report.vision.every(r=>r.pass),"One or more painted assets failed the style gate");
  report.status="calibrated-vision-pass";
  }catch(e){report.error=String(e);process.exitCode=1}
