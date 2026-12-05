@@ -21,7 +21,22 @@ const mock=http.createServer((req,res)=>{
   }catch(e){res.writeHead(500);res.end(String(e))}
  })
 });
+async function overlayFixture(){
+ const {chromium}=require("playwright"),{observe,recoveryChoice}=require("./local-vision-playtest");
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:800,height:600}});
+  await page.setContent('<button>Office</button><button style="position:absolute;top:1600px">Work the county party committees (1 slot)</button><div class="night" style="position:fixed;inset:0;z-index:90;background:#222"><button onclick="this.parentElement.remove()">Skip to results</button></div>');
+  let obs=await observe(page);assert.equal(obs.scope,"election-night");assert.deepEqual(obs.controls.map(c=>c.name),["Skip to results"]);
+  const a=recoveryChoice(obs,[]);assert.ok(a);await page.locator('[data-localqa="'+a.id+'"]').click();
+  obs=await observe(page);assert.equal(obs.scope,"game");assert.ok(obs.controls.some(c=>c.name==="Office"));
+  await page.setContent('<button>Office</button><aside class="drawer" aria-modal="true" style="position:fixed;right:0;top:0;width:300px;height:400px;background:white"><button>Close</button></aside>');
+  obs=await observe(page);assert.equal(obs.scope,"dialog");assert.deepEqual(obs.controls.map(c=>c.name),["Close"]);
+  console.log("Real browser overlay fixture: background controls excluded; election dismissal and drawer scope verified.");
+ }finally{await browser.close()}
+}
 (async()=>{
+ await overlayFixture();
  await new Promise((resolve,reject)=>{mock.once("error",reject);mock.listen(11434,"127.0.0.1",resolve)});
  try{
   console.log(run("start","--steps=3","--setup=explore"));
