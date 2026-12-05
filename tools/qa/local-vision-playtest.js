@@ -6,10 +6,11 @@ const crypto=require("node:crypto");
 const MODELS=new Set(["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]);
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 function parse(args){
- const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided"};
+ const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided",publish:false};
  for(const arg of args){
   if(arg==="--self-test"){o.selfTest=true;continue}
   if(arg==="--headed"){o.headed=true;continue}
+  if(arg==="--publish"){o.publish=true;continue}
   const m=/^--(model|steps|goal|setup)=(.+)$/.exec(arg);
   if(!m)throw Error("Unknown option: "+arg);
   o[m[1]]=m[1]==="steps"?Number(m[2]):m[2];
@@ -193,6 +194,19 @@ async function run(o){
  const monitor=setInterval(()=>{if(fs.existsSync(stopFile))stop.abort()},1000);monitor.unref();
  let host,browser,context;const history=[],errors=[],report={model:o.model,goal:o.goal,startedAt:new Date().toISOString(),history,errors,state:"running",revision:cp.execFileSync("git",["rev-parse","HEAD"],{cwd:ROOT,encoding:"utf8"}).trim()};
  const save=()=>fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));
+ let publishing=null,lastPublish=0;
+ const queueReport=()=>{
+  if(!o.publish||publishing)return;
+  lastPublish=Date.now();
+  const snapshot=JSON.parse(JSON.stringify(report));
+  publishing=require("./local-vision-report").publish(snapshot).then(commit=>{
+   report.publishedAt=new Date().toISOString();report.reportCommit=commit;delete report.publishFailure;
+   console.log("Public QA snapshot published:",commit);
+  }).catch(e=>{
+   report.publishFailure="Git publication failed; local evidence retained. Check GitHub authentication or network.";
+   console.error(report.publishFailure,String(e.message).slice(0,300));
+  }).finally(()=>{publishing=null;save()});
+ };
  const progress=(stage,extra={})=>{report.stage=stage;report.updatedAt=new Date().toISOString();Object.assign(report,extra);save();console.log(report.updatedAt,stage);};
  console.log("Evidence folder:",out);save();
  try{
@@ -273,6 +287,7 @@ async function run(o){
    const recent=history.filter(x=>x.action).slice(-4);
    if(recent.length===4&&recent.every(x=>x.result.startsWith("action failed:"))){throw Error("Four consecutive browser failures; stopped instead of looping.")}
    if(i===o.steps)report.state="step-budget-reached";
+   if(i===1||Date.now()-lastPublish>=90000)queueReport();
   }
   if(report.state==="running")report.state="incomplete";
  }catch(e){report.state="error";report.failure=String(e);throw e}
@@ -280,6 +295,8 @@ async function run(o){
   clearInterval(monitor);report.endedAt=new Date().toISOString();save();
   if(context)try{await context.tracing.stop({path:path.join(out,"trace.zip")})}catch(e){console.warn("Trace:",String(e))}
   if(browser)await browser.close();if(host)host.server.close();
+  if(publishing)await publishing;
+  queueReport();if(publishing)await publishing;
   console.log("Evidence folder:",out);
  }
 }
@@ -308,6 +325,7 @@ function selfTest(){
  assert.deepEqual(blockedActions([h,h],state),[actionKey(a)]);
  assert.deepEqual(blockedActions([h,{...h,observedChange:true}],state),[actionKey(a)]);
  assert.deepEqual(blockedActions([{...h,observedChange:true},{...h,observedChange:true}],state),[actionKey(a)]);
+ assert.equal(parse([]).publish,false);assert.equal(parse(["--publish"]).publish,true);
  assert.equal(parse([]).setup,"guided");assert.equal(parse(["--setup=explore"]).setup,"explore");
  assert.deepEqual(blockedActions([h,h],"another state"),[]);
  const options={...sample,controls:[{id:3,tag:"button",name:"State legislative seat BARRED BY LAW",visible:true},{id:4,tag:"button",name:"Office",visible:true},{id:5,tag:"button",name:"Governor Barred by law",selected:"true",visible:true}]};
@@ -327,7 +345,7 @@ function selfTest(){
  assert.equal(politicalAssist({...citizen,career:{office:"Governor"}},navigation,[]),null);
  assert.equal(politicalAssist(citizen,navigation,[actionKey({kind:"click",id:7,value:""})]).id,8);
  assert.equal(politicalAssist(citizen,[...navigation.slice(1),{action:{kind:"click"},beforeCareer:{quarter:1},afterCareer:{quarter:2}}],[]),null);
- console.log("42 local playtester validation and political assistance checks passed.");
+ console.log("44 local playtester validation and political assistance checks passed.");
 }
 if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else run(o).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
 module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports};
