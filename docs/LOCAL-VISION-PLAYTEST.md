@@ -1,0 +1,35 @@
+# Local vision playtester — experimental, zero API credits
+
+The pilot uses the local Ollama API at 127.0.0.1:11434 with an explicitly selected installed Qwen3-VL instruct model, and Playwright in a separate Chromium context. It does not use Codex, hosted AI, MCP or API keys. The script serves only the game index/src/assets on a random loopback port. The model receives a screenshot, current visible controls and recent action results and chooses one validated browser action per step. No shell, arbitrary code evaluation or game state injection is offered to the model. The browser is restricted to the game origin; no personal profile. Reports and traces stay local by default. Model observations are hypotheses, not verified defects or gameplay success.
+
+## Run on Windows, after the active portrait generation finishes
+
+Install Ollama from https://ollama.com/download/windows and open it. No paid account or cloud model is required. In a fresh PowerShell 5.1 window:
+
+```powershell
+ollama pull qwen3-vl:4b-instruct
+$repo = "$HOME\Projects\Republic"
+$pilot = "$HOME\Projects\Republic-LocalQA"
+git -C $repo fetch origin chatgpt/local-vision-playtester
+if ($LASTEXITCODE -ne 0) { throw "Fetch failed." }
+if (!(Test-Path $pilot)) {
+    git -C $repo worktree add --detach $pilot FETCH_HEAD
+    if ($LASTEXITCODE -ne 0) { throw "Worktree creation failed." }
+}
+Set-Location $pilot
+node tools/qa/local-vision-playtest.js --self-test
+if ($LASTEXITCODE -ne 0) { throw "Self-test failed." }
+npm.cmd install --no-save --no-package-lock playwright
+if ($LASTEXITCODE -ne 0) { throw "Playwright installation failed." }
+npx.cmd playwright install chromium
+if ($LASTEXITCODE -ne 0) { throw "Chromium installation failed." }
+node tools/qa/local-vision-playtest.js --steps=30
+```
+
+Use a new folder if the existing one is not the intended worktree; do not reset or delete work. Run with Node 22 (existing QA requirement). The console prints the evidence directory. It contains screenshots, numbered interface snapshots, report.json and a Playwright trace.zip. Inspect traces with npx.cmd playwright show-trace "<path-to-trace.zip>". Stop using Ctrl+C; abrupt stops may leave trace unfinished but the incrementally written report remains. No automatic publication of raw traces to the public repo. Review for private data before sharing, or share a sanitized summary. Do not modify the active artwork environment.
+
+4B instruct is the initial memory-conservative pilot, not a claim that it is the best model. After it works, compare 8B instruct (ollama pull qwen3-vl:8b-instruct; node tools/qa/local-vision-playtest.js --model=qwen3-vl:8b-instruct --steps=30). Model disk sizes do not equal peak VRAM; inspect ollama ps, inference latency and real successful interactions. Avoid running inference on the same GPU as diffusion. No temperature override or new cooling pauses.
+
+## Verification and next milestones
+
+Exact committed source compiled and passed 10 isolated checks of arguments/actions and rejected paths with mocked Node imports. Actual Windows, Ollama, browser behavior, task completion rate and visual usefulness remain unverified. The built-in --self-test exercises the Node versions of these checks; this is not full integration coverage. If successful, add robust repeated-state/loop recovery, bounded context and screenshot selection, task coverage, reproducible evidence publishing after review and compare against the existing scripted QA. Keep normal regression/engine tests in existing GitHub infrastructure. No new paid dependencies, automatic merges, changes to game source or claims of unlimited GPT/Claude service access.
