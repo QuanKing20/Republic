@@ -182,7 +182,12 @@ function pruneOtherStateLaws(){
  if(G.ct){for(const c of G.ct.cs||[])if(c.st!="closed")keep(c);for(const x of G.ct.pend||[]){keep(x);if(x.src=="order"){const o=(G.ex&&G.ex.ord||[]).find(o=>o.id==x.ord);if(o)keep(o)}}}
  for(const id in G.S)if(id!=G.home){const s=G.S[id],r=refs.get(id);if(s.laws&&s.laws.length)s.laws=s.laws.filter(L=>L.st=="active"||(r&&r.has(L.id)))}
 }
-function procTick(){G.slots={};CHALL.forEach(schedule);
+// A seat can change hands between elections (a promotion, a resignation, a scandal, a death, a vacancy filled): committees and leaders must always be drawn from the people who sit
+// in the chamber now (BL-042). Returns the chambers it had to re-form.
+function cmHeal(){const out=[];for(const ch of CHALL){const M=members(ch);if(!M.length||!G.cm[ch])continue;const ids=new Set(M.map(m=>m.id)),ld=G.ld[ch];let bad=!ld||!ids.has(ld.lead)||!ids.has(ld.min);
+  for(const C of G.cm[ch]){if(bad)break;if(C.mem.some(id=>!ids.has(id))||(C.chair!=null&&!ids.has(C.chair))||(C.rank!=null&&!ids.has(C.rank)))bad=true}
+  if(bad){organize(ch);out.push(ch)}}if(out.length)IX=null;return out}
+function procTick(){G.slots={};cmHeal();CHALL.forEach(schedule);
  for(const b of [...G.bills]){if(b.st=="committee"){b.age++;stepCommittee(b)}else if(b.st=="calendar"){if(b.sched)floor(b);else if(b.fv&&b.fv>G.n.q){}else{b.cal++;if(b.cal==1||b.cal==5)log(b,b.ch,"calendar",`Not scheduled: ${leaderWhy(b)}`);if(b.cal>8)kill(b,b.ch,`Never reached the floor: ${leaderWhy(b)}`)}}
   else if(b.st=="conference")conference(b);else if(b.st=="exec")execStep(b)}
  mergeTwins()
