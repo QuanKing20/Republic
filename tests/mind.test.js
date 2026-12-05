@@ -161,10 +161,11 @@ test("opposition whipping on one bill is one open item that counts the pressure,
   const g = game(47); g.run("G.cap=9");
   const r = JSON.parse(g.run(`JSON.stringify((()=>{const P=[{t:'sp',k:'inf',d:44,o:1}];const b=mkB('Road Safety Act',P,G.me,h0(),G.bid++);fileBill(b,'SH',false);
    let posts=0;for(let q=0;q<60;q++){G.n.q++;b.wq=0;const before=G.inbox.length;worldTick();posts+=G.inbox.length-before}
-   const items=G.inbox.filter(i=>i.key=='wh'+b.id);const it=items[0];return{n:items.length,count:it&&it.n,opts:it&&it.opts.map(o=>o.id),mid:it&&it.mid,buzz:(G.buzz||[]).filter(x=>x.k=='whip').length}})())`));
+   const items=G.inbox.filter(i=>i.key=='wh'+b.id);const it=items[0];if(it){it.st='done'}for(let q=0;q<4;q++){G.n.q++;b.wq=0;worldTick()}const again=G.inbox.filter(i=>i.key=='wh'+b.id).length;return{n:items.length,again,count:it&&it.n,opts:it&&it.opts.map(o=>o.id),mid:it&&it.mid,buzz:(G.buzz||[]).filter(x=>x.k=='whip').length}})())`));
   assert.equal(r.n, 1, "exactly one item per bill after many quarters of whipping: " + r.n);
   assert.ok(r.count >= 2, "later pressure is counted in the same item: " + r.count);
   assert.deepEqual(r.opts, ["talk", "go", "ok"]);
+  assert.equal(r.again, 1, "an answered notice is not re-posted for the same bill within eight quarters: " + r.again);
 });
 test("answering a whip notice with 'Talk to …' opens the negotiation with the targeted member and closes the item", () => {
   const g = game(47); g.run("G.cap=9");
