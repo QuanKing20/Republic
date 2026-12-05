@@ -31,6 +31,22 @@ const STRATEGIES = {
       if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
       if (!s.camp && i % 4 === 1) b.climb();
     } },
+  networker: { label: "Networker: the climber who also works relationships — asks supportive colleagues (and one from the other party) to co-sponsor, joins a colleague's bill, finds a mentor, meets the mentor each quarter (BL-100)", controlled: false, start: "office",
+    quarter(b, i) {
+      b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
+      const s = b.state(); if (s.off >= 0 && i % 3 === 0) { const [t, x] = BILLS[(i + b.cfg.sd) % BILLS.length]; b.file(x, t); }
+      if (s.off >= 0 && !process.env.QA_NO_RELATIONS) b.call("relationships", `(()=>{try{if(typeof wrCard!="function")return;
+        const mine=G.bills.filter(x=>x.sp.id==0&&!x.req&&["committee","calendar"].includes(x.st)&&pch()==x.ch);
+        for(const bl of mine){if((bl.cos||[]).length>=2)continue;const c=cosCands(bl).filter(x=>x.ok);const x=c.find(y=>y.x)||c[0];if(x&&G.cap>=1)cosAsk(bl.id,x.m.id)}
+        if(!(G.me.al&&G.me.al.mt)){const c=mtCands()[0];if(c&&G.cap>=1)mtAsk(c.m.id)}else if(G.cap>=1)mtMeet();
+        if(G.cap>=2&&typeof wrRound=="function"&&G.n.q%2==0)wrRound();
+        if(G.cap>=2){const o=G.bills.find(x=>x.sp.id&&x.sp.id!=0&&!x.req&&["committee","calendar"].includes(x.st)&&pch()==x.ch&&!(x.cos||[]).includes(0)&&who(x.sp.id)&&who(x.sp.id).p==G.me.p);if(o&&(i%4==0))cosJoin(o.id)}
+      }catch(e){throw e}})()`);
+      if (s.cap > 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
+      if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
+      // climbs only when the game's own checklist says the rung is within reach, highest first (the plain climber never leaves its seat)
+      if (i % 4 === 1 && s.off >= 0) b.call("climb", `(()=>{const nx=NEXTY();for(const k of ["pres","gov","uss","ush","ss"]){const a=avail(k,nx);if(a.ok&&!eligP(k)&&filingOpen()&&viab(k).s>=.6&&(!G.camp||G.camp.dead||G.camp.k=="seat"||G.camp.k!=k)){setRun(k);return k}}return null})()`);
+    } },
   grassroots: { label: "Grassroots: starts as a private citizen, builds a base through the out-of-office arc, petitions, runs for the State House", controlled: false, start: "citizen", se: "comp",
     quarter(b, i) {
       b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));

@@ -203,7 +203,7 @@ function ledgerNull(prep) {
       const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 3; i++) g.run("tick(1);G.inbox=[]");
       g.run(`(()=>{const h=h0();G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:[]})})()`);
       for (let i = 0; i < 14; i++) g.run("tick(1);G.inbox=[];G.cap=4");
-      const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);return t?{k:t.v.k,l:t.v.l,g:t.g,b:t.b}:null})())`)); if (!r) continue; n++; tally[r.l] = (tally[r.l] || 0) + 1;
+      const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);return t?{k:t.v.k,l:t.v.l,g:t.g,b:t.b}:null})())`)); if (!r) continue; n++; const lab = r.k === "thin" ? "No visible effect" : r.l; /* "inconclusive" is not a causal claim */ tally[lab] = (tally[lab] || 0) + 1;
       if (r.k !== "flat" && r.k !== "early" && ex.length < 2) ex.push(`${st}: ${r.l} (${[...r.g, ...r.b].slice(0, 1).join("")})`);
     }
     const quiet = (tally["No visible effect"] || 0) + (tally["No visible effect on jobs or households"] || 0) + (tally["Too early to judge"] || 0);
