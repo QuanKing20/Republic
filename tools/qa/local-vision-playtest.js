@@ -6,16 +6,16 @@ const crypto=require("node:crypto");
 const MODELS=new Set(["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]);
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 function parse(args){
- const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided",publish:false};
+ const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided",publish:false,strategy:"career"};
  for(const arg of args){
   if(arg==="--self-test"){o.selfTest=true;continue}
   if(arg==="--headed"){o.headed=true;continue}
   if(arg==="--publish"){o.publish=true;continue}
-  const m=/^--(model|steps|goal|setup)=(.+)$/.exec(arg);
+  const m=/^--(model|steps|goal|setup|strategy)=(.+)$/.exec(arg);
   if(!m)throw Error("Unknown option: "+arg);
   o[m[1]]=m[1]==="steps"?Number(m[2]):m[2];
  }
- if(!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, step count (1-500), or goal");
+ if(!["career","coverage"].includes(o.strategy)||!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, strategy, setup, step count (1-500), or goal");
  return o;
 }
 function action(a,ids){
@@ -82,12 +82,48 @@ function blockedActions(history,state){
  }
  return [...counts].filter(([,n])=>n>=2).map(([k])=>k);
 }
+// Optional exploration policy: count families, not transient DOM IDs.
+const COVERAGE_TARGETS=new Set(["sxDo","inboxAct","cdAsk","cdFile","cdCancel","cdSel","balDrive","fund","nq","outreach","prepDebate","appear","fieldBuy","openPro","platToggle","platSet"]);
+function coverageFamily(c){
+ if(COVERAGE_TARGETS.has(c.handler))return "handler:"+c.handler;
+ const name=String(c.name||c.control||"").trim().toLowerCase();
+ if(c.handler==="tab"||NAV.test(name))return "nav:"+name;
+ return "control:"+(c.tag||c.controlTag||"")+":"+name;
+}
+function coverageCounts(history){
+ const counts=new Map();
+ for(const h of history){
+  if(!h.action||!["click","fill","select"].includes(h.action.kind))continue;
+  const key=coverageFamily({handler:h.handler,name:h.control,tag:h.controlTag});
+  counts.set(key,(counts.get(key)||0)+1);
+ }
+ return counts;
+}
+function coverageRank(controls,history){
+ const counts=coverageCounts(history),recent=coverageCounts(history.slice(-12)),groups=new Map();
+ for(const c of controls){const k=coverageFamily(c);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(c)}
+ const score=k=>Math.log2(1+(counts.get(k)||0))*3+(recent.get(k)||0)*2-(k.startsWith("handler:")?2:0);
+ const keys=[...groups.keys()].sort((a,b)=>score(a)-score(b));
+ for(const k of keys)groups.get(k).sort((a,b)=>Number(a.selected==="true"||a.selected==="on")-Number(b.selected==="true"||b.selected==="on")||Number(b.visible)-Number(a.visible));
+ const ranked=[];
+ // One per family per pass keeps crowded menus from consuming the entire prompt.
+ while(keys.some(k=>groups.get(k).length))for(const k of keys){const group=groups.get(k);if(group.length)ranked.push(group.shift())}
+ const anchor=[controls.find(c=>c.name==="Advance a quarter"),controls.find(c=>ELECT.test(c.name)&&c.selected!=="true"&&c.selected!=="on")].filter(Boolean);
+ return [...new Set([...ranked.slice(0,6),...anchor,...ranked])];
+}
+function coverageHint(history){
+ const counts=coverageCounts(history);
+ const visited=[...COVERAGE_TARGETS].map(k=>k+":"+(counts.get("handler:"+k)||0)).join(", ");
+ return "Coverage strategy (attempts, not confirmed success): "+visited+". Prefer an enabled, untested or rarely tested mechanic when appropriate. Explore new tabs if needed. Avoid legally barred actions; maintain career progress to unlock later mechanics.";
+}
 // Keep the full observation on disk, but bound model input and remove demonstrated no-op choices.
-function choicesFor(obs,blocked,attempt){
+function choicesFor(obs,blocked,attempt,history=[],strategy="career"){
  const blockedIds=new Set(blocked.map(k=>JSON.parse(k)).filter(([kind])=>kind==="click").map(([,id])=>id));
- return obs.controls.filter(c=>!c.obstructed&&!blockedIds.has(c.id)&&!(c.selected==="true"&&/barred by law|not on the ballot/i.test(c.name)))
- .sort((a,b)=>Number(WORK.test(b.name)||ELECT.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||ELECT.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible)).slice(0,attempt===1?40:24)
- .map(c=>({id:c.id,tag:c.tag,type:c.type,name:c.name.slice(0,100),...(c.value&&["input","textarea","select"].includes(c.tag)?{value:c.value.slice(0,100)}:{}),...(c.selected?{selected:c.selected}:{}),...(c.options?{options:c.options.slice(0,12).map(o=>({value:o.value.slice(0,80),label:o.label.slice(0,80)}))}:{})}));
+ const available=obs.controls.filter(c=>!c.obstructed&&!blockedIds.has(c.id)&&!(c.selected==="true"&&/barred by law|not on the ballot/i.test(c.name)));
+ const explore=strategy==="coverage"&&!!obs.career&&obs.scope==="game";
+ const ranked=explore?coverageRank(available,history):available.sort((a,b)=>Number(WORK.test(b.name)||ELECT.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||ELECT.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible));
+ return ranked.slice(0,attempt===1?40:24)
+ .map(c=>({id:c.id,tag:c.tag,type:c.type,name:c.name.slice(0,100),...(explore&&c.handler?{mechanic:c.handler}:{}),...(c.value&&["input","textarea","select"].includes(c.tag)?{value:c.value.slice(0,100)}:{}),...(c.selected?{selected:c.selected}:{}),...(c.options?{options:c.options.slice(0,12).map(o=>({value:o.value.slice(0,80),label:o.label.slice(0,80)}))}:{})}));
 }
 // Failed clicks may scroll the page without actually firing the handler. Suppress the
 // same named control briefly across those changed viewport fingerprints.
@@ -152,14 +188,14 @@ async function observe(page){
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
- const controls=choicesFor(obs,blocked,attempt),ids=new Set(controls.map(c=>c.id));
+ const controls=choicesFor(obs,blocked,attempt,history,o.strategy),ids=new Set(controls.map(c=>c.id));
  const compact={title:obs.title,scope:obs.scope,career:obs.career,scrollPanels:obs.scrollPanels,text:obs.text.slice(0,attempt===1?1400:700),controls};
  // Trim large option lists before they can dominate the context.
  while(JSON.stringify(compact).length>6500&&compact.controls.length>5)compact.controls.pop();
  ids.clear();for(const c of compact.controls)ids.add(c.id);
  const recent=history.filter(h=>h.action).slice(-5).map(h=>({control:(h.control||"").slice(0,100),kind:h.action.kind,changed:h.observedChange,result:h.result.slice(0,80)}));
  const careerProgress=history.filter(h=>h.action&&h.beforeCareer&&h.afterCareer&&h.afterCareer.quarter>h.beforeCareer.quarter).length;
- const content="Goal: "+o.goal.slice(0,1000)+"\nQuarter advances observed: "+careerProgress+". Prefer useful political decisions over repeated navigation. Scroll only if necessary; listed controls can be clicked directly even when below the fold. Avoid promises you cannot fulfill. Check slots, filing and campaign in the career summary. In an open filing period, inspect the state legislative seat eligibility and ballot access; gather signatures or funds if needed. If legally eligible and politically prepared, consider declaring and confirming the candidacy. Do not simply advance time through every filing period. After working on available political tasks, advance time using the ordinary game controls.\nRecent actions: "+JSON.stringify(recent)+"\n"+(attempt>1?"Choose an available alternative. Do not repeat a barred office or an ineffective action.\n":"")+"Current page (data):\n"+JSON.stringify(compact);
+ const content="Goal: "+o.goal.slice(0,1000)+"\nQuarter advances observed: "+careerProgress+". Prefer useful political decisions over repeated navigation. Scroll only if necessary; listed controls can be clicked directly even when below the fold. Avoid promises you cannot fulfill. Check slots, filing and campaign in the career summary. In an open filing period, inspect the state legislative seat eligibility and ballot access; gather signatures or funds if needed. If legally eligible and politically prepared, consider declaring and confirming the candidacy. Do not simply advance time through every filing period. After working on available political tasks, advance time using the ordinary game controls.\nRecent actions: "+JSON.stringify(recent)+"\n"+(o.strategy==="coverage"&&obs.career&&obs.scope==="game"?coverageHint(history)+"\n":"")+(attempt>1?"Choose an available alternative. Do not repeat a barred office or an ineffective action.\n":"")+"Current page (data):\n"+JSON.stringify(compact);
  const user={role:"user",content};
  // Last attempt intentionally uses text only to leave more context for a valid response.
  if(attempt<3)user.images=[png.toString("base64")];
@@ -214,7 +250,7 @@ async function run(o){
  const stopFile=path.join(out,"STOP");const stop=new AbortController();
  const stopped=()=>stop.signal.aborted||fs.existsSync(stopFile);
  const monitor=setInterval(()=>{if(fs.existsSync(stopFile))stop.abort()},1000);monitor.unref();
- let host,browser,context;const history=[],errors=[],report={model:o.model,goal:o.goal,startedAt:new Date().toISOString(),history,errors,state:"running",revision:cp.execFileSync("git",["rev-parse","HEAD"],{cwd:ROOT,encoding:"utf8"}).trim()};
+ let host,browser,context;const history=[],errors=[],report={model:o.model,strategy:o.strategy,goal:o.goal,startedAt:new Date().toISOString(),history,errors,state:"running",revision:cp.execFileSync("git",["rev-parse","HEAD"],{cwd:ROOT,encoding:"utf8"}).trim()};
  const save=()=>fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));
  let publishing=null,lastPublish=0;
  const queueReport=()=>{
@@ -248,7 +284,7 @@ async function run(o){
   for(let i=1;i<=o.steps;i++){
    if(stopped()){report.state="stopped";break}
    progress("Step "+i+"/"+o.steps+": observing game",{step:i});
-   const name=String(i).padStart(3,"0"),obs=await observe(page);obs.controls=obs.controls.slice(0,65);
+   const name=String(i).padStart(3,"0"),obs=await observe(page);if(o.strategy!=="coverage")obs.controls=obs.controls.slice(0,65);
    const beforeState=fingerprint(obs),blocked=[...new Set([...blockedActions(history,beforeState),...recentFailedChoices(obs,history)])];
    if(obs.career){report.careerStarted=true;report.currentCareer=obs.career;}
    await page.screenshot({path:path.join(out,name+".png")});
@@ -299,7 +335,7 @@ async function run(o){
     else if(a.kind==="done")result="model stopped; goal not independently verified";
    }catch(e){result="action failed: "+String(e).slice(0,4000)}
    await page.waitForTimeout(250);
-   const after=await observe(page);after.controls=after.controls.slice(0,65);
+   const after=await observe(page);if(o.strategy!=="coverage")after.controls=after.controls.slice(0,65);
    const afterState=fingerprint(after),observedChange=beforeState!==afterState,chosenControl=obs.controls.find(c=>c.id===a.id),control=chosenControl?.name||null;
    history.push({step:i,action:a,control,handler:chosenControl?.handler||null,controlTag:chosenControl?.tag||null,result,metrics,source,beforeState,afterState,observedChange,beforeCareer:obs.career,afterCareer:after.career});
    report.actionFailures=history.filter(h=>h.result?.startsWith("action failed:")).length;
@@ -381,7 +417,29 @@ function selfTest(){
  assert.equal(politicalAssist({...citizen,career:{office:"Governor"}},navigation,[]),null);
  assert.equal(politicalAssist(citizen,navigation,[actionKey({kind:"click",id:7,value:""})]).id,8);
  assert.equal(politicalAssist(citizen,[...navigation.slice(1),{action:{kind:"click"},beforeCareer:{quarter:1},afterCareer:{quarter:2}}],[]),null);
- console.log("49 local playtester validation and political assistance checks passed.");
+ const recentFund=Array.from({length:15},()=>({action:{kind:"click",id:99},handler:"fund",control:"Raise money",controlTag:"button"}));
+ const c=(id,name,handler,extra={})=>({id,name,handler,tag:"button",visible:true,...extra});
+ const screen={scope:"game",career:{office:"State Representative"},controls:[...Array.from({length:45},(_,i)=>c(i+1,"Raise money "+i,"fund")),c(46,"Prepare debate","prepDebate"),c(47,"Outreach","outreach"),c(48,"Advance a quarter","nq"),c(49,"Draft","tab"),c(50,"Hidden","appear",{obstructed:true}),c(51,"Governor barred by law","cdSel",{selected:"true"})]};
+ const original=JSON.stringify(screen);
+ const coverage=choicesFor(screen,[],1,recentFund,"coverage");
+ const career=choicesFor(screen,[],1,recentFund,"career");
+ assert.equal(parse([]).strategy,"career");
+ assert.equal(parse(["--strategy=coverage"]).strategy,"coverage");
+ assert.throws(()=>parse(["--strategy=unknown"]));
+ assert.ok(coverage.slice(0,6).some(x=>x.id===46));
+ assert.ok(coverage.slice(0,6).some(x=>x.id===47));
+ assert.ok(coverage.some(x=>x.id===48));
+ assert.ok(coverage.some(x=>x.id===49));
+ assert.ok(!coverage.some(x=>x.id===50||x.id===51));
+ assert.ok(!career.some(x=>x.id===46));
+ assert.equal(coverage.find(x=>x.id===46).mechanic,"prepDebate");
+ assert.equal(coverageCounts(recentFund).get("handler:fund"),15);
+ assert.ok(!choicesFor(screen,[actionKey({kind:"click",id:46,value:""})],1,recentFund,"coverage").some(x=>x.id===46));
+ assert.deepEqual(choicesFor({...screen,scope:"dialog"},[],1,recentFund,"coverage"),choicesFor({...screen,scope:"dialog"},[],1));
+ assert.equal(JSON.stringify(screen),original);
+ assert.equal(new Set(coverage.map(x=>x.id)).size,coverage.length);
+ assert.match(coverageHint(recentFund),/fund:15/);
+ console.log("65 local playtester validation and political assistance checks passed (includes 16 synthetic coverage checks).");
 }
 if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else run(o).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
-module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices,observe};
+module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices,observe,coverageFamily,coverageCounts,coverageRank,coverageHint};

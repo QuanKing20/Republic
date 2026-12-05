@@ -14,7 +14,7 @@ const mock=http.createServer((req,res)=>{
    assert.ok(m.images[0].length>100);
    if(!truncated){truncated=true;res.setHeader("Content-Type","application/json");res.end(JSON.stringify({message:{content:'{"kind":"click","id":1,"value":"'},done_reason:"length",eval_count:512}));return}
    let a;
-   if(guided){assert.equal(obs.career?.quarter,0);assert.equal(obs.career?.home,"OH");guidedQuarter=true;a={kind:"done",id:0,value:"Verified citizen setup",reason:"mock"}}
+   if(guided){assert.match(m.content,/Coverage strategy/);assert.equal(obs.career?.quarter,0);assert.equal(obs.career?.home,"OH");guidedQuarter=true;a={kind:"done",id:0,value:"Verified citizen setup",reason:"mock"}}
    else if(calls++===0){const c=obs.controls.find(c=>/new career/i.test(c.name));assert.ok(c,"New career not found");a={kind:"click",id:c.id,value:"",reason:"Smoke test: open actual wizard"}}
    else {clicked=obs.controls.some(c=>c.tag==="input"||/next/i.test(c.name));assert.ok(clicked,"Wizard was not observed after click");a={kind:"done",id:0,value:"Wizard opened",reason:"Mock transport test complete"}}
    res.setHeader("Content-Type","application/json");res.end(JSON.stringify({message:{content:JSON.stringify(a)}}));
@@ -53,12 +53,12 @@ async function overlayFixture(){
   guided=true;
   // Wait for the detached process to exit before launching the second session.
   for(let i=0;i<30;i++){try{process.kill(r.pid,0)}catch{break}await new Promise(ok=>setTimeout(ok,500))}
-  console.log(run("start","--steps=2"));
+  console.log(run("start","--steps=2","--strategy=coverage"));
   const g=JSON.parse(fs.readFileSync(path.join(root,"Republic","local-qa","latest.json"),"utf8"));
   let gr;
   for(let i=0;i<120;i++){try{gr=JSON.parse(fs.readFileSync(path.join(g.dir,"report.json"),"utf8"));if(gr.endedAt&&(gr.state==="error"||fs.existsSync(path.join(g.dir,"trace.zip"))))break}catch{}await new Promise(ok=>setTimeout(ok,500))}
   console.log(run("status"));
-  assert.ok(gr?.careerStarted);assert.equal(gr.startCareer.off,-1);assert.ok(guidedQuarter);assert.equal(gr.state,"model-stopped");
+  assert.ok(gr?.careerStarted);assert.equal(gr.strategy,"coverage");assert.equal(gr.startCareer.off,-1);assert.ok(guidedQuarter);assert.equal(gr.state,"model-stopped");
   console.log("Guided real wizard reached a verified private citizen; model response mocked.");
   console.log("Truncated response safely rejected and retried; actual headless game click, detached worker, screenshots, status and trace passed; model responses were mocked.");
  }finally{try{run("stop")}catch{}mock.close()}
