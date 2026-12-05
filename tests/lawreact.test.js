@@ -74,3 +74,19 @@ test("verdicts: a treasury gain alone is not 'working'; losses without gains are
   const m = V({ 6: { ...base, dp: -1, du: 0.6 } }); assert.equal(m.v.k, "mixed"); assert.equal(m.g.length, 1); assert.equal(m.b.length, 1);
   assert.equal(V({ 2: base }).v.k, "early");
 });
+test("colleagues who voted for a law remember whether it worked: credit when it did, blame when it backfired, felt once per verdict", () => {
+  const g = newGame("PA", "D", 21); enactOwn(g, "Title: Wage Act\nRaise the minimum wage by $1.50 an hour.");
+  // the law's snapshot keeps the final roll call's Yea voters (lawOf), so the reaction knows whom to credit or blame
+  const cap = JSON.parse(g.run(`JSON.stringify((()=>{G.cap=9;const ids=members('SH').filter(m=>!m.P).slice(0,5).map(m=>m.id);const b=mkB('Capture Act',[{t:'sp',k:'inf',d:5,o:1}],{id:0,p:G.me.p},h0(),G.bid++);fileBill(b,'SH',false);b.fin=b.p;b.rcl={ch:'SH',y:[...ids,0],n:[],p:[],nv:[]};lawOf(b,0);return{ids,vy:G.snap.find(x=>x.t=='Capture Act').vy}})())`));
+  assert.deepEqual(cap.vy, cap.ids, "the player's own id 0 is never stored");
+  g.run("G.snap.find(x=>x.t=='Wage Act').vy=members('SH').filter(m=>!m.P).slice(5,15).map(m=>m.id)");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Wage Act');if(!s.vy||!s.vy.length)return{none:1};const id=s.vy.find(i=>who(i)&&!who(i).P),m=who(id),n0=(m.mem||[]).length;
+   const mk=(du)=>({...s,lg:{6:{q:6,du,dp:0,dh:0,hq:[0,0,0,0,0],se:[]}}});
+   Object.assign(s,{lg:{6:{q:6,du:.9,dp:0,dh:0,hq:[0,0,0,0,0],se:[]}}});lgRemember(s,6);const a=(m.mem||[]).slice(n0);lgRemember(s,6);const again=(m.mem||[]).length-n0;
+   Object.assign(s,{lg:{6:{q:6,du:.9,dp:0,dh:0,hq:[0,0,0,0,0],se:[]},12:{q:12,du:-.9,dp:0,dh:0,hq:[0,0,0,0,0],se:[]}}});lgRemember(s,12);const b=(m.mem||[]).slice(n0+a.length);
+   return{voters:s.vy.length,a:a.map(x=>[x.k,x.w,x.t]),again,b:b.map(x=>[x.k,x.w])}})())`));
+  assert.equal(r.none, undefined, "the roll call of the law was stored"); assert.ok(r.voters > 3);
+  assert.deepEqual(r.a.map(x => x[0]), ["slight"]); assert.equal(r.a[0][1], -1.5); assert.match(r.a[0][2], /backfired/);
+  assert.equal(r.again, 1, "the same verdict is not remembered twice");
+  assert.deepEqual(r.b, [["help", .75]], "when the verdict turns, the colleague credits it at half strength");
+});
