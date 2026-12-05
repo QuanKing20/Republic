@@ -41,3 +41,15 @@ test("committee probe (BL-042): counts real committee decisions, and watching th
   assert.ok(w[2] > 20, "the probe saw committee decisions: " + w[2]); assert.equal(w[0], a[0], "saved game identical with the probe installed"); assert.equal(w[1], a[1], "random stream identical with the probe installed");
   assert.equal(P.probe([["OH", "D", 1]], 8).careers, 1);
 });
+
+test("failed autosave remains visible across renders; previous slot survives and recovery clears the warning",()=>{
+  const {newGame}=require("./harness"),g=newGame("OH","D",42);
+  g.run("sv('A',1)");const saved=g.store.rpsA;
+  g.run("tick(1);globalThis.__originalSet=localStorage.setItem;localStorage.setItem=()=>{const e=new Error('quota exceeded');e.name='QuotaExceededError';throw e};sv('A',1);msg='Quarter advanced';render0()");
+  assert.equal(g.store.rpsA,saved,"failed write must leave previous save intact");
+  assert.match(g.el("app").innerHTML,/Autosave unsuccessful/);
+  g.run("tab='People';render0()");assert.match(g.el("app").innerHTML,/Autosave unsuccessful/);
+  g.run("localStorage.setItem=__originalSet;sv('A',1);render0()");
+  assert.doesNotMatch(g.el("app").innerHTML,/Autosave unsuccessful/);
+  assert.equal(JSON.parse(g.store.rpsA).G.n.q,g.run("G.n.q"));
+});
