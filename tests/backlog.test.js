@@ -131,3 +131,27 @@ test("BL-025: an appeal can restore a provision previously struck in another sta
   })())`));
   assert.deepEqual(r,{exists:true,law:"active",item:"active",blocks:0});
 });
+test("save roundtrip keeps the player's own seat record in every chamber (state senate seat has no st but carries dist and cls)", () => {
+  for (const off of [0, 3, 4, 5]) {
+    const g = newGame("OH", "D", 5); g.run("render=function(){}");
+    g.run(`G.off=${off};syncSeat();G.me.nid=60;G.me.hi=2`); for (let i = 0; i < 4; i++) g.run("tick(1);G.inbox=[]");
+    const seat = x => x.run("JSON.stringify(CHALL.flatMap(c=>members(c).filter(m=>m.P)))"), a = seat(g), txt = g.run("saveText()");
+    const g2 = newGame("OH", "D", 9); g2.run("render=function(){}"); assert.equal(g2.run(`loadText(${JSON.stringify(txt)})`), true);
+    assert.equal(seat(g2), a, "seat record for office " + off + " is unchanged by load"); assert.equal(g2.run("saveText()"), txt, "a second save is identical for office " + off);
+  }
+});
+test("no two live bills in one chamber carry identical provisions, including bills waiting for the executive and bills sent over from the other chamber", () => {
+  const g = newGame("OH", "D", 3); g.run("render=function(){}");
+  const dups = () => JSON.parse(g.run(`JSON.stringify((()=>{const S=b=>JSON.stringify(((b.ver&&b.ver[b.ch])||b.p||[]).map(p=>{const q={...p};delete q.o;delete q.id;return JSON.stringify(Object.keys(q).sort().map(k=>[k,q[k]]))}).sort()),seen=new Map(),out=[];
+    for(const b of G.bills){if(b.st=='dead'||b.st=='law'||!b.p||!b.p.length)continue;const k=b.ch+'|'+S(b),f=seen.get(k);if(f)out.push([f.id,b.id,f.st,b.st,b.ch]);else seen.set(k,b)}return out})())`));
+  const all = []; for (let q = 0; q < 45; q++) { g.run("tick(1);G.inbox=[];G.cap=4"); all.push(...dups()); }
+  assert.deepEqual(all, [], "duplicate live bills: " + JSON.stringify(all.slice(0, 3)));
+});
+test("BL-026: election prompts end with their election and run prompts end when office is held again", () => {
+  const g = newGame("TX", "R", 118); g.run("render=function(){}"); g.run("G.off=-1;G.me.held=1");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const a=post('run',{key:'runA',yr:NEXTY(),t:'Supporters urge you to run again',dl:30}),b=post('run',{key:'runB',yr:NEXTY()+4,t:'later',dl:30}),c=(G.off=0,post('ask',{key:'enX',mid:1,sub:'endorse',yr:NEXTY(),t:'x wants your endorsement',dl:30}));G.off=-1;
+    staleInbox();const s0=[a.st,b.st,c.st];G.n.q+=8;staleInbox();const s1=[a.st,b.st,c.st,a.res];G.off=0;staleInbox();return{s0,s1,s2:b.st,res:b.res}})())`));
+  assert.deepEqual(r.s0, ["open", "open", "open"], "nothing ends while its election is ahead");
+  assert.deepEqual(r.s1.slice(0, 3), ["expired", "open", "expired"]); assert.equal(r.s1[3], "That election has passed.");
+  assert.equal(r.s2, "expired"); assert.equal(r.res, "You hold office again.");
+});

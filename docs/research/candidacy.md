@@ -11,3 +11,13 @@ Status: constitutional age and residency rules read from the Constitution; state
 
 ## Verification status
 Constitutional qualifications: verified from the Constitution text. State filing rules, resign-to-run specifics: **to verify** per state.
+
+## Governors' term limits (2026-12-05)
+Source: Ballotpedia, [States with gubernatorial term limits](https://ballotpedia.org/States_with_gubernatorial_term_limits) (37 states limit governors; nine of them by lifetime limit), cross-read with World Population Review's lifetime list and the NGA roster. The sitting-governor constitutional clauses were not read one by one: *to verify* per state.
+| Rule | States |
+|---|---|
+| No limit (13) | CT, IA, ID, IL, MA, MN, NH, NY, TX, UT, VT, WA, WI |
+| Two terms in a lifetime (9) | AR, CA, DE, MI, MO, MS, ND, NV, OK |
+| May not succeed themself (one consecutive term; may run again after a gap) | VA |
+| Two consecutive terms, then a gap | every other state |
+Simplifications: Indiana and Oregon (8 of 12 years) and Montana and Wyoming (8 of 16 years) are modeled as two consecutive terms; Kentucky's four-year ineligibility after a second consecutive term is modeled as eligibility after leaving office. The code (`govCap`, `govLife`, `govBar` in `campaign.js`) applies one rule to the player (`eligP`), NPC governors of other states (`govTick`), the home-state governor and hopefuls (`eligible`). `m.gn` counts governor wins for lifetime limits (optional field, no save bump).
