@@ -36,7 +36,7 @@ async function main(args){
    console.log("Stop requested. Worker will cancel inference or stop at next safe boundary. No process was forcibly killed.");return;
   }
   console.log("PID:",r.pid,"Process present:",alive(r.pid),"\nEvidence:",r.dir);
-  try{const x=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));console.log(JSON.stringify({state:x.state,stage:x.stage,step:x.step,updatedAt:x.updatedAt,actions:x.history?.filter(h=>h.action).length,errors:x.errors?.length,failure:x.failure,endedAt:x.endedAt},null,2))}catch{console.log("Report not initialized. Check logs below.")}
+  try{const x=JSON.parse(fs.readFileSync(path.join(r.dir,"report.json"),"utf8"));console.log(JSON.stringify({state:x.state,stage:x.stage,step:x.step,updatedAt:x.updatedAt,actions:x.history?.filter(h=>h.action).length,changedActions:x.changedActions,unchangedActions:x.unchangedActions,distinctObservedStates:x.distinctObservedStates,errors:x.errors?.length,failure:x.failure,endedAt:x.endedAt},null,2))}catch{console.log("Report not initialized. Check logs below.")}
   console.log("\nRecent output:\n"+tail(path.join(r.dir,"stdout.log"))+"\nRecent errors:\n"+tail(path.join(r.dir,"stderr.log")));
  }
 }
