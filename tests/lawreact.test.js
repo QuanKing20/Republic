@@ -32,3 +32,18 @@ test("side effects come from the economy model, not a script: a big minimum wage
   const mw = run(`[{t:"mw",d:4,o:1}]`), none = run("[]");
   assert.ok(Array.isArray(mw) && mw.some(x => /Hospitality/.test(x[0]) && x[1] < -4), "hospitality shrinks: " + JSON.stringify(mw)); assert.deepEqual(none, [], "a world with no new law shows no side effects");
 });
+test("the law ledger records effects at 2, 6 and 12 quarters (households, treasury, businesses) and the Almanac shows them", () => {
+  const g = newGame("PA", "D", 21); enactOwn(g, "Title: Wage Act\nRaise the minimum wage by $1.50 an hour.");
+  const at = n => JSON.parse(g.run(`JSON.stringify((()=>{for(let i=0;i<${n};i++){tick(1);G.inbox=[]}const s=G.snap.find(x=>x.t=='Wage Act');return{lg:s.lg,w:s.w,q:G.n.q-s.q,fi:!!s.fi,ie:!!s.ie}})())`));
+  const a = at(3); assert.deepEqual(Object.keys(a.lg || {}), ["2"], "only the two-quarter check exists after three quarters"); assert.equal(a.fi, true); assert.equal(a.ie, true);
+  const b = at(4); assert.deepEqual(Object.keys(b.lg).map(Number).sort((x, y) => x - y), [2, 6]); assert.equal(typeof b.w, "number", "the voters' verdict is kept");
+  const c = at(6); assert.deepEqual(Object.keys(c.lg).map(Number).sort((x, y) => x - y), [2, 6, 12]);
+  for (const k of ["2", "6", "12"]) { const e = c.lg[k]; assert.ok(["du", "dp", "dh", "dr"].every(f => Number.isFinite(e[f])), `${k}: finite measures ${JSON.stringify(e)}`); }
+  assert.notDeepEqual(c.lg[2], c.lg[12], "the ledger shows change over time, not one repeated number");
+  const html = g.run("(()=>{const s=G.snap.find(x=>x.t=='Wage Act');return lgRows(s)})()"); assert.match(html, /12 quarters/); assert.match(html, /Treasury: reserves against other states/); assert.match(html, /Voters’ verdict/);
+});
+test("an older save whose law was reviewed before the ledger existed still shows its six-quarter figures", () => {
+  const g = newGame("PA", "D", 21);
+  const html = g.run(`lgRows({q:0,t:'Old Act',done:1,res:{du:-0.4,dp:0.2,dh:0},rx:[]})`);
+  assert.match(html, /−0\.4 pts|-0\.4 pts/); assert.match(html, /not yet/);
+});

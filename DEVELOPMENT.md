@@ -337,3 +337,11 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - NPC decision layer slice 3: strategic challengers (`mdVuln`, `mdChallenger`), national mood in ambition, comebacks cached per quarter. Interest groups answer enacted laws (`grpLaw`, `grpJudge`). One autosave per advance (`nq`), a measured 18 % of tick time. Game state after 60 quarters is byte-identical before and after the speedups (checked with md5 of `G` on two seeds).
 - Tests that depended on chance were made controlled experiments (price comparison at 24 quarters; first seed that loses a House race; more seeds for grid stories; pooled governor approval).
 - Open: BL-011 natural progression, BL-012 repetition remainder, BL-015, BL-017, BL-019, BL-020, BL-025; slice 4 of the decision layer (scandal and vacancy reactions, governor agendas, cross-caucus coalitions); a law-consequence ledger with unintended effects (docs/research/benchmarks.md).
+
+## Session note (Session 1, continued, 2026-12-05)
+- Owner directive adopted: `docs/OWNER-DIRECTIVE.md` on branch `chatgpt/permanent-project-handbook` (read, not copied, to avoid touching that branch). It makes owner approval of merges mandatory, so earlier "merge when green" practice is superseded: PRs are left open for the owner.
+- BL-031b: NPC bills that committees amend into the same text are merged (`mergeTwins`); the last three `leg.duplicate-bills` repros are clean.
+- Governors: Indiana, Oregon, Kentucky (one term out) and Montana, Wyoming (two terms out) are modeled with `GVGAP`/`m.gz`, for the player and every NPC (docs/research/candidacy.md has the sources).
+- Decision layer slice 4: scandal vacancies are filled by appointment or promotion (`mdSucceed`); NPC governors' agendas respond to their own election prospects (`alMood`).
+- Law-consequence ledger (History tab): jobs, poverty, housing, treasury, industries, groups and the voters' verdict at 2, 6 and 12 quarters.
+- Open: crisis reactions and cross-caucus coalitions for NPCs; player-governor appointment decision; per-state governor-limit text for the remaining states; BL-011/012/015/017/019/020/025.

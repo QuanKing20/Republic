@@ -318,6 +318,12 @@ function pledgesDue(){for(const d of G.dl){if(d.st!="open"||d.k!="pledge"||!d.ci
 const GCON={lab:["du",.6],cha:["du",.6],ten:["dh",.25]};
 // Side effects: how each industry's share of the state's jobs moved against the average of the other states over the same quarters. A law is judged on what it was for; this names what else moved.
 const indNow=()=>{const o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec);return{h:h0().ec.ind.map(x=>x.e),o:IND.map((_,i)=>o.reduce((t,s)=>t+s.ec.ind[i].e,0)/Math.max(1,o.length))}};
+// public finances: a state's reserves as a share of one year's revenue, against the average of the other states (the same difference-in-differences logic as jobs)
+const fiNow=()=>{const f=s=>s.res/Math.max(1,s.rv||rev(s)),o=Object.values(G.S).filter(s=>s.id!=G.home&&s.ec);return{h:f(h0()),o:o.reduce((t,s)=>t+f(s),0)/Math.max(1,o.length)}};
+// the ledger of one law: what it did to households (jobs, poverty, housing), businesses (industry jobs against other states), interest groups, voters and the treasury, at 2, 6 and 12 quarters
+// (the 6-quarter review also moves public opinion and group standing; the other horizons only record, so the player can watch effects build or fade)
+function lawLedger(s,k){const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h,e={q:k,du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};
+ if(s.fi){const n=fiNow();e.dr=+(((n.h-s.fi.h)-(n.o-s.fi.o))*100).toFixed(1)}if(s.ie)e.se=sideFx(s);(s.lg=s.lg||{})[k]=e;return e}
 function sideFx(s0){if(!s0.ie)return[];const n=indNow(),out=[];IND.forEach((r,i)=>{if(r[0]=="gov"||s0.ie.h[i]<.02)return;const pc=100*(((n.h[i]-s0.ie.h[i])-(n.o[i]-s0.ie.o[i]))/s0.ie.h[i]);if(Math.abs(pc)>=4)out.push([r[1],+pc.toFixed(1)])});
  return out.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2)}
 function grpLaw(x,xr){const gs={},rx=[];for(const[g]of GROUPS){const v=x.gs[g];if(Math.abs(v)<.25)continue;gs[g]=+v.toFixed(2);G.grp[g].rel=cl(G.grp[g].rel+v*(xr?4:7),-100,100);rx.push(`${GNAME(g)} ${v>0?"welcomed":"opposed"} it`)}
@@ -325,10 +331,10 @@ function grpLaw(x,xr){const gs={},rx=[];for(const[g]of GROUPS){const v=x.gs[g];i
 function grpJudge(s,m){const rx=[];for(const g in (s.gs||{})){const c=GCON[g];if(!c)continue;const v=s.gs[g];if(Math.abs(v)<.3)continue;const o=cl(-m[c[0]]/c[1],-1,1);if(Math.abs(o)<.2)continue;
   const d=Math.abs(v)*o*(v>0?4:2);G.grp[g].rel=cl(G.grp[g].rel+d,-100,100);rx.push(`${GNAME(g)} ${v>0?(o>0?"credits you with delivering":"says it is not delivering"):(o>0?"concedes it worked":"says it warned you")}`)}
  s.rx=rx;if(rx.length)digest(`${s.t}: ${rx.join("; ")}.`);return rx}
-function lawReview(){for(const s of G.snap){if(s.done||G.n.q<s.q+6)continue;s.done=1;const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h;s.res={du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};grpJudge(s,{du,dp,dh});s.se=sideFx(s);if(s.se.length)digest(`${s.t}: ${s.se.map(x=>`${x[0].toLowerCase()} jobs ${x[1]>0?"up":"down"} ${Math.abs(Math.round(x[1]))}% against other states`).join("; ")}.`);
+function lawReview(){for(const s of G.snap){for(const k of[2,12])if(!(s.lg&&s.lg[k])&&G.n.q>=s.q+k)lawLedger(s,k);if(s.done||G.n.q<s.q+6)continue;s.done=1;lawLedger(s,6);const h=h0(),nat=G.n,du=(h.u-s.u)-(nat.u-s.nu),dp=h.pov-s.pov,dh=h.h-s.h;s.res={du:+du.toFixed(2),dp:+dp.toFixed(2),dh:+dh.toFixed(2)};grpJudge(s,{du,dp,dh});s.se=sideFx(s);if(s.se.length)digest(`${s.t}: ${s.se.map(x=>`${x[0].toLowerCase()} jobs ${x[1]>0?"up":"down"} ${Math.abs(Math.round(x[1]))}% against other states`).join("; ")}.`);
   const good=s.iss.includes("hou")?-dh:s.iss.includes("wel")?-dp:-du,w=cl(good*(s.iss.includes("hou")?4:s.iss.includes("wel")?.9:1.2),-4,4);
   const txt=`${s.t}, ${6} quarters on: unemployment ${sg(du)} points against the national trend, poverty ${sg(dp)}, housing costs ${sg(dh)}.`;
-  pub("review",+w.toFixed(1),`Voters weigh your ${s.t}: ${w>=0?"conditions improved":"conditions worsened"} since it passed`);digest(txt);if(Math.abs(w)>1)news(`How is ${s.t} working?`,txt)}}
+  s.w=+w.toFixed(1);pub("review",+w.toFixed(1),`Voters weigh your ${s.t}: ${w>=0?"conditions improved":"conditions worsened"} since it passed`);digest(txt);if(Math.abs(w)>1)news(`How is ${s.t} working?`,txt)}}
 function objTick(){if(G.n.q%4)return;for(const c of CHALL)for(const m of members(c)){if(m.P||!m.obj)continue;
   if(m.obj.k=="chair"&&G.cm[c]&&G.cm[c].some(x=>x.chair==m.id)){remember(m,"note",0,`became chair of a ${CHN[c]} committee`,0);m.obj={k:"policy",cat:m.cat,t:`is using the gavel to push ${CATS[m.cat]} reform`}}
   else if(m.obj.k=="higher"&&m.yrs>=12){m.obj={k:"safe",t:"has made peace with staying where they are"}}
