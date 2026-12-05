@@ -19,8 +19,8 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
     assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.stats.length,3);assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
     await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d});
    }
-   // Deliberately absent file: original fallback must survive. Do not modify real assets.
-   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest did not preserve vector fallback");
+   // A missing asset must leave a mature neutral surface, not rejected illustration.
+   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
    // Actual portrait assets: preserve their resolved identity and use real, filterable chamber members.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;PCH="SH";PPF="all";PRF="all";PSORT="role";PQ="";tab="People";render()});
    const initial=await page.evaluate(()=>({count:members("SH").filter(m=>!m.P).length,visible:[...document.querySelectorAll(".person-card")].map(e=>({id:+e.dataset.person,src:e.querySelector("img.pt")?.getAttribute("src"),expected:pfFile(who(+e.dataset.person))})),state:saveText()}));
