@@ -89,6 +89,16 @@ function choicesFor(obs,blocked,attempt){
  .sort((a,b)=>Number(WORK.test(b.name)||ELECT.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||ELECT.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible)).slice(0,attempt===1?40:24)
  .map(c=>({id:c.id,tag:c.tag,type:c.type,name:c.name.slice(0,100),...(c.value&&["input","textarea","select"].includes(c.tag)?{value:c.value.slice(0,100)}:{}),...(c.selected?{selected:c.selected}:{}),...(c.options?{options:c.options.slice(0,12).map(o=>({value:o.value.slice(0,80),label:o.label.slice(0,80)}))}:{})}));
 }
+// Failed clicks may scroll the page without actually firing the handler. Suppress the
+// same named control briefly across those changed viewport fingerprints.
+function recentFailedChoices(obs,history){
+ const recent=history.filter(h=>h.action).slice(-4),keys=new Set();
+ for(const h of recent){
+  if(h.action.kind!=="click"||!h.result?.startsWith("action failed:")||h.beforeCareer?.quarter!==obs.career?.quarter||!h.control)continue;
+  for(const c of obs.controls)if(c.name===h.control&&(!h.handler||c.handler===h.handler))keys.add(actionKey({kind:"click",id:c.id,value:""}));
+ }
+ return [...keys];
+}
 function recoveryChoice(obs,blocked){
  // Only known ordinary navigation, never an arbitrary political decision or state mutation.
  const available=choicesFor(obs,blocked,2);
@@ -234,7 +244,7 @@ async function run(o){
    if(stopped()){report.state="stopped";break}
    progress("Step "+i+"/"+o.steps+": observing game",{step:i});
    const name=String(i).padStart(3,"0"),obs=await observe(page);obs.controls=obs.controls.slice(0,65);
-   const beforeState=fingerprint(obs),blocked=blockedActions(history,beforeState);
+   const beforeState=fingerprint(obs),blocked=[...new Set([...blockedActions(history,beforeState),...recentFailedChoices(obs,history)])];
    if(obs.career){report.careerStarted=true;report.currentCareer=obs.career;}
    await page.screenshot({path:path.join(out,name+".png")});
    const png=await page.screenshot({type:"jpeg",quality:65});
@@ -242,6 +252,12 @@ async function run(o){
    let a,metrics,source="model";
    if(o.setup==="guided"){a=politicalAssist(obs,history,blocked);if(a){source="scripted-assist";report.assistedActions=(report.assistedActions||0)+1;console.log(a.reason)}}
    const last=history.filter(h=>h.action).slice(-12);
+   const failures=last.slice(-3);
+   if(failures.length===3&&failures.every(h=>h.result?.startsWith("action failed:"))){
+    a=recoveryChoice(obs,blocked);
+    if(a){source="recovery";report.recoveryActions=(report.recoveryActions||0)+1;console.log("Actionability recovery:",a.reason)}
+    else{report.state="stalled";report.failure="No safe navigation alternative after repeated browser failures";break}
+   }
    if(!a&&last.length===12&&new Set(last.flatMap(h=>[h.beforeState,h.afterState])).size<=3){a=recoveryChoice(obs,blocked);if(a){source="recovery";report.recoveryActions=(report.recoveryActions||0)+1;console.log("Cycle recovery:",a.reason)}else{report.state="stalled";report.failure="Repeated cycle without safe navigation alternative";break}}
    for(let attempt=1;attempt<=3&&!stopped()&&!a;attempt++){
     const started=Date.now();progress("Step "+i+": local model thinking (attempt "+attempt+")");
@@ -275,7 +291,7 @@ async function run(o){
     else if(a.kind==="key")await page.keyboard.press(a.value);
     else if(a.kind==="note")result="unverified observation recorded";
     else if(a.kind==="done")result="model stopped; goal not independently verified";
-   }catch(e){result="action failed: "+String(e).slice(0,500)}
+   }catch(e){result="action failed: "+String(e).slice(0,4000)}
    await page.waitForTimeout(250);
    const after=await observe(page);after.controls=after.controls.slice(0,65);
    const afterState=fingerprint(after),observedChange=beforeState!==afterState,chosenControl=obs.controls.find(c=>c.id===a.id),control=chosenControl?.name||null;
@@ -292,7 +308,7 @@ async function run(o){
    console.log(name,a.kind,control||a.reason,result,observedChange?"visible state changed":"visible state unchanged");save();
    if(a.kind==="done"){report.state="model-stopped";break}
    const recent=history.filter(x=>x.action).slice(-4);
-   if(recent.length===4&&recent.every(x=>x.result.startsWith("action failed:"))){throw Error("Four consecutive browser failures; stopped instead of looping.")}
+   if(recent.length===4&&recent.every(x=>x.result.startsWith("action failed:"))){report.state="stalled";report.failure="Four consecutive browser failures including recovery; stopped instead of looping.";break}
    if(i===o.steps)report.state="step-budget-reached";
    if(i===1||Date.now()-lastPublish>=90000)queueReport();
   }
@@ -347,6 +363,10 @@ function selfTest(){
  assert.throws(()=>decodeReply({message:{content:'{"kind":"scroll","id":0,"value":"left"}'}},ids),/Unsupported scroll direction/);
  assert.deepEqual(blockedActions([{...h,result:"action failed: timeout"}],state),[actionKey(a)]);
  assert.equal(controlSupports({tag:"input",type:"range"},"fill"),false);
+ const failed={action:{kind:"click",id:1,value:""},control:"Speak at the public meeting (1 slot)",handler:"sxDo",beforeCareer:{quarter:7},result:"action failed: timeout"};
+ const changedView={career:{quarter:7},controls:[{id:9,name:failed.control,handler:"sxDo"},{id:10,name:"Office"}]};
+ assert.deepEqual(recentFailedChoices(changedView,[failed]),[actionKey({kind:"click",id:9,value:""})]);
+ assert.deepEqual(recentFailedChoices({...changedView,career:{quarter:8}},[failed]),[]);
  assert.equal(controlSupports({tag:"select"},"select"),true);
  const citizen={...sample,career:{office:"Private citizen",quarter:2},controls:[{id:7,tag:"button",name:"Knock doors in your district (1 slot)"},{id:8,tag:"button",name:"Advance a quarter"}]};
  const navigation=Array.from({length:10},()=>({action:{kind:"scroll"},control:null}));
@@ -355,7 +375,7 @@ function selfTest(){
  assert.equal(politicalAssist({...citizen,career:{office:"Governor"}},navigation,[]),null);
  assert.equal(politicalAssist(citizen,navigation,[actionKey({kind:"click",id:7,value:""})]).id,8);
  assert.equal(politicalAssist(citizen,[...navigation.slice(1),{action:{kind:"click"},beforeCareer:{quarter:1},afterCareer:{quarter:2}}],[]),null);
- console.log("44 local playtester validation and political assistance checks passed.");
+ console.log("49 local playtester validation and political assistance checks passed.");
 }
 if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else run(o).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
-module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports};
+module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices};
