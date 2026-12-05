@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 22
       - run: node tools/qa/local-vision-playtest.js --self-test
+      - run: node tools/qa/local-vision-report.js --self-test
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install chromium
       - run: node tools/qa/local-vision-smoke.js
