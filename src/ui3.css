@@ -169,3 +169,34 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
  .shell>.main{padding-bottom:130px}
  html{scroll-padding-bottom:130px}
 }
+
+/* Gameplay-first visual upgrade. All data comes from the original simulation. */
+.shell .command-office{position:relative;isolation:isolate;overflow:hidden;border:1px solid #3f4b59;border-radius:8px;background:#111923;margin:0 0 16px;min-height:210px}
+.command-office>svg.bgs{position:absolute;inset:0;width:100%;height:100%;opacity:.5;z-index:-2}
+.command-office:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101720 0%,#101720ed 38%,#101720a8 100%)}
+.command-office-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:24px;padding:22px}
+.command-identity{display:flex;align-items:center;gap:20px;min-width:0}
+.command-portrait{flex:none;line-height:0}.command-portrait .pt{width:126px;height:158px;object-fit:cover;object-position:50% 22%;border:1px solid #bda273;border-radius:5px;box-shadow:0 4px 15px #0006}
+.command-identity>div:last-child{min-width:0}.command-identity h2{font:600 clamp(25px,3vw,40px)/1.08 var(--serif);color:#f3ede2;margin:6px 0;overflow-wrap:anywhere}
+.command-kicker,.command-brief small{display:block;color:#d0b781;font-size:12px;letter-spacing:.055em;font-weight:600}
+.command-identity p{color:#cdd5df;margin:8px 0;line-height:1.4}.command-aff{color:#dce0e6}
+.command-brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.command-stat{background:#111923dd;border:1px solid #46505c;border-radius:5px;padding:12px;min-width:0}
+.command-stat small{color:#c5ceda;letter-spacing:0;line-height:1.3;min-height:32px}.command-stat strong{font:600 clamp(22px,2.3vw,34px)/1.25 var(--serif);color:#f1e8d4;display:block;margin-top:4px}
+.command-next{grid-column:1/-1;border-top:1px solid #46505c;padding:10px 3px 0;color:#e5e8ed}.command-next b{display:block;margin-top:4px;overflow-wrap:anywhere}
+.office-priorities{border-top:2px solid #b79b66}.office-performance h3{margin-bottom:12px}
+.shell img.pt.pf,.shell svg.pt{border:1px solid #655d51;border-radius:5px;box-shadow:0 2px 5px #0004}
+.shell img.pt.pf.sq,.shell svg.pt.sq{border-radius:5px;aspect-ratio:1}
+.shell .top .who img.pt.sq,.shell .top .who svg.pt.sq{width:42px;height:42px}
+.shell .command-portrait .pt{border-color:#bda273}
+.election-pres.nbox{width:min(1180px,100%);padding:20px 24px;border:1px solid #a68b5d;background:#111923}
+.election-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.65fr) minmax(0,1fr);gap:10px;align-items:stretch;margin:14px 0}
+.election-score{padding:12px 16px;border:1px solid #536276;border-radius:5px;text-align:center;background:#19283b;min-width:0}
+.election-score.rep{background:#38242a;border-color:#81565a}.election-score small{display:block;color:#f1eae0;font-weight:600;overflow-wrap:anywhere}
+.election-score strong{font:600 clamp(36px,5vw,64px)/1.12 var(--serif);display:block;color:#eff3f8}.election-score.rep strong{color:#f8e8e5}.election-score span{color:#cdd5df;font-size:12px}
+.election-target{display:grid;align-content:center;text-align:center;gap:3px;color:#d7be8a}.election-target b{font:600 20px var(--serif)}
+.election-map-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(220px,1fr);gap:20px;align-items:start}
+.election-map{min-width:0}.election-map svg{max-width:100%;height:auto}.election-battleground{border:1px solid #384757;background:#19212d;padding:12px;border-radius:5px;min-width:0}
+.election-state{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:8px 0;border-top:1px solid #394657;margin-top:5px}.election-state small{grid-column:1/-1;color:#c5cdd9}.election-state .party-d{color:#85b5ff}.election-state .party-r{color:#f59a91}.election-state .party-i{color:#e5c17e}
+@media(max-width:1000px){.command-office-inner{grid-template-columns:1fr;gap:16px}.election-map-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.command-office-inner{padding:14px;gap:14px}.command-identity{gap:12px}.command-portrait .pt{width:78px;height:98px}.command-identity h2{font-size:24px}.command-kicker{font-size:11px}.command-brief{gap:6px}.command-stat{padding:8px 6px}.command-stat small{font-size:11px;min-height:30px}.command-stat strong{font-size:21px}.election-pres.nbox{padding:12px}.election-scoreboard{grid-template-columns:minmax(0,1fr) minmax(60px,.55fr) minmax(0,1fr);gap:5px}.election-score{padding:8px 5px}.election-score strong{font-size:34px}.election-target b{font-size:14px}.election-target small{font-size:10px}.night{padding:8px;align-items:start}}
