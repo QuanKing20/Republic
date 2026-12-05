@@ -84,11 +84,14 @@ class Bot {
     }
     return n;
   }
-  /** raise money and collect petition signatures until the office's ballot-access requirement is met; returns {ready, why} */
+  /** do what the game itself says is missing for ballot access (petition signatures, filing fee) until `legal(key).ok`; returns {ready, bad}.
+   *  Readiness is asked of the game (legal/balRoute): signature counts live in different places for a State House seat (G.me.gr.sig) and other offices (G.me.pet). */
   prepare(key) {
-    return this.call("prepare", `(()=>{const b=balOf(G.home,${JSON.stringify(key)}),r={fee:b.fee||0,sig:b.sig||0};
-      let guard=0;while(G.cap>=1&&guard++<4){if(b.sig&&((G.me.pet||{})[${JSON.stringify(key)}]||0)<b.sig){balDrive(${JSON.stringify(key)});continue}if(b.fee&&G.cash<b.fee){fund();continue}break}
-      r.ready=(b.sig&&((G.me.pet||{})[${JSON.stringify(key)}]||0)>=b.sig)||(b.fee&&G.cash>=b.fee)||(!b.sig&&!b.fee);return r})()`);
+    return this.call("prepare", `(()=>{const K=${JSON.stringify(key)};let guard=0,l=legal(K);
+      while(!l.ok&&G.cap>=1&&guard++<4){const r=balRoute(K),b=r&&r.b||{};
+        if(b.fee&&G.cash<b.fee&&(!b.sig||(r.have||0)>=b.sig*0.8||G.cash>=b.fee*0.5)){fund()}else if(b.sig&&!r.ok){balDrive(K)}else if(b.fee&&G.cash<b.fee){fund()}else break;
+        l=legal(K)}
+      return{ready:!!l.ok,bad:l.items.filter(i=>!i.ok).map(i=>i.t)}})()`);
   }
   /** run for the next office up the ladder if legally open now */
   climb(order = ["pres", "gov", "uss", "ush", "ss", "seat"]) {

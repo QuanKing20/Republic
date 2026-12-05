@@ -47,14 +47,15 @@ class Planner {
   // ---------------------------------------------------------------- layer 1: strategy
   chooseGoal(o) {
     const ks = NEXT[o.off] || []; let best = null;
+    if (o.camp && ks.includes(o.camp.k) && o.rungs[o.camp.k]) { const k = o.camp.k, r = o.rungs[k], pl = plan(this.facts(r, o, k), this.cost(r, o)); return { k, score: 99, pl, bl: blocker(r), committed: true }; } // a declared candidate keeps running
     for (const k of ks) { const r = o.rungs[k]; if (!r) continue; const bl = blocker(r);
       if (bl === "AGE" || bl === "TERM_LIMIT" || bl === "ELIGIBILITY" || bl === "RESIDENCY") continue; // cannot be fixed by effort
-      const facts = this.facts(r, o), pl = plan(facts, this.cost(r, o)); if (!isFinite(pl.quarters)) continue;
+      const facts = this.facts(r, o, k), pl = plan(facts, this.cost(r, o)); if (!isFinite(pl.quarters)) continue;
       const value = RANK[k] * (0.3 + Math.min(1, r.v + 0.2)), score = value / (pl.quarters + 3) + (this.goal === k ? 0.08 : 0); // persistence: switching goals must be clearly better
       if (!best || score > best.score) best = { k, score, pl, bl }; }
     return best;
   }
-  facts(r, o) { const bad = r.items.filter(i => !i.ok); return { elig: !r.elig && !bad.some(i => /age|resident|citizen/i.test(i.t)), window: r.ok && o.fo, ballot: !bad.some(i => /signature|fee/i.test(i.t)), viable: r.v >= 0.65, declared: !!(o.camp && o.camp.k && false) }; }
+  facts(r, o, k) { const bad = r.items.filter(i => !i.ok); return { elig: !r.elig && !bad.some(i => /age|resident|citizen/i.test(i.t)), window: r.ok && o.fo, ballot: !bad.some(i => /signature|fee/i.test(i.t)), viable: r.v >= 0.65, declared: !!(o.camp && o.camp.k === k && !(k === "seat" && o.off >= 0)) }; }
   cost(r, o) { const bad = r.items.filter(i => !i.ok), gap = bad.length ? 1 + Math.floor(bad.length * 1.5) : 0; return { build: Math.max(0, Math.ceil((0.65 - r.v) / Math.max(0.01, this.rate.viab))), gather: gap, wait: windowWait(r, o) }; }
   // ---------------------------------------------------------------- layer 2: tactics
   candidates(o, goal) {
