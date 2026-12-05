@@ -29,9 +29,9 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
    assert.deepEqual(meeting.visible,meeting.opts);assert.ok(meeting.portrait&&meeting.lines&&meeting.transcript);assert.ok(meeting.right<=meeting.viewport+1);assert.equal(meeting.bill,"Education opportunity bill");
    const beforeMeeting=await page.evaluate(()=>saveText());await page.evaluate(()=>render());assert.equal(await page.evaluate(()=>saveText()),beforeMeeting,"rendering negotiation changed save");
    await room.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,width+"-negotiation.png")});
-   const counter=room.getByRole("button",{name:"Counteroffer…",exact:true});
+   const counter=room.locator("button[onclick=\"cvAct('counter')\"]");
    let counterTested=false;
-   if(await counter.count()){await counter.click();assert.equal(await page.evaluate(()=>G.cv.pick),1);await room.getByRole("button",{name:"Back",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv.pick),0);counterTested=true}
+   if(await counter.count()){await counter.click();assert.equal(await page.evaluate(()=>G.cv.pick),1);await room.locator("button[onclick=\"cvAct('back')\"]").click();assert.equal(await page.evaluate(()=>G.cv.pick),0);counterTested=true}
    await room.getByRole("button",{name:"End meeting",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv),null);assert.equal(await room.count(),0);
    report.push({width,case:"negotiation",lines:meeting.lines,options:meeting.opts.length,counterTested,closed:true});
    // Controlled scenario selection, real handlers: find a colleague whose actual bill
@@ -41,12 +41,12 @@ const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","ga
     if(!candidate)return null;G.foc=b.id;talk(candidate.id,b.id);return {id:candidate.id,options:G.cv?.opts.map(o=>o.id)||[]}
    });
    assert.ok(target&&target.options.includes("counter"),"fixture did not reach an actual counteroffer");
-   await room.getByRole("button",{name:"Counteroffer…",exact:true}).click();
+   await room.locator("button[onclick=\"cvAct('counter')\"]").click();
    const offers=await page.evaluate(()=>({pick:G.cv.pick,count:G.cv.fx.length,visible:[...document.querySelectorAll(".meeting-offers button")].length,lines:G.cv.lines.length}));
    assert.equal(offers.pick,1);assert.ok(offers.count>0);assert.equal(offers.visible,offers.count);
    await room.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,width+"-counteroffer.png")});
-   await room.getByRole("button",{name:"Back",exact:true}).click();assert.equal(await page.evaluate(()=>G.cv.pick),0);
-   await room.getByRole("button",{name:"Counteroffer…",exact:true}).click();
+   await room.locator("button[onclick=\"cvAct('back')\"]").click();assert.equal(await page.evaluate(()=>G.cv.pick),0);
+   await room.locator("button[onclick=\"cvAct('counter')\"]").click();
    await room.getByRole("button",{name:"Offer",exact:true}).first().click();
    const outcome=await page.evaluate(()=>({lines:G.cv.lines.length,pick:G.cv.pick,options:G.cv.opts.length,answer:G.cv.lines.at(-1)}));
    assert.ok(outcome.lines>offers.lines,"offer did not generate actual dialogue");
