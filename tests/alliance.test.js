@@ -74,7 +74,7 @@ test("allies endorse a run for higher office: the slate is made of colleagues wh
   const g = game(60);
   const r = J(g, `const M=members('SH').filter(m=>!m.P&&m.p==G.me.p).slice(0,6);M.forEach(m=>remember(m,'ally',25,'worked together',0));const x=members('SH').find(m=>!m.P&&m.p!=G.me.p);remember(x,'ally',30,'worked together',0);
    const C={},s={end:0};const out=wrSlate(C,s);G.me.al=G.me.al||{xp:0,mt:null,pr:[],cs:[],mq:-9};const C2={},s2={end:0};const out2=wrSlate(C2,s2);return{n:out.length,end:s.end,n2:out2.length,end2:s2.end,xe:C2.xe||[],ae:C2.ae||[]}`);
-  assert.equal(r.n, 0, "no alliances recorded, no slate"); assert.ok(r.n2 >= 3, "allies speak for you"); assert.ok(r.end2 > 0 && r.end2 <= .8); assert.equal(r.xe.length, 1, "one cross-party endorser");
+  assert.equal(r.n, 0, "no alliances recorded, no slate"); assert.ok(r.n2 >= 3, "allies speak for you"); assert.equal(r.end2, .9, "five allies and a cross-party friend hit the cap"); assert.equal(r.xe.length, 1, "one cross-party endorser");
 });
 test("the screens render: the Working relationships card and the co-sponsor panel show real state and escape names", () => {
   const g = game(61);
@@ -101,4 +101,38 @@ test("winning an executive office installs the player themself, not a partial co
   assert.equal(r.a.me, true, "G.gov is the player"); assert.equal(r.a.off, 1); assert.equal(r.a.gn, 1); assert.ok(r.a.keys > 20, "the whole record: " + r.a.keys); assert.equal(r.again.me, true); assert.equal(r.again.tm, 2); assert.equal(r.again.gn, 2);
   const t = g.run("saveText()"); const ok = g.run("loadText(" + JSON.stringify(t) + ")"); assert.equal(ok, true);
   assert.equal(g.run("saveText()"), t, "a saved game reloads byte-identically: there is nothing for the loader to repair");
+});
+test("serving together leaves a lasting bond: leaving a chamber converts working ties into long-lived memories (the 84 -> 5 -> 0 collapse)", () => {
+  const g = game(63);
+  const r = J(g, `const M=members('SH').filter(m=>!m.P);const warm=M.slice(0,10);warm.forEach(m=>remember(m,'vote',14,'voted together',0));const cold=M[20];
+   G.off=0;svTick();const before=warm.map(relPeek);G.off=4;G.me.sv.pc='SH';svTick();const after=warm.map(relPeek);
+   const bondsN=warm.filter(m=>m.mem.some(e=>e.k=='bond')).length;const cb=cold.mem.some(e=>e.k=='bond');
+   const L=m=>{G.n.q+=40;const v=relPeek(m);G.n.q-=40;return v};const later=warm.map(L);
+   return{before,after,bondsN,cb,later,ally:warm.filter(m=>L(m)>=8).length}`);
+  assert.equal(r.bondsN, 10, "everyone with a working tie gets a bond"); assert.equal(r.cb, false, "strangers do not");
+  assert.ok(r.after.every((x, i) => x > r.before[i]), "the bond is added to the tie"); assert.ok(r.ally >= 8, "after ten years most are still supporters: " + r.ally + " " + r.later);
+  const plain = J(g, `const m=members('SH').filter(m=>!m.P)[25];remember(m,'vote',14,'voted together',0);G.n.q+=40;const v=relPeek(m);G.n.q-=40;return{v}`);
+  assert.ok(plain.v < 2, "without the bond the same tie is gone after ten years: " + plain.v);
+});
+test("a governor can keep the national network warm: ties list, call round and personal visits all take slots, saturate, and have cool-downs", () => {
+  const g = game(64);
+  const r = J(g, `G.off=1;G.cap=9;const T0=wrTies();const m=T0[0]&&T0[0].m;const gv=Object.keys(G.sx.gv).slice(0,4).map(s=>who(G.sx.gv[s]));gv.forEach(x=>remember(x,'ally',12,'x',0));members('USS').filter(x=>!x.P).slice(0,5).forEach(x=>remember(x,'bond',10,'x',0));
+   const T=wrTies();const top=T[0].m,r0=relPeek(top);const c0=G.cap;wrReach(top.id);const r1=relPeek(top);const c1=G.cap;wrReach(top.id);const same=G.cap==c1;
+   const rr=relPeek(T[1].m);wrRound();const afterRound=G.cap;wrRound();const twice=G.cap==afterRound;
+   return{n:T.length,roles:[...new Set(T.map(x=>x.role))],gain:r1-r0,cost:c0-c1,same,roundCost:c1-afterRound,twice,gov:T.filter(x=>x.role=='gov').length,ldr:T.filter(x=>x.role=='ldr').length}`);
+  assert.ok(r.n >= 6); assert.ok(r.gain > 0 && r.cost == 1, "a visit costs a slot and warms the tie: " + JSON.stringify(r)); assert.equal(r.same, true, "no second visit within a year"); assert.equal(r.roundCost, 1); assert.equal(r.twice, true); assert.ok(r.gov >= 3, "other governors are part of the network");
+});
+test("executives get network opportunities (they never received any): summit, delegation meeting, an old colleague asks for a campaign appearance; each has a real cost and effect", () => {
+  const g = game(65);
+  const r = J(g, `G.off=1;G.cap=9;const seen={};for(let q=0;q<60;q++){G.n.q+=1;G.inbox=G.inbox.filter(x=>x.st!='open'||!x.sub);wrAsk();for(const it of G.inbox.filter(i=>i.st=='open'&&['summit','deleg','stump'].includes(i.sub)))seen[it.sub]=(seen[it.sub]||0)+1}
+   const items=G.inbox.filter(i=>i.st=='open'&&['summit','deleg','stump'].includes(i.sub));return{seen,n:items.length}`);
+  assert.ok(Object.keys(r.seen).length >= 2, "a governor is offered more than one kind of opportunity: " + JSON.stringify(r.seen));
+  const a = J(g, `G.off=1;G.cap=9;G.inbox=[];G.n.q+=7;Object.keys(G.sx.gv).slice(0,4).forEach(k=>remember(who(G.sx.gv[k]),'ally',9,'x',0));const T=wrTies().filter(x=>x.role=='gov'||x.role=='ldr');post('ask',{key:'smx',sub:'summit',t:'t',body:'b',opts:[{id:'yes',l:'y'},{id:'no',l:'n'}]});const it=G.inbox.find(i=>i.sub=='summit'&&i.st=='open');const c0=G.cap;const before=T.map(x=>relPeek(x.m));inboxAct(it.id,'yes');return{cap:c0-G.cap,st:it.st,gain:T.slice(0,5).map((x,i)=>relPeek(x.m)-before[i]).filter(x=>x>0).length}`);
+  assert.equal(a.cap, 1); assert.equal(a.st, "done"); assert.ok(a.gain >= 1, "attending warms real ties");
+});
+test("the endorsement slate draws on every chamber and the governors, not only the chamber you sit in (a governor running for president had none)", () => {
+  const g = game(66);
+  const r = J(g, `G.off=1;G.me.al={xp:0,mt:null,pr:[],cs:[],mq:-9};const sen=members('USS').filter(m=>!m.P&&m.p==G.me.p).slice(0,3);sen.forEach(m=>remember(m,'bond',14,'x',0));
+   const C={},s={end:0};const out=wrSlate(C,s);return{out,end:s.end,n:out.length}`);
+  assert.ok(r.n >= 3, "senators and others speak for a governor: " + JSON.stringify(r)); assert.ok(r.end > 0 && r.end <= .9);
 });

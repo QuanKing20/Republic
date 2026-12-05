@@ -3,14 +3,14 @@
 // Everything here acts through remember() (dated, decaying memories read by V()), the vote model and the contest terms; there is no flat bonus.
 // State is the optional `G.me.al` (alliances) and `G.me.sv` (service record): older saves create them on first use, so SAVE_VER does not change.
 // Rendering helpers (`svPeek`, `cosCands`, `mtCands`) only read state; they create nothing and use no random numbers.
-HL.ally=40;HL.mentor=40; // a shared law or a mentor's sponsorship is remembered for years; ordinary favors are not
+HL.ally=40;HL.mentor=40;HL.bond=80; // a shared law or a mentor's sponsorship is remembered for years; ordinary favors are not
 const COSMAX=4,wrS=()=>{const me=G.me;return me.al||(me.al={xp:0,mt:null,pr:[],cs:[],mq:-9})};
 // ---- service: cumulative public service (G.yrs, never reset) against the current uninterrupted stint (seniority)
 function svRec(){const me=G.me;if(!me.sv){const run=G.off>=0?Math.round((me.yrs||0)*4):0;me.sv={tot:Math.round((G.yrs||0)*4),run,gap:0,lq:null,d:me.lost||0}}return me.sv}
 function svPeek(){const s=G.me.sv||{tot:Math.round((G.yrs||0)*4),run:G.off>=0?Math.round((G.me.yrs||0)*4):0,gap:0,lq:null,d:G.me.lost||0};return{tot:s.tot/4,run:s.run/4,gap:s.gap,lq:s.lq,d:s.d||0}}
 // the recognition a former officeholder keeps: it fades but is not erased
 function svFloor(s){return s.tot>0?Math.min(38,5+.4*s.tot)*Math.pow(.96,s.gap):0}
-function svTick(){const s=svRec(),me=G.me;
+function svTick(){const s=svRec(),me=G.me,pc=G.off>=0&&[0,3,4,5].includes(G.off)?pch():null;if(s.pc&&s.pc!=pc)wrBonds(s.pc);s.pc=pc;
  if(G.off>=0){s.tot++;s.run++;s.gap=0;if([0,3,4,5].includes(G.off))me.yrs=+(s.run/4).toFixed(2)}
  else{if(s.run>0){s.lq=G.n.q;s.run=0;s.d=(me.lost||0);me.yrs=0;pchron(`Left office after ${(G.yrs||0).toFixed(0)} year${Math.round(G.yrs||0)==1?"":"s"} in public life`)}s.gap++;const f=svFloor(s);if(f>(me.nid||0))me.nid=+f.toFixed(1)}}
 const defeatFade=()=>{const s=G.me.sv;if(!s||s.lq==null||G.off>=0&&s.run>4)return 0;return Math.max(0,1-(G.n.q-s.lq)/12)};
@@ -75,13 +75,13 @@ function wrTick(){const me=G.me,A=me.al;if(A)A.xp=+(A.xp*.985).toFixed(2);if(G.o
  if((me.yrs||0)>=6&&((A&&A.pr)||[]).length<2&&G.n.q%2==0&&hn(me.id||1,G.n.q+211)<.25){const ch=pch(),c=members(ch).filter(m=>!m.P&&m.p==me.p&&(m.yrs||0)<=3&&!((A&&A.pr)||[]).includes(m.id)&&Math.abs(m.ideo-me.ideo)<.5&&!G.inbox.some(i=>i.mid==m.id&&i.sub=="mentee")).sort((a,b)=>a.id-b.id)[0];
   if(c)post("ask",{key:"mn"+c.id,mid:c.id,sub:"mentee",t:`${c.nm} asks you for guidance`,body:`${c.nm} (${c.p}), in their first years in the ${CHN[ch]}, wants to learn from you how the place works. Taking them on costs you a slot; they will remember who gave them a start.`,why:"Mentoring builds a lasting tie that outlasts most favors, and a protégé votes with people who helped them.",dl:3,opts:[{id:"yes",l:"Take them on (1 slot)"},{id:"no",l:"Decline"}],pri:1})}}
 // ---- the campaign: allies endorse a run for higher office
-function wrSlate(C,s){const me=G.me,A=me.al;if(!A)return[];const ch=pch(),out=[];if(!ch)return out;let t=0;
- const list=members(ch).filter(m=>!m.P&&m.p==me.p&&relPeek(m)>=20).sort((a,b)=>relPeek(b)-relPeek(a)).slice(0,4);
+function wrSlate(C,s){const me=G.me,A=me.al;if(!A)return[];const out=[];let t=0;
+ const T=wrTies().filter(x=>x.m.p==me.p&&x.r>=12).slice(0,5),list=T.map(x=>x.m);
  if(A.mt){const m=who(A.mt.id);if(m&&!m.P&&relPeek(m)>=5&&!list.includes(m))list.unshift(m)}
- for(const m of list){const v=A.mt&&A.mt.id==m.id?.3:.12+.002*Math.min(40,relPeek(m));t+=v;out.push(m.nm)}
- const x=members(ch).filter(m=>!m.P&&m.p!=me.p&&relPeek(m)>=25).sort((a,b)=>relPeek(b)-relPeek(a))[0];
- if(x){t+=.18;out.push(`${x.nm} (${x.p})`);C.xe=(C.xe||[]).concat(x.id)}
- t=Math.min(.8,t);if(t>0){s.end=Math.min(3,(s.end||0)+t);C.ae=out;digest(`Colleagues who will speak for you in this race: ${out.join(", ")}.`)}return out}
+ for(const m of list){const role=(T.find(x=>x.m===m)||{}).role,v=(A.mt&&A.mt.id==m.id?.3:.12+.002*Math.min(40,relPeek(m)))*(role=="gov"||role=="sen"||role=="ldr"?1.3:1);t+=v;out.push(m.nm)}
+ const x=wrTies().filter(y=>y.m.p!=me.p&&y.r>=18)[0];
+ if(x){t+=.18;out.push(`${x.m.nm} (${x.m.p})`);C.xe=(C.xe||[]).concat(x.m.id)}
+ t=Math.min(.9,t);if(t>0){s.end=Math.min(3,(s.end||0)+t);C.ae=out;digest(`Colleagues who will speak for you in this race: ${out.join(", ")}.`)}return out}
 // ---- contest terms (shown after the race with the other reasons): cross-party record and a recent defeat
 function wrTerms(C,s1){const A=G.me.al,k=C.k,ex=[];const xp=A?cl(A.xp,0,6):0;
  if(xp>0){const gen=C.ph!="prim",wide=k=="gov"||k=="pres"||Math.abs(C.dl||0)<12,v=gen?xp*.12*(wide?1:.5):-xp*.05*(Math.abs(C.dl||0)>8?1:.4);ex.push(["Record of working across party lines",s1*v])}
@@ -102,5 +102,49 @@ function wrCard(){if(!G.me||G.off==null)return"";const me=G.me,A=me.al||{xp:0,pr
  if(mt)rows.push(`<div class="row n"><span><b>Mentor:</b> ${PB(mt.p)} <button class="lnk" onclick="openPro(${mt.id})">${esc(mt.nm)}</button> <small class="m">${relLbl(mt)} · ${A.mt.n} meeting${A.mt.n==1?"":"s"}${A.mt.in&&A.mt.in.length?` · has vouched for you with ${A.mt.in.length} colleague${A.mt.in.length==1?"":"s"}`:""}</small><br><small class="m">Each meeting takes a slot. Every second one, they make a call for you to a leader or senior colleague who does not know you yet.</small></span><button class="s" onclick="mtMeet()" ${A.mt.mq==G.n.q?"disabled":""}>${A.mt.mq==G.n.q?"Met this quarter":"Meet (1 slot)"}</button></div>`);
  else if(G.off>=0)rows.push(`<div class="row n"><span><b>Mentor:</b> <small class="m">none. A senior member of your party can teach you how the chamber works and vouch for you, and will speak for you if you run for higher office. They want to see you deliver first.</small></span></div>${cands.map(c=>`<div class="row"><span>${PB(c.m.p)} <button class="lnk" onclick="openPro(${c.m.id})">${esc(c.m.nm)}</button> <small class="m">${c.m.yrs} years · ${relLbl(c.m)} · ${mtP(c.m)>=.5?"may well say yes":mtP(c.m)>=.3?"could go either way":"unlikely yet"}</small></span><button class="s" onclick="mtAsk(${c.m.id})">Ask (1 slot)</button></div>`).join("")}`);
  const pr=(A.pr||[]).map(who).filter(m=>m&&!m.P);if(pr.length)rows.push(`<div class="row n"><span><b>Protégés:</b> ${pr.map(m=>`${PB(m.p)} <button class="lnk" onclick="openPro(${m.id})">${esc(m.nm)}</button>`).join(", ")}</span></div>`);
+ if(G.off>=0){const T=wrTies().slice(0,5);if(T.length)rows.push(`<div class="row n"><span><b>Your network</b> <small class="m">(${wrTies().length} colleagues across the chambers and the governors' offices you could call on; ties you do not renew fade, though years of serving together leave a lasting bond)</small></span><button class="s" onclick="wrRound()" ${A.rd==G.n.q?"disabled":""}>${A.rd==G.n.q?"Called this quarter":"Call round (1 slot)"}</button></div>${T.map(x=>`<div class="row"><span>${PB(x.m.p)} <button class="lnk" onclick="openPro(${x.m.id})">${esc(x.m.nm)}</button> <small class="m">${esc(ROLEN[x.role]||FNAME(x.m.fac))}${x.m.st?" · "+x.m.st:""} · ${relLbl(x.m)}${x.lt?" · lasting bond":""}</small></span><button class="s" onclick="wrReach(${x.m.id})" ${x.cool?"disabled":""}>${x.cool?"In touch":"Spend time (1 slot)"}</button></div>`).join("")}`)}
  const x=cl(A.xp||0,0,6);rows.push(`<div class="row n"><span><b>Record of working across party lines:</b> <small class="m">${x<.5?"none yet":x<2?"a few joint bills":x<4?"an established record":"a well-known bridge-builder"}. It helps in competitive general elections and is held against you in partisan primaries; it fades slowly if not renewed.</small></span></div>`);
  return`<div class="c"><h3>${ic("people",14)} Working relationships</h3>${rows.join("")}</div>`}
+
+// ---- lasting ties and the national network (independent playtest 01: supportive colleagues fell 84 -> 5 -> 0 within eight quarters of leaving Congress)
+// Cause, measured: ties made by voting and favors halve every 10-12 quarters, and a governor has no chamber to renew them in. Serving together leaves a bond that lasts
+// years; keeping a tie warm takes your time, and a governor or president can choose to spend it on the delegation, the party's governors and old colleagues who run for office.
+function wrBonds(ch){const out=[];for(const m of members(ch)){if(m.P)continue;const r=relPeek(m);if(r<12)continue;remember(m,"bond",+Math.min(20,r).toFixed(1),`served with you in the ${CHN[ch]}`,0);out.push(m.id)}
+ if(out.length)digest(`You leave the ${CHN[ch]}. ${out.length} colleague${out.length==1?"":"s"} you worked with will remember it for years.`);return out}
+// the people worth keeping: every chamber and the other governors, ranked by what they could do for you and how much attention the tie needs (read-only)
+function wrTies(){const me=G.me,A=me.al||{},seen=new Set(),out=[];
+ const push=(m,role)=>{if(!m||m.P||!m.id||seen.has(m.id))return;seen.add(m.id);const r=relPeek(m);if(r<5)return;
+  const rc=(A.rc||{})[m.id],cool=rc!=null&&G.n.q-rc<4,lt=(m.mem||[]).some(e=>e.k=="bond"||e.k=="ally"||e.k=="mentor");
+  out.push({m,r,role,cool,lt,s:r*.1+({gov:3,ldr:3,sen:2.5,chair:1.5}[role]||0)+(m.p==me.p?1:0)+(lt?1.5:0)-(cool?9:0)})};
+ for(const c of CHALL){const ld=G.ld[c];for(const m of members(c))push(m,ld&&(m.id==ld.lead||m.id==ld.min)?"ldr":c=="USS"?"sen":(G.cm[c]||[]).some(x=>x.chair==m.id)?"chair":"")}
+ for(const st in (G.sx&&G.sx.gv)||{})push(who(G.sx.gv[st]),"gov");
+ return out.sort((a,b)=>b.s-a.s||a.m.id-b.m.id)}
+const ROLEN={gov:"governor",ldr:"party leader",sen:"U.S. senator",chair:"committee chair"};
+function wrReach(mid){const m=who(mid),A=wrS();if(!m||m.P||G.off<0)return;A.rc=A.rc||{};
+ if(A.rc[mid]!=null&&G.n.q-A.rc[mid]<4){msg=`You were in touch with ${m.nm} recently; calling again so soon would feel forced.`;return render()}
+ if(m.rv&&relOf(m)<-30){msg=`${m.nm} will not take your call while the rivalry stands.`;return render()}
+ if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.rc[mid]=G.n.q;
+ const r=relOf(m),w=+(2.6*cl(1-r/45,.2,1)).toFixed(2);remember(m,"ally",w,"you made time for them",0);msg=`You spent an hour with ${m.nm}${r>=25?"; the friendship needs little more than that":"; the tie is warmer for it"}.`;render()}
+// one slot, three calls: the cheap way to keep a network warm, at about two-thirds of the effect of a personal visit
+function wrRound(){const A=wrS();if(G.off<0)return;if(A.rd==G.n.q){msg="You already made your round of calls this quarter.";return render()}
+ const L=wrTies().filter(x=>!x.cool&&!(x.m.rv&&x.r<-30)).slice(0,3);if(!L.length){msg="Nobody needs a call right now.";return render()}
+ if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;A.rd=G.n.q;A.rc=A.rc||{};
+ for(const x of L){A.rc[x.m.id]=G.n.q;remember(x.m,"ally",+(1.7*cl(1-x.r/45,.2,1)).toFixed(2),"you called to stay in touch",0)}
+ msg=`You spent the afternoon on the phone: ${L.map(x=>x.m.nm).join(", ")}.`;render()}
+// opportunities that arrive on their own: an old colleague asks you to appear with them, the party's governors meet, the delegation wants a meeting
+function wrAsk(){const me=G.me;if(G.off<0||hn(me.id||1,G.n.q+311)>.24||G.inbox.filter(i=>i.k=="ask"&&i.st=="open").length>=2)return;
+ const T=wrTies(),exec=G.off>=1&&G.off<=2,k=hn(me.id||1,G.n.q*3+7);
+ if(exec&&k<.35){if(G.inbox.some(i=>i.sub=="summit"&&i.st=="open")||G.n.q-(wrS().sm||-9)<6)return;const gv=T.filter(x=>x.role=="gov"||x.role=="ldr").length;
+  return post("ask",{key:"sm"+G.n.q,sub:"summit",t:exec&&G.off==2?"The party’s leaders meet at the national committee":"The party’s governors meet",body:`Your party’s ${G.off==2?"leaders":"governors"} and the national committee are gathering for two days. The sessions that matter happen over dinner. ${gv} of the people there already know you.`,why:"Staying away costs nothing now and is noticed later; a tie that is never renewed fades. Attending takes a slot.",dl:3,opts:[{id:"yes",l:"Attend (1 slot)"},{id:"no",l:"Send a deputy"}],pri:1})}
+ if(exec&&k<.6){const d=members("USH").concat(members("USS")).filter(m=>!m.P&&m.st==G.home&&relPeek(m)>=-5);if(d.length<2||G.n.q-(wrS().dg||-9)<6)return;
+  return post("ask",{key:"dg"+G.n.q,sub:"deleg",t:"Your congressional delegation asks for a meeting",body:`${d.length} members of Congress from ${sn(G.home)} want a working session on federal money and pending bills. Hosting them in the mansion is a courtesy that pays off the next time you need a vote or an endorsement.`,why:"Taking the meeting renews ties with the people who speak for your state in Washington. Declining costs nothing immediately.",dl:3,opts:[{id:"yes",l:"Host them (1 slot)"},{id:"no",l:"Decline"}],pri:1})}
+ const c=T.filter(x=>x.m.p==me.p&&x.r>=12&&!x.cool&&!G.inbox.some(i=>i.mid==x.m.id&&i.st=="open")&&typeof mdBest=="function"&&mdBest(x.m)&&(!pch()||chOf(x.m)!=pch())).sort((a,b)=>b.s-a.s)[0];
+ if(c)post("ask",{key:"st"+c.m.id,mid:c.m.id,sub:"stump",t:`${c.m.nm} asks you to campaign with them`,body:`${c.m.nm} (${c.m.p}), ${c.m.job||"an old colleague"}, is running for ${MDN[mdBest(c.m).k]||"higher office"} and wants you at their side. ${c.r>=30?"You are close.":"You have worked together."}`,why:"An appearance costs a slot and ties your name to theirs; they remember who showed up. A letter is the lighter way to help.",dl:3,opts:[{id:"yes",l:"Appear with them (1 slot)"},{id:"letter",l:"Send a letter of support"},{id:"no",l:"Decline"}],pri:1})}
+function wrAskAct(it,oid,m,done){const A=wrS();
+ if(it.sub=="stump"&&m){if(oid=="yes"){if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;remember(m,"ally",4,"you campaigned at their side",0);pub("press",.15,`You campaigned with ${m.nm}`);return done(`You appeared with ${m.nm}. They will not forget it.`)}
+  if(oid=="letter"){remember(m,"ally",1.4,"you wrote to support their campaign",0);return done("You sent a letter of support.")}
+  if(relPeek(m)>=10)remember(m,"slight",-.8,"you declined to campaign with them",0);return done("You declined.")}
+ if(it.sub=="summit"){A.sm=G.n.q;if(oid!="yes")return done("You sent a deputy; the dinners went on without you.");if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;
+  const L=wrTies().filter(x=>x.role=="gov"||x.role=="ldr"||x.m.p==G.me.p).slice(0,5);for(const x of L)remember(x.m,"ally",+(2.4*cl(1-x.r/45,.25,1)).toFixed(2),"you met at the party’s gathering",0);return done(`You spent two days with the party. ${L.length} people you already knew now know you better.`)}
+ if(it.sub=="deleg"){A.dg=G.n.q;if(oid!="yes")return done("You declined.");if(G.cap<1){msg="Your schedule is full this quarter.";return render()}G.cap--;
+  const d=members("USH").concat(members("USS")).filter(x=>!x.P&&x.st==G.home&&relPeek(x)>=-5).sort((a,b)=>relPeek(b)-relPeek(a)).slice(0,6);for(const x of d)remember(x,"ally",+(2.2*cl(1-relPeek(x)/45,.25,1)).toFixed(2),"you hosted the delegation",0);return done(`The delegation came to the mansion: ${d.length} members of Congress left knowing where you stand.`)}}

@@ -39,6 +39,7 @@ const STRATEGIES = {
         const mine=G.bills.filter(x=>x.sp.id==0&&!x.req&&["committee","calendar"].includes(x.st)&&pch()==x.ch);
         for(const bl of mine){if((bl.cos||[]).length>=2)continue;const c=cosCands(bl).filter(x=>x.ok);const x=c.find(y=>y.x)||c[0];if(x&&G.cap>=1)cosAsk(bl.id,x.m.id)}
         if(!(G.me.al&&G.me.al.mt)){const c=mtCands()[0];if(c&&G.cap>=1)mtAsk(c.m.id)}else if(G.cap>=1)mtMeet();
+        if(G.cap>=2&&typeof wrRound=="function"&&G.n.q%2==0)wrRound();
         if(G.cap>=2){const o=G.bills.find(x=>x.sp.id&&x.sp.id!=0&&!x.req&&["committee","calendar"].includes(x.st)&&pch()==x.ch&&!(x.cos||[]).includes(0)&&who(x.sp.id)&&who(x.sp.id).p==G.me.p);if(o&&(i%4==0))cosJoin(o.id)}
       }catch(e){throw e}})()`);
       if (s.cap > 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
