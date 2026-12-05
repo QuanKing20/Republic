@@ -67,6 +67,14 @@ function natural(cfg,limit){
   }catch(e){rec.errors.push({q,message:String(e),stack:e.stack?.slice(0,500)});break;}
  }
  rec.final=view(g);const a=r("saveText()");rec.save={loaded:r("loadText("+JSON.stringify(a)+")"),bytes:a.length,identical:false};rec.save.identical=a===r("saveText()");
+ const b=r("saveText()");
+ if(a!==b){
+  const diffs=[];let differences=0;
+  function diff(x,y,p){if(Object.is(x,y))return;if(!x||!y||typeof x!=="object"||typeof y!=="object"||Array.isArray(x)!==Array.isArray(y)){differences++;if(diffs.length<25)diffs.push({path:p,before:JSON.stringify(x)?.slice(0,140),after:JSON.stringify(y)?.slice(0,140)});return;}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))diff(x[k],y[k],p+"."+k)}
+  diff(JSON.parse(a),JSON.parse(b),"save");rec.save.differences=differences;rec.save.examples=diffs;
+ }
+ rec.finalAfterReload=view(g);
+ const c=r("saveText()");rec.save.secondLoaded=r("loadText("+JSON.stringify(c)+")");rec.save.secondIdentical=c===r("saveText()");
  // Restore real renderer from a fresh harness and load the exact career, then traverse all game views.
  const vis=load();vis.run("loadText("+JSON.stringify(a)+")");
  for(const t of ["Office","Stories","State","Economy","Justice","Energy","Legislature","People","Draft","Laws","Elections","News","Executive","Courts","History"]){
@@ -89,7 +97,7 @@ function controlled(office){
  return rec;
 }
 for(const cfg of [{st:"OH",pt:"R",sd:314,start:"citizen",se:"comp",nm:"Morgan Ellis",ix:40,age:32,bg:"teacher",pri:["edu","inf","hlt"]},{st:"PA",pt:"D",sd:271,start:"office",se:"comp",nm:"Alex Rivera",ix:-40,age:42,bg:"teacher",pri:["edu","hlt","hou"]}]){
- try{const rec=natural(cfg,48);result.careers.push(rec);log({completed:cfg.nm,final:rec.final,errors:rec.errors,save:rec.save,elections:rec.elections,drafts:rec.drafts,screens:rec.screens,decisions:rec.decisions,readiness:rec.presidentialReadiness});}catch(e){result.careers.push({cfg,error:String(e),stack:e.stack?.slice(0,900)});log(result.careers.at(-1))}
+ try{const rec=natural(cfg,cfg.nm==="Alex Rivera"?64:48);result.careers.push(rec);log({completed:cfg.nm,final:rec.final,errors:rec.errors,save:rec.save,elections:rec.elections,drafts:rec.drafts,screens:rec.screens,decisions:rec.decisions,readiness:rec.presidentialReadiness});}catch(e){result.careers.push({cfg,error:String(e),stack:e.stack?.slice(0,900)});log(result.careers.at(-1))}
 }
 for(const office of ["Governor","President"]){try{const x=controlled(office);result.controlled.push(x);log(x)}catch(e){log({office,error:String(e)})}}
 fs.mkdirSync("qa-report/independent",{recursive:true});
