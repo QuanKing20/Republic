@@ -139,9 +139,11 @@ test("a sponsor whose bill failed brings back a narrower version of it later, an
 });
 test("a law of the player's that backfired makes strong challengers more likely, and one that worked makes them less likely", () => {
   const g = game(45);
-  const r = JSON.parse(g.run(`JSON.stringify((()=>{const lg=du=>({6:{q:6,du,dp:du,dh:0,hq:[0,0,0,0,0],se:[]}});G.snap=[];const base=mdVuln(G.me);
-   G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9)}];const bad=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(-.9),res:{}}];const good=mdVuln(G.me);G.snap=[{q:G.n.q-30,t:'A',lg:lg(.9)}];const old=mdVuln(G.me);G.snap=[];return{base,bad,good,old}})())`));
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const lg=(du,n=3)=>({6:{q:6,du,dp:du,dh:0,hq:[0,0,0,0,0],se:[],ev:{n,why:[]}}});G.snap=[];const base=mdVuln(G.me);
+   G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9)}];const bad=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(-.9),res:{}}];const good=mdVuln(G.me);G.snap=[{q:G.n.q-30,t:'A',lg:lg(.9)}];const old=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9,1)}];const weak=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:{6:{...lg(.9,2)[6],cx:{ov:['X']}}}}];const mid=mdVuln(G.me);G.snap=[];return{base,bad,good,old,weak,mid}})())`));
   assert.ok(r.bad > r.base + .1, JSON.stringify(r)); assert.ok(r.good < r.base - .05, JSON.stringify(r)); assert.equal(r.old, r.base, "an old law no longer matters");
+  assert.equal(r.weak, r.base, "a backfire the ledger cannot pin on the law is not an attack line at all: " + JSON.stringify(r));
+  assert.ok(r.mid > r.base && r.mid < r.bad, "shared evidence is a weaker line than a clear one: " + JSON.stringify(r));
 });
 test("NPC governors live with their own laws: a law that clearly worked raises their standing, a backfiring one lowers it and a pragmatist repeals it, an ideologue holds on", () => {
   const g = game(46);
@@ -184,4 +186,25 @@ test("choosing 'Wait' on a story does not bring the same prompt back every quart
   assert.equal(r.first, 1);
   assert.deepEqual(r.seq.slice(0, 3), [1, 1, 1], "no new prompt during the mute: " + r.seq);
   assert.equal(r.seq[3], 2, "after the quiet period the question returns: " + r.seq);
+});
+test("a sponsor reads why a bill failed: no hearing, a few votes short, a heavy defeat, a committee, cloture and a veto each get a different answer (BL-037)", () => {
+  const g = game(44);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{let N=0;const run=(ch,why,pp,tweak)=>{const m=members(ch).filter(x=>!x.P&&x.id)[N];m.loy=1;m.amb=1;delete m.try;const P=pp||[{t:'sp',k:'inf',d:80+(N++),o:1}];const b=mkB('Roads Act',P,{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,ch,false);b.org=ch;
+    kill(b,b.ch,why);const t0=m.try&&m.try.q,c=m.try&&m.try.c;if(tweak)tweak(m);let nb=null,first=null;const q0=G.n.q;for(let i=0;i<24&&!nb;i++){G.n.q=q0+i;nb=refiles()[0];if(nb)first=i}G.n.q=q0;
+    return{c:c&&c.k,mg:c&&c.mg,first,d0:P[0].d,d:nb&&nb.p[0].d,cap:nb&&nb.p[0].cap,cos:nb&&nb.cos,gone:!m.try,t:nb&&nb.t,mem:(m.car||[]).some(x=>/Gave up/.test(x.t))}};
+   const R2=(...a)=>{let x=run(...a);for(let i=0;i<8&&x.first==null&&!x.gone;i++)x=run(...a);return x};const stall=R2('SH','Stalled in the Education Committee for two years with no action; the session ended.');
+   const narrow=R2('SH','Failed on the House floor: Yeas 47, Nays 49 (a roll call).');
+   const wide=R2('SH','Failed on the House floor: Yeas 40, Nays 60 (a roll call).');
+   const crushed=run('SH','Failed on the House floor: Yeas 10, Nays 90 (a roll call).');
+   const cmte=R2('SH','Education Committee voted 3–8 against reporting; no compromise amendment could win a majority.',[{t:'program',k:'edu',d:50,o:1}]);
+   const cloture=R2('USS','Abandoned after 2 failed cloture votes; the minority could block with 41 votes.');
+   const veto=run('SH','Veto sustained: override failed (House, Yeas 60).');
+   return{stall,narrow,wide,crushed,cmte,cloture,veto}})())`));
+  assert.equal(r.stall.c, "stall"); assert.equal(r.stall.d, r.stall.d0, "a bill that never had a hearing is not changed"); assert.ok(r.stall.first >= 8, "it waits for a new session: " + r.stall.first);
+  assert.equal(r.narrow.c, "narrow"); assert.equal(r.narrow.d, r.narrow.d0, "a few votes short is not a reason to shrink it"); assert.ok(r.narrow.first >= 3 && r.narrow.first < r.stall.first, "it comes back sooner: " + [r.narrow.first, r.stall.first]);
+  assert.equal(r.wide.c, "wide"); assert.equal(r.wide.d, Math.round(r.wide.d0 / 2), "a heavy defeat halves it");
+  assert.equal(r.crushed.c, "wide"); assert.equal(r.crushed.first, null, "a crushed bill is dropped"); assert.equal(r.crushed.gone, true);
+  assert.equal(r.cmte.c, "cmte"); assert.equal(r.cmte.cap, 40000, "a committee that wanted limits gets a means test"); assert.equal(r.cmte.d, 43);
+  assert.equal(r.cloture.c, "cloture"); assert.ok(r.cloture.cos && r.cloture.cos.length === 1, "a Senate bill that could not reach 60 comes back with a co-sponsor from the other party");
+  assert.equal(r.veto.c, "veto"); assert.ok(r.veto.first == null || r.veto.first >= 6, "a veto is about the executive: " + r.veto.first);
 });

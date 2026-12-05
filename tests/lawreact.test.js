@@ -12,7 +12,7 @@ test("a minimum wage law pleases labor and angers business immediately, in the g
 test("six quarters later the groups judge results: a supporter turns on the sponsor when its own measure got worse, and credits it when better", () => {
   const out = {};
   for (const [name, du] of [["worse", 1.2], ["better", -1.2]]) { const g = newGame("PA", "D", 21); enactOwn(g, "Title: Wage Act\nRaise the minimum wage by $1.50 an hour.");
-    out[name] = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap[G.snap.length-1],before=G.grp.lab.rel;const rx=grpJudge(s,{du:${du},dp:0,dh:0});return{d:G.grp.lab.rel-before,rx,cha:G.grp.cha.rel,saved:s.rx}})())`)); }
+    out[name] = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap[G.snap.length-1],before=G.grp.lab.rel;s.lg={6:{q:6,du:0,dp:0,dh:0,ev:{n:3,why:[]}}};const rx=grpJudge(s,{du:${du},dp:0,dh:0});return{d:G.grp.lab.rel-before,rx,cha:G.grp.cha.rel,saved:s.rx}})())`)); }
   assert.ok(out.worse.d < -2, "labor blames you when unemployment rose: " + out.worse.d); assert.match(out.worse.rx[0], /says it is not delivering/);
   assert.ok(out.better.d > 2, "labor credits you when unemployment fell"); assert.match(out.better.rx[0], /credits you/);
   assert.deepEqual(out.worse.saved, out.worse.rx, "the record keeps what was said");
@@ -52,8 +52,8 @@ test("the ledger tells a story: verdict, who gained and who lost, household fift
   g.run("for(let i=0;i<14;i++){tick(1);G.inbox=[]}G.en=null");
   const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Wage Act');return{hq:s.lg[12].hq,story:lgStory(s),html:lgRows(s)}})())`));
   assert.equal(r.hq.length, 5); assert.ok(r.hq.every(Number.isFinite), "five household fifths measured");
-  assert.ok(["good", "bad", "mixed", "flat"].includes(r.story.v.k), "a verdict after twelve quarters: " + r.story.v.k); assert.equal(r.story.early, false);
-  assert.ok(r.story.g.length + r.story.b.length > 0 || r.story.v.k == "flat", "a verdict other than 'flat' names its winners or losers");
+  assert.ok(["good", "bad", "mixed", "flat", "thin"].includes(r.story.v.k), "a verdict (or an honest 'inconclusive') after twelve quarters: " + r.story.v.k); assert.equal(r.story.early, false);
+  assert.ok(r.story.g.length + r.story.b.length > 0 || ["flat", "thin"].includes(r.story.v.k), "a verdict other than 'flat' names its winners or losers");
   assert.match(r.html, /Evidence: (low|moderate|fair)\./); assert.match(r.html, /Draft a repeal/); assert.match(r.html, /take-home pay by income fifth/);
   g.run("lgFollow(G.snap.find(x=>x.t=='Wage Act').id,'repeal')");
   assert.equal(g.run("tab"), "Draft"); assert.equal(g.run("TXT"), "Repeal the Wage Act."); assert.equal(g.run("TTL"), "Repeal of the Wage Act");
@@ -81,9 +81,9 @@ test("colleagues who voted for a law remember whether it worked: credit when it 
   assert.deepEqual(cap.vy, cap.ids, "the player's own id 0 is never stored");
   g.run("G.snap.find(x=>x.t=='Wage Act').vy=members('SH').filter(m=>!m.P).slice(5,15).map(m=>m.id)");
   const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Wage Act');if(!s.vy||!s.vy.length)return{none:1};const id=s.vy.find(i=>who(i)&&!who(i).P),m=who(id),n0=(m.mem||[]).length;
-   const mk=(du)=>({...s,lg:{6:{q:6,du,dp:0,dh:0,hq:[0,0,0,0,0],se:[]}}});
-   Object.assign(s,{lg:{6:{q:6,du:.9,dp:.9,dh:0,hq:[0,0,0,0,0],se:[]}}});lgRemember(s,6);const a=(m.mem||[]).slice(n0);lgRemember(s,6);const again=(m.mem||[]).length-n0;
-   Object.assign(s,{lg:{6:{q:6,du:.9,dp:.9,dh:0,hq:[0,0,0,0,0],se:[]},12:{q:12,du:-.9,dp:-.9,dh:0,hq:[0,0,0,0,0],se:[]}}});lgRemember(s,12);const b=(m.mem||[]).slice(n0+a.length);
+   const mk=(du)=>({...s,lg:{6:{q:6,du,dp:0,dh:0,hq:[0,0,0,0,0],se:[],ev:{n:3,why:[]}}}});
+   Object.assign(s,{lg:{6:{q:6,du:.9,dp:.9,dh:0,hq:[0,0,0,0,0],se:[],ev:{n:3,why:[]}}}});lgRemember(s,6);const a=(m.mem||[]).slice(n0);lgRemember(s,6);const again=(m.mem||[]).length-n0;
+   Object.assign(s,{lg:{6:{q:6,du:.9,dp:.9,dh:0,hq:[0,0,0,0,0],se:[],ev:{n:3,why:[]}},12:{q:12,du:-.9,dp:-.9,dh:0,hq:[0,0,0,0,0],se:[],ev:{n:3,why:[]}}}});lgRemember(s,12);const b=(m.mem||[]).slice(n0+a.length);
    return{voters:s.vy.length,a:a.map(x=>[x.k,x.w,x.t]),again,b:b.map(x=>[x.k,x.w])}})())`));
   assert.equal(r.none, undefined, "the roll call of the law was stored"); assert.ok(r.voters > 3);
   assert.deepEqual(r.a.map(x => x[0]), ["slight"]); assert.equal(r.a[0][1], -1.5); assert.match(r.a[0][2], /backfired/);
@@ -98,7 +98,7 @@ test("placebo: a law that does nothing is rarely judged to work or backfire, and
     g.run("(()=>{const h=h0();G.snap.push({q:G.n.q,t:'Null Act',iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:999,fi:fiNow(),hq:hhNow(),ie:indNow(),pt:trSlope(),o0:othersAvg(),bv:lgVals(),gs:{},vy:[]})})()");
     for (let i = 0; i < 13; i++) g.run("tick(1);G.inbox=[];G.en=null");
     const k = g.run("lgStory(G.snap.find(x=>x.t=='Null Act')).v.k"); out.n++; if (k == "good" || k == "bad") out.decisive++; if (k == "flat") out.flat++;
-    if (sd == 1) power = JSON.parse(g.run("JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Null Act');const h=h0();h.u+=3;h.pov+=2.5;lawLedger(s,12);const t=lgStory(s);return{k:t.v.k,b:t.b.length}})())"));
+    if (sd == 1) power = JSON.parse(g.run("JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Null Act');const h=h0();h.u+=3;h.pov+=2.5;const o=lgContext;lgContext=()=>({impl:1,court:0,ov:[],shock:null});lawLedger(s,12);lgContext=o;const t=lgStory(s);return{k:t.v.k,b:t.b.length}})())"));
   }
   assert.ok(out.decisive <= 3, `a null law got a decisive verdict in ${out.decisive} of ${out.n} runs`); assert.ok(out.flat >= 5, `most null laws show no effect: ${out.flat} of ${out.n}`);
   assert.equal(power.k, "bad", "a three-point rise in unemployment with higher poverty is detected as backfiring"); assert.ok(power.b >= 2);
@@ -107,4 +107,32 @@ test("evidence strength drops when a law is only partly in force, shares its per
   const g = newGame("PA", "D", 21), lv = c => JSON.parse(g.run(`JSON.stringify((()=>{const h=h0(),s={q:0,t:'T',nu:G.n.u,u:h.u,pov:h.pov,h:h.h};const orig=lgContext;lgContext=()=>(${JSON.stringify(c)});const e=lawLedger(s,12);lgContext=orig;return e.ev})())`));
   const base = lv({ impl: 1, court: 0, ov: [], shock: null }), part = lv({ impl: .5, court: 0, ov: [], shock: null }), ov = lv({ impl: 1, court: 0, ov: ["A", "B", "C"], shock: null }), sh = lv({ impl: 1, court: 1, ov: [], shock: 2 });
   assert.ok(part.n < base.n && /50% of its provisions/.test(part.why.join(" "))); assert.ok(ov.n < base.n && /3 other laws/.test(ov.why.join(" "))); assert.ok(sh.n < base.n && /court/.test(sh.why.join(" ")) && /national swing/.test(sh.why.join(" ")));
+});
+
+test("weak evidence: colleagues remember nothing when the ledger cannot pin the outcome on the law; shared evidence gives less credit; groups weigh unclear results less (BL-036/037)", () => {
+  const g = newGame("PA", "D", 21); enactOwn(g, "Title: Wage Act\nRaise the minimum wage by $1.50 an hour.");
+  g.run("G.snap.find(x=>x.t=='Wage Act').vy=members('SH').filter(m=>!m.P).slice(5,15).map(m=>m.id)");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Wage Act'),id=s.vy.find(i=>who(i)&&!who(i).P),m=who(id),n0=(m.mem||[]).length;
+   const E=(n,ov)=>({6:{q:6,du:.9,dp:.9,dh:0,hq:[0,0,0,0,0],se:[],ev:{n,why:[]},cx:{ov:ov}}});
+   s.lg=E(3,[]);const strong=lgConf(s).w;s.lg=E(3,['A','B']);const shared=lgConf(s).w;s.lg=E(1,[]);const weak=lgConf(s).w;
+   s.lg=E(1,[]);delete s.vc;lgRemember(s,6);const a=(m.mem||[]).length-n0;
+   s.lg=E(2,['A']);delete s.vc;lgRemember(s,6);const mid=(m.mem||[]).slice(n0)[0];
+   s.lg=E(3,[]);delete s.vc;lgRemember(s,6);const b=(m.mem||[]).slice(n0)[1];
+   const gl=(n)=>{s.lg=E(n,[]);const b0=G.grp.lab.rel;grpJudge(s,{du:1.2,dp:0,dh:0});const d=G.grp.lab.rel-b0;G.grp.lab.rel=b0;return d};
+   return{strong,shared,weak,a,mid:mid&&[mid.k,mid.w],b:b&&[b.k,b.w,b.t],dWeak:gl(1),dStrong:gl(3)}})())`));
+  assert.equal(r.strong, 1); assert.ok(r.shared < r.strong && r.shared > 0, "overlapping laws share the credit: " + r.shared); assert.ok(r.weak < .3);
+  assert.equal(r.a, 0, "thin evidence: no memory at all");
+  assert.equal(r.mid[0], "slight"); assert.ok(Math.abs(r.mid[1]) < 1.5 && Math.abs(r.mid[1]) >= .6, "fair evidence shared with another law: partial blame " + r.mid[1]);
+  assert.equal(r.b[1], -1.5); assert.match(r.b[2], /backfired/);
+  assert.ok(Math.abs(r.dWeak) < Math.abs(r.dStrong) * .75, "groups weigh unclear results less: " + [r.dWeak, r.dStrong]);
+});
+test("law.ledger-null: a ledger entry with no baseline estimate cannot claim Working, Backfiring or Mixed; it says the evidence is too thin", () => {
+  const g = newGame("PA", "D", 21);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const mk=(n,bv)=>({q:0,t:'A',id:1,iss:[],lg:{6:{q:6,du:-1.2,dp:-1.2,dh:0,hq:[0,0,0,0,0],se:[],ev:{n,why:[]}}}});
+    const strong=lgStory(mk(3)),thin=lgStory(mk(1));
+    const s=G.snap.find(x=>x)||null;return{strong:strong.v.k,thin:thin.v.k,thinL:thin.v.l,flag:thin.thin}})())`));
+  assert.equal(r.strong, "good"); assert.equal(r.thin, "thin"); assert.match(r.thinL, /too thin/); assert.equal(r.flag, true);
+  // the real path: lawLedger on a snapshot without a baseline records a low evidence score that says why
+  const w = JSON.parse(g.run(`JSON.stringify((()=>{const h=h0();const s={q:G.n.q,t:'Null Act',iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99998,gs:{},vy:[]};G.snap.push(s);for(let i=0;i<14;i++){tick(1);G.inbox=[]}const e=s.lg&&s.lg[6];return{n:e&&e.ev.n,why:e&&e.ev.why.join('|'),k:lgStory(s).v.k}})())`));
+  assert.ok(w.n <= 1, "evidence score: " + w.n); assert.match(w.why, /no baseline estimate/); assert.ok(["thin", "flat", "hint", "early"].includes(w.k), "never a causal verdict: " + w.k);
 });
