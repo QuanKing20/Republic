@@ -3,40 +3,321 @@
   "revision": "eb980dc09b8b77a587ec541b07fce9ff521c40ce",
   "model": "qwen3-vl:4b-instruct",
   "startedAt": "2026-12-05T06:58:37.417Z",
-  "updatedAt": "2026-12-05T06:58:41.341Z",
-  "endedAt": null,
-  "state": "running",
-  "step": 1,
-  "actions": 1,
+  "updatedAt": "2026-12-05T06:59:47.930Z",
+  "endedAt": "2026-12-05T06:59:50.738Z",
+  "state": "error",
+  "step": 34,
+  "actions": 34,
   "careerStarted": true,
   "career": {
-    "quarter": 0,
+    "quarter": 7,
     "office": "Private citizen",
     "home": "OH"
   },
-  "changedActions": 1,
-  "novelActions": 1,
-  "distinctObservedStates": 2,
-  "quarterAdvances": 0,
-  "scrollActions": 1,
+  "changedActions": 32,
+  "novelActions": 32,
+  "distinctObservedStates": 33,
+  "quarterAdvances": 7,
+  "scrollActions": 2,
   "assistedActions": 0,
   "recoveryActions": 0,
-  "actionFailures": 0,
+  "actionFailures": 4,
   "modelErrors": 0,
   "browserErrors": 0,
-  "medianInferenceMs": 1534,
-  "failure": null,
+  "medianInferenceMs": 1285,
+  "failure": "consecutive-action-failures",
   "recentActions": [
     {
-      "step": 1,
+      "step": 10,
       "kind": "scroll",
       "control": null,
       "controlId": 0,
       "source": "model",
       "changed": true,
-      "quarter": 0,
+      "quarter": 2,
       "failed": false
+    },
+    {
+      "step": 11,
+      "kind": "click",
+      "control": "Host a house meeting on your top issue (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 2,
+      "failed": false
+    },
+    {
+      "step": 12,
+      "kind": "click",
+      "control": "Work the county party committees (1 slot)",
+      "controlId": 22,
+      "source": "model",
+      "changed": true,
+      "quarter": 2,
+      "failed": false
+    },
+    {
+      "step": 13,
+      "kind": "click",
+      "control": "Hold a kitchen-table fundraiser (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 2,
+      "failed": false
+    },
+    {
+      "step": 14,
+      "kind": "click",
+      "control": "Advance a quarter",
+      "controlId": 29,
+      "source": "model",
+      "changed": true,
+      "quarter": 3,
+      "failed": false
+    },
+    {
+      "step": 15,
+      "kind": "click",
+      "control": "Knock doors in your district (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 3,
+      "failed": false
+    },
+    {
+      "step": 16,
+      "kind": "click",
+      "control": "Advance a quarter",
+      "controlId": 53,
+      "source": "model",
+      "changed": true,
+      "quarter": 4,
+      "failed": false
+    },
+    {
+      "step": 17,
+      "kind": "click",
+      "control": "Knock doors in your district (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 4,
+      "failed": false
+    },
+    {
+      "step": 18,
+      "kind": "click",
+      "control": "Host a house meeting on your top issue (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 4,
+      "failed": false
+    },
+    {
+      "step": 19,
+      "kind": "click",
+      "control": "Advance a quarter",
+      "controlId": 55,
+      "source": "model",
+      "changed": true,
+      "quarter": 5,
+      "failed": false
+    },
+    {
+      "step": 20,
+      "kind": "click",
+      "control": "Knock doors in your district (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 5,
+      "failed": false
+    },
+    {
+      "step": 21,
+      "kind": "click",
+      "control": "Host a house meeting on your top issue (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 5,
+      "failed": false
+    },
+    {
+      "step": 22,
+      "kind": "click",
+      "control": "Hold a kitchen-table fundraiser (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 5,
+      "failed": false
+    },
+    {
+      "step": 23,
+      "kind": "click",
+      "control": null,
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 5,
+      "failed": false
+    },
+    {
+      "step": 24,
+      "kind": "click",
+      "control": "Advance a quarter",
+      "controlId": 37,
+      "source": "model",
+      "changed": true,
+      "quarter": 6,
+      "failed": false
+    },
+    {
+      "step": 25,
+      "kind": "click",
+      "control": "Hold a kitchen-table fundraiser (1 slot)",
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 6,
+      "failed": false
+    },
+    {
+      "step": 26,
+      "kind": "click",
+      "control": "Work the county party committees (1 slot)",
+      "controlId": 24,
+      "source": "model",
+      "changed": true,
+      "quarter": 6,
+      "failed": false
+    },
+    {
+      "step": 27,
+      "kind": "click",
+      "control": null,
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 6,
+      "failed": false
+    },
+    {
+      "step": 28,
+      "kind": "click",
+      "control": null,
+      "controlId": 21,
+      "source": "model",
+      "changed": true,
+      "quarter": 6,
+      "failed": false
+    },
+    {
+      "step": 29,
+      "kind": "click",
+      "control": null,
+      "controlId": 23,
+      "source": "model",
+      "changed": true,
+      "quarter": 6,
+      "failed": false
+    },
+    {
+      "step": 30,
+      "kind": "click",
+      "control": "Advance a quarter",
+      "controlId": 30,
+      "source": "model",
+      "changed": true,
+      "quarter": 7,
+      "failed": false
+    },
+    {
+      "step": 31,
+      "kind": "click",
+      "control": null,
+      "controlId": 48,
+      "source": "model",
+      "changed": false,
+      "quarter": 7,
+      "failed": true
+    },
+    {
+      "step": 32,
+      "kind": "click",
+      "control": "Speak at the public meeting (1 slot)",
+      "controlId": 35,
+      "source": "model",
+      "changed": true,
+      "quarter": 7,
+      "failed": true
+    },
+    {
+      "step": 33,
+      "kind": "click",
+      "control": null,
+      "controlId": 48,
+      "source": "model",
+      "changed": false,
+      "quarter": 7,
+      "failed": true
+    },
+    {
+      "step": 34,
+      "kind": "click",
+      "control": null,
+      "controlId": 33,
+      "source": "model",
+      "changed": true,
+      "quarter": 7,
+      "failed": true
     }
   ],
-  "recentFailures": []
+  "recentFailures": [
+    {
+      "step": 31,
+      "kind": "click",
+      "control": null,
+      "controlId": 48,
+      "category": "timeout",
+      "inputTokens": 2265,
+      "outputTokens": 19,
+      "doneReason": "stop"
+    },
+    {
+      "step": 32,
+      "kind": "click",
+      "control": "Speak at the public meeting (1 slot)",
+      "controlId": 35,
+      "category": "timeout",
+      "inputTokens": 2268,
+      "outputTokens": 19,
+      "doneReason": "stop"
+    },
+    {
+      "step": 33,
+      "kind": "click",
+      "control": null,
+      "controlId": 48,
+      "category": "timeout",
+      "inputTokens": 2299,
+      "outputTokens": 19,
+      "doneReason": "stop"
+    },
+    {
+      "step": 34,
+      "kind": "click",
+      "control": null,
+      "controlId": 33,
+      "category": "timeout",
+      "inputTokens": 2287,
+      "outputTokens": 19,
+      "doneReason": "stop"
+    }
+  ]
 }
