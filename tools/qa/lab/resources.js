@@ -26,7 +26,7 @@ function portraitJobs(g) {
   if (IS_WIN) { const o = run("powershell", ["-NoProfile", "-NonInteractive", "-Command", "Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ForEach-Object { $_.ProcessId.ToString() + ' ' + $_.CommandLine }"], 6000); lines = (o || "").split("\n"); }
   else lines = (run("ps", ["-eo", "pid,args"]) || "").split("\n");
   lines = lines.filter(l => /^\s*\d+\s+"?[^\s"]*python[\w.]*"?(\s|$)/i.test(l)); // the executable itself must be python
-  const hits = lines.filter(l => /portraits_ai|tools[\\/]gpu|gen\.py|finish2?\.py|build_lib|diffusers|comfy|stable|sdxl|flux/i.test(l)).map(l => l.trim().slice(0, 100));
+  const hits = lines.filter(l => /portraits_ai|Republic-Portrait-Factory\.py|Run-Portraits\.py|tools[\\/]gpu|gen\.py|finish2?\.py|build_lib|diffusers|comfy|stable|sdxl|flux/i.test(l)).map(l => l.trim().slice(0, 100));
   const onGpu = g ? g.apps.filter(a => /python|comfy|invoke|torch/i.test(a.name)) : [];
   return { running: hits.length > 0 || onGpu.length > 0, processes: hits.slice(0, 3), gpuApps: onGpu.map(a => a.name + " " + a.mb + "MB").slice(0, 3) };
 }
