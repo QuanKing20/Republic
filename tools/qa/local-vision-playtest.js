@@ -48,7 +48,7 @@ function decodeReply(j,ids){
 }
 // A successful browser click is not necessarily a meaningful state transition.
 function fingerprint(obs){
- return crypto.createHash("sha256").update(JSON.stringify([obs.title,obs.text,obs.controls.map(c=>[c.id,c.tag,c.name,c.value,c.checked,c.selected,c.visible]),obs.scroll,obs.scrollPanels,obs.career])).digest("hex").slice(0,24);
+ return crypto.createHash("sha256").update(JSON.stringify([obs.title,obs.scope,obs.text,obs.controls.map(c=>[c.id,c.tag,c.name,c.value,c.checked,c.selected,c.visible]),obs.scroll,obs.scrollPanels,obs.career])).digest("hex").slice(0,24);
 }
 function actionKey(a){return JSON.stringify([a.kind,a.id,a.value])}
 // Read-only control policy: assistance uses actual enabled buttons and never edits simulation state.
@@ -102,7 +102,7 @@ function recentFailedChoices(obs,history){
 function recoveryChoice(obs,blocked){
  // Only known ordinary navigation, never an arbitrary political decision or state mutation.
  const available=choicesFor(obs,blocked,2);
- const c=available.find(c=>/^(Continue(?: →)?|Begin your career|Office|Stories|Back|← Back|Close|Return to office)$/i.test(c.name)&&c.tag==="button"&&c.selected!=="true"&&c.selected!=="on");
+ const c=available.find(c=>/^(Skip to results|Continue(?: →)?|Begin your career|Office|Stories|Back|← Back|Close|Return to office)$/i.test(c.name)&&c.tag==="button"&&c.selected!=="true"&&c.selected!=="on");
  return c?{kind:"click",id:c.id,value:"",reason:"Recovery navigation: "+c.name}:null;
 }
 function allowedPath(url,root){
@@ -127,9 +127,14 @@ async function serve(){
 async function observe(page){
  return page.evaluate(()=>{
   document.querySelectorAll("[data-localqa]").forEach(e=>e.removeAttribute("data-localqa"));
+  // Election night covers the whole application; drawers also block the background.
+  // Do not present controls behind an active blocking layer, even offscreen ones.
+  const visibleLayer=e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);return b.width>0&&b.height>0&&s.display!=="none"&&s.visibility!=="hidden"};
+  const layer=[...document.querySelectorAll(".night")].filter(visibleLayer).at(-1)||[...document.querySelectorAll("[aria-modal=true],dialog[open],aside.drawer")].filter(visibleLayer).at(-1)||null;
+  const scope=layer?(layer.matches(".night")?"election-night":"dialog"):"game";
   const candidates=[...document.querySelectorAll("button, a[href], input:not([type=hidden]):not([type=file]):not([type=password]), textarea, select, summary, [role=button], [role=tab], [role=checkbox], [role=radio], [role=option], svg [onclick]")].filter(e=>{
    const b=e.getBoundingClientRect(),s=getComputedStyle(e);
-   return b.width>0&&b.height>0&&s.visibility!=="hidden"&&s.display!=="none"&&!e.closest("[inert],[aria-hidden=true]")&&!e.disabled&&e.getAttribute("aria-disabled")!=="true";
+   return (!layer||layer.contains(e))&&b.width>0&&b.height>0&&s.visibility!=="hidden"&&s.display!=="none"&&!e.closest("[inert],[aria-hidden=true]")&&!e.disabled&&e.getAttribute("aria-disabled")!=="true";
   });
   const items=candidates.map((e,i)=>{
    const b=e.getBoundingClientRect(),tag=e.tagName.toLowerCase();
@@ -143,12 +148,12 @@ async function observe(page){
   });
   const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
-  return {title:document.title,text:(document.body.innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
+  return {title:document.title,scope,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  const controls=choicesFor(obs,blocked,attempt),ids=new Set(controls.map(c=>c.id));
- const compact={title:obs.title,career:obs.career,scrollPanels:obs.scrollPanels,text:obs.text.slice(0,attempt===1?1400:700),controls};
+ const compact={title:obs.title,scope:obs.scope,career:obs.career,scrollPanels:obs.scrollPanels,text:obs.text.slice(0,attempt===1?1400:700),controls};
  // Trim large option lists before they can dominate the context.
  while(JSON.stringify(compact).length>6500&&compact.controls.length>5)compact.controls.pop();
  ids.clear();for(const c of compact.controls)ids.add(c.id);
@@ -250,10 +255,11 @@ async function run(o){
    const png=await page.screenshot({type:"jpeg",quality:65});
    fs.writeFileSync(path.join(out,name+".json"),JSON.stringify(obs,null,2));
    let a,metrics,source="model";
-   if(o.setup==="guided"){a=politicalAssist(obs,history,blocked);if(a){source="scripted-assist";report.assistedActions=(report.assistedActions||0)+1;console.log(a.reason)}}
+   if(obs.scope==="election-night"){a=recoveryChoice(obs,blocked);if(a){source="recovery";report.recoveryActions=(report.recoveryActions||0)+1;console.log("Election overlay:",a.reason)}}
+   if(!a&&o.setup==="guided"){a=politicalAssist(obs,history,blocked);if(a){source="scripted-assist";report.assistedActions=(report.assistedActions||0)+1;console.log(a.reason)}}
    const last=history.filter(h=>h.action).slice(-12);
    const failures=last.slice(-3);
-   if(failures.length===3&&failures.every(h=>h.result?.startsWith("action failed:"))){
+   if(!a&&failures.length===3&&failures.every(h=>h.result?.startsWith("action failed:"))){
     a=recoveryChoice(obs,blocked);
     if(a){source="recovery";report.recoveryActions=(report.recoveryActions||0)+1;console.log("Actionability recovery:",a.reason)}
     else{report.state="stalled";report.failure="No safe navigation alternative after repeated browser failures";break}
@@ -378,4 +384,4 @@ function selfTest(){
  console.log("49 local playtester validation and political assistance checks passed.");
 }
 if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else run(o).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
-module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices};
+module.exports={parse,action,allowedPath,decodeReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices,observe};
