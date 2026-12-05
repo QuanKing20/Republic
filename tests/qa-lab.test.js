@@ -154,6 +154,28 @@ test("planner: plays only through the interface (no state edits) and is determin
   const a = run(), c = run(); assert.equal(a.q, 6, "exactly six real quarters passed: the what-if trials left no trace"); assert.equal(a.err, 0); assert.equal(a.save, c.save, "same seed, same career");
 });
 
+test("planner: the declared fact follows the real campaign (it used to be a constant false)", () => {
+  const { Planner, plan } = require("../tools/qa/lab/planner"), facts = Planner.prototype.facts;
+  const r = { ok: true, v: 0.9, elig: "", items: [] };
+  assert.equal(facts(r, { fo: true, off: 0, camp: null }, "ush").declared, false, "no campaign, not declared");
+  assert.equal(facts(r, { fo: true, off: 0, camp: { k: "ush", ph: 0 } }, "ush").declared, true, "running for this office: declared");
+  assert.equal(facts(r, { fo: true, off: 0, camp: { k: "gov", ph: 0 } }, "ush").declared, false, "running for another office is not declaring for this one");
+  assert.equal(facts(r, { fo: true, off: 0, camp: { k: "seat", ph: 0 } }, "seat").declared, false, "re-election for the seat already held is not a new declaration");
+  assert.equal(facts({ ...r, v: 0.2 }, { fo: true, off: 0, camp: null }, "ush").viable, false);
+  const p = plan(facts(r, { fo: true, off: 0, camp: { k: "ush", ph: 0 } }, "ush"), { build: 9, gather: 9, wait: 9 });
+  assert.deepEqual(p.steps, ["campaign"], "a declared candidate has only the campaign left to plan");
+  const q = plan(facts(r, { fo: true, off: 0, camp: null }, "ush"), { build: 9, gather: 9, wait: 9 });
+  assert.deepEqual(q.steps, ["declare", "campaign"], "a ready, undeclared candidate declares first");
+});
+
+test("portrait performance tool: arguments, limits and the report table", () => {
+  const pp = require("../tools/qa/gui/portrait-perf");
+  assert.deepEqual(pp.args(["--ids=300", "--missing", "--lib=/x"]), { ids: "300", missing: true, lib: "/x" });
+  assert.ok(pp.LIMITS.renderMs > 0 && pp.LIMITS.brokenImages === 0, "a missing portrait file is never acceptable");
+  const rep = { kind: "synthetic", library: { ids: 2 }, tabs: { People: { faces: 34, drawnFaces: 37, renderPainted: 27, renderDrawn: 140, settlePainted: 49, settleDrawn: 34, broken: 3, scrollP95: 17, scrollP95Drawn: 20 } }, cold: { People: [] }, longTasks: { n: 0, worst: 0 }, heapMB: 16, findings: ["People: 3 broken portrait image(s)"] };
+  const t = pp.table(rep); assert.match(t, /\| People \| 34 \(drawn 37\) \| 27 \/ 140 \|/); assert.match(t, /FINDINGS:\n- People: 3 broken/);
+});
+
 test("history: summaries compare by commit and report what appeared, resolved and changed", () => {
   const H = L("history"), mk = (by, qps) => ({ findings: by, perf: { qps, norm: qps }, strategies: {} });
   const d = H.diff(mk({ "a|x": { sev: "high", n: 1 }, "b|y": { sev: "low", n: 5 } }, 20), mk({ "b|y": { sev: "low", n: 5 }, "c|z": { sev: "medium", n: 1 } }, 15));

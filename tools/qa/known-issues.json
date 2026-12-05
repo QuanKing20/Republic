@@ -37,6 +37,11 @@
    "check": "ct.cases",
    "key": "ref-law",
    "id": "BL-025"
+  },
+  {
+   "check": "leg.duplicate-bills",
+   "key": "dup:",
+   "id": "BL-033"
   }
  ]
 }

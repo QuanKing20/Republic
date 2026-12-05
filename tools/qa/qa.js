@@ -176,5 +176,9 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     if (opt.save) { fs.writeFileSync(opt.save, bot.g.run("saveText()")); say("Save written to " + opt.save + " (open the game, Save & Load, Import file)"); }
   }
   else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
-  else { say("commands: quick | full | long | verify | perf | doctor | compare | props | fixes | dashboard | repro | static | determinism | checks | gui"); process.exit(2); }
+  else if (cmd === "portraits") { // render performance with a populated portrait library (synthetic by default; --lib=DIR to measure a real one)
+    const pp = require("./gui/portrait-perf"), rep = await pp.main({ ids: opt.ids, lib: opt.lib, missing: opt.missing, seed: opt.seed, tabs: opt.tabs }); say(pp.table(rep));
+    const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "portraits.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);
+  }
+  else { say("commands: quick | full | long | verify | perf | doctor | compare | props | fixes | dashboard | repro | static | determinism | checks | gui | portraits"); process.exit(2); }
 })().catch(e => { console.error("QA runner failed:", e && e.stack || e); process.exit(3); });

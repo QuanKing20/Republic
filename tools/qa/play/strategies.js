@@ -76,6 +76,10 @@ const STRATEGIES = {
     } },
   planner: { label: "Adaptive planner: reads the game, picks a goal office, plans the missing prerequisites (GOAP) and chooses every action and decision by what-if trials on a rewound copy of the game; edits no state", controlled: false, start: "office", se: "comp", age: 45, heavy: true,
     quarter(b, i) { const { Planner } = require("../lab/planner"); (b.__pl = b.__pl || new Planner(b)).quarter(i); } },
+  "planner-citizen": { label: "Adaptive planner from a private-citizen start: builds name recognition and a base, petitions, runs for the State House, then climbs; edits no state", controlled: false, start: "citizen", se: "comp", heavy: true,
+    quarter(b, i) { const { Planner } = require("../lab/planner"); (b.__pl = b.__pl || new Planner(b)).quarter(i); } },
+  "planner-organizer": { label: "Adaptive planner from an organizer start (small volunteer network, crew leaders), then climbs; edits no state", controlled: false, start: "organizer", se: "comp", heavy: true,
+    quarter(b, i) { const { Planner } = require("../lab/planner"); (b.__pl = b.__pl || new Planner(b)).quarter(i); } },
   // ---- controlled scenarios: state is edited once, then the strategy plays as a normal player
   governor: { label: "[controlled] Governor from the first quarter: executive decisions, agencies, budgets, state-federal disputes", controlled: true, start: "office",
     setup(b) { b.call("promote", "G.off=1;setExec('gov',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },

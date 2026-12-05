@@ -29,6 +29,7 @@ If something is wrong, the window tells you in plain words what to do. Everythin
 ## What each instrument does
 
 - **Planning agent** (`strategy planner`, `lab/planner.js`). Instead of a fixed script it chooses a goal (an office worth the wait), plans the steps (age, filing window, signatures, viability, declaring) and **tries each candidate action in a rewound copy of the game** (`lab/fork.js`, an exact deep copy, verified on every run by `lab.fork-inexact`), then keeps the action that left the career best off. The real career only ever receives the chosen interface action, so it stays natural (no state edits, same inputs a person has). Costs about 1.5 s per quarter, so it runs on 2 seeds in `full`, 3 in `long`.
+  - *Round 4 (measured).* The planner's "declared" fact used to be a constant `false`, so a candidate who had already filed was re-planned from scratch every quarter; it now follows the real campaign and a declared candidate keeps its goal (`tests/qa-lab.test.js`, "declared fact"). It also reads the game's readiness checklist (`ready(k).items`: laws enacted, colleagues who back you, standing with party leaders) and reserves one schedule slot a quarter to build whichever is missing by talking to colleagues about live bills (`invest`). Natural results with no state edits (`/tmp` evaluation, 72 quarters): Ohio Republican citizen → State House q23 → U.S. House q39 → **Governor q47**; Texas Republican organizer → State House q15 → U.S. House q47; Ohio Democratic citizen (minority party) → State House q10 → U.S. House q31. Remaining limit: in these runs the ally count and party standing rise briefly and then fall back to 0 (cause not yet isolated: relationship decay vs. votes against the party), so the presidency (needs 10 allies, 10 standing, a national profile) is still not reached naturally (BL-100 stays open).
 - **Career bottleneck analysis** (`lab/funnel.js`, "Career bottlenecks" in the report). Every quarter, for every office the player could move to, the single binding obstacle: `AGE`, `RESIDENCY`, `TERM_LIMIT`, `ELIGIBILITY`, `WINDOW` (waiting for the election/filing window), `SIGNATURES`, `FILING_FEE`, `OTHER_REQUIREMENT`, `VIABILITY` (can run but would likely lose) or `NONE`. It counts these over natural careers, so a design discussion starts from "45% of climbing time is spent below the minimum age" instead of a feeling.
 - **Performance** (`lab/perf.js`). Fixed scenarios, quarters per second, 95th-percentile quarter, memory, save size growth, and an inspector CPU profile ("where the time goes"). Raw speed depends on the PC, so it is also normalized by a fixed benchmark. A regression is flagged only against **at least three earlier runs on the same machine** (20 % tolerance) and is never silenced by editing a threshold.
 - **Resource governor** (`lab/resources.js`). Every few seconds, the number of parallel workers follows free RAM (700 MB each, 1.5 GB kept free), CPU load of other programs (QA's own workers are not counted against it), and GPU/portrait jobs: while a portrait generation (python running `portraits_ai`, `gen.py`, diffusers, ... or a busy NVIDIA GPU) is running, QA uses at most a third of the cores at below-normal priority. It only reads; it never stops or changes the portrait job. `--jobs=N` overrides it.
@@ -53,3 +54,70 @@ All QA output is under `qa-report/` (git-ignored) and the `qa-results` branch; n
 ## For developers
 
 Add a property: append to `PROPS` in `lab/props.js` (`gen`, `shrinks`, `test` returning `null` or a failure string). Add a fix witness: one line in `WIT` in `lab/witness.js`. Add a performance scenario: `SCENARIOS` in `lab/perf.js`. Tests: `tests/qa-lab.test.js`.
+
+
+## Portrait-library rendering (`qa.js portraits`)
+
+`node tools/qa/qa.js portraits [--ids=300] [--lib=DIR] [--missing=N]` copies the game to a temporary folder, builds a **synthetic** library (default 300 identities x 5 age stages = 1,500 real webp files, 12 MB, drawn with canvas; it says nothing about the art) or uses `--lib` (a folder with `index.js` and the images, e.g. a curated release), and measures every main screen with painted portraits ON and OFF: `render()` time, time until the visible faces are loaded and decoded, broken images, scroll frame times (p95), long tasks, heap. It never reads or changes the artwork engine; lazy images below the fold and inside closed `<details>` are not waited for.
+
+Measured here (headless Chromium, 1440x900, file://, 300 identities): painted portraits are **cheaper** than the drawn SVG faces to render (People: 27 ms vs 117-140 ms; Executive 11-15 vs 35-39), every screen settles within about 50 ms, scroll p95 stays at 17-28 ms (about 60 fps), no long tasks, 16 MB heap, 34 faces on the busiest screen. The library size does not matter to the page because only the images on screen are fetched. Limits (fail the run): render over 400 ms, settle over 4 s, any broken image, a task over 400 ms. Local files only: a real network or very large images would change the settle time, not the render time.
+
+`--missing=N` deletes N files from the copy first: it shows that a missing file leaves a **broken image** instead of falling back to the drawn face (BL-035, ChatGPT's area).
+
+
+## Browser QA: triage of the 85 graphical findings (round 4)
+
+Re-run of `qa.js gui` (full: 1440/1024/768/420 px) after the check engine fixes: **85 -> 16 findings**, none suppressed. How the 69 went:
+
+| Group | Count | Verdict | What changed |
+|---|---|---|---|
+| "No accessible name" on controls inside the collapsed handbook (`<details>` closed) | ~47 | **False positive** (not rendered, not focusable) | Elements that are not rendered (`checkVisibility`, closed `<details>`) are no longer audited. A second pass that opens the sections and audits them is still open (coverage gap). |
+| Accessible names read from `textContent` only | several | **False positive** | The name is now computed like a browser: `aria-labelledby`, `aria-label`, text of children (incl. `img alt`, svg `title`), `title`, value. |
+| The same horizontal overflow reported up to 3 times per screen | ~6 | **Redundant** | One grouped finding per screen with the widest offender. |
+| Tooltip "showed nothing" at 1440 px (JOB APPROVAL chip) | 3 | **Harness artifact** | The pointer sat still while the page redrew; the check now moves the pointer away and retries once before reporting. Gone at 1440. |
+| Tooltip at 420 px on the first top-bar chip (3 screens) | 3 | **Open, not reproduced by hand**: hovering the same chip at 420 px shows the tip (box 92,52 to 412,150). Kept as a finding until the cause is known. |
+| 10 px labels (`small`, `.tag`, `.kick`) | 8 groups (hundreds of elements) | **Real, low** (BL-017). PR #42 raises them to 11 px in `ui3.css`; re-measure after it merges. |
+| Duplicate SVG ids from the same person drawn twice on a screen (gradients/clip paths) | 2 | **Real, low**: the later copy's gradient points at the first one; harmless while identical, a defect if two drawings ever differ. |
+| Focus ring missing on the Elections `button.k` | 1 | **Real, medium** (keyboard users cannot see where they are). |
+| 340x22 px age slider in the wizard at 420 px | 1 | **Real, low** (touch target). |
+
+Findings carry the element's HTML and up to five samples so a developer can find them without the screenshot. Not covered by the engine: contrast (use `tools/contrast.js`), screenshots are not judged for beauty, nested dialogs beyond the ones scripted in `dialogs()`, and the CI-only Executive overflow at 420 px (432 px wide in CI, not reproduced here).
+
+
+## Natural careers beyond the legislature: why the presidency is not reached (round 5, current main with PR #42)
+
+Planner agents (`planner-citizen` Ohio Republican seed 3, `planner-organizer` Texas Republican seed 5, 72-100 quarters, no state edits, deterministic) on the engine after PR #42:
+
+| Career | Path | Where it stalls |
+|---|---|---|
+| Citizen, OH/R | lost State House races 2028 and 2032, **State House q32** (won 2034), ran for U.S. House 2038 and lost (q47) | out of office from q47 to q100; its re-run campaigns never leave the primary phase |
+| Organizer, TX/R | **State House q16 -> U.S. House q40** -> lost q48 -> State House q52 -> lost q56 -> State House q64 -> **U.S. House q72** | in and out of office; approval 23-36 |
+
+The earlier "Ohio citizen reaches Governor at q47" result was measured on the engine **before** PR #42; the strategic challengers added there are the likely reason it no longer repeats (not proven: the two engines also differ in other ways). A different world, not a better or worse agent: the agent code is unchanged.
+
+Presidency requirements (`NEED.pres`: 9 years in office, 3 laws, 10 colleagues who back you, standing 10 with party leaders, governor or senator or a national profile, 35 national recognition) against what these careers reached:
+
+1. **Elections are lost at every rung** (about one in two): each defeat resets "years in public office" and drops the career back a rung. Approval while in office was 23-43. Raising the weight of job approval in the agent's what-if utility from 0.06 to 0.2 changed nothing (trajectories identical), so approval is not what the agent's trials can move in one quarter; the agent also declares for higher office at viability 0.65 without looking at its own standing in the race.
+2. **Relationships do not accumulate.** Standing is the sum of dated memories that halve every 6-12 quarters (`HL` in office.js); a meeting adds about 2-3 points and an ally needs 8. The only action that creates memories with colleagues is negotiating a bill, and the negotiation list contains swing and opposing members, never supporters. Allies peaked at 4 of the 10 needed; standing with party leaders never exceeded 3 of 10.
+3. **Laws: 1 enacted in 60-100 quarters** (3 needed).
+4. **The chain is long**: a president must first have been governor or senator (`hi2`); neither was reached, so no run for president was ever legal in practice.
+
+What would change the picture (for Claude 1 to judge as design, not a QA call): a way to work with supportive colleagues (co-sponsoring, endorsements) that creates lasting memories; the rate at which an unaided newcomer wins a first seat; and whether a loss should cost all accumulated years. For QA: the agent should read the poll before declaring and spend more than one slot a quarter on relationships; neither is done yet. No career was manipulated; BL-100 stays open.
+
+
+## CI critical path, measured (PR #44; `tools/ci/shard.js`)
+
+Longest regression shard job on standard public runners (4 vCPU, 3 test files at a time per shard), complete suite each time:
+
+| Configuration | Longest shard | Run wall time | Notes |
+|---|---|---|---|
+| Original, one runner, serial | 1,020 s | – | baseline from PR #40 |
+| Four runners, hash sharding (PR #40) | 382 s | – | one file (`m14b`) decided the path |
+| Duration-balanced, `m14b` split in 4 files | 321 s | – | first balanced run; recorded times were from the old layout |
+| + one slow test per file, shared world cache, times refit from run 1 | 184 s | 192 s | shard 4 carried 440 s of contended work |
+| + times refit from run 2 and `qa-diag` fixture restore | 168 s | 198 s | shard 1 held the heaviest six files |
+| + times refit from run 3 | **115 s** (86 / 114 / 111 / 115) | **147 s** | measured on commit d05d3e4 |
+
+So 1,020 s -> 382 s -> **115 s** (-70% against the four-runner baseline, -89% against the original). The predicted 145 s was a prediction and not reached by its own model: file durations recorded under one shard layout do not carry over to another (three files compete for four cores, and a file that runs alone is about 2.5x faster than the same file beside others); a refit from the latest logs (`node tools/ci/shard.js ingest <shard logs>`) was needed twice. Remaining spread between shards is 29 s; each further refit has diminishing value, and sharding does not change what any test checks (72 files, every file in exactly one shard, verified by `shard.js verify` and `tests/ci-shard.test.js`; the 15 tests and 80 assertions of the old `m14b` file are all still present, split across files).
+
+Separately from scheduling, two test files were made cheaper without changing what they assert: the energy tests share one simulated world per (law, seed) instead of re-simulating the same 100 quarters (cached and uncached runs are identical, `tests/m14b-fixture.test.js`), and `qa-diag` restores a saved healthy world into a fresh game context instead of replaying 14 quarters for each of 60 injections (about 80 s to 18 s). Engine speed is a different question: see BL-034 (autosave once per multi-quarter advance in PR #42 cut the cost of `nq(4)` by about 10-20% per quarter, measured; one-quarter advances are unchanged).

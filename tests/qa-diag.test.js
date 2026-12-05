@@ -6,7 +6,14 @@ const D = require("../tools/qa/diag"), { staticChecks } = require("../tools/qa/d
 const { Bot } = require("../tools/qa/play/bot"), { STRATEGIES } = require("../tools/qa/play/strategies"), { aggregate } = require("../tools/qa/play/aggregate");
 
 // one healthy 14-quarter game is replayed for each injection (cheap: ~1.4 s) -- deterministic seed
-function healthy(seed = 21) { const g = newGame("OH", "D", seed); g.run("render=function(){}"); for (let i = 0; i < 14; i++) g.run("tick(1)"); return g; }
+// The 14-quarter world is simulated once per seed (about 1.3 s); each later request gets a brand-new game context (so a test's own declarations cannot collide) with that world's
+// saved state and random stream restored into it (about 0.1 s). About 60 tests used to simulate it again each.
+const HEALTHY = new Map();
+function healthy(seed = 21) {
+  let h = HEALTHY.get(seed);
+  if (!h) { const g = newGame("OH", "D", seed); g.run("render=function(){}"); for (let i = 0; i < 14; i++) g.run("tick(1)"); h = { snap: g.run("JSON.stringify(G)"), r: g.run("R") }; HEALTHY.set(seed, h); return g; }
+  const g = newGame("OH", "D", seed); g.run("render=function(){}"); g.run(`G=JSON.parse(${JSON.stringify(h.snap)});IX=null;DR=null;relinkMe();R=${h.r}`); return g;
+}
 const ids = f => f.map(x => x.check + ":" + x.key);
 const fire = (g, only) => D.sweep(g, { cfg: { test: 1 }, q: 14, only: Array.isArray(only) ? only : [only] });
 function expectFires(name, id, mutate, keyPart) {
@@ -238,4 +245,12 @@ test("publish.js writes a report to a results branch of a remote without touchin
   fs.writeFileSync(path.join(rd, "report.json"), JSON.stringify({ mode: "quick", provenance: prov, findings: [] })); g("remote", "add", "nowhere", path.join(tmp, "missing.git"));
   const r6 = cp.spawnSync("node", [path.join(__dirname, "..", "tools", "qa", "publish.js"), "--dir=qa-report/quick", "--remote=nowhere"], { cwd: repo, encoding: "utf8" }); assert.equal(r6.status, 6, r6.stderr);
   assert.equal(JSON.parse(fs.readFileSync(path.join(repo, "qa-report", "publish-status.json"), "utf8")).ok, false, "failure recorded");
+});
+
+test("diagnostic law.ledger-null: fires when an empty law is judged to have worked, stays quiet when the verdict is 'no visible effect'", () => {
+  const { ledgerNull } = require("../tools/qa/diag/checks-world.js");
+  const stub = v => `typeof hhNow=="undefined"&&(hhNow=()=>({h:[],o:[]}));lgStory=()=>({v:${JSON.stringify(v)},g:["households gained"],b:[]})`;
+  assert.match(ledgerNull(stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 8 in 8 worlds/);
+  assert.equal(ledgerNull(stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
+  assert.equal(D.REGISTRY.filter(c => c.id === "law.ledger-null").length, 1, "the check is registered once");
 });

@@ -24,10 +24,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Run regression test shard
+      - name: Run regression test shard (files balanced by recorded duration, tools/ci/shard.js)
         shell: bash
         run: |
-          node --test --test-shard=${{ matrix.shard }}/4 "tests/*.test.js" | tee regression-timing.log
+          # Fails before running anything unless every tests/*.test.js is in exactly one shard.
+          node tools/ci/shard.js verify --of=4
+          node tools/ci/shard.js plan --of=4 | sed -n 1,8p
+          mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=4)
+          echo "shard ${{ matrix.shard }}/4 runs ${#FILES[@]} files"
+          node --test "${FILES[@]}" | tee regression-timing.log
       - name: Record measured shard results
         if: always()
         shell: bash

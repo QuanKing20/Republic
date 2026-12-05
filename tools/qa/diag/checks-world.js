@@ -184,3 +184,30 @@ define({ id: "auth.exec", system: "executive", sev: "high", title: "Executive st
     for (const a of ags) { if (!a || a.head === undefined) continue; if (a.head === null || a.head === 0 && !P.G.me) continue; const h = P.who(a.head); if (!h && a.head) R("head", `agency ${a.id} (${a.lv}): head ${a.head} does not resolve to a person`); else if (h && seated.has(h.id) && a.head) R("head-seat", `agency ${a.id} head ${h.nm} is also a sitting legislator`);
       if (!Number.isFinite(a.stf) || a.stf < 0) R("stf", `agency ${a.id}: staffing ${a.stf}`); if (a.perf !== undefined && (a.perf < 0 || a.perf > 100)) R("perf", `agency ${a.id}: performance ${a.perf}`); }
   } });
+
+// A causal-claim check for the law ledger (History tab): a "law" that changes nothing must not be judged as having worked or backfired. The ledger compares a state with the
+// other states, and states drift apart for their own reasons, so a threshold set below that natural drift hands out verdicts at random (and, since colleagues remember the
+// verdict and opponents campaign on it, random consequences). Method: put an empty entry (no provisions) in the ledger of fresh worlds, play 14 quarters, read the verdict.
+// Only runs on builds that have the ledger verdict (lgStory); on others it does not apply.
+define({ id: "law.ledger-null", heavy: true, system: "legislation", sev: "high", title: "The law ledger judges a law that does nothing",
+  src: ["src/almanac.js:lgStory", "src/office.js:lawLedger", "src/office.js:lgRemember"], expect: "A law with no provisions shows \"No visible effect\" or \"Too early\" in at least 80% of worlds: the verdict only claims what exceeds the natural difference between a state and the other states.",
+  when: P => P._g && P._g.run("typeof lgStory=='function'&&typeof hhNow=='function'"),
+  run(P, R) {
+    // the experiment builds its own worlds and does not depend on the probed game: do it once per process, report the same finding at every sweep
+    if (!LEDGER_NULL.done) LEDGER_NULL.done = true, LEDGER_NULL.res = ledgerNull(); if (LEDGER_NULL.res) R("verdict", LEDGER_NULL.res);
+  } });
+const LEDGER_NULL = {};
+function ledgerNull(prep) {
+    const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6], ["MI", 7], ["GA", 8]], tally = {}; let n = 0, ex = [];
+    for (const [st, sd] of worlds) {
+      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 3; i++) g.run("tick(1);G.inbox=[]");
+      g.run(`(()=>{const h=h0();G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:[]})})()`);
+      for (let i = 0; i < 14; i++) g.run("tick(1);G.inbox=[];G.cap=4");
+      const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);return t?{k:t.v.k,l:t.v.l,g:t.g,b:t.b}:null})())`)); if (!r) continue; n++; tally[r.l] = (tally[r.l] || 0) + 1;
+      if (r.k !== "flat" && r.k !== "early" && ex.length < 2) ex.push(`${st}: ${r.l} (${[...r.g, ...r.b].slice(0, 1).join("")})`);
+    }
+    const quiet = (tally["No visible effect"] || 0) + (tally["No visible effect on jobs or households"] || 0) + (tally["Too early to judge"] || 0);
+    return n && quiet / n < 0.8 ? `a law with no provisions was judged ${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(", ")} in ${n} worlds after 14 quarters (e.g. ${ex.join("; ")})` : null;
+}
+
+module.exports = { ledgerNull };
