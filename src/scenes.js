@@ -134,8 +134,10 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 // Optional original painted office assets. Never store art in a career save.
 // Strict names + manifest allow clean offline use and a vector fallback on missing/corrupt art.
 const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":"legislative-office";
-function officeSceneH(off,kind,seed){
- const key=officeSceneKey(off),asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key],fallback=sceneArt(kind,seed);
- if(!asset||asset.file!==key+".webp")return fallback;
- return fallback+`<img class="scene-paint" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
+function scenePaintH(key,cls="scene-paint"){
+ const asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key];
+ if(!["citizen-office","legislative-office","governor-office","president-office"].includes(key)||!asset||asset.file!==key+".webp")return"";
+ return `<img class="${cls}" data-scene="${key}" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
 }
+function officeSceneH(off,kind,seed){return sceneArt(kind,seed)+scenePaintH(officeSceneKey(off))}
+function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(G.off),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}
