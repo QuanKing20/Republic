@@ -6,6 +6,19 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("nod
 const {chromium}=require("playwright"),{Bot}=require("../play/bot"),{STRATEGIES}=require("../play/strategies"),{load}=require("../../../tests/harness"),P=require("./provenance");
 const ROOT=path.resolve(__dirname,"../../.."),URL=pathToFileURL(path.join(ROOT,"index.html")).href;
 const scenarios=[{slot:"A",st:"OH",pt:"D",sd:42,strategy:"idle",quarters:160},{slot:"1",st:"OH",pt:"D",sd:42,strategy:"networker",quarters:160},{slot:"2",st:"TX",pt:"R",sd:9,strategy:"statesman",quarters:240},{slot:"3",st:"CA",pt:"D",sd:3,strategy:"chaos",quarters:240}];
+// Compare semantic state, not only serialized property order. Report paths/types, not private save content.
+function diffSummary(a,b,limit=24){
+ const out=[],counts={};let total=0;
+ function note(path,kind){total++;const group=path.split(".").slice(0,2).join(".");counts[group]=(counts[group]||0)+1;if(out.length<limit)out.push({path,kind})}
+ function walk(x,y,p){
+  if(Object.is(x,y))return;
+  if(x===null||y===null||typeof x!=="object"||typeof y!=="object"||Array.isArray(x)!==Array.isArray(y)){note(p,"value/type");return}
+  for(const k of new Set([...Object.keys(x),...Object.keys(y)])){
+   const q=p+"."+k;if(!Object.hasOwn(x,k)||!Object.hasOwn(y,k)){note(q,"missing key");continue}walk(x[k],y[k],q)
+  }
+ }
+ walk(a,b,"save");return {total,groups:counts,examples:out};
+}
 function career(c){
  const S=STRATEGIES[c.strategy],b=new Bot({...c,start:S.start,se:S.se||"comp",age:S.age},{label:"storage-stress",controlled:false}),samples=[];
  assert.equal(S.controlled,false);
@@ -22,9 +35,10 @@ function career(c){
  const raw=b.g.run("saveText()"),obj=JSON.parse(raw);assert.equal(obj.G.n.q,c.quarters,"career ended early "+c.strategy);
  const re=load();re.run("render=function(){}");assert.equal(re.run("loadText("+JSON.stringify(raw)+")"),true,"game rejected saved career");
  // Compare next quarter of the original and the loaded career, not only successful parsing.
+ const afterLoad=re.run("saveText()"),loadDiff=diffSummary(obj,JSON.parse(afterLoad));
  b.g.run("render=function(){};tick(1)");re.run("tick(1)");
- const exactFuture=b.g.run("saveText()")===re.run("saveText()");
- const result={...c,samples,errors:b.errors.length,errorExamples:b.errors.slice(0,3).map(e=>({check:e.check,actual:e.actual,q:e.q})),exactFuture};
+ const a=b.g.run("saveText()"),z=re.run("saveText()"),exactFuture=a===z,futureDiff=diffSummary(JSON.parse(a),JSON.parse(z));
+ const result={...c,samples,errors:b.errors.length,errorExamples:b.errors.slice(0,3).map(e=>({check:e.check,actual:e.actual,q:e.q})),exactFuture,semanticFuture:futureDiff.total===0,loadDiff,futureDiff};
  console.log("Career stress:",JSON.stringify(result));return {raw,metrics:result};
 }
 (async()=>{
