@@ -92,3 +92,13 @@ test("a close tie grows slowly: repeated mentor meetings add less each time, and
    G.me.al.xp=7.9;const b=mkB('Rival Act',[{t:'sp',k:'inf',d:20,o:1}],members('SH').find(x=>!x.P&&x.p!=G.me.p),h0(),G.bid++);fileBill(b,'SH',false);b.st='committee';G.cap=9;cosJoin(b.id);return{w,xp:G.me.al.xp}`);
   assert.ok(r.w[0] > r.w[9], "the first meeting counts most: " + r.w); assert.ok(r.w.every((x, i) => i == 0 || x <= r.w[i - 1] + 1e-9), "each one counts a little less: " + r.w); assert.equal(r.xp, 8);
 });
+test("winning an executive office installs the player themself, not a partial copy: live play and a reloaded save continue identically (independent playtest 01)", () => {
+  const g = newGame("PA", "D", 271); g.run("render=function(){};G.cap=9");
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{G.n.q=7;G.off=0;const C=buildContest('gov',2030);C.player=true;C.res={winner:G.me};C.seat=G.gov;const was=G.gov;applyContest(C,[]);
+   const a={me:G.gov===G.me,off:G.off,tm:G.me.tm,gn:G.me.gn,keys:Object.keys(G.gov).length,old:was!==G.gov,gz:!!G.me.gz};
+   const C2=buildContest('gov',2034);C2.player=true;C2.res={winner:G.me};C2.seat=G.me;applyContest(C2,[]);
+   return{a,again:{me:G.gov===G.me,tm:G.me.tm,gn:G.me.gn}}})())`));
+  assert.equal(r.a.me, true, "G.gov is the player"); assert.equal(r.a.off, 1); assert.equal(r.a.gn, 1); assert.ok(r.a.keys > 20, "the whole record: " + r.a.keys); assert.equal(r.again.me, true); assert.equal(r.again.tm, 2); assert.equal(r.again.gn, 2);
+  const t = g.run("saveText()"); const ok = g.run("loadText(" + JSON.stringify(t) + ")"); assert.equal(ok, true);
+  assert.equal(g.run("saveText()"), t, "a saved game reloads byte-identically: there is nothing for the loader to repair");
+});

@@ -140,9 +140,10 @@ test("a sponsor whose bill failed brings back a narrower version of it later, an
 test("a law of the player's that backfired makes strong challengers more likely, and one that worked makes them less likely", () => {
   const g = game(45);
   const r = JSON.parse(g.run(`JSON.stringify((()=>{const lg=(du,n=3)=>({6:{q:6,du,dp:du,dh:0,hq:[0,0,0,0,0],se:[],ev:{n,why:[]}}});G.snap=[];const base=mdVuln(G.me);
-   G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9)}];const bad=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(-.9),res:{}}];const good=mdVuln(G.me);G.snap=[{q:G.n.q-30,t:'A',lg:lg(.9)}];const old=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9,1)}];const weak=mdVuln(G.me);G.snap=[];return{base,bad,good,old,weak}})())`));
+   G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9)}];const bad=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(-.9),res:{}}];const good=mdVuln(G.me);G.snap=[{q:G.n.q-30,t:'A',lg:lg(.9)}];const old=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:lg(.9,1)}];const weak=mdVuln(G.me);G.snap=[{q:G.n.q-4,t:'A',lg:{6:{...lg(.9,2)[6],cx:{ov:['X']}}}}];const mid=mdVuln(G.me);G.snap=[];return{base,bad,good,old,weak,mid}})())`));
   assert.ok(r.bad > r.base + .1, JSON.stringify(r)); assert.ok(r.good < r.base - .05, JSON.stringify(r)); assert.equal(r.old, r.base, "an old law no longer matters");
-  assert.ok(r.weak > r.base && r.weak < r.base + (r.bad - r.base) * .6, "a backfire the ledger cannot pin on the law is a weaker attack line: " + JSON.stringify(r));
+  assert.equal(r.weak, r.base, "a backfire the ledger cannot pin on the law is not an attack line at all: " + JSON.stringify(r));
+  assert.ok(r.mid > r.base && r.mid < r.bad, "shared evidence is a weaker line than a clear one: " + JSON.stringify(r));
 });
 test("NPC governors live with their own laws: a law that clearly worked raises their standing, a backfiring one lowers it and a pragmatist repeals it, an ideologue holds on", () => {
   const g = game(46);
