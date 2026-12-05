@@ -39,8 +39,10 @@ test("BL-008: other states' governors keep their next-election quarter apart fro
 });
 test("BL-001: losing a U.S. House seat seats the winner in that seat, so the state's delegation stays at its apportionment", () => {
   const { Bot } = require("../tools/qa/play/bot"), { STRATEGIES } = require("../tools/qa/play/strategies");
-  const S = STRATEGIES.congress, bot = new Bot({ st: "TX", pt: "R", sd: 122, start: S.start, se: S.se || "comp" }, { label: "t", controlled: S.controlled }); if (S.setup) S.setup(bot);
-  for (let i = 0; i < 8; i++) { try { S.quarter(bot, i); } catch (e) {} bot.tick(); }
+  const S = STRATEGIES.congress; let bot = null;
+  /* the scenario needs a lost election; which seed loses depends on the whole world, so the first seed that does is used */
+  for (const sd of [122, 123, 124, 125, 126, 127, 128, 129]) { bot = new Bot({ st: "TX", pt: "R", sd, start: S.start, se: S.se || "comp" }, { label: "t", controlled: S.controlled }); if (S.setup) S.setup(bot);
+    for (let i = 0; i < 8; i++) { try { S.quarter(bot, i); } catch (e) {} bot.tick(); } if (bot.g.run("G.off") == -1) break; }
   assert.equal(bot.g.run("G.off"), -1, "the scenario ends with the player out of the House");
   assert.equal(bot.g.run("members('USH').filter(m=>m.st=='TX').length"), bot.g.run("G.ap.TX"));
   assert.equal(bot.g.run("members('USH').every(m=>m.st)"), true, "no seated member has lost their state");
