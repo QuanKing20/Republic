@@ -169,7 +169,7 @@ function newChoiceH(){const o=lastCfg();return`<div class="mn"><button class="s 
  <button class="opt" onclick="startReuse()" style="align-items:center;text-align:center;padding:26px 18px">${o?metaPort({app:o.app,age:o.age,nm:o.nm,p:o.cp||o.pa},76):""}<b style="font-size:20px">Reuse ${esc(o&&o.nm||"last character")}</b><small>Everything from your last setup, ready to change.</small></button></div></div></div>`}
 // confirmation screens for anything that would replace the career in progress
 function proceed(){const a=MN.ask;if(a=="replace")wzBegin(1);else if(a=="load")mnLoad(MN.arg,1);else if(a=="imp")impDo()}
-function askSave(){const k=(["1","2","3"].find(x=>!slotMeta(x))||"3");sv(k,1);proceed()}
+function askSave(){const k=(["1","2","3"].find(x=>!slotMeta(x))||"3");if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserThenProceed(k);if(sv(k,1))proceed();else{msg="Save failed. Your current career has been kept.";render()}}
 function askCancel(){MN.v=MN.ask=="replace"?"new":MN.ask=="load"||MN.ask=="imp"?"load":"main";MN.ask=null;MN.txt=null;render()}
 function askH(){if(!G)return mainH();const m=G.me,k=(["1","2","3"].find(x=>!slotMeta(x))||"3"),over=slotMeta(k),what=MN.ask=="replace"?"Begin a new career":MN.ask=="imp"?"Import this file":"Load that save";
  return`<div class="mn"><div class="pane" style="width:min(640px,94vw)"><h2>Replace your current career?</h2><div class="slotc" style="margin-top:14px">${portrait(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(OFF())} · ${sn(G.home)} · ${dt()}</small></div></div>
@@ -180,16 +180,17 @@ function impDo(){if(loadText(MN.txt)){MN.on=0;tab="Office";PRO=null;msg="Importe
 function wzH(){return`<div class="wz"><aside class="steps"><div class="brand" style="border:0">${sealSvg()}<div><h1>Republic</h1><small>New career</small></div></div>${(pfOn()?["Portrait","Identity","Beliefs","Background","Constituency","Summary"]:WST).map((t,i)=>`<button class="stp-i${i==MN.step?" on":""}${i<MN.step?" ok":""}" onclick="wzSet(${i})"><i>${i<MN.step?"✓":i+1}</i><span>${t}</span></button>`).join("")}</aside>
  <div class="main" id="stp">${stepH()}</div><aside class="pv" id="pv">${pvH()}</aside><div class="nav" id="wnav">${navH()}</div></div>`}
 // ---- main menu, load, settings
-function slotMeta(k){const raw=localStorage.getItem("rps"+k);if(raw==null)return null;let m=null;try{m=JSON.parse(localStorage.getItem("rpm"+k)||"null")}catch(e){}
- if(!m){try{const g=JSON.parse(raw).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:"State legislator",home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
+function slotMeta(k){if(typeof SB!=="undefined"&&SB.enabled)return SB.metas[String(k)]||null;const raw=localStorage.getItem("rps"+k);if(raw==null)return null;let m=null;try{m=JSON.parse(localStorage.getItem("rpm"+k)||"null")}catch(e){}
+ return saveMetaFrom(raw,m)}
+function saveMetaFrom(raw,m){if(!m){try{const g=JSON.parse(raw).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:"State legislator",home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
 function metaOf(){const m=G.me;return{nm:m.nm,off:OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:appr(),ts:Date.now()}}
 function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
-function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc" style="opacity:.55"><div class="t"><b>${lab}</b><small class="m">Empty</small></div></div>`;if(m.bad)return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.</small></div></div>`;
+function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc" style="opacity:.55"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad)return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.</small></div></div>`;
  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
 const mnGo=v=>{MN.on=1;MN.v=v;render()};
 function mnClose(){if(G){MN.on=0}else MN.v="main";render()}
-function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}const t=localStorage.getItem("rps"+k);if(t==null){msg="That slot is empty.";render();return}if(loadText(t)){MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
-function mnExit(){if(G){sv("A",1);G=null}MN.on=1;MN.v="bye";render()}
+function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserLoad(k);const t=localStorage.getItem("rps"+k);if(t==null){msg="That slot is empty.";render();return}if(loadText(t)){MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
+function mnExit(){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserExit();if(G){if(!sv("A",1)){msg="Save failed. Your career remains open.";render();return false}G=null}MN.on=1;MN.v="bye";render();return true}
 function bestSlot(){let b=null;for(const k of["A","1","2","3"]){const m=slotMeta(k);if(m&&!m.bad&&(!b||(m.ts||0)>(b[1].ts||0)))b=[k,m]}return b}
 const mbtn=(ico,t,sub,on,cls)=>`<button class="${cls||"s"}" onclick="${on}">${ic(ico,22)}<span>${t}${sub?`<small>${sub}</small>`:""}</span></button>`;
 function mainH(){const b=bestSlot();
@@ -222,7 +223,7 @@ function dwTrap(e){const dr=hasDom()&&document.querySelector("aside.drawer");if(
  const F=Array.from(dr.querySelectorAll('button,[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')).filter(x=>!x.disabled&&x.offsetParent!==null);if(!F.length)return false;
  const f=F[0],l=F[F.length-1],a=document.activeElement,out=!dr.contains(a);
  if(out||(e.shiftKey&&a===f)||(!e.shiftKey&&a===l)){e.preventDefault();(e.shiftKey&&!out?l:f).focus();return true}return false}
-function onKey(e){if(dwTrap(e))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t&&t.tagName,typing=tn=="INPUT"&&!/^(range|checkbox|radio|button)$/.test(t.type)||tn=="TEXTAREA"||tn=="SELECT";
+function onKey(e){if(typeof SB!=="undefined"&&SB.enabled&&SB.busy){e.preventDefault();return}if(dwTrap(e))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tn=t&&t.tagName,typing=tn=="INPUT"&&!/^(range|checkbox|radio|button)$/.test(t.type)||tn=="TEXTAREA"||tn=="SELECT";
  if(e.key=="Escape"){if(MN.on){if(MN.v=="new")mnGo("main");else if(MN.v!="main")mnClose();else if(G)mnClose();return}if(G){if(PRO!=null||HLP||MNU)closeDw();else mnGo("main")}return}
  if(typing||MN.on||!G)return;const k=e.key,i="1234567890".indexOf(k);
  if(i>=0&&i<TABS.length){tab=TABS[i][0];PRO=null;render();return}

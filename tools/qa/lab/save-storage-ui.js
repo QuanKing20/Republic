@@ -1,0 +1,70 @@
+"use strict";
+// Test the actual opt-in UI, not merely the detached storage adapter.
+const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),{pathToFileURL}=require("node:url");
+const {chromium}=require("playwright"),{newGame}=require("../../../tests/harness");
+const ROOT=path.resolve(__dirname,"../../.."),URL=pathToFileURL(path.join(ROOT,"index.html")).href;
+// A multi-megabyte equality failure must identify the changed fields rather than dump the save.
+function compare(label,a,b){
+ if(a===b){console.log("STORAGE EXACT:",label,a.length);return}
+ const paths=[],groups={};let count=0;
+ function walk(x,y,p){if(Object.is(x,y))return;if(!x||!y||typeof x!=="object"||typeof y!=="object"){count++;const k=p.split(".").slice(0,3).join(".");groups[k]=(groups[k]||0)+1;if(paths.length<24)paths.push({path:p,beforeType:typeof x,afterType:typeof y,before:typeof x==="number"||typeof x==="boolean"?x:undefined,after:typeof y==="number"||typeof y==="boolean"?y:undefined});return}for(const k of new Set([...Object.keys(x),...Object.keys(y)]))walk(x[k],y[k],p+"."+k)}
+ walk(JSON.parse(a),JSON.parse(b),"save");
+ console.log("STORAGE DIFF:",JSON.stringify({label,bytesBefore:a.length,bytesAfter:b.length,semanticChanges:count,groups,paths}));
+ assert.ok(a===b,label+" differs: "+count+" semantic changes");
+}
+(async()=>{
+ const g=newGame("OH","D",42);g.run("render=function(){}");for(let i=0;i<8;i++)g.run("tick(1)");
+ const old=g.run("saveText()");for(let i=8;i<160;i++)g.run("tick(1)");const large=g.run("saveText()");
+ assert.ok(large.length>5*1024*1024,"long career must exceed ordinary localStorage capacity");
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-storage-ui-"));let ctx;const errors=[];
+ const start=async()=>{ctx=await chromium.launchPersistentContext(dir,{headless:true,args:["--no-sandbox"]});const p=ctx.pages()[0]||await ctx.newPage();p.on("pageerror",e=>errors.push(e.message));return p};
+ const boot=async p=>{await p.goto(URL+"?storage=idb");await p.waitForFunction(()=>SB.ready&&!SB.busy)};
+ try{
+  let p=await start();await p.goto(URL);
+  await p.evaluate(old=>{localStorage.setItem("rps1",old);localStorage.removeItem("rpm1")},old);
+  await boot(p);
+  assert.equal(await p.evaluate(()=>slotMeta(1).when),"Q1 2029");
+  await p.getByRole("button",{name:/Continue/}).click();await p.waitForFunction(()=>G&&G.n.q===8&&!SB.busy);
+  assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true);
+  assert.equal(await p.evaluate(raw=>loadText(raw),large),true);
+  // Controlled storage fixture: acknowledge election presentation before byte comparisons.
+  // The separate election browser tests exercise the live animated overlay.
+  await p.evaluate(()=>{if(G.en)G.en.seen=1;MN.on=0;render()});
+  assert.equal(await p.evaluate(()=>sv("A",1)),true);
+  assert.equal(await p.evaluate(()=>sv("2",0)),true);
+  const saved=await p.evaluate(async()=>{const a=await SB.store.read("A"),b=await SB.store.read("2");return {a:a.text,b:b.text,live:saveText(),q:JSON.parse(a.text).G.n.q,source:a.source}});
+  assert.equal(saved.q,160);assert.equal(saved.source,"indexeddb");
+  compare("autosave vs manual save at q160",saved.a,saved.b);
+  compare("manual save vs current rendered state",saved.b,saved.live);
+  await p.evaluate(()=>{tick(1);if(G.en)G.en.seen=1;globalThis.__savePut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw Error("controlled failed write")}});
+  assert.equal(await p.evaluate(()=>sv("A",1)),false);
+  assert.match(await p.locator('[role="alert"]').first().innerText(),/Save failed/);
+  assert.equal(await p.evaluate(async()=>JSON.parse((await SB.store.read("A")).text).G.n.q),160);
+  await p.evaluate(()=>{MN.on=1;MN.v="main";render()});
+  await p.getByRole("button",{name:/Save and quit/}).click();await p.waitForFunction(()=>!SB.busy);
+  assert.equal(await p.evaluate(()=>G.n.q),161,"failed save-and-quit must retain live career");
+  await p.evaluate(()=>{MN.on=1;MN.v="ask";MN.ask="replace";render()});
+  assert.equal(await p.evaluate(()=>askSave()),false,"failed save-before-replace must refuse replacement");
+  assert.equal(await p.evaluate(()=>G.n.q),161,"failed replacement must retain live career");
+  await p.evaluate(()=>{IDBObjectStore.prototype.put=__savePut;MN.on=0;render()});
+  const queued=await p.evaluate(async()=>{const a=sv("A",1);tick(1);if(G.en)G.en.seen=1;const b=sv("A",1);return Promise.all([a,b])});assert.deepEqual(queued,[true,true]);
+  const latest=await p.evaluate(()=>saveText());assert.equal(await p.evaluate(()=>G.n.q),162);
+  await p.evaluate(()=>{MN.on=1;MN.v="main";render()});await p.getByRole("button",{name:/Save and quit/}).click();await p.waitForFunction(()=>MN.v==="bye"&&!SB.busy);
+  assert.equal(await p.evaluate(()=>G),null);
+  const persisted=await p.evaluate(async()=> (await SB.store.read("A")).text);
+  compare("live before quit vs committed on quit",latest,persisted);
+  await ctx.close();ctx=null;
+  p=await start();await boot(p);
+  const reopened=await p.evaluate(async()=> (await SB.store.read("A")).text);
+  compare("committed bytes vs reopened bytes",persisted,reopened);
+  await p.evaluate(()=>{const real=loadText;globalThis.__loadProof=null;loadText=function(t){const ok=real(t);globalThis.__loadProof={ok,raw:saveText()};return ok}});
+  await p.getByRole("button",{name:/Continue/}).click();await p.waitForFunction(()=>G&&G.n.q===162&&!SB.busy);
+  const loaded=await p.evaluate(()=>__loadProof);assert.equal(loaded.ok,true);
+  compare("reopened bytes vs loadText result",reopened,loaded.raw);
+  compare("loadText result vs rendered career",loaded.raw,await p.evaluate(()=>saveText()));
+  assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true,"legacy never overwritten");
+  const m=await p.evaluate(()=>({quarter:G.n.q,people:Object.keys(G.pool||{}).length,slots:["A","1","2","3"].map(k=>!!slotMeta(k)),pending:SB.pending}));
+  assert.deepEqual(m.slots,[true,true,true,false]);assert.equal(m.pending,0);assert.deepEqual(errors,[]);
+  console.log("STORAGE UI:",JSON.stringify({chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true}));
+ }finally{if(ctx)await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
+})().catch(e=>{console.error(e);process.exitCode=1});
