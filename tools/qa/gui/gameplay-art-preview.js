@@ -230,6 +230,15 @@ async function portraitProof(page,screenshot,selector){
    await target.locator(".seat-tile").click();assert.equal(await page.evaluate(()=>PRO),member);
    await page.getByRole("button",{name:"Close",exact:true}).click();
    await page.screenshot({path:path.join(out,width+"-editorial-chamber.png")});
+   // Controlled vote fixture: actual chamberVote, not an invented animation or natural career claim.
+   const recorded=await page.evaluate(()=>{const p=[{t:"sp",k:"edu",d:44,o:1}],b=mkB("Recorded Education Vote",p,G.me,h0(),G.bid++);fileBill(b,"SH",false);chamberVote(b,"SH",p,"passage");render();return {counts:[b.rcl.y.length,b.rcl.n.length,b.rcl.p.length,b.rcl.nv.length],ids:[...b.rcl.y,...b.rcl.n,...b.rcl.p,...b.rcl.nv],save:saveText()}});
+   const roll=page.getByRole("region",{name:"Recorded roll call"});assert.equal(await roll.count(),1);
+   assert.deepEqual(await roll.locator("[data-count]").evaluateAll(es=>es.map(e=>+e.dataset.count)),recorded.counts);
+   await roll.getByText("View individual recorded votes",{exact:true}).click();
+   assert.deepEqual(await roll.locator("[data-member]").evaluateAll(es=>es.map(e=>+e.dataset.member)),recorded.ids);
+   assert.equal(await page.evaluate(()=>saveText()),recorded.save,"Roll-call disclosure must not change the save");
+   await roll.screenshot({path:path.join(out,width+"-recorded-rollcall.png")});
+   report.push({width,case:"recorded-rollcall",scope:"controlled actual engine roll call",counts:recorded.counts,members:recorded.ids.length,saveUnchanged:true});
    await page.evaluate(()=>{tab="State";MET="u";SSEL="";render()});
    const states=page.locator(".atlas-states .st");assert.equal(await states.count(),await page.evaluate(()=>Object.keys(MAPD).length));
    const colorado=page.locator('.atlas-states [data-id="CO"]');await colorado.focus();await colorado.press("Enter");
