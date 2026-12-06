@@ -4,7 +4,7 @@
 const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict");
 const A=require("./local-agent");
 const REQUEST="https://raw.githubusercontent.com/QuanKing20/Republic/qa-agent-jobs/request.json";
-const TASKS=["snapshot","art-plan","repair-artwork","model-check","artwork-batch"];
+const TASKS=["snapshot","art-plan","repair-artwork","prepare-artwork","model-check","artwork-batch"];
 const READ_ONLY=["snapshot","art-plan"];
 const STATE=path.join(A.OUT,"jobs-v2.json"),LOCK=path.join(A.OUT,"agent-v2.lock");
 const MODEL="qwen3.5:9b";
@@ -96,6 +96,7 @@ async function execute(action,r){
   case "snapshot":return {state:"complete"};
   case "art-plan":return {state:"complete",artPlan:A.plan()};
   case "repair-artwork":{const repair=A.repairScreenshots();return {state:repair.state==="still-dirty"?"blocked":"complete",error:repair.state==="still-dirty"?"workspace-dirty":null,repair}}
+  case "prepare-artwork":{const repair=A.repairScreenshots();if(repair.state==="still-dirty")return {state:"blocked",error:"workspace-dirty",repair};try{return {state:"complete",repair,artPlan:A.plan()}}catch(e){return {state:"blocked",error:classify(e.message),repair}}}
   case "model-check":return smoke(r);
   case "artwork-batch":{const g=readiness(r);if(!g.ready)return {state:"blocked",error:g.issues[0]};return artworkChild()}
   default:throw Error("Unknown local task");
@@ -112,19 +113,21 @@ function safeResult(x){
 async function main(){
  const args=process.argv.slice(2),flags=new Set(args),value=p=>args.find(x=>x.startsWith(p))?.slice(p.length);
  const local=value("--run="),approval=value("--approve="),expected=value("--expect-action=");
- const allow=["--watch","--publish","--remote-readonly","--self-test"];
+ const allow=["--watch","--publish","--remote-readonly","--auto-artwork","--self-test"];
  if(args.some(x=>!allow.includes(x)&&!["--run=","--approve=","--expect-action="].some(p=>x.startsWith(p))))throw Error("Unknown option");
  if(flags.has("--self-test")){if(args.length!==1)throw Error("Self-test only");return selfTest()}
  if(local&&!TASKS.includes(local))throw Error("Unknown local job");
  if(approval&&(!ID.test(approval)||!TASKS.includes(expected)))throw Error("Approve requires request ID and exact expected action");
  if(expected&&!approval)throw Error("No approval ID");
  if(local&&approval)throw Error("Choose one explicit job");
- if(flags.has("--remote-readonly")&&!flags.has("--watch"))throw Error("Remote read-only requires watch mode");
+ if((flags.has("--remote-readonly")||flags.has("--auto-artwork"))&&!flags.has("--watch"))throw Error("Automatic work requires watch mode");
+ if(flags.has("--auto-artwork")&&(local||approval))throw Error("Start automatic artwork separately from explicit jobs");
  fs.mkdirSync(A.OUT,{recursive:true});
  let fd;try{fd=fs.openSync(LOCK,"wx")}catch{throw Error("Agent v2 already active or lock remains; inspect local process before removing lock")}
  try{
   fs.writeFileSync(fd,String(process.pid));const s=readState();writeState(s);
-  let active=null,lastResult=null,lastSent=0,lastSig="",onceDone=false,remote={state:"not-checked",request:null};
+  let active=null,lastResult=null,lastSent=0,lastSig="",onceDone=false,stopping=false,remote={state:"not-checked",request:null};
+  process.on("SIGINT",()=>{stopping=true;console.log("Stopping after active job; do not remove its lock while it runs.")});
   async function report(force=false){
    const r=await A.snapshot(lastResult?.repair||null,lastResult?.artPlan||null);
    r.agentVersion=2;r.jobs=safeJobs(s);r.lastResult=lastResult;r.remote=remote;r.artworkReadiness=readiness(r);
@@ -145,13 +148,14 @@ async function main(){
     if(local)launch("local-"+Date.now(),local,r);
     else if(remote.request?.id===approval&&remote.request.action===expected)launch(approval,expected,r);
     else {console.error("Request absent, expired, or does not match local approval");process.exitCode=1}
-   }else if(!active&&flags.has("--remote-readonly")&&remote.request&&READ_ONLY.includes(remote.request.action)&&!s.jobs.some(j=>j.id===remote.request.id))launch(remote.request.id,remote.request.action,r);
+   }else if(!active&&!stopping&&flags.has("--auto-artwork")&&readiness(r).ready&&!s.jobs.some(j=>j.id==="auto-art-"+A.ART_REV.slice(0,12)))launch("auto-art-"+A.ART_REV.slice(0,12),"artwork-batch",r);
+   else if(!active&&!stopping&&flags.has("--remote-readonly")&&remote.request&&READ_ONLY.includes(remote.request.action)&&!s.jobs.some(j=>j.id===remote.request.id))launch(remote.request.id,remote.request.action,r);
    if(active){
     if(!flags.has("--watch")){await active;await report(true);if(lastResult?.state!=="complete")process.exitCode=1}
     else {await report(true);while(active){await Promise.race([active,A.delay(60000)]);if(active)await report()}await report(true)}
    }
-   if(flags.has("--watch"))await A.delay(60000);
-  }while(flags.has("--watch"));
+   if(flags.has("--watch")&&!stopping)for(let i=0;i<60&&!stopping;i++)await A.delay(1000);
+  }while(flags.has("--watch")&&!stopping);
  }finally{fs.closeSync(fd);fs.unlinkSync(LOCK)}
 }
 function selfTest(){
@@ -160,7 +164,7 @@ function selfTest(){
  assert.equal(validateRequest(v,now).action,"art-plan");
  for(const bad of [{...v,command:"private-token"},{...v,action:"powershell"},{...v,id:"../x"},{...v,expires:new Date(now-1).toISOString()},{...v,expires:new Date(now+90000000).toISOString()}])assert.throws(()=>validateRequest(bad,now));
  assert.equal(validateRequest(null,now),null);
- assert.ok(!READ_ONLY.includes("artwork-batch")&&!READ_ONLY.includes("repair-artwork")&&!READ_ONLY.includes("model-check"));
+ assert.ok(!READ_ONLY.includes("artwork-batch")&&!READ_ONLY.includes("repair-artwork")&&!READ_ONLY.includes("prepare-artwork")&&!READ_ONLY.includes("model-check"));
  assert.equal(classify("Clean isolated worktree required"),"workspace-dirty");
  assert.equal(classify("Active GPU work; finish it first"),"gpu-busy");
  assert.equal(safeResult({state:"complete",model:"private-token",raw:"secret"}).state,"complete");
