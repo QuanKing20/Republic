@@ -83,4 +83,10 @@ test("a test report contributes counts only, never its other fields", () => {
   fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
 });
 
+test("the monitor writes its own report file, so a running v1 watcher's latest.json is never clobbered", () => {
+  const A = require("../tools/qa/local-agent");
+  assert.throws(() => A.publish({}, "../escape.json"), /Invalid report file/);
+  assert.throws(() => A.publish({}, "latest.json.bak"), /Invalid report file/);
+});
+
 test("self-test covers the same rules and completes", () => { M.selfTest(); });
