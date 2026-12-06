@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:44:53.187Z",
+  "observedAt": "2026-12-06T11:51:19.024Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3595
+    "freeMiB": 3673
   },
-  "diskFreeMiB": 1263220,
+  "diskFreeMiB": 1263201,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1345,
+      "usedMiB": 1268,
       "utilizationPercent": 0
     }
   ],
@@ -138,10 +138,7 @@
       "error": "missing-dependency"
     }
   ],
-  "lastResult": {
-    "state": "failed",
-    "error": "missing-dependency"
-  },
+  "lastResult": null,
   "remote": {
     "state": "available",
     "request": null
