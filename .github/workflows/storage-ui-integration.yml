@@ -17,6 +17,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with: {node-version: 22}
+      - name: Infrastructure self-tests (offline, no model or GPU required)
+        if: github.ref_name == 'chatgpt/next-sprint-infrastructure'
+        run: |
+          python3 tools/qa/local-experience.py --self-test
+          node tools/qa/local-reference-edit.js --self-test
+          node tools/qa/local-visual-review.js --self-test
+          node tools/qa/procedural-art.js --self-test
+          node --check src/save-worker.js
+          node --check src/save-browser.js
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - run: node tools/qa/local-vision-playtest.js --self-test
       - run: node tools/qa/local-vision-report.js --self-test
