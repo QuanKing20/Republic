@@ -108,6 +108,13 @@ expectFires("an executive-requested law counted as the player's own", "leg.credi
 expectFires("a project opening remembered when no project opened", "mem.premature", g => g.run("members('SH').find(m=>!m.P).mem=[{q:3,k:'help',w:2,t:'you shared the stage at the opening',b:0}]"), "project");
 expectFires("a passed bill whose recorded vote lost", "leg.rollcall", g => g.run("const b=G.bills[0];b.pass={SH:1};b.ch='SH';b.rc=[{q:'Q1 2027',ch:'SH',kind:'passage',y:10,n:80,p:0,nv:9,t:''}]"));
 expectFires("a vote code of 7", "leg.rollcall", g => g.run("G.USH[0].v=7"));
+expectFires("name recognition of 140%", "int.player", g => g.run("G.me.nid=140"), "name recognition");
+expectFires("name recognition that is not a number", "int.player", g => g.run("G.me.nid=NaN"), "name recognition");
+test("diagnostic leg.rollcall reads the states that count members present from the game's own PASSP table", () => {
+  const g = healthy(), bill = "const b=G.bills[0];b.pass={SH:1};b.ch='SH';b.rc=[{q:'Q1 2027',ch:'SH',kind:'passage',y:30,n:20,p:0,nv:40,t:''}]";
+  g.run(bill); assert.ok(fire(g, "leg.rollcall").some(x => /passed-without-votes/.test(x.key)), "30 Yeas of 90 do not pass where members elected are counted");
+  g.run("PASSP[G.home]=1"); assert.ok(!fire(g, "leg.rollcall").some(x => /passed-without-votes/.test(x.key)), "30 Yeas to 20 Nays with a quorum present pass where PASSP applies");
+});
 expectFires("a committee chair outside the chamber", "leg.committees", g => g.run("G.cm.SH[0].chair=868686"));
 // BL-045 regression lives in alliance.test.js: meetings succeed across office transitions.
 // ------------------------------------------------------------------ memories, references, polls
@@ -139,6 +146,13 @@ test("diagnostic disp.render-pure fires when a screen mutates the game, and is q
   const g = healthy(); assert.deepEqual(ids(fire(g, "disp.render-pure")).filter(k => !/Stories/.test(k)), [], "no screen other than Stories mutates a healthy game");
   g.run("const __qaV=vOf;vOf=function(){G.sneaky=(G.sneaky||0)+1;return __qaV.apply(this,arguments)}");
   assert.ok(fire(g, "disp.render-pure").some(x => x.key === "mutate:Office"), "mutating render must be reported");
+});
+test("diagnostic disp.header reads every top-bar metric, not only the funds (a metric that is missing is a defect too)", () => {
+  for (const [metric, key] of [["slots", "slots"], ["bud", "budget"], ["staff", "staff"]]) {
+    const g = healthy(); assert.deepEqual(ids(fire(g, "disp.header")), [], "quiet before the display is damaged");
+    g.run(`const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML=a.innerHTML.replace(/(data-metric=\"${metric}\"[^>]*>[\\s\\S]*?class=\"dossier-value\">)[^<]*/,'$1777777')}`);
+    assert.ok(fire(g, "disp.header").some(x => x.key === key), `a wrong ${metric} on the top bar is reported under "${key}"`);
+  }
 });
 test("diagnostic disp.header fires when the top bar disagrees with the state", () => {
   const g = healthy(); assert.deepEqual(ids(fire(g, "disp.header")), []);

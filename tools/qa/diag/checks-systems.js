@@ -59,7 +59,8 @@ define({ id: "mem.premature", system: "relationships", sev: "medium", title: "A 
 define({ id: "leg.rollcall", system: "legislature", sev: "high", title: "Recorded roll call does not follow the chamber's rule",
   src: ["src/congress.js:carried", "src/congress.js:chamberVote", "src/congress.js:quorum"], expect: "Federal: quorum (more than half of members voting Yea, Nay or Present) and Yeas > Nays. State: Yeas are a majority of all members elected. A recorded passage that carried must satisfy this; vote codes are Yea=1, Nay=0, Present=2, Not Voting=3.",
   run(P, R) {
-    const all = [...P.G.bills, ...P.G.done], PASSP = { NM: 1, WI: 1 };
+    // the states that pass a bill by a majority of members present (with a quorum) are the game's own table (src/data.js PASSP); a copy kept here would drift from it
+    const all = [...P.G.bills, ...P.G.done], PASSP = P._g ? P._g.run("PASSP") : { NM: 1, WI: 1 };
     for (const b of all) for (const rc of b.rc || []) {
       for (const k of ["y", "n", "p", "nv"]) if (!Number.isInteger(rc[k]) || rc[k] < 0) R("count", `bill ${b.id} roll call has ${k} = ${rc[k]}`);
       const tot = rc.y + rc.n + rc.p + rc.nv; const size = P.members(rc.ch).length;
@@ -208,13 +209,13 @@ define({ id: "save.corrupt", heavy: true, system: "saves", sev: "high", title: "
 
 // ------------------------------------------------------------------ cross-system integration
 define({ id: "int.player", system: "integration", sev: "high", title: "Player resources are invalid",
-  src: ["src/sim.js:tick"], expect: "Schedule slots are between 0 and the maximum; money, budget and staff are finite and not negative beyond overdraft; name recognition and favorability are percentages.",
+  src: ["src/sim.js:tick"], expect: "Schedule slots are between 0 and the maximum; money, budget and staff are finite and not negative beyond overdraft; name recognition is a percentage (favorability is a signed score in points, not a percentage, and is not bounded here).",
   run(P, R) {
     const G = P.G, mx = P._g ? P._g.run("slotMax()") : 9;
     if (!Number.isFinite(G.cap) || G.cap < 0 || G.cap > mx) R("cap", `schedule slots ${G.cap} (maximum ${mx})`);
     for (const k of ["cash", "bud", "stf"]) if (G[k] !== undefined && !Number.isFinite(G[k])) R(k, `${k} = ${G[k]}`);
     if (G.stf < 0) R("stf", `staff ${G.stf}`); if (G.cash < -500) R("debt", `campaign funds ${G.cash}`);
-    if (G.me.nid !== undefined && (G.me.nid < 0 || G.me.nid > 1.0001 && G.me.nid > 100)) R("nid", `name recognition ${G.me.nid}`);
+    if (G.me.nid !== undefined && (!Number.isFinite(G.me.nid) || G.me.nid < 0 || G.me.nid > 100)) R("nid", `name recognition ${G.me.nid}`);
     if (P.appr) { const a = P.appr(); if (!Number.isFinite(a) || a < 0 || a > 100) R("appr", `approval ${a}`); }
   } });
 
