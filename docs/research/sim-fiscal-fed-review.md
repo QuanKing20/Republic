@@ -1,0 +1,56 @@
+# Simulation lane review 1: Federal Reserve handover, state budget shortfall accounting, fiscal title exclusion
+
+Owner: Claude 1 (claude-simulation). Base `fa3bf1b` (`chatgpt/integrated-alpha`). Status of every claim below is marked **verified** (read from a source in this session) or **to verify**.
+
+## 1. Federal Reserve chair handover (`src/macro.js`)
+
+**Defect (reproduced).** `natStep` read `const f = G.fed` *before* `fedTick()`. In the quarter a chair's term ends, `fedTick` installs the successor in `G.fed`, but `natStep` kept using the old object, so the policy-rate rule used the **outgoing** chair's `hawk` lean for that quarter. Repro: outgoing lean -0.90, incoming +0.63, seed 42 OH: the rate after the handover quarter was 3.8254 (outgoing chair) instead of 3.9631 (incoming).
+
+**Sources.**
+- Federal Reserve Act s.10, the Chair is designated by the President with Senate consent for a four-year term; a member's 14-year governor term is independent of chairmanship (<https://www.federalreserve.gov/aboutthefed/section10.htm>, CRS R48233 <https://www.congress.gov/crs-product/R48233>) — **verified** (search excerpts).
+- The chair may be reappointed for further four-year terms (same sources) — **verified**.
+- "Chair pro tempore" language in s.10 covers absence of the chair and vice chairs; the "serve until a successor takes office" practice (Powell 2022) was **not confirmed** from a primary source in this session — **to verify**; not modelled.
+
+**Repair.** Read `G.fed` after `fedTick()`. Test: `tests/sim-lane-fiscal.test.js` (handover quarter follows the incoming chair; no-handover quarter keeps the sitting chair; the test fails on the base).
+
+**Deliberate simplifications, unchanged.** The chair is always replaced at term end by a fresh fictional person nominated by the sitting president's party; there is no Senate confirmation fight, no reappointment, no FOMC voting rotation (twelve voters: seven governors, the New York Bank president, four rotating presidents; <https://www.federalreserve.gov/monetarypolicy/fomc.htm>). Reappointment is common in the real record (see open finding F-1).
+
+## 2. State budget shortfall accounting (`src/economy.js`, `stepS`)
+
+**Defect (reproduced).** After the quarter's `s.res += (rv - tot)/4`, the old code ran: if `s.res < 0`, cut every program by `c = min(.25, -s.res/(tot/4))` and then **`s.res = 0`**. When the 25% cap was binding the part of the shortfall the cut could not cover was erased. Repro (seed 42 OH): reserve at -1,103 per person (60% of a year's spending) became 0 in a single quarter and the next quarter showed a +107 surplus. Even for an uncapped cut the old code both forgave the stock deficit *and* booked the savings only in later quarters. Five emergency/settlement draws (`exec.js`, `courts.js`) also clamped the reserve with `Math.max(0, res - cost)`, which turned any negative reserve into zero.
+
+**Sources.**
+- NASBO, *Budget Processes in the States* (<https://nasbo.connectedcommunity.org/mainsite/reports-data/budget-processes-in-the-states>): all states except Vermont have a balanced-budget requirement of some form; most apply to the proposed and enacted budget and a year-end test, on a cash or fund-balance basis — **verified** (summary excerpts, the full report was not retrieved).
+- Pew Charitable Trusts, *How States Can Manage Midyear Budget Gaps* (<https://www.pew.org/en/research-and-analysis/issue-briefs/2022/03/how-states-can-manage-midyear-budget-gaps>): states close gaps with reserves, hiring and travel limits, cash management and agency cuts; 41 states made mid-year cuts in fiscal 2009 and 19 in fiscal 2016 — **verified** (excerpts).
+- Deferred payments / arrears as the residual when cuts fall short (e.g. Illinois' bill backlog, 2015-2017) — **to verify** from the Illinois Comptroller's records before any interest or rating effect is added.
+
+**Repair (accounting identity: nothing is created or forgiven).**
+1. The cut is decided *before* the quarter's bills are paid, from the projected balance, and its savings are booked in the same quarter: `res_end = res_start + (rv - tot_after_cut)/4`.
+2. The cut is still capped at 25% of programmes (`CUTCAP`) and applies only to what can actually be cut (own programmes plus the health caseload they drive; debt service, court/energy costs, law costs and "other" are committed).
+3. What the cap leaves uncovered stays as a negative reserve (arrears). Arrears already on the books are retired by a quarter of their size per quarter (about a fiscal year), so a one-off shock does not force the maximum cut forever; a *new* gap is closed in the same quarter.
+4. Emergency/settlement/hiring draws subtract from the reserve without clamping, so they can never erase arrears.
+
+**Measured (12 seeds x 120 idle quarters, base vs fix, trajectories diverge chaotically, so ensemble means only; `tools/sim-matched.js`).** States with negative reserve at q120: 0.0 -> 0.67 per run (arrears total 14 per person across all states); mean cumulative cut `cutT` 0.193 -> 0.195 (no cut inflation); no run threw an error. Full numbers in issue #65.
+
+**Documented simplifications.** No interest or late-payment penalty on arrears, no rating or credit effect, no tax increase or rainy-day-fund draw-down tier before cuts (the model has one reserve), cut applies pro rata to all programmes. Open finding F-2.
+
+## 3. `recentTitles` unconditional `||true` (`src/fiscal.js`)
+
+**Finding.** `recentTitles` (the set of titles an NPC may not file again) contained `G.n.q-L.q<=12 || L.items.every(it => it.st=='active' && it.p.t!='mw' || true)`. The `|| true` made the per-item test dead code. Git history (`96b79b0`) shows the test was written together with `||true` and without a comment, so the intended semantics could not be read from history; the comment above the function states the intent: *a law in force, or enacted in the last three years, is not enacted a second time under the same title*.
+
+**Experiment (matched seeds, `tools/sim-matched.js`, 36 seeds x 80 idle quarters, ensemble means +- standard error).** Variant A (current, `||true`) vs variant B (the written per-item test enforced, so partly struck or minimum-wage laws stop blocking):
+
+| metric (home state) | A `\|\|true` | B per-item test |
+|---|---|---|
+| federal titles in force more than once | 14.1 +- 1.2 | 13.6 +- 1.0 |
+| state titles in force more than once | 30.2 +- 2.9 | 32.8 +- 2.7 |
+| federal minimum-wage laws in force | 5.1 +- 0.4 | 4.9 +- 0.4 |
+| laws in all states | 1485 +- 70 | 1479 +- 66 |
+
+No difference beyond noise, so enforcing the per-item test has no measurable value and would change every later seed. **Decision:** remove the dead expression, keep the behaviour (any older law still in force blocks its title), and pin it with a test.
+
+**New finding F-3 (outside this lane, for Freebuff / `politics.js`).** About 14 federal and 30 state titles per home state are in force more than once after 80 quarters. Cause: `genBill` falls back to the "wider reservoir" loop when every standing title is excluded, and that loop does **not** consult the exclusion set `ex`, so the exclusion that `recentTitles` builds is bypassed for the 13 standing titles as well. Whether repeated enactments are wanted (successive wage or tax acts do happen) or a defect needs the politics owner's decision; it is reported, not changed.
+
+## Open findings
+- **F-1 Fed reappointment.** Of 14 term ends since 1979 (Volcker, Greenspan x5, Bernanke x2, Yellen, Powell x2) about half were reappointments (read from chair tenure dates; **to verify** against the Board's historical list). The model always replaces the chair. Implementing reappointment changes the random stream, so it is a separate, evaluated change.
+- **F-2 Arrears cost.** Arrears are free to carry; real deferred payments carry statutory interest and rating effects.

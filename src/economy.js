@@ -1,5 +1,5 @@
 "use strict";
-const y=s=>s.w*1000*(s.ls||.48)*(1-s.u/100),// base erosion (avoidance, relocation, cross-border shopping, profit shifting) makes very high rates raise less than their face value: a Laffer curve
+const CUTCAP=.25,y=s=>s.w*1000*(s.ls||.48)*(1-s.u/100),// base erosion (avoidance, relocation, cross-border shopping, profit shifting) makes very high rates raise less than their face value: a Laffer curve
 base=(r,k,x)=>Math.max(.3,1-k*Math.max(0,r-x)**1.25),eIn=s=>base(s.tx.inc,.02,6),eSa=s=>base(s.tx.sal,.025,5),eCo=s=>base(s.tx.corp,.03,7),
 rev=s=>y(s)*(s.tx.inc/100*RF.inc*eIn(s)+s.tx.sal/100*RF.sal*(s.cf||1)*eSa(s)+s.tx.corp/100*RF.corp*s.inv*eCo(s)+s.tx.prop/100*RF.prop)+(s.px?s.px.rev:0),ev=s=>G&&G.ev?G.ev[s.id]:Math.max(3,Math.round(2+s.pop*1.3));
 function mk(a){const[id,p,l]=a.split(":"),lean=+l,pop=+p,pb=rnd()*5,s={id,pop,lean,pb,lw:.12+rnd()*.18,beta:.7+rnd()*.7,risk:rnd(),w:56+rnd()*16+Math.max(0,lean)*.12,mw:[7.25,7.25,8,9.5,11,12,13][Math.floor(rnd()*7)],u:4,inv:1,h:4+rnd()*3,pov:9+pb,reg:5,mood:0,sh:0,cutT:0,cutq:0,du:0,rwg:0,mig:0,tx:{inc:4.5,sal:5.5,corp:6,prop:1.1},sp:{},mn:{},pend:[],laws:[],hist:[],why:{}};s.w0=s.w;const r=rev(s);for(const k in SH)s.sp[k]=r*SH[k];s.b={...s.sp};s.oth=r*.12;s.res=r*.1;ecInit(s);return s}
@@ -12,8 +12,14 @@ function stepS(s,n){n={...NATD(),...n};
   const cur=sm[k]==null?raw:sm[k],eff=raw<cur?raw:cur+.45*(raw-cur);sm[k]=eff;return eff>1?1+(eff-1)*(1-.35*Math.min(1,eff-1)):eff};
  jxPre(s,X);enPre(s,X);const R=ecStep(s,n,X,E);jxStep(s,n);enStep(s,n);
  // state ledger: own-source taxes fund own programs; federal money is a separate flow (see macro.js)
- const cg=s.w/s.w0,rv=rev(s),ec=s.ec,tot=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)*cg+X.cost+X.adm+(s.jx?s.jx.dc:0)+(s.en?s.en.dc:0)+s.sp.hlt*cg*(ec.dm.ol/.17-1)*.5;s.rv=rv;s.tot=tot;s.res+=(rv-tot)/4;s.cutq=0;
- if(s.res<0){const c=Math.min(.25,-s.res/(tot/4));for(const k in s.sp)s.sp[k]*=1-c;s.cutq=c;s.cutT+=c;s.res=0}
+ const cg=s.w/s.w0,rv=rev(s),ec=s.ec,hk=cg*(ec.dm.ol/.17-1)*.5,
+  // annual programme outlays a balanced-budget cut can reach (own programmes and the health caseload they drive); debt service, court/energy costs, law costs and "other" are committed and cannot be cut
+  cq=Object.values(s.sp).reduce((a,b)=>a+b,0)*cg+s.sp.hlt*hk,
+  tot0=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)*cg+X.cost+X.adm+(s.jx?s.jx.dc:0)+(s.en?s.en.dc:0)+s.sp.hlt*hk,proj=s.res+(rv-tot0)/4;let tot=tot0;s.cutq=0;
+ // balanced-budget rule (NASBO: nearly every state must close a projected gap in-year, by reserves first and then cuts): the cut is decided before the quarter's bills are paid, so its savings are booked in the same quarter. It is capped (agencies cannot shed more than a quarter of programmes at once), and what the cap leaves uncovered stays as a NEGATIVE reserve (arrears) that later quarters keep closing. Nothing is forgiven.
+ const tg=Math.min(0,.75*s.res),need=Math.max(0,tg-proj); // arrears already on the books are retired over four quarters (a fiscal year), so one bad quarter does not force one enormous cut
+ if(need>0&&cq>0){const c=Math.min(CUTCAP,need/(cq/4));for(const k in s.sp)s.sp[k]*=1-c;tot=tot0-c*cq;s.cutq=c;s.cutT+=c}
+ s.rv=rv;s.tot=tot;s.res=proj+(tot0-tot)/4;
  ec.led={rv,tot,res:s.res,cost:X.cost,adm:X.adm,fg:Object.keys(CATS).reduce((a,k)=>a+s.fg[k],0)};
  const m=R.m;
  s.why={u:`Target ${f1(R.ut2)}% = structural ${f1(R.ut)} (jobs demanded are ${f1(R.Dn*100)}% of baseline across ${ec.ind.length} industries; wage floor is ${f2(m)} of the median wage, hitting ${Math.round(R.lwE*100)}% low-wage jobs; regulation ${f1(s.reg)}/10) ${sg(4*(1-s.inv))} from weak investment (index ${f2(s.inv)}) ${sg(s.sh)} from disasters.`,

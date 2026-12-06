@@ -471,3 +471,7 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - Full suite 854/854, including two new tests (the whip round and its favor, and the obstruction record costing a
   leader the job) and a rewritten obstruction test that now asserts the player's standing is untouched.
 
+
+## Simulation lane review 1 (Claude 1, 2026-12-06) — see `docs/research/sim-fiscal-fed-review.md`
+- Fixed: Fed chair is read after the handover (`macro.js`); state balanced-budget shortfall no longer erased (`economy.js`: cut booked in-quarter, capped at 25%, residue stays as arrears retired over four quarters; `exec.js`/`courts.js` draws no longer clamp the reserve at 0); dead `||true` removed from `recentTitles` (`fiscal.js`, behaviour unchanged). Tests: `tests/sim-lane-fiscal.test.js`. Matched-seed tool: `tools/sim-matched.js`.
+- Open: F-1 Fed chair reappointment (not modelled); F-2 arrears carry no interest/rating cost; F-3 `genBill` reservoir loop ignores `recentTitles` exclusions (politics lane, ~14 federal / ~30 state repeated titles per home state in 80 quarters).

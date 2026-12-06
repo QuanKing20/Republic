@@ -14,7 +14,8 @@ function fedChair(q,party){const hawk=cl((party=="R"?.35:-.35)+gs()*.3,-1,1);ret
 function fedTick(){const f=G.fed,n=G.n;if(n.q>=f.end){const old=f.nm,c=fedChair(n.q,n.pp||"R");G.fed=c;
   news(`${c.nm} nominated to chair the Federal Reserve`,`${n.pp=="D"?"The Democratic":"The Republican"} President’s pick succeeds ${old}. ${c.hawk>.25?"Markets read "+c.nm+" as an inflation hawk who will lean toward higher rates.":c.hawk<-.25?"Markets read "+c.nm+" as a dove who prizes employment over inflation.":c.nm+" is seen as a centrist."} The Fed sets rates independently of the White House.`)}}
 // ---- one quarter of national conditions
-function natStep(n){natInit(n);const F=G.F,f=G.fed;fedTick();
+function natStep(n){natInit(n);const F=G.F;fedTick();const f=G.fed; // read the chair AFTER the handover: the quarter a new chair takes office is set by that chair, not the predecessor (Federal Reserve Act s.10: the chair's four-year term, and so the policy lean, ends when the successor is designated)
+
  // shocks (supply, financial, global demand); each is announced and decays on its own schedule
  if(rnd()<.016){const k=pick([["Energy prices spike","Oil and gas prices jump on a supply disruption abroad, lifting costs for every business and household."],["Supply chains snarl","Port and shipping bottlenecks push up goods prices and slow factories."]]);n.sk+=1.2+1.6*rnd();news(k[0],k[1])}
  if(rnd()<.0035*(1+(n.mr>9?1:0))*(n.bk<.9?.3:1)){n.bk=Math.max(.45,n.bk-.18-.15*rnd());news("Banking stress","Losses on loans and a run on weaker lenders force banks to tighten credit. Borrowing gets harder for homebuyers and small firms.")}
