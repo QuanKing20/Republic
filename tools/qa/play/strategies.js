@@ -89,6 +89,29 @@ const STRATEGIES = {
       if (s.camp) b.call("campaign", CAMPAIGN);
       if (b.call("cap", "G.cap") > 0) b.act("fund", "fund()");
     } },
+  strategist: { label: "Strategist: reads the chamber before filing (chair, committee, floor, other chamber, veto), files only what can move, then works the persuadable members, accepts real compromises, builds co-sponsors and witnesses, keeps a campaign reserve and climbs when the game's checklist says the rung is reachable", controlled: false, start: "office", se: "comp", age: 45,
+    quarter(b, i) {
+      const I = require("../lab/intel").of(b);
+      I.observe(b); I.decide();
+      const s = b.state();
+      if (s.camp) I.campaign(2);
+      I.finance();
+      if (s.off >= 0 && s.off !== 2) { if (!I.file({ maxLive: 2 })) I.network(); I.work(2); }
+      I.climb();
+    } },
+  "strategist-citizen": { label: "Citizen strategist: builds ballot access and a base from outside politics, wins the State House, then uses the strategist's chamber analysis and climbs", controlled: false, start: "citizen", se: "comp", age: 45,
+    quarter(b, i) {
+      const I = require("../lab/intel").of(b);
+      I.observe(b); I.decide();
+      const s = b.state();
+      if (s.off < 0) {
+        b.call("crew", `(()=>{try{const c=(G.me.crew&&G.me.crew.offer)||null;if(typeof crewHire=="function"&&c&&c.length)crewHire(0)}catch(e){throw e}})()`);
+        if (!s.camp) I.climb(["seat"]);
+        else I.campaign(2);
+        if (!s.camp && !I.climb(["seat"])) I.network();
+        I.finance(30);
+      } else { I.finance(); I.file({ maxLive: 2 }); I.work(2); I.climb(); }
+    } },
   planner: { label: "Adaptive planner: reads the game, picks a goal office, plans the missing prerequisites (GOAP) and chooses every action and decision by what-if trials on a rewound copy of the game; edits no state", controlled: false, start: "office", se: "comp", age: 45, heavy: true,
     quarter(b, i) { const { Planner } = require("../lab/planner"); (b.__pl = b.__pl || new Planner(b)).quarter(i); } },
   "planner-citizen": { label: "Adaptive planner from a private-citizen start: builds name recognition and a base, petitions, runs for the State House, then climbs; edits no state", controlled: false, start: "citizen", se: "comp", heavy: true,

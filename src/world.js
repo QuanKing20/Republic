@@ -23,19 +23,54 @@ function recOf(m){const out=[];for(const [q,id,y,t0,u] of (m.vr||[]).slice().rev
 // ---- Alliances, favors, whip operations, feuds
 const buzzOf=()=>{G.buzz=G.buzz||[];return G.buzz};
 function buzz(k,t,ids){const B=buzzOf();B.unshift({q:G.n.q,k,t,ids:ids||[]});if(B.length>80)B.length=80}
+// ---- the favor ledger (NPC to NPC). One record is {c: the member who owes it, d: the member owed, q, bill}. The debt is called
+// in when the creditor needs that member's vote, so a favor is a real asset: it flips a member who would otherwise refuse.
+// It lapses after four years (politicians forget), and a member who refuses to honor it while it is live has broken a
+// commitment: the chamber hears about it, the creditor becomes a rival, and their own word is worth less in future deals.
+const FAVAGE=24;
+const favDebt=(c,sp)=>(G.fav||[]).find(f=>f.c==c.id&&f.d==sp.id&&f.called==null)||null;
+function favPrune(){if(!G.fav)return;for(const f of G.fav)if(f.called!=null&&!G.bills.some(b=>b.id==f.bill)){delete f.called;delete f.bill} // a bill that died never called the vote: the debt is still collectible
+ G.fav=G.fav.filter(f=>G.n.q-(f.q||0)<FAVAGE&&f.c!=null&&f.d!=null&&who(f.c)&&who(f.d))}
+function favOwed(b,sp,c){G.fav.push({c:c.id,d:sp.id,q:G.n.q,bill:b.id});G.favMade=(G.favMade||0)+1;if(G.fav.length>60)G.fav.shift();
+ buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}
+function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;G.favBroken=(G.favBroken||0);
+ buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
+function favBroken(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.wb=(c.wb||0)+1;G.favBroken=(G.favBroken||0)+1;c.int=cl((c.int||.5)-.07,.05,.95);
+ G.fd=G.fd||[];
+ if(c.fd==null&&sp.fd==null){c.fd=sp.id;sp.fd=c.id;G.fd.push({a:c.id,b:sp.id,q:G.n.q});
+  buzz("broke",`${nm2(c)} refused ${nm2(sp)} a vote on “${b.t}” despite a favor owed. ${nm2(sp)} will not forget it, and colleagues will ask what ${c.nm.split(" ")[0]}’s word is worth.`,[c.id,sp.id]);
+  news(`${c.nm} and ${sp.nm} fall out over a broken promise`,`${c.nm} owed ${sp.nm} a favor and voted the other way on “${b.t}”. Neither will work with the other again soon.`)}
+ else buzz("broke",`${nm2(c)} refused ${nm2(sp)} a vote on “${b.t}” despite a favor owed.`,[c.id,sp.id]);
+ chron(c,`Refused ${sp.nm} a vote despite owing a favor`)}
 function allyOf(m,persist=true){if(m.al!=null){const a=who(m.al);if(a&&a!==m&&!a.P&&chOf(a)&&chOf(a)===chOf(m)&&a.p===m.p)return a}const ch=chOf(m);if(!ch)return null;let best=null,bd=9;for(const o of members(ch)){if(o===m||o.P||o.p!=m.p)continue;const d=Math.abs(o.ideo-m.ideo)+(o.fac==m.fac?0:.25)+hs(m.id*7+o.id,3)*.18;if(d<bd){bd=d;best=o}}if(persist){if(best)m.al=best.id;else delete m.al}return best}
 function nm2(m){const c=chOf(m);return(c=="SS"||c=="USS"?"Sen. ":"Rep. ")+m.nm}
 function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const mine=[...G.bills,...G.done].filter(b=>b.sp.id==0&&!b.req&&b.qn!=null&&G.n.q-b.qn<4&&b.p);
  for(const c of G.plat){if(mine.some(b=>bx(b).iss.has(c)))pub("platform",.5,`You acted on ${CATS[c]}, as you promised`);else{pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);post("sto",{key:"pl"+c+G.n.q,tab:"Draft",t:`Your platform on ${CATS[c]} is slipping`,body:`Voters expected action on ${CATS[c]} this year. Opponents say your platform was only words.`,why:"Platform promises are checked each year. Filing a bill on the issue answers the criticism.",dl:3,opts:[{id:"go",l:"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}}}
-function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}pwRecord();cauTick();G.fav=G.fav||[];G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();G.fav=G.fav||[];favPrune();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
  // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
-  const cand=M.filter(m=>!m.P&&m.id!=sp.id&&!(b.cmt&&b.cmt[m.id])).map(m=>({m,v:V(m,bb)})).filter(x=>x.v<.15&&x.v>-.7).sort((a,c)=>c.v-a.v).slice(0,5);if(!cand.length)continue;
-  const pick1=cand[Math.floor(hs(b.id,G.n.q)*cand.length)],c=pick1.m,close=(c.p==sp.p?.25:-.15)+(c.fac==sp.fac?.2:0)+(b.ag!=null?.3-.18*Math.abs(posOf(c)[b.ag]-posOf(sp)[b.ag]):0)+(c.al==sp.id||sp.al==c.id?.3:0)+(c.int-.5)*.1+mdTie(c,sp)[0];
-  if(hs(c.id,b.id+G.n.q)<.45+close){b.cmt=b.cmt||{};b.cmt[c.id]=1;n++;const owed=G.fav.find(f=>f.c==sp.id&&f.d==c.id);
-   if(owed){G.fav.splice(G.fav.indexOf(owed),1);buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
-   else{G.fav.push({c:c.id,d:sp.id,q:G.n.q});if(G.fav.length>60)G.fav.shift();buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}}}
+  const pool=M.filter(m=>!m.P&&m.id!=sp.id&&!(b.cmt&&b.cmt[m.id])).map(m=>({m,v:V(m,bb)})).filter(x=>x.v<.15&&x.v>-.7).sort((a,c)=>c.v-a.v);if(!pool.length)continue;
+  const cand=pool.slice(0,5);
+  // a sponsor remembers who owes them: the whip round starts with a debtor when there is one, which is how a favor is collected
+  const owing=pool.filter(x=>favDebt(x.m,sp));
+  const pick1=owing.length&&hs(b.id,G.n.q+3)<.7?owing[0]:cand[Math.floor(hs(b.id,G.n.q)*cand.length)],c=pick1.m,close=(c.p==sp.p?.25:-.15)+(c.fac==sp.fac?.2:0)+(b.ag!=null?.3-.18*Math.abs(posOf(c)[b.ag]-posOf(sp)[b.ag]):0)+(c.al==sp.id||sp.al==c.id?.3:0)+(c.int-.5)*.1+mdTie(c,sp)[0];
+  const debt=favDebt(c,sp),willing=hs(c.id,b.id+G.n.q)<.45+close;
+  if(willing||(debt&&hs(c.id,b.id+G.n.q+5)<.88)){b.cmt=b.cmt||{};b.cmt[c.id]=1;n++;if(debt)favPaid(debt,b,sp,c);else favOwed(b,sp,c)}
+   else if(debt&&hs(c.id,b.id+G.n.q+9)<.55)favBroken(debt,b,sp,c)}
+// (the ledger is pruned each quarter: an unused favor lapses after four years, so old debts stop mattering)
+ // 1b) creditors collect: a favor is a vote the creditor can call in when their own bill needs it. The roll call decides
+ // whether the debtor honors the debt (favSettle), so a member who takes the favor and votes Nay has broken their word.
+ let coll=0;
+ for(const f of (G.fav||[]).slice()){if(coll>=2)break;if(G.n.q-(f.q||0)<2||f.called!=null)continue;
+  const cr=who(f.d),db=who(f.c);if(!cr||!db||cr.P||db.P)continue;
+  // the creditor collects on a bill they are carrying or one they strongly support, in the debtor's own chamber
+  const b=G.bills.find(x=>!x.req&&(x.st=="committee"||x.st=="calendar")&&members(x.ch).includes(db)&&!(x.cmt&&x.cmt[db.id])&&(x.sp.id==cr.id||V(cr,bv(x,x.ver[x.ch]||x.p))>.25));
+  if(!b)continue;
+  const v=V(db,bv(b,b.ver[b.ch]||b.p));if(v>.1||v<-.8)continue;
+  if(hs(db.id,b.id+G.n.q+13)>.8)continue;
+  b.cmt=b.cmt||{};b.cmt[db.id]=1;f.called=G.n.q;f.bill=b.id;coll++;
+  buzz("favor",`${nm2(cr)} calls in a favor from ${nm2(db)} on “${b.t}”.`,[cr.id,db.id])}
  // 2) the opposition whips against your bills
  for(const b of G.bills){if(b.sp.id!=0||b.req||!["committee","calendar"].includes(b.st)||(b.wq&&G.n.q-b.wq<2))continue;const M=members(b.ch),bb=bv(b,b.ver[b.ch]||b.p),opp=M.filter(m=>!m.P&&m.p!=G.me.p&&m.loy>.5).map(m=>({m,v:V(m,bb)})).sort((a,c)=>a.v-c.v)[0];
   if(!opp||opp.v>-.2||hs(b.id,G.n.q+31)>.34)continue;const tgt=M.filter(m=>!m.P&&!(b.cmt&&b.cmt[m.id])&&m.p!=G.me.p&&m.loy<.7).map(m=>({m,v:V(m,bb)})).filter(x=>x.v>-.5&&x.v<.5).sort((a,c)=>Math.abs(a.v)-Math.abs(c.v))[0];

@@ -91,3 +91,18 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Crisis reactions, cross-caucus coalitions among NPC legislators, the player governor's own Senate appointment decision | Open |
 | Law-consequence ledger: each enacted law is tracked at 2, 6 and 12 quarters for jobs, poverty, housing, the treasury (against other states), industries, groups and the voters' verdict (`lawLedger`, `lgRows`, History tab) | Done; tests/lawreact.test.js. Open: ledger for laws NPCs enact, effects on households by income cohort |
 | Governors' term limits: IN/OR/KY sit out one term, MT/WY two, per constitution/statute (`GVGAP`, `m.gz`) | Done; tests/govlimits.test.js. Per-state constitutional text still *to verify* for the other 30 states |
+
+## Political intelligence sprint (2026-12-06, branch `freebuff/political-intelligence`)
+| Item | State |
+|---|---|
+| Committee gate before filing: committee, chair, whether the chair would schedule a hearing today, members leaning Yea vs the number needed (`dfGate`/`dfGateH`) | Done; read-only, tests in `tests/political-intelligence.test.js` |
+| Calendar gate no longer treats a pressed bill as abandoned because momentum decayed; a press is now a two-quarter window (`b.pq`), not permanent immunity | Done; `tests/office.test.js` idle-bill invariant kept; window boundary tested |
+| The other chamber: a bill that passes gets a named carrier there, chosen by the player, whose committee standing can convert a hostile chair into a hearing | Done (`carryPick`, `carryVouch`, `carryAct`); tests |
+| The executive's price for a signature: a real amendment in exchange for a binding promise, voided by a later rewrite, with no conditional signature | Done (`signAsk`/`signAct`/`execStep`); test |
+| A new game without an ideology value no longer produces `NaN` ideology (silent election corruption) | Done; regression test |
+| Automated-player intelligence layer for QA (`tools/qa/lab/intel.js`) + career/NPC audit tools + browser career driver | Done; 15 laws / 23 filed vs 1 / 42 for the old script over 40 quarters, 3 seeds |
+| Browser playtest of a natural career and a labelled controlled federal career | Done: 2 state laws and 3 wins (24 quarters, 0 errors); 2 federal laws (20 quarters, 0 errors); screenshots in `qa/screenshots/intel/` |
+| Citizen-to-office path in the browser | Done: seed 12 lost 2028 and 2030, elected county party chair, won the seat 2032 and re-elected 2034 through the interface, 0 errors |
+| NPC-to-NPC favors are collected, and broken ones cost the debtor | Done: 381 debts, 64 collected (17%), 5 broken, 6 feuds over 3 seeds/48q (`tools/qa/lab/favor-audit.js`) |
+| NPC output in the U.S. House | Open: 2–6 laws per 12 years of 58–77 bills; both chambers plus a President, and NPC sponsors do not adapt to that path |
+| Research note | `docs/research/political-intelligence.md` |
