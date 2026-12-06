@@ -336,5 +336,48 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .wz .stp-i.on{color:#f1dfbd}
 @media(max-width:700px){.mn:has(>.menu-paint.is-ready):before{background:#101923c7}}
 
+
+/* Dossier ribbon: one institutional surface; no replacement of painted gameplay art. */
+.shell .dossier-ribbon{display:flex;gap:16px;align-items:center;padding:10px 20px;border-bottom:1px solid #77674d;background:linear-gradient(105deg,#14202b,#101923 58%,#151e27);backdrop-filter:none;box-shadow:0 3px 12px #0003}
+.shell .dossier-identity{flex:1 1 215px;min-width:0;gap:12px}
+.shell .dossier-identity .pt.sq{width:48px;height:58px;object-fit:cover;object-position:center 25%;border:1px solid #9e8763;border-radius:4px}
+.dossier-person{min-width:0}
+.shell .dossier-identity h2{font:600 clamp(17px,1.55vw,24px)/1.15 var(--serif);white-space:normal;overflow-wrap:anywhere;color:#f2e5ce;margin:3px 0}
+.shell .dossier-identity .sub{display:block;font-size:11px;line-height:1.35;color:#bec9d4;overflow-wrap:anywhere}
+.dossier-label{display:block;font:600 10px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#d1b889;white-space:normal}
+.shell .dossier-resources{display:flex;flex:0 1 auto;align-items:stretch;justify-content:flex-start;gap:0;margin:0;min-width:0}
+.shell .dossier-metric{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:3px 12px;background:none;border:0;border-left:1px solid #4c4b45;border-radius:0;box-shadow:none;line-height:1.2;cursor:help}
+.shell .dossier-metric:hover{background:#ffffff08;border-color:#a18a64}
+.dossier-value{font:600 22px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
+.shell .dossier-detail{font:400 10px/1.3 var(--sans);color:#b6c3d0;white-space:normal}
+.dossier-meter,.dossier-slots{display:flex;width:100%;height:5px;min-width:0;border-radius:1px;background:#34414b;overflow:hidden}
+.dossier-meter i{height:100%;background:#d9bb81}
+.dossier-slots{gap:3px;background:none}
+.dossier-slots i{flex:1 1 0;min-width:0;background:#34414b;border-radius:1px}
+.dossier-slots i.on{background:#d9bb81}
+.dossier-group{display:flex;align-items:stretch;min-width:0}
+.shell .dossier-guide{display:flex;align-items:center;gap:5px;padding:8px;flex:none;border:1px solid #655b49;border-radius:4px;color:#e7d6b6;background:transparent;font-size:12px;box-shadow:none}
+@media(max-width:1280px){
+ .shell .dossier-ribbon{gap:9px;padding:9px 12px}
+ .shell .dossier-metric{padding:3px 8px}
+ .dossier-value{font-size:20px}
+}
+@media(max-width:1000px){
+ .shell .dossier-ribbon{flex-wrap:wrap;gap:8px}
+ .shell .dossier-identity{flex:1 1 calc(100% - 90px)}
+ .shell .dossier-guide{order:0}
+ .shell .dossier-resources{order:1;flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}
+ .dossier-group{display:contents}
+ .shell .dossier-metric{padding:4px 7px}
+ .dossier-value{font-size:19px}
+ .shell .dossier-identity .pt.sq{width:42px;height:48px}
+}
+@media(max-width:480px){
+ .shell .dossier-ribbon{position:relative}
+ .shell .dossier-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .dossier-detail{font-size:10px}
+ .shell .dossier-label{font-size:10px}
+}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
