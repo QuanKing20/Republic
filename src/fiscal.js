@@ -22,6 +22,8 @@ function fedOut(r){const F=G.F,n=G.n,A=Object.values(G.S),GDP=r.GDP;let ss=0,mc=
  // a debt reckoning: when borrowing runs far ahead of the economy, Congress eventually trims defense, nondefense programs and grants (never interest or entitlements)
  const k=F.cons||0;if(k>0){o.def*=1-.6*k;o.nd*=1-k;o.gr*=1-.5*k;o.ss*=1-.3*k;o.mc*=1-.3*k} // as in 1983, a true fiscal crisis also forces entitlement reform (never interest)
  o.tot=o.ss+o.mc+o.gr+o.def+o.om+o.nd+o.pol+o.int+o.bp;return o}
+// a one-off federal cost of $c billion (deployment, cyber recovery, a corruption loss): booked as outlays of the next quarterly step, so the deficit, outlays and debt all show it. Writing to F.debt directly moved the debt while the deficit never recorded the borrowing.
+const fxOneOff=c=>{if(G.F&&c>0)G.F.bp=(G.F.bp||0)+4*c};
 const fedSust=d=>d<90?"comfortable":d<120?"watchful":d<160?"strained":"unsustainable";
 function fedInit(){const A=Object.values(G.S),r=fedRev(),F=G.F={ar:FSH.ar0,tar:0,tpx:0,dfx:1,ndx:1,bp:0,debt:FSH.debt0*r.GDP,gdp0:r.GDP,nd0:0,mcu:0,def:FSH.def0,def0:FSH.def0,dpt:FSH.debt0*100,deals:0,yr:{}};
  let old=0;for(const s of A)old+=s.pop*s.ec.dm.ol*(s.w/s.w0);F.mcu=FSH.mc*r.GDP/old;

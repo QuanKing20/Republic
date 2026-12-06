@@ -19,7 +19,7 @@ function frTick(){const f=frInit(),F=G.F,n=G.n;if(!F)return;
 // the President (player or not) is the face of the response
 const frPres=()=>G.prs&&who(G.prs.id)?G.prs:null,PLPRES=()=>G.off==2;
 function frFx(s,o){const d=s.d,F=G.F,n=G.n,f=frInit(),sv=d.sev,ally=Math.max(.3,f.al/60);let t="";
- if(o=="deploy"){const c=Math.round(10*sv*(1.4-f.rd/100)*10)/10;F.debt+=c;f.tn=cl(f.tn-9*sv*(f.rd/100+.35),5,95);f.rd=cl(f.rd-6*sv,5,100);f.al=cl(f.al+4,0,100);t=`Forces deploy. The operation costs about $${c} billion and wears on readiness.`}
+ if(o=="deploy"){const c=Math.round(10*sv*(1.4-f.rd/100)*10)/10;fxOneOff(c);f.tn=cl(f.tn-9*sv*(f.rd/100+.35),5,95);f.rd=cl(f.rd-6*sv,5,100);f.al=cl(f.al+4,0,100);t=`Forces deploy. The operation costs about $${c} billion and wears on readiness.`}
  else if(o=="sanction"){n.sk=(n.sk||0)+.22*sv;f.tn=cl(f.tn-5*sv*ally,5,95);f.al=cl(f.al-3,0,100);t="Sanctions take effect. They squeeze the rival, and the disruption raises prices at home."}
  else if(o=="talks"){f.tn=cl(f.tn-8*sv*ally,5,95);f.al=cl(f.al+2,0,100);t="Diplomats work the problem for weeks. Allies, trusted to share the burden, hold the line."}
  else{f.tn=cl(f.tn+6*sv,5,95);f.al=cl(f.al-4,0,100);pub("foreign",-1.2*sv,"The White House waited as a foreign crisis deepened");t="No response. The crisis deepens and allies question American resolve."}
@@ -30,7 +30,7 @@ STY.frc={title:s=>s.d.t,gap:8,
   f.last=G.n.q;f.n++;
   const s=sxMake("frc",G.home,p&&!p.P?{p:{k:"p",id:p.id}}:{},{t:k.t,ty:K,sev:sv,res:0},k.why,{her:"Defense hawks demand a firm response.",dis:"Critics say the administration let tensions build."});
   sxLog(s,k.t+".");sxCover(s,k.news,k.nb,"A foreign crisis tests Washington","A foreign crisis tests the administration");
-  if(K=="oil")G.n.sk=(G.n.sk||0)+.3*sv;if(K=="cyber"){G.n.sk=(G.n.sk||0)+.12*sv;G.F.debt+=3*sv}
+  if(K=="oil")G.n.sk=(G.n.sk||0)+.3*sv;if(K=="cyber"){G.n.sk=(G.n.sk||0)+.12*sv;fxOneOff(3*sv)}
   return s},
  urgent:s=>s.stg==0&&PLPRES(),
  step(s){const age=G.n.q-s.t0,f=frInit();

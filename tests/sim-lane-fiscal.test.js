@@ -102,3 +102,24 @@ test("budget text: a negative reserve is described as arrears, never as a malfor
   g.run("G.S[G.home].res=50;stepS(G.S[G.home],G.n)");
   assert.match(g.run("G.S[G.home].why.b"), /reserve \$\d+/);
 });
+
+// ---- one-off federal costs go through the ledger
+test("federal one-off costs (deployment, cyber recovery) are booked as outlays, so debt moves only by the booked deficit", () => {
+  const g = fresh(); g.run("tick(1)");
+  const d0 = g.run("G.F.debt");
+  g.run("frFx({d:{sev:1.5}},'deploy')");
+  const cost = g.run("G.F.bp") / 4;
+  assert.ok(cost > 5, `a deployment costs billions: ${cost}`);
+  assert.equal(g.run("G.F.debt"), d0, "the debt does not jump outside the ledger");
+  g.run("fedStep()");
+  const o = g.run("({debt:G.F.debt,bp:G.F.out.bp,bal:G.F.out.tot-G.F.rev.tot,def:G.F.def,gdp:G.F.gdp})");
+  assert.ok(Math.abs(o.bp - 4 * cost) < 1e-9, "outlays carry the one-off cost");
+  assert.ok(Math.abs(o.debt - (d0 + o.bal / 4)) < 1e-6 * d0, "debt moved by exactly the booked deficit");
+  assert.equal(g.run("G.F.bp"), 0, "the one-off bucket is cleared after it is booked");
+});
+test("the federal one-off helper ignores non-positive amounts and a missing ledger", () => {
+  const g = fresh(); g.run("G.F.bp=0;fxOneOff(0);fxOneOff(-5)");
+  assert.equal(g.run("G.F.bp"), 0);
+  g.run("{const F=G.F;G.F=null;fxOneOff(5);G.F=F}");
+  assert.equal(g.run("G.F.bp"), 0);
+});

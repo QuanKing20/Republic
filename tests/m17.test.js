@@ -56,7 +56,8 @@ test("M17 a foreign crisis is a story whose responses change the real model; wai
   const dep = mk(); dep.run(s()); const sv = dep.run("__s.d.sev"); const tn1 = dep.run("G.fr.tn");
   dep.run("sxAsk(__s,false)"); assert.equal(dep.run("sxStatus(__s).k"), "decide", "the President has a real decision");
   const out = dep.run("STY.frc.act(__s,'deploy')"); assert.match(out, /Forces deploy/);
-  assert.ok(dep.run("G.F.debt") > debt0 + 0.5 && dep.run("G.fr.tn") < tn1 && dep.run("G.fr.rd") < 50, "deployment costs money and readiness and lowers tension");
+  assert.ok(dep.run("G.F.bp") > 2 && dep.run("G.fr.tn") < tn1 && dep.run("G.fr.rd") < 50, "deployment costs money (booked as a one-off federal outlay) and readiness and lowers tension");
+  dep.run("fedStep()"); assert.ok(dep.run("G.F.debt") > debt0 + 0.5, "the booked cost reaches the federal debt at the next ledger step");
   const sa = mk(); sa.run(s()); const sk0 = sa.run("G.n.sk"); sa.run("STY.frc.act(__s,'sanction')"); assert.ok(sa.run("G.n.sk") > sk0, "sanctions raise the supply shock at home");
   const wt = mk(); wt.run(s()); const t0 = wt.run("G.fr.tn"); wt.run("STY.frc.act(__s,'wait')"); assert.ok(wt.run("G.fr.tn") > t0, "waiting lets tension grow");
   const tk = mk(); tk.run(s()); tk.run("G.cap=0"); assert.equal(tk.run("sxLock(G.cap>=1,'x')"), "x"); assert.equal(tk.run("STY.frc.act(__s,'talks')"), false, "talks need a schedule slot");

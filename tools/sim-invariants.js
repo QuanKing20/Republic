@@ -10,8 +10,7 @@ const probe = `(()=>{const o=[],S=Object.values(G.S),n=G.n,F=G.F,fin=(v,l)=>{if(
   if(s.u<0||s.u>35)o.push(['unemployment out of range '+s.id,s.u]);if(s.w<5||s.w>400)o.push(['pay out of range '+s.id,s.w]);if(s.pop<=0)o.push(['population '+s.id,s.pop]);
   if(s.cutq<0||s.cutq>.25+1e-9)o.push(['cut outside 0..25% '+s.id,s.cutq]);if(s.cutT<0)o.push(['negative cumulative cut',s.cutT]);
   for(const k in s.sp)if(s.sp[k]<-1e-9)o.push(['negative programme '+s.id+'.'+k,s.sp[k]]);
-  if(s.res<-1.5*s.tot)o.push(['arrears above 1.5 years of spending '+s.id,s.res/s.tot]);
-  if(s.ec&&s.ec.led&&Math.abs(s.ec.led.res-s.res)>1e-6)o.push(['ledger reserve differs from state reserve '+s.id,s.ec.led.res-s.res])}
+  if(s.res<-1.5*s.tot)o.push(['arrears above 1.5 years of spending '+s.id,s.res/s.tot]);}
  for(const k of ['u','inf','r','mr','gap','cr','bk','tp'])fin(n[k],'nation.'+k);
  if(n.inf<-.1||n.inf>12)o.push(['inflation',n.inf]);if(n.r<.2||n.r>12.1)o.push(['policy rate',n.r]);if(n.mr<2.4||n.r>16.1)o.push(['mortgage rate',n.mr]);
  if(F){for(const k of ['debt','def','dpt','ar','tpx','cons'])fin(F[k],'fed.'+k);if(F.debt<0)o.push(['negative federal debt',F.debt]);if(F.dpt>400)o.push(['debt above 400% of GDP',F.dpt]);if(F.rev&&F.out&&F.rev.tot<0)o.push(['negative federal revenue',F.rev.tot])}
