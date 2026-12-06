@@ -4,8 +4,9 @@
 const RepublicSaveStore=(()=>{
  const slots=new Set(["A","1","2","3"]);
  const validSlot=k=>{k=String(k);if(!slots.has(k))throw Error("Invalid save slot");return k};
- function create({idb=globalThis.indexedDB,legacy=globalThis.localStorage,name="republic-careers-v1",decodeLegacy=t=>t}={}){
+ function create({idb=globalThis.indexedDB,legacy=globalThis.localStorage,name="republic-careers-v1",decodeLegacy=t=>t,requireObserved=false}={}){
   let tail=Promise.resolve();
+  const observed=new Map();
   const queue=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p};
   function open(){
    return new Promise((resolve,reject)=>{
@@ -20,18 +21,58 @@ const RepublicSaveStore=(()=>{
     req.onsuccess=()=>{const db=req.result;if(done){db.close();return}done=true;clearTimeout(timer);db.onversionchange=()=>db.close();resolve(db)};
    });
   }
+  function begin(db,mode){
+   if(mode!=="readwrite")return db.transaction("slots",mode);
+   try{return db.transaction("slots",mode,{durability:"strict"})}
+   catch(e){if(!(e instanceof TypeError))throw e;return db.transaction("slots",mode)}
+  }
+  function revisionOf(value){
+   if(value===undefined)return null;
+   if(!value||value.format!==1||typeof value.text!=="string"||!value.text.length)throw Error("Invalid stored save; use explicit legacy recovery or import");
+   if(value.revision===undefined)return 0; // existing format-1 records remain readable
+   if(!Number.isSafeInteger(value.revision)||value.revision<1)throw Error("Invalid save revision");
+   return value.revision;
+  }
+  function conflict(){const e=Error("Slot changed in another tab or has not been read. Reload the slot or export the current career.");e.name="SaveConflictError";return e}
   async function transaction(mode,fn){
    const db=await open();
    try{
     return await new Promise((resolve,reject)=>{
      let tx,req;
      try{
-      if(mode==="readwrite"){try{tx=db.transaction("slots",mode,{durability:"strict"})}catch(e){if(!(e instanceof TypeError))throw e;tx=db.transaction("slots",mode)}}else tx=db.transaction("slots",mode);
+      tx=begin(db,mode);
       tx.oncomplete=()=>resolve(req.result);
       tx.onabort=()=>reject(tx.error||Error("Save transaction aborted"));
       tx.onerror=()=>{}; // abort event is the final outcome
       req=fn(tx.objectStore("slots"));
      }catch(e){if(tx)try{tx.abort()}catch(_){}reject(e)}
+    });
+   }finally{db.close()}
+  }
+  // Read the current revision and replace it in the SAME readwrite transaction.
+  // Other tabs' transactions cannot interleave this read/compare/write.
+  async function replaceVersioned(k,snapshot){
+   const db=await open();
+   try{
+    return await new Promise((resolve,reject)=>{
+     let tx,failure,version;
+     const abort=e=>{failure=e;try{tx.abort()}catch(_){reject(e)}};
+     try{
+      tx=begin(db,"readwrite");
+      tx.oncomplete=()=>resolve(version);
+      tx.onabort=()=>reject(failure||tx.error||Error("Save transaction aborted"));
+      tx.onerror=()=>{};
+      const s=tx.objectStore("slots"),r=s.get(k);
+      r.onsuccess=()=>{
+       try{
+        const prior=revisionOf(r.result);
+        if(requireObserved&&(!observed.has(k)||observed.get(k)!==prior))throw conflict();
+        version=(prior??0)+1;
+        if(!Number.isSafeInteger(version))throw Error("Save revision exhausted");
+        s.put({...snapshot,revision:version},k);
+       }catch(e){abort(e)}
+      };
+     }catch(e){if(tx)abort(e);else reject(e)}
     });
    }finally{db.close()}
   }
@@ -47,15 +88,16 @@ const RepublicSaveStore=(()=>{
    if(typeof text!=="string"||!text.length)return Promise.reject(Error("Invalid save snapshot"));
    // Capture metadata at request time, not after another quarter or career starts.
    const snapshot={format:1,text,meta:meta==null?null:JSON.parse(JSON.stringify(meta))};
-   return queue(async()=>{await transaction("readwrite",s=>s.put(snapshot,k));return {source:"indexeddb",slot:k}});
+   return queue(async()=>{const revision=await replaceVersioned(k,snapshot);observed.set(k,revision);return {source:"indexeddb",slot:k,revision}});
   }
   function read(k){
    k=validSlot(k);
    return queue(async()=>{
-    const value=await transaction("readonly",s=>s.get(k));
-    if(value===undefined)return readLegacy(k);
-    if(!value||value.format!==1||typeof value.text!=="string"||!value.text.length)throw Error("Invalid stored save; use explicit legacy recovery or import");
-    return {...value,source:"indexeddb"};
+    try{
+     const value=await transaction("readonly",s=>s.get(k)),revision=revisionOf(value);
+     const result=value===undefined?readLegacy(k):{...value,source:"indexeddb"};
+     observed.set(k,revision);return result;
+    }catch(e){observed.delete(k);throw e}
    });
   }
   return {write,read,readLegacy};
