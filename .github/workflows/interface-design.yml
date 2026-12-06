@@ -28,13 +28,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install Chromium
         run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - name: Verify shared interface
-        run: node tools/qa/gui/interface-design.js "--revision=$(git rev-parse HEAD)"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          baseline="$RUNNER_TEMP/republic-ui-baseline"
+          evidence="qa-report/interface-design"
+          git worktree add --detach "$baseline" "$BASE_SHA"
+          node tools/qa/gui/interface-design.js --root="$baseline" --baseline --out="$evidence/before" --revision="$BASE_SHA"
+          node tools/qa/gui/interface-design.js --out="$evidence/after" --compare="$evidence/before/report.json" "--revision=$(git rev-parse HEAD)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
