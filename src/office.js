@@ -28,7 +28,12 @@ function dec(m){const dm=m.p=="D",w=JOBS.map(j=>1+(["tea","lab","ten","hos"].inc
 const FNAME=id=>(FACS[id]||["Independent"])[0],GNAME=id=>(GROUPS.find(g=>g[0]==id)||[0,id])[1];
 // ---- what a bill does, summarized once per bill version (cached; never stored in saves)
 const BXC=new WeakMap();
-function bx(b){let x=BXC.get(b);if(x)return x;const P=b.p||[],s=h0(),pc=p=>stat(s,[p]);
+// A bill version is summarized for every member the vote model asks about, so the summary of a vote clone (bv: same provisions, same deficit)
+// is kept for the quarter instead of recomputed per member. Real bills keep their existing per-object cache.
+const BXP=new WeakMap();
+function bx(b){let x=BXC.get(b);if(x)return x;const P=b.p||[];
+ {const c=BXP.get(P);if(c&&c.q===G.n.q&&c.d===(b.def||0)){BXC.set(b,c.x);return c.x}}
+ const s=h0(),pc=p=>stat(s,[p]);
  x={tup:0,tcut:0,spend:0,cuts:0,mw:0,reg:0,rc:0,aud:0,fisc:0,sun:0,tgt:0,brd:0,rep:0,iss:new Set(),gs:{},fx:{},fr:{},bad:{}};
  for(const p of P){const c=pc(p),t=p.t;
   if((t=="tax"||t=="bracket")&&p.d>0)x.tup+=p.d*(t=="bracket"?.5:1);else if((t=="tax"||t=="bracket")&&p.d<0)x.tcut-=p.d*(t=="bracket"?.5:1);
@@ -40,7 +45,7 @@ function bx(b){let x=BXC.get(b);if(x)return x;const P=b.p||[],s=h0(),pc=p=>stat(
  const d=b.def||0;x.def=d;
  for(const[g]of GROUPS){const[v,r]=gstance(g,P,x);x.gs[g]=v;x.bad[g]=r}
  for(const f in FACS){const[v,r]=fstance(f,x,d);x.fx[f]=v;x.fr[f]=r}
- x.pv=pvOf(P,pc);BXC.set(b,x);return x}
+ x.pv=pvOf(P,pc);BXC.set(b,x);BXP.set(P,{q:G.n.q,d:b.def||0,x});return x}
 // interest groups: stance in [-1,1] and the provision text that drives it
 function gstance(g,P,x){let v=0,r="";const add=(a,t)=>{v+=a;if(Math.abs(a)>=Math.abs(v)*.5)r=t};
  for(const p of P){const t=p.t,k=p.k||p.area,u=D(p,h0());

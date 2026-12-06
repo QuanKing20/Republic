@@ -18,7 +18,19 @@ const mkB=(t,p,sp,s,id)=>({id:id??G.bid++,t,p,sp:{id:sp.id,p:sp.p},i:bi(p),def:s
 function genBill(s,i,sp,ex,hard){let best,bs=-9,ba=-1;const mm=sp&&sp.id>0&&sp.ideo!==undefined&&typeof beliefTerm=="function"?sp:null;
  BL.forEach(c=>{if(ex&&ex.has(c[0]))return;let v,a=-1;if(mm){const bt=beliefTerm(mm,pvOf(c[3](s)));const nd=c[2](s);v=nd+1.3*bt[0]*(nd>.35?1:.35)+.35*gs();a=bt[0]>0?bt[1]:-1}else v=c[2](s)-1.3*Math.abs(i-c[1])+.35*gs();if(v>bs){bs=v;best=c;ba=a}});
  if(!best)return genBill(s,i,sp,hard);const b=mkB(best[0],best[3](s),sp,s);if(ba>=0)b.ag=ba;return b}
-function proj(s0,P,dl,title,fed,em){const A=JSON.parse(JSON.stringify(s0)),B=JSON.parse(JSON.stringify(s0)),n={...NATD(),u:s0.u,h:s0.h,aw:s0.w},nB={...n},Tq=i=>P.reduce((a,p)=>{if(p.t!="tariff")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t=="tariff"),Iq=i=>P.reduce((a,p)=>{if(p.t!="immig")return a;const st=p.dl??dl??0;return a+(i>=st?p.d:0)},0),TI=P.some(p=>p.t=="immig"),em0=EL.m;if(em)EL.m=em;
- for(const c of[A,B]){c.laws=c.laws||[];shiftLaws(c,-G.n.q)}
+// Every bill that reaches a hearing asks for a projection, and each call replays the same eight quarters for the
+// no-bill baseline. The baseline is kept for the state and quarter, validated against the full state text: if a law
+// was enacted, a ruling applied or a budget changed between two hearings the text differs and it is recomputed, so a
+// stale projection cannot be returned. The cache lives outside saved state and each hit is copied, so a caller
+// cannot change what the next one sees.
+const PJB=new WeakMap();
+function pjBase(s0,q,em){const sig=JSON.stringify(s0),hit=PJB.get(s0);if(hit&&hit.q===q&&hit.em===em&&hit.sig===sig)return JSON.parse(hit.json);
+ const A=JSON.parse(JSON.stringify(s0));A.laws=A.laws||[];shiftLaws(A,-q);
+ const n={...NATD(),u:s0.u,h:s0.h,aw:s0.w},em0=EL.m;if(em)EL.m=em;
+ try{for(let i=0;i<8;i++){sched(A,i);stepS(A,n)}}finally{EL.m=em0}
+ PJB.set(s0,{q,em,sig,json:JSON.stringify(A)});return A}
+function proj(s0,P,dl,title,fed,em){const A=pjBase(s0,G.n.q,em),B=JSON.parse(JSON.stringify(s0)),nB={...NATD(),u:s0.u,h:s0.h,aw:s0.w},Tq=i=>P.reduce((a,p)=>{if(p.t!="tariff")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t=="tariff"),Iq=i=>P.reduce((a,p)=>{if(p.t!="immig")return a;const st=p.dl??dl??0;return a+(i>=st?p.d:0)},0),TI=P.some(p=>p.t=="immig");
+ B.laws=B.laws||[];shiftLaws(B,-G.n.q);
  if(P.length){const L=mkLaw(-1,title||"Proposed bill",P,0,dl);if(fed){L.fed=1;L.items.forEach(i=>i.fed=1)}B.laws.push(L)}
- try{for(let i=0;i<8;i++){sched(A,i);sched(B,i);if(T){nB.tf+=.35*(Tq(i)-nB.tf);nB.inf=2.5+.11*nB.tf;nB.gap=-.08*nB.tf}if(TI)nB.im=(nB.im||0)+.3*(Iq(i)-(nB.im||0));stepS(A,n);stepS(B,nB)}}finally{EL.m=em0}return{A,B}}
+ const em0=EL.m;if(em)EL.m=em;
+ try{for(let i=0;i<8;i++){sched(B,i);if(T){nB.tf+=.35*(Tq(i)-nB.tf);nB.inf=2.5+.11*nB.tf;nB.gap=-.08*nB.tf}if(TI)nB.im=(nB.im||0)+.3*(Iq(i)-(nB.im||0));stepS(B,nB)}}finally{EL.m=em0}return{A,B}}
