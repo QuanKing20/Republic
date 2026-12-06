@@ -174,3 +174,13 @@ test("a save written by the first packed build still loads", () => {
   assert.match(OLD, /^RPP1:/);
   assert.equal(unpack(g, OLD), text, "the older packed value decodes to exactly the text it was written from");
 });
+
+
+test("compression match dictionary stays bounded across long and short saves", () => {
+ const g=game();
+ for(const n of [30000,250,75000,400]){
+  const s=JSON.stringify(Array.from({length:n},(_,i)=>({id:i,name:"José "+(i%147),note:"district committee record "+(i%11)})));
+  const p=pack(g,s);assert.ok(p);assert.equal(unpack(g,p),s);assert.equal(pack(g,s),p);
+  assert.equal(g.run("PK_SCR.prev.byteLength"),262144);assert.equal(g.run("PK_SCR.head.byteLength"),262144);
+ }
+});
