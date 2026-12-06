@@ -68,7 +68,7 @@ function decodeReply(j,ids){
 /* Optional experiment: ground complete discrete actions in the current prompt.
  * Keep free text only for fill and notes. No arbitrary IDs, keys, or select values.
  * Map never crosses an observation/attempt boundary. Legacy remains default. */
-function choiceProtocol(controls, observationControls,focused=false){
+function choiceProtocol(controls, observationControls,focused=false,allowDone=true){
  const byId=new Map(observationControls.map(c=>[c.id,c]));
  const map=new Map(), listed=[];
  const add=(key,kind,id,value="",text=false)=>{
@@ -87,7 +87,7 @@ function choiceProtocol(controls, observationControls,focused=false){
   }
   listed.push({...c,choices});
  }
- const general=focused&&map.size?[]:[...["up","down"].map(v=>add("scroll:"+v,"scroll",0,v)),...["Escape","Tab","Enter","Shift+Tab"].map(v=>add("key:"+v,"key",0,v)),add("note","note",0,"",true),add("done","done",0)];
+ const general=focused&&map.size?[]:[...["up","down"].map(v=>add("scroll:"+v,"scroll",0,v)),...["Escape","Tab","Enter","Shift+Tab"].map(v=>add("key:"+v,"key",0,v)),add("note","note",0,"",true),...(allowDone?[add("done","done",0)]:[])];
  return {map,controls:listed,general,format:{type:"object",properties:{choice:{type:"string",enum:[...map.keys()]},text:{type:"string",maxLength:800}},required:["choice"],additionalProperties:false}};
 }
 function decodeChoiceReply(j,protocol,ids){
@@ -322,7 +322,7 @@ async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  while(JSON.stringify(compact).length>6500&&compact.controls.length>5)compact.controls.pop();
  ids.clear();for(const c of compact.controls)ids.add(c.id);
  const focus=o.strategy==="targeted"&&obs.career?targetedPlan(obs,coverageBudget(obs.controls.filter(c=>!c.obstructed&&!blocked.includes(actionKey({kind:"click",id:c.id,value:""}))),history,obs.career.quarter),history):null;
- const protocol=o.actionProtocol==="choice"?choiceProtocol(compact.controls,obs.controls,!!focus&&focus.phase!=="free"&&focus.controls.length>0):null;
+ const protocol=o.actionProtocol==="choice"?choiceProtocol(compact.controls,obs.controls,!!focus&&focus.phase!=="free"&&focus.controls.length>0,o.strategy!=="targeted"):null;
  if(protocol){compact.controls=protocol.controls;compact.generalChoices=protocol.general;}
  const recent=history.filter(h=>h.action).slice(-5).map(h=>({control:(h.control||"").slice(0,100),kind:h.action.kind,changed:h.observedChange,result:h.result.slice(0,80)}));
  const careerProgress=history.filter(h=>h.action&&h.beforeCareer&&h.afterCareer&&h.afterCareer.quarter>h.beforeCareer.quarter).length;
@@ -764,7 +764,7 @@ function selfTest(){
  assert.equal(targetedPlan({...dialog,dialog:"Bill review"},dialog.controls,[]).phase,"free");
  const profiles=Array.from({length:2},()=>({action:{kind:"click"},handler:"openPro",beforeCareer:{quarter:4},beforeScreen:"People",afterScreen:"People"}));
  assert.ok(!targetedPlan({...drained,career:{...drained.career,slots:3}},drained.controls,profiles).controls.some(x=>x.handler==="openPro"));
- const focused=choiceProtocol([c(1,"Knock doors","sxDo")],[c(1,"Knock doors","sxDo")],true);assert.deepEqual([...focused.map.keys()],["click:1"]);assert.deepEqual(focused.general,[]);assert.ok(choiceProtocol([],[],true).map.has("done"));
+ const focused=choiceProtocol([c(1,"Knock doors","sxDo")],[c(1,"Knock doors","sxDo")],true);assert.deepEqual([...focused.map.keys()],["click:1"]);assert.deepEqual(focused.general,[]);assert.ok(choiceProtocol([],[],true).map.has("done"));assert.ok(!choiceProtocol([],[],false,false).map.has("done"));assert.ok(!choiceProtocol([c(1,"Knock doors","sxDo")],[c(1,"Knock doors","sxDo")],false,false).map.has("done"));
  console.log("16 targeted objective and focused-choice checks passed (synthetic).");
 
  const choicesFixture=[{id:3,tag:"button",name:"Continue"},{id:4,tag:"select",name:"State",options:[{value:"OH",label:"Ohio"}]},{id:5,tag:"textarea",name:"Bill"},{id:6,tag:"input",type:"range",name:"Slider"},{id:7,tag:"button",name:"Covered",obstructed:true}];
