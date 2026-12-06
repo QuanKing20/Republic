@@ -254,7 +254,7 @@ async function main() {
     if (flags.has("--publish") && decision.publish) {
       try {
         r.publishReason = decision.why;
-        const commit = A.publish(r, "monitor.json");
+        const commit = A.publish(r, ["latest.json", "monitor.json"]);
         sent = Date.now(); prev = { sig, sentAt: sent, commit };
         fs.writeFileSync(STATE, JSON.stringify(prev, null, 1) + "\n");
         console.log(`published ${decision.why} report ${commit}`);
