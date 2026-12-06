@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:44:41.506Z",
+  "observedAt": "2026-12-06T11:44:45.572Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3684
+    "freeMiB": 3686
   },
-  "diskFreeMiB": 1263211,
+  "diskFreeMiB": 1263220,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1328,
-      "utilizationPercent": 1
+      "usedMiB": 1340,
+      "utilizationPercent": 0
     }
   ],
   "comfy": {
@@ -116,12 +116,7 @@
     "state": "unavailable"
   },
   "repair": null,
-  "artPlan": {
-    "state": "complete",
-    "missing": 11,
-    "existing": 0,
-    "unplanned": 0
-  },
+  "artPlan": null,
   "agentVersion": 2,
   "jobs": [
     {
@@ -137,16 +132,7 @@
       "error": null
     }
   ],
-  "lastResult": {
-    "state": "complete",
-    "error": null,
-    "artPlan": {
-      "state": "complete",
-      "missing": 11,
-      "existing": 0,
-      "unplanned": 0
-    }
-  },
+  "lastResult": null,
   "remote": {
     "state": "available",
     "request": null
