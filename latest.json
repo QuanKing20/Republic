@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T12:50:40.241Z",
+  "observedAt": "2026-12-06T12:55:57.207Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 4498
+    "freeMiB": 4717
   },
   "diskFreeMiB": 1262000,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1197,
+      "usedMiB": 1395,
       "utilizationPercent": 0
     }
   ],
@@ -68,11 +68,11 @@
     },
     "freebuff": {
       "state": "available",
-      "revision": "4f51507f5a9af688a1009e0740813e361e804b1d",
+      "revision": "5315c97a3833874d828038f3bf82d880d6613d71",
       "detached": false,
       "statusCounts": {
-        " M": 10,
-        "??": 38
+        " M": 3,
+        "??": 37
       },
       "unknownStatusCount": 0,
       "knownScreenshotPaths": [
@@ -80,13 +80,13 @@
         "qa/screenshots/ui/after2/1440-Office.png",
         "qa/screenshots/ui/before/1440-Office.png"
       ],
-      "count": 48,
+      "count": 40,
       "knownScreenshotChanges": [
         "qa/screenshots/ui/after/1440-Office.png",
         "qa/screenshots/ui/after2/1440-Office.png",
         "qa/screenshots/ui/before/1440-Office.png"
       ],
-      "otherChanges": 45,
+      "otherChanges": 37,
       "repairEligible": false
     },
     "cinematic": {
