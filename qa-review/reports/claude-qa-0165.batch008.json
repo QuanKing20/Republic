@@ -1,0 +1,499 @@
+{
+ "packet": "claude-qa-0165",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "008",
+ "decisions": [
+  {
+   "key": "f13ae8754cd2867f8373e121d2fbdf0928687431a867ff84131069477a941edc",
+   "body": "032ac84838628d7e9cfa7b3b232b4a1aacc7aee26a626125d31255fae029e059",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => typeof v === \"number\" - type test for a number (NaN counts as a number, on purpose: callers add Number.isFinite where finiteness matters). (file-level helper shared by the checks)"
+  },
+  {
+   "key": "f7486658932b7eb4e5dc49588925adcf00fdfcb6be3684fb45fc325c51369b6f",
+   "body": "86d92d7e932758004cd3e7113ad371388f046e523fed89c729bca9f01e44ee16",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function walk(o, f, path = \"\", depth = 0, seen = new Set()) { if (o ==… - bounded recursive walk over every number below an object: depth 6, 400 array items, cycle-safe through a seen set; calls f(path, value). Read-only. (file-level helper shared by the checks)"
+  },
+  {
+   "key": "6c9dd12e9a0cd650631e7181edee506e836ed19b3fd0e180c42ee96236ac0726",
+   "body": "d7c289425fd3a8d7dec8ec2c8f91f04f7c2c4b434cae5584dd6e1cc8943b42a6",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => p.replace(/\\[\\d+\\]/g, \"[]\") - folds [12] to [] so one defect on many items becomes one finding key. (file-level helper shared by the checks)"
+  },
+  {
+   "key": "5cf7b6608c0e118ef417b27bafbbc39b8495c1864c47e4366dc013430b228e02",
+   "body": "1878ef615530ac17f5e2b85331a695df44b205c91ffd0def3f476462e9cd68f7",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { for (const [name, root] of [[\"S\", P.G.S], [\"n\", P.G.n], [\"F\",… - check eco.finite: walks every number under state economies, national aggregates, the federal ledger, the Fed, fuels, executive budget, cash and office budget (depth 6, 400 array items) and reports the first NaN/Infinity per generalised path (state codes and indexes folded so one defect is one finding). Fires in tests/qa-diag.test.js on: NaN unemployment in a state; Infinity in the federal ledger."
+  },
+  {
+   "key": "efc4857707a467907b682deed95d150076997dd64774f0833909784679ab577a",
+   "body": "7616f6ba8ac2dbe2c738fed553c1d49e2a37c17394b8c670481168cde6c5bda9",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(p, v) => { if (!Number.isFinite(v)) { const key = name + stripIdx(p).… - the callback of walk(): reports a non-finite number once per generalised path (inside eco.finite)."
+  },
+  {
+   "key": "c984a0fd1278f69cc6f4bc811c82a0a5438ccb848b883385ae85fa4e53bea74f",
+   "body": "2c38dd6aab609c52f62f2254ce144cdadf0866c4b4474b1edda037b98502f934",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const lim = (k, v, lo, hi, what) => { if (isNum(v) && Number.… - check eco.ranges: bounds per-state unemployment, poverty, population, minimum wage, wage, each tax rate and reserves, and national inflation, rate, unemployment and GDP; non-finite values are left to eco.finite. Fires in tests/qa-diag.test.js on: unemployment of 80%; negative population."
+  },
+  {
+   "key": "fc4c4511f593c18c50fdc41a8731f1ed0f5ef31acb49b9ed60497aef5cb751cb",
+   "body": "989b2985b5698636611c1ff085456ed94d135a6a4c863801451fe659cbba8be4",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(k, v, lo, hi, what) => { if (isNum(v) && Number.isFinite(v) && (v < l… - range check: reports a finite number outside lo..hi; skips non-finite (eco.finite owns those). (helper of eco.ranges)"
+  },
+  {
+   "key": "1924c8cc6bb1976ec87510d7452e33e5629ef6f23ce418d2203656e9c6b25d0f",
+   "body": "dc0c36b2b48ac16cd769db217fa1719c699de9b7c3573c87ea5a61eabd79ef9c",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.F && P.G.F.rev && P.G.F.out - applicability guard of fed.ledger: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "ad65c7e6a85b62e7f88786d40a8848179bbd232b9829541b6903b404bd58e036",
+   "body": "5e19ca570ba3251363d721ce5971799584bc9e51785f8821c06a85396dc0b4fd",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const F = P.G.F, near = (a, b) => Math.abs(a - b) <= 1e-6 * M… - check fed.ledger: revenue and outlay totals equal the sum of their components (relative tolerance 1e-6 plus 0.01) and debt is not negative. Fires in tests/qa-diag.test.js on: revenue total off by 100; outlay total off by 20%; negative debt."
+  },
+  {
+   "key": "dcffccf4de72442a28efe6d559ef9ed06ebee8b45a58644ec61135b152239d39",
+   "body": "6b11cc9bdf14c9034627e015452cb52902c37d77e21a014c193f436b75de246d",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(… - tolerant equality: relative 1e-6 plus 0.01 absolute, enough for floating sums of a quarterly ledger, and no looser. (helper of fed.ledger)"
+  },
+  {
+   "key": "14716d420b9f1c1f711f59422050b5deff59d8431c4a20d9667fb22213b77a5f",
+   "body": "d2bc4ea63319bae8846ca8206a05796f0542c65f39d7c08890b6ed6507ddea59",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(o, skip) => Object.keys(o).filter(k => !skip.includes(k) && isNum(o[k… - sum of the numeric fields of an object except the named skipped ones (totals and the GDP memo). (helper of fed.ledger)"
+  },
+  {
+   "key": "3151670da56422c8b384e27d49d67fb6adf1979223c5aa3ba68235e8b653356d",
+   "body": "1a2f62c7c51fc09084caa0529248e3ebf849c01da011eca2787958646cd974c9",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, k) => a + o[k] - reducer that adds one term; the (x.sh || 0) form tolerates a sector without the field (inside fed.ledger)."
+  },
+  {
+   "key": "b4df309a5345f17b3429aa4a2a951a2526d63fbe8e3906166ff0177c1feff5f9",
+   "body": "648f109d5c9d9306336b7b8e7a6f5fc540ae324fea785a3c78319008081a4e43",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => !skip.includes(k) && isNum(o[k]) - filter: numeric component fields not skipped (inside fed.ledger)."
+  },
+  {
+   "key": "329c21e73fa93349f90cfe9926fefd74a5f37ebbf741ff389d3b5f787d2482cf",
+   "body": "e32f62ed0a9c302ea5908243095e32555b5d3abe690130bfac1c9da1d2f030ad",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.F && P.G.n - applicability guard of fed.debt-bounded: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "3a1425f75079e4ff9ba4abb3572f486a4c389229a8b2ff19874ff2893b800f22",
+   "body": "023f7ee3fcdc99a1285467c7b0119b26a30385d716a991a84771d079ebccf061",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const r = P.G.F.debt / P.G.n.gdp * 100; if (r > 260) R(\"debt\"… - check fed.debt-bounded: debt over GDP stays at or below 260% (the M17 rule). Fires in tests/qa-diag.test.js on: debt at 300% of GDP."
+  },
+  {
+   "key": "87584ee2f8002669245cc4855821a620f688f6af85217868dfd7d452a8b94985",
+   "body": "d18796a383f3b322bf022fc0451d3cb0d3099d9bc37c41817ac5e4225104c095",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.S[P.ids[0]].ec - applicability guard of eco.sectors: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "9fd582b4995f379be69643ab838f6bf1900e415162d35867b3214465cc36c4d4",
+   "body": "ed19092a096b6d1e2ea941924161ed8ccb3e2cb1b039efa09441678a1de31f0f",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => a + (x.sh || 0) - reducer that adds one term; the (x.sh || 0) form tolerates a sector without the field (inside eco.sectors)."
+  },
+  {
+   "key": "ba11e0d82e1cf73be730f206faae598ad1f5065715594ac2b9c371915bf514b2",
+   "body": "3beea1218939f11176c2de761b8101ad5d59589ea08d20e50ef79b91ea6436e0",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { for (const id of P.ids) { const ec = P.G.S[id].ec; if (!ec ||… - check eco.sectors: each state's sector shares sum to 1 within 0.02 and its employment index lies in 0.2..1.5. Fires in tests/qa-diag.test.js on: sector shares doubled."
+  },
+  {
+   "key": "c73cf8a88832adf2fa7faa0546e9e83fa6e6d1c65d14bc9e2b9d34268610c575",
+   "body": "4dc8cd03d68e53cb1f58b5bc0dd40d0019f4ae7f5ce0eab8a25afb43564ff11a",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => a + (x.e || 0) - reducer that adds one term; the (x.sh || 0) form tolerates a sector without the field (inside eco.sectors)."
+  },
+  {
+   "key": "87b2921117777317f7cb7d9addc919c4328154f3376b9439b5301710d8f5e088",
+   "body": "7954821f2a70966d2b30b65c66e5fcdb9f45a2ca204ae1cc5d240778621e0731",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.ap && P.G.ev - applicability guard of elec.apportion: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "eb9f943ecbc7a4113c3c4de9244ce3f3f9d2432e2c882ea2ba1e774a479c884f",
+   "body": "e868e91c3ffbc514795d1155bf7fc35660cc16866698a9bcc4cb5837ba99574d",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const ap = Object.values(P.G.ap), s = ap.reduce((a, b) => a +… - check elec.apportion: 435 House seats, at least one per state, 538 electoral votes (states plus 3 for D.C.), and each state's electors equal its seats plus two. Fires in tests/qa-diag.test.js on: an extra House seat; electoral votes that disagree with seats."
+  },
+  {
+   "key": "1103d32f2a7bbf1abc30fa4911e18f8f7a0d24d1172cdd20247cf90ef8a73b7a",
+   "body": "205ff71cf24137c5d66dbef8112c39124cffd338cfbc058de4014086892d336d",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a + b - reducer that adds one term; the (x.sh || 0) form tolerates a sector without the field (inside elec.apportion)."
+  },
+  {
+   "key": "b2783727f39339c496399b239abb3120973c8dbfd71226b507138665d68f317d",
+   "body": "94f84e38b572113fec5bdfb4f3e540bd2009ec7d51a1602123c3de1361f6df0b",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => v < 1 - predicate: a state has no House seat (inside elec.apportion)."
+  },
+  {
+   "key": "1e7b5c31a7ef19f16678ad733e00f764da74129564e8a5f49ce34f150237d09d",
+   "body": "aacf1c03fe0a8cd9caa5c73ff8935afbe59cec21fd2426792c5455a93c72bfcd",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.USH - applicability guard of elec.chambers: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "8e53224c7394b54625ae8ae026cfe55795a7b4fa9f9ad4459657f12917b0b6b0",
+   "body": "dfd3977be6b77598854b6a24253089acb853d6035b453f6dbb309a3ae4c95e42",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "improvement",
+   "evidence": "(P, R) { if (P.G.USH.length !== 435) R(\"ush\", `U.S. House has ${P.G.US… - Coverage gap closed: before this batch the test file fired one scenario only. check elec.chambers: 435 U.S. House members, 100 senators, two senators per state, a party on every House member, House counts equal to the apportionment, state chamber sizes equal to state law (Nebraska's unicameral legislature excepted), no empty seat and no two members in one district. Fires in tests/qa-diag.test.js on: a missing House member; a senator removed; two members in one district; (batch 008) a House member without a party; a state house a seat short.",
+   "nextAction": "None: the branches that no test fired (office Governor / no office while seated; a party-less House member and a short state house) now have tests in tests/qa-diag.test.js.",
+   "status": "fixed"
+  },
+  {
+   "key": "5a5e52fd4d22115d92f052fcd0df3b27af517e7a6dd9b2624b438a44c88ef6cd",
+   "body": "a935f4ad0cf7bdf070df02c237694530e3fd08c4830b96ae9214a5aec7b15814",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => \"d\" + m.dist - district key: state chamber by district number, House by state and district, Senate by state, class and id, so a duplicate means two members for one seat (inside elec.chambers)."
+  },
+  {
+   "key": "9e59c97fc7b47640017b677ac16e307fab31350422906cbd767079364ba7b55e",
+   "body": "6a8f7cd0e5f3d58098b1638cdf19102cc6d84b896d11e82d8c77161b196f4857",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.st + \"/\" + m.dist - district key: state chamber by district number, House by state and district, Senate by state, class and id, so a duplicate means two members for one seat (inside elec.chambers)."
+  },
+  {
+   "key": "db57a2ce83565245fd7e6350afab720047ea1a146923e3bae27dac2ad1479b80",
+   "body": "42749254d2c837c4290976ef919ffd1d2e3476488e24563960faaf478f7c2cfe",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.st + \"/\" + m.cls + \"/\" + m.id - district key: state chamber by district number, House by state and district, Senate by state, class and id, so a duplicate means two members for one seat (inside elec.chambers)."
+  },
+  {
+   "key": "af7db864cba5620b4473495f51b9680bb966ec42ea6dbb26ae4765898cf0e69b",
+   "body": "6aabcc6da9491dd58063a0ad540d5c074ab7a6d7bf8bb388b8988f6c1da8e115",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.ld - applicability guard of elec.leaders: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "2bd63ee481ccd6e3f2a36dadb895660baf20b901fa2f4300ba1f513fa28e97f8",
+   "body": "7d2b7db74b1280e0d7fa8514f8598db92e1144c1a069084ce8b10f81d72688bb",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { for (const ch of P.CHALL) { const L = P.G.ld[ch]; if (!L) con… - check elec.leaders: the leadership table's party seat counts equal the members' real parties, and both leaders are members, the majority leader of the majority party. Fires in tests/qa-diag.test.js on: a leadership table that disagrees; a majority leader who left."
+  },
+  {
+   "key": "4233ed68719d3cf7a105b0637b1a0f2c3a73821e24174c2b351db3c549d06f9b",
+   "body": "49415bffeaf9118757a6829ea87da410da693df044247873ef695e12cb180468",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.p === p - filter: members of one party (inside elec.leaders)."
+  },
+  {
+   "key": "73c7cf68425de5e16843e7cc85655f385ff8988b3950c1cdca4ad37a522bf6bf",
+   "body": "4a72f2f0fecb901112187587f5c628e15f57103dfe657d60f5f59ae791bb289c",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => M.filter(m => m.p === p).length - count of the chamber's members of one party. (helper of elec.leaders)"
+  },
+  {
+   "key": "0862d0588f7cd19a2bf4385c6e4fb692b509adb4ef822ca19b4b60cb4736443e",
+   "body": "faa15dfa2c214a9d07cb3ffe84e49768f725d2221f7cde6de841db3509b23778",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.id === L.lead - lookup of the leader among the chamber's members; a miss is reported by the caller (inside elec.leaders)."
+  },
+  {
+   "key": "4501e0416103ffa39857fa46b3023d5ecac2f99a400d06c459e295528391a67b",
+   "body": "8ced6a2cc18c673462c9d266ae652a5ed81b81788eeeec8d2890418adf59f98e",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.id === L.min - lookup of the leader among the chamber's members; a miss is reported by the caller (inside elec.leaders)."
+  },
+  {
+   "key": "f48cde64814b1381127740cce8df1b606a223f220062e7e634524499e64efa1e",
+   "body": "0b88e4a9d2363bc9222480e2752acf5e1076ee6f393699a9ca6f49ee64c1e11b",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.en && P.G.en.k === \"pres\" && P.G.en.res - applicability guard of elec.night: the check runs only when the state it reads exists, so a minimal world never throws."
+  }
+ ]
+}

@@ -132,6 +132,13 @@ define({ id: "pos.eligible", system: "people", sev: "medium", title: "Officehold
   run(P, R) {
     const age = m => (m.age0 != null ? m.age0 : (m.age != null ? m.age : null));
     for (const m of P.G.USS) { const a = age(m); if (a !== null && a < 30 && m.P) R("uss-age", `player is ${a} and sits in the Senate`); }
+    // NPCs carry no age field: the game derives it (art.js ageOf from years served and the person's id), so the question is put to the game, with the minimum age of each office (campaign.js MINAGE).
+    // Before batch 008 this check read m.age0 / m.age, which only the player has, so its claim about presidents, governors and every NPC legislator was never tested.
+    if (P._g) {
+      const young = P._g.run(`(()=>{const o=[],C={SH:"seat",SS:"ss",USH:"ush",USS:"uss"};for(const ch in C)for(const m of members(ch)){if(m.P||m===G.me)continue;const a=ageOf(m);if(a<MINAGE[C[ch]])o.push([ch,m.id,m.nm,a,MINAGE[C[ch]]])}
+        for(const [x,k,w] of [[G.gov,"gov","Governor"],[G.prs,"pres","President"]])if(x&&!x.P&&x!==G.me){const a=ageOf(x);if(a<MINAGE[k])o.push([w,x.id,x.nm,a,MINAGE[k]])}return o.slice(0,20)})()`);
+      for (const [w, id, nm, a, min] of young) R("age-" + w, `${w} ${nm || id} (id ${id}) is ${a}, below the minimum age of ${min}`);
+    }
     if (P.G.prs && P.G.prs.pt > 2) R("pres-terms", `President ${P.G.prs.nm} has been elected ${P.G.prs.pt} times`);
     // NPC governors: `tr` counts terms already returned for (the story engine reuses `tm` for the quarter a term ends; reading it as a term count was this check's own bug in BL-008)
     // the limit is state law and differs by state (campaign.js:govCap, govLife); ask the game, never assume two

@@ -77,9 +77,17 @@ expectFires("a legislator who is also governor", "pos.unique", g => g.run("G.gov
 expectFires("a defeated member still holding a seat", "pos.pool", g => g.run("G.pool[G.leg[7].id]=Object.assign({},G.leg[7],{out:{q:1,how:'defeated'}})"));
 expectFires("a stale 'President' flag in the pool", "pos.pool", g => g.run("G.pool[777777]={id:777777,nm:'Old Pres',p:'D',now:'President',mem:[]}"));
 expectFires("a player claiming a Senate seat while in the House", "pos.player-seat", g => g.run("G.off=5"));
+expectFires("office Governor while G.gov is someone else", "pos.player-seat", g => g.run("G.off=1"), "office is Governor");
+expectFires("no office while still sitting in a chamber", "pos.player-seat", g => g.run("G.off=-1"), "holds no office but sits in");
+expectFires("a House member without a party", "elec.chambers", g => g.run("G.USH[3].p=''"), "without party");
+expectFires("a state house a seat short of the state's law", "elec.chambers", g => g.run("G.leg.pop()"), "state house has");
+expectFires("an agency with negative staffing", "auth.exec", g => g.run("(Array.isArray(G.ex.ag)?G.ex.ag:Object.values(G.ex.ag).flat())[0].stf=-1"), "staffing");
+expectFires("an agency performance of 150", "auth.exec", g => g.run("(Array.isArray(G.ex.ag)?G.ex.ag:Object.values(G.ex.ag).flat())[0].perf=150"), "performance");
 expectFires("a president elected three times", "pos.eligible", g => g.run("G.prs.pt=3"));
 expectFires("a story-engine governor in a third consecutive term", "pos.eligible", g => g.run("(()=>{const n=Object.assign(sxPerson(0,'D'),{now:'Governor of OH',st:'OH',gv:1,tr:2,tm:99});G.pool[n.id]=n})()"), "consecutive");
 expectFires("a member with party X", "pos.eligible", g => g.run("G.leg[4].p='X'"));
+expectFires("a President below 35 (the check asks the game's own ageOf; NPCs have no age field)", "pos.eligible", g => g.run("(()=>{const x=G.prs;x.yrs=-30})()"), "below the minimum age of 35");
+expectFires("a U.S. Representative below 25", "pos.eligible", g => g.run("(()=>{const m=members('USH').find(m=>!m.P);m.yrs=-30})()"), "below the minimum age of 25");
 expectFires("a federal bill filed in a state chamber", "auth.bill-level", g => g.run("G.bills[0].ch='SH';G.bills[0].lvl='F'"));
 expectFires("a state bill with a tariff", "auth.bill-level", g => g.run("const b=G.bills.find(b=>b.lvl=='S');b.p.push({t:'tariff',d:5})"), "tariff");
 expectFires("a [Federal] law not flagged federal", "auth.laws", g => g.run("G.S.OH.laws.push({id:999,title:'[Federal] Test',q:1,st:'active',fed:0,items:[{p:{t:'tax'},st:'active'}]})"));

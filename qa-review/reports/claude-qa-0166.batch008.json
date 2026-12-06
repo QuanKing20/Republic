@@ -1,0 +1,333 @@
+{
+ "packet": "claude-qa-0166",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "008",
+ "decisions": [
+  {
+   "key": "658a4652fb47cfd94a77d83871d70850611a4403358823f7e5d45dea818a1377",
+   "body": "6246880e6de0b5d98aa6aab65b453630697a2ea9ba15943586dd062fd1af949e",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const en = P.G.en, ev = en.ev || {}, tot = (ev.D || 0) + (ev.… - check elec.night: a presidential election night: 538 electoral votes, the winner holds the most, nobody short of 270 unless flagged close, every state has a winner in D/R/I and a share in 0..100, the last live frame equals the final total, 50 or 51 results. Fires in tests/qa-diag.test.js on: 540 electoral votes; wrong winner; share over 100; no majority."
+  },
+  {
+   "key": "b8719865d235fcee435b08c1575a49fd52ab06db556d1ebc292a15d2171b1b6c",
+   "body": "3165c34767665cf6c56c42ace9234983ee6d531d2162d5644b954b25d1050d48",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => b[1] - a[1] - sort of the electoral totals, largest first (inside elec.night)."
+  },
+  {
+   "key": "50282b2ac2a810e8147926553ffdd2e2a6a9bc1d2f029db5778d44ab29295393",
+   "body": "b996999de28a58349922fb4c90382fbe785916719f42ee399eb2039040a49aa5",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.en && P.G.en.k && P.G.en.k !== \"pres\" && P.G.en.fr && P.G.en.… - applicability guard of elec.night-seats: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "f12e9cffefedba7e168cdbc75994e3ca69077f712d7bc4516f3c509f537fbddd",
+   "body": "0a9ade24c5a9f975aa1b0814b8f947355ee78f867d5c4ffaa3e7aaff97fcae04",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const f = P.G.en.fr[P.G.en.fr.length - 1], t = (f.D || 0) + (… - check elec.night-seats: a candidate race's final shares sum to 100% within 0.6. Fires in tests/qa-diag.test.js on: shares of 70 + 45."
+  },
+  {
+   "key": "5e223b13ec479148a71a1756c2c845c7b5a2372e3bc74a6475858e7229205a96",
+   "body": "f2ebfed9daf7f7cbaf4b7f053c42aea1ce8e3940999bea03212a66d9a2b77868",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const at = new Map(), put = (id, where) => { if (!id && id !=… - check pos.unique: nobody sits in two chambers or is both a legislator and the governor or President; a governor who is also President is reported. Fires in tests/qa-diag.test.js on: a person in two chambers; a legislator who is also governor."
+  },
+  {
+   "key": "a1c439fe24ab868e0303db2379f95f71834e6eb5e4d5e6cb266feb72cbeedb36",
+   "body": "57a25fbe65a2c4ee6a4210e960a68c485702e20e0575d4359508722437245e00",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(id, where) => { if (!id && id !== 0) return; const a = at.get(id) ||… - records where a person id was found, ignoring missing ids but allowing id 0 (the player). (helper of pos.unique)"
+  },
+  {
+   "key": "0c47d0a48d7be05b9db5f30c4a4a4a733a80493b7ebb9ded3a0a4e6ca058064d",
+   "body": "8340907057219844627cdc528a0a30f58978ebab46e4048bb5d63218c3ccbeaf",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.pool - applicability guard of pos.pool: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "b642178a289fc2fe6c4c0edddcafb50a5ca53a6cbf19b3904f14510969bdb0aa",
+   "body": "d03dffddf0b1e8553ba676c31879151415c355426709556cae64d95cf464106f",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const seated = new Set(); for (const ch of P.CHALL) for (cons… - check pos.pool: a retired pool member with an `out` record holds no seat; Governor/President flags in the pool belong to the real holders; each pool key equals the person's id. Fires in tests/qa-diag.test.js on: a defeated member still holding a seat; a stale 'President' flag."
+  },
+  {
+   "key": "cc75657644ac6dd4fd09e45c783a53864eb5093873705c2677a255ce9cfc1ddb",
+   "body": "1e070319b3d22a43954ae66561b036493eb103426440778e53f18c617a6ebbff",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22"
+   ],
+   "disposition": "defect",
+   "evidence": "(P, R) { const age = m => (m.age0 != null ? m.age0 : (m.age != null ?… - DEFECT: the original body read m.age0 / m.age, which only the player has, so its stated expectation (presidents 35, governors 30, senators 30, representatives 25) was never tested for any NPC. check pos.eligible: constitutional qualifications: the player's Senate age, a President elected at most twice, consecutive governor terms within the state's limit (asked of the game's govCap, for the sitting governor and the story engine's governors in the pool), a party of D, R or I for every member and executive; since this batch also the age of every NPC legislator, governor and President against campaign.js MINAGE. Fires in tests/qa-diag.test.js on: a president elected three times; a third consecutive governor term; party X; (batch 008) a President below 35; a Representative below 25.",
+   "nextAction": "None: repaired in this branch. The check now asks the game for the age of every NPC legislator, the governor and the President (ageOf against MINAGE) and reports below-minimum ages; tests/qa-diag.test.js fires on a President below 35 and a Representative below 25 and fails without the repair.",
+   "status": "fixed"
+  },
+  {
+   "key": "7858725db0004380250232fdfe2ef4228025936c9fd9bbd717d3b912a5c1af04",
+   "body": "85566b8cb1661f2a01af22c85c91072ecc123680103a740ae05ffae0ef4bd4b0",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "defect",
+   "evidence": "m => (m.age0 != null ? m.age0 : (m.age != null ? m.age : null)) - Only reads fields the player has; NPCs never matched, so every NPC age claim was silently untested. age of a person from the fields the player has (age0 or age); NPCs have neither, which is why this helper alone could never test them (see the defect on pos.eligible). (helper of pos.eligible)",
+   "nextAction": "None: part of the pos.eligible repair; the helper is kept for the player-only Senate rule, and NPC ages now come from the game's ageOf.",
+   "status": "fixed"
+  },
+  {
+   "key": "c13715c7be1f5a23cb60d2ae866a0a248e9c520ccbbee94c88688010c3ee8fd3",
+   "body": "5368c1ef73898f70fea35b4ca789300ac1fc21283f07354b52d33d051ffd0984",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "st => (P._g ? P._g.run(`govCap(${JSON.stringify(st)})`) : 2) - asks the game for the state's governor term limit (govCap) instead of assuming two; falls back to 2 only without a live game. (helper of pos.eligible)"
+  },
+  {
+   "key": "6dab798f4de4bab326e1ae399d52df92a7eed03390ebd991facdfc613a89c76f",
+   "body": "5064dbee3dccf5f359bb3dc9b9ecc62bbdd767f5fa4ee8c56150d46707b22ff9",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "improvement",
+   "evidence": "(P, R) { const off = P.G.off, ch = { 0: \"SH\", 3: \"SS\", 4: \"USH\", 5: \"U… - Coverage gap closed: before this batch the test file fired one scenario only. check pos.player-seat: G.off agrees with where the player sits: a chamber seat for 0/3/4/5, G.gov for 1, G.prs for 2, nothing for -1, and the player's id is 0. Fires in tests/qa-diag.test.js on: a Senate seat while in the House; (batch 008) office Governor with G.gov elsewhere; no office while seated.",
+   "nextAction": "None: the branches that no test fired (office Governor / no office while seated; a party-less House member and a short state house) now have tests in tests/qa-diag.test.js.",
+   "status": "fixed"
+  },
+  {
+   "key": "3d005f95512038bfac93def7e01ec249f25f83501bf85cfeac4c44c92bd6ab18",
+   "body": "499c706634876278755b040f3a163fc8a08ff3dcba4bbd29403c227d52045497",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => P.members(c).some(m => m.P || m === P.G.me) - finds the chambers in which the player sits, by flag or by identity (inside pos.player-seat)."
+  },
+  {
+   "key": "b009cdf0fdae8f057ec1279e0b4c6b39b548d56192e3d4b33b5d6f81bf35bbe7",
+   "body": "1b9001c4f377ee1bbbe75c2ce95dc366039c1640055d57eac93650fa7a14583f",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.P || m === P.G.me - finds the chambers in which the player sits, by flag or by identity (inside pos.player-seat)."
+  },
+  {
+   "key": "820625d24cb39b0944544e7f9a513890d9dae70343712aae88b884316d900db0",
+   "body": "280126294ac3ccbde5ae673a10797f0f5b05d237e72669363f6ad7258434bee8",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const fed = c => c === \"USH\" || c === \"USS\", FO = [\"tariff\",… - check auth.bill-level: a bill's level agrees with its chamber (U.S. chambers F, state chambers S); a state bill carries no tariff, immigration or defense provision; a federal bill carries no plant or retail-rate provision. Fires in tests/qa-diag.test.js on: a federal bill in a state chamber; a state bill with a tariff."
+  },
+  {
+   "key": "6ad3051be52bd179f2d6d1b98e0f175efa50bf640aa3b9e3299c18e2eb8e7836",
+   "body": "c7c2048f652583b59de8b42a0be8a1588beb5b6ffd1684f5e3f0aadd567d2271",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c === \"USH\" || c === \"USS\" - predicate: the chamber is a U.S. chamber. (helper of auth.bill-level)"
+  },
+  {
+   "key": "0c132750e9551154145dce152c3c89740c9812cc857990360722de26812cb9db",
+   "body": "56209c5afa3717c734f59637e945f96c8c9cc1aca13f8bd9b87e9d1e42d2d69f",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const FO = [\"tariff\", \"immig\", \"defense\"]; for (const id of P… - check auth.laws: a law titled [Federal] is flagged fed (orders excepted); a state law enacts no federal-only provision; an active law has at least one provision that is not void. Fires in tests/qa-diag.test.js on: a [Federal] law not flagged; a state law that sets immigration."
+  },
+  {
+   "key": "ed6af4f712b6db6b57ac8862d0d323af88e75db8d7434b9cb95818cac39c18a6",
+   "body": "ee01799a168eebddb6d9dc93913c60424b34f648cc17d73c53d5a412605943ba",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => it.st === \"void\" - predicate: a provision is void (inside auth.laws)."
+  },
+  {
+   "key": "39b6743e401dceb3f139dd2d52bf82987661b32d38bca0d787acc2c75128f30d",
+   "body": "a2f80ea57e39c0d8f4ba4dc9ebaca50331094cfd82727ac7064625fecc293637",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.ex && P.G.ex.ag - applicability guard of auth.exec: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "8073748f68cc7257b2ad168936ab640bf3344854e12f8b9dd1605b09d9c4eb12",
+   "body": "4756862b89416681eb8b7509ab1a076177af70377d777418261ff4d485b45721",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "395785ad94a2b68dc57f9eef78385e20e1f8f926",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a",
+    "845a28eefedf7ebf1cb1c65d4d3eedfddfc17a22",
+    "f45d2ce9be9949403acbb7879c80fed01cd2024e"
+   ],
+   "disposition": "improvement",
+   "evidence": "(P, R) { const seated = new Set(); for (const ch of P.CHALL) for (cons… - The check's expectation promises more than its body reads (orders referencing real authority; federal agencies at level F). check auth.exec: every agency head resolves to a person who is not a sitting legislator; staffing is finite and not negative; performance lies in 0..100 (OPEN: the stated expectation also names orders and federal-level agencies, which this check does not read). Fires in tests/qa-diag.test.js on: an agency whose head does not exist; (batch 008) negative staffing; a performance of 150.",
+   "nextAction": "Either read the orders' authority and the agencies' government level in this check, or narrow the `expect` text to what the body checks (heads, staffing, performance). The staffing and performance branches now have tests; the order and level claims still have none.",
+   "status": "open"
+  },
+  {
+   "key": "1cfd2270396cca59ec742e8b538bdc6634bc6972d48ab5fbbf45eec8de014b62",
+   "body": "3902f44da8220315fcebcb55a04c9dcfe9689f618cbeb7aa36f43a288e31e629",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P._g && P._g.run(\"typeof lgStory=='function'&&typeof hhNow=='func… - applicability guard of law.ledger-null: the check runs only when the state it reads exists, so a minimal world never throws."
+  },
+  {
+   "key": "b3f0b5c06f26af24919fa5ebee8bd9f02bb122e95edccba183c478f094a9ff82",
+   "body": "bee8eef490c118c7279a57ab19978549ef1d55d3d72dd54610ee59950abef18b",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { // the experiment builds its own worlds and does not depend o… - check law.ledger-null: an experiment, once per process: six fresh worlds with a law that has no provisions, 14 quarters, the verdict must be quiet in at least 80% of them; reports the verdicts, the memories colleagues formed and the vulnerability change. Fires in tests/qa-diag.test.js on: tests/qa-diag.test.js stubs the experiment (`ledgerNull(stub)`), so both the failing and the passing verdict are asserted."
+  },
+  {
+   "key": "0bdebfebe93243dff753fb3efe65732513b4494dd06fede71d73d09b386368ea",
+   "body": "7d78eb67f7578ada07ec0e5dd3932528585fa82ffdf7c1946fcf954df63622cd",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function ledgerNull(prep) { // Real snapshot fields (trend slope, othe… - the experiment itself: builds six worlds, plays 12 quarters, signs an empty law, plays 14 more and tallies the ledger's verdicts; returns the finding text or null; keeps its last tallies on ledgerNull.last. Uses the harness newGame (seeded), never the real rnd outside the game it runs. (helper of law.ledger-null)"
+  },
+  {
+   "key": "a87cdefd3f703321deee09253e1eccfa256046c7338ce307ff2b314aedf6f767",
+   "body": "e1f9c77005d736799c32b8913283bf938eb1bc36edbb76fd45d0c992e12c987b",
+   "contextBlobs": [
+    "2a1800ead72b660a0dbaf0fcc70359a3afef8fb3",
+    "750291f2d617023768d2f0233f866fcd6c462605",
+    "7c2715f68a26532088347cb5d5a5e703fe53115a"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([k, v]) => `${k} ${v}` - formats one verdict tally entry as \"verdict count\" for the finding text (inside law.ledger-null)."
+  }
+ ]
+}

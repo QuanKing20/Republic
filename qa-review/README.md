@@ -26,3 +26,4 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 005 | tools/qa/lab/props.js (44) and tools/qa/gui/visual-style-gate.js (37), both read in full | `build-batch-005.js` |
 | 006 | tools/qa/lab/advisor.js (71), read in full, run with V8 coverage; one defect found and fixed | `build-batch-006.js` |
 | 007 | tools/qa/play/career-browser.js (81), read in full; one defect fixed (a dispatched click hid an unclickable Advance button), one improvement open | `build-batch-007.js` |
+| 008 | tools/qa/diag/checks-world.js (59), read in full; one defect fixed (pos.eligible never tested NPC ages: it read fields only the player has), three coverage gaps closed by tests, one improvement open (auth.exec promises more than it checks) | `build-batch-008.js` |
