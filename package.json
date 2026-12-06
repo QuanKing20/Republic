@@ -11,6 +11,12 @@
     "qa:gui": "node tools/qa/qa.js gui --quick",
     "test:qa": "node --test tests/qa-diag.test.js",
     "qa:publish": "node tools/qa/qa.js quick && node tools/qa/publish.js --dir=qa-report/quick --name=quick",
-    "qa:verify": "node tools/qa/qa.js verify"
+    "qa:verify": "node tools/qa/qa.js verify",
+    "test:auto": "node tools/dev/run.js test --cache",
+    "test:quick": "node tools/dev/run.js test --cache --suite=quick",
+    "bench": "node tools/dev/bench.js --workers=4,8,15 --suite=all",
+    "dev:status": "node tools/dev/plan.js",
+    "dev:gpu": "node tools/dev/gpu.js status",
+    "dev:report": "node tools/dev/report.js"
   }
 }

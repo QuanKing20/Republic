@@ -459,3 +459,15 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
   draft at q399 (a later run on a busier machine: 17.3–27.3 ms, median 19.7). Chrome 158, 200 quarters: 26.6 ms to painted on the one cold analysis of a new career, 9.5–11.6 ms
   warm (slowest single run 24 ms). A baseline cache hit is 0.66 ms, so trimming the two unused baseline lookups would
   save ~1.3 ms — rejected as sub-frame. `tools/perf-proj.js` now prints this timing beside the projection phases.
+
+## Session note (Freebuff, resource-aware development tooling, branch `freebuff/dev-resources`, 2026-12-06)
+Problem: a full test suite at the default worker count ran alongside ComfyUI on a 16 GB machine at 96% memory use, with 15 grouped Node processes at 65% CPU. The tooling now plans test concurrency from live memory and running jobs, refuses duplicate suites, coordinates the GPU, releases idle models after art batches and reports timings without machine identifiers.
+- `tools/dev/plan.js` - worker plan (measured 384 MB/worker + 2560 MB reserve, cap 4 during artwork, 2 above 92%, 1 above 96%, threads-1 max).
+- `tools/dev/probe.js`, `paths.js` - one snapshot of memory/GPU/jobs; central D: resources dir with a project fallback and `redact()`.
+- `tools/dev/bench.js`, `sampler.ps1` - identical-suite benchmark with per-second memory and paging sampling of the run's own tree.
+- `tools/dev/guard.js` - single-flight lock, dead-owner reclaim, tree fingerprint cache, stray-process reporting (never kills).
+- `tools/dev/gpu.js`, `release-art.js` - advisory GPU lease from driver compute processes; Ollama unload with weights kept on disk.
+- `tools/dev/run.js`, `report.js` - timed, logged runner and redacted aggregate report.
+- `Republic.ps1` - one launcher for status/test/quick/bench/qa/art/gpu/report/sweep; npm scripts `test:auto`, `test:quick`, `bench`, `dev:*`.
+- Measured (79 files, 766 tests, artwork running): 4 workers 156.2 s / 1256 MB; 8 workers 119.7 s / 1939 MB; 15 workers 95.8 s / 3017 MB. Details and reproduction in `docs/RESOURCES.md`.
+- Tests: `tests/devtools.test.js` (worker-plan boundaries, redaction, GPU descriptions, launcher/script integrity). `npm test` unchanged for CI.
