@@ -1,0 +1,46 @@
+name: career-interface
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/qa/gui/career-interface.js'
+      - 'src/**'
+      - '.github/workflows/career-interface.yml'
+permissions:
+  contents: read
+concurrency:
+  group: career-interface-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  real-interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/gui/career-interface.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fictional-career-interface-evidence
+          path: qa-report/career-interface/
+          retention-days: 7
+  visual-atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/gui/gameplay-art-preview.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: actual-gameplay-atlas
+          path: qa-report/gameplay-art/
+          retention-days: 7
