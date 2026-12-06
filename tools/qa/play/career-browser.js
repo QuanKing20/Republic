@@ -246,6 +246,20 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
   }
   // ---- the ladder: an officeholder seeks the highest office that is on the ballot this year, legal for them and ready by the game's own rules (years, laws, allies,
   // party standing). The choice is read from the same functions the Elections tab uses; the declaration is made with the same buttons. Nothing is assigned.
+  // ---- working relationships: the Office card's real buttons (mentor, call round, visits). The ladder's "colleagues who back you" can only come from here, from
+  // deals and from co-sponsoring, so a career that never uses them cannot climb (the first 160-quarter run stayed in the State House for 40 years).
+  async function network() {
+    const s = await state(); if (s.off < 0 || s.off === 2 || s.cap < 1) return;
+    await nav("Office");
+    const N = report.milestones.network = report.milestones.network || { mentor: 0, meet: 0, round: 0, visit: 0, allies: [] };
+    const card = page.locator(".c").filter({ has: page.locator("h3", { hasText: "Working relationships" }) }).first();
+    if (!(await card.count())) return;
+    const tryBtn = async (label, loc, key) => { if ((await state()).cap < 1) return false; const b = card.locator(loc).first(); if (!(await b.count()) || !(await b.isVisible()) || !(await b.isEnabled())) return false; if (await act(label, async () => { await b.click(); return true; })) { N[key]++; await overlays(); return true; } return false; };
+    await tryBtn("ask a mentor", 'button[onclick^="mtAsk("]', "mentor") || await tryBtn("meet the mentor", 'button[onclick="mtMeet()"]', "meet");
+    await tryBtn("call round", 'button[onclick="wrRound()"]', "round");
+    await tryBtn("visit a colleague", 'button[onclick^="wrReach("]', "visit");
+    const a = await page.evaluate(() => { try { return standing().ally } catch (e) { return null } }); if (a != null && N.allies[N.allies.length - 1] !== a) N.allies.push(a);
+  }
   async function ladder() {
     const s = await state(); if (s.off < 0 || s.off === 2) return;
     if (!(await page.evaluate(() => { try { return filingOpen() } catch (e) { return false } }))) return;
@@ -268,6 +282,7 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
       await base();
       await decisions();
       await elections();
+      await network();
       await ladder();
       await campaign();
       await platform();
