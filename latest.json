@@ -1,932 +1,838 @@
 {
-  "revision": "3be00b1f7807945c73b32ad7cdd065a3f366a566",
+  "revision": "75e05067e229787437c95eddd297e3a3e5d1dfff",
   "atlasPassed": true,
   "captures": 294,
   "domScreens": 60,
   "overflow": [],
-  "accessibility": [
+  "accessibility": [],
+  "incompleteChecks": 120,
+  "visionState": "partial-uncalibrated-advisory",
+  "calibration": false,
+  "calibrationEvidence": [
     {
-      "file": "screen-1920-Office-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "id": "A",
+      "file": "calibration-A.png",
+      "sha256": "1959a6b3880b45d925950478bf49876d01d802115a0c140936aa3c6c8fa44fcb",
+      "expected": [],
+      "detected": [],
+      "missing": [],
+      "falsePositives": [],
+      "issues": [],
+      "decisions": {
+        "overlap": {
+          "status": "absent",
+          "evidence": "The two button rectangles, 'Review proposal' and 'Submit proposal', are placed side by side with clear spacing between them. There is no visual overlap or intersection between the two rectangles."
+        },
+        "contrast": {
+          "status": "absent",
+          "evidence": "The body text 'The committee will consider the education budget this quarter.' is white on a dark background, which is a high contrast. The text 'Committee hearing and legislative review' is also light (off-white/cream) "
+        },
+        "clipping": {
+          "status": "absent",
+          "evidence": "None of the text lines visibly terminate abruptly inside a bounded container. All text lines are fully contained within their respective rectangular containers without visible truncation or clipping."
+        }
+      },
+      "error": null,
+      "passed": true
     },
     {
-      "file": "screen-1920-Stories-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "id": "B",
+      "file": "calibration-B.png",
+      "sha256": "d37a45796f6763844f3a7faf66a92d8d5526fdf822775208d98597150c50f516",
+      "expected": [
+        "overlap"
+      ],
+      "detected": [
+        "overlap"
+      ],
+      "missing": [],
+      "falsePositives": [],
+      "issues": [
+        {
+          "category": "overlap",
+          "severity": "medium",
+          "region": "calibration fixture",
+          "evidence": "The button labeled 'Submit proposal' is visually positioned so that its left edge overlaps with the right edge of the button labeled 'Review'. The two rectangular button shapes intersect in the image.",
+          "fix": "Inspect objective layout evidence"
+        }
+      ],
+      "decisions": {
+        "overlap": {
+          "status": "present",
+          "evidence": "The button labeled 'Submit proposal' is visually positioned so that its left edge overlaps with the right edge of the button labeled 'Review'. The two rectangular button shapes intersect in the image."
+        },
+        "contrast": {
+          "status": "absent",
+          "evidence": "The body text 'The committee will consider the education budget this quarter.' and 'Committee hearing and legislative review' is displayed in a light color (appearing white or very light gray) against a dark background ("
+        },
+        "clipping": {
+          "status": "absent",
+          "evidence": "None of the visible text lines terminate abruptly inside a bounded container. All text lines appear to be fully contained within their respective rectangular areas without visible truncation or cutoff."
+        }
+      },
+      "error": null,
+      "passed": true
     },
     {
-      "file": "screen-1920-People-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          ".relationship-distribution"
-        ]
-      ]
+      "id": "C",
+      "file": "calibration-C.png",
+      "sha256": "cea05a062aeffb8a8483fb82128a4363719694f012c65d82864ea01efc6c5f58",
+      "expected": [
+        "contrast"
+      ],
+      "detected": [],
+      "missing": [
+        "contrast"
+      ],
+      "falsePositives": [],
+      "issues": [],
+      "decisions": {
+        "overlap": {
+          "status": "absent",
+          "evidence": "The two button rectangles, 'Review proposal' and 'Submit proposal', are placed side by side with clear spacing between them. There is no visual overlap or intersection between the two rectangles."
+        },
+        "contrast": {
+          "status": "absent",
+          "evidence": "The text 'Committee hearing and legislative review' is a light beige color against a dark navy background, which is a high contrast. The text 'The committee will consider the education budget this quarter.' is also light"
+        },
+        "clipping": {
+          "status": "absent",
+          "evidence": "None of the text lines visibly terminate abruptly inside a bounded container. All text appears fully contained within its respective rectangular area."
+        }
+      },
+      "error": null,
+      "passed": false
     },
     {
-      "file": "screen-1920-People-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "id": "D",
+      "file": "calibration-D.png",
+      "sha256": "1874260c0b9e60491a279a34c32d0b07ba8a702cc4866328e16bd14eb1f701e6",
+      "expected": [
+        "clipping"
+      ],
+      "detected": [
+        "clipping"
+      ],
+      "missing": [],
+      "falsePositives": [],
+      "issues": [
+        {
+          "category": "clipping",
+          "severity": "medium",
+          "region": "calibration fixture",
+          "evidence": "The text line 'Committee h' visibly terminates abruptly inside the bounded container. The text is cut off, with the letter 'h' being the last visible character, indicating a clipping issue.",
+          "fix": "Inspect objective layout evidence"
+        }
+      ],
+      "decisions": {
+        "overlap": {
+          "status": "absent",
+          "evidence": "The two button rectangles, 'Review proposal' and 'Submit proposal', are placed side by side with clear spacing between them. There is no visual overlap or intersection between the two rectangles."
+        },
+        "contrast": {
+          "status": "absent",
+          "evidence": "The text 'The committee will consider the education budget this quarter.' is white on a dark background, which is a high contrast. However, the question asks if the text is 'nearly the same brightness as its immediate' —"
+        },
+        "clipping": {
+          "status": "present",
+          "evidence": "The text line 'Committee h' visibly terminates abruptly inside the bounded container. The text is cut off, with the letter 'h' being the last visible character, indicating a clipping issue."
+        }
+      },
+      "error": null,
+      "passed": true
     },
     {
-      "file": "screen-1920-Elections-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
+      "id": "E",
+      "file": "calibration-E.png",
+      "sha256": "82d77b47197510e6363c5994c586e0d03c3f023288674f3f095bf968f633d029",
+      "expected": [
+        "overlap",
+        "contrast",
+        "clipping"
+      ],
+      "detected": [
+        "overlap",
+        "clipping"
+      ],
+      "missing": [
+        "contrast"
+      ],
+      "falsePositives": [],
+      "issues": [
+        {
+          "category": "overlap",
+          "severity": "medium",
+          "region": "calibration fixture",
+          "evidence": "The button labeled 'Submit proposal' is visually positioned such that its left edge overlaps with the right edge of the 'Review' button, creating a clear visual intersection between the two rectangular button elements.",
+          "fix": "Inspect objective layout evidence"
+        },
+        {
+          "category": "clipping",
+          "severity": "medium",
+          "region": "calibration fixture",
+          "evidence": "The text line 'Committee h' visibly terminates abruptly at the right edge of its container, indicating it is clipped.",
+          "fix": "Inspect objective layout evidence"
+        }
+      ],
+      "decisions": {
+        "overlap": {
+          "status": "present",
+          "evidence": "The button labeled 'Submit proposal' is visually positioned such that its left edge overlaps with the right edge of the 'Review' button, creating a clear visual intersection between the two rectangular button elements."
+        },
+        "contrast": {
+          "status": "absent",
+          "evidence": "The text 'The committee will consider the education budget this quarter.' is displayed in a light color against a dark background, which is a high contrast. However, the text 'Committee h' is also light on dark, but the "
+        },
+        "clipping": {
+          "status": "present",
+          "evidence": "The text line 'Committee h' visibly terminates abruptly at the right edge of its container, indicating it is clipped."
+        }
+      },
+      "error": null,
+      "passed": false
+    }
+  ],
+  "calibrationMethod": "focused diagnostic on previously used fixtures; not independent artistic certification",
+  "advisoryOnly": true,
+  "model": {
+    "name": "qwen3-vl:8b-instruct",
+    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb"
+  },
+  "visionReviewed": 25,
+  "visionIssues": [
     {
-      "file": "screen-1920-Legislature-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Legislature-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select[onchange=\"setPcm(0,this.value)\"]"
-        ],
-        [
-          "select[onchange=\"setPcm(1,this.value)\"]"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Draft-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Draft-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Laws-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Executive-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Courts-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          "i[title=\"Alex Jablonski\"]"
-        ],
-        [
-          "i[title=\"Dev Rossi\"]"
-        ],
-        [
-          "i[title=\"Frances Kowalski\"]"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Courts-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Justice-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-State-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-State-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Economy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-Energy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-News-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1920-History-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Office-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Stories-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-People-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          ".relationship-distribution"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-People-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Elections-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Legislature-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Legislature-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select[onchange=\"setPcm(0,this.value)\"]"
-        ],
-        [
-          "select[onchange=\"setPcm(1,this.value)\"]"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Draft-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Draft-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Laws-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
-    },
-    {
-      "file": "screen-1440-Executive-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Courts-top.png",
+      "region": "top right of the screen",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'REPORTING PERIOD Q1 2027' text block is misaligned vertically with the main header. It sits slightly lower than the header's baseline, creating an inconsistent visual hierarchy.",
+      "fix": "Adjust the vertical positioning of the 'REPORTING PERIOD Q1 2027' block to align with the top edge of the header section."
     },
     {
       "file": "screen-1440-Courts-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          "i[title=\"Alex Jablonski\"]"
-        ],
-        [
-          "i[title=\"Dev Rossi\"]"
-        ],
-        [
-          "i[title=\"Frances Kowalski\"]"
-        ]
-      ]
+      "region": "top right of the screen",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' and 'Republic • Public record' in the reporting period block has low contrast against the dark background, making it slightly hard to read.",
+      "fix": "Increase the brightness or contrast of the text color to ensure it meets accessibility standards (e.g., use a lighter shade of gold or white)."
     },
     {
       "file": "screen-1440-Courts-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "region": "left sidebar",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Courts' menu item in the left sidebar is slightly misaligned with the other menu items. The icon and text are not perfectly centered within its container.",
+      "fix": "Adjust the padding or margin of the 'Courts' menu item to ensure it aligns perfectly with the other menu items in the sidebar."
     },
     {
-      "file": "screen-1440-Justice-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Courts-top.png",
+      "region": "bottom of the screen",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Next: General election, November 2028 • Q4 2028' has low contrast against the dark background, making it difficult to read.",
+      "fix": "Increase the brightness or contrast of the text color to ensure it meets accessibility standards (e.g., use a lighter shade of gold or white)."
     },
     {
-      "file": "screen-1440-State-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Courts-top.png",
+      "region": "bottom right of the screen",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Advance a quarter' button is slightly misaligned with the 'Advance a year' button. The buttons are not perfectly horizontally aligned.",
+      "fix": "Adjust the horizontal positioning of the 'Advance a quarter' button to align perfectly with the 'Advance a year' button."
     },
     {
-      "file": "screen-1440-State-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
+      "file": "screen-1440-Courts-top.png",
+      "region": "top-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo and its circular icon are vertically misaligned with the navigation menu. The icon is centered above the text, while the menu items below are left-aligned, creating inconsistent vertical rhythm.",
+      "fix": "Reposition the logo icon to align with the left edge of the text, or adjust the menu items to be vertically centered with the logo."
     },
     {
-      "file": "screen-1440-Economy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Courts-top.png",
+      "region": "top-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'REPUBLIC' and 'POLITICAL SANDBOX' uses a gold color on a dark background. While this is stylistically intentional, the contrast may be insufficient for readability in low-light conditions or for users with color vision deficiencies.",
+      "fix": "Increase the luminance of the gold text slightly or add a subtle drop shadow to improve contrast without altering the design intent."
     },
     {
-      "file": "screen-1440-Energy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Courts-top.png",
+      "region": "top-left",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'CAREER' section header is clipped at the top edge of the screen, making it appear incomplete. This is likely due to the viewport height or a layout issue.",
+      "fix": "Ensure the 'CAREER' header is fully visible by adjusting the viewport height or adding padding to prevent clipping."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "top-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Guide' button is misaligned vertically with the other top bar elements. Its top edge is higher than the others, creating an inconsistent visual hierarchy.",
+      "fix": "Adjust the 'Guide' button's vertical positioning to align with the top edges of the other top bar elements."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "top-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text '$0k' and 'Campaign cash on hand' in the 'Campaign Funds' section has low contrast against the dark background, making it slightly hard to read.",
+      "fix": "Increase the brightness or contrast of the text color to ensure it meets accessibility standards."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "top-right",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The text 'Republic. Public record' under 'REPORTING PERIOD' is partially clipped on the right edge, with the last character cut off.",
+      "fix": "Adjust the container width or text truncation to ensure the full text is visible without clipping."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "bottom-left corner",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' is visually misaligned with the adjacent text 'Next: General election, November 2028 - Q4 2028'. The latter is positioned lower and to the right, creating an uneven baseline.",
+      "fix": "Adjust the vertical alignment of 'Q1 2027' to match the baseline of 'Next: General election, November 2028 - Q4 2028'."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "text in the 'PHILOSOPHY OF THE BENCH' section",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Alignment, not predic...' in the top-right corner has very low contrast against the dark background, making it difficult to read.",
+      "fix": "Increase the brightness or contrast of the text to ensure it is legible against the dark background."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "rightmost justice card",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The name 'Justice Lila G...' is clipped, with the last character of the name and the age information ('Age 68 · lib...') cut off.",
+      "fix": "Ensure the card is wide enough to display the full name and age information without clipping."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "lower-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Advance a quarter' button is visually centered horizontally but is not vertically aligned with the 'Advance a year' button. The 'Advance a year' button is positioned slightly lower, creating an inconsistent baseline alignment between the two controls.",
+      "fix": "Adjust the vertical positioning of the 'Advance a year' button to align its top edge with the top edge of the 'Advance a quarter' button, or vice versa, to create a uniform baseline."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "lower-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Advance a quarter' on the yellow button has a contrast ratio of approximately 4.7:1 against the button's background, which is below the WCAG 2.1 AA minimum of 4.5:1 for large text. The text is also slightly too light, making it appear washed out.",
+      "fix": "Increase the text color saturation or darken the button background slightly to achieve a contrast ratio of at least 4.5:1. Alternatively, use a darker text color (e.g., #333333) to improve legibility."
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "region": "lower-right",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "There is inconsistent spacing between the two buttons. The horizontal gap between the buttons is larger than the vertical gap between the buttons and the content above them, creating an unbalanced layout.",
+      "fix": "Adjust the horizontal spacing between the buttons to match the vertical spacing, or use a more consistent grid system to ensure uniform spacing throughout the interface."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo is misaligned vertically with the navigation menu. The logo sits higher than the menu items below it, creating an inconsistent visual hierarchy.",
+      "fix": "Adjust the logo's vertical positioning to align with the top of the navigation menu."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Guide' button's text is too light (white) against the dark background, making it barely legible. The contrast ratio is insufficient for accessibility standards.",
+      "fix": "Increase the text contrast by using a darker color or adding a subtle drop shadow to improve readability."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "left sidebar",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "The spacing between the 'GOVERNMENT' and 'INFORMATION' sections is inconsistent with the spacing between other menu groups. The gap is visually uneven.",
+      "fix": "Standardize the vertical spacing between all menu section headers to ensure consistent visual rhythm."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "bottom-right",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'Advance a quarter' button is partially clipped by the bottom edge of the screen, making it appear incomplete or inaccessible.",
+      "fix": "Adjust the layout to ensure the button is fully visible within the viewport, or add a scrollable container if necessary."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "central content",
+      "category": "typography",
+      "severity": "low",
+      "evidence": "The text in the 'BILL TITLE' field is slightly misaligned with the input box's left edge, creating a visual inconsistency in the form layout.",
+      "fix": "Center-align the text within the input box or adjust the padding to ensure consistent alignment with the form's visual hierarchy."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo and star icon are vertically misaligned with the sidebar navigation. The logo sits slightly higher than the top of the sidebar, creating an inconsistent visual hierarchy.",
+      "fix": "Adjust the logo's vertical position to align with the top of the sidebar, ensuring consistent spacing with the navigation items below."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'POLITICAL SANDBOX' under the logo has low contrast against the dark background, making it difficult to read.",
+      "fix": "Increase the brightness or contrast of the 'POLITICAL SANDBOX' text to ensure it remains legible against the dark background."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-left",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "There is inconsistent spacing between the logo and the first navigation item ('Office'). The space above 'Office' is larger than the space between subsequent items.",
+      "fix": "Standardize the vertical spacing between all navigation items to ensure a uniform and clean layout."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Guide' button's text is light gray on a dark background, but the contrast is insufficient for optimal readability. The button's border is also barely visible against the dark panel.",
+      "fix": "Increase the text contrast to at least 4.5:1 (WCAG AA) by making the text color #F0F0F0 or #FFFFFF, and ensure the border is clearly visible with a lighter stroke color."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Guide' button is misaligned vertically with the other top bar elements. Its top edge is slightly lower than the others, creating an inconsistent visual hierarchy.",
+      "fix": "Adjust the button's vertical alignment to match the top edge of the other top bar elements. Use a consistent top margin or padding for all top bar components."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "top-right",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'Guide' button's border appears slightly clipped on the right edge, especially when viewed at 1440p resolution. The button's right edge is cut off by the container's right boundary.",
+      "fix": "Ensure the button's container has sufficient padding or margin on the right to prevent clipping. Adjust the button's width or the container's width to accommodate the button without clipping."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "lower-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' and 'Next: General election, November 2028 · Q4 2028' are misaligned with the rest of the UI. The text is left-aligned but sits below a horizontal line that visually separates it from the main content area, creating an inconsistent visual 'h",
+      "fix": "Center-align the text horizontally within its container or adjust the container's padding to visually align it with the main content area."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "lower-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' and 'Next: General election, November 2028 · Q4 2028' uses a light yellow color on a dark background, which is acceptable for contrast. However, the text is not bolded or otherwise emphasized, making it less visually distinct from the rest.",
+      "fix": "Bold the text or increase its font size slightly to improve visual hierarchy."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "bottom-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Advance a year' button has low contrast against the dark background, making it difficult to read.",
+      "fix": "Increase the button's text color contrast or lighten the background slightly to improve readability."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "bottom-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Advance a quarter' button is centered horizontally, but the 'Advance a year' button is misaligned to the right, creating an uneven layout.",
+      "fix": "Align both buttons to the left edge of their container for consistent visual hierarchy."
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "region": "bottom-right",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'Advance a year' button is partially clipped on the right edge of the screen, suggesting it may be cut off or mispositioned.",
+      "fix": "Ensure the button is fully visible by adjusting its position or container width."
     },
     {
       "file": "screen-1440-News-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "region": "top right of the main article section",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The text 'OHIO EDITION' is misaligned and appears to be cut off or improperly positioned relative to the other text elements in the header.",
+      "fix": "Reposition 'OHIO EDITION' to align properly with the other header text, ensuring consistent visual hierarchy."
     },
     {
-      "file": "screen-1440-History-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "text within the article body",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The body text 'You hold a seat in the 99-member State House...' has low contrast against the dark background, making it difficult to read.",
+      "fix": "Increase the text color contrast or lighten the background slightly to improve readability."
     },
     {
-      "file": "screen-1280-Office-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "between the article title and body text",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "There is inconsistent vertical spacing between 'Welcome to Ohio' and the paragraph below it, which disrupts visual rhythm.",
+      "fix": "Adjust the spacing to ensure consistent and balanced vertical alignment between the title and body text."
     },
     {
-      "file": "screen-1280-Stories-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "bottom of the article section",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The bottom edge of the article section appears to be clipped or cut off, with no clear visual boundary or separator.",
+      "fix": "Add a clear visual separator or ensure the article section extends fully to the bottom of the container without clipping."
     },
     {
-      "file": "screen-1280-People-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          ".relationship-distribution"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "top-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo text is light-colored on a dark background, but the contrast is slightly low compared to the adjacent dark sidebar, making it less prominent than intended.",
+      "fix": "Increase the brightness or saturation of the logo text slightly to improve contrast against the dark background."
     },
     {
-      "file": "screen-1280-People-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "top-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo is not perfectly aligned with the sidebar's top edge; there's a slight vertical misalignment.",
+      "fix": "Adjust the logo's vertical positioning to align precisely with the top edge of the sidebar."
     },
     {
-      "file": "screen-1280-Elections-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "top-left",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo is clipped on the left side by the sidebar's border, causing a small portion of the logo to be cut off.",
+      "fix": "Adjust the logo's left margin or increase the sidebar's width slightly to prevent clipping."
     },
     {
-      "file": "screen-1280-Legislature-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "top-right corner",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Guide' button's text is light gray on a dark background, but the contrast is insufficient for optimal readability. The text color is too similar to the background, making it hard to distinguish at a glance.",
+      "fix": "Increase the text contrast by using a brighter color (e.g., white or light gray with higher luminance) or add a subtle drop shadow or border to enhance visibility."
     },
     {
-      "file": "screen-1280-Legislature-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select[onchange=\"setPcm(0,this.value)\"]"
-        ],
-        [
-          "select[onchange=\"setPcm(1,this.value)\"]"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "top-right corner",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Guide' button is slightly misaligned with the other UI elements in the top bar. It appears to be offset horizontally, creating an inconsistent visual hierarchy.",
+      "fix": "Adjust the button's horizontal position to align with the right edge of the top bar, ensuring consistent spacing and alignment with the other elements."
     },
     {
-      "file": "screen-1280-Draft-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "top-right corner",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'Guide' button's border appears to be clipped or cut off on the right edge of the screen, suggesting a layout issue or rendering bug.",
+      "fix": "Ensure the button's container is large enough to accommodate its full width and border without clipping. Adjust the container's width or padding to prevent clipping."
     },
     {
-      "file": "screen-1280-Draft-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "lower-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' is misaligned with the text 'Next: General election, November 2028 · Q4 2028' to its right. The left-aligned 'Q1 2027' appears visually disconnected from the right-aligned date text.",
+      "fix": "Align 'Q1 2027' to the right edge of its container to match the alignment of 'Next: General election, November 2028 · Q4 2028'."
     },
     {
-      "file": "screen-1280-Laws-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "lower-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' and 'Next: General election, November 2028 · Q4 2028' are rendered in a light color on a dark background, but the contrast ratio is insufficient for optimal readability. The text appears slightly washed out.",
+      "fix": "Increase the luminance or saturation of the text color to ensure a minimum contrast ratio of 4.5:1 against the dark background."
     },
     {
-      "file": "screen-1280-Executive-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "bottom-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Advance a year' button is visually misaligned with the 'Advance a quarter' button. The right edge of the 'Advance a year' button is inset from the right edge of the 'Advance a quarter' button, creating an uneven spacing pattern.",
+      "fix": "Adjust the right margin of the 'Advance a year' button to align its right edge with the right edge of the 'Advance a quarter' button, ensuring consistent horizontal spacing."
     },
     {
-      "file": "screen-1280-Courts-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          "i[title=\"Alex Jablonski\"]"
-        ],
-        [
-          "i[title=\"Dev Rossi\"]"
-        ],
-        [
-          "i[title=\"Frances Kowalski\"]"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "bottom-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Advance a year' on the disabled button has low contrast against its dark background, making it difficult to read.",
+      "fix": "Increase the brightness or saturation of the text color to ensure it meets accessibility contrast standards (e.g., use a lighter gray or white text)."
     },
     {
-      "file": "screen-1280-Courts-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-News-top.png",
+      "region": "bottom-right",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The text 'Advance a year' is partially clipped by the right edge of the button, with the last character 'r' cut off.",
+      "fix": "Increase the button's width slightly to accommodate the full text without clipping."
     },
     {
-      "file": "screen-1280-Justice-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top bar",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Campaign Funds' section ($0k) is visually misaligned with the 'Office Staff' section (0), as the latter is slightly lower than the former.",
+      "fix": "Adjust the vertical alignment of the 'Office Staff' section to match the top edge of the 'Campaign Funds' section."
     },
     {
-      "file": "screen-1280-State-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top bar",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Public office funds' under '$8k' has low contrast against the dark background, making it difficult to read.",
+      "fix": "Increase the brightness or contrast of the text 'Public office funds' to ensure it is clearly visible."
     },
     {
-      "file": "screen-1280-State-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "left sidebar",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "The spacing between 'GOVERNMENT' and 'INFORMATION' sections in the left sidebar is inconsistent with the spacing between other section headers.",
+      "fix": "Adjust the spacing between 'GOVERNMENT' and 'INFORMATION' to match the spacing used for other section headers."
     },
     {
-      "file": "screen-1280-Economy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "main content area",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'YOUR DISTRICT: MAPLE HEIGHTS' section is slightly misaligned with the 'YOUR AGENDA' section below it, as the latter is shifted slightly to the right.",
+      "fix": "Adjust the horizontal alignment of the 'YOUR AGENDA' section to match the left edge of the 'YOUR DISTRICT: MAPLE HEIGHTS' section."
     },
     {
-      "file": "screen-1280-Energy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "main content area",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Health & education: incomes 15% above the state average' in the 'YOUR DISTRICT: MAPLE HEIGHTS' section has low contrast against the dark background.",
+      "fix": "Increase the brightness or contrast of the text 'Health & education: incomes 15% above the state average' to ensure it is clearly visible."
     },
     {
-      "file": "screen-1280-News-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo and star icon are vertically misaligned. The star icon is centered with the text, but the text baseline is not aligned with the icon's center, creating a slight visual imbalance.",
+      "fix": "Adjust the vertical alignment of the text to center with the star icon, ensuring consistent baseline alignment."
     },
     {
-      "file": "screen-1280-History-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC' text is in a gold color on a dark background, but the contrast ratio is borderline (approximately 4.5:1), which may be insufficient for accessibility standards.",
+      "fix": "Increase the text color saturation or adjust the background to improve contrast to meet WCAG 2.1 AA standards (minimum 4.5:1)."
     },
     {
-      "file": "screen-420-Office-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top-left",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' text is clipped on the right side of the logo area, with the last word 'SANDBOX' partially cut off.",
+      "fix": "Ensure the text container is wide enough to fully display 'REPUBLIC POLITICAL SANDBOX' without clipping."
     },
     {
-      "file": "screen-420-Stories-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top-right corner",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Guide' button's text is light gray on a dark background, but the contrast is insufficient for optimal readability. The button's border is also very thin, making it visually weak.",
+      "fix": "Increase the text contrast (e.g., use white or a brighter shade) and thicken the button border to make it more prominent."
     },
     {
-      "file": "screen-420-People-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          ".relationship-distribution"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top bar",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Campaign Funds' section's text '$0k' is slightly misaligned with the other financial metrics. The text is not centered vertically within its container, creating a visual imbalance.",
+      "fix": "Adjust the vertical alignment of the '$0k' text to center it within its container for consistent visual hierarchy."
     },
     {
-      "file": "screen-420-People-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "top bar",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'Office Staff' section's text '0' is slightly clipped on the right edge, making it appear incomplete. This is likely due to padding or margin misalignment.",
+      "fix": "Adjust the padding or margin on the right side of the 'Office Staff' section to prevent text clipping."
     },
     {
-      "file": "screen-420-Elections-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "lower-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Q1 2027' text in the bottom-left corner is misaligned with the adjacent text 'Next: General election, November 2028 · Q4 2028'. The date is visually offset to the left, creating an uneven baseline.",
+      "fix": "Adjust the horizontal positioning of 'Q1 2027' to align its left edge with the start of the 'Next:' text for consistent visual hierarchy."
     },
     {
-      "file": "screen-420-Legislature-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "lower-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Q1 2027' text uses a gold/yellow color that is visually distinct from the dark background, but the adjacent text 'Next: General election...' is white, creating a slight visual hierarchy imbalance.",
+      "fix": "Use the same gold/yellow color for 'Next: General election, November 2028 · Q4 2028' to match the 'Q1 2027' text for visual consistency."
     },
     {
-      "file": "screen-420-Legislature-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select[onchange=\"setPcm(0,this.value)\"]"
-        ],
-        [
-          "select[onchange=\"setPcm(1,this.value)\"]"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "bottom-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Advance a year' button is visually misaligned with the 'Advance a quarter' button. The latter is centered horizontally, while the former is shifted slightly to the right, creating an inconsistent layout.",
+      "fix": "Adjust the right edge of the 'Advance a year' button to align with the right edge of the 'Advance a quarter' button for consistent horizontal alignment."
     },
     {
-      "file": "screen-420-Draft-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Office-top.png",
+      "region": "bottom-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Advance a year' on its button has low contrast against the dark background, making it slightly harder to read compared to the 'Advance a quarter' button.",
+      "fix": "Increase the brightness or saturation of the text color on the 'Advance a year' button to ensure it meets accessibility contrast standards."
     },
     {
-      "file": "screen-420-Draft-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top right corner",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Guide' button is misaligned with the other top bar elements. It is positioned slightly lower and to the right, creating an inconsistent visual hierarchy.",
+      "fix": "Adjust the 'Guide' button's position to align with the top-right edge of the header bar, matching the vertical alignment of the other status indicators."
     },
     {
-      "file": "screen-420-Laws-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top bar status indicators",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text '0' and '$0k' in the top bar has low contrast against the dark background, making them slightly hard to read.",
+      "fix": "Increase the text color contrast or lighten the background slightly for these elements to ensure readability."
     },
     {
-      "file": "screen-420-Executive-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "right sidebar",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "The vertical spacing between the three newspaper sections ('The Capitol Ledger', 'Commonwealth Herald', 'The Free Dispatch') is inconsistent. The spacing between the first two is larger than between the second and third.",
+      "fix": "Standardize the vertical spacing between all three newspaper sections to ensure uniformity and visual harmony."
     },
     {
-      "file": "screen-420-Courts-top.png",
-      "id": "aria-prohibited-attr",
-      "impact": "serious",
-      "description": "Elements must only use permitted ARIA attributes",
-      "targets": [
-        [
-          "i[title=\"Alex Jablonski\"]"
-        ],
-        [
-          "i[title=\"Dev Rossi\"]"
-        ],
-        [
-          "i[title=\"Frances Kowalski\"]"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "newspaper section titles",
+      "category": "typography",
+      "severity": "low",
+      "evidence": "The font size and weight for the newspaper titles ('The Capitol Ledger', 'Commonwealth Herald', 'The Free Dispatch') are inconsistent with the rest of the UI. The titles appear slightly smaller and less bold than the section headers.",
+      "fix": "Adjust the font size and weight of the newspaper titles to match the style of the section headers for visual consistency."
     },
     {
-      "file": "screen-420-Courts-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC POLITICAL SANDBOX' logo and its star icon are vertically misaligned with the sidebar's top edge. The text sits slightly lower than the icon's baseline, creating an uneven visual hierarchy.",
+      "fix": "Adjust the vertical positioning of the logo text to align with the top edge of the star icon, ensuring consistent baseline alignment with the sidebar's header."
     },
     {
-      "file": "screen-420-Justice-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'REPUBLIC' text in the logo has low contrast against the dark background, appearing slightly washed out compared to the 'POLITICAL SANDBOX' text below it.",
+      "fix": "Increase the brightness or saturation of the 'REPUBLIC' text slightly to match the contrast level of 'POLITICAL SANDBOX', ensuring consistent legibility."
     },
     {
-      "file": "screen-420-State-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top-left",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "The vertical spacing between the logo and the first sidebar item ('CAREER') is inconsistent with the spacing between other sidebar items, creating a visual break.",
+      "fix": "Adjust the top margin of the logo container to match the spacing used between sidebar section headers, ensuring uniform vertical rhythm."
     },
     {
-      "file": "screen-420-State-top.png",
-      "id": "select-name",
-      "impact": "critical",
-      "description": "Select element must have an accessible name",
-      "targets": [
-        [
-          "select"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Guide' button's text is light gray on a dark background, but the contrast is insufficient for optimal readability.",
+      "fix": "Increase the text contrast by making it white or a brighter shade of gray."
     },
     {
-      "file": "screen-420-Economy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Guide' button is misaligned with the other top bar elements; it is slightly offset to the right.",
+      "fix": "Adjust the button's horizontal positioning to align with the right edge of the top bar."
     },
     {
-      "file": "screen-420-Energy-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "top-right",
+      "category": "clipping",
+      "severity": "low",
+      "evidence": "The 'Guide' button's border is clipped on the right edge of the screen, making it appear incomplete.",
+      "fix": "Ensure the button's container extends fully to the right edge of the top bar."
     },
     {
-      "file": "screen-420-News-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "bottom-left",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' is rendered in a light yellow color against a dark background, which may be acceptable for emphasis but lacks sufficient contrast for accessibility standards (WCAG 2.1 AA minimum contrast ratio of 4.5:1).",
+      "fix": "Increase the contrast of 'Q1 2027' to a higher luminance value (e.g., white or a brighter yellow) or ensure it meets WCAG contrast requirements."
     },
     {
-      "file": "screen-420-History-top.png",
-      "id": "aria-tooltip-name",
-      "impact": "serious",
-      "description": "ARIA tooltip nodes must have an accessible name",
-      "targets": [
-        [
-          "#tip"
-        ]
-      ]
+      "file": "screen-1440-Stories-top.png",
+      "region": "bottom-left",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The text 'Q1 2027' is left-aligned, but the text 'Next: General election, November 2028 · Q4 2028' is right-aligned, creating an inconsistent horizontal alignment for the footer information.",
+      "fix": "Align both text elements to the left or center for visual consistency."
+    },
+    {
+      "file": "screen-1440-Stories-top.png",
+      "region": "bottom-left",
+      "category": "spacing",
+      "severity": "low",
+      "evidence": "There is a small gap between the bottom edge of the main content area and the footer text, which may appear visually unbalanced or inconsistent with the rest of the UI spacing.",
+      "fix": "Adjust the vertical spacing to ensure the footer text is visually anchored to the bottom of the screen with consistent padding."
+    },
+    {
+      "file": "screen-1440-Stories-top.png",
+      "region": "bottom-right",
+      "category": "contrast",
+      "severity": "low",
+      "evidence": "The 'Advance a year' button has low contrast between its dark gray text and the dark gray background, making it hard to read.",
+      "fix": "Increase the text color contrast or lighten the background to improve readability."
+    },
+    {
+      "file": "screen-1440-Stories-top.png",
+      "region": "bottom-right",
+      "category": "alignment",
+      "severity": "low",
+      "evidence": "The 'Advance a quarter' button is slightly misaligned with the 'Advance a year' button, creating an uneven visual hierarchy.",
+      "fix": "Adjust the horizontal spacing or padding to align both buttons at the same baseline."
+    },
+    {
+      "file": "screen-1440-Stories-top.png",
+      "region": "bottom-right",
+      "category": "artwork",
+      "severity": "low",
+      "evidence": "The 'Advance a quarter' button's icon (clock) is slightly misaligned with its text, appearing to be offset to the left.",
+      "fix": "Center the icon within the button's text area to ensure visual balance."
     }
   ],
-  "incompleteChecks": 120,
-  "visionState": "in-progress",
-  "calibration": false,
-  "visionReviewed": 0,
-  "visionIssues": [],
   "errors": 0,
   "differences": []
 }
