@@ -178,3 +178,59 @@ jobs:
           path: integration-proof.json
           if-no-files-found: error
           retention-days: 7
+
+  # Player-facing measurements on the same hosted runner, independent of the
+  # existing career matrix. Intentional political changes need not hash-match
+  # the old baseline; pure future performance changes must use perf-hash.
+  player-profile:
+    if: github.event_name == 'pull_request' && github.head_ref == 'chatgpt/integration-gate'
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ needs.plan.outputs.node_version }}
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - name: Profile the current base and combined candidate on one runner
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p qa-report/player-profile
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git worktree add --detach "$RUNNER_TEMP/republic-profile-base" "$BASE_SHA"
+          test "$(git -C "$RUNNER_TEMP/republic-profile-base" rev-parse HEAD)" = "$BASE_SHA"
+          baseline_rc=0
+          candidate_rc=0
+          node tools/qa/gui/profile.js --q=200 --st=OH --pt=D --sd=42 --game="$RUNNER_TEMP/republic-profile-base" --out=qa-report/player-profile/base.json || baseline_rc=$?
+          node tools/qa/gui/profile.js --q=200 --st=OH --pt=D --sd=42 --out=qa-report/player-profile/combined.json || candidate_rc=$?
+          BASE_RC="$baseline_rc" CANDIDATE_RC="$candidate_rc" node - <<'NODE'
+          const fs=require("node:fs"),base=require("./qa-report/player-profile/base.json"),candidate=require("./qa-report/player-profile/combined.json");
+          const assert=require("node:assert/strict");
+          assert.deepEqual(base.cfg,candidate.cfg);
+          assert.equal(base.quarters,200);assert.equal(candidate.quarters,200);
+          const report={base:process.env.BASE_SHA,combined:process.env.GITHUB_SHA,node:process.version,baselineExit:Number(process.env.BASE_RC),candidateExit:Number(process.env.CANDIDATE_RC),baseQuarter:base.quarter,candidateQuarter:candidate.quarter,baseStorage:base.storage,candidateStorage:candidate.storage,baseFindings:base.findings,candidateFindings:candidate.findings};
+          fs.writeFileSync("qa-report/player-profile/comparison.json",JSON.stringify(report,null,2));
+          console.log("PROFILE_COMPARISON "+JSON.stringify(report));
+          assert.equal(candidate.storage.exactRestores,candidate.samples.length);
+          assert.equal(candidate.errors.length,0);
+          assert.equal(report.candidateExit,0,"Candidate performance or save correctness findings");
+          NODE
+      - name: Capture 100-year simulation hotspots independently
+        if: always()
+        run: |
+          mkdir -p qa-report/player-profile
+          node tools/perf-careers.js 400 OH D 42 20 > qa-report/player-profile/cpu-career.json
+          node -e 'const r=require("./qa-report/player-profile/cpu-career.json"); if(r.marks.at(-1)?.q!==400 || r.errors?.length) throw Error("Incomplete 400-quarter profile"); console.log("CPU_HOTSPOTS "+JSON.stringify(r.marks.map(m=>({q:m.q,tick:m.tick,top:m.top,perQuarter:m.perQuarter}))))'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: player-profile-${{ github.run_attempt }}
+          path: qa-report/player-profile/
+          if-no-files-found: error
+          retention-days: 7
