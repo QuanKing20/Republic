@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T15:34:16.576Z",
+  "observedAt": "2026-12-06T15:39:45.801Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 4670,
+    "freeRamMB": 4358,
     "load1": 0,
-    "cpuPct": 9
+    "cpuPct": 10
   },
   "sessions": {
     "active": 2,
@@ -49,7 +49,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 38,
+        "ramMB": 34,
         "floor": true
       },
       "pullRequest": null
@@ -295,7 +295,7 @@
       "behind": 0,
       "pushed": true,
       "active": true,
-      "lastActivity": "2026-12-06T15:34:09.880Z",
+      "lastActivity": "2026-12-06T15:35:35.202Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Publish latest.json and monitor.json together, retiring the duplicate v1 watcher",
@@ -303,7 +303,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 69,
+        "ramMB": 70,
         "floor": true
       },
       "pullRequest": {
@@ -313,5 +313,5 @@
     }
   ],
   "resourcesState": "available",
-  "publishReason": "first"
+  "publishReason": "change"
 }
