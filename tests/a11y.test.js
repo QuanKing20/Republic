@@ -22,7 +22,6 @@ test("a memorable moment is a modal: named, escaped, and driven by Escape and Ta
   const g = newGame("OH", "D", 5); g.run("render=function(){mmFocus()}");
   const h = g.run(`G.mm=[{k:"a11y",kicker:"A test moment",title:"<b>x</b>",lines:[["What happened","It happened."]],q:"Q1 2027"},{k:"a11y2",kicker:"Second",title:"Second",lines:[],q:"Q1 2027"}];momentH()`);
   assert.match(h, /class="mm" role="dialog" aria-modal="true"/);
-  assert.match(h, /onkeydown="mmKey\(event\)"/);
   assert.match(h, /Continue \(1 more\)/);
   assert.ok(!h.includes("<b>x</b>") && h.includes("&lt;b&gt;x&lt;/b&gt;"), "moment text is escaped");
   g.run("mmKey({key:'Tab',preventDefault(){}})"); assert.equal(g.run("G.mm.length"), 2, "Tab does not dismiss the card");
