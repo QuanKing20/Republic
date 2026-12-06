@@ -1,8 +1,8 @@
 name: art-coherence-preview
 on:
   push:
-    branches: [chatgpt/art-coherence-preview]
-    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py','tools/qa/style-recovery.py','tests/a11y.test.js','tests/review-crew.test.js','tests/polish20.test.js']
+    branches: [chatgpt/art-coherence-preview, chatgpt/legacy-screen-polish]
+    paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/storyui.js','src/candidacy.js','tools/qa/local-vision-*.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py','tools/qa/style-recovery.py','tests/a11y.test.js','tests/review-crew.test.js','tests/polish20.test.js']
 permissions:
   contents: read
 jobs:
@@ -34,6 +34,10 @@ jobs:
       - run: node tools/qa/gui/visual-style-gate.js --structural-only
       - run: node tools/qa/gui/art-coherence-preview.js
       - run: node tools/qa/gui/gameplay-art-preview.js
+      - if: github.ref_name == 'chatgpt/legacy-screen-polish'
+        run: |
+          node tools/qa/local-vision-playtest.js --self-test
+          node tools/qa/local-vision-report.js --self-test
       - run: python tools/qa/portrait-screen-proof.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -45,7 +49,7 @@ jobs:
             qa-report/visual-style
           retention-days: 14
   neural-reference:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.ref_name == 'chatgpt/art-coherence-preview'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
