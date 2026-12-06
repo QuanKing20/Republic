@@ -115,8 +115,9 @@ function TARGETS(bid) {
 /** Campaign budget reality: what an advertisement or field operation for this race costs. */
 function COSTS() {
   return `(()=>{const C=G.camp&&!G.camp.dead?G.camp:null,k=C?C.k:"seat";let ad=0,field=0;
-   try{ad=adAmt(C||{k,st:G.home},"rec")}catch(e){}
-   try{field=adAmt(C||{k,st:G.home},"rec")}catch(e){}
+   // adAmt(race, tier, scope): the second argument is the spending TIER (0, 1, 2), the same one adBuy/fieldBuy take; the old call passed the word "rec" and got NaN
+   try{ad=adAmt(C||{k,st:G.home},0)}catch(e){}
+   try{field=adAmt(C||{k,st:G.home},0,"nat")}catch(e){}
    return{k,ph:C?C.ph:null,cash:G.cash,ad,field,slots:G.cap}})()`;
 }
 
@@ -315,4 +316,4 @@ class Brain {
 /** The brain for one bot, created on first use (a career has exactly one). */
 function of(bot) { return bot.__brain || (bot.__brain = new Brain(bot)); }
 
-module.exports = { Brain, of, TEXTS, SCAN, BILLS, TARGETS, rank };
+module.exports = { Brain, of, TEXTS, SCAN, BILLS, TARGETS, COSTS, rank };
