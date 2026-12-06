@@ -97,7 +97,8 @@ test("M14b stories: the rate case, grid emergency, plant dispute and employer de
 test("M14b state-owned plants are paid by the state; utility plants by ratepayers", () => {
   // The rate base also grows with plants the market builds on its own, and the two worlds (public vs utility ownership) drift apart for that reason (one seed in a dozen shows the
   // reverse order from background plants alone), so the rate-base claim is tested over six worlds: a public plant must almost always add less, and clearly less on average.
-  const run = (sd, own) => { const g = newGame("OH", "D", sd); idle(g, 4); g.run(`(()=>{const s=G.S.OH;enact(s,{p:[{t:"eplant",src:"gas",gw:1,own:"${own}"}],dl:0},"Plant law",G.n.q)})()`);
+  // the state is given the reserves to pay for a public plant, so every world exercises both ownerships
+  const run = (sd, own) => { const g = newGame("OH", "D", sd); idle(g, 4); g.run(`(()=>{const s=G.S.OH;s.res=Math.max(s.res,400);enact(s,{p:[{t:"eplant",src:"gas",gw:1,own:"${own}"}],dl:0},"Plant law",G.n.q)})()`);
     let dc = 0, rb0 = g.run("G.S.OH.en.rb"); for (let i = 0; i < 36; i++) { idle(g, 1); dc = Math.max(dc, g.run("G.S.OH.en.dc||0")); } return { dc, rb: g.run("G.S.OH.en.rb") - rb0, built: g.run("G.S.OH.en.cm||0") }; };
   const diffs = [];
   for (const sd of [7, 8, 9, 10, 11, 12]) {
