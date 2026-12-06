@@ -43,7 +43,11 @@ define({ id: "leg.credit", system: "legislature", sev: "medium", title: "Credit 
     for (const b of mine) { if (!acc.some(a => a.t === b.t)) R("missing", `enacted bill "${b.t}" (id ${b.id}) is not in the player's record`); }
     for (const b of req) { const tt = acc.filter(a => a.t === b.t).length; if (tt && !mine.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement`); }
     const titles = new Set(laws.map(b => b.t)); for (const a of acc) if (!titles.has(a.t) && !(P.G.arch || []).some(b => b.t === a.t && b.st === "law")) R("phantom", `record lists "${a.t}" but no enacted bill has that title`, { sev: "low" });
-    const seenA = new Set(); for (const a of acc) { const k = a.q + "|" + a.t; if (seenA.has(k)) R("twice", `"${a.t}" is credited twice in quarter ${a.q}`); seenA.add(k); }
+    // Credit is per enacted bill: a player may legitimately pass two different bills with the same title (a repeated appropriation, an amended re-filing) in one quarter. It is double credit
+    // only when a title is credited more often than enacted bills carry that title (the enacted lists are G.done plus the archive).
+    const lawsAll = [...P.G.done, ...(P.G.arch || [])].filter(b => b.st === "law"), nLaw = t => { const ids = new Set(); for (const b of lawsAll) if (b.t === t) ids.add(b.id); return ids.size; };
+    const byT = {}; for (const a of acc) (byT[a.t] = byT[a.t] || []).push(a);
+    for (const t in byT) if (byT[t].length > nLaw(t) && nLaw(t) > 0) R("twice", `"${t}" is credited ${byT[t].length} times but ${nLaw(t)} enacted bill(s) carry that title (quarter ${byT[t][byT[t].length - 1].q})`);
   } });
 
 define({ id: "mem.premature", system: "relationships", sev: "medium", title: "A memory describes an achievement that did not happen",

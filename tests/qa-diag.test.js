@@ -97,6 +97,12 @@ test("diagnostic leg.duplicate-bills: is quiet in a healthy game and fires on an
 });
 expectFires("an enacted player bill missing from the player's record", "leg.credit", g => g.run("G.done.push({id:987002,t:'Credit Test Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]})"), "missing");
 expectFires("an executive-requested law counted as the player's own", "leg.credit", g => g.run("G.done.push({id:987003,t:'Request Act',st:'law',sp:{id:0,p:'D'},req:1,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Request Act',iss:[],ch:'SH'})"), "req-credited");
+expectFires("one enacted bill credited twice to the player", "leg.credit", g => g.run("G.done.push({id:987004,t:'Twice Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Twice Act',iss:[],ch:'SH'},{q:3,t:'Twice Act',iss:[],ch:'SH'})"), "twice");
+test("two different enacted bills with one title in the same quarter are two credits, not double credit", () => {
+  const g = newGame("OH", "D", 41); g.run("render=function(){}");
+  g.run("for(const id of [987005,987006])G.done.push({id,t:'Repeat Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:id-987000}]});G.me.acc=(G.me.acc||[]).concat([{q:3,t:'Repeat Act',iss:[],ch:'SH'},{q:3,t:'Repeat Act',iss:[],ch:'SH'}])");
+  assert.ok(!fire(g, "leg.credit").some(x => /credited/.test(x.actual)), "no double-credit finding for two distinct bills");
+});
 expectFires("a project opening remembered when no project opened", "mem.premature", g => g.run("members('SH').find(m=>!m.P).mem=[{q:3,k:'help',w:2,t:'you shared the stage at the opening',b:0}]"), "project");
 expectFires("a passed bill whose recorded vote lost", "leg.rollcall", g => g.run("const b=G.bills[0];b.pass={SH:1};b.ch='SH';b.rc=[{q:'Q1 2027',ch:'SH',kind:'passage',y:10,n:80,p:0,nv:9,t:''}]"));
 expectFires("a vote code of 7", "leg.rollcall", g => g.run("G.USH[0].v=7"));
