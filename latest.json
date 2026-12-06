@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T15:03:04.540Z",
+  "observedAt": "2026-12-06T15:08:30.785Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3449
+    "freeMiB": 4357
   },
   "diskFreeMiB": 1260201,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1055,
-      "utilizationPercent": 0
+      "usedMiB": 1246,
+      "utilizationPercent": 1
     }
   ],
   "comfy": {
-    "reachable": true,
-    "running": 0,
-    "pending": 0
+    "reachable": false,
+    "running": null,
+    "pending": null
   },
   "ollama": {
     "reachable": true,
@@ -68,11 +68,10 @@
     },
     "freebuff": {
       "state": "available",
-      "revision": "ed6067d2524d969c3a8211466b34ca2979063459",
+      "revision": "7321cae9fc2819e35e5afad8194ee424f13a808c",
       "detached": false,
       "statusCounts": {
-        " M": 1,
-        "??": 25
+        "??": 26
       },
       "unknownStatusCount": 0,
       "knownScreenshotPaths": [],
@@ -149,7 +148,8 @@
   "artworkReadiness": {
     "ready": false,
     "issues": [
-      "wrong-revision"
+      "wrong-revision",
+      "service-unavailable"
     ]
   }
 }
