@@ -1,0 +1,10 @@
+"use strict";
+const {test}=require("node:test"),assert=require("node:assert/strict");
+const {strictProtection,exactProof}=require("../tools/ci/integration-controller");
+const base="a".repeat(40),head="b".repeat(40),combined="c".repeat(40);
+const pr={number:1,state:"open",draft:false,mergeable:true,base:{ref:"chatgpt/integrated-alpha",sha:base},head:{sha:head,repo:{full_name:"QuanKing20/Republic"}},merge_commit_sha:combined};
+const run={id:42,run_attempt:2,event:"pull_request",status:"completed",conclusion:"success",head_sha:head,path:".github/workflows/integration-gate.yml"};
+const proof={schema:1,event:"pull_request",pr:1,base,head,combined,run:42,attempt:2};
+test("proof exact PR, base, head, combined and run attempt",()=>{assert.equal(exactProof(pr,run,proof,base),true);for(const [key,val] of Object.entries({pr:2,base:head,head:base,combined:head,run:99,attempt:1,event:"push"}))assert.equal(exactProof(pr,run,{...proof,[key]:val},base),false,key);});
+test("draft, conflict, failure or stale base cannot qualify",()=>{assert.equal(exactProof({...pr,draft:true},run,proof,base),false);assert.equal(exactProof({...pr,mergeable:false},run,proof,base),false);assert.equal(exactProof(pr,{...run,conclusion:"skipped"},proof,base),false);assert.equal(exactProof(pr,run,proof,head),false);});
+test("strict branch protection required; missing or loose settings fail",()=>{const p={required_status_checks:{strict:true,contexts:["test","quick","integration-required"]},enforce_admins:{enabled:true},required_pull_request_reviews:{},allow_force_pushes:{enabled:false},allow_deletions:{enabled:false}};assert.equal(strictProtection(p),true);assert.equal(!!strictProtection(null),false);assert.equal(strictProtection({...p,required_status_checks:{...p.required_status_checks,strict:false}}),false);assert.equal(strictProtection({...p,enforce_admins:{enabled:false}}),false);assert.equal(strictProtection({...p,required_status_checks:{strict:true,contexts:["test"]}}),false);});

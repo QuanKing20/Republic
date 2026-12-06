@@ -1,0 +1,130 @@
+name: integration-gate
+on:
+  pull_request:
+    branches: [chatgpt/integrated-alpha]
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+  push:
+    branches: [chatgpt/integrated-alpha]
+permissions:
+  contents: read
+concurrency:
+  group: integration-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      full: ${{ steps.plan.outputs.full }}
+      endurance: ${{ steps.plan.outputs.endurance }}
+      combined: ${{ steps.plan.outputs.combined }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - run: node --test tests/integration-plan.test.js
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node tools/ci/integration-plan.js
+  post-merge-baseline:
+    if: github.event_name == 'push'
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - run: npm test
+      - run: node tools/qa/qa.js quick --prop-seed=20261204 --no-gpu-check --out=qa-report/post-merge
+  integrated:
+    needs: plan
+    if: needs.plan.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Run existing combined simulation and browser QA
+        run: node tools/qa/qa.js full --gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/integration
+      - name: Require actual browser and simulation evidence
+        run: |
+          node - <<'NODE'
+          const r=require("./qa-report/integration/report.json");
+          if(r.mode!=="full" || !Object.keys(r.metrics||{}).length || !Array.isArray(r.coverage) || !r.coverage.some(x=>/tabs audited at \d+px/.test(x)) || !r.coverage.some(x=>/new-career wizard: [1-9]/.test(x)) || !Array.isArray(r.limits) || r.limits.some(x=>/could not run|module unavailable/i.test(x)) || !Object.hasOwn(r.timings||{},"graphical checks")) throw Error("Missing or blocked mandatory QA evidence");
+          console.log(JSON.stringify({careers:Object.keys(r.metrics).length,coverage:r.coverage,limits:r.limits}));
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: integration-evidence
+          path: qa-report/integration/
+          retention-days: 7
+  endurance:
+    needs: plan
+    if: needs.plan.outputs.endurance == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - run: node tools/qa/qa.js longcareer --q=160 --every=20 --strategy=strategist-citizen --st=OH --pt=D --sd=8 --phase=growth,reload --out=qa-report/endurance/active.json
+      - name: Require actual endurance evidence
+        run: |
+          node -e 'const r=require("./qa-report/endurance/active.json"),g=r.growth;if(!g||g.rows.at(-1)?.q!==160||g.loadFailures!==0||g.errors!==0||!r.reload?.loaded)throw Error("Endurance evidence absent or failed")'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: integration-endurance
+          path: qa-report/endurance/
+          retention-days: 7
+  integration-required:
+    if: always()
+    needs: [plan, integrated, endurance, post-merge-baseline]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail closed if any required job did not succeed
+        env:
+          PLAN: ${{ needs.plan.result }}
+          FULL: ${{ needs.plan.outputs.full }}
+          ENDURANCE: ${{ needs.plan.outputs.endurance }}
+          COMBINED: ${{ needs.plan.outputs.combined }}
+          INTEGRATED: ${{ needs.integrated.result }}
+          ENDURANCE_RESULT: ${{ needs.endurance.result }}
+          POST: ${{ needs.post-merge-baseline.result }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number || 0 }}
+        run: |
+          test "$PLAN" = success
+          test "$COMBINED" = "$GITHUB_SHA"
+          case "$FULL:$INTEGRATED" in true:success|false:skipped) ;; *) exit 1;; esac
+          case "$ENDURANCE:$ENDURANCE_RESULT" in true:success|false:skipped) ;; *) exit 1;; esac
+          case "$GITHUB_EVENT_NAME:$POST" in push:success|pull_request:skipped) ;; *) exit 1;; esac
+          echo "Verified risk gates for combined revision $COMBINED" >> "$GITHUB_STEP_SUMMARY"
+          echo "PR regression, quick QA, Windows checks and independent review are separate required evidence." >> "$GITHUB_STEP_SUMMARY"
+      - name: Write exact integration evidence
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number || 0 }}
+        run: |
+          node -e 'const e=process.env; require("fs").writeFileSync("integration-proof.json",JSON.stringify({schema:1,base:e.BASE_SHA,head:e.HEAD_SHA,combined:e.GITHUB_SHA,pr:Number(e.PR_NUMBER),run:Number(e.GITHUB_RUN_ID),attempt:Number(e.GITHUB_RUN_ATTEMPT),event:e.GITHUB_EVENT_NAME})+"\n")'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: integration-proof-${{ github.run_attempt }}
+          path: integration-proof.json
+          if-no-files-found: error
+          retention-days: 7
