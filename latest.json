@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T07:42:33.569Z",
+  "observedAt": "2026-12-06T07:44:15.599Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 4105
+    "freeMiB": 3912
   },
-  "diskFreeMiB": 1264349,
+  "diskFreeMiB": 1263971,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1297,
+      "usedMiB": 1352,
       "utilizationPercent": 0
     }
   ],
@@ -35,15 +35,53 @@
       "state": "available",
       "revision": "e6ed39b8d40308a44e8da593768fe099214c0723",
       "detached": true,
+      "statusCounts": {
+        " M": 3
+      },
+      "unknownStatusCount": 0,
+      "knownScreenshotPaths": [],
       "count": 3,
       "knownScreenshotChanges": [],
       "otherChanges": 3,
-      "repairEligible": false
+      "repairEligible": false,
+      "screenshotDiagnostics": {
+        "autocrlf": "true",
+        "rows": [
+          {
+            "file": "qa/screenshots/ui/after/1440-Office.png",
+            "state": "available",
+            "rawMatchesHead": true,
+            "textAttribute": "unspecified"
+          },
+          {
+            "file": "qa/screenshots/ui/after2/1440-Office.png",
+            "state": "available",
+            "rawMatchesHead": true,
+            "textAttribute": "unspecified"
+          },
+          {
+            "file": "qa/screenshots/ui/before/1440-Office.png",
+            "state": "available",
+            "rawMatchesHead": true,
+            "textAttribute": "unspecified"
+          }
+        ]
+      }
     },
     "freebuff": {
       "state": "available",
       "revision": "7409abf78e09f878d892f9829b6aa25e29973948",
       "detached": false,
+      "statusCounts": {
+        " M": 8,
+        "??": 19
+      },
+      "unknownStatusCount": 0,
+      "knownScreenshotPaths": [
+        "qa/screenshots/ui/after/1440-Office.png",
+        "qa/screenshots/ui/after2/1440-Office.png",
+        "qa/screenshots/ui/before/1440-Office.png"
+      ],
       "count": 27,
       "knownScreenshotChanges": [
         "qa/screenshots/ui/after/1440-Office.png",
@@ -57,6 +95,15 @@
       "state": "available",
       "revision": "7409abf78e09f878d892f9829b6aa25e29973948",
       "detached": true,
+      "statusCounts": {
+        " M": 3
+      },
+      "unknownStatusCount": 0,
+      "knownScreenshotPaths": [
+        "qa/screenshots/ui/after/1440-Office.png",
+        "qa/screenshots/ui/after2/1440-Office.png",
+        "qa/screenshots/ui/before/1440-Office.png"
+      ],
       "count": 3,
       "knownScreenshotChanges": [
         "qa/screenshots/ui/after/1440-Office.png",
@@ -71,5 +118,18 @@
     "state": "unavailable"
   },
   "repair": null,
-  "artPlan": null
+  "artPlan": null,
+  "agentVersion": 2,
+  "jobs": [],
+  "lastResult": null,
+  "remote": {
+    "state": "available",
+    "request": null
+  },
+  "artworkReadiness": {
+    "ready": false,
+    "issues": [
+      "workspace-dirty"
+    ]
+  }
 }
