@@ -1,0 +1,236 @@
+"use strict";
+// Browser gameplay: play a whole career through the real interface (clicks and typing, no state editing after setup) and
+// record what the player actually sees: bills filed, negotiations held, deals recorded, laws, elections, campaign money,
+// console errors and screenshots.
+//
+//   node tools/qa/play/career-browser.js --st=OH --pt=D --sd=8 --start=office --q=40
+//   node tools/qa/play/career-browser.js --st=OH --pt=D --sd=8 --start=citizen --q=48 --tag=citizen
+//   node tools/qa/play/career-browser.js --controlled=ush ...     (labelled CONTROLLED: seated in the U.S. House to reach federal play)
+//
+// The only injected step is the new-game configuration (the same object the wizard builds); every subsequent action is a
+// click on a button or a field the player can use. A movement this script cannot perform through the interface is recorded
+// in `skipped` rather than faked.
+const { chromium } = require("playwright");
+const path = require("node:path"), fs = require("node:fs");
+const intel = require("../lab/intel");
+
+const opt = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.match(/^--([^=]+)=?(.*)$/); return m ? [m[1], m[2] === "" ? true : m[2]] : [a, true]; }));
+const CFG = { st: opt.st || "OH", pt: opt.pt || "D", sd: +(opt.sd || 8), start: opt.start || "office", se: opt.se || "comp", nm: opt.nm || "Jordan Ellis", age: +(opt.age || 45), pri: ["edu", "hlt"], ix: +(opt.ix != null ? opt.ix : -32), bg: opt.bg || "teacher" };
+const Q = +(opt.q || 40), controlled = opt.controlled ? String(opt.controlled) : null;
+const tag = opt.tag || `${CFG.start}-${CFG.st}-${CFG.pt}-${CFG.sd}`;
+const ROOT = path.resolve(__dirname, "../../.."), OUT = path.join(ROOT, "qa/screenshots/intel", tag);
+fs.mkdirSync(OUT, { recursive: true });
+const url = "file://" + path.join(ROOT, "index.html");
+const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled} to reach the office (labelled CONTROLLED)` : null, quarters: [], actions: [], failures: [], errors: [], milestones: {}, final: null, bills: [], deals: [] };
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  page.setDefaultTimeout(4000);
+  page.on("pageerror", e => report.errors.push(String(e.message).slice(0, 200)));
+  page.on("console", m => { if (m.type() === "error") report.errors.push(m.text().slice(0, 200)); });
+  const shot = async n => { await page.screenshot({ path: path.join(OUT, n + ".png") }); };
+  const act = async (label, fn) => { try { const r = await fn(); if (r !== false) { report.actions.push(label); return true; } report.failures.push("unavailable: " + label); return false; } catch (e) { report.failures.push(`${label}: ${String(e.message).split("\n")[0].slice(0, 140)}`); return false; } };
+  const click = (label, sel) => act(label, async () => { const l = page.locator(sel).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
+  const btn = (label, name, root = page) => act(label, async () => { const l = root.getByRole("button", { name, exact: false }).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
+  const nav = async name => { await overlays(); await click("navigate " + name, `.rail nav button[aria-label="${name}"]`); };
+  const state = () => page.evaluate(() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, cap: G.cap, run: G.run, camp: G.camp && !G.camp.dead ? { k: G.camp.k, ph: G.camp.ph, yr: G.camp.yr } : null, inRace: !!(G.camp && !G.camp.dead && inRace(G.camp)), live: G.bills.filter(b => b.sp.id == 0 && !b.req && b.st != "dead" && b.st != "law").map(b => ({ id: b.id, t: b.t, st: b.st, att: +(b.att || 0).toFixed(2), hn: b.hn || 0, hd: b.hd || 0 })), inbox: openI().filter(i => i.k != "sx").length, file: filingOpen(), legal: !!legal("seat").ok, ballot: (() => { try { return !!balRoute("seat").ok } catch (e) { return false } })(), deals: G.dl.length, laws: (G.me.acc || []).length, story: (G.sx && G.sx.st || []).filter(s => s.pend).map(s => s.id), nid: Math.round(G.me.nid || 0), fav: Math.round(G.me.fav || 0), appr: G.off >= 0 ? appr() : null, cnid: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).nid) : null, cfav: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).fav) : null, sh: (() => { try { return G.camp && !G.camp.dead ? Math.round(pollOf(G.camp).sh) : null } catch (e) { return null } })(), shErr: (() => { try { pollOf(G.camp); return null } catch (e) { return String(e.message).slice(0, 80) } })(), car: (G.me.car || []).slice(-1) }));
+  async function overlays() {
+    for (let i = 0; i < 10; i++) {
+      if (await page.locator(".night").count()) { await btn("election night", "Skip to results", page.locator(".night")); await btn("election night continue", "Continue", page.locator(".night")); continue; }
+      if (await page.locator(".mm").count()) { const b = page.locator(".mm button").first(); if (await b.count()) await b.click().catch(() => { }); else { await page.keyboard.press("Escape"); } continue; }
+      if (await page.locator(".drawer").count()) { if (!(await click("close drawer", ".drawer .x"))) await page.keyboard.press("Escape"); continue; }
+      if (await page.locator(".scrim").count()) { await page.locator(".scrim").first().click({ position: { x: 4, y: 4 } }).catch(() => { }); continue; }
+      if (await page.locator(".meeting-room").count()) { await click("end meeting", ".meeting-room button:has-text('End meeting')"); continue; }
+      // Escape opens the game menu when no panel is open, so the menu itself is closed with the same key, never speculatively.
+      if (await page.locator(".mn").count()) { await page.keyboard.press("Escape"); continue; }
+      return;
+    }
+  }
+  // ---- decisions: answer inbox cards with an affirmative option, and story decisions through the Stories tab
+  async function decisions() {
+    await overlays();
+    await nav("Office");
+    for (let i = 0; i < 2; i++) {
+      const card = page.locator(".it").filter({ has: page.locator("button") }).first();
+      if (!(await card.count())) break;
+      const opts = await card.locator("button").allTextContents();
+      const pick = opts.map((t, k) => [t.trim(), k]).find(([t]) => /^(Endorse them|Promise your vote|Agree if they back|Announce a run|Have your office|Take the case|Call for resignation|Defend them|Accept|Vote Yea|Help|Meet)/i.test(t));
+      if (!pick) break;
+      await act("inbox: " + pick[0], async () => { await card.locator("button").nth(pick[1]).click(); return true; });
+      await overlays();
+    }
+    // story decisions (at most one a quarter: the campaign and the bill need the slots)
+    await nav("Stories");
+    for (let i = 0; i < 1; i++) {
+      const opts = page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])');
+      if (!(await opts.count())) break;
+      const all = await opts.allTextContents();
+      const opts2 = all.map((t, k) => [t, k]);
+      const sNow = await state();
+      let pool = opts2;
+      if (sNow.off >= 0) {
+        // In office a slot is the scarcest resource in an election year: prefer a free option.
+        const free = opts2.filter(([t]) => !/\(1 slot\)/i.test(t)); if (free.length) pool = free;
+      } else {
+        // Out of office the slot-spending choices are the point: a volunteer crew, a program, a petition drive.
+        const build = opts2.filter(([t]) => /crew|program|community|organi[sz]|volunteer|neighbor|petition|meet|coalition|press|speak/i.test(t));
+        if (build.length) pool = build;
+      }
+      const pick = pool.find(([t]) => /crew|program|community|organi[sz]|volunteer|neighbor|petition|meet|coalition|press|speak|plan|invest|endorse/i.test(t)) || pool[0];
+      if (!pick) break;
+      const pref = pick[0], idx = pick[1];
+      await act("story: " + pref.trim().slice(0, 40), async () => { await opts.nth(idx).click(); return true; });
+      await overlays();
+    }
+  }
+  // ---- campaign: real HQ buttons
+  async function campaign() {
+    const s = await state(); if (!s.inRace) return;
+    await nav("Elections");
+    // The campaign panel (town halls, debate prep, ads) is behind "Open the campaign"; the race card alone only offers fundraising.
+    await click("open campaign", '[onclick^="jumpCamp"]');
+    const timing = await page.evaluate(() => ({ y0: Y0(), qy: G.n.q % 4, yr: G.camp && !G.camp.dead ? G.camp.yr : null }));
+    const near = timing.yr === timing.y0 && timing.qy >= 1;
+    let spent = 0;
+    const panel = page.locator("#campaign");
+    const has = async sel => (await panel.locator(sel).count()) > 0;
+    if (s.cash < 45) { await btn("fundraise", "Raise money"); spent++; }
+    // A day on the trail is the only activity that builds recognition (+3) as well as favorability; the election model weighs it.
+    if (spent < 2 && await has('button[onclick^="appear("]')) {
+      const ap = panel.locator('button[onclick^="appear("]');
+      const n = await ap.count(); const i = (timing.qy + 1) % Math.max(1, n);
+      await act("appearance", async () => { await ap.nth(i).click(); return true; }); spent++;
+    }
+    if (near && spent < 2 && await has('button[onclick^="adBuy("]')) { const ad = panel.locator('button[onclick^="adBuy("]').nth(1); if (await ad.count() && await ad.isEnabled()) { await act("record ad", async () => { await ad.click(); return true; }); spent++; } }
+    if (spent < 2 && await has('button[onclick="outreach()"]')) { await btn("town halls", "Hold town halls", panel); spent++; }
+    if (spent < 2 && await has('button[onclick="prepDebate()"]')) await btn("debate prep", "Prepare", panel);
+  }
+  // ---- drafting: the desk the player uses
+  async function draft() {
+    let chosen = null;
+    try { const scan = await page.evaluate(intel.SCAN()); const ranked = intel.rank(scan, {}); chosen = ranked.find(c => c.pass) || ranked.find(c => c.feasible) || null; } catch (e) { chosen = null; }
+    if (!chosen) { report.failures.push("no achievable bill found this quarter (spent the time on other work)"); return false; }
+    await nav("Drafting");
+    await act("type title", async () => { await page.locator("#ttl").fill(chosen.nm); return true; });
+    await act("type text", async () => { await page.locator("#tx").fill(chosen.text); return true; });
+    const analyzed = await btn("analyze bill", "Analyze bill");
+    if (!analyzed) return false;
+    const gate = await page.locator(".c").filter({ hasText: "Before you file" }).first().innerText().catch(() => "");
+    report.milestones.deskGate = report.milestones.deskGate || String(gate).replace(/\s+/g, " ").slice(0, 260);
+    await btn("review for introduction", "Review for introduction");
+    const filed = await btn("file this bill", "File this bill");
+    if (filed) { report.milestones.firstFiled = report.milestones.firstFiled || { t: chosen.nm, text: chosen.text }; await shot("02-filed-bill"); }
+    return filed;
+  }
+  // ---- chamber: open the bill campaign, meet the right people, accept a real compromise
+  async function legislature() {
+    const s = await state(); if (s.off < 0 || s.off === 2) return;
+    const mine = s.live;
+    if (!mine.length) { if (await draft()) return; }
+    await nav("Chamber");
+    for (const bill of (await state()).live.slice(0, 2)) {
+      const card = page.locator(".bc").filter({ hasText: bill.t }).first();
+      if (!(await card.count())) continue;
+      await act("open bill campaign: " + bill.t, async () => { await card.getByRole("button", { name: "Run the campaign" }).click(); return true; });
+      // witnesses before the hearing
+      const boxes = page.locator(".bc").filter({ hasText: bill.t }).locator("label.wt input[type=checkbox]");
+      for (let i = 0; i < Math.min(2, await boxes.count()); i++) if (!(await boxes.nth(i).isChecked())) await act("choose witness", async () => { await boxes.nth(i).check(); return true; });
+      // meetings with the members whose vote is actually in play
+      let tlist = [];
+      const tight = (await state()).cash < 30 || (await page.evaluate(() => { const C = G.camp; return !!(C && !C.dead && C.yr === Y0() && G.n.q % 4 >= 2); }));
+      try { const raw = await page.evaluate(intel.TARGETS(bill.id)); tlist = (raw || []).filter(x => x.act).slice(0, tight ? 1 : 2); } catch (e) { tlist = []; }
+      for (const t of tlist) {
+        const row = card.locator(".row").filter({ hasText: t.nm.split(" ").slice(-1)[0] }).first();
+        const talk = row.getByRole("button", { name: "Talk" }).first();
+        if (!(await talk.count())) continue;
+        await act("meet " + t.nm, async () => { await talk.click(); return true; });
+        if (!(await page.locator(".meeting-room").count())) continue;
+        if (!report.milestones.negotiation) { report.milestones.negotiation = { member: t.nm, objection: t.oty, fixes: t.fixes.map(f => f.l) }; await shot("03-negotiation"); }
+        const cho = page.locator(".meeting-room .cho button");
+        const labels = await cho.allTextContents();
+        const pick = labels.findIndex(l => /^Accept:|^Ask for a firm|^Promise to sign|^Trade:|^Just thank/.test(l.trim()));
+        if (pick >= 0) await act("meeting: " + labels[pick].trim().slice(0, 40), async () => { await cho.nth(pick).click(); return true; });
+        else { const offer = page.locator(".meeting-room button").filter({ hasText: /compromise|Offer/i }).first(); if (await offer.count() && await offer.isVisible()) await act("offer compromise", async () => { await offer.click(); return true; }); }
+        await overlays();
+      }
+      // co-sponsors / rally are visible controls too
+      const cos = card.getByRole("button", { name: /^Ask$/ }).first();
+      if (await cos.count() && await cos.isEnabled()) await act("ask a co-sponsor", async () => { await cos.click(); return true; });
+      const rallyBtn = card.getByRole("button", { name: /Rally public support/ }).first();
+      if (await rallyBtn.count() && await rallyBtn.isEnabled()) await act("rally", async () => { await rallyBtn.click(); return true; });
+      await act("close campaign", async () => { await card.getByRole("button", { name: "Close campaign" }).click().catch(() => { }); return true; });
+    }
+  }
+  // ---- ballots and declarations
+  async function elections() {
+    const s = await state();
+    await nav("Elections");
+    if (s.off < 0 && !s.inRace) {
+      await click("choose a seat", '[onclick^="cdSel("]');
+      // Eligibility is not ballot access: a citizen needs petition signatures (or a fee) before the declaration goes through.
+      for (let i = 0; i < 6; i++) {
+        const s2 = await state();
+        if (s2.legal && s2.ballot) break;
+        const drive = page.locator('[onclick^="balDrive("]').first();
+        if (await drive.count() && await drive.isEnabled()) await act("collect signatures", async () => { await drive.click(); return true; });
+        else { const fund = page.getByRole("button", { name: /Fundraise|Raise money/ }).first(); if (await fund.count()) await act("fundraise for filing", async () => { await fund.click(); return true; }); else break; }
+      }
+      const s3 = await state();
+      if (s3.legal && s3.ballot) {
+        report.milestones.declared = report.milestones.declared || s3.ballot;
+        await act("declare candidacy", async () => { await page.getByRole("button", { name: /^(Declare candidacy|Seek re-election)/ }).first().click(); return true; });
+        await shot("04-declaration");
+        await click("confirm candidacy", '[onclick^="cdFile("]');
+      }
+    }
+  }
+  try {
+    await page.goto(url);
+    await page.evaluate(cfg => { newGame(cfg); if (typeof MN !== "undefined") MN.on = 0; render(); }, CFG);
+    if (controlled === "ush") await page.evaluate(() => { const c = "USH", M = members(c), t = M.find(m => m.st == G.home && m.p == G.me.p) || M.find(m => m.st == G.home); const i = G.leg.indexOf(G.me); if (i >= 0) G.leg[i] = Object.assign(nmem(G.me.dl, G.me.p), { yrs: 0 }); seatPlayer(c, t); G.off = 4; IX = null; syncSeat(); refreshDist(); CHALL.forEach(organize); G.cap = slotMax(); render(); });
+    await page.waitForTimeout(400); await shot("01-start");
+    report.milestones.start = await state();
+    let stalls = 0, billSeen = {};
+    for (let i = 0; i < Q; i++) {
+      await decisions();
+      await elections();
+      await campaign();
+      await legislature();
+      const before = await page.evaluate(() => ({ q: G.n.q, en: G.en && !G.en.seen ? G.en.yr : null }));
+      await overlays();
+      let advanced = await click("advance a quarter", 'button[onclick="nq(1)"]');
+      // a translucent element can cover the command bar; the button itself still works through its own handler
+      if (!advanced) advanced = await act("advance a quarter (dispatch click)", async () => { const n = await page.locator('button[onclick="nq(1)"]').count(); if (!n) return false; await page.locator('button[onclick="nq(1)"]').first().dispatchEvent("click"); return true; });
+      if (!advanced) {
+        report.failures.push("advance control unavailable at quarter " + before.q);
+        report.blocker = await page.evaluate(() => { const b = document.querySelector('button[onclick="nq(1)"]'); const r = b && b.getBoundingClientRect(); const top = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+          return { hasButton: !!b, visible: !!(b && b.offsetParent), rect: r ? [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] : null, topEl: top ? (top.tagName + "." + top.className).slice(0, 120) : null, topHtml: top ? String(top.outerHTML || "").slice(0, 240) : null,
+            overlays: [...document.querySelectorAll(".mm,.night,.meeting-room,.pro,.guide,.mn,.dlg,.modal,[class*=overlay]")].map(e => (e.className || "").toString().slice(0, 80)).slice(0, 12) } });
+        await shot("failure-advance-q" + before.q); break;
+      }
+      await page.waitForTimeout(60);
+      await overlays();
+      const s = await state();
+      if (s.q === before.q) { stalls++; await click("advance again (stopped by an event)", 'button[onclick="nq(1)"]'); await page.waitForTimeout(40); await overlays(); }
+      report.quarters.push({ q: s.q, off: s.off, cash: s.cash, cap: s.cap, live: s.live, deals: s.deals, laws: s.laws, nid: s.nid, fav: s.fav, appr: s.appr, cnid: s.cnid, cfav: s.cfav, sh: s.sh, shErr: s.shErr, car: s.car, camp: s.camp });
+      for (const b of s.live) if (!billSeen[b.id]) billSeen[b.id] = b.st;
+      if (s.laws && !report.milestones.firstLaw) { report.milestones.firstLaw = { q: s.q, laws: s.laws }; await shot("05-first-law"); }
+      if (s.off >= 0 && !report.milestones.office) { report.milestones.office = { q: s.q, office: s.office }; await shot("06-in-office"); }
+    }
+    const fin = await page.evaluate(() => ({
+      q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, laws: (G.me.acc || []), deals: G.dl.map(d => ({ k: d.k, st: d.st, by: d.by, t: d.t })), elections: (G.me.car || []).map(x => x.t).filter(t => /Elected|Lost/.test(t)),
+      bills: [...G.done, ...(G.arch || []), ...G.bills].filter(b => b.sp && b.sp.id == 0 && !b.req).map(b => ({ t: b.t, st: b.st, why: b.why || "", q: b.q0 || "" })), errors: 0
+    }));
+    report.final = { q: fin.q, office: fin.office, cash: fin.cash, laws: fin.laws.length, enacted: fin.laws.map(a => a.t), elections: fin.elections };
+    report.deals = fin.deals; report.bills = fin.bills;
+    await nav("Office"); await shot("07-final-office");
+    await nav("Chamber"); await shot("08-final-chamber");
+    await nav("History"); await shot("09-history");
+    fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
+    console.log(JSON.stringify({ tag, quarters: report.quarters.length, office: report.final.office, laws: report.final.laws, enacted: report.final.enacted, deals: report.deals.length, cash: report.final.cash, elections: report.final.elections, actions: report.actions.length, failures: report.failures.length, errors: report.errors.slice(0, 4) }, null, 1));
+  } catch (e) {
+    report.fatal = String(e.stack || e).slice(0, 2000); fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
+    console.error("FATAL", report.fatal); process.exitCode = 1;
+  } finally { await browser.close(); }
+})();
