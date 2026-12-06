@@ -5,7 +5,7 @@ on:
     types: [labeled]
   workflow_dispatch:
   push:
-    branches: [chatgpt/integration-throughput]
+    branches: [chatgpt/integration-throughput, chatgpt/playable-performance-validation]
 permissions:
   contents: read
 jobs:
@@ -253,3 +253,48 @@ jobs:
         with: {node-version: '22.23.5'}
       - run: node tools/qa/local-vision-playtest.js --self-test
       - run: node tools/qa/qa.js static
+
+  pilot-vote-performance:
+    if: github.event_name == 'push' && github.ref_name == 'chatgpt/playable-performance-validation' && contains(github.event.head_commit.message, '[perf-pilot]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: node --test tests/perf-cache.test.js
+      - name: Exact deterministic comparison of the original and optimized game
+        env:
+          BASE_SHA: '12fd6659cadf3fc632385f6e7acc3966d85ec4d6'
+        run: |
+          mkdir -p qa-report/vote-performance
+          git worktree add --detach "$RUNNER_TEMP/republic-vote-base" "$BASE_SHA"
+          node "$RUNNER_TEMP/republic-vote-base/tools/perf-hash.js" 400 OH D 42 > qa-report/vote-performance/base-hash.json
+          node tools/perf-hash.js 400 OH D 42 > qa-report/vote-performance/optimized-hash.json
+          node - <<'NODE'
+          const a=require("./qa-report/vote-performance/base-hash.json"),b=require("./qa-report/vote-performance/optimized-hash.json"),assert=require("node:assert/strict");
+          assert.ok(a.ok&&b.ok);assert.deepEqual(a.expected,b.expected);assert.deepEqual(a.rows,b.rows);
+          console.log("VOTE_HASH_PROOF "+JSON.stringify({checkpoints:a.expected,identical:true,quarters:400,base:process.env.BASE_SHA,optimized:process.env.GITHUB_SHA}));
+          NODE
+      - name: Compare interleaved same-runner profiles
+        run: |
+          node "$RUNNER_TEMP/republic-vote-base/tools/perf-careers.js" 100 OH D 42 20 > qa-report/vote-performance/base-a.json
+          node tools/perf-careers.js 100 OH D 42 20 > qa-report/vote-performance/optimized-a.json
+          node tools/perf-careers.js 100 OH D 42 20 > qa-report/vote-performance/optimized-b.json
+          node "$RUNNER_TEMP/republic-vote-base/tools/perf-careers.js" 100 OH D 42 20 > qa-report/vote-performance/base-b.json
+          node - <<'NODE'
+          const fs=require("node:fs"),rows={};
+          for(const k of ["base-a","optimized-a","optimized-b","base-b"]){const r=require("./qa-report/vote-performance/"+k+".json");if(r.errors?.length||r.marks.at(-1)?.q!==100)throw Error("Invalid benchmark "+k);rows[k]=r.marks.map(m=>({q:m.q,tick:m.tick,top:m.top,perQuarter:m.perQuarter}));}
+          fs.writeFileSync("qa-report/vote-performance/comparison.json",JSON.stringify(rows,null,2));
+          console.log("VOTE_PROFILE "+JSON.stringify(rows));
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vote-performance-evidence
+          path: qa-report/vote-performance/
+          if-no-files-found: error
+          retention-days: 7
