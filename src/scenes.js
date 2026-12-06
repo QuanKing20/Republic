@@ -78,7 +78,11 @@ function sceneArt(kind,seed=1){const W=1200,H=240,wall="#16202e";let b="",d="";
   b=`<rect width="${W}" height="${H}" fill="url(#pp)"/>${Array.from({length:10},(_,i)=>`<g transform="translate(${70+i*112} ${40+(i%2)*30}) rotate(${(hs(seed,i)-.5)*10})"><rect width="72" height="92" fill="#e3d8bd" stroke="#8a6a1f"/><rect x="6" y="6" width="60" height="64" fill="${["#27365a","#3a4a2f","#4a2f37","#33343c"][i%4]}"/><circle cx="36" cy="30" r="14" fill="${["#e0b088","#a9754c","#cf9a6c","#7f5033"][i%4]}"/><path d="M12 70q24 -26 48 0z" fill="${["#1f2c4a","#2b2f38"][i%2]}"/><circle cx="36" cy="-2" r="4" fill="#a8392f"/></g>`).join("")}<path d="M106 40Q300 150 440 70T800 110T1100 60" fill="none" stroke="#a8392f" stroke-width="2" opacity=".7"/>`}
  return SCN(b,kind,d)}
 // the banner with a caption; `who` is optional right-hand HTML (a portrait, a stat)
-function sceneH(kind,kick,title,text,who,seed){return`<div class="scene" data-k="${kind}">${decorativeSceneH(kind)}<div class="cap"><div><small>${kick}</small><h2>${title}</h2>${text?`<p>${text}</p>`:""}</div>${who?`<div class="who2">${who}</div>`:""}</div></div>`}
+function sceneH(kind,kick,title,text,who,seed){
+ const special=kind==="hq"||kind==="nation"||kind==="press";
+ const folio=kind==="hq"?`<div class="hero-folio"><small>Election cycle</small><strong>${NEXTY()}</strong><span>${filingOpen()?"Filing open":"Filing closed"}</span></div>`:kind==="nation"?`<div class="hero-folio"><small>Union</small><strong>${Object.keys(G.S).length}</strong><span>States · ${esc(sn(G.home))} selected at home</span></div>`:kind==="press"?`<div class="hero-folio"><small>Current edition</small><strong>${esc(dt())}</strong><span>Domestic affairs</span></div>`:"";
+ return `<header class="scene${special?" editorial-hero":""}" data-k="${kind}">${decorativeSceneH(kind)}<div class="cap">${kind==="hq"&&who?`<div class="campaign-hero-portrait">${who}</div>`:""}<div class="scene-heading"><small>${kick}</small><h2>${title}</h2>${text?`<p>${text}</p>`:""}</div>${kind!=="hq"&&who?`<div class="who2">${who}</div>`:""}${folio}</div></header>`;
+}
 // UI completion pass: banners whose art says what the section is. Focal art lives on the right half (the left half carries the title on a calm panel).
 function sceneArt2(kind,seed=1){const W=1200,H=240;let b="",d="";
  if(kind=="chamber"){ // a legislature: two parties facing each other across an aisle, rostrum at the center
@@ -133,13 +137,14 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 
 // Optional original painted office assets. Never store art in a career save.
 // Missing or corrupt art falls back to a quiet CSS surface, never the rejected vector scenery.
+const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","drafting-room","law-library"];
 const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":"legislative-office";
 function scenePaintH(key,cls="scene-paint"){
  const asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key];
- if(!["citizen-office","legislative-office","governor-office","president-office"].includes(key)||!asset||asset.file!==key+".webp")return"";
+ if(!["citizen-office","legislative-office","governor-office","president-office",...OPTIONAL_SCENE_KEYS].includes(key)||!asset||asset.file!==key+".webp")return"";
  return `<img class="${cls}" data-scene="${key}" src="assets/scenes/${key}.webp" alt="" aria-hidden="true" decoding="async" draggable="false" onload="this.classList.add('is-ready')" onerror="this.remove()">`;
 }
 function officeSceneH(off,kind,seed){return scenePaintH(officeSceneKey(off))}
 // Keep the retired vector renderer available solely as a negative calibration fixture.
-function decorativeSceneH(kind){const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
+function decorativeSceneH(kind){const distinct={hq:"campaign-hq",chamber:"legislative-chamber",draft:"drafting-room",laws:"law-library",nation:"national-atlas",press:"news-room"}[kind];if(distinct){const paint=scenePaintH(distinct);if(paint)return paint}const key=kind==="people"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):kind==="chamber"||kind==="draft"||kind==="laws"?"legislative-office":kind==="office"||kind==="ceremony"?officeSceneKey(typeof G!=="undefined"&&G?G.off:-1):null;return key?scenePaintH(key):""}
 function gameplayStageH(screen){return screen==="Office"||screen==="People"?scenePaintH(officeSceneKey(typeof G!=="undefined"&&G?G.off:-1),"view-stage"):screen==="Legislature"?scenePaintH("legislative-office","view-stage"):""}

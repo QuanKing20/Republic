@@ -237,19 +237,15 @@ function officeCommandH(ni=openI().length){const me=G.me,off=G.off,role=OFF(),ro
 function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;const me=G.me,lv=G.off==2?"federal":G.off==1?"state":"";
  switch(tab){
   case"Office":return officeCommandH(ni);
+  case"History":case"Courts":case"Justice":case"Economy":case"Energy":return""; // Their institutional report owns the screen title.
   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
   case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
-  case"History":return HSUB=="me"?sceneH("career","Your career","The public record","Every vote you have cast, every bill you carried and the people who remember them.","",21):sceneH("almanac","The almanac","The record","Elections, laws, rulings and crises across the nation, and the other states’ own politics.","",21);
-  case"Courts":return sceneH("court","The judiciary","The courts","Challenges, injunctions and the justices who decide them.","",8);
-  case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,52,"sq"),11);
+  case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,112,"priority"),11);
   case"Stories":return sceneH(ni>3?"crisis":"people","Developing situations","The week’s stories","What is unfolding, and what it asks of you.","",13);
   case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
   case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);
   case"Laws":return sceneH("laws","The lawbook","Laws in force","Every enacted law, its provisions, its effects and its challenges.","",9);
-  case"Justice":return sceneH("justice","Criminal justice",sn(G.home)+" justice system","Crime, policing, courts, prisons and the laws that govern them.","",12);
   case"State":return sceneH("nation","The Nation","The fifty states","Click a state to see who governs it and what it has done.","",4);
-  case"Economy":return sceneH("econ","The economy","Jobs, prices and budgets","Your state, the nation and the ledger that connects them.","",6);
-  case"Energy":return sceneH("grid","Power and environment",sn(G.home)+" energy","Plants, fuels, rates and the policies that change them.","",14);
   case"News":return sceneH("press","The press","Newspapers and polls","What the papers say, and what the numbers show.","",15)}
  return""}
 function momentScene(m){const k=(m.kicker||"")+" "+(m.title||"");const kd=/scandal|setback|crisis|lost|fail|veto|strike|default/i.test(k)?"crisis":/elect|won|comeback|campaign|mandate/i.test(k)?"hq":"ceremony";return sceneH(kd,"","","","",String(m.k||"").length+3)}

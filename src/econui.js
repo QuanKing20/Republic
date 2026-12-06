@@ -19,7 +19,11 @@ function econBrief(){const n=G.n,F=G.F,h=G.S[G.home],ec=h.ec,R=ec.R||{},f=G.fed,
  if(G.ex&&G.ex.sd)o.push(["bad",`A ${G.ex.sd.l=="F"?"federal":"state"} shutdown is under way: nonessential services are closed, contractors idle and a backlog is building.`]);
  if(n.cr<.85)o.push(["bad",`Credit is tight (index ${f2(n.cr)}): banks are rebuilding capital, so loans for homes and small firms are scarce.`]);
  return o}
-function reportMastH(kicker,title,section){return `<header class="economic-mast"><div><small>${esc(kicker)}</small><h3>${esc(title)}</h3></div><time>${esc(dt())}</time></header>`}
+function reportMastH(kicker,title,section){
+ const kind={"Office of economic analysis":["economic-office","coin","Economic outlook"],"Grid operations":["power-grid","bolt","Infrastructure report"],"Public safety and justice":["justice-institution","shield","Public institutions"],"Judicial branch":["judicial-chamber","gavel","Judicial record"],"Republic archives":["archives","history","Historical record"]}[kicker]||["","office","Quarterly report"];
+ const paint=kind[0]?scenePaintH(kind[0]):"";
+ return `<header class="economic-mast report-hero" data-report-kind="${kind[0]}">${paint}<div class="report-hero-emblem" aria-hidden="true">${ic(kind[1],34)}</div><div class="report-hero-heading"><small>${esc(kicker)}</small><h2>${esc(title)}</h2><p>${esc(kind[2])}</p></div><div class="report-issue"><small>Reporting period</small><time>${esc(dt())}</time><span>Republic · Public record</span></div></header>`;
+}
 function reportSeriesH(series,labels){return '<div class="fiscal-trends">'+series.map(s=>'<figure class="fiscal-chart"><figcaption>'+esc(s.label)+' <small>'+esc(s.unit)+'</small></figcaption>'+lineChart([{n:s.label+" ("+s.unit+")",c:s.color,d:s.values}],{labels,h:150,fmt:s.fmt,title:s.title||s.label+" ("+s.unit+")"})+'</figure>').join("")+'</div>'}
 function fiscalTrendsH(H,qs){
  const series=[{label:"Annual deficit",index:7,color:EC[2]},{label:"Federal debt",index:8,color:EC[1]}];

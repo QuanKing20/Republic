@@ -15,7 +15,7 @@ function jTpl(s){const J=s.jx||jxInit(s),m=x=>Math.max(1,Math.round(x));
 function jDraft(i){const s=G.S[G.home],t=jTpl(s)[i];TTL="";DFID=0;TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
 const JLAW=["jus","prison","sent","mand","decrim","divert"];
 function jActive(s){const o=[];for(const L of s.laws)if(L.st!="repealed")for(const it of L.items)if(JLAW.includes(it.p.t)&&it.st!="ended"&&it.st!="void"){o.push([L.title,it]);break}return o}
-function vJust(){const s=G.S[G.home],J=s.jx;if(!J)return`<div class="c"><p class="m">The justice system fills in after your first quarter.</p></div>`;
+function vJust(){const s=G.S[G.home],J=s.jx;if(!J)return`<section class="economic-report institutional-report" aria-label="Justice report">${reportMastH("Public safety and justice",sn(G.home)+" · justice system")}<div class="c"><p class="m">The justice system fills in after your first quarter.</p></div></section>`;
  const T=[["st","Your state"],["cmp","Compare states"]];
  return`<section class="economic-report institutional-report" aria-label="Justice report">${reportMastH("Public safety and justice",sn(G.home)+" · "+(JSUB==="cmp"?"state comparison":"justice system"))}<div class="subnav">${T.map(t=>`<button class="${t[0]==JSUB?"on":""}" aria-pressed="${t[0]===JSUB}" onclick="JSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(JSUB=="cmp"?jCmp():jMine(s,J))+"</section>"}
 function jMine(s,J){const H=(J.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),inm=jsum(J.inm);
