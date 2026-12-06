@@ -27,7 +27,7 @@ function allyOf(m,persist=true){if(m.al!=null){const a=who(m.al);if(a&&a!==m&&!a
 function nm2(m){const c=chOf(m);return(c=="SS"||c=="USS"?"Sen. ":"Rep. ")+m.nm}
 function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const mine=[...G.bills,...G.done].filter(b=>b.sp.id==0&&!b.req&&b.qn!=null&&G.n.q-b.qn<4&&b.p);
  for(const c of G.plat){if(mine.some(b=>bx(b).iss.has(c)))pub("platform",.5,`You acted on ${CATS[c]}, as you promised`);else{pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);post("sto",{key:"pl"+c+G.n.q,tab:"Draft",t:`Your platform on ${CATS[c]} is slipping`,body:`Voters expected action on ${CATS[c]} this year. Opponents say your platform was only words.`,why:"Platform promises are checked each year. Filing a bill on the issue answers the criticism.",dl:3,opts:[{id:"go",l:"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}}}
-function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}pwRecord();cauTick();G.fav=G.fav||[];G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();G.fav=G.fav||[];G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
  // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
