@@ -501,3 +501,13 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
   went from **4/15 elections won and usually no office** to **11/14 and a State House seat on all three seeds**;
   `strategist` went from 10/15 to 14/15. Full suite **864 pass, 0 fail** (852 before; ten new tests, none weakened).
   Research, tables and simplifications: `docs/research/electoral-competition.md`.
+- **Long-run soak (30 years, four careers: TX/R/1, CA/D/8, NE/R/15, VT/D/22, `node tools/soak.js 120 1 4`).** No exceptions and
+  no broken invariants; all four careers ran to 2057. Two real findings: the Elections screen printed "N quarter(s) to the
+  primary" with a double space, and the law moments printed "quarter(s)"/"amendment(s)" (three strings fixed, plus the
+  "more year(s)" text in the eligibility message; a 20-quarter soak is now clean). **Known long-run issue:** saved games
+  reach 5.2–5.9 MB by the thirtieth year, above the ~5 MB a browser gives an origin, so the autosave begins to fail and
+  the player is told (the storage test covers the graceful failure). The growth has not been reduced in this session; it
+  is recorded here rather than hidden, and is the next save-stability item.
+- The whole simulation is now described with the ODD protocol in `docs/research/odd-model.md` (agents and their state,
+  decision rules with their named terms, actions and constraints, interactions, scheduling, measurable outcomes, and the
+  parameter comparisons that were actually run).
