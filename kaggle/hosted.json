@@ -1,16 +1,20 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-06T21:53:38.755986+00:00",
+  "observedAt": "2026-12-06T22:08:27.819365+00:00",
   "source": "hosted",
   "jobs": {
     "office-art-v1": {
       "version": 1,
       "status": "error",
-      "errorClass": "unclassified",
+      "errorClass": "python-runtime",
       "logState": "available",
-      "logSource": "kernels-logs",
-      "fallbackAttempted": true
+      "exceptionType": "TypeError",
+      "tracebackLine": 96,
+      "logSource": "kernels-worker-output",
+      "recovery": {
+        "integrity": "not-verified"
+      }
     }
   },
   "benchmarks": {
@@ -128,7 +132,7 @@
       "used": 0.13,
       "remaining": 9.87,
       "total": 10.0,
-      "refreshAt": "2026-12-07T19:10:42.895000"
+      "refreshAt": "2026-12-07T19:10:42.896000"
     },
     "monthly": {
       "used": 0.13,
@@ -180,9 +184,9 @@
     "missing": []
   },
   "provenance": {
-    "runId": 47706628089,
+    "runId": 47708106531,
     "runAttempt": 1,
-    "commitSha": "73cbc49c7120683007eab08719612949f22b1c65",
+    "commitSha": "c3317f56677618ef01f627cd62a23e99005b9f6a",
     "event": "workflow_dispatch"
   }
 }
