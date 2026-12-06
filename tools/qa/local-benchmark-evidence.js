@@ -84,7 +84,7 @@ function read(home,relative,project){
 }
 function preflight(j){
   if(j.kind!=="portrait-preflight")return {state:"invalid-report"};
-  return {state:"available",observedAt:stamp(j.observedAt),status:choose(j.state,["ready","comfy-root-not-found","checkpoint-not-found","checkpoint-not-sdxl","checkpoint-ambiguous"]),checkpointCount:integer(j.checkpointCount),sdxlCandidates:integer(j.sdxlCandidates),toolSha256:hex(j.toolSha256)};
+  return {state:"available",observedAt:stamp(j.observedAt),status:choose(j.state,["ready","comfy-root-not-found","checkpoint-not-found","checkpoint-not-sdxl","checkpoint-ambiguous"]),configState:choose(j.configState,["loaded","not-configured","interpreter-not-found","config-unreadable"]),checkpointCount:integer(j.checkpointCount),sdxlCandidates:integer(j.sdxlCandidates),toolSha256:hex(j.toolSha256)};
 }
 function collect(home){
   const r={gpu:read(home,"gpu-stack-comparison.json",gpu),attention:read(home,"gpu-attention-comparison.json",x=>gpu(x,true)),retrieval:[],portraits:[],portraitReviews:[],portraitPreflight:read(home,"portrait-preflight.json",preflight)};
