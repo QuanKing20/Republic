@@ -12,7 +12,7 @@ async function saveBrowserInit(){
  SB.busy="Reading saved careers";render();
  try{
   let legacy=null;try{legacy=globalThis.localStorage}catch(e){}
-  SB.store=RepublicSaveStore.create({idb:globalThis.indexedDB,legacy,decodeLegacy:unpackText});
+  SB.store=RepublicSaveStore.create({idb:globalThis.indexedDB,legacy,decodeLegacy:unpackText,requireObserved:true});
   await Promise.all(["A","1","2","3"].map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
  }catch(e){for(const k of ["A","1","2","3"]){SB.metas[k]={bad:1};SB.errors[k]="Storage is unavailable."}}
  finally{SB.ready=true;SB.busy="";render()}
@@ -61,7 +61,7 @@ async function saveBrowserWrite(k,q){
   if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+"."}
   return true;
  }catch(e){
-  if(SB.latest[k]===request){const reason="Save failed. The previous committed save is preserved. Export the current career or retry.";SB.errors[k]=reason;if(k==="A"&&career===G){SVWARN=1;SVFAIL=reason}if(!q&&career===G)msg=reason}
+  if(SB.latest[k]===request){const reason=e?.name==="SaveConflictError"?"This slot may have changed in another tab. Your current career is still open. Export it or save to another slot before loading the newer save; retrying this slot will not overwrite it.":"Save failed. The previous committed save is preserved. Export the current career or retry.";SB.errors[k]=reason;if(k==="A"&&career===G){SVWARN=1;SVFAIL=reason}if(!q&&career===G)msg=reason}
   return false;
  }finally{SB.pending--;if(!SB.busy)render()}
 }
