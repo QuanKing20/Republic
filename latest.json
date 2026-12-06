@@ -1,39 +1,63 @@
 {
   "schema": 1,
   "revision": "cffeac986fdd1825a0aa92a8ae4340236ba29111",
-  "startedAt": "2026-12-06T05:22:21.892Z",
-  "endedAt": "2026-12-06T05:22:57.552Z",
-  "state": "failed",
+  "startedAt": "2026-12-06T05:26:30.950Z",
+  "endedAt": "2026-12-06T05:32:14.665Z",
+  "state": "complete",
   "stages": [
     {
       "name": "preflight",
       "state": "complete",
-      "startedAt": "2026-12-06T05:22:21.893Z",
-      "endedAt": "2026-12-06T05:22:21.996Z"
+      "startedAt": "2026-12-06T05:26:30.951Z",
+      "endedAt": "2026-12-06T05:26:30.976Z"
     },
     {
       "name": "reference-art",
       "state": "complete",
-      "startedAt": "2026-12-06T05:22:21.996Z",
-      "endedAt": "2026-12-06T05:22:54.021Z"
+      "startedAt": "2026-12-06T05:26:30.976Z",
+      "endedAt": "2026-12-06T05:26:31.024Z"
     },
     {
       "name": "art-memory-handoff",
       "state": "complete",
-      "startedAt": "2026-12-06T05:22:54.021Z",
-      "endedAt": "2026-12-06T05:22:57.049Z"
+      "startedAt": "2026-12-06T05:26:31.024Z",
+      "endedAt": "2026-12-06T05:26:34.031Z"
     },
     {
       "name": "procedural-art",
       "state": "complete",
-      "startedAt": "2026-12-06T05:22:57.050Z",
-      "endedAt": "2026-12-06T05:22:57.122Z"
+      "startedAt": "2026-12-06T05:26:34.031Z",
+      "endedAt": "2026-12-06T05:26:34.072Z"
     },
     {
       "name": "game-visual-qa",
-      "state": "failed",
-      "startedAt": "2026-12-06T05:22:57.123Z",
-      "endedAt": "2026-12-06T05:22:57.552Z"
+      "state": "complete",
+      "startedAt": "2026-12-06T05:26:34.072Z",
+      "endedAt": "2026-12-06T05:30:24.296Z"
+    },
+    {
+      "name": "artwork-visual-qa",
+      "state": "complete",
+      "startedAt": "2026-12-06T05:30:24.297Z",
+      "endedAt": "2026-12-06T05:32:02.180Z"
+    },
+    {
+      "name": "private-experience",
+      "state": "complete",
+      "startedAt": "2026-12-06T05:32:02.180Z",
+      "endedAt": "2026-12-06T05:32:14.665Z"
     }
-  ]
+  ],
+  "gameReview": {
+    "reviewed": 30,
+    "errors": 0
+  },
+  "artworkReview": {
+    "reviewed": 13,
+    "errors": 0
+  },
+  "experience": {
+    "newRecords": 23,
+    "retrieved": 2
+  }
 }
