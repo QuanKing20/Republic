@@ -314,5 +314,71 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .meeting-room .meeting-stage.is-ready{opacity:.42}
 .meeting-dialogue{background:#111b26f3}
 
+
+/* Editorial direction preview: clearer hierarchy, quiet institutional materials,
+   contrast-led controls. Existing gameplay, artwork files and layout remain intact. */
+.shell{--pan:#17212c;--pan2:#202c38;--ln:#384653;--tx:#edf0f1;--mut:#b7c3cd;--br:#c6a97a;--br2:#eedbb5}
+.shell .rail{background:linear-gradient(180deg,#101923,#0a1119);border-right-color:#35414a}
+.shell .rail .brand h1{letter-spacing:.10em;color:#f4e7ce}
+.shell .rail .ng{color:#a6b3bf;font-size:11px;letter-spacing:.13em}
+.shell .rail .nv{border-radius:4px;min-height:32px;color:#c3ced7}
+.shell .rail .nv.on{background:#28343f;color:#f7e7c8;border-left-color:#dfbc86}
+.shell .top,.shell .cmd{background:#111a24f7;border-color:#43505a}
+.shell .chip{background:#18232e;border-color:#3b4854;border-radius:5px}
+.shell .chip .cx small{font-size:11px;letter-spacing:.055em}
+.shell .chip .cx b{font-size:16px}
+.shell .view{animation:none}
+.shell .view .c{border-radius:6px;background:#17212c;border-color:#3e4b57;box-shadow:0 3px 12px #0003}
+.shell .view .c>h3{font-family:var(--serif);font-size:calc(19px*var(--ts));font-weight:600;line-height:1.2;text-transform:none;letter-spacing:.005em;color:#f0e5d2;margin-bottom:14px}
+.shell .view .ch{font-size:calc(12px*var(--ts));letter-spacing:.08em;line-height:1.3}
+.shell .view .doc{background:#f1eadb;color:#27261f;border-radius:3px;box-shadow:0 4px 15px #0004}
+.shell .view .doc:before{border-color:#a89a7b55}
+.shell .view .doc .m,.shell .view .doc small.m{color:#5b5143}
+.shell .view th{color:#d9c6a3;letter-spacing:.065em;font-size:calc(12px*var(--ts))}
+.shell .view .doc th,.shell .view .paper th,.shell .view .dossier th{color:#59452a;background:#e4d9c1}
+.shell .view .command-office{border:1px solid #89765a;border-radius:6px}
+.shell .command-office:has(>.scene-paint.is-ready):before{background:linear-gradient(90deg,#0d1620f5 0%,#101923e0 29%,#10192372 64%,#1019231a 100%)}
+.shell .command-identity h2{font-weight:500;letter-spacing:-.025em;color:#faf0de;text-shadow:0 2px 8px #0008}
+.shell .command-portrait .pt{border-color:#cbb38c;background:#18222c;box-shadow:0 8px 24px #0007}
+.shell .command-stat{background:#121d28f2;border-color:#68737a;box-shadow:none}
+.shell .command-stat strong{color:#f4e5c7;font-variant-numeric:tabular-nums}
+.shell .command-next{background:#121d28f2;border-color:#68737a}
+.shell .office-front .office-priorities{border-top:2px solid #d5b98c}
+.shell .office-priorities .it{background:#f0e7d6;border-color:#b3a080;box-shadow:none}
+.shell .office-priorities .it b{font-size:18px;color:#28271f}
+.shell .office-priorities .it .m,.shell .office-priorities .it .why,.shell .office-priorities .it small{color:#514738}
+.shell .office-news-grid h4{color:#f2e9db;font-size:18px}
+.shell .person-card{background:#1b2732;border-color:#53616b;box-shadow:none}
+.shell .person-card:hover{background:#263643;border-color:#d9bd92}
+.shell .person-name{font-size:20px;color:#f3ebdf}
+.shell .person-relationship{border-color:#4b5862}
+.shell .meeting-heading{background:#15212dea;border-bottom-color:#a28b67}
+.shell .meeting-dialogue{background:#151f2bea}
+.shell .meeting-transcript .bub{background:#263541;border-color:#5d6b74}
+.shell .meeting-response .cho button{background:#202e3b;border-color:#65737e}
+.shell .meeting-response .cho button:hover{background:#354555;border-color:#e4c79d}
+.mn .box{gap:clamp(24px,4vw,56px)}
+.mn h1{letter-spacing:.12em;color:#f6ebd7;text-shadow:0 4px 26px #000b}
+.mn .tag-l{color:#cbd1d7}
+.mn .menu,.mn .pane{background:#101b27f0;border-color:#56636e;border-radius:8px;box-shadow:0 18px 55px #0008;backdrop-filter:none}
+.mn .menu button{border-radius:5px}
+.mn .menu button.s{background:#1a2835;border-color:#4a5966;color:#edf0f1}
+.mn .menu button.s:hover{background:#293a48;transform:none}
+.mn .menu button small{opacity:1;color:inherit}
+.wz .steps{background:#111b26;border-color:#3b4956}
+.wz .stp-i{color:#b8c4ce;border-radius:4px}
+.wz .stp-i.on{background:#293844;color:#f4dfb9}
+.wz .main h2{color:#f4ebdc;letter-spacing:-.015em}
+.wz .main .lede{color:#c0cbd5}
+.wz .pv{background:#14202b;border-color:#3c4956}
+.wz .nav{background:#111b26;border-color:#3c4956}
+.wz .nav small{color:#b7c3cf}
+@media(max-width:700px){
+ .shell .command-office:has(>.scene-paint.is-ready):before{background:linear-gradient(180deg,#101923a8,#101923ed)}
+ .shell .view .c>h3{font-size:calc(18px*var(--ts))}
+ .mn .box{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){.shell .nv,.mn .menu button{transition:none}}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
