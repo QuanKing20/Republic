@@ -34,7 +34,7 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
   const click = (label, sel) => act(label, async () => { const l = page.locator(sel).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const btn = (label, name, root = page) => act(label, async () => { const l = root.getByRole("button", { name, exact: false }).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const nav = async name => { await overlays(); await click("navigate " + name, `.rail nav button[aria-label="${name}"]`); };
-  const state = () => page.evaluate(() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, cap: G.cap, run: G.run, camp: G.camp && !G.camp.dead ? { k: G.camp.k, ph: G.camp.ph, yr: G.camp.yr } : null, inRace: !!(G.camp && !G.camp.dead && inRace(G.camp)), live: G.bills.filter(b => b.sp.id == 0 && !b.req && b.st != "dead" && b.st != "law").map(b => ({ id: b.id, t: b.t, st: b.st, att: +(b.att || 0).toFixed(2), hn: b.hn || 0, hd: b.hd || 0 })), inbox: openI().filter(i => i.k != "sx").length, file: filingOpen(), legal: !!legal("seat").ok, ballot: (() => { try { return !!balRoute("seat").ok } catch (e) { return false } })(), deals: G.dl.length, laws: (G.me.acc || []).length, story: (G.sx && G.sx.st || []).filter(s => s.pend).map(s => s.id), nid: Math.round(G.me.nid || 0), fav: Math.round(G.me.fav || 0), appr: G.off >= 0 ? appr() : null, cnid: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).nid) : null, cfav: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).fav) : null, sh: (() => { try { return G.camp && !G.camp.dead ? Math.round(pollOf(G.camp).sh) : null } catch (e) { return null } })(), shErr: (() => { try { pollOf(G.camp); return null } catch (e) { return String(e.message).slice(0, 80) } })(), car: (G.me.car || []).slice(-1) }));
+  const state = () => page.evaluate(() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, cap: G.cap, run: G.run, camp: G.camp && !G.camp.dead ? { k: G.camp.k, ph: G.camp.ph, yr: G.camp.yr } : null, inRace: !!(G.camp && !G.camp.dead && inRace(G.camp)), live: G.bills.filter(b => b.sp.id == 0 && !b.req && b.st != "dead" && b.st != "law").map(b => ({ id: b.id, t: b.t, st: b.st, att: +(b.att || 0).toFixed(2), hn: b.hn || 0, hd: b.hd || 0 })), inbox: openI().filter(i => i.k != "sx").length, file: filingOpen(), legal: !!legal("seat").ok, ballot: (() => { try { return !!balRoute("seat").ok } catch (e) { return false } })(), deals: G.dl.length, laws: (G.me.acc || []).length, story: (G.sx && G.sx.st || []).filter(s => s.pend).map(s => s.id), nid: Math.round(G.me.nid || 0), fav: Math.round(G.me.fav || 0), appr: G.off >= 0 ? appr() : null, cnid: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).nid) : null, cfav: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).fav) : null, gnd: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).gnd) : null, end: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).end * 10) / 10 : null, sh: (() => { try { return G.camp && !G.camp.dead ? Math.round(pollOf(G.camp).sh) : null } catch (e) { return null } })(), shErr: (() => { try { pollOf(G.camp); return null } catch (e) { return String(e.message).slice(0, 80) } })(), car: (G.me.car || []).slice(-1) }));
   async function overlays() {
     for (let i = 0; i < 10; i++) {
       if (await page.locator(".night").count()) { await btn("election night", "Skip to results", page.locator(".night")); await btn("election night continue", "Continue", page.locator(".night")); continue; }
@@ -60,27 +60,45 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
       await act("inbox: " + pick[0], async () => { await card.locator("button").nth(pick[1]).click(); return true; });
       await overlays();
     }
-    // story decisions (at most one a quarter: the campaign and the bill need the slots)
+    // story decisions: in office one a quarter (the campaign and the bill need the slots); out of office three, because
+    // building an organization is the whole job. Out-of-office choices are chosen by their action id, not by matching prose.
     await nav("Stories");
-    for (let i = 0; i < 1; i++) {
+    const sDec = await state(), lim = sDec.off < 0 ? 3 : 1;
+    for (let i = 0; i < lim; i++) {
       const opts = page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])');
       if (!(await opts.count())) break;
-      const all = await opts.allTextContents();
-      const opts2 = all.map((t, k) => [t, k]);
+      const labels = (await opts.allTextContents()).map(t => t.trim());
+      const ids = await opts.evaluateAll(ns => ns.map(n => { const m = /sxDo\(\s*\d+\s*,\s*'([^']+)'\s*\)/.exec(n.getAttribute("onclick") || ""); return m ? m[1] : ""; }));
       const sNow = await state();
-      let pool = opts2;
-      if (sNow.off >= 0) {
-        // In office a slot is the scarcest resource in an election year: prefer a free option.
-        const free = opts2.filter(([t]) => !/\(1 slot\)/i.test(t)); if (free.length) pool = free;
-      } else {
-        // Out of office the slot-spending choices are the point: a volunteer crew, a program, a petition drive.
-        const build = opts2.filter(([t]) => /crew|program|community|organi[sz]|volunteer|neighbor|petition|meet|coalition|press|speak/i.test(t));
-        if (build.length) pool = build;
-      }
-      const pick = pool.find(([t]) => /crew|program|community|organi[sz]|volunteer|neighbor|petition|meet|coalition|press|speak|plan|invest|endorse/i.test(t)) || pool[0];
-      if (!pick) break;
-      const pref = pick[0], idx = pick[1];
-      await act("story: " + pref.trim().slice(0, 40), async () => { await opts.nth(idx).click(); return true; });
+      let idx = -1;
+      if (sNow.off < 0) {
+        // A citizen builds a base in this order: volunteer leaders (rc), the crew menu (crew), community projects
+        // (the main source of favorability), then the district work that also builds a record.
+        const PREF = ["rc", "crew", "proj", "prj", "door", "meet", "fund", "party", "adv", "speak", "pet", "coal", "press", "walk", "vol"];
+        for (const p of PREF) { idx = ids.findIndex(x => x === p || x.startsWith(p)); if (idx >= 0) break; }
+      } else idx = labels.findIndex(t => !/\(1 slot\)/i.test(t));
+      if (idx < 0) idx = 0;
+      const pref = labels[idx];
+      await act("story: " + pref.slice(0, 40), async () => { await opts.nth(idx).click(); return true; });
+      await overlays();
+    }
+  }
+  // ---- out of office: the base is a real organization, not a waiting room. Recruit program leaders from the desk panel,
+  // then keep enough money for a race (a citizen's fundraising is smaller, so this is the binding constraint).
+  async function base() {
+    const s = await state(); if (s.off >= 0) return;
+    await nav("Office");
+    for (let i = 0; i < 2; i++) {
+      const hire = page.locator('button[onclick^="crewHire("]').first();
+      if (!(await hire.count()) || !(await hire.isVisible()) || !(await hire.isEnabled())) break;
+      await act("hire a program leader", async () => { await hire.click(); return true; });
+      await overlays();
+    }
+    for (let i = 0; i < 2; i++) {
+      const s2 = await state(); if (s2.cash >= 45 || s2.cap < 1) break;
+      const f = page.locator('button[onclick="fund()"]').first();
+      if (!(await f.count()) || !(await f.isVisible()) || !(await f.isEnabled())) break;
+      await act("fundraise", async () => { await f.click(); return true; });
       await overlays();
     }
   }
@@ -96,6 +114,13 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
     const panel = page.locator("#campaign");
     const has = async sel => (await panel.locator(sel).count()) > 0;
     if (s.cash < 45) { await btn("fundraise", "Raise money"); spent++; }
+    // Organization is the heaviest term a challenger controls and it decays every quarter, so it is bought before the
+    // theatre: a volunteer field operation turns recognition into votes.
+    if (spent < 2 && await has('button[onclick^="fieldBuy("]')) {
+      const fld = page.locator('#campaign button[onclick^="fieldBuy("]').first();
+      const gnd = await page.evaluate(() => { try { return cs(G.camp, G.me).gnd } catch (e) { return 100 } });
+      if (gnd < 45 && await fld.isEnabled()) { await act("field organization", async () => { await fld.click(); return true; }); spent++; }
+    }
     // A day on the trail is the only activity that builds recognition (+3) as well as favorability; the election model weighs it.
     if (spent < 2 && await has('button[onclick^="appear("]')) {
       const ap = panel.locator('button[onclick^="appear("]');
@@ -193,6 +218,7 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
     report.milestones.start = await state();
     let stalls = 0, billSeen = {};
     for (let i = 0; i < Q; i++) {
+      await base();
       await decisions();
       await elections();
       await campaign();

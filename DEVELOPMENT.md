@@ -398,3 +398,22 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - Fixed a pre-existing test-harness bug: `tools/qa/lab/provenance.js` glued an absolute temp path onto ROOT (only failed when
   the temp directory was on another drive).
 - Verified: `node --test tests/` 841/841; `node --test tests/political-intelligence.test.js` 10/10.
+
+### Session note (Freebuff, political intelligence, second pass, 2026-12-06)
+- Pressing a bill is now a two-quarter window (`b.pq`), not a permanent flag: a press buys the quarters in which a
+  hearing or floor slot can be arranged, then it lapses. Older saves that carry only `b.pressed` keep the old behavior.
+- NPC favors were keyed backwards (`{c: debtor, d: creditor}` searched as the mirror image), so 0 of 97 autonomous
+  favors were ever repaid. Now: correct lookup, the sponsor's whip round starts with a debtor, a collection pass calls
+  debts in on bills the creditor supports, and the roll call settles them (`favSettle`). A broken debt makes rivals,
+  costs integrity and reaches the press. Measured: 381 debts made, 64 collected (17%), 5 broken over 3 seeds/48q;
+  seed 8 NPC audit 34 repayments where it was 0.
+- A bill that passed one chamber now gets a named carrier there (`carryPick`): a member who supports it, committee
+  membership first, with a player choice among up to three. A committee carrier can talk a hostile chair into a
+  hearing (`carryVouch`); one who is not on the committee cannot.
+- The executive now names its price for a signature (`signAsk`/`signAct`): the cheapest amendment that moves the bill
+  toward the executive, paid for in policy, honored by `execStep`, voided if the bill is rewritten. No conditional
+  signature; a veto can still be overridden.
+- Browser citizen career now wins office: the driver never bought field organization and never started community
+  projects (its story choices matched prose, not actions). Seed 12: lost 2028, elected county party chair, lost 2030,
+  won the seat 2032, re-elected 2034, 427 actions, 0 errors.
+- New QA: `tools/qa/lab/favor-audit.js` (debt creation, collection, breakage per seed). Full suite 846/846.

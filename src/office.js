@@ -161,7 +161,7 @@ function talk(mid,bid){const b=G.bills.find(x=>x.id==bid),m=who(mid);if(!b||!m||
  if(m.rv&&m.rel<-30){msg=`${m.nm} refuses to meet you; the rivalry has to be dealt with first.`;return render()}
  G.met=G.met||{};if(G.met[m.id]==G.n.q){if(G.cv&&G.cv.mid==mid&&G.cv.bid==bid)return render();msg=`${m.nm} has already given you time this quarter and will not go over it again until next quarter.`;return render()}
  if(m.rel<30){if(G.cap<1){msg="Your schedule is full this quarter. Only people who already trust you take your calls.";return render()}G.cap--}
- G.met[m.id]=G.n.q;if(b.sp.id==0){b.att=cl((b.att||0)+.3,0,1);b.pressed=1}
+   G.met[m.id]=G.n.q;if(b.sp.id==0){b.att=cl((b.att||0)+.3,0,1);b.pq=G.n.q}
  const P=b.ver[b.ch]||b.p,bb=bv(b,P),parts=[],v=V(m,bb,parts),hasC=b.cmt&&b.cmt[m.id]>0,cv={mid,bid,lines:[],opts:[],v:+v.toFixed(2),q:G.n.q};
  const say=t=>cv.lines.push(t.replace(`${m.nm}: “`,`${m.nm}: “${m.rel>=20?"Good to see you. ":m.rel<=-20?"I can give you ten minutes. ":hn(m.id,b.id)<.5?"Thanks for coming by. ":""}`));
  if(hasC){say(`${m.nm}: “We have an understanding. I’ll be there when it counts.”`);cv.opts.push({id:"thanks",l:"Thank them"})}
@@ -177,7 +177,10 @@ function talk(mid,bid){const b=G.bills.find(x=>x.id==bid),m=who(mid);if(!b||!m||
 function tradeFor(m){return G.bills.find(x=>x.sp.id==m.id&&x.st!="dead"&&x.st!="law")}
 function amend(b,aid,by,mid){const ch=b.ch,P=b.ver[ch]||b.p,a=amendOpts(b,P).find(x=>x.id==aid);if(!a)return null;const Q=a.fn(P);b.ver[ch]=Q;b.am=(b.am||0)+1;
  for(const k of Object.keys(b.cmt||{}))if(b.cmt[k]>0&&k!=mid&&dist(b,P,Q)>.25)delete b.cmt[k];
- log(b,ch,"amend",`${by} amendment: ${a.d}`);if(b.sp.id==0){b.att=cl((b.att||0)+.25,0,1);b.pressed=1}return a}
+ log(b,ch,"amend",`${by} amendment: ${a.d}`);if(b.sp.id==0){b.att=cl((b.att||0)+.25,0,1);b.pq=G.n.q}
+ // a promise of a signature was made on the text as it stood: a substantial rewrite releases the executive from it
+ for(const d of G.dl||[])if(d.st=="open"&&d.k=="sign"&&d.bill==b.id&&dist(b,P,Q)>.12){d.st="void";d.why="the bill changed after the promise"}
+ return a}
 function cvAct(oid,arg){const cv=G.cv;if(!cv)return;const b=G.bills.find(x=>x.id==cv.bid),m=who(cv.mid);if(!b||!m){G.cv=null;return render()}
  const say=t=>cv.lines.push(t),P=()=>b.ver[b.ch]||b.p;
  if(!cv.opts.length&&oid!="leave")return render(); // a finished conversation cannot be replayed for free relationship gains
@@ -233,7 +236,7 @@ function initOffice(){G.me=G.me||G.leg.find(m=>m.P)||G.leg[0];Object.assign(G,{p
   m.mem=(m.mem||[]).map(e=>typeof e=="string"?{q:G.n.q,k:"old",w:0,t:e,b:0}:e);if(m.mem.length)relOf(m)}
  G.of=1}
 // ---- the inbox: only things that need a decision are posted; routine business happens by itself
-const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto"];
+const OFFK=["ask","grp","obj","vote","hear","floor","fail","sto","carry","sign"];
 function post(k,o){if(G.off<0&&OFFK.includes(k))return null;if(o.key&&G.inbox.some(i=>i.key==o.key&&i.st=="open"))return null;const it={id:G.iid++,k,q:G.n.q,due:G.n.q+(o.dl||2),st:"open",...o};if(!Array.isArray(it.opts)||!it.opts.length)it.opts=[{id:"ok",l:"Noted"}];if(it.why==null)it.why="";G.inbox.push(it);if(G.inbox.length>60)G.inbox=G.inbox.filter(i=>i.st=="open").concat(G.inbox.filter(i=>i.st!="open").slice(-20));return it}
 const openI=()=>G.inbox.filter(i=>i.st=="open"&&!(G.off<0&&OFFK.includes(i.k))).sort((a,b)=>(b.pri||0)-(a.pri||0)||a.due-b.due);
 function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="open")return;const m=it.mid?who(it.mid):null,b=it.bill?(G.bills.find(x=>x.id==it.bill)||G.done.find(x=>x.id==it.bill)||(G.arch||[]).find(x=>x.id==it.bill)):null;let res="";
@@ -242,6 +245,8 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
  if(oid=="talk"&&b&&it.mid&&who(it.mid)){it.st="done";it.res=`You went to speak with ${who(it.mid).nm}.`;tab="Legislature";CHV=b.ch;G.foc=b.id;return talk(it.mid,b.id)}
  if(oid=="go"){it.st="done";it.res="You took it up.";if(it.tab){tab=it.tab;return render()}if(b){tab="Legislature";CHV=b.ch;G.foc=b.id}return render()}
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
+ else if(it.k=="carry")done(carryAct(it,oid))
+ else if(it.k=="sign")done(signAct(it,oid))
  else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
  else if(it.k=="vote"){if(oid=="y"||oid=="n"||oid=="p")G.act["v"+it.bill]=oid=="y"?1:oid=="p"?2:0;done(oid=="auto"?"You left it to your own judgment.":`You decided to vote ${oid=="y"?"Yea":oid=="p"?"Present":"Nay"}.`)}
  else if(it.k=="ask"){
@@ -299,7 +304,7 @@ function genGrp(){const c=pch();if(!c||G.inbox.some(i=>i.k=="grp"&&i.st=="open")
 function refile(b){const opts=introOpts();if(!opts.includes(b.org)){msg="You no longer sit in that chamber.";return"You no longer sit in that chamber, so the bill could not be reintroduced."}
  const tw=liveTwin(b.org,b.p);if(tw){msg=`“${tw.t}” is already moving through that chamber${tw.sp.id==0?" as your own bill":""}.`;return`Not reintroduced: “${tw.t}” (bill ${tw.id}) already does exactly this in the ${CHN[b.org]}.`}
  if(!canFile())return null;
- G.fl=(G.fl||0)+1;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.pressed=1;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;return`You reintroduced “${b.t}” (bill ${nb.id}).`}
+ G.fl=(G.fl||0)+1;const nb=mkB(b.t,b.p.map(p=>({...p})),{id:0,p:G.me.p},h0(),G.bid++);nb.wit=b.wit;fileBill(nb,b.org,false);nb.att=.8;nb.pq=G.n.q;nb.lesson=b.why;msg="You reintroduced the bill.";tab="Legislature";CHV=b.org;return`You reintroduced “${b.t}” (bill ${nb.id}).`}
 // ---- stories: threads that emerge from simulation events and carry consequences
 function storyOpen(s){G.sto.push(s);return s}
 function scandal(m,ch){m.sc=1;const known=pch()==ch||m.rel!=0,s=storyOpen({id:G.iid++,k:"scandal",mid:m.id,ch,q:G.n.q,st:"open",lines:[{q:dt(),t:`An ethics probe targets ${m.nm} (${m.p}).`}],stance:null});
@@ -451,6 +456,44 @@ function offerAm(bid,aid){const b=myBill(bid);if(!b||!["committee","calendar"].i
  const fee=2+(b.am||0);if((G.bud||0)<fee){msg=`Legislative counsel charges $${fee}k to draft this amendment and your office budget has $${Math.round(G.bud||0)}k left.`;return render()}G.bud-=fee;const a=amend(b,aid,"Your",0);msg=a?`Amendment adopted: ${a.d}`:"That amendment no longer applies.";if(b.st=="calendar")b.fv=0;render()}
 function setWit(bid,id){const b=myBill(bid);if(!b||b.hn)return;b.wit=b.wit||[];const i=b.wit.indexOf(id);if(i>=0)b.wit.splice(i,1);else if(b.wit.length<3)b.wit.push(id);else msg="Only three witnesses can be invited.";render()}
 function rally(bid){const b=myBill(bid);if(!b)return;if(G.cap<1){msg="Your schedule is full this quarter.";return render()}if(G.cash<8){msg="A public campaign costs $8k; raise some funds first.";return render()}
- G.cap--;G.cash-=8;const x=bx(bv(b,b.ver[b.ch]||b.p));x.iss.forEach(k=>G.sal[k]=cl((G.sal[k]||0)+1.2,0,3));b.att=cl((b.att||0)+.35,0,1);b.pressed=1;log(b,b.ch,"rally","You campaigned publicly for the bill; members hear from constituents in their districts.");msg="You took the case to the public. Attention to the issue will fade over several quarters.";render()}
+ G.cap--;G.cash-=8;const x=bx(bv(b,b.ver[b.ch]||b.p));x.iss.forEach(k=>G.sal[k]=cl((G.sal[k]||0)+1.2,0,3));b.att=cl((b.att||0)+.35,0,1);b.pq=G.n.q;log(b,b.ch,"rally","You campaigned publicly for the bill; members hear from constituents in their districts.");msg="You took the case to the public. Attention to the issue will fade over several quarters.";render()}
 function withdraw(bid){const b=myBill(bid);if(!b)return;b.st="dead";b.why="You withdrew the bill.";log(b,b.ch,"dead","You withdrew the bill.");G.bills=G.bills.filter(x=>x!==b);G.done.unshift(b);msg="Bill withdrawn.";render()}
+// ---- the second chamber: who carries the bill, and what the executive’s signature costs
+// A bill that passed one chamber is managed there by a member who does vote in it. The carrier is chosen from the members who
+// already support the text; a committee member can talk a hostile chair into a hearing, one who is not on the committee cannot.
+function carryAct(it,oid){const b=G.bills.find(x=>x.id==it.bill);if(!b||b.st=="dead"||b.st=="law")return"The bill is no longer pending.";
+ const o=b.ch;if(!members(o).length)return"That chamber has no members to carry it.";
+ const id=oid=="staff"?b.carry:Number(String(oid).replace(/^c/,"")),m=who(id);
+ if(!m||m.P||!members(o).includes(m))return"That member is no longer available.";
+ b.carry=id;if(!(b.cos||[]).includes(id))b.cos=(b.cos||[]).concat([id]);
+ const C=cmte(o,b.cm),onC=!!(C&&C.mem.includes(id));
+ log(b,o,"carry",`${nm2(m)} will carry the bill in the ${CHN[o]}${onC?` (${C.nm} Committee)`:" (not on the committee reviewing it)"}.`);
+ return`${m.nm} will carry it in the ${CHN[o]}${onC?`. They sit on the committee that will hear it.`:". They do not sit on that committee, so a hostile chair can still bury it."}`}
+// The executive’s price for a signature, asked before the bill reaches the desk. The answer is a real amendment to the
+// provisions the executive objects to, and a promise to sign once it is in the text. A promise is not a gift: it is paid for
+// with policy, and it lapses if the bill is rewritten again (amend() voids it).
+function signAsk(bid){const b=myBill(bid);if(!b||b.req)return;
+ const f=b.lvl=="F",x=f?G.prs:G.gov;if(!x){msg="There is no executive to ask.";return render()}
+ if(G.off==(f?2:1)){msg="It is your own signature to give or refuse.";return render()}
+ if(!["committee","calendar","conference"].includes(b.st)){msg="The bill is no longer in the legislature.";return render()}
+ if(G.dl.some(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id)){msg="You already have the executive’s word on this bill.";return render()}
+ if(G.cap<1){msg="Your schedule is full this quarter.";return render()}
+ const P=b.ver[b.ch]||b.p,bb=bv(b,P);
+ if(!vetoes(x,b,bb)){msg=`The ${f?"President":"Governor"} is expected to sign it as it stands. There is nothing to negotiate.`;return render()}
+ G.cap--;
+ const gap=Math.abs(x.ideo-bb.i),obj=`the bill is ${bb.i<0?"well to the left":"well to the right"} of where ${x.nm} is willing to go, by ${f2(gap)} on the chamber’s own scale`;
+ const alts=amendOpts(b,P).map(a=>{const Q=a.fn(P),q=bv(b,Q);return{a:a.id,l:a.l,d:a.d,Q,gap:Math.abs(x.ideo-q.i)}})
+  .filter(o=>gap-o.gap>.1).sort((p,q)=>(gap-p.gap)-(gap-q.gap)||dist(b,P,p.Q)-dist(b,P,q.Q)).slice(0,2)
+  .map(o=>({a:o.a,l:o.l,d:o.d,gain:+(gap-o.gap).toFixed(2)}));
+ if(!alts.length){msg=`The ${f?"President":"Governor"}’s office says no amendment legislative counsel can draft from this bill would earn a signature.`;
+  post("sto",{key:"sgx"+b.id,bill:b.id,t:`The ${f?"President":"Governor"} will veto “${b.t}”`,body:`The executive’s office says ${obj}. The bill can still be voted on: a veto may be overridden, and the roll call shows who will fight with you.`,why:"A veto threat is not the end of a bill. Two thirds can override it, and the vote itself is a record that the next campaign can use.",dl:2,opts:[{id:"ok",l:"Noted"}],pri:2});return render()}
+ post("sign",{key:"sg"+b.id,bill:b.id,lv:b.lvl,t:`The ${f?"President":"Governor"}’s price for “${b.t}”`,body:`${x.nm} (${x.p}) will not sign “${b.t}” as it stands: ${obj}. The executive’s office will accept one of the changes below and will sign the bill once it is in the text.`,why:"A signature is paid for with policy, not with a promise. The amendment changes what the law does; the offer lapses if the bill is rewritten again.",alts,opts:alts.map((a,i)=>({id:"a"+i,l:a.l})).concat([{id:"no",l:"Withdraw the request"}]),dl:2,pri:3});
+ msg=`You asked the ${f?"President":"Governor"}’s office what a signature would take.`;render()}
+function signAct(it,oid){const b=G.bills.find(x=>x.id==it.bill);if(!b||b.st=="dead"||b.st=="law")return"The bill is no longer pending.";
+ if(oid=="no")return"You left the executive’s condition unanswered.";
+ const a=(it.alts||[])[Number(String(oid).slice(1))];if(!a)return"That condition no longer applies.";
+ const r=amend(b,a.a,"Executive-condition",0);if(!r)return"That amendment no longer fits the bill.";
+ const f=b.lvl=="F";mkDeal({k:"sign",by:"them",mid:null,exec:b.lvl,bill:b.id,t:`sign ${b.t}`});
+ log(b,b.ch,"sign",`The ${f?"President":"Governor"} agreed to sign the bill once it carried the amendment: ${r.d}`);
+ return`The amendment is in the text and the ${f?"President":"Governor"} has committed to sign the bill.`}
 function focusBill(id){G.foc=G.foc==id?0:id;render()}

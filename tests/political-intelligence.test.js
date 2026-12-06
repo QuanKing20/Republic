@@ -84,6 +84,84 @@ test("a new game built without an ideology value still has a finite player and a
   assert.equal(Number.isFinite(g.run("appr()")), true, "approval is a number");
 });
 
+test("pressing a bill buys a session of urgency, not permanent immunity", () => {
+  // The first fix let a single press exempt a bill from the leader's urgency test forever, which made an abandoned bill
+  // look live for years. A press now buys two quarters; after that the bill must be worked again (or have real momentum).
+  const g = load();
+  g.run('newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"Tester",age:45});');
+  const r = g.run('({fresh:pressOK({pq:G.n.q-1}),edge:pressOK({pq:G.n.q-2}),stale:pressOK({pq:G.n.q-3}),legacy:pressOK({pressed:1}),none:pressOK({})})');
+  assert.equal(r.fresh, true, "a bill pressed last quarter is live");
+  assert.equal(r.edge, true, "and one pressed two quarters ago still is");
+  assert.equal(r.stale, false, "three quarters on, the press no longer counts");
+  assert.equal(r.legacy, true, "older saves that only carry the flag keep their behavior");
+  assert.equal(r.none, false, "an unworked bill is never treated as pressed");
+});
+
+test("NPC favors are real debts: collected when needed, never inverted, and broken ones have consequences", () => {
+  const g = load();
+  g.run('newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"Tester",age:45});');
+  const r = g.run(`(()=>{const M=members("SH").filter(m=>!m.P),a=M[0],b=M.find(m=>m!==a),bill={t:"Test Act"},int0=a.int;
+    G.fav=[{c:a.id,d:b.id,q:G.n.q}];              // a owes b
+    favPaid(G.fav[0],bill,b,a);
+    const paid={len:G.fav.length,fv:a.fv||0,buzz:(G.buzz||[]).filter(x=>x.k=="favor").length,count:G.favPaid};
+    G.fav=[{c:a.id,d:b.id,q:G.n.q}];
+    favBroken(G.fav[0],bill,b,a);
+    return{paid,len:G.fav.length,wb:a.wb||0,feud:a.fd==b.id&&b.fd==a.id,broke:(G.buzz||[]).filter(x=>x.k=="broke").length,int0,int1:a.int}})()`);
+  assert.equal(r.paid.len, 0, "a repaid favor leaves the ledger");
+  assert.ok(r.paid.fv > 0 && r.paid.count === 1, "the repayment is counted as support given, not merely forgotten");
+  assert.equal(r.len, 0, "a broken favor is removed from the ledger too");
+  assert.equal(r.wb, 1, "the member's record of broken commitments grows");
+  assert.equal(r.feud, true, "the creditor becomes a rival who votes against their bills");
+  assert.ok(r.broke > 0, "the chamber hears about it");
+  assert.ok(r.int1 < r.int0, `integrity fell from ${r.int0} to ${r.int1}`);
+});
+
+test("over a decade of ordinary business, NPCs collect favors instead of piling them up", () => {
+  // Audit finding: with the ledger keyed backwards, 97 favors were recorded and none was ever repaid. A favor nobody can
+  // spend is not politics, it is a counter. This checks the real loop: a debt is called in when the creditor needs a vote.
+  const g = load();
+  g.run('newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"Tester",age:45});');
+  g.run('for(let i=0;i<48;i++)tick(1)');
+  const r = g.run('({paid:G.favPaid||0,broken:G.favBroken||0,open:(G.fav||[]).length,deals:(G.buzz||[]).filter(x=>x.k=="deal").length})');
+  assert.ok(r.paid >= 1, `favors called in over twelve years: ${JSON.stringify(r)}`);
+  assert.ok(r.open <= 60, `the ledger stays at its cap, not unbounded: ${r.open}`);
+});
+
+test("a bill that passes one chamber gets a carrier in the other, and the player chooses who", () => {
+  const g = load();
+  g.run('newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"Tester",age:45});');
+  const r = g.run(`(()=>{const h=G.S[G.home],p=parse("Spend $50 million on roads.",h,false).P;
+    const b=mkB("Carrier Test Act",p,{id:0,p:G.me.p},h,G.bid++);fileBill(b,"SH");b.ver.SH=p;b.pass.SH=1;afterPass(b,"SH",p);
+    const it=(G.inbox||[]).find(i=>i.k=="carry"&&i.bill==b.id)||null,car=b.carry?who(b.carry):null;
+    const other=it?it.alts.find(x=>x.id!=b.carry):null;
+    if(it&&other)inboxAct(it.id,"c"+other.id);
+    return{ch:b.ch,carry:b.carry,same:b.carry===(other?other.id:b.carry),cos:(b.cos||[]).includes(b.carry),item:!!it,alts:it?it.alts.length:0,nm:car?car.nm:"",st:b.st}})()`);
+  assert.equal(r.ch, "SS", "the bill moved to the Senate");
+  assert.ok(r.carry, "a member of the second chamber carries it");
+  assert.equal(r.cos, true, "the carrier is recorded as a co-sponsor, so their vote is counted");
+  assert.equal(r.item, true, "the player is offered the choice of carrier");
+  assert.ok(r.alts >= 1 && r.nm, "the offer names real members");
+});
+
+test("the executive names a price for a signature, and honoring it binds the signature", () => {
+  const g = load();
+  g.run('newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"Tester",age:45});');
+  const r = g.run(`(()=>{G.gov={nm:"Gov. Stone",p:"R",ideo:1,int:.6};
+    const h=G.S[G.home],p=parse("Raise the income tax by 1.5 points. Spend $20 million on roads.",h,false).P;
+    const b=mkB("Price Test Act",p,{id:0,p:G.me.p},h,G.bid++);fileBill(b,"SH");b.ver.SH=p;b.pass.SH=1;b.ch="SS";b.st="calendar";b.ver.SS=p;
+    signAsk(b.id);
+    const it=(G.inbox||[]).find(i=>i.k=="sign"&&i.bill==b.id)||null;
+    if(!it)return{posted:false,msg};
+    const n0=(b.ver.SS||p).length;inboxAct(it.id,"a0");
+    const deal=(G.dl||[]).find(d=>d.k=="sign"&&d.bill==b.id&&d.st=="open")||null;
+    b.fin=b.ver[b.ch]||p;b.st="exec";execStep(b);
+    return{posted:true,alts:it.alts.length,amend:(b.ver.SS||p).length!==n0||JSON.stringify(b.ver.SS)!==JSON.stringify(p),deal:!!deal,law:b.st=="law"}})()`);
+  assert.equal(r.posted, true, "the executive's office answered with a concrete condition: " + (r.msg || ""));
+  assert.ok(r.alts >= 1, "the price is an amendment, not a coin flip");
+  assert.equal(r.deal, true, "a promise to sign is recorded with the bill");
+  assert.equal(r.law, true, "the promise is kept at the desk: the bill becomes law");
+});
+
 test("a bill pressed once keeps moving after its momentum fades", () => {
   // Regression: the leader's urgency test read momentum, which decays 40% a quarter, so a bill that passed committee 32–1 was
   // later called abandoned and died on the calendar while the sponsor worked on other things. Pressing it once is now enough
@@ -94,7 +172,7 @@ test("a bill pressed once keeps moving after its momentum fades", () => {
   for (let i = 0; i < 3; i++) b.tick();
   b.act("fund", "fund()"); b.act("fund", "fund()"); // a public campaign costs $8k
   b.act("rally", `rally(${id})`);
-  assert.equal(b.call("pressed", `!!G.bills.find(x=>x.id==${id}).pressed`), true, "the rally registered as pressing the bill");
+  assert.equal(b.call("pressed", `(()=>{const x=G.bills.find(y=>y.id==${id});return x.pq!=null&&pressOK(x)})()`), true, "the rally registered as pressing the bill");
   let passed = false;
   for (let i = 0; i < 6 && !passed; i++) {
     b.tick();
