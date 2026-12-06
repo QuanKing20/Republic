@@ -103,9 +103,47 @@ def discover():
     return kernels,tasks,{"kernels":kernel_state,"tasks":"available" if rc==0 else "unavailable"}
 def classify_error(log):
     # Return fixed categories only, never arbitrary strings from logs.
-    for pattern,label in [(r"IndentationError|SyntaxError","python-syntax"),(r"ModuleNotFoundError|ImportError","dependency-import"),(r"CUDA out of memory|OutOfMemoryError","gpu-memory"),(r"no CUDA|Enable Kaggle GPU accelerator","gpu-unavailable"),(r"Checkpoint hash mismatch","checkpoint-mismatch"),(r"GPU \d+ initialization failed","worker-initialization"),(r"TimeoutExpired|TimeoutError","timeout"),(r"401 Client Error|403 Client Error|GatedRepoError","download-access"),(r"ConnectionError|ConnectTimeout","network"),(r"AssertionError","assertion"),(r"FileNotFoundError","missing-file"),(r"PermissionError","permission")]:
+    if not log.strip():return "empty-logs"
+    for pattern,label in [(r"IndentationError|SyntaxError","python-syntax"),(r"ModuleNotFoundError|ImportError","dependency-import"),(r"CUDA out of memory|OutOfMemoryError","gpu-memory"),(r"no CUDA|Enable Kaggle GPU accelerator","gpu-unavailable"),(r"Checkpoint hash mismatch","checkpoint-mismatch"),(r"GPU \d+ initialization failed","worker-initialization"),(r"TimeoutExpired|TimeoutError","timeout"),(r"401 Client Error|403 Client Error|GatedRepoError","download-access"),(r"ConnectionError|ConnectTimeout","network"),(r"AssertionError","assertion"),(r"FileNotFoundError","missing-file"),(r"PermissionError","permission"),(r"No space left on device|Disk quota exceeded","disk-capacity"),(r"CUDA error:|CUDNN_STATUS_|CUBLAS_STATUS_|CUDA driver version is insufficient","gpu-runtime"),(r"SafetensorError|MetadataIncompleteBuffer|UnpicklingError","checkpoint-format"),(r"HTTPError|429 Client Error|Too Many Requests|RateLimitError","remote-http"),(r"CalledProcessError|subprocess exited","subprocess-failure"),(r"SIGKILL|exit code 137|Killed\s*$","process-killed"),(r"TypeError|ValueError|AttributeError|KeyError|RuntimeError","python-runtime")]:
         if re.search(pattern,log,re.I):return label
     return "unclassified"
+def log_evidence(log):
+    # No arbitrary log messages, paths, source lines or credentials leave the runner.
+    exceptions=("IndentationError","SyntaxError","ModuleNotFoundError","ImportError",
+        "OutOfMemoryError","RuntimeError","ValueError","TypeError","AttributeError",
+        "KeyError","AssertionError","FileNotFoundError","PermissionError","OSError",
+        "TimeoutError","CalledProcessError","SafetensorError","HTTPError","MemoryError",
+        "ConnectionError","SystemExit","UnboundLocalError","NameError","IndexError",
+        "UnicodeDecodeError","JSONDecodeError","NotImplementedError","ZeroDivisionError")
+    tail=log[-262144:]
+    found=re.findall(r"\b("+"|".join(exceptions)+r")\s*:",tail)
+    result={"errorClass":classify_error(tail),"logState":"available" if tail.strip() else "empty"}
+    if found:result["exceptionType"]=found[-1]
+    frames=re.findall(r'\bFile "[^"\r\n]{1,512}", line ([1-9][0-9]{0,6})\b',tail)
+    if frames:result["tracebackLine"]=int(frames[-1])
+    return result
+def failure_evidence(kernel,root):
+    # First use version-aware logs; if empty or inconclusive, ask the output
+    # endpoint for its saved execution log without downloading generated files.
+    rc,log=cli("kernels","logs",kernel,timeout=45)
+    first=log_evidence(log) if rc==0 else {"errorClass":"logs-unavailable","logState":"unavailable"}
+    first["logSource"]="kernels-logs"
+    if first["errorClass"] not in ("unclassified","empty-logs","logs-unavailable"):return first
+    try:
+        with tempfile.TemporaryDirectory(dir=root) as t:
+            cli("kernels","output",kernel,"-p",t,"--file-pattern",r"(?!)",timeout=45)
+            name=kernel.split("/")[1]+".log"
+            candidates=[p for p in Path(t).rglob(name) if p.is_file() and not p.is_symlink()]
+            if len(candidates)==1:
+                with candidates[0].open("rb") as f:
+                    f.seek(max(0,candidates[0].stat().st_size-262144))
+                    fallback=log_evidence(f.read(262144).decode("utf-8","replace"))
+                if fallback["logState"]=="available":
+                    fallback["logSource"]="kernels-output"
+                    if first["logState"]!="available" or fallback["errorClass"]!="unclassified":return fallback
+    except (OSError,ValueError):pass
+    first["fallbackAttempted"]=True
+    return first
 def previews(dest,artifact):
     # Only verified generated art; reconstruct a metadata-free RGB PNG.
     from PIL import Image
@@ -168,8 +206,7 @@ def collect():
             st=status(txt) if rc==0 else "unavailable"
             row={"status":st}
             if st in ("error","errored","failed"):
-                lr,log=cli("kernels","logs",ref,timeout=45)
-                row["errorClass"]=classify_error(log) if lr==0 else "logs-unavailable"
+                row.update(failure_evidence(ref,root))
             elif st=="complete":
                 summary=generic_summary(ref,root)
                 if summary:row["report"]=summary
@@ -197,11 +234,11 @@ def collect():
         rc,s=cli(*args)
         if rc==0:out["quota"].update(quota(s))
     for label,kernel,version,filename,kind in jobs[:10]:
-        rc,s=cli("kernels","status",kernel)
+        versioned=f"{kernel}/{version}"
+        rc,s=cli("kernels","status",versioned)
         item={"version":version,"status":status(s) if rc==0 else "unavailable"}
         if item["status"] in ("error","errored","failed"):
-            lr,log=cli("kernels","logs",kernel,timeout=45)
-            item["errorClass"]=classify_error(log) if lr==0 else "logs-unavailable"
+            item.update(failure_evidence(versioned,root))
         dest=root/label/f"v{version}";dest.mkdir(parents=True,exist_ok=True)
         cached=read(dest/"verified.json")
         if cached and cached.get("integrity")=="verified" and (dest/filename).is_file() and sha(dest/filename)==cached.get("archiveSha256") and item["status"]=="complete":item["artifact"]=cached
@@ -239,6 +276,39 @@ def collect():
             result[model]=item
         out["benchmarks"][task]={"version":int(version[1]),"models":result}
     return out
+def evidence_health(out):
+    # Transport health is separate from the workload result: a reported GPU failure
+    # is valid evidence, while missing discovery/status is not.
+    checks={}
+    for key in ("kernels","tasks"):
+        checks["discovery-"+key]=out.get("discovery",{}).get(key)=="available"
+    for label,_,_,_,_ in JOBS:
+        checks["job-"+label]=out.get("jobs",{}).get(label,{}).get("status") in (
+            "complete","error","errored","running","queued","pending","cancelled","canceled","failed")
+    completed={"completed","complete","succeeded","success"}
+    known=completed|{"scheduled","running","pending","queued","failed","error","errored","cancelled","canceled"}
+    for task,models,_,total in TASKS:
+        row=out.get("benchmarks",{}).get(task,{})
+        checks["task-"+task]=type(row.get("version")) is int and row["version"]>0
+        for model in models:
+            item=row.get("models",{}).get(model,{})
+            st=item.get("status")
+            g=item.get("score",{})
+            checks["model-"+task+"-"+model]=st in known and (
+                st not in completed or (g.get("total")==total and type(g.get("formatValid")) is bool
+                and type(g.get("correct")) is int and 0<=g["correct"]<=total))
+    missing=sorted(k for k,v in checks.items() if not v)
+    return {"status":"verified" if not missing else "incomplete","checks":checks,"missing":missing}
+def hosted_provenance(env):
+    fields={}
+    for key,name in (("GITHUB_RUN_ID","runId"),("GITHUB_RUN_ATTEMPT","runAttempt")):
+        value=env.get(key,"")
+        if re.fullmatch(r"[1-9][0-9]{0,19}",value):fields[name]=int(value)
+    value=env.get("GITHUB_SHA","")
+    if re.fullmatch(r"[0-9a-f]{40}",value):fields["commitSha"]=value
+    value=env.get("GITHUB_EVENT_NAME","")
+    if value in ("schedule","workflow_dispatch"):fields["event"]=value
+    return fields
 def visual_records(out):
     root=HOME/"KaggleResults"/"AutoCollector"
     records={}
@@ -310,12 +380,45 @@ def self_test():
     assert status("KernelWorkerStatus.SENSITIVEVALUE")=="unavailable"
     assert generic_score('{"kind":"republic-test","correct":1,"total":1,"cases":{"01":true},"raw":"private"}',"republic-test")=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
     assert generic_score('{"kind":"unrelated","correct":1,"total":1,"cases":{"01":true}}', "republic-test") is None
+    assert log_evidence('Traceback\n  File "/private/secret.py", line 42, in run\nValueError: confidential token')=={"errorClass":"python-runtime","logState":"available","exceptionType":"ValueError","tracebackLine":42}
+    assert log_evidence("NameError: hidden")["exceptionType"]=="NameError"
+    assert "hidden" not in json.dumps(log_evidence("NameError: hidden"))
+    assert log_evidence("")["logState"]=="empty"
+    from unittest.mock import patch
+    with tempfile.TemporaryDirectory() as t:
+        def fake_cli(*args,**kwargs):
+            assert args[2]=="owner/republic-test/1"
+            if args[1]=="logs":return 0,"unknown private content"
+            assert args[1]=="output" and args[-1]=="(?!)"
+            (Path(args[4])/"republic-test.log").write_text("RuntimeError: CUDA out of memory secret",encoding="utf-8")
+            return 0,""
+        with patch("__main__.cli",side_effect=fake_cli):
+            evidence=failure_evidence("owner/republic-test/1",t)
+            assert evidence["errorClass"]=="gpu-memory" and evidence["logSource"]=="kernels-output"
+            assert "secret" not in json.dumps(evidence)
+    assert classify_error("")=="empty-logs"
+    assert classify_error("OSError: No space left on device")=="disk-capacity"
+    assert classify_error("RuntimeError: CUDA out of memory")=="gpu-memory"
+    assert classify_error("RuntimeError: CUDA error: device-side assert triggered")=="gpu-runtime"
+    assert classify_error("ValueError: confidential message")=="python-runtime"
+    assert classify_error("unknown confidential message")=="unclassified"
+    fixture={"discovery":{"kernels":"available","tasks":"available"},"jobs":{JOBS[0][0]:{"status":"error"}},"benchmarks":{}}
+    for task,models,_,total in TASKS:
+        fixture["benchmarks"][task]={"version":1,"models":{m:{"status":"completed","score":{"correct":0,"total":total,"formatValid":False}} for m in models}}
+    assert evidence_health(fixture)["status"]=="verified"
+    fixture["benchmarks"][TASKS[0][0]]["models"][TASKS[0][1][0]].pop("score")
+    assert evidence_health(fixture)["status"]=="incomplete"
+    assert evidence_health({})["status"]=="incomplete"
+    assert hosted_provenance({"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1","GITHUB_SHA":"a"*40,"GITHUB_EVENT_NAME":"schedule","KAGGLE_API_TOKEN":"secret"})=={"runId":123,"runAttempt":1,"commitSha":"a"*40,"event":"schedule"}
+    assert hosted_provenance({"GITHUB_RUN_ID":"secret","GITHUB_SHA":"bad","GITHUB_EVENT_NAME":"private"})=={}
     print("Collector self-test passed")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");a=ap.parse_args()
     if a.self_test:self_test()
     else:
         result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json"
+        result["health"]=evidence_health(result)
+        if HOSTED:result["provenance"]=hosted_provenance(os.environ)
         records=visual_records(result) if a.publish and a.publish_generated_previews else {}
         write(path,result)
         if a.publish:
@@ -324,3 +427,5 @@ if __name__=="__main__":
             if prev.get("signature")!=sig or time.time()-prev.get("sentAt",0)>=3600:
                 (hosted_publish if HOSTED else publish)(result,records);write(state,{"signature":sig,"sentAt":time.time()})
         print(json.dumps(result,indent=2))
+        if HOSTED and result["health"]["status"]!="verified":
+            raise SystemExit("Hosted collection incomplete; inspect sanitized report health.missing")
