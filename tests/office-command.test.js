@@ -72,14 +72,18 @@ test("an executive is never offered a floor vote it cannot cast", () => {
   assert.match(g.run(`G.inbox.find(i=>i.id==${id}).res`), /do not sit in that chamber/);
 });
 
-test("the citizen path is one list, not two competing ones", () => {
+test("the citizen path presents one set of named actions before the decision desk", () => {
   const g = begin("citizen");
   const h = g.run("vOf()");
   assert.equal((h.match(/Your path to the ballot/g) || []).length, 1);
-  assert.equal((h.match(/From citizen to candidate/g) || []).length, 1);
+  assert.equal((h.match(/class="office-path-tasks"/g) || []).length, 1);
+  assert.ok(h.indexOf("Your path to the ballot") < h.indexOf("What needs a decision"));
   assert.match(h, /Grassroots network/);
-  assert.doesNotMatch(h, />Collect ballot signatures<\/button>/, "the button says what it does, not the row title again");
-  assert.match(h, />Collect<span class="sr-only">/, "and keeps an accessible full label");
+  assert.equal((h.match(/Collect ballot signatures/g) || []).length, 1, "one visible label for the petition action");
+  const petition = h.match(/<button[^>]*onclick="balDrive\('seat'\)"[^>]*aria-describedby="([^"]+)"[^>]*>Collect ballot signatures<\/button>/);
+  assert.ok(petition, "the button names the action and links to its cost");
+  assert.ok(h.includes(`<p id="${petition[1]}">`) && h.includes("One schedule slot."));
+  assert.match(h, /<details class="office-path-steps"><summary>Steps to the ballot<\/summary>/);
 });
 
 test("no office means no job approval, and no promises means no invented word score", () => {

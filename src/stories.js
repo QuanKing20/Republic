@@ -329,7 +329,9 @@ const OOG={edu:"tea",hlt:"hos",wel:"sen",hou:"ten",inf:"cha"},OUTK=["out","spe"]
 // push a gain into the live campaign if one exists; otherwise bank it for the next one (nid/fav live on the person between campaigns)
 function ooC(k,v){const C=G.camp,me=G.me,o=oo();if(k=="nid"&&v>0){const cur=C&&!C.dead?cs(C,me).nid:(me.nid!=null?me.nid:fame());v*=cl((100-cur)/75,.1,1.2)}if(C&&!C.dead){const s=cs(C,me);s[k]=k=="end"?Math.min(3,s[k]+v):cl(s[k]+v,k=="fav"?-60:0,k=="fav"?60:100)}else if(k=="nid")me.nid=cl((me.nid||fame())+v,3,98);else if(k=="fav")me.fav=cl((me.fav||0)+v,-60,60);else o[k]=(o[k]||0)+v}
 function ooOrg(v){const o=oo();o.org=cl(o.org+v,0,40);ooC("gnd",v*1.4)}
-function ooStand(){const me=G.me,o=oo(),own=CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p),al=own.filter(m=>m.rel>=8).length;let poll="";
+const ooPartyMembers=()=>CHALL.flatMap(members).filter(m=>!m.P&&m.p==G.me.p);
+const ooAllies=(own=ooPartyMembers())=>own.filter(m=>m.rel>=8).length;
+function ooStand(){const me=G.me,o=oo(),own=ooPartyMembers(),al=ooAllies(own);let poll="";
  try{const C=G.camp;if(C&&!C.dead&&inRace(C)){const x=pollOf(C),mine=me.p=="D"?x.sh:100-x.sh;poll=` A poll today would put you at ${Math.round(mine)}% in the race for ${C.k=="gov"?"governor":C.k=="pres"?"president":"the "+kn(C.k)}.`}}catch(e){}
  return{al,own,txt:`Where you stand: ${al} party colleague${al==1?"":"s"} back you, your volunteer organization is ${o.org<3?"almost nothing":o.org<9?"small":o.org<18?"solid":"formidable"}${o.roles.length?`, you are ${o.roles.map(r=>r=="chair"?"county party chair":r).join(" and ")}`:""}${o.adv?`, you work with the ${GNAME(o.adv.g)}`:""}${o.brd?`, you sit on the ${AGT[o.brd.l][o.brd.ag]} board`:""}.${poll}`}}
 // The opening paragraph of the out-of-office decision changes with how long you have been out and what you have lost, instead of repeating one text every year.
