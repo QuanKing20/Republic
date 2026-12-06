@@ -41,10 +41,12 @@ def local_json(url):
             return json.load(res)
     except urllib.error.URLError:
         return None
+    except (ValueError, TimeoutError):
+        return {}
 
 def gpu_idle():
     q = local_json("http://127.0.0.1:8188/queue")
-    if q is not None and (not isinstance(q, dict) or q.get("queue_running") or q.get("queue_pending")):
+    if q is not None and (not isinstance(q, dict) or not isinstance(q.get("queue_running"), list) or not isinstance(q.get("queue_pending"), list) or q["queue_running"] or q["queue_pending"]):
         return False, "comfy-busy-or-unknown"
     p = local_json("http://127.0.0.1:11434/api/ps")
     if p is not None and (not isinstance(p, dict) or not isinstance(p.get("models"), list) or p["models"]):
@@ -75,10 +77,14 @@ def worker():
     free, total = torch.cuda.mem_get_info(dev)
     if free < 4096 * MIB:
         return {"state": "gpu-low-memory"}
-    g = torch.Generator(device="cpu").manual_seed(314159)
-    a = torch.randn((2048, 2048), generator=g) / math.sqrt(2048)
-    b = torch.randn((2048, 2048), generator=g)
-    q, k, v = [torch.randn((1, 8, 512, 64), generator=g) for _ in range(3)]
+    # Integer-defined inputs, independent of RNG implementation differences.
+    def fixed(shape, salt):
+        i = torch.arange(math.prod(shape), dtype=torch.int64)
+        i = (i * (7919 + salt * 2) + (i // 127) * 101 + salt * 17) % 65521
+        return ((i.to(torch.float32) - 32760) / 16384).reshape(shape)
+    a = fixed((2048, 2048), 1) / math.sqrt(2048)
+    b = fixed((2048, 2048), 2)
+    q, k, v = [fixed((1, 8, 512, 64), salt) for salt in (3, 4, 5)]
     # Compare a small output slice against CPU float32 on the same rounded inputs.
     def probe(fn, check):
         for _ in range(3):
