@@ -1219,3 +1219,25 @@ body:before{background:none}
 
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
+/* Office identity header: the painted room behind the officeholder. The art is
+   the existing approved office scene; if it is missing the header keeps its surface. */
+.shell .view[data-screen="Office"] .office-head{position:relative;isolation:isolate;overflow:hidden;padding:18px 22px;border-color:#5d5748}
+.shell .view[data-screen="Office"] .office-head>.scene-paint{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% center;z-index:-2;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.shell .view[data-screen="Office"] .office-head>.scene-paint.is-ready{opacity:1}
+.shell .view[data-screen="Office"] .office-head.has-art{min-height:196px}
+.shell .view[data-screen="Office"] .office-head.has-art:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1720f5 0%,#0f1720d9 44%,#0f17204d 100%);pointer-events:none}
+.shell .view[data-screen="Office"] .office-head.has-art .office-head-line{color:#c4d0dc}
+.shell .view[data-screen="Office"] .office-head-portrait .pt{width:96px;height:118px;box-shadow:0 5px 16px #0009}
+@media(max-width:600px){
+ .shell .view[data-screen="Office"] .office-head{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 14px}
+ .shell .view[data-screen="Office"] .office-head-portrait .pt{width:64px;height:80px}
+ .shell .view[data-screen="Office"] .office-head h1{font-size:calc(23px*var(--ts));letter-spacing:-.01em}
+ .shell .view[data-screen="Office"] .office-head.has-art{min-height:0}
+ .shell .view[data-screen="Office"] .office-head>.scene-paint{object-position:64% center}
+ .shell .view[data-screen="Office"] .office-head.has-art:after{background:linear-gradient(180deg,#0f1720c9,#0f1720f2)}
+}
+
+/* Standing labels wrap instead of clipping when the text scale or rail narrows. */
+.shell .view[data-screen="Office"] .office-standing-grid{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}
+.shell .view[data-screen="Office"] .office-standing-grid small{white-space:normal;line-height:1.3}

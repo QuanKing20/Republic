@@ -486,3 +486,29 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
   Alpha suite 865 pass, 0 fail.
 
 - Integration defects QA-fde3cf / QA-59ac08 (2026-12-06, #113 head 1fb4e13; `docs/research/seat-and-bill-integrity.md`): the player's contested seat holder can no longer be moved up/appointed before the count (`contested()` in campaign.js, used by `nominee`/`mdChallenger`/`mdSucceed`); `applyContest` resolves the seat's current occupant (`seatNow`); `intro()` uses `liveTwin` like every other filing path; `mergeTwins` also consolidates the player's identical bills (the player's bill is never set aside for another sponsor's). Tests: `tests/seat-integrity.test.js and tests/bill-integrity.test.js`.
+- Audited the real screen in Chromium for seven roles (private citizen, community organizer, state representative,
+  state senator, governor, president, former officeholder). 162 enabled controls were clicked with the game state
+  compared before and after: no dead handlers and no no-op controls. The defects were duplication and misdirection,
+  not dead buttons.
+- Found four competing accounts of the same work (hero count, story panel, "Needs your attention", executive strip),
+  executive offices inheriting a legislator's desk, a former official shown job approval and a default 50% "word"
+  score, a stale floor-vote offer after leaving the chamber (which `inboxAct` would have recorded), and two citizen
+  task lists. See `docs/research/office-interface.md`.
+- Rebuilt Office as one command center: a compact header, a single decision desk with one authoritative count
+  (`officeWork`), responsibilities that follow the office held, the chief of staff briefing, agenda and standing,
+  and a quieter right rail. The platform editor and long guidance collapse; the decisions do not.
+- Guarded the stale-vote path in `inboxAct`: a player who no longer sits in the chamber gets an explanation and no
+  vote is recorded.
+- Added `tests/office-command.test.js` (10 tests: single count, signature counting, render purity across roles, role
+  duties, executive numbers matching the model, stale-vote guard, single citizen path, honest unknowns, one page
+  title, explained disabled controls).
+- Tools: `tools/qa/office-audit.js` (click every control, classify the outcome, check disabled reasons, dialogs,
+  quarter advance) and `tools/qa/office-shots.js` (seven roles at 1440x900, 390x844 and 140% text). `tools/audit-m16.js`
+  now walks the portrait-first wizard; it reports no page errors, text defects or overflow.
+- Results: 127 enabled controls across the seven roles, 0 no-op, 0 broken, 0 disabled without a reason; every dialog
+  and drawer opened and closed; the quarter advance advanced every role. Evidence in `qa/screenshots/office/`.
+  
+- Known remaining: simultaneous platform-reminder stories still repeat the same explanatory paragraph (Stories copy),
+  and the executive roles were reached with labeled controlled scenarios rather than a natural career to the White House.
+
+- Office completion pass: role-aware briefings and attribution, honest desk notes, painted scene header, filtered press/history, non-decision stories on the desk, and a real keyboard contract in `tools/qa/office-audit.js` (70 checks). Full test suite, Office audit and screenshots at desktop/mobile/140% are green; details in `docs/research/office-interface.md`.

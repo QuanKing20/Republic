@@ -130,13 +130,15 @@ define({ id: "ref.people", system: "people", sev: "high", title: "Stored person 
 
 // ------------------------------------------------------------------ simulation state vs displayed information
 define({ id: "disp.header", heavy: true, system: "interface", sev: "high", title: "Top bar contradicts the simulation state",
-  src: ["src/ui.js:render0", "src/ui.js:chip"], expect: "The top bar shows the player's real campaign funds, office budget, staff and schedule; the bottom bar shows the current quarter.", when: P => P._g,
+  src: ["src/ui.js:render0", "src/ui.js:chip"], expect: "The top bar shows the player's real schedule and campaign funds, plus office budget and staff for an officeholder; the bottom bar shows the current quarter.", when: P => P._g,
   run(P, R) {
     const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
     const T = txt(h.app), G = P.G;
     const m = re => { const x = T.match(re); return x ? x[1] : null; };
     // Missing metrics are defects too; no silent pass after a visual redesign.
-    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"};
+    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),funds:"$"+Math.round(G.cash)+"k"};
+    // Office resources belong to an officeholder; a citizen or organizer has no payroll to show.
+    if(job){expected.bud="$"+Math.round(G.bud||0)+"k";expected.staff=String(G.stf||0)}
     for(const [key,value] of Object.entries(expected)){
       const match=h.app.match(new RegExp('data-metric="'+key+'"[^>]*>[\\s\\S]*?class="dossier-value">([^<]*)<'));
       if(!match||match[1]!==value)R(key==="bud"?"budget":key,"dossier "+key+" shows "+(match?match[1]:"missing")+"; state says "+value);

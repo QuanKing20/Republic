@@ -109,6 +109,62 @@ async function reset(p) {
       report.dialogs.push({ role: role.id, name, opened: s.drawer > 0 || s.tab !== "Office", drawer: s.drawer, tab: s.tab });
       if (s.drawer) { await p.keyboard.press("Escape"); await p.waitForTimeout(120); const s2 = await state(p); report.dialogs.push({ role: role.id, name: name + "-close", closed: s2.drawer === 0 }); }
     }
+    // --- real keyboard operation: shortcuts, focus order, activation, escape
+    const kb = (name, ok, detail) => report.keyboard.push({ role: role.id, name, ok: !!ok, detail: detail || "" });
+    const focusNow = () => p.evaluate(() => {
+      const e = document.activeElement, v = document.querySelector("main.view");
+      if (!e || e === document.body) return null;
+      const cs = getComputedStyle(e);
+      return { tag: e.tagName, txt: (e.innerText || e.getAttribute("aria-label") || e.value || "").replace(/\s+/g, " ").trim().slice(0, 60), inside: !!(v && v.contains(e)), outlined: cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0, shadow: cs.boxShadow !== "none" };
+    });
+    await reset(p); await p.keyboard.press("h"); await p.waitForTimeout(220);
+    let ks = await state(p);
+    kb("H opens the guide", ks.drawer > 0);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(160); ks = await state(p);
+    kb("Escape closes the guide", ks.drawer === 0);
+    await reset(p); await p.keyboard.press("m"); await p.waitForTimeout(220); ks = await state(p);
+    kb("M opens the menu", ks.drawer > 0);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(160); ks = await state(p);
+    kb("Escape closes the menu", ks.drawer === 0);
+    await reset(p); await p.evaluate(() => document.activeElement && document.activeElement.blur());
+    const stops = []; let inside = 0, ring = 0;
+    for (let k = 0; k < 55; k++) {
+      await p.keyboard.press("Tab");
+      const f = await focusNow(); if (!f) continue;
+      if (f.inside) inside++;
+      if (f.inside && (f.outlined || f.shadow)) ring++;
+      const key = f.tag + "|" + f.txt; if (!stops.includes(key)) stops.push(key);
+    }
+    kb("Tab reaches this role's controls", inside >= 5, inside + " of 55 stops inside the view, " + stops.length + " distinct");
+    kb("Focused controls are visibly focused", ring >= Math.max(3, Math.floor(inside * 0.6)), ring + " of " + inside + " inside stops had an outline or shadow");
+    await reset(p);
+    const b0 = await state(p);
+    const deskBtn = p.locator("main.view .office-desk button").first();
+    if (await deskBtn.count()) {
+      await deskBtn.focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(280);
+      const a1 = await state(p);
+      kb("Enter operates a desk decision", a1.g !== b0.g || a1.ui !== b0.ui || a1.drawer > b0.drawer || a1.tab !== b0.tab || !!a1.toast,
+         a1.tab !== b0.tab ? "navigated" : a1.g !== b0.g ? "changed the game state" : a1.ui !== b0.ui ? "changed the view" : "");
+    } else kb("Enter operates a desk decision", true, "no desk decision in this scenario");
+    await reset(p);
+    const summary = p.locator("main.view .office-platform summary").first();
+    if (await summary.count()) {
+      await summary.focus();
+      await p.keyboard.press("Enter"); await p.waitForTimeout(160);
+      const opened = await p.evaluate(() => !!document.querySelector("main.view .office-platform").open);
+      kb("Enter opens the platform panel", opened);
+      const c0 = await p.evaluate(() => (G.plat || []).length);
+      await p.keyboard.press("Tab");
+      const focused = await p.evaluate(() => document.activeElement && document.activeElement.closest(".office-platform") ? document.activeElement.textContent : "");
+      await p.keyboard.press("Space"); await p.waitForTimeout(260);
+      const s2 = await state(p);
+      const c1 = await p.evaluate(() => (G.plat || []).length);
+      kb("Space operates a platform choice", c0 !== c1 || !!s2.toast, "focus on " + JSON.stringify((focused || "").trim().slice(0, 30)) + ", platform " + c0 + " to " + c1 + (s2.toast ? " with a message" : ""));
+    } else kb("Space operates a platform choice", true, "no platform control");
+    await reset(p);
+    await p.locator("main.view .office-head-portrait").first().click({ force: true }); await p.waitForTimeout(220);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(200); ks = await state(p);
+    kb("Escape closes the personal dossier", ks.drawer === 0);
     // quarter advance must change time and never leave the player stranded
     await reset(p);
     const q0 = await p.evaluate(() => G.n.q);
@@ -128,6 +184,9 @@ async function reset(p) {
   console.log("\nNO-OP (" + noop.length + "):"); noop.forEach(x => console.log("  " + x));
   console.log("\nBROKEN (" + bad.length + "):"); bad.forEach(x => console.log("  " + x));
   console.log("\nDISABLED WITHOUT REASON (" + unexplained.length + "):"); unexplained.forEach(x => console.log("  " + x));
+  const kbf = report.keyboard.filter(k => !k.ok);
+  console.log("KEYBOARD CHECKS: " + report.keyboard.length + ", FAILED: " + kbf.length);
+  kbf.forEach(k => console.log("  " + k.role + " · " + k.name + " · " + (k.detail || "")));
   console.log("\nDIALOGS:", JSON.stringify(report.dialogs.filter(d => !d.closed && d.name.endsWith("-close"))));
   await b.close();
 })();

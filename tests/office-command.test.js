@@ -112,12 +112,13 @@ test("a former official has no payroll panel to tend", () => {
   const leg = begin(); assert.match(leg.run("vOf()"), /Staff and budget/, "sitting members still manage staff");
 });
 
-test("the briefing counts the same work as the desk", () => {
+test("the briefing never repeats the desk count it sits under", () => {
   const g = begin(); asGov(g);
   g.run("G.bills.push({id:9002,t:'Budget Act',st:'exec',lvl:'S',ch:'SH',org:'SH',sp:{id:5,p:'D'},p:[{t:'program',k:'edu',amt:8,sup:'full'}],ver:{SH:[{t:'program',k:'edu',amt:8,sup:'full'}]},hist:[],rc:[],cm:null,req:0})");
   const W = g.run("officeWork().total"), b = g.run("briefing().join(' ')");
   assert.ok(W >= 1, "the signature is counted");
-  assert.match(b, new RegExp(W + " item"), "the briefing agrees with the desk");
+  assert.doesNotMatch(b, new RegExp(W + " item"), "the desk already shows the count; the briefing does not restate it");
+  assert.doesNotMatch(b, /Nothing needs a decision|Nothing urgent is on the desk/, "and never says the desk is clear");
 });
 
 test("a citizen is not told their staff will handle the rest", () => {
@@ -225,10 +226,10 @@ test("an incumbent is not urged to run for the seat they already hold", () => {
 test("the desk does not claim staff the office does not have", () => {
   const item = "post('sto',{key:'desk1',t:'A decision waits',body:'x',why:'y',dl:2,opts:[{id:'ok',l:'Noted'}],pri:1})";
   const empty = begin(); empty.run("G.stf=0;" + item);
-  assert.doesNotMatch(empty.run("vOf()"), /Your staff handles everything else/);
-  assert.match(empty.run("vOf()"), /Answer what matters; the rest can wait/, "the honest line is used");
+  assert.doesNotMatch(empty.run("vOf()"), /Your staff handles/);
+  assert.match(empty.run("vOf()"), /No staff yet/, "the honest line is used");
   const staffed = begin(); staffed.run("G.stf=2;" + item);
-  assert.match(staffed.run("vOf()"), /Your staff handles everything else/, "with staff, the line is true");
+  assert.match(staffed.run("vOf()"), /Your staff handles the routine/, "with staff, the line is true");
 });
 
 

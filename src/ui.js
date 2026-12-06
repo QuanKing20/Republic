@@ -77,7 +77,7 @@ function dossierRibbonH(ap){
  const meter=`<span class="dossier-meter" aria-hidden="true"><i style="width:${cl(rating,0,100)}%"></i></span>`;
  const slots=`<span class="dossier-slot-track" aria-hidden="true">${Array.from({length:mx},(_,i)=>`<i class="${i<open?"on":""}"></i>`).join("")}</span>`;
  const party=G.me.aff==="I"?`Independent, caucuses with the ${G.me.p==="D"?"Democrats":"Republicans"}`:G.me.p==="D"?"Democrat":"Republican";
- return `<header class="top dossier-ribbon" aria-label="Career status"><div class="who dossier-identity">${portrait(G.me,48,"sq priority")}<div class="dossier-person"><small class="dossier-label">Political dossier</small><h2>${esc(G.me.nm)}</h2><div class="sub">${esc(OFF())} · ${esc(sn(G.home))} · ${esc(party)}</div></div></div>
+ return `<header class="top dossier-ribbon" aria-label="Career status"><div class="who dossier-identity">${portrait(G.me,48,"sq priority")}<div class="dossier-person"><small class="dossier-label">Political dossier</small><h2>${esc(G.me.nm)}</h2><div class="sub">${esc(OFF())} · ${esc(G.off===2?"Washington, D.C.":sn(G.home))} · ${esc(party)}</div></div></div>
  <div class="chips dossier-resources">
  ${ribbonMetric(job?"appr":"nid",job?"Job approval":"Name recognition",rating+"%",job?"Public job rating":"Voters who know you",meter)}
  ${ribbonMetric("slots","Quarter schedule",open+" / "+mx,"Actions available",slots)}
