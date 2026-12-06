@@ -14,8 +14,8 @@ const ROLES = [
   { id: "organizer", label: "Community organizer (natural start)", mode: "organizer", setup: "", q: 6 },
   { id: "legislator", label: "State representative (natural start)", mode: "office", setup: "", q: 5 },
   { id: "senator", label: "State senator", mode: "office", setup: "G.off=3;syncSeat()", q: 7 },
-  { id: "governor", label: "Governor (controlled scenario)", mode: "office", setup: "G.off=1;syncSeat();setExec('gov',G.me)", q: 9 },
-  { id: "president", label: "President (controlled scenario)", mode: "office", setup: "G.off=2;syncSeat();setExec('pres',G.me)", q: 13 },
+  { id: "governor", label: "Governor (controlled scenario)", mode: "office", setup: "G.off=1;syncSeat();setExec('gov',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
+  { id: "president", label: "President (controlled scenario)", mode: "office", setup: "G.off=2;syncSeat();setExec('pres',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 13 },
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
 ];
 

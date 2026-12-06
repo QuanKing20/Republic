@@ -180,3 +180,87 @@ test("the shell shows no office money to someone who holds no office", () => {
   const mh = member.run("dossierRibbonH(0)");
   assert.match(mh, /data-metric="bud"/); assert.match(mh, /data-metric="staff"/, "sitting members still see their office resources");
 });
+
+test("a story addressed to a chamber leaves the desk with that chamber", () => {
+  const g = begin();
+  g.run("post('sto',{key:'sc900',sid:1,mid:5,ch:'SH',t:'Ethics probe: Test Member',body:'x',why:'y',dl:2,opts:[{id:'quiet',l:'Stay out of it'}],pri:2})");
+  assert.match(g.run("vOf()"), /Ethics probe: Test Member/, "the sitting member is asked where they stand");
+  asGov(g);
+  assert.equal(g.run("officeWork().inbox.some(i=>i.ch==='SH')"), false, "a governor is not asked about a State House colleague");
+  assert.doesNotMatch(g.run("vOf()"), /Ethics probe: Test Member/, "and the desk does not show it");
+  const other = begin();
+  other.run("post('sto',{key:'ld901',sid:1,mid:5,ch:'SH',t:'Leadership fight in the State House',body:'x',why:'y',dl:1,opts:[{id:'stay',l:'Stay neutral'}],pri:2})");
+  assert.match(other.run("vOf()"), /Leadership fight in the State House/, "a sitting member still sees their own chamber's fight");
+});
+
+
+test("an executive's platform promise is credited through the request channel", () => {
+  const gov = begin(); asGov(gov);
+  gov.run("G.plat=['edu'];G.n.q=3;G.bills.push({id:9100,t:'Education Request',st:'committee',lvl:'S',req:1,sp:{id:0,p:'D'},p:[{t:'program',k:'edu',amt:5,sup:'full'}],ver:{SH:[{t:'program',k:'edu',amt:5,sup:'full'}]},q0:'',qn:2,hist:[],rc:[],cal:0,cf:0,cmt:{},att:1});platTick()");
+  assert.equal(gov.run("G.inbox.some(i=>i.k=='sto'&&/slipping/.test(i.t))"), false, "a governor who sent a proposal did act on the promise");
+
+  const idle = begin(); asGov(idle);
+  idle.run("G.plat=['edu'];G.n.q=3;platTick()");
+  const h = idle.run("vOf()");
+  assert.match(h, /Send a proposal/, "the executive is offered a proposal, not a bill");
+  assert.doesNotMatch(idle.run("G.inbox.find(i=>i.k=='sto'&&/slipping/.test(i.t)).opts.map(o=>o.l).join(' ')"), /Draft a bill/, "the reminder's own action is a proposal");
+  assert.match(h, /Sending the legislature a proposal/, "and the reason names the real action");
+
+  const member = begin();
+  member.run("G.plat=['edu'];G.n.q=3;platTick()");
+  assert.match(member.run("vOf()"), /Draft a bill/, "a legislator still drafts a bill");
+});
+
+
+test("an incumbent is not urged to run for the seat they already hold", () => {
+  const g = begin(); asGov(g);
+  g.run("post('run',{key:'run',yr:2032,t:'Supporters urge you to run again',body:'x',why:'y',dl:3,opts:[{id:'yes',l:'Announce a run for your old seat'},{id:'no',l:'Stay out of politics for now'}],pri:1})");
+  assert.equal(g.run("officeWork().inbox.some(i=>i.k==='run')"), false, "a sitting governor is not asked to run again");
+  assert.doesNotMatch(g.run("vOf()"), /Supporters urge you to run again/);
+  const old = begin(); asFormer(old);
+  old.run("post('run',{key:'run2',yr:2032,t:'Supporters urge you to run again',body:'x',why:'y',dl:3,opts:[{id:'yes',l:'Announce a run for your old seat'}],pri:1})");
+  assert.match(old.run("vOf()"), /Supporters urge you to run again/, "a former official still is");
+});
+
+test("the desk does not claim staff the office does not have", () => {
+  const item = "post('sto',{key:'desk1',t:'A decision waits',body:'x',why:'y',dl:2,opts:[{id:'ok',l:'Noted'}],pri:1})";
+  const empty = begin(); empty.run("G.stf=0;" + item);
+  assert.doesNotMatch(empty.run("vOf()"), /Your staff handles everything else/);
+  assert.match(empty.run("vOf()"), /Answer what matters; the rest can wait/, "the honest line is used");
+  const staffed = begin(); staffed.run("G.stf=2;" + item);
+  assert.match(staffed.run("vOf()"), /Your staff handles everything else/, "with staff, the line is true");
+});
+
+
+test("a group card asks for a pledge on that group's own subject", () => {
+  const g = begin("citizen");
+  g.run("ecnPost('Health & education','hos','lay',3,'Workers and owners in health & education are laying people off.')");
+  const it = g.run("G.inbox.find(i=>i.k==='ecn')");
+  assert.equal(it.iss, "hlt", "the hospital alliance's issue is healthcare");
+  assert.match(it.opts[0].l, /healthcare/, "and the pledge says so: " + it.opts[0].l);
+  g.run("G.inbox.filter(i=>i.k==='ecn').forEach(i=>i.st='done');ecnPost('Housing','ten','hou',null,'Rents are up.')");
+  const ten = g.run("G.inbox.filter(i=>i.k==='ecn').find(i=>i.iss==='hou')");
+  assert.ok(ten, "a tenants' card pledges housing");
+  g.run("G.inbox.filter(i=>i.k==='ecn').forEach(i=>i.st='done');ecnPost('Trade','tpa','tar',null,'Partners retaliate.')");
+  const tpa = g.run("G.inbox.filter(i=>i.k==='ecn').find(i=>i.iss==='inf')");
+  assert.ok(tpa, "a taxpayers' card pledges infrastructure, as its group's concern");
+});
+
+test("a platform reminder addressed to an old office leaves with it", () => {
+  const g = begin();
+  g.run("post('sto',{key:'pl900',off:0,tab:'Draft',t:'Your platform on education is slipping',body:'x',why:'Filing a bill on the issue answers the criticism.',dl:3,opts:[{id:'go',l:'Draft a bill'}],pri:2})");
+  assert.match(g.run("vOf()"), /Draft a bill/, "the sitting member sees it");
+  asGov(g);
+  assert.equal(g.run("officeWork().inbox.some(i=>i.off===0)"), false, "a governor does not inherit the legislature's reminder");
+  assert.doesNotMatch(g.run("vOf()"), /Your platform on education is slipping/);
+});
+
+
+test("a member's request for your vote does not follow you into the executive", () => {
+  const g = begin();
+  g.run("post('ask',{key:'tr901',mid:5,bill:42,ch:'SH',sub:'trade',t:'A member asks you to back “Test Act”',body:'x',why:'y',dl:2,opts:[{id:'yes',l:'Promise your vote'},{id:'no',l:'Decline'}]})");
+  assert.match(g.run("vOf()"), /Promise your vote/, "a sitting member can vote and is asked");
+  asPres(g);
+  assert.doesNotMatch(g.run("vOf()"), /Promise your vote/, "a president does not vote in the House");
+  assert.equal(g.run("officeWork().inbox.some(i=>i.k==='ask'&&i.ch==='SH')"), false);
+});

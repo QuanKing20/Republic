@@ -1,6 +1,6 @@
 {
   "tag": "after",
-  "started": "2026-12-06T20:26:55.478Z",
+  "started": "2026-12-06T20:50:02.647Z",
   "roles": [
     {
       "id": "citizen",
@@ -194,7 +194,7 @@
         "role": "State Representative",
         "q": 5,
         "decision": 6,
-        "stories": 1,
+        "stories": 2,
         "cap": 4,
         "bud": 16
       },
@@ -215,27 +215,6 @@
         },
         {
           "label": "Noted",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on housing",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -291,6 +270,20 @@
           "fail": ""
         },
         {
+          "label": "Run a contrast ad",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Stay above it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
           "label": "Pledge to oppose it",
           "kind": "button:submit",
           "verdict": "state-change",
@@ -312,16 +305,9 @@
           "fail": ""
         },
         {
-          "label": "Accept",
+          "label": "Review decision",
           "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Politely decline",
-          "kind": "button:submit",
-          "verdict": "state-change",
+          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -376,8 +362,8 @@
       ],
       "summary": {
         "dialog": 2,
-        "navigated": 4,
-        "state-change": 17,
+        "navigated": 5,
+        "state-change": 14,
         "ui-change": 1
       },
       "advance": {
@@ -392,8 +378,8 @@
         "off": 3,
         "role": "State Senator",
         "q": 7,
-        "decision": 6,
-        "stories": 2,
+        "decision": 5,
+        "stories": 1,
         "cap": 4,
         "bud": 16
       },
@@ -406,77 +392,49 @@
           "fail": ""
         },
         {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Noted",
+          "label": "Pledge to act on welfare",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Open profile",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Promise your vote",
+          "label": "Visit and listen (1 slot)",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Agree if they back your bill",
+          "label": "Send a form reply",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Decline",
+          "label": "Pledge to act on welfare",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Open profile",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Promise your vote",
+          "label": "Have your office take their case",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Agree if they back your bill",
+          "label": "Don’t reply",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Decline",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to oppose it",
+          "label": "Pledge to support it",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -493,20 +451,6 @@
           "label": "Ignore",
           "kind": "button:submit",
           "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
-          "kind": "button:submit",
-          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -553,9 +497,9 @@
         }
       ],
       "summary": {
-        "dialog": 3,
-        "navigated": 6,
-        "state-change": 11,
+        "dialog": 1,
+        "state-change": 10,
+        "navigated": 3,
         "ui-change": 1
       },
       "advance": {
@@ -570,58 +514,16 @@
         "off": 1,
         "role": "Governor",
         "q": 9,
-        "decision": 6,
-        "stories": 1,
+        "decision": 5,
+        "stories": 2,
         "cap": 4,
-        "bud": 16
+        "bud": 40
       },
       "controls": [
         {
           "label": "Open your own dossier",
           "kind": "button:submit",
           "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Noted",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Open profile",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Back Avery Yamada",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Back Ingrid Garcia",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Stay neutral",
-          "kind": "button:submit",
-          "verdict": "state-change",
           "err": "",
           "fail": ""
         },
@@ -647,7 +549,28 @@
           "fail": ""
         },
         {
-          "label": "Pledge to act on infrastructure",
+          "label": "Pledge to support it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -668,51 +591,16 @@
           "fail": ""
         },
         {
-          "label": "Open profile",
+          "label": "Review decision",
           "kind": "button:submit",
-          "verdict": "dialog",
+          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Promise your vote",
+          "label": "Review for signature",
           "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Agree if they back your bill",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Decline",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to support it",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hear them out, no promise",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Ignore",
-          "kind": "button:submit",
-          "verdict": "state-change",
+          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -759,9 +647,9 @@
         }
       ],
       "summary": {
-        "dialog": 4,
-        "navigated": 4,
-        "state-change": 16,
+        "dialog": 2,
+        "state-change": 9,
+        "navigated": 5,
         "ui-change": 1
       },
       "advance": {
@@ -776,170 +664,16 @@
         "off": 2,
         "role": "President",
         "q": 13,
-        "decision": 8,
-        "stories": 1,
+        "decision": 2,
+        "stories": 3,
         "cap": 4,
-        "bud": 16
+        "bud": 60
       },
       "controls": [
         {
           "label": "Open your own dossier",
           "kind": "button:submit",
           "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Noted",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on infrastructure",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Open profile",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Promise your vote",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Agree if they back your bill",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Decline",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to support it",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hear them out, no promise",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Ignore",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Open profile",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Promise your vote",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Agree if they back your bill",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Decline",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Accept",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Politely decline",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on infrastructure",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
-          "kind": "button:submit",
-          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -986,10 +720,10 @@
         }
       ],
       "summary": {
-        "dialog": 3,
-        "navigated": 5,
-        "state-change": 19,
-        "ui-change": 1
+        "dialog": 1,
+        "navigated": 3,
+        "ui-change": 1,
+        "state-change": 1
       },
       "advance": {
         "before": 13,
@@ -1003,10 +737,10 @@
         "off": -1,
         "role": "Former official",
         "q": 15,
-        "decision": 7,
-        "stories": 3,
+        "decision": 2,
+        "stories": 2,
         "cap": 4,
-        "bud": 16
+        "bud": 0
       },
       "controls": [
         {
@@ -1017,30 +751,9 @@
           "fail": ""
         },
         {
-          "label": "Pledge to act on welfare",
+          "label": "Review decision",
           "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on welfare",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
+          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -1076,8 +789,7 @@
       "disabled": [],
       "summary": {
         "dialog": 1,
-        "state-change": 4,
-        "navigated": 3,
+        "navigated": 4,
         "ui-change": 1
       },
       "advance": {

@@ -206,7 +206,7 @@ function firstDay(){const h=h0(),me=G.me,ch=pch(),ld=ch?G.ld[ch]:null,N=SIZES[G.
 // developing situations that need a choice, and bills awaiting a signature.
 // Pure: reads state, creates nothing, consumes no random numbers.
 function officeWork(){
- let inbox=[];try{inbox=openI().filter(i=>i.k!="sx"&&!(i.k=="vote"&&!pch()))}catch(e){}
+ let inbox=[];try{inbox=openI().filter(i=>i.k!="sx"&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch())&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off))}catch(e){}
  let dec=[],other=[],brk=null;
  try{if(typeof sxOpen==="function"){const home=sxOpen().filter(s=>s.sc==G.home);
   dec=home.filter(s=>sxStatus(s).k=="decide");other=home.filter(s=>sxStatus(s).k!="decide");brk=dec.find(s=>s.urg)||null}}catch(e){}
@@ -242,7 +242,7 @@ function officeDeskH(W){
  for(const it of W.inbox)rows.push(itemH(it));
  for(const s of W.dec)if(s!==W.brk)rows.push(officeStoryRow(s));
  for(const b of W.sig)rows.push(officeSignatureRow(b));
- const note=W.total?(G.off>=0?"Your staff handles everything else.":"Answer what matters; the rest can wait."):"Nothing waits on you.";
+ const note=W.total?(G.off>=0&&G.stf>=1?"Your staff handles everything else.":"Answer what matters; the rest can wait."):"Nothing waits on you.";
  return`<section class="c office-desk" aria-label="Decisions awaiting you">
   <header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What needs a decision</h2></div>${W.total?`<span class="office-count" aria-label="${W.total} waiting">${W.total}</span>`:""}<small class="office-desk-note">${esc(note)}</small></header>
   ${rows.length?rows.join(""):`<p class="office-empty">Nothing needs a decision this quarter. Routine business runs itself. Open a briefing below, or advance when you are ready.</p>`}

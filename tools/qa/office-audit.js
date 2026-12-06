@@ -15,8 +15,8 @@ const ROLES = [
   { id: "organizer", mode: "organizer", q: 6 },
   { id: "legislator", mode: "office", q: 5 },
   { id: "senator", mode: "office", q: 7, setup: "G.off=3;syncSeat()" },
-  { id: "governor", mode: "office", q: 9, setup: "G.off=1;syncSeat();setExec('gov',G.me)" },
-  { id: "president", mode: "office", q: 13, setup: "G.off=2;syncSeat();setExec('pres',G.me)" },
+  { id: "governor", mode: "office", q: 9, setup: "G.off=1;syncSeat();setExec('gov',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)" },
+  { id: "president", mode: "office", q: 13, setup: "G.off=2;syncSeat();setExec('pres',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)" },
   { id: "former", mode: "former", q: 15 },
 ];
 const SKIP = /advance a quarter|advance a year|main menu|save & load|settings|how to play|guide\b/i;
