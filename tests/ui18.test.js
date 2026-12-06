@@ -44,7 +44,7 @@ test("citizen game survives save and load without creating people or changing st
 test("the desk of a citizen renders and does not mutate the game or consume the random stream", () => {
   const g = load(); g.run(`newGame(${cfg("citizen")})`);
   const s1 = g.run("JSON.stringify(G)"), r0 = g.run("R");
-  const h = g.run("vOf()"); assert.match(h, /Your path to the ballot/); assert.match(h, /Name recognition/);
+  const h = g.run("vOf()"); assert.match(h, /Your path to the ballot/); assert.match(h, /Grassroots network/); assert.match(g.run("dossierRibbonH(0)"), /Name recognition/);
   assert.equal(g.run("JSON.stringify(G)"), s1, "rendering the desk changes nothing"); assert.equal(g.run("R"), r0, "and consumes no random numbers");
 });
 test("Poll Watch renders from real state, is read-only and has no NaN", () => {

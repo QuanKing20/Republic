@@ -38,7 +38,7 @@ function summary(r){
  const career=r.currentCareer||r.startCareer||{};
  const metrics=a.filter(x=>Number.isFinite(x.metrics?.totalMs)).map(x=>x.metrics.totalMs).sort((a,b)=>a-b);
  return {schema:1,revision:typeof r.revision==="string"&&/^[a-f0-9]{40}$/.test(r.revision)?r.revision:null,
- model:allow(r.model,["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]),strategy:allow(r.strategy,["career","coverage"]),actionProtocol:allow(r.actionProtocol,["legacy","choice"]),
+ model:allow(r.model,["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]),strategy:allow(r.strategy,["career","coverage","targeted"]),actionProtocol:allow(r.actionProtocol,["legacy","choice"]),
  startedAt:stamp(r.startedAt),updatedAt:stamp(r.updatedAt),endedAt:stamp(r.endedAt),
  state:allow(r.state,STATES),step:n(r.step),actions:a.length,careerStarted:r.careerStarted===true,paintedSceneVerified:r.paintedSceneVerified===true,paintedPortraitVerified:r.paintedPortraitVerified===true,
  career:{quarter:n(career.quarter),office:allow(career.office,OFFICES),slots:n(career.slots),filing:typeof career.filing==="boolean"?career.filing:null,campaign:allow(career.campaign,["none","seat","ss","ush","uss","gov","pres"]),home:typeof career.home==="string"&&/^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$/.test(career.home)?career.home:null},
@@ -48,6 +48,8 @@ function summary(r){
  medianInferenceMs:metrics.length?n(metrics[Math.floor(metrics.length/2)]):null,
  failure:r.failure?category(r.failure):null,
  actionCounts:Object.fromEntries(KINDS.map(k=>[k,a.filter(x=>x.action.kind===k).length])),
+ screenVisits:Object.fromEntries(["Office","Stories","People","Elections","Draft","Legislature","Economy","Justice","Energy","Courts","Executive","State","News","History","Laws"].map(k=>[k,a.filter(x=>x.afterScreen===k&&x.beforeScreen!==k).length])),
+ actionSources:Object.fromEntries(["model","recovery","scripted-assist"].map(k=>[k,a.filter(x=>x.source===k).length])),
  handlerCounts:Object.fromEntries(HANDLERS.map(k=>[k,a.filter(x=>x.handler===k).length])),
  changedHandlerCounts:Object.fromEntries(HANDLERS.map(k=>[k,a.filter(x=>x.handler===k&&x.result==="ok"&&x.observedChange===true).length])),
  recentActions:a.slice(-25).map(x=>({step:n(x.step),kind:allow(x.action.kind,KINDS),control:allow(x.control,LABELS),handler:allow(x.handler,HANDLERS),controlTag:allow(x.controlTag,TAGS),controlId:n(x.action.id),source:allow(x.source,["model","recovery","scripted-assist"]),changed:x.observedChange===true,quarter:n(x.afterCareer?.quarter),failed:!!x.result?.startsWith("action failed:")})),
