@@ -58,6 +58,7 @@ def get_helpers():
     return compare_installed
 
 def worker(a):
+    sys.dont_write_bytecode=True
     os.environ["HF_HUB_OFFLINE"]="1"
     os.environ["TRANSFORMERS_OFFLINE"]="1"
     root=a.comfy_root.resolve()
@@ -148,6 +149,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--comfy-root",type=Path,default=PORTABLE/"ComfyUI")
     p.add_argument("--checkpoint",type=Path)
+    p.add_argument("--auto-checkpoint",action="store_true",help="Select only a unique explicitly named local SDXL base checkpoint")
     p.add_argument("--out",type=Path)
     p.add_argument("--list-checkpoints",action="store_true")
     p.add_argument("--self-test",action="store_true")
@@ -164,6 +166,12 @@ def main():
         for path in checkpoints(root):
             print(path)
         return 0
+    if a.auto_checkpoint and not a.checkpoint:
+        exact={"sd_xl_base_1.0.safetensors","sdxl_base_1.0.safetensors","sdxl-base-1.0.safetensors"}
+        found=[x for x in checkpoints(root) if x.name.lower() in exact]
+        if len(found)!=1:
+            print("No uniquely named SDXL base; use --list-checkpoints and --checkpoint.",file=sys.stderr);return 2
+        a.checkpoint=found[0]
     if a.checkpoint is None or not a.checkpoint.is_file() or a.checkpoint.suffix.lower()!=".safetensors":
         p.error("Specify an existing SDXL base .safetensors file from --list-checkpoints")
     if a.worker:
@@ -190,6 +198,7 @@ def main():
             "width":WIDTH,"height":HEIGHT,"steps":STEPS,"cfg":CFG,"sampler":"euler","scheduler":"normal",
             "seeds":[x[0] for x in CASES],"promptSha256":hashlib.sha256(json.dumps([CASES,STYLE,NEG]).encode()).hexdigest(),"runs":[]}
     paths=helpers.candidates(HOME,Path.home(),str(root.parent/"python_embeded/python.exe"))
+    write_json(out/"report.json",report)
     for label in a.environments:
         for precision in ("fp16","bf16"):
             exe=paths[label]
@@ -225,8 +234,11 @@ def main():
         for i,im in enumerate(images,1):
             name=f"candidate-{i:03d}.png";shutil.copyfile(im,blind/name);key[name]=im.name
         write_json(out/"blind-key.json",key)
+    report["finishedAt"]=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
+    report["inputsUnchanged"]=digest(ck)==report["checkpointSha256"] and config_hash(root)==report["coreSha256"]
+    write_json(out/"report.json",report)
     print(json.dumps(report,indent=2))
-    return 0 if report["runs"] and all(x["state"]=="complete" for x in report["runs"]) else 1
+    return 0 if report["inputsUnchanged"] and report["runs"] and all(x["state"]=="complete" for x in report["runs"]) else 1
 
 if __name__=="__main__":
     sys.exit(main())
