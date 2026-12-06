@@ -14,3 +14,13 @@ test("the duplicate-command check can fail", () => {
   const found = [...sample.matchAll(/^\s*(?:else )?if \(cmd === "([a-z:-]+)"\)/gm)].map(m => m[1]);
   assert.deepEqual(found.filter((c, i) => found.indexOf(c) !== i), ["a"]);
 });
+
+// Issue #65: the neural style gate blocked on every run ("Unexpected scene catalog") because style-recovery.py required the scene manifest
+// to list exactly the four reference scenes, but the manifest now lists more. The synthetic self-test needs only Pillow; when Pillow is
+// missing the test is reported as skipped with the reason (never as a silent pass), and the dependency-compat workflow always runs it.
+const cpx = require("node:child_process");
+const havePillow = (() => { try { cpx.execFileSync("python3", ["-I", "-c", "import PIL"], { stdio: "ignore" }); return true; } catch (e) { return false; } })();
+test("style recovery accepts a scene catalog larger than the reference set and still refuses a damaged or missing scene", { skip: havePillow ? false : "python3 with Pillow is not installed here; dependency-compat runs this check" }, () => {
+  const out = cpx.execFileSync("python3", ["-I", require("node:path").join(__dirname, "../tools/qa/style-recovery-selftest.py")], { encoding: "utf8" });
+  assert.match(out, /self-test passed/);
+});
