@@ -1,23 +1,23 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T16:01:48.499Z",
+  "observedAt": "2026-12-06T16:07:18.319Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 2358,
+    "freeRamMB": 1850,
     "load1": 0,
-    "cpuPct": 11
+    "cpuPct": 87
   },
   "sessions": {
-    "active": 2,
-    "total": 33,
-    "reported": 9,
+    "active": 3,
+    "total": 34,
+    "reported": 10,
     "omitted": 24,
     "byAgent": {
       "other": 1,
-      "Freebuff": 7,
+      "Freebuff": 8,
       "detached": 24,
       "ChatGPT": 1
     }
@@ -41,7 +41,7 @@
       "behind": 89,
       "pushed": false,
       "active": true,
-      "lastActivity": "2026-12-06T15:56:22.532Z",
+      "lastActivity": "2026-12-06T16:06:23.128Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
@@ -49,7 +49,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 35,
+        "ramMB": 34,
         "floor": true
       },
       "pullRequest": null
@@ -278,6 +278,37 @@
       "pullRequest": null
     },
     {
+      "label": "Freebuff-Differential",
+      "agent": "Freebuff",
+      "branch": "freebuff/bill-reservoir",
+      "detached": false,
+      "revision": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "state": "available",
+      "changes": 4,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
+        "at": "2026-12-06T08:57:32-06:00"
+      },
+      "ahead": 0,
+      "behind": 0,
+      "pushed": null,
+      "active": true,
+      "lastActivity": "2026-12-06T16:08:02.932Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
+      "blockers": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
       "label": "Freebuff-PoliticalIntelligence",
       "agent": "Freebuff",
       "branch": "freebuff/local-agent-monitor",
@@ -303,7 +334,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 66,
+        "ramMB": 58,
         "floor": true
       },
       "pullRequest": {
