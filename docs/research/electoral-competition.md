@@ -141,3 +141,30 @@ in the Senate.
 - District residency and the physical location of a recruited seat are simplified.
 - Unopposed state legislative races are common in reality; the model always gives an open seat a rival. Worth revisiting
   once district-level data exists.
+
+## Integration onto the current alpha (2026-12-06)
+
+The same rules were ported onto `chatgpt/integrated-alpha` at `764280a`, which had none of them (`recruitSeat`, `willRun`,
+`natTide` and `incHold` were absent from `src/contest.js`). The port is limited to `src/contest.js`, `src/campaign.js`,
+`src/candidacy.js`, `src/career.js` and this note; `mdVuln` already existed on alpha.
+
+Identical audit command on both trees (`node tools/qa/lab/career-audit.js --strategies=grassroots,strategist-citizen
+--st=OH --pt=D --seeds=3,8,12 --q=40`):
+
+| strategy | alpha base | this port |
+|---|---|---|
+| `grassroots` | 5 / 12 elections, 0 laws, citizen on seeds 3 and 8 | 10 / 12 elections, 1 law, State House on seeds 3 and 8 |
+| `strategist-citizen` | 4 / 15 elections, 0 laws filed, citizen on seed 8 | 11 / 14 elections, 7 laws, State House on all three seeds |
+
+Browser career on the same seed that previously lost five straight races (`career-browser.js --st=OH --pt=D --sd=12
+--start=citizen --q=44`): alpha lost 2028, 2030, 2032, 2034 and 2036; the port loses 2028, wins the county party chair,
+then wins the seat in 2030, is re-elected in 2032, loses 2034 as an incumbent and wins again in 2036, with one law passed
+and 579 interface actions. The 2034 loss is the model working as intended, not a failure to progress: a first-term member
+in a lean-Republican year is beatable.
+
+The shifted election sequence also exposed the latent BL-004 duplicate: a first-chamber floor amendment changes the passed
+text but not the filed text, so a second-chamber twin survived. `afterPass` now also compares the incoming bill's filed
+text, which is the existing companion rule's intent. Alpha suite after the port: **865 pass, 0 fail**.
+
+One simplification carried over: the player's own primary in an open seat always draws one rival, even where a real
+party would leave the nomination uncontested.
