@@ -201,7 +201,7 @@ function citizenBriefH(){
   else if(ba.ok)add("Review eligibility",lg.bar||"Review the requirements for this office.","CD.sel='seat';CD.ask=null;tab='Elections';render()");
  }else add("Plan the next election",a.ok?"The filing window has closed. Build your reputation for the next cycle.":a.why,"CD.sel='seat';CD.ask=null;tab='Elections';render()");
  add("Build local relationships","Choose a community project, meet voters or work with local organizations.","tab='Stories';render()");
- const rows=tasks.map(x=>`<div class="career-task"><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div><button class="s" onclick="${x.action}" ${x.disabled?"disabled":""}>${x.disabled?"Unavailable":"Open / act"}</button></div>`).join("");
+ const rows=tasks.map(x=>`<div class="career-task"><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div><button class="s" onclick="${x.action}" ${x.disabled?"disabled":""}>${esc(x.t)}</button></div>`).join("");
  return `<section class="c career-brief"><div class="career-brief-head"><div><small class="command-kicker">Career briefing · ${esc(qlab(G.n.q))}</small><h3>${active?"Your first campaign":"From citizen to candidate"}</h3><p>${esc(sn(G.home))} · ${esc(officeFor("seat").t)}. Choose how to use your time; no action guarantees election.</p></div><div class="career-brief-stat"><b>${G.cap}</b><small>schedule slots</small><b>${esc(hqMoney(G.cash))}</b><small>campaign funds</small></div></div><div class="career-tasks">${rows}</div></section>`;
 }
 function vCit(){const me=G.me,h=h0(),inc=G.leg[0]&&!G.leg[0].P?G.leg.find(m=>m.id==G.leg[0].id):null,d=me.dst,dk=d?DK.find(x=>x.k==d.ar)||DK[1]:DK[1],dl=d?d.dl:0,mg=Math.abs(Math.round(dl)),I=openI().filter(i=>i.k!="sx"),cal=calendar(),yr=NEXTY(),qs=Math.max(0,(yr-2027)*4+3-G.n.q);
