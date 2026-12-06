@@ -12,7 +12,7 @@ async function saveBrowserInit(){
  SB.busy="Reading saved careers";render();
  try{
   let legacy=null;try{legacy=globalThis.localStorage}catch(e){}
-  SB.store=RepublicSaveStore.create({idb:globalThis.indexedDB,legacy});
+  SB.store=RepublicSaveStore.create({idb:globalThis.indexedDB,legacy,decodeLegacy:unpackText});
   await Promise.all(["A","1","2","3"].map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
  }catch(e){for(const k of ["A","1","2","3"]){SB.metas[k]={bad:1};SB.errors[k]="Storage is unavailable."}}
  finally{SB.ready=true;SB.busy="";render()}

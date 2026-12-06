@@ -4,7 +4,7 @@
 const RepublicSaveStore=(()=>{
  const slots=new Set(["A","1","2","3"]);
  const validSlot=k=>{k=String(k);if(!slots.has(k))throw Error("Invalid save slot");return k};
- function create({idb=globalThis.indexedDB,legacy=globalThis.localStorage,name="republic-careers-v1"}={}){
+ function create({idb=globalThis.indexedDB,legacy=globalThis.localStorage,name="republic-careers-v1",decodeLegacy=t=>t}={}){
   let tail=Promise.resolve();
   const queue=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p};
   function open(){
@@ -36,8 +36,9 @@ const RepublicSaveStore=(()=>{
    }finally{db.close()}
   }
   function readLegacy(k){
-   k=validSlot(k);const text=legacy?legacy.getItem("rps"+k):null;
-   if(text===null)return null;
+   k=validSlot(k);const raw=legacy?legacy.getItem("rps"+k):null;
+   if(raw===null)return null;
+   const text=decodeLegacy(raw);if(typeof text!=="string"||!text.length)throw Error("Legacy save could not be decoded; original remains untouched");
    let meta=null;try{meta=JSON.parse(legacy.getItem("rpm"+k)||"null")}catch(e){}
    return {format:1,text,meta,source:"legacy"};
   }

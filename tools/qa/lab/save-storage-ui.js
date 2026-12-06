@@ -22,7 +22,14 @@ function compare(label,a,b){
  try{
   let p=await start();await p.goto(URL);
   await p.evaluate(old=>{localStorage.setItem("rps1",old);localStorage.removeItem("rpm1")},old);
+  // Ordinary storage and packed legacy fallback must both work, not just IDB.
+  const packedProof=await p.evaluate(raw=>{if(!loadText(raw))throw Error("fixture load failed");if(G.en)G.en.seen=1;const live=saveText(),ok=sv("3",1),stored=localStorage.getItem("rps3");return {ok,live,stored,packed:isPacked(stored),decoded:slotText("3")}},large);
+  assert.equal(packedProof.ok,true);assert.equal(packedProof.packed,true);assert.ok(packedProof.stored.length<5*1024*1024);
+  compare("default packed save round trip",packedProof.live,packedProof.decoded);
   await boot(p);
+  const legacyPacked=await p.evaluate(async()=>{const r=await SB.store.read("3");return {text:r.text,source:r.source,raw:localStorage.getItem("rps3")}});
+  assert.equal(legacyPacked.source,"legacy");compare("packed legacy through IndexedDB adapter",packedProof.live,legacyPacked.text);assert.equal(legacyPacked.raw,packedProof.stored);
+  await p.evaluate(()=>{localStorage.removeItem("rps3");localStorage.removeItem("rpm3");SB.metas["3"]=null});
   assert.equal(await p.evaluate(()=>slotMeta(1).when),"Q1 2029");
   await p.getByRole("button",{name:/Continue/}).click();await p.waitForFunction(()=>G&&G.n.q===8&&!SB.busy);
   assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true);
