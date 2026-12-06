@@ -30,12 +30,12 @@ Revisions referenced:
 | Scripts | 52 `tools/*.js` and 18 `tools/qa/*.js`; this sprint added `tools/dev/select.js` and `tools/dev/triage.js` and reconciled `tools/dev/*` onto alpha. No duplicate launcher was created; `qa-lab.ps1` carries the tasks. | `package.json`, `scripts/windows/qa-lab.ps1` |
 | Assets | 535 files / 15 MB under `assets/`; untouched. `qa/` screenshots are generated QA material, not game assets. | `find assets -type f` |
 | Dependencies | No `node_modules` or lockfile in the repository; the game has no build step and no runtime dependency. Local Node 26.14.0; CI pins Node 22. Playwright is available locally for browser QA. | `package.json`, `git ls-tree` |
+| Browser heap over a long career | 120 quarters: 9.2 -> 19.1 MB peak. 240 quarters (60 years): 10.8 -> 24.6 MB peak, 64 KB/quarter, with the rate falling from 92 KB/quarter over the first 120. No page errors. The world keeps growing (bills, records, people), so this is bounded retention, not proof of a leak; nothing suggests runaway growth at 60 years. | `node tools/qa/lab/heap-probe.js --q=240 --every=20` |
 
 ## Not measured / outstanding
 
-- **Browser heap over a long session**: not profiled. Test-process memory is measured; the game's JS heap under a
-  100+ quarter browser session is not, so no leak claim is made either way. A dedicated probe using CDP
-  `HeapProfiler.collectGarbage` and `usedJSHeapSize` is the next step.
+- **Browser heap attribution**: the long-career probe shows bounded growth, but it does not separate live world state from
+  retained garbage. A fixed-state loop (same quarter, GC, many renders) would be needed to call it leak-free.
 - **GPU lease end-to-end**: the unit rules pass, but this session did not run an actual ComfyUI batch under the lease.
 - **CI shard balance**: the existing four-shard plan was not re-measured; PR #102's shard times are recorded above and
   the plan file is unchanged.
