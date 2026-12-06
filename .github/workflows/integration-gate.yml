@@ -18,6 +18,7 @@ jobs:
       full: ${{ steps.plan.outputs.full }}
       endurance: ${{ steps.plan.outputs.endurance }}
       combined: ${{ steps.plan.outputs.combined }}
+      node_version: ${{ steps.plan.outputs.node_version }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -30,7 +31,9 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node tools/ci/integration-plan.js
+        run: |
+          node tools/ci/integration-plan.js
+          node -p '"node_version=" + process.version.slice(1)' >> "$GITHUB_OUTPUT"
   post-merge-baseline:
     if: github.event_name == 'push'
     needs: plan
@@ -43,24 +46,67 @@ jobs:
         with: {node-version: 22}
       - run: npm test
       - run: node tools/qa/qa.js quick --prop-seed=20261204 --no-gpu-check --out=qa-report/post-merge
-  integrated:
+  careers:
     needs: plan
     if: needs.plan.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: "${{ needs.plan.outputs.node_version }}"}
+      - name: Execute assigned cases from the existing full plan
+        run: node tools/qa/qa.js full --career-shard=${{ matrix.shard }}/4 --jobs=3 --no-gpu-check --out=qa-report/integration-shard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: integration-careers-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: qa-report/integration-shard/jobs/*.json
+          if-no-files-found: error
+          retention-days: 3
+  integrated:
+    needs: [plan, careers]
+    if: needs.plan.outputs.full == 'true' && needs.careers.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with: {node-version: 22}
+        with: {node-version: "${{ needs.plan.outputs.node_version }}"}
+      - name: Verify existing partition and exact assembly contracts
+        run: node --test tests/qa-shards.test.js tests/integration-shards.test.js
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: integration-careers-${{ github.run_attempt }}-*
+          path: qa-report/integration-shards
+          merge-multiple: false
+      - name: Reject missing, duplicate or unexpected shard entries
+        run: node tools/ci/integration-shards.js qa-report/integration-shards qa-report/integration/jobs "$GITHUB_RUN_ATTEMPT"
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - name: Run existing combined simulation and browser QA
-        run: node tools/qa/qa.js full --gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/integration
+        run: node tools/qa/qa.js full --resume --require-resume --jobs=3 --gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/integration
+      - name: Publish bounded finding details and timing breakdown even when QA fails
+        if: always()
+        run: |
+          node - <<'NODE'
+          const fs=require("node:fs"), p="./qa-report/integration/report.json";
+          if (!fs.existsSync(p)) { console.log("INTEGRATION_REPORT unavailable"); process.exit(0); }
+          const r=JSON.parse(fs.readFileSync(p,"utf8"));
+          console.log("INTEGRATION_TIMINGS "+JSON.stringify({commit:r.provenance?.commit,mode:r.mode,timings:r.timings,summary:r.summary}));
+          const str=x=>String(x??"").slice(0,1200);
+          for (const f of r.findings||[]) console.log("INTEGRATION_FINDING "+JSON.stringify({id:str(f.id),severity:str(f.sev),check:str(f.check),title:str(f.title),actual:str(f.actual),known:!!f.known,controlled:!!f.controlled,cfg:f.cfg?{strategy:str(f.cfg.strategy),st:str(f.cfg.st),pt:str(f.cfg.pt),sd:f.cfg.sd}:null,q:f.q,examples:(f.examples||[]).slice(0,3).map(e=>({cfg:e.cfg?{strategy:str(e.cfg.strategy),st:str(e.cfg.st),pt:str(e.cfg.pt),sd:e.cfg.sd}:null,q:e.q,actual:str(e.actual)}))}));
+          NODE
       - name: Require actual browser and simulation evidence
         run: |
           node - <<'NODE'
           const r=require("./qa-report/integration/report.json");
-          if(r.mode!=="full" || !Object.keys(r.metrics||{}).length || !Array.isArray(r.coverage) || !r.coverage.some(x=>/tabs audited at \d+px/.test(x)) || !r.coverage.some(x=>/new-career wizard: [1-9]/.test(x)) || !Array.isArray(r.limits) || r.limits.some(x=>/could not run|module unavailable/i.test(x)) || !Object.hasOwn(r.timings||{},"graphical checks")) throw Error("Missing or blocked mandatory QA evidence");
+          if(r.provenance?.commit!==process.env.GITHUB_SHA || r.provenance?.dirty!==0 || r.mode!=="full" || !Object.keys(r.metrics||{}).length || !Array.isArray(r.coverage) || !r.coverage.some(x=>/tabs audited at \d+px/.test(x)) || !r.coverage.some(x=>/new-career wizard: [1-9]/.test(x)) || !Array.isArray(r.limits) || r.limits.some(x=>/could not run|module unavailable/i.test(x)) || !Object.hasOwn(r.timings||{},"graphical checks")) throw Error("Missing or blocked mandatory QA evidence");
           console.log(JSON.stringify({careers:Object.keys(r.metrics).length,coverage:r.coverage,limits:r.limits}));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -91,7 +137,7 @@ jobs:
           retention-days: 7
   integration-required:
     if: always()
-    needs: [plan, integrated, endurance, post-merge-baseline]
+    needs: [plan, careers, integrated, endurance, post-merge-baseline]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -101,6 +147,7 @@ jobs:
           FULL: ${{ needs.plan.outputs.full }}
           ENDURANCE: ${{ needs.plan.outputs.endurance }}
           COMBINED: ${{ needs.plan.outputs.combined }}
+          CAREERS: ${{ needs.careers.result }}
           INTEGRATED: ${{ needs.integrated.result }}
           ENDURANCE_RESULT: ${{ needs.endurance.result }}
           POST: ${{ needs.post-merge-baseline.result }}
@@ -110,6 +157,7 @@ jobs:
         run: |
           test "$PLAN" = success
           test "$COMBINED" = "$GITHUB_SHA"
+          case "$FULL:$CAREERS" in true:success|false:skipped) ;; *) exit 1;; esac
           case "$FULL:$INTEGRATED" in true:success|false:skipped) ;; *) exit 1;; esac
           case "$ENDURANCE:$ENDURANCE_RESULT" in true:success|false:skipped) ;; *) exit 1;; esac
           case "$GITHUB_EVENT_NAME:$POST" in push:success|pull_request:skipped) ;; *) exit 1;; esac
