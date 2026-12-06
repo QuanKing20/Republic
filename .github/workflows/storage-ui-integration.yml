@@ -31,6 +31,7 @@ jobs:
       - run: node tools/qa/local-vision-playtest.js --self-test
       - run: node tools/qa/local-vision-report.js --self-test
       - run: node --test tests/packhard.test.js
+      - run: node --test tests/autosave.test.js
       - run: node tools/qa/lab/save-storage-ui.js
       - run: node tools/qa/lab/save-storage-ui.js --worker
       - run: node --test tests/qa-longcareer.test.js
