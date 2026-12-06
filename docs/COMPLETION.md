@@ -102,7 +102,7 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | A new game without an ideology value no longer produces `NaN` ideology (silent election corruption) | Done; regression test |
 | Automated-player intelligence layer for QA (`tools/qa/lab/intel.js`) + career/NPC audit tools + browser career driver | Done; 15 laws / 23 filed vs 1 / 42 for the old script over 40 quarters, 3 seeds |
 | Browser playtest of a natural career and a labelled controlled federal career | Done: 2 state laws and 3 wins (24 quarters, 0 errors); 2 federal laws (20 quarters, 0 errors); screenshots in `qa/screenshots/intel/` |
-| Citizen-to-office path in the browser | Done: seed 12 lost 2028 and 2030, elected county party chair, won the seat 2032 and re-elected 2034 through the interface, 0 errors |
+| Citizen-to-office path in the browser | Done: seed 12 lost 2028 and 2030, elected county party chair, won the seat 2032 and re-elected 2034 through the interface, 0 errors. Seed 8 runs cleanly but loses every race (open: the challenger's fixed party term) |
 | NPC-to-NPC favors are collected, and broken ones cost the debtor | Done: 381 debts, 64 collected (17%), 5 broken, 6 feuds over 3 seeds/48q (`tools/qa/lab/favor-audit.js`) |
 | NPC output in the U.S. House | Open: 2–6 laws per 12 years of 58–77 bills; both chambers plus a President, and NPC sponsors do not adapt to that path |
 | Research note | `docs/research/political-intelligence.md` |
