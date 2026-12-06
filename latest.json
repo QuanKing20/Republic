@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "revision": "cffeac986fdd1825a0aa92a8ae4340236ba29111",
+  "startedAt": "2026-12-06T05:22:21.892Z",
+  "endedAt": "2026-12-06T05:22:57.552Z",
+  "state": "failed",
+  "stages": [
+    {
+      "name": "preflight",
+      "state": "complete",
+      "startedAt": "2026-12-06T05:22:21.893Z",
+      "endedAt": "2026-12-06T05:22:21.996Z"
+    },
+    {
+      "name": "reference-art",
+      "state": "complete",
+      "startedAt": "2026-12-06T05:22:21.996Z",
+      "endedAt": "2026-12-06T05:22:54.021Z"
+    },
+    {
+      "name": "art-memory-handoff",
+      "state": "complete",
+      "startedAt": "2026-12-06T05:22:54.021Z",
+      "endedAt": "2026-12-06T05:22:57.049Z"
+    },
+    {
+      "name": "procedural-art",
+      "state": "complete",
+      "startedAt": "2026-12-06T05:22:57.050Z",
+      "endedAt": "2026-12-06T05:22:57.122Z"
+    },
+    {
+      "name": "game-visual-qa",
+      "state": "failed",
+      "startedAt": "2026-12-06T05:22:57.123Z",
+      "endedAt": "2026-12-06T05:22:57.552Z"
+    }
+  ]
+}
