@@ -1,0 +1,1704 @@
+{
+  "tag": "final2",
+  "started": "2026-12-06T23:50:29.722Z",
+  "roles": [
+    {
+      "id": "citizen",
+      "info": {
+        "off": -1,
+        "role": "Private citizen",
+        "q": 4,
+        "decision": 2,
+        "stories": 2,
+        "cap": 4,
+        "bud": 0
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Collect : Collect ballot signatures",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Build : Build local relationships",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open the Elections tab",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [],
+      "summary": {
+        "dialog": 1,
+        "navigated": 5,
+        "state-change": 1,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 4,
+        "after": 5,
+        "advanced": true
+      }
+    },
+    {
+      "id": "organizer",
+      "info": {
+        "off": -1,
+        "role": "Community organizer",
+        "q": 6,
+        "decision": 4,
+        "stories": 2,
+        "cap": 4,
+        "bud": 0
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Visit and listen (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Send a form reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on healthcare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Visit and listen (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Send a form reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Plan : Plan the next election",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Build : Build local relationships",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ask (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ask (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ask (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [],
+      "summary": {
+        "dialog": 1,
+        "state-change": 9,
+        "navigated": 5,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 6,
+        "after": 7,
+        "advanced": true
+      }
+    },
+    {
+      "id": "legislator",
+      "info": {
+        "off": 0,
+        "role": "State Representative",
+        "q": 5,
+        "decision": 5,
+        "stories": 1,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Yea",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Nay",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Present",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Follow your instincts",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Promise your vote",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Agree if they back your bill",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hide",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Everyone",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Speaker · Harold Mahoney",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Member · Raul Foster",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Member · Elena Cole",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+8k a quarter · salaries 5k · 3 quarters of payroll in the bank\n\nEach staffer adds a schedule slot and room to prepare one more bill a quarter — 5 slots and 3 bills at present. The chief of staff writes your briefing; the district office answers letters while you are "
+        }
+      ],
+      "summary": {
+        "dialog": 5,
+        "state-change": 13,
+        "navigated": 6,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 5,
+        "after": 6,
+        "advanced": true
+      }
+    },
+    {
+      "id": "senator",
+      "info": {
+        "off": 3,
+        "role": "State Senator",
+        "q": 7,
+        "decision": 6,
+        "stories": 1,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to support it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on infrastructure",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Everyone",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Majority Leader · Tamika Jablonski",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Member · Ray Novak",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Member · Avery Cole",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+10k a quarter · salaries 5k · 3 quarters of payroll in the bank\n\nEach staffer adds a schedule slot and room to prepare one more bill a quarter — 5 slots and 3 bills at present. The chief of staff writes your briefing; the district office answers letters while you are"
+        }
+      ],
+      "summary": {
+        "dialog": 4,
+        "state-change": 10,
+        "navigated": 5,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 7,
+        "after": 8,
+        "advanced": true
+      }
+    },
+    {
+      "id": "governor",
+      "info": {
+        "off": 1,
+        "role": "Governor",
+        "q": 9,
+        "decision": 5,
+        "stories": 2,
+        "cap": 4,
+        "bud": 40
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to support it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review for signature",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open the Executive tab",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Everyone",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Speaker · Noor Foster",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Member · Sam Rossi",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Minority leader · Stan Vasquez",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+40k a quarter · salaries 5k · 8 quarters of payroll in the bank\n\nEach staffer adds a schedule slot and room to prepare one more bill a quarter — 5 slots and 3 bills at present. The chief of staff writes your briefing; the district office answers letters while you are"
+        }
+      ],
+      "summary": {
+        "dialog": 4,
+        "navigated": 7,
+        "state-change": 4,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 9,
+        "after": 10,
+        "advanced": true
+      }
+    },
+    {
+      "id": "president",
+      "info": {
+        "off": 2,
+        "role": "President",
+        "q": 13,
+        "decision": 6,
+        "stories": 1,
+        "cap": 4,
+        "bud": 60
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on infrastructure",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to oppose it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open the Executive tab",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Everyone",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Speaker · Beth Hayes",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Member · Alex Osei",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Member · Rosa Reyes",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+60k a quarter · salaries 5k · 12 quarters of payroll in the bank\n\nEach staffer adds a schedule slot and room to prepare one more bill a quarter — 5 slots and 3 bills at present. The chief of staff writes your briefing; the district office answers letters while you ar"
+        }
+      ],
+      "summary": {
+        "dialog": 4,
+        "state-change": 7,
+        "navigated": 5,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 13,
+        "after": 14,
+        "advanced": true
+      }
+    },
+    {
+      "id": "former",
+      "info": {
+        "off": -1,
+        "role": "Former official",
+        "q": 15,
+        "decision": 8,
+        "stories": 2,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Read briefing",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open Elections",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [],
+      "summary": {
+        "dialog": 1,
+        "state-change": 2,
+        "navigated": 4,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 15,
+        "after": 16,
+        "advanced": true
+      }
+    }
+  ],
+  "dialogs": [
+    {
+      "role": "citizen",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "citizen",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "citizen",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "citizen",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "citizen",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "citizen",
+      "name": "profile",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "citizen",
+      "name": "profile-close",
+      "closed": true
+    },
+    {
+      "role": "organizer",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "organizer",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "organizer",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "profile",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "profile-close",
+      "closed": true
+    },
+    {
+      "role": "legislator",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "legislator",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "legislator",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "profile",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "profile-close",
+      "closed": true
+    },
+    {
+      "role": "senator",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "senator",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "senator",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "profile",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "profile-close",
+      "closed": true
+    },
+    {
+      "role": "governor",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "governor",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "governor",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "profile",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "profile-close",
+      "closed": true
+    },
+    {
+      "role": "president",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "president",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "president",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "profile",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "profile-close",
+      "closed": true
+    },
+    {
+      "role": "former",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "former",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "former",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "profile",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "profile-close",
+      "closed": true
+    }
+  ],
+  "keyboard": [
+    {
+      "role": "citizen",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "citizen",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "citizen",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "citizen",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "citizen",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "10 of 55 stops inside the view, 35 distinct"
+    },
+    {
+      "role": "citizen",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "10 of 10 inside stops had an outline or shadow"
+    },
+    {
+      "role": "citizen",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "navigated"
+    },
+    {
+      "role": "citizen",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "citizen",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "citizen",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "organizer",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "organizer",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "organizer",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "organizer",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "organizer",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "18 of 55 stops inside the view, 39 distinct"
+    },
+    {
+      "role": "organizer",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "18 of 18 inside stops had an outline or shadow"
+    },
+    {
+      "role": "organizer",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "changed the game state"
+    },
+    {
+      "role": "organizer",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "organizer",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "organizer",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "legislator",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "legislator",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "legislator",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "legislator",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "legislator",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "28 of 55 stops inside the view, 51 distinct"
+    },
+    {
+      "role": "legislator",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "28 of 28 inside stops had an outline or shadow"
+    },
+    {
+      "role": "legislator",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "changed the game state"
+    },
+    {
+      "role": "legislator",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "legislator",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "legislator",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "senator",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "senator",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "senator",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "senator",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "senator",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "22 of 55 stops inside the view, 45 distinct"
+    },
+    {
+      "role": "senator",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "22 of 22 inside stops had an outline or shadow"
+    },
+    {
+      "role": "senator",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "changed the game state"
+    },
+    {
+      "role": "senator",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "senator",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "senator",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "18 of 55 stops inside the view, 43 distinct"
+    },
+    {
+      "role": "governor",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "18 of 18 inside stops had an outline or shadow"
+    },
+    {
+      "role": "governor",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "navigated"
+    },
+    {
+      "role": "governor",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "governor",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "president",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "president",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "president",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "president",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "president",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "19 of 55 stops inside the view, 45 distinct"
+    },
+    {
+      "role": "president",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "19 of 19 inside stops had an outline or shadow"
+    },
+    {
+      "role": "president",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "changed the game state"
+    },
+    {
+      "role": "president",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "president",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "president",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "former",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "former",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "former",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "former",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "former",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "8 of 55 stops inside the view, 35 distinct"
+    },
+    {
+      "role": "former",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "8 of 8 inside stops had an outline or shadow"
+    },
+    {
+      "role": "former",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "changed the game state"
+    },
+    {
+      "role": "former",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "former",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "former",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

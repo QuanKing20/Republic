@@ -232,8 +232,6 @@ function onKey(e){if(typeof SB!=="undefined"&&SB.enabled&&SB.busy){e.preventDefa
 
 // ---- scene banners: each major screen opens with its own atmosphere (procedural art, no assets)
 // Presentation only: the office reflects the actual officeholder and existing live game values.
-function officeCommandH(ni=openI().length){const me=G.me,off=G.off,role=OFF(),room=off===2?"The White House":off===1?"Governor’s office":off===4?"House of Representatives":off===5?"United States Senate":off===3?"State Senate":off===0?"State legislature":me.cit===2?"Community organizing":"Your political journey",kind=off<0?"career":off===1||off===2?"ceremony":"office";
- return `<section class="command-office" data-office="${off}" aria-label="Your political office">${officeSceneH(off,kind,G.home.charCodeAt(0))}<div class="command-office-inner"><div class="command-identity"><div class="command-portrait">${portrait(me,170,"priority")}</div><div><small class="command-kicker">${esc(room)} · ${esc(dt())}</small><h2>${esc(me.nm)}</h2><p>${esc(role)} · ${esc(sn(G.home))}</p><small class="command-aff">${PB(me.p)} ${me.aff==="I"?"Independent":esc(PN(me.p))}</small></div></div><div class="command-brief"><div class="command-stat" data-office-attention><small>Matters awaiting attention</small><strong>${ni}</strong><p>${ni?"Review the matters on your desk and in Stories.":"Your desk is clear for now."}</p></div></div></div></section>`}
 function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;const me=G.me,lv=G.off==2?"federal":G.off==1?"state":"";
  switch(tab){
   case"Office":return""; // the Office screen renders its own command header

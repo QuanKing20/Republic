@@ -55,7 +55,7 @@ async function portraitProof(page,screenshot,selector){
     const before=await page.evaluate(()=>saveText());
     const ribbon=await page.evaluate(()=>{
      const r=document.querySelector(".dossier-ribbon"),box=r.getBoundingClientRect(),metrics=[...r.querySelectorAll("[data-metric]")].map(e=>({key:e.dataset.metric,value:e.querySelector(".dossier-value").textContent,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,tooltip:e.getAttribute("data-t")}));
-     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:{[pwJob()?"appr":"nid"]:(pwJob()?appr():Math.round(pwNid()))+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
+     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:pwJob()?{appr:appr()+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"}:{nid:Math.round(pwNid())+"%",slots:G.cap+" / "+slotMax(),org:String(oo().org),allies:String(ooStand().al),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
     });
     assert.equal(ribbon.metrics.length,5);
     assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),ribbon.expected);
@@ -71,15 +71,15 @@ async function portraitProof(page,screenshot,selector){
     await page.getByRole("dialog",{name:"How to Play"}).getByRole("button",{name:"Close",exact:true}).click();
     assert.equal(await page.evaluate(()=>saveText()),before,"ribbon guide mutated game state");
     await page.evaluate(()=>{document.activeElement?.blur();window.tipHide?.()});await page.mouse.move(0,0);
-    const header=page.locator(".command-office");await header.waitFor();
-    await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
+    const header=page.locator(".office-head");await header.waitFor();
+    await page.locator(".office-head-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
     const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}
-    const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),attention:openI().length,bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
-    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.deepEqual(d.stats,[String(d.attention)],"Office should show only the live attention metric");assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
+    const d=await page.evaluate(()=>{const e=document.querySelector(".office-head"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h1").textContent,attention:officeWork().total,deskCount:+(document.querySelector(".office-count")?.textContent||0),repeatedCount:(e.innerText.match(/waiting/g)||[]).length,bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".office-head-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
+    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.deskCount,d.attention,"the desk badge is the only live count");assert.equal(d.repeatedCount,0,"the identity header must not repeat the desk count");assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
     await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon});
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
-   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".office-head .scene-paint")&&!document.querySelector(".office-head svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
    // Controlled presentation review of the owner-prioritized legacy screens.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render();scrollTo(0,0)});
    const beforeStories=await page.evaluate(()=>saveText());

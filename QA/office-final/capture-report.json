@@ -1,0 +1,529 @@
+{
+ "tag": "final",
+ "seed": 21,
+ "portrait": -40,
+ "generated": "2026-12-06T23:49:56.186Z",
+ "roles": [
+  {
+   "id": "citizen",
+   "label": "Private citizen (natural start)"
+  },
+  {
+   "id": "organizer",
+   "label": "Community organizer (natural start)"
+  },
+  {
+   "id": "legislator",
+   "label": "State representative (natural start)"
+  },
+  {
+   "id": "senator",
+   "label": "State senator"
+  },
+  {
+   "id": "governor",
+   "label": "Governor (controlled scenario)"
+  },
+  {
+   "id": "president",
+   "label": "President (controlled scenario)"
+  },
+  {
+   "id": "former",
+   "label": "Former officeholder (controlled scenario)"
+  }
+ ],
+ "captures": [
+  {
+   "role": "citizen",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "citizen",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "citizen",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "citizen",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "citizen",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "citizen",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "citizen",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "organizer",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "organizer",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "organizer",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "organizer",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "organizer",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 321,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "organizer",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "organizer",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "legislator",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "legislator",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "legislator",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "legislator",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "legislator",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "legislator",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "legislator",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "senator",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "senator",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "senator",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "senator",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "senator",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "senator",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "senator",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "governor",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "governor",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "governor",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "governor",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "governor",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "governor",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "governor",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "president",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "president",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "president",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "president",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "president",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "president",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "president",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "former",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "former",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "former",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "former",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "former",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "former",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  },
+  {
+   "role": "former",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "underBar": 0
+  }
+ ],
+ "errors": []
+}
