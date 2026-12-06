@@ -2,6 +2,12 @@
 
 Use this guide when changing a player-facing screen. Republic shares its typography, interaction conventions, and responsive shell across the game. Each institution has its own work, vocabulary, and visual focus.
 
+## Start from the painted build
+
+The visual reference is the painted game in [Office PR #132](https://github.com/QuanKing20/Republic/pull/132), pinned for this rollout at `37604662f65113d80c6ee315365701a4f619e3eb`. Capture both sides on that graphics lineage. The legacy main branch uses different portraits, banner art, and institutional layouts.
+
+Keep the painted Office identity, the campaign and Press editorial compositions, and the institutional report headers. Share the spacing, type scale and shell behavior. Retain each screen's own artwork, content order, and focal point. Browser evidence records the scene asset and selected identity portrait as well as geometry.
+
 ## Start with the player's task
 
 Write down what the player needs to know and what they can do in the current state. Review the opening view from a new career and a late career whenever the screen serves both. Give the strongest emphasis to a legal, relevant action or to the evidence the player needs to decide. Use the same action label wherever the action has the same consequence. State a material cost, deadline, or eligibility condition beside the action. Keep legal and campaign eligibility separate.

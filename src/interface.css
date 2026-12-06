@@ -22,14 +22,14 @@ html:has(.shell) {
 }
 
 /* The common scene gives each screen an identity while keeping its work in view. */
-.shell main.view > .scene {
+.shell main.view > .scene:not(.editorial-hero) {
   isolation: isolate;
   min-block-size: 0;
   margin-block-end: var(--interface-section-gap);
   border-color: var(--interface-scene-border);
 }
 
-.shell main.view > .scene > .cap {
+.shell main.view > .scene:not(.editorial-hero) > .cap {
   align-items: center;
   min-block-size: 116px;
   padding: var(--s4) var(--interface-gutter);
@@ -37,26 +37,26 @@ html:has(.shell) {
   background: linear-gradient(90deg, #0e151ef5, #0e151edb 36%, #0e151ea8 55%, #0e151e23 82%);
 }
 
-.shell main.view > .scene > .cap > div:first-child { min-inline-size: 0; }
-.shell main.view > .scene > .cap h2 {
+.shell main.view > .scene:not(.editorial-hero) > .cap > div:first-child { min-inline-size: 0; }
+.shell main.view > .scene:not(.editorial-hero) > .cap h2 {
   color: var(--interface-scene-title);
   font: 600 calc(clamp(24px, 2.5vw, 36px) * var(--ts)) / 1.09 var(--serif);
   overflow-wrap: anywhere;
 }
-.shell main.view > .scene > .cap p {
+.shell main.view > .scene:not(.editorial-hero) > .cap p {
   color: var(--interface-scene-copy);
   font-size: calc(14px * var(--ts));
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.shell main.view > .scene > .cap small { letter-spacing: .08em; overflow-wrap: anywhere; }
+.shell main.view > .scene:not(.editorial-hero) > .cap small { letter-spacing: .08em; overflow-wrap: anywhere; }
 
 /* Career and executive rooms have more room for identity and institutional art. */
-.shell main.view > .scene:is([data-k="office"], [data-k="career"], [data-k="hq"], [data-k="ceremony"]) > .cap {
+.shell main.view > .scene:not(.editorial-hero):is([data-k="office"], [data-k="career"], [data-k="hq"], [data-k="ceremony"]) > .cap {
   min-block-size: 164px;
 }
 
-.shell main.view > .scene .who2 > .pt {
+.shell main.view > .scene:not(.editorial-hero) .who2 > .pt {
   inline-size: 88px;
   block-size: auto;
   aspect-ratio: 5 / 6;
@@ -80,13 +80,13 @@ html:has(.shell) {
     --interface-command-clearance: 162px;
   }
 
-  .shell main.view > .scene > .cap {
+  .shell main.view > .scene:not(.editorial-hero) > .cap {
     padding: var(--s3);
     gap: var(--s2);
     background: linear-gradient(95deg, #0e151eea, #0e151ed9 63%, #0e151e8c);
   }
 
-  .shell main.view > .scene .who2 > .pt { inline-size: 54px; }
+  .shell main.view > .scene:not(.editorial-hero) .who2 > .pt { inline-size: 54px; }
 
   #bar.cmd {
     flex-wrap: wrap;
@@ -111,28 +111,16 @@ html:has(.shell) {
   }
 }
 
-/* Legacy status strip uses its own wrapping until the dossier ribbon is integrated. */
-@media (max-width: 700px) {
-  .shell .top:not(.dossier-ribbon) {
-    display: grid;
-    gap: var(--s2);
-    padding: var(--s2) var(--interface-gutter);
-  }
-  .shell .top:not(.dossier-ribbon) .who > div { min-inline-size: 0; }
-  .shell .top:not(.dossier-ribbon) .who h2 { white-space: normal; overflow-wrap: anywhere; }
-  .shell .top:not(.dossier-ribbon) .chips {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s1);
-    margin-inline-start: 0;
-  }
-  .shell .top:not(.dossier-ribbon) .chip {
-    min-inline-size: 0;
-    padding-inline: var(--s1);
-    justify-content: center;
-    overflow-wrap: anywhere;
-  }
-  .shell .top:not(.dossier-ribbon) .chip > svg { flex: none; }
+/* Preserve the painted editorial and report layouts and scale their own type. */
+.shell main.view > .editorial-hero .scene-heading h2 {
+  font-size: calc(clamp(25px, 3vw, 41px) * var(--ts));
+}
+.shell main.view .report-hero .report-hero-heading h2 {
+  font-size: calc(clamp(24px, 3vw, 36px) * var(--ts));
+}
+.shell main.view :is(.editorial-hero .scene-heading, .report-hero .report-hero-heading) p {
+  font-size: calc(14px * var(--ts));
+  overflow-wrap: anywhere;
 }
 
 /* Fact rows can stack without compressing a label into its value. */

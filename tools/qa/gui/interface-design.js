@@ -18,7 +18,9 @@ const configurations = [
   { id: "narrow", width: 320, height: 844, text: 100 },
   { id: "text200", width: 1440, height: 900, text: 200 }
 ];
-const examples = new Set(["Office", "Elections", "Legislature", "Draft", "Economy", "News"]);
+const examples = new Set(["Office", "Elections", "Legislature", "Draft", "Economy", "News", "State"]);
+
+const paintedExamples = new Set(["Office", "Elections", "Economy", "State", "News"]);
 
 async function inspect(page) {
   return page.evaluate(async () => {
@@ -26,20 +28,26 @@ async function inspect(page) {
     const view = document.querySelector("main.view"), scene = view.querySelector(":scope > .scene");
     const caption = scene?.querySelector(".cap");
     const title = caption?.querySelector("h2") ?? view.querySelector("h1,h2,h3");
-    const bar = document.querySelector("#bar"), status = document.querySelector(".shell .top");
+    const report = view.querySelector(".report-hero");
+    const bar = document.querySelector("#bar");
+    const artwork = await Promise.all([...view.querySelectorAll("img.scene-paint, img.view-stage")].map(async img => {
+      await img.decode();
+      return { scene: img.dataset.scene, src: img.getAttribute("src"), decoded: img.naturalWidth > 0 };
+    }));
+    const identityPortrait = view.querySelector(".office-head-portrait img, .campaign-hero-portrait img");
+    if (identityPortrait) await identityPortrait.decode();
     const r = el => el.getBoundingClientRect(), outside = (child, parent) => Math.max(0, child.right - parent.right, parent.left - child.left);
     return {
       screen: tab,
       title: title.textContent,
       sharedScene: Boolean(caption),
+      scalesHeading: Boolean(caption || report),
+      artwork,
+      identityPortrait: identityPortrait?.getAttribute("src") ?? null,
       sceneKind: scene?.dataset.k ?? null,
       titleFont: parseFloat(getComputedStyle(title).fontSize),
       sceneHeight: scene ? Math.round(r(scene).height) : null,
       sceneOverflow: Math.ceil(outside(r(title), r(caption ?? view))),
-      statusTitleCovered: Boolean(status && !status.classList.contains("dossier-ribbon") && (() => {
-        const name = r(status.querySelector(".who h2")), chips = r(status.querySelector(".chips"));
-        return name.right > chips.left && name.left < chips.right && name.bottom > chips.top && name.top < chips.bottom;
-      })()),
       commandClearance: parseFloat(getComputedStyle(document.querySelector(".shell > .main")).paddingBottom),
       viewOverflow: Math.max(0, view.scrollWidth - view.clientWidth),
       documentOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
@@ -107,11 +115,13 @@ async function run() {
     for (const row of rows) {
       const label = row.viewport + " " + row.screen;
       if (row.sharedScene) assert.ok(row.sceneOverflow <= 1, label + " heading overflows");
-      assert.ok(!row.statusTitleCovered, label + " status chips cover the player name");
+      assert.ok(row.artwork.every(image => image.decoded), label + " has a broken scene");
+      if (paintedExamples.has(row.screen)) assert.ok(row.artwork.length, label + " lost its painted artwork");
+      if (["Office", "Elections"].includes(row.screen)) assert.match(row.identityPortrait ?? "", /^assets\/portraits\//, label + " lost its curated portrait");
       assert.ok(row.barOverflow <= 1 && row.barTargets.every(t => t.outside <= 1 && t.height >= 44), label + " command targets are clipped or undersized");
       assert.ok(row.commandClearance >= row.barHeight, label + " command bar exceeds the reserved space");
     }
-    for (const row of rows.filter(r => r.text === 200 && r.sharedScene)) {
+    for (const row of rows.filter(r => r.text === 200 && r.scalesHeading)) {
       const desktop = rows.find(r => r.viewport === "desktop" && r.screen === row.screen);
       assert.ok(row.titleFont >= 2 * desktop.titleFont - .1, row.screen + " heading failed 200% text scaling");
     }
@@ -120,6 +130,10 @@ async function run() {
     for (const row of rows) {
       const before = baseline.rows.find(previous => previous.viewport === row.viewport && previous.screen === row.screen);
       const label = row.viewport + " " + row.screen;
+      if (before) {
+        assert.deepEqual(row.artwork, before.artwork, label + " changed the painted scene");
+        assert.equal(row.identityPortrait, before.identityPortrait, label + " changed the character portrait");
+      }
       assert.ok(row.viewOverflow <= Math.max(1, before?.viewOverflow ?? 0), label + " introduced view overflow");
       assert.ok(row.documentOverflow <= Math.max(1, before?.documentOverflow ?? 0), label + " introduced page overflow");
     }
