@@ -1,7 +1,7 @@
 "use strict";
 // Local background supervisor. No task scheduler installation, no external listener, no process killing.
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process");
-const {parse}=require("./local-vision-playtest");
+const {parse,requireExactRuntime}=require("./local-vision-playtest");
 const root=process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa");
 const pointer=path.join(root,"latest.json");
 function latest(){try{return JSON.parse(fs.readFileSync(pointer,"utf8"))}catch{return null}}
@@ -14,6 +14,7 @@ async function main(args){
  if(cmd==="start"){
   const opts=args.length?args:["--steps=100"];const parsed=parse(opts);
   if(parsed.selfTest||parsed.headed)throw Error("Background start only supports headless runs.");
+  requireExactRuntime(parsed.expectRevision);
   const lock=path.join(root,"starting.lock");
   const guard=fs.openSync(lock,"wx");
   try{
