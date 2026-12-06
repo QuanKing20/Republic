@@ -560,5 +560,18 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .onept{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 2px;padding:12px 14px;border:1px dashed #33445f;border-radius:10px;background:#0f1722}
 .onept b{font:700 26px/1.1 Georgia,serif;color:#f1e7c6}
 .onept small.m{font-size:12.5px;line-height:1.4}
+.career-brief{padding:0;overflow:hidden;border:1px solid #586473;background:#19242e;color:#e9e1d2}
+.career-brief-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,auto);gap:16px;padding:18px 20px;background:linear-gradient(120deg,#243644,#17232d);border-bottom:1px solid #485866}
+.career-brief-head h3{font:600 25px/1.2 var(--serif);letter-spacing:0;text-transform:none;color:#f0e4cc;margin:5px 0}
+.career-brief-head p{font-size:13px;color:#d0d8df;margin:4px 0;line-height:1.5}
+.career-brief-stat{display:grid;align-content:center;text-align:right;gap:2px}
+.career-brief-stat b{font:600 20px var(--serif);color:#e8c78c}
+.career-brief-stat small{font-size:11px;color:#c3cdd6}
+.career-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:4px 18px 12px}
+.career-task{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #41515d}
+.career-task b{display:block;font-size:14px;color:#f0e4cc}
+.career-task small{display:block;font-size:12px;color:#cbd4db;line-height:1.45;margin-top:3px}
+.career-task button{flex-shrink:0;min-height:36px;max-width:45%;white-space:normal}
+@media(max-width:760px){.career-tasks{grid-template-columns:1fr}.career-brief-head{padding:13px;gap:10px}.career-brief-head h3{font-size:21px}.career-task{gap:8px}}
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
