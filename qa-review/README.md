@@ -23,3 +23,4 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 002 | 1,299 historical QA screenshots, provenance scope | `build-batch-002.js` |
 | 003 | 26 unreconciled branches, against the current alpha | `build-batch-003.js` |
 | 004 | the 204 current functions whose file changed after the ledger snapshot (ledger blob read, current file read through its diff) | `build-batch-004.js` |
+| 005 | tools/qa/lab/props.js (44) and tools/qa/gui/visual-style-gate.js (37), both read in full | `build-batch-005.js` |

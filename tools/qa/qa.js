@@ -12,7 +12,8 @@ const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require(".
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
-const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const [k, v] = a.slice(2).split("="); return [k, v === undefined ? true : v]; }));
+// an option value is everything after the FIRST "=": a JSON replay or a path may contain more of them
+const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const i = a.indexOf("="), k = i < 0 ? a.slice(2) : a.slice(2, i); return [k, i < 0 ? true : a.slice(i + 1)]; }));
 const commit = (() => { try { return cp.execSync("git rev-parse --short HEAD", { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return "unknown"; } })();
 const known = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "known-issues.json"), "utf8")).issues; } catch (e) { return []; } })();
 const MATRIX = [["OH", "D"], ["TX", "R"], ["NE", "D"], ["CA", "R"], ["VT", "D"], ["FL", "R"], ["NH", "R"], ["WA", "D"], ["KY", "R"], ["NY", "D"]];
@@ -182,7 +183,7 @@ function exitCode(rep) { return failing(rep.findings) ? 1 : 0; }
     process.exit(0);
   }
   else if (cmd === "props") { // property-based testing: qa.js props [--runs=N] [--seed=N] [--only=id,id] [--record] [--replay='{"prop":..,"value":..}']
-    if (opt.replay) { const c = JSON.parse(opt.replay), p = PR.PROPS.find(x => x.id === c.prop); if (!p) { say("unknown property; available: " + PR.PROPS.map(x => x.id).join(", ")); process.exit(2); } const why = p.test(c.value); say(why ? "FAILS: " + why : "holds (the defect is not reproduced)"); process.exit(why ? 1 : 0); }
+    if (opt.replay || opt["replay-b64"]) { let c; try { c = JSON.parse(opt["replay-b64"] ? Buffer.from(String(opt["replay-b64"]), "base64url").toString("utf8") : opt.replay); } catch (e) { say("the replay is not valid JSON (" + e.message + "). Use --replay-b64=<base64url of the JSON>, which survives any shell quoting."); process.exit(2); } const p = PR.PROPS.find(x => x.id === c.prop); if (!p) { say("unknown property; available: " + PR.PROPS.map(x => x.id).join(", ")); process.exit(2); } const why = p.test(c.value); say(why ? "FAILS: " + why : "holds (the defect is not reproduced)"); process.exit(why ? 1 : 0); }
     const seed = +opt.seed || (Date.now() % 9973); say(`Properties (seed ${seed}; rerun with --seed=${seed} to get the same inputs):`);
     const r = PR.runAll({ runs: +opt.runs || 20, seed, only: opt.only ? opt.only.split(",") : undefined, record: !!opt.record, say }); for (const f of r.findings) say(`\n${f.sev} ${f.check}\n  ${f.actual}\n  repro: ${f.repro}`);
     say(r.findings.length ? `\n${r.findings.length} property failure(s)${opt.record ? " saved to tools/qa/corpus/props.json" : " (add --record to keep them as permanent regression cases)"}.` : `\nall properties hold (${r.corpus} saved cases also replayed).`); process.exit(r.findings.length ? 1 : 0);

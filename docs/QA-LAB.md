@@ -209,3 +209,8 @@ Reading the 204 functions whose files changed after the ledger snapshot found fo
 * Provenance capture without git reported `commit: "unknown"` and `dirty: 0` (a clean checkout). It now reports dirty and `gitUnavailable`.
 * Two assertions that could not fail (`net0 !== undefined`, `y >= 0`) were replaced by real ones.
 Tests: `tests/qa-fail-on.test.js`, `tests/qa-provenance-scope.test.js`.
+
+Batch 005 (props.js, visual-style-gate.js) found three more:
+* The property engine's replay command removed every apostrophe from the counterexample and put raw JSON in single quotes (not quoting in cmd.exe or PowerShell), and `qa.js` split every option at every `=`, so the generator's own name `<img src=x onerror=alert(1)>` crashed the replay with a JSON parse error. The command is now `--replay-b64=<base64url>`; options split at the first `=` only (`tests/qa-props-replay-cmd.test.js`).
+* Shrinking compared failures by the leading word, and every exception starts with "exception:", so a shrunk input could throw a different, unrelated exception and be reported as the counterexample. Exceptions now compare by the start of their text.
+* The art gate's final `every(r => r.pass)` was vacuously true for an empty list; it now first asserts the four required environments were rated. Its decision functions are pinned by `tests/qa-style-gate.test.js`.

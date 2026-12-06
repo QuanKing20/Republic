@@ -70,6 +70,7 @@ async function run(){
  }
  report.repairQueue=report.vision.filter(r=>!r.pass).map(r=>({key:r.key,sha256:r.sha256,action:"regenerate-environment-and-retest",instructions:"Preserve existing portraits and career identities. Replace only this environmental illustration. Match the original painted portrait materials, understated palette, credible contemporary political room, natural directional light and textured rendering. No people, labels, statistics, icons or baked UI.",evidence:r.ratings.map(x=>x.reason),scores:r.scores}));
  fs.writeFileSync(path.join(OUT,"repair-queue.json"),JSON.stringify(report.repairQueue,null,2)+"\n");
+ assert.equal(report.vision.length,required.length,"Every required environment must have been rated; an empty list would pass `every` vacuously");
  assert.ok(report.vision.every(r=>r.pass),"One or more painted assets failed the style gate");
  report.status="calibrated-vision-pass";
  }catch(e){report.error=String(e);process.exitCode=1}
