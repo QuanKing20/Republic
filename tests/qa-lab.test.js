@@ -27,7 +27,9 @@ test("resources: the budget gives way to other programs, low RAM and portrait ge
   const gpu = R.budget({ ...base, portrait: { running: true, processes: ["python gen.py"], gpuApps: [] } }); assert.equal(gpu.workers, 3); assert.match(gpu.why.join(), /portrait/); assert.equal(gpu.niceness, "low");
   assert.equal(R.budget({ ...base, gpu: { name: "x", util: 80, usedMB: 1, totalMB: 2, apps: [] } }).workers, 3, "a busy GPU alone also limits workers");
   assert.equal(R.budget({ ...base, freeMB: 500 }).pause, true);
-  assert.equal(R.budget({ ...base, cores: 1, load: 0.99, freeMB: 100 }).workers, 1, "never fewer than one worker");
+  assert.equal(R.budget({ ...base, cores: 1, load: 0.99, freeMB: 100 }).workers, 0, "no worker when reserve cannot be preserved");
+  assert.equal(R.budget({ ...base, freeMB: 2000 }).pause, true, "reserve includes the next worker footprint");
+  assert.equal(R.budget({ ...base, freeMB: 2200 }, {own:2}).workers, 3, "active workers already consume memory outside free RAM");
   assert.equal(R.budget(base, { want: 2 }).workers, 2);
   // our own workers must not be mistaken for outside load
   assert.equal(R.budget({ ...base, load: 0.6 }, { own: 5 }).workers, 7);
@@ -196,4 +198,13 @@ test("reload equivalence: a controlled partial copy of the player as governor is
   const bad = RL.compare({ g }, 3);
   assert.ok(bad.atLoad.paths > 10, "relinking the copy adds the player's fields: " + bad.atLoad.paths);
   assert.match(RL.lines(bad).join("\n"), /stored fields differ from the save just written/);
+});
+
+
+test("pool: exhausted resource budget never launches undispatched jobs after pause timeout", async () => {
+  const {runPool}=require("../tools/qa/pool");
+  const jobs=[{kind:"must-not-launch-1"},{kind:"must-not-launch-2"}];
+  let writes=0,done=0;
+  const result=await runPool(jobs,{jobs:()=>({workers:0,pause:true,why:["RAM"]}),pauseTimeoutMs:0,store:{put(){writes++}},onDone(){done++}});
+  assert.equal(result.length,2);assert.ok(result.every(r=>!r.ok&&r.deferred));assert.equal(writes,0);assert.equal(done,2);
 });
