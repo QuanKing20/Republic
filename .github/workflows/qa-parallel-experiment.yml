@@ -81,6 +81,7 @@ jobs:
       - name: Execute the ordinary quick plan
         run: node tools/qa/qa.js quick --jobs=3 --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/pilot-serial
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: pilot-serial-${{ github.run_attempt }}
           path: qa-report/pilot-serial/report.json

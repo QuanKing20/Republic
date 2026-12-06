@@ -60,7 +60,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with: {node-version: "${{ needs.plan.outputs.node_version }}"}
+        with:
+          node-version: ${{ needs.plan.outputs.node_version }}
       - name: Execute assigned cases from the existing full plan
         run: node tools/qa/qa.js full --career-shard=${{ matrix.shard }}/4 --jobs=3 --no-gpu-check --out=qa-report/integration-shard
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -78,7 +79,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with: {node-version: "${{ needs.plan.outputs.node_version }}"}
+        with:
+          node-version: ${{ needs.plan.outputs.node_version }}
       - name: Verify existing partition and exact assembly contracts
         run: node --test tests/qa-shards.test.js tests/integration-shards.test.js
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
