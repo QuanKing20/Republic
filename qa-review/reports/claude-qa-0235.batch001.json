@@ -1,0 +1,23 @@
+{
+ "packet": "claude-qa-0235",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "8ccfe803eca7c0f0fa1774c890cca8466a87e3ff57127a686b4752d7bd080f34",
+   "body": "0036249b5b77d2012cdfcc98e7280495c2520a2fc784b202064f14fc70eb258b",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "FNV-1a style hash of the joined arguments mapped to [0,1) for deterministic strategy choices (no Math.random). It has zero calls in the V8 coverage of the 892-test npm test run. Read in full, no defect."
+  }
+ ]
+}

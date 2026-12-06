@@ -1,0 +1,18 @@
+{
+ "packet": "claude-qa-0091",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "6c2bb31d279bf371ba5477d4605cef2e0e9004c3c3051bc63cf0e8e8c06b47cb",
+   "body": "159c888f088322aba813656314a7c6144a752a0a9300054c8a258cda9e8d8f56",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.check === \"static.launcher\": pure expression over its argument, no I/O, no shared state. It has zero calls in the V8 coverage of the 892-test npm test run because the surrounding assertion expects an empty list (the test's expected value is [] or a negated .some), so the callback is only reached if the check regresses. Read in full with the assertion that uses it; the assertion is meaningful because the producer is exercised elsewhere in the same file."
+  }
+ ]
+}

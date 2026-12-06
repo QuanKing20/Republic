@@ -1,0 +1,17 @@
+{
+ "packet": "claude-qa-0008",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "ff689083ec9792dae23f52eb699b8cc63b47daa30bc144c73685c083259f4f33",
+   "body": "1e5e092302dc2e1c92d5bb4148594aef692b096b22a582b59f26ff2c281ccb7f",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check + \": \" + f.actual.slice(0, 120): pure expression over its argument, no I/O, no shared state. It has zero calls in the V8 coverage of the 892-test npm test run because the surrounding assertion expects an empty list (the test's expected value is [] or a negated .some), so the callback is only reached if the check regresses. Read in full with the assertion that uses it; the assertion is meaningful because the producer is exercised elsewhere in the same file."
+  }
+ ]
+}

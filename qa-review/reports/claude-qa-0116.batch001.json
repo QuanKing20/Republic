@@ -1,0 +1,57 @@
+{
+ "packet": "claude-qa-0116",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "7efe3bd9b3c516b27f18342ee390856355dbf5909d0c71007605bd5c3dea8226",
+   "body": "736511e795034a31855c606278c77cac70a465fe2153a736142ecfb55eaebfcd",
+   "contextBlobs": [
+    "7d0227c1cda747b5fc55efec8def01fcf85d8cea",
+    "98af9301f21b8aa03dbb2386d15b6a80b295cf94"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Runs git with an argument array via execFileSync (no shell), cwd ROOT, trimmed output; stderr is piped, so a failing git raises with its message. No injection surface. Not executed by tests; read in full."
+  },
+  {
+   "key": "20427fb39666c3663c35fef7ff1bb7d011c8b27d6bf442b0cdede041ab359d3b",
+   "body": "5d457500f25df84cfbf46fe038aac3aba7f6cf5a00e74ab4ea2b25fd9e467f9c",
+   "contextBlobs": [
+    "7d0227c1cda747b5fc55efec8def01fcf85d8cea",
+    "98af9301f21b8aa03dbb2386d15b6a80b295cf94"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Atomic status write: temp file named with the process id then renameSync over latest.json, so a reader never sees a half-written file; concurrent writers use different temp names. Not executed by tests; read in full."
+  },
+  {
+   "key": "f6f297ddee81fce15beff22be1c093654a1fc5eec42b9ee127ac5d39b467f517",
+   "body": "3a0bd40d478daee087a2784bc4994023c8aa4a5a8f6b5e3516dbeb80351d92bd",
+   "contextBlobs": [
+    "7d0227c1cda747b5fc55efec8def01fcf85d8cea",
+    "98af9301f21b8aa03dbb2386d15b6a80b295cf94"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Accepts a QA report only if its mode matches, its provenance commit equals the run's commit, it was not built on a dirty tree, it started no earlier than this run (1 s slack) and PV.staleness says the provenance is current (which, since TOOL_VERSION 4, also covers assets and tests). Any read or parse error returns false, i.e. refuses publication. Not executed by tests; read in full."
+  },
+  {
+   "key": "8ca4a3c40d8db7eeb1a6c9f06c6134fe4d88044e70788fb283340cfe52ede5d0",
+   "body": "a2bb1fb572d9d54f23cd36e6c1464640bd20a8dc2712acc1a04e245afbd79c41",
+   "contextBlobs": [
+    "7d0227c1cda747b5fc55efec8def01fcf85d8cea",
+    "98af9301f21b8aa03dbb2386d15b6a80b295cf94"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Runs each stage with spawnSync, shell:false, stdio inherited; a spawn error rethrows, and a signal or null status is an error (interrupted), so a killed child cannot be read as success. Not executed by tests; read in full."
+  },
+  {
+   "key": "31f8d527d3431cbc6600671c4540e99dfd7edb94c77d5334eb26c650be350336",
+   "body": "d549c1cde3c47c163197c61ffbf73b1b92b66edda421f2733c5204352e3c4bf1",
+   "contextBlobs": [
+    "7d0227c1cda747b5fc55efec8def01fcf85d8cea",
+    "98af9301f21b8aa03dbb2386d15b6a80b295cf94"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Read in full: status/plan modes start nothing; a real run requires a clean tracked tree, takes an atomic lock directory (mkdir) that the finally block always removes, re-checks HEAD and cleanliness before every stage, honours a PAUSE file, refuses to start a stage below 2 GB free RAM or while the GPU is above 25% or a portrait job is running (art, qa-full, qa-long), and refuses to publish without a fresh report from this run. Exit codes: 0 complete, 1 findings, 3 paused, 2 error. Not executed by tests (needs a Windows portrait environment for some modes). No defect found; the free-memory check uses os.freemem(), which on Linux excludes reclaimable cache and can be conservative."
+  }
+ ]
+}

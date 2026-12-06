@@ -1,0 +1,16 @@
+{
+ "packet": "claude-qa-0193",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "a11e2a0481dcff33c3bd90eefb55be05742cd26b517ae0fc53338989d02ebf4f",
+   "body": "a84c8724b852d9c06f57cb0aa3742e51f43531f5c4002c7106ab9b28850e23a5",
+   "contextBlobs": [
+    "68afda9662b682a2945bb06e7314ed61a9ef82b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => ({ career: c.join(\"/\"), ...x }): formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

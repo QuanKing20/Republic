@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0311",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "e0ebc4f27f63531417a9c1578aa3852a26fb1ca61ae5184c118d9f6db64581f2",
+   "sha": "43d1a807b61b924101043e8fbed42d58f76cf7b4",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "needs-evidence",
+   "evidence": "Against current alpha fa3bf1b: 13 commit(s) not patch-equivalent, 0 equivalent. 13 commits not patch-equivalent in alpha; same saveui result as freebuff/citizen-path. The 14 changed src files were not read.",
+   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+  }
+ ]
+}

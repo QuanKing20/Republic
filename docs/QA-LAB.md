@@ -193,3 +193,10 @@ Reading: the promise discipline moves 3 more careers to the presidency and 0.9 r
 
 Read `docs/research/dependency-exposure.md`. In short: the seven OSV matches of PR #97 (80 advisory/package pairs) are reviewed one by one in `tools/qa/data/dependency-exposure.json`; `node tools/qa/dependency-exposure.js --osv=<osv.json>` fails on an unreviewed advisory, on a vulnerable API that appears in the code, on an unpinned model download or an unsafe loader. Evidence provenance now covers shipped art, test sources and lock files and reads binaries as bytes. The resumable job cache verifies the stored job and never shares a temporary file. QA browser tools are exact `devDependencies` with a lockfile (`npm ci --ignore-scripts`). `tools/qa/lab/save-storage-ui.js --browser=firefox|webkit` runs the IndexedDB end-to-end test in the other engines (`cross-browser-storage.yml`); `dependency-compat.yml` measures whether the patched libraries change the style gate's numbers.
 
+
+## Round 10: review delivery, security scanning and browser lifecycle (issue #65)
+* **Review packets without artifact downloads:** `tools/qa/review-packets.js` and the `review-packets-export` workflow (see `qa-review/README.md`).
+* **Function execution evidence:** `tools/qa/review-coverage.js` maps V8 coverage (`NODE_V8_COVERAGE=dir npm test`) onto review tasks. It is a priority signal, never a review decision.
+* **Security:** `.github/workflows/codeql.yml` (JavaScript and Python, pinned action, results printed to the job log by `tools/qa/sarif-summary.js`) and `tools/qa/secret-scan.js` (tracked files on every change, full history weekly).
+* **Cross-browser career lifecycle:** `tools/qa/lab/cross-browser-career.js` (wizard, save, export, import, reload, corrupted saves, migrations) in `cross-browser-storage.yml` on Chromium (file and http), Firefox and WebKit.
+* **Legacy tool census:** `tools/qa/data/legacy-tool-census.json`: 31 unreferenced tools were run once; 21 fail on the old opening screens.

@@ -1,0 +1,17 @@
+{
+ "packet": "claude-qa-0061",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "c69762afa4baea6f6e2e8ed5bf5f0f9f93b14070eec7c5bb664039f9f8523df8",
+   "body": "e8911c419ac73c1aa881ae5fccee6a0ae5bbb8f9ac4dd65318d031483a6d1e46",
+   "contextBlobs": [
+    "67b34ded656020b1de212db21960830212d46f8e"
+   ],
+   "disposition": "improvement",
+   "evidence": "`sx` in tests/m9.test.js is declared but the file has no call site `sx(` (0 matches), so it can never run: (g, code) => g.run(`(()=>{const s=G.sx.st.find(x=>x.open&&x.k=='${code.k}');return ${code.f}})()`). Dead test helper; removing it changes no test.",
+   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+  }
+ ]
+}

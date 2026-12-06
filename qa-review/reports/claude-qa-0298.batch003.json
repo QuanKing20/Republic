@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0298",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "c5da2665e0b61985a8e791e1997585b2741a54576720ae247c7d1427d17990e2",
+   "sha": "0af0fe7b51ec77b052e0aecb0aea4cc3400ae7a9",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "needs-evidence",
+   "evidence": "Against current alpha fa3bf1b: 11 commit(s) not patch-equivalent, 0 equivalent. 11 commits not patch-equivalent in alpha (benchmark reports and an early save-store.js). Alpha's storage path is verified behaviorally in three browser engines; the benchmark data and the early variants were not inspected.",
+   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+  }
+ ]
+}

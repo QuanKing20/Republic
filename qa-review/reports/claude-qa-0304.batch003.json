@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0304",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "914ba4cfa7b7466ecaf1daa42564624f798372e2931b18278e5fb7d9e904041f",
+   "sha": "6a0f04bd9ddd2edd381508fadb0599f69cc8cbf1",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 6 commit(s) not patch-equivalent, 0 equivalent. Subset of claude/career-hub history (merged into it). Its tests/long-career.test.js passes against alpha (reload equivalence at 200 quarters), tests/integrity.test.js and tests/road.test.js fail for the reasons recorded under claude/career-hub (cmHeal, roadOf absent).",
+   "nextAction": "Same port as claude/career-hub; no separate work."
+  }
+ ]
+}

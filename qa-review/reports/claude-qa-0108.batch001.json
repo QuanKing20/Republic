@@ -1,0 +1,43 @@
+{
+ "packet": "claude-qa-0108",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "93cf38fccad1e179bfe4461b37c6daaae88fb8a49d8c8896439c82e70d8f5513",
+   "body": "8a5de66ec26e81f3669faa82020d7c6c17a0500a0efebac4503fda55b85d0feb",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => !only || only.includes(f): pure string or filter callback in the shard timing tool. The regex strips an ISO timestamp prefix from a log line; the filter keeps files named by --only. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "5f143c814bcedcb5805ca1f821e771492fd29fd43902d93f2cf62be1533925e8",
+   "body": "579e8877fe548b5a212a7dcea2d0eafb062e3eb6f427bd09d18b8630e24ee079",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "`next` (shard measure mode): takes the next file, runs it with node --test in the repo root with a 64 MiB buffer, records seconds, test count from \"# tests N\" and ok = !err, then recurses; finish() runs when the queue is empty and nothing is running. Concurrency cannot exceed `par` because running is incremented before execFile and decremented in its callback. It has zero calls in the V8 coverage of the 892-test npm test run: the measure subcommand is a manual tool. No defect found."
+  },
+  {
+   "key": "a2b7ba934370ecb503fcf8c361923b5e9604ad53a8bbb2a7755ce9cfdecadc4a",
+   "body": "3cce43c8e4978d7bc5a6c0cd3b6bcbcbd80505b0ad383a0f784630c3586d4cf2",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "`finish` writes only passing files into times.files, stamps node version and core count, writes the file in one writeFileSync and exits 1 if any file failed, so a failing test file cannot poison the timing table. It has zero calls in the V8 coverage of the 892-test npm test run (manual measure mode). No defect found."
+  },
+  {
+   "key": "12d6dd424c842ec002e7b82499576451ec2831201c5a69f98abe0ca868607189",
+   "body": "d4ce8ee41da33f62b68c46dce62f6a7a4b3a9165be57b074b33bf0a6a75d8710",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => l.replace(/^[0-9T:.Z-]+Z\\s/, \"\"): pure string or filter callback in the shard timing tool. The regex strips an ISO timestamp prefix from a log line; the filter keeps files named by --only. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  }
+ ]
+}

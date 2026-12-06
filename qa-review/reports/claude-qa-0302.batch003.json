@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0302",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "5c1fa4a908f840b8e14d0a3e629859c24dded62dd147236f9c7322bb12cc3f10",
+   "sha": "5bcfea6eb79de9a32f609646b7a116c7c705dd2f",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 8 commit(s) not patch-equivalent, 0 equivalent. Branch tests run against alpha: long-career (200-quarter reload equivalence) PASSES, so that save behavior is already in alpha. hub (6 of 7 fail: career hub menu), preview (wpWorld is not defined), road (roadOf is not defined), integrity (cmHeal is not defined) FAIL on alpha, so those features are absent. Direct probe on alpha (replace a House member mid-quarter, then tick(1)): 2 committee seats and 1 chair still name the departed member and the leader is not in the chamber, i.e. the committee-integrity defect BL-042 that cmHeal fixes is real in alpha. The store test fails because it targets the branch's fake IndexedDB API; alpha's own save-store.js passes the three-engine storage tests, so BL-040 behavior is covered differently.",
+   "nextAction": "Port cmHeal (src/congress.js + sim.js tick) with tests/integrity.test.js to Freebuff's lane; career hub, setup world preview and the road-to-a-race estimate (roadOf) are UI features for ChatGPT to decide on; none was ported by this review."
+  }
+ ]
+}

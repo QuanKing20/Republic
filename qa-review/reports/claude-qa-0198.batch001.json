@@ -1,0 +1,25 @@
+{
+ "packet": "claude-qa-0198",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "c5dca43784254455bdf0e5bc93a086e97d10225d4703916d9f30ed022271ca18",
+   "body": "25d7aa65d7f7b3d5a68eb63b347661b65d825eab321a84a4b2ace656cfd61b96",
+   "contextBlobs": [
+    "93c6abfcf4287d6729f820607b9de537cf0b74f5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a - b: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "0569e7ae1b965a4154a8117defaa901c417971ed75d0b5e4b9264a784d90f1e3",
+   "body": "631600adf069faf8c14bf8bc7aed91b4e7f8abe0eb944e107c8d751dfb23dc14",
+   "contextBlobs": [
+    "93c6abfcf4287d6729f820607b9de537cf0b74f5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => { const rows = [\"| Office | Careers | Rung-quarters | \" + ORDER.join(\" | \") + \" | Able to declare | Declared |\", \"|…: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

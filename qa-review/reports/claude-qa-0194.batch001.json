@@ -1,0 +1,97 @@
+{
+ "packet": "claude-qa-0194",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "4b3d6365463d789e319e73293e601ff4ab99aba3cfcd2ee66a391c1810493477",
+   "body": "158c01762de2486d2bfad9edafe54e877d4887514c18f3afdd1effd6a9e009de",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). line => { logs.push(line); if (logs.length > 600) logs.shift(); for (const r of subs) r.write(\"data: \" + JSON.stringify(… is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "38513d5c471df7409a1ef54365b78c872f13e19f3853c70ef5144a9a9fdfbbf2",
+   "body": "2a88de3d6cc3e48e867269d51aa78c23ea138d64ecfdcf02aa63e671062d88c0",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). (name, args) => { if (job) return { ok: false, error: `${job.name} is already running` }; logs = []; const t0 = Date.now… is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "90636958bb553449ea8571ddead1682f5f5f4570240f7ceb93de177486eb2c1a",
+   "body": "7d87cc5f9eb8759d8ff2c25e710f2bd762ddab103aafd58195b27eb1954f4d2f",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). x => ({ id: x.id, sev: x.sev, check: x.check, actual: String(x.actual).slice(0, 140) }) is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "a829f18c0abd02ef9971fa72c07066bd9f63ece40938e9563ba743c604237682",
+   "body": "decec1276fb3c34790ddfc06967a66a49cdedf8d69fdb0e4740fc89b04f0debb",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). x => !x.known && !(x.extra && x.extra.observation) is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "6f49ee1f2faf8f198a7b0d0f25836e75190dc73f58c127cdbba2cd4af9ed77df",
+   "body": "80288c9b26e1506a06406515d885d61c9c3c99fc5d70d13db7c443548b28a004",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). () => subs.delete(res) is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "738cd45c94a3e77a74a9a078bb0ff0483042529dfa31a7cad9d1e2b6e530a234",
+   "body": "103e29a7b1e2dc49e8ad1839c6007beb69b5108bdf419a5acfbdb7b1eaca2d33",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). e => { if (e.code === \"EADDRINUSE\" && tries++ < 20) go(pt + 1); else reject(e); } is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "04a6638e69a690812603efa8712bcc4210ffda4788a6b35d044c0ab65cbadfc0",
+   "body": "0fb4370e9db9730e4261f3a140857909194077c8e8b30ea558ed5014eeeb8ba8",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). a => a.startsWith(\"--\") is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "056219742b88e3701d7fa20f497548cf30d007a046f5b341c7a54365bf5783dc",
+   "body": "ef5e8cb843277e0b2c96a4e7ce56c3478b75f3dddaa3f19fcceaef833bf080c1",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). a => { const [k, v] = a.slice(2).split(\"=\"); return [k, v === undefined ? true : v]; } is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "2fd09cb0222013855e1f8a8eac80e393a95932c0cfe6261cfcc8351587d1b4a1",
+   "body": "8535c57f3f5b1d32c4273a19f91fabfce25af6ee67751b76c8349fa227b7f242",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). d => { console.log(`QA laboratory dashboard: ${d.url}\\n(only this computer can open it; press Ctrl+C or close this windo… is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  },
+  {
+   "key": "d778d84c2d8a56b30dfc7d86f5078642c2ca523cbfc915e6107292fb4a2e7a21",
+   "body": "042e1a6ae64f2235fd82345b75eb5e8c8b675d6754ee810de4a48bbcc3701f55",
+   "contextBlobs": [
+    "24246904ad1592e6b732e04690fe8771ca6a6e7e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Security-relevant read of the local dashboard server: it binds 127.0.0.1 only, rejects any Host header other than 127.0.0.1/localhost (DNS rebinding), requires a random per-process token on every POST, only starts fixed task names from the TASKS table with process.execPath and an argument array (no shell, no user-supplied arguments), sanitises the publish mode to [\\w-], and serves reports only after path.resolve(...).startsWith(REP + sep). e => { console.error(\"Could not start the dashboard: \" + e.message); process.exit(1); } is part of that code. It has zero calls in the V8 coverage of the 892-test npm test run. No defect found."
+  }
+ ]
+}

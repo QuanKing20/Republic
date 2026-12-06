@@ -107,6 +107,38 @@ function next(dir, reports, role, n) {
   return { role, packets: lanePackets(dir, role).length, reported: done.size, outstandingPackets: todo.length, next: todo.slice(0, n).map(p => ({ id: p.id, tasks: p.tasks.length, file: path.join(dir, role, p.id + ".json") })) };
 }
 
+/** source text of one task occurrence from its exact blob (never from the working tree, which may have moved on) */
+function sourceOf(task, root = path.resolve(__dirname, "../..")) {
+  const o = task.occurrences.find(x => x.current) || task.occurrences[0];
+  if (!o) return null; let blob; try { blob = cp.execFileSync("git", ["cat-file", "blob", o.blob], { cwd: root, maxBuffer: 1 << 26 }); } catch (e) { return null; }
+  return { blob: o.blob, line: o.line, endLine: o.endLine, current: o.current, text: blob.toString("utf8").slice(o.start, o.end) };
+}
+/** print a packet for reading: one block per task with its coverage status (if a coverage map is given) and source */
+function show(dir, packetId, covFile, maxLines) {
+  const plan = JSON.parse(fs.readFileSync(path.join(dir, "plan.json"), "utf8")), pk = plan.packets.find(p => p.id === packetId); if (!pk) throw new Error("no such packet " + packetId);
+  const cov = covFile ? new Map(JSON.parse(fs.readFileSync(covFile, "utf8")).rows.map(r => [r.key, r])) : new Map(), out = [];
+  for (const t of pk.tasks) {
+    if (t.kind !== "function") { out.push(`### ${t.key.slice(0, 10)} ${t.kind} ${t.paths ? t.paths[0] : t.ref || ""}`); continue; }
+    const src = sourceOf(t), c = cov.get(t.key), lines = src ? src.text.split("\n") : [];
+    out.push(`### ${t.key.slice(0, 10)} ${t.path}:${src ? src.line : "?"}-${src ? src.endLine : "?"} ${t.name} contexts=${new Set(t.occurrences.map(o => o.blob)).size} ${t.current ? "current" : "historical"} ${c ? "[" + c.status + "]" : ""}\n` + (src ? lines.slice(0, maxLines).join("\n") + (lines.length > maxLines ? `\n… (${lines.length - maxLines} more lines)` : "") : "(blob not available locally: fetch all refs)"));
+  }
+  return out.join("\n");
+}
+
+/** honest counts: tasks per kind, decisions recorded per disposition (reports are the only source), and what is still undecided. Machine evidence is not counted as review. */
+function status(dir, reports, role) {
+  const plan = JSON.parse(fs.readFileSync(path.join(dir, "plan.json"), "utf8")), tasks = new Map(plan.packets.filter(p => p.owner === role).flatMap(p => p.tasks.map(t => [t.key, t])));
+  const decided = new Map(), dup = []; let bad = 0;
+  for (const f of fs.existsSync(reports) ? fs.readdirSync(reports).filter(x => x.endsWith(".json")).sort() : []) {
+    let r; try { r = JSON.parse(fs.readFileSync(path.join(reports, f), "utf8")); } catch (e) { bad++; continue; }
+    for (const d of r.decisions || []) { if (!tasks.has(d.key)) continue; if (decided.has(d.key)) dup.push(d.key); else decided.set(d.key, d); }
+  }
+  const kinds = {}, disp = {}, fixed = { fixed: 0, open: 0 };
+  for (const t of tasks.values()) { const k = kinds[t.kind + (t.current ? "/current" : "/historical")] ||= { tasks: 0, decided: 0 }; k.tasks++; if (decided.has(t.key)) k.decided++; }
+  for (const d of decided.values()) { disp[d.disposition] = (disp[d.disposition] || 0) + 1; if (["defect", "improvement", "needs-evidence"].includes(d.disposition)) fixed[d.status === "fixed" ? "fixed" : "open"]++; }
+  return { role, tasks: tasks.size, decided: decided.size, remaining: tasks.size - decided.size, byKind: kinds, byDisposition: disp, findings: fixed, duplicateDecisions: dup.length, unreadableReports: bad };
+}
+
 function selfTest() {
   const assert = require("node:assert/strict"), os = require("node:os");
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "rpk-")); fs.mkdirSync(path.join(d, "claude-qa")); fs.mkdirSync(path.join(d, "freebuff"));
@@ -127,6 +159,9 @@ function selfTest() {
   let s = next(out, rep, "claude-qa", 1); assert.equal(s.outstandingPackets, 2); assert.deepEqual(s.next.map(x => x.id), ["claude-qa-0001"]);
   fs.mkdirSync(rep); fs.writeFileSync(path.join(rep, "a.json"), JSON.stringify({ packet: "claude-qa-0001", decisions: [] })); fs.writeFileSync(path.join(rep, "broken.json"), "{");
   s = next(out, rep, "claude-qa", 5); assert.deepEqual(s.next.map(x => x.id), ["claude-qa-0002"], "a reported packet is skipped; an unreadable report does not count");
+  const st = status(out, rep, "claude-qa"); assert.deepEqual([st.tasks, st.decided, st.remaining], [8, 0, 8], "no decisions yet: every task remains");
+  fs.writeFileSync(path.join(rep, "b.json"), JSON.stringify({ packet: "claude-qa-0002", decisions: [{ key: "claude-qa2-0", disposition: "defect", status: "fixed" }, { key: "claude-qa2-1", disposition: "reviewed-no-finding" }, { key: "unknown-task", disposition: "defect" }] }));
+  const st2 = status(out, rep, "claude-qa"); assert.equal(st2.decided, 2); assert.deepEqual(st2.findings, { fixed: 1, open: 0 }); assert.equal(st2.remaining, 6); assert.equal(st2.unreadableReports, 1, "the broken report file is counted, not hidden");
   console.log("Review packet delivery self-test passed");
 }
 
@@ -141,8 +176,10 @@ function main() {
   } else if (cmd === "fetch") {
     const run = arg(a, "run"); if (!run) throw new Error("usage: fetch --run=<export run id> [--repo=owner/name] [--out=DIR]");
     const r = fetchRun(run, out, arg(a, "repo")); console.log(JSON.stringify({ unpackedTo: out, files: r.files.length, archiveSha256: r.sha }));
-  } else if (cmd === "next") console.log(JSON.stringify(next(out, reports, arg(a, "role", "claude-qa"), +arg(a, "n", "5")), null, 1));
+  } else if (cmd === "show") console.log(show(out, arg(a, "packet"), arg(a, "coverage"), +arg(a, "lines", "30")));
+  else if (cmd === "status") console.log(JSON.stringify(status(out, reports, arg(a, "role", "claude-qa")), null, 1));
+  else if (cmd === "next") console.log(JSON.stringify(next(out, reports, arg(a, "role", "claude-qa"), +arg(a, "n", "5")), null, 1));
   else console.log("usage: review-packets.js export|fetch|next [--role=] [--n=] [--run=] [--out=] [--reports=] | --self-test");
 }
 if (require.main === module) main();
-module.exports = { tarPack, tarUnpack, exportLines, parseLog, next, listFiles };
+module.exports = { status, sourceOf, show, tarPack, tarUnpack, exportLines, parseLog, next, listFiles };

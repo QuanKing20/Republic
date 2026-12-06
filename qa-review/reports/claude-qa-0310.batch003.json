@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0310",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "e061ff7e59a60467ddfd3c9455ad31091fa2d4ed3c47b89193b70333f0a4ee92",
+   "sha": "cff159067068391a839378f3c4dddff886aba58f",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 4 commit(s) not patch-equivalent, 0 equivalent. Branch tests run against alpha: save-growth passes; cloture-negotiation (1 of 3 pass), discharge-petition (dischargeStep is not defined) and electoral-competition (willRun is not defined) fail, so Senate cloture negotiation, House discharge petitions and the electoral-competition model are absent from alpha. The Freebuff checkpoint on issue #65 says PRs #105 and #106 carry them.",
+   "nextAction": "No action for this review; confirm PR #105/#106 include the three test files when they are integrated."
+  }
+ ]
+}

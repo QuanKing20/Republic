@@ -1,0 +1,53 @@
+{
+ "packet": "claude-qa-0206",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "3bf0a593c343efbc4bd214897aa834d97a3be94af866710a29d5514ffe54f3d0",
+   "body": "e54174cdc7eb8477ef5f4b2678213fc030b62d2fa9bd45d9a4113d916b5f3ab6",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "nearest-rank percentile with an empty-list guard (returns 0) and an index clamp. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "3f622141b965d8842bdf08d6b0ceb59e21a8e7b985f8839fb82a9c457a76bb97",
+   "body": "c1691e5ae9346eb7fbf8ccfa8075fc30703461190b79b0fdf0700f27338fa5fd",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "starts the Node inspector profiler and returns null if the inspector is unavailable. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "b9ba62c6ddbf06bd158959734e8ba0b847f7d4f6479862cf89045a2214702a8c",
+   "body": "ad4b5394e88150719553deab881d5783d988082753246820986b1c96a8a169f3",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "stops the profiler, disconnects, and returns the top self-time functions excluding idle/program/GC. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "4a81ffb00aaf2e68f93815eb9f65557e7fc781723a8c5bcc7e3ce70a2cfa2074",
+   "body": "d56c552936cbc433d5122f49b514c9e5db91c87a4b4ec39e1509048026011a1a",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "improvement",
+   "evidence": "`measure` wraps S.quarter(bot,i) in try { } catch (e) { } with an empty handler, so a strategy that throws every quarter still yields timing numbers and nothing records that the scenario did not actually play. Performance numbers from a scenario that stopped doing anything are misleading (they look fast). It has zero calls in the V8 coverage of the 892-test npm test run.",
+   "nextAction": "Count and report swallowed strategy errors in the scenario result and fail the scenario when any occur."
+  },
+  {
+   "key": "ecb1ef1f272f177d4c74fd629a0d98c902ee0aba4f162887fe59b066d5cd7ea0",
+   "body": "e34b7b16a5cbb9298121cc505ef5c3c0fce04467e3708429c8a5373e97e4c979",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "aggregates only runs that did not crash and played quarters; guards division by zero with `|| 1`. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

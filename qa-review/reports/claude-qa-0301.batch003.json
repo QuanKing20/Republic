@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0301",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "00a2546bb8bdec8c46ee26fce891741bfd1b8c1f4fe3a18b24e57db9e6c3b10c",
+   "sha": "93a1d1f53047c3d6cb7d439d15e4b387d790c90a",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "needs-evidence",
+   "evidence": "Against current alpha fa3bf1b: 42 commit(s) not patch-equivalent, 0 equivalent. 42 commits not patch-equivalent in alpha (experiment). Not behaviorally compared: neither the branch diff nor its effects were read in this review.",
+   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+  }
+ ]
+}

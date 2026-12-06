@@ -1,0 +1,61 @@
+{
+ "packet": "claude-qa-0228",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "873f30877e57a8f243bc5396bb1c250d3355dc7cc7de81f68894bf5dfeea8b50",
+   "body": "c328743add0522f7bf73669ee6ef1eae74c2894e6beb77ab4aec8ec47d7286ce",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => [\"3\", \"4\", \"5\", \"1\", \"2\"].includes(k) && r.metrics.office.some(o => o.off === +k && o.q > 0): reporting callback over per-run metrics (office ladder membership, quarters, ordering). Pure; sorts by descending count. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "0c80565c6444df542fa962ae520edd3c3a7dd943df0ddde6cf9e0cc71110a7db",
+   "body": "c2ad525650780f74831cf08e6383fc9c1c14a14ce517a611038eb2136776832f",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.metrics.quarters: reporting callback over per-run metrics (office ladder membership, quarters, ordering). Pure; sorts by descending count. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "60894748c30eb080a689bc0ec6b44c5404efe3579aaf27e5b385da49b3dec4d9",
+   "body": "d7561e141334ba90019770b367f272528fee3ab34bba21fb365c62f0228bbf36",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.metrics.office.some(x => [3, 4, 5, 1, 2].includes(x.off)): reporting callback over per-run metrics (office ladder membership, quarters, ordering). Pure; sorts by descending count. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "8dc7a1b9a83a9ae237db3601e455dfa84e4d502f7036ad5639f63e50b7fe4aae",
+   "body": "3165c34767665cf6c56c42ace9234983ee6d531d2162d5644b954b25d1050d48",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => b[1] - a[1]: reporting callback over per-run metrics (office ladder membership, quarters, ordering). Pure; sorts by descending count. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "ac7aa1fdf87abf0250369df1108e465d51a53d011ead0002c7ba3caf4d270175",
+   "body": "02ffad6e64f6e20b22d8f8c0dc9e80c46208dd179f1a1b8a5b2f2c6dda139a9b",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const w = {}; for (const r of climbers) for (const k of [\"ush\", \"uss\", \"gov\"]) for (const [t, n] of Object.entri…: reporting callback over per-run metrics (office ladder membership, quarters, ordering). Pure; sorts by descending count. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "d3f218bc5444697bebf7c2b3080755bf5673b972dcb954b6f843e8794f6481e1",
+   "body": "c3285b713f0ee12632dce434598dc151783fad3118420f857b08c527ca0ec028",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.metrics.office.map(x => x.name): reporting callback over per-run metrics (office ladder membership, quarters, ordering). Pure; sorts by descending count. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

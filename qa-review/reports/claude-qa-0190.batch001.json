@@ -1,0 +1,25 @@
+{
+ "packet": "claude-qa-0190",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "1fac06e8891d792281c5ff6dd5a4f87ed5b698f802edc0685144774be0184f7d",
+   "body": "7a9e961538988b136a62fd7fec121c4a176b2069de40a570a8a056a5db5f0209",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => `${i.t} ${i.have}/${i.need}`: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "ba9701a5e3dc7b695989acae01c7c1194fcde1f7a81a7f6dab90dd9bd9cf9f4e",
+   "body": "6b7b5bcc3bbc0a16c4e9374a0aebeca6d64e6287dbe6650ced89d278695eea6b",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

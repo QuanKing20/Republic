@@ -1,0 +1,47 @@
+"use strict";
+// Review batch 003 (claude-qa lane, issue #65): the 26 unreconciled-branch tasks, judged against the CURRENT chatgpt/integrated-alpha (fa3bf1b), not the ledger's older base.
+// Evidence, in decreasing strength: (1) `git cherry` patch-id equivalence (content, not commit metadata); (2) the branch's own new tests run against alpha in a throwaway
+// worktree after reading their titles (a failing test names the behavior alpha lacks; for failures I then probed alpha directly); (3) a direct behavioral probe of alpha.
+// "needs-evidence" means the branch diff itself has NOT been read or behaviorally compared; nothing is classed verified without one of the three. docs/research/branch-reconciliation.md has the data.
+const fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process");
+const dir = path.resolve((process.argv.find(a => a.startsWith("--packets=")) || "--packets=qa-report/review-packets").slice(10)), plan = JSON.parse(fs.readFileSync(path.join(dir, "plan.json"), "utf8"));
+const A = "origin/chatgpt/integrated-alpha", git = a => cp.execFileSync("git", a, { encoding: "utf8" });
+const cherry = ref => { const l = git(["cherry", A, ref.replace("refs/remotes/", "")]).split("\n").filter(Boolean); return { plus: l.filter(x => x[0] === "+").length, same: l.filter(x => x[0] === "-").length }; };
+const NE = "Not behaviorally compared: neither the branch diff nor its effects were read in this review.";
+const V = { // branch -> [disposition, evidence, nextAction]
+  "chatgpt/exhaustive-system-audit": ["reviewed-no-finding", "Every commit is an ancestor of alpha (git merge-base --is-ancestor and git cherry list 0 outstanding commits); nothing to reconcile."],
+  "chatgpt/freebuff-legislative-verification": ["reviewed-no-finding", "Every commit is an ancestor of alpha (git cherry lists 0 outstanding commits); nothing to reconcile."],
+  "chatgpt/mentor-office-transition-fix": ["reviewed-no-finding", "git cherry marks both commits patch-equivalent to commits already in alpha (-), and the alliance.js hunk (guarding G.cm[ch] before the mentor-meeting roll) is present in alpha's alliance.js."],
+  "claude/career-hub": ["improvement", "Branch tests run against alpha: long-career (200-quarter reload equivalence) PASSES, so that save behavior is already in alpha. hub (6 of 7 fail: career hub menu), preview (wpWorld is not defined), road (roadOf is not defined), integrity (cmHeal is not defined) FAIL on alpha, so those features are absent. Direct probe on alpha (replace a House member mid-quarter, then tick(1)): 2 committee seats and 1 chair still name the departed member and the leader is not in the chamber, i.e. the committee-integrity defect BL-042 that cmHeal fixes is real in alpha. The store test fails because it targets the branch's fake IndexedDB API; alpha's own save-store.js passes the three-engine storage tests, so BL-040 behavior is covered differently.", "Port cmHeal (src/congress.js + sim.js tick) with tests/integrity.test.js to Freebuff's lane; career hub, setup world preview and the road-to-a-race estimate (roadOf) are UI features for ChatGPT to decide on; none was ported by this review."],
+  "claude/longcareer": ["improvement", "Subset of claude/career-hub history (merged into it). Its tests/long-career.test.js passes against alpha (reload equivalence at 200 quarters), tests/integrity.test.js and tests/road.test.js fail for the reasons recorded under claude/career-hub (cmHeal, roadOf absent).", "Same port as claude/career-hub; no separate work."],
+  "freebuff/political-intelligence": ["improvement", "Branch tests run against alpha: save-growth passes; cloture-negotiation (1 of 3 pass), discharge-petition (dischargeStep is not defined) and electoral-competition (willRun is not defined) fail, so Senate cloture negotiation, House discharge petitions and the electoral-competition model are absent from alpha. The Freebuff checkpoint on issue #65 says PRs #105 and #106 carry them.", "No action for this review; confirm PR #105/#106 include the three test files when they are integrated."],
+  "freebuff/people-depth": ["improvement", "tests/people-search.test.js fails on alpha, and a direct probe of the real People screen shows why: the search box is `oninput=\"PQ=this.value\" onchange=\"render()\"`, so typing does not filter and the page is rebuilt on change, while the repository rule (M16) says search inputs update results in place. The branch's peopleSet in-place filter is a real, missing improvement.", "Port the in-place filter (src/screens.js or hq.js, Freebuff/ChatGPT lane) with the branch test."],
+  "chatgpt/local-agent": ["improvement", "tests/local-agent.test.js fails on alpha only because tools/qa/local-agent is absent; the tool lives in the PR #81 -> #108 chain (base chatgpt/artwork-autopilot), which is not integrated.", "Integrate through the existing PR chain; no duplicate work here."],
+  "freebuff/dev-resources": ["needs-evidence", "tests/devtools.test.js fails on alpha because tools/dev/plan is absent (Freebuff's development resource tooling, 20 commits not patch-equivalent in alpha). " + "Its saveui test also fails on alpha although alpha's load screen does offer 'Save here' for every slot (menu.js slotC); the branch test's expectations were not mapped to alpha's current markup.", "Freebuff to state which of the 20 commits are still wanted; map saveui assertions to the current load screen."],
+  "freebuff/citizen-path": ["needs-evidence", "13 commits not patch-equivalent in alpha. Its only new test, saveui, fails on alpha while the visible behavior it protects (a Save-here button on empty slots) exists in alpha's slotC, so the failure is a markup mismatch, not a proven gap. The 14 changed src files were not read."],
+  "freebuff/development": ["needs-evidence", "13 commits not patch-equivalent in alpha; same saveui result as freebuff/citizen-path. The 14 changed src files were not read."],
+  "freebuff/visual-elections-v2": ["needs-evidence", "13 commits not patch-equivalent in alpha; same saveui result as freebuff/citizen-path. The 14 changed src files were not read."],
+  "freebuff/alpha-storage-pack": ["needs-evidence", "1 commit (src/pack.js 200 lines, menu.js, sim.js) is not patch-equivalent; alpha has src/pack.js with its own tests (pack.test.js), so the packed-save behavior exists, but this commit's variant was not compared."],
+  "chatgpt/storage-ui-integration": ["needs-evidence", "3 commits not patch-equivalent in alpha. The behavior they build (opt-in IndexedDB storage UI) exists in alpha and passes tests/qa save-storage-ui in Chromium, Firefox and WebKit (direct and worker); the 3 commits themselves were not diffed against alpha's later versions."],
+  "chatgpt/save-storage-benchmark": ["needs-evidence", "11 commits not patch-equivalent in alpha (benchmark reports and an early save-store.js). Alpha's storage path is verified behaviorally in three browser engines; the benchmark data and the early variants were not inspected."],
+  "chatgpt/parallel-qa-experiment": ["needs-evidence", "git cherry: 3 commits equivalent in alpha, 1 not (+). The remaining commit was not read."],
+  "chatgpt/artwork-reporter": ["needs-evidence", "2 commits not patch-equivalent in alpha (tools, no src change). " + NE],
+  "chatgpt/design-and-ai-efficiency": ["needs-evidence", "3 commits not patch-equivalent in alpha (no src change). " + NE],
+  "chatgpt/independent-playtest-01": ["needs-evidence", "5 commits not patch-equivalent in alpha (no src change). " + NE],
+  "chatgpt/vision-calibration-repair": ["needs-evidence", "2 commits not patch-equivalent in alpha (art QA tooling, ChatGPT lane). " + NE],
+  "chatgpt/local-vision-coverage-experiment": ["needs-evidence", "40 commits not patch-equivalent in alpha (experiment branch, local-vision tooling). " + NE],
+  "chatgpt/local-vision-playtester": ["needs-evidence", "40 commits not patch-equivalent in alpha (local-vision playtester). " + NE],
+  "chatgpt/vision-choice-experiment": ["needs-evidence", "42 commits not patch-equivalent in alpha (experiment). " + NE],
+  "claude/creator-dossier2": ["needs-evidence", "1 commit (menu.js, ui3.css, 20 lines of CSS) is not patch-equivalent in alpha. " + NE],
+  "art-review/local-gpu": ["needs-evidence", "Unrelated history (no merge base with alpha), 32 commits of art-review tooling and captures, no src change. " + NE],
+  "art-tools/local-gpu": ["needs-evidence", "Unrelated history (no merge base with alpha), 19 commits of GPU art tooling, no src change. " + NE],
+};
+const out = {}; let n = 0;
+for (const p of plan.packets.filter(p => p.owner === "claude-qa")) for (const t of p.tasks.filter(t => t.kind === "branch")) {
+  const name = t.ref.replace("refs/remotes/origin/", ""), v = V[name]; if (!v) throw new Error("no decision for " + name);
+  const c = cherry(t.ref), d = { key: t.key, sha: t.sha, base: t.base, disposition: v[0], evidence: `Against current alpha ${git(["rev-parse", "--short", A]).trim()}: ${c.plus} commit(s) not patch-equivalent, ${c.same} equivalent. ${v[1]}` };
+  if (v[0] !== "reviewed-no-finding") d.nextAction = v[2] || "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold.";
+  (out[p.id] = out[p.id] || []).push(d); n++;
+}
+for (const [packet, decisions] of Object.entries(out)) fs.writeFileSync(path.join(__dirname, "reports", packet + ".batch003.json"), JSON.stringify({ packet, reviewer: "Claude 2 (claude-qa)", batch: "003", decisions }, null, 1) + "\n");
+console.log(JSON.stringify({ decisions: n }));

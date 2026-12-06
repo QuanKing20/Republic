@@ -5,7 +5,7 @@
 // breaks it, so a developer reads "state NE, 3 quarters, empty name" instead of a 40-quarter career. Shrunk failures are kept in
 // tools/qa/corpus/props.json and replayed first on every later run, so a fixed defect can never silently return.
 const fs = require("node:fs"), path = require("node:path");
-const CORPUS = path.join(__dirname, "../corpus/props.json");
+const CORPUS = process.env.REPUBLIC_QA_CORPUS || path.join(__dirname, "../corpus/props.json"); // the override lets tests prove the replay path without touching a real corpus
 
 class Rng { // xorshift32, seeded
   constructor(seed) { this.s = (seed >>> 0) || 0x9e3779b9; }
