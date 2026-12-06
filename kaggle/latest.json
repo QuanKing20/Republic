@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "kaggle-monitor",
+  "kernel": "dquannking/republic-sdxl-pilot",
+  "observedAt": "2026-12-06T20:23:02Z",
+  "status": "complete",
+  "benchmark": {
+    "gpuCount": 2,
+    "baselineImages": 6,
+    "identityImages": 27,
+    "aggregatePortraitsPerHour": 468.34,
+    "perImageMedianSeconds": 14.412,
+    "baselineWallSeconds": 46.12,
+    "downloadAndVerifySeconds": 57.086,
+    "totalWallSeconds": 377.726,
+    "width": 768,
+    "height": 960,
+    "steps": 20,
+    "cfg": 6,
+    "reportState": "complete",
+    "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+    "toolSha256": "4ed4b441c8f1b1557b2b2e7b2b87f8891f3cb5c1b4593957827e98adb6bd5a58",
+    "observedAt": "2026-12-06T17:58:45+00:00",
+    "finishedAt": "2026-12-06T18:05:03+00:00",
+    "checkpointMatchesBaseline": true,
+    "workers": [
+      {
+        "gpuIndex": 0,
+        "vramMiB": 14912,
+        "loadSeconds": 3.672,
+        "gpuFamily": "T4",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "diffusers": "0.42.0",
+        "transformers": "5.20.2",
+        "state": "complete",
+        "imageCount": 21
+      },
+      {
+        "gpuIndex": 1,
+        "vramMiB": 14912,
+        "loadSeconds": 3.302,
+        "gpuFamily": "T4",
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "diffusers": "0.42.0",
+        "transformers": "5.20.2",
+        "state": "complete",
+        "imageCount": 12
+      }
+    ],
+    "benchmarkComplete": true
+  },
+  "reportSha256": "1654fc5cb7e4ddd15901a7282626aac4bfd8bf945a2059d5ad6a55d724fc0d3e"
+}
