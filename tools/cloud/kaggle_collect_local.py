@@ -40,7 +40,7 @@ def sha(p):
     return h.hexdigest()
 def status(s):
     m=STATE.search(s)
-    return m[1].lower() if m else "unavailable"
+    return m[1].lower() if m and m[1] in ("COMPLETE","ERROR","ERRORED","RUNNING","QUEUED","PENDING","CANCELLED","CANCELED","FAILED") else "unavailable"
 def quota(s):
     out={}
     for l in s.splitlines():
@@ -126,6 +126,33 @@ def previews(dest,artifact):
         if len(data)>350000:continue
         result.append({"name":name,"sourceSha256":digest,"previewSha256":hashlib.sha256(data).hexdigest(),"pngBase64":base64.b64encode(data).decode("ascii")})
     return result
+def generic_summary(kernel,root):
+    # Automatically collect only conventional report.json outputs for newly discovered
+    # Republic jobs; do not publish arbitrary report text, logs, paths, or raw output files.
+    try:
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            rc,_=cli("kernels","output",kernel,"-p",tmp,"--file-pattern",r"(^|/)report\.json$",timeout=90)
+            matches=list(Path(tmp).rglob("report.json"))
+            if rc!=0 or len(matches)!=1 or matches[0].stat().st_size>2*1024**2:return None
+            data=read(matches[0])
+            if not isinstance(data,dict):return None
+            summary={"reportSha256":sha(matches[0]),"state":data.get("state") if data.get("state") in ("complete","failed","running","incomplete","error") else "unknown"}
+            for key in ("schema","gpuCount","candidates","uniqueHashes","baselineImages","identityImages","totalWallSeconds","perImageMedianSeconds","aggregatePortraitsPerHour","width","height","steps","correct","total"):
+                if num(data.get(key)) is not None:summary[key]=num(data[key])
+            for key in ("checkpointSha256","toolSha256","archiveSha256"):
+                if isinstance(data.get(key),str) and HEX.fullmatch(data[key]):summary[key]=data[key]
+            if isinstance(data.get("kind"),str) and re.fullmatch(r"(?:republic|kaggle)-[a-z0-9-]{1,70}",data["kind"]):summary["kind"]=data["kind"]
+            dest=root/"generic"/kernel.split("/",1)[1]/summary["reportSha256"]
+            dest.mkdir(parents=True,exist_ok=True);shutil.copy2(matches[0],dest/"report.json")
+            return summary
+    except (OSError,ValueError,TypeError):return None
+def generic_score(log,task):
+    for line in reversed(log.splitlines()):
+        try:j=json.loads(line.strip())
+        except ValueError:continue
+        if isinstance(j,dict) and j.get("kind")==task and type(j.get("total")) is int and 0<j["total"]<=99:
+            return score(line,task,j["total"])
+    return None
 def collect():
     root=HOME/"KaggleResults"/"AutoCollector";root.mkdir(parents=True,exist_ok=True)
     out={"schema":2,"kind":"republic-kaggle-collector","observedAt":now(),"source":"hosted" if HOSTED else "local","jobs":{},"benchmarks":{},"quota":{}}
@@ -138,12 +165,34 @@ def collect():
     for name,ref in sorted(kernels.items())[:20]:
         if ref not in {j[1] for j in jobs}:
             rc,txt=cli("kernels","status",ref)
-            out["discoveredKernels"][name]=status(txt) if rc==0 else "unavailable"
+            st=status(txt) if rc==0 else "unavailable"
+            row={"status":st}
+            if st in ("error","errored","failed"):
+                lr,log=cli("kernels","logs",ref,timeout=45)
+                row["errorClass"]=classify_error(log) if lr==0 else "logs-unavailable"
+            elif st=="complete":
+                summary=generic_summary(ref,root)
+                if summary:row["report"]=summary
+            out["discoveredKernels"][name]=row
     for name in sorted(tasks)[:20]:
         if name not in {t[0] for t in TASKS}:
             rc,txt=cli("benchmarks","tasks","status",name)
             match=re.search(r"(?im)^\s*Status:\s*(queued|running|completed|errored|error|failed)",txt)
-            out["discoveredTasks"][name]=match[1].lower() if rc==0 and match else "unavailable"
+            row={"status":match[1].lower() if rc==0 and match else "unavailable","models":{}}
+            if rc==0:
+                version=re.search(r"(?m)^\s*Version:\s*(\d+)",txt)
+                if version:row["version"]=int(version[1])
+                for m in list(re.finditer(r"(?im)^\s*([a-z][a-z0-9.-]{2,99})\s+(scheduled|running|queued|completed|complete|succeeded|success|failed|error|errored|cancelled|canceled)\b",txt))[:10]:
+                    model,st=m[1],m[2].lower();record={"status":st}
+                    if st in ("completed","complete","succeeded","success"):
+                        lr,log=cli("benchmarks","tasks","log",name,"-m",model,timeout=45)
+                        g=generic_score(log,name) if lr==0 else None
+                        if g:
+                            rid=re.search(r"Run\s+(\d+)",log)
+                            if rid:g["runId"]=int(rid[1])
+                            record["score"]=g
+                    row["models"][model]=record
+            out["discoveredTasks"][name]=row
     for args in [("quota",),("benchmarks","quota")]:
         rc,s=cli(*args)
         if rc==0:out["quota"].update(quota(s))
@@ -258,6 +307,9 @@ def self_test():
     assert classify_error("CUDA out of memory")=="gpu-memory"
     assert not SLUG.fullmatch("unrelated-private-task")
     assert SLUG.fullmatch("republic-office-art-v1")
+    assert status("KernelWorkerStatus.SENSITIVEVALUE")=="unavailable"
+    assert generic_score('{"kind":"republic-test","correct":1,"total":1,"cases":{"01":true},"raw":"private"}',"republic-test")=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
+    assert generic_score('{"kind":"unrelated","correct":1,"total":1,"cases":{"01":true}}', "republic-test") is None
     print("Collector self-test passed")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");a=ap.parse_args()
