@@ -52,13 +52,21 @@ def score(s,kind,total):
         try:j=json.loads(line.strip())
         except ValueError:continue
         if not isinstance(j,dict) or j.get("kind")!=kind or j.get("total")!=total:continue
-        if j.get("formatValid") is False and j.get("correct")==0:return {"correct":0,"total":total,"formatValid":False}
+        metadata={}
+        if type(j.get("graderVersion")) is int and j["graderVersion"]==2:
+            metadata["graderVersion"]=2
+        if j.get("formatValid") is False and type(j.get("correct")) is int and j["correct"]==0:
+            if j.get("formatError") in ("non-text-response","empty-response","invalid-json","duplicate-key","case-ids"):
+                metadata["formatError"]=j["formatError"]
+            return {"correct":0,"total":total,"formatValid":False,**metadata}
         n=j.get("correct");cases=j.get("cases")
         if type(n) is not int or not 0<=n<=total:continue
         if not isinstance(cases,dict) or set(cases)!={f"{i:02}" for i in range(1,total+1)} or any(type(v)is not bool for v in cases.values()) or sum(cases.values())!=n:continue
-        return {"correct":n,"total":total,"cases":cases,"formatValid":True}
+        if j.get("responseFormat") in ("json","json-fenced"):
+            metadata["responseFormat"]=j["responseFormat"]
+        return {"correct":n,"total":total,"cases":cases,"formatValid":True,**metadata}
     return None
-def validate_archive(archive,dest,kind):
+def validate_archive(archive,dest,kind,*,recover=False):
     # Do not extract arbitrary paths or publish raw logs. Fixed names, bounds, image hashes.
     if archive.stat().st_size>200*1024**2:raise ValueError("archive size")
     with zipfile.ZipFile(archive) as z:
@@ -66,12 +74,15 @@ def validate_archive(archive,dest,kind):
         if len(infos)>100 or sum(i.file_size for i in infos)>300*1024**2:raise ValueError("archive limits")
         if len({i.filename for i in infos})!=len(infos):raise ValueError("duplicate archive names")
         r=json.loads(z.read("report.json"))
-        if r.get("kind")!=kind or r.get("state")!="complete":raise ValueError("not completed")
+        states=("complete","failed","incomplete") if recover and kind=="kaggle-office-art-v1" else ("complete",)
+        if not isinstance(r,dict) or r.get("kind")!=kind or r.get("state") not in states:
+            raise ValueError("unexpected report state")
         if r.get("checkpointSha256")!="31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b":raise ValueError("checkpoint mismatch")
         if kind=="kaggle-office-art-v1" and (r.get("width"),r.get("height"))!=(1152,640):raise ValueError("dimensions")
         rows=[x for w in r.get("workers",[]) for x in w.get("images",[])]
         expected=24 if kind=="kaggle-office-art-v1" else 33
-        if len(rows)!=expected:raise ValueError("image count")
+        if not (1<=len(rows)<=expected if recover else len(rows)==expected):
+            raise ValueError("image count")
         pattern=ART if kind=="kaggle-office-art-v1" else PILOT
         names=set();hashes=set()
         for x in rows:
@@ -80,10 +91,43 @@ def validate_archive(archive,dest,kind):
             data=z.read(name)
             if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("hash mismatch")
             (dest/name).write_bytes(data);names.add(name);hashes.add(digest)
-        if kind=="kaggle-office-art-v1" and len(hashes)!=expected:raise ValueError("duplicate artwork hashes")
-        if "contact-sheet.jpg" in z.namelist():(dest/"contact-sheet.jpg").write_bytes(z.read("contact-sheet.jpg"))
-        (dest/"report.json").write_bytes(z.read("report.json"))
-    return {"candidates":len(names),"uniqueHashes":len(hashes),"gpuCount":num(r.get("gpuCount")),"wallSeconds":num(r.get("totalWallSeconds")),"medianSeconds":num(r.get("perImageMedianSeconds")),"width":num(r.get("width")),"height":num(r.get("height")),"archiveSha256":sha(archive),"integrity":"verified","visualReview":"pending"}
+        if kind=="kaggle-office-art-v1" and len(hashes)!=len(names):raise ValueError("duplicate artwork hashes")
+        if not recover:
+            if "contact-sheet.jpg" in z.namelist():(dest/"contact-sheet.jpg").write_bytes(z.read("contact-sheet.jpg"))
+            (dest/"report.json").write_bytes(z.read("report.json"))
+    return {"candidates":len(names),"uniqueHashes":len(hashes),"gpuCount":num(r.get("gpuCount")),"wallSeconds":num(r.get("totalWallSeconds")),"medianSeconds":num(r.get("perImageMedianSeconds")),"width":num(r.get("width")),"height":num(r.get("height")),"archiveSha256":sha(archive),"integrity":"recovered-verified" if recover else "verified","visualReview":"pending"}
+
+
+def retrieval_error(output):
+    # CLI access failures describe retrieval, even if the notebook itself is in error.
+    if re.search(r"access kernel.*was denied|\b(?:401|403) Client Error\b|"
+                 r"\bpermission denied\b|\bunauthorized\b|"
+                 r"\b(?:missing|no) Kaggle API token\b",output,re.I):
+        return "access-denied"
+    return "request-failed"
+
+
+def recover_artwork(versioned,dest,filename,kind):
+    # Some errored versions retain a partial archive. Keep only verified generated
+    # images, outside the complete-artifact cache and preview publication path.
+    try:
+        with tempfile.TemporaryDirectory(dir=dest) as tmp:
+            tmp=Path(tmp)
+            rc,output=cli("kernels","output",versioned,"-p",tmp,"--file-pattern",
+                          r"(^|/)"+re.escape(filename)+r"$",timeout=90)
+            if rc:return {"integrity":"unavailable","retrievalError":retrieval_error(output)}
+            matches=[path for path in tmp.rglob(filename) if path.is_file() and not path.is_symlink()]
+            if not matches:return {"integrity":"archive-missing"}
+            if len(matches)!=1:return {"integrity":"not-verified"}
+            images=tmp/"images";images.mkdir()
+            evidence=validate_archive(matches[0],images,kind,recover=True)
+            recovered=dest/"recovered"/evidence["archiveSha256"]
+            recovered.mkdir(parents=True,exist_ok=True)
+            for image in images.iterdir():
+                image.replace(recovered/image.name)
+            return evidence
+    except (ValueError,OSError,KeyError,TypeError,AttributeError,zipfile.BadZipFile):
+        return {"integrity":"not-verified"}
 SLUG=re.compile(r"^republic-[a-z0-9][a-z0-9-]{0,74}$")
 def discover():
     # Query only owned Republic-prefixed work; do not publish titles, descriptions or private paths.
@@ -128,6 +172,9 @@ def failure_evidence(kernel,root):
     rc,log=cli("kernels","logs",kernel,timeout=45)
     first=log_evidence(log) if rc==0 else {"errorClass":"logs-unavailable","logState":"unavailable"}
     first["logSource"]="kernels-logs"
+    if rc!=0:
+        first["retrievalError"]=retrieval_error(log)
+        if first["retrievalError"]=="access-denied":return first
     if first["errorClass"] not in ("unclassified","empty-logs","logs-unavailable"):return first
     try:
         with tempfile.TemporaryDirectory(dir=root) as t:
@@ -237,9 +284,12 @@ def collect():
         versioned=f"{kernel}/{version}"
         rc,s=cli("kernels","status",versioned)
         item={"version":version,"status":status(s) if rc==0 else "unavailable"}
+        if rc!=0:item["retrievalError"]=retrieval_error(s)
+        dest=root/label/f"v{version}";dest.mkdir(parents=True,exist_ok=True)
         if item["status"] in ("error","errored","failed"):
             item.update(failure_evidence(versioned,root))
-        dest=root/label/f"v{version}";dest.mkdir(parents=True,exist_ok=True)
+            if kind=="kaggle-office-art-v1":
+                item["recovery"]=recover_artwork(versioned,dest,filename,kind)
         cached=read(dest/"verified.json")
         if cached and cached.get("integrity")=="verified" and (dest/filename).is_file() and sha(dest/filename)==cached.get("archiveSha256") and item["status"]=="complete":item["artifact"]=cached
         elif item["status"]=="complete":
@@ -372,6 +422,9 @@ def self_test():
     assert quota("GPU 0.11h 29.89h 30.00h 2026-12-12T00:00:00+00:00")["gpu"]["remaining"]==29.89
     assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":true},"secret":"never"}',"x",1)=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
     assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":false}}',"x",1) is None
+    assert score('{"kind":"x","correct":0,"total":1,"formatValid":false,"graderVersion":2,"formatError":"case-ids"}',"x",1)=={"correct":0,"total":1,"formatValid":False,"graderVersion":2,"formatError":"case-ids"}
+    assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":true},"graderVersion":2,"responseFormat":"json-fenced"}',"x",1)["responseFormat"]=="json-fenced"
+    assert "formatError" not in score('{"kind":"x","correct":0,"total":1,"formatValid":false,"formatError":"private"}',"x",1)
     assert not ART.fullmatch("../citizen-office-1.webp")
     assert classify_error("ModuleNotFoundError: unknown")=="dependency-import"
     assert classify_error("CUDA out of memory")=="gpu-memory"
@@ -396,6 +449,38 @@ def self_test():
             evidence=failure_evidence("owner/republic-test/1",t)
             assert evidence["errorClass"]=="gpu-memory" and evidence["logSource"]=="kernels-output"
             assert "secret" not in json.dumps(evidence)
+        denied="Access kernel owner/private was denied. Private details."
+        with patch("__main__.cli",return_value=(1,denied)) as command:
+            evidence=failure_evidence("owner/republic-test/1",t)
+            assert evidence["retrievalError"]=="access-denied"
+            assert "Private details" not in json.dumps(evidence)
+            command.assert_called_once()
+    with tempfile.TemporaryDirectory() as t:
+        dest=Path(t)
+        filename="republic-office-art-results.zip"
+        kind="kaggle-office-art-v1"
+        payload=b"synthetic artifact bytes"
+        image="citizen-office-1.webp"
+        manifest={"kind":kind,"state":"failed","width":1152,"height":640,
+                  "checkpointSha256":"31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+                  "workers":[{"images":[{"file":image,"sha256":hashlib.sha256(payload).hexdigest()}]}]}
+
+        def recovery_cli(*args,**kwargs):
+            assert args[:3]==("kernels","output","owner/republic-test/1")
+            with zipfile.ZipFile(Path(args[4])/filename,"w") as archive:
+                archive.writestr("report.json",json.dumps(manifest))
+                archive.writestr(image,payload)
+                archive.writestr("worker.log","private")
+            return 0,""
+
+        with patch("__main__.cli",side_effect=recovery_cli):
+            recovery=recover_artwork("owner/republic-test/1",dest,filename,kind)
+            assert recovery["integrity"]=="recovered-verified" and recovery["candidates"]==1
+            assert [p.name for p in dest.rglob("*") if p.is_file()]==[image]
+            manifest["workers"][0]["images"][0]["sha256"]="0"*64
+            assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"not-verified"}
+        with patch("__main__.cli",return_value=(0,"")):
+            assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"archive-missing"}
     assert classify_error("")=="empty-logs"
     assert classify_error("OSError: No space left on device")=="disk-capacity"
     assert classify_error("RuntimeError: CUDA out of memory")=="gpu-memory"
@@ -427,5 +512,5 @@ if __name__=="__main__":
             if prev.get("signature")!=sig or time.time()-prev.get("sentAt",0)>=3600:
                 (hosted_publish if HOSTED else publish)(result,records);write(state,{"signature":sig,"sentAt":time.time()})
         print(json.dumps(result,indent=2))
-        if HOSTED and result["health"]["status"]!="verified":
-            raise SystemExit("Hosted collection incomplete; inspect sanitized report health.missing")
+        if result["health"]["status"]!="verified":
+            raise SystemExit("Collection incomplete; inspect sanitized report health.missing")
