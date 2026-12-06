@@ -9,14 +9,14 @@
 //
 // Nothing here touches GAME state. If stored text is damaged, unpackText returns null and the caller reports a
 // damaged save instead of loading something half-read.
-const PK_PREFIX = "RPP1:", PK_MIN = 4, PK_MAX = 258, PK_WINDOW = 65535, PK_CHAIN = 12, PK_HASH = 1 << 16, PK_STRIDE = 32;
+const PK_PREFIX = "RPP1:", PK_MIN = 4, PK_MAX = 258, PK_WINDOW = 65535, PK_CHAIN = 12, PK_HASH = 1 << 16, PK_STRIDE = 32, PK_RING = 1 << 16;
 // A decoder must never trust the length in a header: a damaged 30-byte save could otherwise ask the browser to
 // allocate hundreds of megabytes before the checksum ever runs. Two bounds apply: one token can expand at most
 // 258 bytes from 3 bytes (8 tokens share a flag byte, so ~83x overall), and no real save reaches this ceiling.
 const PK_EXPAND = 83, PK_MAXOUT = 96 * 1024 * 1024;
 // Scratch buffers are reused between saves: a packed autosave runs every quarter, and allocating ~30 MB of
 // typed arrays each time would show up as a garbage-collection pause in a long career.
-const PK_SCR = { ub: null, lz: null, prev: null, prevN: 0 };
+const PK_SCR = { ub: null, lz: null, prev: null, head: null };
 // Bytes are stored 15 bits per character (so the text never contains a lone surrogate, which some browsers
 // would corrupt) rather than base64: 6.7% overhead instead of 33%, and no extra pass.
 
@@ -86,9 +86,11 @@ function pkLz(src) {
   out[w++] = n & 255; out[w++] = (n >> 8) & 255; out[w++] = (n >> 16) & 255; out[w++] = (n >>> 24) & 255;
   const sum = pkSum(src);
   out[w++] = sum & 255; out[w++] = (sum >>> 8) & 255; out[w++] = (sum >>> 16) & 255; out[w++] = (sum >>> 24) & 255;
-  const head = new Int32Array(PK_HASH).fill(-1);
-  if (PK_SCR.prevN < n) { PK_SCR.prev = new Int32Array(n); PK_SCR.prevN = n; }
-  const prev = PK_SCR.prev;
+  const head = (PK_SCR.head || (PK_SCR.head = new Int32Array(PK_HASH))).fill(-1);
+  // Absolute positions in head/prev, modulo-addressed links. No live predecessor can alias
+  // a newer position: every usable distance is strictly less than PK_RING. The distance
+  // guard runs before reading a link. Reinitialized heads isolate successive saves.
+  const prev = PK_SCR.prev || (PK_SCR.prev = new Int32Array(PK_RING));
   const h3 = p => (((src[p] << 8) ^ (src[p + 1] << 4) ^ src[p + 2]) & (PK_HASH - 1));
   let flagsAt = w; out[w++] = 0; let flags = 0, bit = 0, i = 0;
   while (i < n) {
@@ -104,7 +106,7 @@ function pkLz(src) {
           while (l < maxLen && src[c + l] === src[i + l]) l++;
           if (l > bestLen) { bestLen = l; bestDist = dist; if (l >= maxLen) break; }
         }
-        c = prev[c];
+        c = prev[c & (PK_RING - 1)];
       }
     }
     if (bestLen >= PK_MIN) {
@@ -114,12 +116,12 @@ function pkLz(src) {
       flags |= 1 << bit;
       // Index a long match sparsely: inserting every position costs most of the packing time and buys little.
       const step = len > 32 ? PK_STRIDE : 1;
-      for (let k = 0; k < len; k += step) { const p = i + k; if (p + 2 < n) { const h = h3(p); prev[p] = head[h]; head[h] = p; } }
+      for (let k = 0; k < len; k += step) { const p = i + k; if (p + 2 < n) { const h = h3(p); prev[p & (PK_RING - 1)] = head[h]; head[h] = p; } }
       i += len;
     } else {
       grow(w + 1);
       out[w++] = src[i];
-      if (i + 2 < n) { const h = h3(i); prev[i] = head[h]; head[h] = i; }
+      if (i + 2 < n) { const h = h3(i); prev[i & (PK_RING - 1)] = head[h]; head[h] = i; }
       i++;
     }
     if (++bit === 8) { out[flagsAt] = flags; flags = 0; bit = 0; flagsAt = w; grow(w + 1); out[w++] = 0; }

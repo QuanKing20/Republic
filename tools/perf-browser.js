@@ -23,20 +23,20 @@ const pct = (a, p) => { if (!a.length) return 0; const s = [...a].sort((x, y) =>
   await page.evaluate(c => { newGame(c); tab = "Office"; render(); }, { st: ST, pt: PT, sd: SD, nm: "Perf Tester", ix: -40, start: "office", se: "comp", pri: ["edu", "hlt"] });
   await page.click("text=Got it").catch(() => { });
   const cdp = await page.context().newCDPSession(page);
-  const STEP = `(()=>{const a=performance.now();tick(1);const b=performance.now();sv("A",1);const c=performance.now();G.intro=0;render();const d=performance.now();return{tick:b-a,save:c-b,render:d-c}})()`;
+  const STEP = `((verify)=>{const a=performance.now();tick(1);const b=performance.now();const ok=sv("A",1);const c=performance.now();const raw=localStorage.getItem("rpsA");if(ok===false||!raw||(typeof SVWARN!=="undefined"&&SVWARN)||(typeof SVFAIL!=="undefined"&&SVFAIL))throw Error("Autosave failed at quarter "+G.n.q);if(verify){const decoded=typeof slotText==="function"?slotText("A"):typeof unpackText==="function"?unpackText(raw):raw;if(decoded!==saveText())throw Error("Autosave snapshot mismatch at quarter "+G.n.q)}G.intro=0;const rr=performance.now();render();const d=performance.now();return{tick:b-a,save:c-b,render:d-rr,storedChars:raw.length}})`;
   const q = [], samples = [];
   for (let i = 1; i <= Q; i++) {
-    q.push(await page.evaluate(STEP));
+    q.push(await page.evaluate(({code,verify})=>eval(code)(verify),{code:STEP,verify:i===1||i%25===0||i===Q}));
     if (i % 25 === 0) {
       await cdp.send("HeapProfiler.collectGarbage"); await cdp.send("HeapProfiler.collectGarbage");
-      samples.push(await page.evaluate(() => ({ q: G.n.q, kb: Math.round(saveText().length / 1024), people: Object.keys(G.pool || {}).length, nodes: document.getElementsByTagName("*").length, heapMB: +(performance.memory ? performance.memory.usedJSHeapSize / 1048576 : 0).toFixed(1) })));
+      samples.push(await page.evaluate(() => ({ q: G.n.q, kb: Math.round(saveText().length / 1024), storedChars: (localStorage.getItem('rpsA')||'').length, people: Object.keys(G.pool || {}).length, nodes: document.getElementsByTagName("*").length, heapMB: +(performance.memory ? performance.memory.usedJSHeapSize / 1048576 : 0).toFixed(1) })));
     }
   }
   await browser.close();
   const S = t => q.map(x => x[t]), T = q.map(x => x.tick + x.save + x.render);
   const decades = [];
   for (let s = 0; s < Q; s += 50) { const a = q.slice(s, s + 50); if (!a.length) continue; decades.push({ from: s + 1, to: s + a.length, n: a.length, tick: pct(a.map(x => x.tick), .5), save: pct(a.map(x => x.save), .5), render: pct(a.map(x => x.render), .5), total: pct(a.map(x => x.tick + x.save + x.render), .5), p95: pct(a.map(x => x.tick + x.save + x.render), .95) }); }
-  const out = { game: GAME, quarters: Q, cfg: { ST, PT, SD }, chrome: (await chromium.launch ? undefined : undefined), quarter: { p50: pct(T, .5), p95: pct(T, .95), tick: pct(S("tick"), .5), tickP95: pct(S("tick"), .95), save: pct(S("save"), .5), render: pct(S("render"), .5) }, decades, samples, errors: [...new Set(errors)].slice(0, 5) };
+  const out = { game: GAME, quarters: Q, verifiedAutosaves: q.length, exactSnapshotCheckpoints: q.filter((_,i)=>i===0||(i+1)%25===0||i+1===Q).length, cfg: { ST, PT, SD },  quarter: { p50: pct(T, .5), p95: pct(T, .95), tick: pct(S("tick"), .5), tickP95: pct(S("tick"), .95), save: pct(S("save"), .5), render: pct(S("render"), .5) }, decades, samples, errors: [...new Set(errors)].slice(0, 5) };
   console.log(JSON.stringify(out, null, 1));
   for (const d of decades) process.stderr.write(`q${d.from}-${d.to}: ${d.total} ms total (tick ${d.tick}, save ${d.save}, render ${d.render}), p95 ${d.p95}\n`);
   if (out.errors.length) process.exit(1);
