@@ -188,8 +188,8 @@ async function portraitProof(page,screenshot,selector){
     assert.match(screen,/^[A-Za-z]+$/);
     await page.evaluate(t=>{tab=t;PRO=null;render();document.querySelector(".view")?.scrollTo(0,0);scrollTo(0,0);document.activeElement?.blur();window.tipHide?.()},screen);
     await page.mouse.move(0,0);
-    if(["Economy","Justice","Energy","Courts","History"].includes(screen)){assert.equal(await page.locator("main.view .report-hero").count(),1,"Institutional view requires one dedicated hero");assert.equal(await page.locator("main.view>.scene").count(),0,"Duplicate generic title banner");}
-    if(["Elections","State","News"].includes(screen))assert.equal(await page.locator("main.view>.editorial-hero").count(),1,"Dedicated editorial hero missing");
+    if(["Economy","Justice","Energy","Courts","History"].includes(screen)){assert.equal(await page.locator("main.view .report-hero").count(),1,`${screen} requires one dedicated hero at ${width}px`);assert.equal(await page.locator("main.view>.scene").count(),0,`${screen} has duplicate generic title banner at ${width}px`);}
+    if(["Elections","State","News"].includes(screen))assert.equal(await page.locator("main.view>.editorial-hero").count(),1,`${screen} dedicated editorial hero missing at ${width}px`);
     const row=await page.evaluate(async()=>{
      const v=document.querySelector(".view");if(!v)throw Error("Missing screen content");
      const visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"};

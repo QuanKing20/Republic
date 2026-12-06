@@ -79,8 +79,8 @@ function sceneArt(kind,seed=1){const W=1200,H=240,wall="#16202e";let b="",d="";
  return SCN(b,kind,d)}
 // the banner with a caption; `who` is optional right-hand HTML (a portrait, a stat)
 function sceneH(kind,kick,title,text,who,seed){
- const special=kind==="hq"||kind==="nation"||kind==="press";
- const folio=kind==="hq"?`<div class="hero-folio"><small>Election cycle</small><strong>${NEXTY()}</strong><span>${filingOpen()?"Filing open":"Filing closed"}</span></div>`:kind==="nation"?`<div class="hero-folio"><small>Union</small><strong>${Object.keys(G.S).length}</strong><span>States · ${esc(sn(G.home))} selected at home</span></div>`:kind==="press"?`<div class="hero-folio"><small>Current edition</small><strong>${esc(dt())}</strong><span>Domestic affairs</span></div>`:"";
+ const special=!!title&&(kind==="hq"||kind==="nation"||kind==="press");
+ const folio=!special?"":kind==="hq"?`<div class="hero-folio"><small>Election cycle</small><strong>${NEXTY()}</strong><span>${filingOpen()?"Filing open":"Filing closed"}</span></div>`:kind==="nation"?`<div class="hero-folio"><small>Union</small><strong>${Object.keys(G.S).length}</strong><span>States · ${esc(sn(G.home))} selected at home</span></div>`:kind==="press"?`<div class="hero-folio"><small>Current edition</small><strong>${esc(dt())}</strong><span>Domestic affairs</span></div>`:"";
  return `<header class="scene${special?" editorial-hero":""}" data-k="${kind}">${decorativeSceneH(kind)}<div class="cap">${kind==="hq"&&who?`<div class="campaign-hero-portrait">${who}</div>`:""}<div class="scene-heading"><small>${kick}</small><h2>${title}</h2>${text?`<p>${text}</p>`:""}</div>${kind!=="hq"&&who?`<div class="who2">${who}</div>`:""}${folio}</div></header>`;
 }
 // UI completion pass: banners whose art says what the section is. Focal art lives on the right half (the left half carries the title on a calm panel).
