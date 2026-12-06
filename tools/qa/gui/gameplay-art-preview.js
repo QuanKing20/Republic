@@ -150,6 +150,28 @@ async function portraitProof(page,screenshot,selector){
    await page.screenshot({path:path.join(out,width+"-election-final.png")});
    await page.getByRole("button",{name:"Continue",exact:true}).click();assert.equal(await overlay.count(),0);
    report.push({width,case:"election",partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
+   // Full-screen inventory, intentionally separate from natural careers and nested interaction proof.
+   await page.evaluate(()=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;enTimer=()=>{};render()});
+   const registered=await page.evaluate(()=>TABS.map(t=>t[0]));
+   const inventory=[];
+   for(const screen of registered){
+    assert.match(screen,/^[A-Za-z]+$/);
+    await page.evaluate(t=>{tab=t;PRO=null;render();document.querySelector(".view")?.scrollTo(0,0);scrollTo(0,0);document.activeElement?.blur();window.tipHide?.()},screen);
+    await page.mouse.move(0,0);
+    const row=await page.evaluate(async()=>{
+     const v=document.querySelector(".view");if(!v)throw Error("Missing screen content");
+     const visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"};
+     const scene=[...v.querySelectorAll("img.scene-paint")].filter(visible);
+     await Promise.allSettled(scene.map(e=>e.decode()));
+     const controls=[...v.querySelectorAll("button,input,select,textarea,[role=button]")].filter(visible);
+     const all=[...v.querySelectorAll("h1,h2,h3,h4,button,p,small,label")].filter(visible);
+     const fonts={};for(const e of all){const k=getComputedStyle(e).fontFamily;fonts[k]=(fonts[k]||0)+1}
+     return {scene:scene.map(e=>({key:e.dataset.scene,decoded:e.complete&&e.naturalWidth>0})),controls:controls.length,disabled:controls.filter(e=>e.disabled).length,headings:[...v.querySelectorAll("h1,h2,h3")].slice(0,12).map(e=>e.textContent.trim().slice(0,150)),fonts,textChars:v.innerText.length,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),visualReview:"pending"};
+    });
+    const screenshot=width+"-atlas-"+screen+".png";await page.screenshot({path:path.join(out,screenshot)});inventory.push({screen,screenshot,...row});
+   }
+   assert.equal(new Set(inventory.map(x=>x.screen)).size,registered.length);
+   report.push({width,case:"screen-atlas",scope:"controlled legislator, top-level only; nested interactions require separate proof",registered,inventory});
    assert.deepEqual(errors,[]);await page.close();
   }
  }finally{await browser.close()}
