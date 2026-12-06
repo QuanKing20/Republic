@@ -16,8 +16,8 @@ const stamp=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.t
 function category(x){
  x=String(x||"");
  if(/unsupported scroll/i.test(x))return "invalid-scroll";
- if(/unknown current control/i.test(x))return "unknown-control-id";
- if(/missing or invalid action value|unexpected click or hover payload/i.test(x))return "invalid-action-value";
+ if(/unknown current control|unknown current action choice/i.test(x))return "unknown-control-id";
+ if(/missing or invalid action value|unexpected click or hover payload|unexpected action text/i.test(x))return "invalid-action-value";
  if(/unterminated|unexpected end|expected property/i.test(x))return "malformed-json";
  if(/invalid model reply|malformed action/i.test(x))return "invalid-model-reply";
  if(/incompatible with control/i.test(x))return "control-type-mismatch";
@@ -53,6 +53,52 @@ function summary(r){
  recentActions:a.slice(-25).map(x=>({step:n(x.step),kind:allow(x.action.kind,KINDS),control:allow(x.control,LABELS),handler:allow(x.handler,HANDLERS),controlTag:allow(x.controlTag,TAGS),controlId:n(x.action.id),source:allow(x.source,["model","recovery","scripted-assist"]),changed:x.observedChange===true,quarter:n(x.afterCareer?.quarter),failed:!!x.result?.startsWith("action failed:")})),
  recentFailures:errors.map(x=>({step:n(x.step),kind:allow(x.action?.kind,KINDS),control:allow(x.control,LABELS),handler:allow(x.handler,HANDLERS),controlTag:allow(x.controlTag,TAGS),controlId:n(x.action?.id),category:category(x.error||x.result),inputTokens:n(x.metrics?.inputTokens),outputTokens:n(x.metrics?.outputTokens),doneReason:allow(x.metrics?.doneReason,["stop","length"])}))};
 }
+
+/* Local evidence extraction only. Never replay transient control IDs blindly.
+ * The complete original history stays on disk; this index links to it. */
+function failureEvidence(r){
+ const h=Array.isArray(r.history)?r.history:[], errors=Array.isArray(r.errors)?r.errors:[], actionFailures=[],browserFailures=[], modelCategories={};
+ const step=x=>Number.isInteger(x)&&x>=1&&x<=500?x:null;
+ const hash=x=>typeof x==="string"&&/^[a-f0-9]{24}$/.test(x)?x:null;
+ const entry=(x,kind)=>{
+  const k=step(x.step), prefix=k===null?null:String(k).padStart(3,"0");
+  return {kind,step:k,category:kind==="browser"?allow(x.kind,["pageerror","console"])||"other":category(x.result),
+   actionKind:allow(x.action?.kind,KINDS),handler:allow(x.handler,HANDLERS),beforeState:hash(x.beforeState),afterState:hash(x.afterState),
+   screenshot:prefix?prefix+".png":null,observation:prefix?prefix+".json":null};
+ };
+ for(const x of h){
+  if(x.stage==="model/validation"){const k=category(x.error);modelCategories[k]=(modelCategories[k]||0)+1}
+  if(typeof x.result==="string"&&x.result.startsWith("action failed:"))actionFailures.push(entry(x,"action"));
+ }
+ for(const x of errors)browserFailures.push(entry(x,"browser"));
+ const attempted=HANDLERS.filter(k=>h.some(x=>x.handler===k&&x.action));
+ const changed=HANDLERS.filter(k=>h.some(x=>x.handler===k&&x.action&&x.result==="ok"&&x.observedChange===true));
+ return {schema:1,revision:typeof r.revision==="string"&&/^[a-f0-9]{40}$/.test(r.revision)?r.revision:null,state:allow(r.state,STATES),
+  endedAt:stamp(r.endedAt),actionFailures,browserFailures,modelCategories,coverage:{attempted,changed,notAttempted:HANDLERS.filter(k=>!attempted.includes(k))},
+  evidence:["report.json","trace.zip"],replayStatus:"not-replayed"};
+}
+function localReproPlan(){
+ const root=path.resolve(process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa"));
+ const ptr=JSON.parse(fs.readFileSync(path.join(root,"latest.json"),"utf8"));
+ if(typeof ptr.dir!=="string")throw Error("Missing run directory");
+ const dir=fs.realpathSync(ptr.dir),realRoot=fs.realpathSync(root);
+ if(path.dirname(dir)!==realRoot||!/^run-[A-Za-z0-9_-]+$/.test(path.basename(dir)))throw Error("Invalid local QA run directory");
+ const r=JSON.parse(fs.readFileSync(path.join(dir,"report.json"),"utf8"));
+ if(!r.endedAt||r.state==="running")throw Error("Run is not complete; wait for finalized trace");
+ const plan=failureEvidence(r);
+ if(!plan.revision)throw Error("No verified-format source revision in report");
+ const present=name=>fs.existsSync(path.join(dir,name));
+ for(const entry of [...plan.actionFailures,...plan.browserFailures]){
+  if(entry.screenshot&&!present(entry.screenshot))entry.screenshot=null;
+  if(entry.observation&&!present(entry.observation))entry.observation=null;
+ }
+ plan.evidence=plan.evidence.filter(present);
+ // A trace can still be finalizing after endedAt was written. Do not call it present/ready without a file.
+ console.log(JSON.stringify(plan,null,2));
+ console.log("Local evidence folder:",dir);
+ console.log("Review the trace and original action history at the listed steps. This is a reproduction index, not a reproduced defect.");
+}
+
 async function publish(r){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-telemetry-"));
  const env={...process.env,GIT_TERMINAL_PROMPT:"0",GCM_INTERACTIVE:"Never",GIT_AUTHOR_NAME:"Republic QA",GIT_AUTHOR_EMAIL:"republic-qa@users.noreply.github.com",GIT_COMMITTER_NAME:"Republic QA",GIT_COMMITTER_EMAIL:"republic-qa@users.noreply.github.com"};
@@ -84,10 +130,14 @@ function selfTest(){
  const c=summary({strategy:"coverage",history:[{action:{kind:"click",id:1},handler:"fund",result:"ok",observedChange:true},{action:{kind:"click",id:2},handler:"fund",result:"action failed: timeout",observedChange:true},{action:{kind:"click",id:3},handler:"fund",result:"ok",observedChange:false}]});
  assert.equal(summary({actionProtocol:"choice"}).actionProtocol,"choice");assert.equal(summary({actionProtocol:secret}).actionProtocol,null);
  assert.equal(c.strategy,"coverage");assert.equal(c.handlerCounts.fund,3);assert.equal(c.changedHandlerCounts.fund,1);assert.equal(summary({strategy:"PRIVATE"}).strategy,null);
+ const e=failureEvidence({revision:"b".repeat(40),state:"error",history:[{step:4,stage:"model/validation",error:"Unknown current action choice "+secret},{step:5,action:{kind:"click",value:secret},handler:"fund",beforeState:"c".repeat(24),afterState:"d".repeat(24),result:"action failed: timeout "+secret},{step:6,action:{kind:"click"},handler:"nq",result:"ok",observedChange:true}],errors:[{step:5,kind:"pageerror",message:secret},{kind:"console",message:secret}]});
+ assert.ok(!JSON.stringify(e).includes(secret));assert.equal(e.modelCategories["unknown-control-id"],1);assert.equal(e.actionFailures.length,1);assert.equal(e.actionFailures[0].observation,"005.json");assert.equal(e.actionFailures[0].beforeState,"c".repeat(24));assert.equal(e.browserFailures[0].screenshot,"005.png");assert.equal(e.browserFailures[1].step,null);assert.equal(e.browserFailures[1].screenshot,null);assert.deepEqual(e.coverage.changed,["nq"]);assert.ok(e.coverage.notAttempted.includes("inboxAct"));assert.equal(e.replayStatus,"not-replayed");assert.equal(failureEvidence({revision:secret}).revision,null);
+ console.log("12 local failure-evidence checks passed (synthetic; no replay).");
  console.log("16 public-report allowlist and diagnostic checks passed (no network).");
 }
 if(require.main===module){
  if(process.argv[2]==="--self-test")selfTest();
+ else if(process.argv[2]==="--repro-plan"){try{localReproPlan()}catch(e){console.error(e.message);process.exitCode=1}}
  else {console.error("Use the background launcher with --publish; no raw report upload is supported.");process.exitCode=1}
 }
-module.exports={summary,publish,selfTest};
+module.exports={summary,publish,selfTest,failureEvidence};
