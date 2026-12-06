@@ -7,7 +7,8 @@ const Q = +process.argv[2] || 120, N = +process.argv[3] || 8, STATES = ["OH", "T
 const seen = new Map(), bad = (cfg, q, k, d) => { if (!seen.has(k)) seen.set(k, { cfg, q, d, n: 0 }); seen.get(k).n++; };
 const probe = `(()=>{const o=[],S=Object.values(G.S),n=G.n,F=G.F,fin=(v,l)=>{if(typeof v==='number'&&!Number.isFinite(v))o.push(['nonfinite '+l,String(v)])};
  for(const s of S){for(const k of ['res','rv','tot','u','w','pop','pov','h','cutT','cutq'])fin(s[k],'state.'+k);for(const k in s.sp)fin(s.sp[k],'sp.'+k);
-  if(s.u<0||s.u>35)o.push(['unemployment out of range '+s.id,s.u]);if(s.w<5||s.w>400)o.push(['pay out of range '+s.id,s.w]);if(s.pop<=0)o.push(['population '+s.id,s.pop]);
+  if(s.u<0||s.u>35)o.push(['unemployment out of range '+s.id,s.u]);{const rw=s.w/((s.ec&&s.ec.cpi)||1);if(rw<5||rw>400)o.push(['real pay out of range '+s.id,rw])} // real, not nominal: 50 idle years of ordinary inflation carry nominal pay past any fixed bound
+  if(s.pop<=0)o.push(['population '+s.id,s.pop]);
   if(s.cutq<0||s.cutq>.25+1e-9)o.push(['cut outside 0..25% '+s.id,s.cutq]);if(s.cutT<0)o.push(['negative cumulative cut',s.cutT]);
   for(const k in s.sp)if(s.sp[k]<-1e-9)o.push(['negative programme '+s.id+'.'+k,s.sp[k]]);
   if(s.res<-1.5*s.tot)o.push(['arrears above 1.5 years of spending '+s.id,s.res/s.tot]);}
