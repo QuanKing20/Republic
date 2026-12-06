@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T12:07:07.595Z",
+  "observedAt": "2026-12-06T12:21:04.265Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 4237
+    "freeMiB": 4398
   },
-  "diskFreeMiB": 1263169,
+  "diskFreeMiB": 1262764,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1157,
+      "usedMiB": 1154,
       "utilizationPercent": 1
     }
   ],
@@ -33,7 +33,7 @@
   "workspaces": {
     "artwork": {
       "state": "available",
-      "revision": "bc345a7ba39b33e60b6932b1fed740e7848a03b8",
+      "revision": "30fe410066f7d593431cad1fa94e5cfbb041460f",
       "detached": true,
       "statusCounts": {},
       "unknownStatusCount": 0,
@@ -68,11 +68,11 @@
     },
     "freebuff": {
       "state": "available",
-      "revision": "3c8d4c983cfdf985f2ff9c3748b9d91d2c9b327e",
+      "revision": "786ca5ad68278047706bf5de2db1a520b7d14dd9",
       "detached": false,
       "statusCounts": {
-        " M": 7,
-        "??": 18
+        " M": 4,
+        "??": 37
       },
       "unknownStatusCount": 0,
       "knownScreenshotPaths": [
@@ -80,13 +80,13 @@
         "qa/screenshots/ui/after2/1440-Office.png",
         "qa/screenshots/ui/before/1440-Office.png"
       ],
-      "count": 25,
+      "count": 41,
       "knownScreenshotChanges": [
         "qa/screenshots/ui/after/1440-Office.png",
         "qa/screenshots/ui/after2/1440-Office.png",
         "qa/screenshots/ui/before/1440-Office.png"
       ],
-      "otherChanges": 22,
+      "otherChanges": 38,
       "repairEligible": false
     },
     "cinematic": {
@@ -114,11 +114,11 @@
   },
   "artwork": {
     "state": "available",
-    "revision": "bc345a7ba39b33e60b6932b1fed740e7848a03b8",
+    "revision": "ce9d53086e0ee837d2b1738933c48d1947916acc",
     "missing": 11,
     "accepted": 10,
     "held": 1,
-    "integrated": 0
+    "integrated": 10
   },
   "repair": null,
   "artPlan": null,
@@ -149,16 +149,15 @@
       "error": "verification-failed"
     }
   ],
-  "lastResult": {
-    "state": "failed",
-    "error": "verification-failed"
-  },
+  "lastResult": null,
   "remote": {
     "state": "available",
     "request": null
   },
   "artworkReadiness": {
-    "ready": true,
-    "issues": []
+    "ready": false,
+    "issues": [
+      "wrong-revision"
+    ]
   }
 }
