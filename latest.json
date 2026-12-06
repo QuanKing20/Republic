@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T14:47:08.756Z",
+  "observedAt": "2026-12-06T14:52:22.006Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 5214
+    "freeMiB": 4498
   },
   "diskFreeMiB": 1260210,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 955,
+      "usedMiB": 959,
       "utilizationPercent": 0
     }
   ],
@@ -71,15 +71,17 @@
       "revision": "764280ac30e7f2ad76494431bd305918cd90536d",
       "detached": false,
       "statusCounts": {
-        "M ": 1,
-        "A ": 12,
-        "AM": 3
+        " M": 1,
+        "MM": 1,
+        "??": 3,
+        "A ": 11,
+        "AM": 4
       },
       "unknownStatusCount": 0,
       "knownScreenshotPaths": [],
-      "count": 16,
+      "count": 20,
       "knownScreenshotChanges": [],
-      "otherChanges": 16,
+      "otherChanges": 20,
       "repairEligible": false
     },
     "cinematic": {
