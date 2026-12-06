@@ -52,6 +52,7 @@ def score(s,kind,total):
         try:j=json.loads(line.strip())
         except ValueError:continue
         if not isinstance(j,dict) or j.get("kind")!=kind or j.get("total")!=total:continue
+        if j.get("formatValid") is False and j.get("correct")==0:return {"correct":0,"total":total,"formatValid":False}
         n=j.get("correct");cases=j.get("cases")
         if type(n) is not int or not 0<=n<=total:continue
         if not isinstance(cases,dict) or set(cases)!={f"{i:02}" for i in range(1,total+1)} or any(type(v)is not bool for v in cases.values()) or sum(cases.values())!=n:continue
@@ -130,11 +131,15 @@ def collect():
     out={"schema":2,"kind":"republic-kaggle-collector","observedAt":now(),"source":"hosted" if HOSTED else "local","jobs":{},"benchmarks":{},"quota":{}}
     kernels,tasks,discovery=discover();out["discovery"]=discovery
     out["discoveredKernels"]={};out["discoveredTasks"]={}
-    for name,ref in sorted(kernels.items())[:40]:
-        if ref not in {j[1] for j in JOBS}:
+    jobs=list(JOBS)
+    for name,ref in sorted(kernels.items()):
+        if re.fullmatch(r"republic-office-art-v[1-9][0-9]{0,3}",name) and ref not in {j[1] for j in jobs}:
+            jobs.append((name.removeprefix("republic-"),ref,1,"republic-office-art-results.zip","kaggle-office-art-v1"))
+    for name,ref in sorted(kernels.items())[:20]:
+        if ref not in {j[1] for j in jobs}:
             rc,txt=cli("kernels","status",ref)
             out["discoveredKernels"][name]=status(txt) if rc==0 else "unavailable"
-    for name in sorted(tasks)[:40]:
+    for name in sorted(tasks)[:20]:
         if name not in {t[0] for t in TASKS}:
             rc,txt=cli("benchmarks","tasks","status",name)
             match=re.search(r"(?im)^\s*Status:\s*(queued|running|completed|errored|error|failed)",txt)
@@ -142,7 +147,7 @@ def collect():
     for args in [("quota",),("benchmarks","quota")]:
         rc,s=cli(*args)
         if rc==0:out["quota"].update(quota(s))
-    for label,kernel,version,filename,kind in JOBS:
+    for label,kernel,version,filename,kind in jobs[:10]:
         rc,s=cli("kernels","status",kernel)
         item={"version":version,"status":status(s) if rc==0 else "unavailable"}
         if item["status"] in ("error","errored","failed"):
@@ -190,15 +195,16 @@ def visual_records(out):
     records={}
     for label,item in out["jobs"].items():
         artifact=item.get("artifact",{})
-        if label!="office-art-v1" or artifact.get("integrity")!="verified":continue
+        if not re.fullmatch(r"office-art-v[1-9][0-9]{0,3}",label) or artifact.get("integrity")!="verified":continue
         try:
-            for v in previews(root/label/f"v{item['version']}",artifact):
+            images=previews(root/label/f"v{item['version']}",artifact)
+            for v in images:
                 p=f"kaggle/previews/{v['sourceSha256']}.json"
                 records[p]=v
         except (ImportError,OSError,ValueError):item["previewState"]="unavailable"
         else:
-            item["previewState"]="available" if records else "unavailable"
-            item["previewPaths"]=sorted(records)
+            item["previewState"]="available" if images else "unavailable"
+            item["previewPaths"]=[f"kaggle/previews/{v['sourceSha256']}.json" for v in images]
     return records
 def hosted_publish(out,records):
     token=os.environ.get("GH_TOKEN")
