@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-06T22:13:38.560471+00:00",
+  "observedAt": "2026-12-06T22:18:20.366520+00:00",
   "source": "hosted",
   "jobs": {
     "office-art-v1": {
@@ -13,7 +13,7 @@
       "tracebackLine": 96,
       "logSource": "kernels-worker-output",
       "recovery": {
-        "integrity": "not-verified"
+        "integrity": "no-images"
       }
     }
   },
@@ -132,7 +132,7 @@
       "used": 0.13,
       "remaining": 9.87,
       "total": 10.0,
-      "refreshAt": "2026-12-07T19:10:42.895000"
+      "refreshAt": "2026-12-07T19:10:42.896000"
     },
     "monthly": {
       "used": 0.13,
@@ -184,9 +184,9 @@
     "missing": []
   },
   "provenance": {
-    "runId": 47708623356,
+    "runId": 47709199634,
     "runAttempt": 1,
-    "commitSha": "c3317f56677618ef01f627cd62a23e99005b9f6a",
+    "commitSha": "8321cb89501c8705ff8519b5869bea0523e1ef43",
     "event": "workflow_dispatch"
   }
 }
