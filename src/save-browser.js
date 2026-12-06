@@ -18,13 +18,45 @@ async function saveBrowserInit(){
  finally{SB.ready=true;SB.busy="";render()}
  window.addEventListener("beforeunload",e=>{if(SB.pending){e.preventDefault();e.returnValue=""}});
 }
+// Hosted opt-in only. Offline/file URLs keep the original synchronous serializer.
+// A worker failure is a failed save, never a delayed snapshot of newer game state.
+let SBWorker=null,SBWorkerId=0,SBWorkerPending=new Map(),SBWriteTail=Promise.resolve();
+function saveWorkerEnabled(){return typeof location!=="undefined"&&/^https?:$/.test(location.protocol)&&new URLSearchParams(location.search).get("saveworker")==="1"&&typeof Worker==="function"}
+function saveWorkerReset(w,err){if(SBWorker===w)SBWorker=null;try{w.terminate()}catch(e){}for(const [id,p] of SBWorkerPending){if(p.worker===w){clearTimeout(p.timer);SBWorkerPending.delete(id);p.reject(err)}}}
+function saveWorkerSnapshot(){
+ if(!saveWorkerEnabled())return Promise.resolve(saveText());
+ let w=SBWorker;
+ if(!w){
+  try{w=new Worker("src/save-worker.js")}catch(e){return Promise.resolve(saveText())}
+  SBWorker=w;
+  w.onmessage=e=>{const p=SBWorkerPending.get(e.data?.id);if(!p||p.worker!==w)return;clearTimeout(p.timer);SBWorkerPending.delete(e.data.id);if(typeof e.data.text==="string"&&e.data.text.length)p.resolve(e.data.text);else p.reject(Error("Snapshot serialization failed"))};
+  w.onerror=()=>saveWorkerReset(w,Error("Snapshot worker failed"));
+  w.onmessageerror=()=>saveWorkerReset(w,Error("Snapshot response could not be decoded"));
+ }
+ const id=++SBWorkerId;
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>saveWorkerReset(w,Error("Snapshot worker timed out")),30000);
+  SBWorkerPending.set(id,{worker:w,resolve,reject,timer});
+  try{w.postMessage({id,snapshot:{app:"republic",v:SAVE_VER,G,R}})}
+  catch(e){clearTimeout(timer);SBWorkerPending.delete(id);try{resolve(saveText())}catch(err){reject(err)}}
+ });
+}
+function saveBrowserCommit(k,meta){
+ // Capture the snapshot now, but serialize/commit in request order. Never let a
+ // fallback or a failed write allow a newer slot to be replaced by an old snapshot.
+ const raw=saveWorkerSnapshot();raw.catch(()=>{});
+ const p=SBWriteTail.then(async()=>SB.store.write(k,await raw,meta));
+ SBWriteTail=p.catch(()=>{});
+ return p;
+}
 async function saveBrowserWrite(k,q){
  k=String(k);
  if(!G||!SB.ready||!SB.store||!["A","1","2","3"].includes(k)){if(G&&["A","1","2","3"].includes(k))SB.errors[k]="Storage is unavailable; current career kept.";return false}
  const career=G,request=++SB.seq;SB.latest[k]=request;SB.pending++;
  try{
-  const raw=saveText(),meta=metaOf();
-  await SB.store.write(k,raw,meta);
+  const meta=JSON.parse(JSON.stringify(metaOf()));
+  if(saveWorkerEnabled())await saveBrowserCommit(k,meta);
+  else await SB.store.write(k,saveText(),meta);
   SB.metas[k]=meta;
   if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+"."}
   return true;

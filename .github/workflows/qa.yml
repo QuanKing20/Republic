@@ -96,7 +96,7 @@ jobs:
 
   integrated-simulation:
     # Only relevant main-branch changes; no full soak for every documentation edit.
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -121,7 +121,7 @@ jobs:
             qa-report/report.html
           retention-days: 7
   integrated-browser:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -135,6 +135,7 @@ jobs:
       - name: Independent browser inspection
         shell: bash
         run: |
+          set -o pipefail
           mkdir -p qa-report/browser
           node tools/qa/qa.js gui --out=qa-report/browser | tee qa-report/browser/console.txt
       - uses: actions/upload-artifact@v4

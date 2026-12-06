@@ -5,7 +5,7 @@ const { idle, J, asGov, SH, snap, erun1, erun } = require("./m14b-helpers.js");
 test("M14b energy tab renders, drafts parse, the nation map and policy pages work", () => {
   const g = newGame("OH", "D", 4); idle(g, 6);
   for (const sub of ["st", "map", "law"]) { g.run(`ENSUB='${sub}';tab='Energy';render()`); const h = g.el("app").innerHTML; assert.ok(h.includes("Energy") && !/NaN|undefined|Infinity/.test(h), sub); }
-  g.run("ENSUB='map';ENMET='price';render()"); assert.ok(/<svg class="usmap"/.test(g.el("app").innerHTML), "the nation page draws a map");
+  g.run("ENSUB='map';ENMET='price';render()"); assert.ok(/<svg class="usmap(?: [^"]*)?"/.test(g.el("app").innerHTML), "the nation page draws a map");
   for (let i = 0; i < 8; i++) {
     const r = J(g, `(()=>{const t=enTpl(G.S.OH)[${i}];const r=parse("Title: "+t[1]+"\\n"+t[2],G.S.OH);return{p:r.P.length,bad:r.bad}})()`);
     assert.ok(r.p >= 1 && r.bad.length == 0, "template " + i + " parses: " + JSON.stringify(r));

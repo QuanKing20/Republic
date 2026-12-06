@@ -27,14 +27,22 @@ function reportMastH(kicker,title,section){
 function reportSeriesH(series,labels){return '<div class="fiscal-trends">'+series.map(s=>'<figure class="fiscal-chart"><figcaption>'+esc(s.label)+' <small>'+esc(s.unit)+'</small></figcaption>'+lineChart([{n:s.label+" ("+s.unit+")",c:s.color,d:s.values}],{labels,h:150,fmt:s.fmt,title:s.title||s.label+" ("+s.unit+")"})+'</figure>').join("")+'</div>'}
 function fiscalTrendsH(H,qs){
  const series=[{label:"Annual deficit",index:7,color:EC[2]},{label:"Federal debt",index:8,color:EC[1]}];
- return '<div class="fiscal-trends">'+series.map(s=>'<figure class="fiscal-chart"><figcaption>'+esc(s.label)+' <small>% of GDP</small></figcaption>'+lineChart([{n:s.label+" (% of GDP)",c:s.color,d:H.map(x=>x[s.index])}],{labels:qs,h:150,fmt:v=>f1(v)+"%",title:s.label+" as a percentage of GDP"})+'</figure>').join("")+'</div>';
+ return '<div class="fiscal-trends">'+series.map(s=>'<figure class="fiscal-chart" aria-label="'+esc(s.label+' as a percentage of GDP')+'"><figcaption>'+esc(s.label)+' <small>% of GDP</small></figcaption>'+lineChart([{n:s.label+" (% of GDP)",c:s.color,d:H.map(x=>x[s.index])}],{labels:qs,h:150,fmt:v=>f1(v)+"%",title:s.label+" as a percentage of GDP"})+'</figure>').join("")+'</div>';
 }
 function vEc(){const sub=ESUB,T=[["ov","The nation"],["st","Your state"],["fed","Federal budget"]];if(!G.F)fedInit();
  return`<section class="economic-report" aria-label="Economic report">${reportMastH("Office of economic analysis",sub==="st"?sn(G.home)+" · economic conditions":sub==="fed"?"Federal fiscal report":"National economic outlook")}<div class="subnav" aria-label="Economic report sections">${T.map(t=>`<button class="${t[0]==sub?"on":""}" aria-pressed="${t[0]===sub}" onclick="ESUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(sub=="st"?ecState():sub=="fed"?ecFed():ecNation())+"</section>"}
+// Use recorded quarter IDs, not an assumed elapsed year.
+function nationalYearH(H){
+ if(!H.length)return "";
+ const now=H[H.length-1],then=H.find(r=>r[0]===now[0]-4);
+ if(!then)return `<section class="c"><h3>Year-over-year comparison</h3><p class="m">A full year of economic history is needed before changes can be measured.</p></section>`;
+ const fields=[["Real growth",2],["Inflation",3],["Unemployment",4],["Policy rate",5]].filter(([,i])=>Number.isFinite(now[i])&&Number.isFinite(then[i]));
+ return `<section class="c economic-year"><h3>One year of change</h3><p class="m">${esc(qlab(then[0]))} to ${esc(qlab(now[0]))} · percentage-point changes. These are observed outcomes, not proof that any one policy caused them.</p><div class="economic-year-grid">${fields.map(([n,i])=>`<div><small class="m">${esc(n)}</small><b>${f1(now[i])}%</b><small>${sg(now[i]-then[i])} pts from ${f1(then[i])}%</small></div>`).join("")}</div></section>`;
+}
 function ecNation(){const n=G.n,F=G.F,H=(n.hist||[]).slice(-60),qs=H.map(x=>qlab(x[0])),h=G.S[G.home];
  const kp=[kpi("Real growth",pc1(n.gg),`GDP ${bn(n.gdp)}`,n.gg<0?"bad":""),kpi("Inflation",pc1(n.inf),"target 2%",n.inf>4?"bad":""),kpi("Unemployment",pc1(n.u),`${G.home} ${pc1(h.u)}`,n.u>6?"bad":""),kpi("Fed policy rate",pc1(n.r),`mortgage ${pc1(n.mr)}`),kpi("Credit",f2(n.cr),n.cr<.85?"tight":"normal",n.cr<.85?"bad":""),kpi("Deficit",pc1(F.def)+" GDP",`debt ${Math.round(F.dpt)}% GDP`,F.def>7?"bad":"")].join("");
  const S=(a,c,i)=>({n:a,c,d:H.map(x=>x[i])});
- return`<div class="kpis">${kp}</div><div class="cols"><div><div class="c"><h3>${ic("chart",14)} Growth, prices and jobs</h3>${lineChart([S("Real growth %",EC[0],2),S("Inflation %",EC[2],3),S("Unemployment %",EC[1],4)],{labels:qs,title:"Growth, inflation and unemployment"})}</div>
+ return`<div class="kpis">${kp}</div>${nationalYearH(H)}<div class="cols"><div><div class="c"><h3>${ic("chart",14)} Growth, prices and jobs</h3>${lineChart([S("Real growth %",EC[0],2),S("Inflation %",EC[2],3),S("Unemployment %",EC[1],4)],{labels:qs,title:"Growth, inflation and unemployment"})}</div>
  <div class="c"><h3>${ic("coin",14)} Interest rates and credit</h3>${lineChart([S("Fed policy rate %",EC[0],5),S("Mortgage rate %",EC[2],6)],{labels:qs,title:"Interest rates"})}<p class="m">The Federal Reserve sets the policy rate with a Taylor-type rule (inflation, the output gap, its chair’s lean). Mortgage rates add a bank spread and Washington’s term premium (${f2(n.tp)} points). Tight credit (${f2(n.cr)}) follows loan defaults and bank capital (${f2(n.bk)}).</p></div>
  <div class="c"><h3>${ic("laws",14)} Federal finances</h3>${fiscalTrendsH(H,qs)}</div></div>
  <div><div class="c"><h3>${ic("news",14)} Briefing</h3>${econBrief().map(b=>`<p class="brf ${b[0]}">${esc(b[1])}</p>`).join("")}</div>

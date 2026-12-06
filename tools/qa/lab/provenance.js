@@ -15,7 +15,9 @@ function walk(dir, out, skip) {
 }
 /** content hash of a set of files/directories (relative to the repository root) */
 function hashOf(parts, skip) {
-  const files = []; for (const p of parts) { const a = path.join(ROOT, p); try { fs.statSync(a).isDirectory() ? walk(a, files, skip) : files.push(a); } catch (e) { } }
+  // Absolute paths (the tests hash a temporary directory, which can be on another drive) are used as given;
+  // path.join would glue them onto the repository root and silently hash nothing.
+  const files = []; for (const p of parts) { const a = path.isAbsolute(p) ? p : path.join(ROOT, p); try { fs.statSync(a).isDirectory() ? walk(a, files, skip) : files.push(a); } catch (e) { } }
   const h = crypto.createHash("sha256");
   for (const f of files) { h.update(path.relative(ROOT, f).replace(/\\/g, "/") + "\0"); h.update(fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n")); h.update("\0"); }
   return h.digest("hex").slice(0, 16);

@@ -1,0 +1,52 @@
+name: deep-graphics
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deep-graphics-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  graphics-inspector:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright axe-core pngjs pixelmatch && npx playwright install --with-deps chromium
+      - run: node tools/qa/deep-graphics.js --self-test
+      - name: Capture 60 screen-resolution combinations and nested atlas
+        run: node tools/qa/deep-graphics.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deep-graphics-review
+          path: qa-report/deep-graphics/
+          retention-days: 14
+  interaction-inspector:
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Explore controls, drawers and nested game paths
+        run: node tools/qa/qa.js gui --out=qa-report/deep-interactions
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deep-interaction-findings
+          path: qa-report/deep-interactions/
+          retention-days: 14

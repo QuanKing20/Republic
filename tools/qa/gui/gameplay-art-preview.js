@@ -1,7 +1,7 @@
 "use strict";
 // Real browser captures of the implementation, not generated concept images.
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{pathToFileURL}=require("node:url");
-const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
+const root=path.resolve(__dirname,"../../.."),out=process.env.REPUBLIC_ATLAS_OUT?path.resolve(process.env.REPUBLIC_ATLAS_OUT):path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
 // Wait for actual in-viewport portrait painting, not merely the first image request.
 // Record screenshot crop coordinates for an independent raster-level QA pass.
 async function portraitProof(page,screenshot,selector){
@@ -22,6 +22,33 @@ async function portraitProof(page,screenshot,selector){
   for(const width of [1440,420]){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(url);await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
+   // Actual title, settings and archive paths at both viewport widths.
+   {
+    const title=page.locator(".mn-title");await title.waitFor();
+    const heading=title.getByRole("heading",{level:1,name:"Republic",exact:true});
+    assert.equal(await heading.textContent(),"Republic");
+    assert.ok(await heading.isVisible(),"Republic title must be visible");
+    const paint=title.locator(".menu-paint");if(await paint.count())await paint.evaluate(i=>i.decode());
+    const menu=title.locator(".menu");assert.ok(await menu.locator(".menu-action").count()>=4);
+    await page.screenshot({path:path.join(out,width+"-cinematic-title.png")});
+    await menu.getByRole("button",{name:/^Settings/}).click();
+    const settings=page.locator(".settings-pane");await settings.waitFor();
+    const reduce=settings.getByRole("switch",{name:"Reduce motion",exact:true}),initial=await reduce.getAttribute("aria-checked");
+    await reduce.click();assert.notEqual(await reduce.getAttribute("aria-checked"),initial);
+    await reduce.click();assert.equal(await reduce.getAttribute("aria-checked"),initial);
+    assert.ok(await settings.evaluate(e=>e.scrollWidth<=e.clientWidth+1),"Settings horizontal overflow");
+    await page.screenshot({path:path.join(out,width+"-cinematic-settings.png")});
+    await page.getByRole("button",{name:/Back/}).click();
+    await title.locator(".menu").getByRole("button",{name:/^Load career/}).click();
+    assert.equal(await page.locator(".slotc").count(),4);
+    await page.screenshot({path:path.join(out,width+"-cinematic-archive.png")});
+    await page.getByRole("button",{name:/Back/}).click();
+    await title.locator(".menu").getByRole("button",{name:/^New career/}).click();
+    await page.locator(".wz").waitFor();
+    await page.screenshot({path:path.join(out,width+"-cinematic-character.png")});
+    await page.evaluate(()=>{MN.on=1;MN.v="main";render()});
+    report.push({width,case:"cinematic-menus",title:true,settingsSwitch:true,saveSlots:4,characterCreation:true});
+   }
    for(const office of [-1,0,1,2]){
     // Office transitions are controlled, not a claim of naturally winning these races.
     await page.evaluate(off=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:off===-1?"citizen":"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;if(off===1||off===2){G.off=off;setExec(off===2?"pres":"gov",G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()}tab="Office";render();scrollTo(0,0)},office);
@@ -60,12 +87,18 @@ async function portraitProof(page,screenshot,selector){
    assert.ok(decisions>0,"Expected initial citizen decision");
    const duplicate=await page.evaluate(()=>[...document.querySelectorAll(".case")].some(c=>{const a=c.querySelector(".cause"),b=c.querySelector(".decision-body");return a&&b&&a.textContent.replace(/^How this started\\.\\s*/,"").trim()===b.textContent.trim()}));
    assert.equal(duplicate,false,"Exact repeated story introduction");
+   const contexts=await page.locator(".story-context-image").evaluateAll(async ims=>{await Promise.all(ims.map(i=>i.decode()));return ims.map(i=>({key:i.dataset.scene,decoded:i.naturalWidth>0,caption:i.parentElement.querySelector("figcaption")?.textContent}))});
+   assert.ok(contexts.every(x=>x.decoded&&x.caption?.startsWith("Illustrative setting")),"Invalid story setting illustration");
+   report.push({width,case:"contextual-story-art",contexts});
    await page.screenshot({path:path.join(out,width+"-stories.png")});
    assert.equal(await page.evaluate(()=>saveText()),beforeStories);
    const beforeDecision=await page.evaluate(()=>({actions:G.sx.st.reduce((n,s)=>n+s.act.length,0),slots:G.cap}));
    const storyChoice=page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])').first();await storyChoice.click();
    const afterDecision=await page.evaluate(()=>({actions:G.sx.st.reduce((n,s)=>n+s.act.length,0),slots:G.cap}));
    assert.ok(afterDecision.actions>beforeDecision.actions,"Controlled story click must record an actual decision");
+   const disabled=await page.locator(".case .dec button:disabled").evaluateAll(es=>es.map(e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color,detail:e.querySelector("small")?getComputedStyle(e.querySelector("small")).color:null})));
+   assert.ok(disabled.length>0,"Expected at least one genuinely locked story choice");
+   for(const c of disabled){const rgb=v=>v.match(/\d+/g).slice(0,3).map(Number),lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);assert.ok(lum(c.bg)<.12&&(lum(c.fg)+.05)/(lum(c.bg)+.05)>=4.5,"Locked story choice has poor contrast");if(c.detail)assert.ok((lum(c.detail)+.05)/(lum(c.bg)+.05)>=4.5,"Locked story explanation has poor contrast")}
    await page.screenshot({path:path.join(out,width+"-story-decision.png")});
    report.push({width,case:"story-decision",before:beforeDecision,after:afterDecision});
    await page.evaluate(()=>{tab="Elections";render();scrollTo(0,0)});
@@ -79,7 +112,7 @@ async function portraitProof(page,screenshot,selector){
    const beforeMap=await page.evaluate(()=>saveText());
    assert.equal(await page.locator(".nation-map-legend").count(),1);
    const mapLegend=await page.locator(".nation-map-legend").innerText();
-   assert.ok(mapLegend.includes("Home state")&&/Lower|Same value/.test(mapLegend));
+   assert.ok(mapLegend.includes("Home state")&&/Low ·|same recorded value/i.test(mapLegend));
    await page.screenshot({path:path.join(out,width+"-nation.png")});
    assert.equal(await page.evaluate(()=>saveText()),beforeMap);
    report.push({width,case:"legacy-screens",decisions,statuses,mapLegend});
@@ -105,7 +138,18 @@ async function portraitProof(page,screenshot,selector){
    const names0=await cards.evaluateAll(els=>els.map(e=>who(+e.dataset.person).nm));assert.deepEqual(names0,[...names0].sort((a,b)=>a.localeCompare(b)));
    await page.getByRole("button",{name:"Clear filters",exact:true}).click();
    assert.equal(await page.evaluate(()=>saveText()),initial.state,"directory view or filters mutated saved simulation");
-   await cards.first().click();await page.getByRole("dialog",{name:"Profile"}).waitFor();await page.getByRole("dialog",{name:"Profile"}).getByRole("button",{name:"Close",exact:true}).click();
+   await cards.first().click();const dossier=page.getByRole("dialog",{name:"Profile"});await dossier.waitFor();
+   const profileBefore=await page.evaluate(()=>saveText());
+   assert.equal(await dossier.locator(".profile-identity").count(),1);
+   assert.equal(await dossier.locator(".profile-alignment-track").count(),1);
+   assert.ok(await dossier.locator(".profile-alignment").innerText().then(t=>t.includes("Political alignment")));
+   const geometry=await dossier.evaluate(e=>({scroll:e.scrollWidth,client:e.clientWidth,marker:parseFloat(e.querySelector(".profile-alignment-track i").style.left)}));
+   assert.ok(geometry.scroll<=geometry.client+1,"Profile drawer horizontal overflow");assert.ok(geometry.marker>=0&&geometry.marker<=100,"Invalid alignment marker");
+   await dossier.locator("img.pt").evaluateAll(async ims=>{for(const i of ims)i.loading="eager";await Promise.all(ims.map(i=>i.decode()))});
+   await page.screenshot({path:path.join(out,width+"-profile-dossier.png")});
+   await dossier.getByRole("button",{name:"Close",exact:true}).click();
+   assert.equal(await page.evaluate(()=>saveText()),profileBefore,"Read-only profile changed career");
+   report.push({width,case:"profile-dossier",geometry,readOnly:true});
    await page.getByRole("button",{name:"Former & candidates",exact:true}).click();assert.ok(await page.locator(".former-grid .person-card").count()>0);
    await page.getByRole("button",{name:"State House",exact:true}).click();assert.ok(await page.locator(".people-layout").count()===1);
    report.push({width,case:"people",colleagues:initial.count,cards:initial.visible.length,exactPortraitFiles:initial.visible.filter(p=>p.src).length,filters:true,profile:true,former:true});
@@ -147,33 +191,44 @@ async function portraitProof(page,screenshot,selector){
    // Deliberately hide some states in the first reporting frame; never reveal the final result early.
    const fixture=await page.evaluate(()=>{enTimer=()=>{};const ids=ORDER_.filter(id=>id==="DC"||G.S[id]),res={},ev={D:0,R:0,I:0},half={D:0,R:0,I:0},called=ids.slice(0,12);
     ids.forEach((id,i)=>{const w=i%2?"R":"D",n=id==="DC"?3:ev_(G.S[id]);res[id]={w,sh:w==="D"?50.5+i/10:49.5-i/10};ev[w]+=n;if(called.includes(id))half[w]+=n});
-    G.en={yr:2028,k:"pres",title:"2028 presidential election",D:"Jordan Ellis",R:"Morgan Hayes",w:"Jordan Ellis",wp:"D",seen:0,t:1,fr:[{ids:called,ev:half,pct:24,note:"States are reporting."},{ids,ev,pct:100,note:"All states reporting."}],res,ev,close:[],sum:[],cons:"Controlled visual test"};tab="Elections";render();return {half,called:called.map(id=>sn(id)||id),ev,ids:ids.length}});
+    G.en={yr:2028,k:"pres",title:"2028 presidential election",D:"Jordan Ellis",R:"Morgan Hayes",w:"Jordan Ellis",wp:"D",seen:0,t:0,fr:[{ids:called,ev:half,pct:24,note:"States are reporting."},{ids,ev,pct:100,note:"All states reporting."}],res,ev,close:[],sum:[],cons:"Controlled visual test"};tab="Elections";render();return {half,called:called.map(id=>sn(id)||id),ev,ids:ids.length}});
    const overlay=page.locator(".night");await overlay.waitFor();const scores=()=>page.locator(".election-score strong").allTextContents();
+   assert.deepEqual(await scores(),["0","0"]);assert.equal(await page.locator(".broadcast-call").count(),0);assert.equal(await page.locator(".election-state").count(),0);assert.equal(await page.getByRole("progressbar",{name:"Election reporting"}).getAttribute("aria-valuenow"),"0");assert.equal(await page.locator(".broadcast-result").count(),0);
+   await page.screenshot({path:path.join(out,width+"-election-opening.png")});
+   await page.getByRole("button",{name:"Next report"}).click();
    assert.deepEqual(await scores(),[String(fixture.half.D),String(fixture.half.R)]);
+   assert.equal(await page.locator(".broadcast-call").count(),fixture.called.length);assert.ok((await page.locator(".broadcast-call span").allTextContents()).every(n=>fixture.called.includes(n)));assert.equal(await page.locator(".broadcast-result").count(),0);
    const names=await page.locator(".election-state>span").allTextContents();assert.ok(names.length>0&&names.every(n=>fixture.called.includes(n)),"uncalled results leaked");
    await page.screenshot({path:path.join(out,width+"-election-reporting.png")});
    await page.getByRole("button",{name:"Skip to results"}).click();
    assert.deepEqual(await scores(),[String(fixture.ev.D),String(fixture.ev.R)]);
+   assert.equal(await page.locator(".broadcast-live").innerText(),"FINAL");assert.equal(await page.getByRole("progressbar",{name:"Election reporting"}).getAttribute("aria-valuenow"),"100");assert.equal(await page.locator(".broadcast-result").count(),1);
+   assert.ok(await page.locator(".broadcast-desk").evaluate(e=>e.scrollWidth<=e.clientWidth+1),"Broadcast horizontal overflow");
    await page.screenshot({path:path.join(out,width+"-election-final.png")});
    await page.getByRole("button",{name:"Continue",exact:true}).click();assert.equal(await overlay.count(),0);
-   report.push({width,case:"election",partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
+   report.push({width,case:"election",openingZero:true,manualReport:true,finalStatus:true,partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
    // Full-screen inventory, intentionally separate from natural careers and nested interaction proof.
    await page.evaluate(()=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;enTimer=()=>{};render()});
    // Controlled economic subviews: separate, unscaled debt and deficit with real values.
    await page.evaluate(()=>{tab="Economy";ESUB="ov";render()});
+   const initialFiscal=await page.evaluate(()=>(G.n.hist||[]).length);
+   assert.equal(await page.locator(".fiscal-chart").count(),2);
+   if(initialFiscal<2)assert.equal(await page.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),0,"No fabricated trend at career start");
+   const fiscalHistory=await page.evaluate(()=>{for(let i=0;i<3&&(G.n.hist||[]).length<2;i++)tick(1);G.mm=[];if(G.en)G.en.seen=1;tab="Economy";ESUB="ov";render();return (G.n.hist||[]).filter(row=>Number.isFinite(row[7])&&Number.isFinite(row[8])).length});
+   assert.ok(fiscalHistory>=2,"Real quarterly fiscal history required for trend test");
    const econBefore=await page.evaluate(()=>saveText());
    const econViews=[];
    for(const [key,label] of [["ov","The nation"],["st","Your state"],["fed","Federal budget"]]){
     await page.getByRole("button",{name:label,exact:true}).click();
     assert.equal(await page.evaluate(()=>ESUB),key);
     const selected=page.locator(".economic-report .subnav button[aria-pressed=true]");assert.equal(await selected.count(),1);
-    if(key!=="st"){assert.equal(await page.locator(".fiscal-chart").count(),2);assert.equal(await page.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),1);assert.ok(!(await page.locator(".economic-report").innerText()).includes("GDP ÷ 10"));}
+    if(key!=="st"){assert.equal(await page.locator(".fiscal-chart").count(),2);const debt=page.getByRole("figure",{name:"Federal debt as a percentage of GDP"});assert.equal(await debt.count(),1);const history=await page.evaluate(()=>G.n.hist.length);if(history===0){assert.match(await debt.innerText(),/chart fills in/)}else if(history===1){assert.equal(await debt.locator(".onept").count(),1);assert.equal(await debt.locator("svg.chart").count(),0)}else assert.equal(await debt.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),1);assert.ok(!(await page.locator(".economic-report").innerText()).includes("GDP ÷ 10"));}
     assert.equal(await page.evaluate(()=>saveText()),econBefore,"Economic navigation mutated simulation state");
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),`Economy ${key} overflows at ${width}px`);
     await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);
     await page.screenshot({path:path.join(out,width+"-economy-"+key+".png")});econViews.push(key);
    }
-   report.push({width,case:"economic-subviews",views:econViews,unscaledFiscalCharts:true});
+   report.push({width,case:"economic-subviews",views:econViews,initialFiscal,fiscalHistory,unscaledFiscalCharts:true});
    // All institutional subviews are real controls, not just top-level screenshots.
    for(const [screen,selector,labels] of [["Energy","[aria-label='Energy report']",["Your grid","The nation","Policy"]],["Justice","[aria-label='Justice report']",["Your state","Compare states"]],["Courts","[aria-label='Judicial report']",["Federal courts","Ohio courts"]],["History","[aria-label='Historical record']",["Your career","The world"]]]){
     await page.evaluate(t=>{tab=t;render()},screen);
@@ -182,12 +237,89 @@ async function portraitProof(page,screenshot,selector){
     for(const label of labels){const target=scope.locator(".subnav").first().getByRole("button",{name:label,exact:true});await target.click();assert.equal(await target.getAttribute("aria-pressed"),"true");await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);const file=width+"-"+screen+"-"+entries.length+".png";await page.screenshot({path:path.join(out,file)});entries.push({label,file});}
     report.push({width,case:"institutional-subviews",screen,entries});
    }
+   // Editorial redesign: actual interaction and computed appearance, not only static markup.
+   {
+   await page.evaluate(()=>{tab="Legislature";CHV="SH";HM="party";PRO=null;render()});
+   const seatCount=await page.evaluate(()=>members("SH").length),seats=page.locator(".hemi .seat");
+   assert.equal(await seats.count(),seatCount);assert.equal(await page.locator(".hemi .seat-tile").count(),seatCount);
+   assert.equal(await page.locator(".hemi .seat circle").count(),0);
+   const target=seats.nth(Math.floor(seatCount/2)),member=Number((await target.getAttribute("onclick")).match(/\d+/)[0]);
+   await target.locator(".seat-tile").click();assert.equal(await page.evaluate(()=>PRO),member);
+   await page.getByRole("button",{name:"Close",exact:true}).click();
+   await page.screenshot({path:path.join(out,width+"-editorial-chamber.png")});
+   // Controlled vote fixture: actual chamberVote, not an invented animation or natural career claim.
+   const recorded=await page.evaluate(()=>{const p=[{t:"sp",k:"edu",d:44,o:1}],b=mkB("Recorded Education Vote",p,G.me,h0(),G.bid++);fileBill(b,"SH",false);chamberVote(b,"SH",p,"passage");render();return {counts:[b.rcl.y.length,b.rcl.n.length,b.rcl.p.length,b.rcl.nv.length],ids:[...b.rcl.y,...b.rcl.n,...b.rcl.p,...b.rcl.nv],save:saveText()}});
+   const roll=page.getByRole("region",{name:"Recorded roll call"});assert.equal(await roll.count(),1);
+   assert.deepEqual(await roll.locator("[data-count]").evaluateAll(es=>es.map(e=>+e.dataset.count)),recorded.counts);
+   await roll.getByText("View individual recorded votes",{exact:true}).click();
+   assert.deepEqual(await roll.locator("[data-member]").evaluateAll(es=>es.map(e=>+e.dataset.member)),recorded.ids);
+   assert.equal(await page.evaluate(()=>saveText()),recorded.save,"Roll-call disclosure must not change the save");
+   await roll.screenshot({path:path.join(out,width+"-recorded-rollcall.png")});
+   report.push({width,case:"recorded-rollcall",scope:"controlled actual engine roll call",counts:recorded.counts,members:recorded.ids.length,saveUnchanged:true});
+   await page.evaluate(()=>{tab="State";MET="u";SSEL="";render()});
+   const states=page.locator(".atlas-states .st");assert.equal(await states.count(),await page.evaluate(()=>Object.keys(MAPD).length));
+   const colorado=page.locator('.atlas-states [data-id="CO"]');await colorado.focus();await colorado.press("Enter");
+   assert.equal(await page.evaluate(()=>SSEL),"CO");assert.equal(await colorado.getAttribute("aria-pressed"),"true");
+   await page.screenshot({path:path.join(out,width+"-editorial-nation.png")});
+   await page.evaluate(()=>{tab="News";PWV=0;NWS="led";render()});
+   const edition=page.locator(".press-edition").first();assert.equal(await edition.count(),1);
+   const colors=await edition.evaluate(e=>{const c=getComputedStyle(e),parse=v=>v.match(/[\d.]+/g).slice(0,3).map(Number),lum=v=>parse(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0),bg=lum(c.backgroundColor),fg=lum(c.color);return{bg,contrast:(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)}});
+   assert.ok(colors.bg<.1&&colors.contrast>=4.5,"Press must remain dark and readable");
+   for(const name of ["Commonwealth Herald","The Free Dispatch"]){await page.getByRole("button",{name,exact:true}).click();assert.equal(await page.locator(".press-edition").count(),1);}
+   await page.getByRole("button",{name:"The Capitol Ledger",exact:true}).click();
+   await page.screenshot({path:path.join(out,width+"-editorial-press.png")});
+   report.push({width,case:"editorial-redesign",seats:seatCount,selectedMember:member,selectedState:"CO",pressContrast:colors.contrast,scope:"controlled fresh game; actual clicks and keyboard, computed colors; visual review pending"});
+   }
+   // Dedicated graphics cohesion proof. Fresh controlled career; no artificial story or court outcomes.
+   for(const vw of width===1440?[1920,1440,1280]:[420]){
+    const vh=vw===1920?1080:vw===1280?720:900;
+    await page.setViewportSize({width:vw,height:vh});
+    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render()});
+    const check=async(selector,label)=>{
+     const el=page.locator(selector).first();assert.ok(await el.count(),label+" missing");
+     const color=await el.evaluate(e=>{const c=getComputedStyle(e),rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),lum=s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);return {background:c.backgroundColor,image:c.backgroundImage,foreground:c.color,fg:lum(c.color)}});
+     assert.ok(color.fg>.40,label+" text must remain light/readable on dark surfaces");
+     assert.ok(!/rgb\((?:24[0-9]|25[0-5]), (?:24[0-9]|25[0-5]), (?:24[0-9]|25[0-5])\)/.test(color.image+" "+color.background),label+" bright paper regression");
+     const overflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
+     assert.ok(overflow<=1,label+" overflow "+overflow+" at "+vw);
+     await page.screenshot({path:path.join(out,vw+"-cohesion-"+label+".png")});
+     return color;
+    };
+    const story=await check(".story-command","stories");
+    if(await page.locator(".case").count())await check(".case","story-case");
+    await page.evaluate(()=>{tab="Draft";render()});
+    await page.locator("#ttl").fill("School Access Act");await page.locator("#tx").fill("Increase education spending by $50 million.");
+    const editor=await check("#tx","draft-editor");
+    await page.getByRole("button",{name:"Analyze bill",exact:true}).click();
+    await check(".draft-analysis-title","draft-analysis");
+    await page.evaluate(()=>{tab="Courts";CTV="F";render()});
+    for(const label of ["Federal courts","Ohio courts"]){
+     await page.getByRole("button",{name:label,exact:true}).click();
+     const expected=await page.evaluate(()=>{const L=benchOf(CTV).filter(Boolean);return [L.filter(m=>m.ph<-.15).length,L.filter(m=>Math.abs(m.ph)<=.15).length,L.filter(m=>m.ph>.15).length]});
+     assert.deepEqual(await page.locator(".judicial-band strong").evaluateAll(es=>es.map(e=>+e.textContent)),expected);
+     assert.equal(await page.locator(".judicial-bench .spec").count(),0);
+     await check(".judicial-alignment",label==="Federal courts"?"federal-court":"state-court");
+    }
+    await page.evaluate(()=>{tab="News";PWV=0;NWS="led";render()});
+    for(const [label,key] of [["The Capitol Ledger","ledger"],["Commonwealth Herald","herald"],["The Free Dispatch","dispatch"]]){
+     await page.getByRole("button",{name:label,exact:true}).click();
+     await check(".press-edition","press-"+key);
+     const hero=await page.locator("main.view>.scene.editorial-hero").evaluate(e=>({title:getComputedStyle(e.querySelector("h2")).color,gradient:getComputedStyle(e.querySelector(".cap")).backgroundImage}));
+     assert.match(hero.title,/rgb\(240, 228, 207\)/,"Press hero title should not revert to parchment styling");
+     assert.ok(!hero.gradient.includes("238, 230, 212"),"Press hero retained its legacy parchment gradient");
+    }
+    report.push({width:vw,height:vh,case:"graphics-cohesion",story,editor,courtDistributionVerified:true});
+   }
+   await page.setViewportSize({width,height:900});
    const registered=await page.evaluate(()=>TABS.map(t=>t[0]));
    const inventory=[];
    for(const screen of registered){
     assert.match(screen,/^[A-Za-z]+$/);
     await page.evaluate(t=>{tab=t;PRO=null;render();document.querySelector(".view")?.scrollTo(0,0);scrollTo(0,0);document.activeElement?.blur();window.tipHide?.()},screen);
     await page.mouse.move(0,0);
+    // Only in evidence capture, request visible portraits early and wait for real decoding.
+    const renderTiming=await page.evaluate(async()=>{const t=performance.now();render();const js=performance.now()-t;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {renderMs:Math.round(js*10)/10,frameSettledMs:Math.round((performance.now()-t)*10)/10,domNodes:document.querySelectorAll(".view *").length}});
+    const portraitReadiness=await page.evaluate(async()=>{const ims=[...document.querySelectorAll(".view img")].filter(e=>{const r=e.getBoundingClientRect();return e.getAttribute("src")?.includes("assets/portraits/")&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight});for(const i of ims)i.loading="eager";await Promise.allSettled(ims.map(i=>i.decode()));return {visible:ims.length,decoded:ims.filter(i=>i.complete&&i.naturalWidth>0).length}});
     if(["Economy","Justice","Energy","Courts","History"].includes(screen)){assert.equal(await page.locator("main.view .report-hero").count(),1,`${screen} requires one dedicated hero at ${width}px`);assert.equal(await page.locator("main.view>.scene").count(),0,`${screen} has duplicate generic title banner at ${width}px`);}
     if(["Elections","State","News"].includes(screen))assert.equal(await page.locator("main.view>.editorial-hero").count(),1,`${screen} dedicated editorial hero missing at ${width}px`);
     const row=await page.evaluate(async()=>{
@@ -201,7 +333,8 @@ async function portraitProof(page,screenshot,selector){
      return {scene:scene.map(e=>({key:e.dataset.scene,decoded:e.complete&&e.naturalWidth>0})),controls:controls.length,disabled:controls.filter(e=>e.disabled).length,headings:[...v.querySelectorAll("h1,h2,h3")].slice(0,12).map(e=>e.textContent.trim().slice(0,150)),fonts,textChars:v.innerText.length,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),visualReview:"pending"};
     });
     assert.ok(row.overflow<=1,`${screen} overflows by ${row.overflow}px at ${width}px`);
-    const screenshot=width+"-atlas-"+screen+".png";await page.screenshot({path:path.join(out,screenshot)});inventory.push({screen,screenshot,...row});
+    assert.equal(portraitReadiness.decoded,portraitReadiness.visible,`${screen}: visible portraits failed to decode`);
+    const screenshot=width+"-atlas-"+screen+".png";await page.screenshot({path:path.join(out,screenshot)});inventory.push({screen,screenshot,...row,portraitReadiness,renderTiming});
    }
    assert.equal(new Set(inventory.map(x=>x.screen)).size,registered.length);
    report.push({width,case:"screen-atlas",scope:"controlled legislator, top-level only; nested interactions require separate proof",registered,inventory});

@@ -608,6 +608,7 @@ async function run(o){
    if(!a)throw Error("Local inference failed three times. See history and stderr log.");
    progress("Step "+i+": executing "+a.kind);
    const result=await executeRecordedAction(page,a);
+   if(a.kind==="click"&&result.startsWith("action failed:")){try{const hit=await page.evaluate(id=>{const e=document.querySelector(`[data-localqa="${id}"]`);if(!e)return {missing:true};const b=e.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,brief=n=>({tag:n.tagName,id:n.id,classes:typeof n.className==="string"?n.className:"",role:n.getAttribute("role"),pointerEvents:getComputedStyle(n).pointerEvents,z:getComputedStyle(n).zIndex});return {target:brief(e),rect:[b.left,b.top,b.width,b.height],viewport:[innerWidth,innerHeight],hit:x>=0&&x<innerWidth&&y>=0&&y<innerHeight?document.elementsFromPoint(x,y).slice(0,8).map(brief):[]}},a.id);fs.writeFileSync(path.join(out,name+"-hit.json"),JSON.stringify(hit,null,2));await page.screenshot({path:path.join(out,name+"-failed.png")})}catch(e){console.error("Local obstruction evidence unavailable",String(e).slice(0,120))}}
    await page.waitForTimeout(250);
    const after=await observe(page);if(o.strategy==="career")after.controls=after.controls.slice(0,65);
    const afterState=fingerprint(after),observedChange=beforeState!==afterState,chosenControl=obs.controls.find(c=>c.id===a.id),control=chosenControl?.name||null;

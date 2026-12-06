@@ -374,3 +374,46 @@ The integration branch moved seven commits while this was measured; the missing 
 Same harness, 200 quarters OH/D/42, one interleaved pass of each tree (the machine was busy, so these are ranges, not a ranking): head `50dfb7b` p50 62.5/78.6 ms with `save` 37.2/48.6 (the refused write), head + fix p50 138.6/152.3 with `save` 113.0/120.8, `a1d5240` p50 120.0/166.0 with `save` 86.6/119.3, `7615eed` p50 128.8/115.8 with `save` 93.8/84.3.
 What survives the noise: `render` is 6.8-7.3 ms on the head against 17.3-23.5 ms on the baselines (the painted banner), `tick` is 2-4 ms slower on the head (its newer systems), and the end-to-end quarter is inside the noise band against `a1d5240` once the save actually writes. Payload is comparable (`a1d5240` q200: 6,400,498 plain / 994,045 packed; head: 6,193,649 / 984,880), so the saved state did not grow. The head's own q200 autosave is 984,880 characters, 16% of a 5 MB quota, and reloads.
 Full suite on this rebased branch: 797 of 797, including the two Office-banner tests that fail on `fb9ff15` (their newer commits fixed them).
+
+## Session note (Freebuff, political intelligence, branch `freebuff/political-intelligence`, 2026-12-06)
+- Audited why the automated career's legislation failed. Two causes, one agent one game. Agent: the script filed bills
+  whose committee chair would never schedule a hearing and then refiled the same text (dominant `b.why` = `stall`). Game:
+  the calendar gate read momentum, which decays 40% a quarter, so a bill its committee had just reported 32-1 with 74 of
+  99 members leaning Yea was called abandoned two quarters later.
+- `src/congress.js` / `src/office.js`: pressing a bill (meeting the chair, amendment, public campaign, reintroduction) sets
+  `b.pressed`, which does not decay; the leader's urgency test and the chair's "not pressed lately" gate use it. The idle
+  bill still dies (`tests/office.test.js` invariant preserved; new test in `tests/political-intelligence.test.js`).
+- `src/sim.js`: `ideo` falls back to 0 when a config omits `ix` instead of becoming NaN (it silently poisoned polls and
+  every election for a whole career). Regression test added.
+- `src/drafting.js`: "Before you file" panel on the drafting desk — committee, chair, whether that chair would schedule a
+  hearing today, members leaning Yea vs needed. Read-only, uses `chairOK`/`V`, consumes nothing.
+- New QA tooling (no game state edits): `tools/qa/lab/intel.js` (reads the chamber model before filing, targets persuadable
+  members, learns from `b.why`), `career-audit.js`, `npc-audit.js`, `tools/qa/play/career-browser.js` (whole careers through
+  the real interface), plus `strategist`/`strategist-citizen` in `tools/qa/play/strategies.js`.
+- Measured (OH/D, seeds 3/8/12, 40 quarters): `strategist` 15 laws of 23 filed, 12/15 elections vs `legislator` 1 of 42,
+  9/15; campaign cash 18-57 instead of 0. Browser: 24-quarter natural career, 2 laws, 3 wins, 332 actions, 0 errors; labelled
+  controlled U.S. House career, 2 federal laws, 0 errors.
+- NPC autonomy (48 quarters, player idle): 161 new NPC bills, 13 laws, 121 sponsors, 56 NPC-to-NPC deals. Open: NPC output in
+  the U.S. House (1-2 laws per 12 years), favors almost never repaid (0 of 97), browser citizen start lost four races.
+- Fixed a pre-existing test-harness bug: `tools/qa/lab/provenance.js` glued an absolute temp path onto ROOT (only failed when
+  the temp directory was on another drive).
+- Verified: `node --test tests/` 841/841; `node --test tests/political-intelligence.test.js` 10/10.
+
+### Session note (Freebuff, political intelligence, second pass, 2026-12-06)
+- Pressing a bill is now a two-quarter window (`b.pq`), not a permanent flag: a press buys the quarters in which a
+  hearing or floor slot can be arranged, then it lapses. Older saves that carry only `b.pressed` keep the old behavior.
+- NPC favors were keyed backwards (`{c: debtor, d: creditor}` searched as the mirror image), so 0 of 97 autonomous
+  favors were ever repaid. Now: correct lookup, the sponsor's whip round starts with a debtor, a collection pass calls
+  debts in on bills the creditor supports, and the roll call settles them (`favSettle`). A broken debt makes rivals,
+  costs integrity and reaches the press. Measured: 381 debts made, 64 collected (17%), 5 broken over 3 seeds/48q;
+  seed 8 NPC audit 34 repayments where it was 0.
+- A bill that passed one chamber now gets a named carrier there (`carryPick`): a member who supports it, committee
+  membership first, with a player choice among up to three. A committee carrier can talk a hostile chair into a
+  hearing (`carryVouch`); one who is not on the committee cannot.
+- The executive now names its price for a signature (`signAsk`/`signAct`): the cheapest amendment that moves the bill
+  toward the executive, paid for in policy, honored by `execStep`, voided if the bill is rewritten. No conditional
+  signature; a veto can still be overridden.
+- Browser citizen career now wins office: the driver never bought field organization and never started community
+  projects (its story choices matched prose, not actions). Seed 12: lost 2028, elected county party chair, lost 2030,
+  won the seat 2032, re-elected 2034, 427 actions, 0 errors.
+- New QA: `tools/qa/lab/favor-audit.js` (debt creation, collection, breakage per seed). Full suite 846/846.
