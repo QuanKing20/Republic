@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T07:44:19.742Z",
+  "observedAt": "2026-12-06T07:44:27.040Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3941
+    "freeMiB": 3905
   },
   "diskFreeMiB": 1263971,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1342,
-      "utilizationPercent": 1
+      "usedMiB": 1326,
+      "utilizationPercent": 0
     }
   ],
   "comfy": {
@@ -128,10 +128,7 @@
       "error": "workspace-dirty"
     }
   ],
-  "lastResult": {
-    "state": "failed",
-    "error": "workspace-dirty"
-  },
+  "lastResult": null,
   "remote": {
     "state": "available",
     "request": null
