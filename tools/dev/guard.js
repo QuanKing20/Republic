@@ -1,54 +1,108 @@
 "use strict";
 // One test run at a time, and no second run of the same thing on an unchanged tree.
-// Two suites running together on this machine is how memory reaches 96%: each one spawns its own workers, and both
-// fight over the same CPU. The lock is advisory and self-healing (a dead owner's lock is reclaimed), and it only ever
-// blocks jobs started through this tooling; it never touches a process it did not start.
+// Two suites running together is how this machine reached 96% memory: each spawns its own workers and both fight over
+// the same CPU. The lock is advisory and self-healing, and it only ever blocks jobs started through this tooling; it
+// never touches a process it did not start.
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), cp = require("child_process");
 const { DIRS, ensure, ROOT } = require("./paths");
+
 const alive = pid => { try { process.kill(pid, 0); return true } catch (e) { return e.code === "EPERM" } };
 const lockPath = label => path.join(DIRS.locks, String(label).replace(/[^\w.-]+/g, "_") + ".lock");
-function readLock(label) { try { return JSON.parse(fs.readFileSync(lockPath(label), "utf8")) } catch (e) { return null } }
+const readRaw = label => { try { return fs.readFileSync(lockPath(label), "utf8") } catch (e) { return null } };
+function readLock(label) { const raw = readRaw(label); if (raw == null) return null; try { return JSON.parse(raw) } catch (e) { return { malformed: true, raw } } }
+const sleep = ms => cp.spawnSync(process.platform === "win32" ? "powershell.exe" : "sleep", process.platform === "win32" ? ["-NoProfile", "-Command", `Start-Sleep -Milliseconds ${Math.max(50, ms)}`] : [String(Math.max(1, ms / 1000))], { windowsHide: true });
+
+// Exclusive creation is the only atomic step available on every platform, so a lock is claimed by creating the file and
+// nothing else. Every path below is bounded by the caller's deadline: a malformed or half-written lock can never spin.
 function acquire(label, o = {}) {
   ensure();
-  const waitMs = o.waitMs == null ? 0 : o.waitMs, poll = o.pollMs || 1000, started = Date.now();
+  const waitMs = Number.isFinite(o.waitMs) ? o.waitMs : 0, poll = o.pollMs || 1000, ttlMs = o.ttlMs || 4 * 3600e3;
+  const deadline = Date.now() + waitMs;
+  let lastReason = "unknown";
   for (; ;) {
-    const cur = readLock(label);
-    if (!cur || !alive(cur.pid) || (cur.expires && Date.now() > cur.expires)) {
-      if (cur && !alive(cur.pid)) { try { fs.unlinkSync(lockPath(label)) } catch (e) { } }
-      const lock = { label, pid: process.pid, started: new Date().toISOString(), cmd: o.cmd || "", expires: Date.now() + (o.ttlMs || 4 * 3600e3) };
-      try { fs.writeFileSync(lockPath(label), JSON.stringify(lock), { flag: "wx" }); return { ok: true, lock } } catch (e) { /* raced: retry */ }
-    } else if (cur.pid === process.pid) return { ok: true, lock: cur };
-    else if (Date.now() - started >= waitMs) return { ok: false, held: cur };
-    else cp.spawnSync(process.platform === "win32" ? "powershell.exe" : "sleep", process.platform === "win32" ? ["-NoProfile", "-Command", `Start-Sleep -Milliseconds ${poll}`] : [String(poll / 1000)], { windowsHide: true });
+    const raw = readRaw(label);
+    if (raw == null) {
+      const lock = { label, pid: process.pid, started: new Date().toISOString(), cmd: o.cmd || "", expires: Date.now() + ttlMs };
+      try { fs.writeFileSync(lockPath(label), JSON.stringify(lock), { flag: "wx" }); return { ok: true, lock } } catch (e) {
+        if (e.code !== "EEXIST") return { ok: false, reason: "io", error: String(e.message) }; // fail closed
+      }
+      lastReason = "raced"; // another process created it between the read and the write
+    } else {
+      let held = null; try { held = JSON.parse(raw) } catch (e) { held = null }
+      if (!held || !Number.isFinite(held.pid)) { lastReason = "malformed"; }
+      else if (held.pid === process.pid) return { ok: true, lock: held };
+      else if (!alive(held.pid)) {
+        // Reclaim only the exact bytes we judged dead, so a fresh lock created in the meantime is never deleted.
+        try { if (readRaw(label) === raw) fs.unlinkSync(lockPath(label)) } catch (e) { }
+        lastReason = "reclaimed";
+      } else if (held.expires && Date.now() > held.expires) {
+        // A live owner past its expiry is still working: report it instead of stealing the lock.
+        return { ok: false, reason: "expired-live", held };
+      } else return { ok: false, reason: "held", held };
+    }
+    if (Date.now() + poll > deadline) return { ok: false, reason: lastReason };
+    sleep(Math.min(poll, Math.max(50, deadline - Date.now())));
   }
 }
-function release(label) { const cur = readLock(label); if (cur && cur.pid === process.pid) { try { fs.unlinkSync(lockPath(label)) } catch (e) { } } }
+function release(label) {
+  const held = readLock(label);
+  if (!held) return { ok: true };
+  if (held.pid !== process.pid) return { ok: false, reason: "foreign", held };
+  try { fs.unlinkSync(lockPath(label)) } catch (e) { }
+  return { ok: true };
+}
 function withLock(label, o, fn) {
   const got = acquire(label, o);
-  if (!got.ok) return { skipped: true, held: got.held };
+  if (!got.ok) return { skipped: true, got };
   try { return fn(); } finally { release(label); }
 }
-// Fingerprint: the exact tree state and command. A cached pass is only reused when both are unchanged, and only when
-// the caller opts in (the interactive launcher does; CI never does).
-function git(args) { try { return cp.execFileSync("git", args, { cwd: ROOT, encoding: "utf8", windowsHide: true }) } catch (e) { return "" } }
-function fingerprint(argv) {
-  const head = git(["rev-parse", "HEAD"]).trim(), status = git(["status", "--porcelain"]).replace(/\r/g, "");
-  return crypto.createHash("sha1").update(head + "\n" + status + "\n" + argv.join(" ")).digest("hex").slice(0, 16);
+
+// Fingerprint: the exact tree state and command. Status alone is not enough - two different edits to the same
+// already-modified file have the same status - so the hash covers the tracked diff against HEAD (staged and unstaged)
+// and the contents of untracked, non-ignored files. If git is unavailable nothing is cacheable.
+function git(args, opts = {}) {
+  const cwd = opts.root || ROOT;
+  try { const r = cp.spawnSync("git", args, { cwd, encoding: opts.buffer ? "buffer" : "utf8", windowsHide: true, maxBuffer: 1 << 28 }); return r.status === 0 ? r.stdout : null } catch (e) { return null }
 }
+function gitOk(root = ROOT) { return git(["rev-parse", "--git-dir"], { root }) != null }
+function fingerprint(argv, root = ROOT) {
+  const head = git(["rev-parse", "HEAD"], { root });
+  if (head == null) return null; // not a repository (or git missing): callers must not cache
+  const diff = git(["diff", "HEAD", "--binary", "--no-color", "--no-ext-diff"], { buffer: true, root }) || Buffer.alloc(0);
+  const uRaw = git(["ls-files", "-z", "--others", "--exclude-standard"], { buffer: true, root }) || Buffer.alloc(0);
+  const untracked = String(uRaw).split("\0").filter(Boolean).sort();
+  const h = crypto.createHash("sha1").update(head).update(diff);
+  for (const f of untracked) {
+    h.update("\0" + f);
+    try {
+      const st = fs.statSync(path.join(root, f));
+      h.update(":" + st.size + ":");
+      if (st.size <= 4 * 2 ** 20) h.update(fs.readFileSync(path.join(root, f))); else h.update(String(st.mtimeMs));
+    } catch (e) { h.update("missing"); }
+  }
+  h.update("\0" + argv.join(" "));
+  return h.digest("hex").slice(0, 16);
+}
+
 const cacheFile = () => path.join(DIRS.cache, "runs.json");
 function cache() { try { return JSON.parse(fs.readFileSync(cacheFile(), "utf8")) } catch (e) { return {} } }
-function cacheGet(fp, maxAgeMs = 45 * 60e3) { const c = cache()[fp]; return c && Date.now() - c.at < maxAgeMs ? c : null; }
+function cacheGet(fp, maxAgeMs = 45 * 60e3) { if (!fp) return null; const c = cache()[fp]; return c && Date.now() - c.at < maxAgeMs ? c : null; }
 function cacheSet(fp, rec) {
+  if (!fp) return;
   ensure(); const c = cache(); c[fp] = { ...rec, at: Date.now() };
   const keep = Object.entries(c).sort((a, b) => b[1].at - a[1].at).slice(0, 60);
   try { fs.writeFileSync(cacheFile(), JSON.stringify(Object.fromEntries(keep), null, 1)) } catch (e) { }
 }
+
 // Runs nobody started through this tooling (a leftover terminal) are reported, never killed.
 function foreignRuns(ours = []) {
-  if (process.platform !== "win32") { try { return cp.execFileSync("ps", ["-eo", "pid=,args="], { encoding: "utf8" }).split("\n").filter(l => /node .*--test/.test(l)).map(l => l.trim()) } catch (e) { return [] } }
+  if (process.platform !== "win32") {
+    const out = (() => { try { return cp.execFileSync("ps", ["-eo", "pid=,args="], { encoding: "utf8" }) } catch (e) { return "" } })();
+    return out.split("\n").filter(l => /node .*--test/.test(l)).map(l => l.trim());
+  }
   const out = (() => { try { return cp.execFileSync("powershell.exe", ["-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -match '--test' } | ForEach-Object { \"{0}|{1}\" -f $_.ProcessId,($_.CommandLine -replace '\\|',' ') }"], { encoding: "utf8", windowsHide: true }) } catch (e) { return "" } })();
   const rows = out.split(/\r?\n/).map(l => { const i = l.indexOf("|"); return i > 0 ? { pid: +l.slice(0, i), cmd: l.slice(i + 1) } : null }).filter(Boolean);
-  // a process descending from a PID we own (a bench arm, a queued run) is ours, not stray work
+  if (!ours.length) return rows;
   const parent = {};
   try {
     const map = cp.execFileSync("powershell.exe", ["-NoProfile", "-Command", "Get-CimInstance Win32_Process | ForEach-Object { $_.ProcessId.ToString() + '|' + $_.ParentProcessId }"], { encoding: "utf8", windowsHide: true });
@@ -58,13 +112,18 @@ function foreignRuns(ours = []) {
   const isOurs = pid => { for (let i = 0, p = pid; p && i < 40; i++, p = parent[p]) if (mine.has(p)) return true; return false };
   return rows.filter(r => !isOurs(r.pid));
 }
+
 // CLI: report held locks and any node --test process this tooling did not start. It never kills a process.
 function cliMain() {
   const cmd = process.argv[2] || "status";
   if (cmd === "status") {
     const runs = foreignRuns();
     const locks = fs.existsSync(DIRS.locks) ? fs.readdirSync(DIRS.locks).filter(f => f.endsWith(".lock")) : [];
-    for (const f of locks) { const l = JSON.parse(fs.readFileSync(path.join(DIRS.locks, f), "utf8")); console.log("lock " + l.label + ": pid " + l.pid + (alive(l.pid) ? " alive" : " STALE") + ", since " + l.started); }
+    for (const f of locks) {
+      const l = readLock(f.replace(/\.lock$/, ""));
+      if (l && l.malformed) { console.log("lock " + f + ": unreadable, treat as busy"); continue }
+      console.log("lock " + f + ": pid " + l.pid + (alive(l.pid) ? " alive" : " STALE") + ", since " + l.started);
+    }
     if (!locks.length) console.log("no tooling locks held");
     console.log(runs.length ? runs.length + " node --test process(es) running outside this tooling (left untouched)" : "no stray test processes");
     for (const r of runs) console.log("  pid " + r.pid + ": " + String(r.cmd).slice(0, 90));
@@ -75,5 +134,4 @@ function cliMain() {
   process.exitCode = 2;
 }
 if (require.main === module) cliMain();
-
-module.exports = { acquire, release, withLock, fingerprint, cacheGet, cacheSet, foreignRuns, readLock, lockPath, alive };
+module.exports = { acquire, release, withLock, fingerprint, gitOk, cacheGet, cacheSet, foreignRuns, readLock, lockPath, alive };

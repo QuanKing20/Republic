@@ -21,20 +21,20 @@ generated images stay where they are today, on D:, and are never deleted by this
 
 ## One launcher
 
+There is no second launcher. The existing QA entry point carries the development tasks, and the numbered
+double-click files in `QA/` are the owner's interface to them:
+
 ```powershell
-.\Republic.ps1 status     # what the machine is doing now, and how many test workers it can afford
-.\Republic.ps1 test       # full suite at the planned worker count; skips a duplicate of an unchanged run
-.\Republic.ps1 quick      # 12 slowest files, same planning and logging
-.\Republic.ps1 bench      # 4 / 8 / 15 workers on the identical suite
-.\Republic.ps1 qa         # interaction audit, holding the GPU lease
-.\Republic.ps1 art -- python comfy_batch.py   # take the GPU, run the batch, hand the card back
-.\Republic.ps1 gpu        # who holds the card and what Ollama is keeping loaded
-.\Republic.ps1 report     # aggregate timings into a shareable page
-.\Republic.ps1 sweep      # remove a stale lease, list stray test processes (never kills them)
+.\scripts\windows\qa-lab.ps1 status     # what the machine is doing, and how many test workers it can afford
+.\scripts\windows\qa-lab.ps1 test       # full suite at the planned count; skips a duplicate of an unchanged run
+.\scripts\windows\qa-lab.ps1 bench      # 4 / 8 / 15 workers on the identical suite
+.\scripts\windows\qa-lab.ps1 gpu        # who holds the card, and what Ollama is keeping loaded
+.\scripts\windows\qa-lab.ps1 perf       # the existing speed test, unchanged
 ```
 
-The npm equivalents are `npm run test:auto`, `test:quick`, `bench`, `dev:status`, `dev:gpu` and `dev:report`.
-`npm test` itself is unchanged so CI and other contributors keep the plain command.
+`QA/10 Development status.cmd`, `QA/11 Run tests.cmd` and `QA/12 Benchmark workers.cmd` call the same three tasks, so the
+owner still double-clicks one file. `npm run test:auto`, `test:quick`, `bench`, `dev:status`, `dev:gpu` and
+`dev:report` are the equivalents for a terminal; plain `npm test` is unchanged for CI.
 
 ## How many test workers
 
@@ -79,11 +79,24 @@ pages/sec and the private bytes of the run's own process tree once a second; it 
 
 ## GPU coordination
 
-`tools/dev/gpu.js` holds an advisory lease (`locks/gpu.json`: job, pid, expiry) so two Republic jobs cannot share the
-card. Before taking it, it reads the driver's compute-process list, the ComfyUI process, Ollama's loaded models and
-utilisation; a card that is genuinely in use is never taken. `art` and `qa` release the lease when they finish, and the
-art batch additionally asks Ollama to unload its models (`keep_alive: 0`), which frees VRAM immediately while leaving
-the weights cached on disk, so the next batch reloads instead of downloading.
+`tools/dev/gpu.js` holds an advisory lease (`locks/gpu.json`: job, owner pid, expiry, models present at acquisition) so
+two Republic jobs cannot share the card:
+
+```powershell
+node tools/dev/gpu.js run --job=art --ttl=3600 -- python comfy_batch.py   # take, run, hand back, unload our models
+node tools/dev/gpu.js status
+```
+
+* The lease file is created exclusively, so two jobs starting at the same instant cannot both win; the loser is told who
+  holds it. Ownership is a real long-lived pid: `acquire` refuses to run without `--pid`, because a one-shot command's
+  pid dies with it and would leave a lease that is stale immediately.
+* A lease is never stolen from a live process, even past its expiry; a lease from a dead pid is replaced.
+* "Busy" is decided from evidence: a driver compute process holding at least 150 MB, a loaded Ollama model, a non-empty
+  ComfyUI queue, or utilisation above 40%. An open but idle ComfyUI (empty queue) counts as free; an open ComfyUI whose
+  queue cannot be read counts as busy, because it cannot be proven idle.
+* On release, only models that appeared during the lease are unloaded: a model that was already resident belongs to
+  another job. Weights stay cached on disk, so the next batch reloads instead of downloading.
+* Releasing from a pid that does not own the lease is refused.
 
 ComfyUI itself is not stopped: it may be the owner's session, and stopping it is the owner's decision.
 

@@ -68,7 +68,7 @@ function runArm(n) {
   console.log(`suite: ${suite} (${files.length} files), workers: ${workers.join(", ")}, host: ${snap.threads} threads / ${snap.mem.totalMB} MB${snap.gpu ? " / " + snap.gpu.name : ""}${plan.art ? " / artwork running" : ""}`);
   if (dry) { console.log(JSON.stringify(info, null, 1)); return; }
   const got = guard.acquire("tests", { cmd: "bench", waitMs: 0 });
-  if (!got.ok) { console.error(`a test run is already active (pid ${got.held && got.held.pid}, started ${got.held && got.held.started}). Not starting a duplicate.`); process.exit(2); }
+  if (!got.ok) { console.error(`a test run is already active (pid ${got.held && got.held.pid}, started ${got.held && got.held.started}). Not starting a duplicate.`.replace("pid undefined, started undefined", "unreadable lock holder")); process.exit(2); }
   const foreign = guard.foreignRuns();
   if (foreign.length) console.log(`note: ${foreign.length} node --test process(es) not started by this tooling are running; the numbers include their load.`);
   try {

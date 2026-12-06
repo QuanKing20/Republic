@@ -61,7 +61,8 @@ async function test() {
   const argv = [process.execPath, "--test", `--test-concurrency=${workers}`, ...list.map(f => path.join("tests", f))];
   // The worker count is a reaction to free memory, not part of what is being tested, so it must not split the cache.
   const fp = guard.fingerprint(["--test", suite, ...list]);
-  if (opt.cache) {
+  if (opt.cache && !opt["no-cache"] && !fp) console.log("cache off: this tree is not a git repository, so there is no safe way to tell whether the code changed");
+  if (opt.cache && !opt["no-cache"]) {
     const hit = guard.cacheGet(fp);
     if (hit && hit.exit === 0) {
       console.log(`unchanged tree: the same suite already passed ${Math.round((Date.now() - hit.at) / 60000)} min ago at ${hit.workers} workers in ${(hit.wallMs / 1000).toFixed(1)} s. Skipping the duplicate run (--no-cache to force).`);
@@ -71,7 +72,11 @@ async function test() {
   }
   const got = guard.acquire("tests", { cmd: "test", waitMs: (+opt.wait || 0) * 1000 });
   if (!got.ok) {
-    console.error(`a test run is already active (pid ${got.held.pid}, started ${got.held.started}). Refusing to start a second one; pass --wait=120 to queue.`);
+    const h = got.held;
+    const why = h ? `a test run is already active (pid ${h.pid}, started ${h.started}${got.reason === "expired-live" ? ", past its lease but still alive" : ""})`
+      : got.reason === "malformed" ? "the test lock is unreadable, so a run may already be active"
+        : `the test lock could not be taken (${got.reason})`;
+    console.error(`${why}. Refusing to start a second one; pass --wait=120 to queue.`);
     return 3;
   }
   const foreign = guard.foreignRuns();
