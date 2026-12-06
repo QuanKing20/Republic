@@ -4,6 +4,8 @@ on:
   pull_request:
     types: [labeled]
   workflow_dispatch:
+  push:
+    branches: [chatgpt/integration-throughput]
 permissions:
   contents: read
 jobs:
@@ -63,3 +65,93 @@ jobs:
             qa-report/parallel/report.html
             qa-report/parallel/screens/*.png
           retention-days: 14
+
+  # Bounded same-revision equivalence pilot on our isolated engineering branch.
+  # Not a release gate, and it does not rerun the existing full experiment.
+  pilot-serial:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: node --test tests/integration-shards.test.js tests/qa-shards.test.js
+      - name: Execute the ordinary quick plan
+        run: node tools/qa/qa.js quick --jobs=3 --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/pilot-serial
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pilot-serial-${{ github.run_attempt }}
+          path: qa-report/pilot-serial/report.json
+          if-no-files-found: error
+          retention-days: 3
+  pilot-careers:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: node tools/qa/qa.js quick --career-shard=${{ matrix.shard }}/4 --jobs=3 --no-gpu-check --out=qa-report/pilot-shard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: integration-careers-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: qa-report/pilot-shard/jobs/*.json
+          if-no-files-found: error
+          retention-days: 3
+  pilot-assemble:
+    if: github.event_name == 'push'
+    needs: [pilot-serial, pilot-careers]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: integration-careers-${{ github.run_attempt }}-*
+          path: qa-report/pilot-shards
+          merge-multiple: false
+      - run: node tools/ci/integration-shards.js qa-report/pilot-shards qa-report/pilot-parallel/jobs "$GITHUB_RUN_ATTEMPT"
+      - run: node tools/qa/qa.js quick --resume --require-resume --jobs=3 --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/pilot-parallel
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pilot-serial-${{ github.run_attempt }}
+          path: qa-report/pilot-serial
+      - name: Verify identical gameplay and finding results
+        run: |
+          node - <<'NODE'
+          const assert=require("node:assert/strict");
+          const a=require("./qa-report/pilot-serial/report.json"), b=require("./qa-report/pilot-parallel/report.json");
+          for(const r of [a,b]){
+            assert.equal(r.mode,"quick");
+            assert.equal(r.provenance.commit,process.env.GITHUB_SHA);
+            assert.equal(r.provenance.dirty,0);
+            assert.equal(Object.keys(r.metrics).length,9);
+            assert.ok(r.coverage.some(x=>/^9 careers, 108 simulated quarters/.test(x)));
+          }
+          assert.equal(a.provenance.machine.node,b.provenance.machine.node);
+          assert.equal(a.provenance.gameHash,b.provenance.gameHash);
+          assert.equal(a.provenance.qaHash,b.provenance.qaHash);
+          for(const k of ["metrics","table","funnel","summary","findings","fixes"]) assert.deepEqual(a[k],b[k],k+" differs");
+          console.log("PILOT_EQUIVALENT "+JSON.stringify({sha:process.env.GITHUB_SHA,careers:Object.keys(a.metrics).length,serial:a.timings,assembly:b.timings,summary:b.summary}));
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pilot-comparison-${{ github.run_attempt }}
+          path: |
+            qa-report/pilot-serial/report.json
+            qa-report/pilot-parallel/report.json
+          if-no-files-found: error
+          retention-days: 3
