@@ -23,6 +23,10 @@ STATE=re.compile(r"KernelWorkerStatus\.([A-Z_]+)")
 HEX=re.compile(r"^[0-9a-f]{64}$")
 ART=re.compile(r"^(?:citizen-office|campaign-hq|legislative-office|governor-office|president-office|former-office)-[1-4]\.webp$")
 PILOT=re.compile(r"^(?:gpu[01]-baseline-\d+|pilot-[abc]-\d+(?:-anchor|-\d+)?)\.png$")
+
+class EmptyArtwork(ValueError):
+    """The archive has a recognizable manifest without image entries."""
+
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 def run(args,timeout=45,cwd=None,env=None):
     try:
@@ -87,6 +91,7 @@ def validate_archive(archive,dest,kind,*,recover=False):
         if office and (r.get("width"),r.get("height"))!=(1152,640):raise ValueError("dimensions")
         rows=[x for w in r.get("workers",[]) for x in w.get("images",[])]
         expected=4 if pilot else 24 if office else 33
+        if recover and not rows:raise EmptyArtwork("No generated images in archive manifest")
         if not (1<=len(rows)<=expected if recover else len(rows)==expected):
             raise ValueError("image count")
         pattern=ART if office else PILOT
@@ -142,6 +147,8 @@ def recover_artwork(versioned,dest,filename,kind):
             for image in images.iterdir():
                 image.replace(recovered/image.name)
             return evidence
+    except EmptyArtwork:
+        return {"integrity":"no-images"}
     except (ValueError,OSError,KeyError,TypeError,AttributeError,zipfile.BadZipFile):
         return {"integrity":"not-verified"}
 SLUG=re.compile(r"^republic-[a-z0-9][a-z0-9-]{0,74}$")
@@ -552,6 +559,8 @@ def self_test():
             assert [p.name for p in dest.rglob("*") if p.is_file()]==[image]
             manifest["workers"][0]["images"][0]["sha256"]="0"*64
             assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"not-verified"}
+            manifest["workers"][0]["images"].clear()
+            assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"no-images"}
         with patch("__main__.cli",return_value=(0,"")):
             assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"archive-missing"}
     assert classify_error("")=="empty-logs"
