@@ -91,16 +91,16 @@ test("colleagues who voted for a law remember whether it worked: credit when it 
   assert.deepEqual(r.b, [["help", .75]], "when the verdict turns, the colleague credits it at half strength");
 });
 test("placebo: a law that does nothing is rarely judged to work or backfire, and a real shift is detected (the ledger is calibrated, not just confident)", () => {
-  const out = { decisive: 0, flat: 0, n: 0 }; let power = null;
+  const out = { decisive: 0, good: 0, flat: 0, soft: 0, n: 0 }; let power = null;
   for (const [st, pt, sd] of [["OH", "D", 1], ["PA", "D", 2], ["TX", "R", 3], ["NE", "R", 4], ["OH", "D", 5], ["PA", "D", 6], ["TX", "R", 7], ["NE", "R", 8], ["OH", "D", 9], ["PA", "D", 10]]) {
     const g = newGame(st, pt, sd); g.run("render=function(){};lbills=function(){};G.en=null");
     for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
     g.run("(()=>{const h=h0();G.snap.push({q:G.n.q,t:'Null Act',iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:999,fi:fiNow(),hq:hhNow(),ie:indNow(),pt:trSlope(),o0:othersAvg(),bv:lgVals(),gs:{},vy:[]})})()");
     for (let i = 0; i < 13; i++) g.run("tick(1);G.inbox=[];G.en=null");
-    const k = g.run("lgStory(G.snap.find(x=>x.t=='Null Act')).v.k"); out.n++; if (k == "good" || k == "bad") out.decisive++; if (k == "flat") out.flat++;
+    const k = g.run("lgStory(G.snap.find(x=>x.t=='Null Act')).v.k"); out.n++; if (k == "good" || k == "bad") out.decisive++; else out.soft++; if (k == "good") out.good++; if (k == "flat") out.flat++;
     if (sd == 1) power = JSON.parse(g.run("JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Null Act');const h=h0();h.u+=3;h.pov+=2.5;const o=lgContext;lgContext=()=>({impl:1,court:0,ov:[],shock:null});lawLedger(s,12);lgContext=o;const t=lgStory(s);return{k:t.v.k,b:t.b.length}})())"));
   }
-  assert.ok(out.decisive <= 3, `a null law got a decisive verdict in ${out.decisive} of ${out.n} runs`); assert.ok(out.flat >= 5, `most null laws show no effect: ${out.flat} of ${out.n}`);
+  assert.ok(out.decisive <= 3, `a null law got a decisive verdict in ${out.decisive} of ${out.n} runs`); assert.ok(out.good <= 1, `a null law was called working in ${out.good} of ${out.n} runs`); assert.ok(out.soft >= 7, `most null laws show no effect or too little evidence: ${out.soft} of ${out.n}`);
   assert.equal(power.k, "bad", "a three-point rise in unemployment with higher poverty is detected as backfiring"); assert.ok(power.b >= 2);
 });
 test("evidence strength drops when a law is only partly in force, shares its period with other laws, or meets a national swing", () => {

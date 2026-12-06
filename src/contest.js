@@ -78,8 +78,14 @@ function buyAds(C,c,amt,scope,att){const s=cs(C,c),side=c.p,u0=C.k=="pres"?amt/(
  s.nid=cl(s.nid+6*u0*(1-s.nid/100)+(scope&&scope!="nat"?u*1.5:0),0,100);return u}
 function buyField(C,c,amt,bonus){const s=cs(C,c),u=C.k=="pres"?amt/(2.5*totPop())*8:amt/UNT(C.k,C.st);s.sp+=amt;s.cash-=c.P?0:amt;s.gnd=cl(s.gnd+22*u*(1+(bonus||0)),0,100)}
 function hit(C,from,to,u){const w=weak(C,to),t=cs(C,to),f=cs(C,from);const g=u*6*w[0]*(w[0]<.4?.25:1);t.fav=cl(t.fav-g,-60,60);if(w[0]<.4){f.fav=cl(f.fav-u*3,-60,60);return{back:1,w}}return{w}}
-function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.hop.D,...C.hop.R];
- for(const c of all){if(!c||c.P)continue;const s=cs(C,c),inc=C.seat===c;s.cash+=Math.round((6+rnd()*8)*FS[C.k]*(.6+c.amb*.6)*(inc?1.3:1)*(f>.2?1:.5));
+// An opposing campaign changes method as the race moves: a front-runner protects a lead, a candidate well behind goes on
+// the attack (or to the doors when there is no money for air), and a thin ground game is rebuilt. Pure: the caller
+// supplies the current two-party position.
+function aiStyle(sh,cash,gnd,cur){if(sh>=56)return"frontrunner";if(sh<=44)return cash>=8?"attack":"ground";if(gnd<28)return"ground";return cur||"air"}
+function aiAct(C,f){const gen=C.ph=="gen",all=gen?[C.nom.D,C.nom.R,C.ind]:[...C.hop.D,...C.hop.R],poll=gen?shareOf(C,{poll:1}):null;
+ for(const c of all){if(!c||c.P)continue;const s=cs(C,c),inc=C.seat===c;
+  if(gen&&poll){const own=c.p=="D"?poll.sh:c.p=="R"?100-poll.sh:(poll.V.I||0)*100;s.st=aiStyle(own,s.cash,s.gnd,s.st)}
+  s.cash+=Math.round((6+rnd()*8)*FS[C.k]*(.6+c.amb*.6)*(inc?1.3:1)*(f>.2?1:.5));
   const amt=Math.round(s.cash*f);if(amt<1)continue;s.cash-=amt;const opp=gen?(c.p=="D"?C.nom.R:c.p=="R"?C.nom.D:C.nom.D):(C.hop[c.p].filter(x=>x!==c)[0]);
   if(C.k=="pres"){const near=Object.keys(G.S).map(id=>[id,Math.abs(shareOf(C,{st:id,dl:G.S[id].lean,poll:1}).sh-50)]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0]);
    const nat=s.st=="air"?.4:.6;buyAds(C,c,amt*nat*(s.st=="ground"?.5:.8),"nat");near.forEach(id=>buyAds(C,c,amt*(1-nat)/6*(s.st=="ground"?.5:.8),id));if(s.st=="ground"||s.st=="frontrunner")buyField(C,c,amt*.3)}
