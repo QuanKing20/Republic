@@ -27,7 +27,9 @@ function growth(c, o = {}) {
   for (let i = 1; i <= q && !b.crashed; i++) { step(b, S, i - 1);
     if (i % every === 0 || i === q) { const ms = (Date.now() - t0) / every; const s0 = process.hrtime.bigint(), text = b.g.run("saveText()"), sMs = Number(process.hrtime.bigint() - s0) / 1e6;
       const g2 = load(), l0 = process.hrtime.bigint(), ok = g2.run(`loadText(${j(text)})`), lMs = Number(process.hrtime.bigint() - l0) / 1e6;
-      rows.push({ q: i, office: b.g.run("OFF()"), kb: Math.round(text.length / 1024), saveMs: Math.round(sMs), loadMs: Math.round(lMs), loaded: !!ok, quarterMs: Math.round(ms), heapMB: heapMB(), ...anatomy(b.g) }); t0 = Date.now(); if (!ok) fails++; } }
+      // kb is the plain JSON; stored is what the browser actually holds (packed once past the threshold), so a quota can be set against real bytes
+      const stored = b.g.run(`(()=>{const t=localStorage.getItem("rps1");return t==null?0:t.length})()`);
+      rows.push({ q: i, office: b.g.run("OFF()"), kb: Math.round(text.length / 1024), stored: Math.round((stored || text.length) / 1024), saveMs: Math.round(sMs), loadMs: Math.round(lMs), loaded: !!ok, quarterMs: Math.round(ms), heapMB: heapMB(), ...anatomy(b.g) }); t0 = Date.now(); if (!ok) fails++; } }
   const last = rows[rows.length - 1] || {}, first = rows[0] || {}, perQ = rows.length > 1 ? (last.kb - first.kb) / (last.q - first.q) : 0;
   const over = rows.find(r => r.kb * 1024 >= QUOTA);
   return { c, strategy, q, rows, kbPerQuarterLate: +perQ.toFixed(1), quotaQuarter: over ? over.q : null, loadFailures: fails, errors: b.errors.length, bot: b };
@@ -38,7 +40,7 @@ function quota(c, o = {}) {
   const q = o.q || 220, limit = o.limit || QUOTA, strategy = o.strategy || "climber", { b, S } = spawn(c, strategy), out = { c, q, limit, firstFail: null, messages: [], warnings: 0, staleAt: [] };
   b.g.run(`globalThis.__store={};localStorage.setItem=function(k,v){const t=Object.entries(globalThis.__store).filter(e=>e[0]!==k).reduce((a,e)=>a+e[0].length+e[1].length,0)+k.length+String(v).length;if(t>${limit}){const e=new Error("The quota has been exceeded.");e.name="QuotaExceededError";throw e}globalThis.__store[k]=String(v)};localStorage.getItem=function(k){return k in globalThis.__store?globalThis.__store[k]:null}`);
   let lastGood = 0, shown = 0; const seen = new Set();
-  for (let i = 1; i <= q && !b.crashed; i++) { step(b, S, i - 1); const stored = b.g.run(`(()=>{const t=localStorage.getItem("rps1");if(!t)return null;try{return JSON.parse(t).G.n.q}catch(e){return -1}})()`), m = b.g.run("msg||''");
+  for (let i = 1; i <= q && !b.crashed; i++) { step(b, S, i - 1); const stored = b.g.run(`(()=>{const t=slotText("1");if(t==null)return null;try{return JSON.parse(t).G.n.q}catch(e){return -1}})()`), m = b.g.run("msg||''");
     if (stored === b.g.run("G.n.q")) lastGood = stored; else if (out.firstFail === null && i > 1) out.firstFail = i;
     if (/storage is full|Saving is unavailable/.test(m) && !seen.has(m)) { seen.add(m); out.messages.push({ q: i, text: m }); } if (/storage is full/.test(m)) shown++;
     if (out.firstFail !== null && [10, 40, 100].includes(i - out.firstFail)) out.staleAt.push({ q: i, savedQuarter: stored, behind: i - stored }); }

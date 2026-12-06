@@ -12,7 +12,9 @@ test("growth: the save grows with the career, every sampled save loads again, an
 });
 
 test("storage that fills: the autosave fails, the player is told once, the stored save falls behind, a manual save says why", () => {
-  const probe = LC.growth(C, { q: 4, every: 4 }), limit = Math.round(probe.rows[0].kb * 1024 * 1.12) + 40; // room for the first saves, not for the growth
+  // Packing keeps a real browser's 5 MB quota from filling even for a 6 MB career, so this controlled quota is deliberately
+  // below the packed save: it exercises the failure path, which must still tell the player and keep the previous save.
+  const limit = 350 * 1024;
   const r = LC.quota(C, { q: 24, limit, strategy: "climber" });
   assert.ok(r.firstFail > 1 && r.firstFail < 24, "the autosave must fail inside the run: " + r.firstFail); assert.equal(r.messages.length, 1, "the quarterly autosave warns once: " + JSON.stringify(r.messages)); assert.match(r.messages[0].text, /storage is full/);
   assert.ok(r.lastGoodQuarter < r.endQuarter - 5, `the stored save is behind: last good ${r.lastGoodQuarter} of ${r.endQuarter}`); assert.match(r.manualMessage, /storage is full/); assert.equal(r.exportWorks, true, "the file export still works");
