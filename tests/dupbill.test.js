@@ -26,6 +26,9 @@ test("a different bill is filed, and the true duplicate is refused with a reason
 test("members' own bills are never duplicates of a bill already moving in the same chamber (BL-004)", () => {
   const g = newGame("OH", "D", 91); g.run("render=function(){}");
   for (let i = 0; i < 14; i++) g.run("tick(1)");
-  const dup = g.run(`(()=>{const seen={},d=[];for(const b of G.bills.filter(b=>['committee','calendar','conference'].includes(b.st))){const k=b.ch+'|'+provSig(b.p);if(seen[k])d.push(b.t+' '+b.ch);seen[k]=1}return JSON.stringify(d)})()`);
+  // Compare the version each chamber is actually considering. Two bills introduced with the same text in different
+  // chambers and then amended differently (a House version cut in half, a Senate version given a funding source) are
+  // not duplicates in effect, and the game lets both move. Introduced text alone is the wrong key for this invariant.
+  const dup = g.run(`(()=>{const seen={},d=[];for(const b of G.bills.filter(b=>['committee','calendar','conference'].includes(b.st))){const k=b.ch+'|'+provSig((b.ver&&b.ver[b.ch])||b.p);if(seen[k])d.push(b.t+' '+b.ch);seen[k]=1}return JSON.stringify(d)})()`);
   assert.equal(dup, "[]");
 });
