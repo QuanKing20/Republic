@@ -6,8 +6,8 @@
  "counts": {
   "needs-arguments": 2,
   "runs": 7,
-  "fixed-here": 2,
-  "stale-ui": 20
+  "fixed-here": 9,
+  "stale-ui": 13
  },
  "tools": [
   {
@@ -42,51 +42,51 @@
   },
   {
    "file": "tools/playtest-m10.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
   },
   {
    "file": "tools/playtest-m11.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
   },
   {
    "file": "tools/playtest-m6.js",
    "exit": 1,
    "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "why": "opens through the shared wizard opener now, then times out at the old Elections 'main select' (the candidacy screen was redesigned); its career steps need a port"
   },
   {
    "file": "tools/playtest-m7-exec.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
   },
   {
    "file": "tools/playtest-m8-econ.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
   },
   {
    "file": "tools/playtest-m8-exec.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
   },
   {
    "file": "tools/playtest-m8.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
   },
   {
    "file": "tools/playtest-m9.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for the old map picker (.usmap path[data-id]); the opening is now a portrait-first wizard"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
   },
   {
    "file": "tools/qa-audit.js",
