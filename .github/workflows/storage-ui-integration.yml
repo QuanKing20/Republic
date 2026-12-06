@@ -26,7 +26,7 @@ jobs:
           node tools/qa/procedural-art.js --self-test
           node --check src/save-worker.js
           node --check src/save-browser.js
-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium
       - run: node tools/qa/local-vision-playtest.js --self-test
       - run: node tools/qa/local-vision-report.js --self-test
       - run: node --test tests/packhard.test.js

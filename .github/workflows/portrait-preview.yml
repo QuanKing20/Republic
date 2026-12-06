@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: 22
       - name: Install browser
-        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+        run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Prepare real candidate portraits in isolated checkout
         run: node tools/portraits_ai/prepare-preview.js art-preview-source
       - name: Execute in-game portrait review

@@ -26,7 +26,7 @@ jobs:
           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Measure browser simulation, storage and rendering endurance
         run: node tools/qa/qa.js profile --q=${{ matrix.quarters }} --st=${{ matrix.state }} --pt=${{ matrix.party }} --sd=${{ matrix.seed }} --out=qa-report/endurance/profile.json
       - if: always()

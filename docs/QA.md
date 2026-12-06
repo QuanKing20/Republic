@@ -8,7 +8,7 @@ Owner of this area: the QA session (`tools/qa/`, `tests/qa-diag.test.js`, `scrip
 
 ## Run it
 
-Needs Node.js 22 (the same as `npm test`). No installation for the simulation checks. The browser checks need Playwright once (`npm install --no-save playwright && npx playwright install chromium`; on Windows run `scripts\windows\setup-qa-tools.ps1`).
+Needs Node.js 22 (the same as `npm test`). No installation for the simulation checks. The browser checks need Playwright once (`npm ci --ignore-scripts && npx playwright install chromium`; on Windows run `scripts\windows\setup-qa-tools.ps1`).
 
 | Goal | Command | Time |
 |---|---|---|
