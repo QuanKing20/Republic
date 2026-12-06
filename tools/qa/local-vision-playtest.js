@@ -207,6 +207,30 @@ function targetedPlan(obs,controls,history){
  const nav=screen=>{const label=TARGET_SCREENS.find(x=>x[0]===screen)?.[1]||screen;return controls.find(c=>c.tag==="button"&&c.name===label&&c.handler==="tab"&&c.selected!=="true"&&c.selected!=="on")};
  const route=(screen,phase)=>{const c=nav(screen);return c&&current!==screen&&countRoute(screen)<1?{phase,controls:[c],route:true}:null};
  const act=(list,phase)=>list.length?{phase,controls:list}:null;
+ const active=typeof obs.career.activeCampaign==="boolean"?obs.career.activeCampaign:!!obs.career.campaign&&obs.career.campaign!=="none";
+ if(citizen&&obs.career.filing===true&&!active&&tried("cdFile")<1){
+  if(current!=="Elections"){const x=route("Elections","route-filing");if(x)return x}
+  else{
+   const file=controls.filter(c=>c.handler==="cdFile"&&/^File as a candidate$/i.test(c.name));
+   const ask=controls.filter(c=>c.handler==="cdAsk"&&/^Declare candidacy/i.test(c.name));
+   const seat=controls.filter(c=>c.handler==="cdSel"&&/^State legislative seat/i.test(c.name)&&c.availability==="eligible"&&c.selected!=="true"&&c.selected!=="on");
+   if(file.length)return act(file,"file");
+   if(ask.length&&tried("cdAsk")<1)return act(ask,"inspect-filing");
+   if(seat.length&&tried("cdSel")<1)return act(seat,"select-seat");
+   const access=controls.filter(c=>["balDrive","fund"].includes(c.handler)&&tried(c.handler)<1&&slots>0);
+   if(access.length)return act(access,"ballot-access");
+  }
+ }
+ const advance=controls.find(c=>c.handler==="nq"&&c.tag==="button"&&/^Advance a quarter$/i.test(c.name));
+ if(slots===0&&advance)return act([advance],"quarter-complete");
+ if(active&&Number.isFinite(slots)&&slots>0){
+  const work=controls.filter(c=>["outreach","prepDebate","appear","fieldBuy","fund"].includes(c.handler)&&tried(c.handler)<1);
+  const campaignScreen=current==="Elections"||current==="Campaign";
+  if(campaignScreen&&work.length)return act(work,"campaign-work");
+  const open=controls.filter(c=>c.tag==="button"&&/^(Open campaign headquarters|Open the campaign|Review your campaign)$/i.test(c.name)&&!local.some(h=>h.control===c.name));
+  if(open.length)return act(open,"open-campaign");
+  const x=route("Elections","route-campaign");if(x)return x;
+ }
  const story=controls.filter(c=>c.handler==="sxDo"&&!/^(ignore|wait|skip|come back|not now|do nothing)/i.test(c.name));
  const review=controls.filter(c=>c.tag==="button"&&/^(Review decision|Decide now)$/i.test(c.name));
  if(Number.isFinite(slots)&&slots>0&&tried("sxDo")<2){
@@ -216,19 +240,6 @@ function targetedPlan(obs,controls,history){
    if(review.length&&!local.some(h=>h.beforeScreen==="Stories"&&/^(Review decision|Decide now)$/i.test(h.control||"")))return act(review,"open-story");
   }else{const x=route("Stories","route-stories");if(x)return x}
  }
- if(citizen&&obs.career.filing===true&&(!obs.career.campaign||obs.career.campaign==="none")&&tried("cdFile")<1){
-  if(current!=="Elections"){const x=route("Elections","route-filing");if(x)return x}
-  else{
-   const file=controls.filter(c=>c.handler==="cdFile"&&/^File as a candidate$/i.test(c.name));
-   const ask=controls.filter(c=>c.handler==="cdAsk"&&/^Declare candidacy/i.test(c.name));
-   const seat=controls.filter(c=>c.handler==="cdSel"&&/^State legislative seat/i.test(c.name)&&c.availability==="eligible"&&c.selected!=="true"&&c.selected!=="on");
-   if(file.length)return act(file,"file");
-   if(ask.length&&tried("cdAsk")<1)return act(ask,"inspect-filing");
-   if(seat.length&&tried("cdSel")<1)return act(seat,"select-seat");
-  }
- }
- const advance=controls.find(c=>c.handler==="nq"&&c.tag==="button"&&/^Advance a quarter$/i.test(c.name));
- if(slots===0&&advance)return act([advance],"quarter-complete");
  const campaign=controls.filter(c=>["balDrive","outreach","prepDebate","appear","fieldBuy","fund"].includes(c.handler)&&tried(c.handler)<1&&Number.isFinite(slots)&&slots>0);
  if(campaign.length&&current==="Elections")return act(campaign,"campaign-work");
  // Spend at most two routes a quarter on new screen families, then permit time.
@@ -312,7 +323,7 @@ async function observe(page){
   });
   const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
-  return {title:document.title,scope,dialog:layer?.getAttribute("aria-label")||null,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,playerBills:[...(G.bills||[]),...(G.done||[]),...(G.arch||[])].filter(b=>b.sp?.id===0&&!b.req).length,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
+  return {title:document.title,scope,dialog:layer?.getAttribute("aria-label")||null,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,activeCampaign:!!(G.camp&&!G.camp.dead&&typeof inRace==="function"&&inRace(G.camp)),filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,playerBills:[...(G.bills||[]),...(G.done||[]),...(G.arch||[])].filter(b=>b.sp?.id===0&&!b.req).length,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
@@ -747,7 +758,7 @@ function selfTest(){
  assert.equal(coverageBudget([{id:1,handler:"fund"},{id:2,handler:"nq"}],repeated,3)[0].id,2);
  console.log("6 coverage-budget checks passed (synthetic).");
  const tgt={scope:"game",screen:"Office",career:{office:"Private citizen",quarter:4,slots:4,filing:true,campaign:"none"},controls:[c(1,"Stories","tab"),c(2,"Elections","tab"),c(3,"Advance a quarter","nq")]};
- assert.equal(targetedPlan(tgt,tgt.controls,[]).phase,"route-stories");
+ assert.equal(targetedPlan(tgt,tgt.controls,[]).phase,"route-filing");
  const stgt={...tgt,screen:"Stories",controls:[c(4,"Knock doors in your district (1 slot)","sxDo"),c(5,"Come back to it","sxDo"),c(3,"Advance a quarter","nq")]};
  assert.deepEqual(targetedPlan(stgt,stgt.controls,[]).controls.map(x=>x.id),[4]);
  assert.equal(targetedPlan({...tgt,scope:"dialog"},tgt.controls,[]).phase,"free");
@@ -766,7 +777,16 @@ function selfTest(){
  const profiles=Array.from({length:2},()=>({action:{kind:"click"},handler:"openPro",beforeCareer:{quarter:4},beforeScreen:"People",afterScreen:"People"}));
  assert.ok(!targetedPlan({...drained,career:{...drained.career,slots:3}},drained.controls,profiles).controls.some(x=>x.handler==="openPro"));
  const focused=choiceProtocol([c(1,"Knock doors","sxDo")],[c(1,"Knock doors","sxDo")],true);assert.deepEqual([...focused.map.keys()],["click:1"]);assert.deepEqual(focused.general,[]);assert.ok(choiceProtocol([],[],true).map.has("done"));assert.ok(!choiceProtocol([],[],false,false).map.has("done"));assert.ok(!choiceProtocol([c(1,"Knock doors","sxDo")],[c(1,"Knock doors","sxDo")],false,false).map.has("done"));
- console.log("16 targeted objective and focused-choice checks passed (synthetic).");
+ const racing={...tgt,career:{...tgt.career,activeCampaign:true,campaign:"seat"}};
+ assert.equal(targetedPlan(racing,racing.controls,[]).phase,"route-campaign");
+ const preparing={...racing,screen:"Elections",controls:[c(11,"Prepare debate","prepDebate"),c(12,"Advance a quarter","nq"),c(13,"Stories","tab")]};
+ assert.deepEqual(targetedPlan(preparing,preparing.controls,[]).controls.map(x=>x.id),[11]);
+ const access={...tgt,screen:"Elections",career:{...tgt.career,campaign:"seat",activeCampaign:false},controls:[c(14,"Collect signatures","balDrive"),c(15,"Stories","tab")]};
+ assert.equal(targetedPlan(access,access.controls,[]).phase,"ballot-access");
+ const openHQ={...racing,controls:[c(16,"Open campaign headquarters",null),...racing.controls]};
+ assert.equal(targetedPlan(openHQ,openHQ.controls,[]).phase,"open-campaign");
+ assert.equal(targetedPlan({...preparing,career:{...preparing.career,slots:0}},preparing.controls,[]).phase,"quarter-complete");
+ console.log("Targeted objective checks passed: filing, ballot access, active campaign priority and exhausted slots (synthetic).");
 
  const choicesFixture=[{id:3,tag:"button",name:"Continue"},{id:4,tag:"select",name:"State",options:[{value:"OH",label:"Ohio"}]},{id:5,tag:"textarea",name:"Bill"},{id:6,tag:"input",type:"range",name:"Slider"},{id:7,tag:"button",name:"Covered",obstructed:true}];
  const cp0=choiceProtocol(choicesFixture,choicesFixture), ci=new Set([3,4,5,6,7]);
