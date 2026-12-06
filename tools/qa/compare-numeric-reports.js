@@ -11,9 +11,9 @@ function compare(a, b, tol = 0.002, require = []) {
   const diffs = [], stat = { numbers: 0, strings: 0, maxAbs: 0, worst: null };
   (function walk(x, y, p) {
     if (IGNORE.test(p)) return;
-    if (typeof x === "number" && typeof y === "number") { stat.numbers++; const d = Math.abs(x - y); if (d > stat.maxAbs) { stat.maxAbs = d; stat.worst = p; } if (d > tol) diffs.push({ path: p, a: x, b: y, kind: "number" }); return; }
+    if (typeof x === "number" && typeof y === "number") { stat.numbers++; const d = Math.abs(x - y); if (d > stat.maxAbs) { stat.maxAbs = d; stat.worst = p; } if (!(d <= tol)) diffs.push({ path: p, a: x, b: y, kind: "number" }); return; } // `!(d <= tol)`, not `d > tol`: a NaN difference (NaN or a non-finite value on one side) is a difference, never a pass
     if (Array.isArray(x) && Array.isArray(y)) { if (x.length !== y.length) diffs.push({ path: p, a: "length " + x.length, b: "length " + y.length, kind: "length" }); for (let i = 0; i < Math.min(x.length, y.length); i++) walk(x[i], y[i], p + "[" + i + "]"); return; }
-    if (x && y && typeof x === "object" && typeof y === "object") { for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) { if (!(k in x) || !(k in y)) { if (!IGNORE.test(p ? p + "." + k : k)) diffs.push({ path: p ? p + "." + k : k, a: k in x ? "present" : "missing", b: k in y ? "present" : "missing", kind: "key" }); } else walk(x[k], y[k], p ? p + "." + k : k); } return; }
+    if (x && y && typeof x === "object" && typeof y === "object") { if (Array.isArray(x) !== Array.isArray(y)) { diffs.push({ path: p, a: Array.isArray(x) ? "array" : "object", b: Array.isArray(y) ? "array" : "object", kind: "type" }); return; } for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) { if (!(k in x) || !(k in y)) { if (!IGNORE.test(p ? p + "." + k : k)) diffs.push({ path: p ? p + "." + k : k, a: k in x ? "present" : "missing", b: k in y ? "present" : "missing", kind: "key" }); } else walk(x[k], y[k], p ? p + "." + k : k); } return; }
     stat.strings++; if (x !== y) diffs.push({ path: p, a: x, b: y, kind: typeof x === typeof y ? "value" : "type" });
   })(a, b, "");
   const missing = [];
