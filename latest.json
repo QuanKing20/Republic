@@ -1,317 +1,164 @@
 {
-  "schema": 2,
-  "kind": "monitor",
-  "observedAt": "2026-12-06T15:25:26.343Z",
-  "machine": {
-    "platform": "win32",
-    "cores": 16,
-    "ramMB": 15805,
-    "freeRamMB": 4790,
-    "load1": 0,
-    "cpuPct": 7
+  "schema": 1,
+  "observedAt": "2026-12-06T15:29:31.655Z",
+  "memory": {
+    "totalMiB": 15805,
+    "freeMiB": 4569
   },
-  "sessions": {
-    "active": 2,
-    "total": 33,
-    "reported": 9,
-    "omitted": 24,
-    "byAgent": {
-      "other": 1,
-      "Freebuff": 7,
-      "detached": 24,
-      "ChatGPT": 1
-    }
-  },
-  "agents": [
+  "diskFreeMiB": 1260198,
+  "gpu": [
     {
-      "label": "Republic",
-      "agent": "other",
-      "branch": "main",
-      "detached": false,
-      "revision": "4c6885deb118014d946ed6b56acc7cf7d6543d86",
-      "state": "available",
-      "changes": 34452,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
-        "at": "2026-12-04T20:21:46-06:00"
-      },
-      "ahead": 0,
-      "behind": 89,
-      "pushed": false,
-      "active": true,
-      "lastActivity": "2026-12-06T15:24:37.677Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 1,
-        "ramMB": 68,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-Alpha",
-      "agent": "Freebuff",
-      "branch": "freebuff/alpha-storage-pack",
-      "detached": false,
-      "revision": "98c9b3b33b31c86db446e4a9ccfb3c6437412064",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Restore packed saves so a long career can still autosave",
-        "at": "2026-12-05T21:29:24-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T03:42:20.670Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Restore packed saves so a long career can still autosave",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-AlphaFix",
-      "agent": "Freebuff",
-      "branch": "freebuff/alpha-storage-pack-v2",
-      "detached": false,
-      "revision": "f70384ec9d95e78c72c514fd53a68d5897625cff",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Restore packed saves so a long career can still autosave",
-        "at": "2026-12-05T21:41:37-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T03:42:20.842Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Restore packed saves so a long career can still autosave",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-Citizen",
-      "agent": "Freebuff",
-      "branch": "freebuff/citizen-path",
-      "detached": false,
-      "revision": "e97db433f5d9e92d15106ca0ad8cb0b944772499",
-      "state": "available",
-      "changes": 52,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Make the citizen's filed campaign visible and revisitable",
-        "at": "2026-12-05T21:29:08-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": false,
-      "active": false,
-      "lastActivity": "2026-12-06T03:42:20.451Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Make the citizen's filed campaign visible and revisitable",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-Freebuff",
-      "agent": "Freebuff",
-      "branch": "freebuff/dev-resources",
-      "detached": false,
-      "revision": "873a2b9ec11184258a2c232ff6b3fbadedf0880f",
-      "state": "available",
-      "changes": 63,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Dismiss one moment card per Escape",
-        "at": "2026-12-06T00:18:05-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T07:10:02.198Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Dismiss one moment card per Escape",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": {
-        "number": 72,
-        "title": "Development tooling: plan test workers from the machine, coordinate the GPU, stop duplicate runs"
-      }
-    },
-    {
-      "label": "Republic-LocalQA",
-      "agent": "ChatGPT",
-      "branch": "chatgpt/vision-choice-experiment",
-      "detached": false,
-      "revision": "93a1d1f53047c3d6cb7d439d15e4b387d790c90a",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Label action protocol in sanitized QA reports",
-        "at": "2026-12-05T18:46:23-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T00:50:25.750Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Label action protocol in sanitized QA reports",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-People",
-      "agent": "Freebuff",
-      "branch": "freebuff/people-depth",
-      "detached": false,
-      "revision": "249feebd61066072e26b5eb5a29a444b7c4ebea0",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Filter the People directory as you type instead of rebuilding the page",
-        "at": "2026-12-05T23:51:09-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T05:51:09.277Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Filter the People directory as you type instead of rebuilding the page",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": {
-        "number": 74,
-        "title": "People directory: filter as you type, and make the filter actually hide cards"
-      }
-    },
-    {
-      "label": "Republic-Visual",
-      "agent": "Freebuff",
-      "branch": "freebuff/visual-elections-v2",
-      "detached": false,
-      "revision": "43d1a807b61b924101043e8fbed42d58f76cf7b4",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Add stacked-branch screenshots of the Elections screen",
-        "at": "2026-12-05T22:59:57-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T04:59:58.007Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Add stacked-branch screenshots of the Elections screen",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Freebuff-PoliticalIntelligence",
-      "agent": "Freebuff",
-      "branch": "freebuff/local-agent-monitor",
-      "detached": false,
-      "revision": "808d369301f957fd00676acf73db5893f3f7e831",
-      "state": "available",
-      "changes": 28,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Extend the local agent with worktree discovery and session reporting",
-        "at": "2026-12-06T09:24:35-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": true,
-      "lastActivity": "2026-12-06T15:24:35.738Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Extend the local agent with worktree discovery and session reporting",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 1,
-        "ramMB": 72,
-        "floor": true
-      },
-      "pullRequest": {
-        "number": 108,
-        "title": "Local agent: discover worktrees and report both agent sessions"
-      }
+      "totalMiB": 8151,
+      "usedMiB": 1088,
+      "utilizationPercent": 0
     }
   ],
-  "resourcesState": "available",
-  "publishReason": "change"
+  "comfy": {
+    "reachable": false,
+    "running": null,
+    "pending": null
+  },
+  "ollama": {
+    "reachable": true,
+    "installed": [
+      "qwen3-vl:8b-instruct",
+      "qwen3-vl:4b-instruct",
+      "qwen3.5:9b",
+      "mimo-v2.6:9b"
+    ],
+    "installedCount": 5,
+    "loaded": [],
+    "loadedCount": 0
+  },
+  "workspaces": {
+    "artwork": {
+      "state": "available",
+      "revision": "30fe410066f7d593431cad1fa94e5cfbb041460f",
+      "detached": true,
+      "statusCounts": {},
+      "unknownStatusCount": 0,
+      "knownScreenshotPaths": [],
+      "count": 0,
+      "knownScreenshotChanges": [],
+      "otherChanges": 0,
+      "repairEligible": false,
+      "screenshotDiagnostics": {
+        "autocrlf": "true",
+        "rows": [
+          {
+            "file": "qa/screenshots/ui/after/1440-Office.png",
+            "state": "available",
+            "rawMatchesHead": true,
+            "textAttribute": "unspecified"
+          },
+          {
+            "file": "qa/screenshots/ui/after2/1440-Office.png",
+            "state": "available",
+            "rawMatchesHead": true,
+            "textAttribute": "unspecified"
+          },
+          {
+            "file": "qa/screenshots/ui/before/1440-Office.png",
+            "state": "available",
+            "rawMatchesHead": true,
+            "textAttribute": "unspecified"
+          }
+        ]
+      }
+    },
+    "freebuff": {
+      "state": "available",
+      "revision": "808d369301f957fd00676acf73db5893f3f7e831",
+      "detached": false,
+      "statusCounts": {
+        " M": 3,
+        "??": 45
+      },
+      "unknownStatusCount": 0,
+      "knownScreenshotPaths": [
+        "qa/screenshots/ui/after/1440-Office.png",
+        "qa/screenshots/ui/after2/1440-Office.png",
+        "qa/screenshots/ui/before/1440-Office.png"
+      ],
+      "count": 48,
+      "knownScreenshotChanges": [
+        "qa/screenshots/ui/after/1440-Office.png",
+        "qa/screenshots/ui/after2/1440-Office.png",
+        "qa/screenshots/ui/before/1440-Office.png"
+      ],
+      "otherChanges": 45,
+      "repairEligible": false
+    },
+    "cinematic": {
+      "state": "available",
+      "revision": "7409abf78e09f878d892f9829b6aa25e29973948",
+      "detached": true,
+      "statusCounts": {
+        " M": 3
+      },
+      "unknownStatusCount": 0,
+      "knownScreenshotPaths": [
+        "qa/screenshots/ui/after/1440-Office.png",
+        "qa/screenshots/ui/after2/1440-Office.png",
+        "qa/screenshots/ui/before/1440-Office.png"
+      ],
+      "count": 3,
+      "knownScreenshotChanges": [
+        "qa/screenshots/ui/after/1440-Office.png",
+        "qa/screenshots/ui/after2/1440-Office.png",
+        "qa/screenshots/ui/before/1440-Office.png"
+      ],
+      "otherChanges": 0,
+      "repairEligible": true
+    }
+  },
+  "artwork": {
+    "state": "available",
+    "revision": "ce9d53086e0ee837d2b1738933c48d1947916acc",
+    "missing": 11,
+    "accepted": 10,
+    "held": 1,
+    "integrated": 10
+  },
+  "repair": null,
+  "artPlan": null,
+  "agentVersion": 2,
+  "jobs": [
+    {
+      "id": "local-1796543059262",
+      "action": "prepare-artwork",
+      "state": "failed",
+      "error": "workspace-dirty"
+    },
+    {
+      "id": "local-1796557480536",
+      "action": "art-plan",
+      "state": "complete",
+      "error": null
+    },
+    {
+      "id": "auto-art-bc345a7ba39b",
+      "action": "artwork-batch",
+      "state": "failed",
+      "error": "missing-dependency"
+    },
+    {
+      "id": "local-1796557882789",
+      "action": "artwork-batch",
+      "state": "failed",
+      "error": "verification-failed"
+    }
+  ],
+  "lastResult": null,
+  "remote": {
+    "state": "available",
+    "request": null
+  },
+  "artworkReadiness": {
+    "ready": false,
+    "issues": [
+      "wrong-revision",
+      "service-unavailable"
+    ]
+  }
 }
