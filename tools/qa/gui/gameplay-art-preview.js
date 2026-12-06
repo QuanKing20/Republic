@@ -93,6 +93,9 @@ async function portraitProof(page,screenshot,selector){
    const storyChoice=page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])').first();await storyChoice.click();
    const afterDecision=await page.evaluate(()=>({actions:G.sx.st.reduce((n,s)=>n+s.act.length,0),slots:G.cap}));
    assert.ok(afterDecision.actions>beforeDecision.actions,"Controlled story click must record an actual decision");
+   const disabled=await page.locator(".case .dec button:disabled").evaluateAll(es=>es.map(e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color,detail:e.querySelector("small")?getComputedStyle(e.querySelector("small")).color:null})));
+   assert.ok(disabled.length>0,"Expected at least one genuinely locked story choice");
+   for(const c of disabled){const rgb=v=>v.match(/\d+/g).slice(0,3).map(Number),lum=v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);assert.ok(lum(c.bg)<.12&&(lum(c.fg)+.05)/(lum(c.bg)+.05)>=4.5,"Locked story choice has poor contrast");if(c.detail)assert.ok((lum(c.detail)+.05)/(lum(c.bg)+.05)>=4.5,"Locked story explanation has poor contrast")}
    await page.screenshot({path:path.join(out,width+"-story-decision.png")});
    report.push({width,case:"story-decision",before:beforeDecision,after:afterDecision});
    await page.evaluate(()=>{tab="Elections";render();scrollTo(0,0)});
@@ -287,6 +290,9 @@ async function portraitProof(page,screenshot,selector){
     for(const [label,key] of [["The Capitol Ledger","ledger"],["Commonwealth Herald","herald"],["The Free Dispatch","dispatch"]]){
      await page.getByRole("button",{name:label,exact:true}).click();
      await check(".press-edition","press-"+key);
+     const hero=await page.locator("main.view>.scene.editorial-hero").evaluate(e=>({title:getComputedStyle(e.querySelector("h2")).color,gradient:getComputedStyle(e.querySelector(".cap")).backgroundImage}));
+     assert.match(hero.title,/rgb\(240, 228, 207\)/,"Press hero title should not revert to parchment styling");
+     assert.ok(!hero.gradient.includes("238, 230, 212"),"Press hero retained its legacy parchment gradient");
     }
     report.push({width:vw,height:vh,case:"graphics-cohesion",story,editor,courtDistributionVerified:true});
    }
@@ -297,6 +303,9 @@ async function portraitProof(page,screenshot,selector){
     assert.match(screen,/^[A-Za-z]+$/);
     await page.evaluate(t=>{tab=t;PRO=null;render();document.querySelector(".view")?.scrollTo(0,0);scrollTo(0,0);document.activeElement?.blur();window.tipHide?.()},screen);
     await page.mouse.move(0,0);
+    // Only in evidence capture, request visible portraits early and wait for real decoding.
+    const renderTiming=await page.evaluate(async()=>{const t=performance.now();render();const js=performance.now()-t;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {renderMs:Math.round(js*10)/10,frameSettledMs:Math.round((performance.now()-t)*10)/10,domNodes:document.querySelectorAll(".view *").length}});
+    const portraitReadiness=await page.evaluate(async()=>{const ims=[...document.querySelectorAll(".view img")].filter(e=>{const r=e.getBoundingClientRect();return e.getAttribute("src")?.includes("assets/portraits/")&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight});for(const i of ims)i.loading="eager";await Promise.allSettled(ims.map(i=>i.decode()));return {visible:ims.length,decoded:ims.filter(i=>i.complete&&i.naturalWidth>0).length}});
     if(["Economy","Justice","Energy","Courts","History"].includes(screen)){assert.equal(await page.locator("main.view .report-hero").count(),1,`${screen} requires one dedicated hero at ${width}px`);assert.equal(await page.locator("main.view>.scene").count(),0,`${screen} has duplicate generic title banner at ${width}px`);}
     if(["Elections","State","News"].includes(screen))assert.equal(await page.locator("main.view>.editorial-hero").count(),1,`${screen} dedicated editorial hero missing at ${width}px`);
     const row=await page.evaluate(async()=>{
@@ -310,7 +319,7 @@ async function portraitProof(page,screenshot,selector){
      return {scene:scene.map(e=>({key:e.dataset.scene,decoded:e.complete&&e.naturalWidth>0})),controls:controls.length,disabled:controls.filter(e=>e.disabled).length,headings:[...v.querySelectorAll("h1,h2,h3")].slice(0,12).map(e=>e.textContent.trim().slice(0,150)),fonts,textChars:v.innerText.length,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),visualReview:"pending"};
     });
     assert.ok(row.overflow<=1,`${screen} overflows by ${row.overflow}px at ${width}px`);
-    const screenshot=width+"-atlas-"+screen+".png";await page.screenshot({path:path.join(out,screenshot)});inventory.push({screen,screenshot,...row});
+    const screenshot=width+"-atlas-"+screen+".png";await page.screenshot({path:path.join(out,screenshot)});inventory.push({screen,screenshot,...row,portraitReadiness,renderTiming});
    }
    assert.equal(new Set(inventory.map(x=>x.screen)).size,registered.length);
    report.push({width,case:"screen-atlas",scope:"controlled legislator, top-level only; nested interactions require separate proof",registered,inventory});
