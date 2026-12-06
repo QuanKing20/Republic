@@ -1,17 +1,17 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T18:09:12.240Z",
+  "observedAt": "2026-12-06T18:10:16.573Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 5077,
+    "freeRamMB": 4760,
     "load1": 0,
-    "cpuPct": 15,
+    "cpuPct": 23,
     "gpu": {
       "state": "available",
-      "utilizationPct": 0,
+      "utilizationPct": 5,
       "usedMiB": 776,
       "totalMiB": 8151
     }
@@ -271,23 +271,23 @@
       "agent": "Freebuff",
       "branch": "freebuff/advisor-prompt-budget",
       "detached": false,
-      "revision": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
+      "revision": "944b150023b4e80421c0e15be089c0e6ff6f485a",
       "state": "available",
-      "changes": 1,
+      "changes": 0,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
-        "subject": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
-        "at": "2026-12-06T08:57:32-06:00"
+        "subject": "Keep the advisor prompt under budget without dropping guidance",
+        "at": "2026-12-06T12:09:49-06:00"
       },
       "ahead": 0,
       "behind": 0,
-      "pushed": null,
+      "pushed": true,
       "active": true,
-      "lastActivity": "2026-12-06T18:09:21.545Z",
+      "lastActivity": "2026-12-06T18:08:58.563Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
-      "latestTask": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
+      "latestTask": "Keep the advisor prompt under budget without dropping guidance",
       "blockers": [],
       "phase": null,
       "failures": [],
@@ -340,23 +340,23 @@
       "agent": "detached",
       "branch": null,
       "detached": true,
-      "revision": "a6cfad5328bcdfa0eb698b464aa0efaa928562c2",
+      "revision": "794f331e12c50e847dfc781ed6f62ff6d3e0fe63",
       "state": "available",
       "changes": 0,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
-        "subject": "Combined #102+#105+#106 trial",
-        "at": "2026-12-06T12:08:18-06:00"
+        "subject": "Merge branch 'freebuff/advisor-prompt-budget' into HEAD",
+        "at": "2026-12-06T12:10:08-06:00"
       },
       "ahead": null,
       "behind": null,
       "pushed": null,
       "active": true,
-      "lastActivity": "2026-12-06T18:08:18.261Z",
+      "lastActivity": "2026-12-06T18:10:08.535Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
-      "latestTask": "Combined #102+#105+#106 trial",
+      "latestTask": "Merge branch 'freebuff/advisor-prompt-budget' into HEAD",
       "blockers": [],
       "phase": null,
       "failures": [],
@@ -373,30 +373,30 @@
       "agent": "Freebuff",
       "branch": "freebuff/local-agent-monitor",
       "detached": false,
-      "revision": "37c8700e69366d3f1290600a72ed7295ffd9df91",
+      "revision": "8d4090c5aa29952fb4e844f9be24309bdbcd2871",
       "state": "available",
       "changes": 49,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
-        "subject": "Report benchmark stacks, model digests, run phase and freshness in the monitor",
-        "at": "2026-12-06T10:41:39-06:00"
+        "subject": "Report shared-checkpoint discovery status without publishing configured paths",
+        "at": "2026-12-06T10:56:15-06:00"
       },
-      "ahead": 0,
+      "ahead": 3,
       "behind": 0,
-      "pushed": true,
+      "pushed": false,
       "active": false,
       "lastActivity": "2026-12-06T15:59:41.970Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
-      "latestTask": "Report benchmark stacks, model digests, run phase and freshness in the monitor",
+      "latestTask": "Report shared-checkpoint discovery status without publishing configured paths",
       "blockers": [],
       "phase": null,
       "failures": [],
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 44,
+        "ramMB": 49,
         "floor": true
       },
       "pullRequest": {
@@ -410,7 +410,7 @@
     "gpu": {
       "state": "fresh",
       "at": "2026-12-06T15:43:58Z",
-      "ageMinutes": 145,
+      "ageMinutes": 146,
       "environments": [
         {
           "label": "integrated-qa",
@@ -439,7 +439,7 @@
     "retrieval": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 89,
+      "ageMinutes": 90,
       "models": [
         {
           "model": "qwen3-embedding:4b",
@@ -474,7 +474,7 @@
     "inference": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 89,
+      "ageMinutes": 90,
       "models": [
         {
           "model": "qwen3.5:9b",
@@ -505,11 +505,2863 @@
         }
       ]
     },
+    "ownerDetails": {
+      "gpu": {
+        "state": "available",
+        "observedAt": "2026-12-06T15:43:58Z",
+        "toolSha256": null,
+        "environments": [
+          {
+            "label": "integrated-qa",
+            "state": "complete",
+            "torch": "2.7.1+cu128",
+            "cuda": "12.8",
+            "probes": {
+              "fp32": {
+                "matmul": {
+                  "medianMs": 1.155,
+                  "minMs": 1.139,
+                  "maxMs": 1.204,
+                  "samples": 7,
+                  "peakAllocatedMiB": 72.12,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.109,
+                  "minMs": 0.107,
+                  "maxMs": 0.126,
+                  "samples": 7,
+                  "peakAllocatedMiB": 13.12,
+                  "correctness": true
+                }
+              },
+              "fp16": {
+                "matmul": {
+                  "medianMs": 0.468,
+                  "minMs": 0.437,
+                  "maxMs": 0.539,
+                  "samples": 7,
+                  "peakAllocatedMiB": 40.12,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.055,
+                  "minMs": 0.051,
+                  "maxMs": 0.062,
+                  "samples": 7,
+                  "peakAllocatedMiB": 10.62,
+                  "correctness": true
+                }
+              },
+              "bf16": {
+                "matmul": {
+                  "medianMs": 0.434,
+                  "minMs": 0.429,
+                  "maxMs": 0.451,
+                  "samples": 7,
+                  "peakAllocatedMiB": 40.12,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.059,
+                  "minMs": 0.056,
+                  "maxMs": 0.108,
+                  "samples": 7,
+                  "peakAllocatedMiB": 10.62,
+                  "correctness": true
+                }
+              }
+            }
+          },
+          {
+            "label": "primary-project",
+            "state": "complete",
+            "torch": "2.11.0+cu128",
+            "cuda": "12.8",
+            "probes": {
+              "fp32": {
+                "matmul": {
+                  "medianMs": 1.175,
+                  "minMs": 1.155,
+                  "maxMs": 1.212,
+                  "samples": 7,
+                  "peakAllocatedMiB": 72.12,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.111,
+                  "minMs": 0.108,
+                  "maxMs": 0.122,
+                  "samples": 7,
+                  "peakAllocatedMiB": 13.12,
+                  "correctness": true
+                }
+              },
+              "fp16": {
+                "matmul": {
+                  "medianMs": 0.429,
+                  "minMs": 0.415,
+                  "maxMs": 0.518,
+                  "samples": 7,
+                  "peakAllocatedMiB": 40.12,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.053,
+                  "minMs": 0.05,
+                  "maxMs": 0.059,
+                  "samples": 7,
+                  "peakAllocatedMiB": 10.62,
+                  "correctness": true
+                }
+              },
+              "bf16": {
+                "matmul": {
+                  "medianMs": 0.437,
+                  "minMs": 0.43,
+                  "maxMs": 0.493,
+                  "samples": 7,
+                  "peakAllocatedMiB": 40.12,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.052,
+                  "minMs": 0.05,
+                  "maxMs": 0.059,
+                  "samples": 7,
+                  "peakAllocatedMiB": 10.62,
+                  "correctness": true
+                }
+              }
+            }
+          },
+          {
+            "label": "comfy",
+            "state": "complete",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "probes": {
+              "fp32": {
+                "matmul": {
+                  "medianMs": 1.202,
+                  "minMs": 1.154,
+                  "maxMs": 1.421,
+                  "samples": 7,
+                  "peakAllocatedMiB": 96,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.13,
+                  "minMs": 0.122,
+                  "maxMs": 0.156,
+                  "samples": 7,
+                  "peakAllocatedMiB": 37,
+                  "correctness": true
+                }
+              },
+              "fp16": {
+                "matmul": {
+                  "medianMs": 0.408,
+                  "minMs": 0.406,
+                  "maxMs": 0.42,
+                  "samples": 7,
+                  "peakAllocatedMiB": 64,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.092,
+                  "minMs": 0.087,
+                  "maxMs": 0.127,
+                  "samples": 7,
+                  "peakAllocatedMiB": 34.5,
+                  "correctness": true
+                }
+              },
+              "bf16": {
+                "matmul": {
+                  "medianMs": 0.409,
+                  "minMs": 0.406,
+                  "maxMs": 0.431,
+                  "samples": 7,
+                  "peakAllocatedMiB": 64,
+                  "correctness": true
+                },
+                "attention": {
+                  "medianMs": 0.068,
+                  "minMs": 0.061,
+                  "maxMs": 0.084,
+                  "samples": 7,
+                  "peakAllocatedMiB": 34.5,
+                  "correctness": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "attention": {
+        "state": "available",
+        "observedAt": "2026-12-06T16:14:24Z",
+        "toolSha256": "897a3a29518be3da55e1105b8347818e82a735aba4ff964301a7bd75ac0da34e",
+        "environments": [
+          {
+            "label": "integrated-qa",
+            "state": "complete",
+            "torch": "2.7.1+cu128",
+            "cuda": "12.8",
+            "attention": [
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.043,
+                "minMs": 0.042,
+                "maxMs": 0.1,
+                "samples": 9,
+                "peakAllocatedMiB": 2.5,
+                "correctness": true,
+                "deviceMedianMs": 0.041,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.176,
+                "minMs": 0.17,
+                "maxMs": 0.513,
+                "samples": 9,
+                "peakAllocatedMiB": 32.13,
+                "correctness": true,
+                "deviceMedianMs": 0.17,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.042,
+                "minMs": 0.041,
+                "maxMs": 0.044,
+                "samples": 9,
+                "peakAllocatedMiB": 10.62,
+                "correctness": true,
+                "deviceMedianMs": 0.04,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.027,
+                "minMs": 0.022,
+                "maxMs": 0.033,
+                "samples": 9,
+                "peakAllocatedMiB": 10.63,
+                "correctness": true,
+                "deviceMedianMs": 0.025,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.132,
+                "minMs": 0.13,
+                "maxMs": 0.134,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.13,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 1.011,
+                "minMs": 0.998,
+                "maxMs": 1.062,
+                "samples": 9,
+                "peakAllocatedMiB": 92.13,
+                "correctness": true,
+                "deviceMedianMs": 1.005,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.134,
+                "minMs": 0.131,
+                "maxMs": 0.136,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.132,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.067,
+                "minMs": 0.062,
+                "maxMs": 0.096,
+                "samples": 9,
+                "peakAllocatedMiB": 13.13,
+                "correctness": true,
+                "deviceMedianMs": 0.063,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.036,
+                "minMs": 0.022,
+                "maxMs": 0.052,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.028,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.15,
+                "minMs": 0.137,
+                "maxMs": 0.175,
+                "samples": 9,
+                "peakAllocatedMiB": 22.26,
+                "correctness": true,
+                "deviceMedianMs": 0.148,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.025,
+                "minMs": 0.021,
+                "maxMs": 0.026,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.023,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.017,
+                "minMs": 0.016,
+                "maxMs": 0.023,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.015,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.044,
+                "minMs": 0.042,
+                "maxMs": 0.045,
+                "samples": 9,
+                "peakAllocatedMiB": 10.62,
+                "correctness": true,
+                "deviceMedianMs": 0.043,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.182,
+                "minMs": 0.174,
+                "maxMs": 0.199,
+                "samples": 9,
+                "peakAllocatedMiB": 32.13,
+                "correctness": true,
+                "deviceMedianMs": 0.18,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.042,
+                "minMs": 0.042,
+                "maxMs": 0.051,
+                "samples": 9,
+                "peakAllocatedMiB": 10.62,
+                "correctness": true,
+                "deviceMedianMs": 0.041,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.023,
+                "minMs": 0.022,
+                "maxMs": 0.029,
+                "samples": 9,
+                "peakAllocatedMiB": 10.63,
+                "correctness": true,
+                "deviceMedianMs": 0.022,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.133,
+                "minMs": 0.128,
+                "maxMs": 0.185,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.13,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 1.017,
+                "minMs": 0.962,
+                "maxMs": 1.102,
+                "samples": 9,
+                "peakAllocatedMiB": 92.13,
+                "correctness": true,
+                "deviceMedianMs": 1.007,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.138,
+                "minMs": 0.136,
+                "maxMs": 0.158,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.134,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.063,
+                "minMs": 0.061,
+                "maxMs": 0.064,
+                "samples": 9,
+                "peakAllocatedMiB": 13.13,
+                "correctness": true,
+                "deviceMedianMs": 0.061,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.036,
+                "minMs": 0.034,
+                "maxMs": 0.039,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.034,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.145,
+                "minMs": 0.138,
+                "maxMs": 0.31,
+                "samples": 9,
+                "peakAllocatedMiB": 22.26,
+                "correctness": true,
+                "deviceMedianMs": 0.144,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.023,
+                "minMs": 0.021,
+                "maxMs": 0.025,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.02,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.02,
+                "minMs": 0.017,
+                "maxMs": 0.054,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.018,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "primary-project",
+            "state": "complete",
+            "torch": "2.11.0+cu128",
+            "cuda": "12.8",
+            "attention": [
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.047,
+                "minMs": 0.047,
+                "maxMs": 0.057,
+                "samples": 9,
+                "peakAllocatedMiB": 2.5,
+                "correctness": true,
+                "deviceMedianMs": 0.043,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.216,
+                "minMs": 0.179,
+                "maxMs": 0.235,
+                "samples": 9,
+                "peakAllocatedMiB": 32.13,
+                "correctness": true,
+                "deviceMedianMs": 0.214,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.044,
+                "minMs": 0.041,
+                "maxMs": 0.058,
+                "samples": 9,
+                "peakAllocatedMiB": 10.62,
+                "correctness": true,
+                "deviceMedianMs": 0.041,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.034,
+                "minMs": 0.033,
+                "maxMs": 0.037,
+                "samples": 9,
+                "peakAllocatedMiB": 10.63,
+                "correctness": true,
+                "deviceMedianMs": 0.032,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.13,
+                "minMs": 0.13,
+                "maxMs": 0.132,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.128,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 1.025,
+                "minMs": 1.005,
+                "maxMs": 1.105,
+                "samples": 9,
+                "peakAllocatedMiB": 92.13,
+                "correctness": true,
+                "deviceMedianMs": 1.011,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.136,
+                "minMs": 0.132,
+                "maxMs": 0.142,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.133,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.064,
+                "minMs": 0.062,
+                "maxMs": 0.457,
+                "samples": 9,
+                "peakAllocatedMiB": 13.13,
+                "correctness": true,
+                "deviceMedianMs": 0.061,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.043,
+                "minMs": 0.039,
+                "maxMs": 0.055,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.038,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.156,
+                "minMs": 0.146,
+                "maxMs": 0.237,
+                "samples": 9,
+                "peakAllocatedMiB": 22.26,
+                "correctness": true,
+                "deviceMedianMs": 0.153,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.022,
+                "minMs": 0.021,
+                "maxMs": 0.031,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.021,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.019,
+                "minMs": 0.017,
+                "maxMs": 0.053,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.017,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.044,
+                "minMs": 0.042,
+                "maxMs": 0.045,
+                "samples": 9,
+                "peakAllocatedMiB": 10.62,
+                "correctness": true,
+                "deviceMedianMs": 0.041,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.227,
+                "minMs": 0.172,
+                "maxMs": 0.288,
+                "samples": 9,
+                "peakAllocatedMiB": 32.13,
+                "correctness": true,
+                "deviceMedianMs": 0.219,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.042,
+                "minMs": 0.042,
+                "maxMs": 0.046,
+                "samples": 9,
+                "peakAllocatedMiB": 10.62,
+                "correctness": true,
+                "deviceMedianMs": 0.04,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.035,
+                "minMs": 0.034,
+                "maxMs": 0.038,
+                "samples": 9,
+                "peakAllocatedMiB": 10.63,
+                "correctness": true,
+                "deviceMedianMs": 0.033,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.132,
+                "minMs": 0.131,
+                "maxMs": 0.136,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.131,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 1.013,
+                "minMs": 1.001,
+                "maxMs": 1.069,
+                "samples": 9,
+                "peakAllocatedMiB": 92.13,
+                "correctness": true,
+                "deviceMedianMs": 1.005,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.136,
+                "minMs": 0.132,
+                "maxMs": 0.153,
+                "samples": 9,
+                "peakAllocatedMiB": 13.12,
+                "correctness": true,
+                "deviceMedianMs": 0.132,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.061,
+                "minMs": 0.061,
+                "maxMs": 0.064,
+                "samples": 9,
+                "peakAllocatedMiB": 13.13,
+                "correctness": true,
+                "deviceMedianMs": 0.06,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.038,
+                "minMs": 0.033,
+                "maxMs": 0.043,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.036,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.162,
+                "minMs": 0.14,
+                "maxMs": 0.258,
+                "samples": 9,
+                "peakAllocatedMiB": 22.26,
+                "correctness": true,
+                "deviceMedianMs": 0.158,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.041,
+                "minMs": 0.037,
+                "maxMs": 0.051,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.037,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.02,
+                "minMs": 0.018,
+                "maxMs": 0.039,
+                "samples": 9,
+                "peakAllocatedMiB": 11.28,
+                "correctness": true,
+                "deviceMedianMs": 0.017,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "comfy",
+            "state": "complete",
+            "torch": "2.14.1+cu130",
+            "cuda": "13.0",
+            "attention": [
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.052,
+                "minMs": 0.051,
+                "maxMs": 0.057,
+                "samples": 9,
+                "peakAllocatedMiB": 2.5,
+                "correctness": true,
+                "deviceMedianMs": 0.051,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.181,
+                "minMs": 0.167,
+                "maxMs": 0.189,
+                "samples": 9,
+                "peakAllocatedMiB": 56,
+                "correctness": true,
+                "deviceMedianMs": 0.179,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.056,
+                "minMs": 0.05,
+                "maxMs": 0.058,
+                "samples": 9,
+                "peakAllocatedMiB": 34.5,
+                "correctness": true,
+                "deviceMedianMs": 0.052,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.044,
+                "minMs": 0.042,
+                "maxMs": 0.063,
+                "samples": 9,
+                "peakAllocatedMiB": 34.5,
+                "correctness": true,
+                "deviceMedianMs": 0.04,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.14,
+                "minMs": 0.137,
+                "maxMs": 0.146,
+                "samples": 9,
+                "peakAllocatedMiB": 37,
+                "correctness": true,
+                "deviceMedianMs": 0.137,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 1.007,
+                "minMs": 0.998,
+                "maxMs": 1.076,
+                "samples": 9,
+                "peakAllocatedMiB": 116.01,
+                "correctness": true,
+                "deviceMedianMs": 1.001,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.15,
+                "minMs": 0.144,
+                "maxMs": 0.165,
+                "samples": 9,
+                "peakAllocatedMiB": 37,
+                "correctness": true,
+                "deviceMedianMs": 0.145,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.063,
+                "minMs": 0.062,
+                "maxMs": 0.072,
+                "samples": 9,
+                "peakAllocatedMiB": 37,
+                "correctness": true,
+                "deviceMedianMs": 0.061,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.031,
+                "minMs": 0.03,
+                "maxMs": 0.046,
+                "samples": 9,
+                "peakAllocatedMiB": 35.15,
+                "correctness": true,
+                "deviceMedianMs": 0.029,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.139,
+                "minMs": 0.125,
+                "maxMs": 0.144,
+                "samples": 9,
+                "peakAllocatedMiB": 45.06,
+                "correctness": true,
+                "deviceMedianMs": 0.137,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.032,
+                "minMs": 0.03,
+                "maxMs": 0.04,
+                "samples": 9,
+                "peakAllocatedMiB": 35.15,
+                "correctness": true,
+                "deviceMedianMs": 0.031,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "float16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.019,
+                "minMs": 0.017,
+                "maxMs": 0.024,
+                "samples": 9,
+                "peakAllocatedMiB": 35.15,
+                "correctness": true,
+                "deviceMedianMs": 0.016,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.053,
+                "minMs": 0.05,
+                "maxMs": 0.06,
+                "samples": 9,
+                "peakAllocatedMiB": 34.5,
+                "correctness": true,
+                "deviceMedianMs": 0.05,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.195,
+                "minMs": 0.172,
+                "maxMs": 0.244,
+                "samples": 9,
+                "peakAllocatedMiB": 56,
+                "correctness": true,
+                "deviceMedianMs": 0.193,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.052,
+                "minMs": 0.05,
+                "maxMs": 0.062,
+                "samples": 9,
+                "peakAllocatedMiB": 34.5,
+                "correctness": true,
+                "deviceMedianMs": 0.051,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 512,
+                "key": 512,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.035,
+                "minMs": 0.034,
+                "maxMs": 0.045,
+                "samples": 9,
+                "peakAllocatedMiB": 34.5,
+                "correctness": true,
+                "deviceMedianMs": 0.034,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.139,
+                "minMs": 0.136,
+                "maxMs": 0.154,
+                "samples": 9,
+                "peakAllocatedMiB": 37,
+                "correctness": true,
+                "deviceMedianMs": 0.137,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 1.027,
+                "minMs": 1.004,
+                "maxMs": 1.078,
+                "samples": 9,
+                "peakAllocatedMiB": 116.01,
+                "correctness": true,
+                "deviceMedianMs": 1.018,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.14,
+                "minMs": 0.137,
+                "maxMs": 0.147,
+                "samples": 9,
+                "peakAllocatedMiB": 37,
+                "correctness": true,
+                "deviceMedianMs": 0.137,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 1024,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.064,
+                "minMs": 0.062,
+                "maxMs": 0.098,
+                "samples": 9,
+                "peakAllocatedMiB": 37,
+                "correctness": true,
+                "deviceMedianMs": 0.061,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "AUTO",
+                "state": "complete",
+                "medianMs": 0.035,
+                "minMs": 0.032,
+                "maxMs": 0.041,
+                "samples": 9,
+                "peakAllocatedMiB": 35.15,
+                "correctness": true,
+                "deviceMedianMs": 0.033,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "MATH",
+                "state": "complete",
+                "medianMs": 0.152,
+                "minMs": 0.146,
+                "maxMs": 0.184,
+                "samples": 9,
+                "peakAllocatedMiB": 45.06,
+                "correctness": true,
+                "deviceMedianMs": 0.15,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_attention_math",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "FLASH_ATTENTION",
+                "state": "unsupported-or-runtime-error",
+                "medianMs": null,
+                "minMs": null,
+                "maxMs": null,
+                "samples": null,
+                "peakAllocatedMiB": null,
+                "correctness": null,
+                "deviceMedianMs": null,
+                "dispatchOps": []
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "EFFICIENT_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.033,
+                "minMs": 0.031,
+                "maxMs": 0.035,
+                "samples": 9,
+                "peakAllocatedMiB": 35.15,
+                "correctness": true,
+                "deviceMedianMs": 0.031,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_efficient_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              },
+              {
+                "dtype": "bfloat16",
+                "query": 1024,
+                "key": 77,
+                "headDim": 64,
+                "backend": "CUDNN_ATTENTION",
+                "state": "complete",
+                "medianMs": 0.021,
+                "minMs": 0.018,
+                "maxMs": 0.025,
+                "samples": 9,
+                "peakAllocatedMiB": 35.15,
+                "correctness": true,
+                "deviceMedianMs": 0.02,
+                "dispatchOps": [
+                  "aten::_scaled_dot_product_cudnn_attention",
+                  "aten::scaled_dot_product_attention"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "retrieval": [
+        {
+          "expectedSuite": "baseline",
+          "expectedPolicy": "instructed",
+          "expectedModel": "embeddinggemma:latest",
+          "warm": false,
+          "state": "available",
+          "observedAt": "2026-12-06T16:19:52.144024+00:00",
+          "toolSha256": "97e125f90a060f7a3bb40c4303b666475c803130ba4f7fb872325e297f44e139",
+          "corpusSha256": "f83d636977e624e5657d8e58c6dfd27ace85c8288ddb0669f80227c931a59c56",
+          "indexRevisions": [
+            "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e"
+          ],
+          "model": "embeddinggemma:latest",
+          "modelDigest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+          "runtimeVersion": "0.40.21",
+          "suite": "baseline",
+          "promptPolicy": "instructed",
+          "eligible": 10,
+          "totalCases": 13,
+          "passages": 325,
+          "embeddingSeconds": 14.922,
+          "warmCache": null,
+          "cache": {
+            "requests": 335,
+            "unique": 335,
+            "cacheHits": 0,
+            "cacheMisses": 335
+          },
+          "methods": [
+            {
+              "name": "fts-or",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 1.5026,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "fts-and-first",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 1.6571,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "semantic",
+              "hits": 4,
+              "limit": 6,
+              "mrr": 0.216667,
+              "meanRankingMs": 7.6532,
+              "ranks": [
+                2,
+                0,
+                0,
+                0,
+                3,
+                1,
+                3,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "hybrid-rrf",
+              "hits": 6,
+              "limit": 6,
+              "mrr": 0.408333,
+              "meanRankingMs": 9.223,
+              "ranks": [
+                1,
+                0,
+                1,
+                0,
+                3,
+                2,
+                1,
+                0,
+                4,
+                0
+              ]
+            },
+            {
+              "name": "keyword-plus-semantic",
+              "hits": 7,
+              "limit": 12,
+              "mrr": 0.391667,
+              "meanRankingMs": null,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "expectedSuite": "baseline",
+          "expectedPolicy": "instructed",
+          "expectedModel": "embeddinggemma:latest",
+          "warm": true,
+          "state": "available",
+          "observedAt": "2026-12-06T17:17:30.492691+00:00",
+          "toolSha256": "db63e5e7b063097245426366b045bd627632110764d93bcef3b46b62b95108c2",
+          "corpusSha256": "f83d636977e624e5657d8e58c6dfd27ace85c8288ddb0669f80227c931a59c56",
+          "indexRevisions": [
+            "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e"
+          ],
+          "model": "embeddinggemma:latest",
+          "modelDigest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+          "runtimeVersion": "0.40.21",
+          "suite": "baseline",
+          "promptPolicy": "instructed",
+          "eligible": 10,
+          "totalCases": 13,
+          "passages": 325,
+          "embeddingSeconds": 0.072,
+          "warmCache": {
+            "seconds": 0.021461,
+            "verified": true,
+            "identicalVectors": true,
+            "cache": {
+              "requests": 335,
+              "unique": 335,
+              "cacheHits": 335,
+              "cacheMisses": 0
+            }
+          },
+          "cache": {
+            "requests": 335,
+            "unique": 335,
+            "cacheHits": 335,
+            "cacheMisses": 0
+          },
+          "methods": [
+            {
+              "name": "fts-or",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 1.0555,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "fts-and-first",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 1.1509,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "semantic",
+              "hits": 4,
+              "limit": 6,
+              "mrr": 0.216667,
+              "meanRankingMs": 6.1031,
+              "ranks": [
+                2,
+                0,
+                0,
+                0,
+                3,
+                1,
+                3,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "hybrid-rrf",
+              "hits": 6,
+              "limit": 6,
+              "mrr": 0.408333,
+              "meanRankingMs": 7.2039,
+              "ranks": [
+                1,
+                0,
+                1,
+                0,
+                3,
+                2,
+                1,
+                0,
+                4,
+                0
+              ]
+            },
+            {
+              "name": "keyword-plus-semantic",
+              "hits": 7,
+              "limit": 12,
+              "mrr": 0.391667,
+              "meanRankingMs": null,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "expectedSuite": "baseline",
+          "expectedPolicy": "instructed",
+          "expectedModel": "embeddinggemma-2:440m-q8_0-text-vision",
+          "warm": false,
+          "state": "available",
+          "observedAt": "2026-12-06T16:20:09.268371+00:00",
+          "toolSha256": "97e125f90a060f7a3bb40c4303b666475c803130ba4f7fb872325e297f44e139",
+          "corpusSha256": "f83d636977e624e5657d8e58c6dfd27ace85c8288ddb0669f80227c931a59c56",
+          "indexRevisions": [
+            "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e"
+          ],
+          "model": "embeddinggemma-2:440m-q8_0-text-vision",
+          "modelDigest": "7d8dc01c0a055ae309b84b1383ed1fc9ec465d93c25ce78dc2ed8b668d3d04bd",
+          "runtimeVersion": "0.40.21",
+          "suite": "baseline",
+          "promptPolicy": "instructed",
+          "eligible": 10,
+          "totalCases": 13,
+          "passages": 325,
+          "embeddingSeconds": 16.744,
+          "warmCache": null,
+          "cache": {
+            "requests": 335,
+            "unique": 335,
+            "cacheHits": 0,
+            "cacheMisses": 335
+          },
+          "methods": [
+            {
+              "name": "fts-or",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 0.8148,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "fts-and-first",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 0.9089,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "semantic",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.486667,
+              "meanRankingMs": 7.3044,
+              "ranks": [
+                0,
+                5,
+                1,
+                2,
+                1,
+                1,
+                1,
+                0,
+                6,
+                0
+              ]
+            },
+            {
+              "name": "hybrid-rrf",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.475,
+              "meanRankingMs": 8.191,
+              "ranks": [
+                1,
+                2,
+                1,
+                0,
+                2,
+                2,
+                1,
+                0,
+                4,
+                0
+              ]
+            },
+            {
+              "name": "keyword-plus-semantic",
+              "hits": 9,
+              "limit": 12,
+              "mrr": 0.414167,
+              "meanRankingMs": null,
+              "ranks": [
+                1,
+                10,
+                2,
+                8,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "expectedSuite": "baseline",
+          "expectedPolicy": "instructed",
+          "expectedModel": "embeddinggemma-2:440m-q8_0-text-vision",
+          "warm": true,
+          "state": "available",
+          "observedAt": "2026-12-06T17:17:30.915251+00:00",
+          "toolSha256": "db63e5e7b063097245426366b045bd627632110764d93bcef3b46b62b95108c2",
+          "corpusSha256": "f83d636977e624e5657d8e58c6dfd27ace85c8288ddb0669f80227c931a59c56",
+          "indexRevisions": [
+            "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e"
+          ],
+          "model": "embeddinggemma-2:440m-q8_0-text-vision",
+          "modelDigest": "7d8dc01c0a055ae309b84b1383ed1fc9ec465d93c25ce78dc2ed8b668d3d04bd",
+          "runtimeVersion": "0.40.21",
+          "suite": "baseline",
+          "promptPolicy": "instructed",
+          "eligible": 10,
+          "totalCases": 13,
+          "passages": 325,
+          "embeddingSeconds": 0.065,
+          "warmCache": {
+            "seconds": 0.022398,
+            "verified": true,
+            "identicalVectors": true,
+            "cache": {
+              "requests": 335,
+              "unique": 335,
+              "cacheHits": 335,
+              "cacheMisses": 0
+            }
+          },
+          "cache": {
+            "requests": 335,
+            "unique": 335,
+            "cacheHits": 335,
+            "cacheMisses": 0
+          },
+          "methods": [
+            {
+              "name": "fts-or",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 0.68,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "fts-and-first",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 0.7733,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "semantic",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.486667,
+              "meanRankingMs": 5.784,
+              "ranks": [
+                0,
+                5,
+                1,
+                2,
+                1,
+                1,
+                1,
+                0,
+                6,
+                0
+              ]
+            },
+            {
+              "name": "hybrid-rrf",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.475,
+              "meanRankingMs": 6.5076,
+              "ranks": [
+                1,
+                2,
+                1,
+                0,
+                2,
+                2,
+                1,
+                0,
+                4,
+                0
+              ]
+            },
+            {
+              "name": "keyword-plus-semantic",
+              "hits": 9,
+              "limit": 12,
+              "mrr": 0.414167,
+              "meanRankingMs": null,
+              "ranks": [
+                1,
+                10,
+                2,
+                8,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "expectedSuite": "baseline",
+          "expectedPolicy": "instructed",
+          "expectedModel": "qwen3-embedding:4b",
+          "warm": false,
+          "state": "available",
+          "observedAt": "2026-12-06T16:20:44.376803+00:00",
+          "toolSha256": "97e125f90a060f7a3bb40c4303b666475c803130ba4f7fb872325e297f44e139",
+          "corpusSha256": "f83d636977e624e5657d8e58c6dfd27ace85c8288ddb0669f80227c931a59c56",
+          "indexRevisions": [
+            "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e"
+          ],
+          "model": "qwen3-embedding:4b",
+          "modelDigest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+          "runtimeVersion": "0.40.21",
+          "suite": "baseline",
+          "promptPolicy": "instructed",
+          "eligible": 10,
+          "totalCases": 13,
+          "passages": 325,
+          "embeddingSeconds": 34.518,
+          "warmCache": null,
+          "cache": {
+            "requests": 335,
+            "unique": 335,
+            "cacheHits": 0,
+            "cacheMisses": 335
+          },
+          "methods": [
+            {
+              "name": "fts-or",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 0.9732,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "fts-and-first",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 1.0856,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "semantic",
+              "hits": 6,
+              "limit": 6,
+              "mrr": 0.425,
+              "meanRankingMs": 28.3933,
+              "ranks": [
+                1,
+                4,
+                2,
+                0,
+                1,
+                1,
+                2,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "hybrid-rrf",
+              "hits": 8,
+              "limit": 6,
+              "mrr": 0.49,
+              "meanRankingMs": 29.4371,
+              "ranks": [
+                1,
+                2,
+                1,
+                0,
+                2,
+                2,
+                1,
+                5,
+                5,
+                0
+              ]
+            },
+            {
+              "name": "keyword-plus-semantic",
+              "hits": 8,
+              "limit": 12,
+              "mrr": 0.402778,
+              "meanRankingMs": null,
+              "ranks": [
+                1,
+                9,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "expectedSuite": "baseline",
+          "expectedPolicy": "instructed",
+          "expectedModel": "qwen3-embedding:4b",
+          "warm": true,
+          "state": "available",
+          "observedAt": "2026-12-06T17:17:31.444491+00:00",
+          "toolSha256": "db63e5e7b063097245426366b045bd627632110764d93bcef3b46b62b95108c2",
+          "corpusSha256": "f83d636977e624e5657d8e58c6dfd27ace85c8288ddb0669f80227c931a59c56",
+          "indexRevisions": [
+            "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e"
+          ],
+          "model": "qwen3-embedding:4b",
+          "modelDigest": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+          "runtimeVersion": "0.40.21",
+          "suite": "baseline",
+          "promptPolicy": "instructed",
+          "eligible": 10,
+          "totalCases": 13,
+          "passages": 325,
+          "embeddingSeconds": 0.057,
+          "warmCache": {
+            "seconds": 0.049824,
+            "verified": true,
+            "identicalVectors": true,
+            "cache": {
+              "requests": 335,
+              "unique": 335,
+              "cacheHits": 335,
+              "cacheMisses": 0
+            }
+          },
+          "cache": {
+            "requests": 335,
+            "unique": 335,
+            "cacheHits": 335,
+            "cacheMisses": 0
+          },
+          "methods": [
+            {
+              "name": "fts-or",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 0.7091,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "fts-and-first",
+              "hits": 7,
+              "limit": 6,
+              "mrr": 0.391667,
+              "meanRankingMs": 0.8144,
+              "ranks": [
+                1,
+                0,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            },
+            {
+              "name": "semantic",
+              "hits": 6,
+              "limit": 6,
+              "mrr": 0.425,
+              "meanRankingMs": 18.7434,
+              "ranks": [
+                1,
+                4,
+                2,
+                0,
+                1,
+                1,
+                2,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "hybrid-rrf",
+              "hits": 8,
+              "limit": 6,
+              "mrr": 0.49,
+              "meanRankingMs": 19.5023,
+              "ranks": [
+                1,
+                2,
+                1,
+                0,
+                2,
+                2,
+                1,
+                5,
+                5,
+                0
+              ]
+            },
+            {
+              "name": "keyword-plus-semantic",
+              "hits": 8,
+              "limit": 12,
+              "mrr": 0.402778,
+              "meanRankingMs": null,
+              "ranks": [
+                1,
+                9,
+                2,
+                0,
+                6,
+                4,
+                1,
+                2,
+                2,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "portraits": [
+        {
+          "state": "available",
+          "observedAt": "2026-12-06T17:25:02Z",
+          "finishedAt": "2026-12-06T17:31:04Z",
+          "inputsUnchanged": true,
+          "toolSha256": "3aba9f00f2d878fbbbd3f7cbc580d4f4102955edc350666399dd6af4687c1f75",
+          "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+          "coreSha256": "b492eebe4e75a3dba70d94879b09ea50fa35f1c17dee89765d268fc136f227aa",
+          "promptSha256": "f74fb1921679c77e118ec0a1f10ef29b0b2cd18e425fdfbc809c5ef84f6da119",
+          "width": 768,
+          "height": 960,
+          "steps": 20,
+          "cfg": 6,
+          "sampler": "euler",
+          "scheduler": "normal",
+          "runs": [
+            {
+              "environment": "comfy",
+              "precision": "fp16",
+              "attention": "auto",
+              "state": "complete",
+              "torch": "2.14.1+cu130",
+              "cuda": "13.0",
+              "weightDtype": "torch.float16",
+              "manualCastDtype": "None",
+              "loadSeconds": 9.665,
+              "medianSeconds": 10.822,
+              "dispatchOps": {
+                "aten::_scaled_dot_product_cudnn_attention": 140
+              },
+              "images": [
+                {
+                  "seed": 781201,
+                  "seconds": 11.436,
+                  "peakAllocatedMiB": 5391.02,
+                  "peakReservedMiB": 5800,
+                  "imageSha256": "ec3a05fe63f843ae0276555d789b17fd45e92fba0aae64b31deea914f27e13b7"
+                },
+                {
+                  "seed": 781202,
+                  "seconds": 10.822,
+                  "peakAllocatedMiB": 5391.02,
+                  "peakReservedMiB": 5800,
+                  "imageSha256": "148d98c61bbaeb1ce2b511aaecb740bef8503a872f06a72ed46d87d7a77a8632"
+                },
+                {
+                  "seed": 781203,
+                  "seconds": 10.25,
+                  "peakAllocatedMiB": 5391.02,
+                  "peakReservedMiB": 5800,
+                  "imageSha256": "6509fe3bc6d3bbc72d17629eb7eb5b70830bfa47f9cee3fbb40b0df23d410357"
+                }
+              ]
+            },
+            {
+              "environment": "comfy",
+              "precision": "fp16",
+              "attention": "cudnn-preferred",
+              "state": "complete",
+              "torch": "2.14.1+cu130",
+              "cuda": "13.0",
+              "weightDtype": "torch.float16",
+              "manualCastDtype": "None",
+              "loadSeconds": 9.571,
+              "medianSeconds": 10.24,
+              "dispatchOps": {
+                "aten::_scaled_dot_product_cudnn_attention": 140
+              },
+              "images": [
+                {
+                  "seed": 781201,
+                  "seconds": 10.24,
+                  "peakAllocatedMiB": 5390.63,
+                  "peakReservedMiB": 5800,
+                  "imageSha256": "ec3a05fe63f843ae0276555d789b17fd45e92fba0aae64b31deea914f27e13b7"
+                },
+                {
+                  "seed": 781202,
+                  "seconds": 10.073,
+                  "peakAllocatedMiB": 5390.63,
+                  "peakReservedMiB": 5800,
+                  "imageSha256": "148d98c61bbaeb1ce2b511aaecb740bef8503a872f06a72ed46d87d7a77a8632"
+                },
+                {
+                  "seed": 781203,
+                  "seconds": 10.309,
+                  "peakAllocatedMiB": 5390.63,
+                  "peakReservedMiB": 5800,
+                  "imageSha256": "6509fe3bc6d3bbc72d17629eb7eb5b70830bfa47f9cee3fbb40b0df23d410357"
+                }
+              ]
+            },
+            {
+              "environment": "comfy",
+              "precision": "bf16",
+              "attention": "auto",
+              "state": "complete",
+              "torch": "2.14.1+cu130",
+              "cuda": "13.0",
+              "weightDtype": "torch.bfloat16",
+              "manualCastDtype": "None",
+              "loadSeconds": 12.417,
+              "medianSeconds": 11.467,
+              "dispatchOps": {
+                "aten::_scaled_dot_product_cudnn_attention": 140
+              },
+              "images": [
+                {
+                  "seed": 781201,
+                  "seconds": 11.467,
+                  "peakAllocatedMiB": 5386,
+                  "peakReservedMiB": 5752,
+                  "imageSha256": "a4bc5ff81dd09f50328b0e1d461ead001e97afe75663e17aefb9c82e43aa8380"
+                },
+                {
+                  "seed": 781202,
+                  "seconds": 11.635,
+                  "peakAllocatedMiB": 5386,
+                  "peakReservedMiB": 5752,
+                  "imageSha256": "8a3c17dcc415839ced626cd693cc373d374fe515960fadfb0c26caeee868a051"
+                },
+                {
+                  "seed": 781203,
+                  "seconds": 10.766,
+                  "peakAllocatedMiB": 5386,
+                  "peakReservedMiB": 5752,
+                  "imageSha256": "d4f7616f858e2bb687bc18f4f870e71de3fd9ea4a6db8032e4fe60dcfc978da5"
+                }
+              ]
+            },
+            {
+              "environment": "comfy",
+              "precision": "bf16",
+              "attention": "cudnn-preferred",
+              "state": "complete",
+              "torch": "2.14.1+cu130",
+              "cuda": "13.0",
+              "weightDtype": "torch.bfloat16",
+              "manualCastDtype": "None",
+              "loadSeconds": 12.445,
+              "medianSeconds": 10.221,
+              "dispatchOps": {
+                "aten::_scaled_dot_product_cudnn_attention": 140
+              },
+              "images": [
+                {
+                  "seed": 781201,
+                  "seconds": 10.221,
+                  "peakAllocatedMiB": 5388.72,
+                  "peakReservedMiB": 5752,
+                  "imageSha256": "a4bc5ff81dd09f50328b0e1d461ead001e97afe75663e17aefb9c82e43aa8380"
+                },
+                {
+                  "seed": 781202,
+                  "seconds": 9.924,
+                  "peakAllocatedMiB": 5388.72,
+                  "peakReservedMiB": 5752,
+                  "imageSha256": "8a3c17dcc415839ced626cd693cc373d374fe515960fadfb0c26caeee868a051"
+                },
+                {
+                  "seed": 781203,
+                  "seconds": 10.313,
+                  "peakAllocatedMiB": 5388.72,
+                  "peakReservedMiB": 5752,
+                  "imageSha256": "d4f7616f858e2bb687bc18f4f870e71de3fd9ea4a6db8032e4fe60dcfc978da5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "portraitReviews": [],
+      "portraitPreflight": {
+        "state": "available",
+        "observedAt": "2026-12-06T17:25:02Z",
+        "status": "ready",
+        "configState": "not-configured",
+        "checkpointCount": 1,
+        "sdxlCandidates": 1,
+        "toolSha256": "3aba9f00f2d878fbbbd3f7cbc580d4f4102955edc350666399dd6af4687c1f75"
+      }
+    },
     "missing": [],
     "state": "available"
   },
   "freshness": {
-    "observedAt": "2026-12-06T18:09:12.240Z",
+    "observedAt": "2026-12-06T18:10:16.573Z",
     "sources": {
       "gpu": "fresh",
       "retrieval": "fresh",
