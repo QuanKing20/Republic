@@ -70,3 +70,13 @@ Sources for the institutional facts remain those cited above. This pass is about
 - **Tests updated to the reviewed wording.** The old briefing-count assertion now asserts the opposite (no repeated count and no false "nothing waiting"); the staff note assertion follows the new honest copy; the citizen desk assertion checks the live count matches the desk badge.
 
 Verification at the head recorded below: full `npm test` green, Office audit 0 no-op / 0 broken / 0 unexplained disabled, 70/70 keyboard checks, screenshots for all seven roles at desktop, mobile and 140%.
+
+## Completion pass 2: relationships, casework and staff capacity (2026-12)
+
+The remaining gap was context a player could act on without leaving the Office: who in the chamber decides whether a bill moves, what the office has actually done for the people who wrote to it, and what a staffer buys. All three now read the existing model; none adds a bonus.
+
+- **The people who matter** names the floor leader, the strongest working relationship and the rival, with the real relationship label and the last recorded memory. The leader's line changes with the office held: a member's bills wait on the leader's calendar; an executive's requests live or die on the same agenda. Names open the existing dossier.
+- **Casework** counts only residents who actually wrote (unique `con` items in the inbox), split into helped (mood ≥ 1), disappointed (≤ −1) and waiting. It states the most common issue. No invented approval effect: answering still works through `inboxAct` and `remember`.
+- **Staff and budget** now states the capacities the model grants (`slotMax()`, `fileMax()`) and the payroll runway in quarters (`G.bud` ÷ salaries), alongside hire and dismissal. The note names the chief of staff and district office only when staff exist, matching `briefSource()`.
+
+Verification: 27 Office tests; `office-audit` 70/70 keyboard checks with no no-op, broken or unexplained disabled controls; seven roles captured at 1440×900, 390×844 and 140% text. A natural browser career (`tools/qa/gui/career-interface.js`, now allowed 40 quarters) went from private citizen to State Representative in Q4 2032 through real controls, then rendered the Office with the member header and duties; its filed bill later died, which is recorded as the remaining coverage gap rather than presented as success.

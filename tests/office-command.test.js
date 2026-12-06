@@ -265,3 +265,36 @@ test("a member's request for your vote does not follow you into the executive", 
   assert.doesNotMatch(g.run("vOf()"), /Promise your vote/, "a president does not vote in the House");
   assert.equal(g.run("officeWork().inbox.some(i=>i.k==='ask'&&i.ch==='SH')"), false);
 });
+
+test("the Office names the colleagues who actually decide the quarter", () => {
+  const g = begin();
+  const leader = g.run("G.ld.SH.lead"), name = g.run(`who(${leader}).nm`), rel = g.run(`relLbl(who(${leader}))`);
+  const h = g.run("vOf()");
+  assert.match(h, /The people who matter/, "the relationship panel is on the Office");
+  assert.ok(h.includes(name), "the leader who schedules the floor is named");
+  assert.ok(h.includes(rel), "the panel reports the real relationship, not a default");
+  assert.ok(!h.includes("undefined"), "no missing person in the panel");
+});
+
+test("casework counts the residents the office actually helped, disappointed or left waiting", () => {
+  const g = begin();
+  g.run(`G.con.slice(0,3).forEach((c,i)=>post("con",{key:"case"+i,cid:c.id,t:"Letter from "+c.nm,body:"A constituent writes about "+CATS[c.iss]+".",why:"They remember an answer.",dl:3,opts:[{id:"help",l:"Take the case"},{id:"ign",l:"Don't reply"}]}))`);
+  const n = g.run("G.inbox.filter(i=>i.k==='con').length");
+  assert.equal(n, 3, "three residents wrote");
+  g.run("G.con[0].mood=2;G.con[1].mood=-2;G.con[2].mood=0");
+  const h = g.run("vOf()");
+  assert.match(h, /1 resident helped/);
+  assert.match(h, /1 disappointed/);
+  assert.ok(h.includes("1 still waiting"), "the unanswered letter is counted as waiting, not dropped");
+  assert.doesNotMatch(h, /10 still waiting/, "only residents who wrote are counted");
+});
+
+test("the staff panel states the capacity and payroll the model actually gives", () => {
+  const g = begin();
+  const slots = g.run("slotMax()"), bills = g.run("fileMax()");
+  assert.ok(g.run("vOf()").includes(`${slots} slots and ${bills} bills at present`), "capacity comes from slotMax/fileMax");
+  g.run("hire()");
+  const after = g.run("vOf()"), grown = g.run("[slotMax(),fileMax()]");
+  assert.ok(!after.includes(`${slots} slots and ${bills} bills at present`), "hiring changes the stated capacity");
+  assert.ok(after.includes(`${grown[0]} slots and ${grown[1]} bills at present`), "the new figures are the live ones");
+});

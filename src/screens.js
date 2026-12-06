@@ -276,6 +276,38 @@ function officeReturnH(){
   <p class="m">You hold no office. ${next?`The next general election is ${esc(next.lab)}.`:"No election is scheduled yet."} A new campaign begins with the record, name recognition and relationships you kept; the standing panel shows where they stand today.</p>
   <p class="m office-work-foot">Nothing is decided for you: declaring, building a base and asking for money are separate choices, each with a cost.</p></section>`}
 const OFFICE_DRIVER={law:"laws passed",fail:"failed bills",tax:"tax increases",kept:"promises kept",betray:"broken promises",pledge:"pledges made",service:"constituent service",review:"law outcomes",scandal:"scandals",silence:"unanswered letters",lead:"leadership fights",platform:"platform promises",vote:"floor votes"};
+// The handful of colleagues who actually decide this office's quarter: the leader who
+// schedules the floor, the ally whose support can be spent, and the member working
+// against you. Read-only: every figure comes from the relationship the game already keeps.
+function officePeopleH(){
+ const ch=pch()||(G.off===2?"USH":G.off===1?"SH":null),ld=ch&&G.ld?G.ld[ch]:null;
+ if(!ch||!ld)return"";
+ const M=members(ch).filter(m=>m&&!m.P&&m.id!==0);if(!M.length)return"";
+ const role=m=>m.id===ld.lead?LEADN[ch]:m.id===ld.min?"Minority leader":(G.cm[ch]&&G.cm[ch].find(c=>c.chair===m.id)?"Committee chair":"");
+ const byRel=M.slice().sort((a,b)=>((b.rel||0)-(a.rel||0)));
+ const rows=[];
+ const add=(m,why)=>{if(m&&!rows.some(r=>r.m.id===m.id))rows.push({m,why})};
+ const exec=!pch();
+ add(M.find(m=>m.id===ld.lead),exec?"sets the legislature's agenda; your requests live or die there":"schedules the floor; your bills wait on their calendar");
+ add(byRel[0],exec?"your best working relationship in the legislature":"your strongest ally in the chamber");
+ const rv=M.filter(m=>m.rv).sort((a,b)=>(a.rel||0)-(b.rel||0))[0];
+ add(rv||byRel[byRel.length-1],rv?"is working against you":"the colleague you have least with");
+ const mem=m=>{const e=(m.mem||[]).slice().reverse().find(x=>x&&x.t);return e?e.t:""};
+ return`<section class="c office-people" aria-label="Relationships that matter"><header class="office-sec-head"><div><small class="command-kicker">Relationships</small><h3>The people who matter</h3></div><button class="s" onclick="tab='People';render()">Everyone</button></header>
+  ${rows.map(({m,why})=>`<div class="office-person"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div>`).join("")}
+  <p class="m office-work-foot">Trust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.</p></section>`}
+// Constituent casework is real state: every letter is a named resident with a mood.
+// This panel counts what the office has actually done, never an invented approval bonus.
+function officeCaseH(){
+ if(G.off<0)return"";
+ const ids=[...new Set((G.inbox||[]).filter(i=>i.k==="con").map(i=>i.cid))],C=ids.map(id=>(G.con||[]).find(c=>c.id===id)).filter(Boolean);
+ if(!C.length)return`<section class="c office-casework" aria-label="Constituency casework"><h3>Casework</h3><p class="m">Nobody has written to the office yet this term. Letters arrive when a resident has a problem they think you can fix.</p></section>`;
+ const helped=C.filter(c=>(c.mood||0)>=1).length,upset=C.filter(c=>(c.mood||0)<=-1).length,waiting=C.length-helped-upset;
+ const iss={};C.forEach(c=>iss[c.iss]=(iss[c.iss]||0)+1);
+ const top=Object.entries(iss).sort((a,b)=>b[1]-a[1])[0];
+ return`<section class="c office-casework" aria-label="Constituency casework"><h3>Casework</h3>
+  <p class="m">${helped?`${helped} resident${helped===1?"":"s"} helped`:"No case taken up yet"}${waiting?` · ${waiting} still waiting`:" "}${upset?` · ${upset} disappointed`:" "}. ${top?`Most letters concern ${CATS[top[0]]}.`:""}</p>
+  <p class="m office-work-foot">Taking a case is a favor a resident remembers; a pledge is binding for six quarters. Letters that go unanswered are noticed.</p></section>`}
 function officeStandingH(ap,w){
  const dr={};for(const e of G.pub)dr[e.k]=(dr[e.k]||0)+wt(e);
  const drv=Object.entries(dr).filter(x=>Math.abs(x[1])>.4).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
@@ -291,8 +323,9 @@ function officePlatformH(){
  G.plat=G.plat||[];
  return`<details class="c office-platform"><summary><span>Your platform</span><b>${G.plat.length} of 3</b></summary><p class="m">Choose up to three issues you promised to work on. Voters hold you to them.</p>${platChips()}</details>`}
 function officeStaffH(){
- const inc=OFFB[G.off]||0;
- return`<section class="c office-staff"><h3>Staff and budget</h3><div class="row"><span>${G.stf||0} of ${STAFFMAX} staff ${hp("stf")}<br><small class="m">+${inc}k a quarter · salaries ${SAL*(G.stf||0)}k</small></span></div><p class="m office-staff-note">Each staffer adds a schedule slot and a bill a quarter. Available actions appear in the dossier ribbon.</p><button class="s" onclick="hire()" ${G.stf>=STAFFMAX||!inc?"disabled":""} title="${G.stf>=STAFFMAX?"Your office is fully staffed.":!inc?"You hold no office, so there is no payroll.":""}">Hire a staffer ($${SAL}k/qtr)</button> <button class="s" onclick="letGo()" ${G.stf?"":"disabled"} title="${G.stf?"":"You have no staff to let go."}">Let one go</button></section>`}
+ const inc=OFFB[G.off]||0,pay=SAL*(G.stf||0),run=G.stf?Math.floor((G.bud||0)/pay):0;
+ return`<section class="c office-staff"><h3>Staff and budget</h3><div class="row"><span>${G.stf||0} of ${STAFFMAX} staff ${hp("stf")}<br><small class="m">+${inc}k a quarter · salaries ${pay}k${G.stf?` · ${run} quarter${run===1?"":"s"} of payroll in the bank`:" · no payroll yet"}</small></span></div><p class="m office-staff-note">Each staffer adds a schedule slot and room to prepare one more bill a quarter — ${slotMax()} slots and ${fileMax()} bills at present.${G.stf?" The chief of staff writes your briefing; the district office answers letters while you are on the floor.":" Without staff you write your own briefing and answer every letter yourself."}</p><button class="s" onclick="hire()" ${G.stf>=STAFFMAX||!inc?"disabled":""} title="${G.stf>=STAFFMAX?"Your office is fully staffed.":!inc?"You hold no office, so there is no payroll.":""}">Hire a staffer ($${SAL}k/qtr)</button> <button class="s" onclick="letGo()" ${G.stf?"":"disabled"} title="${G.stf?"":"You have no staff to let go."}">Let one go</button></section>`}
+
 const officeMeNm=()=>G.me&&G.me.nm?G.me.nm:"";
 function officePressH(){
  const state=sn(G.home),abbr=G.home,national=G.off===2;
@@ -360,7 +393,7 @@ function vOf(){
   <div class="doc office-brief"><div class="memo"><div class="dateline">Briefing · ${dt()} · ${esc(briefSource())}</div>${briefing().map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
   ${G.intro?"":agendaH()}${G.intro?"":guideH()}
  </div><aside class="office-rail">
-  ${distH()}${officeStandingH(ap,w)}${officePlatformH()}${G.off>=0?officeStaffH():""}${officePressH()}${officeRecentH()}
+  ${distH()}${officePeopleH()}${officeStandingH(ap,w)}${G.off>=0?officeCaseH():""}${officePlatformH()}${G.off>=0?officeStaffH():""}${officePressH()}${officeRecentH()}
  </aside></div>`}
 
 // ---- People and dossiers
