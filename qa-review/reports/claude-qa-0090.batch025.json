@@ -1,0 +1,359 @@
+{
+ "packet": "claude-qa-0090",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "025",
+ "decisions": [
+  {
+   "key": "1600939f67f8f6414c4a17bbf58ce70b5009536d94b65ee0e8b730de2a7cadcd",
+   "body": "6b8dd4c9e83fad0ab0530164c59325f16fa7407ef2d55b4c11633ecc23f3c96e",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => require(\"../tools/qa/lab/\" + p) - loads a module of the laboratory by name."
+  },
+  {
+   "key": "726bfd0c837dffc361d735fbe9189d8c2d2631c226cede4072d12f8e3cac58d0",
+   "body": "c09600d83266f63ba632c9bc198056eae83272ef12500f48c9692e407305df68",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const P = L(\"provenance\"), pv = P.capture(\"test\"); assert.matc… - test body - provenance: stale when the game or QA tools changed, when there is none, or when old; line endings do not change a hash (both directions)."
+  },
+  {
+   "key": "64d8cd9b688d2b8e170ccbcdff15212773daf85e8060dea23bf18a7d64a98cad",
+   "body": "5a1344045142c5b38c8c53891c6892e4ededc625ce43a31681fa82db1e11800e",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const P = L(\"provenance\"), d = fs.mkdtempSync(path.join(os.tmp… - test body - provenance: stale when the game or QA tools changed, when there is none, or when old; line endings do not change a hash (both directions)."
+  },
+  {
+   "key": "5e0dc9fab883098c57fb7e4cc240196a4ec5f9f3d20c42b7bcc88d879b3d1193",
+   "body": "f580b20cc13b1756e868b12162fd94b7e1fad9b6ca1254837d62143a63ba2b7a",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const R = L(\"resources\"), base = { cores: 8, load: 0.05, freeM… - test body - resources: the worker budget gives way to outside load, low RAM, portrait generation and a busy GPU; never fewer than one worker; own workers are not counted as outside load."
+  },
+  {
+   "key": "5fdd932df3503b0a1715f27d8a63c79414f5b645c020afdac015b957cece95d9",
+   "body": "f8b183c9926502c22a6df459cea4464dcee65a748f0ae4994dd628f4f807b8d6",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const { JobStore } = L(\"jobstore\"), d = fs.mkdtempSync(path.jo… - test body - job store: results are reused only for the same code stamp and only when successful."
+  },
+  {
+   "key": "ec27d450ff8d5c193e8277c0c5b5c663a0748975e7faffa73e4d92e7a978e83a",
+   "body": "b3a4e2ccb5377eee259fab56cbe79e57a174aa8be893cb8410758eeffa1c95fa",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const { runPool } = require(\"../tools/qa/pool\"), { JobSt… - test body - job store: results are reused only for the same code stamp and only when successful."
+  },
+  {
+   "key": "fa524333243b70e3f11448521a2713a8454c4dcaaaf0de6448a3c4b656a21847",
+   "body": "c04432f300f9b268b1899c9af35b3d5caa417f583034f32a09ee9466f9cc4c44",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => ({ type: \"determinism\", spec: { strategy: \"idle\", st: \"OH\", pt: \"… - fixture builder, predicate or projection used by the surrounding test (i => ({ type: \"determinism\", spec: { strategy: \"id…)."
+  },
+  {
+   "key": "2014c30a0f4920bfd35d446e46d9b7b1f8547bf6643cd181c8a1b86d6a570870",
+   "body": "7fec47a625ab3203642f425f876805c4b339a4f5b4a2a9e44bddbfcbf76f7bdd",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.ok - fixture builder, predicate or projection used by the surrounding test (x => x.ok)."
+  },
+  {
+   "key": "aaad948e3f2c0a3360d2d442710368870e61bdcbb6e5787e4aaa54892eac782c",
+   "body": "256d7d287f06d0060a059e66186ad27b8b693ebc90d9a03b401149a1fadea95d",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.resumed - fixture builder, predicate or projection used by the surrounding test (x => x.resumed)."
+  },
+  {
+   "key": "5cf6c3b16ae011417b401f669f7d1f5d33d8e216e83a485160c1c3d79dbc8d4b",
+   "body": "90a05e9522c8b62ee8a9b1016b2d516448b226527512df3140d923385fd489ee",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const { Bot } = require(\"../tools/qa/play/bot\"), FK = L(\"fork\"… - test body - fork: rewinding the game is exact (the self-test and a manual save, advance, restore)."
+  },
+  {
+   "key": "6dc76d5549d49f334280a7974e63beaf0f5394c7d57dade213618f5ab08fc15b",
+   "body": "80491fd44bd92615e6877c082282eb88a5b2440e70f4d315daf944ccbeb8209c",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const { blocker, aggregate } = L(\"funnel\"), it = (t, ok) => ({… - test body - funnel: each obstacle is classified from the game's own words; controlled scenarios are not natural careers."
+  },
+  {
+   "key": "0097d108efb27681bc5a7602bd9facabd31c0bf99fd4a2866511a3c357dccc66",
+   "body": "618cc31899b08234db3f63d8b2e961b46010c98c38265dc762f2ecc4c924ba71",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(t, ok) => ({ t, ok }) - fixture builder, predicate or projection used by the surrounding test ((t, ok) => ({ t, ok }))."
+  },
+  {
+   "key": "71c6f07af987ac7026b65ee42921d9130d42838a7fb1c64edde2ce4ab9f20d58",
+   "body": "bfb191fbe296044a848471d3bd6909e298804f761050d90257cb9ea82071c9c5",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, c) => ({ controlled: !!c, spec: { strategy: \"x\" }, metrics: { funn… - fixture builder, predicate or projection used by the surrounding test ((b, c) => ({ controlled: !!c, spec: { strategy: \"x…)."
+  },
+  {
+   "key": "6436f27f01d248c5337565e2c2a02122086a7f6ffd02611fc147f30ea9a2e9f7",
+   "body": "2d22ae2fc70c53894db8bbc97dcba9d516451fc0483487a7a316b48f05e4c38d",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const PR = L(\"props\"), mkProp = () => ({ gen: r => ({ n: r.int… - test body - properties: the engine is seeded, shrinks to the boundary case, counts exceptions as failures; the game's rules hold for generated input; the corpus replays; a career in several legal starts plays."
+  },
+  {
+   "key": "3972ebe36d5e512fdafa11773f2dc7577a97e94e790c99677bd82e28a14ca2e9",
+   "body": "b7494eb711dee39d414b2b7e4216446908ce6a277ea7a0d5b597c43175246400",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => PR.shrinkRec(v, { n: 0, l: [] }, { n: PR.shrinkInt, l: PR.shrinkL… - fixture builder, predicate or projection used by the surrounding test (v => PR.shrinkRec(v, { n: 0, l: [] }, { n: PR.shri…)."
+  },
+  {
+   "key": "46422c7dd4de54c2b0f720b8625c76866b192271e4b696356aaf60016f931aa9",
+   "body": "256962c932f5b61db000fc7fd5dc9317302424d0c17d2c6566531fa5c8246aad",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => ({ n: r.int(0, 1000), l: Array.from({ length: r.int(0, 8) }, () =… - fixture builder, predicate or projection used by the surrounding test (r => ({ n: r.int(0, 1000), l: Array.from({ length:…)."
+  },
+  {
+   "key": "b255434ae205629b8c63165adc13c58f33b66d753102608e3411f1002aa6af56",
+   "body": "374272446f65f3a4ee74a025c7a5a0bc95b344753de2be1f57ef39c9bac99978",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => r.int(0, 9) - fixture builder, predicate or projection used by the surrounding test (() => r.int(0, 9))."
+  },
+  {
+   "key": "e54bc61cfe465c5644b737ffd98749ad9574ae46c1cbafab371934f634e599f6",
+   "body": "6232d466d080d5be3bc7eea91a5537b312b522e88ec36551d3727e19616c5a7b",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ gen: r => ({ n: r.int(0, 1000), l: Array.from({ length: r.int… - fixture or helper of the laboratory tests (() => ({ gen: r => ({ n: r.int(0, 1000), l: Array.…)."
+  },
+  {
+   "key": "eeca46988ecda32e6010a70b50a21c9300998ec1c2b41c2ef72e6683bf8d2d82",
+   "body": "2552ceb222e6647ef516cb7f7217c3243038b3422abc1a9919c305cd05e5ac38",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => v.n >= 37 && v.l.includes(7) ? \"bad: n>=37 with 7\" : null - fixture builder, predicate or projection used by the surrounding test (v => v.n >= 37 && v.l.includes(7) ? \"bad: n>=37 wi…)."
+  },
+  {
+   "key": "43a35e00cc7c51b38b095c6b218548aef8a28beff3b8e54efc7ff132619cf460",
+   "body": "0288919a970edd8d1d839d0d799ca98071813896a4d25e3be8bdb8164b61bce5",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.int(0, 9) - fixture builder, predicate or projection used by the surrounding test (r => r.int(0, 9))."
+  },
+  {
+   "key": "cfe080ff7b1edf861da78197b60504b420fe8c3c3b63b68ba9d3971e1a00a57c",
+   "body": "e360190997659002045e5e0bb2072cf7560abe48f1c88a514447f53db4329f58",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => null - fixture builder, predicate or projection used by the surrounding test (() => null)."
+  },
+  {
+   "key": "a0f84daedfd90221e469c726492078e06be66c22459273be3a5c64363cdb8587",
+   "body": "e07f4bf3b6ce75b274ef907e1c43e55ced3aaa87250038477d92c54dd6c77b29",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => { if (v === 5) throw new Error(\"kaboom\"); return null; } - fixture builder, predicate or projection used by the surrounding test (v => { if (v === 5) throw new Error(\"kaboom\"); ret…)."
+  },
+  {
+   "key": "f78ae9f5859490ca894f0ca640200dede01f9bad0432b1ec1a115ea28c64396f",
+   "body": "e45e18af36864e3a3f3fd5bf5de942090ead6440f451737a459877db2a42902c",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const PR = L(\"props\"), out = PR.runAll({ runs: 15, seed: 11, o… - test body - properties: the engine is seeded, shrinks to the boundary case, counts exceptions as failures; the game's rules hold for generated input; the corpus replays; a career in several legal starts plays."
+  },
+  {
+   "key": "5736f7fcccd558e251fe130366105ac437b07172827d3e31ce9d8eec9f34ca4b",
+   "body": "2f64e9dba163a4e95caa7467b19cd58582563a433fd249538bf2861a8fbb751e",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.runs === 15 - fixture builder, predicate or projection used by the surrounding test (s => s.runs === 15)."
+  },
+  {
+   "key": "d60d587fee1701b59eacac6f14e5caed5f6ce9efd6fbe0ae7af0af8388aa83b4",
+   "body": "fcebcc1817a063f169bc40ec15006db843d2818bd03bd587269c258fbeab47a7",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const PR = L(\"props\"); for (const c of PR.loadCorpus()) assert… - test body - properties: the engine is seeded, shrinks to the boundary case, counts exceptions as failures; the game's rules hold for generated input; the corpus replays; a career in several legal starts plays."
+  },
+  {
+   "key": "c26bf29b6283371258532bc83107b66eac542a4e8475f663ace9d2cc64f1f502",
+   "body": "f54dcf0292ef60873984e5b62feff5fabe8126153b8510108f4711ae3c852191",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const PR = L(\"props\"), p = PR.PROPS.find(x => x.id === \"career… - test body - properties: the engine is seeded, shrinks to the boundary case, counts exceptions as failures; the game's rules hold for generated input; the corpus replays; a career in several legal starts plays."
+  },
+  {
+   "key": "d31af77db78769510db4aaf5c8891029d7cb7100feb51e76386b1fb017469bba",
+   "body": "04f4a3e0b422c6d15fef434f1e0adcd1acbd13381c95785234e94e408c74efce",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id === \"career-sound\" - fixture builder, predicate or projection used by the surrounding test (x => x.id === \"career-sound\")."
+  },
+  {
+   "key": "99e751f71ee35d35bc17fcbe78afee20b267f527b6ae2196fc0904470b18f6a4",
+   "body": "c3e9415258c5964086d98d2c46ca8f1b702578adc828232118d21f887bbc0373",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const PF = L(\"perf\"), mk = (qps, id = \"m1\") => ({ prov: { mach… - test body - perf: regressions only on the same machine with a tolerance and enough history; a throwing strategy is counted and reported."
+  },
+  {
+   "key": "dc0d886b2a791deb23ab8fafebc86a184da9649d5e8f22685be96a165d7ab089",
+   "body": "f57dcf59dc44944135a82917ed3089f95b4ef65040c065dd8c01789a2029a5c4",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(qps, id = \"m1\") => ({ prov: { machine: { id } }, perf: { qps, norm: q… - fixture builder, predicate or projection used by the surrounding test ((qps, id = \"m1\") => ({ prov: { machine: { id } },…)."
+  },
+  {
+   "key": "64db56cd3b42be081971e858ab4b5f9ded9131ed5d7f8e513d144f0ddacb438f",
+   "body": "c103b45b55d8edd439544f837794b1be911348dc8f946378848497b0519c3f19",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "q => ({ qps: q, norm: q, p95: 100, heapMB: 50, scenarios: [] }) - fixture builder, predicate or projection used by the surrounding test (q => ({ qps: q, norm: q, p95: 100, heapMB: 50, sce…)."
+  },
+  {
+   "key": "b76976a3affe60d930edb8653f2bf8ded8c4abf8eeda1680bf60ab81a3ab35dc",
+   "body": "58f08a7eb231ed32f827d15fa7e309b019c45db9ad11e9d5009147c4387c619a",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const W = L(\"witness\"), known = [{ id: \"BL-029\", check: \"disp.… - test body - witness: a fix is VERIFIED only when enough suitable careers ran clean; no exposure, short or wrong-kind careers are INCONCLUSIVE."
+  },
+  {
+   "key": "90e06305a008141cb1aacc2e2f4249f0abcdd7e8cf33405cbacb50101e5e3cfd",
+   "body": "117eeed692150bcac07bc4de8030615681bc5e985f713585cb5141c7175fea91",
+   "contextBlobs": [
+    "e263bf7d2e2b283df3bd7cee15ffb353a46dbe88",
+    "2f4d45920bdf6f8e6715b19a03c2717ad3c64b4a",
+    "dd8e9a801346cad59ab62377962de9b687af60df"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(strategy, q) => ({ spec: { strategy }, metrics: { quarters: q }, cont… - fixture builder, predicate or projection used by the surrounding test ((strategy, q) => ({ spec: { strategy }, metrics: {…)."
+  }
+ ]
+}
