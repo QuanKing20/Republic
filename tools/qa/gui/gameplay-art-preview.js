@@ -167,7 +167,7 @@ async function portraitProof(page,screenshot,selector){
     await page.getByRole("button",{name:label,exact:true}).click();
     assert.equal(await page.evaluate(()=>ESUB),key);
     const selected=page.locator(".economic-report .subnav button[aria-pressed=true]");assert.equal(await selected.count(),1);
-    if(key!=="st"){assert.equal(await page.locator(".fiscal-chart").count(),2);assert.equal(await page.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),1);assert.ok(!(await page.locator(".economic-report").innerText()).includes("GDP ÷ 10"));}
+    if(key!=="st"){assert.equal(await page.locator(".fiscal-chart").count(),2);const debt=page.getByRole("figure",{name:"Federal debt as a percentage of GDP"});assert.equal(await debt.count(),1);const history=await page.evaluate(()=>G.n.hist.length);if(history===0){assert.match(await debt.innerText(),/chart fills in/)}else if(history===1){assert.equal(await debt.locator(".onept").count(),1);assert.equal(await debt.locator("svg.chart").count(),0)}else assert.equal(await debt.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),1);assert.ok(!(await page.locator(".economic-report").innerText()).includes("GDP ÷ 10"));}
     assert.equal(await page.evaluate(()=>saveText()),econBefore,"Economic navigation mutated simulation state");
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),`Economy ${key} overflows at ${width}px`);
     await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);

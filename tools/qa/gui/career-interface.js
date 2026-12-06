@@ -11,7 +11,7 @@ const handler=(h,label=h,optional=true,scope=page)=>click(scope.locator('button[
 async function overlays(){for(let i=0;i<12;i++){const night=page.locator(".night"),moment=page.locator(".mm");if(await night.count()){await click(night.getByRole("button",{name:"Skip to results"}),"election result",true);await click(night.getByRole("button",{name:"Continue",exact:true}),"continue election");continue}if(await moment.count()){await click(moment.locator("button"),"career milestone");continue}return}throw Error("Overlay did not clear")}
 async function nav(name){await overlays();await click(page.locator(".rail nav").getByRole("button",{name,exact:true}),"navigate "+name)}
 async function shot(name){await page.screenshot({path:path.join(out,name+".png")});report.screens.push(name+".png")}
-async function stories(){await nav("Stories");for(let i=0;i<4;i++){const opts=await page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])').evaluateAll(es=>es.map(e=>({handler:e.getAttribute("onclick"),name:e.textContent})));let chosen=null;for(const k of PRI){chosen=opts.find(o=>o.handler.endsWith(",'"+k+"')"));if(chosen)break}if(!chosen)break;await handler(chosen.handler,"story: "+chosen.name,false);await overlays()}}
+async function stories(){await nav("Stories");const active=(await read()).campaign;for(let i=0;i<(active?2:4);i++){if(active&&(await read()).slots<=2)break;const opts=await page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])').evaluateAll(es=>es.map(e=>({handler:e.getAttribute("onclick"),name:e.textContent})));let chosen=null;for(const k of PRI){chosen=opts.find(o=>o.handler.endsWith(",'"+k+"')"));if(chosen)break}if(!chosen)break;await handler(chosen.handler,"story: "+chosen.name,false);await overlays()}}
 async function advance(){const before=await read();await handler("nq(1)","advance quarter",false);await overlays();const after=await read();assert.ok(after.q>before.q,"quarter did not advance");report.quarters.push(after);save()}
 try{await page.goto(url);await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:8,nm:"Jordan Ellis",ix:-40,start:"citizen",pri:["edu","hlt"],se:"comp"});render()});await overlays();await shot("01-citizen");
 for(let i=0;i<20&&(await read()).office<0;i++){
@@ -19,7 +19,7 @@ for(let i=0;i<20&&(await read()).office<0;i++){
  if(!st.campaign&&st.available&&st.file){await handler("cdSel('seat')");for(let j=0;j<3;j++){st=await read();if(st.legal||st.slots<1)break;if(!await handler("balDrive('seat')","collect signatures"))break}
  st=await read();if(st.legal){if(await handler("cdAsk('seat')","review candidacy"))await handler("cdFile('seat')","file candidacy",false);await overlays()}}
  if((await read()).campaign){if(!report.milestones.filed){report.milestones.filed=await read();await shot("02-candidate")}
- for(const h of ["adBuy('rec',1)","adBuy('rec',1)","fieldBuy(1)","outreach()","prepDebate()"])await handler(h,"campaign "+h);await overlays()}
+ for(const h of ["fund()","adBuy('rec',0)","fieldBuy(0)","outreach()","prepDebate()"]) {const before=await read();if((h==="fund()"||h==="outreach()"||h==="prepDebate()")&&before.slots<1)continue;await handler(h,"campaign "+h)}await overlays()}
  await advance();
 }
 if((await read()).office>=0){

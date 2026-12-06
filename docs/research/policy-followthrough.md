@@ -1,0 +1,5 @@
+# Policy follow-through sprint
+
+Reuse existing lawReview, lawLedger, group reactions, and NPC memories. New exact home-state law ID and scope on snapshots prevent title collisions. Older saves use unique title/quarter matching only. Federal nationwide comparisons cannot identify an untreated national comparison group; confidence capped at limited for new or identifiable federal laws. The Laws and Elections pages now display recorded implementation and review data, evidence limitations, group and voter reactions. No artificial rewards or claimed educational outcomes not present in the model.
+
+Browser atlas failure at #77 line 170 was an assertion expecting an SVG even for the intentionally textual single-quarter display; verify accessible figure plus appropriate representation. Career exercise completed 208 actions, filed but remained citizen at q20. Reserve active-campaign slots and include fundraising before smaller field/ad purchases. Still a scripted browser strategy; no guaranteed victory. Further balance, original pointer failure reproduction, natural higher-office run, art integration and new branching stories remain unfinished.
