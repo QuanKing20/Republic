@@ -88,6 +88,13 @@ function an(){const h=G.S[G.home],ch=draftCh(),fed=FEDQ(ch),txt=curDraft(),r=par
 // A bill's complete normalized provisions (every field that changes what the law does: amounts, levels, groups, start delay, duration), order-independent.
 // Two drafts are duplicates only when this is identical; runtime flags are ignored.
 const PROVSKIP={o:1,sup:1,st:1,at:1,ver:1,note:1},provSig=P=>P.map(p=>JSON.stringify(Object.keys(p).filter(k=>!PROVSKIP[k]).sort().map(k=>[k,typeof p[k]=="number"?+p[k].toFixed(4):p[k]]))).sort().join("|");
+// Two provision lists are the same measure when they match in everything but a dollar amount or rate that differs by at most 1% (a template evaluated in two different quarters, $61.93M
+// and $61.96M). A 1% band is a ceiling, not a bucket: no rounding boundary falls between near-identical amounts, and an amendment of 2% or more makes a different bill.
+const NEAR_TOL=.01,provNear=(P,Q)=>{if(!P||!Q||P.length!=Q.length)return false;
+ const fx=p=>JSON.stringify(Object.keys(p).filter(k=>!PROVSKIP[k]&&typeof p[k]!="number").sort().map(k=>[k,p[k]])),nk=p=>Object.keys(p).filter(k=>!PROVSKIP[k]&&typeof p[k]=="number").sort(),
+  cmp=(a,b)=>{const x=fx(a),y=fx(b);if(x!=y)return x<y?-1:1;const u=nk(a),v=nk(b);for(let i=0;i<Math.min(u.length,v.length);i++){if(u[i]!=v[i])return u[i]<v[i]?-1:1;const d=a[u[i]]-b[u[i]];if(d)return d<0?-1:1}return u.length-v.length},
+  A=P.slice().sort(cmp),B=Q.slice().sort(cmp);
+ return A.every((a,i)=>{const b=B[i];if(fx(a)!=fx(b))return false;const u=nk(a),v=nk(b);return u.length==v.length&&u.every((k,j)=>{if(k!=v[j])return false;const x=a[k],y=b[k];return x==y||x*y>0&&Math.abs(x-y)<=NEAR_TOL*Math.max(Math.abs(x),Math.abs(y))})})};
 function intro(){const d=DR;if(!d||!d.P.length)return;const opts=introOpts(),ch=d.ch||opts[0];
  if(!opts.length){msg="You hold no office with lawmaking powers; win a seat first.";return render()}
  if(!opts.includes(ch)){msg=`${G.off<0?"You hold no office, so you cannot introduce bills":`As ${OFFN()} you cannot introduce bills in the ${CHN[ch]}`}: ${FEDQ(ch)?"federal bills need a seat in Congress (or the Presidency)":"state bills need a state office"}.`;return render()}

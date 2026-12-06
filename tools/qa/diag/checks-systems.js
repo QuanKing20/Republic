@@ -30,9 +30,11 @@ const sigOf = b => JSON.stringify(((b.ver && b.ver[b.ch]) || b.p || []).map(p =>
 define({ id: "leg.duplicate-bills", system: "legislature", sev: "medium", title: "Two live bills in the same chamber do exactly the same thing",
   src: ["src/congress.js:fileBill", "src/drafting.js"], expect: "Filing a bill whose provisions are identical to one already moving through the same chamber is blocked or merged, whatever its title or sponsor.",
   run(P, R) {
-    const seen = new Map();
-    for (const b of P.G.bills) { if (b.st === "dead" || b.st === "law" || !b.p || !b.p.length) continue; const k = b.ch + "|" + sigOf(b), first = seen.get(k);
-      if (first) R("dup:" + b.ch, `bills ${first.id} "${first.t}" and ${b.id} "${b.t}" (sponsors ${first.sp.id}, ${b.sp.id}) carry identical provisions in ${b.ch}`, { sev: "medium" }); else seen.set(k, b); }
+    // identical, or (on builds that have provNear) the same measure apart from amounts within 1%: the chamber must not run both (QA-9720bf)
+    const live = [], ver = b => (b.ver && b.ver[b.ch]) || b.p;
+    for (const b of P.G.bills) { if (b.st === "dead" || b.st === "law" || !b.p || !b.p.length) continue;
+      const first = live.find(x => x.ch === b.ch && (typeof P.provNear === "function" ? P.provNear(ver(x), ver(b)) : sigOf(x) === sigOf(b)));
+      if (first) R("dup:" + b.ch, `bills ${first.id} "${first.t}" and ${b.id} "${b.t}" (sponsors ${first.sp.id}, ${b.sp.id}) carry ${sigOf(first) === sigOf(b) ? "identical" : "nearly identical"} provisions in ${b.ch}`, { sev: "medium" }); else live.push(b); }
   } });
 
 define({ id: "leg.credit", system: "legislature", sev: "medium", title: "Credit for enacted bills is recorded wrongly",

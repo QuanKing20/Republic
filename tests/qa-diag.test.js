@@ -95,6 +95,10 @@ test("diagnostic leg.duplicate-bills: is quiet in a healthy game and fires on an
   g.run("const o=G.bills.find(b=>b.st!='dead'&&b.st!='law');const c=JSON.parse(JSON.stringify(o));c.id=987001;c.t='Another Name Act';G.bills.push(c)");
   assert.ok(fire(g, "leg.duplicate-bills").some(x => /identical provisions/.test(x.actual)), "injected duplicate is reported");
 });
+test("diagnostic leg.duplicate-bills also reports bills that differ by under 1% in an amount (QA-9720bf)", () => {
+  const g = healthy(); g.run("const o=G.bills.find(b=>b.st!='dead'&&b.st!='law'&&!(b.ver&&b.ver[b.ch])&&b.p.some(p=>typeof p.d=='number'&&p.d>0));const c=JSON.parse(JSON.stringify(o));c.id=987011;c.t='Near Name Act';c.ver={};c.p.forEach(p=>{if(typeof p.d=='number')p.d*=1.004});G.bills.push(c)");
+  assert.ok(fire(g, "leg.duplicate-bills").some(x => /nearly identical/.test(x.actual)), "an injected near-twin is reported");
+});
 expectFires("an enacted player bill missing from the player's record", "leg.credit", g => g.run("G.done.push({id:987002,t:'Credit Test Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]})"), "missing");
 expectFires("an executive-requested law counted as the player's own", "leg.credit", g => g.run("G.done.push({id:987003,t:'Request Act',st:'law',sp:{id:0,p:'D'},req:1,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Request Act',iss:[],ch:'SH'})"), "req-credited");
 expectFires("one enacted bill credited twice to the player", "leg.credit", g => g.run("G.done.push({id:987004,t:'Twice Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Twice Act',iss:[],ch:'SH'},{q:3,t:'Twice Act',iss:[],ch:'SH'})"), "twice");
