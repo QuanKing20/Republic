@@ -244,6 +244,19 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
       }
     }
   }
+  // ---- the ladder: an officeholder seeks the highest office that is on the ballot this year, legal for them and ready by the game's own rules (years, laws, allies,
+  // party standing). The choice is read from the same functions the Elections tab uses; the declaration is made with the same buttons. Nothing is assigned.
+  async function ladder() {
+    const s = await state(); if (s.off < 0 || s.off === 2) return;
+    if (!(await page.evaluate(() => { try { return filingOpen() } catch (e) { return false } }))) return;
+    const rungs = await page.evaluate(() => { const nx = NEXTY(), out = []; for (const k of ["pres", "gov", "uss", "ush", "ss"]) { try { const a = avail(k, nx), lg = legal(k), v = viab(k), rd = ready(k); out.push({ k, avail: !!a.ok, legal: !!lg.ok, via: +v.s.toFixed(2), ready: !!rd.ok, missing: (rd.items || []).filter(i => !i.ok).map(i => i.t).slice(0, 3), run: G.run, yr: nx }); } catch (e) { } } return out; });
+    const L = report.milestones.ladder = report.milestones.ladder || { looked: 0, sought: [], blocked: {} }; L.looked++;
+    for (const r of rungs) if (r.avail && !(r.legal && r.ready)) { const why = !r.legal ? "not legal" : "not ready: " + r.missing.join("; "); L.blocked[r.k + ": " + why] = (L.blocked[r.k + ": " + why] || 0) + 1; }
+    const pick = rungs.find(r => r.avail && r.legal && r.ready && r.via >= 0.4); if (!pick || pick.run === pick.k) return;
+    await nav("Elections");
+    if (!(await click("select " + pick.k, `button[onclick="cdSel('${pick.k}')"]`))) { L.blocked["no card for " + pick.k] = (L.blocked["no card for " + pick.k] || 0) + 1; return; }
+    if (await click("declare for " + pick.k, `button[onclick="cdAsk('${pick.k}')"]`) && await click("file for " + pick.k, `button[onclick="cdFile('${pick.k}')"]`)) { L.sought.push({ k: pick.k, yr: pick.yr, q: s.q, via: pick.via }); await shot("04-ladder-" + pick.k + "-" + pick.yr); }
+  }
   try {
     await page.goto(url);
     await page.evaluate(cfg => { newGame(cfg); if (typeof MN !== "undefined") MN.on = 0; render(); }, CFG);
@@ -255,6 +268,7 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
       await base();
       await decisions();
       await elections();
+      await ladder();
       await campaign();
       await platform();
       await legislature();
