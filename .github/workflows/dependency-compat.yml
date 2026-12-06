@@ -65,7 +65,7 @@ jobs:
         with:
           pattern: gate-*
           path: arms
-      - run: node tools/qa/compare-numeric-reports.js arms/gate-baseline/qa-report/visual-style/neural-screening.json arms/gate-patched/qa-report/visual-style/neural-screening.json --tol=0.002 --out=compare.json
+      - run: node tools/qa/compare-numeric-reports.js arms/gate-baseline/qa-report/visual-style/neural-screening.json arms/gate-patched/qa-report/visual-style/neural-screening.json --tol=0.002 --require=validation,candidates --out=compare.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

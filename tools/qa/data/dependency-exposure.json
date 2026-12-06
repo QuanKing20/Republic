@@ -196,7 +196,7 @@
      "exposure": "tools/qa/style-neural-gate.py calls AutoModel.from_pretrained for facebook/dinov2-small. The call pins revision to an immutable commit hash and sets use_safetensors=True and trust_remote_code=False, so exploitation needs that exact commit to be malicious. Run only on ephemeral GitHub runners with contents: read.",
      "fixedIn": "5.3.0",
      "verdict": "mitigated",
-     "action": "Keep the commit pin (enforced by tests/qa-dependency-exposure.test.js). Upgrade is a major version (5.x): behaviour equivalence is measured by the dependency-compat workflow before any pin changes."
+     "action": "Keep the commit pin (enforced by tests/qa-dependency-exposure.test.js). Upgrade equivalence MEASURED in hosted run 47666908977 (workflow dependency-compat, unchanged gate, same pinned DINOv2 revision): torch 2.7.1+cpu / transformers 4.52.4 versus torch 2.14.1+cpu / transformers 5.26.0 gave 418 compared numbers and 965 compared strings with 0 differences, largest numeric drift 1.0e-6. So art-coherence-preview.yml may move to transformers >= 5.3.0 (5.26.0 measured) and a torch >= 2.13 without changing the gate's decisions. Not yet done: the workflow edit belongs to ChatGPT's art lane, and the gate itself currently ends in 'Unexpected scene catalog' on the 14-scene alpha catalog (see docs/research/dependency-exposure.md, section 9)."
     },
     {
      "id": "transformers-trainer-rng",
@@ -535,7 +535,7 @@
       "StrictSoftFileLock"
      ],
      "used": "indirect",
-     "exposure": "Republic code never uses filelock directly; huggingface_hub and torch lock their caches with it. Every advisory requires a second local account (or a user namespace) sharing a lock directory; the workstation is a single-user laptop. 29 of 30 are fixed in 4.3.0 and one (GHSA-386w-3w6q-9c53) in 4.2.12.",
+     "exposure": "Republic code never uses filelock directly; huggingface_hub and torch lock their caches with it. Every advisory requires a second local account (or a user namespace) sharing a lock directory; the workstation is a single-user laptop. 29 of 30 are fixed in 4.3.0 and one (GHSA-386w-3w6q-9c53) in 4.2.12. Root cause of the old version: pip installs torch's dependencies from the PyTorch wheel index when that index is given with --index-url (it replaces PyPI), and that index serves filelock 4.2.4 and setuptools 78.1.0 (hosted run 47666908977, baseline arm). The environment pinned in tools/gpu/requirements-gpu.txt uses --extra-index-url, which is why integrated-qa-.venv-gpu has filelock 4.3.3.",
      "fixedIn": "4.3.0",
      "verdict": "low-risk-fix-available",
      "action": "filelock is a leaf library (Python >= 3.11, no dependencies). Upgrade to >= 4.3.3 in primary-project-.venv (integrated-qa-.venv-gpu is already on 4.3.3). Leave ComfyUI's embedded Python alone: it is a working environment and the exposure is the same single-user case."

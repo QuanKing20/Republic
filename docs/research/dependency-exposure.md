@@ -14,10 +14,10 @@ PR #97's hosted run 47660546001 queried OSV for the published sanitized inventor
 | Whether Republic code reaches the vulnerable symbols | verified by source search, enforced by tests | every tracked `.py`, `.js`, `.ps1`, `.txt` under `tools/` and `scripts/` and every workflow |
 | Fixed versions | taken from the advisories; accelerate and a few others list none | see ledger |
 | accelerate: is there a fix in any release? | **no verified fix**: `utils/modeling.py` is unchanged in the shard-path handling between 1.14.0 and 1.16.0 (diffed wheels) | |
-| Behaviour of the patched libraries with Republic's tools | **not yet measured**: workflow `dependency-compat` runs the unchanged style gate on both sets in CI | pending |
+| Behaviour of the patched libraries with Republic's tools | **measured, equivalent**: hosted run 47666908977 ran the unchanged DINOv2 style gate under torch 2.7.1 + transformers 4.52.4 and under torch 2.14.1 + transformers 5.26.0 (same pinned model revision, CPU): 418 numbers and 965 strings compared, 0 differences, largest numeric drift 1.0e-6 | `.github/workflows/dependency-compat.yml`, `tools/qa/compare-numeric-reports.js` |
 | Anything on the owner's PC | **not touched, not run**: this session had no access to it | |
 
-Not verified: whether the gate numbers are identical under transformers 5.x (the workflow measures it), whether GPU wheels `+cu128` carry additional patches not visible in OSV, and the content of any model repository.
+Not verified: whether diffusers 0.43 reproduces Stable Diffusion/FLUX output of 0.33.1 (needs GPU and multi-GB weights; not run), whether GPU wheels `+cu128` carry additional patches not visible in OSV, and the content of any model repository.
 
 ## 2. Findings, by environment
 
@@ -34,7 +34,8 @@ Notable facts that came out of the review:
 3. **torch**: Republic never calls `torch.load`; every model load uses safetensors. The `weights_only` unpickler advisory (fixed 2.10.0) therefore needs a pickle checkpoint that Republic does not load.
 4. **filelock** (30 advisories) is a leaf dependency used by huggingface_hub and torch. All need a second local account sharing a lock directory.
 5. **accelerate** has no fix to install. The vulnerable functions (`load_checkpoint_in_model`, `load_checkpoint_and_dispatch`) are not called by Republic; `enable_model_cpu_offload` uses hooks, which do not read shard indexes.
-6. `tools/gpu/requirements-gpu.txt` pins the vulnerable set exactly but floats `numpy<2.3`, `pillow>=10.4`, `opencv-python-headless>=4.10`. Its own comment says it was never installed or run by its author; the owner's actual environment is the reference.
+6. **Why filelock 4.2.4 and setuptools 78.1.0 are installed.** In the hosted baseline arm, `pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1` resolved `filelock-4.2.4` and `setuptools-78.1.0` (and the later PyPI install kept them). `--index-url` replaces PyPI, and the PyTorch index serves older copies of torch's pure-Python dependencies. The pinned GPU file uses `--extra-index-url`, which keeps PyPI first, and its environment accordingly holds filelock 4.3.3 and setuptools 84.2.1. The primary venv and ComfyUI very likely got the stale pair through the index-only form; the same trap is present in `art-coherence-preview.yml` line 63.
+7. `tools/gpu/requirements-gpu.txt` pins the vulnerable set exactly but floats `numpy<2.3`, `pillow>=10.4`, `opencv-python-headless>=4.10`. Its own comment says it was never installed or run by its author; the owner's actual environment is the reference.
 
 Verdict counts over the 80 pairs: 37 not affected by use, 31 low-risk fix available (filelock 30, setuptools 1), 4 mitigated, 5 need action (all diffusers), 3 no upstream fix.
 
@@ -92,6 +93,7 @@ Firefox and WebKit **could not be installed in the authoring session** (Playwrig
 ## 9. Open items
 
 - Pin `revision=` and add a snapshot-contents guard in `gen.py`/`scene_factory.py` (ChatGPT).
-- Run `dependency-compat` and decide, from the measured gate differences, whether `art-coherence-preview.yml` may move to the patched pins.
+- `art-coherence-preview.yml` may move to the patched pins on the evidence above (no gate decision changes); it is ChatGPT's workflow. Install torch with `--extra-index-url`, or install its dependencies from PyPI first, so filelock and setuptools do not come from the PyTorch mirror.
+- **Latent defect in the neural style gate on the integrated line**: `tools/qa/style-recovery.py:50` requires the scene catalog to equal the four reference scenes, but `chatgpt/integrated-alpha` ships 14. The gate's job is limited to branch `chatgpt/art-coherence-preview`, so alpha never runs it; run on alpha (this branch, runs 47666908977) both arms ended `status: blocked, error: Unexpected scene catalog` after all 12 painted, 120 legacy and 60 holdout classifications were correct. The gate needs either a catalog-aware recovery drill or an explicit scope (ChatGPT).
 - Enable CodeQL: repository default setup is `not-configured`; the workflow route needs a pinned SHA of `github/codeql-action`, which this session could not read (repository scope), so the owner can switch on the free default setup (Settings → Code security) or ChatGPT can supply the SHA.
 - Firefox and WebKit IndexedDB results (pending hosted run).

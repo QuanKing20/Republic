@@ -13,3 +13,9 @@ test("a flipped decision, a large drift, a missing key or a changed length is a 
   b = base(); b.validation.pop(); assert.equal(compare(base(), b).diffs[0].kind, "length");
 });
 test("two empty or fully ignored reports are not evidence of equivalence", () => { assert.equal(compare({}, {}).equivalent, false); assert.equal(compare({ seconds: 1 }, { seconds: 2 }).equivalent, false); });
+test("--require: both runs must contain the compared sections; two runs that stopped early do not match by being alike", () => {
+  const stopped = { status: "blocked", error: "Unexpected scene catalog", validation: [] };
+  const r = compare(stopped, JSON.parse(JSON.stringify(stopped)), 0.002, ["validation", "candidates"]);
+  assert.equal(r.equivalent, false); assert.equal(r.missing.length, 4, "validation empty and candidates absent, on both sides");
+  assert.equal(compare(base(), base(), 0.002, ["validation"]).equivalent, true);
+});
