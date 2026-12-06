@@ -9,10 +9,12 @@
   --interface-scene-border: #766445;
 }
 
-html { scroll-padding-block-end: var(--interface-command-clearance); }
+html:has(.shell) {
+  scroll-padding-block-end: max(var(--interface-command-clearance), calc(var(--interface-command-viewport-height, 0px) + var(--s3)));
+}
 
 .shell > .main {
-  padding-block-end: var(--interface-command-clearance);
+  padding-block-end: max(var(--interface-command-clearance), calc(var(--interface-command-height, 0px) + var(--s3)));
 }
 
 .shell main.view {
