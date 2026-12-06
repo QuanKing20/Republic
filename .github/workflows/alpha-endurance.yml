@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser-endurance:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/alpha-endurance-ui' || github.head_ref == 'chatgpt/graphics-endurance-repair' || github.head_ref == 'chatgpt/visual-detail-repairs')
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/alpha-endurance-ui' || github.head_ref == 'chatgpt/graphics-endurance-repair' || github.head_ref == 'chatgpt/visual-detail-repairs' || github.head_ref == 'chatgpt/whole-system-audit')
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
@@ -20,31 +20,31 @@ jobs:
           - { state: OH, party: D, seed: 42, quarters: 200 }
           - { state: TX, party: R, seed: 8, quarters: 160 }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - name: Measure browser simulation, storage and rendering endurance
         run: node tools/qa/qa.js profile --q=${{ matrix.quarters }} --st=${{ matrix.state }} --pt=${{ matrix.party }} --sd=${{ matrix.seed }} --out=qa-report/endurance/profile.json
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: endurance-${{ matrix.state }}-${{ matrix.seed }}
           path: qa-report/endurance/
           retention-days: 14
   active-career:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/alpha-endurance-ui' || github.head_ref == 'chatgpt/graphics-endurance-repair' || github.head_ref == 'chatgpt/visual-detail-repairs')
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/alpha-endurance-ui' || github.head_ref == 'chatgpt/graphics-endurance-repair' || github.head_ref == 'chatgpt/visual-detail-repairs' || github.head_ref == 'chatgpt/whole-system-audit')
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
       - name: Natural scripted strategist career with repeated save and reload
         run: node tools/qa/qa.js longcareer --q=160 --every=20 --strategy=strategist-citizen --st=OH --pt=D --sd=8 --phase=growth,reload --out=qa-report/endurance/active.json
@@ -52,7 +52,7 @@ jobs:
         run: |
           node -e 'const r=require("./qa-report/endurance/active.json"),g=r.growth;if(!g||g.rows.at(-1)?.q!==160||g.loadFailures||g.errors||!r.reload?.loaded)throw Error("Active-career endurance gate failed");console.log(JSON.stringify({quarters:g.rows.at(-1).q,loadFailures:g.loadFailures,errors:g.errors,reloadVisible:r.reload.visible,final:g.rows.at(-1)}))'
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: endurance-active-career
           path: qa-report/endurance/
