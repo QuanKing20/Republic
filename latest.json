@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T14:38:42.067Z",
+  "observedAt": "2026-12-06T14:47:08.756Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 5312
+    "freeMiB": 5214
   },
   "diskFreeMiB": 1260210,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1012,
+      "usedMiB": 955,
       "utilizationPercent": 0
     }
   ],
@@ -72,7 +72,8 @@
       "detached": false,
       "statusCounts": {
         "M ": 1,
-        "A ": 15
+        "A ": 12,
+        "AM": 3
       },
       "unknownStatusCount": 0,
       "knownScreenshotPaths": [],
