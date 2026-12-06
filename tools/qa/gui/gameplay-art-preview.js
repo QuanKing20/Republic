@@ -25,7 +25,9 @@ async function portraitProof(page,screenshot,selector){
    // Actual title, settings and archive paths at both viewport widths.
    {
     const title=page.locator(".mn-title");await title.waitFor();
-    assert.equal(await title.locator("h1").innerText(),"Republic");
+    const heading=title.getByRole("heading",{level:1,name:"Republic",exact:true});
+    assert.equal(await heading.textContent(),"Republic");
+    assert.ok(await heading.isVisible(),"Republic title must be visible");
     const paint=title.locator(".menu-paint");if(await paint.count())await paint.evaluate(i=>i.decode());
     const menu=title.locator(".menu");assert.ok(await menu.locator(".menu-action").count()>=4);
     await page.screenshot({path:path.join(out,width+"-cinematic-title.png")});
