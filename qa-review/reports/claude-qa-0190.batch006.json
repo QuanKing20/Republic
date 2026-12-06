@@ -1,0 +1,306 @@
+{
+ "packet": "claude-qa-0190",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "006",
+ "decisions": [
+  {
+   "key": "55675c419a4b7fc4b287efa498585c26a5217354b83a6d98679e349a8b56480e",
+   "body": "0d53fb02a97d0ed7cc11ef12377dbac046a3eed03ab9c64dfc34f6abad508ec9",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.lever === \"sig\" - predicate on one field of its argument inside actionsOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "39d38f19f557ac5d41995078bbd81ec51646774e6a4b6c3e08e7ac1acbff6f93",
+   "body": "7f2ca0ced2502b31ea463bc9422e554daa1a21f5ce735dca253310961858711e",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.lever === \"funds\" - predicate on one field of its argument inside actionsOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "0d1f5a6c361c6a36b164c6125358e01c1625751c855287c099f8e08468346d17",
+   "body": "7ba9e0c43c78c9279a1eaa93e080b076ea3377306f10ce13481bb3d94b42f734",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function prioritiesOf(a) { const P = [], open = a.inbox.filter(i => i.… - Short ordered list: open decisions, file or prepare, the weakest requirement, declare. Returns early with 'no office reachable' when there is no goal. Pure."
+  },
+  {
+   "key": "a477455e90832dbd162a8abbd23d018ce5f4ac20ce316dd2a4571bc41c926a93",
+   "body": "6a7983cb887985ee9e2e2819047163fcf6cb6e6df9f8b8ad42cd6f3768387f69",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => i.recommend && i.options.some(x => x.id !== \"ign\") - predicate on one field of its argument inside prioritiesOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "d60ba7e58a6fac9ad4513503b5673b7c95b6d765db613bcd233c0ce3ce8df381",
+   "body": "8918ee774954b91bd04423c56964137b36c9049c859a84f53644dbdee32b0854",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id !== \"ign\" - predicate on one field of its argument inside prioritiesOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "b65569ff75af2a1e80bf6cabc1b137db9343345171220211f51b239a69b4f17a",
+   "body": "5751d7ddfd2801c838c5e5de85775deb3e389de280ab4517136e6b3d41f87e0c",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.kind === \"declare\" - predicate on one field of its argument inside prioritiesOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "d5ca770870dbe5ff2a5cb211e9a6ad49133ea77afe35ab105bf03b31ef2c9387",
+   "body": "8218cd574afba6ce7e48534d62b185bdf51608817900bc96341a78f8b34f0c95",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function advise(raw, opts = {}) { const o = raw || {}, offices = OFFIC… - Assembles the advice from one readout; applies the ineffective-repeat history to actions. Reads only the readout (the test compares saved state and RNG before and after)."
+  },
+  {
+   "key": "69561a7e686c44ba8bda9f2b2f304a4d69101f0f85be50821872f6ed769188f0",
+   "body": "750ce86fb185f6ec3e4ed67df5ad9ad60ef5e83c5615596e6f194805cc027fad",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => office(o, k) - map callback that classifies each of the six offices inside advise; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "26bb937fd343f81c19d3feafeddf740b34980b34b15f4d8d9ed4c88087ae1545",
+   "body": "10c964653fbe00dacc4363cff2e8d1556b4dbfbc76848402f65b9a330d11fdb9",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.state === \"closed\" - predicate on one field of its argument inside advise; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "ba8ec026de485e0961ca5cfd4bda57bb90508e5a1f4df2b322b67906e104a7ca",
+   "body": "ae6c420343dddd63bfadab14977b0634cb23d2661e977d873c491a9524a171ca",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => [\"wait\", \"work\", \"ready\"].includes(x.state) - predicate on one field of its argument inside advise; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "bb508dfafa6fc9a7676104d522060b35d90cda586f9fe2fd84de56bd4aa3f7fe",
+   "body": "e85e0dbb2e6bbd0fe61f148976d6f61e30e720256033d5b133d374adb2e5c0ff",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => ({ t: i.t, have: i.have, need: i.need }) - projection of fields inside advise; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "4338f3f66dfa5371b6f06374dc0f2e5603dcd14b5fc34893ad7100740c604b4d",
+   "body": "b5d8aaa6e1ebe5741e1c6bdfab2bc40372c6fe450d4b8881e88f0b36857233ca",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.k === g.k - predicate on one field of its argument inside advise; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "c59997800ea1b0eec13cdb141ed1331a8c265153db5d7d4d29940060eab9b12c",
+   "body": "804b13d6f9aeade0dec57af48327b96932f460ad603151f0ebd11e23d66f484c",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => opts.history.stale(x.kind) ? { ...x, stale: true, why: `${x.why}… - predicate on one field of its argument inside advise; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "13cc3baef4158631c2bbfc14636d12f8221015e679d17f3b605c66690da98c85",
+   "body": "e5628f065c235d5508268883b0edea92e131309c2a327a3828e9c75e3dc30764",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function vet(a, p) { if (!p) return { ok: false, why: \"no proposal\" };… - Checks a model's proposal against the advice and names what to do instead; refuses closed, held, waiting, far and unready offices and binding or locked options, and a second campaign. The 'agreement' test asserts it never approves a declaration the game refuses across real careers."
+  },
+  {
+   "key": "630e13e6d2736db3dfd82539e47a27252139a9afd318f814df768105b0913cae",
+   "body": "993bc19bd12183d302c0b09de848eb26d0dc05240d94421529f6c256bfee093a",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o.k === p.k - predicate on one field of its argument inside vet; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "3eae3514fe57dea385725c41864664df73e663a4596e755870af95e250daca30",
+   "body": "e12589adf4af11c912aad152222accf7ab6912a44431afa9e23c026a1ba0c2ce",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "y => y.kind === \"declare\" && y.k === x.k - predicate on one field of its argument inside vet; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "769c463d50c9c8186013bd333da1e8c0f83763309bc23740b495a49c40d5bc54",
+   "body": "943d9a1a6e5dd8e138aceb7d30cf88343b4c5757a46c0d7d255f7fbd8712ae9d",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => i.id === p.id - predicate on one field of its argument inside vet; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "5d4f0b9bbcb2bec6642ab428ede924aa4f4322ba5e26865b09aa7054f971d8f1",
+   "body": "15d6f74713aeba2862c21bbda48d7390a3941bf026b11ee2c08afc58f774a9cb",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id === p.option - predicate on one field of its argument inside vet; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "396a07df505d92e519e862fd8211a3982297820d323ba37b4223e1090da6e07c",
+   "body": "9eda2fce7e39ada2ad31db074407746f6e0d633e2c232f6017126c61674a9f43",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "y => y.kind === p.kind - predicate on one field of its argument inside vet; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "aa67db3da05619134d7d3d06b42719dd969487783165614ec08d20dfaa42920b",
+   "body": "090226718162e17ad6a8199c17964d2a220db888d745d8031cfd522ecf9b2bf7",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "defect",
+   "evidence": "function render(a, max = 12) { const L = [`Quarter ${a.q} (${a.year}).… - Compact prompt text. All branches ran in tests except the 'missing:' list and the 'avoid' clause; both were run here on a synthetic readout and print correctly. Found while reading render(): the prompt said \"about 1 quarters\". Fixed with a quarter/quarters helper in advisor.js and a test that fails on the old code.",
+   "nextAction": "None: repaired in this branch; tests/qa-advisor.test.js pins the singular and plural wording.",
+   "status": "fixed"
+  },
+  {
+   "key": "4b7cd7d86243d1f2c4ed181621968265eb13505d9a50657dfb68a187d0da5f22",
+   "body": "7e97d65848c3a34cdaeab08d73f343dd0e1cc60f292b4c1799cf1a723a8d7653",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => `${x.name} (${x.why})` - projection of fields inside render; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "8580064216b768fe97aec22132522ebe65aedb4f52bbc675c28e2a51b46e77e4",
+   "body": "0e5e60998a9dc0301f6af4ae124d0d6a578f9a493bafc4853963a946d33e5fca",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.state === \"closed\" || x.state === \"far\" - predicate on one field of its argument inside render; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "e9015e860df7b3565bb0c23958b9aae65c812881056bcd2b1651be6bbee284d0",
+   "body": "9297fcca9d99aa16b18623299acad6acac752ebfaa4ae426a0e898b5b0c3d0eb",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => `${x.name} [${x.state}${x.quarters ? ` ~${x.quarters}q` : \"\"}: ${… - projection of fields inside render; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "a0785508499d7205cb9432de9cb0b6dd1747d7484177b414073fc567d4673ddf",
+   "body": "58230a8cd54d9401d915f1026875b4a03d263e608b7911f373dc37c9ca315fff",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => `${x.t} ${x.have}/${x.need}${x.how ? ` -> ${x.how.ui}` : \"\"}` - projection of fields inside render; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "d006792664fc0dc802d6beaaf7543c0fda344d64ba2364a52bd743ecc7b64867",
+   "body": "3bdcd89e3096b6c05a00ab2ec4254207b9a6df01a79c7a908e8564f991dd474f",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.stale ? `${x.ui} [skip: no effect]` : x.ui - predicate on one field of its argument inside render; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "d7c213e6d590d631dbfcba0f6464fc50ef618cd78eff651308e0cc4be3e809c7",
+   "body": "242fddfa34f45985151e031b4b80d8b1f034987918363976b6e5397ffcdae00a",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(n = 2) { this.n = n; this.log = []; } - History(n=2): remembers up to the last 40 records; a kind is stale after n consecutive unchanged tries. Tested (two tries flag, a change clears)."
+  },
+  {
+   "key": "7090fd2f0b11117d030b6c9cf64a71ea7198692236ba7c50e1971873bd88b6dd",
+   "body": "99661f69bb998b807474be3b1487448c7b257062a900157cc24da4768afa0bea",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(kind, before, after) { this.log.push({ kind, same: before === after }… - Appends {kind, same} and keeps at most 40 records."
+  },
+  {
+   "key": "ae49633f7be759f63abcbfde6195d72bccc1a731593233091b671b6c7b6ac286",
+   "body": "04ad0645688c9f206dd97ba4a03a486381e53acbe279edd8ad118baad30b4e70",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(kind) { let c = 0; for (let i = this.log.length - 1; i >= 0 && this.l… - Counts consecutive trailing records of one kind that changed nothing; an interleaved action of another kind resets it, which is the documented 'in a row' meaning."
+  },
+  {
+   "key": "fb9a417fbc16f101e6130b809179117483e354f7c99454a821923f1f9f377d1a",
+   "body": "dd657fb7e6152974a7afdc66b3bb13860c226fb79081ff63c5686e0fb0529d49",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(kind) { return this.count(kind) >= this.n; } - count(kind) >= n."
+  },
+  {
+   "key": "982945c31df2f651a69df2cb7d491fe32044259bc2a288d2ba3e340095acbdfd",
+   "body": "3da5d347837ee6c9b26acad4fa801017a8d98618ab7764a36dc29970bc635430",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function suggestControls(a, controls) { const esc = t => String(t).rep… - Maps recommendations onto the controls the browser observer lists, skipping obstructed, stale and unmatched ones. Answer buttons are matched by an escaped, case-sensitive prefix of the option label (the control text is the game's own, so case matches). Tested with synthetic controls."
+  },
+  {
+   "key": "2098fd023f4e02d21012d4c66079780843efaf2b736973d80aa2bffedbcb1b6e",
+   "body": "fbe239b37440bb41eeaa3430118efa36f99bc8541b39b389c57841981ced3a1a",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => String(t).replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\") - Regular-expression escape. Standard character class; escapes the backslash."
+  },
+  {
+   "key": "f3bb6c043187e49a7fa70f947ad44668f425bc1119c6c952829a60b9c9190441",
+   "body": "74b53a64f1735524568ae4264e84fc1b7c7f1c592083d2a0450d890960086569",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.tag === \"button\" || c.tag === \"a\" || !c.tag - predicate on one field of its argument inside suggestControls; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "b305d0aaa67a902fd3a6dfbbf943dc5248a37af31c7628e85a6830fcb9a75d98",
+   "body": "d386dbbea46484cf53af17667257e514620918da5d5f35a11a3a51d8f57718ab",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => re.test(String(c.name || \"\").trim()) && !c.obstructed - predicate on one field of its argument inside suggestControls; checked together with its parent (pure, no state)."
+  }
+ ]
+}

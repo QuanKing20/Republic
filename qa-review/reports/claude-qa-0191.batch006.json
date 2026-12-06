@@ -1,0 +1,34 @@
+{
+ "packet": "claude-qa-0191",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "006",
+ "decisions": [
+  {
+   "key": "bbe55d8afb40bca1da9e95ed119c8cc515ea90816b5ef6a72abd48e154a41b9d",
+   "body": "45be894e67ab2579bf2cca219ea386e7e0290cc2453e231b31041d32c5ee863f",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "re => live.find(c => re.test(String(c.name || \"\").trim()) && !c.obstru… - First visible, unobstructed control whose trimmed name matches."
+  },
+  {
+   "key": "82adcca36b3cfb57822bfd031322ec131ea0de8095d8145dedc6f7eaaf623fc9",
+   "body": "85bb02ff750a3a415f5d7c72320660b0859c0820be9d1a48c5f74849bad249fb",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id === it.recommend - predicate on one field of its argument inside suggestControls; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "f1ebb8ad28265f9c13c975dd9435635e41a923fd6f9c07ec7310079799cadaf8",
+   "body": "755309d10f555cc14f63263d70afa0e5101e57c0072d7a7fe241d3097477fc74",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function adviseWith(run, opts) { return advise(run(ADVISOR_PAGE), opts… - Node-side helper: run(ADVISOR_PAGE) then advise. Covered by the read-only test."
+  }
+ ]
+}

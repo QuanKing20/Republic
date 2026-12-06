@@ -1,0 +1,322 @@
+{
+ "packet": "claude-qa-0189",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "006",
+ "decisions": [
+  {
+   "key": "350cc262e7a52a0ba2f018bebcdd3304903ce841a3e2c7871d5a1681ff8f0e23",
+   "body": "b3ef390d3bd8fa5f3dd1ac4f2214193cd108c600f7f1348c5d993b789d80f0ca",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => JSON.stringify(x) - JSON.stringify shorthand used to embed constants in the page expression. Pure."
+  },
+  {
+   "key": "c1e9b9b3f5d4232a49bf06d769a5e0dc010c9acce31ad8fd5c85ec539b707979",
+   "body": "dbf1b1d8457ae58af8e5c4145aa774e68b08488be8fbdd0b59b49517c8fe1b34",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => 4 - ((o.q || 0) % 4) - Quarters until filing reopens: 4 - (q mod 4). Used only when the window is closed (when it is open the callers return 0), so the value 4 at q mod 4 = 0 means a full year. Pure; exercised by the office and filing tests."
+  },
+  {
+   "key": "4edf76829a34d3a1c6750b0871a8fbaa7616c60298d7e6695fcaeec65377ae33",
+   "body": "4fea981e2f8bd23a1fc3bc42be072178a8836979dd02f9b9b08cd3e0b1249636",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function office(o, k) { const r = o.rungs && o.rungs[k]; if (!r) retur… - Classifies one office as held / closed / far / wait / ready / work from the page readout and funnel.blocker(). The CLOSED table (AGE, TERM_LIMIT, ELIGIBILITY, RESIDENCY) matches every value blocker() can return for a legal bar (checked against funnel.js), and the held test pairs each office with the matching G.off value. Covered by tests/qa-advisor.test.js (every state is asserted)."
+  },
+  {
+   "key": "e4f9d9d8074cb82ca4426c9edb73cec85e8909edd9327d12d265ce63b4424171",
+   "body": "d03bd6bfc9e13fe191f2f4afc931956895133a36987c75cacf733405321ea8ca",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => !i.ok - predicate on one field of its argument inside office; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "533f03b3394d05910f6a601daa1ec5db55297aee137f91c5748eb0ad489ec9b2",
+   "body": "046a9dd91d8b2693946e6e9396623ef0c5fa0187775cca851cd5c2cd7b6c87ec",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => i.t - predicate on one field of its argument inside office; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "71b27ebd86c2d6980ca88bc3d283973edd621f2287f2d4a058481db16e945502",
+   "body": "8263911bf4dfc6003a808962521d3293088a52fcb09a70f533854c464ac9b3e2",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function factsOf(r, o, k) { const bad = (r.items || []).filter(i => !i… - Turns a rung into the planner's boolean facts (eligible, window, ballot access, viable at 0.65, declared). The 0.65 threshold is the same one blocker() and office() use. Pure."
+  },
+  {
+   "key": "a14a8839193fa9355a6f2fa5cf90b35aac3f03ec4fe4879554018098d5756064",
+   "body": "62ef665eeb847ee6fafd5a5ee2855ada84fc9927e2487fb1cb44c470b2d4c92a",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => /age|resident|citizen/i.test(i.t) - label test on a requirement title (titles come from candidacy.js legal(); only 'Minimum age' contains 'age', so /age/ cannot misfire) inside factsOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "a388f868e1f3734178b2ab7a29b6aea7a159a4682cb423ac5391ff6c6d201054",
+   "body": "eed2fcdd4d1c36c915b030ab4c60c560a0e5010d5515f0cc55f4601e16c70736",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => /signature|fee/i.test(i.t) - label test on a requirement title (titles come from candidacy.js legal(); only 'Minimum age' contains 'age', so /age/ cannot misfire) inside factsOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "ea01ea3a25883e210f7e8aedcfed3011bcdce072aec0f3cf29bead80474a5efe",
+   "body": "a844fbf11f329424544b2f591de7560595745e8324fe19853e7154a5047805c7",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function costOf(r, o) { const bad = (r.items || []).filter(i => !i.ok)… - Quarter costs for the planner's three step kinds from the viability gap (0.04 per quarter), the unmet items and the window wait. Pure; the constants are RATE, which is documented as an estimate."
+  },
+  {
+   "key": "de54b6fe7a527af0a710672e79ffb2bcd6c201cb7237d5a17910b85782da2b3d",
+   "body": "f5064c90738645def4fa69fd4d90e904ab02a1aa494f3fd32ce4f14c8a8d42a8",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function goalOf(o) { const ks = NEXT[o.off] || []; let best = null; if… - The same choice Planner.chooseGoal makes: a committed campaign first, otherwise the best RANK-weighted score over reachable, non-closed offices, skipping infinite plans. Pure; compared with the planner in the 'agreement' test."
+  },
+  {
+   "key": "29bd1a3e52624a193cb339cc635d23dc3f5efe3472613fd55edf78ce7990fbe4",
+   "body": "25cab29582760ea4d75df5935d0629b5bfb2d7c384335b669baae8a700a7f3ef",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function binding(it, optId, o) { const lawmaker = [0, 3, 4, 5].include… - Names the options that bind the player to something undeliverable (pledges to constituents and groups; vote promises without a seat), from BL-039. Tested by the promise-discipline test."
+  },
+  {
+   "key": "141991e1ab051831ffeaf1654501656630050abeea0a755a7ea642c92a5ce534",
+   "body": "6bf54cf0533308369ba76ea419e16da30a77845b1be9fa0bc71b1fc97656b515",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "id => LEVER[id] || (/^proj/.test(id) ? \"nid\" : null) - Maps story option ids to the measure they feed, with a prefix rule for project options. A heuristic, reported as `ranked`, never as the game's own answer."
+  },
+  {
+   "key": "1fbdd87582080e86ae4969ed5dffabae6d449b9e6d6d2432867be849e35a4755",
+   "body": "154bf97f312a52414f30152f4b971524f7b2c7cc3fa42929d5952e97ebac777f",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => { for (const [re, l] of VI_LEVER) if (re.test(t)) return l; retur… - First matching viability-item label to a lever (nid, org, allies, funds, sig). Order matters only for 'campaign funds' vs 'funds', both funds."
+  },
+  {
+   "key": "8a1e91940141e8e7ae870d3d7df04b405554328380a749b0afd68840b6ab52d6",
+   "body": "16f9f16ff23195bcb5549daf4e324107266ae0323e5230d0a5f57582138a6a4e",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function inboxAdvice(o, goalRung) { const need = {}; for (const i of (… - Per inbox item: options, which are locked or binding, a recommendation that avoids binding options, and for story items the option that feeds the weakest requirement. Locked options are never recommended (tested). Never recommends 'ign' while another option exists."
+  },
+  {
+   "key": "cb6337a96f1dc542a517d93a4d226b2ad2008037203575acd4f3aa3d6e425ae6",
+   "body": "7d0fffff70ce0457898bde83574d26235b89132c2356d663caab6eaf604392f6",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => { const opts = (it.opts || []).map(p => ({ id: p.id, label: p.l,… - projection of fields inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "8ee643727ffff1418c71442f85bccaa0f9b52dd8b6d0b467bcc72005cfc8b49e",
+   "body": "c77c2c06a9ba607db9d8684fbc0d610d4d7ed85da2dc677e90b9ffd55c49e586",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => !p.locked - predicate on one field of its argument inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "a4f6c0b57a19aa3339acfae83d823da8ba68b7de76de2c3ef0a4b9a354fdc795",
+   "body": "5ff77f51ba662b6eabb26685aa82919721a181d463dde26ac05e931a649943e3",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => !p.binds - predicate on one field of its argument inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "af6e93f3a4b9837b2c2d7fc93d8faec5ae5c3f0c0a6af086aee2ecd7b95d860c",
+   "body": "219deaecd50e0b92cd5163585332980ec035b25d75aeb123c5570d47f41df348",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => ({ id: p.id, label: p.l, locked: !!p.lock, binds: binding(it, p.i… - projection of fields inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "96563461c8eeed6bc45daed101f9a1254a4461f76dee802e6695fc3be345a8a9",
+   "body": "4da3013e818b0a244eee92553fa0163f524063550f11916b38b1ac796e40bf0b",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => p.id !== \"ign\" - predicate on one field of its argument inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "17e4ef19741c97d1ffacd052eeb70496ff2dd753c7f2d698f572b9a94abd6ab2",
+   "body": "15b553b2dffab54fbe2bf992215d4623b0998253f369270986ad44c3525b231b",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => p.lever && need[p.lever] != null && need[p.lever] < 1 - predicate on one field of its argument inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "e50321ee3242f4a6756452969547aae0dd4f743bd2449eb35c6695b199c7b981",
+   "body": "0005b3587048857df28cec2c27fbe28db024935b453e5133c5e203d438912482",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => need[a.lever] - need[b.lever] - sort comparator (most behind first / lowest fraction first as the parent states) inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "1e4da4e4f824b8dbdfe43c087b5d360080da4dd7a2609d135ea3e4d6a4b57237",
+   "body": "178d4e71575fdc6765083c8b9bb7021ef9d904a99ea237355dd2a8da349ea46a",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => ({ id: p.id, why: p.binds }) - projection of fields inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "eda0de768eae37704bb23878c61bb515968ef4c9581dfdc661a3c4fc1925770c",
+   "body": "f6d1f6431a1c789c4c5185195b4bc09314d74bca07f73a90cb22c3711ca71205",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => p.binds - predicate on one field of its argument inside inboxAdvice; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "b636e2b45a8a25fc594d5b8d45a6ba716c71503faada3ecdb23cad6526e19d4e",
+   "body": "a59d034164b85bda301a050f8d2ff89cb5c14737e17922a162a6fc6f4f968c5c",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => { for (const [re, l] of REQ_LEVER) if (re.test(t)) return l; retu… - First matching requirement label to a lever. 'years' precedes 'age', so 'Years in public office' is not read as an age requirement; 'minimum age' still reaches age."
+  },
+  {
+   "key": "3e5ac1173bbaec3a47c38768667819299a1afaee6838a64863bebc8ebca677e6",
+   "body": "a0b0c3f33c84ba98f111cd04ed53988f8f045c3b73976846a813fb85234ed1a9",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function requirementsOf(o, k) { const r = (o.rungs && o.rungs[k]) || {… - Unmet requirements of the goal office, most behind first, each with the interface control that works on it; an out-of-office character gets story-based advice for allies and name recognition. Tested with a citizen (weakest requirement, control and window)."
+  },
+  {
+   "key": "802adef871013979f29084507d79339ce6ea133845568daa7e2e624e12e3c726",
+   "body": "3b4974529dc993860ca2ed4947239490e13aa05cbb91522e783784a42ab0fd61",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => { const l = reqLever(x.t), h = l && (out[l] || HOW[l]); return {… - projection of fields inside requirementsOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "a5d64af73cefab7757e360d339b6181cd397e81eae58691b8b249d6a297c211d",
+   "body": "cfc4992c03c29c8066bbbbbcd8c5ebdb6f15de98bba144ea91053ae1a6fb1dfa",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => !x.ok - predicate on one field of its argument inside requirementsOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "aed284ff685e3d91ed1a91c2c952a1cf73d642ffb646063717bc0ffd509489b1",
+   "body": "81659fcc983589476d1aeec0c185e1c578225329d024b483f68f09a968d26250",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a.fr - b.fr - sort comparator (most behind first / lowest fraction first as the parent states) inside requirementsOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "21ddaaf725bfb995644aafbf3090050dc2509435610d94967b280a704dfbfc5a",
+   "body": "ad5c79c1ac99eb91ff24639571f88870b49517a59b54abcda4c76088ccc59d1f",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function filingOf(o, g, goal) { if (!g) return null; const r = (o.rung… - Where filing stands for the goal: window, petition or fee route, declared/filed flags and the two-step declaration controls. Pure; tested."
+  },
+  {
+   "key": "380c342a351e787e4c92fbf7b3e967d312c7867367c47886494f1b769d99c396",
+   "body": "e1465677755778a7c22f9b51958102799970c2bcbcc5b0a31bbfddc80d3495fa",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => /signature|petition/i.test(i.t) - label test on a requirement title (titles come from candidacy.js legal(); only 'Minimum age' contains 'age', so /age/ cannot misfire) inside filingOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "832a5632a2549b373e630a31694ae2d02fa41cf5eea993521a29307d4ff716ec",
+   "body": "079d4da93cc37a7b3b8b261c92be363461e8147827d440154af881f9ac4ca2a3",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => /filing fee|ballot access/i.test(i.t) - label test on a requirement title (titles come from candidacy.js legal(); only 'Minimum age' contains 'age', so /age/ cannot misfire) inside filingOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "d05ace5cd6a20a647a5525b749d6af9618437e8611e5c517bfdfbf2f128ec48a",
+   "body": "bbbac97cf9873dd1d1a02a18387e3602b3dc41c3f8cd9cac5b844b9c04183aae",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => ({ t: i.t, have: i.have, need: i.need, ok: !!i.ok }) - projection of fields inside filingOf; checked together with its parent (pure, no state)."
+  },
+  {
+   "key": "e9ff2f8d6514b6a576574158f73302c0219db5fccc0250155d7c7c1e63a5b6d1",
+   "body": "0019cb20bdb00dc722d389e9936feba97b76977e0dc140ed1267c57b12f4d469",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function actionsOf(o, goal, offices, reqs) { const out = [], push = (k… - The ordered list of useful actions (declare, sign, fund, debate, outreach, file, advance) with the control's visible name pattern; always ends with advance so a list is never empty. Slot-gated except advance and declare. Covered by the actionable and observer tests."
+  },
+  {
+   "key": "0592e0665555978cff58aa6f6f845203d6c2e448b0e13375b90b2117b778c580",
+   "body": "0c1a2677137adc8f23d67a37db7565c207efb3f22d988e95a46ef3970e551478",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(kind, ui, why, extra) => out.push({ kind, ui, why, ...extra }) - Appends one action record. Pure helper."
+  },
+  {
+   "key": "ba3c1a5cfc11066892d15f43e4d99d36848c49d5485b717c723feedbe0225995",
+   "body": "6ccac91ed8725c8e0ca0680593c6ee5d950d8f945fa4ee10b3ab6f24feec1fd8",
+   "contextBlobs": [
+    "8455304572c01618482fd0937e31fd1a0a79f84e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.k === goal.k - predicate on one field of its argument inside actionsOf; checked together with its parent (pure, no state)."
+  }
+ ]
+}

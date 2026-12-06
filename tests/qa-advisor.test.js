@@ -130,3 +130,15 @@ test("recommendations map onto the controls a browser observer lists, skipping c
   const s = A.suggestControls(a, ctl); assert.deepEqual(s.map(x => x.id).slice(0, 2), [2, 3], JSON.stringify(s)); assert.equal(s[0].kind, "answer"); assert.ok(!s.some(x => x.id === 1 || x.id === 4 || x.id === 5), "never the binding pledge, a covered control or a non-button");
   const h = new A.History(1); h.record("fund", "a", "a"); assert.ok(!A.suggestControls(A.advise(o, { history: h }), ctl).some(x => x.kind === "fund"), "a stale action is not suggested");
 });
+
+test("quarter counts in the prompt use the singular for one quarter (found by the batch 006 read of advisor.js)", () => {
+  const A = require("../tools/qa/lab/advisor.js");
+  const raw = { q: 3, off: 0, cap: 3, cash: 12, yr: 2028, nx: 2030, fo: false, cit: false, run: "none", camp: null, live: 0, rungs: {}, inbox: [] };
+  for (const k of A.OFFICES) raw.rungs[k] = { ok: false, why: "", legal: true, bar: "", items: [], rd: [], vi: [], elig: "", v: 0.5 };
+  raw.rungs.ush = { ok: true, why: "", legal: true, bar: "", items: [], rd: [], vi: [], elig: "", v: 0.7 };
+  const text = A.render(A.advise(raw));
+  assert.match(text, /closed \(about 1 quarter; next election 2030\)/);
+  assert.doesNotMatch(text, /\b1 quarters\b/);
+  raw.q = 0; const t4 = A.render(A.advise(raw));
+  assert.match(t4, /closed \(about 4 quarters; next election/, "plural stays plural");
+});

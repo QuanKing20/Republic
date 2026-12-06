@@ -21,6 +21,8 @@ const OFFICES = ["seat", "ss", "ush", "uss", "gov", "pres"];
 const NAME = { seat: "State House", ss: "State Senate", ush: "U.S. House", uss: "U.S. Senate", gov: "Governor", pres: "President" };
 const HELD = { "-1": "no office", 0: "State legislator", 3: "State Senator", 4: "U.S. Representative", 5: "U.S. Senator", 1: "Governor", 2: "President" };
 const j = x => JSON.stringify(x);
+/** "1 quarter", "3 quarters" (STYLE: prompts and findings read like the interface) */
+const qs = n => `${n} ${n === 1 ? "quarter" : "quarters"}`;
 const STEP_KIND = { build: "outreach", gather: "fund", wait: "advance", declare: "declare", campaign: "fund" };
 
 /** Page expression: one read of everything the advisor needs. Pure: every call is a readout the game's own tabs make. */
@@ -180,7 +182,7 @@ function vet(a, p) {
   if (p.kind === "declare" || p.kind === "run") { const x = a.offices.find(o => o.k === p.k); if (!x) return { ok: false, why: `unknown office ${p.k}`, instead: a.goal && a.goal.k };
     if (x.state === "closed") return { ok: false, why: `${x.name} is closed to you: ${x.why}`, instead: a.goal ? a.goal.k : "advance" };
     if (x.state === "held") return { ok: false, why: `you already hold ${x.name}`, instead: a.goal ? a.goal.k : "advance" };
-    if (x.state === "wait") return { ok: false, why: `${x.name}: ${x.why} (about ${x.quarters} quarters)`, instead: "advance" };
+    if (x.state === "wait") return { ok: false, why: `${x.name}: ${x.why} (about ${qs(x.quarters)})`, instead: "advance" };
     if (x.state === "work" && x.blocker === "VIABILITY" && a.actions.some(y => y.kind === "declare" && y.k === x.k)) return a.campaign && !(a.campaign.k === "seat" && a.office !== "no office") ? { ok: false, why: "a campaign is already running", instead: "fund" } : { ok: true, warn: x.why };
     if (x.state === "work") return { ok: false, why: `${x.name} is not yet fileable: ${x.why}`, instead: a.goal ? STEP_KIND[a.goal.steps[0]] || "advance" : "advance" };
     if (x.state === "far") return { ok: false, why: `${x.name} is ${x.why}`, instead: a.goal ? a.goal.k : "advance" };
@@ -197,9 +199,9 @@ function render(a, max = 12) {
   const L = [`Quarter ${a.q} (${a.year}). You are: ${a.office}. Schedule slots left: ${a.slots}. Campaign funds: $${Math.round(a.cash || 0).toLocaleString("en-US")}.`];
   const nope = a.offices.filter(x => x.state === "closed" || x.state === "far"); if (nope.length) L.push("Not available (do not try): " + nope.map(x => `${x.name} (${x.why})`).join("; ") + ".");
   const w = a.offices.filter(x => ["wait", "work", "ready"].includes(x.state)); if (w.length) L.push("Reachable: " + w.map(x => `${x.name} [${x.state}${x.quarters ? ` ~${x.quarters}q` : ""}: ${x.why}]`).join("; ") + ".");
-  if (a.goal) L.push(`Best route: ${a.goal.name} via ${a.goal.steps.join(" > ") || "declare now"} (about ${a.goal.quarters} quarters)${a.goal.missing.length ? "; missing: " + a.goal.missing.map(i => `${i.t} ${i.have}/${i.need}`).join(", ") : ""}.`);
+  if (a.goal) L.push(`Best route: ${a.goal.name} via ${a.goal.steps.join(" > ") || "declare now"} (about ${qs(a.goal.quarters)})${a.goal.missing.length ? "; missing: " + a.goal.missing.map(i => `${i.t} ${i.have}/${i.need}`).join(", ") : ""}.`);
   if (a.requirements.length) L.push("Unmet for " + a.goal.name + ": " + a.requirements.slice(0, 4).map(x => `${x.t} ${x.have}/${x.need}${x.how ? ` -> ${x.how.ui}` : ""}`).join("; ") + ".");
-  if (a.filing) L.push(`Filing for ${a.filing.office}: window ${a.filing.open ? "OPEN" : `closed (about ${a.filing.quartersToWindow} quarters; next election ${a.filing.nextElectionYear})`}${a.filing.declared ? "; you have declared" + (a.filing.filed ? " and filed" : " but not yet filed") : ""}${a.filing.route !== "none" ? `; route: ${a.filing.route}` : ""}.`);
+  if (a.filing) L.push(`Filing for ${a.filing.office}: window ${a.filing.open ? "OPEN" : `closed (about ${qs(a.filing.quartersToWindow)}; next election ${a.filing.nextElectionYear})`}${a.filing.declared ? "; you have declared" + (a.filing.filed ? " and filed" : " but not yet filed") : ""}${a.filing.route !== "none" ? `; route: ${a.filing.route}` : ""}.`);
   for (const it of a.inbox) L.push(`Open item ${it.id} (${it.kind}) "${it.title}": ${it.ranked ? "choose" : it.kind === "sx" ? "suggested" : "choose"} ${it.recommend}` + (it.avoid.length ? `; avoid ${it.avoid.map(x => x.id).join(", ")} (${it.avoid[0].why})` : "") + ".");
   L.push("Useful now: " + a.actions.slice(0, max).map(x => x.stale ? `${x.ui} [skip: no effect]` : x.ui).join("; ") + ".");
   return L.join("\n");
