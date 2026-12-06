@@ -4,8 +4,20 @@ on:
     paths:
       - 'tools/cloud/kaggle_monitor.py'
       - 'tools/cloud/kaggle_collect_local.py'
+      - 'tools/cloud/kaggle_failures.py'
+      - 'tools/cloud/kaggle_office_art.py'
+      - 'tools/cloud/kaggle_office_pilot.py'
       - '.github/workflows/kaggle-report-bridge.yml'
   workflow_dispatch:
+    inputs:
+      office_art_pilot:
+        description: Submit the private four-image Office pilot after verified collection
+        type: boolean
+        default: false
+      office_art_export_certificate:
+        description: Optional base64-encoded public CMS recipient certificate for verified Office WebPs
+        type: string
+        default: ''
   schedule:
     - cron: '17,47 * * * *'
 permissions:
@@ -19,7 +31,11 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/cloud/kaggle_monitor.py --self-test
+      - run: python3 -m pip install --disable-pip-version-check 'Pillow==12.2.0'
       - run: python3 tools/cloud/kaggle_collect_local.py --self-test
+      - run: python3 tools/cloud/kaggle_failures.py
+      - run: python3 tools/cloud/kaggle_office_art.py --self-test
+      - run: python3 tools/cloud/kaggle_office_pilot.py --self-test
   sync:
     needs: selftest
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -38,7 +54,7 @@ jobs:
       - name: Install verified CLI release
         run: |
           python3 -m venv "$RUNNER_TEMP/kaggle-env"
-          "$RUNNER_TEMP/kaggle-env/bin/python" -m pip install --disable-pip-version-check 'kaggle==2.2.5' 'six==1.17.0'
+          "$RUNNER_TEMP/kaggle-env/bin/python" -m pip install --disable-pip-version-check 'kaggle==2.2.5' 'kagglesdk==0.1.39' 'six==1.17.0'
           echo "$RUNNER_TEMP/kaggle-env/bin" >> "$GITHUB_PATH"
       - name: Read remote status and allowlisted report
         env:
@@ -87,12 +103,14 @@ jobs:
       - name: Install pinned collector dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/kaggle-collector"
-          "$RUNNER_TEMP/kaggle-collector/bin/python" -m pip install --disable-pip-version-check 'kaggle==2.2.5' 'six==1.17.0' 'Pillow==12.2.0'
+          "$RUNNER_TEMP/kaggle-collector/bin/python" -m pip install --disable-pip-version-check 'kaggle==2.2.5' 'kagglesdk==0.1.39' 'six==1.17.0' 'Pillow==12.2.0'
+          mkdir -p "$RUNNER_TEMP/kaggle-config"
           echo "$RUNNER_TEMP/kaggle-collector/bin" >> "$GITHUB_PATH"
       - name: Read owned Republic workloads and publish bounded evidence
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          KAGGLE_CONFIG_DIR: ${{ runner.temp }}/kaggle-config
           REPUBLIC_HOME: ${{ runner.temp }}/republic-collector
           PUBLISH_GENERATED_PREVIEWS: ${{ vars.REPUBLIC_PUBLISH_GENERATED_PREVIEWS }}
         run: |
@@ -103,3 +121,26 @@ jobs:
           args=(--publish)
           if [ "$PUBLISH_GENERATED_PREVIEWS" = "true" ]; then args+=(--publish-generated-previews); fi
           "$RUNNER_TEMP/kaggle-collector/bin/python" tools/cloud/kaggle_collect_local.py "${args[@]}"
+      - name: Encrypt verified Office images for the recipient
+        id: office-export
+        if: github.event_name == 'workflow_dispatch' && inputs.office_art_export_certificate != ''
+        env:
+          EXPORT_CERTIFICATE: ${{ inputs.office_art_export_certificate }}
+          REPUBLIC_HOME: ${{ runner.temp }}/republic-collector
+        run: |
+          "$RUNNER_TEMP/kaggle-collector/bin/python" tools/cloud/kaggle_collect_local.py --export-office-art
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.office-export.outputs.encrypted == 'true'
+        with:
+          name: republic-office-art-encrypted
+          path: ${{ runner.temp }}/republic-office-art.cms
+          if-no-files-found: error
+          retention-days: 1
+      - name: Submit the private four-image Office pilot
+        if: github.event_name == 'workflow_dispatch' && inputs.office_art_pilot && github.run_attempt == 1
+        timeout-minutes: 2
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_CONFIG_DIR: ${{ runner.temp }}/kaggle-config
+        run: |
+          "$RUNNER_TEMP/kaggle-collector/bin/python" tools/cloud/kaggle_office_pilot.py
