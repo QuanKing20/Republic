@@ -105,10 +105,10 @@ function output(dir,r){write(path.join(dir,"report.json"),r);const rows=r.captur
 // local paths, raw logs, personal saves or arbitrary instructions.
 function publish(dir){
  const data=fs.readFileSync(path.join(dir,"summary.json"));if(data.length>4*1024*1024)throw Error("Summary too large to publish");
- const remote="https://github.com/QuanKing20/Republic.git",ref="refs/heads/qa-graphics-reports",tmp=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-graphics-report-"));
+ const remote="https://github.com/QuanKing20/Republic.git",ref=flag("calibrate-only")?"refs/heads/qa-graphics-calibration":"refs/heads/qa-graphics-reports",tmp=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-graphics-report-"));
  const env={...process.env,GIT_AUTHOR_NAME:"Republic Visual QA",GIT_AUTHOR_EMAIL:"republic-qa@users.noreply.github.com",GIT_COMMITTER_NAME:"Republic Visual QA",GIT_COMMITTER_EMAIL:"republic-qa@users.noreply.github.com"};
  const g=(...a)=>cp.execFileSync("git",["-c","core.hooksPath="+path.join(tmp,"no-hooks"),...a],{cwd:tmp,env,encoding:"utf8",windowsHide:true}).trim();
- try{g("init","-q");let parent=null;try{const ls=g("ls-remote","--exit-code",remote,ref);if(!/^[a-f0-9]{40}\s+refs\/heads\/qa-graphics-reports$/.test(ls))throw Error("Unexpected report branch");g("fetch","--no-tags","--depth=1",remote,ref);parent=g("rev-parse","FETCH_HEAD")}catch(e){if(e.status!==2)throw e}
+ try{g("init","-q");let parent=null;try{const ls=g("ls-remote","--exit-code",remote,ref);if(!/^[a-f0-9]{40}$/.test(ls.split(/\s+/)[0])||ls.split(/\s+/)[1]!==ref)throw Error("Unexpected report branch");g("fetch","--no-tags","--depth=1",remote,ref);parent=g("rev-parse","FETCH_HEAD")}catch(e){if(e.status!==2)throw e}
  fs.writeFileSync(path.join(tmp,"latest.json"),data);g("add","--","latest.json");const tree=g("write-tree"),args=["-c","commit.gpgsign=false","commit-tree",tree];if(parent)args.push("-p",parent);args.push("-m","Republic fictional visual QA findings");const commit=g(...args);g("push",remote,commit+":"+ref);console.log("Published structured findings",commit);
  }finally{fs.rmSync(tmp,{recursive:true,force:true,maxRetries:3})}
 }
