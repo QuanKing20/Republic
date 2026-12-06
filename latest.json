@@ -1,20 +1,20 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T15:56:16.923Z",
+  "observedAt": "2026-12-06T16:01:48.499Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 4019,
+    "freeRamMB": 2358,
     "load1": 0,
-    "cpuPct": 19
+    "cpuPct": 11
   },
   "sessions": {
-    "active": 1,
+    "active": 2,
     "total": 33,
-    "reported": 8,
-    "omitted": 25,
+    "reported": 9,
+    "omitted": 24,
     "byAgent": {
       "other": 1,
       "Freebuff": 7,
@@ -23,6 +23,37 @@
     }
   },
   "agents": [
+    {
+      "label": "Republic",
+      "agent": "other",
+      "branch": "main",
+      "detached": false,
+      "revision": "4c6885deb118014d946ed6b56acc7cf7d6543d86",
+      "state": "available",
+      "changes": 34452,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
+        "at": "2026-12-04T20:21:46-06:00"
+      },
+      "ahead": 0,
+      "behind": 89,
+      "pushed": false,
+      "active": true,
+      "lastActivity": "2026-12-06T15:56:22.532Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
+      "blockers": [],
+      "test": null,
+      "resources": {
+        "processes": 1,
+        "ramMB": 35,
+        "floor": true
+      },
+      "pullRequest": null
+    },
     {
       "label": "Republic-Alpha",
       "agent": "Freebuff",
@@ -253,7 +284,7 @@
       "detached": false,
       "revision": "719f25d78cd8889b3782e6d13fc61f0e6e7f8114",
       "state": "available",
-      "changes": 48,
+      "changes": 49,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
@@ -264,7 +295,7 @@
       "behind": 0,
       "pushed": true,
       "active": true,
-      "lastActivity": "2026-12-06T15:55:05.579Z",
+      "lastActivity": "2026-12-06T15:59:41.970Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Publish latest.json and monitor.json together, retiring the duplicate v1 watcher",
@@ -272,7 +303,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 69,
+        "ramMB": 66,
         "floor": true
       },
       "pullRequest": {
