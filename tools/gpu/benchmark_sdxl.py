@@ -5,6 +5,9 @@ Review candidates are private. No network services, custom nodes, or asset promo
 import argparse
 import csv
 import hashlib
+import itertools
+import inspect
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -38,6 +41,40 @@ def checkpoints(root):
     d=root/"models"/"checkpoints"
     return sorted(p for p in d.rglob("*.safetensors") if p.is_file() and not p.is_symlink())
 
+def sdxl_candidate(path):
+    """Bounded header-only architecture hint; actual loader must verify SDXL."""
+    try:
+        with path.open("rb") as f:
+            n=int.from_bytes(f.read(8),"little")
+            if not 2<=n<=16*1024*1024 or n+8>path.stat().st_size:return False
+            h=json.loads(f.read(n))
+        if not isinstance(h,dict):return False
+        def shape(key):return h.get(key,{}).get("shape",[])
+        return (shape("model.diffusion_model.label_emb.0.0.weight")==[1280,2816]
+                and shape("model.diffusion_model.input_blocks.0.0.weight")==[320,4,3,3]
+                and any(k.startswith("conditioner.embedders.0.") for k in h)
+                and any(k.startswith("conditioner.embedders.1.") for k in h)
+                and any(k.startswith("first_stage_model.") for k in h))
+    except (OSError,ValueError,TypeError,AttributeError):return False
+
+def discover_checkpoints(root,extra):
+    found=set()
+    for d in [root/"models/checkpoints",*extra]:
+        if d.is_dir():
+            for p in d.rglob("*.safetensors"):
+                if p.is_file() and not p.is_symlink():found.add(p.resolve())
+    return sorted(found)
+
+def image_name(label,precision,seed,attention="auto"):
+    return f"{label}-{precision}"+("" if attention=="auto" else "-"+attention)+f"-{seed}.png"
+
+def attention_context(mode):
+    if mode=="auto":return nullcontext()
+    from torch.nn.attention import sdpa_kernel, SDPBackend
+    if "set_priority" not in inspect.signature(sdpa_kernel).parameters:
+        raise NotImplementedError("priority API unavailable")
+    return sdpa_kernel([SDPBackend.CUDNN_ATTENTION,SDPBackend.EFFICIENT_ATTENTION,SDPBackend.MATH],set_priority=True)
+
 def config_hash(root):
     # Exact core implementation snapshot, not just a frontend version string.
     h=hashlib.sha256()
@@ -65,7 +102,7 @@ def worker(a):
     root=a.comfy_root.resolve()
     checkpoint=a.checkpoint.resolve()
     # Use exactly one installed core, built-in nodes only, with per-process precision.
-    sys.argv=[str(root/"main.py"),"--"+a.precision+"-unet","--disable-all-custom-nodes"]
+    sys.argv=[str(root/"main.py"),"--"+a.precision+"-unet","--disable-all-custom-nodes","--use-pytorch-cross-attention"]
     sys.path.insert(0,str(root))
     import comfy.options
     comfy.options.enable_args_parsing()
@@ -86,6 +123,9 @@ def worker(a):
     resolved=folder_paths.get_full_path("checkpoints",checkpoint.name)
     if not resolved or Path(resolved).resolve()!=checkpoint:
         return {"state":"checkpoint-ambiguous"}
+    try:
+        with attention_context(a.backend):pass
+    except (NotImplementedError,AttributeError,ImportError):return {"state":"attention-priority-unsupported"}
     start=time.perf_counter()
     model,clip,vae=nodes.CheckpointLoaderSimple().load_checkpoint(checkpoint.name)
     config=getattr(model.model,"model_config",None)
@@ -99,7 +139,7 @@ def worker(a):
         return {"state":"precision-not-confirmed","weightDtype":weight,"manualCastDtype":manual}
     torch.cuda.synchronize()
     load_seconds=time.perf_counter()-start
-    rows=[]
+    rows=[]; dispatch={}
     # One unmeasured warmup, then three matched portraits. Each image uses the
     # native ComfyUI CPU noise generation path, same seed and built-in nodes.
     for i,(seed,subject) in enumerate([(781200,"a middle-aged fictional politician")] + CASES):
@@ -110,7 +150,15 @@ def worker(a):
             pos=nodes.CLIPTextEncode().encode(clip,subject+", "+STYLE)[0]
             neg=nodes.CLIPTextEncode().encode(clip,NEG)[0]
             latent=nodes.EmptyLatentImage().generate(WIDTH,HEIGHT,1)[0]
-            sampled=nodes.KSampler().sample(model,seed,STEPS,CFG,"euler","normal",pos,neg,latent,denoise=1.0)[0]
+            # Profile the warmup only. A priority policy may fall back for unsupported shapes.
+            trace=torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) if not i else nullcontext()
+            with attention_context(a.backend),trace as prof:
+                sampled=nodes.KSampler().sample(model,seed,STEPS,CFG,"euler","normal",pos,neg,latent,denoise=1.0)[0]
+                torch.cuda.synchronize()
+            if not i:
+                dispatch={e.key:int(e.count) for e in prof.key_averages()
+                          if e.key.startswith("aten::_scaled_dot_product") and e.count>0}
+                if not dispatch:return {"state":"attention-dispatch-unverified"}
             pixels=nodes.VAEDecode().decode(vae,sampled)[0]
             torch.cuda.synchronize()
             elapsed=time.perf_counter()-start
@@ -129,13 +177,13 @@ def worker(a):
                          "borderRgb":[round(float(x),4) for x in border.mean(0)],
                          "pixelStd":round(float(rgb.std()),6)}
                 del rgb,border
-                filename=f"{a.label}-{a.precision}-{seed}.png"
+                filename=image_name(a.label,a.precision,seed,a.backend)
                 image.save(a.out/filename)
                 rows.append({"seed":seed,"seconds":round(elapsed,3),"peakAllocatedMiB":round(peak/1024**2,2),
                              "peakReservedMiB":round(reserved/1024**2,2),"imageSha256":digest(a.out/filename),"pixelMetrics":metrics})
             del pos,neg,latent,sampled,pixels,image
     return {"state":"complete","torch":str(torch.__version__),"cuda":torch.version.cuda,
-            "weightDtype":weight,"manualCastDtype":manual,"loadSeconds":round(load_seconds,3),
+            "weightDtype":weight,"manualCastDtype":manual,"loadSeconds":round(load_seconds,3),"dispatchOps":dispatch,
             "medianSeconds":round(statistics.median(r["seconds"] for r in rows),3),"images":rows}
 
 RUBRIC=("anatomy","framing","paintedStyle","lighting","promptAdherence")
@@ -158,7 +206,7 @@ def review_summary(out,review):
     expected={}
     for run in report["runs"]:
         for image in run.get("images",[]):
-            name=f"{run['environment']}-{run['precision']}-{image['seed']}.png"
+            name=image_name(run["environment"],run["precision"],image["seed"],run.get("attention","auto"))
             expected[name]=(run,image)
     if len(set(key.values()))!=len(key) or set(key.values())!=set(expected):
         raise ValueError("Blind review manifest mismatch.")
@@ -180,12 +228,12 @@ def review_summary(out,review):
     grouped={}
     for name,(scores,usable) in ratings.items():
         run,im=expected[key[name]]
-        label=(run["environment"],run["precision"])
+        label=(run["environment"],run["precision"],run.get("attention","auto"))
         grouped.setdefault(label,[]).append((scores,usable,im["seconds"]))
     result=[]
-    for (label,precision),rows in sorted(grouped.items()):
+    for (label,precision,attention),rows in sorted(grouped.items()):
         count=len(rows);accepted=sum(x[1] for x in rows);elapsed=sum(x[2] for x in rows)
-        result.append({"environment":label,"precision":precision,"images":count,"usable":accepted,
+        result.append({"environment":label,"precision":precision,"attention":attention,"images":count,"usable":accepted,
             "meanScores":{k:round(sum(x[0][k] for x in rows)/count,2) for k in RUBRIC},
             "usablePerMinute":round(60*accepted/elapsed,3) if elapsed>0 else None})
     return {"schema":1,"kind":"blind-portrait-review","observedAt":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
@@ -205,6 +253,20 @@ def self_test():
         def test_fixed_cases(self):
             self.assertEqual(len({x[0] for x in CASES}),3)
             self.assertEqual(WIDTH%64+HEIGHT%64,0)
+            self.assertEqual(image_name("comfy","fp16",1,"auto"),"comfy-fp16-1.png")
+            self.assertEqual(image_name("comfy","fp16",1,"cudnn-preferred"),"comfy-fp16-cudnn-preferred-1.png")
+        def test_header_detection(self):
+            with tempfile.TemporaryDirectory() as d:
+                p=Path(d)/"renamed.safetensors"
+                h={"model.diffusion_model.label_emb.0.0.weight":{"shape":[1280,2816]},
+                   "model.diffusion_model.input_blocks.0.0.weight":{"shape":[320,4,3,3]},
+                   "conditioner.embedders.0.test":{},"conditioner.embedders.1.test":{},"first_stage_model.test":{}}
+                b=json.dumps(h).encode();p.write_bytes(len(b).to_bytes(8,"little")+b)
+                self.assertTrue(sdxl_candidate(p))
+                h["model.diffusion_model.label_emb.0.0.weight"]["shape"]=[1280,2560]
+                b=json.dumps(h).encode();p.write_bytes(len(b).to_bytes(8,"little")+b)
+                self.assertFalse(sdxl_candidate(p))
+                p.write_bytes((2**40).to_bytes(8,"little"));self.assertFalse(sdxl_candidate(p))
         def test_blinded_review_integrity(self):
             with tempfile.TemporaryDirectory() as d:
                 root=Path(d);blind=root/"blind";blind.mkdir()
@@ -229,6 +291,10 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--comfy-root",type=Path,default=PORTABLE/"ComfyUI")
     p.add_argument("--checkpoint",type=Path)
+    p.add_argument("--checkpoint-dir",action="append",type=Path,default=[],help="Additional explicitly selected local model library")
+    p.add_argument("--attention",nargs="+",choices=["auto","cudnn-preferred"],default=["auto"])
+    p.add_argument("--backend",choices=["auto","cudnn-preferred"],default="auto",help=argparse.SUPPRESS)
+    p.add_argument("--preflight",action="store_true",help="Inspect checkpoint headers and write report without GPU work")
     p.add_argument("--auto-checkpoint",action="store_true",help="Select only a unique explicitly named local SDXL base checkpoint")
     p.add_argument("--out",type=Path)
     p.add_argument("--review-report",type=Path,help="Completed blind review CSV; use --out existing run directory")
@@ -248,20 +314,30 @@ def main():
         if not target.exists():write_json(target,result)
         print(json.dumps(result,indent=2));return 0
     root=a.comfy_root.resolve()
-    if not (root/"nodes.py").is_file():
-        p.error("Installed ComfyUI core not found; supply --comfy-root")
-    if a.list_checkpoints:
-        for path in checkpoints(root):
-            print(path)
-        return 0
-    if a.auto_checkpoint and not a.checkpoint:
-        exact={"sd_xl_base_1.0.safetensors","sdxl_base_1.0.safetensors","sdxl-base-1.0.safetensors"}
-        found=[x for x in checkpoints(root) if x.name.lower() in exact]
-        if len(found)!=1:
-            print("No uniquely named SDXL base; use --list-checkpoints and --checkpoint.",file=sys.stderr);return 2
-        a.checkpoint=found[0]
+    if not a.worker:
+        found=discover_checkpoints(root,a.checkpoint_dir)
+        candidates=[x for x in found if sdxl_candidate(x)]
+        chosen=a.checkpoint.resolve() if a.checkpoint else candidates[0] if len(candidates)==1 else None
+        state=("comfy-root-not-found" if not (root/"nodes.py").is_file() else
+               "checkpoint-not-found" if not found and not chosen else
+               "checkpoint-ambiguous" if chosen is None and len(candidates)>1 else
+               "checkpoint-not-sdxl" if chosen is None or not chosen.is_file() or not sdxl_candidate(chosen) else "ready")
+        HOME.mkdir(parents=True,exist_ok=True)
+        preflight={"schema":1,"kind":"portrait-preflight","observedAt":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+                   "state":state,"checkpointCount":len(found),"sdxlCandidates":len(candidates),"toolSha256":digest(Path(__file__))}
+        write_json(HOME/"portrait-preflight.json",preflight)
+        if a.list_checkpoints:
+            for x in found:print(("SDXL candidate: " if x in candidates else "Other: ")+str(x))
+            return 0
+        if a.preflight or state!="ready":
+            print(json.dumps(preflight,indent=2))
+            if state!="ready":print("Use --list-checkpoints and optionally --checkpoint-dir or --checkpoint. No weights downloaded.")
+            return 0 if state=="ready" else 2
+        if not a.checkpoint and not a.auto_checkpoint:p.error("Use --auto-checkpoint or explicitly select --checkpoint")
+        a.checkpoint=chosen
+    if not (root/"nodes.py").is_file():p.error("Installed ComfyUI core not found")
     if a.checkpoint is None or not a.checkpoint.is_file() or a.checkpoint.suffix.lower()!=".safetensors":
-        p.error("Specify an existing SDXL base .safetensors file from --list-checkpoints")
+        p.error("Specify an existing SDXL base .safetensors")
     if a.worker:
         try:
             row=worker(a)
@@ -288,7 +364,7 @@ def main():
     paths=helpers.candidates(HOME,Path.home(),str(root.parent/"python_embeded/python.exe"))
     write_json(out/"report.json",report)
     for label in a.environments:
-        for precision in ("fp16","bf16"):
+        for precision,backend in itertools.product(("fp16","bf16"),dict.fromkeys(a.attention)):
             exe=paths[label]
             ready,reason=helpers.gpu_idle()
             if exe is None:
@@ -297,12 +373,12 @@ def main():
                 row={"state":"blocked","reason":reason}
             else:
                 cmd=[str(exe),"-I",str(Path(__file__).resolve()),"--worker","--comfy-root",str(root),
-                     "--checkpoint",str(ck),"--out",str(out),"--label",label,"--precision",precision]
-                print("Running",label,precision,flush=True)
+                     "--checkpoint",str(ck),"--out",str(out),"--label",label,"--precision",precision,"--backend",backend]
+                print("Running",label,precision,backend,flush=True)
                 try:
                     result=subprocess.run(cmd,capture_output=True,text=True,errors="replace",timeout=1800,cwd=root)
                     # Full diagnostics retained only locally, never sent to reporting service.
-                    (out/f"{label}-{precision}.log").write_text(result.stdout+"\n"+result.stderr,encoding="utf-8")
+                    (out/f"{label}-{precision}-{backend}.log").write_text(result.stdout+"\n"+result.stderr,encoding="utf-8")
                     line=next((x[16:] for x in reversed(result.stdout.splitlines()) if x.startswith("REPUBLIC_RESULT ")),None)
                     row=json.loads(line) if line else {"state":"worker-failed"}
                     if result.returncode and row.get("state")=="complete":row={"state":"worker-failed"}
@@ -310,10 +386,10 @@ def main():
                     row={"state":"timeout"}
                 except (OSError,ValueError):
                     row={"state":"worker-failed"}
-            report["runs"].append({"environment":label,"precision":precision,**row})
+            report["runs"].append({"environment":label,"precision":precision,"attention":backend,**row})
             write_json(out/"report.json",report)
     # Produce a blinded review set with a separate private key. No automatic style approval.
-    images=sorted(out.glob("*.png"))
+    images=sorted(out/image_name(r["environment"],r["precision"],im["seed"],r["attention"]) for r in report["runs"] for im in r.get("images",[]))
     if images:
         import random,shutil
         blind=out/"blind";blind.mkdir()
