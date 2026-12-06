@@ -94,7 +94,10 @@ function intro(){const d=DR;if(!d||!d.P.length)return;const opts=introOpts(),ch=
  if(!dfFresh()){msg=dfSame()?"Time has passed or the law has changed since you analyzed this draft. Analyze it again before you introduce it, so the bill that is filed is the bill you reviewed.":"You changed the draft after analyzing it. Analyze it again before you introduce it, so the bill that is filed is the bill you reviewed.";DRC=0;return render()}
  if(d.bad.length&&!d.acc){msg="This draft has rejected provisions. Correct them, or accept the revised bill (without them) before you introduce it.";return render()}
  if(!canFile())return render();
- {const key=provSig(d.P),dup=G.bills.find(b=>(G.off==1||G.off==2?!!b.req:b.sp.id==0&&!b.req)&&b.ch==ch&&["committee","calendar","conference"].includes(b.st)&&provSig(b.p)==key);
-  if(dup){msg=`You already have “${dup.t}” moving through the ${CHN[ch]}: it is in ${dup.st=="committee"?"committee":"the floor queue"}. Amend that bill, or wait for a decision before filing the same provisions again.`;return render()}}
+ // one rule for every way a bill enters a chamber (NPC bills, reintroduction, drafting desk): an identical bill that is live there, as introduced or as amended,
+ // including one that has passed and waits for the executive, is refused with its name, whoever sponsors it. A dead, failed or enacted bill may be filed again.
+ {const dup=liveTwin(ch,d.P);
+  if(dup){const own=dup.sp.id==0&&!dup.req,where=dup.st=="committee"?"in committee":dup.st=="exec"?"on the executive's desk":dup.st=="conference"?"in conference":"in the floor queue";
+   msg=own?`You already have “${dup.t}” moving through the ${CHN[ch]}: it is ${where}. Amend that bill, or wait for a decision before filing the same provisions again.`:`“${dup.t}” (bill ${dup.id}) already does exactly this in the ${CHN[ch]}: it is ${where}. Amend that bill, or wait for a decision before filing the same provisions again.`;return render()}}
  G.fl=(G.fl||0)+1;const h=G.S[G.home],ex=G.off==1||G.off==2,me=G.me,ld=G.ld[ch],sid=ex?(ld.maj==me.p?ld.lead:ld.min):0,
   b=mkB(esc(d.title||autoTitle(d.txt||TXT))||"Custom Act",d.P,{id:sid,p:me.p},h,G.bid++);if(d.bad.length)b.drop=d.bad.map(x=>x.c);fileBill(b,ch,ex);if(DFID){G.drafts=(G.drafts||[]).filter(x=>x.id!=DFID);DFID=0}{const x=bx(bv(b,d.P));G.me.eff=G.me.eff||{};x.iss.forEach(k=>G.me.eff[k]=(G.me.eff[k]||0)+1)}DR=null;DRC=0;tab="Legislature";CHV=ch;render()}
