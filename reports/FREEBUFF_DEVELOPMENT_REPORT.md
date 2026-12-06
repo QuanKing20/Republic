@@ -632,3 +632,50 @@ profile of 11.7.
 **Still pending.** PR #51 (storage / long careers) is still open, so the post-merge re-verification cannot run. When it
 lands, on the merged tree: `npm test`, `node tools/perf-hash.js 120 OH R 5`, `node tools/perf-browser.js 200 OH D 42`;
 both branches touch `src/office.js`.
+
+### 11.9 Follow-up: what one "Analyze bill" costs the player
+
+The desk's Analyze button (`an()`, `src/sim.js`) makes three `proj` calls: the bill and its no-bill baseline at the
+central multiplier, then the bill at 0.6 and 1.5 for the uncertainty line of the bill impact panel ("if behavior responds
+weakly (×0.6) to strongly (×1.5), unemployment ends …"). Each call replays eight quarters of the real state; the baseline
+is shared through `pjBase`, so a click in a quarter where a hearing already ran is one baseline lookup and three bill
+replays, not six simulations.
+
+Node harness (OH/D/42), wall time around `an()` only, `render` stubbed, four-sentence draft:
+
+| Career age | First analyze in the quarter | Identical re-analyze | Title edited, same quarter |
+|---|---|---|---|
+| q1 | 11.7 ms | 5.8 ms | 4.1 ms |
+| q20 | 5.9 ms | 5.0 ms | 3.6 ms |
+| q100 | 5.3 ms | 4.7 ms | 4.7 ms |
+| q200 | 7.6 ms | 6.9 ms | 6.7 ms |
+| q400 | 13.6 ms | 11.2 ms | 11.6 ms |
+
+Only the q1 row is a genuinely cold baseline; at later checkpoints the quarter's hearings have already filled the cache,
+which is why q20 is faster than a fresh career. An eight-sentence draft (six provisions) at q399 takes
+22.2 / 12.4 / 10.9 / 14.7 / 11.8 / 11.9 ms over six runs (median 12.1 ms) and still makes exactly three `proj` calls.
+This machine is volatile (11.8's browser pass moved 15 % between arms): the same five runs at q400 later in the session
+measured 17.3–27.3 ms (median 19.7), so these figures are a range, not a constant.
+
+Chrome 158, `file://`, 1440×900, 200 quarters, 6,047 KB save, seed 42; click to painted = the block plus two animation
+frames:
+
+| Case | JavaScript | Click to painted (median) | Slowest of the runs |
+|---|---|---|---|
+| First analysis of a new career (cold baseline) | 23.2 ms | 26.6 ms | 26.6 ms |
+| Re-analyze, new career (5 runs) | 7.7 ms | 9.5 ms | 20.8 ms |
+| Re-analyze at q200 (5 runs) | 8.2 ms | 9.8 ms | 19.9 ms |
+| Eight-sentence draft, 7 provisions, q200 (5 runs) | 9.5 ms | 11.6 ms | 24.0 ms |
+
+No page errors. The worst case is about one and a half frames at 60 Hz, and only once per career; every later click is
+half a frame. Typing does not analyze, so the desk never runs this on input. No code was changed.
+
+Two shortcuts were measured and rejected. Dropping the baseline lookup on the two range calls (they read only `.B`):
+a q399 cache hit is `JSON.stringify` 0.435 ms + `JSON.parse` 0.220 ms = 0.66 ms for a 103 KB state, so the two lookups
+are ~1.3 ms of an 11 ms warm click, below a frame, at the price of a second calling convention for `proj`. A `.B` cache
+keyed on provision text and multiplier would save the three bill replays, but re-analyzing after an edit is already
+9.8 ms to painted, and a stale-`.B` hazard belongs to the same class 11.8 refused. The range itself is not removable: it
+is what the impact panel's uncertainty line reports.
+
+**Reproduce:** `node tools/perf-proj.js 400 OH D 42` now prints the drafting-desk timing beside the projection phases.
+PR #51 is still open (checked this session), so 11.8's post-merge re-verification remains pending.

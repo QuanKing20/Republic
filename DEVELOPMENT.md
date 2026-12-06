@@ -453,3 +453,9 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
   17.3–19.0 ms — the same as §11.3's post-change column; untouched `render` still moved 6 % between arms, so the
   cache's ~2 % gain is below the browser's noise floor. Gate on the head: OH/R/5 120 quarters and OH/D/42 200 quarters
   both `ok` with every checkpoint present. PR #51 is still open, so post-merge re-verification is pending.
+- **Drafting desk timed (no code change).** `an()` makes three `proj` calls (baseline + bill at the central multiplier,
+  then the bill at 0.6 and 1.5 for the uncertainty line); the two extra baselines are cache hits. Harness wall time
+  around `an()`: 11.7 ms cold at q1, 5.3–7.6 ms at q100–200, 13.6 ms at q400; median 12.1 ms for an eight-sentence
+  draft at q399 (a later run on a busier machine: 17.3–27.3 ms, median 19.7). Chrome 158, 200 quarters: 26.6 ms to painted on the one cold analysis of a new career, 9.5–11.6 ms
+  warm (slowest single run 24 ms). A baseline cache hit is 0.66 ms, so trimming the two unused baseline lookups would
+  save ~1.3 ms — rejected as sub-frame. `tools/perf-proj.js` now prints this timing beside the projection phases.

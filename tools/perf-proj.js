@@ -35,3 +35,8 @@ const phases = g.run(`(function(){const s=G.S[G.home];const c=o=>JSON.parse(JSON
  const sim=tm(()=>{const A=c(s),B=c(s);const n={...NATD(),u:s.u,h:s.h,aw:s.w};for(let i=0;i<8;i++){sched(A,i);sched(B,i);stepS(A,n);stepS(B,n)}});
  return {clonePair:clone,stringify:sig,simPair:sim,bytes:JSON.stringify(s).length}})()`);
 console.log("phases (ms/call):", phases);
+// Drafting desk: one Analyze click. The desk runs proj three times (baseline + bill at the central multiplier, then the
+// bill at 0.6 and 1.5 for the uncertainty line), so this is the player-visible cost of the whole analysis, render included.
+g.run("TTL='Perf Draft Act';TXT='Raise the minimum wage by $2. Spend $400 million on education. Raise the income tax by 0.5 points. In 2 years.';ICH='SH';DR=null;DRC=0;");
+const anMs = g.run(`(function(){const t=[];for(let i=0;i<5;i++){DRC=0;const a=__now();an();t.push(+((__now()-a).toFixed(1)))}return t})()`);
+console.log("analyze bill, 5 runs (ms):", anMs.join(" "), "| median", anMs.slice().sort((a, b) => a - b)[2]);
