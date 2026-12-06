@@ -6,18 +6,29 @@ const crypto=require("node:crypto");
 const MODELS=new Set(["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]);
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 function parse(args){
- const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided",publish:false,strategy:"career",actionProtocol:"legacy"};
+ const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided",publish:false,strategy:"career",actionProtocol:"legacy",expectRevision:null};
  for(const arg of args){
   if(arg==="--self-test"){o.selfTest=true;continue}
   if(arg==="--headed"){o.headed=true;continue}
   if(arg==="--publish"){o.publish=true;continue}
-  const m=/^--(model|steps|goal|setup|strategy|action-protocol)=(.+)$/.exec(arg);
+  const m=/^--(model|steps|goal|setup|strategy|action-protocol|expect-revision)=(.+)$/.exec(arg);
   if(!m)throw Error("Unknown option: "+arg);
-  o[m[1]==="action-protocol"?"actionProtocol":m[1]]=m[1]==="steps"?Number(m[2]):m[2];
+  o[m[1]==="action-protocol"?"actionProtocol":m[1]==="expect-revision"?"expectRevision":m[1]]=m[1]==="steps"?Number(m[2]):m[2];
  }
- if(!["legacy","choice"].includes(o.actionProtocol)||!["career","coverage"].includes(o.strategy)||!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, strategy, setup, step count (1-500), or goal");
+ if((o.expectRevision!==null&&!/^[a-f0-9]{40}$/.test(o.expectRevision))||!["legacy","choice"].includes(o.actionProtocol)||!["career","coverage"].includes(o.strategy)||!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, strategy, setup, step count (1-500), or goal");
  return o;
 }
+
+function requireExactRuntime(expected,root=ROOT,exec=cp.execFileSync){
+ if(typeof expected!=="string"||!/^[a-f0-9]{40}$/.test(expected))throw Error("An explicit --expect-revision=40-character SHA is required for a visual QA launch");
+ const git=args=>exec("git",args,{cwd:root,encoding:"utf8",windowsHide:true}).trim();
+ const head=git(["rev-parse","HEAD"]);
+ if(head!==expected)throw Error("Wrong game revision: expected "+expected+", found "+head);
+ const changes=git(["status","--porcelain","--untracked-files=all","--","index.html","src","assets","tools/qa/local-vision-playtest.js","tools/qa/local-vision-background.js","tools/qa/local-vision-report.js"]);
+ if(changes)throw Error("Game or vision runner has local changes; use a clean exact-revision worktree");
+ return head;
+}
+
 function action(a,ids){
  if(!a||!KINDS.includes(a.kind)||typeof a.reason!=="string"||a.reason.length>1500||typeof a.value!=="string"||a.value.length>3000||!Number.isInteger(a.id))throw Error("Malformed action");
  if(["click","fill","select","hover"].includes(a.kind)&&!ids.has(a.id))throw Error("Unknown current control");
@@ -301,6 +312,7 @@ async function guidedSetup(page,out,report,stopped){
  await page.screenshot({path:path.join(out,"setup-career.png")});
 }
 async function run(o){
+ const expectedHead=requireExactRuntime(o.expectRevision);
  console.log("Checking Playwright and local Ollama at 127.0.0.1:11434");
  const {chromium}=require("playwright");
  const info=await fetch("http://127.0.0.1:11434/api/tags",{signal:AbortSignal.timeout(5000)});
@@ -310,7 +322,7 @@ async function run(o){
  const stopFile=path.join(out,"STOP");const stop=new AbortController();
  const stopped=()=>stop.signal.aborted||fs.existsSync(stopFile);
  const monitor=setInterval(()=>{if(fs.existsSync(stopFile))stop.abort()},1000);monitor.unref();
- let host,browser,context;const history=[],errors=[],report={model:o.model,strategy:o.strategy,actionProtocol:o.actionProtocol,goal:o.goal,startedAt:new Date().toISOString(),history,errors,state:"running",revision:cp.execFileSync("git",["rev-parse","HEAD"],{cwd:ROOT,encoding:"utf8"}).trim()};
+ let host,browser,context;const history=[],errors=[],report={model:o.model,strategy:o.strategy,actionProtocol:o.actionProtocol,goal:o.goal,startedAt:new Date().toISOString(),history,errors,state:"running",revision:expectedHead};
  const save=()=>fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));
  let publishing=null,lastPublish=0;
  const queueReport=()=>{
@@ -417,7 +429,7 @@ async function run(o){
   if(report.state==="running")report.state="incomplete";
  }catch(e){report.state="error";report.failure=String(e);throw e}
  finally{
-  clearInterval(monitor);report.endedAt=new Date().toISOString();save();
+  clearInterval(monitor);try{requireExactRuntime(expectedHead)}catch(e){report.state="error";report.failure="QA runtime revision changed during run";console.error(e.message);process.exitCode=1}report.endedAt=new Date().toISOString();save();
   if(context)try{await context.tracing.stop({path:path.join(out,"trace.zip")})}catch(e){console.warn("Trace:",String(e))}
   if(browser)await browser.close();if(host)host.server.close();
   if(publishing)await publishing;
@@ -427,6 +439,16 @@ async function run(o){
 }
 function selfTest(){
  const assert=require("node:assert/strict");
+ const expected="a".repeat(40);
+ const gitStub=(head,changes)=>(_cmd,args)=>args[0]==="rev-parse"?head+"\n":changes+"\n";
+ assert.equal(requireExactRuntime(expected,"/unused",gitStub(expected,"")),expected);
+ assert.throws(()=>requireExactRuntime(null,"/unused",gitStub(expected,"")),/explicit/);
+ assert.throws(()=>requireExactRuntime(expected,"/unused",gitStub("b".repeat(40),"")),/Wrong game revision/);
+ assert.throws(()=>requireExactRuntime(expected,"/unused",gitStub(expected," M src/ui3.css")),/local changes/);
+ assert.throws(()=>requireExactRuntime(expected,"/unused",gitStub(expected,"?? assets/scenes/extra.webp")),/local changes/);
+ assert.throws(()=>parse(["--expect-revision=bad"]));
+ assert.equal(parse(["--expect-revision="+expected]).expectRevision,expected);
+ console.log("7 exact-runtime freshness checks passed (synthetic).");
  assert.equal(parse([]).steps,30);assert.equal(parse([]).headed,false);assert.equal(parse(["--headed"]).headed,true);assert.equal(parse(["--steps=1"]).steps,1);
  assert.throws(()=>parse(["--steps=0"]));assert.throws(()=>parse(["--model=cloud"]));
  const ids=new Set([3]),a={kind:"click",id:3,value:"",reason:"test"};
@@ -526,4 +548,4 @@ function selfTest(){
  console.log("65 local playtester validation and political assistance checks passed (includes 16 synthetic coverage checks).");
 }
 if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else run(o).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
-module.exports={parse,action,allowedPath,decodeReply,choiceProtocol,decodeChoiceReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices,observe,coverageFamily,coverageCounts,coverageRank,coverageHint};
+module.exports={parse,requireExactRuntime,action,allowedPath,decodeReply,choiceProtocol,decodeChoiceReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices,observe,coverageFamily,coverageCounts,coverageRank,coverageHint};
