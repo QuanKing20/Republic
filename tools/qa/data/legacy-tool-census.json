@@ -6,8 +6,8 @@
  "counts": {
   "needs-arguments": 2,
   "runs": 7,
-  "fixed-here": 1,
-  "stale-ui": 21
+  "fixed-here": 2,
+  "stale-ui": 20
  },
  "tools": [
   {
@@ -120,9 +120,9 @@
   },
   {
    "file": "tools/qa-m12.js",
-   "exit": 1,
-   "status": "stale-ui",
-   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "ported to the portrait-first wizard and the game's current tab order (key shortcuts now follow TABS); an assertion that could not fail was replaced; a page error now fails the run; passes 25 checks at 1440x900"
   },
   {
    "file": "tools/qa-m13.js",

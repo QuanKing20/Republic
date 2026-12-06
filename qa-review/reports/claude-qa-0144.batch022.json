@@ -1,0 +1,296 @@
+{
+ "packet": "claude-qa-0144",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "022",
+ "decisions": [
+  {
+   "key": "7674668c38761afb1aa34eb44373cfed84ddde6a12430ab9bd5ef0c39060cdbb",
+   "body": "c9051ce30575ea9baaeb758086d5e39019efdfe30384f7ad9651046de2293462",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "defect",
+   "evidence": "async () => { const b = await chromium.launch(), errs = [], p = await… - the whole career run: starts the Ohio citizen of seed 8, plays the open stories, declares at quarter 10 or later, runs the campaign, advances to the election and photographs ten milestones; now returns a failing exit when the win or a milestone is missing, on page errors and on thrown actions.",
+   "nextAction": "None: repaired in this branch. The election-night photograph read G.en.me (renamed G.en.pl) and was never taken; the run now fails on a lost win, a missing milestone, page errors or thrown sxDo/cdAsk actions, and its output names them. tests/qa-lab.test.js pins the field name and the failing exit.",
+   "status": "fixed"
+  },
+  {
+   "key": "3cacbd8cfbda92170c551fe63fadddedff47d1699f680539d948237831de477a",
+   "body": "e50e1a3abd28c96e49d7a9e35232f4bad4ff18836aa3a82a8a41b868a88d31a4",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.type() == \"error\" && errs.push(m.text()) - records console errors and uncaught page errors; they fail the run (new)."
+  },
+  {
+   "key": "eee4b9a148641cbcd44c99534aed5f5cf24de81a3f7e8085b795370919318fec",
+   "body": "23b6baf5a5b7fc961c289e95be185e272d02a39b3165140af63bad5987de5ec4",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => errs.push(e.message) - records console errors and uncaught page errors; they fail the run (new)."
+  },
+  {
+   "key": "5ee627bf501946eb052e17308cf2eb5eeefeee73ffa2cc55ba62585ab182b2bf",
+   "body": "d31b8232792f639fe408b91a6b5efdfc60d80223dd7ec1246de79dc62ee8a5a1",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async (n, full) => { await p.waitForTimeout(250); await p.screenshot({… - waits 250 ms and saves a screenshot named for the milestone into the output folder (the folder is created at start)."
+  },
+  {
+   "key": "92d379d231433a967828f836208a91eca91096bd7aa135214ec08453acd81129",
+   "body": "25fdf3ebc493acf20351d2aba825b2c8947b65ab4cac8f982959b89abb0626fa",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { newGame({ st: \"OH\", pt: \"D\", sd: 8, nm: \"Dana Whitfield\", ix:… - drives the game through its own function (() => { newGame({ st: \"OH\", pt: \"D\", sd: 8, nm: \"D…): no state is written except through the game's own code."
+  },
+  {
+   "key": "2b716a38e42e953a1aa63e6d876af658d02117e663d45f7cf0fdc763873741b2",
+   "body": "32a88689551743448fcabde1fdc244c2715c06737dd2defddcd3be745096d279",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { tab = \"Stories\"; render() } - drives the game through its own function (() => { tab = \"Stories\"; render() }): no state is written except through the game's own code."
+  },
+  {
+   "key": "235156fc524244c2c1e9636c17e5bb536cb44332def8ca96b0edb2b8e87c92a5",
+   "body": "54ed5209bdc50f75ce93ef8e92c2da151ae7d309e198f3e33beb35187a294407",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o.id - selection step of the story player: ids and lookups."
+  },
+  {
+   "key": "2bd3234e05898f7abdf94aedb5f96a82ff3018b05838d881eb5f3ef7ba54abd9",
+   "body": "b7780fc62f7c8c382a39ac4bfd6bc6d31444a80be2099f1abc5210bcaf342d54",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.pend - selection step of the story player: stories awaiting a decision."
+  },
+  {
+   "key": "65b233ce15d23e0fa61541563eeb70015312a791c4b7d6820f92483b7db4e8a1",
+   "body": "b95e731f7d81b79fc13504e92a3b6783f532c84e147e3ec4555ae41997e67b00",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "improvement",
+   "evidence": "PRI => { for (let r = 0; r < 3; r++) for (const id of sxOpen().filter(… - plays the open story asks by priority through the game's own sxDo (skipping locked options, ignore and go, and slot-costing options when no slot is left); a thrown error is now recorded.",
+   "nextAction": "None: an exception of sxDo is now recorded (window.__sw) and fails the run.",
+   "status": "fixed"
+  },
+  {
+   "key": "710cb391c4c96997c1e40ae0185b04d59066e8c556403991b830fa330e8d1fd3",
+   "body": "6c0a19fed7c3825ec0fc35a9138dc00d0eb54cff61fbec0339e132e96f61a0f6",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => ok.includes(x) - selection step of the story player: ids and lookups."
+  },
+  {
+   "key": "a2a8c227b263a2f80559d84599bf6da7313d67ac840ebb420d57875cf77dbbe9",
+   "body": "714a84427349f73a7e33ba0fb9338dbe406ce7e0741edd8a3dd80b59f26b6f07",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id == id - selection step of the story player: ids and lookups."
+  },
+  {
+   "key": "b1b538e5517fd67af424236764f09b2a62414d88a5285c0e18ba7a552805692a",
+   "body": "820d72dd21d3e7e43c1260a7f2a7b433b28b9bc0cc193fbb6e3ad7b6a3b064eb",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.id - selection step of the story player: ids and lookups."
+  },
+  {
+   "key": "d72e31781b6661c62a9e4c6812d9e73db085635553d8afd592018f9d9b9c3dc0",
+   "body": "fe852321137e700a7f1962ecc5733001e54951da228a40a54324c7906d450a12",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => p.evaluate(PRI => { for (let r = 0; r < 3; r++) for (const id of… - the story-playing step, see its body."
+  },
+  {
+   "key": "d9d4408582225a51ed0d25668365b1f968c29a5878e6c208019299a5987694f9",
+   "body": "1e59eeb0aa81426e939605d2db4bb288a2a1db823fe2546472029029fb638fe9",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !o.lock && o.id != \"ign\" && o.id != \"go\" - selection step of the story player: options that are not locked and are not ignore or go."
+  },
+  {
+   "key": "ea8135851e9c3f13caf0035f34fed4e138d87a66c4c347e5d14f4d569ee398eb",
+   "body": "f21c4267031e7cbddbe9c2bd2791009a2aba2379dfbdd91ca2308485ca79a4ee",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ off: G.off, run: G.run, camp: G.camp && !G.camp.dead ? G.camp… - page-side read of the career state: office, run kind, campaign phase, quarter and signatures (read-only)."
+  },
+  {
+   "key": "170ec26af15dcd39ca6f1a7c401ad15be9174c798a60b2fae193242428173533",
+   "body": "fe10e99712fc935a1872d3fa52af8bfa0fbcc2a13a669d4adc4b00ab4d411ab2",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { tab = \"Elections\"; render() } - drives the game through its own function (() => { tab = \"Elections\"; render() }): no state is written except through the game's own code."
+  },
+  {
+   "key": "8672f105e3b914a1a3978081f745b3a4d948a3c9ee801762aaf8d31c12ed4b3d",
+   "body": "ee155330ac2938be68b26a97709de61cb3e1183e02995f254e9a7a447afafaff",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { setRun(\"seat\") } - drives the game through its own function (() => { setRun(\"seat\") }): no state is written except through the game's own code."
+  },
+  {
+   "key": "8d9353abd24b1a90fd64aedae1067f00f1134be30688fb36183bb7a155b6e1db",
+   "body": "68f33578791c9159e53df7b5112ba2169f6f3caabdc2549aa1eb7d3250a4ddef",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { tab = \"Elections\"; try { cdAsk(\"seat\") } catch (e) { } render(… - opens the declaration prompt for the seat through the game's own cdAsk; a thrown error is now recorded.",
+   "nextAction": "None: an exception of cdAsk is now recorded and fails the run instead of being swallowed.",
+   "status": "fixed"
+  },
+  {
+   "key": "3ad77a36098b50a7b31ac7e908514b9101d3562e323b9469266b51f7015cce53",
+   "body": "859be64eaa5ce3157f3ca8cfa84b923f65f2bb7ec0192603d2cc373ba3fc704b",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { tab = \"Press\"; PWV = 1; render() } - drives the game through its own function (() => { tab = \"Press\"; PWV = 1; render() }): no state is written except through the game's own code."
+  },
+  {
+   "key": "620fbaa4ce75c42d6b0dac916f28cbd2ada450a57a9e5a34876fc697c92c726b",
+   "body": "fa27dd140ea568ae360db4ea2ce91bb778ea28d97d0c60b180322f3ae458660b",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { for (const f of [() => adBuy(\"rec\", 1), () => adBuy(\"rec\", 1),… - buys ads and field organisation, holds a town hall and prepares for a debate through the game's own functions; every exception is swallowed (OPEN: they should be counted).",
+   "nextAction": "Count the exceptions of adBuy, fieldBuy, outreach and prepDebate as sxDo's are, once it is known whether a refused purchase throws or only returns a message; today every exception here is swallowed.",
+   "status": "open"
+  },
+  {
+   "key": "7ca6f39a587411ef21c28763129570e1832b755f3c553ca09f78341c1dd0af1e",
+   "body": "ce7b00275fabea3fb1b3e666581821f58ef81c84822341fde80e068853e7e432",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => fieldBuy(1) - one campaign action called through the game's own function (part of the swallowed-exception loop, see the open improvement of the parent)."
+  },
+  {
+   "key": "d0e0ed748c0c70f0c9b804112e579c9b7b137cc54739f3f7cd8dcb90129d4b5e",
+   "body": "506bfb6ce697570d176758f90a7d3181605ee60e507987ee7a68abd6599ff340",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => adBuy(\"rec\", 1) - one campaign action called through the game's own function (part of the swallowed-exception loop, see the open improvement of the parent)."
+  },
+  {
+   "key": "e1d84d1b6420b5bbe6c6389353af7611d459072355bd0def178ab29657cfbad7",
+   "body": "c3d75bad7226b6a4a805ab80ada00d41bb34d779a607e7f618497fe9c353f502",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => outreach() - one campaign action called through the game's own function (part of the swallowed-exception loop, see the open improvement of the parent)."
+  },
+  {
+   "key": "e6737175a3c7492759ab80798b53f4b70cb0bc4bd4807867e2790e35b6f4ddfc",
+   "body": "fd5dd670de9c62a3966fb038db969a8c0a8ddb625144da4cdc1f46d5ddb7a2b8",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => prepDebate() - one campaign action called through the game's own function (part of the swallowed-exception loop, see the open improvement of the parent)."
+  },
+  {
+   "key": "0c4203f709ae6845d01c849664b46a53d7187f0d8cfe53849b97c2b0c5390d6b",
+   "body": "d24c785b9fa506b86e13155cf64b80643552151783d664b853d6cced96965721",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { tick(1) } - drives the game through its own function (() => { tick(1) }): no state is written except through the game's own code."
+  },
+  {
+   "key": "8d681805cc77c587f43e565681fdd4acc52c071357795096171c82845a831db1",
+   "body": "ee5f0597d03d4764f164aaf29f14462ee15675e5ce587621699e2bdcaa073217",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "defect",
+   "evidence": "() => ({ off: G.off, en: !!(G.en && !G.en.seen), you: !!(G.en && G.en.… - reads whether the election-night data is unseen and whether it is the player's own race; it asked for G.en.me, which the game stopped setting, so the player's night was never recognised (now G.en.pl; checked by the photograph 07-election-night.png).",
+   "nextAction": "None: repaired in this branch (G.en.pl).",
+   "status": "fixed"
+  },
+  {
+   "key": "8c21e579efa020507caafd3d6803fc68092993e180851e5dc293d2718892edd7",
+   "body": "5cbb82fe085953965e725e39f0385fb86df7ead14e9b6574ff7862bb326f90dc",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { enSkip(); enClose() } catch (e) { } } - drives the game through its own function (() => { try { enSkip(); enClose() } catch (e) { }…): no state is written except through the game's own code."
+  },
+  {
+   "key": "9fb884421138b8975ef4015d033754aef68379723a2627e3761c692a05f75c46",
+   "body": "910bfdd788ed9754bfb43e4ec32648742f4e6ffee3bcf6a4e7b63418e918d0dd",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => enSkip() - drives the game through its own function (() => enSkip()): no state is written except through the game's own code."
+  },
+  {
+   "key": "f1f942506e1809de92de6f05faad96962ea783cf6d523a746f742175a28bbb85",
+   "body": "ee8f13ee459af3311ae7902517168b94f7c420acef91bd9f065ceb160dc1d935",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ off: G.off }) - page-side read of the office after dismissing election night."
+  },
+  {
+   "key": "48878773edaab16a1594a076a3c7239b16242957c9144b8c94a99cdba790a653",
+   "body": "7d9ad8ebb3c6b8ab53df8d944cc37eb17c934958176c41ae3414a0b64f4da9ca",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { PWV = 0; tab = \"Office\"; G.en = null; render() } - drives the game through its own function (() => { PWV = 0; tab = \"Office\"; G.en = null; rend…): no state is written except through the game's own code."
+  },
+  {
+   "key": "07a39d38fb8c31a067577e479fc49c82afe93a9294d5e3082ed9f1b1387b1d11",
+   "body": "57fb0d389bfe800bc956626e7f0c71b4d8c5855039008a546b2121afd34aaa26",
+   "contextBlobs": [
+    "ea3aba19fcaa369510778691a939193b4899b6b3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => OFFN() - the held office's name for the final line."
+  }
+ ]
+}

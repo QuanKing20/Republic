@@ -240,6 +240,15 @@ test("portrait performance judge: a run that measured nothing, or never exercise
   const r3 = base(); r3.save.sameIdentity = false; assert.match(J(r3).join("|"), /lost its portrait identity/);
 });
 
+test("qa-career tool: it reads the field the game really sets on election night, fails on a missing milestone, and the overlay's folio is styled", () => {
+  const fs = require("node:fs"), tool = fs.readFileSync(require("node:path").join(__dirname, "../tools/qa-career.js"), "utf8"), career = fs.readFileSync(require("node:path").join(__dirname, "../src/career.js"), "utf8"), css = fs.readFileSync(require("node:path").join(__dirname, "../src/ui3.css"), "utf8");
+  assert.match(career, /en\.pl=mine/, "the game marks the player's own election night with en.pl");
+  assert.ok(!/G\.en\.me\b/.test(tool), "the tool must not read G.en.me (it was renamed; the election-night photo was silently never taken)");
+  assert.match(tool, /G\.en\.pl/);
+  assert.match(tool, /process\.exit\(1\)/, "the run fails instead of printing a clean line when a milestone or the win is missing");
+  assert.match(css, /\.night \.hero-folio\{display:flex;flex-direction:column/, "the election-night masthead folio is a stack, not one line of run-together text");
+});
+
 test("history: summaries compare by commit and report what appeared, resolved and changed", () => {
   const H = L("history"), mk = (by, qps) => ({ findings: by, perf: { qps, norm: qps }, strategies: {} });
   const d = H.diff(mk({ "a|x": { sev: "high", n: 1 }, "b|y": { sev: "low", n: 5 } }, 20), mk({ "b|y": { sev: "low", n: 5 }, "c|z": { sev: "medium", n: 1 } }, 15));

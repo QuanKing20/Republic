@@ -910,3 +910,9 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
+/* The election-night overlay is not inside .shell, so its masthead folio ("Current edition / Q4 2030 / Domestic affairs") ran together as one line of inline text. Same stack as in the page banners. */
+.night .hero-folio{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:104px;border-left:1px solid #9b845f;padding:5px 0 5px 9px}
+.night .hero-folio small{letter-spacing:.09em;color:#dec79b}
+.night .hero-folio strong{font:600 22px/1 var(--serif);color:#f0e4cf;overflow-wrap:anywhere}
+.night .hero-folio span{font-size:12px;color:#c8d2de}
