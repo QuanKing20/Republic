@@ -420,3 +420,29 @@ STY.spe={gap:6,once:0,title:s=>"Special election: "+(who(s.d.mid)?who(s.d.mid).n
   if(oid=="run"){if(!sxSlot())return false;const st=ooStand(),p=cl(.3+.025*o.org+.03*st.al+.002*fame()-.05*(me.lost||0),.1,.9),fit=(m.dl>0)==(me.p=="D");
    if(rnd()<p){d.run=1;chron(me,`Ran in the special election for ${m.nm}’s seat`);return`Party leaders backed you for the nomination${fit?"":"; the seat leans against your party, and everyone knows it"}. The election is in two quarters.`}d.run=-1;ooOrg(1);return"The party picked someone else. You offered to help."}
   if(oid=="back"){if(!sxSlot())return false;d.bk=1;ooOrg(2);CHALL.flatMap(members).filter(x=>!x.P&&x.p==me.p&&x.id!=m.id).slice(0,2).forEach(x=>remember(x,"help",2,"you worked the special election",0));return"You worked the phones and knocked doors for the nominee. Party colleagues noticed."}return""},auto:()=>"The nomination was decided without you."};
+
+
+// A law's recorded results can become a political story, not just a statistics page.
+// No invented economic impact or extra credit for the law itself: responses concern transparency and actual allies.
+SXC.audit=["#9b956d","laws","Policy follow-through"];
+function auditSnap(s){return (G.snap||[]).find(x=>x.id===s.d.bill)}
+function auditEvidence(e){return ["Inconclusive","Limited","Moderate","Stronger"][Math.max(0,Math.min(3,e?.ev?.n||0))]}
+STY.audit={
+ gap:4,once:0,
+ title:s=>"The record on "+(auditSnap(s)?.t||s.d.name),
+ scan(){if(G.off<0||sxOpen().some(s=>s.k==="audit"))return[];return (G.snap||[]).filter(s=>s.id!=null&&!s.auditOpened&&s.lg?.[6]&&G.n.q-s.q>=6&&G.n.q-s.q<12).slice(-2).map(s=>({key:"audit"+s.id,sc:G.home,w:2,cool:24,go:()=>STY.audit.mk(s)}))},
+ mk(a){if(a.auditOpened||!a.lg?.[6])return null;const ally=(a.vy||[]).map(id=>who(id)).find(m=>m&&!m.P&&chOf(m));const cast=ally?{p:{k:"p",id:ally.id}}:{};
+ const s=sxMake("audit",G.home,cast,{bill:a.id,name:a.t,first:null,second:null},a.t+" has reached its six-quarter review. Supporters want to know what has actually happened since enactment. The record includes implementation and evidence limitations.",{});s.t=STY.audit.title(s);a.auditOpened=1;sxLog(s,"The first substantial review has been recorded.");return s},
+ urgent:()=>false,
+ step(s){const a=auditSnap(s);if(!a){sxEnd(s,"The original review is no longer available.");return}if(s.stg===0&&a.lg?.[12]){sxStage(s,1);sxLog(s,"The twelve-quarter review is now available. "+(s.d.first?"Your earlier response: "+s.d.first+".":"You did not respond to the earlier review."));}else if(s.stg===1&&G.n.q-s.t0>=3)sxEnd(s,"The public review window ended. The law and recorded results remain in the record.");else if(G.n.q-a.q>16)sxEnd(s,"The review period has ended.");},
+ ask(s){const a=auditSnap(s),k=s.stg===0?6:12,e=a?.lg?.[k];if(!e||G.off<0||(s.stg===0?s.d.first:s.d.second))return null;
+ const ally=s.cast.p?who(s.cast.p.id):null,opts=[{id:"brief",l:"Publish a briefing that acknowledges the evidence limits"}];if(ally&&chOf(ally))opts.push({id:"meet",l:"Discuss the review with "+ally.nm+" (1 slot)"});if(s.stg===1)opts.push({id:"revise",l:"Review the law before drafting a possible revision"});opts.push({id:"ign",l:"Make no public response"});
+ return{t:k+"-quarter policy review",body:a.t+": "+auditEvidence(e)+" evidence. Adjusted unemployment "+sg(e.du)+" points; poverty "+sg(e.dp)+" points; housing cost-to-income "+sg(e.dh)+". These observations are not proof of causation.",why:"The legislation, its actual results and your handling of the evidence are separate parts of your record. Existing supporters may remember a consultation.",dl:2,opts}},
+ act(s,oid){const a=auditSnap(s),k=s.stg===0?6:12,e=a?.lg?.[k];if(!e)return false;const field=s.stg===0?"first":"second";if(s.d[field])return false;let result;
+ if(oid==="brief"){pub("integrity",.25,"You acknowledged the limits of the evidence on "+a.t);sxCover(s,"Public review of "+a.t,"The sponsor released a "+k+"-quarter briefing, describing the evidence as "+auditEvidence(e).toLowerCase()+" and acknowledging other possible causes.","","");result="Published a qualified briefing"}
+ else if(oid==="meet"){const m=s.cast.p&&who(s.cast.p.id);if(!m||!chOf(m)||G.cap<1)return false;G.cap--;remember(m,"met",1,"you consulted them about the recorded outcomes of "+a.t,a.id);result="Consulted "+m.nm+" about the review"}
+ else if(oid==="revise"&&s.stg===1){tab="Laws";result="Opened the enacted record to consider revisions"}
+ else if(oid==="ign")result="Made no public response";else return false;
+ s.d[field]=result;if(s.stg===1)sxEnd(s,"The follow-through review closed: "+result+".");return result;
+ },auto:s=>{const field=s.stg===0?"first":"second";s.d[field]="Let the review window pass";return s.d[field]}
+};

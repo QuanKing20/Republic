@@ -365,7 +365,9 @@ function trSlope(){const T=(G.tr||[]).slice(-8);if(T.length<4)return null;const 
 // the normal size of a quarter-to-quarter swing in each measure (standard deviation of changes), or null with fewer than six records
 function trNoise(){const T=G.tr||[];if(T.length<6)return null;const sd=f=>{const d=[];for(let i=1;i<T.length;i++)d.push(f(T[i])-f(T[i-1]));const m=d.reduce((a,b)=>a+b,0)/d.length;return Math.sqrt(d.reduce((a,b)=>a+(b-m)*(b-m),0)/d.length)};return{u:sd(x=>x.u),p:sd(x=>x.p),h:sd(x=>x.h)}}
 // what else was going on: how much of the law was in force, which other laws took effect in the same window, whether a national swing hit
-function lgContext(s,k){const h=h0(),L=(h.laws||[]).filter(l=>l.title==s.t).sort((a,b)=>Math.abs(a.q-s.q)-Math.abs(b.q-s.q))[0],c={impl:null,court:0,ov:[],shock:null};
+// Exact enacted record; legacy saves may match only an unambiguous title and enactment quarter.
+function policyLaw(s,h){if(s.state&&s.state!==G.home)return null;const ls=h.laws||[];if(s.lawRef!=null)return ls.find(l=>l.id===s.lawRef)||null;const matches=ls.filter(l=>l.q===s.q&&String(l.title).replace(/^\[Federal\]\s*/,"")===s.t);return matches.length===1?matches[0]:null}
+function lgContext(s,k){const h=h0(),L=policyLaw(s,h),c={impl:null,court:0,ov:[],shock:null};
  if(L){const it=L.items.filter(x=>x.p&&x.p.t!="repeal");if(it.length){c.impl=+(it.filter(x=>(x.start==null?L.q:x.start)<=s.q+k&&x.st!="void"&&x.st!="enj").length/it.length).toFixed(2);c.court=it.filter(x=>x.st=="enj"||x.st=="void").length}}
  c.ov=(h.laws||[]).filter(l=>l!==L&&l.st!="repealed"&&l.q>=s.q-1&&l.q<=s.q+k).map(l=>l.title.replace(/^\[Federal\]\s*/,(l.fed?"Federal: ":""))).slice(0,4);
  const sw=G.n.u-s.nu;if(Math.abs(sw)>=1.2)c.shock=+sw.toFixed(1);return c}
@@ -384,6 +386,7 @@ function lawLedger(s,k){const h=h0(),nat=G.n,o=othersAvg(),sl=s.pt,nz=trNoise(),
  if(R)e.bd={u:r2(R.u.b),p:r2(R.p.b),h:r2(R.h.b),r:r2(R.r.b),c:[0,1,2,3,4].map(c=>r2(R["c"+c].b))};else if(nz)e.bd={u:r2(1.5*nz.u*Math.sqrt(k)),p:r2(1.5*nz.p*Math.sqrt(k)),h:r2(1.5*nz.h*Math.sqrt(k))};
  const cx=lgContext(s,k);e.cx=cx;let sc=3;const why=[];if(cx.impl!=null&&cx.impl<1){sc--;why.push(`only ${Math.round(cx.impl*100)}% of its provisions were in force by then`)}if(cx.court){sc--;why.push("a court has blocked part of it")}if(cx.ov.length){sc-=cx.ov.length>=3?2:1;why.push(`${cx.ov.length} other law${cx.ov.length>1?"s":""} took effect in the same period (${cx.ov.slice(0,3).join(", ")})`)}if(cx.shock){sc--;why.push(`a national swing of ${Math.abs(cx.shock)} points in unemployment hit during this period`)}if(!pre){sc--;why.push("there is no record of the state’s trend before the law")}if(!R&&!nz){sc--;why.push("too little history to tell normal swings from effects")}if(k<6){sc--;why.push("it is early")}
  if(!R){sc=Math.min(sc,1);why.push("no baseline estimate was recorded for this law, so ordinary swings between states cannot be told from its effects")}
+ if(s.scope==="F"||policyLaw(s,h)?.fed){sc=Math.min(sc,1);why.push("a nationwide law affects the comparison states too; these comparisons cannot isolate its national effect")}
  e.ev={n:Math.max(0,sc),why};
  if(R){e.dr=r2(R.r.v);e.hq=[0,1,2,3,4].map(c=>+R["c"+c].v.toFixed(1))}
  else{if(s.fi){const n=fiNow();e.dr=+(((n.h-s.fi.h)-(n.o-s.fi.o))*100).toFixed(1)}if(s.hq){const n=hhNow();e.hq=n.h.map((v,c)=>+(100*((v/Math.max(1,s.hq.h[c]))/(n.o[c]/Math.max(1,s.hq.o[c]))-1)).toFixed(1))}}

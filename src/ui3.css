@@ -585,5 +585,16 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .case-history>b,.case-history>small{display:block;overflow-wrap:anywhere}
 .case-history>b{font:600 17px/1.4 var(--serif);margin:4px 0}
 .case-history p{margin:5px 0 0}
+.policy-outcome{margin:10px 0;padding:16px;border-left:3px solid var(--br)}
+.policy-outcome h3{font:600 20px/1.25 var(--serif);text-transform:none;letter-spacing:0;margin:5px 0;overflow-wrap:anywhere}
+.policy-checkpoints{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.policy-checkpoints span{padding:5px 8px;border:1px solid var(--br);border-radius:4px;font-size:12px}
+.policy-checkpoints .complete{color:var(--ok)}
+.policy-measures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.policy-measures>div{border-left:2px solid var(--br);padding-left:8px}
+.policy-measures small,.policy-measures b{display:block}
+.policy-measures b{font:600 22px var(--serif)}
+.policy-outcome details{margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:600px){.policy-measures{grid-template-columns:1fr}.policy-outcome{padding:12px}}
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
