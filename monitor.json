@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T15:32:51.318Z",
+  "observedAt": "2026-12-06T15:34:16.576Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 3583,
+    "freeRamMB": 4670,
     "load1": 0,
-    "cpuPct": 19
+    "cpuPct": 9
   },
   "sessions": {
     "active": 2,
@@ -41,7 +41,7 @@
       "behind": 89,
       "pushed": false,
       "active": true,
-      "lastActivity": "2026-12-06T15:32:44.387Z",
+      "lastActivity": "2026-12-06T15:34:09.880Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
@@ -282,28 +282,28 @@
       "agent": "Freebuff",
       "branch": "freebuff/local-agent-monitor",
       "detached": false,
-      "revision": "7ae21ced909c499fdcd7cd8ffe39690cec7d85b5",
+      "revision": "719f25d78cd8889b3782e6d13fc61f0e6e7f8114",
       "state": "available",
       "changes": 48,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
-        "subject": "Publish the monitor beside the v1 report instead of over it",
-        "at": "2026-12-06T09:32:44-06:00"
+        "subject": "Publish latest.json and monitor.json together, retiring the duplicate v1 watcher",
+        "at": "2026-12-06T09:34:09-06:00"
       },
       "ahead": 0,
       "behind": 0,
       "pushed": true,
       "active": true,
-      "lastActivity": "2026-12-06T15:32:44.387Z",
+      "lastActivity": "2026-12-06T15:34:09.880Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
-      "latestTask": "Publish the monitor beside the v1 report instead of over it",
+      "latestTask": "Publish latest.json and monitor.json together, retiring the duplicate v1 watcher",
       "blockers": [],
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 72,
+        "ramMB": 69,
         "floor": true
       },
       "pullRequest": {
