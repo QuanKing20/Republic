@@ -8,7 +8,7 @@ const why=(P,s)=>"Biggest factors: "+[...P].sort((a,b)=>Math.abs(b[1])-Math.abs(
 function autoTitle(txt){let t=String(txt||"").split(/[;\n]|\.(?!\d)/)[0].replace(/\s+/g," ").trim().replace(/^(\w+)\s+the (?:number|amount|level|levels) of /i,"$1 ");if(!t)return"";
  const m=t.match(/^(raise|increase|expand|cut|lower|reduce|eliminate|abolish)\s+(?:the\s+)?([a-z][a-z -]{2,30}?)(?:\s+(?:by|to|on|for|from|of|over|under|with|in)\b.*)?$/i);
  if(m){const up=/^(raise|increase|expand)$/i.test(m[1]),noun=m[2].trim().split(" ").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");t=`${noun} ${up?"Increase":"Reduction"} Act`;
-  if(typeof G!="undefined"&&G&&G.bills){const n=G.bills.filter(b=>b.sp&&b.sp.id==0&&String(b.t).replace(/ [IVX]+$/,"")==t).length;if(n)t+=" "+["","II","III","IV","V"][Math.min(n,4)]}return t}
+  if(typeof G!="undefined"&&G&&G.bills){const used=new Set(G.bills.filter(b=>b.sp&&b.sp.id==0).map(b=>String(b.t)));if(used.has(t)){const suffix=["","","II","III","IV","V","VI","VII","VIII","IX","X"];let n=2;while(used.has(t+" "+(suffix[n]||n)))n++;t+=" "+(suffix[n]||n)}}return t}
  const tc=w=>w.trim().split(" ").map(x=>x[0].toUpperCase()+x.slice(1)).join(" "),c=t.match(/^(?:create|establish|enact|adopt|impose|set up|set)\s+(?:a|an|the)?\s*([a-z][a-z -]{2,28}?)(?:\s+(?:of|at|by|to|on|for|from|over|under|with|in)\b.*)?$/i),sp=t.match(/^(?:spend|invest|allocate|appropriate)\b.*?\b(?:on|for|in)\s+(?:the\s+)?([a-z][a-z -]{2,28})$/i);
  if(c||sp)return(c?tc(c[1])+" Act":tc(sp[1])+" Funding Act");
  if(t.length>56){t=t.slice(0,56);const i=t.lastIndexOf(" ");if(i>24)t=t.slice(0,i);t=t.replace(/[\s,:–-]+$/,"")}return t[0].toUpperCase()+t.slice(1)}

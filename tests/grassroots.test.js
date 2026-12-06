@@ -8,8 +8,8 @@ function play(g) { for (let r = 0; r < 3; r++) for (const id of g.run("sxOpen().
 test("opinion: a private citizen has no job approval, only name identification", () => {
   const g = begin(); assert.equal(g.run("pwJob()"), false); assert.equal(g.run("pwTrue().job"), null);
   const h = g.run("pollWatchH()"); assert.match(h, /Not applicable/); assert.match(h, /Name identification/); assert.doesNotMatch(h, /NaN|undefined/);
-  g.run("render0()"); const bar = g.el("bar").innerHTML + g.el("app").innerHTML; assert.match(bar, /Name ID/); assert.doesNotMatch(bar, /Job Approval/);
-  const o = load(); o.run('newGame({st:"OH",pt:"D",sd:8,nm:"Sit",ix:-40,start:"office",pri:["edu"],se:"comp"})'); o.run("render0()"); assert.match(o.el("app").innerHTML, /Job Approval/);
+  g.run("render0()"); const bar = g.el("bar").innerHTML + g.el("app").innerHTML; assert.match(bar, /data-metric="nid"/); assert.match(bar, /Name recognition/); assert.doesNotMatch(bar, /data-metric="appr"/);
+  const o = load(); o.run('newGame({st:"OH",pt:"D",sd:8,nm:"Sit",ix:-40,start:"office",pri:["edu"],se:"comp"})'); o.run("render0()"); assert.match(o.el("app").innerHTML, /data-metric="appr"/); assert.match(o.el("app").innerHTML, /Job approval/);
 });
 test("opinion: name identification, favorability, job approval and ballot support are separate numbers", () => {
   const g = begin(); const t = g.run("pwTrue()"); assert.ok(t.nid > 0 && t.nid < 20); assert.ok(Math.abs(t.fav + t.unf + t.nev - 100) < 1e-6, "favorable + unfavorable + never heard = 100");
@@ -95,4 +95,41 @@ test("Poll Watch: polls are kept per race, and an independent faces a three-way 
   g.run("G.pw=[];pwRecord()"); const p = g.run("G.pw[0]"); assert.ok(p.rk && p.yr && p.sc && p.f.length == 3, "a poll records its race, year, constituency and field");
   g.run("G.pw.push({q:G.n.q+1,p:0,n:400,moe:4.9,nid:10,fav:5,unf:3,job:null,you:30,opp:30,und:20,k:'gov',rk:'gov|2030|Ohio|pre',yr:2030,ph:'pre',sc:'Ohio',f:[['A','D',30,1],['B','R',30]]})");
   assert.equal(g.run("pwAvg(x=>x.you)"), p.you, "the average uses only polls of the race being measured"); assert.match(g.run("pollWatchH()"), /Earlier polls of other races \(1\)/);
+});
+
+// The 200-action local playtest declared for the seat, then withdrew through the "Not running" card three times without
+// realising it had a filed campaign. The card and its confirmation now say what is being given up, and a declared
+// campaign has a control that actually opens the campaign tools instead of pointing at text further down the page.
+test("a filed campaign is withdrawn deliberately, and the card says what is lost", () => {
+  const g = begin(); g.run("G.me.gr.sig=100"); g.run("setRun('seat')");
+  assert.equal(g.run("G.run"), "seat"); assert.ok(g.run("G.camp&&!G.camp.dead"));
+  assert.match(g.run("cdView()"), /Withdraw from the race/);
+  assert.match(g.run("cdView()"), /Setting aside your filed campaign for the legislative seat/);
+  const why = g.run("consequences('none').join(' ')"); assert.match(why, /withdraw from the legislative seat race/i); assert.match(why, /not returned/i);
+  g.run("cdAsk('none')"); assert.match(g.run("cdView()"), /Withdraw and sit out/);
+  g.run("cdFile('none')"); assert.equal(g.run("G.run"), "none"); assert.equal(g.run("G.camp"), null);
+  assert.doesNotMatch(g.run("cdView()"), /Withdraw from the race/, "with no campaign there is nothing to withdraw from");
+});
+test("a declared candidate's race card opens the campaign, and names the primary when the seat is held by your own party", () => {
+  const g = begin(); g.run("G.me.gr.sig=100"); g.run("setRun('seat')");
+  const h = g.run("detailH('seat',NEXTY())");
+  assert.match(h, /Open the campaign/); assert.match(h, /First contest:/); assert.match(h, /held by a member of your own party/);
+  assert.match(g.run("vE()"), /id="campaign"/, "the campaign block the button scrolls to exists");
+});
+// A citizen who let the petition drive close without filing used to lose the authored offer permanently: g.ev.grd stayed set.
+test("the petition drive is offered again in a later cycle if it closed without a filing", () => {
+  const g = begin(); g.run("G.n.q=2;grTick()");
+  assert.ok(g.run("sxOpen().some(s=>s.k=='grd')"), "the drive opens before the filing deadline");
+  g.run("G.n.q=5"); g.run("sxOpen().filter(s=>s.k=='grd').forEach(s=>STY.grd.step(s))");
+  assert.equal(g.run("sxOpen().some(s=>s.k=='grd')"), false, "the closed drive is no longer open");
+  assert.equal(g.run("G.me.gr.ev.grd"), 0, "and it no longer blocks a later offer");
+  g.run("G.n.q=10;grTick()");
+  assert.ok(g.run("sxOpen().some(s=>s.k=='grd')"), "the next filing window offers it again");
+  g.run("G.me.gr.sig=100;G.n.q=11;grTick()");
+  assert.equal(g.run("sxOpen().filter(s=>s.k=='grd').length<=1"), true, "signatures already in hand are not asked for twice");
+});
+test("a waiting story is never described as nothing waiting on the citizen's front page", () => {
+  const g = begin();
+  assert.ok(g.run("sxOpen().some(s=>s.pend&&sxStatus(s).k=='decide')"));
+  const h = g.run("vCit()"); assert.match(h, /waiting on your desk/); assert.doesNotMatch(h, /Nothing is waiting/);
 });

@@ -10,15 +10,55 @@ function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=cl(-dl/40,-1,1),
 const hn=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x)};
 // the "uniform" wage a conservative reform returns to: the 2027 federal floor, kept in step with inflation, set as a level so a late-passing bill can never push wages below it
 const MWFLOOR=()=>Math.round(7.25*Math.pow(1.025,G.n.q/4)*4)/4;
+const STANDING=13; // the standing agenda: titles that existed before the wider reservoir below
 const BL=[["Minimum Wage Act",-.9,s=>s.mw<11*Math.pow(1.025,G.n.q/4)?1.3:-1.2,s=>[{t:"mw",d:1.5}]],["Wage Uniformity Act",.7,s=>s.mw>1.15*MWFLOOR()?.9:-1,s=>[{t:"mw",d:MWFLOOR()-s.mw,lvl:MWFLOOR()}]],["Taxpayer Relief Act",.8,s=>s.tx.inc>4?1:.4,s=>[{t:"tax",k:"inc",d:-.5}]],["Jobs Competitiveness Act",.7,s=>s.inv<1?1.4:.5,s=>[{t:"tax",k:"corp",d:-1}]],["Housing Supply Reform Act",.5,s=>s.h>5.5?1.5:.3,s=>[{t:"reg",d:-2}]],["Schools Investment Act",-.4,s=>s.sp.edu<s.b.edu*1.1?1:.3,s=>[{t:"sp",k:"edu",d:150},{t:"tax",k:"inc",d:.4}]],["Infrastructure Jobs Act",0,s=>s.u>5.5?1.5:.6,s=>[{t:"sp",k:"inf",d:120},{t:"tax",k:"sal",d:.25}]],["Family Support Act",-.7,s=>s.pov>12?1.4:.5,s=>[{t:"sp",k:"wel",d:150,means:1}]],["Affordable Homes Act",-.2,s=>s.h>5.8?1.5:.3,s=>[{t:"sp",k:"hou",d:80},{t:"reg",d:-1}]],["Health Access Act",-.6,s=>.7,s=>[{t:"sp",k:"hlt",d:160},{t:"tax",k:"prop",d:.1}]],["Property Tax Relief Act",.5,s=>s.tx.prop>1.1?.9:.2,s=>[{t:"tax",k:"prop",d:-.15}]],
- ["Safe Streets Act",.7,s=>.35+jxRise(s)*1.2,s=>[{t:"jus",k:"police",d:jb(s,"p",.14)},{t:"sent",cat:"v",m:1.2}]],["Justice Reinvestment Act",-.6,s=>.35+jxCrowdN(s)*1.4,s=>[{t:"jus",k:"prev",d:jb(s,"v",.5)},{t:"jus",k:"rehab",d:jb(s,"r",.4)},{t:"divert",cats:["d","p"]}]]];
+ ["Safe Streets Act",.7,s=>.35+jxRise(s)*1.2,s=>[{t:"jus",k:"police",d:jb(s,"p",.14)},{t:"sent",cat:"v",m:1.2}]],["Justice Reinvestment Act",-.6,s=>.35+jxCrowdN(s)*1.4,s=>[{t:"jus",k:"prev",d:jb(s,"v",.5)},{t:"jus",k:"rehab",d:jb(s,"r",.4)},{t:"divert",cats:["d","p"]}]],
+ // A wider agenda. Thirteen standing bills were exhausted within a few years - every title was either law, in force recently or
+ // identical to a bill already moving - so Congress and the legislatures went quiet. These are the same kinds of provision the
+ // text parser already understands, filed on their own judgment: a member proposes broadband when the district is behind, rent
+ // stabilization when rents are squeezing households, border and defense measures when tension is high. The need score is read
+ // from the real model, so the agenda follows conditions rather than a fixed rotation. The fifth element tags a bill "F"
+ // (federal only: immigration, defense and tariffs are federal powers) or "S" (state only); an untagged bill can be filed in either.
+ ["Rural Broadband Act",-.1,s=>s.u>5?1.05:.55,s=>[{t:"sp",k:"inf",d:60},{t:"tax",k:"sal",d:.15}]],
+ ["Community Schools Act",-.4,s=>s.sp.edu<s.b.edu*1.15?1.2:.4,s=>[{t:"sp",k:"edu",d:90}]],
+ ["Child Care Access Act",-.6,s=>s.pov>12?1.15:.5,s=>[{t:"sp",k:"wel",d:110}]],
+ ["Small Business Relief Act",.6,s=>s.inv<1.1?.95:.3,s=>[{t:"tax",k:"corp",d:-.6}]],
+ ["Sales Tax Relief Act",.5,s=>s.tx.sal>4?.95:.25,s=>[{t:"tax",k:"sal",d:-.3}]],
+ ["Rent Stabilization Act",-.6,s=>s.h>5.6?1.3:.25,s=>[{t:"rentcap",cap:5}]],
+ ["Public Housing Renewal Act",-.3,s=>s.h>5.5?1.2:.3,s=>[{t:"housing",units:9000,cost:150000,len:12}]],
+ ["Regulatory Relief Act",.7,()=>.45,s=>[{t:"reg",d:-1}]],
+ ["Border Security Act",.7,s=>{const f=G.fr||{};return cl(.35+((f.tn||38)-34)/40,.15,1.5)},s=>[{t:"defense",d:5},{t:"immig",d:-10}],"F"],
+ ["Defense Readiness Act",.5,s=>{const f=G.fr||{};return cl(1.3-(f.rd||50)/100*1.1,.15,1.3)},s=>[{t:"defense",d:8}],"F"],
+ ["Trade Enforcement Act",.6,s=>s.inv<1?.9:.4,s=>[{t:"tariff",d:5}],"F"],
+ ["Open Markets Act",-.3,()=>.3,s=>[{t:"tariff",d:-4}],"F"],
+ ["Legal Immigration Act",-.5,s=>s.u<4.5?1.1:.35,s=>[{t:"immig",d:15}],"F"]];
 const mkB=(t,p,sp,s,id)=>({id:id??G.bid++,t,p,sp:{id:sp.id,p:sp.p},i:bi(p),def:stat(s,p)/rev(s),dl:0});
 // a named politician files the bill their own beliefs favor (their strongest areas first), not just the one that matches their left-right number
 // ex: titles that may not be filed again yet (the same law is already in force or was enacted recently)
-function genBill(s,i,sp,ex,hard){let best,bs=-9,ba=-1;const mm=sp&&sp.id>0&&sp.ideo!==undefined&&typeof beliefTerm=="function"?sp:null;
- BL.forEach(c=>{if(ex&&ex.has(c[0]))return;let v,a=-1;if(mm){const bt=beliefTerm(mm,pvOf(c[3](s)));const nd=c[2](s);v=nd+1.3*bt[0]*(nd>.35?1:.35)+.35*gs();a=bt[0]>0?bt[1]:-1}else v=c[2](s)-1.3*Math.abs(i-c[1])+.35*gs();if(v>bs){bs=v;best=c;ba=a}});
- if(!best)return genBill(s,i,sp,hard);const b=mkB(best[0],best[3](s),sp,s);if(ba>=0)b.ag=ba;return b}
-function proj(s0,P,dl,title,fed,em){const A=JSON.parse(JSON.stringify(s0)),B=JSON.parse(JSON.stringify(s0)),n={...NATD(),u:s0.u,h:s0.h,aw:s0.w},nB={...n},Tq=i=>P.reduce((a,p)=>{if(p.t!="tariff")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t=="tariff"),Iq=i=>P.reduce((a,p)=>{if(p.t!="immig")return a;const st=p.dl??dl??0;return a+(i>=st?p.d:0)},0),TI=P.some(p=>p.t=="immig"),em0=EL.m;if(em)EL.m=em;
- for(const c of[A,B]){c.laws=c.laws||[];shiftLaws(c,-G.n.q)}
+function genBill(s,i,sp,ex,hard,lv){let best,bs=-9,ba=-1;const mm=sp&&sp.id>0&&sp.ideo!==undefined&&typeof beliefTerm==="function"?sp:null;
+ const score=c=>{let v,a=-1;if(mm){const bt=beliefTerm(mm,pvOf(c[3](s)));const nd=c[2](s);v=nd+1.3*bt[0]*(nd>.35?1:.35)+.35*gs();a=bt[0]>0?bt[1]:-1}else v=c[2](s)-1.3*Math.abs(i-c[1])+.35*gs();return[v,a]};
+ // The standing agenda keeps first claim: those thirteen titles are ranked first, and only they draw from the shared random
+ // stream, so widening the reservoir below does not shift any other part of the world.
+ for(let x=0;x<STANDING;x++){const c=BL[x];if(ex&&ex.has(c[0]))continue;const[v,a]=score(c);
+  if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;
+  if(v>bs){bs=v;best=c;ba=a}}
+ // every standing title is already in force or moving through this chamber: the chamber turns to the wider reservoir, which
+ // is filed on the same judgment (conditions first, beliefs second), so years of legislation no longer end in silence
+ if(!best)for(let x=0;x<BL.length;x++){const c=BL[x];if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;const[v,a]=score(c);if(v>bs){bs=v;best=c;ba=a}}
+ if(!best)return null;const b=mkB(best[0],best[3](s),sp,s);if(ba>=0)b.ag=ba;return b}
+// Every bill that reaches a hearing asks for a projection, and each call replays the same eight quarters for the
+// no-bill baseline. The baseline is kept for the state and quarter, validated against the full state text: if a law
+// was enacted, a ruling applied or a budget changed between two hearings the text differs and it is recomputed, so a
+// stale projection cannot be returned. The cache lives outside saved state and each hit is copied, so a caller
+// cannot change what the next one sees.
+const PJB=new WeakMap();
+function pjBase(s0,q,em){const sig=JSON.stringify(s0),hit=PJB.get(s0);if(hit&&hit.q===q&&hit.em===em&&hit.sig===sig)return JSON.parse(hit.json);
+ const A=JSON.parse(JSON.stringify(s0));A.laws=A.laws||[];shiftLaws(A,-q);
+ const n={...NATD(),u:s0.u,h:s0.h,aw:s0.w},em0=EL.m;if(em)EL.m=em;
+ try{for(let i=0;i<8;i++){sched(A,i);stepS(A,n)}}finally{EL.m=em0}
+ PJB.set(s0,{q,em,sig,json:JSON.stringify(A)});return A}
+function proj(s0,P,dl,title,fed,em){const A=pjBase(s0,G.n.q,em),B=JSON.parse(JSON.stringify(s0)),nB={...NATD(),u:s0.u,h:s0.h,aw:s0.w},Tq=i=>P.reduce((a,p)=>{if(p.t!="tariff")return a;const st=p.dl??dl??0,en=p.len!=null?st+p.len:p.until!=null?p.until:null;return a+(i>=st&&(en==null||i<en)?p.d:0)},0),T=P.some(p=>p.t=="tariff"),Iq=i=>P.reduce((a,p)=>{if(p.t!="immig")return a;const st=p.dl??dl??0;return a+(i>=st?p.d:0)},0),TI=P.some(p=>p.t=="immig");
+ B.laws=B.laws||[];shiftLaws(B,-G.n.q);
  if(P.length){const L=mkLaw(-1,title||"Proposed bill",P,0,dl);if(fed){L.fed=1;L.items.forEach(i=>i.fed=1)}B.laws.push(L)}
- try{for(let i=0;i<8;i++){sched(A,i);sched(B,i);if(T){nB.tf+=.35*(Tq(i)-nB.tf);nB.inf=2.5+.11*nB.tf;nB.gap=-.08*nB.tf}if(TI)nB.im=(nB.im||0)+.3*(Iq(i)-(nB.im||0));stepS(A,n);stepS(B,nB)}}finally{EL.m=em0}return{A,B}}
+ const em0=EL.m;if(em)EL.m=em;
+ try{for(let i=0;i<8;i++){sched(B,i);if(T){nB.tf+=.35*(Tq(i)-nB.tf);nB.inf=2.5+.11*nB.tf;nB.gap=-.08*nB.tf}if(TI)nB.im=(nB.im||0)+.3*(Iq(i)-(nB.im||0));stepS(B,nB)}}finally{EL.m=em0}return{A,B}}

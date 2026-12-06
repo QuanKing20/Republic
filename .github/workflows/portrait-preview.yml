@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: QuanKing20/Republic
           ref: 72995de41d5db7f90c80ed6cc0c6d617bfbf0cae
@@ -34,7 +34,7 @@ jobs:
             review-v6/batch-11
             review-v6/batch-12
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - name: Install browser
@@ -43,7 +43,7 @@ jobs:
         run: node tools/portraits_ai/prepare-preview.js art-preview-source
       - name: Execute in-game portrait review
         run: node tools/portraits_ai/preview-browser.js
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: portrait-in-game-preview

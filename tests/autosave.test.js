@@ -14,3 +14,10 @@ test("an interrupted advance still autosaves where it stopped", () => {
   g.run("var SAVES=0;const _sv=sv;sv=function(k,q){SAVES++;return _sv(k,q)};const _t=tick;let n=0;tick=function(s){if(++n==3)throw new Error('boom');return _t(s)}");
   assert.throws(() => g.run("nq(4)"), /boom/); assert.equal(g.run("SAVES"), 1, "the progress made is saved"); assert.equal(JSON.parse(g.run("localStorage.getItem('rpsA')")).G.n.q, g.run("G.n.q"));
 });
+
+
+test("IndexedDB load does not read an older slot while worker serialization is pending", async()=>{
+ const g=newGame("OH","D",5);g.run("render=function(){};SB.ready=true;SB.pending=1;var readCalls=0;SB.store={read:async()=>{readCalls++;return null}}");
+ const before=g.run("saveText()");assert.equal(await g.run("saveBrowserLoad('A')"),false);assert.equal(g.run("readCalls"),0);assert.equal(g.run("saveText()"),before);assert.match(g.run("SB.errors.A"),/still pending/);
+ g.run("SB.pending=0");assert.equal(await g.run("saveBrowserLoad('A')"),false);assert.equal(g.run("readCalls"),1);
+});

@@ -15,9 +15,9 @@ function jTpl(s){const J=s.jx||jxInit(s),m=x=>Math.max(1,Math.round(x));
 function jDraft(i){const s=G.S[G.home],t=jTpl(s)[i];TTL="";DFID=0;TXT="Title: "+t[1]+"\n"+t[2];tab="Draft";PRO=null;render()}
 const JLAW=["jus","prison","sent","mand","decrim","divert"];
 function jActive(s){const o=[];for(const L of s.laws)if(L.st!="repealed")for(const it of L.items)if(JLAW.includes(it.p.t)&&it.st!="ended"&&it.st!="void"){o.push([L.title,it]);break}return o}
-function vJust(){const s=G.S[G.home],J=s.jx;if(!J)return`<div class="c"><p class="m">The justice system fills in after your first quarter.</p></div>`;
+function vJust(){const s=G.S[G.home],J=s.jx;if(!J)return`<section class="economic-report institutional-report" aria-label="Justice report">${reportMastH("Public safety and justice",sn(G.home)+" · justice system")}<div class="c"><p class="m">The justice system fills in after your first quarter.</p></div></section>`;
  const T=[["st","Your state"],["cmp","Compare states"]];
- return`<div class="subnav">${T.map(t=>`<button class="${t[0]==JSUB?"on":""}" onclick="JSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(JSUB=="cmp"?jCmp():jMine(s,J))}
+ return`<section class="economic-report institutional-report" aria-label="Justice report">${reportMastH("Public safety and justice",sn(G.home)+" · "+(JSUB==="cmp"?"state comparison":"justice system"))}<div class="subnav">${T.map(t=>`<button class="${t[0]==JSUB?"on":""}" aria-pressed="${t[0]===JSUB}" onclick="JSUB='${t[0]}';render()">${t[1]}</button>`).join("")}</div>`+(JSUB=="cmp"?jCmp():jMine(s,J))+"</section>"}
 function jMine(s,J){const H=(J.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),inm=jsum(J.inm);
  const kp=[kpi("Violent crime",Math.round(J.O.v),"per 100,000 residents",J.O.v>J.V0*1.1?"bad":""),kpi("Property crime",Math.round(J.O.p),"per 100,000",J.O.p>J.P0*1.1?"bad":""),
   kpi("Prisons",Math.round(J.oc*100)+"% full",`${Math.round(inm).toLocaleString("en-US")} of ${Math.round(J.cap).toLocaleString("en-US")} beds`,J.oc>1.15?"bad":""),
@@ -26,7 +26,7 @@ function jMine(s,J){const H=(J.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.le
  const act=jActive(s),T=jTpl(s);
  return`<div class="kpis">${kp}</div><div class="cols"><div>
  <div class="c"><h3>${ic("gavel",14)} Briefing</h3><p>${esc(jxBrief(s))}</p><p class="m">${esc(jxWhy(s))}</p></div>
- <div class="c"><h3>${ic("chart",14)} Crime</h3>${lineChart([{n:"Violent crime per 100,000",c:EC[0],d:H.map(x=>x[0])},{n:"Property crime per 100,000 ÷ 5",c:EC[2],d:H.map(x=>x[1]/5)}],{labels:qs,title:"Crime rates"})}</div>
+ <div class="c"><h3>${ic("chart",14)} Crime</h3>${reportSeriesH([{label:"Violent crime",unit:"per 100,000 residents",color:EC[0],values:H.map(x=>x[0])},{label:"Property crime",unit:"per 100,000 residents",color:EC[2],values:H.map(x=>x[1])}],qs)}</div>
  <div class="c"><h3>${ic("office",14)} Prisons</h3>${lineChart([{n:"Prison population",c:EC[1],d:H.map(x=>x[3])},{n:"Beds (as built at the time)",c:EC[0],d:H.map(x=>x[8]!=null?x[8]:null)}],{labels:qs,title:"Prison population and beds"})}<p class="m">Prison numbers follow arrests, convictions and sentence length, not the crime rate alone, and they respond slowly: a sentence imposed today is still being served years from now.</p></div>
  </div><div>
  <div class="c"><h3>${ic("people",14)} Who runs it</h3>${jInst(s,J)}</div>

@@ -1,0 +1,99 @@
+"use strict";
+// Opt-in browser integration candidate. The ordinary game remains on its existing
+// synchronous storage backend until the exact offline/hosted UI tests and migration
+// gates pass. Start with index.html?storage=idb; never deletes old localStorage slots.
+const SB={enabled:typeof location!=="undefined"&&new URLSearchParams(location.search).get("storage")==="idb",store:null,metas:Object.create(null),errors:Object.create(null),busy:"",pending:0,ready:false,latest:Object.create(null),seq:0};
+function saveBrowserBusyH(){return '<div class="mn"><div class="pane" role="status" aria-live="polite"><h2>'+esc(SB.busy)+'</h2><p>Waiting for browser storage. Do not close this tab.</p></div></div>'}
+function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=SB.pending;
+ return '<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}
+function saveBrowserRemember(k,record){SB.metas[k]=record?saveMetaFrom(record.text,record.meta):null}
+async function saveBrowserInit(){
+ if(!SB.enabled)return;
+ SB.busy="Reading saved careers";render();
+ try{
+  let legacy=null;try{legacy=globalThis.localStorage}catch(e){}
+  SB.store=RepublicSaveStore.create({idb:globalThis.indexedDB,legacy,decodeLegacy:unpackText});
+  await Promise.all(["A","1","2","3"].map(async k=>{try{saveBrowserRemember(k,await SB.store.read(k))}catch(e){SB.metas[k]={bad:1};SB.errors[k]="Storage could not be read. Your previous data has not been overwritten."}}));
+ }catch(e){for(const k of ["A","1","2","3"]){SB.metas[k]={bad:1};SB.errors[k]="Storage is unavailable."}}
+ finally{SB.ready=true;SB.busy="";render()}
+ window.addEventListener("beforeunload",e=>{if(SB.pending){e.preventDefault();e.returnValue=""}});
+}
+// Hosted opt-in only. Offline/file URLs keep the original synchronous serializer.
+// A worker failure is a failed save, never a delayed snapshot of newer game state.
+let SBWorker=null,SBWorkerId=0,SBWorkerPending=new Map(),SBWriteTail=Promise.resolve();
+function saveWorkerEnabled(){return typeof location!=="undefined"&&/^https?:$/.test(location.protocol)&&new URLSearchParams(location.search).get("saveworker")==="1"&&typeof Worker==="function"}
+function saveWorkerReset(w,err){if(SBWorker===w)SBWorker=null;try{w.terminate()}catch(e){}for(const [id,p] of SBWorkerPending){if(p.worker===w){clearTimeout(p.timer);SBWorkerPending.delete(id);p.reject(err)}}}
+function saveWorkerSnapshot(){
+ if(!saveWorkerEnabled())return Promise.resolve(saveText());
+ let w=SBWorker;
+ if(!w){
+  try{w=new Worker("src/save-worker.js")}catch(e){return Promise.resolve(saveText())}
+  SBWorker=w;
+  w.onmessage=e=>{const p=SBWorkerPending.get(e.data?.id);if(!p||p.worker!==w)return;clearTimeout(p.timer);SBWorkerPending.delete(e.data.id);if(typeof e.data.text==="string"&&e.data.text.length)p.resolve(e.data.text);else p.reject(Error("Snapshot serialization failed"))};
+  w.onerror=()=>saveWorkerReset(w,Error("Snapshot worker failed"));
+  w.onmessageerror=()=>saveWorkerReset(w,Error("Snapshot response could not be decoded"));
+ }
+ const id=++SBWorkerId;
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>saveWorkerReset(w,Error("Snapshot worker timed out")),30000);
+  SBWorkerPending.set(id,{worker:w,resolve,reject,timer});
+  try{w.postMessage({id,snapshot:{app:"republic",v:SAVE_VER,G,R}})}
+  catch(e){clearTimeout(timer);SBWorkerPending.delete(id);try{resolve(saveText())}catch(err){reject(err)}}
+ });
+}
+function saveBrowserCommit(k,meta){
+ // Capture the snapshot now, but serialize/commit in request order. Never let a
+ // fallback or a failed write allow a newer slot to be replaced by an old snapshot.
+ const raw=saveWorkerSnapshot();raw.catch(()=>{});
+ const p=SBWriteTail.then(async()=>SB.store.write(k,await raw,meta));
+ SBWriteTail=p.catch(()=>{});
+ return p;
+}
+async function saveBrowserWrite(k,q){
+ k=String(k);
+ if(!G||!SB.ready||!SB.store||!["A","1","2","3"].includes(k)){if(G&&["A","1","2","3"].includes(k))SB.errors[k]="Storage is unavailable; current career kept.";return false}
+ const career=G,request=++SB.seq;SB.latest[k]=request;SB.pending++;
+ try{
+  const meta=JSON.parse(JSON.stringify(metaOf()));
+  if(saveWorkerEnabled())await saveBrowserCommit(k,meta);
+  else await SB.store.write(k,saveText(),meta);
+  SB.metas[k]=meta;
+  if(SB.latest[k]===request){delete SB.errors[k];if(k==="A"&&career===G){SVWARN=0;SVFAIL=""}if(!q&&career===G)msg="Saved to slot "+k+"."}
+  return true;
+ }catch(e){
+  if(SB.latest[k]===request){const reason="Save failed. The previous committed save is preserved. Export the current career or retry.";SB.errors[k]=reason;if(k==="A"&&career===G){SVWARN=1;SVFAIL=reason}if(!q&&career===G)msg=reason}
+  return false;
+ }finally{SB.pending--;if(!SB.busy)render()}
+}
+async function saveBrowserLoad(k){
+ k=String(k);if(SB.busy||!SB.ready||!SB.store)return false;
+ // A worker can still be serializing a save which has not entered the IDB queue.
+ // Do not read the previous committed snapshot while that newer save is pending.
+ if(SB.pending){SB.errors[k]="A save is still pending. Retry loading when pending writes finish.";render();return false}
+ SB.busy="Loading career";render();
+ try{
+  const record=await SB.store.read(k);
+  if(!record){SB.metas[k]=null;SB.errors[k]="That slot is empty.";return false}
+  if(!loadText(record.text)){SB.errors[k]="That save could not be read; your current career is untouched.";return false}
+  saveBrowserRemember(k,record);delete SB.errors[k];MN.on=0;tab="Office";PRO=null;MNU=0;msg="Loaded "+(k==="A"?"autosave":"slot "+k)+".";return true;
+ }catch(e){SB.errors[k]="Storage could not be read; no older save was silently substituted.";return false}
+ finally{SB.busy="";render()}
+}
+async function saveBrowserThenProceed(k){
+ if(SB.busy)return false;
+ SB.busy="Saving before replacing career";render();
+ let ok=false;
+ try{ok=await saveBrowserWrite(k,1)}
+ finally{SB.busy="";render()}
+ if(ok)proceed();
+ return ok;
+}
+async function saveBrowserExit(){
+ if(SB.busy)return false;
+ if(!G){MN.on=1;MN.v="bye";render();return true}
+ SB.busy="Saving career before exit";render();
+ try{
+  if(!await saveBrowserWrite("A",1)){MN.on=1;MN.v="main";return false}
+  G=null;MN.on=1;MN.v="bye";return true;
+ }finally{SB.busy="";render()}
+}

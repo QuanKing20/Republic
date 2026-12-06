@@ -1,0 +1,65 @@
+name: qa-parallel-experiment
+# Opt-in until measured against the existing full QA. No existing gate removed.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  careers:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'parallel-qa'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Execute assigned cases
+        run: node tools/qa/qa.js full --career-shard=${{ matrix.shard }}/4 --jobs=3 --no-gpu-check --out=qa-report/parallel
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: qa-careers-${{ matrix.shard }}
+          path: qa-report/parallel/jobs/*.json
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: careers
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Verify partition and strict assembly contract
+        run: node --test tests/qa-shards.test.js
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: qa-careers-*
+          path: qa-report/parallel/jobs
+          merge-multiple: true
+      - name: Install browser
+        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Assemble complete report and execute remaining full QA stages
+        run: node tools/qa/qa.js full --resume --require-resume --jobs=3 --gui --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/parallel
+      - name: Add summary
+        if: always()
+        run: test -f qa-report/parallel/REPORT.md && head -c 60000 qa-report/parallel/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: parallel-full-report
+          path: |
+            qa-report/parallel/REPORT.md
+            qa-report/parallel/report.json
+            qa-report/parallel/report.html
+            qa-report/parallel/screens/*.png
+          retention-days: 14

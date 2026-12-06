@@ -14,11 +14,19 @@ function enthrone(w,now){/* by identity first, then by id: a copy of the person 
 function prunePool(){const p=pool(),keep=m=>(m.hi||0)>=2||m.now||(m.mem||[]).some(e=>Math.abs(e.w)>1)||m.rv;for(const id in p){const m=p[id];if(m.out&&m.out.q<G.n.q-28&&!keep(m)){m.mem=[];m.pz=1;if(m.car&&m.car.length>3)m.car=m.car.slice(-3)}} // people keep one id for life: long-retired ones are shrunk, never deleted
  IX=null;CHALL.forEach(c=>members(c).forEach(m=>{if(m.fd!=null&&!who(m.fd))delete m.fd}))}
 const former=()=>Object.values(pool()).filter(m=>m.out&&!m.now&&m.out.how!="candidate"&&m.out.how!="outsider").sort((a,b)=>(b.hi||0)-(a.hi||0)||b.out.q-a.out.q);
-let CBC={g:null,k:"",v:null};
-// the former officeholders who want a seat back, best first. Built once per quarter and race kind (the election code asks hundreds of times); the checks that change within the quarter are applied on every call.
-function comebacks(p,ch,st){const pl=pool(),k=G.n.q+"|"+Object.keys(pl).length+"|"+p+"|"+ch+"|"+st;
- if(CBC.g!==G||CBC.k!==k)CBC={g:G,k,v:Object.values(pl).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==FEDQ(ch)&&(!FEDQ(ch)||m.st==st)&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id)};
- return CBC.v.filter(m=>m.out&&!m.now&&m.mv!=Y0())}
+// The former officeholders who want a seat back, best first. The scan of the whole pool (thousands of people late in a career) is kept for the quarter and
+// race kind, because the election code asks for the same list hundreds of times while a race runs. It is keyed by the quarter alone: someone who retires
+// later in the same quarter cannot pass `out.q < q - 1`, and a person taken back into office is dropped by the live checks below.
+let CBCQ=-1,CBCM=new Map();
+const cbcReset=()=>{CBCQ=-1;CBCM=new Map()};
+// A federal race looks at the former officials of its own state, so the pool is scanned once per party and chamber into one base list,
+// and each state's race reads that list. State chambers do not test the state at all (the existing rule), so they share one list.
+function comebacks(p,ch,st){if(CBCQ!==G.n.q||(CBCM.g&&CBCM.g!==G)){CBCQ=G.n.q;CBCM=new Map();CBCM.g=G}
+ const fed=FEDQ(ch),k=p+"|"+ch+"|"+(fed?st:"*");let v=CBCM.get(k);
+ if(!v){const bk=p+"|"+ch+"|#";let base=CBCM.get(bk);
+  if(!base){base=Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==fed&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id);CBCM.set(bk,base)}
+  v=fed?base.filter(m=>m.st==st):base;CBCM.set(k,v)}
+ return v.filter(m=>m.out&&!m.now&&m.mv!=Y0())}
 const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+m.amb*.5+(m.cash||30)/100+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
 // ---- NPC chamber elections: incumbents retire, face named challengers (some are comebacks), open seats are decided in primaries
 function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",ex=mdChallenger(ch,p,m);if(ex){ex.w.cq=Y0();return ex}const cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}
@@ -28,8 +36,9 @@ function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out,home=s.st
  const cb=comebacks(p,ch,s.st);if(cb.length&&rnd()<.3){cb[0].q=.45+cb[0].amb*.4;c.push({w:cb[0],back:1})}
  c.push({w:freshFor(ch,s.dl,p)});if(rnd()<.5)c.push({w:freshFor(ch,s.dl,p)});
  return c.map(x=>[x,primScore(x.w,p)]).sort((a,b)=>b[1]-a[1])[0][0]}
-function seatIn(M,i,w,s,ch){const o=w.w;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0)L[j]=heir(o,w.from.ch);chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
- if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`)}
+// A promotion creates a vacancy in the source chamber too. Refresh that chamber once after the move.
+function seatIn(M,i,w,s,ch){const o=w.w;let vacated=null;if(w.from){const L=members(w.from.ch),j=L.indexOf(o);if(j>=0){L[j]=heir(o,w.from.ch);vacated=w.from.ch}chron(o,`Moved up from the ${CHN[w.from.ch]}`)}
+ if(pool()[o.id])reinstate(o);o.mv=Y0();M[i]=noUndef(Object.assign(o,s));IX=null;chron(o,w.back?`Comeback: won the ${CHN[ch]} seat`:`Elected to the ${CHN[ch]}`);if(vacated&&vacated!==ch)organize(vacated)}
 function chamberRace(ch,mood,ps,filt){const M=members(ch),t={D:0,R:0},ev=[];let ret=0,def=0,back=0,up=0;
  for(let i=0;i<M.length;i++){const m=M[i];if(m.P||(filt&&!filt(m)))continue;const d=m.p=="D",s={st:m.st,dist:m.dist,cls:m.cls,dl:m.dl},mo=mood(m),pr=mdRetire(m),lead=G.ld[ch]&&(G.ld[ch].lead==m.id||G.ld[ch].min==m.id);
   if(rnd()<pr){const a=nominee(ch,"D",s,m),b=nominee(ch,"R",s,m),x=vs({dl:s.dl,ci:a.w.ideo,oi:b.w.ideo,mood:mo,ps,sD:a.w.cash||30,sR:b.w.cash||30,ex:[]}),w=x.sh>50?a:b;
@@ -84,7 +93,7 @@ function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&
  while(generate&&l.length<2){const o=Object.assign(nmem(k=="gov"?G.S[G.home].lean:0,p),{yrs:3+Math.floor(rnd()*8),hi:k=="pres"?2:0,amb:.6+rnd()*.35,out:{q:G.n.q-8,how:"outsider"},lv:"USS",st:k=="pres"?pick(Object.keys(G.S).filter(s=>s!=G.home)):undefined,q:.4+rnd()*.5});
   o.job=k=="pres"?pick(["governor of "+(o.st||"Texas"),"senator from "+(o.st||"Ohio"),"former cabinet secretary","billionaire businessperson","big-city mayor"]):pick(["mayor of "+pick([TOWN(),TOWN()]),"county executive","business owner","state attorney"]);pool()[o.id]=o;l.push(o)}
  return l}
-function campInit(){G.pool=G.pool||{};G.hq=G.hq||{mgr:0,pol:0,fld:0,com:0};G.cid=G.cid||0;
+function campInit(){G.pool=G.pool||{};G.hq=G.hq||{mgr:0,pol:0,fld:0,com:0};G.cid=G.cid||0;cbcReset();
  for(const k of["gov","prs"]){const e=G[k];if(e&&!e.P&&!e.id){const n=Object.assign(nmem(0,e.p),{nm:e.nm,ideo:e.ideo,int:e.int,now:k=="gov"?"Governor":"President",yrs:2+Math.floor(rnd()*6),tm:1,amb:.55+rnd()*.4,hi:k=="gov"?2:3});G.pool[n.id]=n;G[k]=n}else if(e&&e.id&&!e.P){if(G.pool[e.id])G[k]=G.pool[e.id];else G.pool[e.id]=e}}
  G.me.eff=G.me.eff||{};G.me.acc=G.me.acc||[];IX=null;const f=x=>x?(x.id===0?G.me:who(x.id)||x):x,rb=C=>{C.seat=f(C.seat);for(const p of['D','R'])C.hop[p]=C.hop[p].map(f);C.nom.D=f(C.nom.D);C.nom.R=f(C.nom.R);C.ind=f(C.ind)};if(G.camp)rb(G.camp);if(G.cst)for(const k in G.cst)rb(G.cst[k]);const r=G.me.crew&&G.me.crew.riv;if(r&&r.m)r.m=f(r.m)}
 
