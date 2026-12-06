@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T15:24:37.734Z",
+  "observedAt": "2026-12-06T15:25:26.343Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 4800,
+    "freeRamMB": 4790,
     "load1": 0,
-    "cpuPct": 17
+    "cpuPct": 7
   },
   "sessions": {
     "active": 2,
@@ -306,9 +306,12 @@
         "ramMB": 72,
         "floor": true
       },
-      "pullRequest": null
+      "pullRequest": {
+        "number": 108,
+        "title": "Local agent: discover worktrees and report both agent sessions"
+      }
     }
   ],
   "resourcesState": "available",
-  "publishReason": "first"
+  "publishReason": "change"
 }
