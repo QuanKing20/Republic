@@ -55,7 +55,13 @@ function runGate({ g, base = 0, quarters = 200, marks = MARKS, actions = true })
         catch (e) { actionErrors.push({ q: base + i, id: it.id, option: it.opt, message: errText(e) }); }
       }
     }
-    try { g.run("tick(1);if(G.en)G.en.seen=1"); }
+    try {
+      const before=g.run("G.n.q");
+      if(before!==base+played)throw Error(`unexpected starting quarter ${before}; expected ${base+played}`);
+      g.run("tick(1);if(G.en)G.en.seen=1");
+      const after=g.run("G.n.q");
+      if(after!==before+1)throw Error(`tick returned without advancing exactly one quarter: ${before} -> ${after}`);
+    }
     catch (e) { tickError = { q: base + i, message: errText(e) }; break; }
     played++;
     const q = base + played;
