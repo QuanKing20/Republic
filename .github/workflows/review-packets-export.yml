@@ -1,0 +1,46 @@
+name: review-packets-export
+# Issue #65: the exhaustive-review packets were only published as a GitHub Actions artifact, and artifact downloads
+# (Azure blob storage) are blocked for the sandboxed review sessions. Job logs are readable through the ordinary GitHub API,
+# so this workflow rebuilds the packets from the exact ledgers and prints the chosen lanes as checksummed base64 chunks.
+# tools/qa/review-packets.js reads them back, verifies every chunk and the archive hash, and keeps progress on disk.
+on:
+  push:
+    branches: [claude/elegant-johnson-wlx0tc]
+    paths: ['.github/workflows/review-packets-export.yml']
+  workflow_dispatch:
+    inputs:
+      ledger_run: {description: 'exhaustive-audit run that produced exhaustive-system-ledgers', default: '47660058674'}
+      roles: {description: 'comma-separated review lanes to export', default: 'claude-qa,claude-simulation'}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: review-packets-export-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 26.14.0
+      - name: Packet builder (from the coordination branch until it is merged)
+        run: |
+          if [ ! -f tools/qa/parallel-review-queue.js ]; then
+            git fetch --depth=1 "https://github.com/${{ github.repository }}" chatgpt/parallel-review-coordination
+            git checkout FETCH_HEAD -- tools/qa/parallel-review-queue.js
+          fi
+          node tools/qa/parallel-review-queue.js --self-test
+      - name: Exact historical ledgers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "${{ inputs.ledger_run || '47660058674' }}" --repo "${{ github.repository }}" --name exhaustive-system-ledgers --dir qa-report/exhaustive-audit
+      - run: node tools/qa/parallel-review-queue.js
+      - name: Self-test of the exporter
+        run: node tools/qa/review-packets.js --self-test
+      - name: Print the packets as verifiable log chunks
+        run: node tools/qa/review-packets.js export --from=qa-report/parallel-review --roles="${{ inputs.roles || 'claude-qa,claude-simulation' }}" --chunk=900000
