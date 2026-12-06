@@ -48,10 +48,14 @@ function run(spec) {
   const bot = new Bot({ st: spec.st, pt: spec.pt, sd: spec.sd, start: S.start, se: S.se || "comp" }, { label: spec.strategy, controlled: S.controlled });
   if (S.setup) S.setup(bot);
   bot.g.run(INSTALL);
+  const startQuarter=bot.q;
   for (let i = 0; i < spec.q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
   const cf = JSON.parse(bot.g.run("JSON.stringify(globalThis.__cf)"));
-  const state = bot.call("cf.sample", SAMPLE) || {};
-    return { spec, cf, state, errors: bot.errors.length };
+  const encoded=bot.call("cf.sample", "JSON.stringify("+SAMPLE+")");
+  if(typeof encoded!=="string")throw Error("Missing legislative state evidence");
+  const state=JSON.parse(encoded),quartersCompleted=bot.q-startQuarter;
+  if(quartersCompleted!==spec.q||state.q!==bot.q||bot.errors.length)throw Error("Incomplete legislative simulation");
+  return {spec,cf,state,startQuarter,quartersCompleted,errors:bot.errors.length};
 }
 
 const pct = (a, b) => (!b ? "0%" : Math.round(100 * a / b) + "%");
