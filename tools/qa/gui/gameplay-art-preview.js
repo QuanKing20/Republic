@@ -1,7 +1,7 @@
 "use strict";
 // Real browser captures of the implementation, not generated concept images.
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{pathToFileURL}=require("node:url");
-const root=path.resolve(__dirname,"../../.."),out=path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
+const root=path.resolve(__dirname,"../../.."),out=process.env.REPUBLIC_ATLAS_OUT?path.resolve(process.env.REPUBLIC_ATLAS_OUT):path.join(root,"qa-report","gameplay-art"),url=pathToFileURL(path.join(root,"index.html")).href;
 // Wait for actual in-viewport portrait painting, not merely the first image request.
 // Record screenshot crop coordinates for an independent raster-level QA pass.
 async function portraitProof(page,screenshot,selector){
