@@ -1,13 +1,16 @@
 name: storage-ui-integration
 on:
   push:
-    branches: [chatgpt/storage-ui-integration, chatgpt/integrated-alpha, chatgpt/model-compat-storage-fixture]
+    branches: [chatgpt/storage-ui-integration, chatgpt/integrated-alpha, chatgpt/model-compat-storage-fixture, chatgpt/next-sprint-infrastructure]
+concurrency:
+  group: storage-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   storage-ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,4 +22,5 @@ jobs:
       - run: node tools/qa/local-vision-report.js --self-test
       - run: node --test tests/packhard.test.js
       - run: node tools/qa/lab/save-storage-ui.js
+      - run: node tools/qa/lab/save-storage-ui.js --worker
       - run: node --test tests/qa-longcareer.test.js
