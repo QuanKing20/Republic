@@ -28,3 +28,9 @@ test("a data table wider than its card scrolls inside the card on a phone (enlar
   assert.ok(m, "the narrow-screen rule for card tables exists");
   assert.match(m[1], /display:block/); assert.match(m[1], /overflow-x:auto/); assert.match(m[1], /max-width:100%/);
 });
+
+test("phone-sized controls and labels meet the audit's minimums (menu labels 11px, sliders 32px tall at 500px and below)", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  assert.match(css, /\.menu-section-title small\{font:600 11px/); assert.match(css, /title-chapters\{font-size:11px;gap:7px\}/);
+  assert.match(css, /@media\(max-width:500px\)\{input\[type=range\]\{height:32px\}\}/);
+});
