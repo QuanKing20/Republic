@@ -19,6 +19,8 @@ function econBrief(){const n=G.n,F=G.F,h=G.S[G.home],ec=h.ec,R=ec.R||{},f=G.fed,
  if(G.ex&&G.ex.sd)o.push(["bad",`A ${G.ex.sd.l=="F"?"federal":"state"} shutdown is under way: nonessential services are closed, contractors idle and a backlog is building.`]);
  if(n.cr<.85)o.push(["bad",`Credit is tight (index ${f2(n.cr)}): banks are rebuilding capital, so loans for homes and small firms are scarce.`]);
  return o}
+function reportMastH(kicker,title,section){return `<header class="economic-mast"><div><small>${esc(kicker)}</small><h3>${esc(title)}</h3></div><time>${esc(dt())}</time></header>`}
+function reportSeriesH(series,labels){return '<div class="fiscal-trends">'+series.map(s=>'<figure class="fiscal-chart"><figcaption>'+esc(s.label)+' <small>'+esc(s.unit)+'</small></figcaption>'+lineChart([{n:s.label+" ("+s.unit+")",c:s.color,d:s.values}],{labels,h:150,fmt:s.fmt,title:s.title||s.label+" ("+s.unit+")"})+'</figure>').join("")+'</div>'}
 function fiscalTrendsH(H,qs){
  const series=[{label:"Annual deficit",index:7,color:EC[2]},{label:"Federal debt",index:8,color:EC[1]}];
  return '<div class="fiscal-trends">'+series.map(s=>'<figure class="fiscal-chart"><figcaption>'+esc(s.label)+' <small>% of GDP</small></figcaption>'+lineChart([{n:s.label+" (% of GDP)",c:s.color,d:H.map(x=>x[s.index])}],{labels:qs,h:150,fmt:v=>f1(v)+"%",title:s.label+" as a percentage of GDP"})+'</figure>').join("")+'</div>';

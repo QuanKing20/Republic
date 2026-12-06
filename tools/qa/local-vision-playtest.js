@@ -17,6 +17,7 @@ function parse(args){
   o[m[1]==="action-protocol"?"actionProtocol":m[1]==="expect-revision"?"expectRevision":m[1]]=m[1]==="steps"?Number(m[2]):m[2];
  }
  if((o.expectRevision!==null&&!/^[a-f0-9]{40}$/.test(o.expectRevision))||!["legacy","choice"].includes(o.actionProtocol)||!["career","coverage","targeted"].includes(o.strategy)||!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, strategy, setup, step count (1-500), or goal");
+ if(o.strategy==="targeted"&&o.actionProtocol!=="choice")throw Error("Targeted strategy requires --action-protocol=choice");
  if(o.replayLatest&&(o.publish||o.setup!=="guided"))throw Error("Local replay requires guided setup and cannot publish");
  return o;
 }
@@ -63,7 +64,7 @@ function decodeReply(j,ids){
 /* Optional experiment: ground complete discrete actions in the current prompt.
  * Keep free text only for fill and notes. No arbitrary IDs, keys, or select values.
  * Map never crosses an observation/attempt boundary. Legacy remains default. */
-function choiceProtocol(controls, observationControls){
+function choiceProtocol(controls, observationControls,focused=false){
  const byId=new Map(observationControls.map(c=>[c.id,c]));
  const map=new Map(), listed=[];
  const add=(key,kind,id,value="",text=false)=>{
@@ -74,7 +75,7 @@ function choiceProtocol(controls, observationControls){
  for(const c of controls){
   const full=byId.get(c.id);
   if(!full||full.obstructed)continue;
-  const choices=[add("click:"+c.id,"click",c.id),add("hover:"+c.id,"hover",c.id)];
+  const choices=[add("click:"+c.id,"click",c.id)];if(!focused)choices.push(add("hover:"+c.id,"hover",c.id));
   if(controlSupports(full,"fill"))choices.push(add("fill:"+c.id,"fill",c.id,"",true));
   if(controlSupports(full,"select"))for(let i=0;i<(c.options||[]).length;i++){
    const opt=full.options?.[i];
@@ -82,7 +83,7 @@ function choiceProtocol(controls, observationControls){
   }
   listed.push({...c,choices});
  }
- const general=[...["up","down"].map(v=>add("scroll:"+v,"scroll",0,v)),...["Escape","Tab","Enter","Shift+Tab"].map(v=>add("key:"+v,"key",0,v)),add("note","note",0,"",true),add("done","done",0)];
+ const general=focused&&map.size?[]:[...["up","down"].map(v=>add("scroll:"+v,"scroll",0,v)),...["Escape","Tab","Enter","Shift+Tab"].map(v=>add("key:"+v,"key",0,v)),add("note","note",0,"",true),add("done","done",0)];
  return {map,controls:listed,general,format:{type:"object",properties:{choice:{type:"string",enum:[...map.keys()]},text:{type:"string",maxLength:800}},required:["choice"],additionalProperties:false}};
 }
 function decodeChoiceReply(j,protocol,ids){
@@ -300,7 +301,7 @@ async function observe(page){
   });
   const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
-  return {title:document.title,scope,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
+  return {title:document.title,scope,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,playerBills:[...(G.bills||[]),...(G.done||[]),...(G.arch||[])].filter(b=>b.sp?.id===0&&!b.req).length,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
@@ -309,7 +310,8 @@ async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  // Trim large option lists before they can dominate the context.
  while(JSON.stringify(compact).length>6500&&compact.controls.length>5)compact.controls.pop();
  ids.clear();for(const c of compact.controls)ids.add(c.id);
- const protocol=o.actionProtocol==="choice"?choiceProtocol(compact.controls,obs.controls):null;
+ const focus=o.strategy==="targeted"&&obs.scope==="game"&&obs.career?targetedPlan(obs,coverageBudget(obs.controls.filter(c=>!c.obstructed&&!blocked.includes(actionKey({kind:"click",id:c.id,value:""}))),history,obs.career.quarter),history):null;
+ const protocol=o.actionProtocol==="choice"?choiceProtocol(compact.controls,obs.controls,!!focus&&focus.phase!=="free"&&focus.controls.length>0):null;
  if(protocol){compact.controls=protocol.controls;compact.generalChoices=protocol.general;}
  const recent=history.filter(h=>h.action).slice(-5).map(h=>({control:(h.control||"").slice(0,100),kind:h.action.kind,changed:h.observedChange,result:h.result.slice(0,80)}));
  const careerProgress=history.filter(h=>h.action&&h.beforeCareer&&h.afterCareer&&h.afterCareer.quarter>h.beforeCareer.quarter).length;
@@ -541,12 +543,13 @@ async function run(o){
    await page.waitForTimeout(250);
    const after=await observe(page);if(o.strategy==="career")after.controls=after.controls.slice(0,65);
    const afterState=fingerprint(after),observedChange=beforeState!==afterState,chosenControl=obs.controls.find(c=>c.id===a.id),control=chosenControl?.name||null;
-   history.push({step:i,action:a,control,handler:chosenControl?.handler||null,controlTag:chosenControl?.tag||null,result,metrics,source,phase,beforeScreen:obs.screen,afterScreen:after.screen,beforeState,afterState,observedChange,beforeCareer:obs.career,afterCareer:after.career});
+   history.push({step:i,action:a,control,handler:chosenControl?.handler||null,controlTag:chosenControl?.tag||null,result,metrics,source,phase,beforeScreen:obs.screen,afterScreen:after.screen,beforeOutcomes:obs.outcomes,afterOutcomes:after.outcomes,beforeState,afterState,observedChange,beforeCareer:obs.career,afterCareer:after.career});
    report.actionFailures=history.filter(h=>h.result?.startsWith("action failed:")).length;
    if(result.startsWith("action failed:"))console.error("Browser action failed:",JSON.stringify({step:i,control,kind:a.kind,result}));
    report.quarterAdvances=history.filter(h=>h.beforeCareer&&h.afterCareer&&h.afterCareer.quarter>h.beforeCareer.quarter).length;
    report.scrollActions=history.filter(h=>h.action?.kind==="scroll").length;
    if(after.career){report.careerStarted=true;report.currentCareer=after.career;}
+   if(after.outcomes)report.outcomes=after.outcomes;
    {const seen=new Set();let novel=0;for(const h of history){if(h.action&&h.observedChange&&!seen.has(h.afterState))novel++;if(h.beforeState)seen.add(h.beforeState);if(h.afterState)seen.add(h.afterState)}report.novelActions=novel;}
    report.changedActions=history.filter(h=>h.action&&h.observedChange).length;
    report.unchangedActions=history.filter(h=>h.action&&h.observedChange===false).length;
@@ -682,10 +685,12 @@ function selfTest(){
  assert.equal(targetedPlan({...tgt,career:{...tgt.career,slots:0}},tgt.controls,[]).phase,"route-filing");
  const doneStory={action:{kind:"click"},handler:"sxDo",control:"Knock doors in your district (1 slot)",beforeCareer:{quarter:4},beforeScreen:"Stories",afterScreen:"Stories"};
  assert.equal(targetedPlan(stgt,stgt.controls,[doneStory,doneStory]).phase,"free");
- assert.equal(parse(["--strategy=targeted"]).strategy,"targeted");
+ assert.equal(parse(["--strategy=targeted","--action-protocol=choice"]).strategy,"targeted");
+ assert.throws(()=>parse(["--strategy=targeted"]),/requires/);
  assert.equal(targetedPlan(tgt,tgt.controls.slice(2),[]).phase,"free");
  assert.ok(!choicesFor(stgt,[],1,[],"targeted").some(x=>x.id===3));
- console.log("8 targeted objective checks passed (synthetic).");
+ const focused=choiceProtocol([c(1,"Knock doors","sxDo")],[c(1,"Knock doors","sxDo")],true);assert.deepEqual([...focused.map.keys()],["click:1"]);assert.deepEqual(focused.general,[]);assert.ok(choiceProtocol([],[],true).map.has("done"));
+ console.log("12 targeted objective and focused-choice checks passed (synthetic).");
 
  const choicesFixture=[{id:3,tag:"button",name:"Continue"},{id:4,tag:"select",name:"State",options:[{value:"OH",label:"Ohio"}]},{id:5,tag:"textarea",name:"Bill"},{id:6,tag:"input",type:"range",name:"Slider"},{id:7,tag:"button",name:"Covered",obstructed:true}];
  const cp0=choiceProtocol(choicesFixture,choicesFixture), ci=new Set([3,4,5,6,7]);

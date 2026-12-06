@@ -173,6 +173,14 @@ async function portraitProof(page,screenshot,selector){
     await page.screenshot({path:path.join(out,width+"-economy-"+key+".png")});econViews.push(key);
    }
    report.push({width,case:"economic-subviews",views:econViews,unscaledFiscalCharts:true});
+   // All institutional subviews are real controls, not just top-level screenshots.
+   for(const [screen,selector,labels] of [["Energy","[aria-label='Energy report']",["Your grid","The nation","Policy"]],["Justice","[aria-label='Justice report']",["Your state","Compare states"]],["Courts","[aria-label='Judicial report']",["Federal courts","Ohio courts"]],["History","[aria-label='Historical record']",["Your career","The world"]]]){
+    await page.evaluate(t=>{tab=t;render()},screen);
+    const scope=page.locator(selector);assert.equal(await scope.count(),1);
+    const entries=[];
+    for(const label of labels){const target=scope.locator(".subnav").first().getByRole("button",{name:label,exact:true});await target.click();assert.equal(await target.getAttribute("aria-pressed"),"true");await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);const file=width+"-"+screen+"-"+entries.length+".png";await page.screenshot({path:path.join(out,file)});entries.push({label,file});}
+    report.push({width,case:"institutional-subviews",screen,entries});
+   }
    const registered=await page.evaluate(()=>TABS.map(t=>t[0]));
    const inventory=[];
    for(const screen of registered){
