@@ -152,7 +152,7 @@ def main(root):
             for k,h in original_hashes.items():
                 if sha((root/'assets/scenes'/(k+'.webp')).read_bytes())!=h:raise RuntimeError('Recovery drill modified production assets')
             if sha(path.read_bytes())!=cat['legislative-office']['sha256']:raise RuntimeError('Recovery drill changed rejected source')
-            report['recoveryDrill']={'injected':'legislative-office','rejectedHash':cat['legislative-office']['sha256'],'recovered':plan['status'],'retested':len(plan['retest']),'productionUnchanged':True}
+            report['recoveryDrill']={'injected':'legislative-office','rejectedHash':cat['legislative-office']['sha256'],'recovered':plan['status'],'retested':len(plan['retest']),'notScreened':[x['path'] for x in plan['notScreened']],'productionUnchanged':True}
         print('STYLE RECOVERY:',json.dumps(report['recoveryDrill']))
 
         report['status']='neural-reference-pass'

@@ -1,0 +1,14 @@
+{
+ "packet": "claude-qa-0296",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "f7a70827a53ef17c5a2fe7820b0313b52f49159b7cd708b5c7b9c9f737b75270",
+   "sha": "0e6f48d71a78810c0463feb0e329cf8e1fd56e8b",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "reviewed-no-finding",
+   "evidence": "Against current alpha fa3bf1b: 0 commit(s) not patch-equivalent, 2 equivalent. git cherry marks both commits patch-equivalent to commits already in alpha (-), and the alliance.js hunk (guarding G.cm[ch] before the mentor-meeting roll) is present in alpha's alliance.js."
+  }
+ ]
+}

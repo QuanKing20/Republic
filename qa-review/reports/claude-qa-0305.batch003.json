@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0305",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "9a9be9b40230a84160b9fbec9f43a6b036a170e99d5cc771556dca487fc85747",
+   "sha": "98c9b3b33b31c86db446e4a9ccfb3c6437412064",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "needs-evidence",
+   "evidence": "Against current alpha fa3bf1b: 1 commit(s) not patch-equivalent, 0 equivalent. 1 commit (src/pack.js 200 lines, menu.js, sim.js) is not patch-equivalent; alpha has src/pack.js with its own tests (pack.test.js), so the packed-save behavior exists, but this commit's variant was not compared.",
+   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+  }
+ ]
+}

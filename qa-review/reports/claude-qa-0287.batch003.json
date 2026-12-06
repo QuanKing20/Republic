@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0287",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "dba6905f5c95636d63ec1ad5837a4fd6ab40de4cc421af2bc413bd82f008c0b3",
+   "sha": "fd98690251442c0be666ebf144c5084fe3b14741",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "needs-evidence",
+   "evidence": "Against current alpha fa3bf1b: 19 commit(s) not patch-equivalent, 0 equivalent. Unrelated history (no merge base with alpha), 19 commits of GPU art tooling, no src change. Not behaviorally compared: neither the branch diff nor its effects were read in this review.",
+   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+  }
+ ]
+}

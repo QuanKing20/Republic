@@ -1,0 +1,324 @@
+{
+ "packet": "claude-qa-0185",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "005",
+ "decisions": [
+  {
+   "key": "e983c05016c01bb55240ea12877e8fc247660d19ca656160a08388134e93b76d",
+   "body": "4e59c33836a71509e368e01f252b4b2fde1e764d8a29c01cd76b31b8ec022a70",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k=>[k,{type:\"integer\",minimum:0,maximum:100}]: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "1d8db01295de30caa83626a6b3bdd1e8688b615ccffa8ad19401a2a5e27042e6",
+   "body": "e8b80b3f0d04c14c485d90b9c5ec40237e78f579d8f5a2eb7b9fc060dba788b3",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k=>Number.isInteger(x[k])&&x[k]>=0&&x[k]<=100: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "95168dca13f6050512608c39d0673e8897ae7d4cc8c1ff65a88275616c3c9b29",
+   "body": "8bcc6c1adda10b2b43d6ed45ecdb486eaa08ef4bd558aa1e22ae040b92fc3be4",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function valid(x){return !!x&&Object.keys(x).length===DIM.length+1&&DIM.every(k=>Number.isInteger(x[k])&&x[k]>…: decision function of the art gate, read in full. It had no test that loaded it; tests/qa-style-gate.test.js now pins every threshold at its boundary (scores are integers 0-100, an average of exactly 70 passes and 69.75 fails, cartoon severity 25 passes and 26 fails, painted and environment floors 65, spread 25 accepted and 26 rejected, negative calibration needs cartoon severity >= 45 in every rating). No defect found."
+  },
+  {
+   "key": "b207a84f8ad4ba72a4d20a84946fa81e854af0ba59a211cb2c6aaf0fec4408cf",
+   "body": "67edbb88b5637d734c9ed4f3609a694d90c04f03fe6f61184ee385bb4ba48a98",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function judge(x){if(!valid(x))throw Error(\"Vision model returned invalid rubric\");const score=(x.paintedCoher…: decision function of the art gate, read in full. It had no test that loaded it; tests/qa-style-gate.test.js now pins every threshold at its boundary (scores are integers 0-100, an average of exactly 70 passes and 69.75 fails, cartoon severity 25 passes and 26 fails, painted and environment floors 65, spread 25 accepted and 26 rejected, negative calibration needs cartoon severity >= 45 in every rating). No defect found."
+  },
+  {
+   "key": "949cda8b482d9f4eebfe15e35dea1fe47803a8cc30c3c2f5d9e9a0fad8b308eb",
+   "body": "48cb661ef7804f3f89c72168d93cafb7e0fbae200ed4506caba9cbaf59a443cd",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function consensus(a,b){const A=judge(a),B=judge(b);const spread=Math.max(...DIM.map(k=>Math.abs(a[k]-b[k])));…: decision function of the art gate, read in full. It had no test that loaded it; tests/qa-style-gate.test.js now pins every threshold at its boundary (scores are integers 0-100, an average of exactly 70 passes and 69.75 fails, cartoon severity 25 passes and 26 fails, painted and environment floors 65, spread 25 accepted and 26 rejected, negative calibration needs cartoon severity >= 45 in every rating). No defect found."
+  },
+  {
+   "key": "aed17103dd19f06fe3c1febe683453c954d838f34eadd04ea96a9ade66d4c326",
+   "body": "1da6cb20a64bc5e21bb27e1a0789430cd745708af1d34efb59b5671937bbb9c2",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k=>Math.abs(a[k]-b[k]): small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "1d03d7463c2e237bf1545618f8af33878e076294f430c6a0ab061c0d609c5033",
+   "body": "79f012342714d8d69a369a90fc577c8a61dfc4db0a5160fa7582849421141dd2",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r=>r.cartoonSeverity>=45: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "f498bd91312532b4472cce5bfbb12060781a312cd0936643846dc01446f1da3e",
+   "body": "133bb91e28c8d24207a78bb92e7215841f2e5154414bfc34ce914cb3a959e6bd",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function calibration(positive,negative){return positive.pass&&!negative.pass&&negative.ratings.every(r=>r.cart…: decision function of the art gate, read in full. It had no test that loaded it; tests/qa-style-gate.test.js now pins every threshold at its boundary (scores are integers 0-100, an average of exactly 70 passes and 69.75 fails, cartoon severity 25 passes and 26 fails, painted and environment floors 65, spread 25 accepted and 26 rejected, negative calibration needs cartoon severity >= 45 in every rating). No defect found."
+  },
+  {
+   "key": "78c17b8d262fe6718aba13c7f340ab27ff6e120d06c3cef8b003471f75db33a7",
+   "body": "fc1cd36f79af1ce5dbb732b23d2049314a95d6d0a6f70d71320c3e6e1ff47c03",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Synthetic scores only (it says so in its own output); it asserts a good rating passes, a bad one fails, a disagreeing pair fails and calibration both ways. It cannot show that the model is any good, and the gate's report does not claim that."
+  },
+  {
+   "key": "eeae1be9d47425601b521ec408c1cea18bbb4bc1b3768effd78c2dc5ca88e412",
+   "body": "5a56731a5bbd8768272ed05bf86e8809f17ec90847b9b3132324cde84beda8ad",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>judge({...good,cartoonSeverity:\"10\"}): small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "a789fb4e1b77297673b62e361dad6130b8e22898d1f5808260ea63af16b1bbc5",
+   "body": "fbdcb17da4f7b333fe8db9f32fe320d7eeb38bd7d1ea4348a649300dc209c024",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "SHA-256 of the bytes, used as the evidence identity of each rated asset."
+  },
+  {
+   "key": "49a83c214adc66ba074679ba93ad82ce7a1779c34a01ad1b73dee7a116ab1822",
+   "body": "1e63aea85accf10abc4d6b7e199b7825077fb6db93342c7bcf27d6e7760f03e1",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function rate(candidate,references,second=false){ const prompt=\"You are an independent visual QA examine…: one request to the local model at 127.0.0.1:11434 with temperature 0, a fixed seed per pass (17 and 23), a JSON schema for the answer, a 120 s timeout, and an explicit failure on any non-2xx or invalid structured reply; evaluate rates the candidate twice with the reference order reversed, which cancels a position bias. Nothing leaves the machine."
+  },
+  {
+   "key": "fc1414bf09187228d35d40ecc476ed3aae3ee6e4e4b9310e8d5f4da15e17b040",
+   "body": "deb066c5432b583385766afcb843ef7a2d9f749b6170471ae22f431246c1172e",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b=>b.toString(\"base64\"): small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "0d346f9f1bb6ee1afbaec217e30985f9898bb267de6a1a3c9fb1b92f590c65e3",
+   "body": "e9d479b2637e69fcee709a2c816312c332a6bfae943dfb0f47c12a7d9ead2192",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function evaluate(candidate,refs){return consensus(await rate(candidate,refs),await rate(candidate,[...r…: one request to the local model at 127.0.0.1:11434 with temperature 0, a fixed seed per pass (17 and 23), a JSON schema for the answer, a 120 s timeout, and an explicit failure on any non-2xx or invalid structured reply; evaluate rates the candidate twice with the reference order reversed, which cancels a position bias. Nothing leaves the machine."
+  },
+  {
+   "key": "8f3d58449de2e3924ccbbc7d65fe0d4bb6234478dda260dd3463ac45ce11774e",
+   "body": "677dd1624c5b63a1d29fe9e1ba3bcd856d94748f4e970659ed951f96fc2d5225",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "improvement",
+   "evidence": "The final decision was `assert.ok(report.vision.every(r => r.pass))`; `every` is true for an empty array, so a run that rated nothing would have reported \"calibrated-vision-pass\". The loop over the four required environments does fill it today, but the guard did not say so. Fixed: the run first asserts that exactly the required environments were rated. The rest of run was read in full: structural pass over every tab and the four role offices (legacy vector scenes rejected), model identity and digest recorded, the known-good and known-bad calibration must separate before any asset is judged, each asset is rated twice with the references in opposite order, and a failed asset goes to repair-queue.json with instructions that preserve portraits.",
+   "nextAction": "Merge with the visual-style-gate.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "5778a693faa8bc2273779f072d35ffb08a4593a065e2eeb09ddf7ba31086325e",
+   "body": "ff0e4d664b4620bf3eb8735f321a19df9bb9a0920dc5fd59eba3f3bd8d965c2c",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>errors.push(e.message): small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "86e22fd2441608cdba9843986d0d0f5d2fb639a4874edc2882b210f814425914",
+   "body": "e15964dc06304faf6bff4620251b3a08e0ced355441dabcacf0774607b84a562",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{ST.pf=1;newGame({st:\"OH\",pt:\"D\",sd:42,nm:\"Style QA\",ix:-30,start:\"office\",se:\"comp\",pri:[\"edu\",\"hlt\"]});G…: page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "566d57d58c132974d5dd0e5058827a318e8ea6d9c164de2454ef572505e8abdb",
+   "body": "01d94c06dfaef7f1a8e4498f29b27ea6bf4db007a00f947d558ee03d759586e7",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>TABS.map(t=>t[0]): page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "8a95cae82e6ab380a78be51bd912a869a3ac073a1f1cfd4a4e9c6ec04c5f80e2",
+   "body": "de4a72945eb1845837b6d1dc88b70bf5e863f5c90d7f72940d6b4a0ed2608f09",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t=>t[0]: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "b7b8fa7355665276076a54773044646f753461ab7942c48ed26b2711a27a6cf0",
+   "body": "f02094954e20d441e66673e6e0d0d2ae4a701a6ca2535650f1fa1a85e801402d",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "n=>{tab=n;PRO=null;render();scrollTo(0,0)}: page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "f05ddc14d4c71bbf5e7a74d3cf6f0ba11580d1686e379a9a3d88de66c0205225",
+   "body": "830d944c25ebc59a62945828490a163c8b5340a21919cdd915288cca8e931d34",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>({legacy:document.querySelectorAll(\".scene>svg.bgs,.command-office>svg.bgs,.xhero>svg.scene\").length,paint…: page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "fa0caa6a5e815c9b03fbdc0dd3fe13f2902021c5dbd78de1dd8990b42345e0af",
+   "body": "6315e951b8f693020f14a20170e56068476b1c6fb9340e3286eb18a09b0faaf1",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>e.dataset.scene||null: page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "d992bdd0912206677eb03a625e41e26ea1b045a6a3047fc1974b659846b04d69",
+   "body": "883559fd71cba6c45621bfd90fad45f44e1288e2fa0de4ef4ed230afcbe70058",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "off=>{newGame({st:\"OH\",pt:\"D\",sd:42,nm:\"Style QA\",ix:-30,start:off===-1?\"citizen\":\"office\",se:\"comp\",pri:[\"edu…: page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "046259bc9c3420f617805281f4a444d26018986f477e6369fac0e48e2360c75b",
+   "body": "67984c4a3ee575953928add42bde580be99ff77012cc73455e9c373c5eb64358",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m=>m.name===MODEL||m.model===MODEL: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "c22f0d38b668ea05cea88d2f432da06a72d96f6bb0ad78061a52703eb63d9a65",
+   "body": "d0eab1426b00a2f7463297d1435cd742b13cdcba3bc5fbe6f2d7d840c3bdb43e",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{tab=\"People\";PCH=\"SH\";render();scrollTo(0,0)}: page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "044274ae29bb27252d85d2053b8340fee0c351412664476bf8303936ff53621f",
+   "body": "cf938bb6115a5605085fbbce4748f1ab4981c3916d5628c4b3676ec3d9b97ee7",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>e.getAttribute(\"src\"): page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "a9e546c6dcf936b631f5676c3fc7d5943b776024619f0a6b616741c6c1653c5b",
+   "body": "c1e5f3a71be512c3cf18d2a34ae48de150fd86b4e8549a19902231a047794b1e",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "els=>els.slice(0,3).map(e=>e.getAttribute(\"src\")): page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "f663a71c43edba1ce58e8d0c3dc9711d8fe17e92d5a3f851dc8f78dfe4358eb9",
+   "body": "146a95753ef239b75533214ffe530b9261f3190f41867d280cf15b6d454397a2",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{const e=document.createElement(\"div\");e.id=\"style-negative\";e.style.cssText=\"position:fixed;left:0;top:0;…: page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "0b1eca59890c98f3fb74486c29892c6333aa226b0c279d05fcecf68d1323e94d",
+   "body": "a6186c7c758d8b62bd59cbb2f4cf9ad17db91a89e804e009ce7a5e559ac51548",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>e.remove(): page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "3f9317a5e01e00459f6c4c7c023eae71653cbbf1163f625f25675b2aded4a6c5",
+   "body": "ae187a6c87f42157303ecab53df159dbcc1a58002665db83e8063f91ff00128e",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>typeof SCENE_PAINT===\"undefined\"?{}:SCENE_PAINT: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "4a133e8dd52934687ad4df07570191c39b1a5cb936786e9255ebceae7092ec70",
+   "body": "e801f9aad4ccc71c04e3c642983229a39535c243e900e164e13fcd3d9805ad62",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i=>i.decode(): page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "64073c9b50db163dbabab3ee0f3de93a478ac93798ee459b404a8093f4474816",
+   "body": "bdd2944a692880dd4a2fd26e56c2e69199f957cb41347b8cdbd48e0a594f6daa",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>({src:e.getAttribute(\"src\"),w:e.naturalWidth,h:e.naturalHeight}): page-side step run inside the game in Playwright (select a tab, count legacy scene SVGs, read the painted scene keys, build the isolated negative fixture, read natural sizes); it only reads or renders, and the negative fixture is removed after the screenshot. Read in full."
+  },
+  {
+   "key": "19bcc1572fdbc663c509433a661126459d1465e993e3138f7c5859704621bdda",
+   "body": "074cf2b681404b54ca30e22c609b609f20644ebad7bbc6cc50c3e2cd0a7247ff",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.reason: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "d5828c4388b26be3ba74c623bdf5ec6365b216294342e96a63218f4f52f1b5f2",
+   "body": "8896c128462d345c4fd858c1659a49b587051cbf76367e428f8baff55f6902e5",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r=>!r.pass: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  },
+  {
+   "key": "de6eaf834d7f8725999a69b5dcd11e872f94a2661ed7efdfc111ec9f9bbac8f6",
+   "body": "a6316f833d453bf5e5d9bb692d25cf5dd5a15bb2a7d80adf4aadc160c98d1cf5",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r=>({key:r.key,sha256:r.sha256,action:\"regenerate-environment-and-retest\",instructions:\"Preserve existing port…: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  }
+ ]
+}

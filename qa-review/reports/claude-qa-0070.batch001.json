@@ -1,0 +1,17 @@
+{
+ "packet": "claude-qa-0070",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "f03a59a51f53fc8639bce8ba952e17441955a3639fc3cacdc0fdada7eea1fc2a",
+   "body": "5df9aaf51a72ccc538eac70b714950dfbd8bc10bfd7ce56af7ba76608d3c7fd0",
+   "contextBlobs": [
+    "82523a9f18ea4b8559e9190cb9744fffb2d1c08c",
+    "a0733a0a8ee4bab561a760b1c008e70f396da4be"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "w => /No funding/.test(w): pure expression over its argument, no I/O, no shared state. It has zero calls in the V8 coverage of the 892-test npm test run because the surrounding assertion expects an empty list (the test's expected value is [] or a negated .some), so the callback is only reached if the check regresses. Read in full with the assertion that uses it; the assertion is meaningful because the producer is exercised elsewhere in the same file."
+  }
+ ]
+}

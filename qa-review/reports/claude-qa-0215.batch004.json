@@ -1,0 +1,181 @@
+{
+ "packet": "claude-qa-0215",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "b056829bf346f12021fcfebf2c406c46b9b385757643db700dc187032b0342ee",
+   "body": "db64314fa4fc5580b2e3ee810b4e36f78b740b2fbc9a1431570ab05c17ebcaf2",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{MN.on=1;MN.v=\"ask\";MN.ask=\"replace\";render()}: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "1843245fca3756c1d8279dbee61006d5807f462c890f84be1b5e5fe3063aabd4",
+   "body": "68e568ae69f68086918b261a40de5fa3b8e43228c54377166f5a5dd591163c2f",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>askSave(): page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "8574f61badb51d4fd124db1d3d236394bf61f2b5e301c2803582fd6a79c2562e",
+   "body": "b2fd4ddd6bab827cc2d9206aadd25f8b5d87206b43d63cdd4bec1c44d54817dc",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{IDBObjectStore.prototype.put=__savePut;MN.on=0;render()}: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "52aec4dff751dc08af2573f82494d1beebade862a762a92a4b861039bc4308f7",
+   "body": "1aeb8fd0bbccbe8747be95a88d195211ef3dcbff4fec4bec59036a0be9180e5b",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{const a=sv(\"A\",1);tick(1);if(G.en)G.en.seen=1;const b=sv(\"A\",1);return Promise.all([a,b])}: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "0c415fd82efd76235142adafa9e4ebdd8826c1f2b1926f77be85ed7ccef4fe7e",
+   "body": "b7151f86c3294d2e3241fc61cd700f638293005b7fdbc93232727cb28f516be0",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>saveText(): page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "23bdb24dbdaa0b38184415539cd7fb0d5ca658b9185bbd2ce9cf6009b626b8fc",
+   "body": "88d11c9a3e0fbf3bdd1099013099243f0e809c03314cddb28f27b7f2c1bc1c2a",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>MN.v===\"bye\"&&!SB.busy: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "8ef3b23fe883f5552b5607ef7aa4bcb4dc9f3f15ba795d4638c103a78346b327",
+   "body": "96f89d05b9159cb78b517616dbbf1f88261ce2af78c329a23db84eacdab12eae",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>G: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "2dd1dcb340e6fad29f40de64f8732da689903e26a47faf1c526f987fd9614d52",
+   "body": "694534b7163104f36c4abcbf481503c18eda122976ddb2cbf01a55dba5a3345d",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{const real=loadText;globalThis.__loadProof=null;loadText=function(t){const ok=real(t);globalThis.__loadPr…: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "f0af0ce5e1d48b52b7b31b40c710d2557de895dc76b2c7da18d4edcb7a6d2df6",
+   "body": "2c3902767b94917ee01c17569412053544b4d09feb498e481809bb5db93a9f49",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function(t){const ok=real(t);globalThis.__loadProof={ok,raw:saveText()};return ok}: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "cbc3e403a94aae45ccf1be9c9b2a6a7997eb94739f8b27b9fc21b93b13d815ff",
+   "body": "92d793999193734cbd72d6ba682499c521c7f81c032a7a7aa5eb6d84ed399e7e",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>G&&G.n.q===162&&!SB.busy: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "253bc36a76834e0c881b827e75b599ac80112ba9c5de965956580e52fee9cbaa",
+   "body": "aa4eae399fee1c8e5dd93219be08fc0365acf361b0f6d10e8ccd2af1cf479b17",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>__loadProof: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "79170a5eb53b9a1a1b848cdb46743aa19b5a6162d05f98efec3512ed6577c8ab",
+   "body": "525bf8f52520ec1501885cf43dec7d96e237c5023beac563ca36a8226ced305c",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k=>!!slotMeta(k): page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d61ac699c2498d7b00624634c4d7f6b837b3a9e9b9285c655a1f3e99fa419d65",
+   "body": "41e863ab5c43657d740e2ce31bf963ac5ca02341ead0de21064b631d01876cba",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>({quarter:G.n.q,people:Object.keys(G.pool||{}).length,slots:[\"A\",\"1\",\"2\",\"3\"].map(k=>!!slotMeta(k)),pendin…: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "79890017f124bce145dd7a1363b002e7caae01fdf26340a8bbe147ed2c7d281b",
+   "body": "efe01f87945a1a6a770457872ea8b1dc29c1643c12b3460a407b1f641e237c93",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "ok=>server.close(ok): page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "84723256cda3944aaead80fdade287b818cdb71be1255a0baf7eb2bf01429814",
+   "body": "f08e4f9eb265ad5670ce27ab25ab26814e46470064a4f986e11ee078636d7bca",
+   "contextBlobs": [
+    "4866db84c27416c441eb3151e46bff1d66ac50fe",
+    "49e9223b2970a7720e2e567f7091671b368a0e62",
+    "9a1c1e82a49a097488b8b8ad4523ba91e66072c3",
+    "a1fb201e3816f15587097fa5ef4a88fe42b39d23"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{console.error(e);process.exitCode=1}: page-side or test-side step of the IndexedDB storage test (boot, slot checks, forced write failure by replacing IDBObjectStore.prototype.put, worker reset, queued writes, load proof, final slot assertions). Each step is followed by an exact assertion on the stored text, quarter or slot flags; the finally block closes the browser, the server and the temp profile. The file changed after the ledger snapshot; the current version was read through its diff."
+  }
+ ]
+}

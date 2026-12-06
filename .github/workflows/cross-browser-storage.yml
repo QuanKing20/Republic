@@ -1,0 +1,53 @@
+name: cross-browser-storage
+# Issue #65 / PR #104: the opt-in IndexedDB save path (src/save-store.js, save-browser.js, save-worker.js) must behave the same in every
+# engine a player can use. The existing storage UI test runs the same assertions on Chromium, Firefox and WebKit (Playwright's Safari engine).
+on:
+  push:
+    branches: [claude/elegant-johnson-wlx0tc, chatgpt/integrated-alpha]
+    paths: ['src/**', 'index.html', 'tools/qa/lab/cross-browser-career.js', 'tools/qa/lab/save-storage-ui.js', 'tests/harness.js', 'package-lock.json', '.github/workflows/cross-browser-storage.yml']
+  workflow_dispatch:
+concurrency:
+  group: cross-browser-storage-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  idb:
+    name: IndexedDB on ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 22}
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tools/qa/lab/save-storage-ui.js --browser=${{ matrix.browser }}
+      - run: node tools/qa/lab/save-storage-ui.js --browser=${{ matrix.browser }} --worker
+
+  career:
+    name: career lifecycle on ${{ matrix.browser }} (${{ matrix.origin }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {browser: chromium, origin: file}
+          - {browser: chromium, origin: http}
+          - {browser: firefox, origin: http}
+          - {browser: webkit, origin: http}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 22}
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Create, play, save, export, import, reload, corrupted saves, migrations
+        run: node tools/qa/lab/cross-browser-career.js --browser=${{ matrix.browser }} --origin=${{ matrix.origin }}

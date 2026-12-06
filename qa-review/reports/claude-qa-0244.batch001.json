@@ -1,0 +1,37 @@
+{
+ "packet": "claude-qa-0244",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "1d5dea35f8e1c9d58a63e568f6ba16fedd118848210f6882147866b63ca6980c",
+   "body": "4020f579febe51936507fabbb47bb67476fe90450a332e8d13b19b740ec698b1",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => `<tr><td>${esc(t.strategy)}${t.controlled ? \" (controlled)\" : \"\"}</td><td>${t.runs}</td><td>${t.quarters}</td><td>$…: report row formatter. HTML rows escape every string field through esc() (strategy, check, key, status, scenario names) and print numeric fields only; Markdown rows are not HTML. It has zero calls in the V8 coverage of the 892-test npm test run (the report branches for known-issue and perf tables). Read in full, no defect."
+  },
+  {
+   "key": "830a79802f0bef95e38f850fb987d5fee9392a6a1206324e06395126b70835cc",
+   "body": "f5dd47fbfff93a57342d2ef91fde6d2b7c1d97cbb5b0bf7f633f2d333b676d52",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => `<tr><td>${esc(b.id)}</td><td><code>${esc(b.check)}</code></td><td>${esc(b.key)}</td><td>${esc(b.status)}</td><td>$…: report row formatter. HTML rows escape every string field through esc() (strategy, check, key, status, scenario names) and print numeric fields only; Markdown rows are not HTML. It has zero calls in the V8 coverage of the 892-test npm test run (the report branches for known-issue and perf tables). Read in full, no defect."
+  },
+  {
+   "key": "77cb1617f084e23633e8cba0ca0ef557c645e9abf1a4d326d34a462a4ce71ea2",
+   "body": "67cdc128e85a081cd9dbd64760650c92bfaa5884bcb209ea79e469fea9451472",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => `<tr><td>${esc(x.s)}</td><td>${x.qps}</td><td>${x.p95}</td><td>${x.stateKB}</td><td>${x.growth}×</td></tr>`: report row formatter. HTML rows escape every string field through esc() (strategy, check, key, status, scenario names) and print numeric fields only; Markdown rows are not HTML. It has zero calls in the V8 coverage of the 892-test npm test run (the report branches for known-issue and perf tables). Read in full, no defect."
+  }
+ ]
+}

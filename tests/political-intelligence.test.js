@@ -206,7 +206,7 @@ test("the committee gate shown on the desk matches the game's own chair test", (
     const ch=pch();const gate=dfGate(b,ch);const C=cmte(ch,commOf(b)),chair=who(C.chair);
     return {shown:gate.ok,real:!!chairOK(chair,b,0),y:gate.y,tot:gate.tot}})()`);
   assert.equal(x.shown, x.real, "the desk's answer is the engine's answer");
-  assert.ok(x.tot > 0 && x.y >= 0, "the committee count is real");
+  assert.ok(x.tot > 0 && Number.isInteger(x.y) && x.y <= x.tot, "the committee count is real");
 });
 
 test("congress: when the standing titles are all in force, the wider reservoir keeps filing lawful, varied business", () => {

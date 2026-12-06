@@ -1,0 +1,70 @@
+{
+ "packet": "claude-qa-0199",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "971cad1b23bf813f3cce8c0cfb2cb651ede5b6d53f118b968efebe144a4e270d",
+   "body": "3598e37f6e99017cdbfa17303e83eb996635eb1edc53634278ed4f3f24f742a1",
+   "contextBlobs": [
+    "db3b94bd8816cf609d936bf3309a04556a913f32"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => `${(s.prov && s.prov.startedAt || new Date().toISOString()).replace(/[:.]/g, \"-\").slice(0, 19)}_${(s.prov && s.prov…: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "b60f3e89aa0e17680b848446f19a9ede082eedef7b4e48eb2a48e20799e04fb2",
+   "body": "df19fd8daeca0cabaea1b9acaaa9b0b08e443bd10cb002f6eb4a26b4a41f1484",
+   "contextBlobs": [
+    "db3b94bd8816cf609d936bf3309a04556a913f32"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function saveLocal(rep) { const s = summarize(rep); fs.mkdirSync(dirLocal(), { recursive: true }); const f = path.join(d…: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "8739b88627fd8571c52c14902e9334d7369b7f4bf9190fdae43e35d82e932079",
+   "body": "8364eea5a8013b9aea5f6e0f5f1e9a39ab816ed58a7f6bee29e484afec81b953",
+   "contextBlobs": [
+    "db3b94bd8816cf609d936bf3309a04556a913f32"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => /\\.json$/.test(x): formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "b2cc7854201ee335b0d4f192802309ef027e4191c75e8d6e8414167765934b98",
+   "body": "a0111e67e15f6492f33f1eabe5e8321773173538428624922e1250448a3b5b9f",
+   "contextBlobs": [
+    "db3b94bd8816cf609d936bf3309a04556a913f32"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => (a.name < b.name ? -1 : 1): formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "471b28ac2e8e6a7724eb732605d86c24ca2ba9813ceb83d58df6f9d196ef6dc4",
+   "body": "96036bf8313e7de95c0d76097c29b76d0e695c96ba94b786b03a7aaa9669592e",
+   "contextBlobs": [
+    "db3b94bd8816cf609d936bf3309a04556a913f32"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => e ? `${e.prov ? e.prov.short + (e.prov.dirty ? \"+\" : \"\") : \"?\"} ${e.when || \"\"} ${e.mode}` : \"(none)\": formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "888a7a9cd1b854fab98f30197f4ddab4d4907fa56924d1613ec7eddacf04f39c",
+   "body": "a38e1d658719edc534751cc355c470676e57dca098654f834360c2404e69a6fe",
+   "contextBlobs": [
+    "db3b94bd8816cf609d936bf3309a04556a913f32"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => ({ commit: e.prov ? e.prov.short + (e.prov.dirty ? \"+\" : \"\") : \"?\", when: e.when, total: e.summary && e.summary.tot…: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "aea9c257c9d119c8f5ef53a24f28a736c75e9f003616be033f972bda624ccf9d",
+   "body": "1caec1c479793ab35df70cce89d95ef757f680dd0c06004f455b4a24099564ae",
+   "contextBlobs": [
+    "db3b94bd8816cf609d936bf3309a04556a913f32"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => e.mode === mode: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

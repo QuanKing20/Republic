@@ -1,0 +1,25 @@
+{
+ "packet": "claude-qa-0200",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "c2aec5e1df07a51a7e1f0bd8d302d5d9145cd45f04dfefba35619755d5f4d7c6",
+   "body": "4d4b8800d50c4a1b55f41eecbf1cae8c50597cd5c2c716e30f47bb952c434051",
+   "contextBlobs": [
+    "c272206d09fb1df98205ebeef3dd43d4143b2806"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Reads a report from a given file or from `git show origin/qa-local-reports:latest.json` through execFileSync with an argument array. It has zero calls in the V8 coverage of the 892-test npm test run: manual benchmark tool. No defect found."
+  },
+  {
+   "key": "4a1c9c86b070e5da4faf994ab9735e700adff2e247397145731a6b40a57178a6",
+   "body": "fe9fca80a61573be63fac8038f4d6e9ffffe83e5676865b833ddf6040825381a",
+   "contextBlobs": [
+    "c272206d09fb1df98205ebeef3dd43d4143b2806"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Runs the reference citizen strategies over a fixed grid with a seeded bot; strategy errors are recorded through b.exception, not swallowed. It has zero calls in the V8 coverage of the 892-test npm test run: manual benchmark tool. No defect found."
+  }
+ ]
+}

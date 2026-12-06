@@ -6,3 +6,6 @@ qa-report/
 __pycache__/
 *.pyc
 *.pyo
+
+# Stryker sandbox (tools/qa/mutation.js)
+.stryker-tmp/

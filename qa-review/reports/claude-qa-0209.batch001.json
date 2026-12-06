@@ -1,0 +1,66 @@
+{
+ "packet": "claude-qa-0209",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "56c88fa73850192e1951a30e980294b1bf3e845edef85c918b9fa09238cbc207",
+   "body": "eae8c1c66d632b376e0e5b5fab83387c51b81f8ff86be9c2588ca0aec37bfb94",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => !s ? [] : [\"\", s.slice(0, Math.ceil(s.length / 2)), s.slice(1), s.slice(0, -1)].filter((x, i, a) => x !== s && a.in…: generator, shrinker or report formatter of the property engine; all draw from the seeded Rng (no Math.random) and shrinkers only return strictly smaller candidates (shrinkStr filters out the original and duplicates). It has zero calls in the V8 coverage of the 892-test npm test run because they run only when a property fails and shrinking starts; the engine's shrink path is covered by the shrinkInt/shrinkList tests. Read in full, no defect."
+  },
+  {
+   "key": "68bdbf8b40491fea6be908469716cf9df6d37f663ed41f9cedbbdd0c1a2b54c8",
+   "body": "5e2258c5bc4174e74b97f1c2153ab4f06d8df84a9a7675a9b1d6eb0eff06e468",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => D.SEV[f.sev] <= 1 && !KNOWN_CHECKS.has(f.check): generator, shrinker or report formatter of the property engine; all draw from the seeded Rng (no Math.random) and shrinkers only return strictly smaller candidates (shrinkStr filters out the original and duplicates). It has zero calls in the V8 coverage of the 892-test npm test run because they run only when a property fails and shrinking starts; the engine's shrink path is covered by the shrinkInt/shrinkList tests. Read in full, no defect."
+  },
+  {
+   "key": "c9928b6359893f6a46e4231cc5ad665d5df0c3e3e62b488d64555e0d5f74726f",
+   "body": "ce6c5116e6dc23a2dbfdcae5e80a5410b650d1f76b05828969e150384cf81a7d",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => ({ st: r.pick(STATES), pt: r.pick([\"D\", \"R\"]), aff: r.pick([\"\", \"\", \"I\"]), sd: r.int(1, 99999), start: r.pick([\"off…: generator, shrinker or report formatter of the property engine; all draw from the seeded Rng (no Math.random) and shrinkers only return strictly smaller candidates (shrinkStr filters out the original and duplicates). It has zero calls in the V8 coverage of the 892-test npm test run because they run only when a property fails and shrinking starts; the engine's shrink path is covered by the shrinkInt/shrinkList tests. Read in full, no defect."
+  },
+  {
+   "key": "b5349ff7439751881c56343ff47b4103cff444b49b48cdac2fdf081501e866c5",
+   "body": "82052cf2b0986f8431874de73212036bb37dae1b5fa5efa8e4af158ceeb67975",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => shrinkRec(v, DEFAULT, { q: shrinkInt, sd: n => shrinkInt(n, 1), ix: shrinkInt, nm: shrinkStr, acts: shrinkList }): generator, shrinker or report formatter of the property engine; all draw from the seeded Rng (no Math.random) and shrinkers only return strictly smaller candidates (shrinkStr filters out the original and duplicates). It has zero calls in the V8 coverage of the 892-test npm test run because they run only when a property fails and shrinking starts; the engine's shrink path is covered by the shrinkInt/shrinkList tests. Read in full, no defect."
+  },
+  {
+   "key": "72540aa5c0240ab395959c63ce70094897543e84ef951dbcf80a7eb47679319e",
+   "body": "a2ed7b429c4cdebba72fa76e5ea4671e6e84d26733ce39fe001826c0481fd3b5",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => ({ st: r.pick(STATES), pt: r.pick([\"D\", \"R\"]), sd: r.int(1, 99999), start: \"office\", se: r.pick([\"safe\", \"comp\", \"u…: generator, shrinker or report formatter of the property engine; all draw from the seeded Rng (no Math.random) and shrinkers only return strictly smaller candidates (shrinkStr filters out the original and duplicates). It has zero calls in the V8 coverage of the 892-test npm test run because they run only when a property fails and shrinking starts; the engine's shrink path is covered by the shrinkInt/shrinkList tests. Read in full, no defect."
+  },
+  {
+   "key": "d5fd59de0e275070adcbb42b8bed142dc0c685a3acbbcf8637da27bbdbfdf437",
+   "body": "4b02b81c9a2e0d5f4ab3d9c3bf5502b9da145cd0cbab78006e4e034a40958d0f",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => shrinkRec(v, DEFAULT, { q: shrinkInt, sd: n => shrinkInt(n, 1), ix: shrinkInt, acts: shrinkList }): generator, shrinker or report formatter of the property engine; all draw from the seeded Rng (no Math.random) and shrinkers only return strictly smaller candidates (shrinkStr filters out the original and duplicates). It has zero calls in the V8 coverage of the 892-test npm test run because they run only when a property fails and shrinking starts; the engine's shrink path is covered by the shrinkInt/shrinkList tests. Read in full, no defect."
+  }
+ ]
+}

@@ -47,7 +47,11 @@ def stage(root,source,report,output,reference,commit,weights):
     raw_manifest=(source/'index.js').read_bytes()
     if report.get('manifestSha256')!=digest(raw_manifest):raise RuntimeError('Stale scene manifest evidence')
     cat=read_manifest(raw_manifest)
-    if set(cat)!=set(reference):raise RuntimeError('Unexpected scene catalog')
+    # The manifest grew after this gate was written: it now lists scenes the neural reference set does not cover.
+    # They are not screened here (no pinned reference), but they must stay intact and be carried over unchanged; a missing reference scene is the real error.
+    if not set(reference)<=set(cat):raise RuntimeError('Reference scene missing from catalog: '+', '.join(sorted(set(reference)-set(cat))))
+    carried={k:(source/(k+'.webp')).read_bytes() for k in cat if k not in reference}
+    for k,raw in carried.items():validate_image(raw,k,cat[k])
     candidates=report.get('candidates',[])
     by={r['group']:r for r in candidates}
     if set(by)!=set(reference) or len(candidates)!=len(reference):raise RuntimeError('Incomplete candidate evidence')
@@ -63,12 +67,14 @@ def stage(root,source,report,output,reference,commit,weights):
         if digest(raw)==h:raise RuntimeError('Rejected baseline: model repair required, do not substitute it')
         replacements[k]=baseline;rejected[k]=raw
     if not rejected:raise RuntimeError('No rejected candidate to recover')
-    plan={'status':'staged-not-promoted','expectedHead':commit,'modelWeightsSha256':weights,'manifestBefore':digest(raw_manifest),'replacements':[],'unchanged':[],'portraitsModified':0}
+    plan={'status':'staged-not-promoted','expectedHead':commit,'modelWeightsSha256':weights,'manifestBefore':digest(raw_manifest),'replacements':[],'unchanged':[],'notScreened':[],'portraitsModified':0}
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='scene-recovery-',dir=output.parent) as tmp:
         stage_dir=Path(tmp)/'result';assets=stage_dir/'assets/scenes';quarantine=stage_dir/'quarantine'
         assets.mkdir(parents=True);quarantine.mkdir()
         new_cat={}
+        for k,raw in carried.items():
+            (assets/(k+'.webp')).write_bytes(raw);plan['notScreened'].append({'path':'assets/scenes/'+k+'.webp','sha256':digest(raw)})
         for k,raw in replacements.items():
             (assets/(k+'.webp')).write_bytes(raw)
             new_cat[k]=image_meta(raw,k)
@@ -76,6 +82,7 @@ def stage(root,source,report,output,reference,commit,weights):
                 (quarantine/(k+'-'+digest(rejected[k])+'.webp')).write_bytes(rejected[k])
                 plan['replacements'].append({'path':'assets/scenes/'+k+'.webp','rejectedSha256':digest(rejected[k]),'replacementSha256':digest(raw)})
             else:plan['unchanged'].append({'path':'assets/scenes/'+k+'.webp','sha256':digest(raw)})
+        new_cat={k:(new_cat[k] if k in new_cat else cat[k]) for k in cat}  # keep the catalog order and every unscreened entry
         new=manifest_bytes(new_cat);(assets/'index.js').write_bytes(new);plan['manifestAfter']=digest(new)
         for k,raw in originals.items():
             if (source/(k+'.webp')).read_bytes()!=raw:raise RuntimeError('Source changed during recovery')

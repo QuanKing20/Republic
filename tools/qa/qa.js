@@ -12,7 +12,8 @@ const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require(".
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
-const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const [k, v] = a.slice(2).split("="); return [k, v === undefined ? true : v]; }));
+// an option value is everything after the FIRST "=": a JSON replay or a path may contain more of them
+const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const i = a.indexOf("="), k = i < 0 ? a.slice(2) : a.slice(2, i); return [k, i < 0 ? true : a.slice(i + 1)]; }));
 const commit = (() => { try { return cp.execSync("git rev-parse --short HEAD", { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return "unknown"; } })();
 const known = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "known-issues.json"), "utf8")).issues; } catch (e) { return []; } })();
 const MATRIX = [["OH", "D"], ["TX", "R"], ["NE", "D"], ["CA", "R"], ["VT", "D"], ["FL", "R"], ["NH", "R"], ["WA", "D"], ["KY", "R"], ["NY", "D"]];
@@ -128,9 +129,9 @@ async function existingTools(mode) {
 }
 
 async function guiStage(mode) {
-  let gui; try { gui = require("./gui/gui"); } catch (e) { return { findings: [], coverage: [], limits: ["GUI module unavailable: " + e.message] }; }
+  let gui; try { gui = require("./gui/gui"); } catch (e) { return { findings: [R.guiUnavailable("GUI module unavailable: " + e.message, opt.gui === true)], coverage: [], limits: ["GUI module unavailable: " + e.message] }; }
   try { return await gui.run({ mode, outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), quiet: !!opt.quiet }); }
-  catch (e) { return { findings: [{ check: "gui.runner", key: "runner", system: "harness", sev: "info", title: "Graphical checks could not run", expect: "Playwright and Chromium are installed.", actual: String(e && e.message).slice(0, 300), src: [], fix: "Install Playwright (see docs/QA.md, 'Graphical checks').", cfg: null, q: null, label: "gui", extra: null }], coverage: [], limits: ["Graphical checks could not run: " + String(e && e.message).slice(0, 120)] }; }
+  catch (e) { return { findings: [R.guiUnavailable(e && e.message, opt.gui === true)], coverage: [], limits: ["Graphical checks could not run: " + String(e && e.message).slice(0, 120)] }; }
 }
 
 function printSummary(rep, out) {
@@ -140,8 +141,15 @@ function printSummary(rep, out) {
   say(`Report: ${path.relative(process.cwd(), path.join(out, "REPORT.md"))}  ${path.relative(process.cwd(), path.join(out, "report.html"))}`);
   say("Reminder: passing automated checks does not show the game is fun, fair or polished; keep the human playtest (docs/QA.md).");
 }
-const failOn = () => { const v = opt["fail-on"] || "high"; return v === "never" ? -1 : R.SEV[v]; };
-function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep.findings.some(f => !f.known && !(f.extra && f.extra.observation) && R.SEV[f.sev] <= lim) ? 1 : 0; }
+// An unknown threshold used to give R.SEV[v] === undefined, and `x <= undefined` is false for every finding: a typo such as --fail-on=hgih (or a bare --fail-on)
+// made every run exit 0 whatever it found. It is refused before any stage starts (exit 2). "info" is not a threshold: it would fail on every observation.
+const failOn = () => { const v = opt["fail-on"] === undefined || opt["fail-on"] === "" ? "high" : opt["fail-on"]; if (v === "never") return -1; if (typeof v !== "string" || v === "info" || !Object.prototype.hasOwnProperty.call(R.SEV, v)) throw Error(`--fail-on must be one of critical, high, medium, low or never (got ${JSON.stringify(v)})`); return R.SEV[v]; };
+// Numeric options had the same silent fallback: +"abc" is NaN, and `NaN || default` quietly ran the default size instead of what was asked (a smaller run than requested is a weaker gate).
+for (const k of ["quarters", "seeds", "seed-base", "jobs", "max", "prop-runs", "prop-seed", "last", "runs", "seed", "q", "sd", "more", "every", "width"]) if (opt[k] !== undefined && (typeof opt[k] !== "string" || opt[k] === "" || !Number.isFinite(+opt[k]) || +opt[k] < 0)) { console.error(`--${k} must be a non-negative number (got ${JSON.stringify(opt[k])})`); process.exit(2); }
+try { failOn(); } catch (e) { console.error(e.message); process.exit(2); }
+// One rule for every command (quick/full/long/verify, and the single-stage static, gui and perf): static, gui and perf used to hard-code "high or worse" and ignore --fail-on.
+const failing = fs => { const lim = failOn(); return lim >= 0 && R.failsGate(fs, lim); };
+function exitCode(rep) { return failing(rep.findings) ? 1 : 0; }
 
 // ---------------------------------------------------------------------------------------------------------------- commands
 (async () => {
@@ -157,7 +165,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     say(`  total ${p.qps} quarters/s, normalized ${p.norm}, heap ${p.heapMB} MB, rss ${p.rssMB} MB; compared with ${p.baselineRuns} earlier runs on this machine`); say("  Where the time goes (self time, all scenarios):"); for (const t of p.top.slice(0, opt.profile ? 15 : 6)) say(`    ${String(t.ms).padStart(6)} ms  ${t.fn}`);
     const findings = R.annotate(pr.findings, known), rep = { mode: "perf", when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: 1, findings, summary: R.summarize(findings), coverage: [`${p.scenarios.length} scenarios, ${p.quarters} quarters`], limits: ["Timing depends on what else the PC is doing; the governor does not run while this measures."], timings: {}, backlog: [], table: [], metrics: {}, perf: p };
     R.write(path.resolve(opt.out || path.join(ROOT, "qa-report", "perf")), rep); try { H.saveLocal(rep); } catch (e) { }
-    for (const f of findings) say(`  ${f.sev} ${f.check} ${f.actual}`); process.exit(findings.some(f => R.SEV[f.sev] <= 1 && !f.known) ? 1 : 0);
+    for (const f of findings) say(`  ${f.sev} ${f.check} ${f.actual}`); process.exit(failing(findings) ? 1 : 0);
   }
   else if (cmd === "quick" || cmd === "full" || cmd === "long") { const { rep, out } = await runMode(cmd); printSummary(rep, out); process.exit(exitCode(rep)); }
   else if (cmd === "doctor") { const DR = require("./lab/doctor"), d = DR.diagnose({ network: !!opt.network }); DR.print(d, say); process.exit(d.ok ? 0 : 1); }
@@ -175,7 +183,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     process.exit(0);
   }
   else if (cmd === "props") { // property-based testing: qa.js props [--runs=N] [--seed=N] [--only=id,id] [--record] [--replay='{"prop":..,"value":..}']
-    if (opt.replay) { const c = JSON.parse(opt.replay), p = PR.PROPS.find(x => x.id === c.prop); if (!p) { say("unknown property; available: " + PR.PROPS.map(x => x.id).join(", ")); process.exit(2); } const why = p.test(c.value); say(why ? "FAILS: " + why : "holds (the defect is not reproduced)"); process.exit(why ? 1 : 0); }
+    if (opt.replay || opt["replay-b64"]) { let c; try { c = JSON.parse(opt["replay-b64"] ? Buffer.from(String(opt["replay-b64"]), "base64url").toString("utf8") : opt.replay); } catch (e) { say("the replay is not valid JSON (" + e.message + "). Use --replay-b64=<base64url of the JSON>, which survives any shell quoting."); process.exit(2); } const p = PR.PROPS.find(x => x.id === c.prop); if (!p) { say("unknown property; available: " + PR.PROPS.map(x => x.id).join(", ")); process.exit(2); } const why = p.test(c.value); say(why ? "FAILS: " + why : "holds (the defect is not reproduced)"); process.exit(why ? 1 : 0); }
     const seed = +opt.seed || (Date.now() % 9973); say(`Properties (seed ${seed}; rerun with --seed=${seed} to get the same inputs):`);
     const r = PR.runAll({ runs: +opt.runs || 20, seed, only: opt.only ? opt.only.split(",") : undefined, record: !!opt.record, say }); for (const f of r.findings) say(`\n${f.sev} ${f.check}\n  ${f.actual}\n  repro: ${f.repro}`);
     say(r.findings.length ? `\n${r.findings.length} property failure(s)${opt.record ? " saved to tools/qa/corpus/props.json" : " (add --record to keep them as permanent regression cases)"}.` : `\nall properties hold (${r.corpus} saved cases also replayed).`); process.exit(r.findings.length ? 1 : 0);
@@ -186,7 +194,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     say(ok.length ? `\nVerified fixed: ${ok.join(", ")}. They can be removed from tools/qa/known-issues.json (tell Session 1 or do it in a QA PR).` : "\nNo item could be verified as fixed yet.");
     fs.writeFileSync(path.join(out, "FIXES.md"), "# Gameplay fix verification\n\n" + WT.table(rep.fixes) + "\n"); process.exit(0);
   }
-  else if (cmd === "static") { const f = R.annotate(staticChecks(), known); for (const x of f) say(x.sev, x.check, x.actual); say(f.length ? `${f.length} static findings` : "static checks: clean"); process.exit(f.some(x => !x.known && R.SEV[x.sev] <= 1) ? 1 : 0); }
+  else if (cmd === "static") { const f = R.annotate(staticChecks(), known); for (const x of f) say(x.sev, x.check, x.actual); say(f.length ? `${f.length} static findings` : "static checks: clean"); process.exit(failing(f) ? 1 : 0); }
   else if (cmd === "checks") { for (const c of D.REGISTRY) say(`${c.id.padEnd(22)} ${c.sev.padEnd(8)} ${c.system.padEnd(14)} ${c.heavy ? "heavy " : "      "}${c.title}`); say(`${D.REGISTRY.length} checks`); }
   else if (cmd === "determinism") { const { determinism, migrations } = require("./play/determinism"); const a = determinism({ strategy: opt.strategy || "legislator", st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 3, quarters: +opt.quarters || 12 }), b = migrations({}); const f = [...a.findings, ...b.findings]; for (const x of f) say(x.sev, x.check, x.title, "\n   ", x.actual.slice(0, 500)); say(f.length ? `${f.length} findings` : "determinism and migrations: clean"); process.exit(f.length ? 1 : 0); }
   else if (cmd === "repro") {
@@ -203,7 +211,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const Q = opt.q !== undefined ? +opt.q : 24; for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
     say(`Played ${Q} quarters (quarter ${bot.q}, office ${bot.lastOff}${S.controlled ? ", CONTROLLED scenario" : ", natural play"}).`); const rep = RL.compare(bot, +opt.more || 16); for (const l of RL.lines(rep)) say(l); process.exit(rep.visible ? 1 : 0);
   }
-  else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
+  else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(failing(f) ? 1 : 0); }
   else if (cmd === "advise") { // what the planner advisor tells a vision model: qa.js advise [--st=OH --pt=D --sd=1 --q=24] (one career, prints the prompt block) or --bench [--q=80]
     if (opt.bench) { const B = require("./lab/advisor-bench"), rep = B.run({ q: opt.q && +opt.q, strategy: opt.strategy }); say(B.table(rep)); process.exit(rep.disagree ? 1 : 0); }
     const { Bot } = require("./play/bot"), A = require("./lab/advisor"), S = STRATEGIES[opt.strategy || "climber"], bot = new Bot({ st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 1, start: S.start, se: S.se || "comp" }, { label: "advise" });
@@ -225,7 +233,6 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const rep = H.load(opt.report), refs = fs.existsSync(refFile) ? JSON.parse(fs.readFileSync(refFile, "utf8")) : null; let gui = null; try { const gp = path.resolve(opt.gui || path.join(ROOT, "qa-report", "gui", "report.json")); if (fs.existsSync(gp)) { const g = JSON.parse(fs.readFileSync(gp, "utf8")); gui = { file: path.relative(ROOT, gp), findings: (g.findings || g.items || []).length }; } } catch (e) { /* none */ }
     const sc = H.score(rep, refs, gui); for (const l of H.lines(sc)) say(l); if (opt.json) say(JSON.stringify(sc, null, 1)); process.exit(0);
   }
-  else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
   else if (cmd === "profile") { // player-facing speed in a real browser: qa.js profile [--q=120] [--st=OH] [--pt=D] [--sd=42] [--game=DIR]
     const pr = require("./gui/profile"), rep = await pr.main({ q: opt.q, st: opt.st, pt: opt.pt, sd: opt.sd, tabs: opt.tabs, game: opt.game }); say(pr.table(rep));
     const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "profile.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);

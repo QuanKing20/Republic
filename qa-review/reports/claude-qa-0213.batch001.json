@@ -1,0 +1,86 @@
+{
+ "packet": "claude-qa-0213",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "c6286c84a8b70bad5a8fe42929d88d0fce799835e58a1a4a7beb3ec0699c811a",
+   "body": "5b81d3871e02b911a7e0537f9ed43a8c4e96110182fa6438109a863f8a82ae19",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b",
+    "99751d69d4f0295b332da047020decb7d04a1c1b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.trim(): parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  },
+  {
+   "key": "0f5e56ae08162466d4af48d70fafff5eb61afa5380ce1b2c3c290fc7f6c59bdc",
+   "body": "148993afa10da0c6ba3ca73c2b5826396f13979c6ea29d02ddb30ca0743c6d64",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b",
+    "99751d69d4f0295b332da047020decb7d04a1c1b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => { const [pid, pn, mem] = l.split(\",\").map(s => s.trim()); return { pid: +pid, name: pn, mb: +mem }; }: parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  },
+  {
+   "key": "5ac3524b8367594cebb463e113ac9312ce1916be97a982f36a916f338b075ef1",
+   "body": "b5dea378fb54bacf64ba69b78a968a4c08a8cbf57168fb23d08c02f275f66afc",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => /portraits_ai|Republic-Portrait-Factory\\.py|Run-Portraits\\.py|tools[\\\\/]gpu|gen\\.py|finish2?\\.py|build_lib|diffuser…: parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  },
+  {
+   "key": "9f9d0d2139fd8aad70898245b7443c26a6bdff4a991c9c3e79c57eff6b2db9f3",
+   "body": "d9d485753bd14a235f011613c3eeac1e22a89731d49a35749d4163db2eced0dd",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b",
+    "99751d69d4f0295b332da047020decb7d04a1c1b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => l.trim().slice(0, 100): parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  },
+  {
+   "key": "8d9c61cab6dbf75c6ef229d05ff59e4a4d108b21bde30c57ae4eb623a8aac846",
+   "body": "584a69e7cfbc180d9e2a8328f28a1163e0ee3f948252817fc466e6a968df1696",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b",
+    "99751d69d4f0295b332da047020decb7d04a1c1b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => /python|comfy|invoke|torch/i.test(a.name): parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  },
+  {
+   "key": "70f6d171372b39f29ea8ee66b6a8bbeca99e9dc46a63ba1954b4e786909e403c",
+   "body": "55e6d82d97425e37403a927a61a1d8daa68260d9ae88eb4a0e5fe8d198f94cd1",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b",
+    "99751d69d4f0295b332da047020decb7d04a1c1b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => a.name + \" \" + a.mb + \"MB\": parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  },
+  {
+   "key": "cd05645b7d2d4473abfc68d6dc46416776d157567e075dbb3f3c40b8f0ad8b76",
+   "body": "0a6f75821f1480de66ebc51bc3b5b7c51ad7b0ca059395dc2c32caaaa25031e3",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b",
+    "99751d69d4f0295b332da047020decb7d04a1c1b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function governor(opts = {}) { let last = null, lastAt = 0, lastGpuAt = 0, gpuState = null; const every = opts.everyMs |…: parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  },
+  {
+   "key": "c84090aee8a68bb75d1ed2a0f1c0f4620b14192e7a64988c21c1f79653567759",
+   "body": "6ba0c57bbdb142ecfce16ab1c25427e06fd72d4c00e75064bc9ad9100128f082",
+   "contextBlobs": [
+    "7228126d7d712968506cc448783aee5077d0243b",
+    "99751d69d4f0295b332da047020decb7d04a1c1b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => `workers ${b.workers}/${b.base} (${b.probe.cores} cores ${Math.round((b.probe.ext != null ? b.probe.ext : b.probe.l…: parsing or filtering of process/GPU probe output (nvidia-smi CSV, process command lines) or the adaptive-budget governor wrapper. Read-only probes, no kill or priority change. The governor caches the probe for 6 s and the GPU probe for 20 s so it cannot hammer nvidia-smi. Reviewed as part of the existing local probe, not a new service. It has zero calls in the V8 coverage of the 892-test npm test run. Both contexts have the same enclosing statement (the older one has a shorter process-name regex). No defect found."
+  }
+ ]
+}

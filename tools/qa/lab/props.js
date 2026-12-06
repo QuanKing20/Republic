@@ -5,7 +5,7 @@
 // breaks it, so a developer reads "state NE, 3 quarters, empty name" instead of a 40-quarter career. Shrunk failures are kept in
 // tools/qa/corpus/props.json and replayed first on every later run, so a fixed defect can never silently return.
 const fs = require("node:fs"), path = require("node:path");
-const CORPUS = path.join(__dirname, "../corpus/props.json");
+const CORPUS = process.env.REPUBLIC_QA_CORPUS || path.join(__dirname, "../corpus/props.json"); // the override lets tests prove the replay path without touching a real corpus
 
 class Rng { // xorshift32, seeded
   constructor(seed) { this.s = (seed >>> 0) || 0x9e3779b9; }
@@ -32,9 +32,11 @@ function check(prop, { runs = 20, seed = 1, budgetMs = 0, onCase } = {}) {
   }
   return { ok: true, runs: tried.length, ms: Date.now() - t0 };
 }
-/** greedy shrinking: keep the first simpler candidate that still fails the SAME way (same leading words), until none does */
+/** greedy shrinking: keep the first simpler candidate that still fails the SAME way, until none does. "Same way" is the leading word of the message,
+ *  except for exceptions, where it is the start of the exception text (digits ignored): every exception used to share the tag "exception", so shrinking could
+ *  slide from the defect that was found to an unrelated one that a smaller input happens to hit, and report that as the counterexample. */
 function shrink(prop, v, why, fails, ms) {
-  const t0 = Date.now(), tag = s => String(s).split(":")[0].slice(0, 40); let steps = 0, improved = true;
+  const t0 = Date.now(), tag = s => /^exception:/.test(s) ? String(s).slice(0, 60).replace(/\d+/g, "#") : String(s).split(":")[0].slice(0, 40); let steps = 0, improved = true;
   while (improved && Date.now() - t0 < ms && steps < 200) {
     improved = false;
     for (const c of prop.shrinks ? prop.shrinks(v) : []) { steps++; if (JSON.stringify(c) === JSON.stringify(v)) continue; const w = fails(c); if (w && tag(w) === tag(why)) { v = c; why = w; improved = true; break; } if (Date.now() - t0 > ms) break; }
@@ -112,14 +114,17 @@ let _pg = null; function parserGame() { if (_pg) return _pg; const { load } = re
 // ------------------------------------------------------------------------------------------------ corpus and running
 const loadCorpus = () => { try { return JSON.parse(fs.readFileSync(CORPUS, "utf8")).cases || []; } catch (e) { return []; } };
 const saveCorpus = cases => fs.writeFileSync(CORPUS, JSON.stringify({ _note: "Shrunk counterexamples found by tools/qa/lab/props.js. Each is replayed on every run so a fixed defect cannot return unnoticed. Remove an entry only when the rule itself changes.", cases }, null, 1));
+/** the command that reproduces one counterexample. The JSON is base64url encoded: the old form stripped every apostrophe (so a name such as O'Brien replayed as a different input)
+ *  and put raw JSON in single quotes, which cmd.exe and PowerShell do not treat as quotes. Base64url has no quote, space or "=" characters at all. */
+const replayCmd = (prop, value) => "node tools/qa/qa.js props --replay-b64=" + Buffer.from(JSON.stringify({ prop, value }), "utf8").toString("base64url");
 function replayCorpus(only) { // returns failures among saved cases
   const out = []; for (const c of loadCorpus()) { const p = PROPS.find(x => x.id === c.prop); if (!p || (only && !only.includes(p.id))) continue; let why = null; try { why = p.test(c.value); } catch (e) { why = "exception: " + e.message; } if (why) out.push({ prop: p, value: c.value, why, saved: true }); } return out;
 }
 /** run every property (or `only`); returns diagnostic-format findings plus a summary. record:true adds new shrunk failures to the corpus. */
 function runAll({ runs = 12, seed = 1, only, budgetMs = 0, record = false, say = () => { } } = {}) {
   const findings = [], summary = [], mk = (p, value, why, saved) => ({ check: "prop." + p.id, key: p.id + "|" + String(why).split(":")[0].slice(0, 30), system: p.system, sev: p.sev, title: p.title, expect: p.expect,
-    actual: `${why}${saved ? " (a case saved in the corpus)" : ""}; smallest input: ${JSON.stringify(value)}`, src: [], fix: "Replay with `node tools/qa/qa.js props --replay='" + JSON.stringify({ prop: p.id, value }).replace(/'/g, "") + "'`, fix the cause, add a regression test.",
-    repro: "node tools/qa/qa.js props --replay='" + JSON.stringify({ prop: p.id, value }).replace(/'/g, "") + "'", cfg: null, q: null, label: "prop" });
+    actual: `${why}${saved ? " (a case saved in the corpus)" : ""}; smallest input: ${JSON.stringify(value)}`, src: [], fix: "Replay with `" + replayCmd(p.id, value) + "`, fix the cause, add a regression test.",
+    repro: replayCmd(p.id, value), cfg: null, q: null, label: "prop" });
   for (const f of replayCorpus(only)) { findings.push(mk(f.prop, f.value, f.why, true)); }
   const cases = loadCorpus();
   for (const p of PROPS) {
@@ -130,4 +135,4 @@ function runAll({ runs = 12, seed = 1, only, budgetMs = 0, record = false, say =
   }
   return { findings, summary, corpus: loadCorpus().length };
 }
-module.exports = { Rng, check, shrink, shrinkInt, shrinkStr, shrinkList, shrinkRec, PROPS, runAll, replayCorpus, loadCorpus, saveCorpus, play, STATES, DEFAULT };
+module.exports = { replayCmd, Rng, check, shrink, shrinkInt, shrinkStr, shrinkList, shrinkRec, PROPS, runAll, replayCorpus, loadCorpus, saveCorpus, play, STATES, DEFAULT };

@@ -32,3 +32,16 @@ test("the real plan is deterministic and `files` prints exactly the planned file
 test("no single test file dominates the suite: the largest recorded file is under a quarter of the total work", () => {
   const p = S.plan(4), big = Math.max(...p.shards.map(s => s.big)); assert.ok(big < p.total / 4, `largest file is ${big.toFixed(0)} s of ${p.total.toFixed(0)} s: split it so the shards can balance`);
 });
+
+// Mutation testing of this planner (tools/qa/mutation.js: 30.5% of 370 mutants killed) showed that the command line CI actually calls was never asserted.
+test("the CLI CI uses: the shards named by `files` are every test file exactly once; bad arguments exit 2; verify and plan report", () => {
+  const run = (...a) => cp.spawnSync(process.execPath, [path.join(ROOT, "tools", "ci", "shard.js"), ...a], { encoding: "utf8", cwd: ROOT });
+  const all = S.listFiles().map(f => "tests/" + f).sort(), got = [];
+  for (let k = 1; k <= 4; k++) { const r = run("files", `--shard=${k}`, "--of=4"); assert.equal(r.status, 0, r.stderr); const l = r.stdout.split("\n").filter(Boolean); assert.ok(l.length > 0, `shard ${k} is not empty`); got.push(...l); }
+  assert.deepEqual([...got].sort(), all, "the four shards together run every test file once");
+  assert.equal(new Set(got).size, got.length, "and no file twice");
+  for (const bad of [["--shard=0", "--of=4"], ["--shard=5", "--of=4"], ["--of=4"], ["--shard=x", "--of=4"]]) { const r = run("files", ...bad); assert.equal(r.status, 2, bad.join(" ")); assert.match(r.stderr, /usage: shard\.js files/); assert.equal(r.stdout, ""); }
+  const v = run("verify", "--of=4"); assert.equal(v.status, 0, v.stdout + v.stderr); assert.match(v.stdout, new RegExp(`^ok: ${all.length} files, each in exactly one of 4 shards`, "m"));
+  const p = run("plan", "--of=3"); assert.equal(p.status, 0); assert.equal((p.stdout.match(/^  shard \d+:/gm) || []).length, 3); assert.match(p.stdout, new RegExp(`^${all.length} test files, .* 3 shards`, "m")); assert.match(p.stdout, /predicted critical path/);
+  assert.deepEqual(run("files", "--shard=2", "--of=4").stdout, run("files", "--shard=2", "--of=4").stdout, "the plan is the same on every call");
+});

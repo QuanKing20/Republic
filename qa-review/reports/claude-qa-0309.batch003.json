@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0309",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "06a76b7d203105f9c44ee1bebfccb36ef0189f760eeb4d6989175162df5d7f03",
+   "sha": "249feebd61066072e26b5eb5a29a444b7c4ebea0",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 1 commit(s) not patch-equivalent, 0 equivalent. tests/people-search.test.js fails on alpha, and a direct probe of the real People screen shows why: the search box is `oninput=\"PQ=this.value\" onchange=\"render()\"`, so typing does not filter and the page is rebuilt on change, while the repository rule (M16) says search inputs update results in place. The branch's peopleSet in-place filter is a real, missing improvement.",
+   "nextAction": "Port the in-place filter (src/screens.js or hq.js, Freebuff/ChatGPT lane) with the branch test."
+  }
+ ]
+}

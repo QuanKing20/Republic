@@ -1,0 +1,18 @@
+{
+ "packet": "claude-qa-0169",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "b78ef81f9400b3421115729bbc7a835d9e2701765c88547b953d4a21605538ed",
+   "body": "25d7aa65d7f7b3d5a68eb63b347661b65d825eab321a84a4b2ace656cfd61b96",
+   "contextBlobs": [
+    "e1dcbd39e1b21fab9f8983d03f8f4f090113d845",
+    "ab53df10ae97e65acf7ef5c2e236e777d7335cfe",
+    "f922c18c1d32c74a00203259427354a98f7e5362"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a - b: pure helper (type test, equality predicate, numeric compare or regex capture) with no side effects. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

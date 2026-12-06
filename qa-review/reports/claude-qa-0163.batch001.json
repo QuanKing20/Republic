@@ -1,0 +1,59 @@
+{
+ "packet": "claude-qa-0163",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "7bc6d5193c3819d1f4683b600ae7e9e4a3bf5ba90857d90620363c5ae75eebfd",
+   "body": "032ac84838628d7e9cfa7b3b232b4a1aacc7aee26a626125d31255fae029e059",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => typeof v === \"number\": pure helper (type test, equality predicate, numeric compare or regex capture) with no side effects. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "da86cfde25103935678b3496d96e9de8afec71ea8bec9c97eab266ec7b74fc75",
+   "body": "4e1b460e7eca21a1db1a60d8f00b7afb840f41527b5d428c057aa73064c1f518",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.t === b.t: pure helper (type test, equality predicate, numeric compare or regex capture) with no side effects. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "7d87469571679fd5a51fd174266ab8b9b0f67a67b20f9a28a4da04a3c74953c7",
+   "body": "e7361b372fb33a320814dfa3462297a3116b3bb3ea35f8b35f33af4e93144144",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.t === a.t && b.st === \"law\": pure helper (type test, equality predicate, numeric compare or regex capture) with no side effects. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "f52149670de982e15a9d58f92c60ed0a364645ba100ef99c009baf33fe1df5eb",
+   "body": "3d378b2c0fa7f8db4b6280d567a4a18bf6d43ae2257cafd1177453fd2300cf50",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "re => { const x = T.match(re); return x ? x[1] : null; }: pure helper (type test, equality predicate, numeric compare or regex capture) with no side effects. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

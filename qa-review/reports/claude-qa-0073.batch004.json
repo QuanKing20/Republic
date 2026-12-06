@@ -1,0 +1,97 @@
+{
+ "packet": "claude-qa-0073",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "17339bfae5701aef384da9bf72671e32aaaefa4578311411ecd070e8b64998b1",
+   "body": "f2b84a614d1bba22c2745ef0aa283d665b8b40ea82e701ccc7f6d3a3fa3430b5",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Stub game with the same run() interface as the real one; it answers only the exact command strings the gate sends and throws on anything else (\"unexpected code\"), so a changed gate command cannot pass silently against the stub. The current file adds G.n.q and no-advance/skip options for the new test. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "0a97f4071b9788e27936017810d7ab006553c790659b8e8f83d8ed5db360a1fa",
+   "body": "9c212187708b34acf6a5ea306c5fbfa4e163f59524a60c9456a04aa1ff229976",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Stub game with the same run() interface as the real one; it answers only the exact command strings the gate sends and throws on anything else (\"unexpected code\"), so a changed gate command cannot pass silently against the stub. The current file adds G.n.q and no-advance/skip options for the new test. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d0dab520a83ea6e11dc239e7d7614789729544cacd9a16c14f63380bb7312a4e",
+   "body": "9dc1f9e6c7b03c255629622ebaa4db6f437af2f205d1d3da1fe62118d10a0bf7",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { assert.deepEqual(expectedQuarters(0, 120), [20, 60, 100, 120]); assert.deepEqual(expectedQuarters(0, 2…: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d2da2ce76bf0df89b9b0966765db5cbc8c62bb87fb3b4f9e9f95e0c44da5a685",
+   "body": "b9a327769300ea2c6bc4f992f58f6f4fdffee33238082936d6ab78ee38f67442",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const ok = [{ q: 20, md5: \"a\".repeat(32) }, { q: 60, md5: \"b\".repeat(32) }]; assert.deepEqual(verifyRo…: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "efe0fc139d0e4d4ca5e8e48afd3de2f231f25b56119e32dc3696eadfc10321bc",
+   "body": "0844f4904be3a97ecf0c80c24946414e5ec3f44be0ea08efb5fa191bab27e11a",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const res = runGate({ g: stub(), quarters: 25 }); assert.equal(res.ok, true, JSON.stringify(res.proble…: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "383e6c082cddb608e78c4e227bdfc4ef5cc8c19b21a7b38d4fe92b766119527c",
+   "body": "8c026ad96f0e5a3b631837b120d4d9ab4bb3d2e479d10a7f891615a1a247cf54",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.q: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "84478ac454db2d412706c35a93e6894b16455fad664604df1d59888bda85ce9b",
+   "body": "c46cde5826398fc0c926fd90ca311cae292ee88e92b144df46b18cfaf5078a59",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const res = runGate({ g: stub({ failTickAt: 3 }), quarters: 25 }); assert.equal(res.ok, false, \"a fail…: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d7d3b6de00898f6575a6ef3c8be055a82a429a8701abd2d5a42bbd75d086c80a",
+   "body": "6fbe2bdcd0439f780272f7ea98a0ba70372f3317e06552a23056257eb54e79b0",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const res = runGate({ g: stub({ failActionAt: 5 }), quarters: 25 }); assert.equal(res.ok, false, \"a fa…: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "91c70d549356aaa520ae889b2d85277ba2cce42e5f36f9e66f71e9c982f7d052",
+   "body": "c0c144f19a0517352b908f77b0dc6a30ee94c8df2650c5ba49f84be6a68ca4b8",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const r = spawnSync(process.execPath, [path.join(__dirname, \"..\", \"tools\", \"perf-hash.js\"), \"6\", \"OH\",…: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "8a9bc53507ba6b035f8c676be8b8b378b01b4935f91a8ac9517a05ad0f991afd",
+   "body": "e625b7eb79465f2457869fcdf6e7460d58d8f3b8789c788b196d66f1a4cb1ca1",
+   "contextBlobs": [
+    "c9e7e3acc757f3913df3389b1b1bcda8dc3a40b6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.q: the assertions can fail: each checks a specific problem string or row value produced by runGate/verifyRows/expectedQuarters (no length>=0, no conditional skip). The CLI test runs tools/perf-hash.js as a child and asserts status 0, ok true and a 32-hex digest. The file changed after the ledger snapshot; the current version was read through its diff."
+  }
+ ]
+}

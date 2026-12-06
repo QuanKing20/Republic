@@ -1,0 +1,37 @@
+{
+ "packet": "claude-qa-0236",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "09e2bf985c341f32958a9db63c5f1198930aeaab975ba26694de5993aee8a3b2",
+   "body": "b49e87ed071bbb25cd3de8479f330a64afa907c46aa2d26a149cfc6353ef9aae",
+   "contextBlobs": [
+    "a8a82ada63a7d4d5761d80b6bd5f16a5f64c1d16",
+    "b1e7c0a1484a02e8b78b61d88ecfb20c7d7a1977"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => { err += d; if (err.length > 8000) err = err.slice(-8000); }: worker-pool callback: stderr is capped to the last 8000 characters; the timeout ends the job with an explicit \"possible infinite loop\" error; process errors end the job. Same enclosing statement in the older context. It has zero calls in the V8 coverage of the 892-test npm test run (timeout and error paths). No defect found."
+  },
+  {
+   "key": "cc5f9f8b9a0fc13d9cb213f129020c22fc2365699625de913127c706dfa2d2b8",
+   "body": "e8c75a4889943a7dc3933523a6ad6e58255d4fd3b0b95f8cff934a9b95cda4ec",
+   "contextBlobs": [
+    "a8a82ada63a7d4d5761d80b6bd5f16a5f64c1d16",
+    "b1e7c0a1484a02e8b78b61d88ecfb20c7d7a1977"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => end({ ok: false, error: `timed out after ${Math.round(timeoutMs / 1000)}s (possible infinite loop)` }): worker-pool callback: stderr is capped to the last 8000 characters; the timeout ends the job with an explicit \"possible infinite loop\" error; process errors end the job. Same enclosing statement in the older context. It has zero calls in the V8 coverage of the 892-test npm test run (timeout and error paths). No defect found."
+  },
+  {
+   "key": "f3df2a23fb11692641e65d30b80bd001f50c3ecac458c3f4824d41618bd71e93",
+   "body": "cb5d2c09ba0b3e78863bddcb88db740ee20d787600a11eac4d858c49686d18f5",
+   "contextBlobs": [
+    "a8a82ada63a7d4d5761d80b6bd5f16a5f64c1d16",
+    "b1e7c0a1484a02e8b78b61d88ecfb20c7d7a1977"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => end({ ok: false, error: String(e) }): worker-pool callback: stderr is capped to the last 8000 characters; the timeout ends the job with an explicit \"possible infinite loop\" error; process errors end the job. Same enclosing statement in the older context. It has zero calls in the V8 coverage of the 892-test npm test run (timeout and error paths). No defect found."
+  }
+ ]
+}

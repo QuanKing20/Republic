@@ -89,4 +89,12 @@ function write(dir, rep) {
   fs.writeFileSync(path.join(dir, "REPORT.md"), md(rep));
   fs.writeFileSync(path.join(dir, "report.html"), html(rep));
 }
-module.exports = { knownStatus, annotate, summarize, write, md, html, sid, reproCmd, SEV };
+/** The finding for "the graphical stage could not run". A run that was asked for graphics (--gui) and silently got none used to pass with an info note;
+ *  when graphics were explicitly required it is a high finding, so the gate cannot be green without having looked at the game. */
+function guiUnavailable(message, required) {
+  const m = String(message || "unknown error");
+  return { check: "gui.runner", key: "runner", system: "harness", sev: required ? "high" : "info", title: "Graphical checks could not run", expect: "Playwright and Chromium are installed.", actual: m.slice(0, 300), src: [], fix: "Install Playwright (see docs/QA.md, 'Graphical checks').", cfg: null, q: null, label: "gui", extra: null };
+}
+/** does this list of findings fail a gate whose worst allowed severity rank is `lim` (0 critical … 3 low)? Known issues and observations never do. */
+function failsGate(findings, lim) { return findings.some(f => !f.known && !(f.extra && f.extra.observation) && SEV[f.sev] <= lim); }
+module.exports = { failsGate, knownStatus, annotate, summarize, write, md, html, sid, reproCmd, SEV, guiUnavailable };

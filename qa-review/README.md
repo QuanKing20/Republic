@@ -1,0 +1,26 @@
+# claude-qa review lane (issue #65)
+
+Persistent progress of the exhaustive review of the 6,287 claude-qa tasks (and the delivery mechanism for both Claude lanes).
+
+## Get the packets without artifact downloads
+```bash
+node tools/qa/review-packets.js fetch --run=47669754286 --repo=quanking20/republic   # unpacks to qa-report/review-packets/ (verifies every chunk and the archive hash)
+node tools/qa/review-packets.js next --role=claude-qa --n=5                          # next unreported packets (resumable: reports/ is the progress record)
+node tools/qa/review-packets.js show --packet=claude-qa-0007 --coverage=covmap.json  # print the exact blob source of each task
+node tools/qa/review-packets.js status --role=claude-qa                              # honest counts from the reports only
+```
+A new export: run the `review-packets-export` workflow (push to the lane branch or workflow_dispatch). The ledgers it reads (run 47660058674) expire on 2026-12-13.
+
+## Counting rules
+* A task counts as decided only if a report in `reports/` records a decision for its key. Machine evidence (execution coverage, lint, hashes) never counts as a decision.
+* `reviewed-no-finding` = the exact blob source was read, including every context. `defect` / `improvement` stay **open** until fixed (`"status":"fixed"` marks a repaired one). `historical-hold` with scope `provenance` = hashes, sizes, first commit and references were verified mechanically; **the image was not visually reviewed**. `needs-evidence` = not yet examined enough to decide.
+* Validate with `node tools/qa/parallel-review-queue.js --out=qa-report/review-packets --reports=qa-review/reports` (PR #104 tool).
+
+## Batches
+| Batch | Scope | Builder |
+|---|---|---|
+| 001 | the 139 current functions that no test or tool run executed (V8 coverage of `npm test`) | `build-batch-001.js` |
+| 002 | 1,299 historical QA screenshots, provenance scope | `build-batch-002.js` |
+| 003 | 26 unreconciled branches, against the current alpha | `build-batch-003.js` |
+| 004 | the 204 current functions whose file changed after the ledger snapshot (ledger blob read, current file read through its diff) | `build-batch-004.js` |
+| 005 | tools/qa/lab/props.js (44) and tools/qa/gui/visual-style-gate.js (37), both read in full | `build-batch-005.js` |

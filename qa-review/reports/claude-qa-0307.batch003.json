@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0307",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "d59fca2fd038e7c6067647320391ed668f26aad3cd23750d1fe89c68c277b183",
+   "sha": "873a2b9ec11184258a2c232ff6b3fbadedf0880f",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "needs-evidence",
+   "evidence": "Against current alpha fa3bf1b: 20 commit(s) not patch-equivalent, 0 equivalent. tests/devtools.test.js fails on alpha because tools/dev/plan is absent (Freebuff's development resource tooling, 20 commits not patch-equivalent in alpha). Its saveui test also fails on alpha although alpha's load screen does offer 'Save here' for every slot (menu.js slotC); the branch test's expectations were not mapped to alpha's current markup.",
+   "nextAction": "Freebuff to state which of the 20 commits are still wanted; map saveui assertions to the current load screen."
+  }
+ ]
+}

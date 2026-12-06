@@ -1,0 +1,17 @@
+{
+ "packet": "claude-qa-0006",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "dae66ce2dbd676602d823d7cbcee4649c581eb1d2f0162adb698598dd249a171",
+   "body": "53b634c3429765a060f894214c5c96aea2e202940cf7e34dccc1f08818bb2ac4",
+   "contextBlobs": [
+    "03ba8e5feee91356c8fe5113c66aee58d67c55ef"
+   ],
+   "disposition": "improvement",
+   "evidence": "`rngState` in tests/audit4.test.js is declared but the file has no call site `rngState(` (0 matches), so it can never run: g => g.run(\"JSON.stringify(rndState())\"). Dead test helper; removing it changes no test.",
+   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+  }
+ ]
+}
