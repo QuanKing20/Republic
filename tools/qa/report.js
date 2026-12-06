@@ -37,11 +37,14 @@ function summarize(findings) {
   return s;
 }
 
+/** "3 high, 5 medium": every severity that has findings, including an unranked one, which is named as such and never dropped from the line. */
+function sevText(S) { return [...Object.keys(SEV), ...Object.keys(S.bySeverity).filter(k => !Object.prototype.hasOwnProperty.call(SEV, k))].filter(k => S.bySeverity[k]).map(k => `${S.bySeverity[k]} ${Object.prototype.hasOwnProperty.call(SEV, k) ? k : "unranked (" + k + ")"}`).join(", "); }
+
 function md(rep) {
   const L = [], S = rep.summary;
   L.push(`# Republic QA report`, ``, `Mode **${rep.mode}** · ${rep.when} · ${rep.durationSec}s · commit \`${rep.commit}\` · ${rep.jobs} parallel jobs`, ``);
   L.push(`> Automated checks find contradictions, crashes and implausible numbers. They are **not** evidence that the game is enjoyable, balanced, fair or visually polished; those judgements need a human playtest (see docs/QA.md, "What this does not prove").`, ``);
-  L.push(`**${S.total} findings**: ${S.new} new, ${S.known} already in the backlog. ` + Object.keys(SEV).filter(k => S.bySeverity[k]).map(k => `${S.bySeverity[k]} ${k}`).join(", "), ``);
+  L.push(`**${S.total} findings**: ${S.new} new, ${S.known} already in the backlog. ` + sevText(S), ``);
   if (rep.coverage) { L.push(`## Coverage`, ``, rep.coverage.map(c => `- ${c}`).join("\n"), ``); }
   { const by = new Map(); for (const f of rep.findings) if (f.root) { const e = by.get(f.root.id) || { root: f.root, n: 0, ids: [] }; e.n += f.count || 1; e.ids.push(f.id); by.set(f.root.id, e); }
     if (by.size) { const RT = require("./diag/roots").ROOTS; L.push(`## Root causes`, ``, `Findings that share one defect. Fix the cause once; the symptoms disappear together.`, ``); for (const e of by.values()) { const r = RT.find(x => x.id === e.root.id); L.push(`### ${r.id} · ${r.title} (${r.status}; ${e.n} occurrences, ${e.ids.length} findings: ${e.ids.join(", ")})`, ``, r.cause, ``, `- **Where:** ${r.where.map(x => "`" + x + "`").join(", ")}`, `- **Evidence:** ${r.evidence}`, `- **Fix:** ${r.fix}`, `- **Backlog:** ${r.backlog.join(", ")}`, ``); } } }
@@ -70,7 +73,7 @@ function html(rep) {
   return `<!doctype html><meta charset="utf-8"><title>Republic QA report</title><style>body{font:14px/1.45 system-ui,sans-serif;background:#10131a;color:#dde;margin:0;padding:24px 32px;max-width:1100px}h1,h2{font-weight:600}code{background:#1b2030;padding:1px 5px;border-radius:3px;font-size:12.5px}details.f{background:#171c28;border:1px solid #2a3145;border-radius:6px;margin:8px 0;padding:8px 12px}details.known{opacity:.78}summary{cursor:pointer}.sev{color:#111;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:700;text-transform:uppercase}.sys{color:#9ab;font-size:12px;margin:0 6px}.kn{color:#9c9;font-size:12px}dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:10px 0 2px}dt{color:#89a}dd{margin:0}.warn{background:#2a2410;border:1px solid #6b5a1e;padding:10px 14px;border-radius:6px}table{border-collapse:collapse}td,th{border:1px solid #2a3145;padding:3px 9px;text-align:right}td:first-child,th:first-child{text-align:left}.bar button{margin-right:6px;background:#202637;color:#dde;border:1px solid #39425c;border-radius:4px;padding:3px 10px;cursor:pointer}</style>
 <h1>Republic QA report</h1><p>Mode <b>${esc(rep.mode)}</b> · ${esc(rep.when)} · ${rep.durationSec}s · commit <code>${esc(rep.commit)}</code> · ${rep.jobs} parallel jobs</p>
 <p class="warn">Automated checks find contradictions, crashes and implausible numbers. They are <b>not</b> evidence that the game is enjoyable, balanced, fair or visually polished; that needs a human playtest (docs/QA.md).</p>
-<p><b>${S.total}</b> findings: ${S.new} new, ${S.known} known. ${Object.keys(SEV).filter(k => S.bySeverity[k]).map(k => `${S.bySeverity[k]} ${k}`).join(", ")}</p>
+<p><b>${S.total}</b> findings: ${S.new} new, ${S.known} known. ${sevText(S)}</p>
 <div class="bar">Show: <button onclick="f('all')">all</button><button onclick="f('new')">new only</button><button onclick="f('critical')">critical</button><button onclick="f('high')">high</button></div>
 ${rep.coverage ? `<h2>Coverage</h2><ul>${rep.coverage.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
 <h2>Findings</h2>${real.map(card).join("") || "<p>None.</p>"}<h2>Gameplay observations (signals, not defects)</h2>${obs.map(card).join("") || "<p>None.</p>"}
@@ -96,5 +99,7 @@ function guiUnavailable(message, required) {
   return { check: "gui.runner", key: "runner", system: "harness", sev: required ? "high" : "info", title: "Graphical checks could not run", expect: "Playwright and Chromium are installed.", actual: m.slice(0, 300), src: [], fix: "Install Playwright (see docs/QA.md, 'Graphical checks').", cfg: null, q: null, label: "gui", extra: null };
 }
 /** does this list of findings fail a gate whose worst allowed severity rank is `lim` (0 critical … 3 low)? Known issues and observations never do. */
-function failsGate(findings, lim) { return findings.some(f => !f.known && !(f.extra && f.extra.observation) && SEV[f.sev] <= lim); }
-module.exports = { failsGate, knownStatus, annotate, summarize, write, md, html, sid, reproCmd, SEV, guiUnavailable };
+function failsGate(findings, lim) { return findings.some(f => !f.known && !(f.extra && f.extra.observation) && (!Object.prototype.hasOwnProperty.call(SEV, f.sev) || SEV[f.sev] <= lim)); }
+// A finding whose severity is not one of SEV (a typo such as "hihg", or a missing field) used to compare as `undefined <= lim`, which is false, so it could never fail the gate.
+// An unrankable finding now fails every gate: a broken finding is never a clean pass (tests/qa-fail-on.test.js).
+module.exports = { sevText, failsGate, knownStatus, annotate, summarize, write, md, html, sid, reproCmd, SEV, guiUnavailable };

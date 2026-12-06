@@ -1,0 +1,289 @@
+{
+ "packet": "claude-qa-0243",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "020",
+ "decisions": [
+  {
+   "key": "a968e4f388e04460a76e223ff743065173c3bd14a2ea29076831df32e9f5e377",
+   "body": "9b85cabd787e4991ba283830bdff05ffce374a43ca13ffded20e3bf83fb73d13",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "improvement",
+   "evidence": "f => \"QA-\" + crypto.createHash(\"sha1\").update(f.check + \"|\" + String(f… - stable finding id: QA- and six hex characters of a hash of the check and the key with every number replaced by #, so the same defect keeps its id when a count or a quarter differs (tested: same id for different digits, different id for a different check).",
+   "nextAction": "None: only one branch of each was tested; the new test pins every branch (tests/qa-diag.test.js, 'report ids, repro commands and the backlog status').",
+   "status": "fixed"
+  },
+  {
+   "key": "16b914881ff2ec3aac9a588ce930bc15db8112800b2c669f847ac256519720f5",
+   "body": "ebb08177a0d6cebcba7a04bb460f0254d25c4036221d47a942e31c01d11c5cf4",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => String(s == null ? \"\" : s).replace(/&/g, \"&amp;\").replace(/</g, \"… - HTML escaper for the report (&, <, >, quote; null becomes empty); every text field in html() goes through it (tested with a payload in every field)."
+  },
+  {
+   "key": "9d096a30d14bc5a4202ca1090da52ac82e0e111e9d9d256500bb2783788897b9",
+   "body": "c4a999fd2e21732de5c640c6e8c818e088958c91a3a2a65a8326f78b9ea8c494",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38"
+   ],
+   "disposition": "improvement",
+   "evidence": "function reproCmd(f) { const c = f.cfg || (f.examples && f.examples[0]… - the reproduction command of a finding: the finding's own for prop. and gui. checks, the static, determinism (also save.migrate) and balance commands for their families, quick when there is no strategy, and otherwise a repro command with strategy, state, party, seed, the quarter (0 is kept) and the check; the first example supplies the configuration when the finding has none. Every branch is now tested.",
+   "nextAction": "None: only one branch of each was tested; the new test pins every branch (tests/qa-diag.test.js, 'report ids, repro commands and the backlog status').",
+   "status": "fixed"
+  },
+  {
+   "key": "b4916c190bae22d8e36c042c27917bcfc1453b238a663c2dfe4f5e0e3a18c02d",
+   "body": "00e82c37a55b639927dd86f39ce59833478f4bff8d638326528735339feb57b8",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "improvement",
+   "evidence": "function annotate(findings, known) { return findings.map(f => { const… - adds the root cause (from diag/roots, null if that module is unavailable), the id, the repro command and the matching backlog entry (a check equal to the entry's, or matching its trailing-* wildcard, and a key starting with the entry's key).",
+   "nextAction": "None: only one branch of each was tested; the new test pins every branch (tests/qa-diag.test.js, 'report ids, repro commands and the backlog status').",
+   "status": "fixed"
+  },
+  {
+   "key": "f4a84df567f3da9900ffa963debf12a51ddaa8e24f342ae924fa9218a520c61b",
+   "body": "7c81dc30e47bf328e6ef48451e032efa27138994c4df9f37bc2284fb83e02b53",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => { const mergeKey = String(f.key), k = (known || []).find(x => (x.… - adds root, id, repro and known to one finding (see annotate)."
+  },
+  {
+   "key": "ad59f7ab368d22d2bd4882a21ea3d64f460964d0b76e480d317e76582e6f32f6",
+   "body": "c6bb649c3b594270b47ca054fee60a1314da6a6fdf2121614df71faec7b1fd6b",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => (x.check === f.check || (x.check.endsWith(\"*\") && f.check.startsW… - backlog match: the check is equal or matches the entry's trailing-* wildcard, and the finding's key starts with the entry's key (when it has one)."
+  },
+  {
+   "key": "46cd7f1b5bb2a90b88d331d68b9d8acde484a0edd68574fc4c21adbc36dd76fa",
+   "body": "9f69753277b5aa8479be9dabb7dfdc92952976af88c787f5e02bd9eddf498d9b",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { const r = require(\"./diag/roots\").rootOf(f); return r ?… - looks the finding's root cause up; a missing roots module gives null (grouping is lost, nothing else changes)."
+  },
+  {
+   "key": "08c99275b3474fe70e9a34b3e169e16ec934509b30796020718cb6dc9c0a1189",
+   "body": "bfc635e3a1257d8e65322f31c42975c68228bbb763cea70642fbba0fb3f15cf6",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.known && f.known.id === k.id && f.check.startsWith(k.check.repl… - the findings of this run that match one backlog entry."
+  },
+  {
+   "key": "316d52fba4802a8edf3152bdf3e7d2dd0781c5549d89b8b6a9a66bf60ec76459",
+   "body": "e579f4029a566e2122da48492398b19b46b69fb08211bab21ec867218fc93a95",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, f) => a + (f.count || 1) - adds up the occurrences (a finding without a count is one)."
+  },
+  {
+   "key": "f2cc49a361cb07b1282796573adb0100f9003bc97b6a32f4996318df261f633f",
+   "body": "5632b35ea11e66347a2344e09aa3b520cafdc5aad600f9197a89aa853d876780",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => { const hits = findings.filter(f => f.known && f.known.id === k.i… - status of one backlog entry (hits, occurrences, reproduces or not seen)."
+  },
+  {
+   "key": "4c84222c07e74b2afe1edede35a8cac65f2bf3f4efc7cf81e442a59161619ff9",
+   "body": "1915c6ec74c8463e27f4664a725fbb561b9263fc97c500ddac0a9ab8a90b2476",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function summarize(findings) { const s = { total: findings.length, new… - counts findings by severity and system and as new or known."
+  },
+  {
+   "key": "8007b09f788e19f1936883135ef7d12de7adcf991817a7e3d5bc2a2db3f185d8",
+   "body": "34ea0b760401c499df1b8372d092fd0e0b44cc707ea585574d77ccb0174b062b",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38"
+   ],
+   "disposition": "improvement",
+   "evidence": "function md(rep) { const L = [], S = rep.summary; L.push(`# Republic Q… - REPORT.md: the one-line summary (now through sevText), the disclaimer that checks are not a playtest, coverage, root causes, new findings, known findings, gameplay observations (never defects), the strategy table, backlog status, fix verdicts, career bottlenecks, performance, provenance, per-stage time and the limits of the run.",
+   "nextAction": "None: the severity line now comes from sevText (an unranked severity is named, not dropped), and a test puts markup in every text field of html() and fails if one escape is removed.",
+   "status": "fixed"
+  },
+  {
+   "key": "c2ed1b1afab0e59d2cdcfc045f9820637dd0a67365145a9590fb77197ed8395b",
+   "body": "770e8cdc1efaa8ff7c40c94418656a13e9d96d13ed7c3e836444727598d1b9d6",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => S.bySeverity[k] - severities that have findings (replaced by sevText for the summary line)."
+  },
+  {
+   "key": "dcddccba806b4f35b178961a4df7277d86426c313035d3c424fbc429c1ac0e52",
+   "body": "e57e9b88b3ed96bb8a6e2976706fc18f192b484c84b92c14a9805db2e64db129",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => `${S.bySeverity[k]} ${k}` - 'count severity' text (replaced by sevText)."
+  },
+  {
+   "key": "42979dd659f20a42a42a292ad038598e4db603b7f2aa05db244131a98c035111",
+   "body": "93b8235ec6653b7f6fc90dfe6286b3746df5d1629986165a44253ae0a5dc17c0",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id === e.root.id - finds the root cause record of a group."
+  },
+  {
+   "key": "e0264ae85524399265ffbc10c978a71caf95e5d2565115be96a287f13954df4e",
+   "body": "7c74ac033a431894099d42c6124cdb207ba42e0634c563f298b39d97c5ccdc1f",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => \"`\" + x + \"`\" - wraps a path in markdown code."
+  },
+  {
+   "key": "2011e0412100d83a0ead8c13ca0763124dd172bcf22762bb3a4ff4e1c455d152",
+   "body": "4d412eb64c67e3ace009a8a05a8cae62a7900d7c75702f439b9ebcd3ebbbe9e6",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(title, list) => { if (!list.length) return; L.push(`## ${title}`, ``)… - writes one section of findings: id, severity, system, title, check with count and known id, expectation, actual (600 characters at most), source, repro, other occurrences, screenshot, remediation and the 'controlled scenario' warning."
+  },
+  {
+   "key": "cfe3b7a9d414963225db269d898453191cd74a4aba47173f3d978ca2e5615288",
+   "body": "73dae95acf86dc06d84ac429ac38462dd7b1d82f48e06837fb64e3a7836e0f59",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => \"`\" + s + \"`\" - wraps a path in markdown code."
+  },
+  {
+   "key": "52c5237540e2c32b51237df0c11eeeb6e3d3160471262ee219e03fbc96f2a4e5",
+   "body": "32f2bd70d7ca42b73c1b764c6e038c9eebde63e111a253d0e7d82de5451b2236",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.extra && f.extra.observation - an observation (a signal for human review): never a defect and never fails a gate."
+  },
+  {
+   "key": "df91a93ed134a720f6b20c8022f5e9b1565027a0d0c2fb56ffa03d4250e11676",
+   "body": "937548ba20e702753d5915f4f3f06bc978fdf19d6fafc30b931ae1f9fe8a6616",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => !f.extra || !f.extra.observation - a real finding (not an observation)."
+  },
+  {
+   "key": "0b9703a592a8b94b5a7cdeeebb593cb01a71d1c2c5f35acf8a84bc2142790fde",
+   "body": "389376d6f1f889216802303bfcf6ce4d2b1315e21240cab2a0bb83548f81d774",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.known - a known (backlog) finding."
+  },
+  {
+   "key": "c894fee82f6650ba14e4f197570b53c8cd4076f9a0224f23700939e609852c7d",
+   "body": "80e789ea1bfc54e4dd0f7d82f2a69d43b09981505567640968b8b3b6f62223d5",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => !f.known - a new finding."
+  },
+  {
+   "key": "715f35862d175223ba53599021cee6fa5f6c62e82f4f6d5994886b63aa254b1b",
+   "body": "6318282b3c1101562c83777940923d247b035fef3723fe078ff6caadde36a881",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => `- ${x}` - a markdown bullet."
+  },
+  {
+   "key": "fdeee9bc50ffb46039ad7191da209ae586746558fa1e84add5bdefc7d8a12da2",
+   "body": "cd215f57d637d349b0967b54ffdfd1c6ffddc1615e664ec3245b234b66c1a7e9",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38"
+   ],
+   "disposition": "improvement",
+   "evidence": "function html(rep) { const S = rep.summary, col = { critical: \"#ff6b6b… - report.html: the same content as REPORT.md in a filterable page (all, new only, critical, high); every text field goes through esc(); numbers come from the tool. Tested with markup in every text field.",
+   "nextAction": "None: the severity line now comes from sevText (an unranked severity is named, not dropped), and a test puts markup in every text field of html() and fails if one escape is removed.",
+   "status": "fixed"
+  },
+  {
+   "key": "ee6dc64a9fe03b34465ee2d2f8249a636b7fd6eb8dbebb8d6b3f435987f2a809",
+   "body": "881524bedbb30ac8d994987704edf99a52e0058946dfbd1fdebd8e5a8bed6fb8",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => `<details class=\"f ${f.known ? \"known\" : \"new\"}\" data-sev=\"${f.se… - one finding as a collapsible card, with severity colour, id, system, title, count, known id, check, expectation, actual (800 characters), source, repro, remediation, the controlled-scenario note and a screenshot link, all escaped."
+  },
+  {
+   "key": "d5fa4c19b718baeb5a6267cf4c21d287be7da565d5eca80d82ba0639aac395be",
+   "body": "b697656828bc215ce4a8de35d93910eebb5325fcb1880ae3c4c8be4e73f2f8f2",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => `<code>${esc(s)}</code>` - a source path as escaped code."
+  }
+ ]
+}

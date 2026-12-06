@@ -50,6 +50,13 @@ test("failsGate: the threshold decides, known issues and observations never fail
   assert.equal(R.failsGate([{ sev: "critical", extra: { observation: true } }], R.SEV.low), false);
   assert.equal(R.failsGate([], R.SEV.low), false);
 });
+test("failsGate: a finding whose severity cannot be ranked fails the gate instead of passing silently", () => {
+  const R = require("../tools/qa/report.js");
+  for (const bad of ["hihg", undefined, "toString", "", null]) assert.equal(R.failsGate([{ sev: bad }], R.SEV.high), true, "severity " + JSON.stringify(bad));
+  assert.equal(R.failsGate([{ sev: "hihg", known: { id: "BL-1" } }], R.SEV.high), false, "a triaged known issue is still exempt");
+  assert.equal(R.failsGate([{ sev: "hihg", extra: { observation: true } }], R.SEV.high), false, "an observation is still exempt");
+  assert.equal(R.failsGate([{ sev: "info" }], R.SEV.high), false, "info is a real, ranked severity below the gate");
+});
 test("static, gui and perf obey --fail-on instead of a hard-coded 'high'", () => {
   const src = require("node:fs").readFileSync(QA, "utf8");
   assert.ok(!/R\.SEV\[[a-z]+\.sev\] <= 1/.test(src), "no command hard-codes the severity threshold");

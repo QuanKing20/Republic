@@ -252,6 +252,47 @@ test("reports are produced in three formats, escape HTML, and mark known finding
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qa-rep-")); R.write(dir, { mode: "t", when: "now", durationSec: 1, commit: "x", jobs: 1, findings: f, summary: R.summarize(f), coverage: [], limits: ["l"] });
   const html = fs.readFileSync(path.join(dir, "report.html"), "utf8"); assert.ok(!html.includes("<script> ") && html.includes("&lt;script&gt;"), "html escaped"); assert.ok(fs.readFileSync(path.join(dir, "REPORT.md"), "utf8").includes("BL-9")); assert.ok(JSON.parse(fs.readFileSync(path.join(dir, "report.json"), "utf8")).summary.known === 1);
 });
+test("report.html escapes every text field of a finding and of the run, so a hostile string cannot become markup", () => {
+  const P = "<i id=PWN>", base = { check: "ref.people", key: "k", system: "sys" + P, sev: "high", title: "t" + P, expect: "e" + P, actual: "a" + P, src: ["s" + P], fix: "f" + P, cfg: null, q: null, label: "", count: 2, examples: [], screenshot: 'x"' + P, controlled: true };
+  const ann = R.annotate([base], [{ id: "BL-9" + P, check: "ref.people", key: "k", note: P }]); ann[0].repro = P;
+  const rep = { mode: "m" + P, when: "w" + P, durationSec: 1, commit: "c" + P, jobs: 1, findings: [ann[0], { ...ann[0], extra: { observation: true }, known: null }], summary: R.summarize(ann), coverage: [P], limits: [P],
+    table: [{ strategy: P, runs: 1, quarters: 1, won: 1, elections: 1, winRate: 1, billsFiled: 1, billsEnacted: 1, decisionsPerYear: 1, multiPerYear: 1, slotUse: .5, uniqueText: .5 }],
+    backlog: [{ id: P, check: P, key: P, status: P, occurrences: 1 }], funnel: { careers: 1, lines: [P, P], table: P },
+    perf: { qps: 1, norm: 1, p95: 1, heapMB: 1, rssMB: 1, scenarios: [{ s: P, qps: 1, p95: 1, stateKB: 1, growth: 1 }], top: [] },
+    provenance: { short: P, gameHash: P, qaHash: P, machine: { cpu: P, cores: 1, ramGB: 1, os: P } } };
+  const h = R.html(rep);
+  assert.ok(!h.includes(P), "no raw payload anywhere in the page");
+  assert.ok(h.includes("&lt;i id=PWN&gt;"), "the payload is present, escaped");
+  assert.ok(R.md(rep).includes(P), "the markdown report is text, not markup: it keeps the string as written");
+});
+test("the severity line of a report names every severity, including an unranked one", () => {
+  const S = R.summarize([{ sev: "high" }, { sev: "high" }, { sev: "low" }, { sev: "hihg" }, { sev: undefined }]);
+  assert.equal(R.sevText(S), "2 high, 1 low, 1 unranked (hihg), 1 unranked (undefined)");
+  assert.equal(R.sevText(R.summarize([])), "");
+  const rep = { mode: "t", when: "now", durationSec: 1, commit: "x", jobs: 1, findings: [], summary: S, coverage: [], limits: [] };
+  assert.match(R.md(rep), /2 high, 1 low, 1 unranked \(hihg\)/); assert.match(R.html(rep), /2 high, 1 low, 1 unranked \(hihg\)/);
+});
+test("report ids, repro commands and the backlog status", () => {
+  const f = (check, extra = {}) => ({ check, key: "k1", system: "s", sev: "high", title: "t", expect: "e", actual: "a", src: [], ...extra });
+  assert.equal(R.sid(f("a.b", { key: "row 12 of 340" })), R.sid(f("a.b", { key: "row 99 of 7" })), "digits in the key do not change the id");
+  assert.notEqual(R.sid(f("a.b")), R.sid(f("a.c")), "a different check is a different id");
+  assert.match(R.sid(f("a.b")), /^QA-[0-9a-f]{6}$/);
+  assert.equal(R.reproCmd(f("static.x")), "node tools/qa/qa.js static");
+  assert.equal(R.reproCmd(f("det.x")), "node tools/qa/qa.js determinism");
+  assert.equal(R.reproCmd(f("save.migrate.x")), "node tools/qa/qa.js determinism");
+  assert.equal(R.reproCmd(f("obs.x")), "node tools/qa/qa.js full --only-balance");
+  assert.equal(R.reproCmd(f("gui.x", { repro: "my repro" })), "my repro");
+  assert.equal(R.reproCmd(f("gui.x")), "node tools/qa/qa.js gui --quick");
+  assert.equal(R.reproCmd(f("prop.x", { repro: "prop repro" })), "prop repro");
+  assert.equal(R.reproCmd(f("other.x")), "node tools/qa/qa.js quick", "no strategy: nothing narrower to say");
+  assert.equal(R.reproCmd(f("other.x", { cfg: { strategy: "idle", st: "OH", pt: "D", sd: 3 }, q: 0 })), "node tools/qa/qa.js repro --strategy=idle --st=OH --pt=D --sd=3 --q=0 --check=other.x", "quarter 0 is kept");
+  assert.match(R.reproCmd(f("other.x", { examples: [{ cfg: { strategy: "idle", st: "OH", pt: "D", sd: 3 }, q: 5 }] })), /--q=5 --check=other\.x/, "the first example supplies the configuration");
+  const known = [{ id: "BL-1", check: "gui.*", key: "tiny" }, { id: "BL-2", check: "ref.people" }, { id: "BL-3", check: "ref.never" }];
+  const ann = R.annotate([f("gui.text", { key: "tiny text on Office" }), f("gui.text", { key: "other" }), f("ref.people", { key: "x", count: 3 })], known);
+  assert.deepEqual(ann.map(a => a.known && a.known.id), ["BL-1", null, "BL-2"], "a wildcard check and a key prefix both have to match");
+  const st = R.knownStatus(ann, known);
+  assert.deepEqual(st.map(s => [s.id, s.status, s.occurrences]), [["BL-1", "reproduces", 1], ["BL-2", "reproduces", 3], ["BL-3", "not seen in this run"]].map(r => r.length === 3 ? r : [...r, 0]), "occurrences add up the counts; an unseen entry says so (it is not proof of a fix)");
+});
 test("every known issue points at an item in docs/BACKLOG.md, and no backlog id is missing from the list", () => {
   const known = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/known-issues.json"), "utf8")).issues, md = fs.readFileSync(path.join(__dirname, "../docs/BACKLOG.md"), "utf8");
   for (const k of known) { assert.ok(md.includes(k.id), `${k.id} must be described in docs/BACKLOG.md`); assert.ok(D.REGISTRY.some(c => c.id === k.check) || /^(play|det|tool|obs|prop|lab)\./.test(k.check) || /^gui\./.test(k.check) || /^static\./.test(k.check), `${k.id}: unknown check ${k.check}`); }
