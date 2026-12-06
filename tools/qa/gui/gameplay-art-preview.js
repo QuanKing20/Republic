@@ -48,6 +48,30 @@ async function portraitProof(page,screenshot,selector){
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
    const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   // Controlled presentation review of the owner-prioritized legacy screens.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render();scrollTo(0,0)});
+   const beforeStories=await page.evaluate(()=>saveText());
+   const decisions=await page.locator(".case .dec").count();
+   assert.ok(decisions>0,"Expected initial citizen decision");
+   const duplicate=await page.evaluate(()=>[...document.querySelectorAll(".case")].some(c=>{const a=c.querySelector(".cause"),b=c.querySelector(".decision-body");return a&&b&&a.textContent.replace(/^How this started\\.\\s*/,"").trim()===b.textContent.trim()}));
+   assert.equal(duplicate,false,"Exact repeated story introduction");
+   await page.screenshot({path:path.join(out,width+"-stories.png")});
+   assert.equal(await page.evaluate(()=>saveText()),beforeStories);
+   await page.evaluate(()=>{tab="Elections";render();scrollTo(0,0)});
+   const cards0=page.locator(".candidacy-grid button[data-availability]");assert.equal(await cards0.count(),6);
+   const beforeCards=await page.evaluate(()=>saveText());
+   const statuses=await cards0.evaluateAll(els=>els.map(e=>({status:e.dataset.availability,selected:e.getAttribute("aria-pressed"),reason:e.querySelector(".candidacy-reason")?.textContent||null})));
+   assert.ok(statuses.every(e=>!["ineligible","off-cycle"].includes(e.status)||e.reason));
+   await page.screenshot({path:path.join(out,width+"-campaign.png")});
+   assert.equal(await page.evaluate(()=>saveText()),beforeCards);
+   await page.evaluate(()=>{tab="State";MET="u";render();scrollTo(0,0)});
+   const beforeMap=await page.evaluate(()=>saveText());
+   assert.equal(await page.locator(".nation-map-legend").count(),1);
+   const mapLegend=await page.locator(".nation-map-legend").innerText();
+   assert.ok(mapLegend.includes("Home state")&&/Lower|Same value/.test(mapLegend));
+   await page.screenshot({path:path.join(out,width+"-nation.png")});
+   assert.equal(await page.evaluate(()=>saveText()),beforeMap);
+   report.push({width,case:"legacy-screens",decisions,statuses,mapLegend});
    // Actual portrait assets: preserve their resolved identity and use real, filterable chamber members.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;PCH="SH";PPF="all";PRF="all";PSORT="role";PQ="";tab="People";render()});
    const initial=await page.evaluate(()=>({count:members("SH").filter(m=>!m.P).length,visible:[...document.querySelectorAll(".person-card")].map(e=>({id:+e.dataset.person,src:e.querySelector("img.pt")?.getAttribute("src"),expected:pfFile(who(+e.dataset.person))})),state:saveText()}));
