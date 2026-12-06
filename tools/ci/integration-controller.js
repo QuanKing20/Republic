@@ -41,6 +41,11 @@ function getProof(run){
   return JSON.parse(fs.readFileSync(file,"utf8"));
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
+function postMergeReady(base){
+ const r=api("actions/workflows/integration-gate.yml/runs?event=push&head_sha="+base+"&per_page=20");
+ const run=r.workflow_runs?.filter(x=>x.head_sha===base&&x.event==="push").sort((a,b)=>b.id-a.id)[0];
+ return successfulJobs(run,["plan","post-merge-baseline","integration-required"]);
+}
 function inspect(n,base,protection){
  const pr=api("pulls/"+n);
  const row={pr:n,head:pr.head.sha,base:pr.base.sha,combined:pr.merge_commit_sha,status:"blocked",reasons:[]};
@@ -63,6 +68,7 @@ function inspect(n,base,protection){
  if(paths.some(p=>p.startsWith("src/")) &&
  !successfulJobs(latestWorkflow(pr,"career-interface.yml"),["real-interface","visual-atlas"]))return block("Career interface QA missing or failed");
  if(!strictProtection(protection))return block("Strict required checks and administrator enforcement not verified");
+ if(!postMergeReady(base))return block("Current alpha post-merge validation has not succeeded");
  row.status="review-required";row.reasons=["Independent exact-revision review required; inspect domain-specific checks and unresolved findings"];row.run=run.id;
  return row;
 }
