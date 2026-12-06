@@ -889,5 +889,14 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .story-context:not(:has(.story-context-image)){display:none}
 @media(max-width:600px){.story-context-image{height:100px}}
 
+
+/* The dossier drawer is a distinct institutional reading surface, not another dashboard. */
+.drawer[aria-label="Profile"]{border-left:1px solid #a38d64;background-color:#16232e;padding-top:45px}
+.profile-identity{display:flex;align-items:center;gap:16px;padding:16px;background:linear-gradient(145deg,#2a3b48,#192731);border:1px solid #657581;border-top:2px solid #c8ae80;border-radius:5px;box-shadow:inset 0 1px #ffffff12,0 5px 16px #0004;overflow-wrap:anywhere}
+.profile-portrait{flex:none;display:flex;padding:3px;border:1px solid #a18c69;background:#13202b;border-radius:4px}.profile-identity .t{min-width:0;flex:1}.profile-identity h2{font:600 clamp(23px,3vw,30px)/1.12 var(--serif);color:#efdfc3;margin:4px 0 8px}
+.profile-alignment{margin:12px 0;padding:12px;background:#101e29;border:1px solid #536774;border-radius:4px}.profile-alignment>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.profile-alignment b{font-size:13px;color:#e2d0af}.profile-alignment-track{position:relative;height:7px;background:linear-gradient(90deg,#91a7ab,#d5c6a4 50%,#a99a98);margin:13px 4px 8px;border-radius:2px}.profile-alignment-track i{position:absolute;height:15px;width:4px;top:-4px;background:#f1e8d6;box-shadow:0 0 0 1px #101b22;transform:translateX(-2px);border-radius:1px}.profile-alignment-labels{display:flex;justify-content:space-between;color:#b9c7d2;font-size:11px}
+.drawer[aria-label="Profile"] .vr{gap:9px;flex-wrap:wrap;overflow-wrap:anywhere}.drawer[aria-label="Profile"] .vr b{min-width:48px;font:650 10px var(--sans);letter-spacing:.06em}.drawer[aria-label="Profile"] .c{background-color:#223441;border-color:#526773}
+@media(max-width:480px){.profile-identity{gap:10px;padding:10px;align-items:flex-start}.profile-portrait .pt{max-width:80px;height:auto}.profile-identity h2{font-size:22px}.drawer[aria-label="Profile"]{padding-left:14px;padding-right:14px}}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
