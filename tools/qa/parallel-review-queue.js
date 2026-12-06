@@ -54,20 +54,25 @@ function packets(queue){
  assert.equal(result.reduce((n,p)=>n+p.tasks.length,0),queue.length);return result;
 }
 function verify(plan,reports){
- const byKey=new Map(plan.flatMap(p=>p.tasks.map(t=>[t.key,{task:t,packet:p.id}]))),seen=new Set(),findings=[];
+ const byKey=new Map(plan.flatMap(p=>p.tasks.map(t=>[t.key,{task:t,packet:p.id}]))),seen=new Set(),findings=[],dispositions=Object.fromEntries(["reviewed-no-finding","defect","improvement","historical-hold","needs-evidence"].map(k=>[k,0]));
+ let unreviewedContexts=0;
  for(const report of reports){
   assert.ok(typeof report.reviewer==="string"&&report.reviewer.trim().length>0,"reviewer required");
   assert.ok(Array.isArray(report.decisions));
   for(const d of report.decisions){
    const target=byKey.get(d.key);assert.ok(target,"unknown task "+d.key);assert.equal(report.packet,target.packet,"wrong packet");assert.ok(!seen.has(d.key),"duplicate decision "+d.key);seen.add(d.key);
    assert.ok(["reviewed-no-finding","defect","improvement","historical-hold","needs-evidence"].includes(d.disposition),"invalid disposition");
+   assert.ok(!(target.task.current&&d.disposition==="historical-hold"),"current task cannot be historically held");
+   dispositions[d.disposition]++;
    assert.ok(typeof d.evidence==="string"&&d.evidence.trim().length>=25,"specific review evidence required");
    if(target.task.kind==="function"){
     assert.equal(d.body,target.task.body,"body hash mismatch");
     const ctx=new Set(target.task.occurrences.map(x=>x.blob));assert.ok(Array.isArray(d.contextBlobs)&&d.contextBlobs.length>0&&d.contextBlobs.every(x=>ctx.has(x)),"invalid source context");
     // Full review requires all distinct contexts, not merely the representative body.
-    if(d.disposition==="reviewed-no-finding")assert.equal(new Set(d.contextBlobs).size,ctx.size,"unreviewed historical contexts");
-   }else if(target.task.kind==="asset"){assert.equal(d.blob,target.task.blob);assert.ok(["thumbnail","full-resolution","rendered","provenance"].includes(d.scope),"asset scope required")}
+    const missing=ctx.size-new Set(d.contextBlobs).size;unreviewedContexts+=missing;
+    if(["reviewed-no-finding","historical-hold"].includes(d.disposition))assert.equal(missing,0,"unreviewed historical contexts");
+   }else if(target.task.kind==="asset"){assert.equal(d.blob,target.task.blob);assert.ok(["thumbnail","full-resolution","rendered","provenance"].includes(d.scope),"asset scope required");
+    if(target.task.current&&d.disposition==="reviewed-no-finding")assert.ok(["full-resolution","rendered"].includes(d.scope),"current artwork requires full-resolution or rendered inspection");}
    else{assert.equal(d.sha,target.task.sha);assert.equal(d.base,target.task.base)}
    if(["defect","improvement","needs-evidence"].includes(d.disposition)){
     assert.ok(typeof d.nextAction==="string"&&d.nextAction.trim().length>=15,"action required");
@@ -75,13 +80,17 @@ function verify(plan,reports){
    }
   }
  }
- return {totalTasks:byKey.size,decisionsRecorded:seen.size,unrecorded:byKey.size-seen.size,findings,limitations:"Validated identity and evidence fields only, not truth or artistic approval. Findings remain open until verified fixes; thumbnails do not clear licenses or full-resolution quality."};
+ return {totalTasks:byKey.size,decisionsRecorded:seen.size,unrecorded:byKey.size-seen.size,dispositions,unreviewedContextsInRecordedFunctions:unreviewedContexts,openRecordedTasks:findings.length,outstandingTasks:byKey.size-seen.size+findings.length,findings,limitations:"Validated identity and evidence fields only, not truth or artistic approval. Findings remain open until verified fixes; thumbnails do not clear licenses or full-resolution quality."};
 }
 function selfTest(){
  const b={oid:"one",paths:["src/macro.js"],refs:["refs/remotes/origin/chatgpt/integrated-alpha"],functions:[{name:"test",line:1,endLine:2,sha256:"abc",complexityEstimate:3}]};
  const q=make({blobs:[b,{...b,oid:"two",refs:["old"]}]},{blobs:[]},{images:[]},{branches:[],base:"base"});
  assert.equal(q.length,1);assert.equal(q[0].occurrences.length,2);assert.equal(q[0].owner,"claude-simulation");
- const p=packets(q),d={packet:p[0].id,reviewer:"independent",decisions:[{key:q[0].key,body:"abc",contextBlobs:["one"],disposition:"reviewed-no-finding",evidence:"Representative body reviewed, old context not reviewed."}]};assert.throws(()=>verify(p,[d]),/unreviewed historical contexts/);d.decisions[0].contextBlobs.push("two");assert.equal(verify(p,[d]).unrecorded,0);assert.throws(()=>verify(p,[d,d]),/duplicate decision/);console.log("Review queue self-test passed");
+ const p=packets(q),d={packet:p[0].id,reviewer:"independent",decisions:[{key:q[0].key,body:"abc",contextBlobs:["one"],disposition:"reviewed-no-finding",evidence:"Representative body reviewed, old context not reviewed."}]};assert.throws(()=>verify(p,[d]),/unreviewed historical contexts/);d.decisions[0].contextBlobs.push("two");assert.equal(verify(p,[d]).unrecorded,0);assert.throws(()=>verify(p,[d,d]),/duplicate decision/);
+ const held={...d,decisions:[{...d.decisions[0],disposition:"historical-hold"}]};assert.throws(()=>verify(p,[held]),/current task cannot/);
+ const pending={...d,decisions:[{...d.decisions[0],contextBlobs:["one"],disposition:"defect",nextAction:"Reproduce and repair the confirmed current defect."}]};const status=verify(p,[pending]);assert.equal(status.outstandingTasks,1);assert.equal(status.unrecorded,0);assert.equal(status.unreviewedContextsInRecordedFunctions,1);
+ const asset={key:"art",kind:"asset",owner:"chatgpt",current:true,blob:"asset-oid"},ap=packets([asset]);const ad={packet:ap[0].id,reviewer:"independent",decisions:[{key:"art",blob:"asset-oid",scope:"thumbnail",disposition:"reviewed-no-finding",evidence:"Thumbnail inspected but not actual image quality."}]};assert.throws(()=>verify(ap,[ad]),/current artwork requires/);ad.decisions[0].scope="full-resolution";assert.equal(verify(ap,[ad]).outstandingTasks,0);
+ console.log("Review queue self-test passed");
 }
 function main(){
  if(process.argv.includes("--self-test"))return selfTest();
