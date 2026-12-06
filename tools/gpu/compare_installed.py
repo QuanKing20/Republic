@@ -3,6 +3,7 @@ No installs, model downloads, package changes, network publication, or raw paths
 Run only when Republic's local GPU jobs are idle; this is a kernel probe, not an art-quality test.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -156,9 +157,11 @@ def attention_worker():
         if dtype == torch.bfloat16 and not torch.cuda.is_bf16_supported():
             continue
         for qn, kn, dim in shapes:
-            g = torch.Generator(device="cpu").manual_seed(314159)
-            qc,kc,vc = [torch.randn(shape,generator=g).to(dtype) for shape in
-                         ((1,8,qn,dim),(1,8,kn,dim),(1,8,kn,dim))]
+            def fixed(shape,salt):
+                i=torch.arange(math.prod(shape),dtype=torch.int64)
+                i=(i*(7919+salt*2)+(i//127)*101+salt*17)%65521
+                return ((i.to(torch.float32)-32760)/16384).reshape(shape).to(dtype)
+            qc,kc,vc=[fixed(shape,salt) for shape,salt in zip(((1,8,qn,dim),(1,8,kn,dim),(1,8,kn,dim)),(3,4,5))]
             expected = F.scaled_dot_product_attention(qc[:,:,:8].float(),kc.float(),vc.float(),dropout_p=0)
             q,k,v = [x.to(dev) for x in (qc,kc,vc)]
             for mode in ("AUTO",)+names:
@@ -174,15 +177,17 @@ def attention_worker():
                             out = F.scaled_dot_product_attention(q,k,v,dropout_p=0)
                         torch.cuda.synchronize()
                         torch.cuda.reset_peak_memory_stats(dev)
-                        samples=[]
+                        samples=[]; device_samples=[]
                         # Multiple calls per sample reduce launch/sync timer noise.
                         for _ in range(9):
                             torch.cuda.synchronize()
-                            start=time.perf_counter()
+                            begin=torch.cuda.Event(enable_timing=True); end=torch.cuda.Event(enable_timing=True)
+                            start=time.perf_counter(); begin.record()
                             for _ in range(10):
                                 out=F.scaled_dot_product_attention(q,k,v,dropout_p=0)
-                            torch.cuda.synchronize()
+                            end.record(); torch.cuda.synchronize()
                             samples.append((time.perf_counter()-start)*100)
+                            device_samples.append(begin.elapsed_time(end)/10)
                         peak=torch.cuda.max_memory_allocated(dev)
                         tol=.035 if dtype==torch.bfloat16 else .005
                         correct=bool(torch.allclose(out[:,:,:8].cpu().float(),expected,atol=tol,rtol=tol))
@@ -197,7 +202,8 @@ def attention_worker():
                         except (RuntimeError,AttributeError):
                             pass
                     rows.append({**row,"state":"complete" if correct else "correctness-failed",
-                                 **stats(samples),"peakAllocatedMiB":round(peak/MIB,2),"dispatchOps":ops})
+                                 **stats(samples),"deviceMedianMs":round(statistics.median(device_samples),3),
+                                 "correctness":correct,"peakAllocatedMiB":round(peak/MIB,2),"dispatchOps":ops})
                 except (RuntimeError,NotImplementedError):
                     rows.append({**row,"state":"unsupported-or-runtime-error"})
             del q,k,v,qc,kc,vc,expected
@@ -249,6 +255,7 @@ def main():
     home = Path(os.environ.get("REPUBLIC_HOME", r"D:\Documents\Republic"))
     output = a.output or home / ("gpu-attention-comparison.json" if a.attention_only else "gpu-stack-comparison.json")
     report = {"schema": 1, "observedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "toolSha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "scope": "SDPA dispatch probes; not end-to-end artwork" if a.attention_only else "synthetic kernel probes; not end-to-end artwork or model quality",
               "environments": []}
     for label, exe in candidates(home, Path.home(), a.comfy_python).items():
