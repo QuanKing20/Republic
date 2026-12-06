@@ -5,7 +5,8 @@
 // to CPU thread count, memory size and GPU model; account names, serial numbers, UUIDs and absolute paths are removed
 // (tools/dev/paths.js redact), so the result can be pasted into an issue.
 const fs = require("fs"), path = require("path"), os = require("os");
-const { DIRS, ensure, redact, BASE } = require("./paths");
+const { DIRS, ensure, redact } = require("./paths");
+const { PER_WORKER_MB, RESERVE_MB } = require("./plan");
 const opt = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith("--")).map(a => { const [k, v] = a.slice(2).split("="); return [k, v === undefined ? true : v] }));
 ensure();
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")) } catch (e) { return null } };
@@ -31,7 +32,7 @@ if (jobs.length) {
     lines.push(`Passing suite runs recorded: ${tests.length}; mean ${(avg / 1000).toFixed(1)} s; peak private ${fmt(Math.max(...tests.map(j => j.peakMB || 0)))} MB.`, "");
   }
 }
-lines.push("## Notes", "", "- Test workers are chosen from free memory, a 2.5 GB reserve and a 512 MB per-worker planning figure, then capped at 4 while artwork generation is running and lower again above 92% memory use.", "- A cached pass is reused only for the identical command on an identical working tree, and only when the caller asks for it; CI never caches.", "- Nothing here publishes account names, serial numbers or paths outside the project.");
+lines.push("## Notes", "", `- Test workers are chosen from free memory: (free - ${RESERVE_MB} MB reserve) / ${PER_WORKER_MB} MB per worker, capped at 4 while artwork generation is running, 2 above 92% memory use and 1 above 96%.`, "- A cached pass is reused only for the identical command on an identical working tree, and only when the caller asks for it; CI never caches.", "- Nothing here publishes account names, serial numbers or paths outside the project.");
 const text = redact(lines.join("\n"));
 const out = opt.out ? path.resolve(opt.out) : path.join(DIRS.reports, "summary.md");
 fs.writeFileSync(out, text + "\n");

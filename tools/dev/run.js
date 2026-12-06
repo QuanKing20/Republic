@@ -38,7 +38,20 @@ function log(rec) {
   try { fs.appendFileSync(logFile(), JSON.stringify({ at: new Date().toISOString(), ...rec }) + "\n") } catch (e) { }
 }
 
+// Sampler files from a run that was killed before it could clean up are safe to remove once they are hours old.
+function purgeSamples() {
+  try {
+    const now = Date.now();
+    for (const f of fs.readdirSync(DIRS.logs)) {
+      if (!/^job-\d+\.jsonl$/.test(f)) continue;
+      const full = path.join(DIRS.logs, f);
+      if (now - fs.statSync(full).mtimeMs > 3 * 3600e3) fs.unlinkSync(full);
+    }
+  } catch (e) { }
+}
+
 async function test() {
+  purgeSamples();
   const snap = snapshot();
   const p = chooseWorkers(snap, { art: !!opt.art });
   const workers = +opt.workers || p.workers;
@@ -80,6 +93,7 @@ function quick(files) {
   return files.filter(f => picked.has(f));
 }
 async function generic() {
+  purgeSamples();
   const at = args.indexOf("--");
   if (at < 0) { console.error('usage: run.js cmd --label="..." -- <command ...>'); return 2; }
   const argv = args.slice(at + 1), label = opt.label || argv[0];
