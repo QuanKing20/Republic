@@ -250,7 +250,7 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
   // deals and from co-sponsoring, so a career that never uses them cannot climb (the first 160-quarter run stayed in the State House for 40 years).
   async function network() {
     const s = await state(); if (s.off < 0 || s.off === 2 || s.cap < 1) return;
-    await nav("Office");
+    await nav("People");
     const N = report.milestones.network = report.milestones.network || { mentor: 0, meet: 0, round: 0, visit: 0, allies: [] };
     const card = page.locator(".c").filter({ has: page.locator("h3", { hasText: "Working relationships" }) }).first();
     if (!(await card.count())) return;
@@ -268,6 +268,8 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
     for (const r of rungs) if (r.avail && !(r.legal && r.ready)) { const why = !r.legal ? "not legal" : "not ready: " + r.missing.join("; "); L.blocked[r.k + ": " + why] = (L.blocked[r.k + ": " + why] || 0) + 1; }
     const pick = rungs.find(r => r.avail && r.legal && r.ready && r.via >= 0.4); if (!pick || pick.run === pick.k) return;
     await nav("Elections");
+    // a campaign already filed shows only its own card; "Exploring another office" opens the list (the game states what leaving the filed race costs)
+    if (await page.locator('button[onclick="cdOpen()"]').first().count() && !(await page.locator(`button[onclick="cdSel('${pick.k}')"]`).count())) await click("explore other offices", 'button[onclick="cdOpen()"]');
     if (!(await click("select " + pick.k, `button[onclick="cdSel('${pick.k}')"]`))) { L.blocked["no card for " + pick.k] = (L.blocked["no card for " + pick.k] || 0) + 1; return; }
     if (await click("declare for " + pick.k, `button[onclick="cdAsk('${pick.k}')"]`) && await click("file for " + pick.k, `button[onclick="cdFile('${pick.k}')"]`)) { L.sought.push({ k: pick.k, yr: pick.yr, q: s.q, via: pick.via }); await shot("04-ladder-" + pick.k + "-" + pick.yr); }
   }
