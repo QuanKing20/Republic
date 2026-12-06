@@ -63,3 +63,23 @@ test("ballot access differs by state, and names on a community petition never co
   const s = o.run("sxOpen().find(s=>s.k=='gra')"); o.run(`sxDo(${s.id},'pet')`); assert.ok(o.run("G.me.gr.cs") > 0, "community petition signatures are counted as support for the cause"); assert.equal(o.run("G.me.gr.sig"), 0, "they do not count toward the candidate petition");
   assert.equal(o.run("legal('seat').ok"), false);
 });
+
+test("all 50 states: full-chamber and staggered schedules agree with their patterns", () => {
+  const g = begin("OH"), states = g.run("Object.keys(SIZES)");
+  assert.equal(states.length, 50);
+  const even = [2026, 2028, 2030, 2032];
+  for (const st of states) {
+    const c = g.run(`calOf("${st}")`);
+    assert.ok(Array.isArray(c.lo) && Array.isArray(c.up) && Array.isArray(c.gv), st);
+    if (c.up[1] === "s") {
+      assert.equal(even.every(y => g.run(`chUpC("${st}","SS",${y})`)), true, `${st}: staggered Senate meets every even year`);
+      assert.equal([0, 1, 2, 3].filter(id => g.run(`seatUpC("${st}","SS",2028,{id:${id}})`)).length, 2, `${st}: one Senate class in 2028`);
+    } else {
+      const y = [2026, 2027, 2028, 2030, 2031].find(y => g.run(`chUpC("${st}","SS",${y})`));
+      assert.ok(y, `${st}: a Senate election year exists`);
+      assert.equal([0, 1, 2, 3].every(id => g.run(`seatUpC("${st}","SS",${y},{id:${id}})`)), true, `${st}: the whole Senate is elected at once`);
+    }
+    if (c.lo[1] === "s") assert.equal([0, 1, 2, 3].filter(id => g.run(`seatUpC("${st}","SH",2028,{id:${id}})`)).length, 2, `${st}: one House class in 2028`);
+    else assert.equal([2026, 2027, 2028, 2030].some(y => g.run(`chUpC("${st}","SH",${y})`)), true, `${st}: the House has an election year`);
+  }
+});
