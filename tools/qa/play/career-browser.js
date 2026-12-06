@@ -130,6 +130,34 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
     if (near && spent < 2 && await has('button[onclick^="adBuy("]')) { const ad = panel.locator('button[onclick^="adBuy("]').nth(1); if (await ad.count() && await ad.isEnabled()) { await act("record ad", async () => { await ad.click(); return true; }); spent++; } }
     if (spent < 2 && await has('button[onclick="outreach()"]')) { await btn("town halls", "Hold town halls", panel); spent++; }
     if (spent < 2 && await has('button[onclick="prepDebate()"]')) await btn("debate prep", "Prepare", panel);
+    // endorsements: ask the first person who is willing to be asked (the answer depends on the relationship; a refusal is a valid outcome and is recorded)
+    if (await has('button[onclick^="askEnd("]')) {
+      const e0 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
+      if (await click("ask for an endorsement", '#campaign button[onclick^="askEnd("]')) {
+        const e1 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
+        report.milestones.endorsements = report.milestones.endorsements || { asked: 0, granted: 0 }; report.milestones.endorsements.asked++; if (e1 > e0) report.milestones.endorsements.granted++;
+      }
+    }
+  }
+  // ---- platform: the three promises a candidate runs on (real chip buttons); the choice must survive a reload (see reloadCheck)
+  async function platform() {
+    const have = await page.evaluate(() => (G.plat || []).length); if (have >= 3 || report.milestones.platformPicked) return;
+    for (const t of ["Office", "Elections"]) {
+      await nav(t); const chips = page.locator('button[onclick^="togglePlat("]'); const n = await chips.count(); if (!n) continue;
+      for (let i = 0; i < n && (await page.evaluate(() => (G.plat || []).length)) < 3; i++) { const c = chips.nth(i); if (await c.isVisible() && await c.isEnabled()) await act("choose a platform promise", async () => { await c.click(); return true; }); }
+      const after = await page.evaluate(() => (G.plat || []).slice());
+      if (after.length > have) { report.milestones.platformPicked = after; return; }
+    }
+  }
+  // ---- save and reload through the browser: what a returning player sees must equal what they left
+  async function reloadCheck(label) {
+    const snap = () => page.evaluate(() => ({ q: G.n.q, off: G.off, cash: Math.round(G.cash), plat: (G.plat || []).slice().sort().join(","), laws: (G.me.acc || []).length, bills: G.bills.filter(b => b.sp && b.sp.id == 0).length, run: G.run, camp: G.camp && !G.camp.dead ? G.camp.k + ":" + G.camp.ph : "", end: (() => { try { return G.camp && !G.camp.dead ? (cs(G.camp, G.me).el || []).join(",") : "" } catch (e) { return "?" } })() }));
+    const a = await snap(); await page.evaluate(() => sv("A", 1)); await page.reload(); await page.waitForTimeout(400);
+    const loaded = await act("load the saved career after a reload", async () => { const l = page.locator('button[onclick="mnLoad(\'A\')"]').first(); if (!(await l.count())) { const m = page.getByText("Load career").first(); if (await m.count()) await m.click(); } const l2 = page.locator('button[onclick="mnLoad(\'A\')"]').first(); if (!(await l2.count()) || !(await l2.isEnabled())) return false; await l2.click(); await page.waitForTimeout(400); return true; });
+    if (!loaded) { report.failures.push("reload check " + label + ": the saved career could not be loaded from the menu"); return; }
+    const b = await snap(); const diff = Object.keys(a).filter(k => a[k] !== b[k]).map(k => k + " " + a[k] + " -> " + b[k]);
+    report.milestones.reloads = report.milestones.reloads || []; report.milestones.reloads.push({ at: label, same: !diff.length, diff });
+    if (diff.length) { report.failures.push("reload check " + label + ": state differs after reload: " + diff.join("; ")); process.exitCode = 1; }
   }
   // ---- drafting: the desk the player uses
   async function draft() {
@@ -224,7 +252,9 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
       await decisions();
       await elections();
       await campaign();
+      await platform();
       await legislature();
+      if (i > 0 && i % 12 === 0) await reloadCheck("quarter " + (await state()).q);
       const before = await page.evaluate(() => ({ q: G.n.q, en: G.en && !G.en.seen ? G.en.yr : null }));
       await overlays();
       let advanced = await click("advance a quarter", 'button[onclick="nq(1)"]');

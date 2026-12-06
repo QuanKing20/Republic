@@ -214,6 +214,27 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
     } catch (e) { await record(page, "gui.runner", { sev: "high", msg: "graphical run aborted: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "run" }); }
     await ctx.close(); log(`${w}x${h} done`);
   }
+  // Enlarged text: the Settings screen offers Text size up to 140% and Interface scale up to 150%. A player who needs them must still reach every control, so the same
+  // page audit runs again at the largest text size (and at a larger interface scale on the wide screen). Findings carry the setting in their tab label.
+  if (!only && !width && mode !== "quick") for (const [w, h, sc] of [[1440, 900, 125], [420, 860, 100]]) {
+    const tag = `text 140%${sc > 100 ? `, interface ${sc}%` : ""}`; phase(`${w}x${h}: enlarged text (${tag})`);
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } }), page = await ctx.newPage(); page.setDefaultTimeout(4000); const errs = [];
+    page.on("pageerror", e => errs.push("page error: " + e.message + " @ " + String(e.stack || "").split("\n")[1]));
+    try {
+      await page.goto(URL); await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
+      await page.evaluate(([ts, sc]) => { stSet("ts", ts, 1); stSet("sc", sc, 1); }, [140, sc]); await page.waitForTimeout(250);
+      const applied = await page.evaluate(() => ({ ts: getComputedStyle(document.documentElement).getPropertyValue("--ts").trim(), z: document.body.style.zoom }));
+      if (applied.ts !== "1.4") await record(page, "gui.runner", { sev: "high", msg: `the enlarged-text setting did not apply (--ts is "${applied.ts}")`, sel: "" }, { w, tab: "enlarged text" });
+      const audit = async tab => { for (const d of await auditImages(page)) await record(page, d.check, d, { w, tab }); for (const d of await page.evaluate(PAGE_AUDIT).catch(e => [{ check: "gui.runner", sev: "info", msg: "audit failed: " + e.message, sel: "" }])) await record(page, d.check, d, { w, tab }); };
+      await audit(`Main menu (${tag})`);
+      await page.evaluate(c => { newGame(c); tick(3); tab = "Office"; render(); }, cfg); await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { });
+      const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
+      for (const [id, label] of tabs) { await page.evaluate(i => { tab = i; PRO = null; HLP = 0; MNU = 0; render(); }, id).catch(() => { }); await page.waitForTimeout(120); await audit(`${label} (${tag})`); await actionable(page, `${label} (${tag})`, w, record); }
+      while (errs.length) await record(page, "gui.console", { sev: "high", msg: errs.shift(), text: "" }, { w, tab: `enlarged text (${tag})` });
+      cov.push(`${tabs.length} tabs and the main menu audited at ${w}px with ${tag} (overflow, clipping, names, small targets, controls reachable by scrolling)`);
+    } catch (e) { await record(page, "gui.runner", { sev: "high", msg: "enlarged-text run aborted: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "enlarged text" }); }
+    await ctx.close();
+  }
   await browser.close();
   const findings = [...F.values()].map(f => { const v = [...f.views].sort((a, b) => a - b); return { ...f, actual: f.actual + (f.count > 1 && f.samples.length ? `  [${f.count} like this, also: ${f.samples.join(" | ")}]` : "") + (v.length > 1 ? `  [also at ${v.filter(x => x !== f.views.values().next().value).join(", ")}px]` : ""), count: f.count, samples: undefined, views: undefined }; });
   limits.push("Contrast is not measured here (use tools/contrast.js); screenshots are not judged for beauty, only for mechanical faults.", "Only the first 3 tooltips per tab are hovered; keyboard checks run at the first and the narrowest size.", "The reachability probe checks the first 200 controls of each screen and reports at most six per screen.", "The explorer never clicks a control whose label or handler matches new career, delete, erase, reset, load, import, export, download, save, quit, exit, retire, resign or menu: those are not judged for doing nothing.");
