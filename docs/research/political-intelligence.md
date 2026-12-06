@@ -381,3 +381,52 @@ weighs it against them for the leadership (`leadSc`) and for a committee chair (
 this through `remember()`, which stores a member's memory of the player — so the player lost standing with the chair's
 own colleagues for a fight the player may not have been part of. That is fixed, and the test now asserts the player's
 standing and memory are unchanged by it.
+
+## Fourth session: competitive careers, the national tide, and discharge petitions
+
+The full note (sources, tables, simplifications) is `docs/research/electoral-competition.md`; this records what the
+session found in the legislative model, since that is this document's subject.
+
+### The reported defect, reproduced
+
+`tools/qa/lab/electoral-audit.js` asks the game which race it would build for a private citizen. Over 12 samples (OH
+and TX, both parties, seeds 3/8/12): **no open seats at all**, and in half of them the player's own primary contained the
+sitting incumbent at a mean share of 31%. NPC newcomers, by contrast, enter open seats after a retirement in
+`chamberRace`. The player alone faced a fixed party and a constant incumbency advantage (`+0.5` in the primary, `±2.5`
+in the general) that no amount of work could move.
+
+### What changed, and why it is not a difficulty setting
+
+The party now recruits a newcomer to its open seats (`recruitSeat`), an open seat draws one rival so the nomination is
+contested, the incumbent's primary term is computed from their real vulnerability (`incHold`/`mdVuln`), the general
+election adds an "Incumbent's record" term, every race carries a national tide, and the player's party standing grows
+with laws passed and years served. The player is helped in the same way every NPC in the same race is: the tide and the
+vulnerability measure apply to both sides of the ballot.
+
+| | before | after |
+|---|---|---|
+| open seat offered (12 samples) | 0 | 12 |
+| incumbent in the player's own primary | 6 | 0 |
+| player's primary share | 31% mean when challenging | 35–55% |
+| citizen-start careers won (`career-audit`, seeds 3/8/12) | 4 of 15, usually no office | 11 of 14, a State House seat on all three |
+
+### Discharge petitions
+
+The House had no visible discharge procedure: a silent rule called up any bill with 60% support after six idle
+quarters. `dischargeStep` now models Rule XV, clause 2 (CRS R45920, CRS 97-552): a bill that has sat on the calendar,
+that a majority would pass, collects signatures over quarters from members who would vote Yea and are not wholly in the
+majority leadership's hands; at a majority of the whole House it is called up over the leadership's objection, with a
+record on the bill and in the signers' careers. The Senate has no such procedure, so none is modeled there, and no
+petition is filed on a bill a majority would reject.
+
+The same work found a latent duplicate-bill defect: a first-chamber floor amendment left the bill's filed text
+unchanged, so an identical second-chamber bill could survive next to it. The companion rule in `afterPass` now also
+compares the incoming bill's filing text.
+
+### Verification
+
+- `node --test tests/` → 864 pass, 0 fail. New: `tests/electoral-competition.test.js` (7) and
+  `tests/discharge-petition.test.js` (3).
+- Still open from the previous sessions: NPC-to-NPC chamber elections use `vs()` directly and do not yet see name
+  recognition, organization or endorsements; state legislative discharge motions are not modeled; the challenger's fixed
+  party term is now dynamic rather than fixed, but only because vulnerability and the tide move it.

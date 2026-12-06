@@ -471,3 +471,33 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - Full suite 854/854, including two new tests (the whip round and its favor, and the obstruction record costing a
   leader the job) and a rewritten obstruction test that now asserts the player's standing is untouched.
 
+## Political intelligence, session 5: competitive careers, the national tide, and discharge petitions (2026-12-06)
+
+- **Fixed the reported "insurmountable" first race.** A private citizen was always placed in the seat whose district
+  lean was nearest their own, without asking whether its holder stood again: measured over 12 samples (OH/TX, both
+  parties, seeds 3/8/12) there were **0 open seats**, and in 6 of 12 the player's own primary contained the sitting
+  incumbent at a mean share of 31%. `recruitSeat` now sends a newcomer to the race the party actually has room in (its
+  own open seats first), `willRun` is the single test for whether a holder stands again and is shared with the candidacy
+  screen, and an open seat always draws one rival so the nomination is contested rather than handed over. After: 12 of 12
+  open seats, no incumbent in the player's own primary, primary shares 35–55%.
+- **Incumbency is no longer a constant.** The primary's `+0.5` became `incHold(c)` (`0.5 − 0.45 × mdVuln`), and the
+  general election gained an "Incumbent's record" term. A scandal-hit, long-serving incumbent is now genuinely
+  vulnerable; a clean freshman is still a wall. Shown in the primary breakdown as "Holding the seat".
+- **The national tide** (`natTide`, a named term in every contest): the party holding the White House loses ground when
+  unemployment is high or the mood is sour, and midterms cost it more — 1.2 points in a quiet year to about 5 in a bad
+  midterm, scaled by office (federal 0.85, governor 0.6, state house 0.45). It applies to the player and every opponent
+  in the same race.
+- **Party standing now rewards a record**: the player's `primScore` grows with laws passed and years served instead of a
+  fixed `0.3`.
+- **NPC discharge petitions** (House Rule XV, clause 2; sources in `docs/research/electoral-competition.md`). The silent
+  six-quarter discharge rule is gone. A stalled House bill that a majority would pass now collects signatures a third at a
+  time over quarters, from members who are not the leadership's loyalists, and at a majority of the House is called up
+  over the leadership's objection, with a record on the bill and in the signers' careers. The Senate has no such
+  procedure and none is modeled there.
+- **Fixed a latent duplicate-bill defect** found while testing: when the first chamber amended a bill on the floor, its
+  filed text stayed unchanged, so an identical second-chamber bill could survive alongside it (BL-004). The companion
+  rule in `afterPass` now also compares the incoming bill's filing text.
+- Measurements: careers from a citizen start (`career-audit`, same seeds and quarters on the base commit and here)
+  went from **4/15 elections won and usually no office** to **11/14 and a State House seat on all three seeds**;
+  `strategist` went from 10/15 to 14/15. Full suite **864 pass, 0 fail** (852 before; ten new tests, none weakened).
+  Research, tables and simplifications: `docs/research/electoral-competition.md`.

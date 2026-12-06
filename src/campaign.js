@@ -27,7 +27,9 @@ function comebacks(p,ch,st){if(CBCQ!==G.n.q||(CBCM.g&&CBCM.g!==G)){CBCQ=G.n.q;CB
   if(!base){base=Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==fed&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id);CBCM.set(bk,base)}
   v=fed?base.filter(m=>m.st==st):base;CBCM.set(k,v)}
  return v.filter(m=>m.out&&!m.now&&m.mv!=Y0())}
-const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+m.amb*.5+(m.cash||30)/100+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
+// A party's own view of a person: ideological fit, appetite, resources, offices held — and, for the player, the record they
+// have actually built (laws passed, years served). A first-time candidate starts where they used to (0.3) and can grow it.
+const primScore=(m,p)=>Math.abs(m.ideo)*(m.ideo*sgn(p)<0?.9:.2)+(m.amb==null?.5:m.amb)*.5+(m.P?cl(.3+(G.me.acc||[]).length*.1+(G.yrs||0)*.02,0,.8):(m.cash||30)/100)+(m.hi||0)*.2+hn(m.id,G.n.q)*.7;
 // ---- NPC chamber elections: incumbents retire, face named challengers (some are comebacks), open seats are decided in primaries
 function challenger(m,ch,dl){const p=m.p=="D"?"R":"D",ex=mdChallenger(ch,p,m);if(ex){ex.w.cq=Y0();return ex}const cb=comebacks(p,ch,m.st);if(cb.length&&rnd()<.22){const c=cb[0];c.q=.45+c.amb*.4;return{w:c,back:1}}return{w:freshFor(ch,dl,p)}}
 function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out,home=s.st==G.home;

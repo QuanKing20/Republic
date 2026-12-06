@@ -161,10 +161,27 @@ function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.m
  if(y>=need){if(P2!==V0)b.am=(b.am||0)+names.length;b.ver[ch]=P2;b.st="calendar";b.cal=0;b.att=Math.max(b.att||0,.5);/* a committee majority reporting a bill is itself momentum: the bill must not look abandoned the week after */log(b,ch,"markup",`${names.length?names.join(" ")+" ":""}Markup: ${C.nm} Committee voted ${y}–${M.length-y} to report the bill to the floor${isFedCh(ch)?"":"; second reading, and the bill is placed on the calendar"}.`)}
  else kill(b,ch,`${C.nm} Committee ${y*2==M.length?`tied ${y}–${y}, so the motion to report failed`:`voted ${y}–${M.length-y} against reporting`}; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.`)}
 const me0=m=>m?"you":"a member";
+// ---- discharge petitions (House Rule XV, clause 2)
+// A bill the leadership will not call can still reach the floor if a majority signs a discharge petition. It is a House
+// procedure: the Senate has none, so no petition is modeled there. Signatures are collected over quarters, not in one
+// afternoon, and only from members who would vote Yea and are not wholly in the majority leadership's hands. A petition
+// is never filed on a bill a majority would not pass — that would be theater.
+function dischargeStep(){const M=members("USH");if(!M.length)return;const need=Math.floor(M.length/2)+1,ld=G.ld.USH,L=ld&&who(ld.lead);
+ for(const b of G.bills){if(b.ch!="USH"||b.st!="calendar"||b.req||b.disch||!b.sp.id||(b.cal||0)<2)continue;
+  const bb=bv(b,b.ver.USH||b.p),y=M.filter(m=>!m.P&&vote(m,bb)>0);if(y.length<need)continue;
+  if(!b.dp){if(hs(b.id,G.n.q+71)>.4)continue;b.dp={q:G.n.q,s:[],need}}
+  const willing=y.filter(m=>!b.dp.s.includes(m.id)&&!(L&&!L.P&&m.p==ld.maj&&(m.loy||.5)>.7));
+  if(!willing.length)continue;const take=Math.max(1,Math.round(willing.length/3)),fresh=willing.slice(0,take),first=!b.dp.s.length;
+  fresh.forEach(m=>b.dp.s.push(m.id));
+  if(first)fresh.forEach(m=>chron(m,`Signed the discharge petition on “${b.t}”`));
+  log(b,"USH","discharge",`Discharge petition on “${b.t}”: ${b.dp.s.length} of ${need} signatures (${fresh.length} added this quarter).`);
+  if(b.dp.s.length>=need){b.disch=1;b.att=Math.max(b.att||0,.5);
+   log(b,"USH","discharge",`The petition reached ${b.dp.s.length} signatures, a majority of the House, so “${b.t}” is called up over the leadership’s objection.`);
+   buzz("discharge",`A discharge petition forced “${b.t}” onto the ${CHN.USH} floor with ${b.dp.s.length} signatures${L&&!L.P?`, over ${nm2(L)}’s objection`:``}.`,[b.sp.id,...(L&&!L.P?[L.id]:[])])}}}
 // ---- floor
 function schedule(ch){const cal=G.bills.filter(b=>b.st=="calendar"&&b.ch==ch);if(!cal.length)return;const ld=G.ld[ch],L=who(ld.lead),M=members(ch),maj=M.filter(m=>m.p==ld.maj),out=[];
  for(const b of cal){const bb=bv(b,b.ver[ch]||b.p),all=M.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,M.length),ym=maj.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,maj.length),lv=L.P?vote(G.me,bb):vote(L,bb);
-  const disch=G.act["d"+b.id]&&all>=.5||(b.cal>=6&&all>=.6),a=L.P?G.act["f"+b.id]:undefined;
+  const disch=G.act["d"+b.id]&&all>=.5||!!b.disch,a=L.P?G.act["f"+b.id]:undefined;
   // A broadly supported bill is not "abandoned" because its sponsor took a quarter off: the leader's urgency test applies only
   // while the count is genuinely uncertain. (A bill reported 32-1 by committee then waited out on the calendar under the older rule.)
   // Momentum fades each quarter, but the fact that the sponsor has pressed the bill does not: a bill that was worked once must not
@@ -200,7 +217,9 @@ function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
   // a companion bill with identical provisions already waiting in that chamber is set aside: the chamber takes up the bill the other chamber passed
   {const key=provSig(V),mine=b.sp.id==0&&!b.req,done=G.bills.find(x=>x!==b&&x.st=="exec"&&(provSig(x.p)==key||provSig((x.ver&&x.ver[x.ch])||x.p)==key));
    if(done&&!mine){kill(b,o,`Set aside: an identical bill has already passed both chambers (${done.t}).`);return}
-   for(const x of G.bills.filter(x=>x!==b&&x.ch==o&&["committee","calendar","conference"].includes(x.st)&&!(x.sp.id==0&&!x.req)&&(provSig(x.ver[o]||x.p)==key||provSig(x.p)==key))){kill(x,o,`Set aside: the ${CHN[ch]} passed an identical bill (${b.t}) and the ${CHN[o]} took that one up instead.`);log(b,o,"companion",`${x.sp.id?nmOf(x.sp.id)+"’s":"A"} identical companion bill was set aside in favor of this one.`)}}carryPick(b,o);return}
+   // a twin is the same measure as it arrived, as it was filed, or as the bill that arrived was filed: a floor amendment in the first
+   // chamber does not let an identical second-chamber bill survive alongside it (BL-004).
+   for(const x of G.bills.filter(x=>x!==b&&x.ch==o&&["committee","calendar","conference"].includes(x.st)&&!(x.sp.id==0&&!x.req)&&(provSig(x.ver[o]||x.p)==key||provSig(x.p)==key||provSig(x.p)==provSig(b.p)))){kill(x,o,`Set aside: the ${CHN[ch]} passed an identical bill (${b.t}) and the ${CHN[o]} took that one up instead.`);log(b,o,"companion",`${x.sp.id?nmOf(x.sp.id)+"’s":"A"} identical companion bill was set aside in favor of this one.`)}}carryPick(b,o);return}
  carryPick(b,o);
  if(o&&ch!=b.org&&JSON.stringify(b.ver[b.org])!=JSON.stringify(V)){b.st="conference";log(b,ch,"transfer",`The ${CHN[ch]} passed a different version; a conference committee is needed.`);return}
  b.st="exec";b.fin=V}
@@ -250,6 +269,7 @@ function pruneOtherStateLaws(){
 function procTick(){G.slots={};
  // the floor managers work their chambers before the leaders count: a commitment won here is in the tally the leader reads
  for(const b of G.bills)if(b.st=="calendar"&&b.carry)carryWhip(b,b.ch);
+ dischargeStep();
  CHALL.forEach(schedule);
  for(const b of [...G.bills]){if(b.st=="committee"){b.age++;stepCommittee(b)}else if(b.st=="calendar"){if(b.sched)floor(b);else if(b.fv&&b.fv>G.n.q){}else{b.cal++;if(b.cal==1||b.cal==5)log(b,b.ch,"calendar",`Not scheduled: ${leaderWhy(b)}`);if(b.cal>8)kill(b,b.ch,`Never reached the floor: ${leaderWhy(b)}`)}}
   else if(b.st=="conference")conference(b);else if(b.st=="exec")execStep(b)}
