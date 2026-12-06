@@ -1,0 +1,74 @@
+name: dependency-compat
+# Issue #65 / PR #104 / PR #97: the style gate (tools/qa/style-neural-gate.py) runs on transformers 4.52.4 and torch 2.7.1, which OSV flags.
+# Before any pin changes, run the same gate under the patched library set on the same pinned model revision and compare every number and
+# decision. CPU only, public model weights, read-only token. Nothing here touches the owner's GPU or ComfyUI environments.
+on:
+  push:
+    branches: [claude/elegant-johnson-wlx0tc]
+    paths: ['.github/workflows/dependency-compat.yml', 'tools/qa/style-neural-gate.py', 'tools/qa/compare-numeric-reports.js']
+  workflow_dispatch:
+concurrency:
+  group: dependency-compat-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  gate:
+    name: style gate (${{ matrix.arm }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [baseline, patched]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: '3.12'}
+      - name: Baseline = the pins in art-coherence-preview.yml
+        if: matrix.arm == 'baseline'
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+          python -m pip install transformers==4.52.4 Pillow==12.3.0 CairoSVG==2.8.2 numpy==2.2.6
+      - name: Patched = versions the ledger lists as fixed and the owner's ComfyUI/primary venv already run
+        if: matrix.arm == 'patched'
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1
+          python -m pip install transformers==5.26.0 Pillow==12.3.0 CairoSVG==2.8.2 numpy==2.2.6 filelock==4.3.3 setuptools==84.2.1
+      - run: python -m pip freeze > pip-freeze.txt && python -m pip check
+      - name: Run the unchanged gate
+        run: python tools/qa/style-neural-gate.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: gate-${{ matrix.arm }}
+          path: |
+            pip-freeze.txt
+            qa-report/visual-style/neural-screening.json
+          retention-days: 14
+  compare:
+    needs: gate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 22}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: gate-*
+          path: arms
+      - run: node tools/qa/compare-numeric-reports.js arms/gate-baseline/qa-report/visual-style/neural-screening.json arms/gate-patched/qa-report/visual-style/neural-screening.json --tol=0.002 --out=compare.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: gate-comparison
+          path: compare.json
+          retention-days: 14

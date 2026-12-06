@@ -1,0 +1,26 @@
+"use strict";
+// Compare two JSON reports produced by the same tool under different library versions (issue #65: dependency upgrade evidence).
+// Strings, booleans and structure must match exactly (a flipped decision is a behaviour change); numbers may differ by --tol.
+// Keys that legitimately vary between runs (timings, timestamps, revisions, library versions) are ignored.
+// Usage: node tools/qa/compare-numeric-reports.js A.json B.json [--tol=0.002] [--out=report.json]
+const fs = require("node:fs");
+const IGNORE = /(^|\.)(seconds|elapsed\w*|duration\w*|\w*Ms|\w*At|commit|revision|environment|versions?|torch\w*|transformers\w*)(\.|\[|$)/i;
+function compare(a, b, tol = 0.002) {
+  const diffs = [], stat = { numbers: 0, strings: 0, maxAbs: 0, worst: null };
+  (function walk(x, y, p) {
+    if (IGNORE.test(p)) return;
+    if (typeof x === "number" && typeof y === "number") { stat.numbers++; const d = Math.abs(x - y); if (d > stat.maxAbs) { stat.maxAbs = d; stat.worst = p; } if (d > tol) diffs.push({ path: p, a: x, b: y, kind: "number" }); return; }
+    if (Array.isArray(x) && Array.isArray(y)) { if (x.length !== y.length) diffs.push({ path: p, a: "length " + x.length, b: "length " + y.length, kind: "length" }); for (let i = 0; i < Math.min(x.length, y.length); i++) walk(x[i], y[i], p + "[" + i + "]"); return; }
+    if (x && y && typeof x === "object" && typeof y === "object") { for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) { if (!(k in x) || !(k in y)) { if (!IGNORE.test(p ? p + "." + k : k)) diffs.push({ path: p ? p + "." + k : k, a: k in x ? "present" : "missing", b: k in y ? "present" : "missing", kind: "key" }); } else walk(x[k], y[k], p ? p + "." + k : k); } return; }
+    stat.strings++; if (x !== y) diffs.push({ path: p, a: x, b: y, kind: typeof x === typeof y ? "value" : "type" });
+  })(a, b, "");
+  return { ...stat, tol, differences: diffs.length, diffs: diffs.slice(0, 50), equivalent: diffs.length === 0 && stat.numbers + stat.strings > 0 };
+}
+if (require.main === module) {
+  const [fa, fb] = process.argv.slice(2).filter(x => !x.startsWith("--")), opt = Object.fromEntries(process.argv.filter(x => x.startsWith("--")).map(x => x.slice(2).split("=")));
+  const r = compare(JSON.parse(fs.readFileSync(fa, "utf8")), JSON.parse(fs.readFileSync(fb, "utf8")), opt.tol ? +opt.tol : 0.002);
+  if (opt.out) fs.writeFileSync(opt.out, JSON.stringify(r, null, 2) + "\n");
+  console.log(JSON.stringify({ equivalent: r.equivalent, numbers: r.numbers, strings: r.strings, maxAbsDifference: r.maxAbs, at: r.worst, differences: r.differences }, null, 1));
+  if (!r.equivalent) { console.log(JSON.stringify(r.diffs.slice(0, 10), null, 1)); process.exitCode = 1; }
+}
+module.exports = { compare };

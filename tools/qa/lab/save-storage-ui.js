@@ -1,7 +1,12 @@
 "use strict";
 // Test the actual opt-in UI, not merely the detached storage adapter.
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),{pathToFileURL}=require("node:url");
-const {chromium}=require("playwright"),{newGame}=require("../../../tests/harness");
+const pw=require("playwright"),{newGame}=require("../../../tests/harness");
+// Cross-browser coverage (issue #65): the same assertions run on Chromium, Firefox and WebKit. Non-Chromium engines are served over http://127.0.0.1
+// because IndexedDB on file:// is restricted or per-file in them; Chromium keeps the file:// default so the double-click case stays covered.
+const BROWSER=((process.argv.find(a=>a.startsWith("--browser="))||"--browser=chromium").slice(10)),engine=pw[BROWSER];
+if(!["chromium","firefox","webkit"].includes(BROWSER)||!engine)throw Error("Use --browser=chromium|firefox|webkit");
+const HTTP=process.argv.includes("--http")||BROWSER!=="chromium";
 const ROOT=path.resolve(__dirname,"../../.."),WORKER=process.argv.includes("--worker");let URL=pathToFileURL(path.join(ROOT,"index.html")).href;
 async function host(){const server=require("node:http").createServer((req,res)=>{try{const u=new globalThis.URL(req.url,"http://localhost"),f=path.resolve(ROOT,"."+decodeURIComponent(u.pathname));if(!f.startsWith(ROOT+path.sep)||!fs.statSync(f).isFile()){res.writeHead(404).end();return}const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".png":"image/png",".webp":"image/webp",".svg":"image/svg+xml"};res.setHeader("Content-Type",types[path.extname(f)]||"application/octet-stream");fs.createReadStream(f).pipe(res)}catch(e){res.writeHead(404).end()}});await new Promise((ok,no)=>{server.once("error",no);server.listen(0,"127.0.0.1",ok)});URL="http://127.0.0.1:"+server.address().port+"/index.html";return server;}
 // A multi-megabyte equality failure must identify the changed fields rather than dump the save.
@@ -18,10 +23,10 @@ function compare(label,a,b){
  const old=g.run("saveText()");for(let i=8;i<160;i++)g.run("tick(1)");const large=g.run("saveText()");
  assert.ok(large.length>5*1024*1024,"long career must exceed ordinary localStorage capacity");
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-storage-ui-"));let ctx,server;const errors=[];
- const start=async()=>{ctx=await chromium.launchPersistentContext(dir,{headless:true,args:["--no-sandbox"]});const p=ctx.pages()[0]||await ctx.newPage();p.on("pageerror",e=>errors.push(e.message));return p};
+ const start=async()=>{ctx=await engine.launchPersistentContext(dir,{headless:true,...(BROWSER==="chromium"?{args:["--no-sandbox"]}:{})});const p=ctx.pages()[0]||await ctx.newPage();p.on("pageerror",e=>errors.push(e.message));return p};
  const boot=async p=>{await p.goto(URL+"?storage=idb"+(WORKER?"&saveworker=1":""));await p.waitForFunction(()=>SB.ready&&!SB.busy)};
  try{
-  if(WORKER)server=await host();
+  if(WORKER||HTTP)server=await host();
   let p=await start();await p.goto(URL);
   await p.evaluate(old=>{localStorage.setItem("rps1",old);localStorage.removeItem("rpm1")},old);
   // Ordinary storage and packed legacy fallback must both work, not just IDB.
@@ -91,7 +96,7 @@ function compare(label,a,b){
   compare("loadText result vs rendered career",loaded.raw,await p.evaluate(()=>saveText()));
   assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true,"legacy never overwritten");
   const m=await p.evaluate(()=>({quarter:G.n.q,people:Object.keys(G.pool||{}).length,slots:["A","1","2","3"].map(k=>!!slotMeta(k)),pending:SB.pending}));
-  assert.deepEqual(m.slots,[true,true,true,false]);assert.equal(m.pending,0);assert.deepEqual(errors,[]);
-  console.log("STORAGE UI:",JSON.stringify({chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true}));
+  const ua=await p.evaluate(()=>navigator.userAgent);assert.deepEqual(m.slots,[true,true,true,false]);assert.equal(m.pending,0);assert.deepEqual(errors,[]);
+  console.log("STORAGE UI:",JSON.stringify({browser:BROWSER,userAgent:ua,origin:new globalThis.URL(URL).protocol,chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true}));
  }finally{if(ctx)await ctx.close();if(server)await new Promise(ok=>server.close(ok));fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});
