@@ -22,3 +22,4 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 001 | the 139 current functions that no test or tool run executed (V8 coverage of `npm test`) | `build-batch-001.js` |
 | 002 | 1,299 historical QA screenshots, provenance scope | `build-batch-002.js` |
 | 003 | 26 unreconciled branches, against the current alpha | `build-batch-003.js` |
+| 004 | the 204 current functions whose file changed after the ledger snapshot (ledger blob read, current file read through its diff) | `build-batch-004.js` |

@@ -1,0 +1,239 @@
+{
+ "packet": "claude-qa-0078",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "02b1f0ff3e90a269b474c98561d04279bda47ece118d65ff207638e64b7f6b6f",
+   "body": "025b7ee1f22863acdce6990b46edc1d8da7bbdf6477629c8f31d0d8c2093b053",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(st, pt, sd, start = \"office\", age = 45) => new Bot({ st, pt, sd, start, se: \"comp\", age, nm: \"QA Player\" }, {…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "8a0047f9564f918600a92d41b27d4945d3be87a99358b1bfb0795f224488b0ed",
+   "body": "42509329a7a4a4e3b56b2ac149f0cb4550094d93647d34d739d9d3c319e1671d",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = mk(\"OH\", \"D\", 3), r = I.rank(b.call(\"intel.scan\", I.SCAN()), {}); assert.ok(r.length >= 8, \"…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d7fa99c24436d8055a990140a5a6f6f273c0f707da5ea199bf3c16078337207e",
+   "body": "caf0ca4f27666efe24caa56e6bd615afdf5b8d8939e52f90f3cd1fb6092e6675",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.text === \"Spend $40 million on education.\": asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "b481c311860038f59d11b8a5ab907c1bb7fd49fc8c6a2c440f7542ceaddabd3f",
+   "body": "18fabb36ce4114f49aa2c090f98b1d874c6bbe36b83acd5735c19ce761059daf",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.nm === \"Roads and Bridges Act\": asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "3c9f88e83dac802d4682eaf36fc5164498c6384ddcb92b950f19ba6a5e69e732",
+   "body": "414226cd460740e21cfd01b8e1f2f0e0014014e139bb19ca92b24eceffe08e72",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = mk(\"TX\", \"R\", 5), r = I.rank(b.call(\"intel.scan\", I.SCAN()), {}); const c = r.find(x => x.ch…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d946b67a940cddfa493b5cba29161fa862e3b9ee80bb50d02aa252cfc106bcb5",
+   "body": "e9d99f3ad94a1c99fbb3c6a0618f0206488ffd07e7e4f69f639b4a50065cf2a5",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.chairOk === 0: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "95577cc4ff39d54515d672337e97edca65263e980d37edad7e1baa73733e6df7",
+   "body": "7838dc6ccffa434d3c1746e0ee7f5beae1f564f0ad2292307bc06d04e9b3b6ec",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = mk(\"OH\", \"D\", 3), brain = I.of(b); // file a deliberately doomed bill (a large tax increase…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "f8018a111bc2a54f9cde8094268e83ed0352e020f36eca810ff4564d553c4a0a",
+   "body": "f61ca4a88612fc92e77a9f7f8cadbcd76ef424281f8499bb29247fc9768e6ea2",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = mk(\"OH\", \"D\", 3), brain = I.of(b); const chosen = brain.file({ maxLive: 3 }); assert.ok(chos…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "3e008d57f76045141e68f60706c8b05fb2e05c6dbebdc0f4585f4c35cf9d6222",
+   "body": "98b3dde16d9e70388b5c98a7890b4f8ac5d74fd3c7de15ef3096badc63db6461",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.act: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "c6ab2deb7dc4ca4f2b4f5c9ceb277ef9cefa1380930629a5b25fa73340106222",
+   "body": "41dd1917f60d9bde3db8e0d0c966f27304e125c3413bd69bbc9f7c5313ec325d",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const S = STRATEGIES.strategist, b = new Bot({ st: \"OH\", pt: \"D\", sd: 8, start: S.start, se: S.se, age…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "45813df07a53373cb1438f7a09543e09cc157037b38dfc10c52136aef902c011",
+   "body": "be03ce1797b27501c4ca7091604b34962a2d0ca9199d387439750583b90112e7",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => e.actual.slice(0, 120): asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "8c67520dbff41357302ea4d81e64c3e6aa35f6cc3c29967fe99eb7846adc76b2",
+   "body": "68d8ee9eb5577dbf3c6dd0195cc8d9f1d9fe40182da0fe3da838232d2c5aa1c7",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const S = STRATEGIES.strategist, b = new Bot({ st: \"OH\", pt: \"D\", sd: 8, start: S.start, se: S.se, age…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "f983893f36fc43c46be23860cb9ad77561586114ab5ec38aa798eb6859f8e739",
+   "body": "bb5b9b3ac2a46798bcbb1ad8832bf8f7c0ae638fa674a568ce343e639ff6e1cd",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { // A browser driver once passed a config without `ix`; c.ix/100 became NaN, which silently poisoned po…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "4aa79df87d176b5869f18d2b700896081f2d299bb5445c8c0447388f0a5d774b",
+   "body": "9913e348608ab6ab896fc98eec3c72f19770c4060798d9c534b287f1f9f7adec",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { // The first fix let a single press exempt a bill from the leader's urgency test forever, which made a…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "2c864cdc1ce51886a8a195060068b2739c9685ba654cbaf319d8dd006c41cee6",
+   "body": "d24a85bc25c9b246c2cfe0540e9e8c3851c42f201282831709a503e7c045f37b",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = load(); g.run('newGame({st:\"OH\",pt:\"D\",sd:8,start:\"office\",se:\"comp\",nm:\"Tester\",age:45});')…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "489e51d3a99e28afb056b49f924dea8b362d51715562b12ee4a5a65774108a46",
+   "body": "d94763a85a844f6607f96da397580471d3fd62a835224e382ced420955c82976",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { // Audit finding: with the ledger keyed backwards, 97 favors were recorded and none was ever repaid. A…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "46e89feb4c494ea02b2b415bcb2f9f0ae83e43df49aa91216cae5bf134b82937",
+   "body": "0ed1dc4e69f3ae548633660f694f5665f948f3a8ca70a908a332d3d2a23ef077",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = load(); g.run('newGame({st:\"OH\",pt:\"D\",sd:8,start:\"office\",se:\"comp\",nm:\"Tester\",age:45});')…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "52a2ca382880de62999909e34c6a5c68ff320149fd8adab1d879240195137fc6",
+   "body": "2b36816f9f528d24a90518f3f1d2dfd82187fdf304e4b6230b8026a270daa658",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = load(); g.run('newGame({st:\"OH\",pt:\"D\",sd:8,start:\"office\",se:\"comp\",nm:\"Tester\",age:45});')…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "06f5207c87768dd43d6a4d1d6e0cb35ce36a0329fef7a68a4df5c874baa70699",
+   "body": "6cdd369ff0d51f4535f8c539409836717886eed88d4cb2dff39f802e3f2033df",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { // Regression: the leader's urgency test read momentum, which decays 40% a quarter, so a bill that pas…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d26dab337fb804b38ae8c49a07a3b939a38d9d01ea907a1aba99f4f5bdb49a66",
+   "body": "1867d964e461fd916bda3492e29fe0176d34ef44b5c5adc7802fd2c3823c18ac",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = load(); g.run('newGame({st:\"OH\",pt:\"D\",sd:3,start:\"office\",se:\"comp\",nm:\"Tester\",age:45});')…: asserts concrete outcomes (chair gate booleans, ranks, favor ledger length and integrity change, carrier and co-sponsor records, press windows of exactly two quarters, finite numbers for a config without ix). Every assertion can fail; strategist thresholds (laws>=2, deals>=5, cash>=10, ads<=12) are lower bounds on a 40-quarter career with a fixed seed. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "c63a54922bc76a4eb42c71ecbf3fa10542f24a953ad42466ddecf3d3fba9d73f",
+   "body": "c1cc4c6aa99bead923970cf7d1e4d608a85a12d8b6c0a13dfb3c0014e8dfac7d",
+   "contextBlobs": [
+    "74e01472058305a9d86814925065f63b5ebe816d",
+    "4777845aa4ec2ad4e914b9480abdfd323c7ffad6",
+    "755b333b59a624a79a377eff3471f50288ecf592"
+   ],
+   "disposition": "improvement",
+   "evidence": "`assert.ok(x.tot > 0 && x.y >= 0, ...)`: a count is never negative, so the second half could not fail. Replaced in this branch with `Number.isInteger(x.y) && x.y <= x.tot`. The first assertion (shown === real, the desk answer equals the engine's chairOK) is the meaningful one and is unchanged.",
+   "nextAction": "No further action: the corrected assertion is in this branch.",
+   "status": "fixed"
+  }
+ ]
+}

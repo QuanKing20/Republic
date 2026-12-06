@@ -71,9 +71,11 @@ function toolVersions() {
 }
 /** snapshot of the tested tree; call once at the START of a run so a later edit cannot be mistaken for what was tested */
 function capture(command) {
-  const status = git(["status", "--porcelain", "--", ...GAME, ...QA]);
-  return { v: TOOL_VERSION, commit: git(["rev-parse", "HEAD"]) || "unknown", short: git(["rev-parse", "--short", "HEAD"]) || "unknown", branch: git(["rev-parse", "--abbrev-ref", "HEAD"]) || "?",
-    dirty: status ? status.split("\n").length : 0, gameHash: gameHash(), qaHash: qaHash(), tools: toolVersions(), machine: machine(), startedAt: new Date().toISOString(), command: command || process.argv.slice(1).join(" ") };
+  const status = git(["status", "--porcelain", "--", ...GAME, ...QA]), head = git(["rev-parse", "HEAD"]);
+  // git() answers "" when git fails or is missing. That used to read as "no changes" (dirty 0) next to commit "unknown": a run with no source control
+  // claimed to be a clean checkout. With no commit the tree cannot be shown clean, so it counts as dirty (1) and says why.
+  return { v: TOOL_VERSION, commit: head || "unknown", gitUnavailable: head ? undefined : true, short: git(["rev-parse", "--short", "HEAD"]) || "unknown", branch: git(["rev-parse", "--abbrev-ref", "HEAD"]) || "?",
+    dirty: head ? (status ? status.split("\n").length : 0) : 1, gameHash: gameHash(), qaHash: qaHash(), tools: toolVersions(), machine: machine(), startedAt: new Date().toISOString(), command: command || process.argv.slice(1).join(" ") };
 }
 /** is a report still about the code in the working tree? */
 function staleness(prov, now) {

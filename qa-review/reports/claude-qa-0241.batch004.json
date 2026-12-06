@@ -1,0 +1,524 @@
+{
+ "packet": "claude-qa-0241",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "87e72ea2046c68d0ca3aadf9484ca0fae84cdb9eb7956dd27bbd22bfe05a9faf",
+   "body": "d0dac0e49454742ad0281253fd07ca52d24303e3e0f12b6ab6d1d0f6564f7555",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "The file changed after the ledger snapshot; the current version was read through its diff. Read in full: runs tools/fuzz.js and tools/soak.js with execFile (argument array, no shell, 30 min timeout, 64 MiB buffer). fuzz prints one stats line then one line per exception, so skipping line 1 is correct (tools/fuzz.js:33); soak lists problems after \"PROBLEMS:\\n\" (tools/soak.js:37). A non-zero exit, a timeout or a buffer overflow gives a truthy code and becomes a high \"crashed\" finding. No defect found."
+  },
+  {
+   "key": "2fb01179fc7ecb4b333546e0efd6c6f54c6586f31789f2d365f28cbe54982a10",
+   "body": "9c614cec0f0808a4b07d7b65db95e1cf34a896c7010e07cb179e4feaa8c706c3",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(file, a) => new Promise(r => cp.execFile(process.execPath, [path.join(ROOT, file), ...a], { cwd: ROOT, timeou…: part of existingTools (child launcher, result adapter or finding constructor). Argument arrays, no shell; the constructor truncates actual to 600 characters and builds the reproduction command from the check name. No defect found."
+  },
+  {
+   "key": "760f4375111a8257b3c8881aeb767b3f480da42a9e712881f73a779e61bac823",
+   "body": "86e9a87b55fb4fa04ccb63f2c733dbffdf551e17628d53c3e9993018bae5c62f",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(e, so, se) => r({ so: String(so || \"\"), se: String(se || \"\"), code: e ? e.code || 1 : 0 }): part of existingTools (child launcher, result adapter or finding constructor). Argument arrays, no shell; the constructor truncates actual to 600 characters and builds the reproduction command from the check name. No defect found."
+  },
+  {
+   "key": "f5f086c21fbf9e40c9f621008c66ad5276c44c5d16c7bd0b92bf70db1ac12e80",
+   "body": "be26fce40fd314a5646121e3a656858d44bdb32bdea9d281585942560431544d",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => cp.execFile(process.execPath, [path.join(ROOT, file), ...a], { cwd: ROOT, timeout: 1800000, maxBuffer: 1…: part of existingTools (child launcher, result adapter or finding constructor). Argument arrays, no shell; the constructor truncates actual to 600 characters and builds the reproduction command from the check name. No defect found."
+  },
+  {
+   "key": "f4547d15f35df26c5cec7a850e6b85228217ba255dc1ec4abc4339fd46970a75",
+   "body": "1f7cbbbadc37e743284590deb8d8f5f599f7531213fe8bb9f02774f9bfe24711",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(check, title, actual, src) => ({ check, key: check + \":\" + actual.slice(0, 60), system: \"game code\", sev: \"hi…: part of existingTools (child launcher, result adapter or finding constructor). Argument arrays, no shell; the constructor truncates actual to 600 characters and builds the reproduction command from the check name. No defect found."
+  },
+  {
+   "key": "184c4a9030fbc3073aa44e7b953a3ad05fb244b87a2ff8213871355e1d156da2",
+   "body": "a347045b104deb8f3faa49bb12ede1cfd8210b0db76ee1a9a3140bab2faccd78",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "defect",
+   "evidence": "When Playwright or the GUI module could not load or run, guiStage returned an info finding (or, for a failed require, no finding at all, only a limits line), so `qa.js full --gui --fail-on=high` (as .github/workflows/qa.yml runs it) passed without ever looking at the game. Fixed: R.guiUnavailable(message, required) is high when --gui was asked for explicitly and info otherwise; both failure paths now produce the finding (tests/qa-fail-on.test.js).",
+   "nextAction": "Merge with the qa.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "f51f9632f86914d98a9c92cc603f3daa3d6f9cac316170dddf467d51c1674994",
+   "body": "c1a17438360d7b264b9893051030777e9de0e6275a66030f7e2b223388a220c1",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "The file changed after the ledger snapshot; the current version was read through its diff. Prints counts by severity, up to 25 new findings (excluding observations) and 12 known ones, the report paths and the reminder that passing checks do not prove the game is fun. Output only; the exit code is decided elsewhere (exitCode/failsGate)."
+  },
+  {
+   "key": "b9bb4cea26c2983a79039ed3ab345119953b9f95340f07a22912ac387cb3320e",
+   "body": "e57e9b88b3ed96bb8a6e2976706fc18f192b484c84b92c14a9805db2e64db129",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => `${S.bySeverity[k]} ${k}`: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 8); no defect found."
+  },
+  {
+   "key": "c0b4d9f3257587fdeb8802b93bf8526437dff8afb163288f197b55b062eea299",
+   "body": "770e8cdc1efaa8ff7c40c94418656a13e9d96d13ed7c3e836444727598d1b9d6",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => S.bySeverity[k]: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 8); no defect found."
+  },
+  {
+   "key": "e0e6c9e0858e17d28c72a10c9ab51a763cef137f256e89983d663d36fdd86738",
+   "body": "8910a9c6785b9599237601765f4620919a5ec9b21588819d954edd8e3ee81441",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => !f.known && !(f.extra && f.extra.observation): pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 8); no defect found."
+  },
+  {
+   "key": "49b02d67fc092dd8de86217715097991d7b2b65bc14c22fbddd282f038fba4e0",
+   "body": "389376d6f1f889216802303bfcf6ce4d2b1315e21240cab2a0bb83548f81d774",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.known: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 8); no defect found."
+  },
+  {
+   "key": "4941bd4b8e0604ad10129616acc7c57e1d609c292a8c1c3ab088c18e9657c539",
+   "body": "5964f5ece874cfa0802275fce6ec15884320a32dbeaa51713f184a9676e863ef",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "defect",
+   "evidence": "`failOn` returned R.SEV[v] for any string: an unknown value (--fail-on=hgih, a bare --fail-on, --fail-on=toString) gave undefined, and `R.SEV[f.sev] <= undefined` is false for every finding, so every run exited 0 whatever it found. Reproduced before the fix (tests/qa-fail-on.test.js fails 4 of 4 on the old file). Fixed: unknown values and \"info\" are refused with exit 2 before any stage starts.",
+   "nextAction": "Merge tests/qa-fail-on.test.js with the qa.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "216f12b06679b5abc8ad91913e2686801e1eb5b67a1c7fe2a23d5eb0dc15acf3",
+   "body": "9533bc480e8cfea7b9388ec624ae71800815ae25a1aae0cfa2b326962fccda4c",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => !f.known && !(f.extra && f.extra.observation) && R.SEV[f.sev] <= lim: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 8); no defect found."
+  },
+  {
+   "key": "f7183856efbad56472c550ce428566f6224c7e85e4af02939df2ee603aa76fa2",
+   "body": "361bc49701b100ceb29764c2f76b7e259473b6237b0a90fc4846780b716a9233",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "improvement",
+   "evidence": "`exitCode` filtered findings itself while the single-stage commands static, gui and perf hard-coded `R.SEV[x.sev] <= 1` (high or worse) and ignored --fail-on altogether (--fail-on=never or =medium had no effect on them). Fixed: one pure `failsGate(findings, lim)` in report.js is used by exitCode and by the three commands; known issues and observations never fail the gate (unit-tested).",
+   "nextAction": "Merge with the qa.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "e7c95ea1791817f0e3d0276677efe030a9fab21d3c4df96e80b3ac46ec71221a",
+   "body": "c9a04fe66e9b91d5fbe2ca2d48069dc47a400b8b346070fec291bc3a4f0e03df",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f"
+   ],
+   "disposition": "improvement",
+   "evidence": "async () => { if (opt[\"career-shard\"]) { await prepareCareerShard(cmd); process.exit(0); } else if (cmd === \"v…: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
+   "nextAction": "Merge with the qa.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "6095d2c24110bef9d653c56557faa25fad7c58423c99ae1f8d0bfe2afce0fe4f",
+   "body": "955b079616d108b1973527ddba505d63bdcfb14155bfd871c9eaa5faf21af975",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => !b.findings: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 7); no defect found."
+  },
+  {
+   "key": "6edc224af855d0c9773db674bf5c8ba63681786c6612cffa687dfe1df161a20a",
+   "body": "5775ab09f27f26e3eea65df66667007a2549ea2301f05e883155f2b1befe0f88",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "id => !rep.backlog.some(b => b.id === id && b.findings): pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 7); no defect found."
+  },
+  {
+   "key": "8794ad5e348db292df334c69166b533c3d8b5ee5b00ec2eeb3f56ff1a4063c00",
+   "body": "fbbfcf0bbde12ceae8f6b2db77f3482c024a179cd0127bf3c3d1615b9d1b0939",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.id: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 7); no defect found."
+  },
+  {
+   "key": "e1bcafd497edc6c03519fa49b0731d11c3c907798f947fc563cb2e8b0b4ef584",
+   "body": "6bfa77c9a70f855892b1702f6eb1cecfec6cc7542206b14b1f1a5789c233018f",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.id === id && b.findings: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 7); no defect found."
+  },
+  {
+   "key": "5e8c3cee7aabba0d8515f43e4fd07b19abe591806ccd462378000cdd6c82477e",
+   "body": "fc5c045a6c86c8023496f77c4a94a0da91d57d94f8e9ea6453ed266f429b8d99",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "improvement",
+   "evidence": "f => R.SEV[f.sev] <= 1 && !f.known: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
+   "nextAction": "Merge with the qa.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "a47d28fac7cf72e5d4989e66625ccef4b9e7a4883c2522299460ed3c31b20774",
+   "body": "21364586c5287f474a399653a30cb6dba39de99edeaaac34b5dbc639ea8d1106",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => !mode || e.mode === mode: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 6); no defect found."
+  },
+  {
+   "key": "7a3f2c921cdd761f942483bf6c6e62731f4a3c8a6e3493cb593a18e2e085b42a",
+   "body": "9a6a32a118dd4cbc4eabd24bed5f6589ac178ef3f06cd3839d3c4b175dbec065",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id === c.prop: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 6); no defect found."
+  },
+  {
+   "key": "85953504895595d7a682ec6d0511c1c767e6c8b311ca3a4d69a55142d3b507d4",
+   "body": "6b7b5bcc3bbc0a16c4e9374a0aebeca6d64e6287dbe6650ced89d278695eea6b",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 6); no defect found."
+  },
+  {
+   "key": "a99efc8b938fff444408cea8d0be029d0ac6029a4807734a0226bd3d8e53d0b6",
+   "body": "8c0b73ed7163a70d66e6e92560eb9554fd685ba2329d8b60ad91e51b59744f68",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "w => w.kinds: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 6); no defect found."
+  },
+  {
+   "key": "f3d91ac99a17ab7dca42915be844b6a9a06f180ade35b854e2f136f2ce216364",
+   "body": "fbd5e3dfeac8f1aa8d7c1aaf69b5e4f4b8cd6ef2b328ec5b55258652a0a83212",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => STRATEGIES[k]: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 6); no defect found."
+  },
+  {
+   "key": "60580bdfced7d2b6ebeb2be7e6d78ea5ec02f48e1a05cd71c5c22dd788a07498",
+   "body": "64e50639aa522dd9a967c6894aa4c83f15231e12f79a4d386249bb8b3b8b72aa",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => v.id: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 6); no defect found."
+  },
+  {
+   "key": "b12afbfad8e0b27200cd17f7b598c62819992f7875bbda716214904401d92156",
+   "body": "bf556a43f01ecf0264fac6bccee469aa16a8195d3c6ccb330ef029eba26edadf",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => v.verdict === \"VERIFIED\": pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 6); no defect found."
+  },
+  {
+   "key": "ed07fff333b7d34237cb21e4f24c9cea34028ce68d51e42f5f929c2c9dbb3fe6",
+   "body": "0dc0dedd103af94e24365af64a096610d42ab7761f3c480560abbafb0f4e87ea",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "improvement",
+   "evidence": "x => !x.known && R.SEV[x.sev] <= 1: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
+   "nextAction": "Merge with the qa.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "6160ef2db14e260dd51dd1debb3068e3c60dcc740678f4fbedbec539d955e1f5",
+   "body": "11ecd34976b2c6822bc87d8e84bb570fbfaa92792bc8fc0cfa632b97805219bf",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => ({ ...x, count: 1, examples: [] }): pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 9); no defect found."
+  },
+  {
+   "key": "918a5cab880dec72e0382400c877ab4c6614a529b04a8fc2d4a008edc25f58ac",
+   "body": "d1ea0ef4a32a671902b2d9ccdd144a0a17c2c157b96d0cac8b502a24b235e27b",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "improvement",
+   "evidence": "x => R.SEV[x.sev] <= 1 && !x.known: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
+   "nextAction": "Merge with the qa.js change.",
+   "status": "fixed"
+  },
+  {
+   "key": "d82e70faa0fd1a64052223511f93d476de0829ee1312e540fcd0de24d2f91bcc",
+   "body": "614eb3452a5a65ea3afccf0898515eef3d6fbf64c774cfc5a44a8fb0f300eccf",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => bot.g.run(e): pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 2); no defect found."
+  },
+  {
+   "key": "15fd1b1358b96b183e7b95560a88256782c09688f4401e3c3e2baabc694935c3",
+   "body": "5867f873af7890a6d6c6b3b596650244e276a227b03384a8f288551c838bd61a",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => `q${m.q} \"${m.text}\"`: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 2); no defect found."
+  },
+  {
+   "key": "65d6d077e052865e5ee3702b789c1e39476c9f9c771a4c063117a4b0f57af64a",
+   "body": "c36f2915df244e9f2ec2810d6557809295e9c5e74438fee873ba595ce438b19e",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => `${s.behind} quarters at q${s.q}`: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 2); no defect found."
+  },
+  {
+   "key": "57764cf76921a210f4f9f0fd59bb077328c36e0aec3ec3b917c57891bd6dec8e",
+   "body": "d804bb2f311877d3e1bc35295ef5787d125895026895b74a7f24b0ffba41f9f5",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => `${r.name}: ${r.refused ? \"refused\" : \"ACCEPTED\" + (r.poolBefore !== undefined ? ` (people kept: ${r.pool…: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 2); no defect found."
+  },
+  {
+   "key": "85d94100f7b5dedbe36a30bb24381f084d982034ec8e72f419a9f535377fc4e8",
+   "body": "b4c778749ccffb718c90577aa463e3d472688d2159657a05360632c6a543098d",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => `v${r.from}->v${r.to}: ${r.loaded ? \"loads\" : \"REFUSED\"}${r.loaded ? (r.played ? \" and plays\" : \" but doe…: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 2); no defect found."
+  }
+ ]
+}

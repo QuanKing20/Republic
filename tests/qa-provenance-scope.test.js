@@ -82,3 +82,13 @@ test("job cache: a failed result is never stored, and another stamp or Node neve
   s.put(job, { ok: true, res: {}, ms: 1, wall: 1 }); assert.ok(s.get(job)); assert.equal(new JobStore(dir, "other").get(job), null);
   assert.ok(new JobStore(path.join(tmp(), "d")).stamp.endsWith("-" + process.version), "the default stamp names the Node that ran the job");
 });
+
+test("capture without git never reports a clean checkout", () => {
+  const { spawnSync } = require("node:child_process"), path = require("node:path");
+  const r = spawnSync(process.execPath, ["-e", `const c=require(${JSON.stringify(path.join(__dirname, "..", "tools", "qa", "lab", "provenance.js"))}).capture("x");process.stdout.write(JSON.stringify({commit:c.commit,dirty:c.dirty,gitUnavailable:c.gitUnavailable}))`], { encoding: "utf8", env: { ...process.env, PATH: "" } });
+  assert.equal(r.status, 0, r.stderr);
+  const c = JSON.parse(r.stdout);
+  assert.equal(c.commit, "unknown");
+  assert.ok(c.dirty > 0, "a run with no source control is not a clean checkout");
+  assert.equal(c.gitUnavailable, true);
+});

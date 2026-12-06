@@ -200,3 +200,12 @@ Read `docs/research/dependency-exposure.md`. In short: the seven OSV matches of 
 * **Security:** `.github/workflows/codeql.yml` (JavaScript and Python, pinned action, results printed to the job log by `tools/qa/sarif-summary.js`) and `tools/qa/secret-scan.js` (tracked files on every change, full history weekly).
 * **Cross-browser career lifecycle:** `tools/qa/lab/cross-browser-career.js` (wizard, save, export, import, reload, corrupted saves, migrations) in `cross-browser-storage.yml` on Chromium (file and http), Firefox and WebKit.
 * **Legacy tool census:** `tools/qa/data/legacy-tool-census.json`: 31 unreferenced tools were run once; 21 fail on the old opening screens.
+
+### Round 11: review batch 004 and what reading it found
+Reading the 204 functions whose files changed after the ledger snapshot found four problems in the QA tools themselves (each has a test that fails on the old code):
+* `qa.js --fail-on=<typo>` (or a bare `--fail-on`, or `info`) meant "never fail": `R.SEV[v]` was `undefined` and every comparison was false. It is now refused with exit 2 before any stage starts. The single-stage commands `static`, `gui` and `perf` also hard-coded "high or worse" and ignored `--fail-on`; one `failsGate()` now serves all of them.
+* Numeric options (`--quarters`, `--seeds`, `--jobs`, `--q`, `--sd`, `--prop-runs`…) fell back silently to their defaults when not numeric (`NaN || default`): a smaller run than the one requested. They are now refused.
+* A graphical stage that could not run (Playwright or the GUI module missing) was an info note, so `--gui` runs went green without looking at the game. When `--gui` is explicit it is a high finding.
+* Provenance capture without git reported `commit: "unknown"` and `dirty: 0` (a clean checkout). It now reports dirty and `gitUnavailable`.
+* Two assertions that could not fail (`net0 !== undefined`, `y >= 0`) were replaced by real ones.
+Tests: `tests/qa-fail-on.test.js`, `tests/qa-provenance-scope.test.js`.
