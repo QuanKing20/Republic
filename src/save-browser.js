@@ -72,11 +72,12 @@ async function saveBrowserLoad(k){
  if(SB.pending){SB.errors[k]="A save is still pending. Retry loading when pending writes finish.";render();return false}
  SB.busy="Loading career";render();
  try{
-  const record=await SB.store.read(k);
-  if(!record){SB.metas[k]=null;SB.errors[k]="That slot is empty.";return false}
-  if(!loadText(record.text)){SB.errors[k]="That save could not be read; your current career is untouched.";return false}
+  const record=await SB.store.read(k,{observe:false});
+  if(!record){SB.store.forget(k);SB.metas[k]=null;SB.errors[k]="That slot is empty.";return false}
+  if(!loadText(record.text)){SB.store.forget(k);SB.errors[k]="That save could not be read; your current career is untouched.";return false}
+  SB.store.acknowledge(k,record);
   saveBrowserRemember(k,record);delete SB.errors[k];MN.on=0;tab="Office";PRO=null;MNU=0;msg="Loaded "+(k==="A"?"autosave":"slot "+k)+".";return true;
- }catch(e){SB.errors[k]="Storage could not be read; no older save was silently substituted.";return false}
+ }catch(e){SB.store.forget(k);SB.errors[k]="Storage could not be read; no older save was silently substituted.";return false}
  finally{SB.busy="";render()}
 }
 async function saveBrowserThenProceed(k){

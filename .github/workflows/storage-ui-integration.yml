@@ -1,7 +1,7 @@
 name: storage-ui-integration
 on:
   push:
-    branches: [chatgpt/storage-ui-integration, chatgpt/integrated-alpha, chatgpt/model-compat-storage-fixture, chatgpt/next-sprint-infrastructure, chatgpt/storage-conflict-candidate]
+    branches: [chatgpt/storage-ui-integration, chatgpt/integrated-alpha, chatgpt/model-compat-storage-fixture, chatgpt/next-sprint-infrastructure, chatgpt/storage-conflict-candidate, chatgpt/playable-integration-candidate]
 concurrency:
   group: storage-${{ github.ref }}
   cancel-in-progress: true
@@ -36,7 +36,7 @@ jobs:
       - run: node --test tests/qa-longcareer.test.js
 
   storage-conflicts:
-    if: github.ref_name == 'chatgpt/storage-conflict-candidate'
+    if: github.ref_name == 'chatgpt/storage-conflict-candidate' || github.ref_name == 'chatgpt/playable-integration-candidate'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:

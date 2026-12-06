@@ -92,6 +92,16 @@ function compare(label,a,b){
   assert.equal(await p.evaluate(old=>localStorage.getItem("rps1")===old,old),true,"legacy never overwritten");
   const m=await p.evaluate(()=>({quarter:G.n.q,people:Object.keys(G.pool||{}).length,slots:["A","1","2","3"].map(k=>!!slotMeta(k)),pending:SB.pending}));
   assert.deepEqual(m.slots,[true,true,true,false]);assert.equal(m.pending,0);assert.deepEqual(errors,[]);
-  console.log("STORAGE UI:",JSON.stringify({chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true}));
+  // Controlled fixture: another adapter writes a structurally valid but semantically invalid save.
+  // Loading it must not grant the live older career authorization to overwrite the new record.
+  const beforeFailure=await p.evaluate(()=>saveText());
+  const corrupt="{not a republic save}";
+  await p.evaluate(async text=>{const other=RepublicSaveStore.create();await other.write("2",text,{q:999})},corrupt);
+  assert.equal(await p.evaluate(()=>saveBrowserLoad("2")),false);
+  compare("failed semantic load preserves current career",beforeFailure,await p.evaluate(()=>saveText()));
+  assert.equal(await p.evaluate(()=>sv("2",1)),false,"failed load must not authorize a stale write");
+  const retained=await p.evaluate(async()=> (await RepublicSaveStore.create().read("2")).text);
+  assert.equal(retained,corrupt,"newer committed record must remain untouched");
+  console.log("STORAGE UI:",JSON.stringify({chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true,failedLoadCannotAuthorizeWrite:true}));
  }finally{if(ctx)await ctx.close();if(server)await new Promise(ok=>server.close(ok));fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});

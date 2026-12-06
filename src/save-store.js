@@ -6,7 +6,7 @@ const RepublicSaveStore=(()=>{
  const validSlot=k=>{k=String(k);if(!slots.has(k))throw Error("Invalid save slot");return k};
  function create({idb=globalThis.indexedDB,legacy=globalThis.localStorage,name="republic-careers-v1",decodeLegacy=t=>t,requireObserved=false}={}){
   let tail=Promise.resolve();
-  const observed=new Map();
+  const observed=new Map(),pendingReads=new Map();
   const queue=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p};
   function open(){
    return new Promise((resolve,reject)=>{
@@ -90,17 +90,29 @@ const RepublicSaveStore=(()=>{
    const snapshot={format:1,text,meta:meta==null?null:JSON.parse(JSON.stringify(meta))};
    return queue(async()=>{const revision=await replaceVersioned(k,snapshot);observed.set(k,revision);return {source:"indexeddb",slot:k,revision}});
   }
-  function read(k){
+  // UI loads use a non-authorizing read; only a successful semantic load may
+  // acknowledge the exact returned record. An older live career stays blocked.
+  function read(k,{observe=true}={}){
    k=validSlot(k);
    return queue(async()=>{
+    pendingReads.delete(k);
+    if(!observe)observed.delete(k);
     try{
      const value=await transaction("readonly",s=>s.get(k)),revision=revisionOf(value);
      const result=value===undefined?readLegacy(k):{...value,source:"indexeddb"};
-     observed.set(k,revision);return result;
+     if(observe)observed.set(k,revision);
+     else if(result)pendingReads.set(k,{record:result,revision});
+     return result;
     }catch(e){observed.delete(k);throw e}
    });
   }
-  return {write,read,readLegacy};
+  function acknowledge(k,record){
+   k=validSlot(k);const pending=pendingReads.get(k);
+   if(!pending||pending.record!==record)throw conflict();
+   pendingReads.delete(k);observed.set(k,pending.revision);
+  }
+  function forget(k){k=validSlot(k);pendingReads.delete(k);observed.delete(k)}
+  return {write,read,readLegacy,acknowledge,forget};
  }
  return {create};
 })();
