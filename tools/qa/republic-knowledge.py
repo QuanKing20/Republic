@@ -371,7 +371,8 @@ def prompted(model, policy, text, role, title=''):
         return text
     if model.startswith('qwen3-embedding:'):
         return ('Instruct: Given a Republic software development question, retrieve relevant documentation or source code that answers it.\nQuery: '+text) if role=='query' else text
-    return ('task: search result | query: '+text) if role=='query' else ('title: '+(title or 'none')+' | text: '+text)
+    task='code retrieval' if policy=='code-instructed' else 'search result'
+    return ('task: '+task+' | query: '+text) if role=='query' else ('title: '+(title or 'none')+' | text: '+text)
 
 def cache_key(identity, model, policy, role, text):
     # Exact serialized input, runtime, model identity and role. No ref-dependent
@@ -449,6 +450,7 @@ def embedding_self_test():
         assert cache_key(identity,EMBED_MODELS[0],'raw','document','one')!=cache_key(identity,EMBED_MODELS[0],'instructed','document','one')
         assert prompted(EMBED_MODELS[2],'instructed','q','query').startswith('Instruct:')
         assert prompted(EMBED_MODELS[0],'instructed','q','query')=='task: search result | query: q'
+        assert prompted(EMBED_MODELS[1],'code-instructed','q','query')=='task: code retrieval | query: q'
     def row(path,body):
         return ('committed source','ref','sha',path,'url','','heading',1,2,body,0)
     p=[row('src/a.js','exact')]
@@ -506,12 +508,13 @@ def benchmark(args):
         cases=[c for c in suite if any(bench_match(row,c[1],c[2]) for row in corpus)]
         print(f'Index: {m["indexed_at"]}; committed passages: {len(corpus)}; eligible labeled cases: {len(cases)}/{len(suite)}')
         if not cases:raise RuntimeError('No benchmark labels matched; refresh index first.')
+        if args.suite=='holdout' and len(cases)!=len(suite):raise RuntimeError('Holdout incomplete: refresh a code-inclusive index at the pinned revision; no partial score published.')
         def lexical(topic, all_terms=False):
             words=terms(topic)
             expr=(' AND ' if all_terms else ' OR ').join('"'+w+'"' for w in words)
             return [x[0] for x in conn.execute('''SELECT p.rowid FROM passages p JOIN sources s ON s.id=p.source_id
                WHERE passages MATCH ? AND s.kind IN ('committed document','committed source') ORDER BY bm25(passages,3,1,2),p.rowid LIMIT 100''',(expr,))]
-        vectors=None; qvecs=None; model=None; identity=None; cache_stats=None; embed_seconds=None
+        vectors=None; qvecs=None; model=None; identity=None; cache_stats=None; embed_seconds=None; warm=None
         if args.semantic:
             model=args.model
             if local_json('/api/ps').get('models') != []:
@@ -527,6 +530,15 @@ def benchmark(args):
             vectors,qvecs=combined[:len(corpus)],combined[len(corpus):]
             embed_seconds=round(time.monotonic()-t0,3)
             print(f'Local embedding retrieval/build and queries: {embed_seconds}s; cache: {cache_stats}')
+            if args.verify_warm_cache:
+                def no_embed(*a,**kw):raise RuntimeError('Warm replay unexpectedly invoked inference.')
+                start=time.monotonic()
+                repeat,reuse=cached_vectors(args.cache,identity,model,args.prompt_policy,requests,embedder=no_embed,identity_check=lambda:model_identity(model))
+                warm={'seconds':round(time.monotonic()-start,6),'cache':reuse,'identicalVectors':repeat==combined,
+                      'verified':repeat==combined and reuse['cacheMisses']==0 and reuse['cacheHits']==reuse['unique']}
+                if not warm['verified']:raise RuntimeError('Warm replay failed exact vector verification.')
+                print('Warm cache replay:',json.dumps(warm))
+                del repeat
         methods=['fts-or','fts-and-first']+(['semantic','hybrid-rrf'] if vectors is not None else [])
         results={k:[] for k in methods}; lat={k:[] for k in methods}; supplemental=[]
         def diversify(keys,limit=6):
@@ -569,7 +581,7 @@ def benchmark(args):
                 'corpusSha256':hashlib.sha256(json.dumps(corpus,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),
                 'suite':args.suite,'eligible':len(cases),'totalCases':len(suite),'passages':len(corpus),
                 'model':model,'modelDigest':identity[0] if identity else None,'runtimeVersion':identity[1] if identity else None,
-                'promptPolicy':args.prompt_policy,'embeddingSeconds':embed_seconds,'cache':cache_stats,
+                'promptPolicy':args.prompt_policy,'embeddingSeconds':embed_seconds,'cache':cache_stats,'warmCache':warm,
                 'methods':[{ 'name':k,'hits':sum(bool(x) for x in vals),'mrr':round(sum(1/x for x in vals if x)/len(vals),6),
                              'meanRankingMs':round(sum(lat[k])/len(vals),4),'ranks':vals,'limit':6}
                             for k,vals in results.items()]}
@@ -577,7 +589,7 @@ def benchmark(args):
             report['methods'].append({'name':'keyword-plus-semantic','hits':sum(bool(x) for x in supplemental),
                                       'mrr':round(sum(1/x for x in supplemental if x)/len(supplemental),6),
                                       'ranks':supplemental,'limit':12})
-        out=args.report or DEFAULT_DB.parent/'benchmarks'/(args.suite+'-'+args.prompt_policy+'-'+(model or 'lexical').replace(':','-')+'.json')
+        out=args.report or DEFAULT_DB.parent/'benchmarks'/(args.suite+'-'+args.prompt_policy+'-'+(model or 'lexical').replace(':','-')+('-warm' if args.verify_warm_cache else '')+'.json')
         out.parent.mkdir(parents=True,exist_ok=True)
         fd,name=tempfile.mkstemp(prefix='retrieval-',suffix='.tmp',dir=out.parent);os.close(fd)
         tmp=Path(name)
@@ -749,7 +761,7 @@ def main():
     r=sub.add_parser('refresh');r.add_argument('--ref',action='append');r.add_argument('--github',action='store_true');r.add_argument('--code',action='store_true')
     sub.add_parser('status');sub.add_parser('self-test')
     g=sub.add_parser('progress');g.add_argument('--candidate',required=True);g.add_argument('--ci',action='store_true');g.add_argument('--systems',action='store_true');g.add_argument('--ci-limit',type=int,default=8)
-    b=sub.add_parser('benchmark');b.add_argument('--semantic',action='store_true');b.add_argument('--max-passages',type=int,default=2500);b.add_argument('--model',choices=EMBED_MODELS,default=EMBED_MODELS[0]);b.add_argument('--prompt-policy',choices=['raw','instructed'],default='raw');b.add_argument('--suite',choices=['baseline','holdout'],default='baseline');b.add_argument('--cache',type=Path,default=DEFAULT_DB.parent/'embeddings-v1.sqlite3');b.add_argument('--no-cache',action='store_true');b.add_argument('--report',type=Path)
+    b=sub.add_parser('benchmark');b.add_argument('--semantic',action='store_true');b.add_argument('--max-passages',type=int,default=2500);b.add_argument('--model',choices=EMBED_MODELS,default=EMBED_MODELS[0]);b.add_argument('--prompt-policy',choices=['raw','instructed','code-instructed'],default='raw');b.add_argument('--suite',choices=['baseline','holdout'],default='baseline');b.add_argument('--cache',type=Path,default=DEFAULT_DB.parent/'embeddings-v1.sqlite3');b.add_argument('--no-cache',action='store_true');b.add_argument('--verify-warm-cache',action='store_true');b.add_argument('--report',type=Path)
     for mode in ('search','brief'):
         q=sub.add_parser(mode);q.add_argument('topic');q.add_argument('--limit',type=int,default=6);q.add_argument('--max-chars',type=int,default=8000);q.add_argument('--supplement',action='store_true');q.add_argument('--model',choices=EMBED_MODELS,default=EMBED_MODELS[2]);q.add_argument('--prompt-policy',choices=['raw','instructed'],default='instructed');q.add_argument('--cache',type=Path,default=DEFAULT_DB.parent/'embeddings-v1.sqlite3');q.add_argument('--max-passages',type=int,default=2500)
     a=p.parse_args()
@@ -765,6 +777,8 @@ def main():
     elif a.mode=='benchmark':
         if not 1<=a.max_passages<=10000:p.error('max-passages must be 1–10000')
         if not a.semantic and a.model!=EMBED_MODELS[0]:p.error('--model requires --semantic')
+        if a.verify_warm_cache and (not a.semantic or a.no_cache):p.error('--verify-warm-cache requires semantic mode and enabled cache')
+        if a.prompt_policy=='code-instructed' and a.suite!='holdout':p.error('Code-instructed policy is a holdout comparison only')
         benchmark(a)
     else:
         self_test();progress_self_test();embedding_self_test()
