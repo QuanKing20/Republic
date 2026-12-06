@@ -500,3 +500,5 @@ Baseline `d5310a8` (`chatgpt/interface-clarity-preview`). Scope: the Office scre
   
 - Known remaining: simultaneous platform-reminder stories still repeat the same explanatory paragraph (Stories copy),
   and the executive roles were reached with labeled controlled scenarios rather than a natural career to the White House.
+
+- Office completion pass: role-aware briefings and attribution, honest desk notes, painted scene header, filtered press/history, non-decision stories on the desk, and a real keyboard contract in `tools/qa/office-audit.js` (70 checks). Full test suite, Office audit and screenshots at desktop/mobile/140% are green; details in `docs/research/office-interface.md`.
