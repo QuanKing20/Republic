@@ -197,6 +197,13 @@ test("player-facing profile: argument parsing, the percentile convention and the
   assert.match(bad, /FINDINGS:\n- a quarter takes 1200 ms/); assert.match(bad, /WARNING: Uncompressed JSON grows/); assert.doesNotMatch(bad, /No limit broken/);
 });
 
+test("gui explorer: a click that changes nothing is inert, a readable change is not, and an unreadable game state is never called unchanged", () => {
+  const { sameView } = require("../tools/qa/gui/gui"), v = (o = {}) => ({ bad: false, h: 5, len: 100, dom: "400|0", msg: "", tab: "Office", y: 0, ...o });
+  assert.equal(sameView(v(), v()), true, "nothing changed");
+  for (const k of [{ h: 6 }, { len: 101 }, { dom: "401|0" }, { msg: "Saved." }, { tab: "People" }, { y: 300 }]) assert.equal(sameView(v(), v(k)), false, "a change in " + Object.keys(k)[0] + " is a change");
+  assert.equal(sameView(v({ bad: true }), v()), null, "the state before could not be read"); assert.equal(sameView(v(), v({ bad: true })), null, "the state after could not be read");
+});
+
 test("planner: windowWait reads the year from the game's sentence, and says so when the sentence has none", () => {
   const { windowWait } = require("../tools/qa/lab/planner"), o = { yr: 2027, q: 0, fo: true };
   assert.equal(windowWait({ ok: 1, why: "" }, o), 0, "open now and filing is open: no wait");
