@@ -51,7 +51,7 @@ function run(spec) {
   const startQuarter=bot.q;
   for (let i = 0; i < spec.q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
   const cf = JSON.parse(bot.g.run("JSON.stringify(globalThis.__cf)"));
-  const encoded=bot.call("cf.sample", "JSON.stringify("+SAMPLE+")");
+  const encoded=bot.call("cf.sample", "JSON.stringify(("+SAMPLE+")())");
   if(typeof encoded!=="string")throw Error("Missing legislative state evidence");
   const state=JSON.parse(encoded),quartersCompleted=bot.q-startQuarter;
   if(quartersCompleted!==spec.q||state.q!==bot.q||bot.errors.length)throw Error("Incomplete legislative simulation");
