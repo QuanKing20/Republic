@@ -799,5 +799,22 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 @media(prefers-reduced-motion:reduce){.broadcast-desk .meter i,.broadcast-desk .evb span,.broadcast-desk .nb2 i{transition:none!important}}
 .rm .broadcast-desk .meter i,.rm .broadcast-desk .evb span,.rm .broadcast-desk .nb2 i{transition:none!important}
 
+
+/* Legislative records: distinguish recorded votes from the predictive seating chart. */
+.rollcall-desk{background:linear-gradient(150deg,#293b48,#172532 66%,#121f2b);border:1px solid #576977;box-shadow:inset 0 1px #dbe7f219,0 5px 18px #0003;color:#e2e9ef}
+.rollcall-mast{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.rollcall-mast h3{margin:5px 0;font:600 22px var(--serif);color:#f0dfbd}
+.rollcall-stamp{border:1px solid #aa9369;color:#ecd09c;background:#a78c5922;padding:5px 9px;border-radius:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.rollcall-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+.rollcall-total{min-width:0;padding:9px 10px;border:1px solid #59707d;border-top:3px solid var(--vote);border-radius:5px;background:linear-gradient(145deg,#344957,#192b38);text-align:center;box-shadow:inset 0 1px #ffffff16}
+.rollcall-total small{display:block;color:#c7d4dd;font-size:11px;overflow-wrap:anywhere}.rollcall-total strong{display:block;color:var(--vote);font:600 clamp(23px,3vw,38px) var(--serif);font-variant-numeric:tabular-nums}
+.vote-y{--vote:#8cc9ac}.vote-n{--vote:#efa49c}.vote-p{--vote:#e4c58b}.vote-nv{--vote:#a8b7c3}
+.rollcall-bar{display:flex;height:11px;overflow:hidden;border-radius:3px;background:#12202a;box-shadow:inset 0 2px 4px #0008}.rollcall-bar i{background:var(--vote)}
+.rollcall-breakdown{border-top:1px solid #526474;margin-top:12px;padding-top:10px}.rollcall-breakdown summary{cursor:pointer;color:#e4c58b;font-weight:600}.rollcall-group{margin:12px 0}.rollcall-group>b{font-size:12px;color:#d0dce4}
+.rollcall-members{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:5px;margin-top:6px}
+.rollcall-member{border-left:3px solid var(--vote);border-radius:3px;background:#293b48;padding:5px 7px;font-size:11px;overflow-wrap:anywhere;animation:rollcall-reveal .24s ease-out both;animation-delay:var(--reveal)}
+@keyframes rollcall-reveal{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.rollcall-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.rollcall-members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.rollcall-member{animation:none!important}}.rm .rollcall-member{animation:none!important}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
