@@ -1,0 +1,36 @@
+name: parallel-review-packets
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: review-packets-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'chatgpt/parallel-review-coordination'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 26.14.0
+      - run: node tools/qa/parallel-review-queue.js --self-test
+      - name: Reuse exact historical audit instead of re-downloading or decoding source assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47660058674 --repo "${{ github.repository }}" --name exhaustive-system-ledgers --dir qa-report/exhaustive-audit
+      - run: node tools/qa/parallel-review-queue.js
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: parallel-review-packets
+          path: qa-report/parallel-review/
+          retention-days: 14
