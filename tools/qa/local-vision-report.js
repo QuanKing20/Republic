@@ -44,7 +44,7 @@ function summary(r){
  career:{quarter:n(career.quarter),office:allow(career.office,OFFICES),slots:n(career.slots),filing:typeof career.filing==="boolean"?career.filing:null,campaign:allow(career.campaign,["none","seat","ss","ush","uss","gov","pres"]),home:typeof career.home==="string"&&/^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$/.test(career.home)?career.home:null},
  changedActions:n(r.changedActions),novelActions:n(r.novelActions),distinctObservedStates:n(r.distinctObservedStates),quarterAdvances:n(r.quarterAdvances),scrollActions:a.filter(x=>x.action.kind==="scroll").length,
  assistedActions:n(r.assistedActions)||0,recoveryActions:n(r.recoveryActions)||0,
- actionFailures:a.filter(x=>x.result?.startsWith("action failed:")).length,modelErrors:h.filter(x=>x.stage==="model/validation").length,browserErrors:Array.isArray(r.errors)?r.errors.length:0,
+ actionFailures:a.filter(x=>x.result?.startsWith("action failed:")).length,modelErrors:h.filter(x=>x.stage==="model/validation").length,normalizedReplies:a.filter(x=>x.metrics?.ignoredActionText===true).length,browserErrors:Array.isArray(r.errors)?r.errors.length:0,
  medianInferenceMs:metrics.length?n(metrics[Math.floor(metrics.length/2)]):null,
  failure:r.failure?category(r.failure):null,
  actionCounts:Object.fromEntries(KINDS.map(k=>[k,a.filter(x=>x.action.kind===k).length])),

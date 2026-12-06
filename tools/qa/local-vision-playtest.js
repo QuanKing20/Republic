@@ -100,7 +100,8 @@ function decodeChoiceReply(j,protocol,ids){
   if(typeof a.choice!=="string"||!protocol.map.has(a.choice))throw Error("Unknown current action choice");
   const c=protocol.map.get(a.choice);
   if(c.text&&(typeof a.text!=="string"||a.text.length>800))throw Error("Missing or invalid action value");
-  if(!c.text&&a.text!==undefined&&a.text!=="")throw Error("Unexpected action text");
+  // Optional unused text from constrained models is never executed or retained.
+  if(!c.text&&a.text!==undefined){if(typeof a.text!=="string"||a.text.length>800)throw Error("Invalid unused action text");if(a.text!=="")metrics.ignoredActionText=true;}
   return {action:action({kind:c.kind,id:c.id,value:c.text?a.text:c.value,reason:"Grounded choice "+a.choice},ids),metrics};
  }catch(e){const err=Error("Invalid model reply: "+e.message);err.metrics={...metrics,characters:typeof raw==="string"?raw.length:0};throw err}
 }
@@ -522,7 +523,7 @@ async function benchmarkLatest(o){
   save();
  }
  const ok=result.rows.filter(x=>x.valid),times=result.rows.map(x=>x.elapsedMs).sort((a,b)=>a-b);
- result.summary={cases:result.rows.length,valid:ok.length,actionable:ok.filter(x=>x.actionable).length,objectiveOffered:ok.filter(x=>x.objectiveOffered).length,objectiveAligned:ok.filter(x=>x.objectiveAligned).length,medianMs:times[Math.floor(times.length/2)]};
+ result.summary={cases:result.rows.length,valid:ok.length,actionable:ok.filter(x=>x.actionable).length,objectiveOffered:ok.filter(x=>x.objectiveOffered).length,objectiveAligned:ok.filter(x=>x.objectiveAligned).length,normalizedReplies:ok.filter(x=>x.metrics?.ignoredActionText===true).length,medianMs:times[Math.floor(times.length/2)]};
  requireExactRuntime(revision);result.state="complete";
  }catch(e){result.state="error";result.error=String(e.message).slice(0,200);process.exitCode=1}
  finally{result.endedAt=new Date().toISOString();save();console.log(JSON.stringify(result.summary||result,null,2));console.log("Local comparison evidence:",out)}
@@ -784,11 +785,14 @@ function selfTest(){
  assert.throws(()=>dec({choice:"select:4:9"}));
  assert.throws(()=>dec({choice:"click:999"}));
  assert.throws(()=>dec({choice:"fill:5"}));
- assert.throws(()=>dec({choice:"click:3",text:"unexpected"}));
+ const normalized=decodeChoiceReply({message:{content:JSON.stringify({choice:"click:3",text:"unneeded explanation"})}},cp0,ci);
+ assert.equal(normalized.action.value,"");assert.equal(normalized.metrics.ignoredActionText,true);assert.ok(!JSON.stringify(normalized).includes("unneeded explanation"));
+ assert.throws(()=>dec({choice:"click:3",text:{command:"x"}}));assert.throws(()=>dec({choice:"click:3",text:"x".repeat(801)}));
+ assert.throws(()=>dec({choice:"click:999",text:"explanation"}));
  assert.throws(()=>dec({choice:"click:3",extra:"x"}));
  assert.throws(()=>decodeChoiceReply({message:{content:'{"choice":'}},cp0,ci));
  assert.throws(()=>decodeChoiceReply({message:{content:'{"choice":"click:3"}'}},choiceProtocol([],[]),new Set()));
- console.log("19 grounded-choice protocol checks passed (synthetic).");
+ console.log("Grounded-choice protocol checks passed, including bounded unused-text normalization (synthetic).");
  for(const model of ["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct","qwen3.5:9b","mimo-v2.6:9b","qwen3.8:27b"])assert.equal(parse(["--model="+model]).model,model);
  assert.equal(parse(["--model=qwen3.8:27b","--thinking=on","--context=4096"]).thinking,"on");
  assert.throws(()=>parse(["--context=1234"]));assert.throws(()=>parse(["--thinking=on"]));
