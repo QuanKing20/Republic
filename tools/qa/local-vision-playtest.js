@@ -193,9 +193,13 @@ function coverageBudget(controls,history,quarter){
 // Use only observed, enabled controls. A route is navigation, not a political outcome.
 const TARGET_SCREENS=[["Stories","Stories"],["People","People"],["Elections","Elections"],["Draft","Drafting"],["Legislature","Chamber"],["Economy","Economy"],["Justice","Justice"],["Energy","Energy"],["Courts","Courts"],["Executive","Executive"],["State","Nation"],["News","Press"],["History","History"],["Laws","Laws"]];
 function targetedPlan(obs,controls,history){
- const fallback={phase:"free",controls};
- if(obs.scope!=="game"||!obs.career||!obs.screen)return fallback;
+ let fallback={phase:"free",controls};
+ if(!obs.career||!obs.screen)return fallback;
  const q=obs.career.quarter,actions=history.filter(h=>h.action),local=actions.filter(h=>h.beforeCareer?.quarter===q),current=obs.screen;
+ const profileCount=local.filter(h=>h.handler==="openPro").length;
+ if(obs.scope==="dialog"&&obs.dialog==="Profile"&&(obs.career.slots===0||profileCount>=2)){const close=controls.find(c=>c.tag==="button"&&/^Close$/i.test(c.name));if(close)return {phase:"exit-profile-loop",controls:[close],route:true}}
+ if(obs.scope!=="game")return fallback;
+ if(profileCount>=2){const other=controls.filter(c=>c.handler!=="openPro");if(other.length){controls=other;fallback={phase:"free",controls}}}
  const citizen=["Private citizen","Community organizer","Former official"].includes(obs.career.office),slots=obs.career.slots;
  const tried=(handler)=>local.filter(h=>h.handler===handler).length;
  const countRoute=screen=>local.filter(h=>h.afterScreen===screen&&h.beforeScreen!==screen).length;
@@ -222,6 +226,8 @@ function targetedPlan(obs,controls,history){
    if(seat.length&&tried("cdSel")<1)return act(seat,"select-seat");
   }
  }
+ const advance=controls.find(c=>c.handler==="nq"&&c.tag==="button"&&/^Advance a quarter$/i.test(c.name));
+ if(slots===0&&advance)return act([advance],"quarter-complete");
  const campaign=controls.filter(c=>["balDrive","outreach","prepDebate","appear","fieldBuy","fund"].includes(c.handler)&&tried(c.handler)<1&&Number.isFinite(slots)&&slots>0);
  if(campaign.length&&current==="Elections")return act(campaign,"campaign-work");
  // Spend at most two routes a quarter on new screen families, then permit time.
@@ -241,7 +247,7 @@ function choicesFor(obs,blocked,attempt,history=[],strategy="career"){
  const available=obs.controls.filter(c=>!c.obstructed&&!blockedIds.has(c.id)&&!(c.selected==="true"&&/barred by law|not on the ballot/i.test(c.name)));
  const explore=(strategy==="coverage"||strategy==="targeted")&&!!obs.career&&obs.scope==="game";
  const budgeted=explore?coverageBudget(available,history,obs.career.quarter):available;
- const focus=strategy==="targeted"&&explore?targetedPlan(obs,budgeted,history):{phase:"free",controls:budgeted};
+ const focus=strategy==="targeted"&&obs.career?targetedPlan(obs,budgeted,history):{phase:"free",controls:budgeted};
  const ranked=explore?coverageRank(focus.controls,history):available.sort((a,b)=>Number(WORK.test(b.name)||ELECT.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||ELECT.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible));
  return ranked.slice(0,attempt===1?40:24)
  .map(c=>({id:c.id,tag:c.tag,type:c.type,name:c.name.slice(0,100),...(explore&&c.handler?{mechanic:c.handler}:{}),...(c.value&&["input","textarea","select"].includes(c.tag)?{value:c.value.slice(0,100)}:{}),...(c.selected?{selected:c.selected}:{}),...(c.options?{options:c.options.slice(0,12).map(o=>({value:o.value.slice(0,80),label:o.label.slice(0,80)}))}:{})}));
@@ -305,7 +311,7 @@ async function observe(page){
   });
   const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
-  return {title:document.title,scope,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,playerBills:[...(G.bills||[]),...(G.done||[]),...(G.arch||[])].filter(b=>b.sp?.id===0&&!b.req).length,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
+  return {title:document.title,scope,dialog:layer?.getAttribute("aria-label")||null,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,playerBills:[...(G.bills||[]),...(G.done||[]),...(G.arch||[])].filter(b=>b.sp?.id===0&&!b.req).length,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
@@ -314,7 +320,7 @@ async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  // Trim large option lists before they can dominate the context.
  while(JSON.stringify(compact).length>6500&&compact.controls.length>5)compact.controls.pop();
  ids.clear();for(const c of compact.controls)ids.add(c.id);
- const focus=o.strategy==="targeted"&&obs.scope==="game"&&obs.career?targetedPlan(obs,coverageBudget(obs.controls.filter(c=>!c.obstructed&&!blocked.includes(actionKey({kind:"click",id:c.id,value:""}))),history,obs.career.quarter),history):null;
+ const focus=o.strategy==="targeted"&&obs.career?targetedPlan(obs,coverageBudget(obs.controls.filter(c=>!c.obstructed&&!blocked.includes(actionKey({kind:"click",id:c.id,value:""}))),history,obs.career.quarter),history):null;
  const protocol=o.actionProtocol==="choice"?choiceProtocol(compact.controls,obs.controls,!!focus&&focus.phase!=="free"&&focus.controls.length>0):null;
  if(protocol){compact.controls=protocol.controls;compact.generalChoices=protocol.general;}
  const recent=history.filter(h=>h.action).slice(-5).map(h=>({control:(h.control||"").slice(0,100),kind:h.action.kind,changed:h.observedChange,result:h.result.slice(0,80)}));
@@ -574,7 +580,7 @@ async function run(o){
    const png=await page.screenshot({type:"jpeg",quality:65});
    fs.writeFileSync(path.join(out,name+".json"),JSON.stringify(obs,null,2));
    let a,metrics,source="model",phase=null;
-   if(o.strategy==="targeted"&&obs.scope==="game"&&obs.career){const allowed=obs.controls.filter(c=>!c.obstructed&&!blocked.includes(actionKey({kind:"click",id:c.id,value:""})));const plan=targetedPlan(obs,coverageBudget(allowed,history,obs.career.quarter),history);phase=plan.phase;if(plan.route&&plan.controls.length===1){const c=plan.controls[0];a={kind:"click",id:c.id,value:"",reason:"Targeted route "+c.name};source="scripted-assist";report.assistedActions=(report.assistedActions||0)+1;}}
+   if(o.strategy==="targeted"&&obs.career){const allowed=obs.controls.filter(c=>!c.obstructed&&!blocked.includes(actionKey({kind:"click",id:c.id,value:""})));const plan=targetedPlan(obs,coverageBudget(allowed,history,obs.career.quarter),history);phase=plan.phase;if(plan.route&&plan.controls.length===1){const c=plan.controls[0];a={kind:"click",id:c.id,value:"",reason:"Targeted route "+c.name};source="scripted-assist";report.assistedActions=(report.assistedActions||0)+1;}}
    if(obs.scope==="election-night"){a=recoveryChoice(obs,blocked);if(a){source="recovery";report.recoveryActions=(report.recoveryActions||0)+1;console.log("Election overlay:",a.reason)}}
    if(!a&&o.setup==="guided"){a=politicalAssist(obs,history,blocked);if(a){source="scripted-assist";report.assistedActions=(report.assistedActions||0)+1;console.log(a.reason)}}
    const last=history.filter(h=>h.action).slice(-12);
@@ -750,8 +756,15 @@ function selfTest(){
  assert.throws(()=>parse(["--strategy=targeted"]),/requires/);
  assert.equal(targetedPlan(tgt,tgt.controls.slice(2),[]).phase,"free");
  assert.ok(!choicesFor(stgt,[],1,[],"targeted").some(x=>x.id===3));
+ const drained={...tgt,screen:"People",career:{...tgt.career,slots:0,filing:false},controls:[c(7,"Profile","openPro"),c(8,"Advance a quarter","nq")]};
+ assert.equal(targetedPlan(drained,drained.controls,[]).phase,"quarter-complete");
+ const dialog={...drained,scope:"dialog",dialog:"Profile",controls:[c(9,"Close",null),c(10,"Another profile","openPro")]};
+ assert.equal(targetedPlan(dialog,dialog.controls,[]).phase,"exit-profile-loop");
+ assert.equal(targetedPlan({...dialog,dialog:"Bill review"},dialog.controls,[]).phase,"free");
+ const profiles=Array.from({length:2},()=>({action:{kind:"click"},handler:"openPro",beforeCareer:{quarter:4},beforeScreen:"People",afterScreen:"People"}));
+ assert.ok(!targetedPlan({...drained,career:{...drained.career,slots:3}},drained.controls,profiles).controls.some(x=>x.handler==="openPro"));
  const focused=choiceProtocol([c(1,"Knock doors","sxDo")],[c(1,"Knock doors","sxDo")],true);assert.deepEqual([...focused.map.keys()],["click:1"]);assert.deepEqual(focused.general,[]);assert.ok(choiceProtocol([],[],true).map.has("done"));
- console.log("12 targeted objective and focused-choice checks passed (synthetic).");
+ console.log("16 targeted objective and focused-choice checks passed (synthetic).");
 
  const choicesFixture=[{id:3,tag:"button",name:"Continue"},{id:4,tag:"select",name:"State",options:[{value:"OH",label:"Ohio"}]},{id:5,tag:"textarea",name:"Bill"},{id:6,tag:"input",type:"range",name:"Slider"},{id:7,tag:"button",name:"Covered",obstructed:true}];
  const cp0=choiceProtocol(choicesFixture,choicesFixture), ci=new Set([3,4,5,6,7]);
