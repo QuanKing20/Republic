@@ -1,0 +1,326 @@
+"""Republic cloud result collector: read-only Kaggle commands, local artifact archive,
+sanitized public GitHub diagnostics. Never submits jobs or reads token files.
+Run with the existing Kaggle virtual environment's Python.
+"""
+import argparse, base64, csv, datetime as dt, hashlib, io, json, os, re, shutil, subprocess, tempfile, time, urllib.request, urllib.error, zipfile
+from pathlib import Path
+
+HOME=Path(os.environ.get("REPUBLIC_HOME",r"D:\Documents\Republic"))
+HOSTED=os.environ.get("GITHUB_ACTIONS")=="true"
+CLI="kaggle" if HOSTED else HOME/"OwnerTools"/"kaggle-env"/"Scripts"/"kaggle.exe"
+REMOTE="https://github.com/QuanKing20/Republic.git"
+REF="refs/heads/qa-cloud-reports"
+REPORT="kaggle/collector.json"
+JOBS=[("office-art-v1","dquannking/republic-office-art-v1",1,"republic-office-art-results.zip","kaggle-office-art-v1")]
+# Historic SDXL pilot already retrieved by owner; its Kaggle version is unverified.
+TASKS=[("republic-office-reasoning-v1",["gemini-3.8-flash"],"republic-office-reasoning-v1",12),
+       ("republic-office-source-trace-v2",["gemini-3.8-flash","gpt-6.2-astra","claude-opus-5-5-default"],"republic-office-source-trace-v2",16)]
+STATE=re.compile(r"KernelWorkerStatus\.([A-Z_]+)")
+HEX=re.compile(r"^[0-9a-f]{64}$")
+ART=re.compile(r"^(?:citizen-office|campaign-hq|legislative-office|governor-office|president-office|former-office)-[1-4]\.webp$")
+PILOT=re.compile(r"^(?:gpu[01]-baseline-\d+|pilot-[abc]-\d+(?:-anchor|-\d+)?)\.png$")
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
+def run(args,timeout=45,cwd=None,env=None):
+    try:
+        r=subprocess.run([str(a) for a in args],capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=timeout,cwd=cwd,env=env)
+        return r.returncode,r.stdout+"\n"+r.stderr
+    except (OSError,subprocess.TimeoutExpired):return -1,""
+def cli(*args,timeout=45):return run([CLI,*args],timeout)
+def write(p,obj):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    t=p.with_suffix(".tmp");t.write_text(json.dumps(obj,indent=2,allow_nan=False)+"\n",encoding="utf-8");t.replace(p)
+def read(p):
+    try:return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError,ValueError):return None
+def num(v):return v if type(v) in (int,float) and 0<=v<=1e12 else None
+def sha(p):
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda:f.read(1048576),b""):h.update(b)
+    return h.hexdigest()
+def status(s):
+    m=STATE.search(s)
+    return m[1].lower() if m and m[1] in ("COMPLETE","ERROR","ERRORED","RUNNING","QUEUED","PENDING","CANCELLED","CANCELED","FAILED") else "unavailable"
+def quota(s):
+    out={}
+    for l in s.splitlines():
+        m=re.match(r"^\s*(GPU|TPU|Daily|Monthly)\s+\$?([\d.]+)h?\s+\$?([\d.]+)h?\s+\$?([\d.]+)h?(?:\s+(\d{4}-\d\d-\d\dT[\d:.+Z-]+))?",l)
+        if m:out[m[1].lower()]={"used":float(m[2]),"remaining":float(m[3]),"total":float(m[4]),"refreshAt":m[5]}
+    return out
+def score(s,kind,total):
+    for line in reversed(s.splitlines()):
+        try:j=json.loads(line.strip())
+        except ValueError:continue
+        if not isinstance(j,dict) or j.get("kind")!=kind or j.get("total")!=total:continue
+        if j.get("formatValid") is False and j.get("correct")==0:return {"correct":0,"total":total,"formatValid":False}
+        n=j.get("correct");cases=j.get("cases")
+        if type(n) is not int or not 0<=n<=total:continue
+        if not isinstance(cases,dict) or set(cases)!={f"{i:02}" for i in range(1,total+1)} or any(type(v)is not bool for v in cases.values()) or sum(cases.values())!=n:continue
+        return {"correct":n,"total":total,"cases":cases,"formatValid":True}
+    return None
+def validate_archive(archive,dest,kind):
+    # Do not extract arbitrary paths or publish raw logs. Fixed names, bounds, image hashes.
+    if archive.stat().st_size>200*1024**2:raise ValueError("archive size")
+    with zipfile.ZipFile(archive) as z:
+        infos=z.infolist()
+        if len(infos)>100 or sum(i.file_size for i in infos)>300*1024**2:raise ValueError("archive limits")
+        if len({i.filename for i in infos})!=len(infos):raise ValueError("duplicate archive names")
+        r=json.loads(z.read("report.json"))
+        if r.get("kind")!=kind or r.get("state")!="complete":raise ValueError("not completed")
+        if r.get("checkpointSha256")!="31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b":raise ValueError("checkpoint mismatch")
+        if kind=="kaggle-office-art-v1" and (r.get("width"),r.get("height"))!=(1152,640):raise ValueError("dimensions")
+        rows=[x for w in r.get("workers",[]) for x in w.get("images",[])]
+        expected=24 if kind=="kaggle-office-art-v1" else 33
+        if len(rows)!=expected:raise ValueError("image count")
+        pattern=ART if kind=="kaggle-office-art-v1" else PILOT
+        names=set();hashes=set()
+        for x in rows:
+            name=x.get("file","");digest=x.get("sha256","")
+            if not pattern.fullmatch(name) or not HEX.fullmatch(digest) or name in names:raise ValueError("invalid manifest")
+            data=z.read(name)
+            if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("hash mismatch")
+            (dest/name).write_bytes(data);names.add(name);hashes.add(digest)
+        if kind=="kaggle-office-art-v1" and len(hashes)!=expected:raise ValueError("duplicate artwork hashes")
+        if "contact-sheet.jpg" in z.namelist():(dest/"contact-sheet.jpg").write_bytes(z.read("contact-sheet.jpg"))
+        (dest/"report.json").write_bytes(z.read("report.json"))
+    return {"candidates":len(names),"uniqueHashes":len(hashes),"gpuCount":num(r.get("gpuCount")),"wallSeconds":num(r.get("totalWallSeconds")),"medianSeconds":num(r.get("perImageMedianSeconds")),"width":num(r.get("width")),"height":num(r.get("height")),"archiveSha256":sha(archive),"integrity":"verified","visualReview":"pending"}
+SLUG=re.compile(r"^republic-[a-z0-9][a-z0-9-]{0,74}$")
+def discover():
+    # Query only owned Republic-prefixed work; do not publish titles, descriptions or private paths.
+    kernels={};tasks={}
+    rc,s=cli("kernels","list","--mine","--search","Republic","--page-size","50","--csv")
+    if rc==0:
+        for row in csv.DictReader(io.StringIO(s)):
+            ref=row.get("ref","")
+            if ref.startswith("dquannking/") and SLUG.fullmatch(ref.split("/",1)[1]):
+                kernels[ref.split("/",1)[1]]=ref
+    kernel_state="available" if rc==0 else "unavailable"
+    rc,s=cli("benchmarks","tasks","list","--name-regex","^republic-")
+    if rc==0:
+        for line in s.splitlines():
+            words=line.split()
+            if words and SLUG.fullmatch(words[0]):tasks[words[0]]=True
+    return kernels,tasks,{"kernels":kernel_state,"tasks":"available" if rc==0 else "unavailable"}
+def classify_error(log):
+    # Return fixed categories only, never arbitrary strings from logs.
+    for pattern,label in [(r"IndentationError|SyntaxError","python-syntax"),(r"ModuleNotFoundError|ImportError","dependency-import"),(r"CUDA out of memory|OutOfMemoryError","gpu-memory"),(r"no CUDA|Enable Kaggle GPU accelerator","gpu-unavailable"),(r"Checkpoint hash mismatch","checkpoint-mismatch"),(r"GPU \d+ initialization failed","worker-initialization"),(r"TimeoutExpired|TimeoutError","timeout"),(r"401 Client Error|403 Client Error|GatedRepoError","download-access"),(r"ConnectionError|ConnectTimeout","network"),(r"AssertionError","assertion"),(r"FileNotFoundError","missing-file"),(r"PermissionError","permission")]:
+        if re.search(pattern,log,re.I):return label
+    return "unclassified"
+def previews(dest,artifact):
+    # Only verified generated art; reconstruct a metadata-free RGB PNG.
+    from PIL import Image
+    result=[]
+    manifest=read(dest/"report.json") or {}
+    rows=[x for w in manifest.get("workers",[]) for x in w.get("images",[])]
+    for x in rows:
+        name=x.get("file","");digest=x.get("sha256","")
+        if not ART.fullmatch(name) or not HEX.fullmatch(digest):continue
+        src=dest/name
+        if sha(src)!=digest:continue
+        with Image.open(src) as im:
+            if im.size!=(1152,640):continue
+            im=im.convert("RGB");im.thumbnail((480,280))
+            clean=Image.new("RGB",im.size);clean.paste(im)
+            buf=io.BytesIO();clean.save(buf,format="PNG",optimize=True)
+        data=buf.getvalue()
+        if len(data)>350000:continue
+        result.append({"name":name,"sourceSha256":digest,"previewSha256":hashlib.sha256(data).hexdigest(),"pngBase64":base64.b64encode(data).decode("ascii")})
+    return result
+def generic_summary(kernel,root):
+    # Automatically collect only conventional report.json outputs for newly discovered
+    # Republic jobs; do not publish arbitrary report text, logs, paths, or raw output files.
+    try:
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            rc,_=cli("kernels","output",kernel,"-p",tmp,"--file-pattern",r"(^|/)report\.json$",timeout=90)
+            matches=list(Path(tmp).rglob("report.json"))
+            if rc!=0 or len(matches)!=1 or matches[0].stat().st_size>2*1024**2:return None
+            data=read(matches[0])
+            if not isinstance(data,dict):return None
+            summary={"reportSha256":sha(matches[0]),"state":data.get("state") if data.get("state") in ("complete","failed","running","incomplete","error") else "unknown"}
+            for key in ("schema","gpuCount","candidates","uniqueHashes","baselineImages","identityImages","totalWallSeconds","perImageMedianSeconds","aggregatePortraitsPerHour","width","height","steps","correct","total"):
+                if num(data.get(key)) is not None:summary[key]=num(data[key])
+            for key in ("checkpointSha256","toolSha256","archiveSha256"):
+                if isinstance(data.get(key),str) and HEX.fullmatch(data[key]):summary[key]=data[key]
+            if isinstance(data.get("kind"),str) and re.fullmatch(r"(?:republic|kaggle)-[a-z0-9-]{1,70}",data["kind"]):summary["kind"]=data["kind"]
+            dest=root/"generic"/kernel.split("/",1)[1]/summary["reportSha256"]
+            dest.mkdir(parents=True,exist_ok=True);shutil.copy2(matches[0],dest/"report.json")
+            return summary
+    except (OSError,ValueError,TypeError):return None
+def generic_score(log,task):
+    for line in reversed(log.splitlines()):
+        try:j=json.loads(line.strip())
+        except ValueError:continue
+        if isinstance(j,dict) and j.get("kind")==task and type(j.get("total")) is int and 0<j["total"]<=99:
+            return score(line,task,j["total"])
+    return None
+def collect():
+    root=HOME/"KaggleResults"/"AutoCollector";root.mkdir(parents=True,exist_ok=True)
+    out={"schema":2,"kind":"republic-kaggle-collector","observedAt":now(),"source":"hosted" if HOSTED else "local","jobs":{},"benchmarks":{},"quota":{}}
+    kernels,tasks,discovery=discover();out["discovery"]=discovery
+    out["discoveredKernels"]={};out["discoveredTasks"]={}
+    jobs=list(JOBS)
+    for name,ref in sorted(kernels.items()):
+        if re.fullmatch(r"republic-office-art-v[1-9][0-9]{0,3}",name) and ref not in {j[1] for j in jobs}:
+            jobs.append((name.removeprefix("republic-"),ref,1,"republic-office-art-results.zip","kaggle-office-art-v1"))
+    for name,ref in sorted(kernels.items())[:20]:
+        if ref not in {j[1] for j in jobs}:
+            rc,txt=cli("kernels","status",ref)
+            st=status(txt) if rc==0 else "unavailable"
+            row={"status":st}
+            if st in ("error","errored","failed"):
+                lr,log=cli("kernels","logs",ref,timeout=45)
+                row["errorClass"]=classify_error(log) if lr==0 else "logs-unavailable"
+            elif st=="complete":
+                summary=generic_summary(ref,root)
+                if summary:row["report"]=summary
+            out["discoveredKernels"][name]=row
+    for name in sorted(tasks)[:20]:
+        if name not in {t[0] for t in TASKS}:
+            rc,txt=cli("benchmarks","tasks","status",name)
+            match=re.search(r"(?im)^\s*Status:\s*(queued|running|completed|errored|error|failed)",txt)
+            row={"status":match[1].lower() if rc==0 and match else "unavailable","models":{}}
+            if rc==0:
+                version=re.search(r"(?m)^\s*Version:\s*(\d+)",txt)
+                if version:row["version"]=int(version[1])
+                for m in list(re.finditer(r"(?im)^\s*([a-z][a-z0-9.-]{2,99})\s+(scheduled|running|queued|completed|complete|succeeded|success|failed|error|errored|cancelled|canceled)\b",txt))[:10]:
+                    model,st=m[1],m[2].lower();record={"status":st}
+                    if st in ("completed","complete","succeeded","success"):
+                        lr,log=cli("benchmarks","tasks","log",name,"-m",model,timeout=45)
+                        g=generic_score(log,name) if lr==0 else None
+                        if g:
+                            rid=re.search(r"Run\s+(\d+)",log)
+                            if rid:g["runId"]=int(rid[1])
+                            record["score"]=g
+                    row["models"][model]=record
+            out["discoveredTasks"][name]=row
+    for args in [("quota",),("benchmarks","quota")]:
+        rc,s=cli(*args)
+        if rc==0:out["quota"].update(quota(s))
+    for label,kernel,version,filename,kind in jobs[:10]:
+        rc,s=cli("kernels","status",kernel)
+        item={"version":version,"status":status(s) if rc==0 else "unavailable"}
+        if item["status"] in ("error","errored","failed"):
+            lr,log=cli("kernels","logs",kernel,timeout=45)
+            item["errorClass"]=classify_error(log) if lr==0 else "logs-unavailable"
+        dest=root/label/f"v{version}";dest.mkdir(parents=True,exist_ok=True)
+        cached=read(dest/"verified.json")
+        if cached and cached.get("integrity")=="verified" and (dest/filename).is_file() and sha(dest/filename)==cached.get("archiveSha256") and item["status"]=="complete":item["artifact"]=cached
+        elif item["status"]=="complete":
+            try:
+                with tempfile.TemporaryDirectory(dir=root) as t:
+                    rc,_=cli("kernels","output",f"{kernel}/{version}","-p",t,"--file-pattern",r"(^|/)"+re.escape(filename)+r"$",timeout=150)
+                    if rc:raise ValueError("download failed")
+                    matches=list(Path(t).rglob(filename))
+                    if len(matches)!=1:raise ValueError("missing archive")
+                    item["artifact"]=validate_archive(matches[0],dest,kind)
+                    shutil.copy2(matches[0],dest/filename)
+                    write(dest/"verified.json",item["artifact"])
+            except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile):item["artifact"]={"integrity":"not-verified"}
+        out["jobs"][label]=item
+    for task,models,kind,total in TASKS:
+        rc,s=cli("benchmarks","tasks","status",task)
+        if rc!=0:out["benchmarks"][task]={"status":"unavailable"};continue
+        result={}
+        version=re.search(r"(?m)^\s*Version:\s*(\d+)",s)
+        if not version:out["benchmarks"][task]={"status":"unavailable"};continue
+        for model in models:
+            m=re.search(r"(?im)^\s*"+re.escape(model)+r"\s+([A-Za-z_]+)",s)
+            st=m[1].lower() if m else "not-listed"
+            if st not in ("not-listed","scheduled","running","pending","queued","completed","complete","succeeded","success","failed","error","errored","cancelled","canceled"):st="unknown"
+            item={"status":st}
+            cache=root/"scores"/task/version[1]/(model+".json")
+            if st in ("completed","complete","succeeded","success"):
+                rc,log=cli("benchmarks","tasks","log",task,"-m",model,timeout=45)
+                g=score(log,kind,total) if rc==0 else None
+                if g:
+                    run_id=re.search(r"Run\s+(\d+)",log)
+                    if run_id:g["runId"]=int(run_id[1])
+                    item["score"]=g;write(cache,g)
+            result[model]=item
+        out["benchmarks"][task]={"version":int(version[1]),"models":result}
+    return out
+def visual_records(out):
+    root=HOME/"KaggleResults"/"AutoCollector"
+    records={}
+    for label,item in out["jobs"].items():
+        artifact=item.get("artifact",{})
+        if not re.fullmatch(r"office-art-v[1-9][0-9]{0,3}",label) or artifact.get("integrity")!="verified":continue
+        try:
+            images=previews(root/label/f"v{item['version']}",artifact)
+            for v in images:
+                p=f"kaggle/previews/{v['sourceSha256']}.json"
+                records[p]=v
+        except (ImportError,OSError,ValueError):item["previewState"]="unavailable"
+        else:
+            item["previewState"]="available" if images else "unavailable"
+            item["previewPaths"]=[f"kaggle/previews/{v['sourceSha256']}.json" for v in images]
+    return records
+def hosted_publish(out,records):
+    token=os.environ.get("GH_TOKEN")
+    if not token:raise RuntimeError("GitHub publication authorization missing")
+    base="https://api.github.com/repos/QuanKing20/Republic/contents/"
+    def request(path,body=None):
+        req=urllib.request.Request(base+path+("?ref=qa-cloud-reports" if body is None else ""),data=None if body is None else json.dumps(body).encode(),headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},method="GET" if body is None else "PUT")
+        with urllib.request.urlopen(req,timeout=35) as res:return json.load(res)
+    def put(path,obj,immutable=False):
+        data=json.dumps(obj,indent=2,allow_nan=False).encode()
+        if len(data)>550000:raise ValueError("publication size")
+        try:old=request(path)
+        except urllib.error.HTTPError as e:
+            if e.code!=404:raise
+            old=None
+        if old and immutable:return
+        body={"message":"Republic cloud evidence","branch":"qa-cloud-reports","content":base64.b64encode(data).decode()}
+        if old:body["sha"]=old["sha"]
+        request(path,body)
+    for path,record in records.items():put(path,record,True)
+    put("kaggle/hosted.json",out)
+def publish(out,records=None):
+    # Preserve other reports on the branch. No checkout of development worktrees.
+    env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Republic QA","GIT_AUTHOR_EMAIL":"republic-qa@users.noreply.github.com","GIT_COMMITTER_NAME":"Republic QA","GIT_COMMITTER_EMAIL":"republic-qa@users.noreply.github.com"}
+    with tempfile.TemporaryDirectory(prefix="republic-cloud-") as t:
+        p=Path(t)
+        def git(*args):
+            rc,s=run(["git","-c",f"core.hooksPath={p/'no-hooks'}",*args],60,p,env)
+            if rc:raise RuntimeError("git publish failed")
+            return s.strip().splitlines()[0] if s.strip() else ""
+        git("init","-q");git("fetch","--no-tags","--depth=1",REMOTE,REF)
+        parent=git("rev-parse","FETCH_HEAD")
+        if not re.fullmatch(r"[0-9a-f]{40}",parent):raise RuntimeError("bad parent")
+        git("read-tree",parent)
+        write(p/REPORT,out)
+        files=[REPORT]
+        for name,record in (records or {}).items():
+            if not re.fullmatch(r"kaggle/previews/[0-9a-f]{64}\.json",name):raise ValueError("preview path")
+            write(p/name,record);files.append(name)
+        git("add","--",*files)
+        tree=git("write-tree");commit=git("-c","commit.gpgsign=false","commit-tree",tree,"-p",parent,"-m","Republic sanitized Kaggle collector report")
+        if not re.fullmatch(r"[0-9a-f]{40}",commit):raise RuntimeError("bad commit")
+        git("push",REMOTE,commit+":"+REF)
+def self_test():
+    assert status('KernelWorkerStatus.COMPLETE')=="complete"
+    assert quota("GPU 0.11h 29.89h 30.00h 2026-12-12T00:00:00+00:00")["gpu"]["remaining"]==29.89
+    assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":true},"secret":"never"}',"x",1)=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
+    assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":false}}',"x",1) is None
+    assert not ART.fullmatch("../citizen-office-1.webp")
+    assert classify_error("ModuleNotFoundError: unknown")=="dependency-import"
+    assert classify_error("CUDA out of memory")=="gpu-memory"
+    assert not SLUG.fullmatch("unrelated-private-task")
+    assert SLUG.fullmatch("republic-office-art-v1")
+    assert status("KernelWorkerStatus.SENSITIVEVALUE")=="unavailable"
+    assert generic_score('{"kind":"republic-test","correct":1,"total":1,"cases":{"01":true},"raw":"private"}',"republic-test")=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
+    assert generic_score('{"kind":"unrelated","correct":1,"total":1,"cases":{"01":true}}', "republic-test") is None
+    print("Collector self-test passed")
+if __name__=="__main__":
+    ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");a=ap.parse_args()
+    if a.self_test:self_test()
+    else:
+        result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json"
+        records=visual_records(result) if a.publish and a.publish_generated_previews else {}
+        write(path,result)
+        if a.publish:
+            sig=hashlib.sha256(json.dumps({k:v for k,v in result.items() if k!="observedAt"},sort_keys=True).encode()).hexdigest()
+            state=path.with_name("published-state.json");prev=read(state) or {}
+            if prev.get("signature")!=sig or time.time()-prev.get("sentAt",0)>=3600:
+                (hosted_publish if HOSTED else publish)(result,records);write(state,{"signature":sig,"sentAt":time.time()})
+        print(json.dumps(result,indent=2))
