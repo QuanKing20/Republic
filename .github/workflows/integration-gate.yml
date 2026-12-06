@@ -104,6 +104,9 @@ jobs:
           INTEGRATED: ${{ needs.integrated.result }}
           ENDURANCE_RESULT: ${{ needs.endurance.result }}
           POST: ${{ needs.post-merge-baseline.result }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number || 0 }}
         run: |
           test "$PLAN" = success
           test "$COMBINED" = "$GITHUB_SHA"
@@ -112,3 +115,16 @@ jobs:
           case "$GITHUB_EVENT_NAME:$POST" in push:success|pull_request:skipped) ;; *) exit 1;; esac
           echo "Verified risk gates for combined revision $COMBINED" >> "$GITHUB_STEP_SUMMARY"
           echo "PR regression, quick QA, Windows checks and independent review are separate required evidence." >> "$GITHUB_STEP_SUMMARY"
+      - name: Write exact integration evidence
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number || 0 }}
+        run: |
+          node -e 'const e=process.env; require("fs").writeFileSync("integration-proof.json",JSON.stringify({schema:1,base:e.BASE_SHA,head:e.HEAD_SHA,combined:e.GITHUB_SHA,pr:Number(e.PR_NUMBER),run:Number(e.GITHUB_RUN_ID),attempt:Number(e.GITHUB_RUN_ATTEMPT),event:e.GITHUB_EVENT_NAME})+"\n")'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: integration-proof-${{ github.run_attempt }}
+          path: integration-proof.json
+          if-no-files-found: error
+          retention-days: 7
