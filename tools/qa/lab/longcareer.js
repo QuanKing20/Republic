@@ -29,10 +29,9 @@ function growth(c, o = {}) {
       const g2 = load(), l0 = process.hrtime.bigint(), ok = g2.run(`loadText(${j(text)})`), lMs = Number(process.hrtime.bigint() - l0) / 1e6;
       // kb is the plain JSON; stored is what the browser actually holds (packed once past the threshold), so a quota can be set against real bytes
       const stored = b.g.run(`(()=>{const t=localStorage.getItem("rps1");return t==null?0:t.length})()`);
-      rows.push({ q: i, office: b.g.run("OFF()"), kb: Math.round(text.length / 1024), stored: Math.round((stored || text.length) / 1024), saveMs: Math.round(sMs), loadMs: Math.round(lMs), loaded: !!ok, quarterMs: Math.round(ms), heapMB: heapMB(), ...anatomy(b.g) }); t0 = Date.now(); if (!ok) fails++; } }
-  const last = rows[rows.length - 1] || {}, first = rows[0] || {}, perQ = rows.length > 1 ? (last.kb - first.kb) / (last.q - first.q) : 0;
-  const over = rows.find(r => r.kb * 1024 >= QUOTA);
-  return { c, strategy, q, rows, kbPerQuarterLate: +perQ.toFixed(1), quotaQuarter: over ? over.q : null, loadFailures: fails, errors: b.errors.length, bot: b };
+      rows.push({ q: i, office: b.g.run("OFF()"), kb: Math.round(text.length / 1024), packed: Math.round((stored || text.length) / 1024), saveMs: Math.round(sMs), loadMs: Math.round(lMs), loaded: !!ok, quarterMs: Math.round(ms), heapMB: heapMB(), ...anatomy(b.g) }); t0 = Date.now(); if (!ok) fails++; } }
+  const last = rows[rows.length - 1] || {}, first = rows[0] || {}, perQ = rows.length > 1 ? (last.kb - first.kb) / (last.q - first.q) : 0, perP = rows.length > 1 ? (last.packed - first.packed) / (last.q - first.q) : 0;
+  return { c, strategy, q, rows, kbPerQuarterLate: +perQ.toFixed(1), packedPerQuarterLate: +perP.toFixed(1), quotaQuarter: packedQuota(rows), loadFailures: fails, errors: b.errors.length, bot: b };
 }
 
 /** PHASE 2 (CONTROLLED): a browser whose storage fills at 5 MB. What does the player see, and how old is the save they would load? */
@@ -75,10 +74,12 @@ function migrations(g) {
 /** PHASE 5: deterministic reload at long range (live future vs reloaded future, quarters in which nothing is chosen but Advance) */
 function reload(b, more = 8) { const r = RL.compare(b, more); return { loaded: r.loaded, fields: r.atLoad.paths, visible: r.visible, lines: RL.lines(r) }; }
 
+/** The browser quota applies to the packed text it stores, not to the JSON the game reconstructs. */
+function packedQuota(rows) { const over = rows.find(r => (r.packed != null ? r.packed : r.kb) * 1024 >= QUOTA); return over ? over.q : null }
 function table(r) {
-  const L = [`Long career: ${r.c.st}/${r.c.pt}/${r.c.sd}, "${r.strategy}", ${r.q} quarters (natural play, autosave after every quarter)`, "  q    office              save KB  saveMs loadMs  q-ms  heap MB  people  pool  history  bills  stories", ""];
-  L.pop(); for (const x of r.rows) L.push(`  ${String(x.q).padEnd(4)} ${String(x.office).slice(0, 18).padEnd(19)} ${String(x.kb).padStart(7)} ${String(x.saveMs).padStart(7)} ${String(x.loadMs).padStart(6)} ${String(x.quarterMs).padStart(5)} ${String(x.heapMB).padStart(8)} ${String(x.alive).padStart(7)} ${String(x.pool).padStart(5)} ${String(x.hist).padStart(8)} ${String(x.bills).padStart(6)} ${String(x.sx).padStart(8)}`);
+  const L = [`Long career: ${r.c.st}/${r.c.pt}/${r.c.sd}, "${r.strategy}", ${r.q} quarters (natural play, autosave after every quarter)`, "  q    office              save KB  packed  saveMs loadMs  q-ms  heap MB  people  pool  history  bills  stories", ""];
+  L.pop(); for (const x of r.rows) L.push(`  ${String(x.q).padEnd(4)} ${String(x.office).slice(0, 18).padEnd(19)} ${String(x.kb).padStart(7)} ${String(x.packed == null ? "-" : x.packed).padStart(7)} ${String(x.saveMs).padStart(7)} ${String(x.loadMs).padStart(6)} ${String(x.quarterMs).padStart(5)} ${String(x.heapMB).padStart(8)} ${String(x.alive).padStart(7)} ${String(x.pool).padStart(5)} ${String(x.hist).padStart(8)} ${String(x.bills).padStart(6)} ${String(x.sx).padStart(8)}`);
   const last = r.rows[r.rows.length - 1]; if (last) L.push(`  largest parts of the save at q${last.q}: ` + last.top.map(([k, n]) => `${k} ${Math.round(n / 1024)} KB`).join(", "));
-  L.push(`  late growth ${r.kbPerQuarterLate} KB per quarter; reaches 5 MB at ${r.quotaQuarter ? "quarter " + r.quotaQuarter : "no sampled quarter"}; saves that failed to load again: ${r.loadFailures}; strategy errors: ${r.errors}`); return L.join("\n");
+  L.push(`  late growth ${r.kbPerQuarterLate} KB per quarter raw${r.packedPerQuarterLate != null ? `, ${r.packedPerQuarterLate} KB packed` : ""}; the packed save reaches 5 MB at ${r.quotaQuarter ? "quarter " + r.quotaQuarter : "no sampled quarter"}; saves that failed to load again: ${r.loadFailures}; strategy errors: ${r.errors}`); return L.join("\n");
 }
-module.exports = { growth, quota, corrupt, migrations, reload, table, spawn, step, anatomy, QUOTA, heapMB };
+module.exports = { growth, quota, corrupt, migrations, reload, table, spawn, step, anatomy, packedQuota, QUOTA, heapMB };

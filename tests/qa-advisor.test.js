@@ -80,6 +80,20 @@ test("render stays short enough for a vision prompt and mentions closed offices 
   assert.ok(t.length < 1800, "prompt block is " + t.length + " characters"); assert.match(t, /Quarter 20/); assert.match(t, /Useful now:/);
 });
 
+test("the prompt states a repeated caution once and leaves out requirements already shown with their control", () => {
+  const a = { q: 1, year: 2032, office: "State legislator", slots: 1, cash: 0, offices: [], actions: [], filing: null,
+    goal: { name: "U.S. House", steps: ["gather"], quarters: 2, missing: [{ t: "Laws", have: 0, need: 1 }, { t: "Allies", have: 0, need: 4 }] },
+    requirements: [{ t: "Laws", have: 0, need: 1, how: { ui: "Introduce a bill" } }],
+    inbox: [{ id: 1, kind: "ask", title: "A", recommend: "yes", avoid: [{ id: "pledge", why: "a pledge you cannot keep is remembered" }] },
+      { id: 2, kind: "ask", title: "B", recommend: "no", avoid: [{ id: "pledge", why: "a pledge you cannot keep is remembered" }] }] };
+  const t = A.render(a);
+  assert.equal((t.match(/a pledge you cannot keep is remembered/g) || []).length, 1, "the reason is stated once: " + t);
+  assert.match(t, /same reason as above/);
+  assert.doesNotMatch(t, /missing: Laws/, "the item already appears in the Unmet line with the control that fixes it");
+  assert.match(t, /missing: Allies 0\/4/, "an item the Unmet line does not show is still named");
+  assert.match(t, /Unmet for U\.S\. House: Laws 0\/1 -> Introduce a bill/);
+});
+
 // ---------------------------------------------------------------- round 9: citizens, requirements, filing, the guided agent, the scorecard
 const { AdvisorAgent } = require("../tools/qa/lab/advisor-agent.js"), H = require("../tools/qa/lab/hybrid-bench.js");
 function citizen(st, pt, sd) { return new Bot({ st, pt, sd, start: "citizen", se: "comp" }, { label: "advisor-citizen" }); }
