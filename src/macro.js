@@ -54,10 +54,17 @@ function natStep(n){natInit(n);const F=G.F;fedTick();const f=G.fed; // read the 
  const df=G.S?Object.values(G.S).reduce((a,s)=>a+(s.ec?s.ec.hard:0)*s.pop,0)/Math.max(1,Object.values(G.S).reduce((a,s)=>a+s.pop,0)):.1;n.df=df;
  n.bk=cl(n.bk+.1*(1-n.bk)-.9*Math.max(0,df-.2)*.25,.3,1.05);n.cr=cl(.3+.7*n.bk-.025*Math.max(0,n.mr-7.5),.4,1.15);
  // trade: the effective tariff follows laws/orders with a lag; partners retaliate in proportion to how high it is
- const T=F&&F.tar!=null?F.tar:0;n.tf+=.35*(T-n.tf);n.im=(n.im||0)+.3*((F&&F.imm||0)-(n.im||0));n.rt=cl(n.rt+.12*(.35+1.4*Math.min(.4,n.tf/40)-n.rt),.2,1);n.ex=cl(1-.012*n.tf*n.rt*2.2,.7,1.05);
- if(n.gap<-1.8&&!n.rec){n.rec=1;news("Recession begins",`Output sits ${f1(-n.gap)}% below trend after policy rates reached ${f1(n.r)}% (inflation ${f1(n.inf)}%). Rate-sensitive states with cyclical industries shed jobs first.`)}
- else if(n.rec&&n.gap>-.4){n.rec=0;news("Recovery takes hold","Output is back near trend as credit eases and firms resume hiring.")}}
+ const T=F&&F.tar!=null?F.tar:0;n.tf+=.35*(T-n.tf);n.im=(n.im||0)+.3*((F&&F.imm||0)-(n.im||0));n.rt=cl(n.rt+.12*(.35+1.4*Math.min(.4,n.tf/40)-n.rt),.2,1);n.ex=cl(1-.012*n.tf*n.rt*2.2,.7,1.05);}
 // ---- national aggregates after the states have stepped: GDP, growth, history for charts
 function natAgg(){const n=G.n,A=Object.values(G.S),g=A.reduce((a,s)=>a+(s.ec?s.ec.gdp:0),0),real=A.reduce((a,s)=>a+(s.ec?s.ec.gdp/s.ec.cpi:0),0);
  n.hist=n.hist||[];const prev=n.hist[n.hist.length-4];n.gdp=g;n.rgdp=real;n.gg=prev&&prev[1]>0?(real/prev[1]-1)*100:n.gg;
- n.hist.push([n.q,real,n.gg,n.inf,n.u,n.r,n.mr,G.F?G.F.def:0,G.F?G.F.dpt:0,n.cr]);if(n.hist.length>200)n.hist.shift()}
+ n.hist.push([n.q,real,n.gg,n.inf,n.u,n.r,n.mr,G.F?G.F.def:0,G.F?G.F.dpt:0,n.cr]);if(n.hist.length>200)n.hist.shift()
+ natRec(n)}
+
+
+// The recession label follows measured activity, not the latent output gap (which sits below zero on average and kept the label on for years while output grew). A recession begins when real output has fallen two quarters
+// in a row or unemployment has risen 0.8 points above its low of the past year (after the Sahm rule, <https://fred.stlouisfed.org/series/SAHMREALTIME>, which uses 0.5 points on 3-month averages — **to verify**; the model's quarterly figure is noisier, and 0.8 gave 24% of quarters in recession and 7.9 episodes per 40 years against the U.S. 14% and 6.4); it ends when output has grown two quarters
+// in a row and unemployment is within 0.5 of that low. The label is descriptive: no mechanism reads it.
+function natRec(n){const h=n.hist;if(h.length<5)return;const L=h.slice(-3).map(r=>r[1]),lo=Math.min(...h.slice(-5).map(r=>r[4])),sahm=n.u-lo,fall=L[2]<L[1]&&L[1]<L[0],rise=L[2]>L[1]&&L[1]>L[0];
+ if(!n.rec&&(fall||sahm>=.8)){n.rec=1;n.recq=n.q;news("Recession begins",`${fall?"Real output has fallen for two quarters":"Joblessness has risen sharply"}: unemployment is ${f1(n.u)}%, ${f1(sahm)} points above its low of the past year, with the policy rate at ${f1(n.r)}% and inflation at ${f1(n.inf)}%. Rate-sensitive states with cyclical industries shed jobs first.`)}
+ else if(n.rec&&rise&&sahm<.5&&n.q-(n.recq||0)>=2){n.rec=0;news("Recovery takes hold","Output is growing again and joblessness has stopped rising as credit eases and firms resume hiring.")}}
