@@ -484,3 +484,5 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - The shifted election sequence exposed BL-004 on alpha: a first-chamber floor amendment left the filed text unchanged, so a
   second-chamber twin survived the companion rule. `afterPass` now compares the incoming bill's filing text as well.
   Alpha suite 865 pass, 0 fail.
+
+- Integration defects QA-fde3cf / QA-59ac08 (2026-12-06, #113 head 1fb4e13; `docs/research/seat-and-bill-integrity.md`): the player's contested seat holder can no longer be moved up/appointed before the count (`contested()` in campaign.js, used by `nominee`/`mdChallenger`/`mdSucceed`); `applyContest` resolves the seat's current occupant (`seatNow`); `intro()` uses `liveTwin` like every other filing path; `mergeTwins` also consolidates the player's identical bills (the player's bill is never set aside for another sponsor's). Tests: `tests/seat-integrity.test.js and tests/bill-integrity.test.js`.
