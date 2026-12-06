@@ -3,6 +3,7 @@ Each interpreter must already have compatible ComfyUI dependencies; never instal
 Review candidates are private. No network services, custom nodes, or asset promotion.
 """
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -121,14 +122,75 @@ def worker(a):
             if image.size!=(WIDTH,HEIGHT):
                 return {"state":"invalid-image-size"}
             if i:
+                rgb=pixels[0].detach().cpu().float()
+                border=torch.cat((rgb[:HEIGHT//10].reshape(-1,3),rgb[:,:WIDTH//16].reshape(-1,3),rgb[:,-WIDTH//16:].reshape(-1,3)))
+                metrics={"nearBlackFraction":round(float((rgb<=.01).float().mean()),6),
+                         "nearWhiteFraction":round(float((rgb>=.99).float().mean()),6),
+                         "borderRgb":[round(float(x),4) for x in border.mean(0)],
+                         "pixelStd":round(float(rgb.std()),6)}
+                del rgb,border
                 filename=f"{a.label}-{a.precision}-{seed}.png"
                 image.save(a.out/filename)
                 rows.append({"seed":seed,"seconds":round(elapsed,3),"peakAllocatedMiB":round(peak/1024**2,2),
-                             "peakReservedMiB":round(reserved/1024**2,2),"imageSha256":digest(a.out/filename)})
+                             "peakReservedMiB":round(reserved/1024**2,2),"imageSha256":digest(a.out/filename),"pixelMetrics":metrics})
             del pos,neg,latent,sampled,pixels,image
     return {"state":"complete","torch":str(torch.__version__),"cuda":torch.version.cuda,
             "weightDtype":weight,"manualCastDtype":manual,"loadSeconds":round(load_seconds,3),
             "medianSeconds":round(statistics.median(r["seconds"] for r in rows),3),"images":rows}
+
+RUBRIC=("anatomy","framing","paintedStyle","lighting","promptAdherence")
+def review_template(out,key):
+    with (out/"review.csv").open("x",encoding="utf-8",newline="") as f:
+        writer=csv.writer(f)
+        writer.writerow(["candidate",*RUBRIC,"usable"])
+        writer.writerows([[name,"","","","","",""] for name in sorted(key)])
+    (out/"review-instructions.txt").write_text(
+        "Review blind/ images without opening blind-key.json. For each dimension, 1=poor, 2=weak, 3=acceptable, 4=strong, 5=excellent. "
+        "Usable is 1 only when the full-resolution image is acceptable Republic art (no distorted faces, text, cropped head, major style mismatch); otherwise 0. "
+        "Use a second independent reviewer when possible. Do not change scores after seeing runtime labels. "
+        "Pixel diagnostics are not artistic judgments. Save a completed copy of review.csv, then use --review-report.\n",encoding="utf-8")
+
+def review_summary(out,review):
+    report=json.loads((out/"report.json").read_text(encoding="utf-8"))
+    key=json.loads((out/"blind-key.json").read_text(encoding="utf-8"))
+    if not report.get("finishedAt") or report.get("inputsUnchanged") is not True:
+        raise ValueError("Benchmark input identity or completion not confirmed.")
+    expected={}
+    for run in report["runs"]:
+        for image in run.get("images",[]):
+            name=f"{run['environment']}-{run['precision']}-{image['seed']}.png"
+            expected[name]=(run,image)
+    if len(set(key.values()))!=len(key) or set(key.values())!=set(expected):
+        raise ValueError("Blind review manifest mismatch.")
+    if any(not re.fullmatch(r"candidate-\d{3}\.png",name) for name in key):
+        raise ValueError("Invalid blind candidate ID.")
+    with review.open(encoding="utf-8-sig",newline="") as f:
+        reader=csv.DictReader(f)
+        if reader.fieldnames!=["candidate",*RUBRIC,"usable"]:raise ValueError("Review columns do not match rubric.")
+        ratings={}
+        for row in reader:
+            name=row["candidate"]
+            if name not in key or name in ratings:raise ValueError("Unknown or repeated review candidate.")
+            scores={k:int(row[k]) for k in RUBRIC}
+            usable=int(row["usable"])
+            if not all(1<=x<=5 for x in scores.values()) or usable not in (0,1):raise ValueError("Review scores out of range.")
+            if digest(out/"blind"/name)!=expected[key[name]][1]["imageSha256"]:raise ValueError("Blind image hash mismatch.")
+            ratings[name]=(scores,usable)
+    if set(ratings)!=set(key):raise ValueError("Review incomplete; do not score unreviewed images.")
+    grouped={}
+    for name,(scores,usable) in ratings.items():
+        run,im=expected[key[name]]
+        label=(run["environment"],run["precision"])
+        grouped.setdefault(label,[]).append((scores,usable,im["seconds"]))
+    result=[]
+    for (label,precision),rows in sorted(grouped.items()):
+        count=len(rows);accepted=sum(x[1] for x in rows);elapsed=sum(x[2] for x in rows)
+        result.append({"environment":label,"precision":precision,"images":count,"usable":accepted,
+            "meanScores":{k:round(sum(x[0][k] for x in rows)/count,2) for k in RUBRIC},
+            "usablePerMinute":round(60*accepted/elapsed,3) if elapsed>0 else None})
+    return {"schema":1,"kind":"blind-portrait-review","observedAt":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
+            "benchmarkSha256":digest(out/"report.json"),"reviewSha256":digest(review),
+            "scope":"individual blinded review; not independent multi-reviewer consensus","groups":result}
 
 def self_test():
     class Tests(unittest.TestCase):
@@ -151,6 +213,7 @@ def main():
     p.add_argument("--checkpoint",type=Path)
     p.add_argument("--auto-checkpoint",action="store_true",help="Select only a unique explicitly named local SDXL base checkpoint")
     p.add_argument("--out",type=Path)
+    p.add_argument("--review-report",type=Path,help="Completed blind review CSV; use --out existing run directory")
     p.add_argument("--list-checkpoints",action="store_true")
     p.add_argument("--self-test",action="store_true")
     p.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
@@ -159,6 +222,13 @@ def main():
     p.add_argument("--environments",nargs="+",choices=["integrated-qa","primary-project","comfy"],default=["integrated-qa","primary-project","comfy"])
     a=p.parse_args()
     if a.self_test:return self_test()
+    if a.review_report:
+        if not a.out:p.error("--review-report requires --out pointing to the existing benchmark directory")
+        result=review_summary(a.out.resolve(),a.review_report.resolve())
+        # Preserve previous reviews under content-addressed names.
+        target=a.out/("quality-"+result["reviewSha256"][:16]+".json")
+        if not target.exists():write_json(target,result)
+        print(json.dumps(result,indent=2));return 0
     root=a.comfy_root.resolve()
     if not (root/"nodes.py").is_file():
         p.error("Installed ComfyUI core not found; supply --comfy-root")
@@ -234,6 +304,7 @@ def main():
         for i,im in enumerate(images,1):
             name=f"candidate-{i:03d}.png";shutil.copyfile(im,blind/name);key[name]=im.name
         write_json(out/"blind-key.json",key)
+        review_template(out,key)
     report["finishedAt"]=time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())
     report["inputsUnchanged"]=digest(ck)==report["checkpointSha256"] and config_hash(root)==report["coreSha256"]
     write_json(out/"report.json",report)
