@@ -479,4 +479,18 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - War powers (2026-12-06): deployments open a 60-day clock, quarterly upkeep through the federal ledger, an authorization vote by individual members (beliefs, party, crisis), oversight and bounded funding trims when unauthorized; AI Presidents ask only when the count is there (`foreign.js` `wpVote/wpAuthorize/wpStep`, `docs/research/war-powers.md`). Optional story fields `dq/wp/wpd/vote/def`; no save bump.
 - Fed Senate consent (2026-12-06): reappointment and replacement now go to a real 100-member Senate roll call (party, nominee extremity, per-senator hash); a held floor leaves the sitting chair as chair pro tempore (<=3 quarters); no rnd() use; see docs/research/sim-fiscal-fed-review.md section 7. Simulation lane browser check: `node tools/sim-ui-check.js`.
 - Macro transmission (2026-12-06): `OKUNK` 2.2 -> 6 in econ.js so the national output gap reaches state labor markets at Okun-law strength (impulse response: unemployment peak +0.4 -> +1.56 per 4-point gap; real GDP trough -0.6% -> -2.6%); growth sd 0.6 -> 0.97, unemployment max 7.0 -> 9.8%. m14 counterfactual test now asserts drug prisoners (the law's own effect). Recession label now follows measured output and unemployment (`natRec`: 24% of quarters, 7.9 episodes per 40 years; U.S. 14%, 6.4). Open F-6: inflation never exceeds 3.7% (no stagflation). `node tools/sim-macro-irf.js` reproduces the measurement.
+
+## Political intelligence integration onto alpha (2026-12-06)
+
+- Current alpha had none of the electoral-competition fixes: `recruitSeat`, `willRun`, `natTide` and `incHold` were missing
+  from `src/contest.js`, so a first-time candidate was still placed against whichever seat had the nearest lean. Ported the
+  electoral subset onto alpha (contest/campaign/candidacy/career) without the later legislative work; `mdVuln` already
+  existed there.
+- Same audit command on both trees: citizen strategies went from 5/12 and 4/15 elections (0 laws) to 10/12 and 11/14 (8
+  laws), with a State House seat on every strategist seed. The browser career on seed 12 now wins in 2030, is re-elected in
+  2032, loses the 2034 midterm and wins again in 2036, where alpha lost five straight races.
+- The shifted election sequence exposed BL-004 on alpha: a first-chamber floor amendment left the filed text unchanged, so a
+  second-chamber twin survived the companion rule. `afterPass` now compares the incoming bill's filing text as well.
+  Alpha suite 865 pass, 0 fail.
+
 - Integration defects QA-fde3cf / QA-59ac08 (2026-12-06, #113 head 1fb4e13; `docs/research/seat-and-bill-integrity.md`): the player's contested seat holder can no longer be moved up/appointed before the count (`contested()` in campaign.js, used by `nominee`/`mdChallenger`/`mdSucceed`); `applyContest` resolves the seat's current occupant (`seatNow`); `intro()` uses `liveTwin` like every other filing path; `mergeTwins` also consolidates the player's identical bills (the player's bill is never set aside for another sponsor's). Tests: `tests/seat-integrity.test.js and tests/bill-integrity.test.js`.

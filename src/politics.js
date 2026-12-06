@@ -47,8 +47,10 @@ function genBill(s,i,sp,ex,hard,lv){let best,bs=-9,ba=-1;const mm=sp&&sp.id>0&&s
   if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;
   if(v>bs){bs=v;best=c;ba=a}}
  // every standing title is already in force or moving through this chamber: the chamber turns to the wider reservoir, which
- // is filed on the same judgment (conditions first, beliefs second), so years of legislation no longer end in silence
- if(!best)for(let x=0;x<BL.length;x++){const c=BL[x];if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;const[v,a]=score(c);if(v>bs){bs=v;best=c;ba=a}}
+ // is filed on the same judgment (conditions first, beliefs second), so years of legislation no longer end in silence.
+ // The recent-title exclusion still applies here: a title already in force is not a label that can be reused. If every
+ // title is excluded, no bill is written and the caller skips the chamber this quarter.
+ if(!best)for(let x=0;x<BL.length;x++){const c=BL[x];if(ex&&ex.has(c[0]))continue;if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;const[v,a]=score(c);if(v>bs){bs=v;best=c;ba=a}}
  if(!best)return null;const b=mkB(best[0],best[3](s),sp,s);if(ba>=0)b.ag=ba;return b}
 // Every bill that reaches a hearing asks for a projection, and each call replays the same eight quarters for the
 // no-bill baseline. The baseline is kept for the state and quarter, validated against the full state text: if a law
