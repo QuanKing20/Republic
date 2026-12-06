@@ -11,6 +11,7 @@
 // are used only to attribute CPU/RAM totals to a worktree and are never written to the report.
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const A = require("./local-agent");
+const benchmarkEvidence = require("./local-benchmark-evidence");
 const OUT = A.OUT, STATE = path.join(OUT, "monitor-state.json"), LATEST = path.join(OUT, "monitor-latest.json");
 const ACTIVE_MS = 15 * 60e3;
 const AGENTS = [[/^freebuff\//, "Freebuff"], [/^claude\//, "Claude"], [/^chatgpt\//, "ChatGPT"], [/^artwork\//, "Artwork"]];
@@ -197,12 +198,12 @@ function snapshot({ root = process.cwd(), now = Date.now() } = {}) {
     schema: 2, kind: "monitor", observedAt: new Date(now).toISOString(),
     machine: { platform: process.platform, cores: os.cpus().length, ramMB: procs.machineRamMB, freeRamMB: procs.freeRamMB, load1: procs.load1, cpuPct: procs.cpuPct == null ? null : procs.cpuPct },
     sessions: { active: all.filter(a => a.active).length, total: all.length, reported: agents.length, omitted: all.length - agents.length, byAgent: all.reduce((m, a) => { m[a.agent] = (m[a.agent] || 0) + 1; return m }, {}) },
-    agents, resourcesState: procs.state,
+    agents, resourcesState: procs.state, benchmarks: benchmarkEvidence.collect(A.HOME),
   };
 }
 /** Published only when the facts changed, or after a heartbeat; observedAt alone never counts as a change. */
 function signature(s) {
-  return JSON.stringify({ agents: s.agents.map(a => ({ ...a, lastActivity: undefined })), sessions: s.sessions });
+  return JSON.stringify({ agents: s.agents.map(a => ({ ...a, lastActivity: undefined })), sessions: s.sessions, benchmarks: s.benchmarks });
 }
 function logLine(text) {
   try {
@@ -233,6 +234,8 @@ function selfTest() {
   assert.equal(shouldPublish({ sig: "x", sentAt: 1 }, "x", 2, 300e3, 1800e3).publish, false);
   assert.equal(shouldPublish({ sig: "x", sentAt: 1 }, "x", 1801e3, 300e3, 1800e3).why, "heartbeat");
   assert.equal(parseWorktrees("").length, 0);
+  assert.notEqual(signature({...s1,benchmarks:{gpu:{state:"available"}}}),signature({...s1,benchmarks:{gpu:{state:"not-reported"}}}));
+  benchmarkEvidence.selfTest();
   console.log("Local agent monitor self-tests passed: discovery parsing, lanes, sanitization, change vs heartbeat.");
 }
 async function main() {
