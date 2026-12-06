@@ -205,6 +205,24 @@ def self_test():
         def test_fixed_cases(self):
             self.assertEqual(len({x[0] for x in CASES}),3)
             self.assertEqual(WIDTH%64+HEIGHT%64,0)
+        def test_blinded_review_integrity(self):
+            with tempfile.TemporaryDirectory() as d:
+                root=Path(d);blind=root/"blind";blind.mkdir()
+                name="candidate-001.png";original="comfy-fp16-781201.png"
+                (blind/name).write_bytes(b"fixture")
+                write_json(root/"blind-key.json",{name:original})
+                write_json(root/"report.json",{"finishedAt":"2026-12-06T00:00:00Z","inputsUnchanged":True,
+                    "runs":[{"environment":"comfy","precision":"fp16","images":[{"seed":781201,"seconds":30,"imageSha256":digest(blind/name)}]}]})
+                review_template(root,{name:original})
+                with self.assertRaises(ValueError):
+                    review_summary(root,root/"review.csv")
+                with (root/"review.csv").open("w",encoding="utf-8",newline="") as f:
+                    writer=csv.writer(f);writer.writerow(["candidate",*RUBRIC,"usable"]);writer.writerow([name,4,4,4,4,4,1])
+                got=review_summary(root,root/"review.csv")
+                self.assertEqual(got["groups"][0]["usablePerMinute"],2)
+                (blind/name).write_bytes(b"tampered")
+                with self.assertRaises(ValueError):
+                    review_summary(root,root/"review.csv")
     return 0 if unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests)).wasSuccessful() else 1
 
 def main():
