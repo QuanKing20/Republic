@@ -55,7 +55,7 @@ function exportLines(files, chunk) {
   lines.push(`${PFX}BEGIN|${n}|${gz.length}|${files.length}`);
   for (let i = 0; i < n; i++) {
     const part = gz.subarray(i * chunk, (i + 1) * chunk), b64 = part.toString("base64");
-    for (let j = 0, k = 0; j < b64.length; j += 100000, k++) lines.push(`${PFX}CHUNK|${i}|${k}|${sha(part).slice(0, 16)}|${b64.slice(j, j + 100000)}`);
+    for (let j = 0, k = 0; j < b64.length; j += 3000, k++) lines.push(`${PFX}CHUNK|${i}|${k}|${sha(part).slice(0, 16)}|${b64.slice(j, j + 3000)}`);
   }
   lines.push(`${PFX}END|${sha(gz)}|${gz.length}`);
   return lines;

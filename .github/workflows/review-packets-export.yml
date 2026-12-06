@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh run download "${{ inputs.ledger_run || '47660058674' }}" --repo "${{ github.repository }}" --name exhaustive-system-ledgers --dir qa-report/exhaustive-audit
       - run: node tools/qa/parallel-review-queue.js
-      - name: Self-test of the exporter
+      - name: Self-test of the exporter (re-run 2)
         run: node tools/qa/review-packets.js --self-test
       - name: Print the packets as verifiable log chunks
         run: node tools/qa/review-packets.js export --from=qa-report/parallel-review --roles="${{ inputs.roles || 'claude-qa,claude-simulation' }}" --chunk=900000
