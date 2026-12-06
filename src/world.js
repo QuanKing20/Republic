@@ -33,7 +33,7 @@ function favPrune(){if(!G.fav)return;for(const f of G.fav)if(f.called!=null&&!G.
  G.fav=G.fav.filter(f=>G.n.q-(f.q||0)<FAVAGE&&f.c!=null&&f.d!=null&&who(f.c)&&who(f.d))}
 function favOwed(b,sp,c){G.fav.push({c:c.id,d:sp.id,q:G.n.q,bill:b.id});G.favMade=(G.favMade||0)+1;if(G.fav.length>60)G.fav.shift();
  buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}
-function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;G.favBroken=(G.favBroken||0);
+function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;
  buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
 function favBroken(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.wb=(c.wb||0)+1;G.favBroken=(G.favBroken||0)+1;c.int=cl((c.int||.5)-.07,.05,.95);
  G.fd=G.fd||[];

@@ -191,7 +191,9 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
   async function elections() {
     const s = await state();
     await nav("Elections");
-    if (s.off < 0 && !s.inRace) {
+    // Filing is a window, not a permanent option: outside it the seat card has no declaration, and clicking it every
+    // quarter was the driver's largest source of "unavailable" noise.
+    if (s.off < 0 && !s.inRace && s.file) {
       await click("choose a seat", '[onclick^="cdSel("]');
       // Eligibility is not ballot access: a citizen needs petition signatures (or a fee) before the declaration goes through.
       for (let i = 0; i < 6; i++) {
@@ -204,7 +206,7 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
       const s3 = await state();
       if (s3.legal && s3.ballot) {
         report.milestones.declared = report.milestones.declared || s3.ballot;
-        await act("declare candidacy", async () => { await page.getByRole("button", { name: /^(Declare candidacy|Seek re-election)/ }).first().click(); return true; });
+        await act("declare candidacy", async () => { const b = page.getByRole("button", { name: /^(Declare candidacy|Seek re-election)/ }).first(); if (!(await b.count()) || !(await b.isVisible()) || !(await b.isEnabled())) return false; await b.click(); return true; });
         await shot("04-declaration");
         await click("confirm candidacy", '[onclick^="cdFile("]');
       }

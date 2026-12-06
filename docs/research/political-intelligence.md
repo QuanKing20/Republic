@@ -206,6 +206,13 @@ and clicks only real controls.
 | browser scenario | quarters | outcome | actions | errors |
 |---|---|---|---|---|
 | natural citizen start, OH/D/seed 12 | 32 | lost 2028 and 2030, **elected county party chair**, won the seat 2032, re-elected 2034 | 427 | 0 |
+| natural citizen start, OH/D/seed 8 | 32 | county party chair in 2030, lost every legislative race | 391 | 0 |
+
+Seed 8 is the honest counter-example. The contested seat's opponent starts with the incumbent term (`inc` 0.5) and a
+party term of 0.83–0.91 against the challenger's fixed 0.58, which by itself is larger than anything three years of
+base-building can buy; the node-level brain loses that first race on the same seed too and only wins after holding
+office. That is a balance question for the contest model, recorded as open work, not a defect introduced here. The
+driver itself now runs the whole 32-quarter career with zero failed clicks and zero page errors on both seeds.
 
 ### Verification after the second session
 
@@ -220,4 +227,7 @@ and clicks only real controls.
   a citizen start on all three seeds); statesman 2 of 14 and 8 of 15. Seed 12 is the honest weak case for the
   strategist (0 laws, 2 of 5 elections).
 - Still open: U.S. House NPC throughput (2–6 laws per 12 years of 58–77 bills; both chambers plus a President is a
-  longer path and NPC sponsors do not adapt to it), and citizen races that remain unwinnable in unfavourable districts.
+  longer path and NPC sponsors do not adapt to it); the challenger's fixed party term in the contest model, which
+  makes some seats unwinnable for a first-time candidate however well the base is built; `tools/audit-m16.js` still
+  waits for `#ng-nm` from the pre-cinematic wizard and fails before the first assertion (the menu is out of scope for
+  this task and untouched here).

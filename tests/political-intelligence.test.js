@@ -141,6 +141,10 @@ test("a bill that passes one chamber gets a carrier in the other, and the player
   assert.equal(r.cos, true, "the carrier is recorded as a co-sponsor, so their vote is counted");
   assert.equal(r.item, true, "the player is offered the choice of carrier");
   assert.ok(r.alts >= 1 && r.nm, "the offer names real members");
+  // and the card the player actually sees names the carrier and offers the executive's price
+  const html = g.run('bCard(G.bills.find(x=>x.t=="Carrier Test Act"))');
+  assert.match(html, /carried by/, "the bill card names the carrier under the title");
+  assert.match(html, /Ask the Governor to sign/, "and offers the signature negotiation while the bill is in the other chamber");
 });
 
 test("the executive names a price for a signature, and honoring it binds the signature", () => {
