@@ -1,6 +1,6 @@
 // Milestone 6 graphical playtest: a competitive primary and general election, losing office, recovering, and a presidential night.
 // Usage: NODE_PATH=$(npm root -g) node tools/playtest-m6.js   (needs Playwright + Chromium; the game itself needs neither.)
-const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
+const { openCareer } = require("./lib/open-career"), { chromium } = require("playwright"), path = require("path"), fs = require("fs");
 const out = path.join(__dirname, "..", "qa", "screenshots", "m6"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 const EARN = (hi) => `(()=>{const me=G.me;me.acc=[["Schools Investment Act","edu"],["Rental Relief Act","hou"],["Road Repair Act","inf"],["Clinic Funding Act","hlt"],["Wage Floor Act","wel"]].map((x,i)=>({q:i,t:x[0],iss:[x[1]],ch:"SH"}));G.yrs=Math.max(G.yrs,10);me.hi=${hi};me.nid=Math.max(me.nid||0,55);CHALL.flatMap(members).filter(m=>!m.P&&m.p==me.p).slice(0,22).forEach(m=>remember(m,"help",90,"playtest setup",0));CHALL.forEach(c=>{const l=G.ld[c];[l.lead,l.min].forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",90,"playtest setup",0)})})})()`;
@@ -12,7 +12,7 @@ const EARN = (hi) => `(()=>{const me=G.me;me.acc=[["Schools Investment Act","edu
   const adv = async k => { for (let i = 0; i < k; i++) { await p.click("#bar button.big"); await p.waitForTimeout(150); } await skipNight(); };
   const skipNight = async () => { await p.waitForTimeout(250); if (await p.locator(".night").count()) { await p.waitForTimeout(1900); await shot("election-night-progress"); if (await p.locator("text=Skip to results").count()) await p.click("text=Skip to results"); await p.waitForTimeout(300); await shot("election-night-result"); await p.click("text=Continue"); await p.waitForTimeout(300); } };
   const ev = f => p.evaluate(f);
-  const start = async (state, party, name, seed) => { await p.goto(url); await p.waitForTimeout(300); await p.click(`.usmap path[data-id="${state}"]`); await p.fill('input[maxlength="30"]', name); await p.click(`text=${party}`); await p.fill("#sd", String(seed)).catch(() => { }); await p.click("text=Begin your career"); await p.waitForTimeout(500); await p.click("text=Got it").catch(() => { }); };
+  const start = async (state, party, name, seed) => { await p.goto(url); await p.waitForTimeout(300); await openCareer(p, { st: state, nm: name, party, seed }); await p.click("text=Got it", { timeout: 1500 }).catch(() => { }); };
   // ---------- Scenario A: competitive primary and general election for the U.S. House
   await start("OH", "Democrat", "Dana Whitfield", 41); say("A: new game, Ohio, Democrat");
   await ev(() => { lbills = function () { }; scandal = function () { }; });
@@ -71,5 +71,5 @@ const EARN = (hi) => `(()=>{const me=G.me;me.acc=[["Schools Investment Act","edu
   await tab("People"); await p.locator("button:has-text('Former & candidates')").click(); await p.waitForTimeout(300); await shot("C5-executives-and-former", true);
   await tab("Press"); await shot("C6-press-after-election", true);
   fs.writeFileSync(path.join(out, "playtest-log.txt"), log.join("\n") + "\nPAGE ERRORS: " + (errs.length ? errs.join("; ") : "none") + "\n");
-  console.log(log.join("\n")); console.log("page errors:", errs.length ? errs : "none"); await b.close();
+  console.log(log.join("\n")); console.log("page errors:", errs.length ? errs : "none"); if (errs.length) process.exitCode = 1; await b.close();
 })();

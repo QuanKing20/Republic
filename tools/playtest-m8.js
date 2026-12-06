@@ -1,7 +1,7 @@
 // Milestone 8 NATURAL career playtest. A bot plays through the real on-screen buttons only: it never edits game state,
 // never injects relationships, money, experience, accomplishments or election results. It reads state only to LOG what happened.
 // Usage: NODE_PATH=$(npm root -g) node tools/playtest-m7.js [seed] [state] [party] [years]
-const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
+const { openCareer } = require("./lib/open-career"), { chromium } = require("playwright"), path = require("path"), fs = require("fs");
 const out = path.join(__dirname, "..", "qa", "screenshots", "m8nat"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = process.argv[4] || "Democrat", YEARS = +(process.argv[5] || 24);
@@ -13,9 +13,8 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = proce
     tab = async t => { await p.click(`.nv[title="${t}"]`); await p.waitForTimeout(150); },
     ev = f => p.evaluate(f);
   await p.goto(url); await p.waitForTimeout(300);
-  await p.click(`.usmap path[data-id="${ST}"]`); await p.fill('input[maxlength="30"]', "Dana Whitfield"); await p.click(`text=${PARTY}`); await p.fill("#sd", SEED).catch(() => { });
-  await p.click("text=Begin your career"); await p.waitForTimeout(500);
-  await p.click("button:has-text('Education')"); await p.click("button:has-text('Healthcare')"); await p.click("button:has-text('Infrastructure')"); await shot("first-day", true); await p.click("text=Got it");
+  await openCareer(p, { st: ST, nm: "Dana Whitfield", party: PARTY, seed: SEED, pri: ["Education", "Healthcare", "Infrastructure"] }); // the shared opener drives the current wizard
+  await shot("first-day", true); await p.click("text=Got it", { timeout: 1500 }).catch(() => { });
   const hdr = () => ev(() => document.querySelector(".nm,.persona,header")?.innerText?.replace(/\n+/g, " ").slice(0, 90));
   const stat = () => ev(() => ({ q: G.n.q, y: G.yrs, off: G.off, ch: G.me.ch, ap: Math.round(G.ap), cash: G.cash, cap: G.cap }));
   // ---- "bot" behaviours, all through clickable controls
@@ -108,5 +107,5 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "PA", PARTY = proce
   say("MY BILLS " + JSON.stringify(await ev(() => [...(G.done || []), ...(G.arch || [])].concat(G.bills || []).filter(b => b.sp && b.sp.id == G.me.id).map(b => ({ t: b.t, st: b.st, stage: b.stage, ch: b.ch, why: b.why || b.res || b.out })))));
   say("FINAL " + JSON.stringify(fin));
   fs.writeFileSync(path.join(out, "playtest-log.txt"), log.join("\n") + "\nPAGE ERRORS: " + (errs.length ? errs.join("; ") : "none") + "\n");
-  console.log(log.join("\n")); console.log("page errors:", errs.length ? errs : "none"); await b.close();
+  console.log(log.join("\n")); console.log("page errors:", errs.length ? errs : "none"); if (errs.length) process.exitCode = 1; await b.close();
 })();
