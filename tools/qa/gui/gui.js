@@ -17,6 +17,11 @@ const PAGE_AUDIT = `(() => {
   const txt = e => (e.innerText || e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 60);
   const detail = e => { try { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { html: e.outerHTML.replace(/\\s+/g, " ").slice(0, 170), box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], ariaHidden: !!e.closest("[aria-hidden=true]"), inert: !!e.closest("[inert]"), dataT: e.getAttribute("data-t") || "", title: e.getAttribute("title") || "", tab: e.tabIndex, outside: r.right <= 0 || r.bottom <= 0 || r.left >= W, display: cs.display, hasSvg: !!e.querySelector("svg"), inDrawer: !!e.closest(".drawer,.scrim,dialog") } } catch (x) { return null } };
   const add = (check, e, msg, sev) => out.push({ check, sel: sel(e), text: txt(e), msg, sev: sev || "medium", detail: detail(e) });
+  // Playwright actionability: a control below the fold of a pane that scrolls is reached by scrolling the pane (scrollIntoViewIfNeeded), so it is not clipped. True when a scrollable
+  // ancestor between the control and the clipping ancestor p holds the control inside its scrollable area and itself shows (mostly) inside p.
+  const scrollReach = (e, r, p, pr, axis) => { for (let a = e.parentElement; a && a !== p; a = a.parentElement) { const st = getComputedStyle(a); if (!/(auto|scroll)/.test(axis === "y" ? st.overflowY : st.overflowX)) continue; const ar = a.getBoundingClientRect();
+    if (axis === "y") { if (a.scrollHeight <= a.clientHeight + 1) continue; const top = r.top - ar.top + a.scrollTop; if (top >= -1 && top + r.height <= a.scrollHeight + 1 && (Math.min(ar.bottom, pr.bottom) - Math.max(ar.top, pr.top)) >= 0.9 * ar.height) return true }
+    else { if (a.scrollWidth <= a.clientWidth + 1) continue; const left = r.left - ar.left + a.scrollLeft; if (left >= -1 && left + r.width <= a.scrollWidth + 1 && (Math.min(ar.right, pr.right) - Math.max(ar.left, pr.left)) >= 0.9 * ar.width) return true } } return false };
   const inScroller = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/(auto|scroll|hidden|clip)/.test(s.overflowX)) return true } return false };
   // 1. broken images
   document.querySelectorAll("img").forEach(i => { if (vis(i) && i.complete && i.naturalWidth === 0) add("gui.image", i, "image failed to load: " + (i.getAttribute("src") || "").slice(0, 80), "high") });
@@ -36,7 +41,7 @@ const PAGE_AUDIT = `(() => {
       const inW = Math.min(r.right, W) - Math.max(r.left, 0), fracW = inW / r.width;
       if (fracW < 0.98 && (fx || !inScroller(e)) && !(r.left >= W || r.right <= 0 && !fx)) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is cut off by the window edge: " + Math.round(fracW * 100) + "% of its width is inside a " + W + " px window (box " + Math.round(r.left) + " to " + Math.round(r.right) + ")" + (fx ? " and it sits in a " + (getComputedStyle(fx).position) + " bar (" + sel(fx) + "), which cannot be scrolled sideways" : ""), fx ? "high" : "medium"); return }
       // (b) clipped by an ancestor that hides its overflow
-      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (!/(hidden|clip)/.test(ps.overflowX + ps.overflowY)) continue; const pr = p.getBoundingClientRect(), ix = Math.min(r.right, pr.right) - Math.max(r.left, pr.left), iy = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top); const hx = /(hidden|clip)/.test(ps.overflowX), hy = /(hidden|clip)/.test(ps.overflowY); /* an axis that scrolls (auto or scroll) is reached by scrolling it */ if (pr.width > 1 && pr.height > 1 && ((hx && ix / r.width < 0.9) || (hy && iy / r.height < 0.9)) && ix > -1) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is clipped by " + sel(p) + " (" + Math.round(Math.max(0, ix) / r.width * 100) + "% across, " + Math.round(Math.max(0, iy) / r.height * 100) + "% down visible)", "medium"); return } }
+      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (!/(hidden|clip)/.test(ps.overflowX + ps.overflowY)) continue; const pr = p.getBoundingClientRect(), ix = Math.min(r.right, pr.right) - Math.max(r.left, pr.left), iy = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top); const hx = /(hidden|clip)/.test(ps.overflowX), hy = /(hidden|clip)/.test(ps.overflowY); /* an axis that scrolls (auto or scroll) is reached by scrolling it */ if (pr.width > 1 && pr.height > 1 && ((hx && ix / r.width < 0.9 && !scrollReach(e, r, p, pr, "x")) || (hy && iy / r.height < 0.9 && !scrollReach(e, r, p, pr, "y"))) && ix > -1) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is clipped by " + sel(p) + " (" + Math.round(Math.max(0, ix) / r.width * 100) + "% across, " + Math.round(Math.max(0, iy) / r.height * 100) + "% down visible)", "medium"); return } }
       // (c) covered: the element on top at five points inside the control is something else (a fixed bar over content, an overlay left open)
       if (r.top < H && r.bottom > 0 && r.left < W && r.right > 0) { const px = [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]].map(([a, b]) => [r.left + r.width * a, r.top + r.height * b]).filter(([x, y]) => x >= 0 && y >= 0 && x < W && y < H);
         // only the part of the control that a person can see right now is judged: inside every scrolling container it sits in (a menu that scrolls is reached by scrolling it)
@@ -84,7 +89,8 @@ const STATE_AUDIT = `(() => { const o = []; if (typeof G === "undefined" || !G |
 const FIXTURE = `<!doctype html><html lang="en"><head><title>fixture</title><style>body{margin:0;font:14px sans-serif}
 #bar{position:fixed;left:0;right:0;bottom:0;height:44px;background:#222;display:flex;gap:8px;padding:4px;box-sizing:border-box;width:100%}#bar button{flex:none;min-width:110px;height:36px}
 .under{height:1200px}#ok{margin:20px}#over{position:fixed;left:10px;top:60px;width:200px;height:60px;background:#c00;z-index:5}#hidden{position:absolute;left:10px;top:70px}
-#clip{width:80px;height:30px;overflow:hidden}#clip button{margin-left:60px;width:90px}</style></head><body><main id="app"><button id="ok">Reachable control</button><div id="clip"><button>Clipped control</button></div><button id="hidden">Covered control</button><div id="over"></div><div class="under">
+#clip{width:80px;height:30px;overflow:hidden}#clip button{margin-left:60px;width:90px}
+#pane{width:300px;height:80px;overflow:hidden}#pane2{height:80px;overflow:auto}#pane2 i{display:block;height:200px}</style></head><body><main id="app"><button id="ok">Reachable control</button><div id="clip"><button>Clipped control</button></div><div id="pane"><div id="pane2"><i></i><button>Scrolled pane control</button></div></div><button id="hidden">Covered control</button><div id="over"></div><div class="under">
 <button id="deep" style="margin-top:700px">Reachable after scrolling</button></div></main><div id="bar"><button>One</button><button>Two</button><button>Three</button><button id="adv">Advance a year</button></div></body></html>`;
 // Force layout-visible lazy images to load in the test browser; preserve a failure even if onerror replaces the image.
 // Bound the wait once per batch, not once per image. Restore loading on surviving nodes.
@@ -114,7 +120,10 @@ async function auditSelfTest(browser) {
   try {
     await page.setContent(FIXTURE); const got = await page.evaluate(PAGE_AUDIT), un = got.filter(d => d.check === "gui.unreachable").map(d => d.text + " :: " + d.msg);
     const need = [["Advance a year", /cut off by the window edge/], ["Covered control", /covered/], ["Clipped control", /clipped by/]], miss = need.filter(([t, re]) => !un.some(u => u.startsWith(t) && re.test(u)));
-    const noisy = un.filter(u => /^(Reachable control|Reachable after scrolling)/.test(u));
+    // the actionability probe agrees with the audit: it must flag the control only a script could scroll to, and pass the one a person can scroll to
+    const seenAct = []; await actionable(page, "fixture", 420, async (pg, check, d) => { seenAct.push(d.text); });
+    if (!seenAct.includes("Clipped control") || seenAct.includes("Scrolled pane control") || seenAct.includes("Reachable after scrolling")) throw new Error("the graphical audit self-test failed: the actionability probe reported [" + (seenAct.join(", ") || "nothing") + "] (expected the clipped control, not the scrollable ones)");
+    const noisy = un.filter(u => /^(Reachable control|Reachable after scrolling|Scrolled pane control)/.test(u));
     if (miss.length || noisy.length) throw new Error("the graphical audit self-test failed: " + (miss.length ? "missed " + miss.map(m => m[0]).join(", ") : "") + (noisy.length ? " flagged reachable controls: " + noisy.join(" | ") : "") + " (found: " + (un.join(" | ") || "nothing") + ")");
     // a control beneath an open modal is inert by design; one covered inside the modal itself is still a fault
     await page.setContent(`<!doctype html><html lang="en"><body style="margin:0"><main id="app"><button>Under the modal</button></main><div role="dialog" style="position:fixed;left:0;top:0;width:100%;height:100%;background:#fff;z-index:9"><button style="position:absolute;left:0;top:0">Inside and reachable</button><button style="position:absolute;left:0;top:60px;width:120px;height:40px">Inside and covered</button><div style="position:absolute;left:0;top:60px;width:120px;height:40px;background:#ccc"></div></div></body></html>`);
@@ -184,7 +193,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
     try {
       await page.goto(URL); await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" }); await page.waitForTimeout(350); await flush("menu"); await audit("Main menu");
       // the real new-career wizard once per size (what a first-time player does)
-      if (w === views[0][0] || w <= 500) await wizard(page, w, record, flush, cov, t => audit(t));
+      if (w === views[0][0] || w <= 500) await wizard(page, w, record, flush, cov, async t => { await audit(t); await actionable(page, t, w, record); });
       await page.evaluate(c => { newGame(c); tick(3); tab = "Office"; render(); }, cfg); await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { }); await flush("start");
       const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
       for (const [id, label] of tabs) {
@@ -232,6 +241,27 @@ async function keyboard(page, tab, w, record) {
   }
   for (const r of noRing) await record(page, "gui.focus-ring", { sev: "medium", msg: "keyboard focus lands here but nothing changes visually (no focus indicator)", sel: r.id, text: r.text }, { w, tab });
   if (reached.size < Math.min(res.want, 6)) await record(page, "gui.keyboard", { sev: "high", msg: `only ${reached.size} of ${res.want} controls can be reached with the Tab key`, sel: "#app" }, { w, tab });
+}
+
+/** Actionability of every control of the current screen, the way Playwright decides it (https://playwright.dev/docs/actionability): scroll the control into view
+ *  (scrollIntoViewIfNeeded, then centred if something still covers it) and require that its centre is inside the window and receives the event (hit test).
+ *  A control below the fold of a pane that scrolls passes; one that no scrolling can bring into view, or that stays covered, is a genuine defect. Reads, never clicks. */
+async function actionable(page, tab, w, record) {
+  const items = await page.evaluate(() => [...document.querySelectorAll("#app button,#app input,#app select,#app textarea,#app [onclick]")].filter(e => e.offsetParent && !e.disabled && !e.closest("svg")).slice(0, 200).map((e, i) => { e.setAttribute("data-act", String(i)); return { i, t: (e.getAttribute("aria-label") || e.textContent || e.value || e.id || e.tagName).trim().replace(/\s+/g, " ").slice(0, 40) }; })).catch(() => []);
+  const hit = i => page.evaluate(i => { const e = document.querySelector(`[data-act="${i}"]`); if (!e) return false; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false; const h = document.elementFromPoint(x, y); return !!h && (h === e || e.contains(h) || h.contains(e)); }, i);
+  // scripts can scroll a container whose overflow is hidden; a person cannot. Moving one to reach a control does not make the control reachable.
+  const hiddenOffsets = i => page.evaluate(i => { const o = []; for (let p = document.querySelector(`[data-act="${i}"]`).parentElement; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); if (/(hidden|clip)/.test(s.overflowX + s.overflowY)) o.push([p.scrollLeft, p.scrollTop]); } return o; }, i);
+  const restoreHidden = (i, o) => page.evaluate(([i, o]) => { let k = 0; for (let p = document.querySelector(`[data-act="${i}"]`).parentElement; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); if (/(hidden|clip)/.test(s.overflowX + s.overflowY)) { p.scrollLeft = o[k][0]; p.scrollTop = o[k][1]; k++; } } }, [i, o]);
+  let bad = 0;
+  for (const c of items) {
+    const loc = page.locator(`[data-act="${c.i}"]`); let ok = false; const h0 = await hiddenOffsets(c.i).catch(() => []);
+    try { await loc.scrollIntoViewIfNeeded({ timeout: 1500 }); ok = await hit(c.i); if (!ok) { await page.evaluate(i => document.querySelector(`[data-act="${i}"]`).scrollIntoView({ block: "center", inline: "center" }), c.i); ok = await hit(c.i); } } catch (e) { ok = false; }
+    const h1 = await hiddenOffsets(c.i).catch(() => []); if (JSON.stringify(h0) !== JSON.stringify(h1)) { ok = false; await restoreHidden(c.i, h0).catch(() => { }); }
+    if (!ok && bad++ < 6) await record(page, "gui.unreachable", { sev: "high", sel: `[data-act="${c.i}"]`, text: c.t, msg: `no scrolling brings "${c.t}" into a place where it receives clicks (Playwright actionability: scrollIntoViewIfNeeded, then centred, then a hit test at its centre)` }, { w, tab });
+  }
+  await page.evaluate(() => document.querySelectorAll("[data-act]").forEach(e => e.removeAttribute("data-act"))).catch(() => { });
+  await page.evaluate(() => scrollTo(0, 0)).catch(() => { });
+  return items.length;
 }
 
 /** Real-player flows: the new-career wizard step by step, typing in the drafting desk, a negotiation conversation, and an executive screen, followed by a generic
@@ -329,11 +359,11 @@ async function flows(page, w, record, flush, cov, cfg) {
     listed += list.length;
     for (const c of list) {
       if (SKIP.test(c.t) || SKIP.test(c.k)) continue;
-      const st = () => page.evaluate(() => { let g = ""; try { g = JSON.stringify(G) } catch (e) { g = String(Math.random()) } let h = 0; for (let i = 0; i < g.length; i += 7) h = (h * 31 + g.charCodeAt(i)) | 0; return { h, len: g.length, dom: (document.getElementById("app") || document.body).innerHTML.length + "|" + document.querySelectorAll("aside.drawer").length, msg: String(typeof msg !== "undefined" ? msg : ""), tab }; });
+      const st = () => page.evaluate(() => { let g = ""; try { g = JSON.stringify(G) } catch (e) { g = String(Math.random()) } let h = 0; for (let i = 0; i < g.length; i += 7) h = (h * 31 + g.charCodeAt(i)) | 0; return { h, len: g.length, dom: (document.getElementById("app") || document.body).innerHTML.length + "|" + document.querySelectorAll("aside.drawer").length, msg: String(typeof msg !== "undefined" ? msg : ""), tab, y: Math.round(window.scrollY) }; });
       await page.evaluate(() => document.querySelectorAll("#app details").forEach(d => { d.open = true })).catch(() => { }); const sel = `#app [onclick="${c.k.replace(/"/g, '\\"')}"]`; let el = await page.$(sel + ":visible"); if (!el) { await page.evaluate(i => { try { closeDw() } catch (e) { } tab = i; PRO = null; HLP = 0; MNU = 0; render(); document.querySelectorAll("#app details").forEach(d => { d.open = true }) }, id).catch(() => { }); el = await page.$(sel + ":visible"); } if (!el || !(await el.isVisible().catch(() => false))) { miss++; if (miss <= 3) why["miss:" + c.k.slice(0, 40)] = 1; continue; }
-      const a = await st(); try { await el.click({ timeout: 1500 }); } catch (e) { failed++; const m = String(e.message).split("\n")[0].slice(0, 60); why[m] = (why[m] || 0) + 1; await page.evaluate(() => { try { closeDw() } catch (x) { } }).catch(() => { }); continue; } await page.waitForTimeout(90); clicked++;
+      try { await el.scrollIntoViewIfNeeded({ timeout: 1500 }); } catch (e) { /* actual click below reports failures */ } const a = await st(); try { await el.click({ timeout: 1500 }); } catch (e) { failed++; const m = String(e.message).split("\n")[0].slice(0, 60); why[m] = (why[m] || 0) + 1; await page.evaluate(() => { try { closeDw() } catch (x) { } }).catch(() => { }); continue; } await page.waitForTimeout(90); clicked++;
       const b = await st();
-      if (a.h === b.h && a.len === b.len && a.dom === b.dom && a.msg === b.msg && a.tab === b.tab) { inert++; await record(page, "gui.inert-control", { sev: "medium", msg: `clicking this button changes nothing: no game state, no screen change, no message`, sel: c.k.slice(0, 50), text: c.t || c.k.slice(0, 30) }, { w, tab: label }); }
+      if (a.h === b.h && a.len === b.len && a.dom === b.dom && a.msg === b.msg && a.tab === b.tab && a.y === b.y) { inert++; await record(page, "gui.inert-control", { sev: "medium", msg: `clicking this button changes nothing: no game state, no screen change, no message`, sel: c.k.slice(0, 50), text: c.t || c.k.slice(0, 30) }, { w, tab: label }); }
       await page.evaluate(() => { try { closeDw() } catch (e) { } }).catch(() => { }); await flush(label);
     }
   }
