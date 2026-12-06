@@ -5,14 +5,15 @@ const { spawnSync } = require("node:child_process"), path = require("node:path")
 const { expectedQuarters, verifyRows, runGate } = require("../tools/hash-gate.js");
 
 // a stub game with the same run() interface: only the strings the gate sends
-function stub({ failTickAt = null, failActionAt = null } = {}) {
+function stub({ failTickAt = null, failActionAt = null, noAdvanceAt = null, skipAt = null } = {}) {
   const s = { q: 0 };
   return {
     s,
     run(code) {
       if (/^G\.inbox/.test(code)) return s.q === failActionAt ? [{ id: 1, opt: "ok" }] : [];
       if (/^inboxAct/.test(code)) { if (s.q === failActionAt) throw new Error("option handler exploded"); return; }
-      if (/^tick/.test(code)) { if (s.q + 1 === failTickAt) throw new Error("tick exploded"); s.q++; return; }
+      if (code === "G.n.q") return s.q;
+      if (/^tick/.test(code)) { if (s.q + 1 === failTickAt) throw new Error("tick exploded"); if(s.q+1===noAdvanceAt)return; s.q+=s.q+1===skipAt?2:1; return; }
       if (code === "saveText()") return JSON.stringify({ q: s.q });
       if (/^\(/.test(code)) return { people: 1, laws: 1, bills: 1, inbox: 0, news: 1 };
       throw new Error("unexpected code: " + code);
@@ -68,4 +69,11 @@ test("the CLI always prints the requested terminal quarter and exits zero on a c
   assert.equal(out.ok, true, JSON.stringify(out.problems));
   assert.deepEqual(out.rows.map(x => x.q), [6], "a 6-quarter run still compares its last quarter");
   assert.match(out.rows[0].md5, /^[0-9a-f]{32}$/);
+});
+
+
+test("a no-op or double-advance tick fails the deterministic gate",()=>{
+ for(const opts of [{noAdvanceAt:3},{skipAt:3}]){
+  const r=runGate({g:stub(opts),quarters:5});assert.equal(r.ok,false);assert.match(r.tickError.message,/without advancing exactly one quarter/);assert.match(r.problems.join("\n"),/incomplete career: 2 of 5/);
+ }
 });
