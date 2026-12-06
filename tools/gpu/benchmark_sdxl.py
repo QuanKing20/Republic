@@ -57,6 +57,23 @@ def sdxl_candidate(path):
                 and any(k.startswith("first_stage_model.") for k in h))
     except (OSError,ValueError,TypeError,AttributeError):return False
 
+def configured_checkpoint_dirs(root):
+    """Ask the installed ComfyUI path registry to parse its own config; no model load."""
+    config=root/"extra_model_paths.yaml"
+    if not config.is_file():return [],"not-configured"
+    exe=root.parent/"python_embeded/python.exe"
+    if not exe.is_file():return [],"interpreter-not-found"
+    # Use the official local parser. Do not launch a server or load custom nodes.
+    code="import sys,json;sys.dont_write_bytecode=True;sys.path.insert(0,sys.argv[1]);import folder_paths;from utils.extra_config import load_extra_path_config;load_extra_path_config(sys.argv[2]);print('REPUBLIC_PATHS '+json.dumps(folder_paths.get_folder_paths('checkpoints')))"
+    try:
+        result=subprocess.run([str(exe),"-I","-c",code,str(root),str(config)],cwd=root,capture_output=True,text=True,errors="replace",timeout=20)
+        line=next((l[15:] for l in reversed(result.stdout.splitlines()) if l.startswith("REPUBLIC_PATHS ")),None)
+        rows=json.loads(line) if line else None
+        if result.returncode or not isinstance(rows,list) or len(rows)>64 or any(not isinstance(x,str) for x in rows):
+            return [],"config-unreadable"
+        return [Path(x) for x in rows],"loaded"
+    except (OSError,ValueError,subprocess.SubprocessError):return [],"config-unreadable"
+
 def discover_checkpoints(root,extra):
     found=set()
     for d in [root/"models/checkpoints",*extra]:
@@ -150,15 +167,19 @@ def worker(a):
             pos=nodes.CLIPTextEncode().encode(clip,subject+", "+STYLE)[0]
             neg=nodes.CLIPTextEncode().encode(clip,NEG)[0]
             latent=nodes.EmptyLatentImage().generate(WIDTH,HEIGHT,1)[0]
-            # Profile the warmup only. A priority policy may fall back for unsupported shapes.
-            trace=torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) if not i else nullcontext()
-            with attention_context(a.backend),trace as prof:
-                sampled=nodes.KSampler().sample(model,seed,STEPS,CFG,"euler","normal",pos,neg,latent,denoise=1.0)[0]
-                torch.cuda.synchronize()
+            # Profile one real denoising step separately to bound host memory.
+            # The full twenty-step warmup and all measured images are unprofiled.
             if not i:
+                with attention_context(a.backend),torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as prof:
+                    probe=nodes.KSampler().sample(model,seed,1,CFG,"euler","normal",pos,neg,latent,denoise=1.0)[0]
+                    torch.cuda.synchronize()
                 dispatch={e.key:int(e.count) for e in prof.key_averages()
                           if e.key.startswith("aten::_scaled_dot_product") and e.count>0}
+                del probe,prof
                 if not dispatch:return {"state":"attention-dispatch-unverified"}
+            with attention_context(a.backend):
+                sampled=nodes.KSampler().sample(model,seed,STEPS,CFG,"euler","normal",pos,neg,latent,denoise=1.0)[0]
+                torch.cuda.synchronize()
             pixels=nodes.VAEDecode().decode(vae,sampled)[0]
             torch.cuda.synchronize()
             elapsed=time.perf_counter()-start
@@ -249,6 +270,7 @@ def self_test():
                 (p/"base.safetensors").write_bytes(b"abc")
                 (p/"bad.ckpt").touch()
                 self.assertEqual([x.name for x in checkpoints(root)],["base.safetensors"])
+                self.assertEqual(configured_checkpoint_dirs(root),([],"not-configured"))
                 self.assertEqual(digest(p/"base.safetensors"),hashlib.sha256(b"abc").hexdigest())
         def test_fixed_cases(self):
             self.assertEqual(len({x[0] for x in CASES}),3)
@@ -315,7 +337,8 @@ def main():
         print(json.dumps(result,indent=2));return 0
     root=a.comfy_root.resolve()
     if not a.worker:
-        found=discover_checkpoints(root,a.checkpoint_dir)
+        configured,config_state=configured_checkpoint_dirs(root)
+        found=discover_checkpoints(root,[*configured,*a.checkpoint_dir])
         candidates=[x for x in found if sdxl_candidate(x)]
         chosen=a.checkpoint.resolve() if a.checkpoint else candidates[0] if len(candidates)==1 else None
         state=("comfy-root-not-found" if not (root/"nodes.py").is_file() else
@@ -324,7 +347,7 @@ def main():
                "checkpoint-not-sdxl" if chosen is None or not chosen.is_file() or not sdxl_candidate(chosen) else "ready")
         HOME.mkdir(parents=True,exist_ok=True)
         preflight={"schema":1,"kind":"portrait-preflight","observedAt":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),
-                   "state":state,"checkpointCount":len(found),"sdxlCandidates":len(candidates),"toolSha256":digest(Path(__file__))}
+                   "state":state,"configState":config_state,"checkpointCount":len(found),"sdxlCandidates":len(candidates),"toolSha256":digest(Path(__file__))}
         write_json(HOME/"portrait-preflight.json",preflight)
         if a.list_checkpoints:
             for x in found:print(("SDXL candidate: " if x in candidates else "Other: ")+str(x))
