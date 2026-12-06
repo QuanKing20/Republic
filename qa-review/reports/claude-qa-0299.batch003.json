@@ -7,9 +7,8 @@
    "key": "4e0e05d29d3a550b43f920585b12498fc82fa72367501cc1d6f6384986fe9705",
    "sha": "02ebf7046f0e1cdd67e552373d9f3e630d218d7f",
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
-   "disposition": "needs-evidence",
-   "evidence": "Against current alpha fa3bf1b: 3 commit(s) not patch-equivalent, 0 equivalent. 3 commits not patch-equivalent in alpha. The behavior they build (opt-in IndexedDB storage UI) exists in alpha and passes tests/qa save-storage-ui in Chromium, Firefox and WebKit (direct and worker); the 3 commits themselves were not diffed against alpha's later versions.",
-   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+   "disposition": "reviewed-no-finding",
+   "evidence": "Against current alpha fa3bf1b: 3 commit(s) not patch-equivalent, 0 equivalent. Compared blob by blob: src/main.js is an older blob of alpha's history; src/menu.js, ui.js, sim.js, save-store.js and save-browser.js are earlier versions that alpha has since extended (alpha's save-browser.js is 49 lines longer, its storage test 39 lines longer, and its menu.js has the same SB.enabled hooks). Behavior check: this branch's own tools/qa/lab/save-storage-ui.js, run unchanged against alpha, passes (exact 6.05 MB career, failed quit preserved, queued writes, exact restart), and alpha's newer version passes in Chromium, Firefox and WebKit (run 47671332864). Nothing to port."
   }
  ]
 }

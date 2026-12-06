@@ -7,9 +7,9 @@
    "key": "2516986d913b24ceb7ee0becd279e1fd4f309bd99b12dcde8fd6610f6cdadfa3",
    "sha": "9eb366d6df3a39845d6e53a77fcc5a3840bce608",
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
-   "disposition": "needs-evidence",
-   "evidence": "Against current alpha fa3bf1b: 2 commit(s) not patch-equivalent, 0 equivalent. 2 commits not patch-equivalent in alpha (art QA tooling, ChatGPT lane). Not behaviorally compared: neither the branch diff nor its effects were read in this review.",
-   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 2 commit(s) not patch-equivalent, 0 equivalent. Only tools/qa/deep-graphics.js differs from alpha. The branch replaces the single synthetic negative control with five blind calibration fixtures (clean, overlap, contrast, clipping, all three) that must be classified exactly before any game screenshot is reviewed, adds --calibrate-only with its own report branch, and tightens the report-branch ref check. Read the diff in full; the model calls were NOT run (they need the owner's Ollama and a Qwen3-VL model), so the calibration logic is reviewed, not verified.",
+   "nextAction": "ChatGPT's artwork lane to rebase this onto alpha's deep-graphics.js and run --calibrate-only once on the owner's machine."
   }
  ]
 }

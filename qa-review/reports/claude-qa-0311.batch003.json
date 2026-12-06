@@ -7,9 +7,10 @@
    "key": "e0ebc4f27f63531417a9c1578aa3852a26fb1ca61ae5184c118d9f6db64581f2",
    "sha": "43d1a807b61b924101043e8fbed42d58f76cf7b4",
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
-   "disposition": "needs-evidence",
-   "evidence": "Against current alpha fa3bf1b: 13 commit(s) not patch-equivalent, 0 equivalent. 13 commits not patch-equivalent in alpha; same saveui result as freebuff/citizen-path. The 14 changed src files were not read.",
-   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 13 commit(s) not patch-equivalent, 0 equivalent. Same tree as freebuff/development and freebuff/visual-elections-v2 (tree 7de29b2; the three differ only in commit history). The src diff against alpha is three files: sim.js (localStorage save packing and a quota-failure marker), ui.js (a chip hunk alpha has since changed) and ui3.css. Save packing exists in alpha (pack.js, plus the IndexedDB store); the mobile .slotc wrap and the .prr primary-field styles are present in alpha's ui3.css. The branch's new and changed tests were run against alpha: autosave and packhard pass; grassroots (label text of the Name ID chip, which alpha changed to data-metric markup), pack test 7, perf-hash-gate (alpha now fails closed on no-op ticks) fail only because they assert older behavior. saveui was probed directly on alpha: one real defect, a damaged localStorage slot showed no \"Save here\" button and no explanation, so the player could not replace it from the load screen; FIXED in this branch (src/menu.js slotC, tests/qa-damaged-slot.test.js; IndexedDB mode deliberately offers no overwrite of an unreadable store). Not ported, by design: the stored-size line (alpha stores in IndexedDB and has export) and the G.svq blocked-autosave chip (alpha reports through SVFAIL).",
+   "nextAction": "None outstanding for the branch tip; the stored-size line on the load screen is a possible later polish for Freebuff to weigh.",
+   "status": "fixed"
   }
  ]
 }

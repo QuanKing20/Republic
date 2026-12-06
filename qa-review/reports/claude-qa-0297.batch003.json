@@ -7,9 +7,8 @@
    "key": "dcd8d2e0d0d33e63f6bca8af13eba26abde3b2ed15c7ab544b7cf5646d337e1f",
    "sha": "cdaa51c2c33690f292ec8484eefe523d7c8fe3a1",
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
-   "disposition": "needs-evidence",
-   "evidence": "Against current alpha fa3bf1b: 1 commit(s) not patch-equivalent, 3 equivalent. git cherry: 3 commits equivalent in alpha, 1 not (+). The remaining commit was not read.",
-   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+   "disposition": "reviewed-no-finding",
+   "evidence": "Against current alpha fa3bf1b: 1 commit(s) not patch-equivalent, 3 equivalent. git cherry lists one commit as not patch-equivalent, but the file content is in alpha: tools/qa/lab/shards.js, tests/qa-shards.test.js and .github/workflows/qa-parallel-experiment.yml exist in alpha, the --career-shard / --require-resume lines of tools/qa/qa.js are identical (diffed), and the branch's tests/qa-shards.test.js run against alpha passes 4 of 4. The unmatched patch id comes from later edits around the same lines, not from missing behavior."
   }
  ]
 }

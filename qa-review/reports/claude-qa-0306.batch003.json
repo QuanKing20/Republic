@@ -7,9 +7,10 @@
    "key": "7b8c7712976141f852c2d321a319f5966ae4598e62c5b867386d3042ff8e40cd",
    "sha": "af5e78891d6a603a41a0d573bf20bd5b9a3d3fb8",
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
-   "disposition": "needs-evidence",
-   "evidence": "Against current alpha fa3bf1b: 13 commit(s) not patch-equivalent, 0 equivalent. 13 commits not patch-equivalent in alpha. Its only new test, saveui, fails on alpha while the visible behavior it protects (a Save-here button on empty slots) exists in alpha's slotC, so the failure is a markup mismatch, not a proven gap. The 14 changed src files were not read.",
-   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 13 commit(s) not patch-equivalent, 0 equivalent. Same tree as freebuff/development and freebuff/visual-elections-v2 (tree 7de29b2; the three differ only in commit history). The src diff against alpha is three files: sim.js (localStorage save packing and a quota-failure marker), ui.js (a chip hunk alpha has since changed) and ui3.css. Save packing exists in alpha (pack.js, plus the IndexedDB store); the mobile .slotc wrap and the .prr primary-field styles are present in alpha's ui3.css. The branch's new and changed tests were run against alpha: autosave and packhard pass; grassroots (label text of the Name ID chip, which alpha changed to data-metric markup), pack test 7, perf-hash-gate (alpha now fails closed on no-op ticks) fail only because they assert older behavior. saveui was probed directly on alpha: one real defect, a damaged localStorage slot showed no \"Save here\" button and no explanation, so the player could not replace it from the load screen; FIXED in this branch (src/menu.js slotC, tests/qa-damaged-slot.test.js; IndexedDB mode deliberately offers no overwrite of an unreadable store). Not ported, by design: the stored-size line (alpha stores in IndexedDB and has export) and the G.svq blocked-autosave chip (alpha reports through SVFAIL).",
+   "nextAction": "None outstanding for the branch tip; the stored-size line on the load screen is a possible later polish for Freebuff to weigh.",
+   "status": "fixed"
   }
  ]
 }

@@ -7,9 +7,9 @@
    "key": "d59fca2fd038e7c6067647320391ed668f26aad3cd23750d1fe89c68c277b183",
    "sha": "873a2b9ec11184258a2c232ff6b3fbadedf0880f",
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
-   "disposition": "needs-evidence",
-   "evidence": "Against current alpha fa3bf1b: 20 commit(s) not patch-equivalent, 0 equivalent. tests/devtools.test.js fails on alpha because tools/dev/plan is absent (Freebuff's development resource tooling, 20 commits not patch-equivalent in alpha). Its saveui test also fails on alpha although alpha's load screen does offer 'Save here' for every slot (menu.js slotC); the branch test's expectations were not mapped to alpha's current markup.",
-   "nextAction": "Freebuff to state which of the 20 commits are still wanted; map saveui assertions to the current load screen."
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 20 commit(s) not patch-equivalent, 0 equivalent. Superset of the three other Freebuff branches plus 7 more commits. Verified by running its tests against alpha. (1) tools/dev/* (machine-aware test concurrency, lock and GPU lease, sampler, report; Freebuff's resource governor) is absent from alpha; with the tools copied in, its tests/devtools.test.js passes 20 of 20 on alpha, so it works on this tree and is the right place for resource management (it was NOT duplicated here). (2) tests/primary.test.js: 9 of 11 pass; 2 FAIL because alpha has no primNext, the 'What to do about it' advice on the Elections primary card (names the largest gap the player can close and the gain from the same model) - a real missing feature in src/contest.js / hq.js, not drifted markup. (3) The save-packing, saveui and test-drift differences are as for freebuff/development (one defect fixed here, see that entry). 14 src files differ in total; only the primary advice hunks were checked behaviorally.",
+   "nextAction": "Freebuff to open small PRs onto alpha: tools/dev (with devtools.test.js) and the primary advice (primNext, whyPrimary). Re-run tests/primary.test.js after the port."
   }
  ]
 }

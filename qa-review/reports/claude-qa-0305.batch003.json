@@ -7,9 +7,8 @@
    "key": "9a9be9b40230a84160b9fbec9f43a6b036a170e99d5cc771556dca487fc85747",
    "sha": "98c9b3b33b31c86db446e4a9ccfb3c6437412064",
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
-   "disposition": "needs-evidence",
-   "evidence": "Against current alpha fa3bf1b: 1 commit(s) not patch-equivalent, 0 equivalent. 1 commit (src/pack.js 200 lines, menu.js, sim.js) is not patch-equivalent; alpha has src/pack.js with its own tests (pack.test.js), so the packed-save behavior exists, but this commit's variant was not compared.",
-   "nextAction": "Read the branch diff or run its tests against alpha, then decide: port, supersede or hold."
+   "disposition": "reviewed-no-finding",
+   "evidence": "Against current alpha fa3bf1b: 1 commit(s) not patch-equivalent, 0 equivalent. Compared blob by blob: src/pack.js, src/sim.js and tests/packhard.test.js of this commit are older blobs that exist in alpha's history of those files (alpha integrated and then extended them), tests/pack.test.js, tests/harness.js, index.html, tests/qa-longcareer.test.js and tools/qa/lab/longcareer.js are byte-identical to alpha, and the one hunk that is not in alpha's history (src/menu.js slotMeta reading a packed save whose meta record is missing) is already present in alpha's slotMeta (`if(!m){const t=unpackText(raw)...`). Probed on alpha: a 1,464,488-character save packs to 298,660, unpacks to the identical text and slotMeta returns the right name and date without a stored meta record. Only DEVELOPMENT.md differs (notes)."
   }
  ]
 }
