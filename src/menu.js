@@ -236,7 +236,7 @@ function officeCommandH(ni=openI().length){const me=G.me,off=G.off,role=OFF(),ro
  return `<section class="command-office" data-office="${off}" aria-label="Your political office">${officeSceneH(off,kind,G.home.charCodeAt(0))}<div class="command-office-inner"><div class="command-identity"><div class="command-portrait">${portrait(me,170,"priority")}</div><div><small class="command-kicker">${esc(room)} · ${esc(dt())}</small><h2>${esc(me.nm)}</h2><p>${esc(role)} · ${esc(sn(G.home))}</p><small class="command-aff">${PB(me.p)} ${me.aff==="I"?"Independent":esc(PN(me.p))}</small></div></div><div class="command-brief"><div class="command-stat" data-office-attention><small>Matters awaiting attention</small><strong>${ni}</strong><p>${ni?"Review the matters on your desk and in Stories.":"Your desk is clear for now."}</p></div></div></div></section>`}
 function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;const me=G.me,lv=G.off==2?"federal":G.off==1?"state":"";
  switch(tab){
-  case"Office":return officeCommandH(ni);
+  case"Office":return""; // the Office screen renders its own command header
   case"History":case"Courts":case"Justice":case"Economy":case"Energy":return""; // Their institutional report owns the screen title.
   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
   case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);

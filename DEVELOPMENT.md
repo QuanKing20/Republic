@@ -471,3 +471,32 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - Full suite 854/854, including two new tests (the whip round and its favor, and the obstruction record costing a
   leader the job) and a rewritten obstruction test that now asserts the player's standing is untouched.
 
+
+## Office command center pass (2026-12, branch `freebuff/office-command-center`)
+
+Baseline `d5310a8` (`chatgpt/interface-clarity-preview`). Scope: the Office screen only.
+
+- Audited the real screen in Chromium for seven roles (private citizen, community organizer, state representative,
+  state senator, governor, president, former officeholder). 162 enabled controls were clicked with the game state
+  compared before and after: no dead handlers and no no-op controls. The defects were duplication and misdirection,
+  not dead buttons.
+- Found four competing accounts of the same work (hero count, story panel, "Needs your attention", executive strip),
+  executive offices inheriting a legislator's desk, a former official shown job approval and a default 50% "word"
+  score, a stale floor-vote offer after leaving the chamber (which `inboxAct` would have recorded), and two citizen
+  task lists. See `docs/research/office-interface.md`.
+- Rebuilt Office as one command center: a compact header, a single decision desk with one authoritative count
+  (`officeWork`), responsibilities that follow the office held, the chief of staff briefing, agenda and standing,
+  and a quieter right rail. The platform editor and long guidance collapse; the decisions do not.
+- Guarded the stale-vote path in `inboxAct`: a player who no longer sits in the chamber gets an explanation and no
+  vote is recorded.
+- Added `tests/office-command.test.js` (10 tests: single count, signature counting, render purity across roles, role
+  duties, executive numbers matching the model, stale-vote guard, single citizen path, honest unknowns, one page
+  title, explained disabled controls).
+- Tools: `tools/qa/office-audit.js` (click every control, classify the outcome, check disabled reasons, dialogs,
+  quarter advance) and `tools/qa/office-shots.js` (seven roles at 1440x900, 390x844 and 140% text). `tools/audit-m16.js`
+  now walks the portrait-first wizard; it reports no page errors, text defects or overflow.
+- Results: 127 enabled controls across the seven roles, 0 no-op, 0 broken, 0 disabled without a reason; every dialog
+  and drawer opened and closed; the quarter advance advanced every role. Evidence in `qa/screenshots/office/`.
+  
+- Known remaining: simultaneous platform-reminder stories still repeat the same explanatory paragraph (Stories copy),
+  and the executive roles were reached with labeled controlled scenarios rather than a natural career to the White House.

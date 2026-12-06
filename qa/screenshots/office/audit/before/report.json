@@ -1,0 +1,1456 @@
+{
+  "tag": "before",
+  "started": "2026-12-06T19:30:14.180Z",
+  "roles": [
+    {
+      "id": "citizen",
+      "info": {
+        "off": -1,
+        "role": "Private citizen",
+        "q": 4,
+        "decision": 2,
+        "stories": 2,
+        "cap": 4,
+        "bud": 0
+      },
+      "controls": [
+        {
+          "label": "Collect ballot signatures",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Build local relationships",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open the Elections tab",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [],
+      "summary": {
+        "state-change": 6,
+        "navigated": 4
+      },
+      "advance": {
+        "before": 4,
+        "after": 5,
+        "advanced": true
+      }
+    },
+    {
+      "id": "organizer",
+      "info": {
+        "off": -1,
+        "role": "Community organizer",
+        "q": 6,
+        "decision": 2,
+        "stories": 2,
+        "cap": 4,
+        "bud": 0
+      },
+      "controls": [
+        {
+          "label": "Plan the next election",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Build local relationships",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open the Elections tab",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ask (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ask (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ask (1 slot)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [],
+      "summary": {
+        "navigated": 5,
+        "state-change": 8
+      },
+      "advance": {
+        "before": 6,
+        "after": 7,
+        "advanced": true
+      }
+    },
+    {
+      "id": "legislator",
+      "info": {
+        "off": 0,
+        "role": "State Representative",
+        "q": 5,
+        "decision": 7,
+        "stories": 1,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Call for resignation",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Defend them publicly",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Stay out of it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Promise your vote",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Agree if they back your bill",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to oppose it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hide",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\nQuarterly allocation ?\n+8k a quarter · salaries 5k\n\n1 of 4 staff ?: each adds a schedule slot and a bill a quarter. Available actions are shown in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        }
+      ],
+      "summary": {
+        "navigated": 6,
+        "state-change": 21,
+        "dialog": 2
+      },
+      "advance": {
+        "before": 5,
+        "after": 6,
+        "advanced": true
+      }
+    },
+    {
+      "id": "senator",
+      "info": {
+        "off": 3,
+        "role": "State Senator",
+        "q": 7,
+        "decision": 5,
+        "stories": 1,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Read briefing",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on housing",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to oppose it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on housing",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\nQuarterly allocation ?\n+10k a quarter · salaries 5k\n\n1 of 4 staff ?: each adds a schedule slot and a bill a quarter. Available actions are shown in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        }
+      ],
+      "summary": {
+        "navigated": 6,
+        "state-change": 17
+      },
+      "advance": {
+        "before": 7,
+        "after": 8,
+        "advanced": true
+      }
+    },
+    {
+      "id": "governor",
+      "info": {
+        "off": 1,
+        "role": "Governor",
+        "q": 9,
+        "decision": 9,
+        "stories": 2,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Yea",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Nay",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Present",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Follow your instincts",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Promise your vote",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Agree if they back your bill",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Promise your vote",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Agree if they back your bill",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to support it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\nQuarterly allocation ?\n+40k a quarter · salaries 5k\n\n1 of 4 staff ?: each adds a schedule slot and a bill a quarter. Available actions are shown in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        }
+      ],
+      "summary": {
+        "navigated": 8,
+        "state-change": 24,
+        "dialog": 2
+      },
+      "advance": {
+        "before": 9,
+        "after": 10,
+        "advanced": true
+      }
+    },
+    {
+      "id": "president",
+      "info": {
+        "off": 2,
+        "role": "President",
+        "q": 13,
+        "decision": 5,
+        "stories": 2,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Read briefing",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Promise your vote",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Agree if they back your bill",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to oppose it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\nQuarterly allocation ?\n+60k a quarter · salaries 5k\n\n1 of 4 staff ?: each adds a schedule slot and a bill a quarter. Available actions are shown in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        }
+      ],
+      "summary": {
+        "navigated": 7,
+        "state-change": 14,
+        "dialog": 1
+      },
+      "advance": {
+        "before": 13,
+        "after": 14,
+        "advanced": true
+      }
+    },
+    {
+      "id": "former",
+      "info": {
+        "off": -1,
+        "role": "Former official",
+        "q": 15,
+        "decision": 2,
+        "stories": 3,
+        "cap": 4,
+        "bud": 0
+      },
+      "controls": [
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Read briefing",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "on",
+          "kind": "input:checkbox",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "why": "STAFF AND BUDGET\nQuarterly allocation ?\n+0k a quarter · salaries 0k\n\n0 of 4 staff ?: each adds a schedule slot and a bill a quarter. Available actions are shown in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        },
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\nQuarterly allocation ?\n+0k a quarter · salaries 0k\n\n0 of 4 staff ?: each adds a schedule slot and a bill a quarter. Available actions are shown in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        }
+      ],
+      "summary": {
+        "navigated": 4,
+        "state-change": 5
+      },
+      "advance": {
+        "before": 15,
+        "after": 16,
+        "advanced": true
+      }
+    }
+  ],
+  "dialogs": [
+    {
+      "role": "citizen",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "citizen",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "citizen",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "citizen",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "citizen",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "citizen",
+      "name": "profile",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "organizer",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "organizer",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "organizer",
+      "name": "profile",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "legislator",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "legislator",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "legislator",
+      "name": "profile",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "senator",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "senator",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "senator",
+      "name": "profile",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "governor",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "governor",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "governor",
+      "name": "profile",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "president",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "president",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "president",
+      "name": "profile",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "guide",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "guide-close",
+      "closed": true
+    },
+    {
+      "role": "former",
+      "name": "save",
+      "opened": true,
+      "drawer": 1,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "save-close",
+      "closed": true
+    },
+    {
+      "role": "former",
+      "name": "escape-menu",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    },
+    {
+      "role": "former",
+      "name": "profile",
+      "opened": false,
+      "drawer": 0,
+      "tab": "Office"
+    }
+  ],
+  "keyboard": [],
+  "errors": []
+}
