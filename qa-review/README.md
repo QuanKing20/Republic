@@ -33,3 +33,4 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 012 | tools/qa/gui/profile.js (44), read in full; the pure helpers (args, pct, table) had no test: now pinned | `build-batch-012.js` |
 | 013 | tools/ci/shard.js (28 new of 32), read in full; defect fixed: an unreadable test-times.json silently unbalanced the shards, it is now reported | `build-batch-013.js` |
 | 014 | tools/qa/lab/perf.js (26 new of 31), read in full; perf.measure no longer swallows a throwing strategy (counted, reported, finding raised); the batch-001 improvement is closed | `build-batch-014.js` |
+| 015 | tools/qa/play/strategies.js (31 new of 32), read strategy by strategy; no defect (controlled strategies are labelled and flagged, seeded draws only, setRun is the function the screen calls) | `build-batch-015.js` |

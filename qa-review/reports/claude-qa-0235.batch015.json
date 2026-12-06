@@ -1,0 +1,475 @@
+{
+ "packet": "claude-qa-0235",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "015",
+ "decisions": [
+  {
+   "key": "5b703952a4bf4037c549b4604b5fffa0ae89bbd8538077383f082b1956c96b39",
+   "body": "272e117527cebe4805effd48a3b96150115e472f46a61ac66083ffaa8c2699b6",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !(item.lk || []).includes(o) - removes locked options (inside pickOpt)."
+  },
+  {
+   "key": "ecc26c8a335b56abb0a00c6cfc1178e1bbaa735012a2189c6d856113cd812f98",
+   "body": "bfaa4962867607bd7c493967965376fb3970767622671462477db9302e8d5ec6",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(item, pref) => { const ok = item.opts.filter(o => !(item.lk || []).in… - picks the first preferred option that is not locked, else the first unlocked option, else null (so no locked option is ever chosen)."
+  },
+  {
+   "key": "15dd9d1f8c2d5a79f481d1341572abf05ea657fb98f9fbaa0860d721cd9d1d3f",
+   "body": "5c526c30bc4f6ad336e7d5f6bea06f92ecd1139535eba213ca779fb355e9edd1",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "pref => it => { for (const p of pref) if (it.opts.includes(p)) return… - story chooser from a priority list: the first listed option present, else the first option that is not \"ign\" (ignore), else the first."
+  },
+  {
+   "key": "64f6ecc660f3f988632ce835a2011296b156455d10f9073c1a279d73e13ba232",
+   "body": "eb7caf666839527c70b88ec8d3950ab58478b267729e7bb148077fb23b9d4f6a",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o !== \"ign\" - skips the ignore option unless it is the only one (inside storyPick)."
+  },
+  {
+   "key": "ef99cd71fda48180e5ddc528996cd5686f8bcb3a2e8ba5e5f83cf1708d471a62",
+   "body": "f7acb614113c974fe1b042dc3368f297fad11d189b818e300d3c08718b566af9",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => { for (const p of pref) if (it.opts.includes(p)) return p; retur… - the chooser returned by storyPick."
+  },
+  {
+   "key": "c4751592c6cf0a00867d21c840afc5d08155ed3597fcdf6ce6090b2dfc570bcf",
+   "body": "185834a4b30dfc071c74e65f46d988422a01f0b43d4b9fa206ab83561506fa72",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b) { } - [idle] advances time only: the baseline for world stability and the cost of doing nothing (an empty quarter())."
+  },
+  {
+   "key": "806f2b9fa063d132dc041b3cd816dd9239aaaf0abab192e5e8a70bc0f7785976",
+   "body": "a5c04a077f8e40cd948ecdf00857984eb9ee5e7b4e20490f2f02e73fe6cfe5cd",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [legislator] natural: answers every inbox item with an affirmative option and every story by priority, files a varied bill every second quarter, raises money when a slot is free."
+  },
+  {
+   "key": "7f06092b3d89de909fcad3d4d7a441677299dcc170e481ccd9a088b7ee49731f",
+   "body": "e852c09e44be834984310294bb6a68aaecffb6e4da2ada2db573bfbd8b22ae49",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => pickOpt(it, AFFIRM) - [legislator] inbox chooser: the affirmative list (yes, go, accept, mend, reach, call, ok, swap), never a locked option; shared by 8 strategies."
+  },
+  {
+   "key": "9d9c619384b1026ec4ee8f3cd0223389aafbcaf5c16ff118a0453050cee6b281",
+   "body": "1269a7988d24e48f08d408c415ebfb8cb7698ba0bf8e331116ead960fccc6760",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [climber] natural: the legislator who also files, raises money, buys ads, field work, outreach and debate preparation in a campaign, and calls climb() on one quarter in four."
+  },
+  {
+   "key": "abf776f60ae89ef950bb69ca4b5245e50cf27720adb3cc271e46ed9e5338d6a7",
+   "body": "8cf3062527e575a167af40d7e774ad6b2c522f3e4955da7b7fa8dd331d3df225",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "98179ed96337889acd192a3ac079d328ec1fb6da"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [networker] natural: the climber that also works relationships: co-sponsor requests (including one across the aisle), joining a colleague's bill, a mentor and mentor meetings, the call round; climbs only when the game's own checklist rates the rung reachable (viability at least 0.6), highest first. QA_NO_RELATIONS turns the relationship block off for comparison."
+  },
+  {
+   "key": "b0623a23f28f47381d2cd8da864e8e5cda3269252ae02be167a9e5fa729a5041",
+   "body": "04a2db6629401892052404d4f7da6bbe6a3fca9b5627f4ab3043ae6498d2220d",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [grassroots] natural: a private citizen who builds a base through the out-of-office arc (hires the crew leader offered), declares for the State House when legal, available and filing is open (setRun is the function cdFile calls, so the fee and ballot rules apply), and campaigns with the real buttons."
+  },
+  {
+   "key": "179a1d9b0cf5620478944ae2b49d034824d77c5b9453caacd10d121b4a3527f9",
+   "body": "560ad95e38aa0c6ff2dba09ff16f4454e3a64c321178ccdfb1098d9c5054ce05",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { STRATEGIES.grassroots.quarter(b, i); } - [organizer] delegates to the grassroots routine (one body shared by the organizer and the comeback strategy)."
+  },
+  {
+   "key": "1fc066dddcc2655eb24eb03a3dee98573cc4b1d07037906bce1d3f9e279a89b2",
+   "body": "53dac2dd2cdefbf0d9df8994541b21ef92c25b5d69a08f111215770a6f32b7c1",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => it.opts.includes(\"ign\") ? \"ign\" : it.opts[0] - [cautious] story chooser for the cautious player: ignore when offered."
+  },
+  {
+   "key": "bec7b1d7be564ddabffaad93e7a2e26b8507bc9bfbd60323d27321d55d4727dc",
+   "body": "06e53f86e0def3b455572a5704fb4a1afaa3ec4ae883699bfdaccb68f0f78e0c",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => pickOpt(it, CAUTIOUS) - [cautious] inbox chooser for the cautious player: no, quiet, defend, ignore."
+  },
+  {
+   "key": "f0a7cfa25a757668a50b3e6cfd8bb5165ad9547aa598e6522dd7d6304c83ab91",
+   "body": "ebaf7fcec9f23d60c1d542244b26861d9191d4ca19c8c644a124b58e52a17fa6",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, CAUTIOUS)); b.answerStories(i… - [cautious] natural: declines asks and trades (the cautious option list), ignores stories, files one bill a year, never runs for higher office: tests that passivity is punished or ignored."
+  },
+  {
+   "key": "1249745c225ce30778abafc916d0c4bb92b22ef87c6eb22c65921e678edc4551",
+   "body": "7139e3c82cf0d4eb9a17a36acad858a295a9dd1cd0fe3384c329f9366aa31536",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { const r = (k) => hash(b.cfg.sd, i, k); b.answerInbox(it => {… - [chaos] natural: random LEGAL choices from a seeded hash of (seed, quarter, key), never a locked option, never Math.random, so a chaotic career is reproducible."
+  },
+  {
+   "key": "49a326a548ff6e8458c673766f3cabaf2489988ef3377d3c56020b45ec4e3d7a",
+   "body": "c63ec0f89e0154a4acb2a112bb6ab997fd0fe976af04890321ce6e62623db844",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(k) => hash(b.cfg.sd, i, k) - [chaos] seeded draw in [0,1) from the career seed, the quarter and a key (FNV-1a), so chaos is reproducible."
+  },
+  {
+   "key": "382289d82de86332c936ba9937c31f189c87521692b79fe43ea2e8d211c7d8a1",
+   "body": "4180876eb44e2edb4b75448d41e7a5e6ce64e91b0eb02a469b6b0d7f9971ab8c",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !(it.lk || []).includes(o) - [chaos] removes locked options (inside chaos)."
+  },
+  {
+   "key": "423a502ee432662b506c8068fc06640ce40eb4660c9b81502e027c0497882b3f",
+   "body": "25ff9f185fc98765442b5f482e3bc4737aaf1a13ab91fba544abb36fdfd942ba",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => { const ok = it.opts.filter(o => !(it.lk || []).includes(o)); re… - [chaos] chaos inbox chooser: a seeded pick among the unlocked options, null when none."
+  },
+  {
+   "key": "25ae2a0e2679549130e307362817a6f2495aead2e07a75d775829e1ccc680299",
+   "body": "0269ee2711cb5f7f5a4b41b61bbb681978f808a6940b6e29a411fd2c8df6145c",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => it.opts[Math.floor(r(it.id + 7) * it.opts.length)] - [chaos] chaos story chooser: a seeded pick among the options."
+  },
+  {
+   "key": "69d502d838d90737542f46bb1c307a8d169897e6610472585d42803e03ae5191",
+   "body": "0e29f26a7cee7b7dce4e9e2fd2fe9971edd19dcae1d193b51db2e012cece5c14",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [statesman] natural: experienced (45) in a competitive seat; campaigns when an election is near, keeps two bills alive and negotiates with chairs and swing members, builds ballot access and runs only when the game rates viability at least 0.65."
+  },
+  {
+   "key": "6b8716ade3583512e031b6ef211f55b8b5ca69e90924b60c289cc4c95fe10782",
+   "body": "7b219fa9b95b68518fa49dc2a18a640ab785a4f49d5f9e582ce1da8e5e744c95",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { const I = require(\"../lab/intel\").of(b); I.observe(b); I.deci… - [strategist] natural: the political-intelligence brain (lab/intel.js): observe, decide, campaign, finance, file what can move, work the persuadable members, climb. Reviewed with batch 011."
+  },
+  {
+   "key": "954a8d4884359caa6394794bf7b3aef91b5230394502f9257c05d7506fbb8311",
+   "body": "22616f01af35e4b2dbafdcbb37c9a268f59b6fb75006d3097c37e355759dd119",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { const I = require(\"../lab/intel\").of(b); I.observe(b); I.deci… - [strategist-citizen] natural: the strategist from a citizen start: builds ballot access and a base, wins the State House, then analyses the chamber and climbs."
+  },
+  {
+   "key": "7e88c35209ac3809392f5fb2d10c34163d984dd56206f19fb42e77c1760d6c69",
+   "body": "ed6cf565974a177a137e382e401c96797eab5c8b4222fbd262eaa0ab5bc5c64f",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { const { Planner } = require(\"../lab/planner\"); (b.__pl = b.__… - [planner] one planner per bot, created on first use, one planned quarter per call (shared by the three planner strategies)."
+  },
+  {
+   "key": "0aa2768f1806a553dccc17720764f8fa096d00bbe21b482164278302564073f9",
+   "body": "383b4df3a36b3365fb79fc897fc9da2d33115f4372517395603b58e66d214698",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b) { b.call(\"promote\", \"G.off=1;setExec('gov',G.me);G.me.P=1;syncSeat… - [governor] controlled setup, performed once through the page's own functions: CONTROLLED (labelled so in its id and label, and flagged controlled:true so reports never count it as natural): the setup promotes the player to governor once through setExec, then plays executive decisions and orders through the interface."
+  },
+  {
+   "key": "415f79ede6bc1290c3cd18fc710f857d70b340b11d570d4c09bee59daa30f91d",
+   "body": "153a34d721b081861c4a0cfb19371393b6f8a192d14a039cebc44dff9fe37d9e",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [governor] CONTROLLED (labelled so in its id and label, and flagged controlled:true so reports never count it as natural): the setup promotes the player to governor once through setExec, then plays executive decisions and orders through the interface."
+  },
+  {
+   "key": "d5ed575e967178f2334958f1e4e8fa4a1180cca86432f5888948ae11a4f7303e",
+   "body": "16d599d9e98fbd5cbd876fbd3a7ba748777e8b32dac4e3a6ef51836c266b61fa",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b) { b.call(\"promote\", \"G.off=2;setExec('pres',G.me);G.me.P=1;syncSea… - [president] controlled setup, performed once through the page's own functions: CONTROLLED: promotes to President once, then answers decisions through the interface."
+  },
+  {
+   "key": "f82d9eb8b854e16bc043c27d814e54985d0ca45fa4ca8d3421f8aa61e1cb575d",
+   "body": "ee8fac1d98bd749c00c3993940d080d9fd05bc668fa61c4653643b0202ae5dbd",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [president] CONTROLLED: promotes to President once, then answers decisions through the interface."
+  },
+  {
+   "key": "f2f5abf1fc7d2d3362136168d1c2817026f9bec39fa85e64a2cc1d44d00aca6f",
+   "body": "15797cfb272541aaff03bba927f0b1ae27e5aeb2c248e75d7b60bf400b52a792",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b) { b.call(\"promote\", \"(()=>{const c='USH',M=members(c),t=M.find(m=>… - [congress] controlled setup, performed once through the page's own functions: CONTROLLED: seats the player in the U.S. House once, then files federal bills and climbs."
+  },
+  {
+   "key": "37afc6fd51be64d6469960d73c7a628cdc5fda401266650b6ebfed461581843b",
+   "body": "ebb8405f7696a015bef71f01962a73930d2d49d3124d962ef73911ae63447d6a",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(sto… - [congress] CONTROLLED: seats the player in the U.S. House once, then files federal bills and climbs."
+  },
+  {
+   "key": "d284f8f4d05309e8b09b7f000833896fd0fa88b0da26bdd6fa38f8fc998ba669",
+   "body": "48f7e14c42b36670708acb9fd94ecca4e092799357734eac4465bcfabec158ad",
+   "contextBlobs": [
+    "ceb8ba2dcec5fbfaefba5222956a2701b4fa895b",
+    "587de8511ac1e5d226d07751b4b1aeeb55315f88",
+    "6e4d01db36f723c63772927d11e52821d356a0ef",
+    "7405a0b46470c8162af8ea04ee8baafcbd2a0bc6",
+    "7fa17c71283c55c79d1fc8b18e8daaa55c39961a",
+    "8625e9e499058dc10c8db5e6ba48caee6c8a27fd",
+    "98179ed96337889acd192a3ac079d328ec1fb6da",
+    "dabf9fa110ce092f6e5243510109dbb5a2b75030"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(b) { b.call(\"lose\", \"(()=>{const i=G.leg.indexOf(G.me);if(i>=0){G.leg… - [comeback] controlled setup, performed once through the page's own functions: CONTROLLED: removes the player from office once, then plays the grassroots routine to win a comeback."
+  }
+ ]
+}
