@@ -1,23 +1,23 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T19:56:23.635Z",
+  "observedAt": "2026-12-06T20:01:53.828Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 3272,
+    "freeRamMB": 3594,
     "load1": 0,
-    "cpuPct": 0,
+    "cpuPct": 5,
     "gpu": {
       "state": "available",
-      "utilizationPct": 1,
-      "usedMiB": 1225,
+      "utilizationPct": 2,
+      "usedMiB": 1220,
       "totalMiB": 8151
     }
   },
   "sessions": {
-    "active": 2,
+    "active": 0,
     "total": 42,
     "reported": 12,
     "omitted": 30,
@@ -378,7 +378,7 @@
       "detached": false,
       "revision": "8d4090c5aa29952fb4e844f9be24309bdbcd2871",
       "state": "available",
-      "changes": 58,
+      "changes": 49,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
@@ -388,8 +388,8 @@
       "ahead": 3,
       "behind": 0,
       "pushed": false,
-      "active": true,
-      "lastActivity": "2026-12-06T19:53:50.688Z",
+      "active": false,
+      "lastActivity": "2026-12-06T15:59:41.970Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Report shared-checkpoint discovery status without publishing configured paths",
@@ -399,7 +399,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 64,
+        "ramMB": 65,
         "floor": true
       },
       "pullRequest": {
@@ -412,23 +412,23 @@
       "agent": "Freebuff",
       "branch": "freebuff/office-command-center",
       "detached": false,
-      "revision": "3ebcbf42849650fb73295504c05c5aafd4238de2",
+      "revision": "a7526fd42704928ed2f47a4accd608241eb57e08",
       "state": "available",
-      "changes": 41,
+      "changes": 0,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
-        "subject": "Make the Office screen a single political command center",
-        "at": "2026-12-06T13:39:13-06:00"
+        "subject": "Remove duplicate-case copies of the Office evidence images",
+        "at": "2026-12-06T14:00:16-06:00"
       },
-      "ahead": 2,
-      "behind": 1,
-      "pushed": false,
-      "active": true,
-      "lastActivity": "2026-12-06T19:56:41.862Z",
+      "ahead": 0,
+      "behind": 0,
+      "pushed": true,
+      "active": false,
+      "lastActivity": "2026-12-06T19:39:13.398Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
-      "latestTask": "Make the Office screen a single political command center",
+      "latestTask": "Remove duplicate-case copies of the Office evidence images",
       "blockers": [],
       "phase": null,
       "failures": [],
@@ -446,7 +446,7 @@
     "gpu": {
       "state": "fresh",
       "at": "2026-12-06T15:43:58Z",
-      "ageMinutes": 252,
+      "ageMinutes": 258,
       "environments": [
         {
           "label": "integrated-qa",
@@ -475,7 +475,7 @@
     "retrieval": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 196,
+      "ageMinutes": 202,
       "models": [
         {
           "model": "qwen3-embedding:4b",
@@ -510,7 +510,7 @@
     "inference": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 196,
+      "ageMinutes": 202,
       "models": [
         {
           "model": "qwen3.5:9b",
@@ -3397,7 +3397,7 @@
     "state": "available"
   },
   "freshness": {
-    "observedAt": "2026-12-06T19:56:23.635Z",
+    "observedAt": "2026-12-06T20:01:53.828Z",
     "sources": {
       "gpu": "fresh",
       "retrieval": "fresh",
