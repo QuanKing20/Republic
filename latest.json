@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T12:38:59.273Z",
+  "observedAt": "2026-12-06T12:45:19.372Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 4705
+    "freeMiB": 1645
   },
   "diskFreeMiB": 1262382,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1215,
-      "utilizationPercent": 1
+      "usedMiB": 1302,
+      "utilizationPercent": 0
     }
   ],
   "comfy": {
@@ -157,7 +157,8 @@
   "artworkReadiness": {
     "ready": false,
     "issues": [
-      "wrong-revision"
+      "wrong-revision",
+      "memory-pressure"
     ]
   }
 }
