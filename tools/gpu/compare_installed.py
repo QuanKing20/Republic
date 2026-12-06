@@ -24,6 +24,7 @@ def candidates(home, user, comfy=None):
         ("primary-project", [user / "Projects/Republic/.venv/Scripts/python.exe"]),
         ("comfy", [Path(comfy)] if comfy else [
             home / "ComfyUI_windows_portable/python_embeded/python.exe",
+            home / "ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/python_embeded/python.exe",
             home / "ComfyUI/.venv/Scripts/python.exe",
             user / "ComfyUI/.venv/Scripts/python.exe",
         ])
@@ -133,6 +134,78 @@ def worker():
         result["state"] = "correctness-failed"
     return result
 
+def attention_worker():
+    """Separate kernel-dispatch experiment; no global backend policy changes."""
+    import torch
+    import torch.nn.functional as F
+    from torch.nn.attention import sdpa_kernel, SDPBackend
+    from contextlib import nullcontext
+    import warnings
+    if not torch.cuda.is_available():
+        return {"state": "cuda-unavailable"}
+    torch.set_num_threads(1)
+    dev = torch.device("cuda:0")
+    free, _ = torch.cuda.mem_get_info(dev)
+    if free < 4096*MIB:
+        return {"state": "gpu-low-memory"}
+    rows = []
+    # Original synthetic input plus representative self- and cross-attention shapes.
+    shapes = [(512,512,64), (1024,1024,64), (1024,77,64)]
+    names = ("MATH", "FLASH_ATTENTION", "EFFICIENT_ATTENTION", "CUDNN_ATTENTION")
+    for dtype in (torch.float16, torch.bfloat16):
+        if dtype == torch.bfloat16 and not torch.cuda.is_bf16_supported():
+            continue
+        for qn, kn, dim in shapes:
+            g = torch.Generator(device="cpu").manual_seed(314159)
+            qc,kc,vc = [torch.randn(shape,generator=g).to(dtype) for shape in
+                         ((1,8,qn,dim),(1,8,kn,dim),(1,8,kn,dim))]
+            expected = F.scaled_dot_product_attention(qc[:,:,:8].float(),kc.float(),vc.float(),dropout_p=0)
+            q,k,v = [x.to(dev) for x in (qc,kc,vc)]
+            for mode in ("AUTO",)+names:
+                row = {"dtype": str(dtype).split(".")[-1], "query":qn,"key":kn,"headDim":dim,"backend":mode}
+                enum = getattr(SDPBackend,mode,None)
+                if mode != "AUTO" and enum is None:
+                    rows.append({**row,"state":"unsupported"}); continue
+                ctx = nullcontext if mode == "AUTO" else lambda: sdpa_kernel(enum)
+                try:
+                    with torch.inference_mode(), ctx(), warnings.catch_warnings():
+                        warnings.simplefilter("ignore")
+                        for _ in range(5):
+                            out = F.scaled_dot_product_attention(q,k,v,dropout_p=0)
+                        torch.cuda.synchronize()
+                        torch.cuda.reset_peak_memory_stats(dev)
+                        samples=[]
+                        # Multiple calls per sample reduce launch/sync timer noise.
+                        for _ in range(9):
+                            torch.cuda.synchronize()
+                            start=time.perf_counter()
+                            for _ in range(10):
+                                out=F.scaled_dot_product_attention(q,k,v,dropout_p=0)
+                            torch.cuda.synchronize()
+                            samples.append((time.perf_counter()-start)*100)
+                        peak=torch.cuda.max_memory_allocated(dev)
+                        tol=.035 if dtype==torch.bfloat16 else .005
+                        correct=bool(torch.allclose(out[:,:,:8].cpu().float(),expected,atol=tol,rtol=tol))
+                        del out
+                        ops=[]
+                        # Separate CPU-dispatch trace; never time the profiled invocation.
+                        try:
+                            with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as prof:
+                                F.scaled_dot_product_attention(q,k,v,dropout_p=0)
+                                torch.cuda.synchronize()
+                            ops=sorted({e.key for e in prof.key_averages() if "scaled_dot_product" in e.key})[:12]
+                        except (RuntimeError,AttributeError):
+                            pass
+                    rows.append({**row,"state":"complete" if correct else "correctness-failed",
+                                 **stats(samples),"peakAllocatedMiB":round(peak/MIB,2),"dispatchOps":ops})
+                except (RuntimeError,NotImplementedError):
+                    rows.append({**row,"state":"unsupported-or-runtime-error"})
+            del q,k,v,qc,kc,vc,expected
+    auto=[x for x in rows if x["backend"]=="AUTO"]
+    return {"state":"complete" if auto and all(x["state"]=="complete" for x in auto) else "incomplete",
+            "torch":str(torch.__version__),"cuda":torch.version.cuda,"cudnn":torch.backends.cudnn.version(),
+            "capability":list(torch.cuda.get_device_capability(dev)),"attention":rows}
+
 def self_test():
     class Tests(unittest.TestCase):
         def test_stats(self):
@@ -147,12 +220,20 @@ def self_test():
                 p.touch()
                 self.assertEqual(candidates(root, root)["primary-project"], p.resolve())
                 self.assertIsNone(candidates(root, root)["comfy"])
+                c = root / "ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/python_embeded/python.exe"
+                c.parent.mkdir(parents=True); c.touch()
+                self.assertEqual(candidates(root, root)["comfy"], c.resolve())
+                other = root / "ComfyUI_windows_portable/python_embeded/python.exe"
+                other.parent.mkdir(parents=True); other.touch()
+                self.assertIsNone(candidates(root, root)["comfy"])
+                self.assertEqual(candidates(root, root, str(c))["comfy"], c.resolve())
     return 0 if unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests)).wasSuccessful() else 1
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--self-test", action="store_true")
     p.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument("--attention-only", action="store_true", help="Profile automatic and forced SDPA backends")
     p.add_argument("--comfy-python", help="Explicit existing ComfyUI Python executable; never published")
     p.add_argument("--output", type=Path)
     a = p.parse_args()
@@ -160,15 +241,15 @@ def main():
         return self_test()
     if a.worker:
         try:
-            print(json.dumps(worker(), allow_nan=False))
+            print(json.dumps(attention_worker() if a.attention_only else worker(), allow_nan=False))
             return 0
         except Exception:
             print(json.dumps({"state": "probe-error"}))
             return 1
     home = Path(os.environ.get("REPUBLIC_HOME", r"D:\Documents\Republic"))
-    output = a.output or home / "gpu-stack-comparison.json"
+    output = a.output or home / ("gpu-attention-comparison.json" if a.attention_only else "gpu-stack-comparison.json")
     report = {"schema": 1, "observedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-              "scope": "synthetic kernel probes; not end-to-end artwork or model quality",
+              "scope": "SDPA dispatch probes; not end-to-end artwork" if a.attention_only else "synthetic kernel probes; not end-to-end artwork or model quality",
               "environments": []}
     for label, exe in candidates(home, Path.home(), a.comfy_python).items():
         ready, reason = gpu_idle()
@@ -178,7 +259,7 @@ def main():
             row = {"state": "blocked", "reason": reason}
         else:
             try:
-                proc = subprocess.run([str(exe), "-I", str(Path(__file__).resolve()), "--worker"],
+                proc = subprocess.run([str(exe), "-I", str(Path(__file__).resolve()), "--worker"] + (["--attention-only"] if a.attention_only else []),
                                       capture_output=True, text=True, timeout=180)
                 row = json.loads(proc.stdout.strip())
                 if not isinstance(row, dict):
