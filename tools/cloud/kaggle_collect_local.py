@@ -103,7 +103,8 @@ def discover():
     return kernels,tasks,{"kernels":kernel_state,"tasks":"available" if rc==0 else "unavailable"}
 def classify_error(log):
     # Return fixed categories only, never arbitrary strings from logs.
-    for pattern,label in [(r"IndentationError|SyntaxError","python-syntax"),(r"ModuleNotFoundError|ImportError","dependency-import"),(r"CUDA out of memory|OutOfMemoryError","gpu-memory"),(r"no CUDA|Enable Kaggle GPU accelerator","gpu-unavailable"),(r"Checkpoint hash mismatch","checkpoint-mismatch"),(r"GPU \d+ initialization failed","worker-initialization"),(r"TimeoutExpired|TimeoutError","timeout"),(r"401 Client Error|403 Client Error|GatedRepoError","download-access"),(r"ConnectionError|ConnectTimeout","network"),(r"AssertionError","assertion"),(r"FileNotFoundError","missing-file"),(r"PermissionError","permission")]:
+    if not log.strip():return "empty-logs"
+    for pattern,label in [(r"IndentationError|SyntaxError","python-syntax"),(r"ModuleNotFoundError|ImportError","dependency-import"),(r"CUDA out of memory|OutOfMemoryError","gpu-memory"),(r"no CUDA|Enable Kaggle GPU accelerator","gpu-unavailable"),(r"Checkpoint hash mismatch","checkpoint-mismatch"),(r"GPU \d+ initialization failed","worker-initialization"),(r"TimeoutExpired|TimeoutError","timeout"),(r"401 Client Error|403 Client Error|GatedRepoError","download-access"),(r"ConnectionError|ConnectTimeout","network"),(r"AssertionError","assertion"),(r"FileNotFoundError","missing-file"),(r"PermissionError","permission"),(r"No space left on device|Disk quota exceeded","disk-capacity"),(r"CUDA error:|CUDNN_STATUS_|CUBLAS_STATUS_|CUDA driver version is insufficient","gpu-runtime"),(r"SafetensorError|MetadataIncompleteBuffer|UnpicklingError","checkpoint-format"),(r"HTTPError|429 Client Error|Too Many Requests|RateLimitError","remote-http"),(r"CalledProcessError|subprocess exited","subprocess-failure"),(r"SIGKILL|exit code 137|Killed\s*$","process-killed"),(r"TypeError|ValueError|AttributeError|KeyError|RuntimeError","python-runtime")]:
         if re.search(pattern,log,re.I):return label
     return "unclassified"
 def previews(dest,artifact):
@@ -239,6 +240,39 @@ def collect():
             result[model]=item
         out["benchmarks"][task]={"version":int(version[1]),"models":result}
     return out
+def evidence_health(out):
+    # Transport health is separate from the workload result: a reported GPU failure
+    # is valid evidence, while missing discovery/status is not.
+    checks={}
+    for key in ("kernels","tasks"):
+        checks["discovery-"+key]=out.get("discovery",{}).get(key)=="available"
+    for label,_,_,_,_ in JOBS:
+        checks["job-"+label]=out.get("jobs",{}).get(label,{}).get("status") in (
+            "complete","error","errored","running","queued","pending","cancelled","canceled","failed")
+    completed={"completed","complete","succeeded","success"}
+    known=completed|{"scheduled","running","pending","queued","failed","error","errored","cancelled","canceled"}
+    for task,models,_,total in TASKS:
+        row=out.get("benchmarks",{}).get(task,{})
+        checks["task-"+task]=type(row.get("version")) is int and row["version"]>0
+        for model in models:
+            item=row.get("models",{}).get(model,{})
+            st=item.get("status")
+            g=item.get("score",{})
+            checks["model-"+task+"-"+model]=st in known and (
+                st not in completed or (g.get("total")==total and type(g.get("formatValid")) is bool
+                and type(g.get("correct")) is int and 0<=g["correct"]<=total))
+    missing=sorted(k for k,v in checks.items() if not v)
+    return {"status":"verified" if not missing else "incomplete","checks":checks,"missing":missing}
+def hosted_provenance(env):
+    fields={}
+    for key,name in (("GITHUB_RUN_ID","runId"),("GITHUB_RUN_ATTEMPT","runAttempt")):
+        value=env.get(key,"")
+        if re.fullmatch(r"[1-9][0-9]{0,19}",value):fields[name]=int(value)
+    value=env.get("GITHUB_SHA","")
+    if re.fullmatch(r"[0-9a-f]{40}",value):fields["commitSha"]=value
+    value=env.get("GITHUB_EVENT_NAME","")
+    if value in ("schedule","workflow_dispatch"):fields["event"]=value
+    return fields
 def visual_records(out):
     root=HOME/"KaggleResults"/"AutoCollector"
     records={}
@@ -310,12 +344,29 @@ def self_test():
     assert status("KernelWorkerStatus.SENSITIVEVALUE")=="unavailable"
     assert generic_score('{"kind":"republic-test","correct":1,"total":1,"cases":{"01":true},"raw":"private"}',"republic-test")=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
     assert generic_score('{"kind":"unrelated","correct":1,"total":1,"cases":{"01":true}}', "republic-test") is None
+    assert classify_error("")=="empty-logs"
+    assert classify_error("OSError: No space left on device")=="disk-capacity"
+    assert classify_error("RuntimeError: CUDA out of memory")=="gpu-memory"
+    assert classify_error("RuntimeError: CUDA error: device-side assert triggered")=="gpu-runtime"
+    assert classify_error("ValueError: confidential message")=="python-runtime"
+    assert classify_error("unknown confidential message")=="unclassified"
+    fixture={"discovery":{"kernels":"available","tasks":"available"},"jobs":{JOBS[0][0]:{"status":"error"}},"benchmarks":{}}
+    for task,models,_,total in TASKS:
+        fixture["benchmarks"][task]={"version":1,"models":{m:{"status":"completed","score":{"correct":0,"total":total,"formatValid":False}} for m in models}}
+    assert evidence_health(fixture)["status"]=="verified"
+    fixture["benchmarks"][TASKS[0][0]]["models"][TASKS[0][1][0]].pop("score")
+    assert evidence_health(fixture)["status"]=="incomplete"
+    assert evidence_health({})["status"]=="incomplete"
+    assert hosted_provenance({"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1","GITHUB_SHA":"a"*40,"GITHUB_EVENT_NAME":"schedule","KAGGLE_API_TOKEN":"secret"})=={"runId":123,"runAttempt":1,"commitSha":"a"*40,"event":"schedule"}
+    assert hosted_provenance({"GITHUB_RUN_ID":"secret","GITHUB_SHA":"bad","GITHUB_EVENT_NAME":"private"})=={}
     print("Collector self-test passed")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");a=ap.parse_args()
     if a.self_test:self_test()
     else:
         result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json"
+        result["health"]=evidence_health(result)
+        if HOSTED:result["provenance"]=hosted_provenance(os.environ)
         records=visual_records(result) if a.publish and a.publish_generated_previews else {}
         write(path,result)
         if a.publish:
@@ -324,3 +375,5 @@ if __name__=="__main__":
             if prev.get("signature")!=sig or time.time()-prev.get("sentAt",0)>=3600:
                 (hosted_publish if HOSTED else publish)(result,records);write(state,{"signature":sig,"sentAt":time.time()})
         print(json.dumps(result,indent=2))
+        if HOSTED and result["health"]["status"]!="verified":
+            raise SystemExit("Hosted collection incomplete; inspect sanitized report health.missing")
