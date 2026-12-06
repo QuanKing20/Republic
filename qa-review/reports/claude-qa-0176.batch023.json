@@ -1,0 +1,199 @@
+{
+ "packet": "claude-qa-0176",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "023",
+ "decisions": [
+  {
+   "key": "c0f4648a7be15a0f53ca0fcb2214200a59769c2033916677b9fb0ddae6917b4e",
+   "body": "d437ea16860238ecc5bf22a2ef1b1b8207de13c606e9677f010b51169ceafead",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{const r=e.getBoundingClientRect();return e.getAttribute(\"src\")?.in… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "fb3d30fc817944e986dd67b1816392e7ab11e7765adbe122080f140b58c3d954",
+   "body": "b048df75912cc14b81087d517f3225fedbaf9c5498b3b42f48b03c94f34b70b3",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{ const v=document.querySelector(\".view\");if(!v)throw Error(\"… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "3c9365b3ca5e9d87d1d023804136676c7a205d5ffba46956d224fc62f7dcd76d",
+   "body": "2fc851614d304e1c61a09cffaa2700be15cc05cd10e0a8c2f1848f55cdae61fd",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&ge… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "c6b2df5e3ca73d2c4967ffe04424256c10b1115bea0e8d91185bb458c985b5bf",
+   "body": "bef9593b6f8e5dde7056191672e17852eccb8834426717e255468616e9664bf9",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>e.decode() - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "5e1da9328e165ba34698b0f541c01bdcd95aaa194f0d8bf5b2e028a55d160956",
+   "body": "33180687dd0f226931132c789a4ec71d1dd2d60d24f4059c05558e6ce9d10085",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>e.textContent.trim().slice(0,150) - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "686cab1bd0c80e595d1de227556132e039021ae60dac7baf999082c1103b0e7d",
+   "body": "3c4e9bac36c29dc40a48e88d69aacb5e4a907cf23c3ffa494aed6721136e5cd8",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>({key:e.dataset.scene,decoded:e.complete&&e.naturalWidth>0}) - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "fd464c0b85c7bd4d31ef38db3b60ec1ab2b0b21e167cf0da6948467d24560a89",
+   "body": "8b1f81525846760d39b4c381c37acf2a49474432cce84db3ffe892d7fdc70190",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>e.disabled - projection, predicate or comparator on one value (e=>e.disabled)."
+  },
+  {
+   "key": "8b913876115a5e8ec25fb940d168b7a3668ce88aa90fe5bf9a60d2338b8c07e4",
+   "body": "1b9427d3c7df5374d56b665d45d3e04d2c8e607b6d12c5c292a60c54faff4893",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.screen - projection, predicate or comparator on one value (x=>x.screen)."
+  },
+  {
+   "key": "7a1628cc8b60eaa0cfa628c6838d0af275173efbc7dfdce405aa1f486d42c114",
+   "body": "f08e4f9eb265ad5670ce27ab25ab26814e46470064a4f986e11ee078636d7bca",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1dfac2d16534bedfbf00c3bc7cfd5dbe8268f742",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "3232bb58ad8b3a0d13bdc33d11d56012bac62537",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "b8c07cad4671b0791f44b91b48684f900992b885",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{console.error(e);process.exitCode=1} - projection, predicate or comparator on one value (e=>{console.error(e);process.exitCode=1})."
+  }
+ ]
+}

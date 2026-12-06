@@ -1,0 +1,537 @@
+{
+ "packet": "claude-qa-0175",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "023",
+ "decisions": [
+  {
+   "key": "941f8800b4919a077ffd3ae19959e46f9a1340c67725ff7d5718667ed900784a",
+   "body": "c641e37ccd56b5bc237a00e06e3ef93ac4543470b24bf6a0738696eff580aec6",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>+e.dataset.member - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "337f7c0ad9342fc6a79f916e6377ac0cb6f81a33aad1f4465a048e64547c06ab",
+   "body": "1f4047aff38fa548b71438e7a017243cdadc09482932cef9bfff5e747afeff02",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{tab=\"State\";MET=\"u\";SSEL=\"\";render()} - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "4321015cc633a90590da532ea137376dc26c0c4380cada81710e5ea9440a9786",
+   "body": "4245402b1045ebb068974026ae78dd82410619252ac0570e7a0ec867ead4c5ba",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>Object.keys(MAPD).length - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "c666b20ebdf8fb527efa094af97d8f711a587e4f15433edfef75f58a0a2b6592",
+   "body": "62aac66f4efc65f8a32bb930a2d61243136b321e3910f37c74721e9d4938e478",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>SSEL - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "52a447d544bdc3d9fb3005a029c64a3622a5e5e4a8dd613101ff7de35041448d",
+   "body": "21eca848a833183e0ebf316b8e6eeee7f53ccd7c71dc7a09848e10d4ae64f670",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{tab=\"News\";PWV=0;NWS=\"led\";render()} - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "44f0f904f73b1ac13b69c9a81bb28515665b4bda9b46ecbb3517d08d3e601351",
+   "body": "8545edccaeebb73740da7727a86a9960d6b35982d6348a863543f82138dd5646",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "e=>{const c=getComputedStyle(e),parse=v=>v.match(/[\\d.]+/g).slice(0,3)… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "a37451cf5fc6b129e70fa1698b772591e72b6297b33546a263e6381eb5aaaad9",
+   "body": "792142d33a923fc06a558e630cf1b6af9f87dbbb8125e4826a21c15a9b355683",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "v=>v.match(/[\\d.]+/g).slice(0,3).map(Number) - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "de0a73df55c171e5e27286725b426404fe55da4dbcf1439749a819d0f56967a8",
+   "body": "b703d130e23437b30a95318483f75e41572ece9515c1440242413551746d24f9",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "v=>parse(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "929fa611f74bb9ef9eaba44a456eae2c51af7e190ac1c4213edb957643bab661",
+   "body": "913ce46cc6cb62ab2e5d09379e61fd1c5a62ea0c9ee08e8855a9accbac6126eb",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{newGame({st:\"OH\",pt:\"D\",sd:42,nm:\"Jordan Ellis\",ix:-30,start:\"off… - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "7f9a554871f3413737d27df3b6a2ac9c03f5f7762d2da834485496df7e0e7f04",
+   "body": "68cfd4b61194ccd17e1c80e1c3b6c28f41c74a08704961e2097dcd90281e4eba",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "async(selector,label)=>{ const el=page.locator(selector).first();asser… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "5d1388dbe5cfd393b53114427c2818048dff261cdfbec4ae85fdc27f4d6f0ca4",
+   "body": "e882ed6a81a2f1030ae21bcc8dd3899b01d72d999dc11d89795b5a9382136e5e",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "e=>{const c=getComputedStyle(e),rgb=s=>s.match(/[\\d.]+/g).slice(0,3).m… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "d50c16f91cc48b44ce5bf87601fa12d0aead05ec67df99c3eb71cc2811e80dd9",
+   "body": "703977aeb6a99dfe4c7c047437aa7488a29419afc3c8f59440677d75a4a96f33",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "f687813c6df43b96bdd042da343ee0a9c53b21d4fc27872103698858374e8758",
+   "body": "16e954d8ccfcd8d13e52c99f4450f34a51c9466ee6471ed32364f7bf91969b2f",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)} - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "fa0cd4814d1fb904cfcd02671af0651fbc321cb11ff5d2ae2ab02ca5013fd3b9",
+   "body": "2d3176f76c0cd36099ebc4ebc4451ede57d01972825dbac222d6c92902edc118",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "improvement",
+   "evidence": "s=>s.match(/[\\d.]+/g).slice(0,3).map(Number) - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
+   "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
+   "status": "open"
+  },
+  {
+   "key": "bc5b6dbb11d08de8519634470029e18929a7421c40d196ec5b2534e49de47461",
+   "body": "bda92877fc864b0524c8f1d436f9fb3d2738b291c741239a4f64fd2016e46acf",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>Math.max(0,document.documentElement.scrollWidth-innerWidth) - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "21294a1e06bbe36fa4c96f066390d9ba355ddb359f21b26d9ffe1a2f568044fe",
+   "body": "ec17e5a543498eeeea370d4c629cdb5530e1ec24fa86771b8a3e0af73b67ea32",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{tab=\"Office\";render()} - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "3065232a4e5fc1d2a8a05848642aa443c94ea2904f354189099bd94235bc4db5",
+   "body": "68f5886dc09967cbf975f399728e6e12f3e1614d9f323da47c72159285e97767",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{const a=e.querySelector(\"span\").getBoundingClientRect(),b=e.queryS… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "80424e0b2b90b13c9bd51ce0291357998126963dcd68d8af21f84bf91ca44982",
+   "body": "a65504a0839626d4e357ab62c83749d57a40c029f91ed941b810dc5088a8d2dd",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "es=>es.map(e=>{const a=e.querySelector(\"span\").getBoundingClientRect()… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "6c4467d3cef2f186b4484fa1bf0dc9030926ed3d820c2766c7b950a8ef8e62c0",
+   "body": "183db806b661e7a1313c1d690311678fa8fad4fd4f6cc4d8a3323f6951db1521",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.gapX>=8||x.gapY>=2 - projection, predicate or comparator on one value (x=>x.gapX>=8||x.gapY>=2)."
+  },
+  {
+   "key": "dad395fbb458f92ca473a96e496733711c4a8acd8272fac8dc7840c9613c31a6",
+   "body": "67cce6bb043ff63c368232c2b23d9a089a20b04155c561a240ebbf0963d12c37",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{tab=\"Stories\";render()} - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "0612a755a586b953e7bb6e118d8ae75bdc6bbba6a6b2dde372c8740feea1c449",
+   "body": "7e058bee61e534d381f0f0f04fb9326c601e8e26224c07386017287c52f3c47d",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{tab=\"Draft\";render()} - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "a1fa1f8bc148d18245d9880b95dd6001c1e42c04fa0e62e4a805e1128135bbb7",
+   "body": "410a08f5ed7679fa9f9a6830872e14feb7ad0eb2a3d4e4b3d1aaa39fdcc2007a",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{tab=\"Courts\";CTV=\"F\";render()} - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "1bb915224a714dd8a4a5caa3a480ef9a47f64baaccac4e1fd72c7587e1cb64c9",
+   "body": "7a924462bff30454cbaeac010c2f9c10ca59c95b96063890eaa4cdf83f36a61a",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m=>m.ph<-.15 - projection, predicate or comparator on one value (m=>m.ph<-.15)."
+  },
+  {
+   "key": "7d2c51f2f9bcfce7f930e08192b512c50dc8fbcd7d0c543c2105856d0a3d7fb8",
+   "body": "6f30eb3697cab6197abf3e2e8a302315e8f28ecd664b9e11d26a085020aeb535",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>{const L=benchOf(CTV).filter(Boolean);return [L.filter(m=>m.ph<-.1… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "a20a73111ee161e322be369646b02e23c1142399b58151b1f37ac749bb87061e",
+   "body": "c396c72f0f033c3ed81d264ff814f363777a3d4eb58da1fed595272086271e94",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m=>Math.abs(m.ph)<=.15 - projection, predicate or comparator on one value (m=>Math.abs(m.ph)<=.15)."
+  },
+  {
+   "key": "b6ee93d8634312e8281f2ac9b5248a4ea64a2a3c6fcfd5f34f9e981bc2e6074f",
+   "body": "b3b79119112a0a998f1df8ac16795dbd712d5a64411c7191cc8929b431902126",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m=>m.ph>.15 - projection, predicate or comparator on one value (m=>m.ph>.15)."
+  },
+  {
+   "key": "34da3c4d59e5864aa9ac05a91fe459d101209517756b3de449dfd1b45cd2cdf9",
+   "body": "74f9e5ce0301f5ffe294cc11a9cc3185dd8ed6c9b0a919e30206d4bfb5870111",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>+e.textContent - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "628fe3c372bbcb941fc66f0b08498df925d02fe5427d3958a9c96e603f74660f",
+   "body": "debbbfa3e89403e336185e84f950cbad1fbae8ef978bed11a5ef726f08a9e6d3",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "es=>es.map(e=>+e.textContent) - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "21c02ce3ac869b94068eed1de4f3225099d8f4ae44e23dc4d768cc2a21a163aa",
+   "body": "43ea838b02a8829d9fb107e82d48e307f72b1f6ff1b14c63fe63ad37fde27648",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>({title:getComputedStyle(e.querySelector(\"h2\")).color,gradient:getC… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "27e3eb886992d97c9d30b069cd35bbc884f4ab9699a974d37eb41ef02a869af4",
+   "body": "01d94c06dfaef7f1a8e4498f29b27ea6bf4db007a00f947d558ee03d759586e7",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>TABS.map(t=>t[0]) - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "b84b2642739bedce42f211a19b56efee524f93c8a378d4a6b3353152a7c752e7",
+   "body": "de4a72945eb1845837b6d1dc88b70bf5e863f5c90d7f72940d6b4a0ed2608f09",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t=>t[0] - projection, predicate or comparator on one value (t=>t[0])."
+  },
+  {
+   "key": "619f53281f865b5e9d9af80eaf30d9d3b96a9a4ad886af64aaf90470291f0317",
+   "body": "00f9893e108363595310595974fa83a97084d06c543b757883baad1ca7856ced",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "77aa0f747f169232ba7763c8b5e24b357c69b15f",
+    "7f88b5af870f1a1b7401e55ddeca12cc5051153b",
+    "8ceb6776ec60d59b0431a95d50ca5f034e676e84",
+    "8f22bcd45af244797396b14437098262c522f020",
+    "b5c59344eb5ccbb260f816af3c757c4a66736ba9",
+    "c60f1481ca1ded1fd54cb2c97f09472a6dd88c5f",
+    "cefcb5420bef6cdf4f0320bd130df23874c5bc3b",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "e661799a94c2ab25942579cff377b2f13c9861e4",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667",
+    "f3fab0cf2b31f2f557ec5454008f843565ccc395"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t=>{tab=t;PRO=null;render();document.querySelector(\".view\")?.scrollTo(… - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "4fdeee62a28fa8012ad44c75a4a7732786086977aa6a0fb6ad055aea9e3b5540",
+   "body": "5031c93d631cad4f13ddb683515f186f2dd25d17b97016f5d08b14502999e2fe",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{const t=performance.now();render();const js=performance.now(… - page-side setup or navigation through the game's own functions (new game, tab, render, a controlled bill, a controlled election night); the report labels such scenarios controlled and no stored field is edited except where the comment above it says so."
+  },
+  {
+   "key": "07a5f5d5b6e41f22d23367c3055abfe0c760d4dab2039c4f66e6461b51fa0d74",
+   "body": "ceec9e0623ba0d5f122650e5a9ba684bd9705b01f2519de0ff43c19d8a4e8b95",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{const ims=[...document.querySelectorAll(\".view img\")].filter… - page-side read of the screen or the game (geometry, computed style, attributes, counts); read-only."
+  },
+  {
+   "key": "aabce6d61952940d4a70df92f89de383fa91f7956ba803f3e5755b17b00753ed",
+   "body": "de46aca1d9b00fe2bbbe9bb4601d59ad369c914b90820b6c68d1a3d70c32ba66",
+   "contextBlobs": [
+    "74aebfe9394432411ecb2ede6387778ba26452ff",
+    "11d4135ebcad7273a01fbaa3a13e8ad1787f0856",
+    "1e6607daa39b99dba54174445a3265e79314d6b1",
+    "d39b9ac043bc19d16ca18c0d3330f9dfa5fc03ed",
+    "eb77223432ca6353bf1fc5a8906298ad93e41667"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i=>i.complete&&i.naturalWidth>0 - projection, predicate or comparator on one value (i=>i.complete&&i.naturalWidth>0)."
+  }
+ ]
+}
