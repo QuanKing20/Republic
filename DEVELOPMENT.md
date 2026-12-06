@@ -405,3 +405,21 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
   lengthens the drain; the newest save still wins). Nothing pushed to that branch.
 - Tests: `tests/packhard.test.js` (8), `tests/saveui.test.js` (4); full suite **755/755**. Tools: `tools/pack-bench-browser.js`,
   `tools/save-ui-check.js`.
+
+## Session note (Freebuff, BL-034 long-career performance, 2026-12-05)
+- Profiled the real engine at q20/q100/q200/q400 (`tools/perf-careers.js`, inspector, simulation only). The backlog
+  numbers came from an early career; by q400 one function, `comebacks`, was **62 %** of the tick, not `V()`.
+- Root cause: `comebacks()` cached per quarter but keyed the cache on `Object.keys(pool).length`, so every
+  retirement/appointment in a quarter re-scanned and re-sorted all 4,495 pool members, hundreds of times in an
+  election quarter. It now scans once per party and chamber per quarter and filters by state for federal races
+  (the same list and order as before). `bx()` also re-summarised every provision for every member's vote because
+  `bv()` always passed a fresh clone; the summary of a provision array is now kept for the quarter (real bills keep
+  their old cache).
+- Measured (Node, same seed and revision): q400 tick p50 47.8 → **39.5 ms**, p95 936 → **118.5 ms**; q200 p95
+  410 → **91 ms**. Real Chrome 158, q200 idle career with autosave and render: `tick` p95 168 → **29.9 ms**,
+  quarter p95 276 → **154 ms**; autosave and render unchanged (their cost is the storage branch's).
+- Gameplay is bit-identical: md5 of `saveText()` matches the pre-change commit at q20–200 on three seeds and for
+  60 quarters from a q140 snapshot (`tools/perf-hash.js`, baseline worktree of `0aed022`). `npm test` 759/759.
+  `tests/perf-cache.test.js` covers the index and the vote cache.
+- Next measured candidates at q400: `proj` 12 % (evidence projections clone the state twice per call) and `post`
+  11 % (inbox text). No history pruning, no workers, no second storage path.

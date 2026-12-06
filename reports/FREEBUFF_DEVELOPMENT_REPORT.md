@@ -415,3 +415,115 @@ Evidence: `reports/screenshots/save-hardening/01-four-slots-at-limit.png`,
 - Four full-career slots do not fit in `localStorage`; only IndexedDB resolves that, and it is not merged.
 - Decoding is still synchronous on load (150 ms at 100 years); acceptable for a load screen, but a future async
   adapter could decode gzip off-thread.
+
+## 11. BL-034: long-career simulation performance (Dec 5, second assignment)
+
+Issue #65 assigned BL-034 after the storage work, explicitly **not** BL-039 (PR #51 already changes that rumor
+audience). Scope: profile the real engine at several career ages, optimize only measured bottlenecks, prove that the
+simulation decides exactly the same things, and avoid files another branch is editing.
+
+### 11.1 What was actually slow (a correction to the backlog numbers)
+
+BL-034 was written from a 91 ms tick early in a career, where `V()` was ≈19 % and `stepS` ≈17 %. At a hundred years
+that is no longer true. `node tools/perf-careers.js 400 OH D 42 20` (simulation only, `tick(1)`, no save, no render)
+shows the real distribution:
+
+| Career age | Tick p50 | Tick p95 | Share of the tick |
+|---|---|---|---|
+| q20 | 36.2 ms | 84 ms | `V` 5.8 %, `usd` 5.7 %, `beliefTerm` 5.5 %, `proj` 4.1 % |
+| q100 | 30.7 ms | 184 ms | **`comebacks` 22.3 %**, `V` 7.1 %, `post` 6 %, `proj` 5.5 % |
+| q200 | 31.8 ms | 410 ms | **`comebacks` 49 %**, `post` 6.4 %, `proj` 3.5 % |
+| q400 | 47.8 ms | 936 ms | **`comebacks` 62.1 %**, `proj` 4.8 %, `post` 4.2 % |
+
+The first measurement trap was mine: calling `tick()` without an argument makes it autosave, so the profile was
+dominated by `src/pack.js` (43 % checksum, 18 % compressor). `tick(1)` is the engine alone.
+
+`comebacks()` (campaign.js) already had a per-quarter cache, but its key contained `Object.keys(pool).length`. Every
+retirement, appointment and comeback in a quarter changes that length, so the cache was thrown away and the whole
+pool (4,495 people at 100 years) was re-scanned and re-sorted — hundreds of times in an election quarter. That is a
+quadratic-by-accident cost that only appears late in a career.
+
+### 11.2 What changed
+
+- **`comebacks` index** (`src/campaign.js`): the pool is scanned **once per party and chamber per quarter** into one
+  base list, and each race reads from it. State chambers share one list (the code does not test the state there);
+  federal races filter the base list by state, which is the same list and the same order the old code produced. The
+  base list is rebuilt when the quarter changes and reset by `campInit()` on new game and load, so a loaded world
+  can never see the previous game's people.
+- **Bill-summary cache for vote clones** (`src/office.js`): `bx()` walked every provision and every group/faction
+  stance for **every member's vote**, because `bv()` hands it a fresh clone object and the existing `WeakMap` could
+  never hit. The summary of a provision array is now kept for the quarter (and for the same deficit), so a ballot
+  computes it once instead of once per member. Real bills keep their old per-object cache, so no behaviour changes.
+- Deliberately **not** done: memoizing `V(member,bill)` itself (smaller gain, much larger proof burden), worker
+  threads or parallel ticks (the simulation is a single ordered stream; splitting it would change results and the
+  game is turn-based), history pruning (the owner's rule: no reduced world fidelity), and any reformatting.
+
+### 11.3 Results (same machine, same revision except these two files)
+
+Node, simulation only, 20-quarter windows at each checkpoint:
+
+| Career age | p50 before → after | p95 before → after |
+|---|---|---|
+| q20 | 36.2 → **31.7 ms** | 84 → **71.6 ms** |
+| q100 | 30.7 → **27.4 ms** | 184.2 → **67.6 ms** |
+| q200 | 31.8 → **29.7 ms** | 409.9 → **90.9 ms** |
+| q400 | 47.8 → **39.5 ms** | 936.3 → **118.5 ms** |
+
+What that means in play: a late-career **election quarter** used to stall for up to ~0.9 s in Node (1.9 s worst seen)
+and now costs ~0.12 s; the median quarter is 17 % faster at 100 years and 9–13 % faster at 5–25 years. At q400 the
+remaining top costs are `proj` 12.3 %, `post` 11.4 %, `sched` 5.2 %, `comebacks` 5 %, `V` 4.5 % — broad work, not one
+runaway function.
+
+Real Chrome (installed Chrome 158, `file://`, idle career, every quarter includes `tick`, a real autosave and
+`render`; `node tools/perf-browser.js 200 OH D 42`):
+
+| | before | after |
+|---|---|---|
+| Quarter p50 | 122.1 ms | **116.9 ms** |
+| Quarter p95 | 275.7 ms | **154.0 ms** |
+| `tick` p50 / p95 | 15.1 / 168.0 ms | **13.2 / 29.9 ms** |
+| Autosave p50 | 87.6 ms | 85.7 ms (unchanged) |
+| `render` p50 | 17.5 ms | 17.4 ms (unchanged) |
+
+The screen and the save were not touched by this work, which is why they are flat: the player-visible win is that
+advancing through an election no longer freezes the UI for a fifth of a second at 50 years. Saving remains the
+largest single cost of a quarter and belongs to the storage branch (PR #51), not here.
+
+### 11.4 Proof that gameplay did not change
+
+`node tools/perf-hash.js` plays a seeded career with the same player actions the QA bots use and prints an md5 of
+`saveText()` at fixed quarters. The same script was run in a scratch worktree of the pre-change commit `0aed022`
+(`.perf-base`, removed afterwards) and in this tree:
+
+- OH / D / seed 42, 200 quarters: **identical at q20, 60, 100, 140, 200**.
+- OH / R / seed 5, 120 quarters: **identical at q20, 60, 100**.
+- TX / D / seed 271, 120 quarters: **identical at q20, 60, 100**.
+- A q140 snapshot then 60 more quarters (the "same snapshot" requirement): **identical at the snapshot, q160 and q200**.
+
+Both changes were bisected separately against that baseline; the `bx` cache alone was already identical, and the
+first `comebacks` version was **not** — the check caught a real mistake (see 11.5) before it was committed.
+
+Regression tests: `tests/perf-cache.test.js` (4 tests) — a quarter's index survives the pool growing under it, a
+person seated again disappears from the list, the index is keyed by party/chamber/state and repeated calls reuse it,
+a new quarter rebuilds it, the cached vote summary equals a fresh computation on every live bill before and after a
+quarter, and no cache key ever appears in a save. `npm test`: **759 / 759 pass**.
+
+### 11.5 The mistake the equivalence check caught
+
+My first version also dropped the state from the cache key for federal races, on the reasonable-sounding theory
+that a federal comeback list is national. It is not: the original predicate is
+`(!FEDQ(ch) || m.st == st)`, which *requires* a state match for federal chambers and skips the test for state
+chambers — the opposite of what the expression looks like. The reduced key merged fifty states' lists, and the
+q7 election picked a different winner. The hash check over seeds 5 and 271 found it; the fix was to key by state and
+then to build one base list per party and chamber, filtering by state for federal races. This is exactly why the
+assignment's "exact saved-state equality over 60+ quarters" is a gate and not a formality.
+
+### 11.6 Reproduction
+
+```
+node tools/perf-careers.js 400 OH D 42 20     # simulation profile at q20/100/200/400 (JSON + table)
+node tools/perf-browser.js 200 OH D 42 [DIR]  # real Chrome: tick, autosave, render per quarter
+node tools/perf-hash.js 120 OH R 5            # md5 of the saved game at q20/60/100
+node tools/perf-hash.js 60 OH D 42 <save.json># the same, from a mid-career snapshot
+node --test tests/perf-cache.test.js
+```
