@@ -8,8 +8,8 @@ function play(g) { for (let r = 0; r < 3; r++) for (const id of g.run("sxOpen().
 test("opinion: a private citizen has no job approval, only name identification", () => {
   const g = begin(); assert.equal(g.run("pwJob()"), false); assert.equal(g.run("pwTrue().job"), null);
   const h = g.run("pollWatchH()"); assert.match(h, /Not applicable/); assert.match(h, /Name identification/); assert.doesNotMatch(h, /NaN|undefined/);
-  g.run("render0()"); const bar = g.el("bar").innerHTML + g.el("app").innerHTML; assert.match(bar, /Name ID/); assert.doesNotMatch(bar, /Job Approval/);
-  const o = load(); o.run('newGame({st:"OH",pt:"D",sd:8,nm:"Sit",ix:-40,start:"office",pri:["edu"],se:"comp"})'); o.run("render0()"); assert.match(o.el("app").innerHTML, /Job Approval/);
+  g.run("render0()"); const bar = g.el("bar").innerHTML + g.el("app").innerHTML; assert.match(bar, /data-metric="nid"/); assert.match(bar, /Name recognition/); assert.doesNotMatch(bar, /data-metric="appr"/);
+  const o = load(); o.run('newGame({st:"OH",pt:"D",sd:8,nm:"Sit",ix:-40,start:"office",pri:["edu"],se:"comp"})'); o.run("render0()"); assert.match(o.el("app").innerHTML, /data-metric="appr"/); assert.match(o.el("app").innerHTML, /Job approval/);
 });
 test("opinion: name identification, favorability, job approval and ballot support are separate numbers", () => {
   const g = begin(); const t = g.run("pwTrue()"); assert.ok(t.nid > 0 && t.nid < 20); assert.ok(Math.abs(t.fav + t.unf + t.nev - 100) < 1e-6, "favorable + unfavorable + never heard = 100");

@@ -2,7 +2,7 @@
 // Opt-in browser integration candidate. The ordinary game remains on its existing
 // synchronous storage backend until the exact offline/hosted UI tests and migration
 // gates pass. Start with index.html?storage=idb; never deletes old localStorage slots.
-const SB={enabled:new URLSearchParams(location.search).get("storage")==="idb",store:null,metas:Object.create(null),errors:Object.create(null),busy:"",pending:0,ready:false,latest:Object.create(null),seq:0};
+const SB={enabled:typeof location!=="undefined"&&new URLSearchParams(location.search).get("storage")==="idb",store:null,metas:Object.create(null),errors:Object.create(null),busy:"",pending:0,ready:false,latest:Object.create(null),seq:0};
 function saveBrowserBusyH(){return '<div class="mn"><div class="pane" role="status" aria-live="polite"><h2>'+esc(SB.busy)+'</h2><p>Waiting for browser storage. Do not close this tab.</p></div></div>'}
 function saveBrowserStatusH(){const problems=Object.entries(SB.errors),pending=SB.pending;
  return '<div class="c" role="'+(problems.length?"alert":"status")+'" style="margin:8px 12px"><small>Large-career storage preview · IndexedDB'+(pending?" · "+pending+" save"+(pending===1?"":"s")+" pending":" · No pending writes")+'</small>'+problems.map(([k,m])=>'<p><b>'+esc(k==="A"?"Autosave":"Slot "+k)+':</b> '+esc(m)+'</p>').join("")+(problems.length&&G?'<button class="s" onclick="exportSave()">Export current career</button>':'')+'</div>'}

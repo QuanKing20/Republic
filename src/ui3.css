@@ -405,5 +405,15 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .nation-map-legend .home-key{background:none;border:2px solid #fff}
 .nation-map-caption{font-size:12px;line-height:1.5}
 @media(max-width:480px){.case .decision-heading{flex-wrap:wrap}.case .decision-heading small{text-align:left}.case .dec{padding:12px}}
+
+/* Compact dossier layout: explicit tracks prevent legacy flex wrapping. */
+.shell .dossier-ribbon{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2.7fr) auto;gap:12px;padding:8px 16px;align-items:center}
+.shell .dossier-resources{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch;width:100%;min-width:0}
+.shell .dossier-group{display:contents}
+.shell .dossier-metric{min-width:0;padding:3px 8px;overflow-wrap:anywhere}
+.shell .dossier-guide{justify-self:end}
+@media(max-width:1100px){.shell .dossier-ribbon{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:7px 10px}.shell .dossier-resources{grid-column:1/-1;grid-row:2}.shell .dossier-guide{grid-column:2;grid-row:1}.shell .dossier-detail{display:none}.shell .dossier-metric{gap:2px;padding:3px 6px}.shell .dossier-value{font-size:18px}}
+@media(max-width:600px){.shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.shell .dossier-metric{padding:2px 5px}.shell .dossier-label{font-size:10px}.shell .dossier-value{font-size:17px}.shell .dossier-identity h2{font-size:17px}.shell .dossier-identity .pt.sq{width:34px;height:38px}.shell .dossier-ribbon{position:relative}}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}

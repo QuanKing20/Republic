@@ -35,10 +35,14 @@ async function portraitProof(page,screenshot,selector){
     assert.ok(ribbon.within&&ribbon.overflow<=1,JSON.stringify(ribbon));
     assert.ok(ribbon.metrics.every(m=>m.left>=-1&&m.right<=width+1&&m.tooltip),JSON.stringify(ribbon));
     assert.equal(ribbon.pips,ribbon.open);
+    const geometry=await page.evaluate(()=>{const r=document.querySelector(".dossier-ribbon"),m=[...r.querySelectorAll("[data-metric]")];return {height:r.getBoundingClientRect().height,rows:new Set(m.map(e=>Math.round(e.getBoundingClientRect().top))).size}});
+    assert.ok(geometry.rows<=(width>=1100?1:2),JSON.stringify(geometry));
+    assert.ok(geometry.height<=(width>=1100?120:205),JSON.stringify(geometry));
     await page.getByRole("button",{name:"Guide to this screen",exact:true}).click();
     await page.getByRole("dialog",{name:"How to Play"}).waitFor();
     await page.getByRole("dialog",{name:"How to Play"}).getByRole("button",{name:"Close",exact:true}).click();
     assert.equal(await page.evaluate(()=>saveText()),before,"ribbon guide mutated game state");
+    await page.evaluate(()=>{document.activeElement?.blur();window.tipHide?.()});await page.mouse.move(0,0);
     const header=page.locator(".command-office");await header.waitFor();
     await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
     const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}

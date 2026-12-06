@@ -134,7 +134,7 @@ test("diagnostic disp.render-pure fires when a screen mutates the game, and is q
 });
 test("diagnostic disp.header fires when the top bar disagrees with the state", () => {
   const g = healthy(); assert.deepEqual(ids(fire(g, "disp.header")), []);
-  g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML=a.innerHTML.replace(/Campaign Funds/g,'Campaign Funds $999999k Campaign Funds')}");
+  g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML=a.innerHTML.replace(/(data-metric=\"funds\"[^>]*>.*?class=\"dossier-value\">)[^<]+/s,'$1$999999k')}");
   assert.ok(fire(g, "disp.header").some(x => x.key === "funds"), "wrong funds on the top bar");
 });
 test("diagnostic disp.tokens fires on undefined text in a screen", () => {
