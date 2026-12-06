@@ -1,17 +1,17 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T16:13:25.205Z",
+  "observedAt": "2026-12-06T16:19:03.375Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 3511,
+    "freeRamMB": 4498,
     "load1": 0,
-    "cpuPct": 32
+    "cpuPct": 10
   },
   "sessions": {
-    "active": 3,
+    "active": 2,
     "total": 34,
     "reported": 10,
     "omitted": 24,
@@ -41,7 +41,7 @@
       "behind": 89,
       "pushed": false,
       "active": true,
-      "lastActivity": "2026-12-06T16:06:23.128Z",
+      "lastActivity": "2026-12-06T16:18:21.830Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
@@ -49,7 +49,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 34,
+        "ramMB": 35,
         "floor": true
       },
       "pullRequest": null
@@ -280,11 +280,11 @@
     {
       "label": "Freebuff-Differential",
       "agent": "Freebuff",
-      "branch": "freebuff/bill-reservoir",
+      "branch": "freebuff/candidate-quality",
       "detached": false,
       "revision": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
       "state": "available",
-      "changes": 5,
+      "changes": 64,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
@@ -295,7 +295,7 @@
       "behind": 0,
       "pushed": null,
       "active": true,
-      "lastActivity": "2026-12-06T16:13:15.503Z",
+      "lastActivity": "2026-12-06T16:19:08.680Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
@@ -325,7 +325,7 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": true,
+      "active": false,
       "lastActivity": "2026-12-06T15:59:41.970Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
