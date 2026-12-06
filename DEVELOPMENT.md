@@ -471,3 +471,16 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - Full suite 854/854, including two new tests (the whip round and its favor, and the obstruction record costing a
   leader the job) and a rewritten obstruction test that now asserts the player's standing is untouched.
 
+
+## Political intelligence integration onto alpha (2026-12-06)
+
+- Current alpha had none of the electoral-competition fixes: `recruitSeat`, `willRun`, `natTide` and `incHold` were missing
+  from `src/contest.js`, so a first-time candidate was still placed against whichever seat had the nearest lean. Ported the
+  electoral subset onto alpha (contest/campaign/candidacy/career) without the later legislative work; `mdVuln` already
+  existed there.
+- Same audit command on both trees: citizen strategies went from 5/12 and 4/15 elections (0 laws) to 10/12 and 11/14 (8
+  laws), with a State House seat on every strategist seed. The browser career on seed 12 now wins in 2030, is re-elected in
+  2032, loses the 2034 midterm and wins again in 2036, where alpha lost five straight races.
+- The shifted election sequence exposed BL-004 on alpha: a first-chamber floor amendment left the filed text unchanged, so a
+  second-chamber twin survived the companion rule. `afterPass` now compares the incoming bill's filing text as well.
+  Alpha suite 865 pass, 0 fail.

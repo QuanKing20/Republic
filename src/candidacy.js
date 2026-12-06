@@ -65,12 +65,16 @@ function viab(k){if(k=="seat"&&G.off<0&&G.me.cit&&!G.me.held){const o=oo(),al=oo
  const fr=items.map(i=>i.need>0?Math.min(1,Number(i.have)/i.need):i.ok?1:0),s=fr.length?fr.reduce((a,b)=>a+b,0)/fr.length:1;
  const lbl=s>=.9?"Strong contender":s>=.65?"Competitive":s>=.4?"Underdog":"Long shot";return{s,lbl,items:items.map((i,x)=>({...i,fr:fr[x]}))}}
 function filingOpen(){return NEXTY()>Y0()||G.n.q%4<1}
-function incOf(k,nx){const s=k=="seat"?(pch()?members(pch()).find(m=>m.P):G.off<0?G.leg.filter(m=>!m.P).sort((a,b)=>Math.abs(a.dl-G.me.dl)-Math.abs(b.dl-G.me.dl))[0]:null):k=="gov"?G.gov:k=="pres"?G.prs:raceSeat(k,nx);return s&&s.nm?s:null}
+// The seat this race will actually be run for: buildContest picks it with recruitSeat, so the screen must show the same
+// holder (an incumbent, or the member whose retirement leaves the seat open) rather than a different one.
+function incOf(k,nx){const s=k=="seat"?(pch()?members(pch()).find(m=>m.P):G.off<0?recruitSeat(G.me,nx):null):k=="gov"?G.gov:k=="pres"?G.prs:raceSeat(k,nx);return s&&s.nm?s:null}
 function fieldOf(k,nx){const C=G.camp;if(C&&C.k==k&&C.yr==nx&&!C.dead)return [...new Set([...C.hop.D,...C.hop.R,C.ind].filter(x=>x&&!x.P&&x!==G.me))];if(k!="gov"&&k!="pres")return[];const out=[];for(const p of["D","R"])for(const x of hopefuls(k,p,3,false))if(x!==G.me&&!out.includes(x))out.push(x);return out}
 // "seat" means the player's actual legislative office, not always the State House.
 function officeFor(k){if(k!="seat")return OFC[k];const c=pch(),key={SS:"ss",USH:"ush",USS:"uss"}[c];return key?OFC[key]:{...OFC.seat,t:c=="SH"?(G.home=="NE"?"Nebraska Legislature":"State House of Representatives"):OFC.seat.t}}
 function distOf(k,nx){const h=G.S[G.home];
- if(k=="seat")return G.me.dst&&G.me.dst.nm?`${G.me.dst.nm}, ${cdLean(G.me.dl||0)}`:"Your legislative district";
+ if(k=="seat"){const s=G.off<0&&!pch()?recruitSeat(G.me,nx):null,own=G.me.dst&&G.me.dst.nm;
+  if(s&&own&&Math.abs(s.dl-(G.me.dl||0))>=3)return`A district near yours (${cdLean(s.dl)}), in ${sn(G.home)}${willRun(s,"seat",nx,G.home)?", challenging the incumbent":"; the seat is open this cycle"}`;
+  return own?`${G.me.dst.nm}, ${cdLean(G.me.dl||0)}`:"Your legislative district"}
  if(k=="ss"||k=="ush"){const s=raceSeat(k,nx);return s?`A district near yours (${cdLean(s.dl)}), in ${sn(G.home)}`:"A district in "+sn(G.home)}
  if(k=="pres")return"The nation: 538 electoral votes";return`All of ${sn(G.home)} (${cdLean(h.lean)})`}
 function consequences(k){const nx=NEXTY(),o=[],c=pch(),C=G.camp,up=G.off>=0&&seatUp(G.off,nx),r=viab(k);
@@ -100,7 +104,8 @@ function candCard(k,nx){const a=avail(k,nx),lg=legal(k),v=viab(k),o=officeFor(k)
  return`<button class="k s cdc${sel?" on":""}" onclick="cdSel('${k}')" aria-pressed="${sel}" data-availability="${!a.ok?"off-cycle":!lg.ok?"ineligible":run?"running":"eligible"}"><b>${esc(o.t)}</b><span class="tag candidacy-status" style="color:${tag[1]}">${esc(tag[0])}</span><small class="m">${esc(calTerm(G.home,k)||o.term)} · ${esc(o.el)}</small>${!a.ok||!lg.ok?`<small class="candidacy-reason">${esc(!a.ok?a.why:sig?String(sig.have).replace(/ signatures?$/,"")+" of "+String(sig.need).replace(/ signatures?$/,"")+" signatures. Open this office to collect them.":lg.bar)}</small>`:""}</button>`}
 function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),inc=incOf(k,nx),fld=fieldOf(k,nx),X=G.exp&&G.exp.k==k&&G.exp.yr==nx?G.exp:null,open=filingOpen(),run=G.run==k;
  const ck=i=>`<div class="n"><small class="${i.ok?"up":"dn"}">${i.ok?"✓":"✗"}</small> ${esc(i.t)} <small class="m">${i.need?`${esc(String(i.have))} / ${esc(String(i.need))}`:esc(String(i.have))}${i.note?" — "+esc(i.note):""}</small></div>`;
- const who2=inc?`${inc===G.me?"You":esc(inc.nm)} ${inc===G.me?"":`<small class="m">(${esc(PN(inc.p))}${inc.yrs!=null?`, ${inc.yrs} year${inc.yrs==1?"":"s"} in office`:""})</small>`}`:`<small class="m">No sitting incumbent; ${k=="seat"?"the seat is open or contested":"an open race"}.</small>`;
+ const openSeat=!!(inc&&!inc.P&&k=="seat"&&!willRun(inc,"seat",nx,G.home));
+ const who2=inc?`${inc===G.me?"You":esc(inc.nm)} ${inc===G.me?"":`<small class="m">(${esc(PN(inc.p))}${inc.yrs!=null?`, ${inc.yrs} year${inc.yrs==1?"":"s"} in office`:""})</small>`}${openSeat?` <small class="m">· not seeking re-election, so the seat is open</small>`:""}`:`<small class="m">No sitting incumbent; ${k=="seat"?"the seat is open or contested":"an open race"}.</small>`;
  const nxy=calOn()&&!a.ok?calNext(k):null,dates=!a.ok&&nxy?`<div class="n"><b>Next election for this office:</b> ${esc(elDay(nxy))}</div>`:k=="seat"&&G.off>=0&&!a.ok?"":`<div class="n"><b>Filing:</b> ${filingOpen()?`open until the end of March ${nx}`:`<span class="dn">closed — it ended in March ${nx}</span>`}</div><div class="n"><b>Primary:</b> second quarter of ${nx} <small class="m">· Debates: third quarter</small></div><div class="n"><b>General election:</b> ${esc(elDay(nx))}</div>`;
  let act="";
  if(!a.ok)act=`<p class="m">${esc(a.why)} Nothing to declare for this office this cycle.</p>`;
