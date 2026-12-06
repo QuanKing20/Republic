@@ -567,3 +567,68 @@ the component measurement is the evidence; the tick effect is that component del
 OH/D/42 200 quarters identical at q20/60/100/140/200; OH/R/5 120 identical at q20/60/100/**120**; TX/D/271 120
 identical at q20/60/100; a q140 snapshot + 60 quarters identical at q160/q200. `npm test`: **765 / 765** (759 +
 6 gate tests + 2 projection-cache assertions added to `tests/perf-cache.test.js`).
+
+### 11.8 Follow-up: the next profile, and a Chrome pass on the current head
+
+**Where the remaining quarter time goes.** `node tools/perf-careers.js 400 OH D 42 20` on the head (`5b374b2`), 20-quarter
+windows, self time from the V8 profile:
+
+| Career age | Tick p50 | Top six entries (share of profiled window) |
+|---|---|---|
+| q20 | 53.9 ms | `V` 7.5 %, `beliefTerm` 5.7 %, `hn` 5.5 %, `stepS` 5.3 %, `cl` 5.0 %, vote wrapper 4.4 % |
+| q100 | 38.2 ms | `V` 7.5 %, `pjBase` 6.5 %, `beliefTerm` 5.9 %, `organize` 4.4 %, `proj` 3.6 %, `cl` 3.3 % |
+| q200 | 33.1 ms | `V` 6.6 %, `organize` 6.1 % (an election window), `pjBase` 6.0 %, `beliefTerm` 5.5 %, `ecStep` 4.0 %, `proj` 3.4 % |
+| q400 | 56.7 ms | `pjBase` 9.1 %, `proj` 6.0 %, `V` 4.6 %, `sched` 3.9 %, `stepS` 3.9 %, `hn` 3.1 % |
+
+No function reaches 10 %, and at q400 the top six are 30 % of the window: the rest is the long tail of the real simulation.
+The vote model is 4,152 calls a quarter and its bill summary hits the per-quarter cache (`bx` 4,172 calls, same share);
+`comebacks` — 62 % of a q400 tick before `7615eed` — appears in no top-six at any age. The hotspots the handoff named
+(`sched`, `comebacks`, `V`) are therefore finished as far as profiling can show; there is no remaining single-function win
+of the kind those two changes made.
+
+**Why the projection baseline's validation is not trimmed.** `pjBase` validating the cached baseline is now the largest
+single entry (9.1 % at q400). Measured composition of a q400 state (100 KB of JSON): `laws` **72 %** (law item records
+47 %), `hist` 8 %, `en` 8 %, `ec` 6 %, `jx` 4 %. Three cheaper signatures were considered and rejected:
+
+- skip `hist`/`it.out`, or compare only `laws` while inside one quarter — each of those fields is written by provisions
+  and steps the baseline replays, and a missed change freezes a stale projection into hearing testimony (`b.tst`), which
+  feeds `V()` and so the saved roll calls;
+- return only the three numbers `evidence()` reads — `A`'s full state is used by `drafting.js` (`rev(A)`), `econui.js`
+  and `tests/m8.test.js` (`A.ec.hh[0].disp`);
+- version counters bumped by each mutator — the cross-file protocol the earlier review already ruled unsafe, because
+  court rulings, budgets and orders change a state between hearings.
+
+The cost is ~1–2 ms inside a quarter whose simulation is 13–15 ms in Chrome, and it buys projections that cannot go stale.
+No code was changed this session.
+
+**Chrome pass (real Chrome 158, `file://`, 200 quarters, OH/D/42), cross-over design.** The first run of a pair is
+systematically slower here, so the two trees alternate which runs first (order: base, head, base, head, head, base, head,
+base). Base is a worktree of `7615eed`; head is `5b374b2`. The machine changed regime midway (a quiet window opened),
+so both regimes are listed rather than averaged into one misleading number:
+
+| Run | Tree | Tick p50 | Quarter p50 | Autosave p50 | `render` p50 |
+|---|---|---|---|---|---|
+| 1 | base | 24.8 ms | 214.5 ms | 149.1 ms | 34.1 ms |
+| 2 | head | 23.4 ms | 189.5 ms | 133.9 ms | 29.2 ms |
+| 3 | base | 24.7 ms | 206.4 ms | 148.2 ms | 31.2 ms |
+| 4 | head | 23.0 ms | 194.2 ms | 142.5 ms | 28.5 ms |
+| 5 | head | 14.8 ms | 131.0 ms | 93.7 ms | 19.0 ms |
+| 6 | base | 13.1 ms | 118.6 ms | 86.8 ms | 17.6 ms |
+| 7 | head | 13.2 ms | 117.3 ms | 85.8 ms | 17.7 ms |
+| 8 | base | 13.3 ms | 115.0 ms | 85.2 ms | 17.3 ms |
+
+All eight runs: 0 page errors, 6,046 KB save at q200, 3,847 DOM nodes, 91.7 MB heap — identical between trees, as expected
+for a change that touches no saved field. **Noise calibration:** autosave and `render` were not touched by either commit,
+yet they moved 149 → 85 ms with the machine regime and up to 6 % between arms. The projection cache removes ~2.5 ms from a
+~117 ms quarter (2 %), below that floor: the head is ahead in the two runs where it ran second and behind or level when it
+ran first, which is the order effect itself. The honest statement is the one 11.3 made: the quiet-window head figures
+(p50 117–131 ms, `tick` 13.2–14.8 ms, autosave 85–94 ms, `render` 17.3–19.0 ms) reproduce the post-change column exactly, so
+the current head is at parity in the browser and the cache's gain lives where it was measured — in the Node component
+profile of 11.7.
+
+**Gate evidence on the head.** `node tools/perf-hash.js 120 OH R 5` → `ok`, checkpoints 20/60/100/120, 0 action errors,
+`problems: []`, exit 0. `node tools/perf-hash.js 200 OH D 42` → `ok`, checkpoints 20/60/100/140/200, exit 0.
+
+**Still pending.** PR #51 (storage / long careers) is still open, so the post-merge re-verification cannot run. When it
+lands, on the merged tree: `npm test`, `node tools/perf-hash.js 120 OH R 5`, `node tools/perf-browser.js 200 OH D 42`;
+both branches touch `src/office.js`.

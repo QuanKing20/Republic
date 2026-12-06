@@ -443,3 +443,13 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
   interleaved old-vs-new arm is described in report §11.7.
 - No Workers/WASM proposed: the cost is ordered cloning and replay inside one turn, and no numeric kernel here is
   large enough to pay a WASM boundary.
+- **Next profile (no code change).** At q400 no function reaches 10 %: `pjBase` 9.1 %, `proj` 6.0 %, `V` 4.6 %, `sched`
+  3.9 %, `stepS` 3.9 %, `hn` 3.1 %; `comebacks` no longer appears at any age. The largest entry is the projection
+  cache's own exact validation, and the three cheaper signatures (skip `hist`, compare only `laws`, version counters)
+  would each let a stale projection into hearing testimony that feeds `V()` and the saved roll calls, so it stays.
+- **Chrome cross-over pass (200 quarters, OH/D/42).** Eight runs alternating which tree goes first (`7615eed` worktree vs
+  head): the first run of a pair is slower, and the machine changed regime midway, so the two trees are reported per
+  window, not pooled. Quiet-window head: `tick` 13.2–14.8 ms p50, quarter 117–131 ms, autosave 85–94 ms, `render`
+  17.3–19.0 ms — the same as §11.3's post-change column; untouched `render` still moved 6 % between arms, so the
+  cache's ~2 % gain is below the browser's noise floor. Gate on the head: OH/R/5 120 quarters and OH/D/42 200 quarters
+  both `ok` with every checkpoint present. PR #51 is still open, so post-merge re-verification is pending.
