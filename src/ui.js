@@ -81,10 +81,10 @@ function dossierRibbonH(ap){
  <div class="chips dossier-resources">
  ${ribbonMetric(job?"appr":"nid",job?"Job approval":"Name recognition",rating+"%",job?"Public job rating":"Voters who know you",meter)}
  ${ribbonMetric("slots","Quarter schedule",open+" / "+mx,"Actions available",slots)}
- <div class="dossier-group" aria-label="Office resources">
- ${ribbonMetric("bud","Office budget","$"+Math.round(G.bud||0)+"k",job?"Public office funds":"No office held")}
- ${ribbonMetric("staff","Office staff",String(G.stf||0),job?"Staff on payroll":"No office payroll")}
- </div>
+ ${job?`<div class="dossier-group" aria-label="Office resources">
+ ${ribbonMetric("bud","Office budget","$"+Math.round(G.bud||0)+"k","Public office funds")}
+ ${ribbonMetric("staff","Office staff",String(G.stf||0),"Staff on payroll")}
+ </div>`:""}
  ${ribbonMetric("funds","Campaign funds","$"+Math.round(G.cash)+"k","Campaign cash on hand")}
  </div><button class="s dossier-guide" onclick="openGuide()" data-t="Open the guide to this screen. Shortcut: H" aria-label="Guide to this screen">${ic("help",18)}<span>Guide</span></button></header>`;
 }

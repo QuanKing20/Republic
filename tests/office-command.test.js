@@ -141,6 +141,10 @@ test("constituent casework requires an office to do it", () => {
   const f = begin(); asFormer(f);
   f.run("G.con.push({id:777,nm:'Test Writer',town:'Dayton',job:'nurse',iss:'edu',mood:0});post('con',{key:'c777',cid:777,t:'Letter from Test Writer',body:'x',dl:3,opts:[{id:'pledge',l:'Pledge'},{id:'help',l:'Have your office take their case'},{id:'ign',l:'Don’t reply'}]})");
   const before = f.run("G.con.find(c=>c.id==777).mood"), pubs = f.run("G.pub.filter(e=>e.k=='service').length");
+  const desk = f.run("vOf()");
+  assert.doesNotMatch(desk, /Have your office take their case/, "a former official is not offered an office they do not have");
+  assert.match(desk, /Letter from Test Writer/, "the letter itself is still on the desk");
+  assert.match(desk, />Pledge</, "the pledge they can still make stays");
   const id = f.run("G.inbox.find(i=>i.k=='con').id");
   f.run(`inboxAct(${id},'help')`);
   assert.equal(f.run("G.con.find(c=>c.id==777).mood"), before, "no casework credit without an office");
@@ -157,4 +161,22 @@ test("the rail badge and the desk show the same number", () => {
   assert.ok(W >= 1, "work is waiting");
   assert.ok(h.includes('class="nb">' + W + "<"), "the Office tab badge matches the desk total");
   assert.ok(!h.includes('class="nb">' + (W + 1) + "<"), "no second count");
+});
+
+test("the shell shows no office money to someone who holds no office", () => {
+  const citizen = begin("citizen");
+  const ch = citizen.run("dossierRibbonH(0)");
+  assert.doesNotMatch(ch, /data-metric="bud"|data-metric="staff"/, "a citizen has no office payroll");
+  assert.doesNotMatch(ch, /No office held|No office payroll/, "no empty office slot pretending to be a resource");
+
+  const former = begin(); asFormer(former);
+  former.run("G.bud=16;G.stf=2"); // a defeated incumbent may still carry the figures until the next quarter
+  const fh = former.run("dossierRibbonH(0)");
+  assert.doesNotMatch(fh, /Office budget|Office staff|\$16k/, "leftover figures are not shown as current resources");
+  assert.match(fh, /Name recognition/, "the ribbon still reports what is real: recognition and cash");
+  assert.match(fh, /data-metric="funds"/, "campaign funds remain");
+
+  const member = begin();
+  const mh = member.run("dossierRibbonH(0)");
+  assert.match(mh, /data-metric="bud"/); assert.match(mh, /data-metric="staff"/, "sitting members still see their office resources");
 });
