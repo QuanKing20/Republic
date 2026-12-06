@@ -103,6 +103,18 @@ test("perf: regressions are flagged on the same machine only, with a tolerance",
   assert.ok(PF.calibrate(1).ms > 0);
 });
 
+test("perf: a strategy that throws during a measured career is counted and reported, not swallowed", { timeout: 60000 }, () => {
+  const PF = L("perf"), { STRATEGIES } = require("../tools/qa/play/strategies");
+  STRATEGIES.__qaThrows = { start: "office", quarter(b, i) { if (i < 2) throw new Error("boom in quarter " + i + "\nsecond line"); } };
+  try {
+    const r = PF.measure({ strategy: "__qaThrows", st: "OH", pt: "D", sd: 7, quarters: 3 });
+    assert.equal(r.quarters, 3, "the three quarters were still played"); assert.equal(r.strategyErrors, 2, "two quarters threw"); assert.equal(r.firstStrategyError, "boom in quarter 0", "first line of the first message");
+    const sum = PF.summarize([r], { ms: 150 }); assert.equal(sum.strategyErrors, 2); assert.equal(sum.scenarios[0].errors, 2);
+    const f = PF.regressions(sum, [], "m1"); assert.equal(f.length, 1); assert.equal(f[0].key, "strategy-error:__qaThrows/OH"); assert.match(f[0].actual, /2 quarter\(s\).*boom in quarter 0/);
+    const clean = PF.measure({ strategy: "__qaClean", st: "OH", pt: "D", sd: 7, quarters: 2 }); assert.equal(clean.strategyErrors, 0); assert.equal(PF.regressions(PF.summarize([clean], { ms: 150 }), [], "m1").length, 0, "a clean career raises nothing");
+  } finally { delete STRATEGIES.__qaThrows; }
+});
+
 test("witness: a fix is VERIFIED only when enough suitable careers ran clean", () => {
   const W = L("witness"), known = [{ id: "BL-029", check: "disp.render-pure" }, { id: "BL-013", check: "gui.dialog" }], run = (strategy, q) => ({ spec: { strategy }, metrics: { quarters: q }, controlled: false });
   const rep = (hit, mode) => ({ mode: mode || "full", coverage: [], backlog: [{ id: "BL-029", check: "disp.render-pure", occurrences: hit }, { id: "BL-013", check: "gui.dialog", occurrences: 0 }] });

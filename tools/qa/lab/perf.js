@@ -26,16 +26,16 @@ function measure(spec) {
   const S = STRATEGIES[spec.strategy] || { start: "office", quarter() { } }, Q = spec.quarters || 40;
   const bot = new Bot({ st: spec.st || "OH", pt: spec.pt || "D", sd: spec.sd || 1, start: S.start, se: S.se || "comp", ...(S.age ? { age: S.age } : {}) }, { label: "perf", controlled: S.controlled });
   if (S.setup) S.setup(bot); if (global.gc) global.gc();
-  const m0 = process.memoryUsage(), ticks = [], state = [], prof = spec.profile ? startProfile() : null, t0 = process.hrtime.bigint();
+  let sErr = 0, sFirst = ""; const m0 = process.memoryUsage(), ticks = [], state = [], prof = spec.profile ? startProfile() : null, t0 = process.hrtime.bigint();
   for (let i = 0; i < Q && !bot.crashed; i++) {
-    try { S.quarter && S.quarter(bot, i); } catch (e) { }
+    try { S.quarter && S.quarter(bot, i); } catch (e) { sErr++; if (!sFirst) sFirst = String(e && e.message).split("\n")[0].slice(0, 120); } // a strategy that throws changes what is being measured: count it, never hide it
     const a = process.hrtime.bigint(); bot.call("tick", "tick(1)"); ticks.push(Number(process.hrtime.bigint() - a) / 1e6);
     if (i % 10 === 9 || i === Q - 1) { try { state.push({ q: i + 1, kb: Math.round(bot.g.run("JSON.stringify(G)").length / 1024) }); } catch (e) { } }
   }
   const wall = Number(process.hrtime.bigint() - t0) / 1e6, top = stopProfile(prof), m1 = process.memoryUsage();
   const n = ticks.length, stateKB = state.length ? state[state.length - 1].kb : 0;
   return { spec, quarters: n, wallMs: Math.round(wall), qps: +(n / (wall / 1000)).toFixed(2), tickMs: { p50: +pct(ticks, .5).toFixed(1), p95: +pct(ticks, .95).toFixed(1), max: +Math.max(0, ...ticks).toFixed(1), first10: +(ticks.slice(0, 10).reduce((a, b) => a + b, 0) / Math.max(1, Math.min(10, n))).toFixed(1), last10: +(ticks.slice(-10).reduce((a, b) => a + b, 0) / Math.max(1, Math.min(10, n))).toFixed(1) },
-    heapMB: +(m1.heapUsed / 2 ** 20).toFixed(0), heapGrowthMB: +((m1.heapUsed - m0.heapUsed) / 2 ** 20).toFixed(0), rssMB: +(m1.rss / 2 ** 20).toFixed(0), stateKB, stateCurve: state, top, crashed: !!bot.crashed };
+    heapMB: +(m1.heapUsed / 2 ** 20).toFixed(0), heapGrowthMB: +((m1.heapUsed - m0.heapUsed) / 2 ** 20).toFixed(0), rssMB: +(m1.rss / 2 ** 20).toFixed(0), stateKB, stateCurve: state, top, crashed: !!bot.crashed, strategyErrors: sErr, firstStrategyError: sFirst };
 }
 /** scenarios chosen to exercise different engines: world only, legislature, executive, campaigns */
 const SCENARIOS = [{ strategy: "idle", st: "OH", pt: "D", sd: 901, quarters: 60 }, { strategy: "legislator", st: "TX", pt: "R", sd: 902, quarters: 40 }, { strategy: "statesman", st: "CA", pt: "R", sd: 903, quarters: 40 }, { strategy: "president", st: "VT", pt: "D", sd: 904, quarters: 30 }];
@@ -43,7 +43,7 @@ const SCENARIOS = [{ strategy: "idle", st: "OH", pt: "D", sd: 901, quarters: 60 
 function summarize(list, cal) {
   const ok = list.filter(x => !x.crashed && x.quarters), qs = ok.reduce((a, x) => a + x.quarters, 0), ms = ok.reduce((a, x) => a + x.wallMs, 0), qps = qs / (ms / 1000 || 1);
   const worst = ok.reduce((a, x) => Math.max(a, x.tickMs.p95), 0), heap = ok.reduce((a, x) => Math.max(a, x.heapMB), 0);
-  return { qps: +qps.toFixed(2), norm: +(qps * (cal.ms / 50)).toFixed(2), p95: +worst.toFixed(1), heapMB: heap, rssMB: ok.reduce((a, x) => Math.max(a, x.rssMB), 0), calMs: cal.ms, cores: os.cpus().length, quarters: qs, score: +(qps * (cal.ms / 50)).toFixed(2), scenarios: ok.map(x => ({ s: `${x.spec.strategy}/${x.spec.st}`, qps: x.qps, p95: x.tickMs.p95, stateKB: x.stateKB, growth: x.tickMs.first10 ? +(x.tickMs.last10 / x.tickMs.first10).toFixed(2) : 1 })) };
+  return { qps: +qps.toFixed(2), norm: +(qps * (cal.ms / 50)).toFixed(2), p95: +worst.toFixed(1), heapMB: heap, rssMB: ok.reduce((a, x) => Math.max(a, x.rssMB), 0), calMs: cal.ms, cores: os.cpus().length, quarters: qs, score: +(qps * (cal.ms / 50)).toFixed(2), strategyErrors: ok.reduce((a, x) => a + (x.strategyErrors || 0), 0), scenarios: ok.map(x => ({ s: `${x.spec.strategy}/${x.spec.st}`, errors: x.strategyErrors || 0, first: x.firstStrategyError || "", qps: x.qps, p95: x.tickMs.p95, stateKB: x.stateKB, growth: x.tickMs.first10 ? +(x.tickMs.last10 / x.tickMs.first10).toFixed(2) : 1 })) };
 }
 /** find regressions against earlier runs of the SAME machine (raw) and any machine (normalized). Returns findings in the diagnostic format. */
 function regressions(cur, hist, machineId, opt = {}) {
@@ -54,6 +54,7 @@ function regressions(cur, hist, machineId, opt = {}) {
     if (cur.norm < bn * (1 - tol)) out.push(mk("throughput", "medium", "Simulation throughput regressed", `throughput ${cur.norm} (benchmark-normalized) is ${Math.round((1 - cur.norm / bn) * 100)}% below the median ${bn} of the last ${same.length} runs on this machine (raw ${cur.qps} vs ${bq} quarters/s).`));
     if (cur.p95 > bp * (1 + 2 * tol) && cur.p95 > 40) out.push(mk("tick-latency", "medium", "Slow quarters got slower", `95th-percentile quarter time ${cur.p95} ms vs a median of ${bp} ms before.`));
   }
+  for (const s of cur.scenarios) if (s.errors > 0) out.push(mk("strategy-error:" + s.s, "medium", "A measured career threw in its strategy", `${s.s}: ${s.errors} quarter(s) of the strategy threw (first: ${s.first}); the timing describes a different career than the one named.`));
   for (const s of cur.scenarios) if (s.growth > 3 && s.qps > 0) out.push(mk("slowdown:" + s.s, "low", "A career gets slower as it ages", `${s.s}: the last 10 quarters take ${s.growth}x as long as the first 10 (state growth: ${s.stateKB} KB). Long careers may become impractical.`));
   return out;
 }
