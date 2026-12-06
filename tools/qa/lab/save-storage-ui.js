@@ -47,6 +47,22 @@ function compare(label,a,b){
   assert.equal(saved.q,160);assert.equal(saved.source,"indexeddb");
   compare("autosave vs manual save at q160",saved.a,saved.b);
   compare("manual save vs current rendered state",saved.b,saved.live);
+  if(WORKER){
+   const timings=await p.evaluate(async()=>{
+    const result=[];
+    for(const worker of [false,true,true,false,false,true]){
+     history.replaceState(null,"","?storage=idb"+(worker?"&saveworker=1":""));
+     const t=performance.now(),pending=sv("2",1),dispatchMs=performance.now()-t;
+     const ok=await pending;result.push({worker,dispatchMs,durableMs:performance.now()-t,ok});
+    }
+    return result;
+   });
+   assert.ok(timings.every(t=>t.ok));compare("worker and direct commit at identical state",saved.live,await p.evaluate(async()=> (await SB.store.read("2")).text));
+   console.log("STORAGE TIMING (hosted, interleaved; no CI speed threshold):",JSON.stringify(timings));
+   assert.equal(await p.evaluate(async()=>{const p=sv("A",1);if(!SBWorker)throw Error("Worker not created");saveWorkerReset(SBWorker,Error("controlled worker failure"));return p}),false);
+   compare("worker failure retained committed save",saved.a,await p.evaluate(async()=> (await SB.store.read("A")).text));
+   assert.equal(await p.evaluate(()=>sv("A",1)),true,"worker can restart after failure");
+  }
   await p.evaluate(()=>{tick(1);if(G.en)G.en.seen=1;globalThis.__savePut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw Error("controlled failed write")}});
   assert.equal(await p.evaluate(()=>sv("A",1)),false);
   assert.match(await p.locator('[role="alert"]').first().innerText(),/Save failed/);
