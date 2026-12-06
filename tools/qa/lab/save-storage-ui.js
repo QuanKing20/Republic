@@ -2,7 +2,8 @@
 // Test the actual opt-in UI, not merely the detached storage adapter.
 const assert=require("node:assert/strict"),fs=require("node:fs"),os=require("node:os"),path=require("node:path"),{pathToFileURL}=require("node:url");
 const {chromium}=require("playwright"),{newGame}=require("../../../tests/harness");
-const ROOT=path.resolve(__dirname,"../../.."),URL=pathToFileURL(path.join(ROOT,"index.html")).href;
+const ROOT=path.resolve(__dirname,"../../.."),WORKER=process.argv.includes("--worker");let URL=pathToFileURL(path.join(ROOT,"index.html")).href;
+async function host(){const server=require("node:http").createServer((req,res)=>{try{const u=new globalThis.URL(req.url,"http://localhost"),f=path.resolve(ROOT,"."+decodeURIComponent(u.pathname));if(!f.startsWith(ROOT+path.sep)||!fs.statSync(f).isFile()){res.writeHead(404).end();return}const types={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".png":"image/png",".webp":"image/webp",".svg":"image/svg+xml"};res.setHeader("Content-Type",types[path.extname(f)]||"application/octet-stream");fs.createReadStream(f).pipe(res)}catch(e){res.writeHead(404).end()}});await new Promise((ok,no)=>{server.once("error",no);server.listen(0,"127.0.0.1",ok)});URL="http://127.0.0.1:"+server.address().port+"/index.html";return server;}
 // A multi-megabyte equality failure must identify the changed fields rather than dump the save.
 function compare(label,a,b){
  if(a===b){console.log("STORAGE EXACT:",label,a.length);return}
@@ -16,10 +17,11 @@ function compare(label,a,b){
  const g=newGame("OH","D",42);g.run("render=function(){}");for(let i=0;i<8;i++)g.run("tick(1)");
  const old=g.run("saveText()");for(let i=8;i<160;i++)g.run("tick(1)");const large=g.run("saveText()");
  assert.ok(large.length>5*1024*1024,"long career must exceed ordinary localStorage capacity");
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-storage-ui-"));let ctx;const errors=[];
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"republic-storage-ui-"));let ctx,server;const errors=[];
  const start=async()=>{ctx=await chromium.launchPersistentContext(dir,{headless:true,args:["--no-sandbox"]});const p=ctx.pages()[0]||await ctx.newPage();p.on("pageerror",e=>errors.push(e.message));return p};
- const boot=async p=>{await p.goto(URL+"?storage=idb");await p.waitForFunction(()=>SB.ready&&!SB.busy)};
+ const boot=async p=>{await p.goto(URL+"?storage=idb"+(WORKER?"&saveworker=1":""));await p.waitForFunction(()=>SB.ready&&!SB.busy)};
  try{
+  if(WORKER)server=await host();
   let p=await start();await p.goto(URL);
   await p.evaluate(old=>{localStorage.setItem("rps1",old);localStorage.removeItem("rpm1")},old);
   // Ordinary storage and packed legacy fallback must both work, not just IDB.
@@ -39,11 +41,28 @@ function compare(label,a,b){
   // The separate election browser tests exercise the live animated overlay.
   await p.evaluate(()=>{if(G.en)G.en.seen=1;MN.on=0;render()});
   assert.equal(await p.evaluate(()=>sv("A",1)),true);
+  if(WORKER)assert.equal(await p.evaluate(()=>saveWorkerEnabled()&&!!SBWorker&&SBWorkerId>0),true,"hosted worker must actually be used");
   assert.equal(await p.evaluate(()=>sv("2",0)),true);
   const saved=await p.evaluate(async()=>{const a=await SB.store.read("A"),b=await SB.store.read("2");return {a:a.text,b:b.text,live:saveText(),q:JSON.parse(a.text).G.n.q,source:a.source}});
   assert.equal(saved.q,160);assert.equal(saved.source,"indexeddb");
   compare("autosave vs manual save at q160",saved.a,saved.b);
   compare("manual save vs current rendered state",saved.b,saved.live);
+  if(WORKER){
+   const timings=await p.evaluate(async()=>{
+    const result=[];
+    for(const worker of [false,true,true,false,false,true]){
+     history.replaceState(null,"","?storage=idb"+(worker?"&saveworker=1":""));
+     const t=performance.now(),pending=sv("2",1),dispatchMs=performance.now()-t;
+     const ok=await pending;result.push({worker,dispatchMs,durableMs:performance.now()-t,ok});
+    }
+    return result;
+   });
+   assert.ok(timings.every(t=>t.ok));compare("worker and direct commit at identical state",saved.live,await p.evaluate(async()=> (await SB.store.read("2")).text));
+   console.log("STORAGE TIMING (hosted, interleaved; no CI speed threshold):",JSON.stringify(timings));
+   assert.equal(await p.evaluate(async()=>{const p=sv("A",1);if(!SBWorker)throw Error("Worker not created");saveWorkerReset(SBWorker,Error("controlled worker failure"));return p}),false);
+   compare("worker failure retained committed save",saved.a,await p.evaluate(async()=> (await SB.store.read("A")).text));
+   assert.equal(await p.evaluate(()=>sv("A",1)),true,"worker can restart after failure");
+  }
   await p.evaluate(()=>{tick(1);if(G.en)G.en.seen=1;globalThis.__savePut=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw Error("controlled failed write")}});
   assert.equal(await p.evaluate(()=>sv("A",1)),false);
   assert.match(await p.locator('[role="alert"]').first().innerText(),/Save failed/);
@@ -74,5 +93,5 @@ function compare(label,a,b){
   const m=await p.evaluate(()=>({quarter:G.n.q,people:Object.keys(G.pool||{}).length,slots:["A","1","2","3"].map(k=>!!slotMeta(k)),pending:SB.pending}));
   assert.deepEqual(m.slots,[true,true,true,false]);assert.equal(m.pending,0);assert.deepEqual(errors,[]);
   console.log("STORAGE UI:",JSON.stringify({chars:large.length,...m,legacyPreserved:true,failedQuitPreserved:true,queuedWrites:true,exactRestart:true}));
- }finally{if(ctx)await ctx.close();fs.rmSync(dir,{recursive:true,force:true})}
+ }finally{if(ctx)await ctx.close();if(server)await new Promise(ok=>server.close(ok));fs.rmSync(dir,{recursive:true,force:true})}
 })().catch(e=>{console.error(e);process.exitCode=1});
