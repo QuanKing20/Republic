@@ -21,7 +21,8 @@ const configurations = [
 const examples = new Set(["Office", "Elections", "Legislature", "Draft", "Economy", "News"]);
 
 async function inspect(page) {
-  return page.evaluate(() => {
+  return page.evaluate(async () => {
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const view = document.querySelector("main.view"), scene = view.querySelector(":scope > .scene");
     const caption = scene?.querySelector(".cap");
     const title = caption?.querySelector("h2") ?? view.querySelector("h1,h2,h3");

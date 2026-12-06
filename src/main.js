@@ -11,3 +11,15 @@ window.addEventListener("resize",stApply);
  document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-t]");if(el)show(el)});document.addEventListener("focusout",hide);
  document.addEventListener("keydown",e=>{if(e.key=="Escape")hide()});window.addEventListener("scroll",hide,true);window.addEventListener("resize",hide);document.addEventListener("click",()=>{if(cur&&!document.body.contains(cur))hide()});
  window.tipHide=hide})();
+
+
+// The fixed quarter bar must leave enough room for content and keyboard focus,
+// including when fonts, text settings, or the calendar make it wrap.
+if (typeof ResizeObserver === "function") {
+ const bar=$("bar"), style=document.documentElement.style;
+ const commandSpace=new ResizeObserver(()=>{
+  style.setProperty("--interface-command-height",bar.offsetHeight+"px");
+  style.setProperty("--interface-command-viewport-height",Math.ceil(bar.getBoundingClientRect().height)+"px");
+ });
+ commandSpace.observe(bar,{box:"border-box"});
+}
