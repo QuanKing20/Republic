@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:44:36.591Z",
+  "observedAt": "2026-12-06T11:44:41.506Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3662
+    "freeMiB": 3684
   },
   "diskFreeMiB": 1263211,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1329,
-      "utilizationPercent": 0
+      "usedMiB": 1328,
+      "utilizationPercent": 1
     }
   ],
   "comfy": {
@@ -116,7 +116,12 @@
     "state": "unavailable"
   },
   "repair": null,
-  "artPlan": null,
+  "artPlan": {
+    "state": "complete",
+    "missing": 11,
+    "existing": 0,
+    "unplanned": 0
+  },
   "agentVersion": 2,
   "jobs": [
     {
@@ -124,9 +129,24 @@
       "action": "prepare-artwork",
       "state": "failed",
       "error": "workspace-dirty"
+    },
+    {
+      "id": "local-1796557480536",
+      "action": "art-plan",
+      "state": "complete",
+      "error": null
     }
   ],
-  "lastResult": null,
+  "lastResult": {
+    "state": "complete",
+    "error": null,
+    "artPlan": {
+      "state": "complete",
+      "missing": 11,
+      "existing": 0,
+      "unplanned": 0
+    }
+  },
   "remote": {
     "state": "available",
     "request": null
