@@ -33,6 +33,8 @@ The owner has NO programming experience and a Claude Pro budget only. Act indepe
 - Run `node tools/playtest.js` (Playwright) after UI changes and look at `screenshots/`.
 
 ## Design philosophy (permanent; applies to every milestone)
+
+Use the [interface design standard](docs/INTERFACE-DESIGN.md) for player-facing layout, controls, and browser evidence.
 Republic must be a genuinely enjoyable, immersive, polished game — not a pile of simulation systems or a technical demo. StateOS is a gameplay reference: keep its accessibility and engaging political-career feel while greatly expanding depth, realism, freedom and presentation.
 - Every mechanic must serve a meaningful gameplay purpose.
 - Avoid: arbitrary numerical bonuses; repetitive button clicking; shallow mechanics disguised as complex systems; generic AI-looking interfaces; meaningless political decisions; repetitive dialogue and news; features that exist only to raise the feature count; artificial progression that guarantees player success.

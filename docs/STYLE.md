@@ -1,5 +1,7 @@
 # Republic style guide
 
+For layout, visual hierarchy, shared styles, and browser verification, see the [interface design standard](INTERFACE-DESIGN.md).
+
 All player-facing text follows this guide. American English throughout (color, labor, defense, program, judgment).
 
 ## Voice
