@@ -1,0 +1,533 @@
+{
+ "packet": "claude-qa-0086",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "024",
+ "decisions": [
+  {
+   "key": "6f950e74d1d85bb1e61bcacaf9d39db0261c003fe15503ea91d2bd5dd99ec129",
+   "body": "6831a6d32babe2f703c31d1777929f93b25874b29c54c3935780110720b4124a",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function healthy(seed = 21) { let h = HEALTHY.get(seed); if (!h) { con… - the shared healthy world: simulates 14 quarters once per seed, then gives every later request a brand-new game context with that world's saved state and random stream restored (fast, deterministic, and no test can leak a declaration into another)."
+  },
+  {
+   "key": "77c047f32e46e8639c4d1f216c588a6d63aa77ac619577c6610860f5d9f4bb78",
+   "body": "9ebce08c01e491bd7df538e36a685a41102545aedfb6f065222d0e43e63158b5",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.map(x => x.check + \":\" + x.key) - check:key labels of findings, for readable assertion messages."
+  },
+  {
+   "key": "c4375b7b31176c68a6ce15df83afb06777bf7aaaf66ef4c26190422708cbb27b",
+   "body": "938a63fc60a71a0543db3b46ea42656ca0b447ec442c8a14835e6a4f46358cd6",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.check + \":\" + x.key - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "9bc82d1fe3d7c444aa017ee21ae3a484f84a4b446d6f97b2d91c4998368e90c1",
+   "body": "1572eda02c72447d57221311eda08262a7d88aceaee290767f7bd017a43a2f39",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "improvement",
+   "evidence": "(g, only) => D.sweep(g, { cfg: { test: 1 }, q: 14, only: Array.isArray… - runs the named diagnostic(s) on a game and returns its findings; now also records each check that reported anything (the 'every check has fired' test reads that set).",
+   "nextAction": "None: fire() records every check that reported a finding, and the final test of the file fails for any registered check that never did (checked by deleting one expectFires).",
+   "status": "fixed"
+  },
+  {
+   "key": "ccb4f8008ece7987025d7fda729a43e8cc6dd6e750890178bad46853dc4b9e6e",
+   "body": "9e72beb53d2a1984e58f235efca775cfe9e8eaf26e640491081c1be30544cac8",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function expectFires(name, id, mutate, keyPart) { test(`diagnostic ${i… - the standard test of a diagnostic: it must be silent on a healthy game, report the injected defect, and (when a key part is given) name it; registered under 'diagnostic <id> fires on: <defect>'."
+  },
+  {
+   "key": "cfc34044f4c646690a75bb7aca8bdf6a817d89613dabc38cd4ee325a91c9029b",
+   "body": "96ac1d976c95e864e6381fbe21b7071af2c6ea5f62bd6b00e822fe278c80dcae",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = healthy(); assert.deepEqual(ids(fire(g, id)), [], `$… - a named diagnostic test: quiet on the healthy game (asserted first), then one injected defect that must be reported, with the key or text checked where the test names one."
+  },
+  {
+   "key": "23e688539e14a8a9ae98c6e474cefc53b6ae7ac66b6bd01a0f06ad9376128f32",
+   "body": "2c7fe2f0155c49c06b74907a4c957d1c892b079e5d6bbbe320a48c3b53bf39d8",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.check === id - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "f4d753713d05bcd10d671ff76f49dceae89bfa7e0315578b747fea0e8ca3d932",
+   "body": "59a97b74858071982f416a9de47edb06157f2e8177822b70b55c505fc33ee9cf",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.key.includes(keyPart) || x.actual.includes(keyPart) - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "80722b7cdde1d1df6f6f6ab7ee7c839800c84d110de554d87edcfdea5a29be5c",
+   "body": "67d8dc16c4b07d29f2a9652899fa085837acbc18833581b9948dfbb1ca140e71",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.ct.sc.F.pop()\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "dfd026b96fda234a239263600ef1394e877b4359dd4c04758c874c5f4db08bb6",
+   "body": "faeec1f2ddb624bb7db27bc7790a8240ebb39b3524b12bee16aac78ca1ae8df4",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.ct.sc.S[0]=G.ct.sc.F[0]\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "bae55a9798adbcfb62369d871c81d506e2cdd88ea5596b50e5a043bd6ad7c3e9",
+   "body": "b58fb304469cf20d8754562b88c95415dc200c29616f2cb680be9ba059140964",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.ct.sc.F[2]=null;G.ct.vac=[]\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "e5809821599dbbfac156482126ca94dc0aedf400d404baae511269eb4537315d",
+   "body": "bd7de1f5aa32354286e7a10e10bd82a71cc2652577dda3d98ee81713170dc640",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"(()=>{const j=who(G.ct.sc.F[1]);const m=members('SH');m[3]… - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "b73c8936a25bc1dacd6f1182c66b7e9355d849e98859a3471392b4cec6ebef28",
+   "body": "16446df120f8b3a5bfcdc396c971f3d20efb713dd3c1958a2d9a3b6329c39720",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.ct.cs.push({id:9001,lv:'S',src:'law',t:'Ghost',st:'trial… - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "42fd48d5726f6bfecc9eb64cefa5cd66c9f0e6af80c99d12e263ab562484fa5d",
+   "body": "f4a1dc60808e7dc42f52b063c11f36595becae863100f6637385707393d07fd0",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.ct.cs.push({id:9002,lv:'S',src:'law',t:'Odd',st:'limbo',… - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "147fd7aab906bbd0c0b7ace9ec01ba3d7c375b9fa28ce027f928e4e03d7a3f44",
+   "body": "25b584debaee289c2d8323ca57e0a9407f0365258c1592f9a5cd348e9e479d41",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.OH.en.c.coal=-4\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "442fb78625501d47660b674a4a61f9570641849521e3ed85dc4062fff7f48c86",
+   "body": "375a71c0a43bf733c7c21cf0742cba6bfc6aa1a8d01eb1a2162a412fb2a17941",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.OH.en.pj=[{id:99,gw:.5,cost:100,spent:400,nm:'Overrun… - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "a1d08d4a6765a0b8c7fab16ba9590e2097f66a22fd52dbb7d6a7e569885b6072",
+   "body": "cd725086fe423476d84e4bebddc4b00354424ad3f8046c181ed90cdf338e7d9b",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.nrg.c=NaN\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "92a3be5446d900be92a1d85851c3bc5908a97c6fbdb6ccb49fb717cecaebb12c",
+   "body": "a88f2ac818a5523bb226c3961bc9496fe7a62f0a2ceb82d6056c24403e7d175c",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.TX.jx.clr.v=1.4\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "706b03211108bfbe60c0816c4e94b1d92be3fb5164aee331d47dafe3e9f3a32d",
+   "body": "6efb8e03ed39dba900b316a8b617c6263a14ef037ad226abae12ff95280a4f03",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.TX.jx.inm.v=-3\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "abae811d92191582679c21abea2b529b855045b7f44dd84897ac367d76b6132d",
+   "body": "58f7498de955e3bd791fdf37e275c6b28150fc43870652a74a6565e0b649c6a6",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.fr.tn=140\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "b68aa3bfaf6744726d53cde89ced419c8852a48f06ccb8e7c1df33b6698f7ad3",
+   "body": "0b963107965d44b4f87c366cf7a7c6d18ae1c04eff09e5a552b4fd81021f90dd",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = healthy(); assert.deepEqual(ids(fire(g, \"disp.stale\"… - a named diagnostic test: quiet on the healthy game (asserted first), then one injected defect that must be reported, with the key or text checked where the test names one."
+  },
+  {
+   "key": "1291f2c76c07cada07fc5426053f898126cc7fd7e12c54078f0a93f1e5399dcd",
+   "body": "1db78778c913d3c5829e3d48a869c3f3dd852d05fa4a07617298f4fd91009a24",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => /^Y0\\(\\)$/.test(c) ? 2040 : /TABS/.test(c) ? [\"Office\"] : html - test helper or a check body (a thrower in the engine test, or the child process helper of the publish test)."
+  },
+  {
+   "key": "7858dc3c655dbb2cc0cde4eea7ee79da5db015cf03f1c95efef6b03742b6c247",
+   "body": "8244d5afd67616f01f0f6d20e35676e4c848dc25aefeeaa053717603ce3c1ab2",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "html => ({ G: g.run(\"G\"), _g: { run: c => /^Y0\\(\\)$/.test(c) ? 2040 :… - stub page for disp.stale: a game plus a fake html reader with the year fixed at 2040."
+  },
+  {
+   "key": "a2e56ee086fd86d7d22f5032e000e1494bda511e24a09bca924d39a8f6320018",
+   "body": "c8e4ed763305e88d0bef06c9a1b5ded88a9429f5de207703868387f0c0c0d25d",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.id === \"disp.stale\" - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "afda257b4ff27db82ca53a73101a4db2426a633c21dce99040e9281e7b1a02b2",
+   "body": "aff87cc162bcc51895a133bdf4de73c23b3d8bf26e66799056cfc1cc89729f10",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(k, a) => hit.push([k, a]) - stub reporter that collects what a check reports."
+  },
+  {
+   "key": "d6d39dde6cca156e4fd4ca39d15cd5ff49c7196ea1f551dc345d3d5544c0846e",
+   "body": "fa03ce76b4e580a5d47dd84b0bcda6919150636d555c182bcf311c9b110837be",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.OH.u=NaN\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "c16bcf93850426fc82c47c027979759ded2e5e56c9ccaea25f054ac60afb054b",
+   "body": "aadde219ec3fcd55b2521cfb9e742bf3f31a1eb686e263238c4a7ea6b6682f38",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.F.debt=Infinity\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "1cc05219dc4e9f4056e872adbfb5d3e3e46530870ffb812e4baf98363c93b6c1",
+   "body": "080375079eaf1604aeca279054786255cd6e83afa4a0f85707b6523915809181",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.TX.u=80\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "b197a44cf6e8955b59111e7f66c27f8f0739aaa8cc527006a044ea58388e36cb",
+   "body": "3978b3118d9d9df6f4e4c3918e94f687d9fdda28683c70e1395f7eed0f52069b",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.TX.pop=-3\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "07a6589f6cba41406e7442b5bab1a2db55eb39d9d4dc73e2462a391d5361e097",
+   "body": "083a68b03977e069eecc4363d2c25c714b23d18abeb768e130b9daf9cd160029",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.F.rev.tot+=100\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "d6e7153348923bb24c51cccdbcc005d6255c120b895ec84e3ed2a3f33b327856",
+   "body": "36e27974530e92b31c3acb478560dad17a8cf2481699c9dc61f94558d567225d",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.F.out.tot*=1.2\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "e6895e0aea1a3e1e4fe96bdc3e066071eca5baaea77574caef18fb796dd7acd9",
+   "body": "20c36ac476f1965b56b8c292c0cdecf12de86963dbbd5923130a76de1bb8cea3",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.F.debt=-5\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "317015e051e17da6e9764854dd428cc124d5d4618ace8d3f3e76262ce4a8f2eb",
+   "body": "95ab9bff40cdf9bdc0f29e7694cc918e1fb23ab7f212ab0cd7997c9b727acb97",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.F.debt=G.n.gdp*3\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  },
+  {
+   "key": "8e1c40c75d31587f75dbc908181d56ee2462b2feebc4685911bbb2059452896e",
+   "body": "33a809cd43f237a724d27a2e1921babc2fcf92593545fc12691078ea18b6c824",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.S.OH.ec.ind.forEach(x=>x.sh*=2)\") - one injected defect in a copy of the healthy game (the title of its expectFires names it); the check must be silent before it and report it after."
+  }
+ ]
+}

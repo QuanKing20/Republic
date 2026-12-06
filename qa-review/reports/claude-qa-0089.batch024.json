@@ -1,0 +1,487 @@
+{
+ "packet": "claude-qa-0089",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "024",
+ "decisions": [
+  {
+   "key": "7e03193b9651902995bb75e99b97df1edba5b8f680d97573b579d2b7c9f0f5f1",
+   "body": "d8ff885744d02a5d23f9cc9b9670f1ad2cd3cd4efa9231c2e20997a959116272",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(k, cfg) => ({ check: \"x.y\", key: k, system: \"s\", sev: \"high\", title:… - builds a finding or a run record for the collector and aggregate tests."
+  },
+  {
+   "key": "cb24a50e24042410d2e86e1f2d5279017ecd1c9a785f3b5749fecadcafe66640",
+   "body": "fe14fed3a88bb9e278697b85e566211e13f2395056203a845a571c30a79f44bb",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.key.includes(\"broke\") - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "191e5a302d3cb260fc45fc271929e13637ecc91add637ce5861cec3be7edf1b0",
+   "body": "81aef8a17cddcccfe19f07ff32e8b5090830be668972c5bae552acf1d0b2ab8f",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { const me = fs.readFileSync(__filename, \"utf8\"); const missing… - the old existence guard: every registered check id appears quoted in this file.",
+   "nextAction": "None: superseded by the final test, which requires each check to have fired on an injected defect (a quoted id in a quiet-only test or a comment no longer satisfies it).",
+   "status": "fixed"
+  },
+  {
+   "key": "dbb78dc189ea41972de86f06b5fdfef8d06883b62ea67d7bcfabb194107c9f65",
+   "body": "1c720bf265c6716cb53aa7d21df0e831b36413da5d3546fa77e9d0c4c74307e8",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "improvement",
+   "evidence": "c => !me.includes('\"' + c.id + '\"') - the old existence guard: every registered check id appears quoted in this file.",
+   "nextAction": "None: superseded by the final test, which requires each check to have fired on an injected defect (a quoted id in a quiet-only test or a comment no longer satisfies it).",
+   "status": "fixed"
+  },
+  {
+   "key": "db3213a66439891616aba929bae43c0d6a3c543a15f50c883b26bf34ad8b2ff8",
+   "body": "31a74951e3cbee452fb45a17f5d2c0c4a970358ee081912152f7a13b362c0c52",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { assert.ok(D.REGISTRY.length >= 30, \"the engine ships at least… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "3bd68807f2a4dfab06126b8e9e8086cf97546f8455d5693367821431c97add78",
+   "body": "26ce0babf03dd9378eb91538b289c9ef71dc876301b6175e197b5a35284d9f3c",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const f = D.locate(\"src/congress.js:chamberVote\"); assert.matc… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "3765f8aae1fa1c480743a402807f0e42a1d9a10616c5418dac5f5303403f77f7",
+   "body": "c9c76ec4f6c6922a454bd86ff573b752f5beafbbf29dfea1b8ce6b0c0e5ba60e",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), \"qa-static-\"… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "95edf0c2d7924d53f2e5bd93e3e6860046ea9bafae50d693e3466c024dd0a0dc",
+   "body": "10e24fdaecefcd567c206382c0e12681da9baf5019049ff5c246d5d2012e7591",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.check === c && x.key.includes(k) - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "b28c5026487820bbc6962cd4f18d9bd3660437ba8b04bc462a963231f0313593",
+   "body": "b6497d273e8a6c5e58a0712e8e591926f1b15e1697ef65354b37987e7a25d94f",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(c, k) => f.some(x => x.check === c && x.key.includes(k)) - finding with this check and key part."
+  },
+  {
+   "key": "090cbb2f7ce5fe2a12e71df4831f0a4294d2a3348c06a2b88fe00d09422bf5ee",
+   "body": "6150acaa6ede7b0f71b87db67d1289bc53db08b10b1cb5740938c50546e57d15",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.check === \"static.forbidden\" && /Math\\.random/.test(x.title) - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "6327bd963c9254bbd1f131085a7acc9cc3547e93e9c3f814a78a72df8f67e0d5",
+   "body": "9a08b6fc1c6696a7bba0e607c334688efb401bc8c87e895efc54397884d74c9a",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const run = () => { const b = new Bot({ st: \"OH\", pt: \"D\", sd:… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "9e286206e9d62e8111d61e26eb99fe3631aebe38d5ebe37472c98e4eef209177",
+   "body": "cf9058f2f6fa6d6abc8e0c6491e0d0add9fe8012072c80a689522ac25f8beb3d",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = new Bot({ st: \"OH\", pt: \"D\", sd: 9, start: \"office\",… - test helper or a check body (a thrower in the engine test, or the child process helper of the publish test)."
+  },
+  {
+   "key": "fa22eee8f6cb39b67f8c62a2568d09fda0a279c338480b835baf15a911e1bf22",
+   "body": "1db9488546ccb77464e4a7ee9af1f0c05ccfb713488f5de2d125e028cf553e59",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = new Bot({ st: \"OH\", pt: \"D\", sd: 9 }, { label: \"t\" }… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "2ca7023ca83b9c5b06420585fe0453e67ba5a2d45db05578fbe1986e92575be3",
+   "body": "4c6682836a8f35f68764aa1f512d17101903985e44961cdee0dddba2b8e813c9",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const mkRun = (strategy, won, total, filed, enacted) => ({ spe… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "17725986e6dee67b38063f53b03c654178818f6eb360300d5705792d2426b5c1",
+   "body": "57b4c28449b0b90063017130da8421d0f886db58e2d167de1d9257887c36ba7a",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(strategy, won, total, filed, enacted) => ({ spec: { strategy }, contr… - builds a run record (strategy, wins, bills) for the aggregate observations."
+  },
+  {
+   "key": "6cd7ca50c1069128afcaa2a24cafc92d996a1370136f1e4ae93f9ea2101d17f6",
+   "body": "019e995343323d7d95c34e5e2cb91a5d71411fe51fb9a09fc24e2651e7e9d2d5",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(_, i) => ({ won: i < won }) - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "19e1ce29daa95aceb79f9d425c3725fd468e9d0445eaa3a7913ed1fd9fdd82a8",
+   "body": "04d7abb09d09614723eab096bb1e6afd4a414dff63157390dde75b4e9f2fc027",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o.check === \"obs.agency\" - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "bc6d1af2312d2d1dfd9f86dbb08b8ecd81fbc12c2e9614ba81f637f2a0067127",
+   "body": "03b1e272407940edbaf6095ab46ad58c400304d764bed898c65839cf62cf32ee",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o.check === \"obs.nolaw-legislator\" - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "e7e4f7e78d5801e1b64bf4d4184f52cbf2b8aa7f64845804b92803a2197bb6f3",
+   "body": "d55f034755d540377136c2f5f27ed20d5477208760e7895297cd657435e800cf",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const f = R.annotate([{ check: \"ref.people\", key: \"cau-mem\", s… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "c8c931bac7a537b589c02fddfa73e3d5e1c49a01e58b8547008b7e06faa70432",
+   "body": "7c8c4d2e49a6e352126d3465808a0bb5339363ac982a4a487d3aeb0c4511150d",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const known = JSON.parse(fs.readFileSync(path.join(__dirname,… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "0ff2b8d14ec4d417c1c7ae682ae5aecaf716f25a427d971f9ecdefc3b9957101",
+   "body": "2ca7008ad5b25d768aeef687f30270f0ee851539fde10389cfb49885239f81b5",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "80562c47c7e2ba17e213b3b21e83b4dbaa75b6ef",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.id === k.check - predicate or projection on a finding, a check or an observation inside an assertion."
+  },
+  {
+   "key": "6e321ca6da302ba89db711a21007ae7613391fc96b7714151cb9cb3145114252",
+   "body": "804aad7fea3b12417dfd7343ac2b844d8c7bc7ee9317e8215f32a747ef1c772f",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const fs = require(\"fs\"), os = require(\"os\"), path = require(\"… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "23d089f0c89d8f0754f29ad91fc91a5dda67bf5c0386c013095d31f8ad547870",
+   "body": "71708d94a9638cd27f814f21caea43f9221bc5d6613dd6f75ccb81d4ec7a2fda",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(c, a, o = {}) => cp.execFileSync(c, a, { encoding: \"utf8\", stdio: [\"i… - test helper or a check body (a thrower in the engine test, or the child process helper of the publish test)."
+  },
+  {
+   "key": "8ac427ede6249fc7279a55962fee4fc300e9264f0ba0e3287d42166c52a1e95d",
+   "body": "a3227221a4d89faa14935bbe7e0e89ce088c0a3f8f4d293ed4011f2d515d2833",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(...a) => run(\"git\", [\"-c\", \"user.name=t\", \"-c\", \"user.email=t@t\", ...… - git helper of the publish test (fixed identity)."
+  },
+  {
+   "key": "6797e95548eaeb88a888e20a36141715aa6551401f5b3953e2293456bb1b3ea3",
+   "body": "5c17a4be3858536cea71ad191e2df18a5ed6283270f08824bbf184ac923595fd",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(...a) => run(\"node\", [path.join(__dirname, \"..\", \"tools\", \"qa\", \"publ… - runs publish.js against a throwaway bare repository."
+  },
+  {
+   "key": "cec6fee803117141b59c000eff66e9781b334b18ee895a99e16a39f56e90c1db",
+   "body": "97e98080db7aec8d54cb92e358d3823f5bafefcc1a6c77abbedac665420fcc3f",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => run(\"git\", [\"--git-dir\", bare, \"show\", \"qa-results:\" + f]) - reads a file from the results branch."
+  },
+  {
+   "key": "7f061ee059af36a035f507ad3ffef7601b6a8abff3fd8a0adc6ad568fd0343b3",
+   "body": "6210dcc3226539bdc50aad809f15fe1ec4f15e253f30b9a020b7ea97c75b44e5",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => run(\"git\", [\"--git-dir\", bare, \"show\", \"qa-results:a.txt\"]) - child-process helper of the publish test (a throwaway bare repository)."
+  },
+  {
+   "key": "8b7b5fffc83edc468c5bb6244ca1541fa38e8e658d58341c9350e44f3caad542",
+   "body": "132adf1273c24ed3500df54c08470e9cb9d2020e5d5a16f838d74bc6a3fa84ca",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d",
+    "6c1a63d882f27c5b2dc39486907851ad58c3cdba",
+    "cfdc812968a52a20bc7c30bf7bc348a68d65185d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => pub(\"--dir=qa-report/quick\") - child-process helper of the publish test (a throwaway bare repository)."
+  },
+  {
+   "key": "d266b146a7b3d66bb75fe3d3d33e2a1f430914c19cd5624b487e0903fdfbe6ff",
+   "body": "9964ca849acb1e9b6653d96617769976971a3638696873b0a765866ac5ec3c13",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const { ledgerNull } = require(\"../tools/qa/diag/checks-world.… - a test body of the engine, collector, static, playthrough, aggregate, report or publish tests: each asserts a specific outcome on a fixture and some assert its absence on a healthy fixture."
+  },
+  {
+   "key": "0339c45cfdba0e97e9d9b598097dcbe21a82cfa35b90dc11b44d2e7c01aa896e",
+   "body": "77ad7e03be454067802d6230d1cc099972d2b403b481848b6ca9e92ed980975e",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => `typeof hhNow==\"undefined\"&&(hhNow=()=>({h:[],o:[]}));lgStory=()=… - stand-in for the households ledger and the story verdict used to test law.ledger-null without the full UI."
+  },
+  {
+   "key": "0fcc984408320fa6fb0fd076f16f83e803ffb4bd5a94c709fde2243e537573f4",
+   "body": "67e76a0e594293d4f0b67f0be3aa2b42a3c1b9adf43d9534cd3cd787ed4a8546",
+   "contextBlobs": [
+    "2da37aff62973e21e1d3743f299bf05b9056ca2e",
+    "10a211f032dbcd9c42d95d62a10ee382579f59c2",
+    "1289316dfc6408055c6e39baf45879e553549cee",
+    "2e2aca9e44749b335dbcad307303542e96b5bacb",
+    "51fb1a09a2149c741a76438a22ddeb120000223d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.id === \"law.ledger-null\" - predicate or projection on a finding, a check or an observation inside an assertion."
+  }
+ ]
+}

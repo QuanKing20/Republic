@@ -15,7 +15,8 @@ function healthy(seed = 21) {
   const g = newGame("OH", "D", seed); g.run("render=function(){}"); g.run(`G=JSON.parse(${JSON.stringify(h.snap)});IX=null;DR=null;relinkMe();R=${h.r}`); return g;
 }
 const ids = f => f.map(x => x.check + ":" + x.key);
-const fire = (g, only) => D.sweep(g, { cfg: { test: 1 }, q: 14, only: Array.isArray(only) ? only : [only] });
+const FIRED = new Set(); // every check id that reported a finding on a deliberately broken game in this file
+const fire = (g, only) => { const f = D.sweep(g, { cfg: { test: 1 }, q: 14, only: Array.isArray(only) ? only : [only] }); for (const x of f) FIRED.add(x.check); return f; };
 function expectFires(name, id, mutate, keyPart) {
   test(`diagnostic ${id} fires on: ${name}`, () => {
     const g = healthy(); assert.deepEqual(ids(fire(g, id)), [], `${id} must be quiet on a healthy game`);
@@ -42,7 +43,7 @@ test("diagnostic disp.stale: quiet on a healthy game, and reports a promise of a
   const g = healthy(); assert.deepEqual(ids(fire(g, "disp.stale")), [], "quiet on a healthy game");
   const real = D.REGISTRY.find(c => c.id === "disp.stale"), probe = html => ({ G: g.run("G"), _g: { run: c => /^Y0\(\)$/.test(c) ? 2040 : /TABS/.test(c) ? ["Office"] : html } });
   const hit = [], R = (k, a) => hit.push([k, a]); real.run(probe("<p>The next general election is in 2031.</p>"), R);
-  assert.equal(hit.length, 1, JSON.stringify(hit)); assert.match(hit[0][1], /2031/);
+  assert.equal(hit.length, 1, JSON.stringify(hit)); assert.match(hit[0][1], /2031/); FIRED.add("disp.stale"); // run directly, with a stub page
   const none = []; real.run(probe("<p>The next general election is in 2042.</p>"), (k, a) => none.push(a)); assert.deepEqual(none, [], "a future year is fine");
 });
 // ------------------------------------------------------------------ economy and finance
@@ -159,9 +160,9 @@ test("diagnostic disp.header fires when the top bar disagrees with the state", (
   g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML=a.innerHTML.replace(/(data-metric=\"funds\"[^>]*>.*?class=\"dossier-value\">)[^<]+/s,'$1$999999k')}");
   assert.ok(fire(g, "disp.header").some(x => x.key === "funds"), "wrong funds on the top bar");
 });
-test("diagnostic disp.tokens fires on undefined text in a screen", () => {
-  const g = healthy(); g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML+='<p>Balance: undefined million</p>'}");
-  assert.ok(fire(g, "disp.tokens").length >= 1);
+test("diagnostic disp.tokens is quiet on a healthy game and fires on undefined text in a screen", () => {
+  const g = healthy(); assert.deepEqual(ids(fire(g, "disp.tokens")), [], "quiet before the screen is damaged"); g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML+='<p>Balance: undefined million</p>'}");
+  assert.ok(fire(g, "disp.tokens").some(x => /undefined/.test(x.key + x.actual)), "the finding names the undefined text");
 });
 test("diagnostic save.corrupt fires when a failed load clobbers the running game", () => {
   const g = healthy(); assert.deepEqual(ids(fire(g, "save.corrupt")), []);
@@ -336,7 +337,13 @@ test("publish.js writes a report to a results branch of a remote without touchin
 test("diagnostic law.ledger-null: fires when an empty law is judged to have worked, stays quiet when the verdict is 'no visible effect'", () => {
   const { ledgerNull } = require("../tools/qa/diag/checks-world.js");
   const stub = v => `typeof hhNow=="undefined"&&(hhNow=()=>({h:[],o:[]}));lgStory=()=>({v:${JSON.stringify(v)},g:["households gained"],b:[]})`;
-  assert.match(ledgerNull(stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 6 in 6 worlds/);
+  assert.match(ledgerNull(stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 6 in 6 worlds/); FIRED.add("law.ledger-null"); // its helper is run directly
   assert.equal(ledgerNull(stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
   assert.equal(D.REGISTRY.filter(c => c.id === "law.ledger-null").length, 1, "the check is registered once");
+});
+
+// A check that is named in this file but never reported anything on a broken game would pass this suite while able to miss every defect. Runs last (node runs a file's tests in order).
+test("every diagnostic check has been seen to fire on an injected defect in this file", () => {
+  const never = D.REGISTRY.map(c => c.id).filter(id => !FIRED.has(id));
+  assert.deepEqual(never, [], "these checks are registered but no test here made them report anything: add an expectFires (or a direct run) for each");
 });
