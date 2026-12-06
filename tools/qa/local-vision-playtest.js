@@ -347,8 +347,8 @@ async function run(o){
   await context.tracing.start({screenshots:true,snapshots:true,sources:false});
   const page=await context.newPage();page.setDefaultTimeout(5000);
   context.on("page",p=>{if(p!==page)p.close().catch(()=>{})});
-  page.on("pageerror",e=>errors.push({kind:"pageerror",message:e.message}));
-  page.on("console",m=>{if(m.type()==="error")errors.push({kind:"console",message:m.text().slice(0,500)})});
+  page.on("pageerror",e=>errors.push({kind:"pageerror",step:report.step??null,message:e.message}));
+  page.on("console",m=>{if(m.type()==="error")errors.push({kind:"console",step:report.step??null,message:m.text().slice(0,500)})});
   page.on("dialog",d=>d.dismiss().catch(()=>{}));
   await page.goto(host.url);progress("Game loaded");
   if(o.setup==="guided"){progress("Guided citizen setup (scripted, not AI)");await guidedSetup(page,out,report,stopped);}
