@@ -87,6 +87,9 @@ async function portraitProof(page,screenshot,selector){
    assert.ok(decisions>0,"Expected initial citizen decision");
    const duplicate=await page.evaluate(()=>[...document.querySelectorAll(".case")].some(c=>{const a=c.querySelector(".cause"),b=c.querySelector(".decision-body");return a&&b&&a.textContent.replace(/^How this started\\.\\s*/,"").trim()===b.textContent.trim()}));
    assert.equal(duplicate,false,"Exact repeated story introduction");
+   const contexts=await page.locator(".story-context-image").evaluateAll(async ims=>{await Promise.all(ims.map(i=>i.decode()));return ims.map(i=>({key:i.dataset.scene,decoded:i.naturalWidth>0,caption:i.parentElement.querySelector("figcaption")?.textContent}))});
+   assert.ok(contexts.every(x=>x.decoded&&x.caption?.startsWith("Illustrative setting")),"Invalid story setting illustration");
+   report.push({width,case:"contextual-story-art",contexts});
    await page.screenshot({path:path.join(out,width+"-stories.png")});
    assert.equal(await page.evaluate(()=>saveText()),beforeStories);
    const beforeDecision=await page.evaluate(()=>({actions:G.sx.st.reduce((n,s)=>n+s.act.length,0),slots:G.cap}));
@@ -319,6 +322,7 @@ async function portraitProof(page,screenshot,selector){
      return {scene:scene.map(e=>({key:e.dataset.scene,decoded:e.complete&&e.naturalWidth>0})),controls:controls.length,disabled:controls.filter(e=>e.disabled).length,headings:[...v.querySelectorAll("h1,h2,h3")].slice(0,12).map(e=>e.textContent.trim().slice(0,150)),fonts,textChars:v.innerText.length,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),visualReview:"pending"};
     });
     assert.ok(row.overflow<=1,`${screen} overflows by ${row.overflow}px at ${width}px`);
+    assert.equal(portraitReadiness.decoded,portraitReadiness.visible,`${screen}: visible portraits failed to decode`);
     const screenshot=width+"-atlas-"+screen+".png";await page.screenshot({path:path.join(out,screenshot)});inventory.push({screen,screenshot,...row,portraitReadiness,renderTiming});
    }
    assert.equal(new Set(inventory.map(x=>x.screen)).size,registered.length);
