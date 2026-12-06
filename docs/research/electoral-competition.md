@@ -168,3 +168,18 @@ text, which is the existing companion rule's intent. Alpha suite after the port:
 
 One simplification carried over: the player's own primary in an open seat always draws one rival, even where a real
 party would leave the nomination uncontested.
+
+## Browser careers in a second and third state (2026-12-06)
+
+Both careers start as an ordinary citizen (`--start=citizen`), thirty-six quarters, no manual promotion of any kind:
+
+| command | outcome |
+|---|---|
+| `career-browser.js --st=TX --pt=R --sd=3 --start=citizen --q=36` | lost 2028, elected county party chair, won the legislative seat in 2030 and re-election in 2032 and 2034; Roads and Bridges Act enacted; 6 deals; 467 interface actions; 0 failures, 0 page errors |
+| `career-browser.js --st=CA --pt=D --sd=15 --start=citizen --q=36` | lost 2028, elected county party chair, won the legislative seat in 2030 and re-election in 2032 and 2034; Transit Renewal Act enacted; 6 deals; 463 interface actions; 0 failures, 0 page errors |
+
+Progression is earned: the 2028 loss is followed by a party-organisation step, then a first win, and re-election requires
+holding the seat. The two careers are also nearly **identical in sequence** in opposite parties and opposite-leaning
+states. That is recorded as an open question, not a success: state composition and party should change the size of the
+first win and the probability of the 2034 defence more than they currently appear to. A state/party differential audit
+is the next measurement before claiming state-specific electoral character.
