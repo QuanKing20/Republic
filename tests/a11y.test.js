@@ -22,3 +22,9 @@ test("dialogs take focus when they open and give it back when they close", () =>
   const src = fs.readFileSync(__dirname + "/../src/menu.js", "utf8");
   assert.match(src, /function dwFocus\(s\)/); assert.match(src, /dwFocus\(s\)\}/, "called at the end of restore");
 });
+
+test("a data table wider than its card scrolls inside the card on a phone (enlarged text, 420px: Energy > Power plants was 490px in a 420px window)", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8"), m = /@media \(max-width:640px\)\{\.c>table\.tb\{([^}]*)\}\}/.exec(css);
+  assert.ok(m, "the narrow-screen rule for card tables exists");
+  assert.match(m[1], /display:block/); assert.match(m[1], /overflow-x:auto/); assert.match(m[1], /max-width:100%/);
+});
