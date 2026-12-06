@@ -6,16 +6,18 @@ const crypto=require("node:crypto");
 const MODELS=new Set(["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]);
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 function parse(args){
- const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided",publish:false,strategy:"career",actionProtocol:"legacy",expectRevision:null};
+ const o={model:"qwen3-vl:4b-instruct",steps:30,goal:"Create an ordinary citizen, explore the interface, organize locally and begin a political career. Report confusing, clipped or broken controls and meaningful gameplay problems.",selfTest:false,headed:false,setup:"guided",publish:false,strategy:"career",actionProtocol:"legacy",expectRevision:null,replayLatest:false};
  for(const arg of args){
   if(arg==="--self-test"){o.selfTest=true;continue}
   if(arg==="--headed"){o.headed=true;continue}
   if(arg==="--publish"){o.publish=true;continue}
+  if(arg==="--replay-latest"){o.replayLatest=true;continue}
   const m=/^--(model|steps|goal|setup|strategy|action-protocol|expect-revision)=(.+)$/.exec(arg);
   if(!m)throw Error("Unknown option: "+arg);
   o[m[1]==="action-protocol"?"actionProtocol":m[1]==="expect-revision"?"expectRevision":m[1]]=m[1]==="steps"?Number(m[2]):m[2];
  }
  if((o.expectRevision!==null&&!/^[a-f0-9]{40}$/.test(o.expectRevision))||!["legacy","choice"].includes(o.actionProtocol)||!["career","coverage"].includes(o.strategy)||!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, strategy, setup, step count (1-500), or goal");
+ if(o.replayLatest&&(o.publish||o.setup!=="guided"))throw Error("Local replay requires guided setup and cannot publish");
  return o;
 }
 
@@ -311,6 +313,90 @@ async function guidedSetup(page,out,report,stopped){
  report.paintedPortraitVerified=true;
  await page.screenshot({path:path.join(out,"setup-career.png")});
 }
+
+async function executeRecordedAction(page,a){
+   let result="ok";
+   try{
+    const loc=page.locator('[data-localqa="'+a.id+'"]');
+    if(a.kind==="click")await loc.click({timeout:2500});
+    else if(a.kind==="fill")await loc.fill(a.value);
+    else if(a.kind==="select")await loc.selectOption(a.value);
+    else if(a.kind==="hover")await loc.hover();
+    else if(a.kind==="scroll"){
+     // Scroll the visible game panel, not an arbitrary mouse position.
+     const panel=page.locator("aside.drawer,main.view,#stp,.pane").filter({visible:true});
+     let target=null;for(const el of await panel.all()){if(await el.evaluate(e=>e.scrollHeight>e.clientHeight+8&&getComputedStyle(e).overflowY!=="visible")){target=el;break}}
+     if(target)await target.hover();
+     await page.mouse.wheel(0,a.value==="down"?540:-540);
+    }
+    else if(a.kind==="key")await page.keyboard.press(a.value);
+    else if(a.kind==="note")result="unverified observation recorded";
+    else if(a.kind==="done")result="model stopped; goal not independently verified";
+   }catch(e){result="action failed: "+String(e).slice(0,4000)}
+
+ return result;
+}
+// Exact observed-state replay, fail closed at the first divergence. No model calls.
+function replayMatch(record,oldObs,current){
+ if(fingerprint(oldObs)!==record.beforeState||fingerprint(current)!==record.beforeState)throw Error("Before-state fingerprint diverged");
+ const a=action(record.action,new Set(current.controls.map(c=>c.id)));
+ if(!["click","fill","select","hover"].includes(a.kind))return a;
+ const old=oldObs.controls.find(c=>c.id===a.id),now=current.controls.find(c=>c.id===a.id);
+ const identity=c=>JSON.stringify([c.tag,c.name,c.handler,c.type,c.options,c.selected,c.checked,c.obstructed]);
+ if(!old||!now||identity(old)!==identity(now)||now.obstructed||!controlSupports(now,a.kind))throw Error("Recorded control no longer matches");
+ if(a.kind==="select"&&!now.options?.some(o=>o.value===a.value))throw Error("Recorded option absent");
+ if(["click","hover"].includes(a.kind)&&a.value!=="")throw Error("Unexpected action payload");
+ return a;
+}
+function replayHistory(r,revision){
+ if(r.revision!==revision||!r.endedAt||r.state==="running"||!r.setupActions?.includes("Set world seed 314")||!["career","coverage"].includes(r.strategy))throw Error("Need a finalized guided run from this exact revision");
+ const h=r.history.filter(x=>x.action);
+ if(!h.length||h.length>500||h.some((x,i)=>x.step!==i+1||!(/^[a-f0-9]{24}$/.test(x.beforeState)&&/^[a-f0-9]{24}$/.test(x.afterState))))throw Error("Incomplete recorded action history");
+ return h;
+}
+async function replayLatest(o){
+ const revision=requireExactRuntime(o.expectRevision),os=require("node:os");
+ const root=fs.realpathSync(process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa"));
+ const ptr=JSON.parse(fs.readFileSync(path.join(root,"latest.json"),"utf8"));
+ const dir=fs.realpathSync(ptr.dir);
+ if(path.dirname(dir)!==root||!/^run-[A-Za-z0-9_-]+$/.test(path.basename(dir)))throw Error("Unexpected evidence directory");
+ if(Number.isInteger(ptr.pid)&&ptr.pid>0){let active=false;try{process.kill(ptr.pid,0);active=true}catch(e){if(e.code==="EPERM")active=true}if(active)throw Error("Previous worker appears active; finish it before replay")}
+ const previous=JSON.parse(fs.readFileSync(path.join(dir,"report.json"),"utf8")),history=replayHistory(previous,revision).slice(0,o.steps);
+ const out=fs.mkdtempSync(path.join(root,"replay-")),result={schema:1,revision,source:path.basename(dir),requested:history.length,matched:0,state:"running",inferenceCalls:0,steps:[]};
+ const save=()=>fs.writeFileSync(path.join(out,"replay-result.json"),JSON.stringify(result,null,2)+"\n");
+ let host,browser,context;
+ try{
+  const {chromium}=require("playwright");host=await serve();browser=await chromium.launch({headless:!o.headed});
+  context=await browser.newContext({viewport:{width:1280,height:800},acceptDownloads:false,serviceWorkers:"block"});
+  await context.route("**/*",route=>route.request().url().startsWith(host.url+"/")?route.continue():route.abort());
+  await context.tracing.start({screenshots:true,snapshots:true,sources:false});
+  const page=await context.newPage();page.setDefaultTimeout(5000);
+  context.on("page",p=>{if(p!==page)p.close().catch(()=>{})});page.on("dialog",d=>d.dismiss().catch(()=>{}));
+  await page.goto(host.url);await guidedSetup(page,out,{},()=>false);
+  for(const record of history){
+   result.currentStep=record.step;const name=String(record.step).padStart(3,"0");
+   const old=JSON.parse(fs.readFileSync(path.join(dir,name+".json"),"utf8"));
+   const obs=await observe(page);if(previous.strategy!=="coverage")obs.controls=obs.controls.slice(0,65);
+   let action0;
+   try{action0=replayMatch(record,old,obs)}catch(e){await page.screenshot({path:path.join(out,name+"-diverged.png")});throw e}
+   const actual=await executeRecordedAction(page,action0);await page.waitForTimeout(250);
+   const after=await observe(page);if(previous.strategy!=="coverage")after.controls=after.controls.slice(0,65);
+   const failure=x=>String(x).startsWith("action failed:");
+   // Match complete success/other status; a failed action is only a candidate repeated symptom.
+   const actualHash=fingerprint(after),sameResult=failure(actual)&&failure(record.result)?true:actual===record.result;
+   result.steps.push({step:record.step,expectedAfter:record.afterState,actualAfter:actualHash,sameResult,failedAgain:failure(actual)&&failure(record.result)});
+   if(actualHash!==record.afterState||!sameResult){await page.screenshot({path:path.join(out,name+"-diverged.png")});throw Error("After-state or action-result divergence")}
+   result.matched++;save();
+  }
+  result.state="matched-prefix";
+ }catch(e){result.state="diverged-or-error";result.reason=String(e.message).slice(0,500);process.exitCode=1}
+ finally{
+  try{requireExactRuntime(revision)}catch(e){result.state="runtime-changed";process.exitCode=1}
+  if(context)try{await context.tracing.stop({path:path.join(out,"trace.zip")})}catch(e){result.traceError=true}
+  if(browser)await browser.close();if(host)host.server.close();save();console.log(JSON.stringify(result,null,2));console.log("Replay evidence:",out);
+ }
+}
+
 async function run(o){
  const expectedHead=requireExactRuntime(o.expectRevision);
  console.log("Checking Playwright and local Ollama at 127.0.0.1:11434");
@@ -388,24 +474,7 @@ async function run(o){
    }
    if(!a)throw Error("Local inference failed three times. See history and stderr log.");
    progress("Step "+i+": executing "+a.kind);
-   let result="ok";
-   try{
-    const loc=page.locator('[data-localqa="'+a.id+'"]');
-    if(a.kind==="click")await loc.click({timeout:2500});
-    else if(a.kind==="fill")await loc.fill(a.value);
-    else if(a.kind==="select")await loc.selectOption(a.value);
-    else if(a.kind==="hover")await loc.hover();
-    else if(a.kind==="scroll"){
-     // Scroll the visible game panel, not an arbitrary mouse position.
-     const panel=page.locator("aside.drawer,main.view,#stp,.pane").filter({visible:true});
-     let target=null;for(const el of await panel.all()){if(await el.evaluate(e=>e.scrollHeight>e.clientHeight+8&&getComputedStyle(e).overflowY!=="visible")){target=el;break}}
-     if(target)await target.hover();
-     await page.mouse.wheel(0,a.value==="down"?540:-540);
-    }
-    else if(a.kind==="key")await page.keyboard.press(a.value);
-    else if(a.kind==="note")result="unverified observation recorded";
-    else if(a.kind==="done")result="model stopped; goal not independently verified";
-   }catch(e){result="action failed: "+String(e).slice(0,4000)}
+   const result=await executeRecordedAction(page,a);
    await page.waitForTimeout(250);
    const after=await observe(page);if(o.strategy!=="coverage")after.controls=after.controls.slice(0,65);
    const afterState=fingerprint(after),observedChange=beforeState!==afterState,chosenControl=obs.controls.find(c=>c.id===a.id),control=chosenControl?.name||null;
@@ -449,6 +518,18 @@ function selfTest(){
  assert.throws(()=>parse(["--expect-revision=bad"]));
  assert.equal(parse(["--expect-revision="+expected]).expectRevision,expected);
  console.log("7 exact-runtime freshness checks passed (synthetic).");
+ const ro={title:"test",scope:"game",text:"test",controls:[{id:1,tag:"button",name:"Test",handler:"fund",visible:true}],scroll:[0,0],scrollPanels:[],career:null};
+ const rr={step:1,beforeState:fingerprint(ro),afterState:fingerprint(ro),action:{kind:"click",id:1,value:"",reason:"fixture"},result:"ok"};
+ const rrun={revision:expected,endedAt:"done",state:"step-budget-reached",strategy:"coverage",setupActions:["Set world seed 314"],history:[rr]};
+ assert.equal(replayMatch(rr,ro,ro).id,1);
+ assert.throws(()=>replayMatch(rr,ro,{...ro,text:"changed"}),/fingerprint/);
+ assert.throws(()=>replayMatch(rr,ro,{...ro,controls:[{...ro.controls[0],handler:"nq"}]}),/control/);
+ assert.throws(()=>replayMatch({...rr,action:{...rr.action,value:"unexpected"}},ro,ro),/payload/);
+ assert.equal(replayHistory(rrun,expected).length,1);
+ assert.throws(()=>replayHistory(rrun,"b".repeat(40)),/exact revision/);
+ assert.throws(()=>replayHistory({...rrun,history:[{...rr,step:2}]},expected),/Incomplete/);
+ assert.throws(()=>parse(["--replay-latest","--publish"]),/cannot publish/);
+ console.log("8 exact replay validation checks passed (synthetic).");
  assert.equal(parse([]).steps,30);assert.equal(parse([]).headed,false);assert.equal(parse(["--headed"]).headed,true);assert.equal(parse(["--steps=1"]).steps,1);
  assert.throws(()=>parse(["--steps=0"]));assert.throws(()=>parse(["--model=cloud"]));
  const ids=new Set([3]),a={kind:"click",id:3,value:"",reason:"test"};
@@ -547,5 +628,5 @@ function selfTest(){
  console.log("19 grounded-choice protocol checks passed (synthetic).");
  console.log("65 local playtester validation and political assistance checks passed (includes 16 synthetic coverage checks).");
 }
-if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else run(o).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
-module.exports={parse,requireExactRuntime,action,allowedPath,decodeReply,choiceProtocol,decodeChoiceReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices,observe,coverageFamily,coverageCounts,coverageRank,coverageHint};
+if(require.main===module){try{const o=parse(process.argv.slice(2));if(o.selfTest)selfTest();else (o.replayLatest?replayLatest(o):run(o)).catch(e=>{console.error(e.message);process.exitCode=1})}catch(e){console.error(e.message);process.exitCode=1}}
+module.exports={parse,replayMatch,replayHistory,requireExactRuntime,action,allowedPath,decodeReply,choiceProtocol,decodeChoiceReply,fingerprint,blockedActions,actionKey,choicesFor,recoveryChoice,politicalAssist,controlSupports,recentFailedChoices,observe,coverageFamily,coverageCounts,coverageRank,coverageHint};
