@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:51:19.024Z",
+  "observedAt": "2026-12-06T11:51:22.822Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3673
+    "freeMiB": 3945
   },
   "diskFreeMiB": 1263201,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1268,
+      "usedMiB": 1260,
       "utilizationPercent": 0
     }
   ],
@@ -136,6 +136,12 @@
       "action": "artwork-batch",
       "state": "failed",
       "error": "missing-dependency"
+    },
+    {
+      "id": "local-1796557882789",
+      "action": "artwork-batch",
+      "state": "running",
+      "error": null
     }
   ],
   "lastResult": null,
@@ -144,7 +150,9 @@
     "request": null
   },
   "artworkReadiness": {
-    "ready": true,
-    "issues": []
+    "ready": false,
+    "issues": [
+      "artwork-lock"
+    ]
   }
 }
