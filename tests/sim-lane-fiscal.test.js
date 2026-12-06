@@ -214,3 +214,76 @@ test("the state budget card shows rating, unpaid-bill interest and bond service,
   assert.match(h, /late-payment interest at 12% a year/);
   assert.match(h, /service takes \d+\.\d% of revenue/);
 });
+
+// ---- war powers (docs/research/war-powers.md)
+const wpGame = (seed = 47, pt = "D") => { const g = newGame("OH", pt, seed); g.run("render=function(){};lbills=function(){};G.bills=[]"); g.run("G.off=2;G.prs=G.me;G.me.P=1;G.n.q=12;frInit();G.fr.tn=60;G.fr.rd=50;G.fr.al=60;G.cap=4"); return g; };
+const wpDeploy = g => { g.run("globalThis.__s=STY.frc.mk();sxAsk(__s,false)"); g.run("STY.frc.act(__s,'deploy')"); };
+test("war powers: a deployment starts the 60-day clock, costs money now and again each later quarter", () => {
+  const g = wpGame(); wpDeploy(g);
+  assert.equal(g.run("__s.d.wp"), 1); assert.equal(g.run("__s.d.dq"), 12); assert.equal(g.run("__s.stg"), 1, "a new stage so the clock decision is a fresh question");
+  const c = g.run("__s.d.c"); assert.ok(c > 2);
+  g.run("G.F.bp=0;G.n.q=13;STY.frc.step(__s)");
+  assert.ok(Math.abs(g.run("G.F.bp") - 4 * c * .3) < 1e-9, "upkeep is booked through the federal ledger");
+});
+test("war powers: the President is asked about the clock one quarter later, with three real options", () => {
+  const g = wpGame(); wpDeploy(g);
+  assert.equal(g.run("STY.frc.ask(__s)"), null, "not asked in the quarter of the deployment");
+  g.run("G.n.q=13");
+  const a = g.run("STY.frc.ask(__s)");
+  assert.deepEqual(a.opts.map(o => o.id), ["auth", "own", "recall"]);
+  assert.match(a.why, /real vote/);
+});
+test("war powers: authorization is a real, belief-driven vote that depends on party and the crisis", () => {
+  const g = wpGame(47, "D");
+  const yeas = (pt, sv) => g.run(`(()=>{G.prs.p='${pt}';const v=wpVote(${sv});return v.USH.y+v.USS.y})()`);
+  const dPres = g.run("(()=>{G.prs.p='D';const v=wpVote(1.5);return[v.USH.by.D[0]/(v.USH.by.D[0]+v.USH.by.D[1]),v.USH.by.R[0]/(v.USH.by.R[0]+v.USH.by.R[1])]})()");
+  const rPres = g.run("(()=>{G.prs.p='R';const v=wpVote(1.5);return[v.USH.by.D[0]/(v.USH.by.D[0]+v.USH.by.D[1]),v.USH.by.R[0]/(v.USH.by.R[0]+v.USH.by.R[1])]})()");
+  assert.ok(dPres[0] > rPres[0] + .15, `Democrats back a Democratic President more: ${dPres[0].toFixed(2)} vs ${rPres[0].toFixed(2)}`);
+  assert.ok(rPres[1] > dPres[1] + .15, `Republicans back a Republican President more: ${rPres[1].toFixed(2)} vs ${dPres[1].toFixed(2)}`);
+  assert.ok(yeas("D", 2.4) > yeas("D", .8) + 50, "a graver crisis wins more votes");
+  assert.equal(yeas("D", 1.5), yeas("D", 1.5), "deterministic");
+});
+test("war powers: an authorization vote that passes both chambers ends the clock and rallies allies", () => {
+  const g = wpGame(); wpDeploy(g); g.run("G.n.q=13");
+  g.run("for(const ch of ['USH','USS'])for(const m of members(ch))m.p=wpPres();G.fr.al=90");
+  const al0 = g.run("G.fr.al"), out = g.run("STY.frc.act(__s,'auth')");
+  assert.match(out, /Congress authorizes/); assert.equal(g.run("__s.d.wp"), 2);
+  g.run("G.pub=[];G.n.q=14;STY.frc.step(__s);G.n.q=15;STY.frc.step(__s)");
+  assert.equal(g.run("G.pub.filter(e=>/outlasted/.test(e.t)).length"), 0, "an authorized deployment draws no oversight");
+  assert.ok(g.run("G.fr.al") >= al0, "allies are not alarmed");
+});
+test("war powers: a refused authorization leaves forces in place and defying Congress costs more than continuing before a vote", () => {
+  const cost = (act) => { const g = wpGame(); wpDeploy(g); g.run("G.n.q=13");
+    g.run("for(const ch of ['USH','USS'])for(const m of members(ch))m.p=wpPres()==='D'?'R':'D'"); // the whole Congress belongs to the other party
+    if (act === "def") { const o = g.run("STY.frc.act(__s,'auth')"); assert.match(o, /refuses/); assert.equal(g.run("__s.d.wp"), 3); g.run("STY.frc.act(__s,'own')"); }
+    else g.run("STY.frc.act(__s,'own')");
+    g.run("G.pub=[];G.F.dfx=1;G.n.q=14;STY.frc.step(__s);G.n.q=15;STY.frc.step(__s)");
+    return { pub: g.run("G.pub.filter(e=>/outlasted/.test(e.t)).reduce((a,e)=>a+e.w,0)"), dfx: g.run("G.F.dfx") }; };
+  const own = cost("own"), def = cost("def");
+  assert.ok(own.pub < 0 && def.pub < own.pub, `public cost ${own.pub} vs ${def.pub}`);
+  assert.ok(own.dfx < 1 && def.dfx < own.dfx, "Congress trims defense funding, more when defied");
+});
+test("war powers: with the President's party in control, continuing on own authority draws no funding limits", () => {
+  const g = wpGame(); wpDeploy(g); g.run("G.n.q=13");
+  g.run("for(const ch of ['USH','USS']){G.ld[ch].maj=wpPres()}STY.frc.act(__s,'own');G.F.dfx=1;G.n.q=14;STY.frc.step(__s);G.n.q=15;STY.frc.step(__s)");
+  assert.equal(g.run("G.F.dfx"), 1);
+  assert.ok(g.run("G.pub.filter(e=>/outlasted/.test(e.t)).length") >= 1, "the political cost remains but is milder");
+});
+test("war powers: withdrawing stops upkeep and oversight, and tension rebounds", () => {
+  const g = wpGame(); wpDeploy(g); g.run("G.n.q=13");
+  const tn0 = g.run("G.fr.tn"); const o = g.run("STY.frc.act(__s,'recall')");
+  assert.match(o, /forces come home/); assert.equal(g.run("__s.d.wp"), 4); assert.ok(g.run("G.fr.tn") > tn0);
+  g.run("G.F.bp=0;G.pub=[];G.n.q=15;STY.frc.step(__s)");
+  assert.equal(g.run("G.F.bp"), 0); assert.equal(g.run("G.pub.length"), 0);
+});
+test("war powers: an AI President asks Congress only when the count is there, otherwise continues on its own authority", () => {
+  const run = friendly => { const g = wpGame(); g.run("G.off=1;G.prs={id:9,nm:'X',p:'R'}"); g.run("globalThis.__s=STY.frc.mk()");
+    g.run("G.n.pp='R';G.prs.p='R';frFx(__s,'deploy');__s.d.sev=2.4");
+    if (friendly) g.run("for(const ch of ['USH','USS'])for(const m of members(ch))m.p='R';G.fr.al=90"); else g.run("for(const ch of ['USH','USS'])for(const m of members(ch))m.p='D'");
+    g.run("G.n.q=13;STY.frc.step(__s)"); return g; };
+  const f = run(true), h = run(false);
+  assert.equal(f.run("__s.d.wp"), 2, "with the votes, the President asked and Congress authorized");
+  assert.ok(f.run("__s.d.vote").length === 4);
+  assert.equal(h.run("__s.d.vote"), undefined, "without the votes, no vote was forced");
+  assert.equal(h.run("__s.d.wpd"), 1); assert.equal(h.run("__s.d.wp"), 1, "the deployment continues on Article II authority and oversight will follow");
+});
