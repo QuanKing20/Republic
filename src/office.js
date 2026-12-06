@@ -116,11 +116,30 @@ const dist=(b,P,Q)=>Math.abs(bi(P)-bi(Q))+Math.abs(P.length-Q.length)*.05+Math.a
 const yesN=(M,b,P)=>{const bb=bv(b,P);return M.filter(m=>m.P?vote(G.me,bb)>0:vote(m,bb)>0).length};
 // ---- deals: promises made to and by you are tracked until they are kept or broken
 function mkDeal(o){G.did=G.did||1;const d={id:G.did++,q:G.n.q,st:"open",...o};G.dl.push(d);if(G.dl.length>200)G.dl=G.dl.filter(x=>x.st=="open").concat(G.dl.filter(x=>x.st!="open").slice(-100));return d}
+// A private broken commitment travels along plausible political ties, not through every chamber at random.
+// A public breach still affects the general public through pub(); indirect reports do not count as personal betrayals.
+function promiseAudience(d,m){
+ const pc=pch(),mc=m?chOf(m):"",bill=d.bill&&[...(G.bills||[]),...(G.done||[]),...(G.arch||[])].find(b=>b.id==d.bill),ch=mc||bill?.ch||pc;
+ const home=m?.st||G.home,co=(G.cm&&G.cm[ch])||[],ids=new Set(),out=[];
+ for(const c of CHALL)for(const x of members(c)){
+  if(x.P||x===m||ids.has(x.id))continue;ids.add(x.id);
+  const shared=!!ch&&c===ch&&co.some(k=>Array.isArray(k.mem)&&k.mem.includes(x.id)&&k.mem.includes(m?m.id:0));
+  const local=(x.st||((c==="SH"||c==="SS")?G.home:null))===home;
+  const direct=!!ch&&c===ch,known=(x.mem||[]).some(e=>e.k==="met"||e.k==="help"||e.k==="kept"||e.k==="vote");
+  const interest=!!d.grp&&Number(x.ties?.[d.grp]||0)>=.5;
+  const score=(shared?4:0)+(direct?2:0)+(local?2:0)+(known?1:0)+(interest?2:0);
+  if(!(shared||local||direct&&known||interest&&direct))continue;
+  const chance=Math.min(.65,.07*score);
+  if(hn(x.id,d.id)>=chance)continue;
+  out.push({x,score,w:shared||direct&&local?-2:-1.5});
+ }
+ return out.sort((a,b)=>b.score-a.score||a.x.id-b.x.id).slice(0,12);
+}
 function closeDeal(d,ok,why){if(d.st!="open")return;d.st=ok?"kept":"broken";d.end=G.n.q;d.why=why||"";const m=d.mid?who(d.mid):null;
  if(d.by=="me"){G.rep=G.rep||{k:0,b:0};if(ok){G.rep.k++;if(m)remember(m,"kept",6,`you kept your word: ${d.t}`,d.bill);pub("kept",.8,`You kept your word: ${d.t}`);digest(`You kept your word: ${d.t}.`)}
   else{G.rep.b++;if(m)remember(m,"betray",-14,`you broke your word: ${d.t}`,d.bill);pub("betray",-3,`You broke your word: ${d.t}`);
-   const rum=CHALL.flatMap(members).filter(x=>!x.P&&x!==m&&hn(x.id,d.id)<.12);rum.forEach(x=>remember(x,"betray",-3,`heard that you broke your word to ${m?m.nm:"a constituency"}`,d.bill));
-   if(d.grp)G.grp[d.grp].rel=cl(G.grp[d.grp].rel-12,-100,100);digest(`You broke a commitment: ${d.t}. Word spreads: it will cost you with others, too.`)}}
+   const rum=promiseAudience(d,m);rum.forEach(({x,w})=>remember(x,"slight",w,`heard that you broke your word to ${m?m.nm:"a constituency"}`,d.bill));
+   if(d.grp)G.grp[d.grp].rel=cl(G.grp[d.grp].rel-12,-100,100);digest(`You broke a commitment: ${d.t}.${rum.length?` Word reached ${rum.length} politically connected colleague${rum.length===1?"":"s"}.`:" No connected colleague has reacted yet."}`)}}
  else if(m){if(ok){m.kept=(m.kept||0)+1}else{m.wb=(m.wb||0)+1;remember(m,"betray",-8,`broke their promise on your ${d.t}`,d.bill);digest(`${m.nm} broke their commitment to vote for your bill.`)}}}
 function brokeBy(m,b){const d=G.dl.find(x=>x.st=="open"&&x.by=="them"&&x.mid==m.id&&x.bill==b.id);if(d)closeDeal(d,false);else remember(m,"betray",-8,`broke their promise on your ${b.t}`,b.id)}
 function settle(M,b,yes){const me=M.some(m=>m.P);
