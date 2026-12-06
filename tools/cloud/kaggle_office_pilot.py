@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 
 from kaggle_collect_local import JOBS, PILOT_JOB
 
@@ -18,6 +19,7 @@ SOURCE = Path(__file__).with_name("kaggle_office_art.py")
 PILOT = PILOT_JOB[1]
 ORIGINAL = JOBS[0][1]
 TERMINAL = {"COMPLETE", "ERROR", "ERRORED", "FAILED", "CANCEL_ACKNOWLEDGED", "CANCELLED", "CANCELED"}
+SESSION_STATES = TERMINAL | {"QUEUED", "RUNNING", "CANCEL_REQUESTED"}
 
 
 class Blocked(Exception):
@@ -93,10 +95,26 @@ def submit(api):
         raise Blocked("Pilot notebook already exists; inspect its status and outputs")
     with tempfile.TemporaryDirectory() as tmp:
         prepare(Path(tmp))
-        result = checked("submission (verify notebook inventory before retrying)",
-                         lambda: api.kernels_push(tmp, timeout=str(TIMEOUT_SECONDS), acc=ACCELERATOR))
-    if result is None or result.error or result.version_number != 1 or result.ref != PILOT:
-        raise Blocked("Pilot submission was not confirmed; check Kaggle before any retry")
+        issue = None
+        try:
+            result = checked("submission", lambda: api.kernels_push(
+                tmp, timeout=str(TIMEOUT_SECONDS), acc=ACCELERATOR))
+        except Blocked as error:
+            result, issue = None, str(error)
+    if result is not None and not result.error and result.version_number == 1 and result.ref == PILOT:
+        return
+    # Kaggle can queue the exact notebook while returning an incomplete receipt.
+    # Reconcile with read-only checks. This path never issues another save.
+    for attempt in range(3):
+        if attempt:
+            time.sleep(4)
+        try:
+            if pilot_exists(api) and api.kernels_status(f"{PILOT}/1").status.name in SESSION_STATES:
+                return
+        except (Exception, SystemExit):
+            continue
+    detail = issue or "Kaggle did not return a complete submission receipt"
+    raise Blocked(f"{detail}; inspect the private notebook before any retry")
 
 
 def live():
@@ -150,6 +168,16 @@ def self_test():
     listing.kernels = [SimpleNamespace(ref=ORIGINAL)]
     submit(api)
     api.kernels_push.assert_called_once()
+
+    api.reset_mock()
+    accepting = SimpleNamespace(kernels=[SimpleNamespace(ref=ORIGINAL), SimpleNamespace(ref=PILOT)],
+                                next_page_token=None)
+    api.kernels_list_with_response.side_effect = [listing, accepting]
+    api.kernels_push.side_effect = None
+    api.kernels_push.return_value = SimpleNamespace(error="", version_number=0, ref="")
+    submit(api)
+    api.kernels_push.assert_called_once()
+    api.kernels_status.assert_called_with(f"{PILOT}/1")
     print("Office pilot submission self-test passed")
 
 
