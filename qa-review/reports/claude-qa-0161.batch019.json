@@ -1,0 +1,310 @@
+{
+ "packet": "claude-qa-0161",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "019",
+ "decisions": [
+  {
+   "key": "0e480ae92abb0b305dfa38487f6487eb007cbadbecc307d75d753e0b154f2377",
+   "body": "db4804abccfd678ecc66ddc60f6059ef657a9455ad7a9cfea7ed54ad9b30c323",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "ms=>new Promise(r=>setTimeout(r,ms)) - promise that resolves after ms milliseconds; used between polls."
+  },
+  {
+   "key": "d7f0e54892ab1221444ad6094f8d74a3d89e45cad60ef8cfabfeb608ce853a8d",
+   "body": "37e3b32e089c9e66f8c3e9d8896c047928014b754196305656f328e364a72b2b",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r=>setTimeout(r,ms) - timer resolver for pause."
+  },
+  {
+   "key": "690a58f1d245b88616f5937ed2879750b5ba3596061337163b02c373e70cf6dd",
+   "body": "13054b064eab2305cba2ebbfab0b66b2609e70e12d70a53fa01803386b9d26c3",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(cmd,args)=>{const r=cp.spawnSync(cmd,args,{cwd:ROOT,stdio:\"inherit\",w… - runs one repository tool as a child process in the repository root with the owner's home in the environment, output shown, no shell; a failed start or a non-zero exit throws 'Stage command failed' with the script or interpreter name only, so the sequence stops at the failed stage."
+  },
+  {
+   "key": "6505a9fed13f0042dbdb0d3845b53fddc7b6fe209015809e0a194f5714513dd1",
+   "body": "1d6caa52499b3e5cff9b9fc0566b75b37d31fed2637a8191bd2f534713f188d4",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function read(f){return JSON.parse(fs.readFileSync(f,\"utf8\"))} - reads and parses a JSON file; a missing or corrupt file throws, which every caller treats as a stop or as 'not recorded' (never as success)."
+  },
+  {
+   "key": "eccd204ad1b433a2c38e3c2d931484ab5e4ce3e1e65486f849939256c115ce6d",
+   "body": "412accf4bdf1bcb8f12f0b0368b74239207dd26d03b4e950ae4be76201069626",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function api(url,body){const r=await fetch(url,{...(body===undef… - one request to a local service (GET, or POST with a JSON body) with a 20-second bound; a non-2xx answer throws with the status only; an empty body is {}."
+  },
+  {
+   "key": "18b7183dd028b080f89bec0465f21275af306dc35f23917eb0960583e8024948",
+   "body": "e55308ebc7fd6b354496ea4c4041831732a134f47d20250f8b2299efbbc90104",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "improvement",
+   "evidence": "function activeQA(){const root=process.env.REPUBLIC_LOCAL_QA_HOME||pat… - true when the local gameplay worker's record names a live process (a pid that is an integer; EPERM means alive but not ours); no record or a non-integer pid is false; a corrupt record throws, so the launch stops. Now tested (tests/advance-local.test.js).",
+   "nextAction": "None: the guard that keeps two GPU jobs apart had no test; it is exported and tested for no record, a live pid, a non-integer pid, an exited pid and a corrupt record.",
+   "status": "fixed"
+  },
+  {
+   "key": "c507efd0b439de454cd7f00fc8ce1c84e7e89516f42b35cca4420619c81f81d1",
+   "body": "fefd40799f6c8638f91c4cd6ea559d2ad471d4661287d4d81c3deb811d21eba4",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function idle(){ if(activeQA())throw Error(\"A local gameplay wor… - the preflight: refuses to start while a gameplay worker is active, an artwork batch lock exists, ComfyUI has running or pending work, Ollama has a model loaded, or free memory is under 700 MB. Each refusal is an error that stops the sequence before any GPU job; nothing is killed."
+  },
+  {
+   "key": "8a119229159cf481f22d82673c616f8a6cc632207f516ec5e41e511769d77aa4",
+   "body": "76557f8df1c34abc2c3875ef60e74638a47d95c28aa19858d2dee50ac7fc9759",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function waitModelUnload(){for(let i=0;i<45;i++){if(!(await api(… - waits up to 90 seconds (45 polls, 2 s) for Ollama to hold no model, otherwise throws so no competing job starts."
+  },
+  {
+   "key": "ad61284cfbc035664af76d588e7e5ac5c39252ac050ea63273d550593a2850d2",
+   "body": "598b662157d26eb5e4ed9ca12c4000684d2ee36429abd17ab51f68ef43651c9a",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function waitReference(){ const f=path.join(HOME,\"reference-edit… - resumes or completes the reference edit without ever resubmitting: complete returns; anything but queued with a prompt id is an uncertain receipt and throws; polls ComfyUI history for up to 45 minutes; an error status throws and keeps the original asset; completion requires output images in Republic/Refined01 and then writes the receipt as complete; a job missing from queue and history four polls in a row throws (no duplicate submission); still pending at the end throws 'resume rather than resubmit'."
+  },
+  {
+   "key": "884684fb5aca594a39eef8516ea43c30654e91a71411b05a86f754cbf36141a5",
+   "body": "e209c921d7b8efcf4d87825ab682dc300a0249e0480531081f1f9e5eda9a0bbb",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o=>o.type===\"output\"&&String(o.subfolder).replace(/\\\\/g,\"/\")===\"Republ… - keeps only the real output images saved in Republic/Refined01 (the reference edit's folder; backslashes are normalised), so a preview or another folder never counts as completion."
+  },
+  {
+   "key": "fef67c58e4c3a37be89bf86de5ae736f316a2c4ae23a3a90f68b60fe26c5e356",
+   "body": "f06a63d320561be4fa16009cda9a31166afe6a1a7fa954fa07b1e669f4331acb",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "n=>n.images||[] - the images of one output node, or none."
+  },
+  {
+   "key": "bed81fc7673e89af0ac377ae902f4a72acd13d5b102d54ae9d12b6b74a8e4999",
+   "body": "fdb8b9389c0509298d443b83c4c60f67315107fc6f8031aa81367b233209397d",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v=>v[1]===x.promptId - whether a queue entry is the reference prompt."
+  },
+  {
+   "key": "3e34ab95779efa5d35d94185f14ffe1d3d07f7f6ff6a6a7e5e32c200c2bc946e",
+   "body": "1ae908e2a28eda9ec7a05b40fc9187256bbc3d1980fd73944041d34a79266adc",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function pythonArgs(){for(const [c,a] of (process.platform===\"win32\"?[… - finds the existing Python runtime (py -3 or python on Windows, python3 or python elsewhere) by running --version; none throws; it installs nothing."
+  },
+  {
+   "key": "1a9cec2659bf886247ffebaec5d32b7f8ae10f1974a6d8a440c23c1ad74e1908",
+   "body": "04c00cc71d3c965ef95567ec4938fab72501aacfd49d956dc05eb98437d75d50",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "improvement",
+   "evidence": "function publishStatus(report){ const dir=fs.mkdtempSync(path.join(os.… - the opt-in public status: an isolated temporary repository, an ls-remote of the report ref (exit status 2 means the ref does not exist yet), a one-commit-depth fetch when it does, the summary written as latest.json, hooks disabled, a commit-tree with the old head as parent, and a non-forced push of that commit to refs/heads/qa-infrastructure-reports; every git failure throws 'Status publication failed at <command>' without output; the temporary directory is always removed. Its summary is now built by statusSummary, which is tested.",
+   "nextAction": "None: the summary is now statusSummary(report, reader) and tests/advance-local.test.js fails when an error string, path or model note is added to it (checked by adding error:s.error).",
+   "status": "fixed"
+  },
+  {
+   "key": "6a1c9db5e8020d984a8e202c700ba06d90faa5e68888b8eb8626e554e7531991",
+   "body": "5891aed4218cd7f56459f3471f857edae80b443c79608ab726f8d9cbe62f00f6",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a,allowMissing=false)=>{const r=cp.spawnSync(\"git\",a,{cwd:dir,env,enc… - runs git in the temporary repository with prompts disabled, a 90-second bound and a 1 MiB output bound; status 2 returns null when allowed (a missing remote ref); any other failure throws the command name only."
+  },
+  {
+   "key": "dc1d6713a1e1230d6172cd717453649af211c3b8588dbbf6f90115cc5edbf21c",
+   "body": "6dbef546cdc07625c8fd4db838799af173ded7a8fdb6ac25be0a1fbaaf8aac53",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s=>({name:s.name,state:s.state,startedAt:s.startedAt,endedAt:s.endedAt… - projects a stage to its name, state and times only (no error text); tested."
+  },
+  {
+   "key": "3dfa1970e1a370835bf845780e3c89314d148d18c13391aef901b55aa878dca2",
+   "body": "fe781c9f4d8db3f78d73ace9dcc8321a212788d72e5a60118f61723c6a4d498d",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.status===\"reviewed\" - counts reviewed visual reviews."
+  },
+  {
+   "key": "acb0774244b040669dcea6d7331fb62a247bf14f5499f294e4a32bbe7f435398",
+   "body": "95ffa51103e8b13c42e7baa020bfa2c36fd4556495e60b5b537d6e2bceeb65d9",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.status===\"error\" - counts errored visual reviews."
+  },
+  {
+   "key": "bb4dcedfc0b115f25b5c0b06ff9fbe35ccc9961bc904499288f469d83e675671",
+   "body": "00e4a59c0fa80ae703f2873e8507a7878fb437b73eaa5bb029b7685dd4c0f77f",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.revision===report.revision - keeps the reviews of this exact revision."
+  },
+  {
+   "key": "4b67fd68136ffc02618bfb8ab0fa395f3a7e7d431eaf9dcea2f29c482e580602",
+   "body": "422dd49e2d37770fe932aa07dc34413c71833366a5e17806d1b6802f95b13dd6",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s=>s.name===\"private-experience\"&&s.state===\"complete\" - the experience counts are included only when that stage completed."
+  },
+  {
+   "key": "08e6752fe1a0659801dd7d6b91913199e38caee407137bcabca847b6b80b49e1",
+   "body": "5fd7b98707eb57e4cc51e6b154b8cf97a9919d8ec1130f7aff487b70d297a5d8",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "improvement",
+   "evidence": "async function main(){ if(!process.argv.includes(\"--all\"))throw Error(… - the sequence: requires --all, requires an explicit exact revision and a clean runtime, creates the exclusive lock, then runs each stage in order (preflight, reference art, art memory handoff, procedural art, game and artwork visual QA, private experience, and with --play one memory-driven career), records every stage's state and time in advance-local-status.json, marks the run failed on the first error and always writes the report, publishes status only with --publish-public-status, closes and removes the lock.",
+   "nextAction": "Catch the EEXIST of the exclusive lock and say that another advance sequence is running or that a killed one left Republic-Advance.lock to be checked and removed by hand; today the raw file error is printed. No behaviour change otherwise (the lock must never be removed automatically).",
+   "status": "open"
+  },
+  {
+   "key": "2f5189d375bc5d674fd1fefd4e6f34adaea2333fae5b544fab3b03ea710f7cb3",
+   "body": "68ad23f6cc7b8359e36755a0ba4c31e7773c030414b83c05e186e0c206e2c11c",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a=>a.startsWith(\"--expect-revision=\") - finds the exact-revision argument."
+  },
+  {
+   "key": "cc86f80c78449e841176db8da2d50682bcb994a552baa3d87a9522ca4c3ae38e",
+   "body": "4fd32a687947227cdddb93020cdcf9628ceb00032735008df47ddcf761e3b134",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>fs.writeFileSync(out,JSON.stringify(report,null,2)+\"\\n\") - writes the full local report (stages with their error text) to the owner's local status file; this file is never published."
+  },
+  {
+   "key": "d9766300ed2896e5e5ac817d4ccdb4a0685c2e673d59104e726df720f534084a",
+   "body": "26ad04fa48ffbac6cc46fa124fa4e826019d10f75a7307003f05ef1547fbed9c",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function stage(name,fn){const s={name,state:\"running\",startedAt:… - runs one named stage: records it as running, then complete or failed (with the first 300 characters of the error), always with an end time, and saves the report each time."
+  },
+  {
+   "key": "cc317b9bf6e148d8550bc7b10c631e7b919912a7ee473cd479f75de18b317f55",
+   "body": "2d7a71826a8546cd45f5ac1391dcf4c4a0814ad01e90a98ff04efba39af53381",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(file,...args)=>run(process.execPath,[path.join(__dirname,file),...arg… - runs one of the sibling tools with the same Node binary."
+  },
+  {
+   "key": "548d355d44ca013b85ea3c48dfbde22e0d2dafead5f8ed6f99b082afd7261a77",
+   "body": "5701fad8397bde5660ee38897df6a5a1909be442836b07b6e4069e71258d1d79",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{node(\"local-reference-edit.js\",\"--submit\");await waitReferen… - stage body: submits the reference edit once, then waits for it by receipt (never a second submission)."
+  },
+  {
+   "key": "91965f786110d0e6b3a166cf172c312081e013600ced353de445cb75711ab698",
+   "body": "9ac01f649e1617644a1888d105d94042b12c27fb0533a08d098862f59a2c1ad5",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{const q=await api(COMFY+\"/queue\");if(q.queue_running?.length… - stage body: requires an idle ComfyUI queue, asks it to unload models and free memory, and pauses three seconds before the next GPU job."
+  },
+  {
+   "key": "e4b1a9c695c0b231efa50c7a3e67ac107d5e77a6206f877a5e495b64aa3f389a",
+   "body": "5b97b36d748d268705878d59227c0066000741097200f6d21ae5bbf87293fe2f",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>node(\"procedural-art.js\",\"--state=OH\") - stage body: the procedural art tool for Ohio."
+  },
+  {
+   "key": "4724a67c2fd30f2dd45aa8310f057444aedffb00116463ae67dc96e6c443a5c6",
+   "body": "5cdea2dc3a7743b21d48994a4d96f06a3fea4b024a7431693901d3f1f463d855",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{await idle();node(\"local-visual-review.js\",\"--game\",\"--captu… - stage body: preflight, the game visual review with capture, then waits for the model to unload."
+  },
+  {
+   "key": "152fd3ff9d0c9652987b9976f0ea3b248a2cef6a1384b240e1ae1826759c1b83",
+   "body": "c0574531bd202c584188d7f73288edb76b3f7c2c631e26aaa9bbd284e697676f",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{await idle();node(\"local-visual-review.js\",\"--limit=30\");awa… - stage body: preflight, the artwork visual review of at most 30 images, then waits for the model to unload."
+  },
+  {
+   "key": "4aa884841c784ba8316bf8a3c7e946e8e9787bbf04f4fb41a77f15e5e9e5bbfc",
+   "body": "c0fe7fea89848ddd7ff60c2c5290f4d0257e1a75061932d021324029fc9c9984",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{await idle();const [c,a]=pythonArgs();run(c,[...a,path.join(… - stage body: preflight, then the private experience tool in prepare mode through the existing Python, then waits for the unload."
+  },
+  {
+   "key": "0ed4a8742b35ace6e4e1d789d73752b4f63967eaa648afcc688fffb49ef3fc08",
+   "body": "6115784acbe872ed548e3a8f3f335b14dce3734caf5de4f42127577af0268a00",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{await idle();const data=read(path.join(HOME,\"experience\",\"ne… - stage body (only with --play): preflight, validates the prepared goal (a string of at most 1,000 characters), and starts one background memory career with the exact revision, as argument values with no shell."
+  },
+  {
+   "key": "91bf8b17f92c3300077f6f1ba92bf643778fa117f9dcd572c0f56bbb3ed69fc9",
+   "body": "78a66aaf0722176538f8bfff4d6c9171e5e194822fc5bd08dc9efdcf705e061f",
+   "contextBlobs": [
+    "9aecbd5c11cd556acfc24a57660d2c902cdd6ae1"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{console.error(e.message);process.exitCode=1} - the entry point's last resort: prints the message and sets a failing exit code."
+  }
+ ]
+}

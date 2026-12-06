@@ -31,6 +31,13 @@ async function waitReference(){
  throw Error("Reference job still pending; resume rather than resubmit.");
 }
 function pythonArgs(){for(const [c,a] of (process.platform==="win32"?[["py",["-3"]],["python",[]]]:[["python3",[]],["python",[]]])){const p=cp.spawnSync(c,[...a,"--version"],{stdio:"ignore",windowsHide:true});if(p.status===0)return [c,a]}throw Error("Existing Python runtime not available.")}
+// The only fields that ever leave the machine: names, states and times of the stages, review counts and two experience counts. Error text, paths and model notes are never copied (tests/advance-local.test.js).
+function statusSummary(report,reader=read){
+  const summary={schema:1,revision:report.revision,startedAt:report.startedAt,endedAt:report.endedAt,state:report.state,stages:report.stages.map(s=>({name:s.name,state:s.state,startedAt:s.startedAt,endedAt:s.endedAt}))};
+  for(const mode of ["game","artwork"]){try{const a=reader(path.join(HOME,"visual-qa","reviews-"+mode+".json")).results.filter(x=>x.revision===report.revision);summary[mode+"Review"]={reviewed:a.filter(x=>x.status==="reviewed").length,errors:a.filter(x=>x.status==="error").length};}catch(e){}}
+  if(report.stages.some(s=>s.name==="private-experience"&&s.state==="complete")){try{const a=reader(path.join(HOME,"experience","next-goal.json"));summary.experience={newRecords:Number(a.newRecords)||0,retrieved:Array.isArray(a.notes)?a.notes.length:0}}catch(e){}}
+ return summary;
+}
 // Explicit opt-in public status only, isolated git objects. No local paths, raw
 // model observations, exception strings, machine identifiers or screenshots.
 function publishStatus(report){
@@ -39,9 +46,7 @@ function publishStatus(report){
  const env={...process.env,GIT_TERMINAL_PROMPT:"0",GCM_INTERACTIVE:"Never",GIT_AUTHOR_NAME:"Republic QA",GIT_AUTHOR_EMAIL:"republic-qa@users.noreply.github.com",GIT_COMMITTER_NAME:"Republic QA",GIT_COMMITTER_EMAIL:"republic-qa@users.noreply.github.com"};
  const git=(a,allowMissing=false)=>{const r=cp.spawnSync("git",a,{cwd:dir,env,encoding:"utf8",windowsHide:true,timeout:90000,maxBuffer:1024*1024});if(allowMissing&&r.status===2)return null;if(r.error||r.status!==0)throw Error("Status publication failed at "+a[0]);return r.stdout.trim()};
  try{
-  const summary={schema:1,revision:report.revision,startedAt:report.startedAt,endedAt:report.endedAt,state:report.state,stages:report.stages.map(s=>({name:s.name,state:s.state,startedAt:s.startedAt,endedAt:s.endedAt}))};
-  for(const mode of ["game","artwork"]){try{const a=read(path.join(HOME,"visual-qa","reviews-"+mode+".json")).results.filter(x=>x.revision===report.revision);summary[mode+"Review"]={reviewed:a.filter(x=>x.status==="reviewed").length,errors:a.filter(x=>x.status==="error").length};}catch(e){}}
-  if(report.stages.some(s=>s.name==="private-experience"&&s.state==="complete")){try{const a=read(path.join(HOME,"experience","next-goal.json"));summary.experience={newRecords:Number(a.newRecords)||0,retrieved:Array.isArray(a.notes)?a.notes.length:0}}catch(e){}}
+  const summary=statusSummary(report);
   git(["init","-q"]);let parent=null;
   const old=git(["ls-remote","--exit-code",remote,ref],true);
   if(old!==null){if(!/^[a-f0-9]{40}\s+refs\/heads\/qa-infrastructure-reports$/.test(old))throw Error("Unexpected report ref");git(["fetch","--no-tags","--depth=1",remote,ref]);parent=git(["rev-parse","FETCH_HEAD"]);}
@@ -73,4 +78,5 @@ async function main(){
   report.state="complete";
  }catch(e){report.state="failed";throw e}finally{report.endedAt=new Date().toISOString();save();if(process.argv.includes("--publish-public-status"))try{publishStatus(report)}catch(e){console.error("Status publication unavailable; local report retained.");process.exitCode=1}fs.closeSync(fd);fs.unlinkSync(lock)}
 }
+module.exports={statusSummary,activeQA};
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1});
