@@ -504,10 +504,15 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - **Long-run soak (30 years, four careers: TX/R/1, CA/D/8, NE/R/15, VT/D/22, `node tools/soak.js 120 1 4`).** No exceptions and
   no broken invariants; all four careers ran to 2057. Two real findings: the Elections screen printed "N quarter(s) to the
   primary" with a double space, and the law moments printed "quarter(s)"/"amendment(s)" (three strings fixed, plus the
-  "more year(s)" text in the eligibility message; a 20-quarter soak is now clean). **Known long-run issue:** saved games
-  reach 5.2–5.9 MB by the thirtieth year, above the ~5 MB a browser gives an origin, so the autosave begins to fail and
-  the player is told (the storage test covers the graceful failure). The growth has not been reduced in this session; it
-  is recorded here rather than hidden, and is the next save-stability item.
+  "more year(s)" text in the eligibility message; a 20-quarter soak is now clean).   **Correction, same session:** the soak prints the *plain JSON*. What a browser stores is the packed slot, and the same
+  30-year career stores **825 KB** (`node tools/qa/lab/save-anatomy.js --q=120 --state=OH`), so the storage budget is not
+  at risk at this horizon. `tests/save-growth.test.js` now guards it (thirty years must stay under 2.5 MB stored and load
+  again). The plain JSON is 5.0 MB — worth recording, but it is not what the player's browser holds, and the earlier
+  "save-size issue" in this log was a measurement of the wrong number.
+- Added `tools/qa/lab/save-anatomy.js`: plays a career and reports the largest parts of the save (state field by state
+  field, list by list) and the packed size the browser actually stores, so growth is attributed rather than guessed. At
+  30 years: states 2.0 MB of plain JSON (highest field: the lawbook, 26 KB per state), the people pool 1.2 MB over 1,400
+  living and retired politicians, the U.S. House 447 KB; the largest lists are `arch` 327 and `pool` 1,400.
 - The whole simulation is now described with the ODD protocol in `docs/research/odd-model.md` (agents and their state,
   decision rules with their named terms, actions and constraints, interactions, scheduling, measurable outcomes, and the
   parameter comparisons that were actually run).
