@@ -493,3 +493,11 @@ Problem: a full test suite at the default worker count ran alongside ComfyUI on 
 - `Republic.ps1` - one launcher for status/test/quick/bench/qa/art/gpu/report/sweep; npm scripts `test:auto`, `test:quick`, `bench`, `dev:*`.
 - Measured (79 files, 766 tests, artwork running): 4 workers 156.2 s / 1256 MB; 8 workers 119.7 s / 1939 MB; 15 workers 95.8 s / 3017 MB. Details and reproduction in `docs/RESOURCES.md`.
 - Tests: `tests/devtools.test.js` (worker-plan boundaries, redaction, GPU descriptions, launcher/script integrity). `npm test` unchanged for CI.
+
+## Session note (Freebuff, review fixes and primary advice, branch `freebuff/dev-resources`, 2026-12-06)
+Reconciled with `freebuff/development` (79e6d2d) and answered the independent review on #72.
+- **Cache**: the fingerprint now hashes HEAD + the tracked diff (staged and unstaged, binary-safe) + the contents of untracked files, and returns nothing outside a repository, so two edits of the same dirty file can no longer reuse a stale pass (`tests/devtools.test.js`).
+- **Locks**: acquisition is bounded on every path; a malformed lock fails closed and is never deleted, a live owner past its expiry keeps the lock, a dead owner's lock is reclaimed only when its bytes are unchanged, and two simultaneous starters produce exactly one winner.
+- **GPU lease**: created with `O_EXCL`, owned by a real long-lived pid (`acquire` refuses without `--pid`; `gpu.js run -- <cmd>` holds it for the command), foreign releases refused, numeric arguments validated instead of coerced, idle ComfyUI (empty `/queue`) treated as free while an unreadable queue fails closed, and only models loaded during the lease are unloaded.
+- **Launcher**: `Republic.ps1` removed; the tasks live in the existing `scripts/windows/qa-lab.ps1` (`-Task status|test|bench|gpu`) with `QA/10`-`QA/12` double-click files. One entry point, not two.
+- **Gameplay**: the primary explainer now ends with what to do about the largest gap it can actually close (`primNext` in contest.js, rendered in `primH`), using only actions the campaign screen offers and quoting the same counterfactual gain as the rows; a pure incumbency gap produces no advice. Measured on seed 8: name recognition is the top closable gap at +10.5 points. Tests: 2 new in `tests/primary.test.js` (11/11).
