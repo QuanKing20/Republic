@@ -79,7 +79,7 @@ async function portraitProof(page,screenshot,selector){
    const beforeMap=await page.evaluate(()=>saveText());
    assert.equal(await page.locator(".nation-map-legend").count(),1);
    const mapLegend=await page.locator(".nation-map-legend").innerText();
-   assert.ok(mapLegend.includes("Home state")&&/Lower|Same value/.test(mapLegend));
+   assert.ok(mapLegend.includes("Home state")&&/Low ·|same recorded value/i.test(mapLegend));
    await page.screenshot({path:path.join(out,width+"-nation.png")});
    assert.equal(await page.evaluate(()=>saveText()),beforeMap);
    report.push({width,case:"legacy-screens",decisions,statuses,mapLegend});
