@@ -1,13 +1,16 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-06T20:22:29.081163+00:00",
+  "observedAt": "2026-12-06T21:53:38.755986+00:00",
   "source": "hosted",
   "jobs": {
     "office-art-v1": {
       "version": 1,
       "status": "error",
-      "errorClass": "unclassified"
+      "errorClass": "unclassified",
+      "logState": "available",
+      "logSource": "kernels-logs",
+      "fallbackAttempted": true
     }
   },
   "benchmarks": {
@@ -125,7 +128,7 @@
       "used": 0.13,
       "remaining": 9.87,
       "total": 10.0,
-      "refreshAt": "2026-12-07T19:10:42.896000"
+      "refreshAt": "2026-12-07T19:10:42.895000"
     },
     "monthly": {
       "used": 0.13,
@@ -160,5 +163,26 @@
       }
     }
   },
-  "discoveredTasks": {}
+  "discoveredTasks": {},
+  "health": {
+    "status": "verified",
+    "checks": {
+      "discovery-kernels": true,
+      "discovery-tasks": true,
+      "job-office-art-v1": true,
+      "task-republic-office-reasoning-v1": true,
+      "model-republic-office-reasoning-v1-gemini-3.8-flash": true,
+      "task-republic-office-source-trace-v2": true,
+      "model-republic-office-source-trace-v2-gemini-3.8-flash": true,
+      "model-republic-office-source-trace-v2-gpt-6.2-astra": true,
+      "model-republic-office-source-trace-v2-claude-opus-5-5-default": true
+    },
+    "missing": []
+  },
+  "provenance": {
+    "runId": 47706628089,
+    "runAttempt": 1,
+    "commitSha": "73cbc49c7120683007eab08719612949f22b1c65",
+    "event": "workflow_dispatch"
+  }
 }
