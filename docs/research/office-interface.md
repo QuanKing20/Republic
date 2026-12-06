@@ -80,3 +80,9 @@ The remaining gap was context a player could act on without leaving the Office: 
 - **Staff and budget** now states the capacities the model grants (`slotMax()`, `fileMax()`) and the payroll runway in quarters (`G.bud` ÷ salaries), alongside hire and dismissal. The note names the chief of staff and district office only when staff exist, matching `briefSource()`.
 
 Verification: 27 Office tests; `office-audit` 70/70 keyboard checks with no no-op, broken or unexplained disabled controls; seven roles captured at 1440×900, 390×844 and 140% text. A natural browser career (`tools/qa/gui/career-interface.js`, now allowed 40 quarters) went from private citizen to State Representative in Q4 2032 through real controls, then rendered the Office with the member header and duties; its filed bill later died, which is recorded as the remaining coverage gap rather than presented as success.
+
+## Baseline and capture method (owner-approved 67240ab)
+
+The Office work is now rebased directly onto the owner-approved playable build `67240abd2971ce456d756acb3076a8af7ba3c000`, not the earlier interface-preview lineage. Nothing from the old preview branch is carried.
+
+`tools/qa/office-shots.js` was rewritten for the required verification matrix: pinned world seed `21` and portrait index `-40`, `document.fonts.ready`, an explicit decode of every visible image, a two-frame settle, and captures at 2560×1440, 1920×1080, 1440×900, 390×844, 320×844, 140% and 200% text for all seven roles. Each capture records image count, undecoded images (`naturalWidth`/`complete`), horizontal overflow and focused controls hidden under the fixed bar; the run fails on any of them. Current run: 49 captures, 0 defects, 0 page errors. This directly answers the blank-portrait concern from #132: the president capture counts its images and reports none broken.

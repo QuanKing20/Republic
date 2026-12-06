@@ -1,4 +1,7 @@
-// Office screen capture: every role, desktop/mobile/large-text. Controlled scenarios are labelled.
+// Office screen capture: every role at the owner's required sizes, with a pinned
+// seed and portrait identity. Controlled scenarios are labelled. The report records
+// measurable defects (page errors, undecoded images, horizontal overflow, fixed-bar
+// obstruction) rather than only saving pictures.
 // Usage: node tools/qa/office-shots.js --tag=before [--only=legislator]
 const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs");
@@ -8,6 +11,10 @@ const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").split("=")[
 const OUT = path.join(ROOT, "qa", "screenshots", "office", TAG);
 fs.mkdirSync(OUT, { recursive: true });
 const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
+
+// Pinned world seed and portrait index: every capture in this folder is the same
+// character, so before/after comparisons differ only in the code under review.
+const SEED = 21, PORTRAIT = -40;
 
 const ROLES = [
   { id: "citizen", label: "Private citizen (natural start)", mode: "citizen", setup: "", q: 4 },
@@ -19,35 +26,92 @@ const ROLES = [
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
 ];
 
+const VIEWS = [
+  ["desktop", { width: 1440, height: 900 }, 100],
+  ["wide-1920", { width: 1920, height: 1080 }, 100],
+  ["wide-2560", { width: 2560, height: 1440 }, 100],
+  ["mobile", { width: 390, height: 844 }, 100],
+  ["small-320", { width: 320, height: 844 }, 100],
+  ["text140", { width: 1440, height: 900 }, 140],
+  ["text200", { width: 1440, height: 900 }, 200],
+];
+
+// Wait for fonts and for every visible image to have decoded pixels. A path that
+// exists but never paints is exactly the defect this check exists to catch.
+async function settle(p) {
+  await p.evaluate(async () => {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const imgs = [...document.images].filter(i => {
+      const r = i.getBoundingClientRect(), s = getComputedStyle(i);
+      return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+    });
+    await Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
+  await p.waitForTimeout(80);
+}
+async function measure(p) {
+  return p.evaluate(() => {
+    const imgs = [...document.images].filter(i => {
+      const r = i.getBoundingClientRect(), s = getComputedStyle(i);
+      return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+    });
+    const broken = imgs.filter(i => !i.complete || !i.naturalWidth || !i.naturalHeight)
+      .map(i => ({ src: (i.getAttribute("src") || "").split("/").pop(), complete: i.complete, w: i.naturalWidth }));
+    const bar = document.querySelector(".bar");
+    const barTop = bar ? bar.getBoundingClientRect().top : null;
+    const focusables = [...document.querySelectorAll("main.view button,main.view a,main.view input,main.view select")].filter(e => {
+      const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+      return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+    });
+    const underBar = barTop == null ? 0 : focusables.filter(e => e.getBoundingClientRect().bottom > barTop + 1).length;
+    return {
+      viewport: innerWidth + "x" + innerHeight,
+      scrollWidth: document.documentElement.scrollWidth,
+      overflowX: document.documentElement.scrollWidth > innerWidth + 1,
+      images: imgs.length, broken, underBar,
+    };
+  });
+}
+
 (async () => {
   const b = await chromium.launch();
-  const errs = [];
+  const errors = [], captures = [];
   for (const role of ROLES) {
     if (ONLY && role.id !== ONLY) continue;
     const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-    p.on("pageerror", e => errs.push(role.id + ": " + e.message));
+    p.on("pageerror", e => errors.push(role.id + ": " + e.message));
     await p.goto(url);
-    await p.waitForTimeout(200);
-    const info = await p.evaluate(({ setup, mode, q }) => {
-      newGame({ st: "OH", pt: "D", se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: mode === "citizen" ? "citizen" : mode === "organizer" ? "organizer" : "office" });
+    await p.waitForTimeout(150);
+    const info = await p.evaluate(({ setup, mode, q, seed, portrait }) => {
+      newGame({ st: "OH", pt: "D", sd: seed, ix: portrait, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: mode === "citizen" ? "citizen" : mode === "organizer" ? "organizer" : "office" });
       G.intro = 0; G.plat = ["edu", "hlt"]; G.foc = null;
       for (let i = 0; i < q; i++) tick(1);
       if (mode === "former") { G.off = -1; G.me.cit = 0; G.me.held = 1; syncSeat(); }
       try { eval(setup); } catch (e) { return { err: e.message }; }
       G.en = null; G.intro = 0; tab = "Office"; PRO = null; HLP = 0; MNU = 0; render();
-      return { off: G.off, role: OFFN(), name: G.me.nm, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length, intro: !!G.intro };
-    }, role);
-    for (const [vpName, vp, ts] of [["desktop", { width: 1440, height: 900 }, 100], ["mobile", { width: 390, height: 844 }, 100], ["text140", { width: 1440, height: 900 }, 140]]) {
+      return { off: G.off, role: OFFN(), name: G.me.nm, portrait: G.me.fx, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length };
+    }, { ...role, seed: SEED, portrait: PORTRAIT });
+    if (info.err) { errors.push(role.id + ": " + info.err); await p.close(); continue; }
+    for (const [name, vp, ts] of VIEWS) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
-      await p.waitForTimeout(250);
-      await p.screenshot({ path: path.join(OUT, `${role.id}-${vpName}.png`) });
-      if (vpName === "desktop") await p.screenshot({ path: path.join(OUT, `${role.id}-desktop-full.png`), fullPage: true });
+      await settle(p);
+      const m = await measure(p);
+      await p.screenshot({ path: path.join(OUT, `${role.id}-${name}.png`) });
+      if (name === "desktop") await p.screenshot({ path: path.join(OUT, `${role.id}-desktop-full.png`), fullPage: true });
+      captures.push({ role: role.id, view: name, ...m });
+      const bad = m.overflowX || m.broken.length || m.underBar;
+      if (bad) console.log("DEFECT", role.id, name, JSON.stringify(m));
     }
     await p.evaluate(() => stSet("ts", 100, 1));
     console.log(role.id.padEnd(10), JSON.stringify(info));
     await p.close();
   }
-  console.log("page errors:", errs.length ? errs : "none");
+  const report = { tag: TAG, seed: SEED, portrait: PORTRAIT, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
+  fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
+  const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar);
+  console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
   await b.close();
+  if (defs.length || errors.length) process.exitCode = 1;
 })();

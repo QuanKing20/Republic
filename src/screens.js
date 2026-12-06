@@ -291,7 +291,7 @@ function officePeopleH(){
  add(M.find(m=>m.id===ld.lead),exec?"sets the legislature's agenda; your requests live or die there":"schedules the floor; your bills wait on their calendar");
  add(byRel[0],exec?"your best working relationship in the legislature":"your strongest ally in the chamber");
  const rv=M.filter(m=>m.rv).sort((a,b)=>(a.rel||0)-(b.rel||0))[0];
- add(rv||byRel[byRel.length-1],rv?"is working against you":"the colleague you have least with");
+ add(rv||byRel[byRel.length-1],rv?"is working against you":"the colleague who trusts you least");
  const mem=m=>{const e=(m.mem||[]).slice().reverse().find(x=>x&&x.t);return e?e.t:""};
  return`<section class="c office-people" aria-label="Relationships that matter"><header class="office-sec-head"><div><small class="command-kicker">Relationships</small><h3>The people who matter</h3></div><button class="s" onclick="tab='People';render()">Everyone</button></header>
   ${rows.map(({m,why})=>`<div class="office-person"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div>`).join("")}
