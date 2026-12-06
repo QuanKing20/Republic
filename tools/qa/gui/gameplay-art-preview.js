@@ -126,6 +126,14 @@ async function portraitProof(page,screenshot,selector){
    if(width<700)await cards.first().scrollIntoViewIfNeeded();
    const peopleShot=width+"-people.png";proof.push(await portraitProof(page,peopleShot,".person-card img.pt"));
    await page.screenshot({path:path.join(out,peopleShot)});
+   // Search an actual colleague outside the first 36 cards; prove the entire chamber is searched while typing.
+   const outside=await page.evaluate(ids=>{const m=members("SH").find(m=>!m.P&&!ids.includes(m.id));globalThis.__qaPeopleInput=document.getElementById("people-search");return m&&{id:m.id,name:m.nm}},initial.visible.map(x=>x.id));
+   assert.ok(outside,"Fixture requires a colleague beyond the initial shortlist");
+   await page.locator("#people-search").fill(outside.name);
+   assert.ok((await cards.evaluateAll(es=>es.map(e=>+e.dataset.person))).includes(outside.id),"Live search omitted a colleague beyond the shortlist");
+   assert.ok(await page.evaluate(()=>document.activeElement===globalThis.__qaPeopleInput&&document.getElementById("people-search")===globalThis.__qaPeopleInput),"Live search replaced input or lost focus");
+   await page.locator("#people-search").fill("zzzz_no_colleague_matches_123");assert.equal(await cards.count(),0);assert.match(await page.locator("#people-count").textContent(),/Showing 0 of 0/);
+   await page.locator("#people-search").fill("");assert.equal(await cards.count(),initial.visible.length);assert.equal(await page.evaluate(()=>saveText()),initial.state,"Searching changed saved game");
    // Check real keyboard focus, not just CSS source order. No gameplay actions.
    await page.locator("#people-party").focus();await page.keyboard.press("Tab");
    const focus=await page.evaluate(()=>{const e=document.activeElement,c=getComputedStyle(e);return {id:e.id,outline:c.outlineStyle,width:parseFloat(c.outlineWidth)}});assert.equal(focus.id,"people-trust");assert.notEqual(focus.outline,"none");assert.ok(focus.width>=2,"Keyboard focus lacks visible outline");
