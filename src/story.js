@@ -107,9 +107,9 @@ function sxSpawn(){const X=G.sx,q=G.n.q,early=q<12,mine=sxCount("home"),other=sx
 // ---- businesses: independent objectives. A firm's mood toward a state tracks how it is treated; firms expand where conditions are good.
 function bizTick(){const X=G.sx;for(const b of X.biz){const s=G.S[b.st],z=s.ec.ind[b.ind],r=IND[b.ind];b.mood=cl(b.mood*.9+.35*((z.m-r[4])/r[4])*2-.05*(s.tx.corp-6)-.04*(s.reg-5),-3,3);
   b.emp=Math.max(30,Math.round(b.emp*(1+(z.d-1)*.02)/10)*10);const rl=relOf(b);b.rel=rl}}
-// ---- governors of every other state: approval follows the state's real conditions; elections; scandals; agendas; disputes with the President
+// ---- governors of every other state: approval follows the state's conditions relative to the nation (voters benchmark a governor against the national economy: Wolfers 2002, "Are Voters Rational? Evidence from Gubernatorial Elections"; a fixed 5% unemployment anchor gave every governor +2 to +5 points whenever the model's own long-run unemployment sat below it); elections; scandals; agendas; disputes with the President
 function govTick(){const X=G.sx,q=G.n.q;for(const st in X.gv){const m=who(X.gv[st]);if(!m)continue;const s=G.S[st];
-  m.ap=cl((m.ap||50)*.85+.15*(50-3.2*(s.u-5)+4*s.mood-1.2*(s.h-5.2)+(m.p==(G.n.pp||"R")?1.5*G.n.mood:-1.5*G.n.mood)+gs()*3),15,85);
+  m.ap=cl((m.ap||50)*.85+.15*(50-3.2*(s.u-G.n.u)+4*s.mood-1.2*(s.h-G.n.h)+(m.p==(G.n.pp||"R")?1.5*G.n.mood:-1.5*G.n.mood)+gs()*3),15,85);
   if(q>=(m.gq!=null?m.gq:m.tm)){const lose=m.ap<44&&rnd()<.75||rnd()<.12+Math.max(0,s.lean*(m.p=="D"?-1:1))/200,term=govCap(st)<99?(m.tr||0)+1>=govCap(st)||(govLife(st)&&(m.gn||0)>=2):(m.tr||0)>=1&&rnd()<.5,
     up=m===G.prs||m===G.gov||!!m.now&&!/^Governor of/.test(m.now); // a governor who now holds higher office keeps it; only the state's seat changes hands
    if(lose||term||up){const old=m.nm,p=!up&&lose?(m.p=="D"?"R":"D"):m.p;if(up){chron(m,"Left the governorship of "+sn(st)+" for higher office")}else{m.out={q,how:lose?"defeated":"retired"};delete m.now;chron(m,lose?"Lost the governorship":"Left the governorship")}const n=Object.assign(sxPerson(s.lean,p),{now:"Governor of "+st,st,hi:2,gv:1,ap:55,yrs:0,gq:q+16,cmp:.5,tr:0});G.pool[n.id]=n;X.gv[st]=n.id;chron(n,`Elected governor of ${st}`);

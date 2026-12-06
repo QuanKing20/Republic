@@ -352,3 +352,16 @@ test("recession label: begins with two quarterly declines in real output or a 0.
   g.run(`(()=>{const n=G.n;n.rec=1;n.recq=0;n.q=10;n.hist=${JSON.stringify([row(100, 4), row(99, 5), row(100, 5.2), row(101, 5.2), row(102, 5.1)])};n.u=5.1;natRec(n)})()`);
   assert.equal(g.run("G.n.rec"), 1, "growing output with unemployment still above its low is not yet a recovery");
 });
+
+// ---- governors are judged against the nation, not a fixed 5% unemployment anchor (integration blocker #113)
+test("governor approval benchmarks the state against the national economy: a uniform national level moves nobody", () => {
+  const mean = (uNat, hNat) => { const g = fresh(5); g.run(`(()=>{G.n.u=${uNat};G.n.h=${hNat};G.n.mood=0;for(const s of Object.values(G.S)){s.u=${uNat};s.h=${hNat};s.mood=0}for(const id of Object.values(G.sx.gv)){const m=who(id);if(m){m.ap=50;m.gq=9999}}govTick()})()`);
+    return g.run("(()=>{const a=Object.values(G.sx.gv).map(id=>who(id).ap);return a.reduce((x,y)=>x+y,0)/a.length})()"); };
+  const lo = mean(3, 3.5), hi = mean(8, 7);
+  assert.ok(Math.abs(lo - 50) < 1.5 && Math.abs(hi - 50) < 1.5, `same-as-nation states sit at the neutral 50 whatever the national level: ${lo.toFixed(2)} (u 3) and ${hi.toFixed(2)} (u 8)`);
+});
+test("governor approval: a state worse than the nation sours on its governor, one better than the nation warms to them", () => {
+  const ap = d => { const g = fresh(5); g.run(`(()=>{G.n.u=5;G.n.h=5;G.n.mood=0;for(const s of Object.values(G.S)){s.u=5;s.h=5;s.mood=0}G.S.TX.u=${5 + d};for(const id of Object.values(G.sx.gv)){const m=who(id);if(m){m.ap=50;m.gq=9999}}govTick()})()`); return g.run("who(G.sx.gv.TX).ap"); };
+  const worse = ap(3), better = ap(-3);
+  assert.ok(worse < 50 - 0.15 * 3.2 * 3 + 4 && better > 50 + 0.15 * 3.2 * 3 - 4 && better - worse > 2.5, `worse ${worse.toFixed(1)}, better ${better.toFixed(1)}`);
+});
