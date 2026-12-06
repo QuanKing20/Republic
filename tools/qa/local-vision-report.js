@@ -38,7 +38,7 @@ function summary(r){
  const career=r.currentCareer||r.startCareer||{};
  const metrics=a.filter(x=>Number.isFinite(x.metrics?.totalMs)).map(x=>x.metrics.totalMs).sort((a,b)=>a-b);
  return {schema:1,revision:typeof r.revision==="string"&&/^[a-f0-9]{40}$/.test(r.revision)?r.revision:null,
- model:allow(r.model,["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]),strategy:allow(r.strategy,["career","coverage"]),
+ model:allow(r.model,["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct"]),strategy:allow(r.strategy,["career","coverage"]),actionProtocol:allow(r.actionProtocol,["legacy","choice"]),
  startedAt:stamp(r.startedAt),updatedAt:stamp(r.updatedAt),endedAt:stamp(r.endedAt),
  state:allow(r.state,STATES),step:n(r.step),actions:a.length,careerStarted:r.careerStarted===true,
  career:{quarter:n(career.quarter),office:allow(career.office,OFFICES),slots:n(career.slots),filing:typeof career.filing==="boolean"?career.filing:null,campaign:allow(career.campaign,["none","seat","ss","ush","uss","gov","pres"]),home:typeof career.home==="string"&&/^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$/.test(career.home)?career.home:null},
@@ -82,6 +82,7 @@ function selfTest(){
  assert.ok(!j.includes(secret));assert.equal(s.career.quarter,2);assert.equal(s.actionFailures,1);assert.equal(s.modelErrors,1);assert.equal(s.recentFailures[0].category,"timeout");assert.equal(s.recentFailures[1].inputTokens,4093);assert.equal(s.failure,"consecutive-action-failures");assert.equal(s.browserErrors,1);assert.equal(s.recentActions[0].control,null);assert.equal(summary({currentCareer:{home:"XX",office:secret}}).career.home,null);
  assert.equal(summary({history:[{action:{kind:"click",id:1},handler:secret,controlTag:secret,result:"action failed: timeout"}]}).recentFailures[0].handler,null);assert.equal(summary({history:[{action:{kind:"click",id:1},handler:"cdFile",controlTag:"button"}]}).handlerCounts.cdFile,1);
  const c=summary({strategy:"coverage",history:[{action:{kind:"click",id:1},handler:"fund",result:"ok",observedChange:true},{action:{kind:"click",id:2},handler:"fund",result:"action failed: timeout",observedChange:true},{action:{kind:"click",id:3},handler:"fund",result:"ok",observedChange:false}]});
+ assert.equal(summary({actionProtocol:"choice"}).actionProtocol,"choice");assert.equal(summary({actionProtocol:secret}).actionProtocol,null);
  assert.equal(c.strategy,"coverage");assert.equal(c.handlerCounts.fund,3);assert.equal(c.changedHandlerCounts.fund,1);assert.equal(summary({strategy:"PRIVATE"}).strategy,null);
  console.log("16 public-report allowlist and diagnostic checks passed (no network).");
 }
