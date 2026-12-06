@@ -1,20 +1,26 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T16:36:35.939Z",
+  "observedAt": "2026-12-06T16:41:50.116Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 4758,
+    "freeRamMB": 4800,
     "load1": 0,
-    "cpuPct": 8
+    "cpuPct": 17,
+    "gpu": {
+      "state": "available",
+      "utilizationPct": 0,
+      "usedMiB": 1033,
+      "totalMiB": 8151
+    }
   },
   "sessions": {
-    "active": 34,
+    "active": 0,
     "total": 34,
-    "reported": 12,
-    "omitted": 22,
+    "reported": 9,
+    "omitted": 25,
     "byAgent": {
       "other": 1,
       "Freebuff": 8,
@@ -23,37 +29,6 @@
     }
   },
   "agents": [
-    {
-      "label": "Republic",
-      "agent": "other",
-      "branch": "main",
-      "detached": false,
-      "revision": "4c6885deb118014d946ed6b56acc7cf7d6543d86",
-      "state": "available",
-      "changes": 34452,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
-        "at": "2026-12-04T20:21:46-06:00"
-      },
-      "ahead": 0,
-      "behind": 89,
-      "pushed": false,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:43.263Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 1,
-        "ramMB": 35,
-        "floor": true
-      },
-      "pullRequest": null
-    },
     {
       "label": "Republic-Alpha",
       "agent": "Freebuff",
@@ -71,12 +46,14 @@
       "ahead": null,
       "behind": null,
       "pushed": true,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:28.199Z",
+      "active": false,
+      "lastActivity": "2026-12-06T03:14:33.540Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Restore packed saves so a long career can still autosave",
       "blockers": [],
+      "phase": null,
+      "failures": [],
       "test": null,
       "resources": {
         "processes": 0,
@@ -102,105 +79,14 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:28.255Z",
+      "active": false,
+      "lastActivity": "2026-12-06T03:29:54.217Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Restore packed saves so a long career can still autosave",
       "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-art",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "d77166ec1897b8eb71ef38d9f188980375b2081e",
-      "state": "available",
-      "changes": 435,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Docs: portrait completion row, finish2 leak check",
-        "at": "2026-12-04T18:24:42Z"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:28.651Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Docs: portrait completion row, finish2 leak check",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 1,
-        "ramMB": 35,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-ArtPreview",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "1448e0c0e36e6540df13a26754bf1298f57e47ad",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Populate provisional audited painted portrait preview",
-        "at": "2026-12-05T07:15:37Z"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:28.725Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Populate provisional audited painted portrait preview",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-Base",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Merge pull request #46 from QuanKing20/chatgpt/portrait-missing-fallback",
-        "at": "2026-12-05T01:03:33-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:29.142Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Merge pull request #46 from QuanKing20/chatgpt/portrait-missing-fallback",
-      "blockers": [],
+      "phase": null,
+      "failures": [],
       "test": null,
       "resources": {
         "processes": 0,
@@ -226,12 +112,14 @@
       "ahead": null,
       "behind": null,
       "pushed": false,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:29.191Z",
+      "active": false,
+      "lastActivity": "2026-12-06T03:14:25.132Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Make the citizen's filed campaign visible and revisitable",
       "blockers": [],
+      "phase": null,
+      "failures": [],
       "test": null,
       "resources": {
         "processes": 0,
@@ -257,12 +145,14 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:29.269Z",
+      "active": false,
+      "lastActivity": "2026-12-06T07:10:02.198Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Dismiss one moment card per Escape",
       "blockers": [],
+      "phase": null,
+      "failures": [],
       "test": null,
       "resources": {
         "processes": 0,
@@ -273,37 +163,6 @@
         "number": 72,
         "title": "Development tooling: plan test workers from the machine, coordinate the GPU, stop duplicate runs"
       }
-    },
-    {
-      "label": "Republic-IntegratedQA",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "b3294e16fa0ebd90a4bceaf2af1cba72732907cf",
-      "state": "available",
-      "changes": 18965,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Run existing storage and model validation on isolated optimization candidate",
-        "at": "2026-12-05T21:55:45-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:29.345Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Run existing storage and model validation on isolated optimization candidate",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
     },
     {
       "label": "Republic-LocalQA",
@@ -322,51 +181,15 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:29.430Z",
+      "active": false,
+      "lastActivity": "2026-12-06T00:50:25.746Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Label action protocol in sanitized QA reports",
       "blockers": [],
+      "phase": null,
+      "failures": [],
       "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic-PaintedQA",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "c0eef3a9cfd583e05a1528e5330e950effe76930",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Reuse existing visual CI for legacy screen candidate and replay validation; avoid redundant neural run",
-        "at": "2026-12-05T19:52:41-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:29.499Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Reuse existing visual CI for legacy screen candidate and replay validation; avoid redundant neural run",
-      "blockers": [],
-      "test": {
-        "state": "available",
-        "at": "2026-12-06T01:47:51.782Z",
-        "pass": null,
-        "fail": null,
-        "tests": null,
-        "files": null
-      },
       "resources": {
         "processes": 0,
         "ramMB": 0,
@@ -391,12 +214,14 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": true,
-      "lastActivity": "2026-12-06T16:35:29.546Z",
+      "active": false,
+      "lastActivity": "2026-12-06T05:49:01.885Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Filter the People directory as you type instead of rebuilding the page",
       "blockers": [],
+      "phase": null,
+      "failures": [],
       "test": null,
       "resources": {
         "processes": 0,
@@ -407,8 +232,223 @@
         "number": 74,
         "title": "People directory: filter as you type, and make the filter actually hide cards"
       }
+    },
+    {
+      "label": "Republic-Visual",
+      "agent": "Freebuff",
+      "branch": "freebuff/visual-elections-v2",
+      "detached": false,
+      "revision": "43d1a807b61b924101043e8fbed42d58f76cf7b4",
+      "state": "available",
+      "changes": 3,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Add stacked-branch screenshots of the Elections screen",
+        "at": "2026-12-05T22:59:57-06:00"
+      },
+      "ahead": 0,
+      "behind": 0,
+      "pushed": true,
+      "active": false,
+      "lastActivity": "2026-12-06T04:46:48.612Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Add stacked-branch screenshots of the Elections screen",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Freebuff-Differential",
+      "agent": "Freebuff",
+      "branch": "freebuff/candidate-quality",
+      "detached": false,
+      "revision": "e3bbbe2e9ab076fae21ac044db47686243de00c0",
+      "state": "available",
+      "changes": 60,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Draw stronger challengers where a seat favors their party and let campaigns change method",
+        "at": "2026-12-06T10:34:36-06:00"
+      },
+      "ahead": 0,
+      "behind": 0,
+      "pushed": true,
+      "active": false,
+      "lastActivity": "2026-12-06T16:18:21.826Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Draw stronger challengers where a seat favors their party and let campaigns change method",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": {
+        "number": 116,
+        "title": "Candidate entry follows party-seat fit; campaigns change method with the poll"
+      }
+    },
+    {
+      "label": "Freebuff-PoliticalIntelligence",
+      "agent": "Freebuff",
+      "branch": "freebuff/local-agent-monitor",
+      "detached": false,
+      "revision": "37c8700e69366d3f1290600a72ed7295ffd9df91",
+      "state": "available",
+      "changes": 49,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Report benchmark stacks, model digests, run phase and freshness in the monitor",
+        "at": "2026-12-06T10:41:39-06:00"
+      },
+      "ahead": 0,
+      "behind": 0,
+      "pushed": true,
+      "active": false,
+      "lastActivity": "2026-12-06T15:59:41.970Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Report benchmark stacks, model digests, run phase and freshness in the monitor",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 1,
+        "ramMB": 70,
+        "floor": true
+      },
+      "pullRequest": {
+        "number": 108,
+        "title": "Local agent: discover worktrees and report both agent sessions"
+      }
     }
   ],
   "resourcesState": "available",
+  "benchmarks": {
+    "gpu": {
+      "state": "fresh",
+      "at": "2026-12-06T15:43:58Z",
+      "ageMinutes": 58,
+      "environments": [
+        {
+          "label": "integrated-qa",
+          "torch": "2.7.1+cu128",
+          "cuda": "12.8",
+          "fp16MatmulMs": 0.468,
+          "correct": true
+        },
+        {
+          "label": "primary-project",
+          "torch": "2.11.0+cu128",
+          "cuda": "12.8",
+          "fp16MatmulMs": 0.429,
+          "correct": true
+        },
+        {
+          "label": "comfy",
+          "torch": "2.14.1+cu130",
+          "cuda": "13.0",
+          "fp16MatmulMs": 0.408,
+          "correct": true
+        }
+      ],
+      "scope": "synthetic kernel probes; not end-to-end artwork or model quality"
+    },
+    "retrieval": {
+      "state": "fresh",
+      "at": "2026-12-06T16:40:07.725Z",
+      "ageMinutes": 2,
+      "models": [
+        {
+          "model": "qwen3-embedding:4b",
+          "revision": "df5bd2e3c74cd8d069d21dc038f1b359fcdc9458fce1c99bd43c9eb1518ff907",
+          "recallAt1": 1,
+          "recallAt3": 1,
+          "medianMs": 27,
+          "dim": 2560
+        },
+        {
+          "model": "embeddinggemma:latest",
+          "revision": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+          "recallAt1": 1,
+          "recallAt3": 1,
+          "medianMs": 24,
+          "dim": 768
+        },
+        {
+          "model": "embeddinggemma-2:440m-q8_0-text-vision",
+          "revision": "7d8dc01c0a055ae309b84b1383ed1fc9ec465d93c25ce78dc2ed8b668d3d04bd",
+          "recallAt1": 1,
+          "recallAt3": 1,
+          "medianMs": 18,
+          "dim": 768
+        }
+      ],
+      "corpus": {
+        "docs": 10,
+        "queries": 6
+      }
+    },
+    "inference": {
+      "state": "fresh",
+      "at": "2026-12-06T16:40:07.725Z",
+      "ageMinutes": 2,
+      "models": [
+        {
+          "model": "qwen3.5:9b",
+          "revision": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "tokensPerSecond": 82.9,
+          "promptTokens": 81,
+          "contextTokens": 81,
+          "decisionAccuracy": 1,
+          "medianMs": 172
+        },
+        {
+          "model": "mimo-v2.6:9b",
+          "revision": "cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86",
+          "tokensPerSecond": 88.1,
+          "promptTokens": 78,
+          "contextTokens": 78,
+          "decisionAccuracy": 1,
+          "medianMs": 142
+        },
+        {
+          "model": "qwen3-vl:8b-instruct",
+          "revision": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb",
+          "tokensPerSecond": 96.7,
+          "promptTokens": 73,
+          "contextTokens": 73,
+          "decisionAccuracy": 1,
+          "medianMs": 97
+        }
+      ]
+    },
+    "missing": [],
+    "state": "available"
+  },
+  "freshness": {
+    "observedAt": "2026-12-06T16:41:50.116Z",
+    "sources": {
+      "gpu": "fresh",
+      "retrieval": "fresh",
+      "inference": "fresh"
+    }
+  },
   "publishReason": "change"
 }
