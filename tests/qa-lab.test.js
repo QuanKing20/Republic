@@ -168,6 +168,23 @@ test("planner: the declared fact follows the real campaign (it used to be a cons
   assert.deepEqual(q.steps, ["declare", "campaign"], "a ready, undeclared candidate declares first");
 });
 
+test("player-facing profile: argument parsing, the percentile convention and the report table (the browser run itself is exercised by qa.js profile)", () => {
+  const P = require("../tools/qa/gui/profile");
+  assert.deepEqual(P.args(["--q=60", "--tabs=Office,People", "--game", "plain"]), { q: "60", tabs: "Office,People", game: true }, "key=value, a bare flag, and positional words ignored");
+  assert.deepEqual(P.args(["--out=a=b"]), { out: "a=b" }, "only the first = splits");
+  const hundred = Array.from({ length: 100 }, (_, i) => 100 - i);
+  assert.equal(P.pct([], .5), 0, "no samples: zero, not NaN"); assert.equal(P.pct([5, 1, 3], .5), 3); assert.equal(P.pct(hundred, .95), 96, "the index convention floor(n * p) of the sorted samples");
+  assert.equal(P.pct([1, 2, 3], 1), 3, "p = 1 is clamped to the last sample"); assert.deepEqual(hundred.slice(0, 2), [100, 99], "the input is not sorted in place");
+  assert.equal(P.LIMITS.quarterP95Ms, 1000); assert.ok(P.LIMITS.storageBytes <= 4 * 1024 * 1024, "the storage limit stays under the browser's 5 MB");
+  const rep = ({ findings = [], warnings = [] } = {}) => ({ quarters: 120, cfg: { st: "OH", pt: "D", sd: 42 }, newGameMs: 90, quarter: { p50: 100, p95: 200, worst: 300, tick: 80, save: 10, render: 10, share: { tick: 80, save: 10, render: 10 } },
+    byDecade: [{ from: 1, to: 40, p50: 90, tick: 70, save: 10, render: 10 }], samples: [{ q: 1, heapMB: 20, kb: 100, storedKb: 40, saveMs: 5, loadMs: 20, loadRenderMs: 30, nodes: 900, people: 500, laws: 2, alog: 10, rows: { Office: 12, People: 40 } }],
+    worstRender: 40, growth: { heapMBPer100q: 3, saveKbPer100q: 400 }, cold: [{ ok: true, ms: 120 }], longTasks: { n: 2, worst: 90 }, storage: { maxCodeUnits: 5e5, maxUtf16Bytes: 1e6, packedGrowthKbPer100q: 300, exactRestores: 1 }, warnings, findings });
+  const clean = P.table(rep()); assert.match(clean, /Player-facing profile: 120 quarters, OH D, seed 42/); assert.match(clean, /No limit broken\./); assert.doesNotMatch(clean, /FINDINGS/);
+  assert.match(clean, /\| 1-40 \| 90 \| 70 \| 10 \| 10 \|/, "the per-decade row"); assert.match(clean, /Office 12, People 40/);
+  const bad = P.table(rep({ findings: ["a quarter takes 1200 ms"], warnings: ["Uncompressed JSON grows"] }));
+  assert.match(bad, /FINDINGS:\n- a quarter takes 1200 ms/); assert.match(bad, /WARNING: Uncompressed JSON grows/); assert.doesNotMatch(bad, /No limit broken/);
+});
+
 test("planner: windowWait reads the year from the game's sentence, and says so when the sentence has none", () => {
   const { windowWait } = require("../tools/qa/lab/planner"), o = { yr: 2027, q: 0, fo: true };
   assert.equal(windowWait({ ok: 1, why: "" }, o), 0, "open now and filing is open: no wait");

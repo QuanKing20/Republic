@@ -1,0 +1,407 @@
+{
+ "packet": "claude-qa-0183",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "012",
+ "decisions": [
+  {
+   "key": "49af339c11446f6bcb2069121081e47ee8bb93d88b087772a63fa4f277924473",
+   "body": "42bdfcc58785adb4ae2a82006e0185913144bb1875b6ce448a489b41d1e2364c",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "improvement",
+   "evidence": "argv => { const o = {}; for (const a of argv) { const m = /^--([^=]+)(… - command-line parser: --key=value (the first = splits) or a bare --flag becomes true; words without -- are ignored. TESTED this batch.",
+   "nextAction": "None: the helper had no test; tests/qa-lab.test.js now pins its behaviour (and pct is exported for it).",
+   "status": "fixed"
+  },
+  {
+   "key": "9b402a35cbd22ec95f7716194e8693716d8cbee93d41d3a44c6a2f69bef52e9e",
+   "body": "f4d715d36acd25946471d8068d9b84262fba1cd2c5ee3fe7b8ba934355a609d5",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "improvement",
+   "evidence": "(a, p) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x… - percentile by index floor(n * p) of a sorted copy (the input is not sorted in place), clamped to the last sample, 0 for no samples. TESTED this batch; exported for it.",
+   "nextAction": "None: the helper had no test; tests/qa-lab.test.js now pins its behaviour (and pct is exported for it).",
+   "status": "fixed"
+  },
+  {
+   "key": "a140eef21cf1d984237b3f35090641327a61d890621c0d65844823191c052eeb",
+   "body": "996f5387a4d119d43ffe6593066899c5c0a593ec5221b87aaa717679ceefd27e",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, y) => x - y - numeric ascending order (inside pct)."
+  },
+  {
+   "key": "f49b5ac553686aefcf24045f35c565bbfc9589dd818908215dea61252831aed0",
+   "body": "8f2d7b9b86370147ae0de0f7b5bdf9f7cd5d04dfccc6132719cdd046ab99e579",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function main(o = args(process.argv.slice(2))) { const { chromiu… - the run: opens the file:// build in headless Chromium at 1440x900 with animation off, starts one seeded career, advances Q quarters (20..400, validated) timing tick, the real autosave (sv) and render separately, and every 20 quarters measures each tab's render (median of 3), a manual save, a load, the exact round-trip of the autosave slot, the DOM size and the heap after a forced collection; then reloads three times with the final save. Limits turn into findings (quarter p95, tab render, load, heap growth, storage, packed growth, exact restore, a quarter that failed to advance, a failed autosave or reload, page errors); growth in uncompressed JSON is a warning with 'without pruning history'. Reads the game; never edits it. The browser is always closed (finally)."
+  },
+  {
+   "key": "95800ad21d2d589624d53fba9e5c3e279a24457d1646f5f9d80fb00188fefac0",
+   "body": "5a369e23e19e588bc675c423faf2850495a5035bed1bfdd6612c8b5338f9b2bf",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => errs.push(String(e)) - page-error collector and long-task observer (a failure to observe is swallowed: older engines have no longtask entry type, and the report then shows 0 long tasks)."
+  },
+  {
+   "key": "3949850ff5a3100bb901c338640bd32c42503490f4a2902dbfd6c8a7badb034b",
+   "body": "93557da0ce965df653c677b0accd24e8d38d8336fa1bf75b4d91e88b912041a5",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await cdp.send(\"HeapProfiler.collectGarbage\"); await cdp… - two forced garbage collections through the DevTools protocol, so retained heap is real growth."
+  },
+  {
+   "key": "654061b78dee84af7d7d03bc5ce6ea883bf3ea76dc4d4d40870104f21a823a46",
+   "body": "37d423c2405a6439922cbcb8ea571fdd12ff31e0fae9477b3156bb8a180c139c",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => window.__lt.push(e.duration) - page-error collector and long-task observer (a failure to observe is swallowed: older engines have no longtask entry type, and the report then shows 0 long tasks)."
+  },
+  {
+   "key": "ed29e6931e634f4541e3b901bcb9d0c91d8ee755474e5700e2aba2b07a7ee3b8",
+   "body": "b6004dc0415026b8653d5e3ee284b486df1da5e427acdbe703f6ffa278f52af5",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { window.__lt = []; try { new PerformanceObserver(l => l.getEntr… - page-error collector and long-task observer (a failure to observe is swallowed: older engines have no longtask entry type, and the report then shows 0 long tasks)."
+  },
+  {
+   "key": "ef148839bc486a2e9d49b41a912ca8dc586cfb1835eef60174446a949f33139a",
+   "body": "dbed4d1c25a30399379ba7d0c8fee214b0339eb43c67fe0260081353e53cf73e",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => l.getEntries().forEach(e => window.__lt.push(e.duration)) - page-error collector and long-task observer (a failure to observe is swallowed: older engines have no longtask entry type, and the report then shows 0 long tasks)."
+  },
+  {
+   "key": "0ac273361e2f555f230707cc72684fc67d69da399ba7f2b87cd37b28d58a211b",
+   "body": "b3d811193a9387f6900e456b89e466808c638e76358941ba3dbba851ebe7ed33",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => { newGame(c); G.intro=0; tab = \"Office\"; render(); } - page-side start of the one seeded career, intro closed, Office tab rendered."
+  },
+  {
+   "key": "06739bfe24fc0968bc023403ef572c96ebe2cdfb08ae99fd3a8ad16c204f4d71",
+   "body": "01d94c06dfaef7f1a8e4498f29b27ea6bf4db007a00f947d558ee03d759586e7",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>TABS.map(t=>t[0]) - the tabs the game registers, and the check that every requested tab exists: an unknown tab is an error, not a silent skip."
+  },
+  {
+   "key": "99167966847f1579b31e8413565953c06952beff29f71976efd2138478cd31ff",
+   "body": "de4a72945eb1845837b6d1dc88b70bf5e863f5c90d7f72940d6b4a0ed2608f09",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t=>t[0] - the tabs the game registers, and the check that every requested tab exists: an unknown tab is an error, not a silent skip."
+  },
+  {
+   "key": "9fa086c0d31357e3c2e727206dc290764fb4064d64887fe8eeb43aa8da74b4fa",
+   "body": "ec7a25e2d13a4d26430a5fa7027fdbee0b8a41612c6a3204e230c3f1b2c219e3",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t=>!registered.includes(t) - the tabs the game registers, and the check that every requested tab exists: an unknown tab is an error, not a silent skip."
+  },
+  {
+   "key": "bfbfe51258b25a9494f153ed1b5101da0decd838c182ec4bd60b8522836bb142",
+   "body": "ed7a908d315bafd3b2fbc247ab26ac987f84218ac788894fb5793621482e5b85",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>performance.memory.usedJSHeapSize/1048576 - retained heap in MB after the collection."
+  },
+  {
+   "key": "30e807b37f7c7a9264c1e250c2e8e104694cbc636e04f63bcad502947392df35",
+   "body": "56ecf4693d74a0ceb574b52bbc95b04be1b83ad708d3d02ffbd5e42ef94bdc66",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.tick + x.save + x.render - the time a player waits for one quarter: tick plus autosave plus render (inside main)."
+  },
+  {
+   "key": "30072f96cd744c93939643563424e428d7e1a2e55de1a3b49e8dc885c99cca5b",
+   "body": "594d4dc20ac8cbffdfb4d618df22a062255d9a1240e38a3b8ec557943ab9c754",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => a + x.save - sum or projection of per-quarter timings for the medians and shares (inside main)."
+  },
+  {
+   "key": "47bdd18755b34d039be440dff98c12f833be774648bc04af34f1e4764bccb913",
+   "body": "25ec8239f9d37677545ec5d23f996d17cc73f6fd7e66419dd4d84a1befe4508b",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => a + x.tick - sum or projection of per-quarter timings for the medians and shares (inside main)."
+  },
+  {
+   "key": "5b7db5ef30267d2e482197d535ec3cf52f14b15eeeab9adfad94c53e6f3ebb92",
+   "body": "ef5cdd748b7519cc1d6bc085738598f27d5000da58ae6970b2b57bf9f80e67ea",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.tick - sum or projection of per-quarter timings for the medians and shares (inside main)."
+  },
+  {
+   "key": "6cddd5cf9606e69b9fbef155abe0d2c0f4b33bbb7f021b9a4fddad5c1926ea27",
+   "body": "93092b16abd8ab58687edc27d1503203c0dcfde7ee07bc8d587552185491e589",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.save - sum or projection of per-quarter timings for the medians and shares (inside main)."
+  },
+  {
+   "key": "8a15c89361755dadedb489ec235d52a3e0ec7a91c4539c98cc7219e167aac62f",
+   "body": "fcaa92f1fc7e68079ccef3e5442292e5d4a5b040a64920bac2bd78770a24ccf2",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => a + x.render - sum or projection of per-quarter timings for the medians and shares (inside main)."
+  },
+  {
+   "key": "a37c6e889a08878a28be6a199828d15ab22ada2409a0d5a4dc00b39dd4216e16",
+   "body": "b4d355b4d83ee2728ce94af282ff6b8b1f8e5fbed1733227d809a44bcd0b4448",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.render - sum or projection of per-quarter timings for the medians and shares (inside main)."
+  },
+  {
+   "key": "d6774a79c0f3c07063c647ec67c997529a166c74865896ca9f13e93e918c2970",
+   "body": "205ff71cf24137c5d66dbef8112c39124cffd338cfbc058de4014086892d336d",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a + b - sum or projection of per-quarter timings for the medians and shares (inside main)."
+  },
+  {
+   "key": "716a150b94b64e867c795a5b76d54545164da2f2485a89183fe931f7d7f7d376",
+   "body": "8116e045a411af8f4b4fef6e52870e4b84943733e6e18fdb2338e7501fe1aab5",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(_,i)=>i*40 - start indexes of the 40-quarter bands (inside main)."
+  },
+  {
+   "key": "e3c7ce838cfe4f2cdae326f75fe64a2de9fa3eae21d6b1d74fe8216d161772d2",
+   "body": "11ceacb8244d1816945f380e3d7713cf177cf2cc808fbcf2d11c53b672a63fef",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => { const a = q.slice(s, s + 40), t = a.map(x => x.tick + x.save +… - one 40-quarter band: median of the total and of each part (inside main)."
+  },
+  {
+   "key": "4ff1bff30cc276e3b01a276f54b1771b762fb952d2dbc0fe231ad9485f8a71e4",
+   "body": "63c8de8a3b27b61a8f34769f7730d17be0e97388cd8a294edcd54d3aa265680e",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => ({ ok: c.ok, ms: +c.ms.toFixed(0) }) - cold-load result rounded to milliseconds (inside main)."
+  },
+  {
+   "key": "95835187c27951d618c244ef77845d220ba7177d0d9c6b84f910fbd38a1edd6f",
+   "body": "57a05296de16ffd66a749c293d61608db34923013d60e41d4aec13acb450ad72",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => Object.values(s.rows) - all tab render times of a sample, for the slowest tab (inside main)."
+  },
+  {
+   "key": "7521ea0bfd17fe6b4826d2442cc1a795be0cc5a7141b91b8c6c1d73a0fee52b6",
+   "body": "2cebf58f4af5578b7ed8c012b6aaedaa3896d9f44e4421a6fa8083c6b29c8989",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.stored - projection of the storage measurements: stored slot size, packed flag, exact round-trip, localStorage total (inside main)."
+  },
+  {
+   "key": "7a22e27e5639de4491f33ec9f017ca591db5497b4ec9a1703603b2eba471df17",
+   "body": "60c8eb3be700314f44499364ead8b40be7cc8ac7e5b85382728ad3c49e2f91e2",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.packed - projection of the storage measurements: stored slot size, packed flag, exact round-trip, localStorage total (inside main)."
+  },
+  {
+   "key": "7a4e812ae8be3d4bb6a1c12b4e9816c99cf8f468552aaf65ffb1501412eac0af",
+   "body": "7ac548cf6ef9aa7b8dcc876fffb67f6bf214410eaf8a57c0424d305ead2764cc",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.slotExact - projection of the storage measurements: stored slot size, packed flag, exact round-trip, localStorage total (inside main)."
+  },
+  {
+   "key": "d287b6e1e017b2c9822c319683e046546295fd17b1ce7f0662421b29d5b37cb4",
+   "body": "28c2f80ed9baf3519765da48539aaaa27ae7e073204781f485c11a8afe45c322",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.total - projection of the storage measurements: stored slot size, packed flag, exact round-trip, localStorage total (inside main)."
+  },
+  {
+   "key": "5013743758fa07f00d5c926d11ccfbafb3ea9213470a645d78ecf78a26b1fb17",
+   "body": "ef0818d8495caf30e52ba3749aec6f6fe9c3e530203f75a9c46aef85ca866873",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.loadMs + s.loadRenderMs - load plus first render, the time a returning player waits (inside main)."
+  },
+  {
+   "key": "d1bc1a8f4e2084eba35299aad3acebf68b89efc93fbc67e3c93925dbdd5a4f13",
+   "body": "e67543d45c9cf1a6c4844b216f88738b26068d99f2c861ad037be1805a310e65",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>!x.slotRestored||!x.slotExact||x.slotQuarter!==x.quarter - predicate for one finding: the autosave did not round-trip exactly, a quarter did not advance, an autosave failed, a reload failed (inside main); each turns into a finding, none is ignored."
+  },
+  {
+   "key": "621f221f1527c8e1c7d7100c1fa2df9597d18c9ef9674ae7a1b50d6951a6236e",
+   "body": "624a8a666b54ddcb285953b88f003be6316986b2b3d1d4c620878950783fe34f",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>!x.advanced - predicate for one finding: the autosave did not round-trip exactly, a quarter did not advance, an autosave failed, a reload failed (inside main); each turns into a finding, none is ignored."
+  },
+  {
+   "key": "48d62dbbc8d1a923ef0d5b67aad2a4de548a880993a15dad080d19aed2f0f3fe",
+   "body": "4edcde4560f2f81d9902df9fa75808f73181042f47879baae8aaebe7eed80f55",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.saved===false - predicate for one finding: the autosave did not round-trip exactly, a quarter did not advance, an autosave failed, a reload failed (inside main); each turns into a finding, none is ignored."
+  },
+  {
+   "key": "167fadaa38f0d0460f0b90e4022b01240a60a5d0347275c26bd42b459718feea",
+   "body": "7f0794ffd589ddfcf6aa2cc58ced141ddc7a48ba05359c4658ed634521044d81",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>!x.ok - predicate for one finding: the autosave did not round-trip exactly, a quarter did not advance, an autosave failed, a reload failed (inside main); each turns into a finding, none is ignored."
+  }
+ ]
+}

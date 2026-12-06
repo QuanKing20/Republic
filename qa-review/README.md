@@ -30,3 +30,4 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 009 | tools/qa/diag/checks-systems.js (50 new of 54), read in full; leg.rollcall now reads the game's PASSP table, int.player's name-recognition clause fixed, disp.header tested on every metric; one improvement open (mem.premature exemption) | `build-batch-009.js` |
 | 010 | tools/qa/lab/planner.js (43), read in full; windowWait had no test and parses the game's prose (flat 8 quarters for the Senate): every branch pinned, exact calendar read stays open | `build-batch-010.js` |
 | 011 | tools/qa/lab/intel.js (42 new of 44), read in full; defect fixed: the campaign price list was NaN (the tier was passed as the word "rec"), so the money reserve never applied; one improvement open (duplicate promise rule) | `build-batch-011.js` |
+| 012 | tools/qa/gui/profile.js (44), read in full; the pure helpers (args, pct, table) had no test: now pinned | `build-batch-012.js` |

@@ -79,5 +79,5 @@ function table(r) {
     r.findings.length ? "\nFINDINGS:\n- " + r.findings.join("\n- ") : "\nNo limit broken."];
   return L.join("\n");
 }
-module.exports = { main, table, args, LIMITS };
+module.exports = { main, table, args, pct, LIMITS };
 if (require.main === module) main().then(r => { const o = args(process.argv.slice(2)); console.log(table(r)); if (o.out) fs.writeFileSync(String(o.out), JSON.stringify(r, null, 1)); process.exit(r.findings.length ? 1 : 0); }).catch(e => { console.error(e); process.exit(3); });
