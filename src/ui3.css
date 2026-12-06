@@ -571,7 +571,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .career-task{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #41515d}
 .career-task b{display:block;font-size:14px;color:#f0e4cc}
 .career-task small{display:block;font-size:12px;color:#cbd4db;line-height:1.45;margin-top:3px}
-.career-task button{flex-shrink:0;min-height:36px;max-width:45%;white-space:normal}
+.career-task{flex-wrap:wrap}.career-task>div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.career-task button{flex:0 1 auto;min-height:36px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
 @media(max-width:760px){.career-tasks{grid-template-columns:1fr}.career-brief-head{padding:13px;gap:10px}.career-brief-head h3{font-size:21px}.career-task{gap:8px}}
 .dossier-motive{padding:12px 0;margin:8px 0;border-top:1px solid #65717a;border-bottom:1px solid #65717a}
 .dossier-motive p{font-size:14px;line-height:1.45;margin:4px 0 10px}

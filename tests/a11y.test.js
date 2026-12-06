@@ -34,3 +34,9 @@ test("phone-sized controls and labels meet the audit's minimums (menu labels 11p
   assert.match(css, /\.menu-section-title small\{font:600 11px/); assert.match(css, /title-chapters\{font-size:11px;gap:7px\}/);
   assert.match(css, /@media\(max-width:500px\)\{input\[type=range\]\{height:32px\}\}/);
 });
+
+test("Campaign strategy rows wrap instead of clipping their action buttons at enlarged text (Elections, text 140%, interface 125%)", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  assert.match(css, /\.career-task\{flex-wrap:wrap\}/); assert.match(css, /\.career-task button\{[^}]*max-width:100%[^}]*overflow-wrap:anywhere/);
+  assert.doesNotMatch(css, /\.career-task button\{[^}]*flex-shrink:0/, "a non-shrinking button is what overflowed the card");
+});
