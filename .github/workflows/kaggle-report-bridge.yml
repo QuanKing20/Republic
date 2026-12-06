@@ -20,6 +20,8 @@ jobs:
           persist-credentials: false
       - run: python3 tools/cloud/kaggle_monitor.py --self-test
       - run: python3 tools/cloud/kaggle_collect_local.py --self-test
+      - run: python3 tools/cloud/kaggle_failures.py
+      - run: python3 tools/cloud/kaggle_office_art.py --self-test
   sync:
     needs: selftest
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

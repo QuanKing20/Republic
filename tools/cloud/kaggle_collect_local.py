@@ -107,6 +107,18 @@ def classify_error(log):
     for pattern,label in [(r"IndentationError|SyntaxError","python-syntax"),(r"ModuleNotFoundError|ImportError","dependency-import"),(r"CUDA out of memory|OutOfMemoryError","gpu-memory"),(r"no CUDA|Enable Kaggle GPU accelerator","gpu-unavailable"),(r"Checkpoint hash mismatch","checkpoint-mismatch"),(r"GPU \d+ initialization failed","worker-initialization"),(r"TimeoutExpired|TimeoutError","timeout"),(r"401 Client Error|403 Client Error|GatedRepoError","download-access"),(r"ConnectionError|ConnectTimeout","network"),(r"AssertionError","assertion"),(r"FileNotFoundError","missing-file"),(r"PermissionError","permission"),(r"No space left on device|Disk quota exceeded","disk-capacity"),(r"CUDA error:|CUDNN_STATUS_|CUBLAS_STATUS_|CUDA driver version is insufficient","gpu-runtime"),(r"SafetensorError|MetadataIncompleteBuffer|UnpicklingError","checkpoint-format"),(r"HTTPError|429 Client Error|Too Many Requests|RateLimitError","remote-http"),(r"CalledProcessError|subprocess exited","subprocess-failure"),(r"SIGKILL|exit code 137|Killed\s*$","process-killed"),(r"TypeError|ValueError|AttributeError|KeyError|RuntimeError","python-runtime")]:
         if re.search(pattern,log,re.I):return label
     return "unclassified"
+try:
+    from kaggle_failures import parse_marker
+except ImportError:  # a lone copy of this file keeps the coarse classifier only
+    parse_marker=lambda log:None
+# The workload prints its own stage and class; prefer it over text matching.
+# Worker failures are only summarized in the kernel log, so this is the one place
+# that can name the stage without publishing remote text.
+MARKER_ALIASES={"disk-space":"disk-capacity","runtime-error":"python-runtime","value-error":"python-runtime","type-error":"python-runtime","no-internet":"network"}
+def marker_evidence(log):
+    m=parse_marker(log)
+    if not m:return None
+    return {"errorClass":MARKER_ALIASES.get(m["errorClass"],m["errorClass"]),"logState":"available","stage":m["stage"],"detail":m["detail"]}
 def log_evidence(log):
     # No arbitrary log messages, paths, source lines or credentials leave the runner.
     exceptions=("IndentationError","SyntaxError","ModuleNotFoundError","ImportError",
@@ -116,8 +128,11 @@ def log_evidence(log):
         "ConnectionError","SystemExit","UnboundLocalError","NameError","IndexError",
         "UnicodeDecodeError","JSONDecodeError","NotImplementedError","ZeroDivisionError")
     tail=log[-262144:]
+    marked=marker_evidence(tail)
+    if marked:
+        found=[]  # the workload already named the failure; no text matching needed
     found=re.findall(r"\b("+"|".join(exceptions)+r")\s*:",tail)
-    result={"errorClass":classify_error(tail),"logState":"available" if tail.strip() else "empty"}
+    result=marked or {"errorClass":classify_error(tail),"logState":"available" if tail.strip() else "empty"}
     if found:result["exceptionType"]=found[-1]
     frames=re.findall(r'\bFile "[^"\r\n]{1,512}", line ([1-9][0-9]{0,6})\b',tail)
     if frames:result["tracebackLine"]=int(frames[-1])
@@ -398,6 +413,11 @@ def self_test():
             assert "secret" not in json.dumps(evidence)
     assert classify_error("")=="empty-logs"
     assert classify_error("OSError: No space left on device")=="disk-capacity"
+    marked='REPUBLIC_FAILURE {"stage":"save","errorClass":"image-invalid","errorType":"Fail","detail":"Nearly flat image at /kaggle/x.webp"}'
+    ev=log_evidence(marked)
+    assert ev["errorClass"]=="image-invalid" and ev["stage"]=="save" and "[path]" in ev["detail"], ev
+    assert "/kaggle" not in json.dumps(ev)
+    assert log_evidence('REPUBLIC_FAILURE {"stage":"generate","errorClass":"disk-space","detail":"x"}')["errorClass"]=="disk-capacity"
     assert classify_error("RuntimeError: CUDA out of memory")=="gpu-memory"
     assert classify_error("RuntimeError: CUDA error: device-side assert triggered")=="gpu-runtime"
     assert classify_error("ValueError: confidential message")=="python-runtime"
