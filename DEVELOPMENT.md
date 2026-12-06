@@ -421,5 +421,25 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - Gameplay is bit-identical: md5 of `saveText()` matches the pre-change commit at q20–200 on three seeds and for
   60 quarters from a q140 snapshot (`tools/perf-hash.js`, baseline worktree of `0aed022`). `npm test` 759/759.
   `tests/perf-cache.test.js` covers the index and the vote cache.
-- Next measured candidates at q400: `proj` 12 % (evidence projections clone the state twice per call) and `post`
-  11 % (inbox text). No history pruning, no workers, no second storage path.
+- No history pruning, no workers, no second storage path.
+
+## Session note (Freebuff, BL-034 follow-up: fail-closed gate and proj baseline, 2026-12-05)
+- **Verification cannot pass falsely any more.** `tools/perf-hash.js` runs through `tools/hash-gate.js`: inbox action
+  and tick exceptions are reported and fail (exit 1), an incomplete career fails, checkpoints must be present exactly
+  once (missing/duplicate/unexpected all fail), and the requested terminal quarter is always compared — a 120-quarter
+  run now includes q120. Exit 2 means the starting snapshot could not be loaded. `tests/perf-hash-gate.test.js` (6
+  tests) injects a tick failure and an action failure and spawns the real CLI for a 6-quarter run. `tools/perf-careers.js`
+  reports failed actions/ticks and exits 1 instead of swallowing them.
+- **`post` attribution corrected.** The 11 % `post` profile entry was V8's inspector session, not the inbox. Measured
+  directly, inbox `post()` costs 0.035 ms per quarter, so no inbox change was made.
+- **`proj()` baseline cache (`src/politics.js`).** 3.7 calls a quarter, all from `evidence()`; each replayed the same
+  no-bill baseline (two state clones, eight quarters). The baseline is cached by state object, quarter and multiplier
+  override, validated against the full state text, stored outside saved state and copied on hit. Interleaved same-process
+  benchmark at q360: 5.405 → 4.492 and 4.411 → 3.552 ms per call (−17 %/−19 %); isolated at q400: 282 → 212 ms per 20
+  quarters (−25 %). About 2.5–3.5 ms less work per late-career quarter. End-to-end wall clock was too noisy on this
+  shared machine to quote.
+- Gameplay bit-identical on OH/D/42 200q, OH/R/5 120q (+q120), TX/D/271 120q and a q140 snapshot + 60q; `npm test`
+  765/765. Tools: `tools/hash-gate.js` (the gate), `tools/perf-proj.js` (caller/cost/determinism diagnostic); the
+  interleaved old-vs-new arm is described in report §11.7.
+- No Workers/WASM proposed: the cost is ordered cloning and replay inside one turn, and no numeric kernel here is
+  large enough to pay a WASM boundary.

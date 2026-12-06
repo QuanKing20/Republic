@@ -58,9 +58,34 @@ test("the vote model's bill-summary cache returns exactly what a fresh computati
   assert.ok(g.run("G.bills.length") > 0, "the career had bills to vote on");
 });
 
+// BL-034 follow-up: proj() caches the no-bill baseline for a state and quarter. It must never return a baseline that
+// predates a law, ruling or budget change, and must not consume the simulation's random stream.
+test("a projection baseline is reused when the state is unchanged and recomputed when it changes", () => {
+  const g = newGame("OH", "D", 26);
+  for (let i = 0; i < 16; i++) g.run("tick(1)");
+  const r = g.run(`(()=>{
+    const s=G.S[G.home],P=parse('Spend $150 per person on schools',s,false).P;
+    const first=proj(s,P,0,'x').A;
+    const copy=JSON.parse(JSON.stringify(s)); // a state object the baseline cache has never seen
+    const fresh=proj(copy,P,0,'x').A;
+    const cached=proj(s,P,0,'x').A;
+    s.sp.edu+=400; // a budget change between two projections of the same state
+    const after=proj(s,P,0,'x').A, afterFresh=proj(JSON.parse(JSON.stringify(s)),P,0,'x').A;
+    return {sameAsFresh:JSON.stringify(fresh)===JSON.stringify(cached),changed:after.sp.edu!==cached.sp.edu,
+            afterIsFresh:JSON.stringify(after)===JSON.stringify(afterFresh),first:!!first.sp};
+  })()`);
+  assert.equal(r.first, true, "the projection returned a simulated state");
+  assert.equal(r.sameAsFresh, true, "a cached baseline equals a freshly computed one");
+  assert.equal(r.changed, true, "the projection reflects a budget change made between calls");
+  assert.equal(r.afterIsFresh, true, "a changed state is recomputed, not served from the cache");
+  // projecting must not advance the seeded random stream, or analysing a bill would change the game
+  const rndCalls = g.run("(()=>{var c=0,r=rnd;rnd=function(){c++;return r.apply(null,arguments)};try{proj(G.S[G.home],[],0,'x')}finally{rnd=r}return c})()");
+  assert.equal(rndCalls, 0, "projection consumes no rnd()");
+});
+
 test("no performance cache is written into a save", () => {
   const g = newGame("OH", "D", 24);
   for (let i = 0; i < 6; i++) g.run("tick(1)");
   const text = g.run("saveText()");
-  for (const mark of ["BXP", "CBCM", "CBCQ"]) assert.ok(!text.includes(mark), mark + " is not in the saved game");
+  for (const mark of ["BXP", "CBCM", "CBCQ", "PJB"]) assert.ok(!text.includes(mark), mark + " is not in the saved game");
 });

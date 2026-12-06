@@ -523,7 +523,47 @@ assignment's "exact saved-state equality over 60+ quarters" is a gate and not a 
 ```
 node tools/perf-careers.js 400 OH D 42 20     # simulation profile at q20/100/200/400 (JSON + table)
 node tools/perf-browser.js 200 OH D 42 [DIR]  # real Chrome: tick, autosave, render per quarter
-node tools/perf-hash.js 120 OH R 5            # md5 of the saved game at q20/60/100
+node tools/perf-hash.js 120 OH R 5            # md5 at q20/60/100/120; exits nonzero on any skipped or failed quarter
 node tools/perf-hash.js 60 OH D 42 <save.json># the same, from a mid-career snapshot
-node --test tests/perf-cache.test.js
+node --test tests/perf-cache.test.js tests/perf-hash-gate.test.js
 ```
+
+### 11.7 Follow-up (same day): a gate that cannot pass falsely, and a projection baseline
+
+**Verification defect (owner review in issue #65).** The first version of `tools/perf-hash.js` swallowed inbox action
+exceptions, printed a row but exited zero after a tick exception, and a 120-quarter run only recorded q20/q60/q100 —
+the requested final quarter was never compared. It now runs through `tools/hash-gate.js`, which:
+
+- reports and fails on any inbox action or tick exception (with quarter, item and option);
+- fails when fewer quarters were played than requested (an incomplete career cannot "match");
+- requires every checkpoint exactly once, rejecting missing, duplicate and unexpected quarter numbers and invalid or
+  empty hashes;
+- always adds the requested terminal quarter to the comparison set (q120 is now compared, not inferred).
+
+Exit codes: 0 clean, 1 any simulation/checkpoint failure, 2 the starting snapshot could not be loaded. `npm test`
+adds `tests/perf-hash-gate.test.js` (6 tests): a stub game with an injected tick failure and an injected inbox
+action failure must fail; a spawned real 6-quarter CLI run must include q6 and exit zero. `tools/perf-careers.js` now
+counts failed actions/ticks, prints them and exits 1 instead of silently skipping them.
+
+**Bottleneck attribution.** `proj()` is called only from `evidence()` — 3.7 calls a quarter at q400, 282 ms per 20
+quarters, and **zero `rnd()` calls**. The profile's `post node:inspector:115` entry is V8's inspector
+`Session.post` (the profiler itself), not the inbox: measured directly, the inbox `post()` body costs 0.035 ms per
+quarter (59 calls, 0.71 ms over 20 quarters). No inbox change was justified and none was made.
+
+**Change (`src/politics.js` only; no open PR touches it).** Every hearing replayed the same no-bill baseline:
+two state clones and eight quarters of `sched`/`stepS`. The baseline is now cached by state object, quarter and
+multiplier override, validated against the **full state text** (`JSON.stringify(state)`). If a law is enacted, a
+ruling applied or a budget changed between two hearings, the text differs and the baseline is recomputed; the cache
+is outside saved state and every hit is copied, so a caller cannot poison it.
+
+**Measured, same state, one process, arms interleaved to cancel machine drift** (`tools/bench-proj.js`, q360,
+6 bills × 20 rounds): 5.405 → 4.492 ms per call and 4.411 → 3.552 ms per call (**−17 % / −19 %**). Isolated at q400
+(`tools/perf-proj.js`): `proj` total 282 → 212 ms per 20 quarters (−25 %), p50 3.33 → 2.33 ms. That is roughly
+2.5–3.5 ms less work per late-career quarter (3.7 calls, ~71 % baseline hits). End-to-end wall-clock rounds on this
+machine were too noisy to quote (the same tree varied 31–71 ms per quarter between rounds while other agents ran), so
+the component measurement is the evidence; the tick effect is that component delta.
+
+**Gameplay equivalence.** Same three arms as 11.4 plus OH/R/seed 5, run against a scratch worktree of `7615eed`:
+OH/D/42 200 quarters identical at q20/60/100/140/200; OH/R/5 120 identical at q20/60/100/**120**; TX/D/271 120
+identical at q20/60/100; a q140 snapshot + 60 quarters identical at q160/q200. `npm test`: **765 / 765** (759 +
+6 gate tests + 2 projection-cache assertions added to `tests/perf-cache.test.js`).

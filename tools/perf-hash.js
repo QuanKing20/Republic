@@ -5,25 +5,46 @@
 // Note: hashes cover G and R exactly as a save stores them (not the autosave pack). With [from], the save is loaded
 // first and the same number of quarters is played from that snapshot, so an optimization is checked from a mid-career
 // state as well as from a new game.
+// The run fails (exit 1) when a quarter could not be played, an inbox action or tick threw, a checkpoint is missing or
+// the requested final quarter was never compared. Exit 2 means the starting snapshot itself could not be loaded.
 const crypto = require("crypto"), fs = require("fs");
 const { newGame } = require("../tests/harness");
+const { expectedQuarters, runGate, hashText } = require("./hash-gate");
 
 const Q = +process.argv[2] || 200, ST = process.argv[3] || "OH", PT = process.argv[4] || "D", SD = +process.argv[5] || 42, FROM = process.argv[6];
+
+function fail(code, o) {
+  console.log(JSON.stringify(o, null, 1));
+  process.exitCode = code;
+}
+
 const g = newGame(ST, PT, SD);
 g.run("render=function(){}");
+let base = 0, snapshot = null;
 if (FROM) {
   const text = fs.readFileSync(FROM, "utf8");
-  if (!g.run(`loadText(${JSON.stringify(text)})`)) { console.error("the snapshot could not be loaded"); process.exit(2); }
+  let ok = false;
+  try { ok = !!g.run(`loadText(${JSON.stringify(text)})`); } catch (e) { ok = false; }
+  if (!ok) return fail(2, { ok: false, cfg: { Q, ST, PT, SD, from: true }, problems: ["the snapshot could not be loaded"], rows: [] });
   g.run("render=function(){}");
+  base = g.run("G.n.q");
+  const loaded = g.run("saveText()");
+  snapshot = { q: base, md5: hashText(loaded), chars: loaded.length, note: "snapshot" };
 }
-const base = g.run("G.n.q"), marks = [20, 60, 100, 140, 200, 400].map(x => base + x).filter(x => x <= base + Q);
-const rows = base ? [{ q: base, md5: crypto.createHash("md5").update(g.run("saveText()")).digest("hex"), note: "snapshot" }] : [];
-for (let q = 1; q <= Q; q++) {
-  try { g.run("G.inbox.filter(i=>i.st=='open').slice(0,3).forEach(i=>{try{inboxAct(i.id,i.opts[0].id)}catch(e){}})"); } catch (e) { }
-  try { g.run("tick(1);if(G.en)G.en.seen=1"); } catch (e) { rows.push({ q, error: String(e.message).slice(0, 200) }); break; }
-  if (marks.includes(base + q)) {
-    const text = g.run("saveText()");
-    rows.push({ q: base + q, md5: crypto.createHash("md5").update(text).digest("hex"), chars: text.length, people: g.run("Object.keys(G.pool||{}).length"), laws: g.run("G.laws.length"), bills: g.run("G.bills.length"), inbox: g.run("(G.inbox||[]).length"), news: g.run("(G.news||[]).length") });
-  }
+
+const res = runGate({ g, base, quarters: Q });
+const out = {
+  ok: res.ok,
+  cfg: { Q, ST, PT, SD, from: FROM ? true : false },
+  expected: expectedQuarters(base, Q),
+  snapshot,
+  rows: res.rows,
+  actionErrors: res.actionErrors,
+  tickError: res.tickError,
+  problems: res.problems,
+};
+console.log(JSON.stringify(out, null, 1));
+if (!res.ok) {
+  for (const p of res.problems) console.error("FAIL: " + p);
+  process.exitCode = 1;
 }
-console.log(JSON.stringify({ cfg: { Q, ST, PT, SD, from: FROM ? true : false }, rows }, null, 1));
