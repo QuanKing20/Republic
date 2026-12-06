@@ -149,3 +149,68 @@ test("Fed reappointment rate over many term ends is close to the recorded 7 of 1
   for (let q = 0; q < 4000; q++) { n++; if (g.run(`hn(G.n.fsd,${q})<FEDRE`)) k++; }
   assert.ok(Math.abs(k / n - 7 / 12) < .03, `${k}/${n}`);
 });
+
+// ---- state creditworthiness: late-payment interest, rating, bonds
+const cst = (g, setup) => g.run(`(()=>{const s=G.S[G.home];${setup};return s})()`);
+test("arrears carry statutory late-payment interest of 12% a year; bond service is interest plus 5% principal", () => {
+  const g = fresh();
+  assert.equal(g.run("stFin({res:-100,bd:0,by:0}).li"), 12);
+  assert.equal(g.run("stFin({res:50,bd:0,by:0}).li"), 0, "a positive reserve owes no interest");
+  assert.ok(Math.abs(g.run("stFin({res:0,bd:1000,by:6}).ds") - 110) < 1e-9);
+});
+test("committed financing costs enter the state's spending and cannot be cut", () => {
+  const A = fresh(), B = fresh();
+  A.run("{const s=G.S[G.home];s.res=1e5;s.bd=0;stepS(s,G.n)}"); B.run("{const s=G.S[G.home];s.res=1e5;s.bd=500;s.by=6;stepS(s,G.n)}");
+  const dTot = B.run("G.S[G.home].tot") - A.run("G.S[G.home].tot");
+  assert.ok(Math.abs(dTot - 55) < 1e-6, `bond service of 500 at 6% + 5% principal is 55 a year: ${dTot}`);
+  assert.equal(B.run("G.S[G.home].cutq"), 0);
+});
+test("rating follows what is owed against a year's revenue; borrowing spread follows the rating", () => {
+  const g = fresh(), gr = a => g.run(`stGrade(stSpread(${a}))`);
+  assert.deepEqual([0, .05, .1, .25, .4, .45, .9].map(gr), ["AA", "AA", "A", "BBB", "BBB", "BB", "B"]);
+  assert.ok(g.run("stSpread(.4)") > g.run("stSpread(.1)"), "a heavier backlog costs more to borrow against");
+  assert.equal(g.run("stSpread(5)"), 3.5, "the spread is capped");
+  assert.ok(Math.abs(g.run("stSpread(.4)") - 2.6) < 1e-9, "Illinois 2017: backlog about 40% of revenue, about 2.6 points over the safest borrowers (to verify)");
+});
+test("after a year of large arrears the legislature sells bonds that clear the backlog at market yield plus the rating spread", () => {
+  const g = fresh();
+  g.run("{const s=G.S[G.home];s.res=-.3*s.rv;s.arq=3;s.oth+=.9*s.rv;s.sp.hlt=s.sp.hlt;G.news.length=0}");
+  const rv = g.run("G.S[G.home].rv||rev(G.S[G.home])"), n = g.run("({r:G.n.r,tp:G.n.tp})");
+  g.run("stepS(G.S[G.home],G.n)");
+  const s = cst(g, "");
+  if (s.bd === undefined || !(s.bd > 0)) assert.fail("bonds were not issued");
+  assert.equal(s.res, 0, "the backlog was paid");
+  assert.equal(s.arq, 0);
+  assert.ok(s.by > n.r + .8 * n.tp, `yield ${s.by} exceeds the safe rate ${n.r + .8 * n.tp}`);
+  assert.match(g.run("G.news.map(x=>x.h||x.t).join('|')"), /borrows to pay its backlog/);
+});
+test("no bond sale for small or young arrears, and none once arrears plus bonds exceed a year of revenue", () => {
+  const g = fresh();
+  g.run("{const s=G.S[G.home];s.res=-.05*s.rv;s.arq=9;stepS(s,G.n)}");
+  assert.ok(!(g.run("G.S[G.home].bd") > 0), "arrears under a quarter of revenue are not refinanced");
+  const h = fresh();
+  h.run("{const s=G.S[G.home];s.res=-.4*s.rv;s.arq=1;stepS(s,G.n)}");
+  assert.ok(!(h.run("G.S[G.home].bd") > 0), "arrears younger than a year are not refinanced");
+  const k = fresh();
+  k.run("{const s=G.S[G.home];s.res=-.4*s.rv;s.arq=9;s.bd=1.2*s.rv;s.by=7;stepS(s,G.n)}");
+  assert.ok(k.run("G.S[G.home].res") < 0, "lenders are closed: the backlog stays");
+});
+test("bond principal is retired over time", () => {
+  const g = fresh();
+  g.run("{const s=G.S[G.home];s.res=1e5;s.bd=1000;s.by=5;stepS(s,G.n)}");
+  assert.ok(Math.abs(g.run("G.S[G.home].bd") - 1000 * (1 - .05 / 4)) < 1e-6);
+});
+test("projection clones never write news or history for credit events", () => {
+  const g = fresh();
+  g.run("G.news.length=0;{const s=JSON.parse(JSON.stringify(G.S[G.home]));s.res=-.3*s.rv;s.arq=9;s.oth+=.9*s.rv;stepS(s,G.n)}");
+  assert.equal(g.run("G.news.filter(x=>/borrows|credit rating/.test(x.h||x.t)).length"), 0);
+});
+test("the state budget card shows rating, unpaid-bill interest and bond service, and stays silent for a debt-free state", () => {
+  const g = fresh();
+  assert.doesNotMatch(g.run("ecState()"), /Credit rating/);
+  g.run("{const s=G.S[G.home];s.res=-.2*s.rv;s.bd=.3*s.rv;s.by=6;s.cg='BBB'}");
+  const h = g.run("ecState()");
+  assert.match(h, /Credit rating BBB\./);
+  assert.match(h, /late-payment interest at 12% a year/);
+  assert.match(h, /service takes \d+\.\d% of revenue/);
+});

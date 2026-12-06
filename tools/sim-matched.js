@@ -16,11 +16,12 @@ for (let i = 0; i < N; i++) {
     const titles={};let dupe=0;for(const s of S)for(const L of s.laws||[]){if(L.st=="repealed")continue;const k=s.id+"|"+L.title;titles[k]=(titles[k]||0)+1}for(const k in titles)if(titles[k]>1)dupe+=titles[k]-1;
     const rep=(f)=>{const c={};for(const L of h.laws||[]){if(L.st=="repealed"||!!L.fed!=f)continue;c[L.title]=(c[L.title]||0)+1}return Object.values(c).reduce((a,n)=>a+Math.max(0,n-1),0)};
     const fedMw=(h.laws||[]).filter(L=>L.fed&&L.st!="repealed"&&L.items.some(i=>i.p.t=="mw")).length;
+    const withBonds=S.filter(s=>s.bd>0).length,belowA=S.filter(s=>s.cg&&s.cg!=='AA'&&s.cg!=='A').length;
     const fl=G.fed?[G.fed.nm,G.fed.hawk,G.fed.q0,G.fed.end]:null;
     return{q:G.n.q,statesNegRes:neg.length,arrearsPerCapSum:+neg.reduce((a,s)=>a+(-s.res),0).toFixed(1),meanCutT:+(S.reduce((a,s)=>a+s.cutT,0)/S.length).toFixed(3),maxCutT:+Math.max(...S.map(s=>s.cutT)).toFixed(3),
-      meanRes:+(S.reduce((a,s)=>a+s.res,0)/S.length).toFixed(1),dupeLawTitles:dupe,homeFedRepeats:rep(true),homeStateRepeats:rep(false),homeFedMwLaws:fedMw,lawCount:S.reduce((a,s)=>a+(s.laws||[]).length,0),
+      meanRes:+(S.reduce((a,s)=>a+s.res,0)/S.length).toFixed(1),dupeLawTitles:dupe,homeFedRepeats:rep(true),homeStateRepeats:rep(false),homeFedMwLaws:fedMw,statesWithBonds:withBonds,statesBelowA:belowA,lawCount:S.reduce((a,s)=>a+(s.laws||[]).length,0),
       rate:+G.n.r.toFixed(3),infl:+G.n.inf.toFixed(3),unemp:+G.n.u.toFixed(3),debt:G.F?+G.F.dpt.toFixed(1):null,fed:fl}})())`));
   rows.push({ st, pt, sd, err, ...m });
 }
 const mean = k => +(rows.reduce((a, r) => a + (+r[k] || 0), 0) / rows.length).toFixed(3);
-console.log(JSON.stringify({ quarters: Q, seeds: N, root, errors: rows.filter(r => r.err).length, agg: ["statesNegRes", "arrearsPerCapSum", "meanCutT", "meanRes", "dupeLawTitles", "homeFedRepeats", "homeStateRepeats", "homeFedMwLaws", "lawCount", "rate", "infl", "unemp", "debt"].reduce((o, k) => (o[k] = mean(k), o), {}), rows }, null, 1));
+console.log(JSON.stringify({ quarters: Q, seeds: N, root, errors: rows.filter(r => r.err).length, agg: ["statesNegRes", "arrearsPerCapSum", "meanCutT", "meanRes", "dupeLawTitles", "homeFedRepeats", "homeStateRepeats", "homeFedMwLaws", "statesWithBonds", "statesBelowA", "lawCount", "rate", "infl", "unemp", "debt"].reduce((o, k) => (o[k] = mean(k), o), {}), rows }, null, 1));
