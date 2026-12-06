@@ -417,3 +417,57 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
   projects (its story choices matched prose, not actions). Seed 12: lost 2028, elected county party chair, lost 2030,
   won the seat 2032, re-elected 2034, 427 actions, 0 errors.
 - New QA: `tools/qa/lab/favor-audit.js` (debt creation, collection, breakage per seed). Full suite 846/846.
+
+## Political intelligence, session 3: congressional productivity (2026-12-06)
+
+- Found the cause with a new probe, `tools/qa/lab/congress-funnel.js` (stages per chamber plus a cause for every
+  death). Over two 10-year careers the U.S. House introduced 105 NPC bills and passed only 7 into law; the queue was
+  never full, but 41% of filings were skipped because the same thirteen bill templates were already law or moving.
+- Thirteen more bills (broadband, community schools, child care, small-business and sales-tax relief, rent
+  stabilization, public-housing renewal, regulatory relief, border security, defense readiness, trade enforcement,
+  open markets, legal immigration), each scored by the problem it answers in the real model. They form a **reservoir**:
+  the original thirteen keep first claim and every shared random draw, so no seeded outcome elsewhere shifts; the wider
+  set is used once the standing titles are all in force or moving. `genBill` also enforces jurisdiction (the `hard` set
+  and a per-template federal/state tag) instead of only receiving it, which also closes the old fallback that could file
+  a justice bill in Congress.
+- The majority leader can now place the majority's own bill directly on the calendar after a chair refuses it twice,
+  when a majority of the chamber supports it (Senate Rule XIV in practice; sources in the research note). The bill still
+  has to win the floor and the leader still decides when it is called up. A minority bill is unaffected.
+- Measured after: three 12-year careers produce 31 U.S. House laws (was 3.5 per 10-year career), 30 State House and 33
+  State Senate laws; the Senate still kills House bills in committee or by filibuster under divided government.
+- Full suite 850/850. Stored reference careers regenerated. One energy test's price comparison moved from 24 to 20
+  quarters because the two seeded worlds were diverging through endogenous local legislation, not through the cap.
+- Every bill that crosses chambers now gets a floor manager there, not only the player's: an NPC bill arriving in the
+  Senate is taken up by its best-placed supporter (committee membership first), whose standing is what can win a hearing
+  from a hostile chair. Seeds 8/12 over 12 years: Senate laws 7 → 12, with the full suite still green.
+- Obstruction has a cost: a majority-party committee chair that holds up a bill most of the chamber supports loses
+  standing with colleagues on its own side, and the chamber hears about it. One refusal costs nothing; a second does.
+
+## Political intelligence, session 4: whipping the second chamber (2026-12-06)
+
+- The floor manager now whips the chamber the bill passed into (`carryWhip`). Each quarter, before the leaders count, the
+  member carrying a bill on the calendar asks up to two colleagues within reach of a yes, starting with anyone who owes
+  them a favor. A commitment is stored in `b.cmt`, where every other vote commitment lives, so `V()` reads it like any
+  other deal; a collected favor is marked and settled by the roll call itself (`favSettle`), and a member who refuses the
+  ask keeps the debt. Deterministic (`hs`/`hn`), bounded to two asks per bill per quarter.
+- The first version whipped at the floor vote and changed nothing: the leader had already decided the bill had the votes
+  when it was scheduled. It now runs at the start of `procTick`, so the manager's commitments are in the tally the leader
+  reads. A/B on the same seeds, 48 quarters, player idle:
+
+  | seed | NPC laws without the whip | with the whip | of which U.S. House |
+  |---|---|---|---|
+  | 3 | 28 | 32 | 3 → 7 |
+  | 8 | 42 | 39 | 13 → 16 |
+  | 12 | 31 | 34 | 8 → 9 |
+
+  Across the three careers: 101 → 105 laws, the U.S. House 24 → 32, the State Senate 33 → 36; the U.S. Senate moved
+  against the trend (15 → 11) because its bottleneck is the filibuster and the companion rule, not floor whipping.
+- Fixed a real attribution bug from the previous session: the obstruction record was written with `remember()`, which
+  stores a member's memory of *the player*. Colleagues were therefore losing standing with the player because a committee
+  chair had blocked a bill. The record now belongs to the chair (`m.bot`), the sore colleagues carry it in their own
+  career record (`chron`), and `leadSc` and committee assignment weigh it (−2 per record for leadership, −2.5 for a
+  chair), so a serial bottler can lose the leadership or the committee at the next election. Nothing is written to any
+  member's memory of the player.
+- Full suite 854/854, including two new tests (the whip round and its favor, and the obstruction record costing a
+  leader the job) and a rewritten obstruction test that now asserts the player's standing is untouched.
+

@@ -106,3 +106,14 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | NPC-to-NPC favors are collected, and broken ones cost the debtor | Done: 381 debts, 64 collected (17%), 5 broken, 6 feuds over 3 seeds/48q (`tools/qa/lab/favor-audit.js`) |
 | NPC output in the U.S. House | Open: 2–6 laws per 12 years of 58–77 bills; both chambers plus a President, and NPC sponsors do not adapt to that path |
 | Research note | `docs/research/political-intelligence.md` |
+
+## Congressional productivity (2026-12-06, branch `freebuff/political-intelligence`)
+| Item | State |
+|---|---|
+| NPC legislative agenda: 13 standing bills plus a 13-bill reservoir scored on real conditions, used only when the standing agenda is exhausted so no other seeded outcome shifts (`src/politics.js` `STANDING`, `genBill`) | Done; 4 tests in `tests/political-intelligence.test.js`. Open: templates for healthcare and education beyond spending levels |
+| Jurisdiction enforced in bill generation (`hard` set plus `"F"`/`"S"` tags), so Congress never files police, prison or sentencing provisions and a state chamber never files immigration, defense or tariff bills | Done; tests. Open: energy provisions are still state-only by omission rather than by tag |
+| Majority leader's calendar referral after two committee refusals when a chamber majority supports the majority party's bill (`stepCommittee` `lref`) | Done; two tests (fires, and refuses a minority bill). Open: no NPC discharge petition; the House route is stylised |
+| Federal legislative throughput | Improved: U.S. House 3.5 laws per 10-year career → 10.3 per 12-year career; the Senate is still the bottleneck under divided government (`tools/qa/lab/congress-funnel.js`) |
+| Cross-chamber floor manager for NPC bills (`carryPick` now covers any bill, not only the player's) | Done; test |
+| The floor manager whips the second chamber (`carryWhip`): two undecided colleagues a quarter, debtors first, commitments in `b.cmt`, collected favors settled at the roll call | Done; test. Measured 101 → 105 NPC laws per three 12-year careers, U.S. House 24 → 32 |
+| Obstruction has a cost: a majority-party chair that holds up a bill most of the chamber supports carries a public record (`m.bot`) that lowers its leadership and committee standing at the next election (`leadSc`, `organize`) | Done; tests. Open: no separate caucus vote on chairs; the penalty is folded into the existing selection scores |
