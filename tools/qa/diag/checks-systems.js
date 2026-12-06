@@ -81,6 +81,8 @@ define({ id: "leg.committees", system: "legislature", sev: "high", title: "Commi
       const seen = new Set(); for (const id of C.mem || []) { if (!ids.has(id)) R("mem-out:" + ch, `${ch} ${C.id}: member ${id} is not in the chamber`); if (seen.has(id)) R("mem-dup:" + ch, `${ch} ${C.id}: member ${id} listed twice`); seen.add(id); } } }
   } });
 
+// BL-045: mentors may persist outside a legislature. Behavior is verified in tests/alliance.test.js.
+
 // ------------------------------------------------------------------ memories and relationships
 define({ id: "mem.entries", system: "relationships", sev: "medium", title: "Political memory is malformed",
   src: ["src/office.js:remember", "src/office.js:wt"], expect: "Each memory has an integer quarter no later than now, a finite bounded weight, a kind and a text; a person's memory list stays bounded; the stored relationship is finite and within -100..100.",
