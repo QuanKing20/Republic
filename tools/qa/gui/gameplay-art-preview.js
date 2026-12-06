@@ -174,16 +174,22 @@ async function portraitProof(page,screenshot,selector){
    // Deliberately hide some states in the first reporting frame; never reveal the final result early.
    const fixture=await page.evaluate(()=>{enTimer=()=>{};const ids=ORDER_.filter(id=>id==="DC"||G.S[id]),res={},ev={D:0,R:0,I:0},half={D:0,R:0,I:0},called=ids.slice(0,12);
     ids.forEach((id,i)=>{const w=i%2?"R":"D",n=id==="DC"?3:ev_(G.S[id]);res[id]={w,sh:w==="D"?50.5+i/10:49.5-i/10};ev[w]+=n;if(called.includes(id))half[w]+=n});
-    G.en={yr:2028,k:"pres",title:"2028 presidential election",D:"Jordan Ellis",R:"Morgan Hayes",w:"Jordan Ellis",wp:"D",seen:0,t:1,fr:[{ids:called,ev:half,pct:24,note:"States are reporting."},{ids,ev,pct:100,note:"All states reporting."}],res,ev,close:[],sum:[],cons:"Controlled visual test"};tab="Elections";render();return {half,called:called.map(id=>sn(id)||id),ev,ids:ids.length}});
+    G.en={yr:2028,k:"pres",title:"2028 presidential election",D:"Jordan Ellis",R:"Morgan Hayes",w:"Jordan Ellis",wp:"D",seen:0,t:0,fr:[{ids:called,ev:half,pct:24,note:"States are reporting."},{ids,ev,pct:100,note:"All states reporting."}],res,ev,close:[],sum:[],cons:"Controlled visual test"};tab="Elections";render();return {half,called:called.map(id=>sn(id)||id),ev,ids:ids.length}});
    const overlay=page.locator(".night");await overlay.waitFor();const scores=()=>page.locator(".election-score strong").allTextContents();
+   assert.deepEqual(await scores(),["0","0"]);assert.equal(await page.locator(".broadcast-call").count(),0);assert.equal(await page.locator(".election-state").count(),0);assert.equal(await page.getByRole("progressbar",{name:"Election reporting"}).getAttribute("aria-valuenow"),"0");assert.equal(await page.locator(".broadcast-result").count(),0);
+   await page.screenshot({path:path.join(out,width+"-election-opening.png")});
+   await page.getByRole("button",{name:"Next report"}).click();
    assert.deepEqual(await scores(),[String(fixture.half.D),String(fixture.half.R)]);
+   assert.equal(await page.locator(".broadcast-call").count(),fixture.called.length);assert.ok((await page.locator(".broadcast-call span").allTextContents()).every(n=>fixture.called.includes(n)));assert.equal(await page.locator(".broadcast-result").count(),0);
    const names=await page.locator(".election-state>span").allTextContents();assert.ok(names.length>0&&names.every(n=>fixture.called.includes(n)),"uncalled results leaked");
    await page.screenshot({path:path.join(out,width+"-election-reporting.png")});
    await page.getByRole("button",{name:"Skip to results"}).click();
    assert.deepEqual(await scores(),[String(fixture.ev.D),String(fixture.ev.R)]);
+   assert.equal(await page.locator(".broadcast-live").innerText(),"FINAL");assert.equal(await page.getByRole("progressbar",{name:"Election reporting"}).getAttribute("aria-valuenow"),"100");assert.equal(await page.locator(".broadcast-result").count(),1);
+   assert.ok(await page.locator(".broadcast-desk").evaluate(e=>e.scrollWidth<=e.clientWidth+1),"Broadcast horizontal overflow");
    await page.screenshot({path:path.join(out,width+"-election-final.png")});
    await page.getByRole("button",{name:"Continue",exact:true}).click();assert.equal(await overlay.count(),0);
-   report.push({width,case:"election",partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
+   report.push({width,case:"election",openingZero:true,manualReport:true,finalStatus:true,partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
    // Full-screen inventory, intentionally separate from natural careers and nested interaction proof.
    await page.evaluate(()=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;enTimer=()=>{};render()});
    // Controlled economic subviews: separate, unscaled debt and deficit with real values.
