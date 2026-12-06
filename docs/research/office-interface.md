@@ -43,8 +43,14 @@ The Office screen was driven in Chromium as a player would drive it: seven roles
 
 ## Verification status
 
-- `tests/office-command.test.js`: 10 tests covering the single count, signature counting, render purity (no state mutation, no `rnd()`), role duties, executive numbers matching the model, the stale-vote guard, the single citizen path, honest unknown values, one page title and explained disabled controls.
-- `tools/qa/office-audit.js`: 127 enabled controls across the seven roles, 0 no-ops, 0 broken handlers, 0 disabled controls without a reason after the redesign; every dialog and drawer opened and closed (reports in `qa/screenshots/office/audit/after/`).
+- `tests/office-command.test.js`: 16 tests covering the single count (desk, tab badge and chief of staff briefing), signature counting, render purity (no state mutation, no `rnd()`), role duties, executive numbers matching the model, the stale-vote and no-office casework guards, the single citizen path, honest unknown values, one page title, explained disabled controls, out-of-office story titles and the missing payroll panel.
+- `tools/qa/office-audit.js`: 108 enabled controls across the seven roles, 0 no-ops, 0 broken handlers, 0 disabled controls without a reason after the redesign; every dialog and drawer opened and closed (reports in `qa/screenshots/office/audit/after/`).
 - `tools/qa/office-shots.js`: before and after screenshots at 1440×900, 390×844 and 140% text.
 - `node tools/audit-m16.js`: no page errors, no text defects, no horizontal overflow.
-- Not verified: a natural multi-year career played to the presidency through elections (the executive states were reached with labeled controlled scenarios, as permitted for this audit); simultaneous platform-slip stories still repeat the same explanatory paragraph, which is a story-copy issue in the Stories system rather than a layout defect.
+- Rebased onto the independent focus-guard correction `5beb23ca`; the guard stays the last rule in `ui3.css` and `tests/a11y.test.js` passes on the rebased tree.
+- Second pass fixed the defects a reader could see on the screen: four different counts of the same work became one
+  (`officeWork` drives the desk, the tab badge and the briefing); simultaneous platform misses became one reminder
+  naming every promise; a citizen is no longer told their staff will handle the rest; a former official gets no
+  payroll panel and no “Have your office take their case” credit; out-of-office stories always show a headline; and
+  the rail no longer repeats the top bar’s job approval, showing name recognition instead.
+- Not verified: a natural multi-year career played to the presidency through elections (the executive states were reached with labeled controlled scenarios, as permitted for this audit); the shared top bar still shows an office-budget figure to a former official; no second-person visual verification yet.

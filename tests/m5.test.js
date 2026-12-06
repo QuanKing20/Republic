@@ -116,3 +116,12 @@ test("every screen renders cleanly at every office", () => {
     for (const t of ["Office", "Legislature", "People", "Draft", "State", "Laws", "Elections", "News"]) { g.run(`tab=${JSON.stringify(t)};render()`); const h = g.el("app").innerHTML; assert.ok(h.length > 500 && !/undefined|NaN/.test(h), `${t} at office ${off}`); }
   }
 });
+
+test("simultaneous platform misses become one item naming every issue", () => {
+  const g = fresh(); g.run("G.plat=['hou','edu'];G.n.q=3;platTick()");
+  const its = g.run("G.inbox.filter(i=>i.st=='open'&&/platform/i.test(i.t))");
+  assert.equal(its.length, 1, "one reminder, not one per promise");
+  assert.match(its[0].t, /housing and education/, "the title names every missed promise");
+  assert.match(its[0].body, /housing/); assert.match(its[0].body, /education/);
+  assert.doesNotMatch(its[0].body, /undefined|NaN/, "no broken text");
+});

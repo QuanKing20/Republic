@@ -908,8 +908,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .draft-toolbar-caption{font-size:12px;color:#c3d0db}.draft-toolbar .draft-workspace-state{padding:4px 7px}
 @media(max-width:480px){.constituency-record .row.n{grid-template-columns:minmax(0,1fr);gap:3px}}
 
-/* Keep the final keyboard-focus guard after every presentation override. */
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
 
 
 /* Player-directed interface clarity preview, 2026-12-06.
@@ -1217,3 +1216,6 @@ body:before{background:none}
  .shell .view[data-screen="Office"] .office-urgent{flex-wrap:wrap}
  .shell .view[data-screen="Office"] .office-urgent>button{margin-left:0}
 }
+
+/* Keep the final keyboard-focus guard after every presentation override. */
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}

@@ -99,7 +99,62 @@ test("the command header is the only page title", () => {
 });
 
 test("disabled office controls explain themselves", () => {
+  const g = begin(); g.run("G.stf=STAFFMAX");
+  const h = g.run("vOf()");
+  assert.match(h, /disabled title="Your office is fully staffed."/, "a full payroll says why hiring is unavailable");
+});
+
+test("a former official has no payroll panel to tend", () => {
   const g = begin(); asFormer(g);
   const h = g.run("vOf()");
-  assert.match(h, /disabled title="You hold no office, so there is no payroll\."/, "the hire button says why it is unavailable");
+  assert.doesNotMatch(h, /Staff and budget/, "no staff panel without an office");
+  assert.match(h, /Your comeback/);
+  const leg = begin(); assert.match(leg.run("vOf()"), /Staff and budget/, "sitting members still manage staff");
+});
+
+test("the briefing counts the same work as the desk", () => {
+  const g = begin(); asGov(g);
+  g.run("G.bills.push({id:9002,t:'Budget Act',st:'exec',lvl:'S',ch:'SH',org:'SH',sp:{id:5,p:'D'},p:[{t:'program',k:'edu',amt:8,sup:'full'}],ver:{SH:[{t:'program',k:'edu',amt:8,sup:'full'}]},hist:[],rc:[],cm:null,req:0})");
+  const W = g.run("officeWork().total"), b = g.run("briefing().join(' ')");
+  assert.ok(W >= 1, "the signature is counted");
+  assert.match(b, new RegExp(W + " item"), "the briefing agrees with the desk");
+});
+
+test("a citizen is not told their staff will handle the rest", () => {
+  const g = begin("citizen");
+  const h = g.run("vOf()");
+  assert.match(h, /What needs a decision/);
+  assert.doesNotMatch(h, /Your staff handles everything else/);
+});
+
+test("out-of-office work arrives with a real headline", () => {
+  const g = begin("citizen");
+  const titles = g.run("G.sx.st.map(s=>s.t)");
+  assert.ok(titles.length >= 1);
+  assert.ok(titles.every(t => typeof t === "string" && t.length > 3), "no blank story titles: " + JSON.stringify(titles));
+});
+
+test("constituent casework requires an office to do it", () => {
+  const g = begin("citizen");
+  g.run("for(let i=0;i<30;i++)genCon()");
+  assert.equal(g.run("G.inbox.filter(i=>i.k=='con').length"), 0, "no constituent letters without an office");
+  const f = begin(); asFormer(f);
+  f.run("G.con.push({id:777,nm:'Test Writer',town:'Dayton',job:'nurse',iss:'edu',mood:0});post('con',{key:'c777',cid:777,t:'Letter from Test Writer',body:'x',dl:3,opts:[{id:'pledge',l:'Pledge'},{id:'help',l:'Have your office take their case'},{id:'ign',l:'Don’t reply'}]})");
+  const before = f.run("G.con.find(c=>c.id==777).mood"), pubs = f.run("G.pub.filter(e=>e.k=='service').length");
+  const id = f.run("G.inbox.find(i=>i.k=='con').id");
+  f.run(`inboxAct(${id},'help')`);
+  assert.equal(f.run("G.con.find(c=>c.id==777).mood"), before, "no casework credit without an office");
+  assert.equal(f.run("G.pub.filter(e=>e.k=='service').length"), pubs, "no service record without an office");
+});
+
+test("the rail badge and the desk show the same number", () => {
+  const g = load();
+  g.run(`newGame(${cfg("office")})`);
+  asGov(g);
+  g.run("G.bills.push({id:9010,t:'Badge Act',st:'exec',lvl:'S',ch:'SH',org:'SH',sp:{id:5,p:'D'},p:[{t:'program',k:'edu',amt:4,sup:'full'}],ver:{SH:[{t:'program',k:'edu',amt:4,sup:'full'}]},hist:[],rc:[],cm:null,req:0})");
+  g.run("tab='Office';render()");
+  const h = g.el("app").innerHTML, W = g.run("officeWork().total");
+  assert.ok(W >= 1, "work is waiting");
+  assert.ok(h.includes('class="nb">' + W + "<"), "the Office tab badge matches the desk total");
+  assert.ok(!h.includes('class="nb">' + (W + 1) + "<"), "no second count");
 });

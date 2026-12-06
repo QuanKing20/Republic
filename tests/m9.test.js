@@ -228,5 +228,5 @@ test("M9 presentation: story files render, escape player text and never leak und
   const g = fresh(48); g.run("G.me.nm='<img src=x onerror=alert(1)>'"); tickN(g, 9); g.run("G.cap=4;G.sx.st.filter(s=>s.k=='int').forEach(s=>{s.d.rec='x'})");
   for (const t of ["Stories", "Office", "News"]) { g.run(`tab='${t}';render()`); const h = g.el("app").innerHTML; assert.ok(!/NaN|undefined|\[object/.test(h), t + ": " + (h.match(/.{30}(NaN|undefined|\[object).{20}/) || [""])[0]); assert.ok(!/<img src=x onerror/.test(h), t + " escapes player-controlled text"); }
   g.run("tab='Stories';render()"); const h = g.el("app").innerHTML; assert.ok(/class="case/.test(h) && /How this started/.test(h) && /In the papers/.test(h));
-  g.run("tab='Office';render()"); assert.ok(/On your desk/.test(g.el("app").innerHTML));
+  g.run("tab='Office';render()"); assert.ok(/What needs a decision/.test(g.el("app").innerHTML));
 });

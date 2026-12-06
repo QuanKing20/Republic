@@ -1,6 +1,6 @@
 {
   "tag": "after",
-  "started": "2026-12-06T19:28:33.557Z",
+  "started": "2026-12-06T19:55:23.908Z",
   "roles": [
     {
       "id": "citizen",
@@ -186,7 +186,178 @@
         "off": 0,
         "role": "State Representative",
         "q": 5,
-        "decision": 9,
+        "decision": 5,
+        "stories": 2,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on welfare",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on infrastructure",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to oppose it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Accept",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Politely decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hide",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+8k a quarter · salaries 5k\n\nEach staffer adds a schedule slot and a bill a quarter. Available actions appear in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        }
+      ],
+      "summary": {
+        "dialog": 1,
+        "navigated": 4,
+        "state-change": 14,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 5,
+        "after": 6,
+        "advanced": true
+      }
+    },
+    {
+      "id": "senator",
+      "info": {
+        "off": 3,
+        "role": "State Senator",
+        "q": 7,
+        "decision": 7,
         "stories": 1,
         "cap": 4,
         "bud": 16
@@ -228,30 +399,187 @@
           "fail": ""
         },
         {
-          "label": "Vote Yea",
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Noted",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Vote Nay",
+          "label": "Pledge to act on housing",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Vote Present",
+          "label": "Have your office take their case",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Follow your instincts",
+          "label": "Don’t reply",
           "kind": "button:submit",
           "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to support it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Promise your vote",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Agree if they back your bill",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on housing",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Draft a bill",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Your platform 2 of 3",
+          "kind": "summary",
+          "verdict": "ui-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hire a staffer ($5k/qtr)",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Open press",
+          "kind": "button:submit",
+          "verdict": "navigated",
+          "err": "",
+          "fail": ""
+        }
+      ],
+      "disabled": [
+        {
+          "label": "Let one go",
+          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+10k a quarter · salaries 5k\n\nEach staffer adds a schedule slot and a bill a quarter. Available actions appear in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
+        }
+      ],
+      "summary": {
+        "dialog": 2,
+        "state-change": 18,
+        "navigated": 5,
+        "ui-change": 1
+      },
+      "advance": {
+        "before": 7,
+        "after": 8,
+        "advanced": true
+      }
+    },
+    {
+      "id": "governor",
+      "info": {
+        "off": 1,
+        "role": "Governor",
+        "q": 9,
+        "decision": 7,
+        "stories": 2,
+        "cap": 4,
+        "bud": 16
+      },
+      "controls": [
+        {
+          "label": "Open your own dossier",
+          "kind": "button:submit",
+          "verdict": "dialog",
           "err": "",
           "fail": ""
         },
@@ -270,14 +598,42 @@
           "fail": ""
         },
         {
-          "label": "Draft a bill",
+          "label": "Open profile",
           "kind": "button:submit",
-          "verdict": "navigated",
+          "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Noted",
+          "label": "Endorse them",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline politely",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on education",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -333,254 +689,6 @@
           "fail": ""
         },
         {
-          "label": "Pledge to act on infrastructure",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on infrastructure",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hide",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Your platform 2 of 3",
-          "kind": "summary",
-          "verdict": "ui-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hire a staffer ($5k/qtr)",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Open press",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        }
-      ],
-      "disabled": [
-        {
-          "label": "Let one go",
-          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+8k a quarter · salaries 5k\n\nEach staffer adds a schedule slot and a bill a quarter. Available actions appear in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
-        }
-      ],
-      "summary": {
-        "dialog": 2,
-        "state-change": 24,
-        "navigated": 6,
-        "ui-change": 1
-      },
-      "advance": {
-        "before": 5,
-        "after": 6,
-        "advanced": true
-      }
-    },
-    {
-      "id": "senator",
-      "info": {
-        "off": 3,
-        "role": "State Senator",
-        "q": 7,
-        "decision": 8,
-        "stories": 2,
-        "cap": 4,
-        "bud": 16
-      },
-      "controls": [
-        {
-          "label": "Open your own dossier",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Vote Yea",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Vote Nay",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Vote Present",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Follow your instincts",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Noted",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Noted",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on welfare",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to support it",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hear them out, no promise",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Ignore",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on welfare",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
           "label": "Review decision",
           "kind": "button:submit",
           "verdict": "navigated",
@@ -595,117 +703,9 @@
           "fail": ""
         },
         {
-          "label": "Draft a bill",
+          "label": "Review for signature",
           "kind": "button:submit",
           "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Your platform 2 of 3",
-          "kind": "summary",
-          "verdict": "ui-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hire a staffer ($5k/qtr)",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Open press",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        }
-      ],
-      "disabled": [
-        {
-          "label": "Let one go",
-          "why": "STAFF AND BUDGET\n1 of 4 staff ?\n+10k a quarter · salaries 5k\n\nEach staffer adds a schedule slot and a bill a quarter. Available actions appear in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
-        }
-      ],
-      "summary": {
-        "dialog": 1,
-        "state-change": 16,
-        "navigated": 7,
-        "ui-change": 1
-      },
-      "advance": {
-        "before": 7,
-        "after": 8,
-        "advanced": true
-      }
-    },
-    {
-      "id": "governor",
-      "info": {
-        "off": 1,
-        "role": "Governor",
-        "q": 9,
-        "decision": 3,
-        "stories": 2,
-        "cap": 4,
-        "bud": 0
-      },
-      "controls": [
-        {
-          "label": "Open your own dossier",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on welfare",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on infrastructure",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Visit and listen (1 slot)",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Send a form reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
           "err": "",
           "fail": ""
         },
@@ -752,9 +752,9 @@
         }
       ],
       "summary": {
-        "dialog": 1,
-        "state-change": 7,
-        "navigated": 3,
+        "dialog": 3,
+        "navigated": 7,
+        "state-change": 13,
         "ui-change": 1
       },
       "advance": {
@@ -769,8 +769,8 @@
         "off": 2,
         "role": "President",
         "q": 13,
-        "decision": 8,
-        "stories": 3,
+        "decision": 3,
+        "stories": 0,
         "cap": 4,
         "bud": 16
       },
@@ -797,21 +797,7 @@
           "fail": ""
         },
         {
-          "label": "Draft a bill",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Noted",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on welfare",
+          "label": "Pledge to act on infrastructure",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -832,35 +818,7 @@
           "fail": ""
         },
         {
-          "label": "Open profile",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Promise your vote",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Agree if they back your bill",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Decline",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to support it",
+          "label": "Pledge to oppose it",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -877,20 +835,6 @@
           "label": "Ignore",
           "kind": "button:submit",
           "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
-          "kind": "button:submit",
-          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -937,9 +881,9 @@
         }
       ],
       "summary": {
-        "dialog": 2,
-        "navigated": 7,
-        "state-change": 12,
+        "dialog": 1,
+        "navigated": 4,
+        "state-change": 8,
         "ui-change": 1
       },
       "advance": {
@@ -955,7 +899,7 @@
         "role": "Former official",
         "q": 15,
         "decision": 2,
-        "stories": 3,
+        "stories": 2,
         "cap": 4,
         "bud": 0
       },
@@ -1003,16 +947,7 @@
           "fail": ""
         }
       ],
-      "disabled": [
-        {
-          "label": "Hire a staffer ($5k/qtr)",
-          "why": "You hold no office, so there is no payroll. | STAFF AND BUDGET\n0 of 4 staff ?\n+0k a quarter · salaries 0k\n\nEach staffer adds a schedule slot and a bill a quarter. Available actions appear in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
-        },
-        {
-          "label": "Let one go",
-          "why": "You have no staff to let go. | STAFF AND BUDGET\n0 of 4 staff ?\n+0k a quarter · salaries 0k\n\nEach staffer adds a schedule slot and a bill a quarter. Available actions appear in the dossier ribbon.\n\nHire a staffer ($5k/qtr) Let one go"
-        }
-      ],
+      "disabled": [],
       "summary": {
         "dialog": 1,
         "navigated": 4,
