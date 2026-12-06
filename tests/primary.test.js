@@ -78,3 +78,10 @@ test("a first-time candidate short of signatures is told what is missing, not th
   const barred = g.run("(()=>{const o=legal;legal=()=>({ok:false,items:[{t:'Minimum age',have:'18',need:'21',ok:false}],bar:'you must be 21'});const h=candCard('seat',NEXTY());legal=o;return h})()");
   assert.match(barred, /Barred by law/, "a genuine legal bar is still named as one");
 });
+
+test("a private citizen is not shown an empty job-approval chart", () => {
+  const g = begin(); inRace(g);
+  assert.doesNotMatch(g.run("tab='Elections';vE()"), /Your approval/, "no approval chart without an approval history");
+  g.run("G.apH=[51,53,52]");
+  assert.match(g.run("vE()"), /Your approval/, "an officeholder with a history keeps the chart");
+});
