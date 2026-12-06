@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T15:13:53.281Z",
+  "observedAt": "2026-12-06T15:19:10.521Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 4925
+    "freeMiB": 4740
   },
   "diskFreeMiB": 1260201,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1097,
-      "utilizationPercent": 2
+      "usedMiB": 1135,
+      "utilizationPercent": 1
     }
   ],
   "comfy": {
@@ -68,7 +68,7 @@
     },
     "freebuff": {
       "state": "available",
-      "revision": "b2d54f817dbb74d6eb2ae49755cea0d2af0e2f22",
+      "revision": "8c6e55dca83e8956c7706343a0eee2b925f1444b",
       "detached": false,
       "statusCounts": {
         "??": 25
