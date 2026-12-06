@@ -91,3 +91,14 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | Crisis reactions, cross-caucus coalitions among NPC legislators, the player governor's own Senate appointment decision | Open |
 | Law-consequence ledger: each enacted law is tracked at 2, 6 and 12 quarters for jobs, poverty, housing, the treasury (against other states), industries, groups and the voters' verdict (`lawLedger`, `lgRows`, History tab) | Done; tests/lawreact.test.js. Open: ledger for laws NPCs enact, effects on households by income cohort |
 | Governors' term limits: IN/OR/KY sit out one term, MT/WY two, per constitution/statute (`GVGAP`, `m.gz`) | Done; tests/govlimits.test.js. Per-state constitutional text still *to verify* for the other 30 states |
+
+## Political intelligence sprint (2026-12-06, branch `freebuff/political-intelligence`)
+| Item | State |
+|---|---|
+| Committee gate before filing: committee, chair, whether the chair would schedule a hearing today, members leaning Yea vs the number needed (`dfGate`/`dfGateH`) | Done; read-only, tests in `tests/political-intelligence.test.js` |
+| Calendar gate no longer treats a pressed bill as abandoned because momentum decayed (`b.pressed`); an unpressed bill still dies | Done; `tests/office.test.js` idle-bill invariant kept |
+| A new game without an ideology value no longer produces `NaN` ideology (silent election corruption) | Done; regression test |
+| Automated-player intelligence layer for QA (`tools/qa/lab/intel.js`) + career/NPC audit tools + browser career driver | Done; 15 laws / 23 filed vs 1 / 42 for the old script over 40 quarters, 3 seeds |
+| Browser playtest of a natural career and a labelled controlled federal career | Done: 2 state laws and 3 wins (24 quarters, 0 errors); 2 federal laws (20 quarters, 0 errors); screenshots in `qa/screenshots/intel/` |
+| Citizen-to-office path in the browser; NPC repayment of favors; NPC output in the U.S. House | Open: a browser citizen start lost four races; 0 of 97 autonomous favors repaid; 1–2 NPC House laws per 12 years |
+| Research note | `docs/research/political-intelligence.md` |
