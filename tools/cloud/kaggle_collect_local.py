@@ -2,10 +2,12 @@
 sanitized public GitHub diagnostics. Never submits jobs or reads token files.
 Run with the existing Kaggle virtual environment's Python.
 """
-import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, tempfile, time, zipfile
+import argparse, base64, csv, datetime as dt, hashlib, io, json, os, re, shutil, subprocess, tempfile, time, urllib.request, urllib.error, zipfile
 from pathlib import Path
 
-HOME=Path(r"D:\Documents\Republic")
+HOME=Path(os.environ.get("REPUBLIC_HOME",r"D:\Documents\Republic"))
+HOSTED=os.environ.get("GITHUB_ACTIONS")=="true"
+CLI="kaggle" if HOSTED else HOME/"OwnerTools"/"kaggle-env"/"Scripts"/"kaggle.exe"
 REMOTE="https://github.com/QuanKing20/Republic.git"
 REF="refs/heads/qa-cloud-reports"
 REPORT="kaggle/collector.json"
@@ -23,7 +25,7 @@ def run(args,timeout=45,cwd=None,env=None):
         r=subprocess.run([str(a) for a in args],capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=timeout,cwd=cwd,env=env)
         return r.returncode,r.stdout+"\n"+r.stderr
     except (OSError,subprocess.TimeoutExpired):return -1,""
-def cli(*args,timeout=45):return run([HOME/"OwnerTools"/"kaggle-env"/"Scripts"/"kaggle.exe",*args],timeout)
+def cli(*args,timeout=45):return run([CLI,*args],timeout)
 def write(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True)
     t=p.with_suffix(".tmp");t.write_text(json.dumps(obj,indent=2,allow_nan=False)+"\n",encoding="utf-8");t.replace(p)
@@ -81,18 +83,74 @@ def validate_archive(archive,dest,kind):
         if "contact-sheet.jpg" in z.namelist():(dest/"contact-sheet.jpg").write_bytes(z.read("contact-sheet.jpg"))
         (dest/"report.json").write_bytes(z.read("report.json"))
     return {"candidates":len(names),"uniqueHashes":len(hashes),"gpuCount":num(r.get("gpuCount")),"wallSeconds":num(r.get("totalWallSeconds")),"medianSeconds":num(r.get("perImageMedianSeconds")),"width":num(r.get("width")),"height":num(r.get("height")),"archiveSha256":sha(archive),"integrity":"verified","visualReview":"pending"}
+SLUG=re.compile(r"^republic-[a-z0-9][a-z0-9-]{0,74}$")
+def discover():
+    # Query only owned Republic-prefixed work; do not publish titles, descriptions or private paths.
+    kernels={};tasks={}
+    rc,s=cli("kernels","list","--mine","--search","Republic","--page-size","50","--csv")
+    if rc==0:
+        for row in csv.DictReader(io.StringIO(s)):
+            ref=row.get("ref","")
+            if ref.startswith("dquannking/") and SLUG.fullmatch(ref.split("/",1)[1]):
+                kernels[ref.split("/",1)[1]]=ref
+    kernel_state="available" if rc==0 else "unavailable"
+    rc,s=cli("benchmarks","tasks","list","--name-regex","^republic-")
+    if rc==0:
+        for line in s.splitlines():
+            words=line.split()
+            if words and SLUG.fullmatch(words[0]):tasks[words[0]]=True
+    return kernels,tasks,{"kernels":kernel_state,"tasks":"available" if rc==0 else "unavailable"}
+def classify_error(log):
+    # Return fixed categories only, never arbitrary strings from logs.
+    for pattern,label in [(r"IndentationError|SyntaxError","python-syntax"),(r"ModuleNotFoundError|ImportError","dependency-import"),(r"CUDA out of memory|OutOfMemoryError","gpu-memory"),(r"no CUDA|Enable Kaggle GPU accelerator","gpu-unavailable"),(r"Checkpoint hash mismatch","checkpoint-mismatch"),(r"GPU \d+ initialization failed","worker-initialization"),(r"TimeoutExpired|TimeoutError","timeout"),(r"401 Client Error|403 Client Error|GatedRepoError","download-access"),(r"ConnectionError|ConnectTimeout","network"),(r"AssertionError","assertion"),(r"FileNotFoundError","missing-file"),(r"PermissionError","permission")]:
+        if re.search(pattern,log,re.I):return label
+    return "unclassified"
+def previews(dest,artifact):
+    # Only verified generated art; reconstruct a metadata-free RGB PNG.
+    from PIL import Image
+    result=[]
+    manifest=read(dest/"report.json") or {}
+    rows=[x for w in manifest.get("workers",[]) for x in w.get("images",[])]
+    for x in rows:
+        name=x.get("file","");digest=x.get("sha256","")
+        if not ART.fullmatch(name) or not HEX.fullmatch(digest):continue
+        src=dest/name
+        if sha(src)!=digest:continue
+        with Image.open(src) as im:
+            if im.size!=(1152,640):continue
+            im=im.convert("RGB");im.thumbnail((480,280))
+            clean=Image.new("RGB",im.size);clean.paste(im)
+            buf=io.BytesIO();clean.save(buf,format="PNG",optimize=True)
+        data=buf.getvalue()
+        if len(data)>350000:continue
+        result.append({"name":name,"sourceSha256":digest,"previewSha256":hashlib.sha256(data).hexdigest(),"pngBase64":base64.b64encode(data).decode("ascii")})
+    return result
 def collect():
     root=HOME/"KaggleResults"/"AutoCollector";root.mkdir(parents=True,exist_ok=True)
-    out={"schema":1,"kind":"republic-kaggle-collector","observedAt":now(),"jobs":{},"benchmarks":{},"quota":{}}
+    out={"schema":2,"kind":"republic-kaggle-collector","observedAt":now(),"source":"hosted" if HOSTED else "local","jobs":{},"benchmarks":{},"quota":{}}
+    kernels,tasks,discovery=discover();out["discovery"]=discovery
+    out["discoveredKernels"]={};out["discoveredTasks"]={}
+    for name,ref in sorted(kernels.items())[:40]:
+        if ref not in {j[1] for j in JOBS}:
+            rc,txt=cli("kernels","status",ref)
+            out["discoveredKernels"][name]=status(txt) if rc==0 else "unavailable"
+    for name in sorted(tasks)[:40]:
+        if name not in {t[0] for t in TASKS}:
+            rc,txt=cli("benchmarks","tasks","status",name)
+            match=re.search(r"(?im)^\s*Status:\s*(queued|running|completed|errored|error|failed)",txt)
+            out["discoveredTasks"][name]=match[1].lower() if rc==0 and match else "unavailable"
     for args in [("quota",),("benchmarks","quota")]:
         rc,s=cli(*args)
         if rc==0:out["quota"].update(quota(s))
     for label,kernel,version,filename,kind in JOBS:
         rc,s=cli("kernels","status",kernel)
         item={"version":version,"status":status(s) if rc==0 else "unavailable"}
+        if item["status"] in ("error","errored","failed"):
+            lr,log=cli("kernels","logs",kernel,timeout=45)
+            item["errorClass"]=classify_error(log) if lr==0 else "logs-unavailable"
         dest=root/label/f"v{version}";dest.mkdir(parents=True,exist_ok=True)
         cached=read(dest/"verified.json")
-        if cached and cached.get("integrity")=="verified":item["artifact"]=cached
+        if cached and cached.get("integrity")=="verified" and (dest/filename).is_file() and sha(dest/filename)==cached.get("archiveSha256") and item["status"]=="complete":item["artifact"]=cached
         elif item["status"]=="complete":
             try:
                 with tempfile.TemporaryDirectory(dir=root) as t:
@@ -127,7 +185,42 @@ def collect():
             result[model]=item
         out["benchmarks"][task]={"version":int(version[1]),"models":result}
     return out
-def publish(out):
+def visual_records(out):
+    root=HOME/"KaggleResults"/"AutoCollector"
+    records={}
+    for label,item in out["jobs"].items():
+        artifact=item.get("artifact",{})
+        if label!="office-art-v1" or artifact.get("integrity")!="verified":continue
+        try:
+            for v in previews(root/label/f"v{item['version']}",artifact):
+                p=f"kaggle/previews/{v['sourceSha256']}.json"
+                records[p]=v
+        except (ImportError,OSError,ValueError):item["previewState"]="unavailable"
+        else:
+            item["previewState"]="available" if records else "unavailable"
+            item["previewPaths"]=sorted(records)
+    return records
+def hosted_publish(out,records):
+    token=os.environ.get("GH_TOKEN")
+    if not token:raise RuntimeError("GitHub publication authorization missing")
+    base="https://api.github.com/repos/QuanKing20/Republic/contents/"
+    def request(path,body=None):
+        req=urllib.request.Request(base+path+("?ref=qa-cloud-reports" if body is None else ""),data=None if body is None else json.dumps(body).encode(),headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},method="GET" if body is None else "PUT")
+        with urllib.request.urlopen(req,timeout=35) as res:return json.load(res)
+    def put(path,obj,immutable=False):
+        data=json.dumps(obj,indent=2,allow_nan=False).encode()
+        if len(data)>550000:raise ValueError("publication size")
+        try:old=request(path)
+        except urllib.error.HTTPError as e:
+            if e.code!=404:raise
+            old=None
+        if old and immutable:return
+        body={"message":"Republic cloud evidence","branch":"qa-cloud-reports","content":base64.b64encode(data).decode()}
+        if old:body["sha"]=old["sha"]
+        request(path,body)
+    for path,record in records.items():put(path,record,True)
+    put("kaggle/hosted.json",out)
+def publish(out,records=None):
     # Preserve other reports on the branch. No checkout of development worktrees.
     env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Republic QA","GIT_AUTHOR_EMAIL":"republic-qa@users.noreply.github.com","GIT_COMMITTER_NAME":"Republic QA","GIT_COMMITTER_EMAIL":"republic-qa@users.noreply.github.com"}
     with tempfile.TemporaryDirectory(prefix="republic-cloud-") as t:
@@ -140,7 +233,12 @@ def publish(out):
         parent=git("rev-parse","FETCH_HEAD")
         if not re.fullmatch(r"[0-9a-f]{40}",parent):raise RuntimeError("bad parent")
         git("read-tree",parent)
-        write(p/REPORT,out);git("add","--",REPORT)
+        write(p/REPORT,out)
+        files=[REPORT]
+        for name,record in (records or {}).items():
+            if not re.fullmatch(r"kaggle/previews/[0-9a-f]{64}\.json",name):raise ValueError("preview path")
+            write(p/name,record);files.append(name)
+        git("add","--",*files)
         tree=git("write-tree");commit=git("-c","commit.gpgsign=false","commit-tree",tree,"-p",parent,"-m","Republic sanitized Kaggle collector report")
         if not re.fullmatch(r"[0-9a-f]{40}",commit):raise RuntimeError("bad commit")
         git("push",REMOTE,commit+":"+REF)
@@ -150,15 +248,21 @@ def self_test():
     assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":true},"secret":"never"}',"x",1)=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
     assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":false}}',"x",1) is None
     assert not ART.fullmatch("../citizen-office-1.webp")
+    assert classify_error("ModuleNotFoundError: unknown")=="dependency-import"
+    assert classify_error("CUDA out of memory")=="gpu-memory"
+    assert not SLUG.fullmatch("unrelated-private-task")
+    assert SLUG.fullmatch("republic-office-art-v1")
     print("Collector self-test passed")
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");a=ap.parse_args()
     if a.self_test:self_test()
     else:
-        result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json";write(path,result)
+        result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json"
+        records=visual_records(result) if a.publish and a.publish_generated_previews else {}
+        write(path,result)
         if a.publish:
             sig=hashlib.sha256(json.dumps({k:v for k,v in result.items() if k!="observedAt"},sort_keys=True).encode()).hexdigest()
             state=path.with_name("published-state.json");prev=read(state) or {}
             if prev.get("signature")!=sig or time.time()-prev.get("sentAt",0)>=3600:
-                publish(result);write(state,{"signature":sig,"sentAt":time.time()})
+                (hosted_publish if HOSTED else publish)(result,records);write(state,{"signature":sig,"sentAt":time.time()})
         print(json.dumps(result,indent=2))
