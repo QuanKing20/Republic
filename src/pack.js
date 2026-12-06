@@ -10,6 +10,10 @@
 // Nothing here touches GAME state. If stored text is damaged, unpackText returns null and the caller reports a
 // damaged save instead of loading something half-read.
 const PK_PREFIX = "RPP1:", PK_MIN = 4, PK_MAX = 258, PK_WINDOW = 65535, PK_CHAIN = 12, PK_HASH = 1 << 16, PK_STRIDE = 32;
+// A decoder must never trust the length in a header: a damaged 30-byte save could otherwise ask the browser to
+// allocate hundreds of megabytes before the checksum ever runs. Two bounds apply: one token can expand at most
+// 258 bytes from 3 bytes (8 tokens share a flag byte, so ~83x overall), and no real save reaches this ceiling.
+const PK_EXPAND = 83, PK_MAXOUT = 96 * 1024 * 1024;
 // Scratch buffers are reused between saves: a packed autosave runs every quarter, and allocating ~30 MB of
 // typed arrays each time would show up as a garbage-collection pause in a long career.
 const PK_SCR = { ub: null, lz: null, prev: null, prevN: 0 };
@@ -123,12 +127,18 @@ function pkLz(src) {
   if (bit) out[flagsAt] = flags; else w = flagsAt;
   return out.subarray(0, w);
 }
-function pkUnLz(b) {
+// First pass: walk the token stream without allocating anything. It accepts only a stream that is structurally
+// sound, produces exactly the byte count its header claims, and uses every byte it was given. This is what makes
+// a damaged save cheap to refuse: nothing is allocated until the stream has been fully validated.
+//   chars is the length of the 15-bit text the bytes came from. The encoding pads the final character with zero
+//   bits, so the byte stream may end with at most one zero byte; anything else was appended, not written by us.
+function pkClaim(b, chars) {
   if (!b || b.length < 8) return null;
   const len = (b[0] | (b[1] << 8) | (b[2] << 16) | ((b[3] << 24) >>> 0)) >>> 0;
   const sum = (b[4] | (b[5] << 8) | (b[6] << 16) | ((b[7] << 24) >>> 0)) >>> 0;
-  if (len > 200000000) return null;
-  const out = new Uint8Array(len);
+  if (len > PK_MAXOUT) return null;
+  // the most this many bytes can legitimately expand to
+  if (len > (b.length - 8) * PK_EXPAND + 16) return null;
   let i = 8, o = 0;
   while (i < b.length && o < len) {
     const flags = b[i++];
@@ -136,12 +146,35 @@ function pkUnLz(b) {
       if (flags >> k & 1) {
         if (i + 2 >= b.length) return null;
         const l = b[i++] + PK_MIN, d = ((b[i++] << 8) | b[i++]) + 1;
-        if (d > o) return null;
-        for (let j = 0; j < l && o < len; j++) out[o] = out[o - d], o++;
-      } else { if (i >= b.length) return null; out[o++] = b[i++]; }
+        if (d > o) return null; // a match cannot copy from before the start of the output
+        o += Math.min(l, len - o);
+      } else { if (i >= b.length) return null; o++; i++; }
     }
   }
-  return o === len && pkSum(out) === sum ? out : null;
+  // Canonical: the token stream ends exactly here, and the 15-bit text has exactly the characters those token
+  // bytes need. The only tolerated remainder is the zero byte produced by the 15-bit padding. Anything else was
+  // appended after the save was written, so the save is refused.
+  const tail = b.length - i;
+  if (o !== len || tail > 1 || (tail === 1 && b[i] !== 0)) return null;
+  if (chars != null && chars !== Math.ceil(i * 8 / 15)) return null;
+  return { len, sum };
+}
+function pkUnLz(b, chars) {
+  const claim = pkClaim(b, chars);
+  if (!claim) return null;
+  const len = claim.len;
+  const out = new Uint8Array(len);
+  let i = 8, o = 0;
+  while (i < b.length && o < len) {
+    const flags = b[i++];
+    for (let k = 0; k < 8 && o < len; k++) {
+      if (flags >> k & 1) {
+        const l = b[i++] + PK_MIN, d = ((b[i++] << 8) | b[i++]) + 1;
+        for (let j = 0; j < l && o < len; j++) out[o] = out[o - d], o++;
+      } else out[o++] = b[i++];
+    }
+  }
+  return pkSum(out) === claim.sum ? out : null;
 }
 // Pack a save text. Returns "" when the text is not worth packing (shorter than a kilobyte).
 function packText(txt) {
@@ -157,8 +190,9 @@ function unpackText(stored) {
   if (typeof stored !== "string") return null;
   if (stored.slice(0, PK_PREFIX.length) !== PK_PREFIX) return stored;
   try {
-    const bytes = pkUn15(stored.slice(PK_PREFIX.length));
-    const raw = bytes && pkUnLz(bytes);
+    const payload = stored.slice(PK_PREFIX.length);
+    const bytes = pkUn15(payload);
+    const raw = bytes && pkUnLz(bytes, payload.length);
     return raw ? pkStr(raw) : null;
   } catch (e) { return null; }
 }

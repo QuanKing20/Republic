@@ -168,13 +168,16 @@ Full save path at 5.29 MB: `saveText` 33 ms + pack 87 ms + storage write ≈ **1
 
 | Method | Output | Time | Lossless |
 | --- | --- | --- | --- |
-| This codec (sync) | **885,957 chars** | 87 ms | yes |
+| This codec (sync) | **885,957 chars = 1,661,169 bytes** | 87 ms | yes |
 | gzip (async) | 1,230,183 bytes | 76 ms | yes |
-| deflate-raw (async) | 1,230,175 bytes | 76 ms | yes |
+| gzip as base64 for a text store | 1,640,244 chars | 76 ms + encode | yes |
 
-The codec is **28 % smaller** than native gzip on this data (repeated member objects compress well) and 11 ms slower,
-and unlike `CompressionStream` it is **synchronous**, so it can feed a `localStorage.setItem` inside the existing
-synchronous autosave. gzip's byte output would also need base64/15-bit packing (+7–33 %) for storage.
+**Correction (Dec 5, second pass).** The first version of this section compared the codec's *characters* with gzip's
+*bytes* and concluded the codec was 28 % smaller. That was wrong. Counted in bytes the codec is **35 % larger** than
+gzip (1.66 MB vs 1.23 MB), and 49 % larger at 100 years (3.04 MB vs 2.04 MB). It is still the right choice for
+`localStorage`, whose quota is charged in UTF-16 characters: 15-bit packing gives 0.886 M chars against 1.64 M chars
+for base64(gzip), i.e. **46 % smaller in the unit that actually runs out**. For a byte-oriented store (an IndexedDB
+Blob, or an export file) native gzip wins and should be preferred; see §10.5.
 
 ### Node harness numbers (for reproducibility)
 
@@ -229,6 +232,24 @@ and `packText`/`unpackText` stay in `src/pack.js` (added to `index.html` after `
 **Not done, on purpose:** this branch does not touch `src/store.js`, does not edit `claude/longcareer`, and does not
 change `SAVE_VER` (the packed form is a storage encoding, not a state shape; `saveText()` is unchanged).
 
+### 6.1 Verified against the actual PR #51 branch (Dec 5, second pass)
+
+I applied the patch above to a scratch worktree of `claude/longcareer` (head `6a0f04b`, removed afterwards; nothing
+pushed) and ran PR #51's own `tests/store.test.js` plus the codec suite: **13/13 pass** (5 storage tests, 8 codec
+tests). Two requirements were found that the prose patch did not capture:
+
+1. **Every return branch of `sgGet` must unpack.** The function returns stored text from three places: the early
+   `if (w != "db") return cb(fromLs())`, the `if (!db) return cb(fromLs())` fallback, and the IDB success handler.
+   Unpacking only in the last one leaves a packed save that IndexedDB refused to read as a raw `RPP1:` string, which
+   `loadText` rejects. Unpack inside `fromLs` and in the success callback.
+2. **PR #51's rapid-save test needs a longer drain (or an idle check).** It waits 80 ms for three queued writes; with
+   packing each drain step costs 100–200 ms on a large save, so the assertion fires before the newest write lands.
+   Waiting 400 ms passes; better is to wait until `SG.busy === 0 && !Object.keys(SG.pend).length`. This is a test
+   timing assumption, not a state-loss bug: the queue still ends with the newest game.
+
+With those two changes, IndexedDB writes the packed text, localStorage keeps no second copy, the localStorage
+fallback holds the packed text, the failure banner still appears, and a reload gives the identical game.
+
 **Correction to an assumption in my own first analysis**: I expected IndexedDB to be unavailable on `file://`. It is
 available in Chrome 158 (`indexedDB.open('republic-probe')` → `write ok` from `file:///…/index.html`, secure context).
 That is a point in favour of PR #51; compression should complement it, never replace it, which is what this branch now
@@ -278,9 +299,11 @@ does.
 ## 9. Reproduction commands
 
 ```bash
-npm test                                    # 743 tests, all passing
+npm test                                    # 755 tests, all passing
 node tools/save-bench.js 400                # 100-year career: growth, ratio, reload fidelity (exit 1 on any failure)
-node --test tests/pack.test.js              # codec + quota + damage + history fidelity
+node --test tests/pack.test.js tests/packhard.test.js tests/saveui.test.js   # codec, damage, quota, interface
+node tools/pack-bench-browser.js            # real Chrome: bytes, gzip, workers, quota, 100-year responsiveness
+node tools/save-ui-check.js                 # player-seat save drawler at the quota limit, 1440 px and 420 px
 ```
 
 Browser checks used the installed Chrome with `playwright-core` (not committed):
@@ -288,3 +311,107 @@ Browser checks used the installed Chrome with `playwright-core` (not committed):
 ```js
 chromium.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true })
 ```
+
+## 10. Second pass: independent verification and hardening (Dec 5)
+
+An outside review (GitHub issue #65, 23:42 UTC) executed the exact `src/pack.js` blob and reported that appending
+five ASCII characters to a valid RPP1 value, or eight arbitrary bytes before re-encoding it, was accepted as the
+original save: the decoder stopped at the declared length and ignored the rest, while the checksum covered only the
+decoded bytes. It also noted that the 200 MB allocation cap had never been stress-tested. Both findings were real.
+
+### 10.1 What changed in the decoder
+
+- **Canonical streams only.** `pkClaim` now walks the token stream before allocating anything and requires it to use
+every byte it was given: the only tolerated remainder is the zero padding byte implied by 15-bit character packing,
+and the payload must contain exactly the characters those token bytes need. Appended characters, appended bytes,
+re-encoded extra bytes, a second save glued on the end, a lengthened header and a wrong checksum are all refused.
+- **No allocation from an untrusted header.** The first pass validates structure, declared size, the maximum possible
+expansion (83 bytes of output per input byte; one 258-byte match costs 3 bytes and eight tokens share a flag byte),
+and a hard 96 MB ceiling. Only then is the output buffer allocated, at exactly the validated length. A 24-byte
+stream claiming 90 MB is refused in well under a millisecond without touching 90 MB.
+- **Old saves keep working.** The packed format did not change; a packed value produced by the shipped build
+  (`e16c725`) is embedded in `tests/packhard.test.js` and must decrypt to exactly the text it was written from.
+
+| New test (`tests/packhard.test.js`) | What it proves |
+| --- | --- |
+| long Unicode round trip | 1 MB+ of astral pairs, combining marks, RTL, emoji sequences and JSON-escaped lone surrogates survive byte-for-byte; repacking is deterministic |
+| seeded randomized round trip (60 samples) | 1,500-word Unicode JSON shapes, 200–6,200 rows; 56 packed, 4 stored plain as documented |
+| appended data | five ASCII chars, one NUL, one space, eight chars and a duplicate save are all refused; bytes appended *inside* the payload and re-encoded are refused |
+| malformed headers | empty payload, invalid characters, wrong magic, non-strings: refused without throwing; foreign text passes through |
+| truncation | 40+ cut points, including every header and final-character boundary, all refused with no partial game |
+| expansion bomb | five hostile headers including 90 MB and 2 GB claims; all refused in <100 ms total; `pkClaim` itself tested |
+| canonical output | every packed sample is accepted by the validator, and a byte after the token stream is refused |
+| old saved value | a value written by `e16c725` still decodes |
+
+Full suite after the change: **755 tests, 755 pass** (was 743). Targeted: `node --test tests/pack.test.js tests/packhard.test.js tests/saveui.test.js` → 20/20.
+
+### 10.2 What was measured, in the right units
+
+| Save | Plain bytes | RPP1 bytes | gzip bytes | RPP1 chars | base64(gzip) chars |
+| --- | --- | --- | --- | --- | --- |
+| q140 (35 years) | 5,546,712 | 1,681,709 | 1,260,341 | 896,911 | 1,680,456 |
+| q400 (100 years) | 12,522,423 | 3,036,495 | 2,122,554 | 1,619,464 | 2,830,072 |
+
+- In **bytes**, gzip wins by 25 % (q140) and 29 % (q400).
+- In **characters**, which is how `localStorage` charges quota, RPP1 uses 47 % / 43 % fewer.
+
+Chrome 158 from `file://`: quota **5,177,808 characters (~4.94 MiB)**, measured by filling storage, not assumed.
+A 100-year save is 1,619,464 characters packed. **Three** full-career slots fit (4,858,392 chars, 4.63 MiB); the
+fourth throws `QuotaExceededError`. That is the real limit of the synchronous storage path, and it is why IndexedDB
+(PR #51) remains necessary rather than optional.
+
+### 10.3 Workers and native async compression
+
+| Path | q140 | q400 | Main thread blocked |
+| --- | --- | --- | --- |
+| sync `packText` | 130 ms | 375 ms | all of it |
+| blob worker (pack in worker + clone both ways) | 204 ms | 290 ms | ~11–13 ms (clone) |
+| gzip via `CompressionStream` (async) | 124 ms | 265 ms | stream setup + chunks |
+
+- A **blob worker does work from `file://`** in Chrome 158; a worker script file (`new Worker("src/pack.js")`) is
+  blocked with `SecurityError`. If a worker is ever wanted, it must be built from a Blob.
+- Worker packing is lossless and moves 375 ms off the main thread for ~13 ms of cloning at 12.5 MB.
+- **Not adopted here.** The game is turn-based, the tick at 100 years already blocks for 470–530 ms, and this branch's
+  synchronous `sv`/`ld` are scheduled to be replaced by PR #51's async adapter. Adding a worker to code that will be
+  discarded is complexity without a shipped benefit. The numbers and the caveat are recorded for the adapter owner
+  in §10.5.
+
+### 10.4 Main-thread responsiveness at 100 years
+
+Measured on the q400 career in Chrome, six advances: `tick()` 470 ms median / 521 ms max; `saveText` + pack +
+`localStorage.setItem` 451 ms median / 496 ms max. The save is ~40 % of the blocking before the next player
+decision; the simulation itself dominates. Packing is not the bottleneck worth optimising in the synchronous path.
+
+### 10.5 Recommendation for the storage adapter (PR #51 / ChatGPT `storage-ui-integration`)
+
+1. Keep RPP1 for **any synchronous `localStorage` fallback** (it is the only path that fits in characters).
+2. When writing to **IndexedDB**, prefer `CompressionStream('gzip')` and store the `ArrayBuffer`/`Blob` directly
+   (25–29 % smaller than RPP1 in bytes; no base64 overhead). Decompression is async, so `sgGet` already has the right
+   shape for it; a format prefix ("RPGZ:") keeps both readable.
+3. If packing ever feels slow inside the adapter, a Blob worker is viable offline, costs ~13 ms of cloning and keeps
+   the main thread free; do not create a second storage adapter to get it.
+
+### 10.6 Interface defects found by using the screen, and fixed
+
+- **Empty slots had no “Save here” button.** `slotC()` returned early for an empty slot and dropped the button, so
+  the Load career screen could not create a save at all; only slots that already held a save could be overwritten.
+  A damaged slot had the same problem, making it impossible to replace a corrupt save from the interface. Both now
+  render the button (a damaged slot says “Saving here replaces it”).
+- **No size information.** Each slot now shows its stored size (e.g. `1.5 MB`) and the drawer reports total usage
+  (“Saves use 4.6 MB in this browser. If a save will not fit, export a career to a file.”), so a player can see the
+  ceiling before hitting it.
+- **Failure message did not name the slot or reassure about the old save.** It now reads: “Could not save to slot 1:
+  browser storage is full. The earlier save in that slot is unchanged. Use Save & Load → Export …”. Verified in
+  Chrome that the stored slot is byte-identical afterwards and still loads.
+- **Phone layout squeezed slot text to one word per line.** At 420 px the row now wraps its buttons under the text
+  (`.slotc` in `src/ui3.css`); the drawer has no horizontal overflow.
+
+Evidence: `reports/screenshots/save-hardening/01-four-slots-at-limit.png`,
+`02-failed-save.png`, `03-drawer-420.png`; `node tools/save-ui-check.js` reproduces the whole flow with real clicks.
+
+### 10.7 Still open
+
+- Only Chrome tested; Safari and Firefox storage limits and worker rules are unverified.
+- Four full-career slots do not fit in `localStorage`; only IndexedDB resolves that, and it is not merged.
+- Decoding is still synchronous on load (150 ms at 100 years); acceptable for a load screen, but a future async
+  adapter could decode gzip off-thread.

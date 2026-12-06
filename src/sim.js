@@ -62,7 +62,7 @@ function loadText(t){const oG=G,oR=R,oIX=IX,oDR=DR,back=m=>{G=oG;R=oR;IX=oIX;DR=
 function sv(k,q){try{if(G&&G.svq!=null)delete G.svq;localStorage.setItem("rps"+k,saveStored());try{localStorage.setItem("rpm"+k,JSON.stringify(metaOf()))}catch(e){}
   if(!q){msg="Saved to slot "+k+".";render()}}
  catch(e){const full=e&&/quota|storage/i.test((e.name||"")+(e.message||""));SVN++;if(G)G.svq=G.n?G.n.q:-1;
-  if(!q||!SVWARN){SVWARN=1;msg=full?"Browser storage is full, so this save did not go through. Use Save & load → Export to keep a file copy of your game.":"Saving is unavailable in this view.";render()}}}
+  if(!q||!SVWARN){SVWARN=1;msg=full?`Could not save to ${k==="A"?"the autosave slot":"slot "+k}: browser storage is full. The earlier save in that slot is unchanged. Use Save & Load → Export to keep a file copy of your game.`:"Saving is unavailable in this view.";render()}}}
 function ld(k){const raw=slotRaw(k);if(raw==null)msg="That slot is empty.";else{const t=unpackText(raw);if(t==null)msg="That save could not be read; your current game is untouched.";else if(loadText(t))msg="Loaded slot "+k+"."}render()}
 function exportSave(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([saveText()],{type:"application/json"}));a.download=`republic-${G.home}-${dt().replace(" ","-")}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
 function importSave(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(loadText(r.result))msg="Imported "+f.name+".";render()};r.readAsText(f);inp.value=""}

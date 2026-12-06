@@ -368,8 +368,10 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
   data is refused instead of half-loaded.
 - Measured (Chrome 158, `file://`): q140 save 5.29 MB → **0.886 MB stored (6.26×)**, pack 87 ms, unpack 44 ms;
   q400 (100 years) 11.93 MB → **1.54 MB**, reload identical in every field (identity, 4,495 people and their
-  records, 244 laws, almanac, archived roll calls). Native gzip on the same save is 1.23 MB, so the codec is 28 %
-  smaller as well as synchronous. `tools/save-bench.js` reproduces this and exits non-zero on failure.
+  records, 244 laws, almanac, archived roll calls). Native gzip is 35 % smaller in bytes (1.23 MB vs 1.66 MB); the
+  codec wins in the unit that matters for `localStorage` (0.886 M characters against 1.64 M for base64 gzip).
+  `tools/save-bench.js` reproduces this and exits non-zero on failure. (The first version of this note claimed the
+  codec was 28 % smaller than gzip; that compared characters with bytes and was corrected on Dec 5.)
 - A failed autosave is now visible: `nq()` says so in its result line and the top bar keeps an "Autosave · Blocked"
   chip (opens Save & Load) until a save succeeds. Tests: `tests/pack.test.js` (8, including a wrapped
   `localStorage.setItem` that throws above 5.2 M characters), `tests/autosave.test.js` updated to read through
@@ -380,3 +382,26 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
   `reports/FREEBUFF_DEVELOPMENT_REPORT.md` §6.
 - Open after this: BL-039 (gossip audience), BL-025 (cases citing pruned laws), BL-042 (committee rosters), BL-012
   (narrative repetition); incremental/chunked packing if 12 MB saves ever feel slow.
+
+## Session note (Freebuff, save verification and hardening, branch `freebuff/development`, 2026-12-05, second pass)
+- **Confirmed defect fixed.** An independent review (issue #65) showed that appending characters to a valid RPP1
+  value, or appending bytes before re-encoding, was accepted as the original save. `pkClaim` now validates the token
+  stream canonically before allocating: it must consume every byte, the 15-bit payload must contain exactly the
+  characters those bytes need, the declared size must fit the 83× expansion bound and the 96 MB ceiling, and the
+  checksum is still checked. A 24-byte header claiming 90 MB is refused without allocating it. Old packed saves still
+  load (embedded fixture from `e16c725`).
+- **Measurements corrected.** The earlier “28 % smaller than gzip” compared characters with bytes. In bytes gzip is
+  25–29 % smaller; in `localStorage` characters RPP1 is 43–47 % smaller. Real quota in Chrome 158: 5,177,808 chars.
+  Three 100-year slots fit; the fourth fails. Blob workers *do* work from `file://` (script workers do not); packing
+  in a worker costs ~13 ms of cloning and frees 375 ms of main thread, but was not adopted because the tick itself
+  blocks 470–530 ms at 100 years and PR #51's async adapter will own the save path. Details in the report §10.
+- **Save interface defects fixed** (`src/menu.js`, `src/sim.js`, `src/ui3.css`): empty and damaged slots now render
+  “Save here” (previously the Load career screen could not create a save at all), slots show stored size and the
+  drawer shows total usage, a failed save names the slot and says the earlier save is unchanged, and the 420 px
+  layout no longer squeezes slot text to one word per line. Verified in Chrome with real clicks and screenshots in
+  `reports/screenshots/save-hardening/`.
+- **PR #51 patch verified** on a scratch worktree of `claude/longcareer`: 13/13 pass after unpacking in all three
+  `sgGet` return branches (including the early `w != "db"` path) and raising its rapid-save wait to 400 ms (packing
+  lengthens the drain; the newest save still wins). Nothing pushed to that branch.
+- Tests: `tests/packhard.test.js` (8), `tests/saveui.test.js` (4); full suite **755/755**. Tools: `tools/pack-bench-browser.js`,
+  `tools/save-ui-check.js`.
