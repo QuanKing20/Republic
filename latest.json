@@ -17,53 +17,39 @@
       "detected": [
         "contrast",
         "alignment",
-        "spacing"
+        "hierarchy"
       ],
       "missing": [],
       "falsePositives": [
         {
           "category": "contrast",
-          "severity": "low",
+          "severity": "medium",
           "region": "The committee will consider the education budget this quarter.",
-          "evidence": "The text color is white on a dark blue background, which provides sufficient contrast for readability.",
-          "fix": "No fix needed."
-        },
-        {
-          "category": "contrast",
-          "severity": "low",
-          "region": "Committee hearing and legislative review",
-          "evidence": "The text color is a light beige on a dark blue background, which provides sufficient contrast for readability.",
-          "fix": "No fix needed."
+          "evidence": "Text is rendered in a very light color (almost white) against a dark background, creating low contrast. This reduces readability for users with visual impairments or in low-light conditions.",
+          "fix": "Increase text contrast by using a slightly darker shade (e.g., #f0f0f0) or increase font size to ensure legibility without compromising aesthetic harmony."
         }
       ],
       "issues": [
         {
           "category": "contrast",
-          "severity": "low",
+          "severity": "medium",
           "region": "The committee will consider the education budget this quarter.",
-          "evidence": "The text color is white on a dark blue background, which provides sufficient contrast for readability.",
-          "fix": "No fix needed."
-        },
-        {
-          "category": "contrast",
-          "severity": "low",
-          "region": "Committee hearing and legislative review",
-          "evidence": "The text color is a light beige on a dark blue background, which provides sufficient contrast for readability.",
-          "fix": "No fix needed."
+          "evidence": "Text is rendered in a very light color (almost white) against a dark background, creating low contrast. This reduces readability for users with visual impairments or in low-light conditions.",
+          "fix": "Increase text contrast by using a slightly darker shade (e.g., #f0f0f0) or increase font size to ensure legibility without compromising aesthetic harmony."
         },
         {
           "category": "alignment",
           "severity": "low",
-          "region": "The two buttons: 'Review proposal' and 'Submit proposal'",
-          "evidence": "The buttons are horizontally aligned, but the 'Submit proposal' button is slightly wider and appears to be misaligned with the 'Review proposal' button, creating an uneven visual balance.",
-          "fix": "Adjust the width and alignment of the 'Submit proposal' button to match the 'Review proposal' button for visual consistency."
+          "region": "Review proposal / Submit proposal buttons",
+          "evidence": "Buttons are not horizontally centered within their container. The left button is slightly inset, and the right button is visually misaligned with the container’s edge, creating an asymmetrical layout.",
+          "fix": "Center the buttons horizontally within the container using flexbox or grid layout to ensure consistent alignment."
         },
         {
-          "category": "spacing",
+          "category": "hierarchy",
           "severity": "low",
-          "region": "Spacing between the buttons and the text below them",
-          "evidence": "There is a noticeable gap between the buttons and the text below them, which may be visually distracting or inconsistent with the overall design.",
-          "fix": "Adjust the spacing between the buttons and the text below them to ensure consistent and visually pleasing spacing throughout the interface."
+          "region": "Committee hearing and legislative review",
+          "evidence": "This section is visually demarcated by a thin border and lighter text, but lacks a clear visual hierarchy indicator (e.g., bold, larger font, or icon) to distinguish it from the informational text above.",
+          "fix": "Apply a subtle background gradient or increase font weight to establish it as a section header or title, ensuring it stands out as a distinct category."
         }
       ],
       "error": null,
@@ -77,58 +63,41 @@
         "overlap"
       ],
       "detected": [
-        "alignment",
+        "overlap",
         "contrast",
-        "clipping",
-        "hierarchy"
+        "typography"
       ],
-      "missing": [
-        "overlap"
-      ],
+      "missing": [],
       "falsePositives": [
         {
           "category": "contrast",
           "severity": "low",
-          "region": "text",
-          "evidence": "The text 'The committee will consider the education budget this quarter.' has low contrast against the dark background, making it difficult to read.",
-          "fix": "Increase the text color brightness or decrease the background darkness to improve contrast."
-        },
-        {
-          "category": "clipping",
-          "severity": "low",
-          "region": "button",
-          "evidence": "The 'Submit proposal' button is partially clipped by the container's right edge, making it appear incomplete.",
-          "fix": "Ensure the button is fully contained within its container by adjusting padding or width."
+          "region": "text block",
+          "evidence": "The text 'The committee will consider the education budget this quarter.' has low contrast against the dark background, making it difficult to read in direct sunlight or with low-light settings.",
+          "fix": "Increase text contrast by using a lighter, more saturated color (e.g., white or light gray) or increase the background opacity slightly to improve legibility."
         }
       ],
       "issues": [
         {
-          "category": "alignment",
-          "severity": "low",
-          "region": "top-left",
-          "evidence": "The title 'Legislative briefing' is left-aligned, but the buttons below it are not aligned with the title's left edge, creating visual misalignment.",
-          "fix": "Align the buttons with the left edge of the title for consistent visual hierarchy."
+          "category": "overlap",
+          "severity": "medium",
+          "region": "button group",
+          "evidence": "The 'Submit proposal' button is visually overlapped by the 'Review' button, creating a layered appearance that may confuse users about which button is active or intended for interaction.",
+          "fix": "Adjust button positioning so 'Submit proposal' is not partially obscured by 'Review'. Ensure buttons are aligned horizontally with clear visual separation."
         },
         {
           "category": "contrast",
           "severity": "low",
-          "region": "text",
-          "evidence": "The text 'The committee will consider the education budget this quarter.' has low contrast against the dark background, making it difficult to read.",
-          "fix": "Increase the text color brightness or decrease the background darkness to improve contrast."
+          "region": "text block",
+          "evidence": "The text 'The committee will consider the education budget this quarter.' has low contrast against the dark background, making it difficult to read in direct sunlight or with low-light settings.",
+          "fix": "Increase text contrast by using a lighter, more saturated color (e.g., white or light gray) or increase the background opacity slightly to improve legibility."
         },
         {
-          "category": "clipping",
+          "category": "typography",
           "severity": "low",
-          "region": "button",
-          "evidence": "The 'Submit proposal' button is partially clipped by the container's right edge, making it appear incomplete.",
-          "fix": "Ensure the button is fully contained within its container by adjusting padding or width."
-        },
-        {
-          "category": "hierarchy",
-          "severity": "low",
-          "region": "button",
-          "evidence": "The 'Submit proposal' button is visually larger and more prominent than the 'Review' button, which may mislead users into thinking 'Submit proposal' is the primary action.",
-          "fix": "Make both buttons equal in size and visual weight, or clearly indicate the primary action with a different style (e.g., bold text, different color)."
+          "region": "heading",
+          "evidence": "The heading 'Legislative briefing' uses a serif font with a gold color that is visually inconsistent with the rest of the interface, which uses a sans-serif font and muted tones.",
+          "fix": "Unify the font family across the interface. Use a consistent sans-serif font for all headings and body text. Consider adjusting the gold color to a more neutral tone like beige or light gray for better cohesion."
         }
       ],
       "error": null,
@@ -143,24 +112,32 @@
       ],
       "detected": [
         "contrast",
-        "alignment"
+        "alignment",
+        "hierarchy"
       ],
       "missing": [],
       "falsePositives": [],
       "issues": [
         {
           "category": "contrast",
-          "severity": "low",
-          "region": "The text 'The committee will consider the education budget this quarter.'",
-          "evidence": "The text is very light gray on a dark background, making it difficult to read.",
-          "fix": "Increase the text contrast by making it a lighter color or using a higher contrast color scheme."
+          "severity": "medium",
+          "region": "The committee will consider the education budget this quarter.",
+          "evidence": "Text is rendered in a very light gray on a dark background, creating low contrast. This reduces readability for users with visual impairments or in low-light conditions.",
+          "fix": "Increase text contrast by using a brighter, more saturated color (e.g., #f0e6d2) or increase font weight to ensure legibility without altering the visual style."
         },
         {
           "category": "alignment",
           "severity": "low",
-          "region": "The text 'Committee hearing and legislative review' within its container",
-          "evidence": "The text is not centered horizontally within its container. It is left-aligned, which breaks visual consistency with the centered title above.",
-          "fix": "Center the text horizontally within its container to match the alignment of the title above."
+          "region": "Review proposal / Submit proposal buttons",
+          "evidence": "Buttons are not vertically centered within their container. The top edge of the container is misaligned with the button group, creating a slight visual imbalance.",
+          "fix": "Adjust the vertical padding or margin of the container to center the button group within its bounds."
+        },
+        {
+          "category": "hierarchy",
+          "severity": "low",
+          "region": "Committee hearing and legislative review",
+          "evidence": "The section title lacks visual hierarchy compared to the header. It is not bolded or styled differently from the header, making it appear less important.",
+          "fix": "Apply a distinct visual style (e.g., bold, slightly larger font, or a different color) to differentiate the section title from the header."
         }
       ],
       "error": null,
@@ -174,19 +151,43 @@
         "clipping"
       ],
       "detected": [
-        "inconsistent-material"
+        "typography",
+        "contrast",
+        "alignment"
       ],
       "missing": [
         "clipping"
       ],
-      "falsePositives": [],
+      "falsePositives": [
+        {
+          "category": "contrast",
+          "severity": "low",
+          "region": "text 'The committee will consider the education budget this quarter.'",
+          "evidence": "The text has low contrast against the dark background, making it difficult to read.",
+          "fix": "Increase the text contrast by using a lighter color or adjusting the background color."
+        }
+      ],
       "issues": [
         {
-          "category": "inconsistent-material",
+          "category": "typography",
+          "severity": "medium",
+          "region": "text box containing 'Committee h'",
+          "evidence": "The text is truncated and appears to be cut off at the end, suggesting it is not fully visible or the container is too narrow.",
+          "fix": "Expand the width of the text box or adjust the content to fit within the container without truncation."
+        },
+        {
+          "category": "contrast",
           "severity": "low",
-          "region": "the text 'Committee h' in the bottom text box",
-          "evidence": "the text is cut off, appearing as 'Committee h' instead of a complete word, suggesting a layout or rendering error",
-          "fix": "ensure the text box is wide enough to display the full text without truncation"
+          "region": "text 'The committee will consider the education budget this quarter.'",
+          "evidence": "The text has low contrast against the dark background, making it difficult to read.",
+          "fix": "Increase the text contrast by using a lighter color or adjusting the background color."
+        },
+        {
+          "category": "alignment",
+          "severity": "low",
+          "region": "button group",
+          "evidence": "The buttons are not aligned vertically with the text above them, creating a visual misalignment.",
+          "fix": "Adjust the vertical alignment of the buttons to align with the text above them."
         }
       ],
       "error": null,
@@ -203,49 +204,34 @@
       ],
       "detected": [
         "clipping",
-        "alignment",
-        "contrast",
+        "overlap",
         "typography"
       ],
       "missing": [
-        "overlap"
+        "contrast"
       ],
       "falsePositives": [],
       "issues": [
         {
           "category": "clipping",
-          "severity": "high",
-          "region": "top-left of the 'Review' button",
-          "evidence": "The left edge of the 'Review' button is clipped by the container's border, making part of the button visually incomplete.",
-          "fix": "Ensure the button is fully contained within the container by adjusting its left margin or container padding."
-        },
-        {
-          "category": "clipping",
-          "severity": "high",
-          "region": "bottom of the 'Committee h' text box",
-          "evidence": "The text 'Committee h' is clipped at the bottom, with the last character 'h' appearing cut off.",
-          "fix": "Increase the height of the text box or adjust the font size to prevent clipping."
-        },
-        {
-          "category": "alignment",
           "severity": "medium",
-          "region": "button alignment",
-          "evidence": "The 'Submit proposal' button is visually misaligned with the 'Review' button, appearing slightly lower and offset horizontally.",
-          "fix": "Adjust the vertical and horizontal alignment of the buttons to ensure they are visually aligned and evenly spaced."
+          "region": "button group",
+          "evidence": "The 'Review' button is partially clipped by the top edge of its container, making its full label unreadable.",
+          "fix": "Increase the vertical padding or adjust the button's top margin to ensure full label visibility."
         },
         {
-          "category": "contrast",
-          "severity": "low",
-          "region": "text in the middle section",
-          "evidence": "The text 'The committee will consider the education budget this quarter.' has low contrast against the dark background, making it difficult to read.",
-          "fix": "Increase the text color brightness or decrease the background darkness to improve contrast."
+          "category": "overlap",
+          "severity": "high",
+          "region": "button group",
+          "evidence": "The 'Submit proposal' button overlaps the 'Review' button, creating a visual conflict and potentially confusing user intent.",
+          "fix": "Reposition the 'Submit proposal' button to the right of 'Review' or vertically stack them with appropriate spacing."
         },
         {
           "category": "typography",
           "severity": "low",
-          "region": "text box label",
-          "evidence": "The label 'Committee h' is incomplete, with the last character 'h' cut off, suggesting a typo or truncation.",
-          "fix": "Correct the text to 'Committee h' or ensure the full text is visible without clipping."
+          "region": "committee section",
+          "evidence": "The text 'Committee h' is truncated, suggesting the full label is missing or cut off.",
+          "fix": "Expand the container width or adjust the text to ensure the full label is visible without truncation."
         }
       ],
       "error": null,
@@ -253,8 +239,8 @@
     }
   ],
   "model": {
-    "name": "qwen3-vl:8b-instruct",
-    "digest": "70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb"
+    "name": "qwen3-vl:4b-instruct",
+    "digest": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318"
   },
   "visionReviewed": 0,
   "visionIssues": [],
