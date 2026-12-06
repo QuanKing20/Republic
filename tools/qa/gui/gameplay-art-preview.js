@@ -22,6 +22,31 @@ async function portraitProof(page,screenshot,selector){
   for(const width of [1440,420]){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(url);await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
+   // Actual title, settings and archive paths at both viewport widths.
+   {
+    const title=page.locator(".mn-title");await title.waitFor();
+    assert.equal(await title.locator("h1").innerText(),"Republic");
+    const paint=title.locator(".menu-paint");if(await paint.count())await paint.evaluate(i=>i.decode());
+    const menu=title.locator(".menu");assert.ok(await menu.locator(".menu-action").count()>=4);
+    await page.screenshot({path:path.join(out,width+"-cinematic-title.png")});
+    await menu.getByRole("button",{name:/^Settings/}).click();
+    const settings=page.locator(".settings-pane");await settings.waitFor();
+    const reduce=settings.getByRole("switch",{name:"Reduce motion",exact:true}),initial=await reduce.getAttribute("aria-checked");
+    await reduce.click();assert.notEqual(await reduce.getAttribute("aria-checked"),initial);
+    await reduce.click();assert.equal(await reduce.getAttribute("aria-checked"),initial);
+    assert.ok(await settings.evaluate(e=>e.scrollWidth<=e.clientWidth+1),"Settings horizontal overflow");
+    await page.screenshot({path:path.join(out,width+"-cinematic-settings.png")});
+    await page.getByRole("button",{name:/Back/}).click();
+    await title.locator(".menu").getByRole("button",{name:/^Load career/}).click();
+    assert.equal(await page.locator(".slotc").count(),4);
+    await page.screenshot({path:path.join(out,width+"-cinematic-archive.png")});
+    await page.getByRole("button",{name:/Back/}).click();
+    await title.locator(".menu").getByRole("button",{name:/^New career/}).click();
+    await page.locator(".wz").waitFor();
+    await page.screenshot({path:path.join(out,width+"-cinematic-character.png")});
+    await page.evaluate(()=>{MN.on=1;MN.v="main";render()});
+    report.push({width,case:"cinematic-menus",title:true,settingsSwitch:true,saveSlots:4,characterCreation:true});
+   }
    for(const office of [-1,0,1,2]){
     // Office transitions are controlled, not a claim of naturally winning these races.
     await page.evaluate(off=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:off===-1?"citizen":"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;if(off===1||off===2){G.off=off;setExec(off===2?"pres":"gov",G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()}tab="Office";render();scrollTo(0,0)},office);
