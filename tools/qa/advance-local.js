@@ -31,6 +31,26 @@ async function waitReference(){
  throw Error("Reference job still pending; resume rather than resubmit.");
 }
 function pythonArgs(){for(const [c,a] of (process.platform==="win32"?[["py",["-3"]],["python",[]]]:[["python3",[]],["python",[]]])){const p=cp.spawnSync(c,[...a,"--version"],{stdio:"ignore",windowsHide:true});if(p.status===0)return [c,a]}throw Error("Existing Python runtime not available.")}
+// Explicit opt-in public status only, isolated git objects. No local paths, raw
+// model observations, exception strings, machine identifiers or screenshots.
+function publishStatus(report){
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-infrastructure-status-"));
+ const remote="https://github.com/QuanKing20/Republic.git",ref="refs/heads/qa-infrastructure-reports";
+ const env={...process.env,GIT_TERMINAL_PROMPT:"0",GCM_INTERACTIVE:"Never",GIT_AUTHOR_NAME:"Republic QA",GIT_AUTHOR_EMAIL:"republic-qa@users.noreply.github.com",GIT_COMMITTER_NAME:"Republic QA",GIT_COMMITTER_EMAIL:"republic-qa@users.noreply.github.com"};
+ const git=(a,allowMissing=false)=>{const r=cp.spawnSync("git",a,{cwd:dir,env,encoding:"utf8",windowsHide:true,timeout:90000,maxBuffer:1024*1024});if(allowMissing&&r.status===2)return null;if(r.error||r.status!==0)throw Error("Status publication failed at "+a[0]);return r.stdout.trim()};
+ try{
+  const summary={schema:1,revision:report.revision,startedAt:report.startedAt,endedAt:report.endedAt,state:report.state,stages:report.stages.map(s=>({name:s.name,state:s.state,startedAt:s.startedAt,endedAt:s.endedAt}))};
+  for(const mode of ["game","artwork"]){try{const a=read(path.join(HOME,"visual-qa","reviews-"+mode+".json")).results.filter(x=>x.revision===report.revision);summary[mode+"Review"]={reviewed:a.filter(x=>x.status==="reviewed").length,errors:a.filter(x=>x.status==="error").length};}catch(e){}}
+  if(report.stages.some(s=>s.name==="private-experience"&&s.state==="complete")){try{const a=read(path.join(HOME,"experience","next-goal.json"));summary.experience={newRecords:Number(a.newRecords)||0,retrieved:Array.isArray(a.notes)?a.notes.length:0}}catch(e){}}
+  git(["init","-q"]);let parent=null;
+  const old=git(["ls-remote","--exit-code",remote,ref],true);
+  if(old!==null){if(!/^[a-f0-9]{40}\s+refs\/heads\/qa-infrastructure-reports$/.test(old))throw Error("Unexpected report ref");git(["fetch","--no-tags","--depth=1",remote,ref]);parent=git(["rev-parse","FETCH_HEAD"]);}
+  fs.writeFileSync(path.join(dir,"latest.json"),JSON.stringify(summary,null,2)+"\n");
+  git(["-c","core.hooksPath="+path.join(dir,"no-hooks"),"add","--","latest.json"]);
+  const args=["-c","commit.gpgsign=false","commit-tree",git(["write-tree"])];if(parent)args.push("-p",parent);args.push("-m","Republic infrastructure status");
+  const commit=git(args);git(["-c","core.hooksPath="+path.join(dir,"no-hooks"),"push",remote,commit+":"+ref]);console.log("Sanitized infrastructure status published:",commit);
+ }finally{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3})}
+}
 async function main(){
  if(!process.argv.includes("--all"))throw Error("Use --all to run the isolated local candidate sequence; add --play only for a new disposable career.");
  const revision=process.argv.find(a=>a.startsWith("--expect-revision="))?.slice(18);
@@ -51,6 +71,6 @@ async function main(){
   await stage("private-experience",async()=>{await idle();const [c,a]=pythonArgs();run(c,[...a,path.join(__dirname,"local-experience.py"),"--prepare"]);await waitModelUnload()});
   if(process.argv.includes("--play"))await stage("launch-memory-career",async()=>{await idle();const data=read(path.join(HOME,"experience","next-goal.json"));if(typeof data.goal!=="string"||data.goal.length>1000)throw Error("Invalid prepared goal");node("local-vision-background.js","start","--model=qwen3.5:9b","--strategy=targeted","--action-protocol=choice","--steps=200","--context=8192","--goal="+data.goal,"--publish","--expect-revision="+revision)});
   report.state="complete";
- }catch(e){report.state="failed";throw e}finally{report.endedAt=new Date().toISOString();save();fs.closeSync(fd);fs.unlinkSync(lock)}
+ }catch(e){report.state="failed";throw e}finally{report.endedAt=new Date().toISOString();save();if(process.argv.includes("--publish-public-status"))try{publishStatus(report)}catch(e){console.error("Status publication unavailable; local report retained.");process.exitCode=1}fs.closeSync(fd);fs.unlinkSync(lock)}
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1});
