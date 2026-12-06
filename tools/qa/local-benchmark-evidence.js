@@ -69,12 +69,21 @@ function portrait(j){
       images:(Array.isArray(x.images)?x.images:[]).slice(0,3).filter(isObj).map(i=>({seed:integer(i.seed),seconds:num(i.seconds),peakAllocatedMiB:num(i.peakAllocatedMiB),peakReservedMiB:num(i.peakReservedMiB),imageSha256:hex(i.imageSha256)}))
     }))};
 }
+function quality(j){
+  if(j.kind!=="blind-portrait-review"||!Array.isArray(j.groups))return {state:"invalid-report"};
+  return {state:"available",observedAt:stamp(j.observedAt),benchmarkSha256:hex(j.benchmarkSha256),reviewSha256:hex(j.reviewSha256),
+    groups:j.groups.slice(0,6).filter(x=>isObj(x)&&labels.includes(x.environment)&&["fp16","bf16"].includes(x.precision)).map(x=>({
+      environment:x.environment,precision:x.precision,images:integer(x.images,1000),usable:integer(x.usable,1000),
+      meanScores:Object.fromEntries(["anatomy","framing","paintedStyle","lighting","promptAdherence"].map(k=>[k,num(x.meanScores?.[k],5)])),
+      usablePerMinute:num(x.usablePerMinute)
+    }))};
+}
 function read(home,relative,project){
   const r=reportAt(home,relative);
   return r.state==="available"?project(r.data):{state:r.state};
 }
 function collect(home){
-  const r={gpu:read(home,"gpu-stack-comparison.json",gpu),attention:read(home,"gpu-attention-comparison.json",x=>gpu(x,true)),retrieval:[],portraits:[]};
+  const r={gpu:read(home,"gpu-stack-comparison.json",gpu),attention:read(home,"gpu-attention-comparison.json",x=>gpu(x,true)),retrieval:[],portraits:[],portraitReviews:[]};
   for(const suite of ["baseline","holdout"])for(const policy of ["raw","instructed"])for(const model of [null,...models]){
     const file=suite+"-"+policy+"-"+(model||"lexical").replace(":","-")+".json";
     const v=read(home,path.join("knowledge","benchmarks",file),retrieval);
@@ -83,7 +92,11 @@ function collect(home){
   try{
     const dir=path.join(home,"portrait-benchmarks");
     const names=fs.readdirSync(dir,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.isSymbolicLink()&&/^\d{8}-\d{6}$/.test(x.name)).map(x=>x.name).sort().reverse().slice(0,5);
-    for(const name of names)r.portraits.push(read(home,path.join("portrait-benchmarks",name,"report.json"),portrait));
+    for(const name of names){
+      r.portraits.push(read(home,path.join("portrait-benchmarks",name,"report.json"),portrait));
+      const files=fs.readdirSync(path.join(dir,name),{withFileTypes:true}).filter(x=>x.isFile()&&!x.isSymbolicLink()&&/^quality-[a-f0-9]{16}\.json$/.test(x.name)).map(x=>x.name).sort().slice(0,4);
+      for(const file of files)r.portraitReviews.push(read(home,path.join("portrait-benchmarks",name,file),quality));
+    }
     if(!names.length)r.portraitState="not-reported";
   }catch(e){r.portraitState=e.code==="ENOENT"?"not-reported":"unreadable"}
   return r;
@@ -101,6 +114,7 @@ function selfTest(){
     fs.writeFileSync(path.join(d,"baseline-instructed-qwen3-embedding-4b.json"),JSON.stringify({schema:1,kind:"retrieval-benchmark",suite:"baseline",promptPolicy:"instructed",model:"qwen3-embedding:4b",methods:[{name:"semantic",hits:5,mrr:.308,limit:6,private:"secret"}]}));
     got=collect(home);assert.equal(got.retrieval[0].methods[0].hits,5);assert.ok(!JSON.stringify(got).includes("secret"));
     assert.equal(retrieval({kind:"retrieval-benchmark",suite:"bad",methods:[]}).state,"invalid-report");
+    assert.equal(quality({kind:"blind-portrait-review",groups:[{environment:"comfy",precision:"fp16",usable:2,meanScores:{anatomy:4}}]}).groups[0].meanScores.anatomy,4);
     assert.equal(portrait({runs:[{environment:"comfy",precision:"fp16",state:"complete",images:[{seed:1,imageSha256:"f".repeat(64),path:"secret"}]}]}).runs[0].images[0].imageSha256,"f".repeat(64));
     fs.writeFileSync(path.join(home,"gpu-stack-comparison.json"),"not json");assert.equal(collect(home).gpu.state,"unreadable");
     console.log("Benchmark monitor self-tests passed: fixed scope, numeric and enum validation, missing reports, redaction.");
