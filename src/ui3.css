@@ -759,5 +759,45 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 @media(prefers-reduced-motion:reduce){.mn .menu-action,.sw2:before,.slotc,.wz .stp-i i{transition:none}}
 .rm .mn .menu-action,.rm .sw2:before,.rm .slotc,.rm .wz .stp-i i{transition:none!important}
 
+
+/* Living World: election broadcast. Only actual reporting frames drive its visual signals. */
+.broadcast-night{background:radial-gradient(ellipse at 45% 10%,#172b3c,#080e16 72%);align-items:start}
+.broadcast-desk.nbox{background:linear-gradient(145deg,#273848,#111c28 42%,#101923);border:1px solid #96805a;border-radius:9px;box-shadow:0 25px 80px #0009,inset 0 1px #e8d2a528;min-width:0}
+.broadcast-masthead{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #596775;padding:4px 0 13px;margin-bottom:12px;flex-wrap:wrap}
+.broadcast-masthead>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.broadcast-brand{font:600 12px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#e7c996}
+.broadcast-edition{font:11px var(--sans);color:#b8c8d7}
+.broadcast-live{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(#a13240,#761e2a);border:1px solid #d77477;border-radius:3px;padding:5px 9px;color:#fff;font:700 11px var(--sans);letter-spacing:.12em;box-shadow:0 0 12px #da536144}
+.broadcast-live i{width:7px;height:7px;background:#ffb6ad;border-radius:50%;box-shadow:0 0 6px #ff857a}
+.broadcast-live.final{background:linear-gradient(#5d513b,#383125);border-color:#b59b68;box-shadow:none;color:#f4e4bf}
+.broadcast-live.final i{background:#e3c385;box-shadow:none}
+.broadcast-reporting{padding:11px 14px;background:linear-gradient(155deg,#263645,#15222e);border:1px solid #45596a;border-radius:5px;box-shadow:inset 0 1px #d6e7f213}
+.broadcast-report-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#c9d7e4}
+.broadcast-report-head strong{font:600 23px var(--serif);color:#eacb94;font-variant-numeric:tabular-nums}
+.broadcast-reporting .meter{height:8px;margin:6px 0 8px}
+.broadcast-reporting .meter i{background:linear-gradient(#eacb94,#b78c4f)!important}
+.broadcast-desk .election-score.dem{background:linear-gradient(145deg,#304d70,#182b43 65%,#122233);border-color:#6285ae;box-shadow:inset 0 1px #a9ceff33,0 5px 16px #0004}
+.broadcast-desk .election-score.rep{background:linear-gradient(145deg,#67404a,#38262e 65%,#271e28);border-color:#aa6871;box-shadow:inset 0 1px #ffc0b82e,0 5px 16px #0004}
+.broadcast-desk .election-score strong{font-variant-numeric:tabular-nums;text-shadow:0 2px 10px #0007}
+.broadcast-desk .election-target{background:linear-gradient(#17232d,#101923);border:1px solid #465360;border-radius:5px;padding:6px}
+.broadcast-desk .election-map{border:1px solid #465969;background:radial-gradient(ellipse at center,#283e50,#14212d);border-radius:6px;padding:12px;box-shadow:inset 0 1px #dae8f212}
+.broadcast-desk .election-battleground{background:linear-gradient(155deg,#293a48,#15212c);border-color:#4b5e6e;box-shadow:inset 0 1px #dae8f216}
+.broadcast-map-key{display:flex;gap:12px;flex-wrap:wrap;color:#d0dce5;font-size:11px;margin-top:10px}
+.broadcast-map-key span{display:flex;align-items:center;gap:5px}.broadcast-map-key i{width:10px;height:10px;border-radius:2px;border:1px solid #ffffff24;background:var(--un)}.broadcast-map-key .d{background:var(--D)}.broadcast-map-key .r{background:var(--R)}.broadcast-map-key .ind{background:var(--br)}
+.broadcast-calls{margin-top:16px;border-top:1px solid #536674;padding-top:13px}
+.broadcast-calls h3{color:#e5c996;font:600 12px var(--sans);letter-spacing:.11em;text-transform:uppercase;margin:0 0 9px}
+.broadcast-call-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.broadcast-call{display:grid;gap:4px;min-width:0;border:1px solid #536575;border-left:3px solid var(--br);border-radius:4px;background:linear-gradient(145deg,#2a3b49,#182631);padding:8px 10px;box-shadow:inset 0 1px #ffffff12}
+.broadcast-call.party-d{border-left-color:var(--D)}.broadcast-call.party-r{border-left-color:var(--R)}
+.broadcast-call span{font-size:12px;color:#e2eaf0;overflow-wrap:anywhere}.broadcast-call b{font-size:11px;color:#cbd9e7}
+.broadcast-result{background:linear-gradient(145deg,#58472b55,#222d35);border:1px solid #92784f;border-radius:6px;padding:15px}
+.broadcast-result-kicker{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#eacb94}
+.broadcast-result h3{font:600 clamp(24px,3vw,38px)/1.2 var(--serif);color:#f4e7cd;margin:8px 0}
+.broadcast-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+.broadcast-actions button{min-height:40px}
+@media(max-width:600px){.broadcast-masthead{gap:6px}.broadcast-brand{font-size:10px;letter-spacing:.08em}.broadcast-desk.nbox{padding:12px}.broadcast-desk .election-map{padding:8px}.broadcast-call-list{grid-template-columns:repeat(2,minmax(0,1fr))}.broadcast-map-key{gap:7px}.broadcast-actions{justify-content:stretch}.broadcast-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){.broadcast-desk .meter i,.broadcast-desk .evb span,.broadcast-desk .nb2 i{transition:none!important}}
+.rm .broadcast-desk .meter i,.rm .broadcast-desk .evb span,.rm .broadcast-desk .nb2 i{transition:none!important}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
