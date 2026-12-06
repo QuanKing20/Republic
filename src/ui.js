@@ -16,12 +16,20 @@ function vO(){const h=G.S[G.home],H=h.hist,sid=SSEL&&G.S[SSEL]?SSEL:G.home,s=G.S
  const rv=Object.keys(TX).map(k=>[TX[k],y(h)*RF[k]*h.tx[k]/100*(k=="corp"?h.inv:1)]),sp=[...Object.keys(CATS).map(k=>[CATS[k],h.sp[k]*cg]),["other",h.oth*cg]],ser=H.map(x=>x[kk[3]]);
  return`<div class="cols"><div><div class="c"><h3>${ic("map",14)} The United States <select onchange="MET=this.value;render()" style="margin-left:auto">${Object.keys(mets).map(k=>`<option value="${k}" ${k==MET?"selected":""}>${mets[k]}</option>`).join("")}</select></h3>
  ${usMap({fill:mapCol,sel:SSEL,home:G.home,click:"selSt",tip:id=>G.S[id]?`${sn(id)}: ${f1(G.S[id][MET])}${MET=="lean"?" (+ is Democratic)":""}`:sn(id)})}
- <p class="m" style="text-align:center">Click a state. Your home state has a white outline. ${MET=="lean"?"Blue leans Democratic, red Republican.":"Green is better, red is worse, relative to other states."}</p></div>
+ ${nationMapLegend(MET)}</div>
  <div class="c"><h3>${ic("chart",14)} ${esc(kk[1])} in ${sn(G.home)}</h3>${lineChart([{n:kk[1],c:"var(--br)",d:ser}],{labels:qs,area:1,title:kk[1]})}<p class="m">${esc(h.why[kk[0]]||"Advance a quarter to see what is driving this.")}</p></div></div>
  <div class="stack"><div class="c"><h3>${esc(sn(sid))}${sid==G.home?" · your state":""}</h3><div class="g" style="grid-template-columns:1fr 1fr">${[["Unemployment",f1(s.u)+"%"],["Average pay",`$${f1(s.w)}k`],["Poverty",f1(s.pov)+"%"],["Housing ratio",f2(s.h)],["Population",f2(s.pop)+"M"],["Lean",(s.lean>0?"D+":"R+")+Math.abs(Math.round(s.lean))]].map(x=>`<div><small class="m">${x[0]}</small><br><b>${x[1]}</b></div>`).join("")}</div><p class="m">${esc(s.why.u||"No data yet.")}</p><p class="m">${esc(s.why.b||"")}</p></div>
  <div class="c"><h3>${ic("chart",14)} Conditions at home</h3><div class="g" style="grid-template-columns:1fr 1fr">${K.map(k=>`<button class="k s ${k[0]==kk[0]?"on":""}" onclick="kp='${k[0]}';render()"><small>${k[1]}</small><b>${k[2]}</b>${spark(H.map(x=>x[k[3]]))}</button>`).join("")}</div></div>
  <div class="c"><h3>${ic("coin",14)} State budget per person</h3><small class="m" style="display:block">Revenue</small>${seg(rv)}<small class="m" style="display:block;margin-top:8px">Spending</small>${seg(sp)}</div>
  <div class="c"><h3>National conditions</h3><p class="m">Output gap ${sg(G.n.gap)}%, inflation ${f1(G.n.inf)}%, policy rate ${f1(G.n.r)}%, average unemployment ${f1(G.n.u)}%. President’s party: ${G.n.pp}.</p><button class="s" onclick="stress()">Run 30-year stress test</button><p class="m">${esc(STX)}</p></div></div></div>`}
+function nationMapLegend(metric){
+ const values=Object.values(G.S).map(x=>x[metric]).filter(Number.isFinite),lo=Math.min(...values),hi=Math.max(...values);
+ const unit=["u","pov"].includes(metric)?"%":"";
+ const fmt=v=>f1(v)+unit,swatch=(color,label)=>`<span><i style="background:${color}"></i>${esc(label)}</span>`;
+ const reverse=metric==="mood"||metric==="mig";
+ const scale=metric==="lean"?swatch("#a8403a","Republican lean")+swatch("#35629f","Democratic lean"):!values.length?"":lo===hi?swatch(reverse?"hsl(10 40% 40%)":"hsl(135 40% 30%)","Same value in every state: "+fmt(lo)):swatch("hsl(135 40% 30%)",(reverse?"Higher ":"Lower ")+fmt(reverse?hi:lo))+swatch("hsl(72.5 40% 35%)","Midrange")+swatch("hsl(10 40% 40%)",(reverse?"Lower ":"Higher ")+fmt(reverse?lo:hi));
+ return `<div class="nation-map-legend" aria-label="Map color legend">${scale}<span><i class="home-key"></i>Home state</span></div><p class="m nation-map-caption">Select a state to inspect its figures. ${metric==="lean"?"Colors show partisan lean.":"Colors compare this metric across states; they do not represent fixed national thresholds."}</p>`;
+}
 function mapCol(id){const s=G.S[id];if(!s)return"var(--un)";if(MET=="lean")return col(s[MET],"lean");const v=Object.values(G.S).map(x=>x[MET]),mn=Math.min(...v),mx=Math.max(...v),t=(s[MET]-mn)/((mx-mn)||1),bad=MET=="mood"||MET=="mig"?1-t:t;return`hsl(${135-125*bad} 40% ${30+10*bad}%)`}
 const selSt=id=>{SSEL=id;render()};
 // ---- laws
