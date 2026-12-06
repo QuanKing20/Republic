@@ -53,7 +53,7 @@ function drawerH(){const nw=dKey()!=LD?" nw":"";if(PRO!=null){const m=who(PRO);i
  if(MNU)return`<div class="scrim${nw}" onclick="closeDw()"></div><aside class="drawer${nw}" role="dialog" aria-modal="true" aria-label="Game menu"><button class="x" onclick="closeDw()" aria-label="Close">×</button>${menuH()}</aside>`;return""}
 function menuH(){return`<h2>Game</h2><p class="m">Saves live in this browser. Export a file to keep or move your career.</p><p><select id="sl"><option>A</option><option>1</option><option>2</option><option>3</option></select> <button onclick="sv($('sl').value)">Save</button> <button class="s" onclick="ld($('sl').value)">Load</button></p><p><button class="s" onclick="exportSave()">Export file</button> <button class="s" onclick="$('imp').click()">Import file</button><input id="imp" type="file" accept=".json,application/json" hidden onchange="importSave(this)"></p><p class="m">Autosave runs every quarter in slot A.</p>`}
 let LT=null,LD=null;
-function render(){const s=snap();render0();restore(s)}
+function render(){const s=snap();render0();restore(s);if(typeof mmFocus=="function")mmFocus()}
 function render0(){const a=$("app"),b=$("bar");
  if(!G||MN.on){a.innerHTML=menuScreen();msg="";b.style.display="none";LT=null;return}
  const ni=openI().length,h=h0(),ap=appr(),nxt=calendar()[0];b.style.display="flex";if(!TABS.some(t=>t[0]==tab))tab="Office";
