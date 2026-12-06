@@ -229,7 +229,9 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
       await overlays();
       let advanced = await click("advance a quarter", 'button[onclick="nq(1)"]');
       // a translucent element can cover the command bar; the button itself still works through its own handler
-      if (!advanced) advanced = await act("advance a quarter (dispatch click)", async () => { const n = await page.locator('button[onclick="nq(1)"]').count(); if (!n) return false; await page.locator('button[onclick="nq(1)"]').first().dispatchEvent("click"); return true; });
+      // A dispatched click skips Playwright's actionability checks, so it works even when the control is covered or off screen for a person. It keeps the career going, but it must
+      // not hide the fault: the failure is recorded (batch 007 review; the same class as the "Advance a year" button cut off at 420 px).
+      if (!advanced) { advanced = await act("advance a quarter (dispatch click)", async () => { const n = await page.locator('button[onclick="nq(1)"]').count(); if (!n) return false; await page.locator('button[onclick="nq(1)"]').first().dispatchEvent("click"); return true; }); if (advanced) report.failures.push("advance control was not clickable by a real click at quarter " + before.q + "; a dispatched click was used (a player may be unable to advance here)"); }
       if (!advanced) {
         report.failures.push("advance control unavailable at quarter " + before.q);
         report.blocker = await page.evaluate(() => { const b = document.querySelector('button[onclick="nq(1)"]'); const r = b && b.getBoundingClientRect(); const top = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;

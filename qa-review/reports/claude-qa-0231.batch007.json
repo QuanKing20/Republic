@@ -1,0 +1,356 @@
+{
+ "packet": "claude-qa-0231",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "007",
+ "decisions": [
+  {
+   "key": "9f01c4b2d2e9a13a5141450e3ade70625eb0981fbe0d2c2222f0f6035189c148",
+   "body": "2eb1173c58eba1496b2ca538c8a357653d5ca431b0b8af0c13fa8afcc3e9c366",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await f.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside base)"
+  },
+  {
+   "key": "5ef6a32dd9e47c1d2a97a6786a5a777cc91f8a50de55e83eb5d8f87d030938b1",
+   "body": "a60e00928db80ce9bf5cd0d7e7cd653e7747ce41c9e060f5181d96c5c60a8c0f",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function campaign() { const s = await state(); if (!s.inRace) re… - Spends at most two campaign activities a quarter through the real HQ buttons (fund, field, appearance, ad, town halls, debate prep). The page-side `gnd` read falls back to 100 when it throws, which silently skips field organization (open improvement: the error is not recorded)."
+  },
+  {
+   "key": "9c103103d655452983d9e908ebd24df319816d17be38d4d305af51ff06bc5d98",
+   "body": "a591bc6dc6095afc5c60612d939ead66384ff0916b599292447ea47fce64fa76",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ y0: Y0(), qy: G.n.q % 4, yr: G.camp && !G.camp.dead ? G.camp.… - page-side read of timing/end state; read-only. (inside campaign)"
+  },
+  {
+   "key": "1062d94471ffb7425659dd16953751f423940b8d2a17420e9c192ba715c94c2b",
+   "body": "18b40fc2a637c161053eaeb480110dfcad3fecea00058e151b196d2a6cf9d2f5",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async sel => (await panel.locator(sel).count()) > 0 - True when the campaign panel holds a matching control."
+  },
+  {
+   "key": "f4615304472aba9c938d3579bbdd64a22953bab1810eba2715b7259b0a2ee0bb",
+   "body": "579d6e07ba62bd3e1fbb140d6876c9af7437015469a329e450b480795059a6e8",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { try { return cs(G.camp, G.me).gnd } catch (e) { return 100 } } - OPEN IMPROVEMENT: an exception while reading the campaign's ground game is turned into 100, so field organization is silently skipped instead of the error being recorded (state() already reads `gnd` without the catch). (inside campaign)",
+   "nextAction": "Return the exception text in the report (as shErr does) instead of the value 100, and skip field organization only when the read really succeeded."
+  },
+  {
+   "key": "cde22263f64ec6c231b6563bd6297335512398cb7c7772675859e252f1ce253b",
+   "body": "0885fa0bf115f0abded90c7175c83ca7fde971f08c395d655cc6a0023e824e16",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await fld.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside campaign)"
+  },
+  {
+   "key": "727f93271930834004490d1814cea364255252695921f35b1c7ddd93351c7e82",
+   "body": "8e8529960c8924e7bcffa4b8fb8643e3dc0440cf4ab3ce136f5ac9d133ede654",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await ap.nth(i).click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside campaign)"
+  },
+  {
+   "key": "715658e5800a9d2e5aa33e64ca2720e1f80670b2081a2ccf930250800ce233c5",
+   "body": "54053aa116ec8f6122423b945ff53b883c924ffc3001b90ebd647283c6ded4c0",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await ad.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside campaign)"
+  },
+  {
+   "key": "937aa1d39b9495ec5f1fa9916d5b9a6bcf870fc06e178be5cb3e8e6c4149c0e5",
+   "body": "b308938685f492e2ce207a76b6615523c78e6b93f97b5c5e106f1fc9954ed7b4",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function draft() { let chosen = null; try { const scan = await p… - Types a title and bill text found by intel.rank into the real Drafting form, analyzes, reviews and files through the buttons; reports the desk's gate text. Returns false when nothing achievable exists, which is recorded as a failure, not hidden."
+  },
+  {
+   "key": "98062c657de1869b119e6f3fa9ddee4513726ab7034a97b4b1a72910ca78b60e",
+   "body": "2f842ab197dfac1cb7c222d380ef9b2f1339a289ad9ce7f8da93d6913eb496cd",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.feasible - predicate or selector on one value (inside draft)"
+  },
+  {
+   "key": "dbcae17f2ad927ed22d6afbafcf6c77a1b3c5bd5f73454544cc33efe83b3b5c5",
+   "body": "bf9babaef91fc7d5912d0e58d934e195a99b6f71e7ee7c7e4fc5b0450360515c",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.pass - predicate or selector on one value (inside draft)"
+  },
+  {
+   "key": "d4e083a5512cc274af06279050f64a41abfee1e34d02cf1852d9016ac73b2288",
+   "body": "e8a8f5696e5b69224f64863d461dc869410f9d045f7640d97911dfa048f84cbf",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await page.locator(\"#ttl\").fill(chosen.nm); return true;… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside draft)"
+  },
+  {
+   "key": "c46ad0161b747ad8e9d65f90a16661f17ac3fceb25c37f45695409792685e071",
+   "body": "1d6d2c34baee5ca2d34c6abfba77254d3d026fb0111f9b14f2fe00c83f74e724",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await page.locator(\"#tx\").fill(chosen.text); return true… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside draft)"
+  },
+  {
+   "key": "703379b7165f66858a36f06a5b8f1b405bcddc42b5890c0a31781e3d2b743617",
+   "body": "22ef8f576dd09f7b4240ff0ac096a83b403a64f5e279cac5283c831e8e537692",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => \"\" - empty fallback text when the desk gate card is missing. (inside draft)"
+  },
+  {
+   "key": "cda7c9eff14147d084851d406918e22e15774c89e25809f803419491ad641a99",
+   "body": "e234a1cbed4fff91c3a1845fdac1c8a38b5b734d7fae67798b3ab0fdb2a16137",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function legislature() { const s = await state(); if (s.off < 0… - Opens the bill campaign for up to two own live bills, picks witnesses, meets the members whose votes are in play and answers with a real compromise, asks a co-sponsor, rallies, closes. Real clicks; every skipped step is an 'unavailable' record."
+  },
+  {
+   "key": "5912e97621a3152f9cf9ee246bf7b7ccccd2d3d28cd500ec5a6cde285de78ac5",
+   "body": "e93af39d1b77b9995d0e1bc08131271d5b6830ec98f7785612ba8a24fb5bca61",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await card.getByRole(\"button\", { name: \"Run the campaign… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "b62d98901c9c5519e6208b2d88158156605b1536e9211ed1d12852fe8f748ece",
+   "body": "a552a89f90dec57a85b4ecc637ba4c6976b140eeb8a99909cca7d9d98ca8c0ef",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await boxes.nth(i).check(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "925bc34fa8593976d0f25007e1d23cb0ada4d9afe01715d3376a82dd2abe5915",
+   "body": "953aa89850addf5f6d30194fdefea2497320f5d070900d6e912f0ca363381210",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const C = G.camp; return !!(C && !C.dead && C.yr === Y0() && G… - reads whether the race is close (election year, quarter 2 or later), to limit meetings when time or money is short; read-only. (inside legislature)"
+  },
+  {
+   "key": "84a28a48ad7ff3010b8f4aab80bb1775b752c69554adf345c35bf8124fb295f4",
+   "body": "98b3dde16d9e70388b5c98a7890b4f8ac5d74fd3c7de15ef3096badc63db6461",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.act - predicate or selector on one value (inside legislature)"
+  },
+  {
+   "key": "cc5d83815f9429b5b9191ff9b75f6016cd79f78cf43a06d170136fde02527927",
+   "body": "7aab3e2b210a7cbf2403a85d93326dd907b8f7b7681b7d559e308f2c80ef9aee",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await talk.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "92576bc862b5852a9a23e6547a8794812c2f0a503b29465b69183854ee6766e5",
+   "body": "423aa111e043d54ab45029b717e1e9e5639802aba20e8fc73e99d8b7f07d7ea0",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.l - predicate or selector on one value (inside legislature)"
+  },
+  {
+   "key": "ccc63db814260c40faca477619e0711be4e9e002a8fd8bd4a2040b3c9775ac9e",
+   "body": "02819be573e032cc3a3012a9e9d32ee93417a2128ef14fd692fbe3c8ffb5d204",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => /^Accept:|^Ask for a firm|^Promise to sign|^Trade:|^Just thank/.t… - predicate or selector on one value (inside legislature)"
+  },
+  {
+   "key": "c85303502bb576937d4127fafbe498de4f14fa0441bb4a72511f185ce50bfbd6",
+   "body": "960c16e5b4b71f8125974e60d57838acfb849fae1401386ab7189db42acbfddd",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await cho.nth(pick).click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "9afc2bd522b4008271c2e9e255dd241924569ea15231265962ec44d5da314d99",
+   "body": "7d2efeae7870ba0828e806183a4d1bb01eb5af55cc74f9c5c6ca9afe35b92733",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await offer.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "60aed56c34e6d2f9be94e1030091791c469399919d5783cf3dfc0c67e62b2152",
+   "body": "ada6037fa96fcc5f622e929856e25fb9fc853dd65de8e9b705c140591e5be9bb",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await cos.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "d2e83be7eb1d96b8261a909e7ce21a8749377e37b896005b9e87dc9c5ff35755",
+   "body": "4362fd89a78d2c6ae0a14e6469a428624504014f8628a1b6370618d93aa1cb96",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await rallyBtn.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "85e71c3904b1b313a6541dcbaebe6de7198b74146a9b73d8eacca593596eadde",
+   "body": "0e0990f3e72b2db6a2da0b707d1cceb58692f338b25393d0103bf0b69d504926",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await card.getByRole(\"button\", { name: \"Close campaign\"… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside legislature)"
+  },
+  {
+   "key": "47e1d5abef94acea48b739fcc507f6082f15098d1d22f8e9953b8bd6c50ad11b",
+   "body": "7a6ae297cf5389815cdcdf921c6eac3f2f48624540771704089645242ccde46b",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function elections() { const s = await state(); await nav(\"Elect… - When filing is open and the player holds no seat: chooses the seat, gathers signatures or money through the real buttons until legal and ballot access hold, declares and confirms. Never edits state."
+  },
+  {
+   "key": "936d2f2030e72f32dedc2bf6e12b1a71de1d6a8e0bcc1e80170a233fb9231e9a",
+   "body": "103766d634434011912821f56da5afea42f213dc5efaf8cfee8eb9ee584d52ff",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await drive.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside elections)"
+  },
+  {
+   "key": "cbd9e73a8c7daf9e7494d2ad5bc968f2df8bcaab38fa1a925a816a07b4746156",
+   "body": "aeec103d9ca8c554239e02b1ea6fc9a5c204a85cf2aa92ce4085645c7075ca85",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await fund.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside elections)"
+  },
+  {
+   "key": "e2bcf966249eb619a22f7fefa5be113ddf03cdfd0c41b0b553b157b6e96d763d",
+   "body": "626094ac71133d21ca2b7e6b5ca37cf355ed1662fd9b603b7804fbf792ac7827",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const b = page.getByRole(\"button\", { name: /^(Declare ca… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside elections)"
+  },
+  {
+   "key": "6e002538d1b24a9be30bec063a5445fcc0e2048b20b15d3a38ad94de143330d7",
+   "body": "bda3d746d50b3c9b29ebf63af9a26f01afba7f37956722fc201325ef95951502",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "cfg => { newGame(cfg); if (typeof MN !== \"undefined\") MN.on = 0; rende… - the single injected setup step (the same object the wizard builds); closes the menu and renders. (inside the main driver)"
+  },
+  {
+   "key": "1a1a5108f7daf559a6adb2076aac2028b8061e1c71e6724101b1a5a8cc3ee3bf",
+   "body": "0b28d4c05eab5778744626d20708be4e5d2f783476267269cad69e044f3f9c9c",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.st == G.home && m.p == G.me.p - projection of fields (read-only) (inside the main driver)"
+  },
+  {
+   "key": "50c0ea5539a9a54d500cc754a4237fe78c0a6e931531b6b819c0874476b052b6",
+   "body": "cab40e2f4325f665738889206968c56fe1566f7dfd515d28dc7fe6f17b7f13bd",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.st == G.home - projection of fields (read-only) (inside the main driver)"
+  },
+  {
+   "key": "6a8fffb1acd6ed3337942db218010c90be319e9b0b486a010ba361248aba2d31",
+   "body": "abdc75a48ee6653b4128f6d147d12eea8a59ed742d3ea6160b5314dac8f7e063",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const c = \"USH\", M = members(c), t = M.find(m => m.st == G.hom… - CONTROLLED setup: seats the player in the U.S. House to reach federal play; the report labels the run 'CONTROLLED' so it is never read as natural progress. (inside the main driver)"
+  }
+ ]
+}
