@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:20:40.132Z",
+  "observedAt": "2026-12-06T11:44:36.591Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 4021
+    "freeMiB": 3662
   },
-  "diskFreeMiB": 1263970,
+  "diskFreeMiB": 1263211,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1406,
-      "utilizationPercent": 4
+      "usedMiB": 1329,
+      "utilizationPercent": 0
     }
   ],
   "comfy": {
@@ -33,16 +33,14 @@
   "workspaces": {
     "artwork": {
       "state": "available",
-      "revision": "e6ed39b8d40308a44e8da593768fe099214c0723",
+      "revision": "bc345a7ba39b33e60b6932b1fed740e7848a03b8",
       "detached": true,
-      "statusCounts": {
-        " M": 3
-      },
+      "statusCounts": {},
       "unknownStatusCount": 0,
       "knownScreenshotPaths": [],
-      "count": 3,
+      "count": 0,
       "knownScreenshotChanges": [],
-      "otherChanges": 3,
+      "otherChanges": 0,
       "repairEligible": false,
       "screenshotDiagnostics": {
         "autocrlf": "true",
@@ -134,9 +132,7 @@
     "request": null
   },
   "artworkReadiness": {
-    "ready": false,
-    "issues": [
-      "workspace-dirty"
-    ]
+    "ready": true,
+    "issues": []
   }
 }
