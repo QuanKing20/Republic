@@ -21,7 +21,7 @@ const tag = opt.tag || `${CFG.start}-${CFG.st}-${CFG.pt}-${CFG.sd}`;
 const ROOT = path.resolve(__dirname, "../../.."), OUT = path.join(ROOT, "qa/screenshots/intel", tag);
 fs.mkdirSync(OUT, { recursive: true });
 const url = "file://" + path.join(ROOT, "index.html");
-const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled} to reach the office (labelled CONTROLLED)` : null, quarters: [], actions: [], failures: [], errors: [], milestones: {}, final: null, bills: [], deals: [] };
+const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled ? `seated in ${controlled} to reach the office (labelled CONTROLLED)` : null, quarters: [], actions: [], failures: [], errors: [], milestones: {}, final: null, bills: [], deals: [] };
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -130,12 +130,16 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
     if (near && spent < 2 && await has('button[onclick^="adBuy("]')) { const ad = panel.locator('button[onclick^="adBuy("]').nth(1); if (await ad.count() && await ad.isEnabled()) { await act("record ad", async () => { await ad.click(); return true; }); spent++; } }
     if (spent < 2 && await has('button[onclick="outreach()"]')) { await btn("town halls", "Hold town halls", panel); spent++; }
     if (spent < 2 && await has('button[onclick="prepDebate()"]')) await btn("debate prep", "Prepare", panel);
-    // endorsements: ask the first person who is willing to be asked (the answer depends on the relationship; a refusal is a valid outcome and is recorded)
+    // endorsements: a player asks the person they are on best terms with, and does not ask again someone who has already said no
     if (await has('button[onclick^="askEnd("]')) {
-      const e0 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
-      if (await click("ask for an endorsement", '#campaign button[onclick^="askEnd("]')) {
-        const e1 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
-        report.milestones.endorsements = report.milestones.endorsements || { asked: 0, granted: 0 }; report.milestones.endorsements.asked++; if (e1 > e0) report.milestones.endorsements.granted++;
+      const pick = await page.evaluate(refused => { try { return endTargets().filter(t => !refused.includes(t.id)).map(t => ({ id: t.id, rel: who(t.id).rel })).sort((a, b) => b.rel - a.rel || a.id - b.id)[0] || null; } catch (e) { return null; } }, report.refusedEndorsements);
+      if (pick) {
+        const e0 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
+        if (await click("ask for an endorsement", `#campaign button[onclick="askEnd(${pick.id})"]`)) {
+          const e1 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
+          const E = report.milestones.endorsements = report.milestones.endorsements || { asked: 0, granted: 0 }; E.asked++;
+          if (e1 > e0) E.granted++; else report.refusedEndorsements.push(pick.id);
+        }
       }
     }
   }
