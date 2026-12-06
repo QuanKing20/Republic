@@ -120,6 +120,44 @@ async function publish(r){
   return commit;
  }finally{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3});}
 }
+
+/* Read-only storage inventory. No automated deletion of traces, reports or saves. */
+function diskInventory(root){
+ const real=fs.realpathSync(root);
+ let latest=null,pointer="unavailable";
+ try{const p=JSON.parse(fs.readFileSync(path.join(real,"latest.json"),"utf8"));const dir=fs.realpathSync(p.dir);if(path.dirname(dir)===real){latest=dir;pointer="resolved"}}catch{}
+ const totals={bytes:0,files:0,skipped:0},runs=[];
+ const scan=(dir,t,visited)=>{
+  const current=fs.realpathSync(dir);
+  if(!current.startsWith(real+path.sep)||visited.has(current)){t.skipped++;return}
+  visited.add(current);
+  for(const name of fs.readdirSync(dir)){
+   const file=path.join(dir,name);
+   try{const st=fs.lstatSync(file);if(st.isSymbolicLink()){t.skipped++;continue}
+    if(st.isDirectory())scan(file,t,visited);
+    else if(st.isFile()){t.bytes+=st.size;t.files++}
+   }catch{t.skipped++}
+  }
+ };
+ for(const e of fs.readdirSync(real,{withFileTypes:true})){
+  if(!/^(run|replay)-[A-Za-z0-9_-]+$/.test(e.name)||!e.isDirectory()||e.isSymbolicLink())continue;
+  const dir=path.join(real,e.name);
+  try{if(path.dirname(fs.realpathSync(dir))!==real)continue;
+   const t={bytes:0,files:0,skipped:0};scan(dir,t,new Set());
+   let endedAt=null,state=null,revision=null;
+   try{const file=path.join(dir,e.name.startsWith("run-")?"report.json":"replay-result.json");if(!fs.lstatSync(file).isSymbolicLink()){const j=JSON.parse(fs.readFileSync(file,"utf8"));endedAt=stamp(j.endedAt);state=allow(j.state,[...STATES,"matched-prefix","diverged-or-error","runtime-changed"]);revision=typeof j.revision==="string"&&/^[a-f0-9]{40}$/.test(j.revision)?j.revision.slice(0,12):null}}catch{}
+   runs.push({name:e.name,...t,state,endedAt,revision,latest:latest===fs.realpathSync(dir),retention:"preserve"});
+   totals.bytes+=t.bytes;totals.files+=t.files;totals.skipped+=t.skipped;
+  }catch{totals.skipped++}
+ }
+ runs.sort((a,b)=>b.bytes-a.bytes||a.name.localeCompare(b.name));
+ return {schema:1,scope:"local generated QA run/replay folders only",pointer,...totals,runs,note:"Logical file sizes, not actual disk allocation. Live runs may change during scan. Nothing deleted."};
+}
+function localDiskUsage(){
+ const root=path.resolve(process.env.REPUBLIC_LOCAL_QA_HOME||path.join(process.env.LOCALAPPDATA||os.tmpdir(),"Republic","local-qa"));
+ console.log(JSON.stringify(diskInventory(root),null,2));
+}
+
 function selfTest(){
  const assert=require("node:assert/strict");
  const secret="PRIVATE-SECRET-PATH-TOKEN";
@@ -132,12 +170,23 @@ function selfTest(){
  assert.equal(c.strategy,"coverage");assert.equal(c.handlerCounts.fund,3);assert.equal(c.changedHandlerCounts.fund,1);assert.equal(summary({strategy:"PRIVATE"}).strategy,null);
  const e=failureEvidence({revision:"b".repeat(40),state:"error",history:[{step:4,stage:"model/validation",error:"Unknown current action choice "+secret},{step:5,action:{kind:"click",value:secret},handler:"fund",beforeState:"c".repeat(24),afterState:"d".repeat(24),result:"action failed: timeout "+secret},{step:6,action:{kind:"click"},handler:"nq",result:"ok",observedChange:true}],errors:[{step:5,kind:"pageerror",message:secret},{kind:"console",message:secret}]});
  assert.ok(!JSON.stringify(e).includes(secret));assert.equal(e.modelCategories["unknown-control-id"],1);assert.equal(e.actionFailures.length,1);assert.equal(e.actionFailures[0].observation,"005.json");assert.equal(e.actionFailures[0].beforeState,"c".repeat(24));assert.equal(e.browserFailures[0].screenshot,"005.png");assert.equal(e.browserFailures[1].step,null);assert.equal(e.browserFailures[1].screenshot,null);assert.deepEqual(e.coverage.changed,["nq"]);assert.ok(e.coverage.notAttempted.includes("inboxAct"));assert.equal(e.replayStatus,"not-replayed");assert.equal(failureEvidence({revision:secret}).revision,null);
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"republic-disk-test-"));
+ try{
+  const run=path.join(root,"run-fixture"),replay=path.join(root,"replay-fixture"),unrelated=path.join(root,"unrelated");
+  for(const p of [run,replay,unrelated])fs.mkdirSync(p);
+  fs.writeFileSync(path.join(run,"001.png"),Buffer.alloc(80));fs.writeFileSync(path.join(replay,"trace.zip"),Buffer.alloc(120));fs.writeFileSync(path.join(unrelated,"save.json"),Buffer.alloc(1000));
+  fs.writeFileSync(path.join(root,"latest.json"),JSON.stringify({dir:run}));
+  const disk=diskInventory(root);
+  assert.equal(disk.bytes,200);assert.equal(disk.files,2);assert.equal(disk.runs.length,2);assert.equal(disk.runs.find(x=>x.name==="run-fixture").latest,true);assert.ok(disk.runs.every(x=>x.retention==="preserve"));assert.equal(fs.statSync(path.join(unrelated,"save.json")).size,1000);
+ }finally{fs.rmSync(root,{recursive:true,force:true})}
+ console.log("6 local disk inventory checks passed (temporary fixtures; read only).");
  console.log("12 local failure-evidence checks passed (synthetic; no replay).");
  console.log("16 public-report allowlist and diagnostic checks passed (no network).");
 }
 if(require.main===module){
  if(process.argv[2]==="--self-test")selfTest();
  else if(process.argv[2]==="--repro-plan"){try{localReproPlan()}catch(e){console.error(e.message);process.exitCode=1}}
+ else if(process.argv[2]==="--disk-usage"){try{localDiskUsage()}catch(e){console.error(e.message);process.exitCode=1}}
  else {console.error("Use the background launcher with --publish; no raw report upload is supported.");process.exitCode=1}
 }
-module.exports={summary,publish,selfTest,failureEvidence};
+module.exports={summary,publish,selfTest,failureEvidence,diskInventory};
