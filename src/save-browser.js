@@ -67,6 +67,9 @@ async function saveBrowserWrite(k,q){
 }
 async function saveBrowserLoad(k){
  k=String(k);if(SB.busy||!SB.ready||!SB.store)return false;
+ // A worker can still be serializing a save which has not entered the IDB queue.
+ // Do not read the previous committed snapshot while that newer save is pending.
+ if(SB.pending){SB.errors[k]="A save is still pending. Retry loading when pending writes finish.";render();return false}
  SB.busy="Loading career";render();
  try{
   const record=await SB.store.read(k);
