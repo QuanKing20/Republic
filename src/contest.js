@@ -53,6 +53,16 @@ const winP=V=>V.I>V.D&&V.I>V.R?"I":V.D>V.R?"D":"R";
 function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.pol?2.2:0)-Math.min(2,C.rev)*.5,2.2,7),sd=o.st?o.st.charCodeAt(0)+o.st.charCodeAt(1):0,noise=(hn(C.hid.sd*3+sd,G.n.q)-.5)*2*moe*.5;return{...x,sh:x.sh+noise,moe}}
 // ---- primaries and nominations
 function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?.5:0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0)+(c.mo||0)}
+// The primary, explained: the same factors pScore weighs, without the quarterly noise, so a player can see what to change.
+// A row's `gain` is a counterfactual on the real model: the player's share if they were level with the leader on that measure today.
+const PTERM={nid:["Name recognition","Town halls and appearances put your name in front of voters."],fav:["Favorability","Voters who like you turn out for you."],ad:["Advertising","Ads buy exposure, and it fades each quarter."],gnd:["Organization","Field work and volunteer leaders build a ground game."],end:["Endorsements","Officials and groups who back you lend their people."],party:["Party standing","Your votes and your platform decide how the party sees you."],inc:["Holding the seat","An incumbent starts with the party's advantage."],rec:["Record in office","Your approval and enacted laws are your record."],mo:["Momentum","A won round or a good headline carries into the next."]};
+function pTerms(C,c,p){const s=cs(C,c);return{nid:s.nid/100*1.4,fav:s.fav/50,ad:Math.log10(1+s.ad)*1.2,gnd:s.gnd/100*1.3,end:s.end*.5,party:(primScore(c,p)-hn(c.id,G.n.q)*.7)*.8,inc:C.seat===c?.5:0,rec:c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0,mo:c.mo||0}}
+function primShares(C,L,p){const sc=L.map(c=>[c,pScore(C,c,p)]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0);return Object.fromEntries(sc.map(x=>[x[0].id,100*Math.exp(x[1]/1.5)/T]))}
+function whyPrimary(C,p){const me=G.me,L=(C.hop[p]||[]).filter(x=>x!==me);if(!L.length)return null;
+ const lead=L.slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0],base=primShares(C,C.hop[p],p)[me.id]||0,mine=pTerms(C,me,p),theirs=pTerms(C,lead,p),rows=[];
+ for(const k in mine){const d=theirs[k]-mine[k];if(d<=.05||k==="mo")continue;const v=pScore(C,me,p)+d,sc=C.hop[p].map(c=>[c,c===me?v:pScore(C,c,p)]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0);
+  rows.push({k,label:PTERM[k][0],help:PTERM[k][1],gain:100*Math.exp(v/1.5)/T-base})}
+ return{lead,base,rows:rows.sort((a,b)=>b.gain-a.gain).slice(0,3)}}
 function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.length)continue;if(L.length==1){C.nom[p]=L[0];continue}
   let alive=L.slice();const rounds=[],nR=C.k=="pres"?3:1;
   for(let r=0;r<nR;r++){const sc=alive.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+r*7)-.5)*2.2]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res=sc.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T})).sort((a,b)=>b.sh-a.sh);
