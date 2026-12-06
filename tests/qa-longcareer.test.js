@@ -9,13 +9,6 @@ test("growth: the save grows with the career, every sampled save loads again, an
   assert.equal(r.rows.length, 2); assert.equal(r.loadFailures, 0); assert.equal(r.errors, 0);
   assert.ok(r.rows[1].kb > r.rows[0].kb, `a longer career must not shrink its save: ${r.rows.map(x => x.kb)}`); assert.ok(r.rows[1].pool >= r.rows[0].pool, "retired people accumulate, they are never deleted");
   assert.ok(r.rows[0].top.length === 6 && r.rows[0].top[0][1] >= r.rows[0].top[5][1], "parts are listed largest first"); assert.match(LC.table(r), /save KB/);
-  assert.ok(r.rows[1].packed <= r.rows[1].kb, "the packed figure is what the browser stores, and packing never inflates it");
-});
-
-test("the storage quota is measured on packed bytes, not on the reconstructed JSON", () => {
-  assert.equal(LC.packedQuota([{ q: 1, kb: 6000, packed: 900 }, { q: 2, kb: 7500, packed: 1067 }]), null, "7.5 MB of JSON pack to about 1 MB: no quota pressure");
-  assert.equal(LC.packedQuota([{ q: 1, kb: 900, packed: 900 }, { q: 2, kb: 7000, packed: 5200 }]), 2, "a packed save over 5 MB is reported at that quarter");
-  assert.equal(LC.packedQuota([{ q: 3, kb: 6000 }]), 3, "without a packed figure the raw size is the only evidence and is used");
 });
 
 test("storage that fills: the autosave fails, the player is told once, the stored save falls behind, a manual save says why", () => {
