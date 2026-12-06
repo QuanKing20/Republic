@@ -13,7 +13,7 @@ Owner: Claude 1 (claude-simulation). Base `fa3bf1b` (`chatgpt/integrated-alpha`)
 
 **Repair.** Read `G.fed` after `fedTick()`. Test: `tests/sim-lane-fiscal.test.js` (handover quarter follows the incoming chair; no-handover quarter keeps the sitting chair; the test fails on the base).
 
-**Deliberate simplifications, unchanged.** The chair is always replaced at term end by a fresh fictional person nominated by the sitting president's party; there is no Senate confirmation fight, no reappointment, no FOMC voting rotation (twelve voters: seven governors, the New York Bank president, four rotating presidents; <https://www.federalreserve.gov/monetarypolicy/fomc.htm>). Reappointment is common in the real record (see open finding F-1).
+**Deliberate simplifications, unchanged.** The chair is always replaced at term end by a fresh fictional person nominated by the sitting president's party; there is no FOMC voting rotation (twelve voters: seven governors, the New York Bank president, four rotating presidents; <https://www.federalreserve.gov/monetarypolicy/fomc.htm>). Reappointment is common in the real record (see open finding F-1).
 
 ## 2. State budget shortfall accounting (`src/economy.js`, `stepS`)
 
@@ -74,3 +74,13 @@ No difference beyond noise, so enforcing the per-item test has no measurable val
 4. Cuts, reserve rebuilding and tax action remain the other routes out; nothing is forgiven.
 **Measured.** 24 seeds x 120 idle quarters: arrears appear (0.83 states per run at the end) but are small and short (14 per person summed over states); **no state reached a bond sale or fell below A**, so the mechanism is a tail-risk consequence of genuine fiscal crises, not a routine drag. Controlled scenario (`oth` +90% of revenue): BBB after one quarter, bond sale in quarter 4, rating B, repeated sales until lenders close.
 **Not modelled:** default, a federal bailout, pension liabilities, ratings feeding other prices, a market-wide shock. Debt service is the one-way consequence; I have not added a rating effect on business investment.
+
+## 7. Senate consent and chair pro tempore (`src/macro.js` `fedTick`, `fedHold`, `fedVote`)
+
+**Sources.** Federal Reserve Act s.10 (chair designated by the President with Senate consent, four-year term) — **verified** earlier in this note. Powell: term as chair ended February 2022, he served as chair pro tempore while the Senate delayed (an unrelated dispute over the vice chair for supervision nominee), and was confirmed 80-19 on May 12, 2022 (Congress.gov PN1522, <https://www.congress.gov/nomination/117th-congress/1522>; CNBC, <https://www.cnbc.com/2022/05/12/federal-reserve-chairman-jerome-powell-confirmed-by-senate-for-a-second-term.html>) — **verified** (one outlet dates the term end to late January, so the month is not relied on). Other tallies recalled for calibration (Powell 2018 84-13, Yellen 2014 56-26, Bernanke 2010 70-30) — **to verify** from Senate roll calls; they are used only to check that the model's range (about 55-94 Yeas) is plausible.
+
+**Model.** The term-end draw (reappoint or replace) is made once and stored in `G.fed.pend`. Each quarter past the term end the Senate either holds the floor (probability 3% with the President's party in control; 12% plus 0.4 per unit of the nominee's distance from the centre when the other party controls) or votes: every senator votes by party (Yea probability .96, .80 independent, .70 other party, minus a penalty for an extreme nominee) with a per-senator hash draw. While waiting the sitting chair continues as chair pro tempore (`G.fed.pt`). A hold gives way after `FEDWAIT` = 3 quarters. A failed vote brings back a more moderate nominee. The four-year term runs from confirmation. News reports the roll call.
+
+**Measured (60 seeds x 6 term ends, per party control).** Own-party Senate: 2% of term ends delayed, mean wait 0.02 quarters; other-party Senate: 15% delayed, mean 0.20; Yeas mean 76.5, range 51-94. Overall about 8% delayed, close to the one recorded pro tempore period among 12 term ends.
+
+**Simplifications (deliberate).** No filibuster or cloture arithmetic, no committee stage, no governor seat vacancy or vice-chair succession, no removal "for cause" (the model never removes a chair; the President can only nominate, which is why the briefing says the Fed is independent). Rejection of a Fed chair nominee on the floor has no modern precedent; the model allows it only for an extreme nominee in a hostile Senate.

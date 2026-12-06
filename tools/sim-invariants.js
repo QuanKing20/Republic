@@ -14,7 +14,7 @@ const probe = `(()=>{const o=[],S=Object.values(G.S),n=G.n,F=G.F,fin=(v,l)=>{if(
  for(const k of ['u','inf','r','mr','gap','cr','bk','tp'])fin(n[k],'nation.'+k);
  if(n.inf<-.1||n.inf>12)o.push(['inflation',n.inf]);if(n.r<.2||n.r>12.1)o.push(['policy rate',n.r]);if(n.mr<2.4||n.r>16.1)o.push(['mortgage rate',n.mr]);
  if(F){for(const k of ['debt','def','dpt','ar','tpx','cons'])fin(F[k],'fed.'+k);if(F.debt<0)o.push(['negative federal debt',F.debt]);if(F.dpt>400)o.push(['debt above 400% of GDP',F.dpt]);if(F.rev&&F.out&&F.rev.tot<0)o.push(['negative federal revenue',F.rev.tot])}
- if(G.fed){if(G.fed.hawk<-1||G.fed.hawk>1)o.push(['Fed lean outside -1..1',G.fed.hawk]);if(n.q>G.fed.end+0)o.push(['Fed chair term lapsed without handover',n.q-G.fed.end])}
+ if(G.fed){if(G.fed.hawk<-1||G.fed.hawk>1)o.push(['Fed lean outside -1..1',G.fed.hawk]);if(n.q>G.fed.end+(G.fed.pend?FEDWAIT+1:0))o.push(['Fed chair term lapsed without handover',n.q-G.fed.end])}
  return o})()`;
 for (let i = 0; i < N; i++) {
   const cfg = { st: STATES[i % STATES.length], pt: i % 2 ? "R" : "D", sd: 301 + i * 17 }, g = newGame(cfg.st, cfg.pt, cfg.sd);

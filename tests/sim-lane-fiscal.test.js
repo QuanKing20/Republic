@@ -7,7 +7,7 @@ const fresh = (seed = 42, st = "OH", pt = "D") => { const g = newGame(st, pt, se
 
 test("Fed handover: the quarter a new chair takes office is set by the NEW chair's lean, not the predecessor's", () => {
   const g = fresh();
-  g.run("G.n.pp='R';G.fed.hawk=-0.9;{let q=G.n.q;while(hn(G.n.fsd,q)<FEDRE)q++;G.n.q=q;G.fed.end=q}"); // a quarter whose draw is a replacement, not a reappointment
+  g.run("G.n.pp='R';G.fed.hawk=-0.9;{let q=G.n.q;while(hn(G.n.fsd,q)<FEDRE)q++;G.n.q=q;G.fed.end=q;G.fed.pt=FEDWAIT}"); // a quarter whose draw is a replacement, not a reappointment
   const o = g.run(`(()=>{const n=G.n,r0=n.r,old=G.fed.hawk,oldNm=G.fed.nm;natStep(n);return{old,oldNm,nw:G.fed.hawk,nwNm:G.fed.nm,r0,r1:n.r,inf:n.inf,gap:n.gap}})()`);
   assert.notEqual(o.nwNm, o.oldNm, "a handover happened");
   assert.ok(Math.abs(o.nw - o.old) > .2, "the two chairs lean differently, so the test can tell them apart");
@@ -127,7 +127,7 @@ test("the federal one-off helper ignores non-positive amounts and a missing ledg
 test("Fed reappointment: the same chair can be renominated; the draw is deterministic and the random stream does not depend on it", () => {
   const find = (g, want) => g.run(`(()=>{let q=G.n.q;while((hn(G.n.fsd,q)<FEDRE)!==${want})q++;return q})()`);
   const a = fresh(), qa = find(a, true), qb = find(a, false);
-  a.run(`G.n.q=${qa};G.fed.end=${qa};G.fed.hawk=.4`);
+  a.run(`G.n.q=${qa};G.fed.end=${qa};G.fed.hawk=.4;G.fed.pt=FEDWAIT`);
   const nm = a.run("G.fed.nm");
   a.run("fedTick()");
   assert.equal(a.run("G.fed.nm"), nm, "reappointed: same person");
@@ -136,13 +136,52 @@ test("Fed reappointment: the same chair can be renominated; the draw is determin
   assert.equal(a.run("G.fed.hawk"), .4);
   assert.match(a.run("G.news[0].h||G.news[0].t"), /reappointed to chair/);
   // reappointment and replacement leave the shared random stream in exactly the same place
-  const c = fresh(); c.run(`G.n.q=${qa};G.fed.end=${qa};G.fed.hawk=.4;fedTick()`);
-  const d = fresh(); d.run(`G.n.q=${qb};G.fed.end=${qb};fedTick()`);
+  const c = fresh(); c.run(`G.n.q=${qa};G.fed.end=${qa};G.fed.hawk=.4;G.fed.pt=FEDWAIT;fedTick()`);
+  const d = fresh(); d.run(`G.n.q=${qb};G.fed.end=${qb};G.fed.pt=FEDWAIT;fedTick()`);
   assert.equal(c.run("G.fed.tm"), 2, "one game reappointed");
   assert.equal(d.run("G.fed.tm"), undefined, "the other replaced the chair");
   assert.equal(c.run("rnd()"), d.run("rnd()"));
   // replaying the same game gives the same draw (deterministic)
   assert.equal(fresh().run(`hn(G.n.fsd,${qa})`), fresh().run(`hn(G.n.fsd,${qa})`));
+});
+// ---- Senate consent and chair pro tempore
+const atEnd = (g, extra = "") => g.run(`(()=>{const n=G.n;n.pp='D';G.ld.USS.maj='D';let q=n.q;while(hn(n.fsd,q)<FEDRE)q++;n.q=q;G.fed.end=q;${extra};return q})()`); // a term end with a replacement nominee
+test("Fed consent: a term that ends while the Senate has not acted leaves the sitting chair running the Fed as chair pro tempore", () => {
+  const g = fresh(); atEnd(g, "G.ld.USS.maj='R'"); // hostile Senate
+  let held = false;
+  for (let s = 0; s < 400 && !held; s++) { const h = fresh(42 + s); atEnd(h, "G.ld.USS.maj='R'"); const nm = h.run("G.fed.nm"); h.run("fedTick()"); if (h.run("G.fed.nm") === nm && h.run("G.fed.pt") === 1) { held = true; assert.ok(h.run("G.fed.pend.nm"), "the nominee waits"); assert.match(h.run("G.news[0].h||G.news[0].t"), /pro tempore/); h.run("G.n.q++;fedTick()"); assert.ok([1, 2].includes(h.run("G.fed.pt")) || h.run("G.fed.pt") === undefined, "later quarters either wait again or confirm"); } }
+  assert.ok(held, "some seed in a hostile Senate shows a delay");
+});
+test("Fed consent: a hold always ends (at most FEDWAIT quarters) and the chair is confirmed with a real roll call that is reported", () => {
+  const g = fresh(); atEnd(g, "G.ld.USS.maj='R'"); const nm = g.run("G.fed.nm"), end = g.run("G.fed.end");
+  let q = 0; for (; q < 8 && g.run("G.fed.nm") === nm; q++) { g.run("fedTick()"); if (g.run("G.fed.nm") === nm) g.run("G.n.q++"); }
+  assert.ok(q <= g.run("FEDWAIT") + 1, `confirmed within the wait limit, took ${q} quarters`);
+  assert.notEqual(g.run("G.fed.nm"), nm, "the nominee took office");
+  assert.equal(g.run("G.fed.pend"), undefined); assert.equal(g.run("G.fed.pt"), undefined);
+  assert.ok(g.run("G.fed.end") > end, "a new four-year term runs from confirmation");
+  assert.match(g.run("G.news[0].h||G.news[0].t"), /confirmed to chair the Federal Reserve \(\d+–\d+\)/);
+});
+test("Fed consent: the roll call follows party and how far the nominee is from the centre", () => {
+  const g = fresh(); g.run("G.n.pp='D';G.n.q=40");
+  const v = h => g.run(`fedVote({hawk:${h}},G.n)`);
+  const mod = v(0), ext = v(.95);
+  assert.ok(mod.y > mod.n, "a moderate nominee is confirmed");
+  assert.ok(ext.y < mod.y, `an extreme nominee draws fewer votes (${ext.y} vs ${mod.y})`);
+  assert.equal(mod.y + mod.n, 100, "every senator votes");
+  const same = fresh(); same.run("G.n.pp='R';G.n.q=40");
+  assert.ok(Math.abs(same.run("fedVote({hawk:0},G.n).y") - mod.y) < 25, "party does not flip the result for a moderate");
+});
+test("Fed consent: a rejected nominee is replaced by a more moderate one and the old chair stays", () => {
+  const g = fresh(); atEnd(g, "G.fed.pt=FEDWAIT;G.fed.pend={nm:'Test Nominee',hawk:.9,q0:0,end:0,by:'D',row:[]};fedVote=()=>({y:30,n:70,ok:false})");
+  const nm = g.run("G.fed.nm"); g.run("fedTick()");
+  assert.equal(g.run("G.fed.nm"), nm, "the old chair continues");
+  assert.ok(g.run("G.fed.pend.hawk") !== .9 && g.run("G.fed.pend.nm") !== "Test Nominee", "a new nominee is named");
+  assert.match(g.run("G.news[0].h||G.news[0].t"), /Senate rejects/);
+});
+test("Fed consent: the delay does not touch the shared random stream", () => {
+  const a = fresh(), b = fresh(); atEnd(a); atEnd(b, "G.ld.USS.maj='R'");
+  a.run("fedTick()"); b.run("fedTick()");
+  assert.equal(a.run("rnd()"), b.run("rnd()"));
 });
 test("Fed reappointment rate over many term ends is close to the recorded 7 of 12", () => {
   const g = fresh(); let n = 0, k = 0;
