@@ -7,7 +7,7 @@ import subprocess
 import pathlib
 import re
 import warnings
-from PIL import Image
+from PIL import Image, ImageOps, ImageStat, ImageDraw
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "qa-report" / "exhaustive-audit"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -69,6 +69,14 @@ for line in git("rev-list", "--objects", "--all", "--", "assets", "qa").decode("
 # SVG parsing is structural only and does not evaluate scripts or external links.
 import xml.etree.ElementTree as ET
 results = []
+sheet_dir = OUT / "contact-sheets"
+sheet_dir.mkdir(exist_ok=True)
+sheet = None
+sheet_number = 0
+cells = 0
+def save_sheet():
+    if sheet is not None:
+        sheet.save(sheet_dir / f"sheet-{sheet_number:03d}.jpg", quality=88, optimize=True)
 for i, row in enumerate(images.values(), 1):
     rec = dict(oid=row["oid"], paths=sorted(row["paths"]), tipRefs=sorted(row["tipRefs"]), historical=row["historical"])
     try:
@@ -95,6 +103,27 @@ for i, row in enumerate(images.values(), 1):
                             im.seek(frame)
                             im.load()
                 rec["integrity"] = "decoded"
+                with Image.open(io.BytesIO(data)) as im:
+                    im.seek(0)
+                    thumb = im.convert("RGB")
+                    thumb.thumbnail((180, 135))
+                    gray = ImageOps.grayscale(thumb)
+                    stats = ImageStat.Stat(gray)
+                    tiny = gray.resize((9, 8))
+                    pix = list(tiny.getdata())
+                    bits = sum((pix[y*9+x] > pix[y*9+x+1]) << (y*8+x) for y in range(8) for x in range(8))
+                    rec.update(luminanceMean=round(stats.mean[0], 2), luminanceStddev=round(stats.stddev[0], 2), differenceHash=f"{bits:016x}")
+                    if cells % 48 == 0:
+                        save_sheet()
+                        sheet_number += 1
+                        sheet = Image.new("RGB", (1536, 1008), "#14212c")
+                    col, rr = cells % 48 % 8, cells % 48 // 8
+                    x, y = col*192, rr*168
+                    sheet.paste(thumb, (x+(192-thumb.width)//2, y+(138-thumb.height)//2))
+                    draw = ImageDraw.Draw(sheet)
+                    draw.text((x+6, y+139), f"{i:04d} {row['oid'][:10]}", fill="#ffffff")
+                    rec.update(reviewSheet=f"contact-sheets/sheet-{sheet_number:03d}.jpg", reviewCell=cells%48+1)
+                    cells += 1
     except Exception as exc:
         rec.update(integrity="failed", reason=type(exc).__name__)
     rec["artisticReview"] = "unreviewed"
@@ -102,13 +131,14 @@ for i, row in enumerate(images.values(), 1):
     results.append(rec)
     if i % 250 == 0:
         print("Image objects examined:", i, flush=True)
+save_sheet()
 dump("asset-ledger.json", dict(images=results, scope="all fetched branch-tip image blobs plus historical assets/ and qa/ image paths"))
 summary = dict(pythonBlobs=len(functions), pythonFunctions=sum(len(x["functions"]) for x in functions),
     pythonParseFailures=len(parse_errors), uniqueImageBlobs=len(results), imageDecoded=sum(x["integrity"]=="decoded" for x in results),
     svgValid=sum(x["integrity"]=="svg-xml-valid" for x in results),
     imageFailures=sum(x["integrity"]=="failed" for x in results),
     imageManualReview=sum(x["integrity"]=="manual-size-review" for x in results),
-    artisticReviewCompleted=0, licenseReviewCompleted=0)
+    contactSheets=sheet_number, artisticReviewCompleted=0, licenseReviewCompleted=0)
 dump("asset-function-summary.json", summary)
 print(json.dumps(summary), flush=True)
 if parse_errors or any(x["integrity"] in ("failed","manual-size-review") for x in results):
