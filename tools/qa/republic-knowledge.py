@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import struct
 import subprocess
 import sys
 import tempfile
@@ -303,7 +304,7 @@ def local_json(endpoint, data=None):
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):
             raise RuntimeError('Ollama redirected request; refusing non-local transport.')
-    if endpoint not in ('/api/tags', '/api/embed', '/api/ps'):
+    if endpoint not in ('/api/tags', '/api/embed', '/api/ps', '/api/version'):
         raise RuntimeError('Unsupported local endpoint.')
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
     req=urllib.request.Request('http://127.0.0.1:11434'+endpoint,
@@ -333,6 +334,115 @@ def embed_batch(model, texts, keep_alive='2m'):
     return vectors
 
 
+# Additional locked evaluation cases, authored from the exact alpha source.
+# Not used to choose fusion parameters. These are code-location proxies.
+HOLDOUT_CASES = [
+    ('Where is the pending save worker terminated and pending promises rejected?', 'src/save-browser.js', ('saveworkerreset',)),
+    ('What implements the browser storage transaction boundary?', 'src/save-store.js', ('async function transaction',)),
+    ('Which code calculates uncertainty for a statewide opinion poll?', 'src/polling.js', ('pwsample',)),
+    ('What determines the next eligible election year for an office?', 'src/calendar.js', ('calnext',)),
+    ('Where are distinctive portrait identities reserved for prominent politicians?', 'src/pface.js', ('pfassign',)),
+    ('Where is the compressed save text decoded?', 'src/pack.js', ('unpacktext',)),
+    ('How is the pool of returning politicians cached within a quarter?', 'src/campaign.js', ('function comebacks',)),
+    ('Where does a new Federal Reserve chair replace an old one?', 'src/macro.js', ('function fedtick',)),
+]
+
+def model_identity(model):
+    tags=local_json('/api/tags').get('models',[])
+    found=next((x for x in tags if x.get('name')==model or x.get('model')==model),None)
+    digest=found.get('digest') if found else None
+    if not isinstance(digest,str) or not re.fullmatch(r'(?:sha256:)?[a-f0-9]{64}',digest):
+        raise RuntimeError('Selected local model is not installed or has no valid digest.')
+    version=local_json('/api/version').get('version')
+    if not isinstance(version,str) or not re.fullmatch(r'[a-zA-Z0-9.+-]{1,40}',version):
+        raise RuntimeError('Cannot establish Ollama runtime version.')
+    return digest.removeprefix('sha256:'),version
+
+def prompted(model, policy, text, role, title=''):
+    if policy=='raw':
+        return text
+    if model.startswith('qwen3-embedding:'):
+        return ('Instruct: Given a Republic software development question, retrieve relevant documentation or source code that answers it.\nQuery: '+text) if role=='query' else text
+    return ('task: search result | query: '+text) if role=='query' else ('title: '+(title or 'none')+' | text: '+text)
+
+def cache_key(identity, model, policy, role, text):
+    # Exact serialized input, runtime, model identity and role. No ref-dependent
+    # invalidation for unchanged content. New or changed text gets a new key.
+    return hashlib.sha256(json.dumps(['embedding-cache-v1',list(identity),model,policy,role,text,False],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+def cached_vectors(cache_path, identity, model, policy, requests, embedder=embed_batch, identity_check=None):
+    """requests: (role, already-formatted input). Reuse bit-exact doubles;
+    no mutable source data or raw input is persisted in this separate DB."""
+    keys=[cache_key(identity,model,policy,role,text) for role,text in requests]
+    values={}; pending={}
+    conn=None
+    if cache_path is not None:
+        cache_path=Path(cache_path)
+        cache_path.parent.mkdir(parents=True,exist_ok=True)
+        conn=sqlite3.connect(cache_path,timeout=15)
+        conn.execute('CREATE TABLE IF NOT EXISTS vectors_v1(key TEXT PRIMARY KEY,dimension INTEGER NOT NULL,vec BLOB NOT NULL)')
+        conn.commit()
+    try:
+        for key,(_,text) in zip(keys,requests):
+            if key in values or key in pending:continue
+            row=conn.execute('SELECT dimension,vec FROM vectors_v1 WHERE key=?',(key,)).fetchone() if conn else None
+            if row:
+                dim,data=row
+                if type(dim) is not int or not 0<dim<=4096 or len(data)!=dim*8:
+                    raise RuntimeError('Invalid cached vector; use --no-cache to isolate the issue.')
+                vec=struct.unpack('<'+'d'*dim,data)
+                import math
+                if any(not math.isfinite(v) for v in vec) or abs(sum(v*v for v in vec)-1)>1e-6:
+                    raise RuntimeError('Invalid cached vector norm.')
+                values[key]=vec
+            else:
+                pending[key]=text
+        misses=len(pending)
+        unique=list(pending.items())
+        for i in range(0,len(unique),16):
+            group=unique[i:i+16]
+            if identity_check and identity_check()!=identity:
+                raise RuntimeError('Model or runtime changed during embedding; no batch committed.')
+            rows=embedder(model,[t for _,t in group],keep_alive=0 if i+len(group)==len(unique) else '2m')
+            if identity_check and identity_check()!=identity:
+                raise RuntimeError('Model or runtime changed during embedding; no batch committed.')
+            if len(rows)!=len(group):raise RuntimeError('Embedding response count mismatch.')
+            batch=[]
+            for (key,_),vec in zip(group,rows):
+                # embed_batch already validates and normalizes vectors.
+                if not 0<len(vec)<=4096:raise RuntimeError('Invalid vector dimension.')
+                values[key]=tuple(vec)
+                batch.append((key,len(vec),struct.pack('<'+'d'*len(vec),*vec)))
+            if conn:
+                with conn:conn.executemany('INSERT OR IGNORE INTO vectors_v1 VALUES (?,?,?)',batch)
+            if i==0 or (i//16)%10==0 or i+len(group)==len(unique):
+                print(f'Embedded cache misses {i+len(group)}/{misses}',flush=True)
+        out=[values[k] for k in keys]
+        if len({len(v) for v in out})!=1:raise RuntimeError('Embedding dimension changed.')
+        return out,{'requests':len(keys),'unique':len(set(keys)),'cacheHits':len(set(keys))-misses,'cacheMisses':misses}
+    finally:
+        if conn:conn.close()
+
+def embedding_self_test():
+    with tempfile.TemporaryDirectory() as d:
+        file=Path(d)/'cache.sqlite3'
+        calls=[]
+        def fake(model, texts, keep_alive=0):
+            calls.extend(texts);return [(1.0,0.0) for _ in texts]
+        req=[('document','one'),('query','two'),('document','one')]
+        identity=('a'*64,'0.40.21')
+        a,first=cached_vectors(file,identity,EMBED_MODELS[0],'raw',req,fake)
+        b,second=cached_vectors(file,identity,EMBED_MODELS[0],'raw',req,fake)
+        assert a==b and len(calls)==2 and first['cacheMisses']==2 and second['cacheHits']==2
+        _,third=cached_vectors(file,('b'*64,'0.40.21'),EMBED_MODELS[0],'raw',req,fake)
+        assert third['cacheMisses']==2
+        _,fourth=cached_vectors(file,identity,EMBED_MODELS[0],'raw',[('document','changed'),('query','two')],fake)
+        assert fourth['cacheMisses']==1 and fourth['cacheHits']==1
+        assert cache_key(identity,EMBED_MODELS[0],'raw','document','one')!=cache_key(identity,EMBED_MODELS[0],'instructed','document','one')
+        assert prompted(EMBED_MODELS[2],'instructed','q','query').startswith('Instruct:')
+        assert prompted(EMBED_MODELS[0],'instructed','q','query')=='task: search result | query: q'
+    print('Embedding cache checks passed: exact reuse, content/model/policy invalidation, query instructions.')
+
 def bench_match(row, target, markers):
     return row[1]==target and any(m in (row[2]+'\n'+row[3]).casefold() for m in markers)
 
@@ -351,45 +461,41 @@ def benchmark(args):
             WHERE s.kind IN ('committed document','committed source') ORDER BY p.rowid''').fetchall()
         if not corpus:raise RuntimeError('No committed documents in index.')
         by_id={r[0]:r for r in corpus}
-        cases=[c for c in BENCH_CASES if any(bench_match(row,c[1],c[2]) for row in corpus)]
-        print(f'Index: {m["indexed_at"]}; committed passages: {len(corpus)}; eligible labeled cases: {len(cases)}/{len(BENCH_CASES)}')
+        suite=HOLDOUT_CASES if args.suite=='holdout' else BENCH_CASES
+        cases=[c for c in suite if any(bench_match(row,c[1],c[2]) for row in corpus)]
+        print(f'Index: {m["indexed_at"]}; committed passages: {len(corpus)}; eligible labeled cases: {len(cases)}/{len(suite)}')
         if not cases:raise RuntimeError('No benchmark labels matched; refresh index first.')
         def lexical(topic, all_terms=False):
             words=terms(topic)
             expr=(' AND ' if all_terms else ' OR ').join('"'+w+'"' for w in words)
             return [x[0] for x in conn.execute('''SELECT p.rowid FROM passages p JOIN sources s ON s.id=p.source_id
                WHERE passages MATCH ? AND s.kind IN ('committed document','committed source') ORDER BY bm25(passages,3,1,2),p.rowid LIMIT 100''',(expr,))]
-        vectors=None; qvecs=None; model=None
+        vectors=None; qvecs=None; model=None; identity=None; cache_stats=None; embed_seconds=None
         if args.semantic:
             model=args.model
             if local_json('/api/ps').get('models') != []:
                 raise RuntimeError('Another model is loaded or model state is unknown; finish that job first.')
             if len(corpus)>args.max_passages:
-                raise RuntimeError(f'Corpus has {len(corpus)} passages, above explicit cap {args.max_passages}; no sampling or hidden bias. Use --max-passages only when ready.')
-            tags=local_json('/api/tags').get('models',[])
-            found=next((x for x in tags if x.get('name')==model or x.get('model')==model),None)
-            if found is None:raise RuntimeError('Selected local model is not installed; no automatic download.')
-            digest=found.get('digest')
-            if not isinstance(digest,str) or not re.fullmatch(r'(?:sha256:)?[a-f0-9]{64}',digest):raise RuntimeError('Missing model digest.')
-            print('Local model:',model,'digest:',digest,'prompt policy: identical raw text screening; model-specific prompts not yet compared.')
-            vectors=[]; t0=time.monotonic()
-            for i in range(0,len(corpus),16):
-                group=corpus[i:i+16]
-                vectors.extend(embed_batch(model,[r[1]+'\n'+r[2]+'\n'+r[3] for r in group]))
-                if i==0 or (i//16)%10==0:print(f'Embedded {len(vectors)}/{len(corpus)}',flush=True)
-            qvecs=embed_batch(model,[c[0] for c in cases],keep_alive=0)
-            if len({len(v) for v in vectors+qvecs})!=1:raise RuntimeError('Embedding dimension changed.')
-            print(f'Local embedding build and queries: {time.monotonic()-t0:.2f}s; no vectors persisted.')
+                raise RuntimeError(f'Corpus has {len(corpus)} passages, above explicit cap {args.max_passages}; no hidden sampling.')
+            identity=model_identity(model)
+            print('Local model:',model,'digest:',identity[0],'prompt policy:',args.prompt_policy)
+            requests=[('document',prompted(model,args.prompt_policy,r[1]+'\n'+r[2]+'\n'+r[3],'document',r[1])) for r in corpus]
+            requests.extend(('query',prompted(model,args.prompt_policy,c[0],'query')) for c in cases)
+            t0=time.monotonic()
+            combined,cache_stats=cached_vectors(None if args.no_cache else args.cache,identity,model,args.prompt_policy,requests,identity_check=lambda:model_identity(model))
+            vectors,qvecs=combined[:len(corpus)],combined[len(corpus):]
+            embed_seconds=round(time.monotonic()-t0,3)
+            print(f'Local embedding retrieval/build and queries: {embed_seconds}s; cache: {cache_stats}')
         methods=['fts-or','fts-and-first']+(['semantic','hybrid-rrf'] if vectors is not None else [])
-        results={k:[] for k in methods}; lat={k:[] for k in methods}
-        def diversify(keys):
+        results={k:[] for k in methods}; lat={k:[] for k in methods}; supplemental=[]
+        def diversify(keys,limit=6):
             # Match the production search's duplicate suppression and two-passage source cap.
             seen=set();counts={};out=[]
             for k in keys:
                 _,p,h,b=by_id[k];sig=(p,h,b)
                 if sig in seen or counts.get(p,0)>=2:continue
                 seen.add(sig);counts[p]=counts.get(p,0)+1;out.append(k)
-                if len(out)==6:break
+                if len(out)==limit:break
             return out
         for idx,(topic,target,markers) in enumerate(cases):
             start=time.perf_counter();lex=lexical(topic);lat['fts-or'].append((time.perf_counter()-start)*1000)
@@ -404,11 +510,42 @@ def benchmark(args):
                     for pos,key in enumerate(seq,1):scores[key]=scores.get(key,0)+1/(60+pos)
                 ranked['semantic']=sem;ranked['hybrid-rrf']=sorted(scores,key=lambda key:(-scores[key],key));lat['hybrid-rrf'].append((time.perf_counter()-start)*1000+lat['semantic'][-1]+lat['fts-or'][-1])
             for k in methods:results[k].append(bench_rank(diversify(ranked[k]),by_id,target,markers))
+            if vectors is not None:
+                # Append semantic discoveries without reordering or dropping the original six.
+                primary=diversify(lex)
+                extra=[k for k in diversify(sem,12) if k not in primary][:6]
+                combined=primary+extra
+                supplemental.append(next((i for i,key in enumerate(combined,1) if bench_match(by_id[key],target,markers)),0))
             print(topic+': '+', '.join(f'{k}={results[k][-1] or "miss"}' for k in methods))
         print('\nMethod | hit@6 | MRR@6 | mean ranking ms (embedding generation excluded)')
         for k in methods:
             vals=results[k]; print(f'{k} | {sum(bool(x) for x in vals)}/{len(vals)} | {sum(1/x for x in vals if x)/len(vals):.3f} | {sum(lat[k])/len(vals):.2f}')
-        print('Labels are source/topic proxies, not expert relevance judgments; inspect returned excerpts before promoting a ranker. Missing label cases are excluded. No production search settings changed.')
+        if supplemental:
+            print(f'Keyword-preserving supplemental (up to 12 results): {sum(bool(x) for x in supplemental)}/{len(supplemental)}; not a same-budget top-6 comparison.')
+        report={'schema':1,'kind':'retrieval-benchmark','observedAt':datetime.now(timezone.utc).isoformat(),
+                'toolSha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                'indexRevisions':sorted(set(m['refs'].values())),
+                'corpusSha256':hashlib.sha256(json.dumps(corpus,ensure_ascii=False,separators=(',',':')).encode()).hexdigest(),
+                'suite':args.suite,'eligible':len(cases),'totalCases':len(suite),'passages':len(corpus),
+                'model':model,'modelDigest':identity[0] if identity else None,'runtimeVersion':identity[1] if identity else None,
+                'promptPolicy':args.prompt_policy,'embeddingSeconds':embed_seconds,'cache':cache_stats,
+                'methods':[{ 'name':k,'hits':sum(bool(x) for x in vals),'mrr':round(sum(1/x for x in vals if x)/len(vals),6),
+                             'meanRankingMs':round(sum(lat[k])/len(vals),4),'ranks':vals,'limit':6}
+                            for k,vals in results.items()]}
+        if supplemental:
+            report['methods'].append({'name':'keyword-plus-semantic','hits':sum(bool(x) for x in supplemental),
+                                      'mrr':round(sum(1/x for x in supplemental if x)/len(supplemental),6),
+                                      'ranks':supplemental,'limit':12})
+        out=args.report or DEFAULT_DB.parent/'benchmarks'/(args.suite+'-'+args.prompt_policy+'-'+(model or 'lexical').replace(':','-')+'.json')
+        out.parent.mkdir(parents=True,exist_ok=True)
+        fd,name=tempfile.mkstemp(prefix='retrieval-',suffix='.tmp',dir=out.parent);os.close(fd)
+        tmp=Path(name)
+        try:
+            tmp.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+            os.replace(tmp,out)
+        finally:tmp.unlink(missing_ok=True)
+        print('Structured benchmark report saved locally:',out)
+        print('Labels are source/topic proxies, not expert relevance judgments. Missing cases are excluded; no production ranking changed.')
 
 
 # Read-only live evidence: never interpret raw comments as instructions or infer release readiness.
@@ -571,7 +708,7 @@ def main():
     r=sub.add_parser('refresh');r.add_argument('--ref',action='append');r.add_argument('--github',action='store_true');r.add_argument('--code',action='store_true')
     sub.add_parser('status');sub.add_parser('self-test')
     g=sub.add_parser('progress');g.add_argument('--candidate',required=True);g.add_argument('--ci',action='store_true');g.add_argument('--systems',action='store_true');g.add_argument('--ci-limit',type=int,default=8)
-    b=sub.add_parser('benchmark');b.add_argument('--semantic',action='store_true');b.add_argument('--max-passages',type=int,default=2500);b.add_argument('--model',choices=EMBED_MODELS,default=EMBED_MODELS[0])
+    b=sub.add_parser('benchmark');b.add_argument('--semantic',action='store_true');b.add_argument('--max-passages',type=int,default=2500);b.add_argument('--model',choices=EMBED_MODELS,default=EMBED_MODELS[0]);b.add_argument('--prompt-policy',choices=['raw','instructed'],default='raw');b.add_argument('--suite',choices=['baseline','holdout'],default='baseline');b.add_argument('--cache',type=Path,default=DEFAULT_DB.parent/'embeddings-v1.sqlite3');b.add_argument('--no-cache',action='store_true');b.add_argument('--report',type=Path)
     for mode in ('search','brief'):
         q=sub.add_parser(mode);q.add_argument('topic');q.add_argument('--limit',type=int,default=6);q.add_argument('--max-chars',type=int,default=8000)
     a=p.parse_args()
@@ -588,7 +725,7 @@ def main():
         if not a.semantic and a.model!=EMBED_MODELS[0]:p.error('--model requires --semantic')
         benchmark(a)
     else:
-        self_test();progress_self_test()
+        self_test();progress_self_test();embedding_self_test()
 
 
 if __name__=='__main__':
