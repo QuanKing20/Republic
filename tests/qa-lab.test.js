@@ -225,6 +225,21 @@ test("portrait performance tool: arguments, limits and the report table", () => 
   assert.match(t, /identity kept true/);
 });
 
+test("portrait performance judge: a run that measured nothing, or never exercised the missing-file fallback, is not a pass", () => {
+  const pp = require("../tools/qa/gui/portrait-perf");
+  const row = (tab, o = {}) => ({ tab, faces: 10, svgFaces: 10, renderMs: 20, settleMs: 50, broken: [], failedLoads: 0, fallbackSvgs: 0, minSharp: 2, decodedMB: 5, heapMB: 20, scroll: { p95: 16 }, ...o });
+  const base = () => ({ findings: [], tabs: {}, library: { removed: 0 }, requests: { failed: 0, expectedMissing: 0 }, recovery: { failedLoads: 0, fallbackSvgs: 0, connectedBroken: 0 }, save: { sameIdentity: true, faces: 5 }, quality: { minSourcePerDisplayPx: 2 }, longTasks: { worst: 10 } });
+  const J = (rep, o = {}) => (rep.errors = o.errs || [], pp.judge(rep, { on: [row("People")], off: [row("People")], tabs: ["People"], errs: [], unexpected: [], gone: 0, ...o }).findings);
+  assert.deepEqual(J(base()), [], "a healthy run");
+  assert.match(J(base(), { on: [row("People", { faces: 0 })] }).join("|"), /no painted portrait was drawn on any screen/);
+  const r = base(); r.library.removed = 5; assert.match(J(r, { gone: 5 }).join("|"), /5 file\(s\) were removed but none was requested/);
+  const r2 = base(); r2.library.removed = 5; r2.requests.expectedMissing = 2; assert.deepEqual(J(r2, { gone: 5 }), [], "removed files that screens asked for exercise the fallback");
+  assert.match(J(base(), { on: [row("People", { broken: ["a.webp"] })] }).join("|"), /1 broken portrait image/);
+  assert.match(J(base(), { on: [row("People", { renderMs: 900 })] }).join("|"), /render\(\) takes 900 ms/);
+  assert.match(J(base(), { errs: ["boom"] }).join("|"), /page errors/);
+  const r3 = base(); r3.save.sameIdentity = false; assert.match(J(r3).join("|"), /lost its portrait identity/);
+});
+
 test("history: summaries compare by commit and report what appeared, resolved and changed", () => {
   const H = L("history"), mk = (by, qps) => ({ findings: by, perf: { qps, norm: qps }, strategies: {} });
   const d = H.diff(mk({ "a|x": { sev: "high", n: 1 }, "b|y": { sev: "low", n: 5 } }, 20), mk({ "b|y": { sev: "low", n: 5 }, "c|z": { sev: "medium", n: 1 } }, 15));

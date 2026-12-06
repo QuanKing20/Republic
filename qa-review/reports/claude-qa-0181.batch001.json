@@ -48,8 +48,10 @@
    "contextBlobs": [
     "888d4b98c62cd12f5a235b3920e3c257b38daa81"
    ],
-   "disposition": "reviewed-no-finding",
-   "evidence": "copies the game to a temp dir, removes its portrait directory there, optionally deletes files from the temp copy to simulate missing portraits, measures painted and drawn modes, then always closes the browser and deletes the temp directory in finally; findings set exit 1, crashes exit 3. Not executed by tests (needs Playwright). Read in full; no defect found."
+   "disposition": "improvement",
+   "evidence": "copies the game to a temp dir, removes its portrait directory there, optionally deletes files from the temp copy to simulate missing portraits, measures painted and drawn modes, then always closes the browser and deletes the temp directory in finally; findings set exit 1, crashes exit 3. Not executed by tests (needs Playwright). Read in full; no defect found.",
+   "status": "fixed",
+   "nextAction": "None: the verdict rules are now judge() with two new findings (no painted face on any screen; --missing removed files that no screen requested), so a run that measured nothing is no longer \"No limit broken\". tests/qa-lab.test.js drives every rule (batch 021)."
   },
   {
    "key": "731bf77f38a29aa398fbbb49303cc7b57f26428249d1384e04658185c0341d05",

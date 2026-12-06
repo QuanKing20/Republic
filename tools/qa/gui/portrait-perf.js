@@ -84,6 +84,27 @@ async function measureAll(page, tabs, label) {
   return rows;
 }
 
+/** turns the measurements into findings (and the per-screen table). Separate from main() so the rules can be tested without a browser. */
+function judge(rep, { on, off, tabs, errs, unexpected, gone }) {
+    for (const t of tabs) {
+      const a = on.find(r => r.tab === t), b = off.find(r => r.tab === t); rep.tabs[t] = { faces: a.faces, drawnFaces: b.svgFaces, renderPainted: +a.renderMs.toFixed(1), renderDrawn: +b.renderMs.toFixed(1), settlePainted: +a.settleMs.toFixed(0), settleDrawn: +b.settleMs.toFixed(0), broken: a.broken.length, scrollP95: a.scroll.p95 && +a.scroll.p95.toFixed(1), scrollP95Drawn: b.scroll.p95 && +b.scroll.p95.toFixed(1), heapMB: a.heapMB && +a.heapMB.toFixed(0) };
+      if (a.renderMs > LIMITS.renderMs) rep.findings.push(`${t}: render() takes ${a.renderMs.toFixed(0)} ms with painted portraits (limit ${LIMITS.renderMs})`);
+      if (a.settleMs > LIMITS.settleMs) rep.findings.push(`${t}: ${a.faces} faces need ${a.settleMs.toFixed(0)} ms to load and decode (limit ${LIMITS.settleMs})` + (a.stuck && a.stuck.length ? `; never loaded: ${a.stuck.join(" | ")}` : ""));
+      if (a.broken.length) rep.findings.push(`${t}: ${a.broken.length} broken portrait image(s), e.g. ${a.broken[0]}: a missing file must fall back to the drawn face`);
+    }
+    if (!rep.save.sameIdentity) rep.findings.push("a saved and reloaded career lost its portrait identity");
+    if (rep.save.faces < 1) rep.findings.push("no face drawn after loading a save");
+    if (isFinite(rep.quality.minSourcePerDisplayPx) && rep.quality.minSourcePerDisplayPx < 1) rep.findings.push(`portraits are upscaled: the smallest source is ${rep.quality.minSourcePerDisplayPx.toFixed(2)} source px per displayed px (below 1 looks soft)`);
+    if (rep.longTasks.worst > LIMITS.longTaskMs) rep.findings.push(`a main-thread task blocked the page for ${rep.longTasks.worst} ms`);
+    if (errs.length) rep.findings.push("page errors: " + rep.errors.join("; "));
+    if (unexpected.length) rep.findings.push(`${unexpected.length} image request(s) failed for files that were not removed: ${unexpected.slice(0, 3).join(", ")}`);
+    if (rep.recovery.failedLoads && !rep.recovery.fallbackSvgs) rep.findings.push(`${rep.recovery.failedLoads} image(s) failed to load and no drawn fallback appeared`);
+  // A run that measured nothing must not read as a pass: both of these used to end in "No limit broken".
+  if (!on.some(r => r.faces > 0)) rep.findings.push("no painted portrait was drawn on any screen: the library was not used (is index.js in the expected format?), so nothing was measured");
+  if (gone && !rep.requests.expectedMissing) rep.findings.push(`${rep.library.removed || 0} file(s) were removed but none was requested by any screen, so the missing-file fallback was not exercised (remove more files, or use --missing with a library the screens draw from)`);
+  return rep;
+}
+
 async function main(o = args(process.argv.slice(2))) {
   const { chromium } = require("playwright");
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "republic-pperf-")), tabs = o.tabs ? String(o.tabs).split(",") : TABS, browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
@@ -111,19 +132,7 @@ async function main(o = args(process.argv.slice(2))) {
     rep.longTasks = { n: lt.length, worst: Math.round(Math.max(0, ...lt)) }; rep.heapMB = heap && +heap.toFixed(0); rep.errors = [...new Set(errs)].slice(0, 10);
     // three kinds of evidence, kept apart: page errors (always a defect), failed requests (expected only for files this run deleted), and recoveries (images replaced by the drawn face)
     const unexpected = [...failed].filter(f => !removed.has(f)); rep.requests = { failed: failed.size, expectedMissing: [...failed].filter(f => removed.has(f)).length, unexpected: unexpected.slice(0, 5) }; rep.recovery = { failedLoads: on.reduce((a, r) => a + r.failedLoads, 0), fallbackSvgs: Math.max(0, ...on.map(r => r.fallbackSvgs)), connectedBroken: on.reduce((a, r) => a + r.broken.length, 0) };
-    for (const t of tabs) {
-      const a = on.find(r => r.tab === t), b = off.find(r => r.tab === t); rep.tabs[t] = { faces: a.faces, drawnFaces: b.svgFaces, renderPainted: +a.renderMs.toFixed(1), renderDrawn: +b.renderMs.toFixed(1), settlePainted: +a.settleMs.toFixed(0), settleDrawn: +b.settleMs.toFixed(0), broken: a.broken.length, scrollP95: a.scroll.p95 && +a.scroll.p95.toFixed(1), scrollP95Drawn: b.scroll.p95 && +b.scroll.p95.toFixed(1), heapMB: a.heapMB && +a.heapMB.toFixed(0) };
-      if (a.renderMs > LIMITS.renderMs) rep.findings.push(`${t}: render() takes ${a.renderMs.toFixed(0)} ms with painted portraits (limit ${LIMITS.renderMs})`);
-      if (a.settleMs > LIMITS.settleMs) rep.findings.push(`${t}: ${a.faces} faces need ${a.settleMs.toFixed(0)} ms to load and decode (limit ${LIMITS.settleMs})` + (a.stuck && a.stuck.length ? `; never loaded: ${a.stuck.join(" | ")}` : ""));
-      if (a.broken.length) rep.findings.push(`${t}: ${a.broken.length} broken portrait image(s), e.g. ${a.broken[0]}: a missing file must fall back to the drawn face`);
-    }
-    if (!rep.save.sameIdentity) rep.findings.push("a saved and reloaded career lost its portrait identity");
-    if (rep.save.faces < 1) rep.findings.push("no face drawn after loading a save");
-    if (isFinite(rep.quality.minSourcePerDisplayPx) && rep.quality.minSourcePerDisplayPx < 1) rep.findings.push(`portraits are upscaled: the smallest source is ${rep.quality.minSourcePerDisplayPx.toFixed(2)} source px per displayed px (below 1 looks soft)`);
-    if (rep.longTasks.worst > LIMITS.longTaskMs) rep.findings.push(`a main-thread task blocked the page for ${rep.longTasks.worst} ms`);
-    if (errs.length) rep.findings.push("page errors: " + rep.errors.join("; "));
-    if (unexpected.length) rep.findings.push(`${unexpected.length} image request(s) failed for files that were not removed: ${unexpected.slice(0, 3).join(", ")}`);
-    if (rep.recovery.failedLoads && !rep.recovery.fallbackSvgs) rep.findings.push(`${rep.recovery.failedLoads} image(s) failed to load and no drawn fallback appeared`);
+    judge(rep, { on, off, tabs, errs, unexpected, gone });
   } finally { await browser.close(); fs.rmSync(tmp, { recursive: true, force: true }); }
   return rep;
 }
@@ -135,5 +144,5 @@ function table(rep) {
   return L.join("\n");
 }
 
-module.exports = { main, table, args, LIMITS };
+module.exports = { main, table, args, LIMITS, judge };
 if (require.main === module) main().then(rep => { const o = args(process.argv.slice(2)); console.log(table(rep)); if (o.out) fs.writeFileSync(String(o.out), JSON.stringify(rep, null, 1)); process.exit(rep.findings.length ? 1 : 0); }).catch(e => { console.error(e); process.exit(3); });
