@@ -1,0 +1,2958 @@
+{
+  "revision": "d361c64c29588cbe3afbbb799d5d80b2bca3501f",
+  "rows": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Office",
+      "title": "Dana Whitfield",
+      "sharedScene": false,
+      "scalesHeading": false,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": null,
+      "titleFont": 43.2,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Stories",
+      "title": "The week’s stories",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 36,
+      "sceneHeight": 119,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "People",
+      "title": "People",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 36,
+      "sceneHeight": 119,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Elections",
+      "title": "Dana Whitfield for Ohio",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "campaign-hq",
+          "src": "assets/scenes/campaign-hq.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": "hq",
+      "titleFont": 41,
+      "sceneHeight": 172,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Legislature",
+      "title": "State House",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-chamber",
+          "src": "assets/scenes/legislative-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "chamber",
+      "titleFont": 36,
+      "sceneHeight": 119,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Draft",
+      "title": "Write the law",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "drafting-room",
+          "src": "assets/scenes/drafting-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "draft",
+      "titleFont": 36,
+      "sceneHeight": 139,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Laws",
+      "title": "Laws in force",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "law-library",
+          "src": "assets/scenes/law-library.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "laws",
+      "titleFont": 36,
+      "sceneHeight": 119,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Executive",
+      "title": "The executive branch",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        },
+        {
+          "scene": "governor-office",
+          "src": "assets/scenes/governor-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "office",
+      "titleFont": 36,
+      "sceneHeight": 166,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Courts",
+      "title": "U.S. Supreme Court",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "judicial-chamber",
+          "src": "assets/scenes/judicial-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 36,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Justice",
+      "title": "Ohio · justice system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 36,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "State",
+      "title": "The fifty states",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "national-atlas",
+          "src": "assets/scenes/national-atlas.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "nation",
+      "titleFont": 41,
+      "sceneHeight": 152,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Economy",
+      "title": "National economic outlook",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "economic-office",
+          "src": "assets/scenes/economic-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 36,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "Energy",
+      "title": "Ohio · electricity system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "power-grid",
+          "src": "assets/scenes/power-grid.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 36,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "News",
+      "title": "Newspapers and polls",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "news-room",
+          "src": "assets/scenes/news-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "press",
+      "titleFont": 41,
+      "sceneHeight": 152,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "text": 100,
+      "screen": "History",
+      "title": "Personal political record",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "archives",
+          "src": "assets/scenes/archives.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 36,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 72,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 47,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Office",
+      "title": "Dana Whitfield",
+      "sharedScene": false,
+      "scalesHeading": false,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": null,
+      "titleFont": 22,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Stories",
+      "title": "The week’s stories",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "People",
+      "title": "People",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Elections",
+      "title": "Dana Whitfield for Ohio",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "campaign-hq",
+          "src": "assets/scenes/campaign-hq.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": "hq",
+      "titleFont": 25,
+      "sceneHeight": 200,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Legislature",
+      "title": "State House",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-chamber",
+          "src": "assets/scenes/legislative-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "chamber",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Draft",
+      "title": "Write the law",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "drafting-room",
+          "src": "assets/scenes/drafting-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "draft",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Laws",
+      "title": "Laws in force",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "law-library",
+          "src": "assets/scenes/law-library.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "laws",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Executive",
+      "title": "The executive branch",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        },
+        {
+          "scene": "governor-office",
+          "src": "assets/scenes/governor-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "office",
+      "titleFont": 24,
+      "sceneHeight": 166,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Courts",
+      "title": "U.S. Supreme Court",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "judicial-chamber",
+          "src": "assets/scenes/judicial-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Justice",
+      "title": "Ohio · justice system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "State",
+      "title": "The fifty states",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "national-atlas",
+          "src": "assets/scenes/national-atlas.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "nation",
+      "titleFont": 25,
+      "sceneHeight": 178,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Economy",
+      "title": "National economic outlook",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "economic-office",
+          "src": "assets/scenes/economic-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "Energy",
+      "title": "Ohio · electricity system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "power-grid",
+          "src": "assets/scenes/power-grid.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "News",
+      "title": "Newspapers and polls",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "news-room",
+          "src": "assets/scenes/news-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "press",
+      "titleFont": 25,
+      "sceneHeight": 178,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "text": 100,
+      "screen": "History",
+      "title": "Personal political record",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "archives",
+          "src": "assets/scenes/archives.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 75,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 44,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Office",
+      "title": "Dana Whitfield",
+      "sharedScene": false,
+      "scalesHeading": false,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": null,
+      "titleFont": 60.48,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Stories",
+      "title": "The week’s stories",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 50.4,
+      "sceneHeight": 151,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "People",
+      "title": "People",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 50.4,
+      "sceneHeight": 151,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Elections",
+      "title": "Dana Whitfield for Ohio",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "campaign-hq",
+          "src": "assets/scenes/campaign-hq.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": "hq",
+      "titleFont": 57.4,
+      "sceneHeight": 173,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Legislature",
+      "title": "State House",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-chamber",
+          "src": "assets/scenes/legislative-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "chamber",
+      "titleFont": 50.4,
+      "sceneHeight": 151,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Draft",
+      "title": "Write the law",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "drafting-room",
+          "src": "assets/scenes/drafting-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "draft",
+      "titleFont": 50.4,
+      "sceneHeight": 179,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Laws",
+      "title": "Laws in force",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "law-library",
+          "src": "assets/scenes/law-library.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "laws",
+      "titleFont": 50.4,
+      "sceneHeight": 151,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Executive",
+      "title": "The executive branch",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        },
+        {
+          "scene": "governor-office",
+          "src": "assets/scenes/governor-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "office",
+      "titleFont": 50.4,
+      "sceneHeight": 166,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Courts",
+      "title": "U.S. Supreme Court",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "judicial-chamber",
+          "src": "assets/scenes/judicial-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 50.4,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Justice",
+      "title": "Ohio · justice system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 50.4,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "State",
+      "title": "The fifty states",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "national-atlas",
+          "src": "assets/scenes/national-atlas.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "nation",
+      "titleFont": 57.4,
+      "sceneHeight": 173,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Economy",
+      "title": "National economic outlook",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "economic-office",
+          "src": "assets/scenes/economic-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 50.4,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "Energy",
+      "title": "Ohio · electricity system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "power-grid",
+          "src": "assets/scenes/power-grid.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 50.4,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "News",
+      "title": "Newspapers and polls",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "news-room",
+          "src": "assets/scenes/news-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "press",
+      "titleFont": 57.4,
+      "sceneHeight": 173,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text140",
+      "width": 1440,
+      "height": 900,
+      "text": 140,
+      "screen": "History",
+      "title": "Personal political record",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "archives",
+          "src": "assets/scenes/archives.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 50.4,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 81,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 56,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 45,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Office",
+      "title": "Dana Whitfield",
+      "sharedScene": false,
+      "scalesHeading": false,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": null,
+      "titleFont": 22,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Stories",
+      "title": "The week’s stories",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 24,
+      "sceneHeight": 144,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "People",
+      "title": "People",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Elections",
+      "title": "Dana Whitfield for Ohio",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "campaign-hq",
+          "src": "assets/scenes/campaign-hq.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": "hq",
+      "titleFont": 25,
+      "sceneHeight": 293,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Legislature",
+      "title": "State House",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-chamber",
+          "src": "assets/scenes/legislative-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "chamber",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Draft",
+      "title": "Write the law",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "drafting-room",
+          "src": "assets/scenes/drafting-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "draft",
+      "titleFont": 24,
+      "sceneHeight": 138,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Laws",
+      "title": "Laws in force",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "law-library",
+          "src": "assets/scenes/law-library.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "laws",
+      "titleFont": 24,
+      "sceneHeight": 118,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Executive",
+      "title": "The executive branch",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        },
+        {
+          "scene": "governor-office",
+          "src": "assets/scenes/governor-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "office",
+      "titleFont": 24,
+      "sceneHeight": 166,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Courts",
+      "title": "U.S. Supreme Court",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "judicial-chamber",
+          "src": "assets/scenes/judicial-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Justice",
+      "title": "Ohio · justice system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "State",
+      "title": "The fifty states",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "national-atlas",
+          "src": "assets/scenes/national-atlas.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "nation",
+      "titleFont": 25,
+      "sceneHeight": 248,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Economy",
+      "title": "National economic outlook",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "economic-office",
+          "src": "assets/scenes/economic-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "Energy",
+      "title": "Ohio · electricity system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "power-grid",
+          "src": "assets/scenes/power-grid.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 51,
+      "documentOverflow": 51,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "News",
+      "title": "Newspapers and polls",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "news-room",
+          "src": "assets/scenes/news-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "press",
+      "titleFont": 25,
+      "sceneHeight": 276,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "narrow",
+      "width": 320,
+      "height": 844,
+      "text": 100,
+      "screen": "History",
+      "title": "Personal political record",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "archives",
+          "src": "assets/scenes/archives.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 24,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 162,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 92,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 73,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 55,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Office",
+      "title": "Dana Whitfield",
+      "sharedScene": false,
+      "scalesHeading": false,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": null,
+      "titleFont": 86.4,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Stories",
+      "title": "The week’s stories",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 72,
+      "sceneHeight": 199,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "People",
+      "title": "People",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "people",
+      "titleFont": 72,
+      "sceneHeight": 199,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Elections",
+      "title": "Dana Whitfield for Ohio",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "campaign-hq",
+          "src": "assets/scenes/campaign-hq.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": "assets/portraits/cast295b.webp",
+      "sceneKind": "hq",
+      "titleFont": 82,
+      "sceneHeight": 318,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Legislature",
+      "title": "State House",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-chamber",
+          "src": "assets/scenes/legislative-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "chamber",
+      "titleFont": 72,
+      "sceneHeight": 199,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Draft",
+      "title": "Write the law",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "drafting-room",
+          "src": "assets/scenes/drafting-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "draft",
+      "titleFont": 72,
+      "sceneHeight": 240,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Laws",
+      "title": "Laws in force",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "law-library",
+          "src": "assets/scenes/law-library.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "laws",
+      "titleFont": 72,
+      "sceneHeight": 199,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Executive",
+      "title": "The executive branch",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "legislative-office",
+          "src": "assets/scenes/legislative-office.webp",
+          "decoded": true
+        },
+        {
+          "scene": "governor-office",
+          "src": "assets/scenes/governor-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "office",
+      "titleFont": 72,
+      "sceneHeight": 199,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Courts",
+      "title": "U.S. Supreme Court",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "judicial-chamber",
+          "src": "assets/scenes/judicial-chamber.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 72,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Justice",
+      "title": "Ohio · justice system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 72,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "State",
+      "title": "The fifty states",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "national-atlas",
+          "src": "assets/scenes/national-atlas.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "nation",
+      "titleFont": 82,
+      "sceneHeight": 226,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Economy",
+      "title": "National economic outlook",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "economic-office",
+          "src": "assets/scenes/economic-office.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 72,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "Energy",
+      "title": "Ohio · electricity system",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "power-grid",
+          "src": "assets/scenes/power-grid.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 72,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "News",
+      "title": "Newspapers and polls",
+      "sharedScene": true,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "news-room",
+          "src": "assets/scenes/news-room.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": "press",
+      "titleFont": 82,
+      "sceneHeight": 226,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    },
+    {
+      "viewport": "text200",
+      "width": 1440,
+      "height": 900,
+      "text": 200,
+      "screen": "History",
+      "title": "Personal political record",
+      "sharedScene": false,
+      "scalesHeading": true,
+      "artwork": [
+        {
+          "scene": "archives",
+          "src": "assets/scenes/archives.webp",
+          "decoded": true
+        }
+      ],
+      "identityPortrait": null,
+      "sceneKind": null,
+      "titleFont": 72,
+      "sceneHeight": null,
+      "sceneOverflow": 0,
+      "commandClearance": 112,
+      "viewOverflow": 0,
+      "documentOverflow": 0,
+      "barOverflow": 0,
+      "barHeight": 94,
+      "barTargets": [
+        {
+          "label": "Advance a quarter",
+          "height": 69,
+          "outside": 0
+        },
+        {
+          "label": "Advance a year",
+          "height": 58,
+          "outside": 0
+        }
+      ]
+    }
+  ],
+  "quarterChecks": [
+    {
+      "viewport": "desktop",
+      "input": "keyboard",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "viewport": "mobile",
+      "input": "pointer",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "viewport": "text140",
+      "input": "keyboard",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "viewport": "narrow",
+      "input": "pointer",
+      "before": 0,
+      "after": 1
+    },
+    {
+      "viewport": "text200",
+      "input": "keyboard",
+      "before": 0,
+      "after": 1
+    }
+  ],
+  "pageErrors": []
+}
