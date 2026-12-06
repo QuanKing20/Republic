@@ -13,7 +13,7 @@ async function main(args){
  fs.mkdirSync(root,{recursive:true});
  if(cmd==="start"){
   const opts=args.length?args:["--steps=100"];const parsed=parse(opts);
-  if(parsed.selfTest||parsed.headed||parsed.replayLatest)throw Error("Background start only supports headless exploratory runs; use direct CLI for replay.");
+  if(parsed.selfTest||parsed.headed||parsed.replayLatest||parsed.benchmarkLatest)throw Error("Background start only supports headless exploratory runs; use direct CLI for replay.");
   requireExactRuntime(parsed.expectRevision);
   const lock=path.join(root,"starting.lock");
   const guard=fs.openSync(lock,"wx");
