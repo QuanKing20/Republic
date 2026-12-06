@@ -326,3 +326,13 @@ test("war powers: an AI President asks Congress only when the count is there, ot
   assert.equal(h.run("__s.d.vote"), undefined, "without the votes, no vote was forced");
   assert.equal(h.run("__s.d.wpd"), 1); assert.equal(h.run("__s.d.wp"), 1, "the deployment continues on Article II authority and oversight will follow");
 });
+
+// ---- macro transmission (Okun's law): see tools/sim-macro-irf.js and docs/research/sim-fiscal-fed-review.md section 8
+test("a 4-point output-gap shock raises unemployment about 1.5 points and takes real GDP about as far below its path as the gap says", () => {
+  const run = shock => { const g = fresh(31 + 0, "OH"); for (let q = 0; q < 12; q++) g.run("tick(1);if(G.en)G.en.seen=1"); if (shock) g.run(`G.n.gap-=${shock}`);
+    const s = []; for (let q = 0; q < 12; q++) { g.run("tick(1);if(G.en)G.en.seen=1"); s.push(g.run("({u:G.n.u,y:G.n.rgdp,gap:G.n.gap})")); } return s; };
+  const a = run(0), b = run(4), du = b.map((x, i) => x.u - a[i].u), dy = b.map((x, i) => (x.y / a[i].y - 1) * 100);
+  const peakU = Math.max(...du), troughY = Math.min(...dy);
+  assert.ok(peakU > .8 && peakU < 3, `unemployment peaks ${peakU.toFixed(2)} points above the control (Okun: about 0.5 per point of gap)`);
+  assert.ok(troughY < -1.2 && troughY > -5, `real GDP troughs ${troughY.toFixed(2)}% below the control`);
+});

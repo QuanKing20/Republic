@@ -33,6 +33,8 @@ function ecInit(s){const raw=IND.map((r,i)=>{let e=r[2];if(MIXT[r[0]]&&MIXT[r[0]
  s.ec.edu0=s.ec.dm.edu;s.ls=.48;s.cf=1;s.fg={};s.fg0={};const R={edu:.25,hlt:.9,inf:.5,wel:.7,hou:1.0};for(const k in CATS){s.fg0[k]=s.sp[k]*R[k];s.fg[k]=s.fg0[k]}
  s.ftx={...FED_RATE0};s.fx={cost:0,adm:0,rev:0};s.cmw=0;{const sp0=Object.values(s.sp).reduce((a,b)=>a+b,0);s.oth=Math.max(.02*rev(s),.985*rev(s)-sp0);s.spb0=sp0+s.oth}return s.ec}
 // default national context for projections and tests: a neutral economy
+// Transmission of the national output gap into industry demand. Calibrated by impulse response (tools/sim-macro-irf.js, docs/research/sim-fiscal-fed-review.md section 8): a 4-point negative gap must raise unemployment by about 1.5 points at the peak and take real GDP about as far below its path as the gap says (Okun's law, roughly 0.5 points of unemployment per point of output gap). The earlier value 2.2 produced 0.4 and 0.6.
+const OKUNK=6;
 const NATD=()=>({gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mr:6.5,cr:1,tf:0,rt:.6,ex:1,pr:0,sk:0,tp:.5});
 // ------------------------------------------------------------------------------------------------------------
 function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NATD(),...n},cw=X.cw||s.cmw||0,sdn=G&&G.ex&&G.ex.sd,sdF=sdn&&sdn.l=="F",sdS=sdn&&sdn.l=="S"&&G.home==s.id,R={};
@@ -53,7 +55,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  const stress=cl(Math.max(0,N.mr-6.5)/3+Math.max(0,ec.dsr-.2),0,2),dgap=N.gap/100,Cdev=ec.cons/(ec.prod*s.ls/.48)-1,T=N.tf/100,tcorp=(s.tx.corp-6)/100+(s.ftx.corp-FED_RATE0.corp)/100*.45;
  const ulc=(s.w/ec.w0)/(ec.prod*ec.cpi),spend=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)/s.spb0*(s.w/ec.w0)/(ec.cpi*ec.prod);let Dem=0,Ehi=0,INV=0;
  for(let i=0;i<ec.ind.length;i++){const z=ec.ind[i],r=IND[i],wi=s.w*r[3],mwr=(s.mw)/(wi*1000/2080*.8),mwp=r[7]*Math.max(0,mwr-.4)*Em,k=r[0];
-  let dT=1+r[5]*dgap*2.2+r[11]*Cdev*.5-mwp-r[6]*.07*stress*(k=="fin"?-.3:1)-r[6]*.4*Math.max(0,1-N.cr)-1.6*(ulc-1)+2*(1-(ec.Dn||1))-r[9]*.5*T*N.rt-r[11]*.2*T+r[10]*.35*T;
+  let dT=1+r[5]*dgap*OKUNK+r[11]*Cdev*.5-mwp-r[6]*.07*stress*(k=="fin"?-.3:1)-r[6]*.4*Math.max(0,1-N.cr)-1.6*(ulc-1)+2*(1-(ec.Dn||1))-r[9]*.5*T*N.rt-r[11]*.2*T+r[10]*.35*T;
   if(k=="gov")dT=1+.9*(spend-1)-(sdS?.3:0)-(sdF?.3:0);
   if(k=="hed")dT=1+.18*(E("hlt")-1)+.1*(E("edu")-1)+r[5]*dgap*.8+.4*(spend-1);
   if(k=="con")dT=Math.max(.4,dT+.8*(hs.bd/1.1-1)+.5*(E("inf")-1));
