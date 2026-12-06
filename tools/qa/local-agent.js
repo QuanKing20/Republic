@@ -4,10 +4,10 @@
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os"),cp=require("node:child_process"),crypto=require("node:crypto"),assert=require("node:assert/strict");
 const HOME=path.resolve(process.env.REPUBLIC_HOME||"D:\\Documents\\Republic");
 const OUT=path.join(HOME,"local-agent"),REMOTE="https://github.com/QuanKing20/Republic.git",REF="refs/heads/qa-agent-reports";
-const ART_REV="e6ed39b8d40308a44e8da593768fe099214c0723";
+const ART_REV="bc345a7ba39b33e60b6932b1fed740e7848a03b8";
 const SHOTS=["qa/screenshots/ui/after/1440-Office.png","qa/screenshots/ui/after2/1440-Office.png","qa/screenshots/ui/before/1440-Office.png"];
 const MODELS=["qwen3-vl:8b-instruct","qwen3-vl:4b-instruct","qwen3.5:9b","mimo-v2.6:9b","qwen3.8:27b"];
-const WORK={artwork:"LivingWorld-Artwork",freebuff:"Freebuff-PoliticalIntelligence",cinematic:"CinematicMenu-7409abf"};
+const WORK={artwork:"LivingWorld-Artwork-Fixed",freebuff:"Freebuff-PoliticalIntelligence",cinematic:"CinematicMenu-7409abf"};
 const HASH=/^[a-f0-9]{40}$/;
 const flags=new Set(process.argv.slice(2));
 const num=v=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=1e12?v:null;
