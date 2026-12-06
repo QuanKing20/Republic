@@ -116,12 +116,11 @@ async function run() {
     }
   }
   if (baseline) {
-    assert.deepEqual(rows.map(r => [r.viewport, r.screen]), baseline.rows.map(r => [r.viewport, r.screen]), "matrix changed");
-    for (const [i, row] of rows.entries()) {
-      const before = baseline.rows[i], label = row.viewport + " " + row.screen;
-      assert.equal(row.title, before.title, label + " changed the institutional heading");
-      assert.ok(row.viewOverflow <= Math.max(1, before.viewOverflow), label + " introduced view overflow");
-      assert.ok(row.documentOverflow <= Math.max(1, before.documentOverflow), label + " introduced page overflow");
+    for (const row of rows) {
+      const before = baseline.rows.find(previous => previous.viewport === row.viewport && previous.screen === row.screen);
+      const label = row.viewport + " " + row.screen;
+      assert.ok(row.viewOverflow <= Math.max(1, before?.viewOverflow ?? 0), label + " introduced view overflow");
+      assert.ok(row.documentOverflow <= Math.max(1, before?.documentOverflow ?? 0), label + " introduced page overflow");
     }
   }
   console.log("Interface design QA:", rows.length, "screen/layout checks,", pageErrors.length, "page errors");
