@@ -923,9 +923,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
   --clarity-edge:#515963;
   --clarity-text:#f4f5f7;
   --clarity-muted:#c0c7d0;
-  --clarity-control:#21686a;
-  --clarity-control-hover:#195759;
-  --clarity-control-edge:#83d4ca;
+  --clarity-control:#39434e;
+  --clarity-action:#c8d2df;
+  --clarity-action-ink:#1b2634;
+  --clarity-control-hover:#485565;
+  --clarity-control-edge:#9aabbf;
   --clarity-focus:#f5dd97;
   --clarity-primary:#f0cb78;
   --clarity-primary-ink:#211a10;
@@ -943,8 +945,8 @@ body:before{background:none}
 .shell .brand{border-bottom-color:#414852}
 .shell .rail .nv{background:none;color:#c4cbd4;box-shadow:none;border-left-color:transparent}
 .shell .rail .nv:hover:not(.on){background:#282d34;color:#fff}
-.shell .rail .nv.on{background:#214846;color:#e6fff8;border-left-color:#8de0cc;box-shadow:inset 0 0 0 1px #5aa79d;font-weight:700}
-.shell .rail .nv.on .ic{color:#a5f1df}
+.shell .rail .nv.on{background:#343d49;color:#f4f5f7;border-left-color:#f0cb78;box-shadow:inset 0 0 0 1px #8190a2;font-weight:700}
+.shell .rail .nv.on .ic{color:#f0cb78}
 .shell .top.dossier-ribbon{background:#191c22;border-bottom:1px solid #59606a;box-shadow:0 4px 16px #0005}
 .shell .dossier-metric{border-left-color:#545c65;box-shadow:none}
 .shell .dossier-label{color:#bbc5d0}
@@ -958,7 +960,7 @@ body:before{background:none}
 .shell .view{--workspace-accent:#d4b68a}
 .shell .view[data-screen="Office"]{--workspace-accent:#c9b8ef}
 .shell .view[data-screen="People"],.shell .view[data-screen="Stories"]{--workspace-accent:#e4b5be}
-.shell .view[data-screen="Elections"],.shell .view[data-screen="Campaign"]{--workspace-accent:#89ddcd}
+.shell .view[data-screen="Elections"],.shell .view[data-screen="Campaign"]{--workspace-accent:#b8cfdf}
 .shell .view[data-screen="Nation"],.shell .view[data-screen="Economy"],.shell .view[data-screen="Energy"]{--workspace-accent:#b4d7a3}
 .shell .view[data-screen="Legislature"],.shell .view[data-screen="Draft"],.shell .view[data-screen="Laws"]{--workspace-accent:#bfc8f5}
 .shell .view[data-screen="Executive"],.shell .view[data-screen="Courts"],.shell .view[data-screen="Justice"]{--workspace-accent:#e4c597}
@@ -975,37 +977,37 @@ body:before{background:none}
   letter-spacing:.075em;padding-bottom:9px;border-bottom:1px solid #4b515a
 }
 .shell .view .c .m,.shell .view .c small.m{color:var(--clarity-muted)}
-/* Filled secondary action buttons, with readable borders even before hover.
+/* Neutral secondary action buttons, with readable borders even before hover.
    Scope away from party colors, navigation, inline links and special states. */
 .shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv),
 .shell .cmd button.s:not(:disabled):not(.on),
 .shell .dossier-guide button.s:not(:disabled){
-  color:#f9fffe;background:var(--clarity-control);
+  color:#f4f5f7;background:var(--clarity-control);
   border:1px solid var(--clarity-control-edge);
   box-shadow:0 2px 3px #0005;font-weight:650;cursor:pointer
 }
 .shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):hover,
 .shell .cmd button.s:not(:disabled):not(.on):hover,
 .shell .dossier-guide button.s:not(:disabled):hover{
-  background:var(--clarity-control-hover);color:#fff;border-color:#bcfff2;filter:none;box-shadow:0 3px 6px #0007
+  background:var(--clarity-control-hover);color:#fff;border-color:#e0e6ee;filter:none;box-shadow:0 3px 6px #0007
 }
 .shell .view button.s:not(:disabled):active{box-shadow:inset 0 2px 4px #0007}
-.shell .view button.lnk:not(:disabled){color:#a8e4da;text-decoration:underline;text-underline-offset:3px}
+.shell .view button.lnk:not(:disabled){color:#cad8eb;text-decoration:underline;text-underline-offset:3px}
 .shell .view button:disabled{background:#272a30!important;color:#a9afb9!important;border-color:#60646a!important;box-shadow:none!important;cursor:not-allowed}
 .shell .view button.s.on:not(:disabled),.shell .view .subnav button.on:not(:disabled){background:#f0cb78;color:#211a10;border-color:#ffe3a0;box-shadow:inset 0 -3px #8d6a24;font-weight:750}
 .shell .view select{background-color:#303740;border-color:#929ca8;color:#f4f5f7}
 .shell .view input:not([type=range]):not([type=checkbox]):not([type=radio]),.shell .view textarea{border-color:#818b97}
 .shell .view .phase{background:#191c21;border-color:#626b75}
 .shell .view .phase span{background:#292d34;color:#cbd2db;border-right-color:#626b75}
-.shell .view .phase span.on{background:#1e504a;color:#e8fff9;box-shadow:inset 0 -3px #93e3d0;font-weight:750}
+.shell .view .phase span.on{background:#424c5c;color:#f4f5f7;box-shadow:inset 0 -3px #f0cb78;font-weight:750}
 .shell .view .phase span.dn{color:#b4dfae}
-.shell .view .career-brief{border:1px solid #70837b;background:#24272d;box-shadow:0 5px 16px #0004}
-.shell .view .career-brief-head{background:#203b38;border-bottom:1px solid #6e9a90}
-.shell .view .career-brief-head h3{color:#f4fff9}
-.shell .view .career-brief-head .command-kicker{color:#a8ebd9}
-.shell .view .career-brief-head p{color:#d7e8e3}
-.shell .view .career-brief-stat b{color:#f4fff9}
-.shell .view .career-brief-stat small{color:#d7e8e3}
+.shell .view .career-brief{border:1px solid #77717a;background:#24272d;box-shadow:0 5px 16px #0004}
+.shell .view .career-brief-head{background:#34313a;border-bottom:1px solid #716875}
+.shell .view .career-brief-head h3{color:#f3f5f8}
+.shell .view .career-brief-head .command-kicker{color:#e5cda4}
+.shell .view .career-brief-head p{color:#d9d6dc}
+.shell .view .career-brief-stat b{color:#f3f5f8}
+.shell .view .career-brief-stat small{color:#d9d6dc}
 .shell .view .career-task{border-bottom-color:#515963}
 .shell .view .career-task b{color:#f4f5f7}
 .shell .view .career-task small{color:#c0c7d0}
@@ -1026,3 +1028,18 @@ body:before{background:none}
   .shell .view .career-task button{min-height:44px}
   .shell .view .career-task>div{min-width:0;overflow-wrap:anywhere}
 }
+
+/* Review feedback: action hierarchy, not a uniform colored button wall.
+   Campaign action tiles are compact, consistent and visually separate from prose.
+   Review/inspection remains an outlined utility rather than a commitment. */
+.shell .view .career-tasks{gap:10px;padding:12px 14px 14px}
+.shell .view .career-task{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px;background:#303640;border:1px solid #626c79;border-radius:7px;padding:12px;min-width:0}
+.shell .view .career-task>div{min-width:0}
+.shell .view .career-task b{font-size:14px;line-height:1.35}
+.shell .view .career-task small{line-height:1.5}
+.shell .view .career-task button.s{max-width:none;width:100%;min-height:40px;white-space:normal;line-height:1.3}
+.shell .view .career-task button.s[data-action-kind="commit"]:not(:disabled){background:var(--clarity-action);color:var(--clarity-action-ink);border-color:#e0e6ee;box-shadow:0 2px 0 #12171d;font-weight:700}
+.shell .view .career-task button.s[data-action-kind="commit"]:not(:disabled):hover{background:#e0e6ee;color:var(--clarity-action-ink);border-color:#fff}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled){background:#303640;color:#f4f5f7;border:1px solid #b8c7d8;box-shadow:none}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled):hover{background:#485565;color:#fff;border-color:#e0e6ee}
+@media(max-width:760px){.shell .view .career-tasks{grid-template-columns:minmax(0,1fr)}.shell .view .career-task{padding:11px}.shell .view .career-task button.s{min-height:44px}}
