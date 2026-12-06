@@ -194,6 +194,11 @@ async function portraitProof(page,screenshot,selector){
    await page.evaluate(()=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;enTimer=()=>{};render()});
    // Controlled economic subviews: separate, unscaled debt and deficit with real values.
    await page.evaluate(()=>{tab="Economy";ESUB="ov";render()});
+   const initialFiscal=await page.evaluate(()=>(G.n.hist||[]).length);
+   assert.equal(await page.locator(".fiscal-chart").count(),2);
+   if(initialFiscal<2)assert.equal(await page.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),0,"No fabricated trend at career start");
+   const fiscalHistory=await page.evaluate(()=>{for(let i=0;i<3&&(G.n.hist||[]).length<2;i++)tick(1);G.mm=[];if(G.en)G.en.seen=1;tab="Economy";ESUB="ov";render();return (G.n.hist||[]).filter(row=>Number.isFinite(row[7])&&Number.isFinite(row[8])).length});
+   assert.ok(fiscalHistory>=2,"Real quarterly fiscal history required for trend test");
    const econBefore=await page.evaluate(()=>saveText());
    const econViews=[];
    for(const [key,label] of [["ov","The nation"],["st","Your state"],["fed","Federal budget"]]){
@@ -206,7 +211,7 @@ async function portraitProof(page,screenshot,selector){
     await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);
     await page.screenshot({path:path.join(out,width+"-economy-"+key+".png")});econViews.push(key);
    }
-   report.push({width,case:"economic-subviews",views:econViews,unscaledFiscalCharts:true});
+   report.push({width,case:"economic-subviews",views:econViews,initialFiscal,fiscalHistory,unscaledFiscalCharts:true});
    // All institutional subviews are real controls, not just top-level screenshots.
    for(const [screen,selector,labels] of [["Energy","[aria-label='Energy report']",["Your grid","The nation","Policy"]],["Justice","[aria-label='Justice report']",["Your state","Compare states"]],["Courts","[aria-label='Judicial report']",["Federal courts","Ohio courts"]],["History","[aria-label='Historical record']",["Your career","The world"]]]){
     await page.evaluate(t=>{tab=t;render()},screen);
