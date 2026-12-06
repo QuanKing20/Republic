@@ -60,7 +60,7 @@ async function portraitProof(page,screenshot,selector){
     const expectedMetrics=await page.evaluate(holdsOffice=>({
      [holdsOffice?"appr":"nid"]:(holdsOffice?appr():Math.round(pwNid()))+"%",
      slots:G.cap+" / "+slotMax(),
-     ...(holdsOffice?{bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0)}:{org:String(G.me.oo?.org||0),allies:String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length)}),
+     ...(holdsOffice?{bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0)}:{org:String(Math.round((G.me.oo?.org||0)*100)/100),allies:String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length)}),
      funds:"$"+Math.round(G.cash)+"k"
     }),office>=0);
     assert.equal(ribbon.metrics.length,5);
@@ -121,6 +121,14 @@ async function portraitProof(page,screenshot,selector){
    assert.equal(await page.evaluate(()=>tab),"Stories");
    assert.equal(await page.evaluate(()=>saveText()),afterPetitionSave,"Career navigation must not alter the save");
    report.push({width,case:"office-career-actions",beforePetition,afterPetition,roadmap:true,navigationSaveUnchanged:true});
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Dana Whitfield",start:"organizer",se:"comp",pri:["edu","hlt"]});G.intro=0;for(let q=0;q<6;q++)tick(1);G.en=null;tab="Office";render()});
+   const volunteers=await page.locator('.dossier-org .dossier-value').evaluate(e=>({
+    value:e.textContent,raw:G.me.oo.org,within:e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1
+   }));
+   assert.ok(volunteers.within,"Volunteer organization value must fit its ribbon cell");
+   assert.match(volunteers.value,/^\d+(?:\.\d{1,2})?$/);
+   assert.ok(Math.abs(Number(volunteers.value)-volunteers.raw)<=0.0051,"Volunteer organization should reflect live state");
+   report.push({width,case:"organizer-ribbon",value:volunteers.value,within:volunteers.within});
    // Controlled presentation review of the owner-prioritized legacy screens.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render();scrollTo(0,0)});
    const beforeStories=await page.evaluate(()=>saveText());
