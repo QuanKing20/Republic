@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:51:22.822Z",
+  "observedAt": "2026-12-06T11:55:47.546Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3945
+    "freeMiB": 4022
   },
-  "diskFreeMiB": 1263201,
+  "diskFreeMiB": 1263169,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1260,
+      "usedMiB": 1171,
       "utilizationPercent": 0
     }
   ],
@@ -113,7 +113,12 @@
     }
   },
   "artwork": {
-    "state": "unavailable"
+    "state": "available",
+    "revision": "bc345a7ba39b33e60b6932b1fed740e7848a03b8",
+    "missing": 11,
+    "accepted": 10,
+    "held": 1,
+    "integrated": 0
   },
   "repair": null,
   "artPlan": null,
@@ -140,19 +145,20 @@
     {
       "id": "local-1796557882789",
       "action": "artwork-batch",
-      "state": "running",
-      "error": null
+      "state": "failed",
+      "error": "verification-failed"
     }
   ],
-  "lastResult": null,
+  "lastResult": {
+    "state": "failed",
+    "error": "verification-failed"
+  },
   "remote": {
     "state": "available",
     "request": null
   },
   "artworkReadiness": {
-    "ready": false,
-    "issues": [
-      "artwork-lock"
-    ]
+    "ready": true,
+    "issues": []
   }
 }
