@@ -24,7 +24,7 @@ function grTick(){if(!grCit())return;const g=grS(),q=G.n.q,o=oo(),st=ooStand(),o
  if(!open("gra")&&(g.ev.gra||0)<4&&(!g.ev.gra||q-(g.gend||0)>=2)){const t=STY.gra.mk();if(t){g.ev.gra=(g.ev.gra||0)+1;sxAsk(t,0)}}
  if(q>=3&&(st.al>=1||o.org>=5))go("grb");
  if(q>=4&&(Math.round(G.me.nid||fame())>=14))go("grc");
- if(q>=2&&G.run!="seat"&&filingSoon()&&grSigNeed()>0)go("grd");
+ if(q>=2&&G.run!="seat"&&filingSoon()&&grSigNeed()>(g.sig||0))go("grd");
  const C=G.camp;if(C&&!C.dead&&inRace(C)&&G.run=="seat"){if(!g.ev["gre"+C.yr]&&!open("gre")&&C.ph=="gen"){g.ev["gre"+C.yr]=1;const t=STY.gre.mk();if(t)sxAsk(t,0)}
   if(!g.ev["grf"+C.yr]&&!open("grf")){g.ev["grf"+C.yr]=1;const t=STY.grf.mk();if(t)sxAsk(t,0)}}}
 // quarters left before the filing deadline (the end of the first quarter of the election year); null when no window is open
@@ -94,7 +94,7 @@ STY.grc={gap:0,once:0,title:s=>"Opposition research",scan:()=>[],
 STY.grd={gap:0,once:0,title:s=>"Petition drive",scan:()=>[],
  mk(){const t=sxMake("grd",G.home,{},{},`In ${sn(G.home)}, a first-time candidate qualifies with ${balText()}, collected from voters in the district. The filing period closes at the end of the first quarter of the election year.`);t.t="Gathering signatures";sxLog(t,`${grSigNeed()} signatures required`);return t},
  urgent:()=>false,
- step(s){const g=grS();s.stg=(s.stg||0)+1;if(G.run=="seat")sxEnd(s,"You filed with your signatures.");else if(!filingOpen())sxEnd(s,"The filing period closed.")},
+ step(s){const g=grS();s.stg=(s.stg||0)+1;if(G.run=="seat"){g.ev.grd=1;sxEnd(s,"You filed with your signatures.")}else if(!filingOpen()){/* a closed drive must not be the last one: a citizen still needs the signatures in a later cycle */g.ev.grd=0;sxEnd(s,"The filing period closed.")}},
  ask(s){const g=grS(),o=oo(),need=grSigNeed();return{t:"Gathering signatures",body:`You have ${Math.round(g.sig||0)} of the ${need} valid signatures you need. Volunteers bring in more each quarter.${g.sig>=need?" You have enough to file. A cushion protects you from challenges to invalid names.":""}`,why:"A first-time candidate must collect signatures to reach the ballot. Doing it yourself builds name recognition and organization; hiring a petition firm is faster but voters notice paid circulators. Roughly one name in five is invalid, so a cushion matters.",dl:2,opts:[
   {id:"walk",l:"Collect signatures door to door (1 slot)"},{id:"vol",l:"Put your volunteers on petitions (1 slot)",lock:sxLock(o.org>=4,"you need a volunteer organization of at least 4")},{id:"firm",l:"Hire a petition firm ($6k)",lock:sxLock(G.cash>=6,"you need $6k in campaign funds")},{id:"ign",l:"Come back to it"}]}},
  act(s,oid){const g=grS(),o=oo();

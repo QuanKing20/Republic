@@ -459,3 +459,14 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
   draft at q399 (a later run on a busier machine: 17.3–27.3 ms, median 19.7). Chrome 158, 200 quarters: 26.6 ms to painted on the one cold analysis of a new career, 9.5–11.6 ms
   warm (slowest single run 24 ms). A baseline cache hit is 0.66 ms, so trimming the two unused baseline lookups would
   save ~1.3 ms — rejected as sub-frame. `tools/perf-proj.js` now prints this timing beside the projection phases.
+
+## Session note (Freebuff, citizen path investigation, 2026-12-05)
+The 200-action local vision playtest finished at q83 as a private citizen. Its trace (`%LOCALAPPDATA%\Republic\local-qa\run-R8Xkbi`) shows it did reach the ballot: four petition drives at q0, then "File as a candidate" (q0, q3, q7, ...). It lost every primary for twenty years because it answered **0** story decisions in 200 actions and campaigned in only one quarter (q44: 4 town halls, 2 debate sessions). 130 of its 200 actions were "Advance a quarter", and twice it opened the "Not running" card and confirmed it, setting aside the campaign it had just filed without noticing.
+The game itself is winnable from that start: `tests/grassroots.test.js` ("a full natural career...", seed 8) wins the seat inside 18 quarters with a real campaign. Measured balance finding for the gameplay owner (not changed): the citizen start hands the seat to an incumbent of the player's own party, so the first race is always a same-party primary; at viability 50-56 ("Credible challenger") the projected primary vote was 24-30%, because incumbency and name recognition dominate `pScore`.
+Fixed (interface and one dead end, no model change):
+- the declared-candidate card has "Open the campaign", which scrolls to the campaign tools, instead of pointing at "below";
+- the sit-out card becomes "Withdraw from the race" while a campaign is live; its confirmation names the campaign being set aside and that signatures or a fee are not returned; the button reads "Withdraw and sit out";
+- the race section states when the first contest is a primary against your own party's incumbent;
+- the citizen front page no longer says "Nothing is waiting" while a story decision is live;
+- the petition-drive story is offered again in a later cycle if it closed without a filing (`g.ev.grd` used to block it forever), and is skipped when the signatures are already in hand.
+Tests: 4 new in `tests/grassroots.test.js`, each able to fail; `npm test` 770/770; `node tools/audit-m16.js` clean at three sizes.
