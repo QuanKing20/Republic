@@ -1,0 +1,153 @@
+"""Republic cloud result collector: read-only Kaggle commands, local artifact archive,
+sanitized public GitHub diagnostics. Never submits jobs or reads token files.
+Run with the existing Kaggle virtual environment's Python.
+"""
+import argparse, datetime as dt, hashlib, json, os, re, subprocess, tempfile, zipfile
+from pathlib import Path
+
+HOME=Path(r"D:\Documents\Republic")
+REMOTE="https://github.com/QuanKing20/Republic.git"
+REF="refs/heads/qa-cloud-reports"
+REPORT="kaggle/collector.json"
+JOBS=[("office-art-v1","dquannking/republic-office-art-v1",1,"republic-office-art-results.zip","kaggle-office-art-v1"),
+      ("sdxl-pilot","dquannking/republic-sdxl-pilot",1,"republic-pilot-results.zip","kaggle-sdxl-pilot")]
+TASKS=[("republic-office-reasoning-v1",["gemini-3.8-flash"],"republic-office-reasoning-v1",12),
+       ("republic-office-source-trace-v2",["gemini-3.8-flash","gpt-6.2-astra","claude-opus-5-5-default"],"republic-office-source-trace-v2",16)]
+STATE=re.compile(r"KernelWorkerStatus\.([A-Z_]+)")
+HEX=re.compile(r"^[0-9a-f]{64}$")
+ART=re.compile(r"^(?:citizen-office|campaign-hq|legislative-office|governor-office|president-office|former-office)-[1-4]\.webp$")
+PILOT=re.compile(r"^(?:gpu[01]-baseline-\d+|pilot-[abc]-\d+(?:-anchor|-\d+)?)\.png$")
+def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
+def run(args,timeout=45,cwd=None,env=None):
+    try:
+        r=subprocess.run([str(a) for a in args],capture_output=True,text=True,encoding="utf-8",errors="replace",timeout=timeout,cwd=cwd,env=env)
+        return r.returncode,r.stdout+"\n"+r.stderr
+    except (OSError,subprocess.TimeoutExpired):return -1,""
+def cli(*args,timeout=45):return run([HOME/"OwnerTools"/"kaggle-env"/"Scripts"/"kaggle.exe",*args],timeout)
+def write(p,obj):
+    p.parent.mkdir(parents=True,exist_ok=True)
+    t=p.with_suffix(".tmp");t.write_text(json.dumps(obj,indent=2,allow_nan=False)+"\n",encoding="utf-8");t.replace(p)
+def read(p):
+    try:return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError,ValueError):return None
+def num(v):return v if type(v) in (int,float) and 0<=v<=1e12 else None
+def sha(p):
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for b in iter(lambda:f.read(1048576),b""):h.update(b)
+    return h.hexdigest()
+def status(s):
+    m=STATE.search(s)
+    return m[1].lower() if m else "unavailable"
+def quota(s):
+    out={}
+    for l in s.splitlines():
+        m=re.match(r"^\s*(GPU|TPU|Daily|Monthly)\s+\$?([\d.]+)h?\s+\$?([\d.]+)h?\s+\$?([\d.]+)h?(?:\s+(\d{4}-\d\d-\d\dT[\d:.+Z-]+))?",l)
+        if m:out[m[1].lower()]={"used":float(m[2]),"remaining":float(m[3]),"total":float(m[4]),"refreshAt":m[5]}
+    return out
+def score(s,kind,total):
+    for line in reversed(s.splitlines()):
+        try:j=json.loads(line.strip())
+        except ValueError:continue
+        if not isinstance(j,dict) or j.get("kind")!=kind or j.get("total")!=total:continue
+        n=j.get("correct");cases=j.get("cases")
+        if type(n) is not int or not 0<=n<=total:continue
+        if not isinstance(cases,dict) or set(cases)!={f"{i:02}" for i in range(1,total+1)} or any(type(v)is not bool for v in cases.values()) or sum(cases.values())!=n:continue
+        return {"correct":n,"total":total,"cases":cases,"formatValid":True}
+    return None
+def validate_archive(archive,dest,kind):
+    # Do not extract arbitrary paths or publish raw logs. Fixed names, bounds, image hashes.
+    if archive.stat().st_size>200*1024**2:raise ValueError("archive size")
+    with zipfile.ZipFile(archive) as z:
+        infos=z.infolist()
+        if len(infos)>100 or sum(i.file_size for i in infos)>300*1024**2:raise ValueError("archive limits")
+        if len({i.filename for i in infos})!=len(infos):raise ValueError("duplicate archive names")
+        r=json.loads(z.read("report.json"))
+        if r.get("kind")!=kind or r.get("state")!="complete":raise ValueError("not completed")
+        rows=[x for w in r.get("workers",[]) for x in w.get("images",[])]
+        expected=24 if kind=="kaggle-office-art-v1" else 33
+        if len(rows)!=expected:raise ValueError("image count")
+        pattern=ART if kind=="kaggle-office-art-v1" else PILOT
+        names=set();hashes=set()
+        for x in rows:
+            name=x.get("file","");digest=x.get("sha256","")
+            if not pattern.fullmatch(name) or not HEX.fullmatch(digest) or name in names:raise ValueError("invalid manifest")
+            data=z.read(name)
+            if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("hash mismatch")
+            (dest/name).write_bytes(data);names.add(name);hashes.add(digest)
+        if "contact-sheet.jpg" in z.namelist():(dest/"contact-sheet.jpg").write_bytes(z.read("contact-sheet.jpg"))
+        (dest/"report.json").write_bytes(z.read("report.json"))
+    return {"candidates":len(names),"uniqueHashes":len(hashes),"gpuCount":num(r.get("gpuCount")),"wallSeconds":num(r.get("totalWallSeconds")),"medianSeconds":num(r.get("perImageMedianSeconds")),"width":num(r.get("width")),"height":num(r.get("height")),"archiveSha256":sha(archive),"integrity":"verified","visualReview":"pending"}
+def collect():
+    root=HOME/"KaggleResults"/"AutoCollector";root.mkdir(parents=True,exist_ok=True)
+    out={"schema":1,"kind":"republic-kaggle-collector","observedAt":now(),"jobs":{},"benchmarks":{},"quota":{}}
+    for args in [("quota",),("benchmarks","quota")]:
+        rc,s=cli(*args)
+        if rc==0:out["quota"].update(quota(s))
+    for label,kernel,version,filename,kind in JOBS:
+        rc,s=cli("kernels","status",kernel)
+        item={"version":version,"status":status(s) if rc==0 else "unavailable"}
+        dest=root/label/f"v{version}";dest.mkdir(parents=True,exist_ok=True)
+        cached=read(dest/"verified.json")
+        if cached and cached.get("integrity")=="verified":item["artifact"]=cached
+        elif item["status"]=="complete":
+            try:
+                with tempfile.TemporaryDirectory(dir=root) as t:
+                    rc,_=cli("kernels","output",f"{kernel}/{version}","-p",t,"--file-pattern",r"(^|/)"+re.escape(filename)+r"$",timeout=150)
+                    if rc:raise ValueError("download failed")
+                    matches=list(Path(t).rglob(filename))
+                    if len(matches)!=1:raise ValueError("missing archive")
+                    item["artifact"]=validate_archive(matches[0],dest,kind)
+                    write(dest/"verified.json",item["artifact"])
+            except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile):item["artifact"]={"integrity":"not-verified"}
+        out["jobs"][label]=item
+    for task,models,kind,total in TASKS:
+        rc,s=cli("benchmarks","tasks","status",task)
+        if rc!=0:out["benchmarks"][task]={"status":"unavailable"};continue
+        result={}
+        version=re.search(r"(?m)^\s*Version:\s*(\d+)",s)
+        if not version:out["benchmarks"][task]={"status":"unavailable"};continue
+        for model in models:
+            m=re.search(r"(?im)^\s*"+re.escape(model)+r"\s+([A-Za-z_]+)",s)
+            st=m[1].lower() if m else "not-listed";item={"status":st}
+            cache=root/"scores"/task/version[1]/(model+".json")
+            old=read(cache)
+            if old:item["score"]=old
+            elif st in ("completed","complete","succeeded","success"):
+                rc,log=cli("benchmarks","tasks","log",task,"-m",model,timeout=45)
+                g=score(log,kind,total) if rc==0 else None
+                if g:item["score"]=g;write(cache,g)
+            result[model]=item
+        out["benchmarks"][task]={"version":int(version[1]),"models":result}
+    return out
+def publish(out):
+    # Preserve other reports on the branch. No checkout of development worktrees.
+    env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Republic QA","GIT_AUTHOR_EMAIL":"republic-qa@users.noreply.github.com","GIT_COMMITTER_NAME":"Republic QA","GIT_COMMITTER_EMAIL":"republic-qa@users.noreply.github.com"}
+    with tempfile.TemporaryDirectory(prefix="republic-cloud-") as t:
+        p=Path(t)
+        def git(*args):
+            rc,s=run(["git","-c",f"core.hooksPath={p/'no-hooks'}",*args],60,p,env)
+            if rc:raise RuntimeError("git publish failed")
+            return s.strip().splitlines()[0] if s.strip() else ""
+        git("init","-q");git("fetch","--no-tags","--depth=1",REMOTE,REF)
+        parent=git("rev-parse","FETCH_HEAD")
+        if not re.fullmatch(r"[0-9a-f]{40}",parent):raise RuntimeError("bad parent")
+        git("read-tree",parent)
+        write(p/REPORT,out);git("add","--",REPORT)
+        tree=git("write-tree");commit=git("-c","commit.gpgsign=false","commit-tree",tree,"-p",parent,"-m","Republic sanitized Kaggle collector report")
+        if not re.fullmatch(r"[0-9a-f]{40}",commit):raise RuntimeError("bad commit")
+        git("push",REMOTE,commit+":"+REF)
+def self_test():
+    assert status('KernelWorkerStatus.COMPLETE')=="complete"
+    assert quota("GPU 0.11h 29.89h 30.00h 2026-12-12T00:00:00+00:00")["gpu"]["remaining"]==29.89
+    assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":true},"secret":"never"}',"x",1)=={"correct":1,"total":1,"cases":{"01":True},"formatValid":True}
+    assert score('{"kind":"x","correct":1,"total":1,"cases":{"01":false}}',"x",1) is None
+    assert not ART.fullmatch("../citizen-office-1.webp")
+    print("Collector self-test passed")
+if __name__=="__main__":
+    ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");a=ap.parse_args()
+    if a.self_test:self_test()
+    else:
+        result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json";write(path,result)
+        if a.publish:publish(result)
+        print(json.dumps(result,indent=2))
