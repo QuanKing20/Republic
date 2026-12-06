@@ -1,7 +1,8 @@
 name: tests
 on:
   push:
-    branches: [main]
+    # The authoritative baseline is tested after every merge into it, not only through the pull request that proposed the change (issue #65).
+    branches: [main, chatgpt/integrated-alpha]
   pull_request:
 permissions:
   contents: read
@@ -32,6 +33,8 @@ jobs:
           node tools/ci/shard.js plan --of=4 | sed -n 1,8p
           mapfile -t FILES < <(node tools/ci/shard.js files --shard=${{ matrix.shard }} --of=4)
           echo "shard ${{ matrix.shard }}/4 runs ${#FILES[@]} files"
+          # A failed `files` call would leave the list empty and node --test would then run (or find) something other than this shard.
+          test "${#FILES[@]}" -gt 0 || { echo "shard ${{ matrix.shard }} has no files"; exit 1; }
           node --test "${FILES[@]}" | tee regression-timing.log
       - name: Record measured shard results
         if: always()
