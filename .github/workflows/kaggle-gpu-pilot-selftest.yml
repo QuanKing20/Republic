@@ -1,0 +1,17 @@
+name: kaggle-gpu-pilot-selftest
+on:
+  pull_request:
+    paths:
+      - 'tools/cloud/kaggle_sdxl.py'
+      - '.github/workflows/kaggle-gpu-pilot-selftest.yml'
+  workflow_dispatch:
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile tools/cloud/kaggle_sdxl.py
+      - run: python tools/cloud/kaggle_sdxl.py --self-test
