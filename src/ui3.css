@@ -562,3 +562,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .onept small.m{font-size:12.5px;line-height:1.4}
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
+/* The People shortlist filters in place, so a filtered card has to actually disappear: the card classes set their own
+   display, which overrides the user-agent [hidden] rule. */
+.person-card[hidden]{display:none!important}
