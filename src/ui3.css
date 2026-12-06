@@ -350,11 +350,11 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .shell .dossier-metric:hover{background:#ffffff08;border-color:#a18a64}
 .dossier-value{font:600 22px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
 .shell .dossier-detail{font:400 10px/1.3 var(--sans);color:#b6c3d0;white-space:normal}
-.dossier-meter,.dossier-slots{display:flex;width:100%;height:5px;min-width:0;border-radius:1px;background:#34414b;overflow:hidden}
+.dossier-meter,.dossier-slot-track{display:flex;width:100%;height:5px;min-width:0;border-radius:1px;background:#34414b;overflow:hidden}
 .dossier-meter i{height:100%;background:#d9bb81}
-.dossier-slots{gap:3px;background:none}
-.dossier-slots i{flex:1 1 0;min-width:0;background:#34414b;border-radius:1px}
-.dossier-slots i.on{background:#d9bb81}
+.dossier-slot-track{gap:3px;background:none}
+.dossier-slot-track i{flex:1 1 0;min-width:0;background:#34414b;border-radius:1px}
+.dossier-slot-track i.on{background:#d9bb81}
 .dossier-group{display:flex;align-items:stretch;min-width:0}
 .shell .dossier-guide{display:flex;align-items:center;gap:5px;padding:8px;flex:none;border:1px solid #655b49;border-radius:4px;color:#e7d6b6;background:transparent;font-size:12px;box-shadow:none}
 @media(max-width:1280px){

@@ -61,7 +61,7 @@ function ribbonMetric(key,label,value,detail,extra=""){
 function dossierRibbonH(ap){
  const job=pwJob(),rating=job?ap:Math.round(pwNid()),mx=slotMax(),open=G.cap;
  const meter=`<span class="dossier-meter" aria-hidden="true"><i style="width:${cl(rating,0,100)}%"></i></span>`;
- const slots=`<span class="dossier-slots" aria-hidden="true">${Array.from({length:mx},(_,i)=>`<i class="${i<open?"on":""}"></i>`).join("")}</span>`;
+ const slots=`<span class="dossier-slot-track" aria-hidden="true">${Array.from({length:mx},(_,i)=>`<i class="${i<open?"on":""}"></i>`).join("")}</span>`;
  const party=G.me.aff==="I"?`Independent, caucuses with the ${G.me.p==="D"?"Democrats":"Republicans"}`:G.me.p==="D"?"Democrat":"Republican";
  return `<header class="top dossier-ribbon" aria-label="Career status"><div class="who dossier-identity">${portrait(G.me,48,"sq priority")}<div class="dossier-person"><small class="dossier-label">Political dossier</small><h2>${esc(G.me.nm)}</h2><div class="sub">${esc(OFF())} · ${esc(sn(G.home))} · ${esc(party)}</div></div></div>
  <div class="chips dossier-resources">

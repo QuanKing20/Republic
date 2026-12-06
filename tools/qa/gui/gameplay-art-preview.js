@@ -28,16 +28,17 @@ async function portraitProof(page,screenshot,selector){
     const before=await page.evaluate(()=>saveText());
     const ribbon=await page.evaluate(()=>{
      const r=document.querySelector(".dossier-ribbon"),box=r.getBoundingClientRect(),metrics=[...r.querySelectorAll("[data-metric]")].map(e=>({key:e.dataset.metric,value:e.querySelector(".dossier-value").textContent,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,tooltip:e.getAttribute("data-t")}));
-     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:{[pwJob()?"appr":"nid"]:(pwJob()?appr():Math.round(pwNid()))+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slots i.on").length,open:G.cap};
+     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:{[pwJob()?"appr":"nid"]:(pwJob()?appr():Math.round(pwNid()))+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
     });
     assert.equal(ribbon.metrics.length,5);
     assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),ribbon.expected);
     assert.ok(ribbon.within&&ribbon.overflow<=1,JSON.stringify(ribbon));
     assert.ok(ribbon.metrics.every(m=>m.left>=-1&&m.right<=width+1&&m.tooltip),JSON.stringify(ribbon));
     assert.equal(ribbon.pips,ribbon.open);
-    const geometry=await page.evaluate(()=>{const r=document.querySelector(".dossier-ribbon"),m=[...r.querySelectorAll("[data-metric]")];return {height:r.getBoundingClientRect().height,rows:new Set(m.map(e=>Math.round(e.getBoundingClientRect().top))).size}});
+    const geometry=await page.evaluate(()=>{const r=document.querySelector(".dossier-ribbon"),m=[...r.querySelectorAll("[data-metric]")];return {height:r.getBoundingClientRect().height,rows:new Set(m.map(e=>Math.round(e.getBoundingClientRect().top))).size,clipped:m.flatMap(e=>[...e.querySelectorAll(".dossier-label,.dossier-value")].filter(v=>{const b=v.getBoundingClientRect(),a=e.getBoundingClientRect();return b.height<1||b.top<a.top-1||b.bottom>a.bottom+1||b.right>a.right+1||b.left<a.left-1}).map(v=>e.dataset.metric+":"+v.className))}});
     assert.ok(geometry.rows<=(width>=1100?1:2),JSON.stringify(geometry));
     assert.ok(geometry.height<=(width>=1100?120:205),JSON.stringify(geometry));
+    assert.deepEqual(geometry.clipped,[],"Dossier labels/values must be fully visible");
     await page.getByRole("button",{name:"Guide to this screen",exact:true}).click();
     await page.getByRole("dialog",{name:"How to Play"}).waitFor();
     await page.getByRole("dialog",{name:"How to Play"}).getByRole("button",{name:"Close",exact:true}).click();
