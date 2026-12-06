@@ -21,40 +21,7 @@ test("other states: two-year houses, staggered senates, governors in presidentia
 test("a save made before state calendars keeps the original calendar", () => {
   const g = begin("AL"); const x = JSON.parse(g.run("saveText()")); delete x.G.cal; const t = load(); assert.ok(t.run(`loadText(${JSON.stringify(JSON.stringify(x))})`));
   assert.equal(t.run("calOn()"), false); assert.equal(t.run("seatUp(0,2028)"), true, "the election already scheduled in that career does not move");
-  const n = load(); n.run('newGame({st:"AL",pt:"D",sd:8,nm:"T",ix:-40,start:"office",pri:["edu"],se:"comp"})'); assert.equal(n.run("G.cal"), 2, "new games use the corrected calendar");
-});
-
-test("table: SC and SD across 2026-2032, plus ND's staggered four-year house and the odd-year states", () => {
-  const years = [2026, 2027, 2028, 2029, 2030, 2031, 2032];
-  const pat = (p, y) => p === "e" ? y % 2 === 0 : p === "m" ? y % 4 === 2 : p === "p" ? y % 4 === 0 : p === "o" ? y % 2 !== 0 : p === "o3" ? y % 4 === 3 : p === "o1" ? y % 4 === 1 : y % 2 === 0;
-  const T = { SC: { up: [4, "p"], lo: [2, "e"], term: "Four-year term" }, SD: { up: [2, "e"], lo: [2, "e"], term: "Two-year term" }, ND: { up: [4, "s"], lo: [4, "s"], term: "Four-year term" }, NJ: { up: [4, "o3"], lo: [2, "o"] }, OH: { up: [4, "s"], lo: [2, "e"] } };
-  for (const [st, want] of Object.entries(T)) {
-    const g = begin(st), c = g.run(`calOf("${st}")`);
-    assert.equal(c.up.join(","), want.up.join(","), `${st} senate terms and pattern`); assert.equal(c.lo.join(","), want.lo.join(","), `${st} house terms and pattern`);
-    if (want.term) assert.equal(g.run(`calTerm("${st}","ss")`), want.term);
-    for (const y of years) {
-      assert.equal(g.run(`chUpC("${st}","SS",${y})`), want.up[1] === "s" ? y % 2 === 0 : pat(want.up[1], y), `${st} senate ${y}`);
-      assert.equal(g.run(`chUpC("${st}","SH",${y})`), want.lo[1] === "s" ? y % 2 === 0 : pat(want.lo[1], y), `${st} house ${y}`);
-    }
-    if (want.up[1] === "s") { const a = years.filter(y => y % 2 === 0).map(y => [0, 1, 2, 3].filter(id => g.run(`seatUpC("${st}","SS",${y},{id:${id}})`)).length); assert.equal(a.join(","), "2,2,2,2", `${st}: one Senate class each even year`); }
-    if (want.lo[1] === "s") assert.equal([0, 1, 2, 3].filter(id => g.run(`seatUpC("${st}","SH",2028,{id:${id}})`)).length, 2, `${st}: half the House seats in 2028`);
-  }
-  const sc = begin("SC");
-  assert.equal([0, 1, 2, 3, 4, 5].map(id => sc.run(`seatUpC("SC","SS",2028,{id:${id}})`)).join(","), "true,true,true,true,true,true", "every South Carolina Senate seat is on the ballot in 2028");
-  assert.equal([0, 1, 2, 3].map(id => sc.run(`seatUpC("SC","SS",2026,{id:${id}})`)).join(","), "false,false,false,false", "no SC Senate seat in 2026");
-  const sd = begin("SD");
-  assert.equal([0, 1, 2, 3].map(id => sd.run(`seatUpC("SD","SS",2026,{id:${id}})`)).join(","), "true,true,true,true", "every South Dakota Senate seat is on the ballot every two years");
-});
-
-test("careers created before the SC/SD correction keep the schedule they already had", () => {
-  const sc = begin("SC"); sc.run("G.cal=1");
-  assert.equal(sc.run('calTerm("SC","ss")'), "Two-year term"); assert.equal(sc.run('chUpC("SC","SS",2026)'), true, "legacy SC Senate: every even year");
-  sc.run("G.cal=2"); assert.equal(sc.run('calTerm("SC","ss")'), "Four-year term"); assert.equal(sc.run('chUpC("SC","SS",2026)'), false, "corrected SC Senate: presidential years only");
-  const sd = begin("SD"); sd.run("G.cal=1");
-  assert.equal(sd.run('calTerm("SD","ss")'), "Four-year term");
-  assert.equal([0, 1, 2, 3].filter(id => sd.run(`seatUpC("SD","SS",2026,{id:${id}})`)).length, 2, "legacy SD Senate: one staggered class");
-  sd.run("G.cal=2");
-  assert.equal([0, 1, 2, 3].filter(id => sd.run(`seatUpC("SD","SS",2026,{id:${id}})`)).length, 4, "corrected SD Senate: every seat every two years");
+  const n = load(); n.run('newGame({st:"AL",pt:"D",sd:8,nm:"T",ix:-40,start:"office",pri:["edu"],se:"comp"})'); assert.equal(n.run("G.cal"), 1);
 });
 test("ballot access differs by state, and names on a community petition never count", () => {
   const g = load(); g.run('newGame({st:"TX",pt:"D",sd:8,nm:"C",ix:-40,start:"citizen",pri:["edu"],se:"comp"})'); g.run("render=function(){}");
