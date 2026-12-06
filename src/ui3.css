@@ -981,14 +981,14 @@ body:before{background:none}
    Scope away from party colors, navigation, inline links and special states. */
 .shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv),
 .shell .cmd button.s:not(:disabled):not(.on),
-.shell .dossier-guide button.s:not(:disabled){
+.shell button.s.dossier-guide:not(:disabled){
   color:#f4f5f7;background:var(--clarity-control);
   border:1px solid var(--clarity-control-edge);
   box-shadow:0 2px 3px #0005;font-weight:650;cursor:pointer
 }
 .shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):hover,
 .shell .cmd button.s:not(:disabled):not(.on):hover,
-.shell .dossier-guide button.s:not(:disabled):hover{
+.shell button.s.dossier-guide:not(:disabled):hover{
   background:var(--clarity-control-hover);color:#fff;border-color:#e0e6ee;filter:none;box-shadow:0 3px 6px #0007
 }
 .shell .view button.s:not(:disabled):active{box-shadow:inset 0 2px 4px #0007}
@@ -1100,3 +1100,17 @@ body:before{background:none}
   .shell .view[data-screen="State"] .nation-metric-grid{grid-template-columns:minmax(0,1fr)!important}
   .shell .view[data-screen="State"] .nation-atlas h3 select{margin-left:0!important;flex:1 1 100%}
 }
+
+/* Consolidated interaction language: status is not a button, an inspection is
+   not a commitment, and a navigation destination has visible feedback. */
+.shell .view .career-task button.s[data-action-kind="inspect"]{font-weight:650}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled){background:#303640;border-color:#b8c7d8;color:#f4f5f7}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled):hover{background:#485565;border-color:#e0e6ee}
+.shell .view #campaign,.shell .view #exec-decisions,.shell .view #exec-program,.shell .view #exec-cabinet{scroll-margin-top:clamp(16px,3vh,32px)}
+.shell .view .workspace-destination{outline:2px solid #e5cda4;outline-offset:3px}
+.shell .view .workspace-destination h3:focus,.shell .view .workspace-destination h2:focus{outline:2px solid #e5cda4;outline-offset:3px}
+.shell .view .career-task small{color:#d1d6df}
+.shell .view .career-task{background:#2b3038}
+.shell .view .career-brief-head{background:#302e35}
+.shell .view .c>h3>small{color:#c0c7d0;font-weight:500;text-transform:none;letter-spacing:0}
+.shell .view .phase span.on small{color:#f4f5f7;opacity:1}
