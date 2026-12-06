@@ -4,8 +4,10 @@ let SXV=null;
 const sxKc=s=>(SXC[s.k]||SXC.clo)[0],sxBdg=(k,c)=>`<span class="bdg" style="--k:${c}">${ic(CAST_ICON[k]||"people",18)}</span>`;
 function sxCastH(s){return Object.values(s.cast).map(c=>{const e=sxEnt(c);if(!e)return"";const m=c.k=="p"?who(c.id):null,rel=e.o?relLbl(e.o):c.k=="g"?(e.rel>=20?"friendly":e.rel<=-20?"hostile":"neutral"):"";
   return`<div class="cc">${m?`<button class="lnk" onclick="openPro(${m.id})" aria-label="Open profile">${portrait(m,38)}</button>`:sxBdg(c.k,sxKc(s))}<span><b>${esc(e.nm)}</b><br><small class="m">${esc(e.sub)}${rel?" · "+esc(rel):""}</small></span></div>`}).join("")}
+// Avoid printing the exact same case introduction twice; preserve all unique wording.
+function sxDecisionBody(s,a){return a.body===s.why?"":`<p class="decision-body">${esc(a.body)}</p>`}
 function sxDecH(s){const st=sxStatus(s),a=st.a;if(!a)return st.k=="outcome"?"":`<p class="m dec0">${st.k=="wait"?"You have made your move. The people involved will respond; watch the file and the papers.":st.k=="read"&&s.sc!=G.home?"This is not your state's case. You can follow it here and weigh in below.":"Nothing needs your decision right now. The case is developing, and you will be told when it does."}</p>`;
- const left=st.left;return`<div class="dec" style="--k:${sxKc(s)}"><div class="row"><b>${esc(a.t)}</b><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div><p>${esc(a.body)}</p><p class="why"><b>Why it matters:</b> ${esc(a.why)}</p>
+ const left=st.left;return`<div class="dec" style="--k:${sxKc(s)}"><div class="row decision-heading"><b>${esc(a.t)}</b><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>${sxDecisionBody(s,a)}<p class="why"><b>Why it matters:</b> ${esc(a.why)}</p>
  ${sxOptsH(s,a)}</div>`}
 function sxPressH(s){const X=G.sx.pr.filter(p=>p.sid==s.id).slice(0,3);return X.length?`<div class="sxpr">${X.map(p=>`<div><small class="tag" style="color:${OUT[p.o].c}">${esc(OUT[p.o].n)}</small> <b>${esc(p.h)}</b><br><small class="m">${esc(p.d.slice(0,170))}${p.d.length>170?"…":""}</small></div>`).join("")}</div>`:""}
 function sxCaseH(s,full){const c=SXC[s.k]||SXC.clo,pastTense=!s.open;
@@ -35,4 +37,4 @@ function sxOfficeH(){if(!G.sx)return"";const X=G.sx,home=sxOpen().filter(s=>s.sc
 function sxOptsH(s,a){const btn=(o,i)=>o.lock?`<button class="s lk" disabled title="${esc(o.lock)}">${esc(o.l)}<small>${esc(o.lock)}</small></button>`:`<button class="${i?"s":""}" onclick="sxDo(${s.id},'${o.id}')">${esc(o.l)}</button>`;
  if(!a.opts.some(o=>o.g))return`<div class="opts">${a.opts.map(btn).join(" ")}</div>`;
  const gs=[];a.opts.forEach((o,i)=>{const k=o.g||"Other";let g=gs.find(x=>x.k==k);if(!g)gs.push(g={k,o:[]});g.o.push([o,i])});
- return gs.map(g=>`<div class="og"><small class="m" style="display:block;margin:10px 0 4px;letter-spacing:.08em;text-transform:uppercase">${esc(g.k)}</small><div class="opts">${g.o.map(x=>btn(x[0],x[1])).join(" ")}</div></div>`).join("")}
+ return gs.map(g=>`<div class="og"><small class="m decision-group-label">${esc(g.k)}</small><div class="opts">${g.o.map(x=>btn(x[0],x[1])).join(" ")}</div></div>`).join("")}
