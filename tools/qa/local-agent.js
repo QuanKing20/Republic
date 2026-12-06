@@ -20,7 +20,8 @@ function parseStatus(raw){
  const rows=raw.split("\0").filter(Boolean);
  const parsed=rows.map(r=>({status:r.slice(0,2),file:r.slice(3)}));
  const known=parsed.filter(r=>SHOTS.includes(r.file)&&r.status===" M").map(r=>r.file);
- return {count:parsed.length,knownScreenshotChanges:SHOTS.filter(f=>known.includes(f)),otherChanges:parsed.length-known.length,repairEligible:parsed.length>0&&parsed.length===known.length&&new Set(known).size===known.length};
+ const codes=[" M","M ","MM","??"," D","D ","A ","AM","UU"," T","T "];
+ return {statusCounts:Object.fromEntries(codes.map(c=>[c,parsed.filter(r=>r.status===c).length]).filter(([,n])=>n)),unknownStatusCount:parsed.filter(r=>!codes.includes(r.status)).length,knownScreenshotPaths:SHOTS.filter(f=>parsed.some(r=>r.file===f)),count:parsed.length,knownScreenshotChanges:SHOTS.filter(f=>known.includes(f)),otherChanges:parsed.length-known.length,repairEligible:parsed.length>0&&parsed.length===known.length&&new Set(known).size===known.length};
 }
 function workspace(dir){
  try{
@@ -42,7 +43,7 @@ function comfySummary(q){return {reachable:Array.isArray(q?.queue_running)&&Arra
 function gpu(){
  try{
   const raw=run("nvidia-smi",["--query-gpu=memory.total,memory.used,utilization.gpu","--format=csv,noheader,nounits"],HOME);
-  return raw.trim().split(/\r?\n/).slice(0,8).map(line=>{const a=line.split(",").map(x=>/^\s*\d+\s*$/.test(x)?Number(x):null);return {totalMiB:num(a[0]),usedMiB:num(a[1]),utilizationPercent:a[2]>=0&&a[2]<=100?a[2]:null}});
+  return raw.trim().split(/\r?\n/).slice(0,8).map(line=>{const a=line.split(",").map(x=>/^\s*\d+\s*$/.test(x)?Number(x):null);return {totalMiB:num(a[0]),usedMiB:num(a[1]),utilizationPercent:typeof a[2]==="number"&&a[2]>=0&&a[2]<=100?a[2]:null}});
  }catch{return []}
 }
 function artSummary(){
@@ -125,4 +126,5 @@ async function main(){
   if(flags.has("--watch"))await delay(60000);
  }while(flags.has("--watch"));
 }
-main().catch(e=>{console.error("Local agent:",e.message);process.exitCode=1});
+if(require.main===module)main().catch(e=>{console.error("Local agent:",e.message);process.exitCode=1});
+module.exports={HOME,OUT,ART_REV,WORK,MODELS,SHOTS,workspace,parseStatus,repairScreenshots,plan,snapshot,publish,save,signature,selfTest,git,api,delay};
