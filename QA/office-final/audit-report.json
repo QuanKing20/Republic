@@ -1,6 +1,6 @@
 {
   "tag": "final2",
-  "started": "2026-12-06T23:21:02.003Z",
+  "started": "2026-12-06T23:33:06.048Z",
   "roles": [
     {
       "id": "citizen",
@@ -90,8 +90,8 @@
         "off": -1,
         "role": "Community organizer",
         "q": 6,
-        "decision": 2,
-        "stories": 2,
+        "decision": 3,
+        "stories": 3,
         "cap": 4,
         "bud": 0
       },
@@ -100,6 +100,13 @@
           "label": "Open your own dossier",
           "kind": "button:submit",
           "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Review decision",
+          "kind": "button:submit",
+          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -170,7 +177,7 @@
       "disabled": [],
       "summary": {
         "dialog": 1,
-        "navigated": 5,
+        "navigated": 6,
         "state-change": 3,
         "ui-change": 1
       },
@@ -186,8 +193,8 @@
         "off": 0,
         "role": "State Representative",
         "q": 5,
-        "decision": 4,
-        "stories": 2,
+        "decision": 6,
+        "stories": 1,
         "cap": 4,
         "bud": 16
       },
@@ -214,42 +221,28 @@
           "fail": ""
         },
         {
-          "label": "Pledge to act on infrastructure",
+          "label": "Open profile",
+          "kind": "button:submit",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Call for resignation",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Have your office take their case",
+          "label": "Defend them publicly",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to oppose it",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hear them out, no promise",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Ignore",
+          "label": "Stay out of it",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -277,9 +270,72 @@
           "fail": ""
         },
         {
-          "label": "Read briefing",
+          "label": "Open profile",
           "kind": "button:submit",
-          "verdict": "navigated",
+          "verdict": "dialog",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Promise your vote",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Agree if they back your bill",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Decline",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to support it",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Hear them out, no promise",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Ignore",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to act on housing",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Have your office take their case",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Don’t reply",
+          "kind": "button:submit",
+          "verdict": "state-change",
           "err": "",
           "fail": ""
         },
@@ -319,21 +375,21 @@
           "fail": ""
         },
         {
-          "label": "Speaker · Morgan Yamada",
+          "label": "Speaker · Jerome Whitfield",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Lee Lombardi",
+          "label": "Member · Harold Gomez",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Grace Barlow",
+          "label": "Member · Ray Ulrich",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
@@ -368,9 +424,9 @@
         }
       ],
       "summary": {
-        "dialog": 4,
-        "navigated": 7,
-        "state-change": 12,
+        "dialog": 6,
+        "navigated": 6,
+        "state-change": 18,
         "ui-change": 1
       },
       "advance": {
@@ -385,8 +441,8 @@
         "off": 3,
         "role": "State Senator",
         "q": 7,
-        "decision": 7,
-        "stories": 2,
+        "decision": 6,
+        "stories": 1,
         "cap": 4,
         "bud": 16
       },
@@ -399,7 +455,35 @@
           "fail": ""
         },
         {
-          "label": "Pledge to oppose it",
+          "label": "Vote Yea",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Nay",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Vote Present",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Follow your instincts",
+          "kind": "button:submit",
+          "verdict": "state-change",
+          "err": "",
+          "fail": ""
+        },
+        {
+          "label": "Pledge to support it",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -420,7 +504,7 @@
           "fail": ""
         },
         {
-          "label": "Pledge to act on education",
+          "label": "Pledge to act on housing",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -437,13 +521,6 @@
           "label": "Don’t reply",
           "kind": "button:submit",
           "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
-          "kind": "button:submit",
-          "verdict": "navigated",
           "err": "",
           "fail": ""
         },
@@ -476,21 +553,21 @@
           "fail": ""
         },
         {
-          "label": "Majority Leader · Morgan Reyes",
+          "label": "Majority Leader · Joan Lindqvist",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Frances Ellison",
+          "label": "Member · Joan Vance",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Nora Yamada",
+          "label": "Member · Priya Espinoza",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
@@ -526,8 +603,8 @@
       ],
       "summary": {
         "dialog": 4,
-        "state-change": 7,
-        "navigated": 6,
+        "state-change": 11,
+        "navigated": 5,
         "ui-change": 1
       },
       "advance": {
@@ -542,8 +619,8 @@
         "off": 1,
         "role": "Governor",
         "q": 9,
-        "decision": 6,
-        "stories": 1,
+        "decision": 3,
+        "stories": 2,
         "cap": 4,
         "bud": 40
       },
@@ -556,77 +633,14 @@
           "fail": ""
         },
         {
-          "label": "Open profile",
-          "kind": "button:submit",
-          "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Endorse them",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Decline politely",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to support it",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Hear them out, no promise",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Ignore",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on welfare",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Have your office take their case",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Don’t reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Review decision",
+          "label": "Read briefing",
           "kind": "button:submit",
           "verdict": "navigated",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Review for signature",
+          "label": "Read briefing",
           "kind": "button:submit",
           "verdict": "navigated",
           "err": "",
@@ -654,21 +668,21 @@
           "fail": ""
         },
         {
-          "label": "Speaker · Omar Sutter",
+          "label": "Speaker · Dana Dunn",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Rosa Gomez",
+          "label": "Member · Morgan Shaw",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Walter Holloway",
+          "label": "Member · Jerome Hayes",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
@@ -703,10 +717,10 @@
         }
       ],
       "summary": {
-        "dialog": 5,
-        "state-change": 9,
+        "dialog": 4,
         "navigated": 6,
-        "ui-change": 1
+        "ui-change": 1,
+        "state-change": 1
       },
       "advance": {
         "before": 9,
@@ -720,8 +734,8 @@
         "off": 2,
         "role": "President",
         "q": 13,
-        "decision": 6,
-        "stories": 3,
+        "decision": 5,
+        "stories": 2,
         "cap": 4,
         "bud": 60
       },
@@ -730,27 +744,6 @@
           "label": "Open your own dossier",
           "kind": "button:submit",
           "verdict": "dialog",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Pledge to act on housing",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Visit and listen (1 slot)",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Send a form reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
           "err": "",
           "fail": ""
         },
@@ -776,7 +769,7 @@
           "fail": ""
         },
         {
-          "label": "Pledge to act on welfare",
+          "label": "Pledge to act on housing",
           "kind": "button:submit",
           "verdict": "state-change",
           "err": "",
@@ -811,13 +804,6 @@
           "fail": ""
         },
         {
-          "label": "Read briefing",
-          "kind": "button:submit",
-          "verdict": "navigated",
-          "err": "",
-          "fail": ""
-        },
-        {
           "label": "Open the Executive tab",
           "kind": "button:submit",
           "verdict": "navigated",
@@ -839,21 +825,21 @@
           "fail": ""
         },
         {
-          "label": "Speaker · Marcus Xiong",
+          "label": "Speaker · Celeste Nguyen",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Carmen Pruitt",
+          "label": "Member · Mateo Whitfield",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
           "fail": ""
         },
         {
-          "label": "Member · Sam Sutter",
+          "label": "Committee chair · Ada Voss",
           "kind": "button:submit",
           "verdict": "dialog",
           "err": "",
@@ -889,8 +875,8 @@
       ],
       "summary": {
         "dialog": 4,
-        "state-change": 10,
-        "navigated": 7,
+        "state-change": 7,
+        "navigated": 6,
         "ui-change": 1
       },
       "advance": {
@@ -905,7 +891,7 @@
         "off": -1,
         "role": "Former official",
         "q": 15,
-        "decision": 10,
+        "decision": 6,
         "stories": 3,
         "cap": 4,
         "bud": 16
@@ -947,27 +933,6 @@
           "fail": ""
         },
         {
-          "label": "Pledge to act on housing",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Visit and listen (1 slot)",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
-          "label": "Send a form reply",
-          "kind": "button:submit",
-          "verdict": "state-change",
-          "err": "",
-          "fail": ""
-        },
-        {
           "label": "Review decision",
           "kind": "button:submit",
           "verdict": "navigated",
@@ -975,7 +940,7 @@
           "fail": ""
         },
         {
-          "label": "View investigation",
+          "label": "Read briefing",
           "kind": "button:submit",
           "verdict": "navigated",
           "err": "",
@@ -1013,7 +978,7 @@
       "disabled": [],
       "summary": {
         "dialog": 1,
-        "state-change": 7,
+        "state-change": 4,
         "navigated": 5,
         "ui-change": 1
       },
@@ -1416,13 +1381,13 @@
       "role": "organizer",
       "name": "Tab reaches this role's controls",
       "ok": true,
-      "detail": "12 of 55 stops inside the view, 35 distinct"
+      "detail": "13 of 55 stops inside the view, 35 distinct"
     },
     {
       "role": "organizer",
       "name": "Focused controls are visibly focused",
       "ok": true,
-      "detail": "12 of 12 inside stops had an outline or shadow"
+      "detail": "13 of 13 inside stops had an outline or shadow"
     },
     {
       "role": "organizer",
@@ -1476,13 +1441,13 @@
       "role": "legislator",
       "name": "Tab reaches this role's controls",
       "ok": true,
-      "detail": "27 of 55 stops inside the view, 47 distinct"
+      "detail": "30 of 55 stops inside the view, 49 distinct"
     },
     {
       "role": "legislator",
       "name": "Focused controls are visibly focused",
       "ok": true,
-      "detail": "27 of 27 inside stops had an outline or shadow"
+      "detail": "30 of 30 inside stops had an outline or shadow"
     },
     {
       "role": "legislator",
@@ -1536,79 +1501,79 @@
       "role": "senator",
       "name": "Tab reaches this role's controls",
       "ok": true,
-      "detail": "20 of 55 stops inside the view, 44 distinct"
+      "detail": "23 of 55 stops inside the view, 48 distinct"
     },
     {
       "role": "senator",
-      "name": "Focused controls are visibly focused",
-      "ok": true,
-      "detail": "20 of 20 inside stops had an outline or shadow"
-    },
-    {
-      "role": "senator",
-      "name": "Enter operates a desk decision",
-      "ok": true,
-      "detail": "changed the game state"
-    },
-    {
-      "role": "senator",
-      "name": "Enter opens the platform panel",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "role": "senator",
-      "name": "Space operates a platform choice",
-      "ok": true,
-      "detail": "focus on \"✓ Education\", platform 2 to 1"
-    },
-    {
-      "role": "senator",
-      "name": "Escape closes the personal dossier",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "role": "governor",
-      "name": "H opens the guide",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "role": "governor",
-      "name": "Escape closes the guide",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "role": "governor",
-      "name": "M opens the menu",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "role": "governor",
-      "name": "Escape closes the menu",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "role": "governor",
-      "name": "Tab reaches this role's controls",
-      "ok": true,
-      "detail": "23 of 55 stops inside the view, 49 distinct"
-    },
-    {
-      "role": "governor",
       "name": "Focused controls are visibly focused",
       "ok": true,
       "detail": "23 of 23 inside stops had an outline or shadow"
     },
     {
+      "role": "senator",
+      "name": "Enter operates a desk decision",
+      "ok": true,
+      "detail": "changed the game state"
+    },
+    {
+      "role": "senator",
+      "name": "Enter opens the platform panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "senator",
+      "name": "Space operates a platform choice",
+      "ok": true,
+      "detail": "focus on \"✓ Education\", platform 2 to 1"
+    },
+    {
+      "role": "senator",
+      "name": "Escape closes the personal dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "H opens the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "Escape closes the guide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "M opens the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "Escape closes the menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "role": "governor",
+      "name": "Tab reaches this role's controls",
+      "ok": true,
+      "detail": "14 of 55 stops inside the view, 39 distinct"
+    },
+    {
+      "role": "governor",
+      "name": "Focused controls are visibly focused",
+      "ok": true,
+      "detail": "14 of 14 inside stops had an outline or shadow"
+    },
+    {
       "role": "governor",
       "name": "Enter operates a desk decision",
       "ok": true,
-      "detail": ""
+      "detail": "navigated"
     },
     {
       "role": "governor",
@@ -1656,13 +1621,13 @@
       "role": "president",
       "name": "Tab reaches this role's controls",
       "ok": true,
-      "detail": "24 of 55 stops inside the view, 49 distinct"
+      "detail": "20 of 55 stops inside the view, 46 distinct"
     },
     {
       "role": "president",
       "name": "Focused controls are visibly focused",
       "ok": true,
-      "detail": "24 of 24 inside stops had an outline or shadow"
+      "detail": "20 of 20 inside stops had an outline or shadow"
     },
     {
       "role": "president",
@@ -1716,13 +1681,13 @@
       "role": "former",
       "name": "Tab reaches this role's controls",
       "ok": true,
-      "detail": "14 of 55 stops inside the view, 38 distinct"
+      "detail": "11 of 55 stops inside the view, 35 distinct"
     },
     {
       "role": "former",
       "name": "Focused controls are visibly focused",
       "ok": true,
-      "detail": "14 of 14 inside stops had an outline or shadow"
+      "detail": "11 of 11 inside stops had an outline or shadow"
     },
     {
       "role": "former",
