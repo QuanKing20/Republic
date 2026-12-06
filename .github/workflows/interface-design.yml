@@ -1,0 +1,52 @@
+name: interface-design
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'src/*.css'
+      - 'src/ui.js'
+      - 'src/menu.js'
+      - 'src/main.js'
+      - 'src/scenes.js'
+      - 'src/screens.js'
+      - 'src/**/*ui.js'
+      - 'tools/qa/gui/interface-design.js'
+      - '.github/workflows/interface-design.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: interface-design-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  browser-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium
+        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Verify shared interface
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          baseline="$RUNNER_TEMP/republic-ui-baseline"
+          evidence="qa-report/interface-design"
+          git worktree add --detach "$baseline" "$BASE_SHA"
+          node tools/qa/gui/interface-design.js --root="$baseline" --baseline --out="$evidence/before" --revision="$BASE_SHA"
+          node tools/qa/gui/interface-design.js --out="$evidence/after" --compare="$evidence/before/report.json" "--revision=$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: republic-interface-matrix
+          path: qa-report/interface-design/
+          retention-days: 14
