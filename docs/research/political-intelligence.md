@@ -313,5 +313,71 @@ That is divided government working, not a bug: a House bill with no Senate spons
   House bill arriving in the Senate has a named manager whose committee standing can win a hearing; Senate laws on
   seeds 8/12 rose from 7 to 12 over 12 years), and a majority-party chair that bottles a widely supported bill loses
   standing with its own side.
-- Still open: the second-chamber manager does not whip undecided members; a discharge petition for NPCs; and the
-  challenger's fixed party term in the contest model.
+- Still open: a discharge petition for NPCs; and the challenger's fixed party term in the contest model.
+
+## Floor whipping, and who pays for obstruction
+
+### What the sources say
+
+Whips count votes and move wavering members; that is their defining job, not an extra. CRS, *Party Leaders in the
+House: Election, Duties, and Responsibilities* (RS20881), describes the whip organisations as maintaining communication
+between leadership and members, marshalling support for party positions, counting votes on key legislation, and
+"persuad[ing] wavering Members to vote for the party position" — https://www.congress.gov/crs-product/RS20881.
+CRS, *Senate Leadership: Whip Organization* (RS20887) gives the Senate version: the whip's "chief responsibility ... is
+to ‘count heads’", to help leaders "keep track of ... the scheduling of legislation", and to "‘whip up’ support ...
+[and] build voting coalitions from disparate groups" — https://www.congress.gov/crs-product/RS20887. The Senate's own
+history page says whips are "mainly responsible for counting heads and rounding up party members for votes and quorum
+calls" — https://www.senate.gov/about/parties-leadership/party-whips.htm.
+
+Who selects the people the whip answers to: each party's caucus or conference chooses its leaders, and the majority
+party's steering or committee-on-committees body selects committee chairs, subject to approval by the full caucus
+(CRS RS21165, *House Standing Committee Chairs and Ranking Minority Members*,
+https://www.congress.gov/crs-product/RS21165; for the Senate, https://www.senate.gov/about/origins-foundations/committee-system/committee-assignments.htm,
+which notes that seniority still matters and that the floor leader has authority over some assignments). The caucus
+that can promote a chair can also pass one over.
+
+### What the model had
+
+A bill that crossed chambers got a named floor manager (`carryPick`) whose committee standing could win a hearing
+(`carryVouch`), but the manager did nothing on the floor: the second chamber's vote was the raw preference count of its
+members. That made the manager a name on a card rather than an actor, and it left the leader's scheduling count and the
+floor vote disconnected from the person whose job is to move them.
+
+### What it does now
+
+`carryWhip` runs at the start of every procedural quarter for each carried bill waiting on the calendar, before the
+leaders count. The manager asks up to two colleagues still within reach of a yes, starting with members who owe them a
+favor, then the closest to yes. The probability is built from the colleague's distance from the bill, party and faction
+ties, the two members' career incentives (the existing `mdTie` model), and both members' seniority; a live debt is close
+to decisive. A commitment is stored in `b.cmt`, the same field the player's negotiations and the opposition's whipping
+use, so `V()` explains it as "their deal with the sponsor" and the vote itself settles a collected favor
+(`favSettle`): a debtor who then votes Nay breaks their word by the existing rules.
+
+Documented simplifications: there is one manager, not a whip organisation with deputy whips and regional counts; the
+ask is an abstraction of a conversation, not a scene the player can watch; commitments are per bill and lapse with it;
+and the manager does not ask the same colleague twice on the same bill (a refusal is not retried every quarter by the
+same person, but the pool is reassessed as other members commit).
+
+### Measurement
+
+Same seeds, 48 quarters, player idle, `carryWhip` replaced with a no-op in the control run:
+
+| seed | laws without whipping | laws with whipping |
+|---|---|---|
+| 3 | 28 (U.S. House 3) | 32 (U.S. House 7) |
+| 8 | 42 (U.S. House 13, Senate 9) | 39 (U.S. House 16, Senate 6) |
+| 12 | 31 (U.S. House 8) | 34 (U.S. House 9) |
+
+The federal House is where the effect concentrates (24 → 32 across the three careers), which is what the sources would
+predict: the House floor is where a head count decides the outcome, while the Senate's bottlenecks are cloture and the
+companion rule. Seed 8 loses three laws net and the Senate loses four; neither is presented as an improvement, and the
+Senate remains the open problem.
+
+### The obstruction record
+
+A majority-party chair that refuses a widely supported bill for a second time now carries a public obstruction record
+(`m.bot`), the colleagues who supported the bill carry it in their own career record, and the next organizing session
+weighs it against them for the leadership (`leadSc`) and for a committee chair (`organize`). The previous version wrote
+this through `remember()`, which stores a member's memory of the player — so the player lost standing with the chair's
+own colleagues for a fight the player may not have been part of. That is fixed, and the test now asserts the player's
+standing and memory are unchanged by it.

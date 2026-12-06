@@ -316,14 +316,64 @@ test("congress: a chair who bottles a bill most of the chamber supports loses st
     chair.p="D";chair.ideo=1;chair.loy=1;chair.rel=-20;
     G.ld.SH.maj="D";G.ld.SH.lead=chair.id;      // the leader is against it too, so the calendar referral cannot fire
     b.hs=1;b.age=1;
+    const rel0=M.reduce((a,m)=>a+relPeek(m),0),mem0=M.reduce((a,m)=>a+(m.mem||[]).length,0);
     stepCommittee(b);
-    const sore=M.filter(m=>!m.P&&(m.mem||[]).some(x=>/blocked a bill their own side supported/.test(x.t||"")));
-    return {st:b.st,lref:!!b.lref,hs:b.hs,sore:sore.length,yes:yesN(M,b,b.p),tot:M.length,
+    const rel1=M.reduce((a,m)=>a+relPeek(m),0),mem1=M.reduce((a,m)=>a+(m.mem||[]).length,0);
+    const sore=M.filter(m=>!m.P&&(m.car||[]).some(x=>/held up/.test(x.t||"")));
+    return {st:b.st,lref:!!b.lref,hs:b.hs,sore:sore.length,yes:yesN(M,b,b.p),tot:M.length,bot:chair.bot||0,rel0,rel1,mem0,mem1,
       buzz:(G.buzz||[]).some(x=>/holding up/.test(x.t||""))}})())`));
   assert.equal(r.hs, 2, "the chair refused twice: " + r.hs);
   assert.equal(r.lref, false, "no referral: the leader opposed it");
   assert.equal(r.st, "committee", "the bill is still bottled: " + r.st);
   assert.ok(r.yes > Math.floor(r.tot * .6), `the chamber clearly supports it (${r.yes} of ${r.tot})`);
-  assert.ok(r.sore > 0, "colleagues on the chair's own side remember the obstruction: " + r.sore);
+  assert.ok(r.sore > 0, "colleagues on the chair's own side carry the obstruction in their record: " + r.sore);
+  assert.equal(r.bot, 1, "the obstruction is entered on the chair's record, not the player's: " + r.bot);
+  assert.equal(r.rel1, r.rel0, "an NPC-to-NPC fight must not cost the player standing with anyone: " + r.rel0 + " -> " + r.rel1);
+  assert.equal(r.mem1, r.mem0, "and it writes no memory of the player: " + r.mem0 + " -> " + r.mem1);
   assert.equal(r.buzz, true, "the obstruction is reported");
+});
+
+test("congress: the second chamber's floor manager whips undecided members, starting with a favor owed", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const a=members("SH").find(m=>!m.P);
+    const b=mkB("Rural Roads Act",[{t:"sp",k:"inf",d:1}],{id:a.id,p:a.p},h0(),G.bid++);
+    fileBill(b,"SH",false);afterPass(b,"SH",b.p);b.st="calendar";
+    const ch=b.ch,car=who(b.carry),M=members(ch).filter(m=>!m.P&&m.id!=car.id),bb=bv(b,b.ver[ch]||b.p);
+    const debtor=M.filter(m=>!favDebt(m,car)).sort((x,y)=>V(x,bb)-V(y,bb))[0];
+    G.fav=[{c:debtor.id,d:car.id,q:G.n.q}];
+    const y0=whipN(b,ch).y,cmt0=Object.keys(b.cmt||{}).length;
+    let n=0;for(let i=0;i<25&&n==0;i++)n=carryWhip(b,ch);
+    const w=whipN(b,ch),committed=Object.keys(b.cmt||{}).map(Number);
+    return {ch,car:car.id,n,cmt0,committed,y0,y:w.y,debtCalled:(G.fav[0]||{}).called!=null,
+      debtor:debtor.id,gotDebtor:committed.includes(debtor.id),
+      real:committed.every(id=>id!=car.id&&members(ch).some(m=>m.id==id)),
+      logged:(b.hist||[]).some(x=>x.ev=="whip"),inbox:G.inbox.filter(i=>i.k=="carry").length,
+      offChamber:carryWhip({...b,st:"committee"},ch)}})())`));
+  assert.equal(r.ch, "SS", "the bill is waiting in the second chamber: " + r.ch);
+  assert.equal(r.cmt0, 0, "it started with no commitments there");
+  assert.ok(r.n > 0, "the manager won at least one commitment");
+  assert.equal(r.gotDebtor, true, "the colleague who owed the manager a favor was the one worked first: " + JSON.stringify(r.committed));
+  assert.equal(r.debtCalled, true, "the debt is marked as collected, to be settled by the roll call");
+  assert.equal(r.real, true, "no commitment came from the carrier or from outside the chamber");
+  assert.ok(r.y > r.y0, `the whip round moved the count (${r.y0} -> ${r.y})`);
+  assert.equal(r.logged, true, "the bill's history records the whip round");
+  assert.equal(r.offChamber, 0, "a bill not yet on the calendar has no floor to whip");
+});
+
+test("congress: a chair's obstruction record counts when the caucus next picks its leader", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const M=members("SH"),p=G.ld.SH.maj,cau=M.filter(m=>m.p==p&&!m.P),sc=leadSc(M,p),a=cau[0];
+    const before=sc(a),clean={...a,bot:0},dirty={...a,bot:3};
+    const L0=G.ld.SH.lead,lm=who(L0);lm.bot=20;
+    organize("SH");
+    return {delta:+(before-sc({...a,bot:3})).toFixed(2),cleanSc:+sc(clean).toFixed(2),dirtySc:+sc(dirty).toFixed(2),
+      L0,lead:G.ld.SH.lead,me:G.off>=0}})())`));
+  assert.equal(r.delta, 6, "three bottled bills cost six points of standing: " + r.delta);
+  assert.equal(r.dirtySc, r.cleanSc - 6, "the score falls by exactly the record");
+  assert.notEqual(r.L0, 0, "the leader under test is an NPC, so the comparison is about the record");
+  assert.notEqual(r.lead, r.L0, "a leader with twenty bottled bills is replaced by the caucus");
 });

@@ -443,3 +443,31 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - Obstruction has a cost: a majority-party committee chair that holds up a bill most of the chamber supports loses
   standing with colleagues on its own side, and the chamber hears about it. One refusal costs nothing; a second does.
 
+## Political intelligence, session 4: whipping the second chamber (2026-12-06)
+
+- The floor manager now whips the chamber the bill passed into (`carryWhip`). Each quarter, before the leaders count, the
+  member carrying a bill on the calendar asks up to two colleagues within reach of a yes, starting with anyone who owes
+  them a favor. A commitment is stored in `b.cmt`, where every other vote commitment lives, so `V()` reads it like any
+  other deal; a collected favor is marked and settled by the roll call itself (`favSettle`), and a member who refuses the
+  ask keeps the debt. Deterministic (`hs`/`hn`), bounded to two asks per bill per quarter.
+- The first version whipped at the floor vote and changed nothing: the leader had already decided the bill had the votes
+  when it was scheduled. It now runs at the start of `procTick`, so the manager's commitments are in the tally the leader
+  reads. A/B on the same seeds, 48 quarters, player idle:
+
+  | seed | NPC laws without the whip | with the whip | of which U.S. House |
+  |---|---|---|---|
+  | 3 | 28 | 32 | 3 → 7 |
+  | 8 | 42 | 39 | 13 → 16 |
+  | 12 | 31 | 34 | 8 → 9 |
+
+  Across the three careers: 101 → 105 laws, the U.S. House 24 → 32, the State Senate 33 → 36; the U.S. Senate moved
+  against the trend (15 → 11) because its bottleneck is the filibuster and the companion rule, not floor whipping.
+- Fixed a real attribution bug from the previous session: the obstruction record was written with `remember()`, which
+  stores a member's memory of *the player*. Colleagues were therefore losing standing with the player because a committee
+  chair had blocked a bill. The record now belongs to the chair (`m.bot`), the sore colleagues carry it in their own
+  career record (`chron`), and `leadSc` and committee assignment weigh it (−2 per record for leadership, −2.5 for a
+  chair), so a serial bottler can lose the leadership or the committee at the next election. Nothing is written to any
+  member's memory of the player.
+- Full suite 854/854, including two new tests (the whip round and its favor, and the obstruction record costing a
+  leader the job) and a rewritten obstruction test that now asserts the player's standing is untouched.
+
