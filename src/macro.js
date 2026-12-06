@@ -7,11 +7,17 @@
 // States read these through n.{gap,inf,r,mr,cr,tf,rt,ex,pr,sk,tp} (see econ.js NATD) and report back through agg().
 // ASSUMPTION NOTES: the Taylor-type rule, bank-capital dynamics, tariff pass-through and shock sizes are fictional tuning.
 // ============================================================================================================
-const NATX={mr:6.5,cr:1,tf:0,rt:.4,ex:1,pr:0,sk:0,tp:.5,bk:1,df:.1,gg:2,gdp:0,hist:[]};
-function natInit(n){for(const k in NATX)if(n[k]==null)n[k]=Array.isArray(NATX[k])?[]:NATX[k];if(!G.fed)G.fed=fedChair(0,"R");return n}
+const NATX={mr:6.5,cr:1,tf:0,rt:.4,ex:1,pr:0,sk:0,tp:.5,bk:1,df:.1,gg:2,gdp:0,fsd:0,hist:[]};
+function natInit(n){for(const k in NATX)if(n[k]==null)n[k]=Array.isArray(NATX[k])?[]:NATX[k];if(!n.fsd)n.fsd=Math.abs(Math.floor(R))%100003+17; // fixed once per game: R itself is the live random state and changes with every draw
+ if(!G.fed)G.fed=fedChair(0,"R");return n}
 // ---- the Federal Reserve: a persistent chair with a four-year term; the president nominates, the Fed sets rates
 function fedChair(q,party){const hawk=cl((party=="R"?.35:-.35)+gs()*.3,-1,1);return{nm:pick(FN)+" "+pick(LN),hawk:+hawk.toFixed(2),q0:q,end:q+16,by:party,row:[]}}
-function fedTick(){const f=G.fed,n=G.n;if(n.q>=f.end){const old=f.nm,c=fedChair(n.q,n.pp||"R");G.fed=c;
+// Real record (Board membership table, CRS R48233): of 12 chair term-ends since 1979, 7 were reappointments (Volcker 1983; Greenspan 1991, 1996, 2000, 2004; Bernanke 2010; Powell 2022) and 5 were not (Volcker 1987, Greenspan 2006, Bernanke 2014, Yellen 2018, Powell 2026), and 5 of the 7 reappointments were by a president of the other party. Party does not predict it, so the model uses one rate.
+const FEDRE=7/12;
+function fedTick(){const f=G.fed,n=G.n;if(n.q>=f.end){const old=f.nm,c=fedChair(n.q,n.pp||"R"); // the candidate is always drawn, so the shared random stream is identical whether or not the chair is reappointed
+  if(hn(n.fsd,n.q)<FEDRE){f.q0=n.q;f.end=n.q+16;f.tm=(f.tm||1)+1;f.by=n.pp||f.by;
+   news(`${old} reappointed to chair the Federal Reserve`,`The ${n.pp=="D"?"Democratic":"Republican"} President renominates ${old} for another four-year term as chair, and the Senate confirms. ${f.hawk>.25?"Markets expect the same inflation-focused course.":f.hawk<-.25?"Markets expect the same employment-focused course.":"Markets expect continuity."}`);return}
+  G.fed=c;
   news(`${c.nm} nominated to chair the Federal Reserve`,`${n.pp=="D"?"The Democratic":"The Republican"} President’s pick succeeds ${old}. ${c.hawk>.25?"Markets read "+c.nm+" as an inflation hawk who will lean toward higher rates.":c.hawk<-.25?"Markets read "+c.nm+" as a dove who prizes employment over inflation.":c.nm+" is seen as a centrist."} The Fed sets rates independently of the White House.`)}}
 // ---- one quarter of national conditions
 function natStep(n){natInit(n);const F=G.F;fedTick();const f=G.fed; // read the chair AFTER the handover: the quarter a new chair takes office is set by that chair, not the predecessor (Federal Reserve Act s.10: the chair's four-year term, and so the policy lean, ends when the successor is designated)

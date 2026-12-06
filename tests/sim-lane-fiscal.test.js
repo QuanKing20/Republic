@@ -7,7 +7,7 @@ const fresh = (seed = 42, st = "OH", pt = "D") => { const g = newGame(st, pt, se
 
 test("Fed handover: the quarter a new chair takes office is set by the NEW chair's lean, not the predecessor's", () => {
   const g = fresh();
-  g.run("G.fed.end=G.n.q;G.fed.hawk=-0.9;G.n.pp='R'");
+  g.run("G.n.pp='R';G.fed.hawk=-0.9;{let q=G.n.q;while(hn(G.n.fsd,q)<FEDRE)q++;G.n.q=q;G.fed.end=q}"); // a quarter whose draw is a replacement, not a reappointment
   const o = g.run(`(()=>{const n=G.n,r0=n.r,old=G.fed.hawk,oldNm=G.fed.nm;natStep(n);return{old,oldNm,nw:G.fed.hawk,nwNm:G.fed.nm,r0,r1:n.r,inf:n.inf,gap:n.gap}})()`);
   assert.notEqual(o.nwNm, o.oldNm, "a handover happened");
   assert.ok(Math.abs(o.nw - o.old) > .2, "the two chairs lean differently, so the test can tell them apart");
@@ -122,4 +122,30 @@ test("the federal one-off helper ignores non-positive amounts and a missing ledg
   assert.equal(g.run("G.F.bp"), 0);
   g.run("{const F=G.F;G.F=null;fxOneOff(5);G.F=F}");
   assert.equal(g.run("G.F.bp"), 0);
+});
+
+test("Fed reappointment: the same chair can be renominated; the draw is deterministic and the random stream does not depend on it", () => {
+  const find = (g, want) => g.run(`(()=>{let q=G.n.q;while((hn(G.n.fsd,q)<FEDRE)!==${want})q++;return q})()`);
+  const a = fresh(), qa = find(a, true), qb = find(a, false);
+  a.run(`G.n.q=${qa};G.fed.end=${qa};G.fed.hawk=.4`);
+  const nm = a.run("G.fed.nm");
+  a.run("fedTick()");
+  assert.equal(a.run("G.fed.nm"), nm, "reappointed: same person");
+  assert.equal(a.run("G.fed.end"), qa + 16, "a new four-year term");
+  assert.equal(a.run("G.fed.tm"), 2);
+  assert.equal(a.run("G.fed.hawk"), .4);
+  assert.match(a.run("G.news[0].h||G.news[0].t"), /reappointed to chair/);
+  // reappointment and replacement leave the shared random stream in exactly the same place
+  const c = fresh(); c.run(`G.n.q=${qa};G.fed.end=${qa};G.fed.hawk=.4;fedTick()`);
+  const d = fresh(); d.run(`G.n.q=${qb};G.fed.end=${qb};fedTick()`);
+  assert.equal(c.run("G.fed.tm"), 2, "one game reappointed");
+  assert.equal(d.run("G.fed.tm"), undefined, "the other replaced the chair");
+  assert.equal(c.run("rnd()"), d.run("rnd()"));
+  // replaying the same game gives the same draw (deterministic)
+  assert.equal(fresh().run(`hn(G.n.fsd,${qa})`), fresh().run(`hn(G.n.fsd,${qa})`));
+});
+test("Fed reappointment rate over many term ends is close to the recorded 7 of 12", () => {
+  const g = fresh(); let n = 0, k = 0;
+  for (let q = 0; q < 4000; q++) { n++; if (g.run(`hn(G.n.fsd,${q})<FEDRE`)) k++; }
+  assert.ok(Math.abs(k / n - 7 / 12) < .03, `${k}/${n}`);
 });
