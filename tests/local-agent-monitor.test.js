@@ -83,6 +83,38 @@ test("a test report contributes counts only, never its other fields", () => {
   fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
 });
 
+test("benchmark sources are summarised, aged and named when missing", () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "republic-bench-home-")), dir = fs.mkdtempSync(path.join(os.tmpdir(), "republic-bench-out-"));
+  const now = Date.parse("2026-12-06T16:00:00Z");
+  fs.writeFileSync(path.join(home, "gpu-stack-comparison.json"), JSON.stringify({ observedAt: "2026-12-06T15:00:00Z", scope: "synthetic kernels", environments: [{ label: "integrated-qa", torch: "2.7.1+cu128", cuda: "12.8", probes: { fp16: { matmul: { medianMs: 1.5, correctness: true } } } }] }));
+  const b = M.benchmarks(now, home, dir);
+  assert.equal(b.state, "partial", "one of three sources is present");
+  assert.deepEqual(b.missing.sort(), ["inference.json", "retrieval.json"]);
+  assert.equal(b.gpu.state, "fresh"); assert.equal(b.gpu.ageMinutes, 60);
+  assert.equal(b.gpu.environments[0].fp16MatmulMs, 1.5); assert.equal(b.gpu.environments[0].correct, true);
+  assert.ok(!JSON.stringify(b).includes(home), "no path leaves the report");
+  fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 }); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+});
+
+test("freshness never turns an absent measurement into a current one", () => {
+  const now = Date.parse("2026-12-06T16:00:00Z");
+  assert.deepEqual(M.freshness(null, now), { state: "missing", at: null, ageMinutes: null });
+  assert.equal(M.freshness("2026-12-06T15:00:00Z", now).state, "fresh");
+  assert.equal(M.freshness("2026-12-04T15:00:00Z", now, 24 * 60).state, "stale");
+  assert.equal(M.freshness("not a date", now).state, "missing");
+});
+
+test("an opted-in status file contributes phase and failures, and nothing is invented without one", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "republic-status-"));
+  assert.equal(M.agentStatus(dir), null);
+  fs.mkdirSync(path.join(dir, "local-agent"));
+  fs.writeFileSync(path.join(dir, "local-agent", "status.json"), JSON.stringify({ updatedAt: new Date().toISOString(), phase: "running regression shard 2", assignment: "candidate entry", failures: ["test x failed", { title: "build y" }], blockers: [] }));
+  const s = M.agentStatus(dir);
+  assert.equal(s.phase, "running regression shard 2");
+  assert.deepEqual(s.failures, ["test x failed", "build y"]);
+  fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+});
+
 test("the monitor writes its own report file, so a running v1 watcher's latest.json is never clobbered", () => {
   const A = require("../tools/qa/local-agent");
   assert.throws(() => A.publish({}, "../escape.json"), /Invalid report file/);

@@ -70,6 +70,66 @@ function gitPath(dir, name) { try { return path.resolve(dir, A.git(dir, ["rev-pa
 function readSmall(file, limit = 512 * 1024) {
   try { const s = fs.statSync(file); if (!s.isFile() || s.size > limit) return null; return fs.readFileSync(file, "utf8") } catch (e) { return null }
 }
+/** A timestamp is fresh, stale or absent; a report never implies a measurement it does not have. */
+function freshness(at, now = Date.now(), staleMin = 24 * 60) {
+  const t = Date.parse(at || "");
+  if (!Number.isFinite(t)) return { state: "missing", at: null, ageMinutes: null };
+  const ageMinutes = Math.max(0, Math.round((now - t) / 60000));
+  return { state: ageMinutes > staleMin ? "stale" : "fresh", at: new Date(t).toISOString(), ageMinutes };
+}
+function readJson(file, limit = 2 * 1024 * 1024) {
+  const text = readSmall(file, limit);
+  if (text == null) return { state: "missing", at: null, json: null };
+  try { return { state: "available", at: new Date(statTime(file)).toISOString(), json: JSON.parse(text) } } catch (e) { return { state: "unreadable", at: null, json: null } }
+}
+const numOrNull = v => typeof v === "number" && Number.isFinite(v) ? v : null;
+function benchModels(list, keys) {
+  return Array.isArray(list) ? list.slice(0, 6).map(m => Object.fromEntries(keys.map(k => {
+    const v = m && m[k];
+    return [k, typeof v === "number" && Number.isFinite(v) ? v : typeof v === "string" ? sanitize(v) : null];
+  }))) : null;
+}
+/**
+ * OwnerTools and local-model results are read, never re-run: an absent file is reported as missing, not as a zero.
+ * only summarised fields leave the machine (no paths, no prompts, no model output).
+ */
+function benchmarks(now = Date.now(), home = A.HOME, dir = OUT) {
+  const gpu = readJson(path.join(home, "gpu-stack-comparison.json"));
+  const retrieval = readJson(path.join(dir, "benchmarks", "retrieval.json"), 512 * 1024);
+  const inference = readJson(path.join(dir, "benchmarks", "inference.json"), 512 * 1024);
+  // the measurement's own time, not the file's copy time: a result copied today is still old
+  const when = r => r.json && typeof r.json.observedAt === "string" ? r.json.observedAt : r.at;
+  const src = r => { const at = when(r); return { state: r.state === "available" ? freshness(at, now, 7 * 24 * 60).state : r.state, at, ageMinutes: freshness(at, now).ageMinutes }; };
+  const out = { gpu: { ...src(gpu), environments: null, scope: null }, retrieval: { ...src(retrieval), models: null, corpus: null }, inference: { ...src(inference), models: null } };
+  if (gpu.json) {
+    out.gpu.scope = sanitize(gpu.json.scope);
+    out.gpu.environments = Array.isArray(gpu.json.environments) ? gpu.json.environments.slice(0, 6).map(e => ({
+      label: sanitize(e.label), torch: sanitize(e.torch), cuda: sanitize(e.cuda),
+      fp16MatmulMs: numOrNull(e.probes && e.probes.fp16 && e.probes.fp16.matmul && e.probes.fp16.matmul.medianMs),
+      correct: !!(e.probes && e.probes.fp16 && e.probes.fp16.matmul && e.probes.fp16.matmul.correctness),
+    })) : null;
+  }
+  if (retrieval.json) {
+    out.retrieval.models = benchModels(retrieval.json.models, ["model", "revision", "recallAt1", "recallAt3", "medianMs", "dim"]);
+    const c = retrieval.json.corpus || {}; out.retrieval.corpus = { docs: numOrNull(c.docs), queries: numOrNull(c.queries) };
+  }
+  if (inference.json) out.inference.models = benchModels(inference.json.models, ["model", "revision", "tokensPerSecond", "promptTokens", "contextTokens", "decisionAccuracy", "medianMs"]);
+  const missing = [];
+  if (!out.gpu.environments) missing.push("gpu-stack-comparison.json");
+  if (!out.retrieval.models) missing.push("retrieval.json");
+  if (!out.inference.models) missing.push("inference.json");
+  out.missing = missing;
+  out.state = missing.length === 0 ? "available" : missing.length === 3 ? "missing" : "partial";
+  return out;
+}
+function gpuUsage(timeout = 6000) {
+  try {
+    const raw = cp.execFileSync("nvidia-smi", ["--query-gpu=utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"], { encoding: "utf8", timeout, windowsHide: true }).trim().split(/\r?\n/)[0];
+    const [u, used, total] = raw.split(",").map(x => Number(String(x).trim()));
+    if (![u, used, total].every(Number.isFinite)) return { state: "unavailable" };
+    return { state: "available", utilizationPct: u >= 0 && u <= 100 ? u : null, usedMiB: used, totalMiB: total };
+  } catch (e) { return { state: "unavailable" } }
+}
 function testSummary(dir) {
   const base = path.join(dir, "qa-report");
   let best = null;
@@ -102,6 +162,8 @@ function agentStatus(dir) {
       assignment: sanitize(j.assignment), latestTask: sanitize(j.latestTask),
       blockers: Array.isArray(j.blockers) ? j.blockers.slice(0, 5).map(sanitize) : [],
       test: j.test && typeof j.test === "object" ? { state: sanitize(j.test.state), pass: Number(j.test.pass) || null, fail: Number(j.test.fail) || null } : null,
+      phase: sanitize(j.phase || ""),
+      failures: Array.isArray(j.failures) ? j.failures.slice(0, 3).map(f => sanitize(typeof f === "string" ? f : (f && (f.title || f.name)) || "")) : [],
       updatedAt: new Date(at).toISOString(),
     };
   } catch (e) { return null }
@@ -138,7 +200,7 @@ function processUsage(worktrees, timeout = 12000) {
       const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= 100 ? n : null;
     } catch (e) { return null }
   })();
-  return { state: "available", agents, machineRamMB: Math.round(os.totalmem() / 1048576), freeRamMB: Math.round(os.freemem() / 1048576), load1: load, cpuPct };
+  return { state: "available", agents, machineRamMB: Math.round(os.totalmem() / 1048576), freeRamMB: Math.round(os.freemem() / 1048576), load1: load, cpuPct, gpu: gpuUsage(timeout) };
 }
 let PRCACHE = { at: 0, map: {} };
 /** One read-only call maps branches to open PRs; no URLs or logs beyond the pull-request list. */
@@ -159,12 +221,16 @@ function record(w, procs, now = Date.now(), prs = {}) {
   // own worktree adds its real RSS: the number is a floor, not a guess about someone else's process.
   const self = (() => { try { return fs.realpathSync(w.dir).toLowerCase() === fs.realpathSync(process.cwd()).toLowerCase() } catch (e) { return false } })();
   const selfRSS = self ? Math.round(process.memoryUsage().rss / 1048576) : 0;
-  const head = gitPath(w.dir, "HEAD"), index = gitPath(w.dir, "index");
-  const gitDir = (() => { try { return path.resolve(w.dir, A.git(w.dir, ["rev-parse", "--git-dir"]).trim()) } catch (e) { return null } })();
+  const head = gitPath(w.dir, "HEAD");
   const last = (() => { try { return A.git(w.dir, ["log", "-1", "--format=%s%x1f%cI"]).trim().split("\x1f") } catch (e) { return [] } })();
   const dirty = (() => { try { return A.git(w.dir, ["status", "--porcelain=v1", "-z", "--no-renames"]).split("\0").filter(Boolean).slice(0, 60) } catch (e) { return [] } })();
   const tracked = dirty.map(r => path.join(w.dir, r.slice(3))).map(statTime);
-  const activity = Math.max(statTime(head), statTime(index), statTime(gitDir), ...tracked);
+  // The index and the .git directory are deliberately not activity clocks: every read-only `git status` refreshes both
+  // (it writes a lock file into .git), so counting them would report a scan of thirty quiet worktrees as thirty active
+  // sessions. A commit (HEAD), an operation in progress and an edited working file are work; a refreshed index is not.
+  const OP_FILES = ["MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD"];
+  const opPaths = OP_FILES.map(n => gitPath(w.dir, n)).filter(p => p && fs.existsSync(p));
+  const activity = Math.max(statTime(head), ...tracked, ...opPaths.map(statTime));
   const ab = (() => { try { const x = A.git(w.dir, ["rev-list", "--left-right", "--count", "@{u}...HEAD"]).trim().split(/\s+/); return { behind: +x[0], ahead: +x[1] } } catch (e) { return null } })();
   const remote = (() => { try { return A.git(w.dir, ["rev-parse", "refs/remotes/origin/" + (w.branch || "")]).trim() } catch (e) { return null } })();
   const conflicts = ws.statusCounts ? (ws.statusCounts.UU || 0) + (ws.statusCounts.AA || 0) : 0;
@@ -181,6 +247,7 @@ function record(w, procs, now = Date.now(), prs = {}) {
     assignment: status ? status.assignment : null, assignmentSource: status ? "local-agent/status.json" : "unrecorded",
     latestTask: status ? status.latestTask : (last[0] ? sanitize(last[0]) : null),
     blockers: status ? status.blockers : (conflicts ? [`${conflicts} conflicted file(s)`] : operations),
+    phase: status ? status.phase : null, failures: status ? status.failures : [],
     test: testSummary(w.dir) || (status && status.test) || null,
     resources: procs && procs.agents ? { ...(procs.agents[base] || { processes: 0, ramMB: 0 }), processes: (procs.agents[base] ? procs.agents[base].processes : 0) + (self ? 1 : 0), ramMB: (procs.agents[base] ? procs.agents[base].ramMB : 0) + selfRSS, floor: true } : null,
     pullRequest: w.branch && prs[w.branch] ? prs[w.branch] : null,
@@ -192,17 +259,22 @@ function snapshot({ root = process.cwd(), now = Date.now() } = {}) {
   const all = worktrees.map(w => record(w, procs, now, prs));
   // Publish the development lanes (and anything active), not thirty stale detached QA checkouts.
   const lanes = all.filter(a => a.active || (a.branch && /^(freebuff|claude|chatgpt|artwork)\//.test(a.branch)));
-  const agents = lanes.slice(0, 12);
+  const agents = lanes.slice(0, 12), bench = benchmarks(now);
   return {
     schema: 2, kind: "monitor", observedAt: new Date(now).toISOString(),
-    machine: { platform: process.platform, cores: os.cpus().length, ramMB: procs.machineRamMB, freeRamMB: procs.freeRamMB, load1: procs.load1, cpuPct: procs.cpuPct == null ? null : procs.cpuPct },
+    machine: { platform: process.platform, cores: os.cpus().length, ramMB: procs.machineRamMB, freeRamMB: procs.freeRamMB, load1: procs.load1, cpuPct: procs.cpuPct == null ? null : procs.cpuPct, gpu: procs.gpu || { state: "unavailable" } },
     sessions: { active: all.filter(a => a.active).length, total: all.length, reported: agents.length, omitted: all.length - agents.length, byAgent: all.reduce((m, a) => { m[a.agent] = (m[a.agent] || 0) + 1; return m }, {}) },
     agents, resourcesState: procs.state,
+    benchmarks: bench, freshness: { observedAt: new Date(now).toISOString(), sources: { gpu: bench.gpu.state, retrieval: bench.retrieval.state, inference: bench.inference.state } },
   };
 }
 /** Published only when the facts changed, or after a heartbeat; observedAt alone never counts as a change. */
 function signature(s) {
-  return JSON.stringify({ agents: s.agents.map(a => ({ ...a, lastActivity: undefined })), sessions: s.sessions });
+  return JSON.stringify({
+    agents: s.agents.map(a => ({ ...a, lastActivity: undefined })), sessions: s.sessions,
+    // a new benchmark file is a change; the report's own observedAt is not
+    bench: s.benchmarks && { gpu: [s.benchmarks.gpu.state, s.benchmarks.gpu.at], retrieval: [s.benchmarks.retrieval.state, s.benchmarks.retrieval.at], inference: [s.benchmarks.inference.state, s.benchmarks.inference.at] },
+  });
 }
 function logLine(text) {
   try {
@@ -266,4 +338,4 @@ async function main() {
   } while (flags.has("--monitor"));
 }
 if (require.main === module) main().catch(e => { console.error("Local agent monitor: " + sanitize(e.message)); process.exitCode = 1 });
-module.exports = { sanitize, agentOf, parseWorktrees, discover, discoverAll, record, snapshot, signature, shouldPublish, processUsage, testSummary, prMap, logLine, selfTest, OUT, STATE };
+module.exports = { sanitize, agentOf, parseWorktrees, discover, discoverAll, record, snapshot, signature, shouldPublish, processUsage, testSummary, prMap, logLine, selfTest, freshness, benchmarks, gpuUsage, agentStatus, OUT, STATE };
