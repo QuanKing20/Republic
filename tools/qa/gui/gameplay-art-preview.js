@@ -253,6 +253,44 @@ async function portraitProof(page,screenshot,selector){
    await page.screenshot({path:path.join(out,width+"-editorial-press.png")});
    report.push({width,case:"editorial-redesign",seats:seatCount,selectedMember:member,selectedState:"CO",pressContrast:colors.contrast,scope:"controlled fresh game; actual clicks and keyboard, computed colors; visual review pending"});
    }
+   // Dedicated graphics cohesion proof. Fresh controlled career; no artificial story or court outcomes.
+   for(const vw of width===1440?[1920,1440,1280]:[420]){
+    const vh=vw===1920?1080:vw===1280?720:900;
+    await page.setViewportSize({width:vw,height:vh});
+    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render()});
+    const check=async(selector,label)=>{
+     const el=page.locator(selector).first();assert.ok(await el.count(),label+" missing");
+     const color=await el.evaluate(e=>{const c=getComputedStyle(e),rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),lum=s=>rgb(s).map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);return {background:c.backgroundColor,image:c.backgroundImage,foreground:c.color,fg:lum(c.color)}});
+     assert.ok(color.fg>.40,label+" text must remain light/readable on dark surfaces");
+     assert.ok(!/rgb\((?:24[0-9]|25[0-5]), (?:24[0-9]|25[0-5]), (?:24[0-9]|25[0-5])\)/.test(color.image+" "+color.background),label+" bright paper regression");
+     const overflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
+     assert.ok(overflow<=1,label+" overflow "+overflow+" at "+vw);
+     await page.screenshot({path:path.join(out,vw+"-cohesion-"+label+".png")});
+     return color;
+    };
+    const story=await check(".story-command","stories");
+    if(await page.locator(".case").count())await check(".case","story-case");
+    await page.evaluate(()=>{tab="Draft";render()});
+    await page.locator("#ttl").fill("School Access Act");await page.locator("#tx").fill("Increase education spending by $50 million.");
+    const editor=await check("#tx","draft-editor");
+    await page.getByRole("button",{name:"Analyze bill",exact:true}).click();
+    await check(".draft-analysis-title","draft-analysis");
+    await page.evaluate(()=>{tab="Courts";CTV="F";render()});
+    for(const label of ["Federal courts","Ohio courts"]){
+     await page.getByRole("button",{name:label,exact:true}).click();
+     const expected=await page.evaluate(()=>{const L=benchOf(CTV).filter(Boolean);return [L.filter(m=>m.ph<-.15).length,L.filter(m=>Math.abs(m.ph)<=.15).length,L.filter(m=>m.ph>.15).length]});
+     assert.deepEqual(await page.locator(".judicial-band strong").evaluateAll(es=>es.map(e=>+e.textContent)),expected);
+     assert.equal(await page.locator(".judicial-bench .spec").count(),0);
+     await check(".judicial-alignment",label==="Federal courts"?"federal-court":"state-court");
+    }
+    await page.evaluate(()=>{tab="News";PWV=0;NWS="led";render()});
+    for(const [label,key] of [["The Capitol Ledger","ledger"],["Commonwealth Herald","herald"],["The Free Dispatch","dispatch"]]){
+     await page.getByRole("button",{name:label,exact:true}).click();
+     await check(".press-edition","press-"+key);
+    }
+    report.push({width:vw,height:vh,case:"graphics-cohesion",story,editor,courtDistributionVerified:true});
+   }
+   await page.setViewportSize({width,height:900});
    const registered=await page.evaluate(()=>TABS.map(t=>t[0]));
    const inventory=[];
    for(const screen of registered){
