@@ -189,7 +189,8 @@ def refresh(args):
         finally:conn.close()
         os.replace(tmp,args.db)
         print(f'Indexed {ns} sources / {nc} passages in {time.monotonic()-start:.2f}s. Database: {args.db}')
-        print('GitHub evidence included.' if args.github else 'Committed documents only; GitHub issue/PR evidence not refreshed.')
+        print('GitHub evidence included.' if args.github else 'Committed material only; GitHub issue/PR evidence not refreshed.')
+        print('Code included.' if args.code else 'Documentation only; code not indexed.')
     finally:
         tmp.unlink(missing_ok=True)
 
@@ -341,7 +342,7 @@ def bench_rank(ids, row_by_id, target, markers):
 
 
 def benchmark(args):
-    # Evaluate all indexed committed-document passages, excluding mutable issue comments.
+    # Evaluate all indexed committed passages, excluding mutable issue comments.
     # Same corpus for every ranker. Only paths, headings and committed text are sent locally.
     import math
     with read_db(args.db) as conn:
@@ -529,10 +530,10 @@ def progress(args):
         if number in ci_numbers:
             row['ci']=get(f'PR {number} CI',lambda:latest_ci([x for page in gh_json(f'repos/{REPO}/actions/runs?head_sha={sha}&per_page=100') for x in page['workflow_runs']],sha))
         out['open_prs'].append(row)
-    if args.systems and main_sha:
-        out['documented_systems']=get('completion tracker',lambda:completion_rows(remote_text('docs/COMPLETION.md',main_sha)))
-        out['system_source']=f'{URL}/blob/{main_sha}/docs/COMPLETION.md'
-    out['interpretation']='Read-only evidence. Matching QA revision is not a full release gate. Missing/old observations are unknown, not failure or success. CI is observed exact-head workflow evidence only; it is not proof all required jobs ran. System rows are main documentation and can contain superseded entries; no completion percentage inferred.'
+    if args.systems and candidate_sha:
+        out['documented_systems']=get('candidate completion tracker',lambda:completion_rows(remote_text('docs/COMPLETION.md',candidate_sha)))
+        out['system_source']=f'{URL}/blob/{candidate_sha}/docs/COMPLETION.md'
+    out['interpretation']='Read-only evidence. Matching QA revision is not a full release gate. Missing/old observations are unknown, not failure or success. CI is observed exact-head workflow evidence only; it is not proof all required jobs ran. System rows are exact candidate documentation and can contain superseded entries; CI is checked only for the selected recent PRs; no completion percentage inferred.'
     print(json.dumps(out,indent=2,ensure_ascii=True))
     if errors:raise RuntimeError('Some evidence unavailable; partial report above. No data changed.')
 
