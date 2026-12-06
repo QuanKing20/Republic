@@ -182,6 +182,30 @@ async function portraitProof(page,screenshot,selector){
     for(const label of labels){const target=scope.locator(".subnav").first().getByRole("button",{name:label,exact:true});await target.click();assert.equal(await target.getAttribute("aria-pressed"),"true");await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);const file=width+"-"+screen+"-"+entries.length+".png";await page.screenshot({path:path.join(out,file)});entries.push({label,file});}
     report.push({width,case:"institutional-subviews",screen,entries});
    }
+   // Editorial redesign: actual interaction and computed appearance, not only static markup.
+   {
+   await page.evaluate(()=>{tab="Legislature";CHV="SH";HM="party";PRO=null;render()});
+   const seatCount=await page.evaluate(()=>members("SH").length),seats=page.locator(".hemi .seat");
+   assert.equal(await seats.count(),seatCount);assert.equal(await page.locator(".hemi .seat-tile").count(),seatCount);
+   assert.equal(await page.locator(".hemi .seat circle").count(),0);
+   const target=seats.nth(Math.floor(seatCount/2)),member=Number((await target.getAttribute("onclick")).match(/\d+/)[0]);
+   await target.locator(".seat-tile").click();assert.equal(await page.evaluate(()=>PRO),member);
+   await page.getByRole("button",{name:"Close",exact:true}).click();
+   await page.screenshot({path:path.join(out,width+"-editorial-chamber.png")});
+   await page.evaluate(()=>{tab="State";MET="u";SSEL="";render()});
+   const states=page.locator(".atlas-states .st");assert.equal(await states.count(),await page.evaluate(()=>Object.keys(MAPD).length));
+   const colorado=page.locator('.atlas-states [data-id="CO"]');await colorado.focus();await colorado.press("Enter");
+   assert.equal(await page.evaluate(()=>SSEL),"CO");assert.equal(await colorado.getAttribute("aria-pressed"),"true");
+   await page.screenshot({path:path.join(out,width+"-editorial-nation.png")});
+   await page.evaluate(()=>{tab="News";PWV=0;NWS="led";render()});
+   const edition=page.locator(".press-edition").first();assert.equal(await edition.count(),1);
+   const colors=await edition.evaluate(e=>{const c=getComputedStyle(e),parse=v=>v.match(/[\d.]+/g).slice(0,3).map(Number),lum=v=>parse(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0),bg=lum(c.backgroundColor),fg=lum(c.color);return{bg,contrast:(Math.max(bg,fg)+.05)/(Math.min(bg,fg)+.05)}});
+   assert.ok(colors.bg<.1&&colors.contrast>=4.5,"Press must remain dark and readable");
+   for(const name of ["Commonwealth Herald","The Free Dispatch"]){await page.getByRole("button",{name,exact:true}).click();assert.equal(await page.locator(".press-edition").count(),1);}
+   await page.getByRole("button",{name:"The Capitol Ledger",exact:true}).click();
+   await page.screenshot({path:path.join(out,width+"-editorial-press.png")});
+   report.push({width,case:"editorial-redesign",seats:seatCount,selectedMember:member,selectedState:"CO",pressContrast:colors.contrast,scope:"controlled fresh game; actual clicks and keyboard, computed colors; visual review pending"});
+   }
    const registered=await page.evaluate(()=>TABS.map(t=>t[0]));
    const inventory=[];
    for(const screen of registered){
