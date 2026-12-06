@@ -171,11 +171,24 @@ function coverageHint(history){
  return "Coverage strategy (attempts, not confirmed success): "+visited+". Prefer an enabled, untested or rarely tested mechanic when appropriate. Explore new tabs if needed. Avoid legally barred actions; maintain career progress to unlock later mechanics.";
 }
 // Keep the full observation on disk, but bound model input and remove demonstrated no-op choices.
+// Coverage-only budget: suppress repetitive campaign controls in the same quarter
+// when alternative enabled controls remain. Never restrict modal decisions or natural-career mode.
+function coverageBudget(controls,history,quarter){
+ if(!Number.isInteger(quarter))return controls;
+ const caps={cdSel:3,cdAsk:2,cdFile:2,cdCancel:1,fund:3};
+ const counts=new Map();
+ for(const h of history){
+  if(h.action&&h.beforeCareer?.quarter===quarter&&Object.hasOwn(caps,h.handler))counts.set(h.handler,(counts.get(h.handler)||0)+1);
+ }
+ const alternatives=controls.filter(c=>!Object.hasOwn(caps,c.handler)||(counts.get(c.handler)||0)<caps[c.handler]);
+ return alternatives.length?alternatives:controls;
+}
 function choicesFor(obs,blocked,attempt,history=[],strategy="career"){
  const blockedIds=new Set(blocked.map(k=>JSON.parse(k)).filter(([kind])=>kind==="click").map(([,id])=>id));
  const available=obs.controls.filter(c=>!c.obstructed&&!blockedIds.has(c.id)&&!(c.selected==="true"&&/barred by law|not on the ballot/i.test(c.name)));
  const explore=strategy==="coverage"&&!!obs.career&&obs.scope==="game";
- const ranked=explore?coverageRank(available,history):available.sort((a,b)=>Number(WORK.test(b.name)||ELECT.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||ELECT.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible));
+ const budgeted=explore?coverageBudget(available,history,obs.career.quarter):available;
+ const ranked=explore?coverageRank(budgeted,history):available.sort((a,b)=>Number(WORK.test(b.name)||ELECT.test(b.name)||b.name==="Advance a quarter")-Number(WORK.test(a.name)||ELECT.test(a.name)||a.name==="Advance a quarter")||Number(b.visible)-Number(a.visible));
  return ranked.slice(0,attempt===1?40:24)
  .map(c=>({id:c.id,tag:c.tag,type:c.type,name:c.name.slice(0,100),...(explore&&c.handler?{mechanic:c.handler}:{}),...(c.value&&["input","textarea","select"].includes(c.tag)?{value:c.value.slice(0,100)}:{}),...(c.selected?{selected:c.selected}:{}),...(c.options?{options:c.options.slice(0,12).map(o=>({value:o.value.slice(0,80),label:o.label.slice(0,80)}))}:{})}));
 }
@@ -602,6 +615,15 @@ function selfTest(){
  assert.equal(JSON.stringify(screen),original);
  assert.equal(new Set(coverage.map(x=>x.id)).size,coverage.length);
  assert.match(coverageHint(recentFund),/fund:15/);
+ const quarter={...screen,career:{...screen.career,quarter:3}};
+ const repeated=Array.from({length:3},()=>({action:{kind:"click"},handler:"fund",beforeCareer:{quarter:3}}));
+ assert.ok(!choicesFor(quarter,[],1,repeated,"coverage").some(x=>x.mechanic==="fund"));
+ assert.ok(choicesFor({...quarter,career:{...quarter.career,quarter:4}},[],1,repeated,"coverage").some(x=>x.mechanic==="fund"));
+ assert.ok(choicesFor(quarter,[],1,repeated,"career").some(x=>x.id===1));
+ assert.ok(choicesFor({...quarter,scope:"dialog"},[],1,repeated,"coverage").some(x=>x.id===1));
+ assert.equal(coverageBudget([{id:1,handler:"fund"}],repeated,3).length,1);
+ assert.equal(coverageBudget([{id:1,handler:"fund"},{id:2,handler:"nq"}],repeated,3)[0].id,2);
+ console.log("6 coverage-budget checks passed (synthetic).");
 
  const choicesFixture=[{id:3,tag:"button",name:"Continue"},{id:4,tag:"select",name:"State",options:[{value:"OH",label:"Ohio"}]},{id:5,tag:"textarea",name:"Bill"},{id:6,tag:"input",type:"range",name:"Slider"},{id:7,tag:"button",name:"Covered",obstructed:true}];
  const cp0=choiceProtocol(choicesFixture,choicesFixture), ci=new Set([3,4,5,6,7]);
