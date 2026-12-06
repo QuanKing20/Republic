@@ -36,7 +36,7 @@ function gpu(j,attention=false){
         row.attention=(Array.isArray(x.attention)?x.attention:[]).slice(0,40).filter(isObj).map(a=>({
           dtype:choose(a.dtype,["float16","bfloat16"]),query:integer(a.query,8192),key:integer(a.key,8192),
           headDim:integer(a.headDim,512),backend:choose(a.backend,["AUTO","MATH","FLASH_ATTENTION","EFFICIENT_ATTENTION","CUDNN_ATTENTION"]),
-          state:choose(a.state,states)||"unknown",...timing(a),
+          state:choose(a.state,states)||"unknown",...timing(a),deviceMedianMs:num(a.deviceMedianMs),
           dispatchOps:(Array.isArray(a.dispatchOps)?a.dispatchOps:[]).slice(0,12).filter(v=>typeof v==="string"&&/^aten::_?scaled_dot_product[a-z_]{0,80}$/.test(v))
         }));
       }else{
@@ -59,7 +59,7 @@ function retrieval(j){
 }
 function portrait(j){
   if(!Array.isArray(j.runs))return {state:"invalid-report"};
-  return {state:"available",observedAt:stamp(j.observedAt),finishedAt:stamp(j.finishedAt),toolSha256:hex(j.toolSha256),checkpointSha256:hex(j.checkpointSha256),coreSha256:hex(j.coreSha256),promptSha256:hex(j.promptSha256),
+  return {state:"available",observedAt:stamp(j.observedAt),finishedAt:stamp(j.finishedAt),inputsUnchanged:typeof j.inputsUnchanged==="boolean"?j.inputsUnchanged:null,toolSha256:hex(j.toolSha256),checkpointSha256:hex(j.checkpointSha256),coreSha256:hex(j.coreSha256),promptSha256:hex(j.promptSha256),
     width:integer(j.width,4096),height:integer(j.height,4096),steps:integer(j.steps,500),cfg:num(j.cfg,100),
     sampler:choose(j.sampler,["euler"]),scheduler:choose(j.scheduler,["normal"]),
     runs:j.runs.slice(0,6).filter(x=>isObj(x)&&labels.includes(x.environment)&&["fp16","bf16"].includes(x.precision)).map(x=>({
@@ -84,7 +84,8 @@ function collect(home){
     const dir=path.join(home,"portrait-benchmarks");
     const names=fs.readdirSync(dir,{withFileTypes:true}).filter(x=>x.isDirectory()&&!x.isSymbolicLink()&&/^\d{8}-\d{6}$/.test(x.name)).map(x=>x.name).sort().reverse().slice(0,5);
     for(const name of names)r.portraits.push(read(home,path.join("portrait-benchmarks",name,"report.json"),portrait));
-  }catch(e){if(e.code!=="ENOENT")r.portraitState="unreadable"}
+    if(!names.length)r.portraitState="not-reported";
+  }catch(e){r.portraitState=e.code==="ENOENT"?"not-reported":"unreadable"}
   return r;
 }
 function selfTest(){
