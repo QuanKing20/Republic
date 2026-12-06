@@ -85,3 +85,24 @@ test("a private citizen is not shown an empty job-approval chart", () => {
   g.run("G.apH=[51,53,52]");
   assert.match(g.run("vE()"), /Your approval/, "an officeholder with a history keeps the chart");
 });
+
+test("the explainer says what to do about the largest gap it can actually close", () => {
+  const g = begin(); inRace(g);
+  const r = g.run("(()=>{const C=G.camp,w=whyPrimary(C,G.me.p),n=primNext(w),html=vE();return{keys:w.rows.map(x=>x.k),n:n&&{k:n.k,gain:n.gain,title:n.title,label:n.label,lead:w.lead.nm},html,shown:/What to do about it/.test(html)}})()");
+  assert.ok(r.n, "a contested primary suggests an action");
+  assert.equal(r.n.k, r.keys.find(k => k !== "inc"), "the suggestion takes the largest gap that has a real lever, skipping an incumbent's head start");
+  assert.ok(r.n.gain > 0, "the suggestion quotes a gain from the same model as the rows");
+  assert.ok(r.n.title.length > 5 && r.n.label.length > 3, "the advice names an action and the measure it moves");
+  assert.equal(r.shown, true, "the primary card renders the advice");
+  assert.ok(r.html.includes(r.n.lead.replace(/&/g, "&amp;").replace(/</g, "&lt;")), "the leader is named, escaped");
+});
+
+test("every measure the advice can target has a real campaign action behind it", () => {
+  const g = begin();
+  const rows = g.run("(()=>{const out={};for(const k of ['nid','fav','ad','gnd','end','party','rec']){const n=primNext({rows:[{k,label:k,gain:1}]});out[k]=n&&{t:n.title,x:n.text}}const none=primNext({rows:[{k:'inc',label:'Holding the seat',gain:2}]});return{out,none}})()");
+  for (const k of ["nid", "fav", "ad", "gnd", "end", "party", "rec"]) {
+    assert.ok(rows.out[k], "no advice for " + k);
+    assert.ok(rows.out[k].t.length > 5 && rows.out[k].x.length > 30, k + " must name an action and explain it");
+  }
+  assert.equal(rows.none, null, "with only an incumbency gap there is nothing honest to suggest");
+});

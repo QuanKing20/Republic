@@ -319,8 +319,12 @@ function storyTick(){for(const s of G.sto){if(s.st!="open")continue;
 const qlab=q=>"Q"+(((q%4)+4)%4+1)+" "+(2027+Math.floor(q/4));
 // a memorable moment: a full-screen dossier card for the achievements that matter (laws, leadership, saved jobs), with the concrete consequences
 function moment(k,kicker,title,lines){G.mm=G.mm||[];if(G.mm.some(x=>x.k==k))return;G.mm.push({k,kicker,title,lines:lines.filter(Boolean),q:dt()})}
-function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render()}
-function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
+function mmNext(){if(G.mm&&G.mm.length)G.mm.shift();render();mmFocus()}
+// The moment card covers the whole page, so it has to behave like a modal: focus moves onto its only
+// action, Tab stays there, and Escape dismisses the card instead of opening the game menu behind it.
+function mmFocus(){const b=typeof document!="undefined"&&document.querySelector?document.querySelector(".mm button"):null;if(b&&document.activeElement!==b)b.focus()}
+function mmKey(e){if(!e)return false;if(e.key=="Escape"){if(e.preventDefault)e.preventDefault();mmNext();return true}if(e.key=="Tab"){if(e.preventDefault)e.preventDefault();mmFocus();return true}return false}
+function momentH(){const m=G&&G.mm&&G.mm[0];if(!m)return"";return`<div class="mm" role="dialog" aria-modal="true" aria-label="${esc(m.kicker)}"><div class="mmc">${momentScene(m)}<small class="kick">${esc(m.kicker)} · ${esc(m.q)}</small><h2>${esc(m.title)}</h2>${m.lines.map(l=>`<p><b>${esc(l[0])}</b> ${esc(l[1])}</p>`).join("")}<button class="big" onclick="mmNext()" title="Continue (Escape)">${G.mm.length>1?`Continue (${G.mm.length-1} more)`:"Continue"}</button></div></div>`}
 function milestone(k,t){if(G.ms.some(x=>x.k==k))return;G.ms.push({k,q:dt(),t});alog("people",t+".",{w:2,ids:[0]});news("Career milestone",t);digest(t)}
 function pledgesDue(){for(const d of G.dl){if(d.st!="open"||d.k!="pledge"||!d.cid)continue;
   const hit=G.bills.concat(G.done).some(b=>b.sp.id==0&&!b.req&&(b.qn||0)>=d.q-1&&(b.p||[]).some(p=>(p.k||p.area)==d.iss||(d.iss=="hou"&&["housing","rentcap","reg"].includes(p.t))||(d.iss=="wel"&&["mw","credit","program","exempt"].includes(p.t)))&&(b.hist||[]).some(e=>/markup|passage|law/.test(e.ev)));

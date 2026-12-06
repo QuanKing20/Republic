@@ -1,3 +1,6 @@
 dist/
 node_modules/
 qa-report/
+
+# local development resources fallback (benchmarks, job logs, locks); the real one lives on D:
+resources/

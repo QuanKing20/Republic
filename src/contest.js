@@ -63,6 +63,19 @@ function whyPrimary(C,p){const me=G.me,L=(C.hop[p]||[]).filter(x=>x!==me);if(!L.
  for(const k in mine){const d=theirs[k]-mine[k];if(d<=.05||k==="mo")continue;const v=pScore(C,me,p)+d,sc=C.hop[p].map(c=>[c,c===me?v:pScore(C,c,p)]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0);
   rows.push({k,label:PTERM[k][0],help:PTERM[k][1],gain:100*Math.exp(v/1.5)/T-base})}
  return{lead,base,rows:rows.sort((a,b)=>b.gain-a.gain).slice(0,3)}}
+// The gap rows say what separates the player from the leader; this says what to do about the largest one, using only
+// actions the campaign screen actually offers. A measure with no lever (an incumbent's head start) is skipped rather
+// than dressed up as advice.
+const PNEXT={
+ nid:["Build name recognition","Hold town halls or make appearances (one schedule slot each). Recognition is the cheapest measure to move, and it fades if you stop."],
+ fav:["Raise your favorability","Record ads and town halls. Favorability moves with what voters hear about you; contrast ads help only when the opponent has a weak point."],
+ ad:["Buy exposure now","Record ads this quarter. Advertising fades, so it has to be repeated to hold."],
+ gnd:["Build a ground game","Field organization: canvassers and phone banks bank turnout that lasts past the quarter."],
+ end:["Collect endorsements","Ask officials and groups who share your platform; each endorsement is worth points and costs a slot."],
+ party:["Strengthen your party standing","Votes and a platform your party agrees with move this slowly. It is not purchasable."],
+ rec:["Run on a record","Enact or champion legislation in the areas you promised. Approval and laws are the record voters weigh."]
+};
+function primNext(w){if(!w||!w.rows)return null;for(const r of w.rows){const x=PNEXT[r.k];if(x)return{k:r.k,title:x[0],text:x[1],label:r.label,gain:r.gain}}return null}
 function primStage(C){C.prim={};for(const p of["D","R"]){const L=C.hop[p];if(!L.length)continue;if(L.length==1){C.nom[p]=L[0];continue}
   let alive=L.slice();const rounds=[],nR=C.k=="pres"?3:1;
   for(let r=0;r<nR;r++){const sc=alive.map(c=>[c,pScore(C,c,p)+(hn(c.id,C.hid.sd+r*7)-.5)*2.2]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0),res=sc.map(x=>({id:x[0].id,sh:100*Math.exp(x[1]/1.5)/T})).sort((a,b)=>b.sh-a.sh);

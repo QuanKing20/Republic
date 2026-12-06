@@ -18,6 +18,19 @@ test("a visible focus outline is declared last so no control style can remove it
   assert.ok(i > 0 && /outline:2px solid #e6c878!important/.test(css.slice(i)), "outline rule present at the end of ui3.css");
   for (const sel of [".nv.on:focus-visible", "button.lnk:focus-visible", "button.s:focus-visible"]) assert.ok(css.includes(sel), sel);
 });
+test("a memorable moment is a modal: named, escaped, and driven by Escape and Tab", () => {
+  const g = newGame("OH", "D", 5); g.run("render=function(){mmFocus()}");
+  const h = g.run(`G.mm=[{k:"a11y",kicker:"A test moment",title:"<b>x</b>",lines:[["What happened","It happened."]],q:"Q1 2027"},{k:"a11y2",kicker:"Second",title:"Second",lines:[],q:"Q1 2027"}];momentH()`);
+  assert.match(h, /class="mm" role="dialog" aria-modal="true"/);
+  assert.match(h, /Continue \(1 more\)/);
+  assert.ok(!h.includes("<b>x</b>") && h.includes("&lt;b&gt;x&lt;/b&gt;"), "moment text is escaped");
+  g.run("mmKey({key:'Tab',preventDefault(){}})"); assert.equal(g.run("G.mm.length"), 2, "Tab does not dismiss the card");
+  const q = g.run("G.n.q"); g.run("onKey({key:'n',preventDefault(){},target:{tagName:'BODY'}})"); assert.equal(g.run("G.n.q"), q, "quarter shortcuts are blocked while the card is open");
+  g.run("mmKey({key:'Escape',preventDefault(){}})"); assert.equal(g.run("G.mm.length"), 1, "Escape dismisses exactly one card");
+  g.run("onKey({key:'Escape',preventDefault(){},target:{tagName:'BODY'}})");
+  assert.equal(g.run("G.mm.length"), 0, "Escape is captured by the moment");
+  assert.equal(g.run("MNU"), 0, "the game menu does not open behind the card");
+});
 test("dialogs take focus when they open and give it back when they close", () => {
   const src = fs.readFileSync(__dirname + "/../src/menu.js", "utf8");
   assert.match(src, /function dwFocus\(s\)/); assert.match(src, /dwFocus\(s\)\}/, "called at the end of restore");
