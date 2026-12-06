@@ -221,13 +221,13 @@ def worker(a):
         report["loadSeconds"] = round(time.monotonic() - start, 3)
         report["schedulerConfig"] = dict(pipe.scheduler.config)
 
-        def generate(pipeline, prompt, neg, seed, name=None, **meta):
+        def generate(pipeline, positive_prompt, neg, seed, name=None, **meta):
             nonlocal stage
             stage = "generate"
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
             began = time.monotonic()
-            kwargs = dict(prompt=prompt, negative_prompt=neg, guidance_scale=CFG, num_inference_steps=STEPS,
+            kwargs = dict(prompt=positive_prompt, negative_prompt=neg, guidance_scale=CFG, num_inference_steps=STEPS,
                           generator=torch.Generator(device="cpu").manual_seed(seed), width=WIDTH, height=HEIGHT)
             with torch.inference_mode():
                 image = pipeline(**kwargs).images[0]
@@ -323,6 +323,24 @@ def read_worker_failure(out, index):
 
 
 def self_test():
+    # Bind the actual worker call without importing GPU dependencies. An older
+    # signature also named its second positional parameter "prompt" and crashed
+    # before generating the first candidate when it received prompt metadata.
+    import ast
+    import inspect
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    worker_node = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "worker")
+    generate_node = next(node for node in ast.walk(worker_node)
+                         if isinstance(node, ast.FunctionDef) and node.name == "generate")
+    generate_node.body = [ast.Pass()]
+    isolated = {}
+    signature_only = ast.fix_missing_locations(ast.Module(body=[generate_node], type_ignores=[]))
+    exec(compile(signature_only, "<generate-signature>", "exec"), isolated)
+    named_call = next(node for node in ast.walk(worker_node)
+                      if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                      and node.func.id == "generate" and node.keywords)
+    inspect.signature(isolated["generate"]).bind(
+        *[None for _ in named_call.args], **{keyword.arg: None for keyword in named_call.keywords})
     scenes, variants = SCENES[:PILOT_SCENES], VARIANTS[:PILOT_VARIANTS]
     assert plan(1) == [[0, 1, 2, 3, 4, 5]] and plan(2) == [[0, 2, 4], [1, 3, 5]]
     assert plan(1, scenes) == [[0, 1]] and plan(2, scenes) == [[0], [1]]

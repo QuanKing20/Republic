@@ -17,7 +17,7 @@ TITLE = "Republic Office Art Pilot"
 SOURCE = Path(__file__).with_name("kaggle_office_art.py")
 PILOT = PILOT_JOB[1]
 ORIGINAL = JOBS[0][1]
-TERMINAL = {"COMPLETE", "ERROR", "ERRORED", "FAILED", "CANCELLED", "CANCELED"}
+TERMINAL = {"COMPLETE", "ERROR", "ERRORED", "FAILED", "CANCEL_ACKNOWLEDGED", "CANCELLED", "CANCELED"}
 
 
 class Blocked(Exception):
@@ -43,20 +43,58 @@ def prepare(path):
     (path / "kernel-metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
 
 
-def submit(api, pilot_exists):
+def checked(stage, operation):
+    try:
+        return operation()
+    except Blocked:
+        raise
+    except (Exception, SystemExit) as error:
+        code = getattr(getattr(error, "response", None), "status_code", None)
+        status = f" (HTTP {code})" if type(code) is int and 400 <= code < 600 else ""
+        raise Blocked(f"Kaggle {stage} request failed{status}") from None
+
+
+def pilot_exists(api):
+    # The get/pull endpoint can return a permission error for a nonexistent
+    # notebook. Use the authenticated, unfiltered owned catalog to verify
+    # absence, and use the original private notebook as a positive control.
+    cursor = None
+    seen = set()
+    found_original = False
+    for _ in range(20):
+        listing = api.kernels_list_with_response(mine=True, page_size=100, page_token=cursor)
+        if listing is None:
+            break
+        refs = {row.ref for row in listing.kernels if row is not None}
+        if PILOT in refs:
+            return True
+        found_original = found_original or ORIGINAL in refs
+        cursor = listing.next_page_token
+        if not cursor:
+            if found_original:
+                return False
+            break
+        if cursor in seen:
+            break
+        seen.add(cursor)
+    raise Blocked("Could not verify a complete private notebook inventory")
+
+
+def submit(api):
     if api.config_values.get("username", "").lower() != PILOT.split("/")[0]:
         raise Blocked("The protected token did not authenticate as the notebook owner")
-    if any(api.kernels_status(ref).status.name not in TERMINAL
+    if any(checked("preflight status", lambda: api.kernels_status(ref)).status.name not in TERMINAL
            for ref in (f"{ORIGINAL}/1", ORIGINAL)):
         raise Blocked("Office artwork version 1 or its latest run is not terminal")
-    quota = api.quota_view().gpu_quota
+    quota = checked("preflight quota", api.quota_view).gpu_quota
     if not quota or (quota.total_time_allowed-quota.time_used).total_seconds() < 2*TIMEOUT_SECONDS:
         raise Blocked("Could not verify enough weekly GPU quota for two T4 devices")
-    if pilot_exists():
+    if checked("preflight inventory", lambda: pilot_exists(api)):
         raise Blocked("Pilot notebook already exists; inspect its status and outputs")
     with tempfile.TemporaryDirectory() as tmp:
         prepare(Path(tmp))
-        result = api.kernels_push(tmp, timeout=str(TIMEOUT_SECONDS), acc=ACCELERATOR)
+        result = checked("submission (verify notebook inventory before retrying)",
+                         lambda: api.kernels_push(tmp, timeout=str(TIMEOUT_SECONDS), acc=ACCELERATOR))
     if result is None or result.error or result.version_number != 1 or result.ref != PILOT:
         raise Blocked("Pilot submission was not confirmed; check Kaggle before any retry")
 
@@ -65,22 +103,7 @@ def live():
     if not os.environ.get("KAGGLE_API_TOKEN"):
         raise Blocked("Protected KAGGLE_API_TOKEN is unavailable")
     from kaggle import api
-    from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
-    from requests.exceptions import HTTPError
-
-    def pilot_exists():
-        request = ApiGetKernelRequest()
-        request.user_name, request.kernel_slug = PILOT.split("/")
-        with api.build_kaggle_client() as client:
-            try:
-                client.kernels.kernels_api_client.get_kernel(request)
-            except HTTPError as error:
-                if error.response is not None and error.response.status_code == 404:
-                    return False
-                raise
-        return True
-
-    submit(api, pilot_exists)
+    submit(api)
 
 
 def self_test():
@@ -103,18 +126,29 @@ def self_test():
         return SimpleNamespace(error="", version_number=1, ref=PILOT)
 
     api.kernels_push.side_effect = push
+    listing = SimpleNamespace(kernels=[], next_page_token=None)
+    api.kernels_list_with_response.return_value = listing
     for exists, status, used in [(True, "ERROR", 29), (False, "RUNNING", 29), (False, "ERROR", 30)]:
         api.kernels_status.return_value.status.name = status
         quota.time_used = timedelta(hours=used)
+        listing.kernels = [SimpleNamespace(ref=ORIGINAL), *([SimpleNamespace(ref=PILOT)] if exists else [])]
         try:
-            submit(api, lambda: exists)
+            submit(api)
         except Blocked:
             pass
         else:
             raise AssertionError("Submission should have been blocked")
     api.kernels_push.assert_not_called()
+    listing.kernels = []
+    try:
+        pilot_exists(api)
+    except Blocked:
+        pass
+    else:
+        raise AssertionError("Incomplete inventory must not prove absence")
     quota.time_used = timedelta(hours=29)
-    submit(api, lambda: False)
+    listing.kernels = [SimpleNamespace(ref=ORIGINAL)]
+    submit(api)
     api.kernels_push.assert_called_once()
     print("Office pilot submission self-test passed")
 
