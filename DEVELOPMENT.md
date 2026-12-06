@@ -1,5 +1,9 @@
 # Development log
 
+## Shared interface design
+
+The [interface design standard](docs/INTERFACE-DESIGN.md) defines each screen's focus, the shared styles, and the browser evidence expected for changes. The first implementation applies the responsive scene and quarter controls across the gameplay shell and adds a 15-screen browser audit.
+
 ## Done (Milestone 0: foundation)
 - Original game backed up in `legacy/`.
 - Split single 36 KB HTML file into `src/` modules + `style.css`; still runs offline from `index.html`.
