@@ -881,5 +881,13 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .view[data-screen="Draft"] .doc textarea#tx{min-height:165px}
 @media(max-width:760px){.view[data-screen="Draft"] .doc textarea#tx{min-height:150px}.view[data-screen="Draft"] .draft-command,.view[data-screen="Stories"] .story-command{padding:11px 13px}}
 
+
+/* Context illustrations use existing approved assets with a clear thematic caption. */
+.story-context{margin:14px 0 12px;border:1px solid #586b77;border-radius:5px;overflow:hidden;background:#111d27}
+.story-context-image{display:block;width:100%;height:clamp(100px,14vw,172px);object-fit:cover;object-position:center 43%}
+.story-context figcaption{color:#c1cdd6;font:500 10px var(--sans);letter-spacing:.06em;padding:6px 10px;border-top:1px solid #536673}
+.story-context:not(:has(.story-context-image)){display:none}
+@media(max-width:600px){.story-context-image{height:100px}}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
