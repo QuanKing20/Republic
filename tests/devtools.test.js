@@ -237,3 +237,30 @@ test("the existing launcher carries the development tasks, and the scripts it re
   const doc = fs.readFileSync(path.join(ROOT, "docs/RESOURCES.md"), "utf8");
   assert.ok(doc.length > 800);
 });
+
+test("an unreadable Ollama list is not an empty one, and a releasing lease blocks a new job", () => {
+  const base = { gpu: { utilPct: 0 }, apps: [], models: [], comfy: { reachable: true, running: 0, pending: 0 }, comfyProc: [] };
+  assert.equal(gpu.evaluate({ ...base, models: null }).reason, "ollama-unknown", "an unreadable model list fails closed");
+  const r = gpu.acquire({ job: "art", pid: process.pid, ttl: 60 }, { ...base, models: null });
+  assert.equal(r.ok, false);
+  assert.equal(r.reason, "ollama-unknown");
+  fs.writeFileSync(path.join(DIRS.locks, "gpu.json"), JSON.stringify({ job: "old", pid: process.ppid, state: "releasing", expires: Date.now() + 60000, models: [] }));
+  const held = gpu.acquire({ job: "art", pid: process.pid, ttl: 60 }, base);
+  assert.equal(held.ok, false, "the card stays held until the previous job finishes cleaning up");
+  assert.equal(held.reason, "releasing");
+  fs.unlinkSync(path.join(DIRS.locks, "gpu.json"));
+});
+
+test("two processes acquiring at once: one lease, and the loser is told who holds it", async () => {
+  const gpuPath = require.resolve("../tools/dev/gpu");
+  const free = { gpu: null, apps: [], models: [], comfy: { reachable: true, running: 0, pending: 0 }, comfyProc: [] };
+  const code = `process.env.REPUBLIC_RESOURCES=${JSON.stringify(TMP)};const g=require(${JSON.stringify(gpuPath)});const free=${JSON.stringify(free)};const r=g.acquire({job:process.argv[1],pid:process.pid,ttl:60},free);console.log(r.ok?"ok":"no:"+r.reason);if(r.ok){setTimeout(()=>{},1200)}`;
+  const runOne = job => new Promise(res => { const c = cp.spawn(process.execPath, ["-e", code, job], { windowsHide: true }); let out = ""; c.stdout.on("data", d => out += d); c.on("close", () => res(out.trim())) });
+  let l = path.join(DIRS.locks, "gpu.json"); try { fs.unlinkSync(l) } catch (e) { }
+  const [a, b] = await Promise.all([runOne("art"), runOne("qa")]);
+  assert.equal([a, b].filter(x => x === "ok").length, 1, `exactly one job may hold the card: ${a} / ${b}`);
+  assert.ok([a, b].some(x => x.startsWith("no:")), "the loser is told why");
+  const lease = JSON.parse(fs.readFileSync(l, "utf8"));
+  assert.ok(["art", "qa"].includes(lease.job));
+  fs.unlinkSync(l);
+});

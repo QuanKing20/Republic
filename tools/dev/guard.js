@@ -32,9 +32,11 @@ function acquire(label, o = {}) {
       if (!held || !Number.isFinite(held.pid)) { lastReason = "malformed"; }
       else if (held.pid === process.pid) return { ok: true, lock: held };
       else if (!alive(held.pid)) {
-        // Reclaim only the exact bytes we judged dead, so a fresh lock created in the meantime is never deleted.
-        try { if (readRaw(label) === raw) fs.unlinkSync(lockPath(label)) } catch (e) { }
-        lastReason = "reclaimed";
+        // Renaming the dead lock is atomic: one contender wins the move, everyone else sees it gone and retries the
+        // exclusive create. The moved file is deleted by its winner, so a fresh lock is never touched.
+        const tomb = lockPath(label) + ".reclaim." + process.pid + "." + Math.random().toString(36).slice(2, 8);
+        try { fs.renameSync(lockPath(label), tomb); try { fs.unlinkSync(tomb) } catch (e) { } lastReason = "reclaimed"; }
+        catch (e) { lastReason = "reclaim-failed"; }
       } else if (held.expires && Date.now() > held.expires) {
         // A live owner past its expiry is still working: report it instead of stealing the lock.
         return { ok: false, reason: "expired-live", held };
@@ -68,19 +70,21 @@ function gitOk(root = ROOT) { return git(["rev-parse", "--git-dir"], { root }) !
 function fingerprint(argv, root = ROOT) {
   const head = git(["rev-parse", "HEAD"], { root });
   if (head == null) return null; // not a repository (or git missing): callers must not cache
-  const diff = git(["diff", "HEAD", "--binary", "--no-color", "--no-ext-diff"], { buffer: true, root }) || Buffer.alloc(0);
-  const uRaw = git(["ls-files", "-z", "--others", "--exclude-standard"], { buffer: true, root }) || Buffer.alloc(0);
+  const diff = git(["diff", "HEAD", "--binary", "--no-color", "--no-ext-diff"], { buffer: true, root });
+  const uRaw = git(["ls-files", "-z", "--others", "--exclude-standard"], { buffer: true, root });
+  if (diff == null || uRaw == null) return null; // a failed command would otherwise look like an unchanged tree
   const untracked = String(uRaw).split("\0").filter(Boolean).sort();
   const h = crypto.createHash("sha1").update(head).update(diff);
   for (const f of untracked) {
     h.update("\0" + f);
     try {
       const st = fs.statSync(path.join(root, f));
+      if (st.size > 8 * 2 ** 20) return null; // size and mtime are not content: refuse to cache rather than guess
       h.update(":" + st.size + ":");
-      if (st.size <= 4 * 2 ** 20) h.update(fs.readFileSync(path.join(root, f))); else h.update(String(st.mtimeMs));
+      h.update(fs.readFileSync(path.join(root, f)));
     } catch (e) { h.update("missing"); }
   }
-  h.update("\0" + argv.join(" "));
+  h.update("\0" + JSON.stringify(argv));
   return h.digest("hex").slice(0, 16);
 }
 

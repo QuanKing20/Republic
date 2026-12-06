@@ -42,9 +42,10 @@ function computeApps() {
     return { pid: parseInt(parts[0], 10), name, memMB: Number.isFinite(memMB) ? memMB : 0 };
   }).filter(a => a.pid > 0 && a.memMB >= 150);
 }
+// null means "could not ask", which is not the same as "nothing loaded": callers must fail closed on null.
 function modelsNow() {
   const p = ollamaPs();
-  return p && p.models ? p.models.map(m => m.name) : [];
+  return p && Array.isArray(p.models) ? p.models.map(m => m.name) : null;
 }
 // ComfyUI's own queue is the only honest answer to "is it working?". A reachable server with an empty queue is idle
 // even while its process stays open; an unreachable one cannot be proven idle.
@@ -53,7 +54,8 @@ function comfyQueue(port = COMFY_PORT) {
   if (!out) return { reachable: false, running: 0, pending: 0 };
   try {
     const j = JSON.parse(out);
-    return { reachable: true, running: (j.queue_running || []).length, pending: (j.queue_pending || []).length };
+    if (!Array.isArray(j.queue_running) || !Array.isArray(j.queue_pending)) return { reachable: true, running: 0, pending: 0, unclear: true };
+    return { reachable: true, running: j.queue_running.length, pending: j.queue_pending.length };
   } catch (e) { return { reachable: true, running: 0, pending: 0, unclear: true } }
 }
 function deps() {
@@ -63,7 +65,8 @@ function deps() {
 // Pure decision, so the rules can be tested without a GPU.
 function evaluate(d) {
   if (d.apps && d.apps.length) return { busy: true, reason: "compute", detail: d.apps.map(a => `${a.name} ${a.memMB} MB`).join(", ") };
-  if (d.models && d.models.length) return { busy: true, reason: "ollama", detail: d.models.join(", ") + " loaded" };
+  if (d.models === null || d.models === undefined) return { busy: true, reason: "ollama-unknown", detail: "the Ollama model list could not be read" };
+  if (d.models.length) return { busy: true, reason: "ollama", detail: d.models.join(", ") + " loaded" };
   if (d.comfy && d.comfy.reachable && ((d.comfy.running || 0) + (d.comfy.pending || 0) > 0)) return { busy: true, reason: "comfy-queue", detail: `${d.comfy.running} running, ${d.comfy.pending} pending` };
   if (d.comfy && d.comfy.unclear) return { busy: true, reason: "comfy-unknown", detail: "queue reply was unreadable" };
   if (d.comfy && !d.comfy.reachable && d.comfyProc && d.comfyProc.length) return { busy: true, reason: "comfy-unknown", detail: "ComfyUI is running but its queue is not readable" };
@@ -84,11 +87,13 @@ function writeLease(lease) {
 }
 function acquire(o = {}, d = deps()) {
   const lease = readLease();
+  if (leaseLive(lease) && (lease.state === "releasing" || lease.state === "release-failed")) return { ok: false, reason: lease.state, held: lease };
   if (leaseLive(lease)) return { ok: false, reason: "leased", held: lease };
   if (lease) { try { fs.unlinkSync(LEASE) } catch (e) { } } // only reached for a dead owner's lease
   const e = evaluate(d);
   if (e.busy) return { ok: false, reason: e.reason, detail: e.detail, d };
-  const rec = { job: o.job, pid: o.pid, since: new Date().toISOString(), expires: Date.now() + (o.ttl || 1800) * 1000, models: d.models || [] };
+  if (d.models === null || d.models === undefined) return { ok: false, reason: "ollama-unknown", detail: "cannot record which models were already resident" };
+  const rec = { job: o.job, pid: o.pid, state: "held", since: new Date().toISOString(), expires: Date.now() + (o.ttl || 1800) * 1000, models: d.models };
   try { writeLease(rec) } catch (err) { return { ok: false, reason: err.code === "EEXIST" ? "leased" : "io", error: String(err.message) } }
   return { ok: true, lease: rec };
 }
@@ -106,12 +111,22 @@ function unloadTargets(leaseModels, now) { return (now || []).filter(m => !(leas
 function release(o = {}) {
   const lease = readLease();
   if (!lease) return { ok: true, unloaded: [] };
-  if (o.pid != null && lease.pid !== o.pid) return { ok: false, reason: "foreign", held: lease };
   if (o.pid == null) return { ok: false, reason: "no-pid" };
-  try { fs.unlinkSync(LEASE) } catch (e) { }
-  // Only models this lease loaded: a model that was already resident belongs to another job and is left alone.
-  const mine = o.unload ? unloadTargets(lease.models || [], modelsNow()) : [];
-  const unloaded = mine.length ? unloadModels(mine) : [];
+  if (lease.pid !== o.pid) return { ok: false, reason: "foreign", held: lease };
+  // The lease stays on disk, marked "releasing", until every step of the cleanup has succeeded. Deleting it first would
+  // let the next job take the card while models are still being unloaded or a request is still in flight.
+  const mark = state => { try { fs.writeFileSync(LEASE, JSON.stringify({ ...lease, state, expires: Date.now() + 120e3 }, null, 1)) } catch (e) { } };
+  mark("releasing");
+  const unloaded = [];
+  if (o.unload) {
+    const now = modelsNow();
+    if (now === null) { mark("release-failed"); return { ok: false, reason: "ollama-unknown", unloaded }; }
+    // Taking a model from the card is only safe when nothing else is using it: an uncoordinated job's model is not ours.
+    const mine = computeApps().length ? [] : unloadTargets(lease.models || [], now);
+    unloaded.push(...(mine.length ? unloadModels(mine) : []));
+    if (unloaded.some(u => !u.ok)) { mark("release-failed"); return { ok: false, reason: "unload-failed", unloaded }; }
+  }
+  try { fs.unlinkSync(LEASE) } catch (e) { mark("release-failed"); return { ok: false, reason: "io", unloaded }; }
   return { ok: true, unloaded };
 }
 // Ollama keeps weights in memory for as long as keep_alive says. Unloading frees the VRAM now; the model files stay on
@@ -120,8 +135,8 @@ function unloadModels(names) {
   const done = [];
   for (const name of names) {
     const body = JSON.stringify({ model: name, keep_alive: 0, prompt: "" });
-    const r = cp.spawnSync("curl", ["-s", "--max-time", "20", "-X", "POST", "-H", "Content-Type: application/json", "-d", body, "http://127.0.0.1:11434/api/generate"], { encoding: "utf8", windowsHide: true });
-    done.push({ model: name, ok: r.status === 0 });
+    const r = cp.spawnSync("curl", ["-s", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "20", "-X", "POST", "-H", "Content-Type: application/json", "-d", body, "http://127.0.0.1:11434/api/generate"], { encoding: "utf8", windowsHide: true });
+    done.push({ model: name, ok: r.status === 0 && String(r.stdout).trim() === "200" });
   }
   return done;
 }
@@ -195,7 +210,7 @@ function main() {
   }
   if (cmd === "sweep") {
     const l = readLease();
-    if (l && !leaseLive(l)) { try { fs.unlinkSync(LEASE) } catch (e) { } console.log(`removed a stale lease from pid ${l.pid}`); }
+    if (l && !leaseLive(l)) { try { fs.renameSync(LEASE, LEASE + ".sweep." + process.pid); try { fs.unlinkSync(LEASE + ".sweep." + process.pid) } catch (e) { } console.log(`removed a stale lease from pid ${l.pid}`); } catch (e) { console.log("sweep found nothing to remove (taken already)"); } }
     else console.log(l ? `lease is live (pid ${l.pid})` : "no lease");
     return;
   }
