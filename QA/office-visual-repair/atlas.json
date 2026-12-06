@@ -1,0 +1,514 @@
+﻿[
+    {
+        "width":  1440,
+        "case":  "office",
+        "role":  -1,
+        "attention":  2,
+        "displayedAttention":  2,
+        "bounds":  {
+                       "left":  232,
+                       "right":  1416
+                   },
+        "view":  1440,
+        "sceneKey":  "citizen-office",
+        "painted":  "citizen-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "nid",
+                                           "value":  "5%",
+                                           "left":  533.625,
+                                           "right":  694.34375,
+                                           "tooltip":  "Name identification is the share of voters who have heard of you. You hold no office, so there is no job approval to measure; the Press screen shows your Poll Watch report."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  694.34375,
+                                           "right":  855.0625,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "org",
+                                           "value":  "0",
+                                           "left":  855.0625,
+                                           "right":  1015.796875,
+                                           "tooltip":  "Volunteer organization: the people who knock doors, call voters and show up. It decays about 6% a quarter, so it has to be kept up in the field; it cannot be bought."
+                                       },
+                                       {
+                                           "key":  "allies",
+                                           "value":  "0",
+                                           "left":  1015.796875,
+                                           "right":  1176.515625,
+                                           "tooltip":  "Party allies: members of your party who like you enough to back you. Work their races and committees to earn them."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$1k",
+                                           "left":  1176.515625,
+                                           "right":  1337.25,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  0,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  1440,
+        "case":  "office",
+        "role":  0,
+        "attention":  0,
+        "displayedAttention":  null,
+        "bounds":  {
+                       "left":  232,
+                       "right":  1416
+                   },
+        "view":  1440,
+        "sceneKey":  "legislative-office",
+        "painted":  "legislative-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "appr",
+                                           "value":  "50%",
+                                           "left":  533.625,
+                                           "right":  694.34375,
+                                           "tooltip":  "Job approval is the publicâ€™s view of how you do your job, built from your record: laws passed, promises kept, constituent service, failures and scandals. It feeds the polls on election day."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  694.34375,
+                                           "right":  855.0625,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "bud",
+                                           "value":  "$8k",
+                                           "left":  855.0625,
+                                           "right":  1015.796875,
+                                           "tooltip":  "Your office budget pays staff salaries and legislative counsel for amendments. It refills each quarter according to your office."
+                                       },
+                                       {
+                                           "key":  "staff",
+                                           "value":  "0",
+                                           "left":  1015.796875,
+                                           "right":  1176.515625,
+                                           "tooltip":  "Staff. Each staffer adds a schedule slot and a bill a quarter, and draws a salary from your office budget."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$0k",
+                                           "left":  1176.515625,
+                                           "right":  1337.25,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  1,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  1440,
+        "case":  "office",
+        "role":  1,
+        "attention":  0,
+        "displayedAttention":  null,
+        "bounds":  {
+                       "left":  232,
+                       "right":  1416
+                   },
+        "view":  1440,
+        "sceneKey":  "governor-office",
+        "painted":  "governor-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "appr",
+                                           "value":  "50%",
+                                           "left":  533.625,
+                                           "right":  694.34375,
+                                           "tooltip":  "Job approval is the publicâ€™s view of how you do your job, built from your record: laws passed, promises kept, constituent service, failures and scandals. It feeds the polls on election day."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  694.34375,
+                                           "right":  855.0625,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "bud",
+                                           "value":  "$8k",
+                                           "left":  855.0625,
+                                           "right":  1015.796875,
+                                           "tooltip":  "Your office budget pays staff salaries and legislative counsel for amendments. It refills each quarter according to your office."
+                                       },
+                                       {
+                                           "key":  "staff",
+                                           "value":  "0",
+                                           "left":  1015.796875,
+                                           "right":  1176.515625,
+                                           "tooltip":  "Staff. Each staffer adds a schedule slot and a bill a quarter, and draws a salary from your office budget."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$0k",
+                                           "left":  1176.515625,
+                                           "right":  1337.25,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  1,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  1440,
+        "case":  "office",
+        "role":  2,
+        "attention":  0,
+        "displayedAttention":  null,
+        "bounds":  {
+                       "left":  232,
+                       "right":  1416
+                   },
+        "view":  1440,
+        "sceneKey":  "president-office",
+        "painted":  "president-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "appr",
+                                           "value":  "50%",
+                                           "left":  533.625,
+                                           "right":  694.34375,
+                                           "tooltip":  "Job approval is the publicâ€™s view of how you do your job, built from your record: laws passed, promises kept, constituent service, failures and scandals. It feeds the polls on election day."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  694.34375,
+                                           "right":  855.0625,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "bud",
+                                           "value":  "$8k",
+                                           "left":  855.0625,
+                                           "right":  1015.796875,
+                                           "tooltip":  "Your office budget pays staff salaries and legislative counsel for amendments. It refills each quarter according to your office."
+                                       },
+                                       {
+                                           "key":  "staff",
+                                           "value":  "0",
+                                           "left":  1015.796875,
+                                           "right":  1176.515625,
+                                           "tooltip":  "Staff. Each staffer adds a schedule slot and a bill a quarter, and draws a salary from your office budget."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$0k",
+                                           "left":  1176.515625,
+                                           "right":  1337.25,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  1,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  1440,
+        "case":  "office-career-actions",
+        "beforePetition":  {
+                               "slots":  4,
+                               "signatures":  1
+                           },
+        "afterPetition":  {
+                              "slots":  3,
+                              "signatures":  36
+                          },
+        "roadmap":  true,
+        "navigationSaveUnchanged":  true
+    },
+    {
+        "width":  1440,
+        "case":  "organizer-ribbon",
+        "value":  "7.04",
+        "within":  true
+    },
+    {
+        "width":  420,
+        "case":  "office",
+        "role":  -1,
+        "attention":  2,
+        "displayedAttention":  2,
+        "bounds":  {
+                       "left":  88,
+                       "right":  396
+                   },
+        "view":  420,
+        "sceneKey":  "citizen-office",
+        "painted":  "citizen-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "nid",
+                                           "value":  "5%",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Name identification is the share of voters who have heard of you. You hold no office, so there is no job approval to measure; the Press screen shows your Poll Watch report."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "org",
+                                           "value":  "0",
+                                           "left":  298,
+                                           "right":  410,
+                                           "tooltip":  "Volunteer organization: the people who knock doors, call voters and show up. It decays about 6% a quarter, so it has to be kept up in the field; it cannot be bought."
+                                       },
+                                       {
+                                           "key":  "allies",
+                                           "value":  "0",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Party allies: members of your party who like you enough to back you. Work their races and committees to earn them."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$1k",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  0,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  420,
+        "case":  "office",
+        "role":  0,
+        "attention":  0,
+        "displayedAttention":  null,
+        "bounds":  {
+                       "left":  88,
+                       "right":  396
+                   },
+        "view":  420,
+        "sceneKey":  "legislative-office",
+        "painted":  "legislative-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "appr",
+                                           "value":  "50%",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Job approval is the publicâ€™s view of how you do your job, built from your record: laws passed, promises kept, constituent service, failures and scandals. It feeds the polls on election day."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "bud",
+                                           "value":  "$8k",
+                                           "left":  298,
+                                           "right":  410,
+                                           "tooltip":  "Your office budget pays staff salaries and legislative counsel for amendments. It refills each quarter according to your office."
+                                       },
+                                       {
+                                           "key":  "staff",
+                                           "value":  "0",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Staff. Each staffer adds a schedule slot and a bill a quarter, and draws a salary from your office budget."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$0k",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  1,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  420,
+        "case":  "office",
+        "role":  1,
+        "attention":  0,
+        "displayedAttention":  null,
+        "bounds":  {
+                       "left":  88,
+                       "right":  396
+                   },
+        "view":  420,
+        "sceneKey":  "governor-office",
+        "painted":  "governor-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "appr",
+                                           "value":  "50%",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Job approval is the publicâ€™s view of how you do your job, built from your record: laws passed, promises kept, constituent service, failures and scandals. It feeds the polls on election day."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "bud",
+                                           "value":  "$8k",
+                                           "left":  298,
+                                           "right":  410,
+                                           "tooltip":  "Your office budget pays staff salaries and legislative counsel for amendments. It refills each quarter according to your office."
+                                       },
+                                       {
+                                           "key":  "staff",
+                                           "value":  "0",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Staff. Each staffer adds a schedule slot and a bill a quarter, and draws a salary from your office budget."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$0k",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  1,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  420,
+        "case":  "office",
+        "role":  2,
+        "attention":  0,
+        "displayedAttention":  null,
+        "bounds":  {
+                       "left":  88,
+                       "right":  396
+                   },
+        "view":  420,
+        "sceneKey":  "president-office",
+        "painted":  "president-office",
+        "bodyOverflow":  0,
+        "ribbon":  {
+                       "metrics":  [
+                                       {
+                                           "key":  "appr",
+                                           "value":  "50%",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Job approval is the publicâ€™s view of how you do your job, built from your record: laws passed, promises kept, constituent service, failures and scandals. It feeds the polls on election day."
+                                       },
+                                       {
+                                           "key":  "slots",
+                                           "value":  "4 / 4",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Your schedule: the meetings and actions you can take this quarter, shown as filled pips. Meeting someone who does not yet trust you uses a slot; people who trust you take your call for free. Slots refill each quarter."
+                                       },
+                                       {
+                                           "key":  "bud",
+                                           "value":  "$8k",
+                                           "left":  298,
+                                           "right":  410,
+                                           "tooltip":  "Your office budget pays staff salaries and legislative counsel for amendments. It refills each quarter according to your office."
+                                       },
+                                       {
+                                           "key":  "staff",
+                                           "value":  "0",
+                                           "left":  74,
+                                           "right":  186,
+                                           "tooltip":  "Staff. Each staffer adds a schedule slot and a bill a quarter, and draws a salary from your office budget."
+                                       },
+                                       {
+                                           "key":  "funds",
+                                           "value":  "$0k",
+                                           "left":  186,
+                                           "right":  298,
+                                           "tooltip":  "Campaign funds come from donors and pay for public rallies and campaigns. They are separate from your office budget."
+                                       }
+                                   ],
+                       "within":  true,
+                       "overflow":  0,
+                       "officeResources":  1,
+                       "pips":  4,
+                       "open":  4
+                   }
+    },
+    {
+        "width":  420,
+        "case":  "office-career-actions",
+        "beforePetition":  {
+                               "slots":  4,
+                               "signatures":  1
+                           },
+        "afterPetition":  {
+                              "slots":  3,
+                              "signatures":  36
+                          },
+        "roadmap":  true,
+        "navigationSaveUnchanged":  true
+    },
+    {
+        "width":  420,
+        "case":  "organizer-ribbon",
+        "value":  "7.04",
+        "within":  true
+    }
+]
