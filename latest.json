@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:44:49.229Z",
+  "observedAt": "2026-12-06T11:44:53.187Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3698
+    "freeMiB": 3595
   },
   "diskFreeMiB": 1263220,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1329,
+      "usedMiB": 1345,
       "utilizationPercent": 0
     }
   ],
@@ -134,11 +134,14 @@
     {
       "id": "auto-art-bc345a7ba39b",
       "action": "artwork-batch",
-      "state": "running",
-      "error": null
+      "state": "failed",
+      "error": "missing-dependency"
     }
   ],
-  "lastResult": null,
+  "lastResult": {
+    "state": "failed",
+    "error": "missing-dependency"
+  },
   "remote": {
     "state": "available",
     "request": null
