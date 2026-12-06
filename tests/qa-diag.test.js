@@ -223,6 +223,28 @@ test("aggregate flags a game where idling wins as often as playing, and a legisl
   assert.ok(ag.observations.some(o => o.check === "obs.agency"), "idle = active"); assert.ok(ag.observations.some(o => o.check === "obs.nolaw-legislator"), "no laws");
   const ok = aggregate([mkRun("idle", 3, 10, 0, 0), mkRun("legislator", 8, 10, 20, 6)]); assert.deepEqual(ok.observations.filter(o => /agency|nolaw/.test(o.check)), []);
 });
+test("aggregate: every other observation fires on its own trigger and stays quiet on a healthy career", () => {
+  const mk = (strategy, o = {}) => ({ spec: { strategy }, controlled: !!o.controlled, metrics: { quarters: o.quarters || 40, elections: Array.from({ length: o.total == null ? 10 : o.total }, (_, i) => ({ won: i < (o.won == null ? 6 : o.won) })), bills: { filed: o.filed == null ? 20 : o.filed, enacted: o.enacted == null ? 8 : o.enacted },
+    decisions: { n: 40, multi: o.multi == null ? 30 : o.multi }, slotUse: o.slot == null ? .5 : o.slot, repeat: { ratio: o.rep == null ? .8 : o.rep }, reach: {}, office: o.office || [], ladder: o.ladder || {} } });
+  const fires = (runs, id) => aggregate(runs).observations.some(x => x.check === id);
+  assert.ok(fires([mk("idle", { won: 10 })], "obs.idle-wins"), "an idle player who wins every race");
+  assert.ok(fires([mk("legislator", { won: 10 })], "obs.easy-legislator"), "95% or more won");
+  assert.ok(fires([mk("legislator", { won: 1 })], "obs.hard-legislator"), "15% or less won");
+  assert.ok(fires([mk("legislator", { filed: 20, enacted: 19 })], "obs.lawseasy-legislator"), "almost every bill becomes law");
+  assert.ok(fires([mk("legislator", { rep: .2 })], "obs.repeat-legislator"), "mostly repeated text");
+  assert.ok(fires([mk("legislator", { multi: 10 })], "obs.fewdec-legislator"), "fewer than two real decisions a year (10 over 40 quarters = 1 a year)");
+  assert.ok(fires([mk("legislator", { slot: .05 })], "obs.slots-legislator"), "slots mostly unused");
+  assert.ok(!fires([mk("cautious", { slot: .05 })], "obs.slots-cautious"), "the cautious strategy is exempt from the slot observation");
+  assert.ok(fires([mk("cautious", { won: 8, enacted: 8 }), mk("legislator", { won: 7, enacted: 7 })], "obs.passive"), "passivity as good as effort");
+  const lad = { seen: 50, open: 0, legal: 0, why: { age: 50 } };
+  assert.ok(fires([mk("legislator", { ladder: { ush: lad } })], "obs.closed-ush"), "a rung never legally open in 40 or more samples");
+  assert.ok(!fires([mk("legislator", { ladder: { ush: { ...lad, seen: 10 } } })], "obs.closed-ush"), "too few samples to say");
+  const climbers = [1, 2, 3].map(() => mk("climber", { office: [{ off: 0, q: 5, name: "State Representative" }] }));
+  assert.ok(fires(climbers, "obs.progress"), "three climbers that never left the State House");
+  assert.ok(!fires([...climbers.slice(0, 2)], "obs.progress"), "two careers are not enough");
+  const healthy = aggregate([mk("idle", { won: 3 }), mk("legislator"), mk("cautious", { won: 3, enacted: 1 })]).observations;
+  assert.deepEqual(healthy.map(o => o.check), [], "a healthy mix raises no observation");
+});
 // ------------------------------------------------------------------ reports and the backlog
 test("reports are produced in three formats, escape HTML, and mark known findings", () => {
   const f = R.annotate([{ check: "ref.people", key: "cau-mem", system: "people", sev: "high", title: "T <b>x</b>", expect: "e", actual: "a <script>", src: ["src/world.js:cauTick"], fix: "f", cfg: { strategy: "legislator", st: "OH", pt: "D", sd: 1 }, q: 4, label: "", count: 2, examples: [] }], [{ id: "BL-9", check: "ref.people", key: "cau" }]);
