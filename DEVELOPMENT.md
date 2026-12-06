@@ -417,3 +417,24 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
   projects (its story choices matched prose, not actions). Seed 12: lost 2028, elected county party chair, lost 2030,
   won the seat 2032, re-elected 2034, 427 actions, 0 errors.
 - New QA: `tools/qa/lab/favor-audit.js` (debt creation, collection, breakage per seed). Full suite 846/846.
+
+## Political intelligence, session 3: congressional productivity (2026-12-06)
+
+- Found the cause with a new probe, `tools/qa/lab/congress-funnel.js` (stages per chamber plus a cause for every
+  death). Over two 10-year careers the U.S. House introduced 105 NPC bills and passed only 7 into law; the queue was
+  never full, but 41% of filings were skipped because the same thirteen bill templates were already law or moving.
+- Thirteen more bills (broadband, community schools, child care, small-business and sales-tax relief, rent
+  stabilization, public-housing renewal, regulatory relief, border security, defense readiness, trade enforcement,
+  open markets, legal immigration), each scored by the problem it answers in the real model. They form a **reservoir**:
+  the original thirteen keep first claim and every shared random draw, so no seeded outcome elsewhere shifts; the wider
+  set is used once the standing titles are all in force or moving. `genBill` also enforces jurisdiction (the `hard` set
+  and a per-template federal/state tag) instead of only receiving it, which also closes the old fallback that could file
+  a justice bill in Congress.
+- The majority leader can now place the majority's own bill directly on the calendar after a chair refuses it twice,
+  when a majority of the chamber supports it (Senate Rule XIV in practice; sources in the research note). The bill still
+  has to win the floor and the leader still decides when it is called up. A minority bill is unaffected.
+- Measured after: three 12-year careers produce 31 U.S. House laws (was 3.5 per 10-year career), 30 State House and 33
+  State Senate laws; the Senate still kills House bills in committee or by filibuster under divided government.
+- Full suite 850/850. Stored reference careers regenerated. One energy test's price comparison moved from 24 to 20
+  quarters because the two seeded worlds were diverging through endogenous local legislation, not through the cap.
+

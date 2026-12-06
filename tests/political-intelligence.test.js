@@ -208,3 +208,80 @@ test("the committee gate shown on the desk matches the game's own chair test", (
   assert.equal(x.shown, x.real, "the desk's answer is the engine's answer");
   assert.ok(x.tot > 0 && x.y >= 0, "the committee count is real");
 });
+
+test("congress: when the standing titles are all in force, the wider reservoir keeps filing lawful, varied business", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const h=h0();h.laws=h.laws||[];
+    for(const c of BL.slice(0,STANDING))h.laws.push({title:c[0],q:G.n.q,st:"active",fed:0,items:[{st:"active",p:{t:"sp",k:"inf",d:1}}]});
+    const out={filed:0,titles:{},stateLaw:[]};
+    for(const m of members("SH").filter(x=>!x.P).slice(0,40)){const b=npcBill("SH",m);if(!b)continue;
+      out.filed++;out.titles[b.t]=(out.titles[b.t]||0)+1;
+      if(b.p.some(p=>["immig","defense","tariff"].includes(p.t)))out.stateLaw.push(b.t)}
+    return out})())`));
+  assert.ok(r.filed >= 10, "a state chamber with a used-up agenda still has bills to file: " + r.filed);
+  assert.equal(r.stateLaw.length, 0, "a state chamber never files immigration, defense or tariff bills: " + r.stateLaw.join(", "));
+  assert.ok(Object.keys(r.titles).length >= 3, "the reservoir produces more than one or two titles: " + JSON.stringify(r.titles));
+  assert.ok(Object.keys(r.titles).every(t => !/Urban|Wildfire/.test(t)), "no invented title leaks in");
+});
+
+test("congress: a Congress that has exhausted the standing titles still files only federal measures", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const s=Object.assign(Object.create(h0()),{mw:14});
+    const ex=new Set(BL.slice(0,STANDING).map(c=>c[0]));
+    const hard=new Set();for(const c of BL)if(c[3](s).some(p=>FEDNO.includes(p.t)))hard.add(c[0]);
+    const out={titles:{},stateOnly:[],fedOnly:0,n:0};
+    for(const m of members("USH").filter(x=>!x.P).slice(0,24)){const b=genBill(s,m.ideo,m,ex,hard,"F");if(!b)continue;
+      out.n++;out.titles[b.t]=(out.titles[b.t]||0)+1;
+      if(b.p.some(p=>FEDNO.includes(p.t)))out.stateOnly.push(b.t);
+      if(b.p.some(p=>["immig","defense","tariff"].includes(p.t)))out.fedOnly++}
+    return out})())`));
+  assert.ok(r.n >= 12, "Congress still files after the reservoir switch: " + r.n);
+  assert.equal(r.stateOnly.length, 0, "no police, prison or sentencing provision reaches a federal bill: " + r.stateOnly.join(", "));
+  assert.ok(r.fedOnly > 0, "federal-only subjects are available to Congress: " + r.fedOnly);
+  assert.ok(Object.keys(r.titles).length >= 3, "federal business varies: " + JSON.stringify(r.titles));
+});
+
+test("congress: a chair cannot bury the majority's own bill when the chamber would pass it", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const M=members("SH"),sp=M.find(m=>!m.P);
+    M.forEach(m=>{if(!m.P){m.p="D";m.ideo=-.6;m.loy=.9}});
+    const b=mkB("Broadband Access Act",[{t:"sp",k:"inf",d:2}],{id:sp.id,p:"D"},h0(),G.bid++);
+    fileBill(b,"SH",false);
+    const C=cmte("SH",b.cm),chair=who(C.chair);
+    chair.p="R";chair.ideo=1.2;chair.loy=1;chair.rel=-20;
+    G.ld.SH.maj="D";
+    b.hs=1;b.age=1;
+    stepCommittee(b);
+    const yes=yesN(M,b,b.p);
+    return {st:b.st,lref:!!b.lref,hs:b.hs,yes,tot:M.length,why:(b.hist||[]).map(h=>h.ev+":"+h.t).join(" | ")}})())`));
+  assert.equal(r.hs, 2, "the chair refused twice: " + r.hs);
+  assert.equal(r.lref, true, "the majority leader placed the bill on the calendar: " + r.why);
+  assert.equal(r.st, "calendar", "the bill is on the calendar, not dead in committee: " + r.st);
+  assert.ok(r.yes > Math.floor(r.tot / 2), `the chamber really would pass it (${r.yes} of ${r.tot})`);
+  assert.match(r.why, /without committee action/, "the record explains the route: " + r.why);
+});
+
+test("congress: the leadership route is not a way around the majority — a minority bill still dies in committee", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const M=members("SH"),nb=M.find(m=>!m.P&&m.p=="R")||M.find(m=>!m.P);
+    M.forEach(m=>{if(!m.P){m.p=m===nb?"R":"D";m.ideo=m===nb?1:-.6;m.loy=.9}});
+    const b=mkB("Broadband Access Act",[{t:"sp",k:"inf",d:2}],{id:nb.id,p:"R"},h0(),G.bid++);
+    fileBill(b,"SH",false);
+    const C=cmte("SH",b.cm),chair=who(C.chair);
+    chair.p="D";chair.ideo=1.2;chair.loy=1;chair.rel=-20;
+    G.ld.SH.maj="D";
+    b.hs=1;b.age=1;
+    stepCommittee(b);
+    return {st:b.st,lref:!!b.lref,hs:b.hs}})())`));
+  assert.equal(r.hs, 2, "the chair refused: " + r.hs);
+  assert.equal(r.lref, false, "no leadership referral for the minority party's bill");
+  assert.equal(r.st, "committee", "it stays in committee: " + r.st);
+});

@@ -231,3 +231,83 @@ driver itself now runs the whole 32-quarter career with zero failed clicks and z
   makes some seats unwinnable for a first-time candidate however well the base is built; `tools/audit-m16.js` still
   waits for `#ng-nm` from the pre-cinematic wizard and fails before the first assertion (the menu is out of scope for
   this task and untouched here).
+
+## Third session: why Congress went quiet, and the route around a committee chair
+
+### The measurement that started it
+
+`tools/qa/lab/congress-funnel.js` counts every stage of the NPC legislative funnel per chamber (introduced → hearing →
+floor vote → passed → law) and buckets every death by cause, wrapping `fileBill`/`holdHearing`/`floor`/`afterPass`/
+`lawOf`/`kill` on a live game; nothing is injected.
+
+Baseline, two 10-year careers (OH, Democratic player, seeds 3 and 8, idle): the U.S. House introduced **105** NPC bills,
+held 87 hearings and 67 floor votes, and only **7 became law**. The queue cap was never hit (`queue blocked 0 quarters`)
+and the global bill cap was never reached, so the bottleneck was not capacity: `lbills` filed two House bills a
+quarter, and **41% of those filings were skipped** because the same thirteen bill templates were already law, already
+moving, or identical to something in the pipeline (`billDup`/`recentTitles`). After four or five years a chamber had
+simply run out of things to propose, and the world stopped producing national legislation.
+
+### What changed
+
+1. **A wider agenda, used as a reservoir, not a replacement.** Thirteen more bills cover subjects the model already
+   has provisions for (broadband, community schools, child care, small-business and sales-tax relief, rent
+   stabilization, public-housing renewal, regulatory relief, border security, defense readiness, trade enforcement,
+   open markets, legal immigration). Each carries the problem it answers as a score read from the real model (rents,
+   poverty, unemployment, investment, readiness, world tension), so a member files on conditions rather than on a fixed
+   rotation. The original thirteen keep first claim and are the only ones that draw from the shared random stream, so
+   widening the reservoir does not shift any other seeded outcome; the reservoir is used once every standing title is
+   in force or moving.
+2. **Jurisdiction is a filter, not a ranking.** `genBill` now excludes a bill written for the other level of government
+   (`"F"` federal-only: immigration, defense, tariffs; `"S"` state-only) and enforces the `hard` set instead of only
+   passing it. A state chamber can no longer file an immigration bill when the standing agenda is exhausted, and
+   Congress can no longer file police or prison provisions, which an earlier fallback path allowed by dropping the
+   exclusion set.
+3. **The majority leader's calendar referral.** A committee chair is not the only route to a floor. When the
+   majority's own bill has majority support in the chamber and the chair has refused a hearing twice, the majority
+   leader places it directly on the calendar, and the record says so.
+
+Sources for (3): Senate Rule XIV, paragraphs 2–4 (United States Senate Manual, 118th Congress, Rule XIV: bills are read
+twice before referral; a bill read twice without being referred "shall, if objection be made to further proceeding
+thereon, be placed on the Calendar"); CRS, *Senate Rule XIV Procedure for Placing Measures Directly on the Senate
+Calendar* (RS22309), which records that it is "usually the majority leader, or his designee" who objects to committee
+referral, that the procedure is available for Senate and House bills, and that placement on the calendar "does not
+guarantee floor consideration" — getting it off the calendar remains the majority leader's decision; CRS, *Bypassing
+Senate Committees: Rule XIV and Unanimous Consent* (RS22299). The model mirrors the last point: the referral puts the
+bill on the calendar, and `schedule()` still decides whether it is called up.
+
+Documented simplifications: the House analogue is stylised as the Speaker's calendar control through the Rules
+Committee rather than a separate Rules Committee vote; there is no NPC discharge petition (the player already has one
+through `G.act["d"+id]`); the referral requires the sponsor to be in the majority party, so a minority bill still dies
+in committee no matter how popular it is; and the trigger is two refusals rather than the real second-reading
+objection, because the model does not simulate readings as separate steps.
+
+### After
+
+Three 12-year careers (OH, Democratic player, seeds 3, 8 and 12, idle):
+
+| chamber | filed | hearings | floor votes | laws | laws per career-year |
+|---|---|---|---|---|---|
+| State House | 119 | 90 | 77 | 30 | 0.83 |
+| State Senate | 95 | 94 | 81 | 33 | 0.92 |
+| U.S. House | 215 | 164 | 136 | **31** | 0.86 |
+| U.S. Senate | 79 | 153 | 93 | 9 | 0.25 |
+
+The House went from 3.5 laws per 10-year career to 10.3 per 12-year career (7 → 31 in the sample); the state chambers
+roughly held their rate across a longer run. The Senate remains the graveyard it is in reality: 21 House-passed bills
+died in a Senate committee and 23 were set aside as companions of a Senate bill, with filibusters and vetoes on top.
+That is divided government working, not a bug: a House bill with no Senate sponsor in the majority party has no route.
+
+### Verification after the third session
+
+- `node --test tests/` → **850 pass, 0 fail**. No test weakened; the four additions are in
+  `tests/political-intelligence.test.js` (reservoir variety and state-level jurisdiction, federal jurisdiction after
+  the reservoir switch, the leader's referral firing with 98 of 99 members behind the bill, and the same route
+  refused to a minority bill).
+- One test needed a shorter observation window rather than a looser assertion: the rate-cap experiment compared prices
+  at 24 quarters, by which point the two seeded worlds had diverged through *endogenous local legislation* (the cap
+  changes the state's finances, which changes which NPC bills pass). It now compares at 20 quarters, where the freeze
+  still binds, and the assertion is unchanged.
+- `tools/qa/lab/hybrid-refs.json` regenerated with `node tools/qa/qa.js hybrid --refs` (the stored reference careers
+  are a recorded measurement, not an expectation).
+- Still open: NPC sponsors do not adapt when their bill reaches the other chamber (no Senate sponsor lines up before
+  the vote); a discharge petition for NPCs; and the challenger's fixed party term in the contest model.
