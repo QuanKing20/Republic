@@ -37,10 +37,16 @@ function sxEnt(c){if(!c)return null;if(c.k=="p"){const m=who(c.id);return m?{nm:
  if(c.k=="a"){return{nm:(AGT[c.l]||{})[c.id]||c.id,o:null,rel:0,sub:c.l=="F"?"federal agency":"state agency"}}return{nm:c.nm||"?",o:null,sub:""}}
 function sxRem(c,k,w,t){const e=sxEnt(c);if(!e)return;if(c.k=="g"){const g=G.grp[c.id];if(g)g.rel=cl(g.rel+w,-100,100);return}if(e.o)remember(e.o,k,w,t,0)}
 // ---- stories
-function sxMake(k,sc,cast,d,why,slant){const X=G.sx,s={id:X.sid++,k,q:G.n.q,t0:G.n.q,sc,stg:0,open:1,cast,d:d||{},log:[],act:[],why:why||"",slant:slant||{},pend:0,ign:0,urg:0};X.st.push(s);return s}
+// Stable actor references, not names or invented narrative connections. Agency IDs need jurisdiction.
+function sxCastKeys(cast){return [...new Set(Object.values(cast||{}).filter(c=>c&&c.id!=null&&["p","b","j","g","a"].includes(c.k)).map(c=>[c.k,c.k==="a"?c.l||"":"",String(c.id)].join(":")))].sort()}
+function sxPrior(k,sc,cast,q,hist){
+ const keys=sxCastKeys(cast);
+ return (hist||[]).filter(h=>h.sc===sc&&h.end<=q&&q-h.end<=24&&h.you>0&&h.t&&h.out&&Array.isArray(h.actors)&&h.actors.some(a=>keys.includes(a))&&h.k===k).sort((a,b)=>b.end-a.end||b.id-a.id)[0]||null
+}
+function sxMake(k,sc,cast,d,why,slant){const X=G.sx,s={id:X.sid++,k,q:G.n.q,t0:G.n.q,sc,stg:0,open:1,cast,d:d||{},log:[],act:[],why:why||"",slant:slant||{},pend:0,ign:0,urg:0};const prev=sxPrior(k,sc,cast,G.n.q,X.hist);if(prev)s.prior={id:prev.id,t:prev.t,out:prev.out,end:prev.end};X.st.push(s);return s}
 function sxLog(s,t,you){s.log.push({q:G.n.q,d:dt(),t,y:you?1:0})}
 function sxStage(s,n){s.stg=n;s.t0=G.n.q;s.pend=0}
-function sxEnd(s,t){if(!s.open)return;s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length});if(s.t&&s.sc)alog("crisis",`${sn(s.sc)}: ${s.t}${t?" — "+t:""}`,{w:s.act.length?2:1,st:s.sc,ids:s.act.length?[0]:[]});if(X.hist.length>40)X.hist.pop();
+function sxEnd(s,t){if(!s.open)return;s.open=0;s.end=G.n.q;if(t)sxLog(s,t);const X=G.sx;X.hist.unshift({id:s.id,k:s.k,q:s.q,end:G.n.q,sc:s.sc,t:s.t,out:t||"",you:s.act.length,actors:sxCastKeys(s.cast)});if(s.t&&s.sc)alog("crisis",`${sn(s.sc)}: ${s.t}${t?" — "+t:""}`,{w:s.act.length?2:1,st:s.sc,ids:s.act.length?[0]:[]});if(X.hist.length>40)X.hist.pop();
  const it=G.inbox.find(i=>i.k=="sx"&&i.sid==s.id&&i.st=="open");if(it){it.st="expired";it.res="Overtaken by events."}}
 // the three outlets report each development in their own way; interest depends on theme, region and their investigative priorities
 function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;news(h,d);
@@ -69,7 +75,7 @@ function sxAsk(s,urg){if(s.sc!=G.home)return;const T=STY[s.k],a=sxAskOf(s);if(!a
 function sxMuted(s){return !!(s.mute&&s.mute.stg==s.stg&&G.n.q<s.mute.q)}
 function sxDo(sid,oid){return sxRng(()=>sxDo0(sid,oid))}
 function sxDo0(sid,oid){const s=G.sx.st.find(x=>x.id==sid);if(!s||!s.open||!s.pend)return"";const T=STY[s.k],a=sxAskOf(s),o=a&&a.opts.find(x=>x.id==oid);if(!o||o.lock){msg=o&&o.lock?"Not available: "+o.lock:"";render();return""}
- const res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[s.stg+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||""});s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
+ const stage=s.stg,res=T.act(s,oid);if(res===false)return"";s.used=s.used||{};s.used[stage+":"+oid]=1;s.act.push({q:G.n.q,d:dt(),t:o.l,r:res||"",stage});if(!s.open){const h=G.sx.hist.find(x=>x.id===s.id);if(h)h.you=s.act.length}s.acted=1;sxLog(s,`You: ${o.l}${res?" — "+res:""}`,1);
  // a decision stays open until you say you are done or the deadline passes, so you can do several things in one quarter
  const nx=s.open?sxAskOf(s):null,more=nx&&nx.opts.some(x=>!x.lock&&x.id!="ign"),it=G.inbox.find(i=>i.k=="sx"&&i.sid==sid&&i.st=="open");
  if(G.sx.halt&&G.sx.halt.sid==sid)G.sx.halt=null;

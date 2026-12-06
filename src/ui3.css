@@ -581,5 +581,9 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .economic-year-grid b{font:600 23px var(--serif);margin:4px 0}
 #exec-decisions,#exec-program,#exec-cabinet{scroll-margin-top:18px}
 @media(max-width:760px){.economic-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.case-history{padding:12px 14px;margin:12px 0;border-left:3px solid var(--br);background:var(--pan2);line-height:1.5}
+.case-history>b,.case-history>small{display:block;overflow-wrap:anywhere}
+.case-history>b{font:600 17px/1.4 var(--serif);margin:4px 0}
+.case-history p{margin:5px 0 0}
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
