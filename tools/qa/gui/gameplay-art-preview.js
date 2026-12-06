@@ -285,10 +285,17 @@ async function portraitProof(page,screenshot,selector){
      await page.screenshot({path:path.join(out,vw+"-cohesion-"+label+".png")});
      return color;
     };
+    await page.evaluate(()=>{tab="Office";render()});
+    const facts=await page.locator(".constituency-record .row.n").evaluateAll(es=>es.map(e=>{const a=e.querySelector("span").getBoundingClientRect(),b=e.querySelector("b").getBoundingClientRect();return {gapX:b.left-a.right,gapY:b.top-a.bottom}}));
+    assert.equal(facts.length,3,"Expected three constituency facts");
+    assert.ok(facts.every(x=>x.gapX>=8||x.gapY>=2),"Constituency labels collide with values");
+    await page.screenshot({path:path.join(out,vw+"-constituency-facts.png")});
+    await page.evaluate(()=>{tab="Stories";render()});
     const story=await check(".story-command","stories");
     if(await page.locator(".case").count())await check(".case","story-case");
     await page.evaluate(()=>{tab="Draft";render()});
     await page.locator("#ttl").fill("School Access Act");await page.locator("#tx").fill("Increase education spending by $50 million.");
+    assert.equal(await page.locator(".draft-toolbar h2").count(),0,"Duplicate drafting header returned");
     const editor=await check("#tx","draft-editor");
     await page.getByRole("button",{name:"Analyze bill",exact:true}).click();
     await check(".draft-analysis-title","draft-analysis");
