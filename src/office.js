@@ -247,7 +247,11 @@ function inboxAct(id,oid){const it=G.inbox.find(i=>i.id==id);if(!it||it.st!="ope
  if(it.k=="hear"){if(oid=="staff")done("Your staff will choose witnesses.")}
  else if(it.k=="carry")done(carryAct(it,oid))
  else if(it.k=="sign")done(signAct(it,oid))
- else if(it.k=="obj"||it.k=="floor"){done("Noted.")}
+ else if(it.k=="obj"||it.k=="floor"){
+  if(it.sub=="clot"&&b&&b.cdoffer&&b.ch=="USS"){const d=b.cdoffer;b.cdoffer=null;
+   if(oid=="take"){b.ver.USS=d.P.map(p=>({...p}));b.cdeal=1;log(b,"USS","cloture",`You accepted an amendment to win cloture: ${d.names.join("; ")}.`.replace(/\.\.$/,"."));pub("floor",.4,`You amended your ${b.t} to break a filibuster`);done("You accepted the amendment. The Senate can vote on the revised bill.")}
+   else{b.cdeal=-1;done("You held your text. The filibuster stands.")}}
+  else done("Noted.")}
  else if(it.k=="vote"){if(oid=="y"||oid=="n"||oid=="p")G.act["v"+it.bill]=oid=="y"?1:oid=="p"?2:0;done(oid=="auto"?"You left it to your own judgment.":`You decided to vote ${oid=="y"?"Yea":oid=="p"?"Present":"Nay"}.`)}
  else if(it.k=="ask"){
   if(it.sub=="mentee")return wrMentee(it,oid,m,done);

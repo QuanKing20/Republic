@@ -208,6 +208,13 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
     if(pass&&fisc.length&&b.sp.p==ld.maj&&G.n.q-G.recon>=4&&!(ld.lead==0&&G.act["r"+b.id]===0)){const R=chamberVote(b,ch,fisc,"reconciliation");
      if(carried(ch,R)){G.recon=G.n.q;const st=V.filter(p=>!FISC.includes(p.t)).map(p=>p.t);relUpdate(R.M,b,R.yes);
       log(b,ch,"reconciliation",`Budget reconciliation avoids the filibuster (simple majority). The Byrd rule ${st.length?"struck non-budget provisions ("+st.join(", ")+")":"left every provision intact"}; passed, Yeas ${R.y}, Nays ${R.n}.`);return afterPass(b,ch,fisc)}}
+    // Rule XXII in practice: a leader who is short of 60 can still find the last votes by accepting an amendment the
+    // holdouts want (a time agreement in the real Senate does the same work). compromise() returns the smallest amendment
+    // that reaches 60; the bill then waits for another vote, so nothing passes on fewer than 60 Yeas.
+    if(!b.cdeal&&r.y>=46){const d=compromise(b,V,r.M,60);
+     if(d.names.length&&yesN(r.M,b,d.P)>=60){const clean=d.names.map(s=>s.replace(/[.;]+$/,"")),nm0=clean[0];
+      if(b.sp.id==0&&!b.req){b.cdoffer={P:d.P,names:clean};post("floor",{key:"clot"+b.id,sub:"clot",bill:b.id,pri:2,dl:3,why:`Cloture failed, Yeas ${r.y}, Nays ${r.n}.`,t:"An amendment could win cloture on your bill",body:`${nm0}. The majority leader can hold the Senate long enough to vote again if the bill is amended to this text. Accepting changes what you filed; holding leaves the filibuster standing and the bill short of 60 Yeas.`,opts:[{id:"take",l:"Accept the amendment"},{id:"hold",l:"Hold the text"}]})}
+      else{b.cdeal=1;b.ver[ch]=d.P.map(p=>({...p}));log(b,ch,"cloture",`The majority leader accepted an amendment to win cloture: ${clean.join("; ")}.`);pub("floor",.3,`Senate leaders amended ${b.t} to break a filibuster`)}}}
     if(b.cf>=3)kill(b,ch,`Abandoned after ${b.cf} failed cloture votes; the minority could block with 41 votes.`);return}}}
  relUpdate(r.M,b,r.yes);
  if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?" The Vice President voted Nay on the tie.":quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}

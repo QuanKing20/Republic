@@ -257,8 +257,10 @@ const GT=[
 <details><summary>The text is too small or too large</summary><p>Open Settings (press <span class="kbd">,</span>) and adjust interface scale and text size.</p></details>
 <details><summary>A button is greyed out</summary><p>Hover or focus it: greyed controls give the reason, such as a full schedule or a filing window that has closed.</p></details>`)},
 {id:"gloss",c:"ref",t:"Glossary",k:"glossary terms definitions quorum caucus whip filibuster cloture ledger",h:GU(`
-<table class="gt"><tr><td><b>Caucus</b></td><td>A standing group of members who share a concern or an identity.</td></tr><tr><td><b>Dossier</b></td><td>A person’s file: history, record, beliefs, relationships and memories of you.</td></tr>
+<table class="gt"><tr><td><b>Caucus</b></td><td>A standing group of members who share a concern or an identity.</td></tr>
+<tr><td><b>Cloture</b></td><td>Senate procedure for ending debate. It takes 60 Yeas; a leader short of that can still win the last votes by accepting an amendment the holdouts want. You are asked before your own bill's text is changed.</td></tr><tr><td><b>Dossier</b></td><td>A person’s file: history, record, beliefs, relationships and memories of you.</td></tr>
 <tr><td><b>Enacted</b></td><td>Passed and signed into law.</td></tr><tr><td><b>Filing window</b></td><td>The months in which a candidate may file for an election.</td></tr>
+<tr><td><b>Filibuster</b></td><td>Extended debate. The minority can sustain one while it holds 41 senators; the House has no equivalent, so a majority there can always reach a vote.</td></tr>
 <tr><td><b>Name recognition</b></td><td>The share of voters who have heard of you.</td></tr><tr><td><b>Quorum</b></td><td>The minimum number of members who must be present to vote.</td></tr>
 <tr><td><b>Roll call</b></td><td>A recorded vote: Yea, Nay, Present or Not Voting.</td></tr><tr><td><b>Sunset</b></td><td>A date on which a law expires.</td></tr>
 <tr><td><b>Viability</b></td><td>How credible a candidacy is, from standing, money, organization and record.</td></tr></table>`)}

@@ -47,3 +47,31 @@ Sources (CRS and House Practice, found by search; summaries read, full PDFs not 
 - States: a bill is read the first time (by title) on introduction and referral, read a second time when reported from committee, and read a third time before final passage (Louisiana: by title on three separate days; Minnesota: three reports; Kentucky: second and third readings may be dispensed with by a majority of members elected). Search-level, **to verify per state**.
 
 Implemented (M17): in the U.S. House, a bill the leadership schedules with at least 70% of all members projected in favor moves **under suspension** (two thirds of those voting, with a quorum); if it falls short it returns to the calendar and is brought up **under a special rule** (majority) the next time. Other bills go under a special rule. Discharged bills follow the discharge procedure as before. State chamber histories use the reading language (first reading and referral, second reading on report, third reading on passage). Simplification: the time step is a quarter, so "separate days" requirements are always met; the Rules Committee special rule is not a separate recorded vote; Senate unanimous-consent passage and holds are not modeled (all Senate passage is by roll call, with cloture at 60). Code: `fpath`, `suspOK`, `floor` (src/congress.js). Tests: `tests/m16c.test.js`.
+
+## M19: buying cloture (Rule XXII in practice)
+
+### Sources
+- CRS, *Invoking Cloture in the Senate* (98-425): at least 16 Senators sign the motion; it lies over until the second calendar day on which the Senate is in session; the vote is one hour after the Senate convenes that day, after a quorum call; three fifths of Senators duly chosen and sworn (usually 60) on legislation. https://www.congress.gov/crs-product/98-425 — **read 2026.**
+- CRS, *Filibusters and Cloture in the Senate* (RL30360): 60 votes on legislation, two thirds of those present and voting on a change to the standing rules, a simple majority on nominations (2013 and 2017 precedents); after cloture, consideration is limited to 30 hours and only germaneness-qualified amendments filed in advance may be offered. https://www.congress.gov/crs-product/RL30360
+- CRS, *Proposals to Change the Operation of Cloture* (R41342): the present rule dates from 1986; the motion needs 16 signatures; the presiding officer puts “Is it the sense of the Senate that the debate shall be brought to a close?” and the vote is a mandatory yea-and-nay. https://www.congress.gov/crs-product/R41342
+- Senate Manual, Rule XXII (110th Congress, govinfo): the rule text quoted above. https://www.govinfo.gov/content/pkg/SMAN-110/html/SMAN-110-pg20-2.htm
+
+### Findings
+- A leader short of 60 does not simply lose. In practice the majority leader negotiates: an amendment the holdouts will accept, or a unanimous consent agreement on time. Rule XXII contains no such trade; it happens through the ordinary amendment process while the motion ripens.
+- Because cloture limits later amendments to a pre-specified set, the trade has to be struck **before** the vote, which is why the modeled offer arrives on the failed vote rather than after it.
+- The House has no cloture, so a House majority always reaches a vote (already modeled through `fpath`, including suspension of the rules).
+
+### Model
+- When a Senate bill fails cloture with at least 46 Yeas, the majority leader computes the smallest amendment that reaches 60 (`compromise(b, V, members("USS"), 60)`). If there is one, the bill stays on the calendar and is voted on again with the new text.
+- NPC-sponsored bills: the leader settles it, the bill's record names the members who offered the amendments, and the change is announced.
+- The player's own bill: offered as a decision (“Accept the amendment” / “Hold the text”), because it is the player's text. Holding is recorded on the bill and refuses the trade for good.
+- **Nothing passes on fewer than 60 Yeas.** The trade changes the text; the vote is taken again. No threshold was lowered.
+
+### Documented simplifications
+- No 16-signature petition, no two-day layover and no 30-hour post-cloture clock; the motion and its ripening are folded into the quarterly vote.
+- Only the leader's amendment trade is modeled. A formal unanimous consent agreement or a time agreement is not.
+- The amendment search is bounded to two rounds of `amendOpts`, the same limit the committee compromise uses, so the most generous possible package may be missed on a very wide bill.
+
+### Verification
+- `tests/cloture-negotiation.test.js`: accepting changes the Senate text (not the filed text) and records the negotiation; holding refuses it and leaves the bill as filed; a 28-quarter run contains no Senate passage below 60 Yeas.
+- Measured over four seeded careers × 40 quarters (seeds 7, 19, 43, 55): Senate passages 38 → 41, enacted laws 87 → 90, ten bills took the trade. In one seed nothing came close to 60 and no offer appeared, which is the honest result.

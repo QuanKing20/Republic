@@ -200,7 +200,11 @@ function render(a, max = 12) {
   if (a.goal) L.push(`Best route: ${a.goal.name} via ${a.goal.steps.join(" > ") || "declare now"} (about ${a.goal.quarters} quarters)${a.goal.missing.length ? "; missing: " + a.goal.missing.map(i => `${i.t} ${i.have}/${i.need}`).join(", ") : ""}.`);
   if (a.requirements.length) L.push("Unmet for " + a.goal.name + ": " + a.requirements.slice(0, 4).map(x => `${x.t} ${x.have}/${x.need}${x.how ? ` -> ${x.how.ui}` : ""}`).join("; ") + ".");
   if (a.filing) L.push(`Filing for ${a.filing.office}: window ${a.filing.open ? "OPEN" : `closed (about ${a.filing.quartersToWindow} quarters; next election ${a.filing.nextElectionYear})`}${a.filing.declared ? "; you have declared" + (a.filing.filed ? " and filed" : " but not yet filed") : ""}${a.filing.route !== "none" ? `; route: ${a.filing.route}` : ""}.`);
-  for (const it of a.inbox) L.push(`Open item ${it.id} (${it.kind}) "${it.title}": ${it.ranked ? "choose" : it.kind === "sx" ? "suggested" : "choose"} ${it.recommend}` + (it.avoid.length ? `; avoid ${it.avoid.map(x => x.id).join(", ")} (${it.avoid[0].why})` : "") + ".");
+  // the prompt has a hard budget, and a busy quarter can put a dozen items in the inbox: describe the first five in full and
+  // name the rest so none is lost (a list that grows with the inbox would blow the budget on the one quarter it matters)
+  const first = a.inbox.slice(0, 5);
+  for (const it of first) L.push(`Open item ${it.id} (${it.kind}) "${it.title}": ${it.ranked ? "choose" : it.kind === "sx" ? "suggested" : "choose"} ${it.recommend}` + (it.avoid.length ? `; avoid ${it.avoid.map(x => x.id).join(", ")} (${it.avoid[0].why})` : "") + ".");
+  if (a.inbox.length > first.length) L.push(`Also open: ${a.inbox.slice(5).map(x => `item ${x.id} (${x.kind}) "${x.title}"`).join("; ")}.`);
   L.push("Useful now: " + a.actions.slice(0, max).map(x => x.stale ? `${x.ui} [skip: no effect]` : x.ui).join("; ") + ".");
   return L.join("\n");
 }

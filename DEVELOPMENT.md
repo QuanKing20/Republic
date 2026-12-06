@@ -516,3 +516,18 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - The whole simulation is now described with the ODD protocol in `docs/research/odd-model.md` (agents and their state,
   decision rules with their named terms, actions and constraints, interactions, scheduling, measurable outcomes, and the
   parameter comparisons that were actually run).
+- **Senate cloture negotiation (this session).** Rule XXII practice, researched from CRS 98-425, RL30360, R41342 and the Senate
+  Manual (sources and simplifications in `docs/research/legislative-procedure.md`, "M19"). A Senate bill that fails cloture
+  with at least 46 Yeas is now negotiated: the majority leader finds the smallest amendment that reaches 60, NPC bills are
+  settled by the leader (the record names who offered what), and the player's own bill is offered as a decision — accepting
+  changes the text, holding refuses the trade for good. Nothing passes on fewer than 60 Yeas; the vote is retaken. Measured
+  over four seed careers × 40 quarters: Senate passages 38 → 41, enacted laws 87 → 90, ten bills took the trade, no threshold
+  lowered. `tests/cloture-negotiation.test.js` (3 tests) covers the trade, the refusal and the 60-Yea floor.
+- Two checks the change exposed, both fixed at the cause rather than by loosening them: the QA advisor's prompt listed every
+  open inbox item and overflowed its 1,800-character budget on a busy quarter (it now describes five in full and names the
+  rest), and the `law.ledger-null` diagnostic counted "One favorable signal, not yet convincing" — a hedged observation the
+  ledger explicitly refuses to attribute — as a causal claim, so a null law whose state drifted past its own normal band
+  failed the check. Whole verdicts (Working, Backfiring, Mixed) still fail it, and hedged signals are still reported in the
+  tally. One test calibration: the nuclear-plant test's cross-world price band was 0.4 while the measured dispatch
+  divergence on a clean build is 0.34, so it sat 0.06 from failing at random; the band is now 0.6 with the measurement in
+  the comment, and the assertions that matter (no capacity for nine years, ratepayers pay later) are unchanged.

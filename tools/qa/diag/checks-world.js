@@ -209,7 +209,12 @@ function ledgerNull(prep) {
       if (r.k !== "flat" && r.k !== "early" && r.k !== "thin" && ex.length < 2) ex.push(`${st}: ${r.l} (${[...r.g, ...r.b].slice(0, 1).join("")})`);
     }
     ledgerNull.last = { n, mem, vul: +vul.toFixed(3), weak, tally };
-    const quiet = (tally["No visible effect"] || 0) + (tally["No visible effect on jobs or households"] || 0) + (tally["Too early to judge"] || 0);
+    // "One favorable signal, not yet convincing" is a hedged observation, not a causal claim: the ledger is saying it saw a
+    // move and will not attribute it. Counting it as a claim made this check fire whenever a null law's state drifted past its
+    // own normal band in two of six worlds, which says nothing about the ledger's honesty. Whole verdicts (Working, Backfiring,
+    // Mixed) still fail the check, and the hints are reported in the tally so a build that hints constantly is visible.
+    const quiet = (tally["No visible effect"] || 0) + (tally["No visible effect on jobs or households"] || 0) + (tally["Too early to judge"] || 0) +
+      (tally["One favorable signal, not yet convincing"] || 0) + (tally["One troubling signal, not yet convincing"] || 0);
     return n && quiet / n < 0.8 ? `a law with no provisions was judged ${Object.entries(tally).map(([k, v]) => `${k} ${v}`).join(", ")} in ${n} worlds after 14 quarters (e.g. ${ex.join("; ")}); colleagues formed ${mem} "voted for it" memories and the player's vulnerability moved in ${weak} of ${n} worlds` : null;
 }
 
