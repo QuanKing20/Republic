@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   graphics-inspector:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair')
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair' || github.head_ref == 'chatgpt/visual-detail-repairs')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -31,7 +31,7 @@ jobs:
           path: qa-report/deep-graphics/
           retention-days: 14
   interaction-inspector:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair')
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair' || github.head_ref == 'chatgpt/visual-detail-repairs')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
