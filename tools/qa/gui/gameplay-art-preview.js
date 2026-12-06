@@ -26,12 +26,25 @@ async function portraitProof(page,screenshot,selector){
     // Office transitions are controlled, not a claim of naturally winning these races.
     await page.evaluate(off=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:off===-1?"citizen":"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;if(off===1||off===2){G.off=off;setExec(off===2?"pres":"gov",G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()}tab="Office";render();scrollTo(0,0)},office);
     const before=await page.evaluate(()=>saveText());
+    const ribbon=await page.evaluate(()=>{
+     const r=document.querySelector(".dossier-ribbon"),box=r.getBoundingClientRect(),metrics=[...r.querySelectorAll("[data-metric]")].map(e=>({key:e.dataset.metric,value:e.querySelector(".dossier-value").textContent,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,tooltip:e.getAttribute("data-t")}));
+     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:{[pwJob()?"appr":"nid"]:(pwJob()?appr():Math.round(pwNid()))+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slots i.on").length,open:G.cap};
+    });
+    assert.equal(ribbon.metrics.length,5);
+    assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),ribbon.expected);
+    assert.ok(ribbon.within&&ribbon.overflow<=1,JSON.stringify(ribbon));
+    assert.ok(ribbon.metrics.every(m=>m.left>=-1&&m.right<=width+1&&m.tooltip),JSON.stringify(ribbon));
+    assert.equal(ribbon.pips,ribbon.open);
+    await page.getByRole("button",{name:"Guide to this screen",exact:true}).click();
+    await page.getByRole("dialog",{name:"How to Play"}).waitFor();
+    await page.getByRole("dialog",{name:"How to Play"}).getByRole("button",{name:"Close",exact:true}).click();
+    assert.equal(await page.evaluate(()=>saveText()),before,"ribbon guide mutated game state");
     const header=page.locator(".command-office");await header.waitFor();
     await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
     const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}
     const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
     assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.stats.length,3);assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
-    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d});
+    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon});
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
    const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
