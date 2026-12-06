@@ -117,8 +117,8 @@ test("M10 presentation: a signed law produces a memorable, escaped moment card w
 test("M10 desk: a story shown on your desk is not repeated in the inbox list; papers show one headline per story", () => {
   const g = fresh(51); clear(g); mkS(g, "STY.clo.mk('OH',1)"); g.run("G.sx.pr=[];sxCover(G.sx.st[0],'Plant weighs closing','x','y','z')");
   g.run("tab='Office';render()"); const h = g.el("app").innerHTML;
-  const needs = h.slice(h.indexOf("Needs your attention")); assert.ok(!/DEVELOPING STORY|Harbor|Apex|Granite/i.test(needs.slice(0, 600)) || !needs.includes("sxDo"), "story decisions are not listed twice");
-  const papers = h.slice(h.indexOf("Today’s papers"), h.indexOf("Today’s papers") + 900); assert.equal((papers.match(/class="hd"/g) || []).length, 1, "three outlets, one story, one headline");
+  const desk = h.slice(h.indexOf("What needs a decision"), h.indexOf("What needs a decision") + 5000); const st = g.run("G.sx.st[0]"), stTitle = st.t || ""; assert.ok(stTitle && (desk.split(stTitle).length - 1) === 1, "the story appears on the desk exactly once"); assert.ok(!desk.includes("sxDo("), "no raw story handlers leak into the desk");
+  g.run("tab='Stories';render()"); const sh = g.el("app").innerHTML; const at = sh.indexOf("In the papers"); const papers = at < 0 ? "" : sh.slice(at, at + 1600); assert.equal((papers.match(/class="paper /g) || []).length, 3, "three outlets cover it"); assert.equal((papers.match(/class="hd"/g) || []).length, 3, "one headline per outlet, not one per copy");
 });
 
 test("M10 careers: a player who lost their seat gets a rebuilding story whose choices build relationships, not cash", () => {

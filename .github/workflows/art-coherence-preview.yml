@@ -1,7 +1,7 @@
 name: art-coherence-preview
 on:
   push:
-    branches: [chatgpt/art-coherence-preview, chatgpt/legacy-screen-polish, chatgpt/integrated-alpha]
+    branches: [chatgpt/art-coherence-preview, chatgpt/legacy-screen-polish, chatgpt/integrated-alpha, chatgpt/playable-art-validation, chatgpt/playable-integration-candidate]
     paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','src/storyui.js','src/candidacy.js','tools/qa/local-vision-*.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py','tools/qa/style-recovery.py','tests/a11y.test.js','tests/review-crew.test.js','tests/polish20.test.js']
 permissions:
   contents: read
@@ -49,7 +49,7 @@ jobs:
             qa-report/visual-style
           retention-days: 14
   neural-reference:
-    if: github.event.repository.private == false && github.ref_name == 'chatgpt/art-coherence-preview'
+    if: github.event.repository.private == false && (github.ref_name == 'chatgpt/art-coherence-preview' || github.ref_name == 'chatgpt/playable-art-validation' || github.ref_name == 'chatgpt/playable-integration-candidate')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -72,4 +72,36 @@ jobs:
             qa-report/visual-style/neural-repair-queue.json
             qa-report/visual-style/recovery-plan
             qa-report/visual-style/recovery-drill
+          retention-days: 7
+
+  integrated-office-preview:
+    if: github.ref_name == 'chatgpt/playable-integration-candidate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - run: node --test tests/office-command.test.js tests/autosave.test.js tests/perf-cache.test.js tests/a11y.test.js tests/m5.test.js tests/m9.test.js tests/m10.test.js
+      - run: node tools/qa/office-audit.js --tag=integrated-preview
+      - run: node tools/qa/office-shots.js --tag=integrated-preview
+      - name: Check actual role interactions
+        run: |
+          node - <<'NODE'
+          const r=require("./qa/screenshots/office/audit/integrated-preview/report.json"),assert=require("node:assert/strict");
+          assert.equal(r.roles.length,7);assert.deepEqual(r.errors,[]);
+          const controls=r.roles.flatMap(x=>x.controls),bad=controls.filter(x=>/error|failed|no-op/.test(x.verdict));
+          console.log("OFFICE_PREVIEW_PROOF "+JSON.stringify({roles:r.roles.map(x=>({id:x.id,controls:x.controls.length,advance:x.advance.advanced})),bad,keyboard:r.keyboard.length}));
+          assert.ok(r.roles.every(x=>x.advance.advanced));assert.equal(bad.length,0);
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: integrated-office-preview
+          path: |
+            qa/screenshots/office/audit/integrated-preview/
+            qa/screenshots/office/integrated-preview/
+          if-no-files-found: warn
           retention-days: 7

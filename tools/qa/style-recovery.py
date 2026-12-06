@@ -47,7 +47,11 @@ def stage(root,source,report,output,reference,commit,weights):
     raw_manifest=(source/'index.js').read_bytes()
     if report.get('manifestSha256')!=digest(raw_manifest):raise RuntimeError('Stale scene manifest evidence')
     cat=read_manifest(raw_manifest)
-    if set(cat)!=set(reference):raise RuntimeError('Unexpected scene catalog')
+    if not set(reference).issubset(cat):raise RuntimeError('Required recovery reference missing from scene catalog')
+    extras=sorted(set(cat)-set(reference))
+    # New scene families are outside the four-reference recovery calibration.
+    # Preserve their bytes and metadata; do not silently classify or replace them.
+    if any(not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',k) for k in cat):raise RuntimeError('Unsafe scene catalog key')
     candidates=report.get('candidates',[])
     by={r['group']:r for r in candidates}
     if set(by)!=set(reference) or len(candidates)!=len(reference):raise RuntimeError('Incomplete candidate evidence')
@@ -62,8 +66,12 @@ def stage(root,source,report,output,reference,commit,weights):
         if digest(baseline)!=h:raise RuntimeError('Pinned reference changed '+k)
         if digest(raw)==h:raise RuntimeError('Rejected baseline: model repair required, do not substitute it')
         replacements[k]=baseline;rejected[k]=raw
+    for k in extras:
+        raw=(source/(k+'.webp')).read_bytes()
+        validate_image(raw,k,cat[k])
+        originals[k]=raw;replacements[k]=raw
     if not rejected:raise RuntimeError('No rejected candidate to recover')
-    plan={'status':'staged-not-promoted','expectedHead':commit,'modelWeightsSha256':weights,'manifestBefore':digest(raw_manifest),'replacements':[],'unchanged':[],'portraitsModified':0}
+    plan={'status':'staged-not-promoted','expectedHead':commit,'modelWeightsSha256':weights,'manifestBefore':digest(raw_manifest),'replacements':[],'unchanged':[],'unscoredPreserved':extras,'portraitsModified':0}
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='scene-recovery-',dir=output.parent) as tmp:
         stage_dir=Path(tmp)/'result';assets=stage_dir/'assets/scenes';quarantine=stage_dir/'quarantine'
@@ -71,11 +79,14 @@ def stage(root,source,report,output,reference,commit,weights):
         new_cat={}
         for k,raw in replacements.items():
             (assets/(k+'.webp')).write_bytes(raw)
-            new_cat[k]=image_meta(raw,k)
+            new_cat[k]=cat[k] if k in extras else image_meta(raw,k)
             if k in rejected:
                 (quarantine/(k+'-'+digest(rejected[k])+'.webp')).write_bytes(rejected[k])
                 plan['replacements'].append({'path':'assets/scenes/'+k+'.webp','rejectedSha256':digest(rejected[k]),'replacementSha256':digest(raw)})
             else:plan['unchanged'].append({'path':'assets/scenes/'+k+'.webp','sha256':digest(raw)})
+        if set(new_cat)!=set(cat):raise RuntimeError('Recovery lost scene entries')
+        for k in extras:
+            if (assets/(k+'.webp')).read_bytes()!=originals[k] or new_cat[k]!=cat[k]:raise RuntimeError('Additional scene changed '+k)
         new=manifest_bytes(new_cat);(assets/'index.js').write_bytes(new);plan['manifestAfter']=digest(new)
         for k,raw in originals.items():
             if (source/(k+'.webp')).read_bytes()!=raw:raise RuntimeError('Source changed during recovery')

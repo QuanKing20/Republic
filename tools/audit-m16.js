@@ -9,8 +9,19 @@ const BAD = /undefined|NaN|\[object|Infinity|\{\{|\bnull\b|\bYes\b vote|vote yes
     const p = await b.newPage({ viewport: { width: w, height: h } }); p.setDefaultTimeout(1000);
     p.on("pageerror", async e => { if (/stepCommittee/.test(e.stack || "")) errs.push("DEBUG " + JSON.stringify(await p.evaluate(() => G.bills.filter(b => { try { const C = cmte(b.ch, b.cm); return !C || !who(C.chair); } catch (x) { return true; } }).map(b => ({ id: b.id, t: b.t, ch: b.ch, cm: b.cm, st: b.st, age: b.age, sp: b.sp && b.sp.id, chair: (cmte(b.ch, b.cm) || {}).chair }))).catch(() => "n/a"))); errs.push(`${w}: ${e.message} @ ${last} | ${(e.stack || "").split("\n").slice(1, 4).join(" <- ").replace(/\s+/g, " ")}`); }); p.on("console", m => m.type() == "error" && errs.push(`${w} console: ${m.text()}`));
     await p.goto(url); await p.waitForTimeout(300);
-    await p.click("text=New career"); await p.fill("#ng-nm", "Audit Tester"); for (let i = 0; i < 2; i++) await p.click("#wnext");
-    await p.click('[data-g="pa"][data-v="D"]'); await p.click("#wnext"); await p.click('[data-g="bg"]').catch(() => { }); for (let i = 0; i < 3; i++) await p.click("#wnext"); await p.waitForTimeout(400);
+    await p.click("text=New career"); await p.waitForTimeout(250);
+    // the wizard now opens on the painted portrait gallery; walk whatever the current step asks for
+    for (let i = 0; i < 10; i++) {
+      if (await p.locator('[data-screen="Office"]').count()) break;
+      if (await p.locator('.pf-gallery .pfo').count() && !(await p.locator('.pf-gallery .pfo.on').count())) await p.locator('.pf-gallery .pfo').first().click().catch(() => { });
+      if (await p.locator("#ng-nm").count()) await p.fill("#ng-nm", "Audit Tester");
+      if (await p.locator("#ng-st").count()) { await p.selectOption("#ng-st", "OH").catch(() => { }); await p.click('[data-g="se"][data-v="comp"]').catch(() => { }); }
+      if (await p.locator('[data-g="bg"]').count()) await p.locator('[data-g="bg"]').first().click().catch(() => { });
+      const nb = p.locator("#wnext"); if (!(await nb.count())) break;
+      if (await nb.isDisabled().catch(() => false)) { if (await p.locator("#ng-nm").count()) await p.fill("#ng-nm", "Audit Tester"); }
+      await nb.click({ timeout: 1500 }).catch(() => { }); await p.waitForTimeout(280);
+    }
+    await p.waitForTimeout(300);
     await p.click("text=Got it").catch(() => { });
     const tabs = (await p.$$eval(".nv", e => e.map(x => x.getAttribute("title")))).filter(Boolean);
     for (let round = 0; round < 1; round++) {
