@@ -458,5 +458,11 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .career-timeline li:before{content:"";position:absolute;left:-22px;top:4px;width:7px;height:7px;border-radius:50%;background:#d0b47e;box-shadow:0 0 0 3px #18232f}
 .career-timeline time{color:#d7bd8e;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
 .career-timeline p{margin:4px 0 0;line-height:1.45;color:#e1e5e9}
+/* Fiscal rows must not impose a minimum document width on narrow viewports. */
+.economic-flow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(36px,1fr) minmax(0,auto);align-items:center;gap:8px}
+.economic-flow>*{min-width:0;overflow-wrap:anywhere}
+.economic-flow-value{text-align:right}
+.economic-flow-bar .hb{display:block;width:100%;min-width:0}
+@media(max-width:760px){.economic-flow{grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:4px 8px}.economic-flow-label{grid-column:1;grid-row:1}.economic-flow-value{grid-column:2;grid-row:1;font-size:11px}.economic-flow-bar{grid-column:1/-1;grid-row:2}.economic-report .economic-breakdown{flex-wrap:wrap;gap:5px}.economic-report .economic-breakdown>span{min-width:0!important;max-width:100%;overflow-wrap:anywhere}.economic-report .economic-breakdown>span:first-child{flex-basis:100%}}
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}

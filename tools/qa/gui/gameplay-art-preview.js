@@ -169,6 +169,7 @@ async function portraitProof(page,screenshot,selector){
     const selected=page.locator(".economic-report .subnav button[aria-pressed=true]");assert.equal(await selected.count(),1);
     if(key!=="st"){assert.equal(await page.locator(".fiscal-chart").count(),2);assert.equal(await page.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),1);assert.ok(!(await page.locator(".economic-report").innerText()).includes("GDP ÷ 10"));}
     assert.equal(await page.evaluate(()=>saveText()),econBefore,"Economic navigation mutated simulation state");
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth<=1),`Economy ${key} overflows at ${width}px`);
     await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);
     await page.screenshot({path:path.join(out,width+"-economy-"+key+".png")});econViews.push(key);
    }
@@ -197,6 +198,7 @@ async function portraitProof(page,screenshot,selector){
      const fonts={};for(const e of all){const k=getComputedStyle(e).fontFamily;fonts[k]=(fonts[k]||0)+1}
      return {scene:scene.map(e=>({key:e.dataset.scene,decoded:e.complete&&e.naturalWidth>0})),controls:controls.length,disabled:controls.filter(e=>e.disabled).length,headings:[...v.querySelectorAll("h1,h2,h3")].slice(0,12).map(e=>e.textContent.trim().slice(0,150)),fonts,textChars:v.innerText.length,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),visualReview:"pending"};
     });
+    assert.ok(row.overflow<=1,`${screen} overflows by ${row.overflow}px at ${width}px`);
     const screenshot=width+"-atlas-"+screen+".png";await page.screenshot({path:path.join(out,screenshot)});inventory.push({screen,screenshot,...row});
    }
    assert.equal(new Set(inventory.map(x=>x.screen)).size,registered.length);
