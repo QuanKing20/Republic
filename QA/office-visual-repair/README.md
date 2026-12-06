@@ -1,4 +1,4 @@
-﻿# Republic Office visual repair
+# Republic Office visual repair
 
 Candidate [`ac93061`](https://github.com/QuanKing20/Republic/commit/ac93061f19fa3236806563a39b00e3e17d416877) is stacked in [draft PR #132](https://github.com/QuanKing20/Republic/pull/132) on the [exact #128 head `028e7a5`](https://github.com/QuanKing20/Republic/commit/028e7a5603c05c54e83af6e7d20b77cfc9f8c302).
 
@@ -29,4 +29,3 @@ Use the candidate's normal `index.html` entry point. Run the existing `tools/qa/
 ## Merge disposition
 
 Hold pending exact hosted gates, independent visual review and verification on the current integrated candidate. The controlled role captures do not establish natural progression to higher office.
-

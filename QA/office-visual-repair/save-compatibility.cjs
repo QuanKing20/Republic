@@ -1,4 +1,4 @@
-﻿
+
 const assert = require("node:assert/strict");
 const { pathToFileURL } = require("node:url");
 const path = require("node:path");
@@ -47,4 +47,3 @@ const cases = [
     console.log(JSON.stringify(report,null,2));
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});
-
