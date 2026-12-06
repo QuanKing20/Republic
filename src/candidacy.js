@@ -11,7 +11,7 @@ const OFC={
 // the incumbent whose seat class decides whether a district seat is up (staggered chambers), without creating anyone
 const calSeatM=(k,nx)=>{try{return(k=="ss"?raceSeat("ss",nx):incOf("seat",nx))||{id:0}}catch(e){return{id:0}}};
 const CDO=["seat","ss","ush","uss","gov","pres"],cdLean=x=>x>.5?"D+"+Math.round(x):x<-.5?"R+"+Math.round(-x):"even";
-let CD={sel:null,ask:null};
+let CD={sel:null,ask:null,open:false};
 // the November general election: the Tuesday after the first Monday
 function elDay(yr){const d=new Date(Date.UTC(yr,10,1));while(d.getUTCDay()!=1)d.setUTCDate(d.getUTCDate()+1);d.setUTCDate(d.getUTCDate()+1);return`November ${d.getUTCDate()}, ${yr}`}
 // is there a race for this office in the coming election, and can the player stand in it from where they sit?
@@ -93,8 +93,11 @@ function sound(k){const nx=NEXTY();if(G.cap<1){msg="Your schedule is full this q
  const L=CHALL.map(c=>G.ld[c]).filter(Boolean).map(l=>who(l.maj==G.me.p?l.lead:l.min)).filter(m=>m&&!m.P);if(!L.length){msg="There are no party leaders to ask.";return render()}
  G.cap--;const rep=L.map(m=>({id:m.id,nm:m.nm,t:(m.rel||0)>=8?"would back you":(m.rel||0)>=3?"is open to it":(m.rel||0)>=0?"is reserved":"would oppose you"}));
  G.exp={k,yr:nx,q:G.n.q,rep};msg=`You sounded out ${rep.length} party leader${rep.length==1?"":"s"}.`;render()}
-function candCard(k,nx){const a=avail(k,nx),lg=legal(k),v=viab(k),o=officeFor(k),sel=CD.sel==k,run=G.run==k&&a.ok,tag=!a.ok?["Not on the ballot","var(--mu)"]:!lg.ok?["Barred by law","var(--no)"]:run?["Running","var(--ok)"]:[v.lbl,v.s>=.65?"var(--ok)":"var(--mu)"];
- return`<button class="k s cdc${sel?" on":""}" onclick="cdSel('${k}')" aria-pressed="${sel}" style="text-align:left;${sel?"outline:2px solid var(--br);":""}"><b>${esc(o.t)}</b> <span class="tag" style="color:${tag[1]}">${esc(tag[0])}</span><small class="m" style="display:block">${esc(calTerm(G.home,k)||o.term)} · ${esc(o.el)}</small></button>`}
+// A missing petition is not a legal bar: say what is missing and that collecting it is the next step, or a first-time
+// candidate reads "Barred by law" on the one office they can actually win.
+const onlySig=(lg,k)=>!lg.ok&&(lg.items||[]).length>0&&lg.items.filter(i=>!i.ok).every(i=>/signature/i.test(i.t))?lg.items.filter(i=>!i.ok)[0]:null;
+function candCard(k,nx){const a=avail(k,nx),lg=legal(k),v=viab(k),o=officeFor(k),sel=CD.sel==k,run=G.run==k&&a.ok,sig=onlySig(lg,k),tag=!a.ok?["Not on the ballot","var(--mu)"]:sig?["Signatures needed","var(--br)"]:!lg.ok?["Barred by law","var(--no)"]:run?["Running","var(--ok)"]:[v.lbl,v.s>=.65?"var(--ok)":"var(--mu)"];
+ return`<button class="k s cdc${sel?" on":""}" onclick="cdSel('${k}')" aria-pressed="${sel}" style="text-align:left;${sel?"outline:2px solid var(--br);":""}"><b>${esc(o.t)}</b> <span class="tag" style="color:${tag[1]}">${esc(tag[0])}</span><small class="m" style="display:block">${esc(calTerm(G.home,k)||o.term)} · ${esc(o.el)}</small>${sig?`<small class="m" style="display:block">${esc(String(sig.have).replace(/ signatures?$/,""))} of ${esc(String(sig.need).replace(/ signatures?$/,""))} signatures. Open this office to collect them.</small>`:""}</button>`}
 function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),inc=incOf(k,nx),fld=fieldOf(k,nx),X=G.exp&&G.exp.k==k&&G.exp.yr==nx?G.exp:null,open=filingOpen(),run=G.run==k;
  const ck=i=>`<div class="n"><small class="${i.ok?"up":"dn"}">${i.ok?"✓":"✗"}</small> ${esc(i.t)} <small class="m">${i.need?`${esc(String(i.have))} / ${esc(String(i.need))}`:esc(String(i.have))}${i.note?" — "+esc(i.note):""}</small></div>`;
  const who2=inc?`${inc===G.me?"You":esc(inc.nm)} ${inc===G.me?"":`<small class="m">(${esc(PN(inc.p))}${inc.yrs!=null?`, ${inc.yrs} year${inc.yrs==1?"":"s"} in office`:""})</small>`}`:`<small class="m">No sitting incumbent; ${k=="seat"?"the seat is open or contested":"an open race"}.</small>`;
@@ -113,9 +116,16 @@ function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),
  <h3 class="ch" style="margin-top:12px">Calendar</h3>${dates}</div></div>
  ${X?`<h3 class="ch">What party leaders told you <small class="m">(${esc(qlab(X.q))})</small></h3>${X.rep.map(r=>`<div class="n"><b>${esc(r.nm)}</b> ${esc(r.t)}.</div>`).join("")}`:""}
  ${act}</div>`}
+// Once a campaign is live the office ladder is history: the player needs the race, not seven more ways to file.
+// "Exploring another office" reopens it; nothing is hidden permanently.
+function filedH(nx){const k=G.run&&OFC[G.run]?G.run:"seat",C=G.camp;
+ return `<div class="c"><h3>${ic("ballot",14)} On the ballot: ${esc(OFC[k].t)}</h3><p class="m" style="margin-top:0">You filed for the ${nx} election. ${C&&C.dead?"The race is over; your record and relationships carry forward.":"Filing is behind you; the campaign below decides the result."}</p>
+ <p class="m" style="margin:0"><button class="s" onclick="cdOpen()">Exploring another office</button> ${C&&!C.dead?`<button class="s" onclick="cdAsk('none')">Withdraw from the race</button>`:""}</p>${C&&!C.dead?`<p class="m" style="margin:6px 0 0">Setting aside your filed campaign for the ${esc(kn(k))} ends this race; petition signatures and any filing fee are not returned.</p>`:""}</div>`}
+function cdOpen(){CD.open=!CD.open;render()}
 function cdView(){const nx=NEXTY();if(!CD.sel||!OFC[CD.sel])CD.sel=G.run&&G.run!="none"?G.run:"seat";
  const dec=G.off>=0&&G.me.nr,C=G.camp&&!G.camp.dead?G.camp:null,none=`<button class="k s cdc${G.run=="none"||dec?" on":""}" onclick="cdAsk('none')" style="text-align:left"><b>${G.off>=0?"Not seeking re-election":G.run=="none"?"Not running":"Withdraw from the race"}</b> <span class="tag" style="color:var(--mu)">${G.run=="none"||dec?"Your decision":C?"Withdraw":"Sit out"}</span><small class="m" style="display:block">${dec?`Decided in ${esc(qlab(G.me.nr.q))}: you will not run in ${G.me.nr.yr}.`:C?`Setting aside your filed campaign for the ${esc(kn(C.k))}.`:"Build your record and relationships instead."}</small></button>`;
  const conf=CD.ask=="none"?`<div class="c" style="background:var(--p2)"><h3>${ic("ballot",14)} Sitting out the ${G.off>=0?seatYr():nx} election</h3>${consequences("none").map(t=>`<div class="n">• ${esc(t)}</div>`).join("")}<p><button onclick="cdFile('none')">${C?"Withdraw and sit out":"Confirm"}</button> <button class="s" onclick="cdCancel()">Not yet</button></p></div>`:"";
+ if(G.camp&&!G.camp.dead&&!CD.open)return filedH(nx)+conf;
  return`<div class="c"><h3>${ic("ballot",14)} The ${nx} election</h3><p class="m">Choose a path. You may explore offices freely. Eligibility, election timing and filing deadlines govern declaration; how far you get depends on the campaign you build.</p>
  ${calOn()?`<p class="m"><small>${esc(calNote(G.home))}</small></p>`:""}
- <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${CDO.map(k=>candCard(k,nx)).join("")}${none}</div></div>${conf}${detailH(CD.sel,nx)}`}
+ <div class="g" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${CDO.map(k=>candCard(k,nx)).join("")}${none}</div>${G.camp&&!G.camp.dead?`<p class="m" style="margin:10px 0 0"><button class="s" onclick="cdOpen()">Back to the campaign</button> Your filed campaign is still running.</p>`:""}</div>${conf}${detailH(CD.sel,nx)}`}

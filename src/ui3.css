@@ -148,3 +148,52 @@ table.lg{border-collapse:collapse;margin:5px 0 3px;font-size:11px;width:100%}tab
 @media(max-width:560px){.slotc{gap:10px}.slotc>span{flex:1 1 100%;justify-content:stretch}.slotc>span>button{flex:1;min-height:38px}}
 .lgv.thin{background:rgba(120,130,150,.18);border-color:#7d879a;font-style:italic}
 .lgw{font-size:12px;margin:2px 0}.lgn{font-size:11px;margin:3px 0}.lgb{margin:6px 0 2px}.lgc{display:inline-block;margin-right:8px;font-size:11px}table.lg .up{color:#4caf76}table.lg .dn{color:#e0645a}
+
+/* ---- Elections: the primary field on its own terms, with the measures that decide it.
+   The general-election poll is a different measure and is labelled separately now. */
+.prr{display:grid;grid-template-columns:minmax(104px,1fr) minmax(48px,1.6fr) 3.8em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid #223046;font-size:13.5px}
+.prr:first-of-type{border-top:0}
+.prr .prn{min-width:0;overflow-wrap:anywhere}
+.prr .prb{position:relative;display:block;height:9px;border-radius:5px;background:#1b2535;overflow:hidden}
+.prr .prb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#3d5573}
+.prr.me{font-weight:600}.prr.me .prb i{background:var(--br2)}
+.prr b{text-align:right;font-variant-numeric:tabular-nums}
+.prw{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #223046;font-size:13.5px}
+.prw:first-of-type{border-top:0}
+.prw span{min-width:0}.prw span b{display:block}.prw span small{display:block;color:#a6b2c4;font-size:12px;line-height:1.35}
+.prw>b{white-space:nowrap;font-variant-numeric:tabular-nums;color:#7fcf93}
+/* the quarter bar is fixed to the viewport bottom; at phone widths its two buttons used to run past the right edge */
+@media(max-width:620px){
+ .cmd{gap:8px;padding:9px 10px}
+ .cmd .when{font-size:15px;min-width:0;flex:0 0 auto;align-self:center}
+ .cmd .nx{display:none}
+ .cmd button.big{flex:1 1 auto;min-width:0;padding:10px 8px;font-size:13.5px}
+ .cmd button.s{flex:0 1 auto;padding:10px 8px;font-size:13px}
+}
+/* Phone-width top bar: the value chips kept their numbers but dropped their labels, leaving bare figures like "5%".
+   Keep the short label visible, tighten the bar, and let the guide (also in the left rail) step aside. */
+@media(max-width:760px){
+ .top{gap:10px;padding:8px 10px}
+ .top .who h2{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .chip{padding:4px 8px;gap:7px}
+ .chip .cx small{display:block;font:600 9.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:#a6b2c4}
+ .chip .cx b{font-size:13px}
+ .chip .cs{display:none}
+}
+@media(max-width:480px){
+ .chip.gbtn{display:none}
+ .top .who img.pt{width:34px;height:40px}
+}
+/* Phone-width top bar, take two: four stacked chip rows ate a fifth of the screen. The identity keeps its own row and
+   the indicators scroll sideways in one, so every value keeps its label and nobody is truncated to "Rev...". */
+@media(max-width:560px){
+ .top{flex-wrap:wrap;gap:7px;padding:7px 8px;align-items:center}
+ .top .who{flex:1 1 100%;min-width:0}
+ .chips{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:0;padding-bottom:2px;scrollbar-width:none}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:0 0 auto}
+}
+/* a chart with one quarter of data is a value, not a trend: this replaces a 300 px box holding a single dot */
+.onept{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 2px;padding:12px 14px;border:1px dashed #33445f;border-radius:10px;background:#0f1722}
+.onept b{font:700 26px/1.1 Georgia,serif;color:#f1e7c6}
+.onept small.m{font-size:12.5px;line-height:1.4}
