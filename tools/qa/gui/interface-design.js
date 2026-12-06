@@ -133,6 +133,9 @@ async function run() {
       if (before) {
         assert.deepEqual(row.artwork, before.artwork, label + " changed the painted scene");
         assert.equal(row.identityPortrait, before.identityPortrait, label + " changed the character portrait");
+        if (row.width <= 700 && before.barOverflow <= 1 && before.barTargets.every(t => t.height >= 44)) {
+          assert.ok(row.barHeight <= before.barHeight + 1, label + " enlarged the working mobile quarter bar");
+        }
       }
       assert.ok(row.viewOverflow <= Math.max(1, before?.viewOverflow ?? 0), label + " introduced view overflow");
       assert.ok(row.documentOverflow <= Math.max(1, before?.documentOverflow ?? 0), label + " introduced page overflow");

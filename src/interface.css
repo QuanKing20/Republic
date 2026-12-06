@@ -64,10 +64,6 @@ html:has(.shell) {
   border-color: var(--interface-scene-border);
 }
 
-#bar.cmd {
-  padding-inline: var(--interface-gutter);
-  padding-block-end: max(var(--s3), env(safe-area-inset-bottom));
-}
 #bar.cmd > button {
   min-block-size: var(--interface-primary-target);
   white-space: normal;
@@ -87,28 +83,6 @@ html:has(.shell) {
   }
 
   .shell main.view > .scene:not(.editorial-hero) .who2 > .pt { inline-size: 54px; }
-
-  #bar.cmd {
-    flex-wrap: wrap;
-    gap: var(--s2);
-    padding-block-start: var(--s2);
-  }
-  #bar.cmd > .when {
-    flex: 0 0 75px;
-    min-inline-size: 0;
-    font-size: calc(14px * var(--ts));
-    overflow-wrap: anywhere;
-  }
-  #bar.cmd > .nx {
-    flex: 1 1 calc(100% - 83px);
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-  #bar.cmd > button {
-    flex: 1 1 calc(50% - var(--s2));
-    min-inline-size: 0;
-    padding-inline: var(--s2);
-  }
 }
 
 /* Preserve the painted editorial and report layouts and scale their own type. */
