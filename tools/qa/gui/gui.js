@@ -157,9 +157,10 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
   const { chromium } = require("playwright");
   const shots = path.join(outDir, "screens"); fs.mkdirSync(shots, { recursive: true });
   const F = new Map(), cov = [], limits = [], log = (...a) => { if (!quiet) console.log("  gui:", ...a); };
+  const began=Date.now();const phase=(s)=>log(`[${Math.round((Date.now()-began)/1000)}s] ${s}`);
   let shotN = 0;
   const views = width ? [[width, 900]] : VIEWS[mode] || VIEWS.quick;
-  const browser = await chromium.launch({ headless: !headed, args: ["--no-sandbox"] }); await auditSelfTest(browser); await commandBarSelfTest(browser);
+  const browser = await chromium.launch({ headless: !headed, args: ["--no-sandbox"] }); phase("Checking diagnostic fixtures"); await auditSelfTest(browser); await commandBarSelfTest(browser); phase("Starting screen audit");
   const cfg = { ...CFG, sd: sd || CFG.sd };
   const repro = (tab, w, extra) => `Open index.html at ${w}px wide. Start a career (State: Ohio, party: Democrat, seed ${cfg.sd}; console shortcut: newGame(${JSON.stringify({ st: cfg.st, pt: cfg.pt, sd: cfg.sd, nm: cfg.nm, ix: cfg.ix, start: cfg.start, se: cfg.se })})). ${tab ? `Open the "${tab}" tab. ` : ""}${extra || ""}Or run: node tools/qa/qa.js gui --tab="${tab || ""}" --width=${w} --sd=${cfg.sd} --headed`;
   async function record(page, check, d, ctx) {
@@ -171,6 +172,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
   const addSimple = (check, sev, msg, ctx, sel) => ({ check, d: { sev, msg, sel }, ctx });
 
   for (const [w, h] of views) {
+    phase(`${w}x${h}: main menu and character creation`);
     const ctx = await browser.newContext({ viewport: { width: w, height: h } }), page = await ctx.newPage(); page.setDefaultTimeout(4000);
     const errs = [];
     page.on("pageerror", e => errs.push("page error: " + e.message + " @ " + String(e.stack || "").split("\n")[1]));
@@ -187,6 +189,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
       const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
       for (const [id, label] of tabs) {
         if (only && only !== id && only !== label) continue;
+        phase(`${w}px: ${label} — controls, images, layout and tooltips`);
         await page.evaluate(i => { tab = i; PRO = null; HLP = 0; MNU = 0; render(); }, id).catch(() => { }); await page.waitForTimeout(120); await audit(label);
         // tooltips: hover the first few elements that carry one
         const tips = await page.$$("[data-t]"); let tn = 0;
@@ -195,8 +198,8 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
         if (w === views[0][0] || w <= 500) await keyboard(page, label, w, record);
       }
       cov.push(`${tabs.length} tabs audited at ${w}px (images, overflow, clipping, names, keyboard reach, duplicate ids, placeholders, top-bar-versus-state, tooltips)`);
-      await dialogs(page, w, record, flush, cov);
-      if (w === views[0][0] || w <= 500) await flows(page, w, record, flush, cov, cfg);
+      phase(`${w}px: nested dialogs`); await dialogs(page, w, record, flush, cov);
+      if (w === views[0][0] || w <= 500) {phase(`${w}px: real-player interaction flows`); await flows(page, w, record, flush, cov, cfg);}
       await page.evaluate(() => { tab = "Office"; render(); });
       await flush("end");
     } catch (e) { await record(page, "gui.runner", { sev: "high", msg: "graphical run aborted: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "run" }); }

@@ -47,8 +47,8 @@ async function portraitProof(page,screenshot,selector){
     const header=page.locator(".command-office");await header.waitFor();
     await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
     const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}
-    const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
-    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.stats.length,3);assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
+    const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),attention:openI().length,bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
+    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.deepEqual(d.stats,[String(d.attention)],"Office should show only the live attention metric");assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
     await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon});
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
@@ -62,6 +62,12 @@ async function portraitProof(page,screenshot,selector){
    assert.equal(duplicate,false,"Exact repeated story introduction");
    await page.screenshot({path:path.join(out,width+"-stories.png")});
    assert.equal(await page.evaluate(()=>saveText()),beforeStories);
+   const beforeDecision=await page.evaluate(()=>({actions:G.sx.st.reduce((n,s)=>n+s.act.length,0),slots:G.cap}));
+   const storyChoice=page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])').first();await storyChoice.click();
+   const afterDecision=await page.evaluate(()=>({actions:G.sx.st.reduce((n,s)=>n+s.act.length,0),slots:G.cap}));
+   assert.ok(afterDecision.actions>beforeDecision.actions,"Controlled story click must record an actual decision");
+   await page.screenshot({path:path.join(out,width+"-story-decision.png")});
+   report.push({width,case:"story-decision",before:beforeDecision,after:afterDecision});
    await page.evaluate(()=>{tab="Elections";render();scrollTo(0,0)});
    const cards0=page.locator(".candidacy-grid button[data-availability]");assert.equal(await cards0.count(),6);
    const beforeCards=await page.evaluate(()=>saveText());
@@ -153,6 +159,20 @@ async function portraitProof(page,screenshot,selector){
    report.push({width,case:"election",partialVisible:names.length,states:fixture.ids,final:fixture.ev,continued:true});
    // Full-screen inventory, intentionally separate from natural careers and nested interaction proof.
    await page.evaluate(()=>{ST.pf=1;newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"office",se:"comp",pri:["edu","hlt"],app:{...lkRand(42,0),pid:PFL[0]?.i},age:32});G.intro=0;enTimer=()=>{};render()});
+   // Controlled economic subviews: separate, unscaled debt and deficit with real values.
+   await page.evaluate(()=>{tab="Economy";ESUB="ov";render()});
+   const econBefore=await page.evaluate(()=>saveText());
+   const econViews=[];
+   for(const [key,label] of [["ov","The nation"],["st","Your state"],["fed","Federal budget"]]){
+    await page.getByRole("button",{name:label,exact:true}).click();
+    assert.equal(await page.evaluate(()=>ESUB),key);
+    const selected=page.locator(".economic-report .subnav button[aria-pressed=true]");assert.equal(await selected.count(),1);
+    if(key!=="st"){assert.equal(await page.locator(".fiscal-chart").count(),2);assert.equal(await page.getByRole("img",{name:"Federal debt as a percentage of GDP"}).count(),1);assert.ok(!(await page.locator(".economic-report").innerText()).includes("GDP ÷ 10"));}
+    assert.equal(await page.evaluate(()=>saveText()),econBefore,"Economic navigation mutated simulation state");
+    await page.evaluate(()=>{document.querySelector(".view")?.scrollTo(0,0);document.activeElement?.blur()});await page.mouse.move(0,0);
+    await page.screenshot({path:path.join(out,width+"-economy-"+key+".png")});econViews.push(key);
+   }
+   report.push({width,case:"economic-subviews",views:econViews,unscaledFiscalCharts:true});
    const registered=await page.evaluate(()=>TABS.map(t=>t[0]));
    const inventory=[];
    for(const screen of registered){
