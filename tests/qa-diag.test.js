@@ -101,6 +101,7 @@ expectFires("a project opening remembered when no project opened", "mem.prematur
 expectFires("a passed bill whose recorded vote lost", "leg.rollcall", g => g.run("const b=G.bills[0];b.pass={SH:1};b.ch='SH';b.rc=[{q:'Q1 2027',ch:'SH',kind:'passage',y:10,n:80,p:0,nv:9,t:''}]"));
 expectFires("a vote code of 7", "leg.rollcall", g => g.run("G.USH[0].v=7"));
 expectFires("a committee chair outside the chamber", "leg.committees", g => g.run("G.cm.SH[0].chair=868686"));
+// BL-045 regression lives in alliance.test.js: meetings succeed across office transitions.
 // ------------------------------------------------------------------ memories, references, polls
 expectFires("a memory with NaN weight", "mem.entries", g => g.run("G.USH[10].mem.push({q:2,k:'help',w:NaN,t:'x',b:0})"));
 expectFires("a memory dated in the future", "mem.entries", g => g.run("G.USH[10].mem.push({q:999,k:'help',w:1,t:'x',b:0})"));
