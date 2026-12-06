@@ -11,6 +11,7 @@
 // are used only to attribute CPU/RAM totals to a worktree and are never written to the report.
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process");
 const A = require("./local-agent");
+const ownerEvidence=require("./local-benchmark-evidence");
 const OUT = A.OUT, STATE = path.join(OUT, "monitor-state.json"), LATEST = path.join(OUT, "monitor-latest.json");
 const ACTIVE_MS = 15 * 60e3;
 const AGENTS = [[/^freebuff\//, "Freebuff"], [/^claude\//, "Claude"], [/^chatgpt\//, "ChatGPT"], [/^artwork\//, "Artwork"]];
@@ -118,6 +119,7 @@ function benchmarks(now = Date.now(), home = A.HOME, dir = OUT) {
   if (!out.gpu.environments) missing.push("gpu-stack-comparison.json");
   if (!out.retrieval.models) missing.push("retrieval.json");
   if (!out.inference.models) missing.push("inference.json");
+  out.ownerDetails = ownerEvidence.collect(home);
   out.missing = missing;
   out.state = missing.length === 0 ? "available" : missing.length === 3 ? "missing" : "partial";
   return out;
@@ -273,7 +275,7 @@ function signature(s) {
   return JSON.stringify({
     agents: s.agents.map(a => ({ ...a, lastActivity: undefined })), sessions: s.sessions,
     // a new benchmark file is a change; the report's own observedAt is not
-    bench: s.benchmarks && { gpu: [s.benchmarks.gpu.state, s.benchmarks.gpu.at], retrieval: [s.benchmarks.retrieval.state, s.benchmarks.retrieval.at], inference: [s.benchmarks.inference.state, s.benchmarks.inference.at] },
+    bench: s.benchmarks && { gpu: [s.benchmarks.gpu.state, s.benchmarks.gpu.at], retrieval: [s.benchmarks.retrieval.state, s.benchmarks.retrieval.at], inference: [s.benchmarks.inference.state, s.benchmarks.inference.at], ownerDetails:s.benchmarks.ownerDetails },
   });
 }
 function logLine(text) {
@@ -305,6 +307,7 @@ function selfTest() {
   assert.equal(shouldPublish({ sig: "x", sentAt: 1 }, "x", 2, 300e3, 1800e3).publish, false);
   assert.equal(shouldPublish({ sig: "x", sentAt: 1 }, "x", 1801e3, 300e3, 1800e3).why, "heartbeat");
   assert.equal(parseWorktrees("").length, 0);
+  ownerEvidence.selfTest();
   console.log("Local agent monitor self-tests passed: discovery parsing, lanes, sanitization, change vs heartbeat.");
 }
 async function main() {
