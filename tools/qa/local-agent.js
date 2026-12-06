@@ -23,6 +23,20 @@ function parseStatus(raw){
  const codes=[" M","M ","MM","??"," D","D ","A ","AM","UU"," T","T "];
  return {statusCounts:Object.fromEntries(codes.map(c=>[c,parsed.filter(r=>r.status===c).length]).filter(([,n])=>n)),unknownStatusCount:parsed.filter(r=>!codes.includes(r.status)).length,knownScreenshotPaths:SHOTS.filter(f=>parsed.some(r=>r.file===f)),count:parsed.length,knownScreenshotChanges:SHOTS.filter(f=>known.includes(f)),otherChanges:parsed.length-known.length,repairEligible:parsed.length>0&&parsed.length===known.length&&new Set(known).size===known.length};
 }
+function screenshotDiagnostics(dir){
+ const rows=[];
+ for(const file of SHOTS){
+  try{
+   const p=path.join(dir,file),st=fs.lstatSync(p);if(st.isSymbolicLink()||!st.isFile()||fs.realpathSync(p)!==path.join(fs.realpathSync(dir),file)){rows.push({file,state:"unexpected-path"});continue}
+   const opts={cwd:dir,windowsHide:true,timeout:10000,maxBuffer:8*1024*1024,stdio:["ignore","pipe","pipe"]};
+   const head=cp.execFileSync("git",["cat-file","blob","HEAD:"+file],opts);
+   const attr=git(dir,["check-attr","text","--",file]).trim().split(": ").pop();
+   rows.push({file,state:"available",rawMatchesHead:sha(fs.readFileSync(p))===sha(head),textAttribute:["set","unset","auto","unspecified"].includes(attr)?attr:"other"});
+  }catch{rows.push({file,state:"unavailable"})}
+ }
+ let autocrlf=null;try{const v=git(dir,["config","--get","core.autocrlf"]).trim();if(["true","false","input"].includes(v))autocrlf=v}catch{}
+ return {autocrlf,rows};
+}
 function workspace(dir){
  try{
   if(!fs.existsSync(dir))return {state:"missing"};
@@ -30,7 +44,7 @@ function workspace(dir){
   if(actual!==top)return {state:"not-worktree"};
   const rev=git(dir,["rev-parse","HEAD"]).trim(),branch=git(dir,["rev-parse","--abbrev-ref","HEAD"]).trim();
   const status=parseStatus(git(dir,["status","--porcelain=v1","-z","--no-renames","--untracked-files=all"]));
-  return {state:"available",revision:HASH.test(rev)?rev:null,detached:branch==="HEAD",...status};
+  return {state:"available",revision:HASH.test(rev)?rev:null,detached:branch==="HEAD",...status,...(path.basename(dir)===WORK.artwork?{screenshotDiagnostics:screenshotDiagnostics(dir)}:{})};
  }catch{return {state:"unavailable"}}
 }
 async function api(url){const response=await fetch(url,{signal:AbortSignal.timeout(5000),redirect:"error"});if(!response.ok)throw Error("service unavailable");return response.json()}
