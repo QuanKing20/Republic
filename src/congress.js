@@ -91,10 +91,14 @@ function relUpdate(M,b,yes){settle(M,b,yes);recVote(M,b,yes);favSettle(M,b);cauV
 const pressOK=b=>b.pq!=null?G.n.q-b.pq<=2:!!b.pressed;
 // A bill that passed one chamber needs a member of the other chamber to manage it. The best-placed supporter (a committee
 // member with seniority) takes it on, and their standing with the chair is what gets a hostile committee to hold a hearing.
-function carryPick(b,o){if(!b||b.sp.id!=0||b.req||b.carry||!o||!members(o).length)return null;
+// A bill that passes one chamber needs a member of the other chamber to manage it, whether or not the player sponsored it:
+// the second chamber is where most bills die, and a bill with no manager there has nobody to ask its committee for a hearing.
+// The player chooses among the best-placed supporters; an NPC's bill simply gets the best-placed one.
+function carryPick(b,o){if(!b||b.req||b.carry||!o||!members(o).length)return null;
  const bb=bv(b,b.ver[o]||b.p),C=cmte(o,b.cm),M=members(o).filter(m=>!m.P),onC=m=>!!(C&&C.mem.includes(m.id));
  const sup=M.filter(m=>V(m,bb)>.05).sort((x,y)=>(onC(y)-onC(x))||((y.yrs+2*y.amb)-(x.yrs+2*x.amb))||x.id-y.id);
  const car=sup[0];if(!car)return null;b.carry=car.id;if(!(b.cos||[]).includes(car.id))b.cos=(b.cos||[]).concat([car.id]);
+ if(b.sp.id!=0){log(b,o,"carry",`${nm2(car)} agreed to manage ${nm2(who(b.sp.id)||{nm:"the sponsor"})}’s bill in the ${CHN[o]}${onC(car)?` (${C.nm} Committee)`:""}.`);return car}
  const alts=sup.slice(0,3);
  log(b,o,"carry",`${nm2(car)} agreed to carry the bill in the ${CHN[o]}${onC(car)?` (${C.nm} Committee)`:""}.`);
  post("carry",{key:"cy"+b.id,bill:b.id,ch:o,t:`Your ${b.t} needs a carrier in the ${CHN[o]}`,body:`“${b.t}” passed the ${CHN[b.org]} and now sits in the ${CHN[o]}, where you do not vote. ${nm2(car)} has agreed to manage it. The member who carries it decides how hard it is pushed in a chamber where you have no vote.`,why:"A committee member can talk a hostile chair into a hearing; a member with no standing on that committee cannot. Choose a carrier with seniority, or one who already agrees with the bill.",alts:alts.map(m=>({id:m.id,nm:m.nm,p:m.p,cm:onC(m)?1:0,v:+V(m,bb).toFixed(2),yrs:m.yrs||0})),opts:alts.map(m=>({id:"c"+m.id,l:`${nm2(m)}${onC(m)?" (committee)":""}`})).concat([{id:"staff",l:`Keep ${nm2(car)}`}]),dl:3,pri:3});
@@ -112,6 +116,12 @@ function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.m
   if(b.hd&&G.n.q<b.hd)return;
   if(!b.hd){
    if(!waive&&!chairOK(chair,b,0)&&!carryVouch(b,ch,chair)){b.hs=(b.hs||0)+1;
+    // Bottling a bill that most of the chamber supports has a cost even for a chair: their own colleagues lose patience.
+    // Only a second refusal counts, so one difficult chair does not turn the whole caucus against itself overnight.
+    if(b.hs>=2&&b.sp.p==chair.p){const M3=members(ch),br=bv(b,b.ver[ch]||b.p),y0=yesN(M3,b,b.ver[ch]||b.p);
+     if(y0>Math.floor(M3.length*.6)){const sore=M3.filter(m=>!m.P&&m.p==chair.p&&V(m,br)>.2).slice(0,4);
+      for(const m of sore)remember(m,"slight",-.4,`the committee chair blocked a bill their own side supported`,b.id);
+      if(sore.length)buzz("chair",`${nm2(chair)} is holding up “${b.t}”, which ${y0} members support; colleagues on their own side are losing patience.`,[chair.id])}}
     // A committee chair is not the only route to the floor. When the majority's own bill has the votes and the chair has
     // refused twice, the majority leader places it on the calendar directly, the way Senate Rule XIV lets the leader
     // bypass committee and the Speaker does in the House. The bill still has to win a floor majority; it just cannot be buried.

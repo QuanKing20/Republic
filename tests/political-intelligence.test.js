@@ -285,3 +285,45 @@ test("congress: the leadership route is not a way around the majority — a mino
   assert.equal(r.lref, false, "no leadership referral for the minority party's bill");
   assert.equal(r.st, "committee", "it stays in committee: " + r.st);
 });
+
+test("congress: an NPC's bill that crosses chambers gets a floor manager there, without bothering the player", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const a=members("SH").find(m=>!m.P);
+    const b=mkB("Rural Roads Act",[{t:"sp",k:"inf",d:1}],{id:a.id,p:a.p},h0(),G.bid++);
+    fileBill(b,"SH",false);
+    const inbox0=G.inbox.filter(i=>i.k=="carry").length;
+    afterPass(b,"SH",b.p);
+    return {ch:b.ch,carry:b.carry||null,real:!!(b.carry&&members(b.ch).some(m=>m.id==b.carry)),
+      logged:(b.hist||[]).some(x=>x.ev=="carry"),inbox:G.inbox.filter(i=>i.k=="carry").length-inbox0}})())`));
+  assert.equal(r.ch, "SS", "the bill moved to the other chamber: " + r.ch);
+  assert.ok(r.carry, "a member of the second chamber took it on");
+  assert.equal(r.real, true, "the carrier is a sitting member of that chamber");
+  assert.equal(r.logged, true, "the arrangement is in the bill's history");
+  assert.equal(r.inbox, 0, "an NPC's bill does not create a player decision");
+});
+
+test("congress: a chair who bottles a bill most of the chamber supports loses standing with its own side", () => {
+  const g = load();
+  g.run(`newGame({st:"OH",pt:"D",sd:8,start:"office",se:"comp",nm:"QA Player",age:45})`);
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{
+    const M=members("SH"),sp=M.find(m=>!m.P);
+    M.forEach(m=>{if(!m.P){m.p="D";m.ideo=-.6;m.loy=.9;m.mem=[]}});
+    const b=mkB("Family Assistance Act",[{t:"sp",k:"wel",d:60},{t:"tax",k:"inc",d:.6}],{id:sp.id,p:"D"},h0(),G.bid++);
+    fileBill(b,"SH",false);
+    const C=cmte("SH",b.cm),chair=who(C.chair);
+    chair.p="D";chair.ideo=1;chair.loy=1;chair.rel=-20;
+    G.ld.SH.maj="D";G.ld.SH.lead=chair.id;      // the leader is against it too, so the calendar referral cannot fire
+    b.hs=1;b.age=1;
+    stepCommittee(b);
+    const sore=M.filter(m=>!m.P&&(m.mem||[]).some(x=>/blocked a bill their own side supported/.test(x.t||"")));
+    return {st:b.st,lref:!!b.lref,hs:b.hs,sore:sore.length,yes:yesN(M,b,b.p),tot:M.length,
+      buzz:(G.buzz||[]).some(x=>/holding up/.test(x.t||""))}})())`));
+  assert.equal(r.hs, 2, "the chair refused twice: " + r.hs);
+  assert.equal(r.lref, false, "no referral: the leader opposed it");
+  assert.equal(r.st, "committee", "the bill is still bottled: " + r.st);
+  assert.ok(r.yes > Math.floor(r.tot * .6), `the chamber clearly supports it (${r.yes} of ${r.tot})`);
+  assert.ok(r.sore > 0, "colleagues on the chair's own side remember the obstruction: " + r.sore);
+  assert.equal(r.buzz, true, "the obstruction is reported");
+});

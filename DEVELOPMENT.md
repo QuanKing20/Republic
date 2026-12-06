@@ -437,4 +437,9 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
   State Senate laws; the Senate still kills House bills in committee or by filibuster under divided government.
 - Full suite 850/850. Stored reference careers regenerated. One energy test's price comparison moved from 24 to 20
   quarters because the two seeded worlds were diverging through endogenous local legislation, not through the cap.
+- Every bill that crosses chambers now gets a floor manager there, not only the player's: an NPC bill arriving in the
+  Senate is taken up by its best-placed supporter (committee membership first), whose standing is what can win a hearing
+  from a hostile chair. Seeds 8/12 over 12 years: Senate laws 7 → 12, with the full suite still green.
+- Obstruction has a cost: a majority-party committee chair that holds up a bill most of the chamber supports loses
+  standing with colleagues on its own side, and the chamber hears about it. One refusal costs nothing; a second does.
 

@@ -309,5 +309,9 @@ That is divided government working, not a bug: a House bill with no Senate spons
   still binds, and the assertion is unchanged.
 - `tools/qa/lab/hybrid-refs.json` regenerated with `node tools/qa/qa.js hybrid --refs` (the stored reference careers
   are a recorded measurement, not an expectation).
-- Still open: NPC sponsors do not adapt when their bill reaches the other chamber (no Senate sponsor lines up before
-  the vote); a discharge petition for NPCs; and the challenger's fixed party term in the contest model.
+- Now done: every bill that crosses chambers gets a floor manager there (`carryPick` covers NPC bills too, so a
+  House bill arriving in the Senate has a named manager whose committee standing can win a hearing; Senate laws on
+  seeds 8/12 rose from 7 to 12 over 12 years), and a majority-party chair that bottles a widely supported bill loses
+  standing with its own side.
+- Still open: the second-chamber manager does not whip undecided members; a discharge petition for NPCs; and the
+  challenger's fixed party term in the contest model.
