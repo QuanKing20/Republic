@@ -1120,7 +1120,7 @@ body:before{background:none}
  padding:16px 20px;margin:0 0 16px;border:1px solid #4d5866;border-radius:7px;background:linear-gradient(108deg,#1a2733,#121b25 58%,#151d26);box-shadow:0 6px 18px #0005}
 .shell .view[data-screen="Office"] .office-head-portrait{background:none;border:0;padding:0;cursor:pointer;line-height:0}
 .shell .view[data-screen="Office"] .office-head-portrait:focus-visible{outline:2px solid #e5cda4;outline-offset:3px;border-radius:5px}
-.shell .view[data-screen="Office"] .office-head-portrait .pt{width:86px;height:106px;border-radius:4px;border:1px solid #6d5d40;display:block;object-fit:cover}
+.shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(112px,9vw,148px);height:auto;aspect-ratio:5/6;border-radius:5px;border:1px solid #8a744d;box-shadow:0 5px 16px #0008;display:block;object-fit:cover}
 .shell .view[data-screen="Office"] .office-head h1{font:600 calc(32px*var(--ts))/1.08 var(--serif);margin:2px 0 4px;color:#f4e9d4;letter-spacing:0;text-transform:none}
 .shell .view[data-screen="Office"] .office-head-role{margin:0;color:#d3dbe4;font-size:calc(14px*var(--ts));display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .shell .view[data-screen="Office"] .office-head-party{color:#aebbc9;font-size:calc(12px*var(--ts))}
@@ -1200,7 +1200,7 @@ body:before{background:none}
 }
 @media(max-width:600px){
  .shell .view[data-screen="Office"] .office-head{padding:13px;gap:12px}
- .shell .view[data-screen="Office"] .office-head-portrait .pt{width:70px;height:86px}
+ .shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(84px,20vw,104px);height:auto}
  .shell .view[data-screen="Office"] .office-head h1{font-size:calc(24px*var(--ts))}
  .shell .view[data-screen="Office"] .office-head-line{font-size:calc(12.5px*var(--ts))}
  .shell .view[data-screen="Office"] .office-exec-grid{grid-template-columns:minmax(0,1fr)}
