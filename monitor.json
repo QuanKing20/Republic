@@ -1,20 +1,20 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T16:31:06.513Z",
+  "observedAt": "2026-12-06T16:36:35.939Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 4187,
+    "freeRamMB": 4758,
     "load1": 0,
-    "cpuPct": 14
+    "cpuPct": 8
   },
   "sessions": {
-    "active": 2,
+    "active": 34,
     "total": 34,
-    "reported": 10,
-    "omitted": 24,
+    "reported": 12,
+    "omitted": 22,
     "byAgent": {
       "other": 1,
       "Freebuff": 8,
@@ -41,7 +41,7 @@
       "behind": 89,
       "pushed": false,
       "active": true,
-      "lastActivity": "2026-12-06T16:18:21.830Z",
+      "lastActivity": "2026-12-06T16:35:43.263Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Merge pull request #40 from QuanKing20/chatgpt/public-compute-game-integrity",
@@ -71,8 +71,8 @@
       "ahead": null,
       "behind": null,
       "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T03:42:20.670Z",
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:28.199Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Restore packed saves so a long career can still autosave",
@@ -102,11 +102,104 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T03:42:20.842Z",
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:28.255Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Restore packed saves so a long career can still autosave",
+      "blockers": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Republic-art",
+      "agent": "detached",
+      "branch": null,
+      "detached": true,
+      "revision": "d77166ec1897b8eb71ef38d9f188980375b2081e",
+      "state": "available",
+      "changes": 435,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Docs: portrait completion row, finish2 leak check",
+        "at": "2026-12-04T18:24:42Z"
+      },
+      "ahead": null,
+      "behind": null,
+      "pushed": null,
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:28.651Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Docs: portrait completion row, finish2 leak check",
+      "blockers": [],
+      "test": null,
+      "resources": {
+        "processes": 1,
+        "ramMB": 35,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Republic-ArtPreview",
+      "agent": "detached",
+      "branch": null,
+      "detached": true,
+      "revision": "1448e0c0e36e6540df13a26754bf1298f57e47ad",
+      "state": "available",
+      "changes": 3,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Populate provisional audited painted portrait preview",
+        "at": "2026-12-05T07:15:37Z"
+      },
+      "ahead": null,
+      "behind": null,
+      "pushed": null,
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:28.725Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Populate provisional audited painted portrait preview",
+      "blockers": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Republic-Base",
+      "agent": "detached",
+      "branch": null,
+      "detached": true,
+      "revision": "b90b55359e16e3ef2119ff2852b2c88d9a2747e1",
+      "state": "available",
+      "changes": 3,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Merge pull request #46 from QuanKing20/chatgpt/portrait-missing-fallback",
+        "at": "2026-12-05T01:03:33-06:00"
+      },
+      "ahead": null,
+      "behind": null,
+      "pushed": null,
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:29.142Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Merge pull request #46 from QuanKing20/chatgpt/portrait-missing-fallback",
       "blockers": [],
       "test": null,
       "resources": {
@@ -133,8 +226,8 @@
       "ahead": null,
       "behind": null,
       "pushed": false,
-      "active": false,
-      "lastActivity": "2026-12-06T03:42:20.451Z",
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:29.191Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Make the citizen's filed campaign visible and revisitable",
@@ -164,8 +257,8 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T07:10:02.198Z",
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:29.269Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Dismiss one moment card per Escape",
@@ -180,6 +273,37 @@
         "number": 72,
         "title": "Development tooling: plan test workers from the machine, coordinate the GPU, stop duplicate runs"
       }
+    },
+    {
+      "label": "Republic-IntegratedQA",
+      "agent": "detached",
+      "branch": null,
+      "detached": true,
+      "revision": "b3294e16fa0ebd90a4bceaf2af1cba72732907cf",
+      "state": "available",
+      "changes": 18965,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Run existing storage and model validation on isolated optimization candidate",
+        "at": "2026-12-05T21:55:45-06:00"
+      },
+      "ahead": null,
+      "behind": null,
+      "pushed": null,
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:29.345Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Run existing storage and model validation on isolated optimization candidate",
+      "blockers": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
     },
     {
       "label": "Republic-LocalQA",
@@ -198,13 +322,51 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T00:50:25.750Z",
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:29.430Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Label action protocol in sanitized QA reports",
       "blockers": [],
       "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Republic-PaintedQA",
+      "agent": "detached",
+      "branch": null,
+      "detached": true,
+      "revision": "c0eef3a9cfd583e05a1528e5330e950effe76930",
+      "state": "available",
+      "changes": 3,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Reuse existing visual CI for legacy screen candidate and replay validation; avoid redundant neural run",
+        "at": "2026-12-05T19:52:41-06:00"
+      },
+      "ahead": null,
+      "behind": null,
+      "pushed": null,
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:29.499Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Reuse existing visual CI for legacy screen candidate and replay validation; avoid redundant neural run",
+      "blockers": [],
+      "test": {
+        "state": "available",
+        "at": "2026-12-06T01:47:51.782Z",
+        "pass": null,
+        "fail": null,
+        "tests": null,
+        "files": null
+      },
       "resources": {
         "processes": 0,
         "ramMB": 0,
@@ -229,8 +391,8 @@
       "ahead": 0,
       "behind": 0,
       "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T05:51:09.277Z",
+      "active": true,
+      "lastActivity": "2026-12-06T16:35:29.546Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Filter the People directory as you type instead of rebuilding the page",
@@ -244,102 +406,6 @@
       "pullRequest": {
         "number": 74,
         "title": "People directory: filter as you type, and make the filter actually hide cards"
-      }
-    },
-    {
-      "label": "Republic-Visual",
-      "agent": "Freebuff",
-      "branch": "freebuff/visual-elections-v2",
-      "detached": false,
-      "revision": "43d1a807b61b924101043e8fbed42d58f76cf7b4",
-      "state": "available",
-      "changes": 3,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Add stacked-branch screenshots of the Elections screen",
-        "at": "2026-12-05T22:59:57-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T04:59:58.007Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Add stacked-branch screenshots of the Elections screen",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Freebuff-Differential",
-      "agent": "Freebuff",
-      "branch": "freebuff/candidate-quality",
-      "detached": false,
-      "revision": "fa3bf1bfee725d6a1e6f5b7d233c1c0723bb7a8e",
-      "state": "available",
-      "changes": 64,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
-        "at": "2026-12-06T08:57:32-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-06T16:26:06.604Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Freebuff-PoliticalIntelligence",
-      "agent": "Freebuff",
-      "branch": "freebuff/local-agent-monitor",
-      "detached": false,
-      "revision": "719f25d78cd8889b3782e6d13fc61f0e6e7f8114",
-      "state": "available",
-      "changes": 49,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Publish latest.json and monitor.json together, retiring the duplicate v1 watcher",
-        "at": "2026-12-06T09:34:09-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T15:59:41.970Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Publish latest.json and monitor.json together, retiring the duplicate v1 watcher",
-      "blockers": [],
-      "test": null,
-      "resources": {
-        "processes": 1,
-        "ramMB": 68,
-        "floor": true
-      },
-      "pullRequest": {
-        "number": 108,
-        "title": "Local agent: discover worktrees and report both agent sessions"
       }
     }
   ],
