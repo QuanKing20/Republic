@@ -4,6 +4,7 @@ Run with the existing Kaggle virtual environment's Python.
 """
 import argparse, base64, csv, datetime as dt, hashlib, io, json, os, re, shutil, subprocess, tempfile, time, urllib.request, urllib.error, zipfile
 from pathlib import Path
+from kaggle_failures import parse_marker
 
 HOME=Path(os.environ.get("REPUBLIC_HOME",r"D:\Documents\Republic"))
 HOSTED=os.environ.get("GITHUB_ACTIONS")=="true"
@@ -12,6 +13,9 @@ REMOTE="https://github.com/QuanKing20/Republic.git"
 REF="refs/heads/qa-cloud-reports"
 REPORT="kaggle/collector.json"
 JOBS=[("office-art-v1","dquannking/republic-office-art-v1",1,"republic-office-art-results.zip","kaggle-office-art-v1")]
+PILOT_JOB=("office-art-pilot","dquannking/republic-office-art-pilot",1,
+           "republic-office-pilot-results.zip","kaggle-office-art-pilot")
+OFFICE_KINDS={"kaggle-office-art-v1","kaggle-office-art-pilot"}
 # Historic SDXL pilot already retrieved by owner; its Kaggle version is unverified.
 TASKS=[("republic-office-reasoning-v1",["gemini-3.8-flash"],"republic-office-reasoning-v1",12),
        ("republic-office-source-trace-v2",["gemini-3.8-flash","gpt-6.2-astra","claude-opus-5-5-default"],"republic-office-source-trace-v2",16)]
@@ -74,24 +78,36 @@ def validate_archive(archive,dest,kind,*,recover=False):
         if len(infos)>100 or sum(i.file_size for i in infos)>300*1024**2:raise ValueError("archive limits")
         if len({i.filename for i in infos})!=len(infos):raise ValueError("duplicate archive names")
         r=json.loads(z.read("report.json"))
-        states=("complete","failed","incomplete") if recover and kind=="kaggle-office-art-v1" else ("complete",)
+        states=("complete","failed","incomplete") if recover else ("complete",)
         if not isinstance(r,dict) or r.get("kind")!=kind or r.get("state") not in states:
             raise ValueError("unexpected report state")
         if r.get("checkpointSha256")!="31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b":raise ValueError("checkpoint mismatch")
-        if kind=="kaggle-office-art-v1" and (r.get("width"),r.get("height"))!=(1152,640):raise ValueError("dimensions")
+        office=kind in OFFICE_KINDS
+        pilot=kind==PILOT_JOB[4]
+        if office and (r.get("width"),r.get("height"))!=(1152,640):raise ValueError("dimensions")
         rows=[x for w in r.get("workers",[]) for x in w.get("images",[])]
-        expected=24 if kind=="kaggle-office-art-v1" else 33
+        expected=4 if pilot else 24 if office else 33
         if not (1<=len(rows)<=expected if recover else len(rows)==expected):
             raise ValueError("image count")
-        pattern=ART if kind=="kaggle-office-art-v1" else PILOT
+        pattern=ART if office else PILOT
         names=set();hashes=set()
+        payloads={}
         for x in rows:
             name=x.get("file","");digest=x.get("sha256","")
             if not pattern.fullmatch(name) or not HEX.fullmatch(digest) or name in names:raise ValueError("invalid manifest")
             data=z.read(name)
             if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("hash mismatch")
-            (dest/name).write_bytes(data);names.add(name);hashes.add(digest)
-        if kind=="kaggle-office-art-v1" and len(hashes)!=len(names):raise ValueError("duplicate artwork hashes")
+            if office:
+                from PIL import Image
+                with Image.open(io.BytesIO(data)) as im:
+                    if im.format!="WEBP" or im.size!=(1152,640):raise ValueError("invalid artwork image")
+                    im.load()
+            payloads[name]=data;names.add(name);hashes.add(digest)
+        if office and len(hashes)!=len(names):raise ValueError("duplicate artwork hashes")
+        if pilot and not names<={f"{scene}-{i}.webp" for scene in ("citizen-office","campaign-hq") for i in (1,2)}:
+            raise ValueError("unexpected pilot images")
+        for name,data in payloads.items():
+            (dest/name).write_bytes(data)
         if not recover:
             if "contact-sheet.jpg" in z.namelist():(dest/"contact-sheet.jpg").write_bytes(z.read("contact-sheet.jpg"))
             (dest/"report.json").write_bytes(z.read("report.json"))
@@ -100,7 +116,7 @@ def validate_archive(archive,dest,kind,*,recover=False):
 
 def retrieval_error(output):
     # CLI access failures describe retrieval, even if the notebook itself is in error.
-    if re.search(r"access kernel.*was denied|\b(?:401|403) Client Error\b|"
+    if re.search(r"(?:access|stream logs for) kernel.*was denied|\b(?:401|403) Client Error\b|"
                  r"\bpermission denied\b|\bunauthorized\b|"
                  r"\b(?:missing|no) Kaggle API token\b",output,re.I):
         return "access-denied"
@@ -162,32 +178,42 @@ def log_evidence(log):
     tail=log[-262144:]
     found=re.findall(r"\b("+"|".join(exceptions)+r")\s*:",tail)
     result={"errorClass":classify_error(tail),"logState":"available" if tail.strip() else "empty"}
+    if parsed:=parse_marker(tail):
+        result.update(errorClass=parsed["errorClass"],stage=parsed["stage"])
     if found:result["exceptionType"]=found[-1]
     frames=re.findall(r'\bFile "[^"\r\n]{1,512}", line ([1-9][0-9]{0,6})\b',tail)
     if frames:result["tracebackLine"]=int(frames[-1])
     return result
-def failure_evidence(kernel,root):
-    # First use version-aware logs; if empty or inconclusive, ask the output
-    # endpoint for its saved execution log without downloading generated files.
+def failure_evidence(kernel,root,status_output=""):
+    # One-shot logs and saved output logs share an endpoint in CLI 2.2.5.
+    # A terminal session can also expose evidence through the stream endpoint.
     rc,log=cli("kernels","logs",kernel,timeout=45)
     first=log_evidence(log) if rc==0 else {"errorClass":"logs-unavailable","logState":"unavailable"}
     first["logSource"]="kernels-logs"
     if rc!=0:
         first["retrievalError"]=retrieval_error(log)
-        if first["retrievalError"]=="access-denied":return first
     if first["errorClass"] not in ("unclassified","empty-logs","logs-unavailable"):return first
+    for line in status_output.splitlines():
+        if line.startswith("Failure message:"):
+            evidence=log_evidence(line)
+            if evidence["errorClass"]!="unclassified":
+                return {**evidence,"logSource":"kernels-status"}
+    rc,stream=cli("kernels","logs",kernel,"--follow",timeout=30)
+    if rc==0:
+        evidence=log_evidence(stream)
+        if evidence["errorClass"] not in ("unclassified","empty-logs"):
+            return {**evidence,"logSource":"kernels-log-stream"}
     try:
         with tempfile.TemporaryDirectory(dir=root) as t:
-            cli("kernels","output",kernel,"-p",t,"--file-pattern",r"(?!)",timeout=45)
-            name=kernel.split("/")[1]+".log"
-            candidates=[p for p in Path(t).rglob(name) if p.is_file() and not p.is_symlink()]
-            if len(candidates)==1:
-                with candidates[0].open("rb") as f:
-                    f.seek(max(0,candidates[0].stat().st_size-262144))
+            cli("kernels","output",kernel,"-p",t,"--file-pattern",r"(^|/)worker-[01]\.log$",timeout=45)
+            candidates=sorted(p for p in Path(t).rglob("worker-*.log")
+                              if p.name in ("worker-0.log","worker-1.log") and p.is_file() and not p.is_symlink())
+            for path in candidates[:2]:
+                with path.open("rb") as f:
+                    f.seek(max(0,path.stat().st_size-262144))
                     fallback=log_evidence(f.read(262144).decode("utf-8","replace"))
-                if fallback["logState"]=="available":
-                    fallback["logSource"]="kernels-output"
-                    if first["logState"]!="available" or fallback["errorClass"]!="unclassified":return fallback
+                if fallback["errorClass"] not in ("unclassified","empty-logs"):
+                    return {**fallback,"logSource":"kernels-worker-output"}
     except (OSError,ValueError):pass
     first["fallbackAttempted"]=True
     return first
@@ -244,6 +270,7 @@ def collect():
     kernels,tasks,discovery=discover();out["discovery"]=discovery
     out["discoveredKernels"]={};out["discoveredTasks"]={}
     jobs=list(JOBS)
+    if PILOT_JOB[1] in kernels.values():jobs.append(PILOT_JOB)
     for name,ref in sorted(kernels.items()):
         if re.fullmatch(r"republic-office-art-v[1-9][0-9]{0,3}",name) and ref not in {j[1] for j in jobs}:
             jobs.append((name.removeprefix("republic-"),ref,1,"republic-office-art-results.zip","kaggle-office-art-v1"))
@@ -287,8 +314,8 @@ def collect():
         if rc!=0:item["retrievalError"]=retrieval_error(s)
         dest=root/label/f"v{version}";dest.mkdir(parents=True,exist_ok=True)
         if item["status"] in ("error","errored","failed"):
-            item.update(failure_evidence(versioned,root))
-            if kind=="kaggle-office-art-v1":
+            item.update(failure_evidence(versioned,root,s))
+            if kind in OFFICE_KINDS:
                 item["recovery"]=recover_artwork(versioned,dest,filename,kind)
         cached=read(dest/"verified.json")
         if cached and cached.get("integrity")=="verified" and (dest/filename).is_file() and sha(dest/filename)==cached.get("archiveSha256") and item["status"]=="complete":item["artifact"]=cached
@@ -375,6 +402,43 @@ def visual_records(out):
             item["previewState"]="available" if images else "unavailable"
             item["previewPaths"]=[f"kaggle/previews/{v['sourceSha256']}.json" for v in images]
     return records
+def export_office_art():
+    """Place only verified Office WebPs in an encrypted, recipient-only artifact."""
+    if not HOSTED:raise SystemExit("Office export runs inside the protected collector")
+    root=HOME/"KaggleResults"/"AutoCollector"
+    report=read(root/"latest.json") or {}
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp=Path(tmp)
+        archive=tmp/"office-art.zip"
+        manifest={}
+        with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as bundle:
+            for label in (JOBS[0][0],PILOT_JOB[0]):
+                job=report.get("jobs",{}).get(label,{})
+                dest=root/label/"v1"
+                if job.get("recovery",{}).get("integrity")=="recovered-verified":
+                    dest=dest/"recovered"/job["recovery"]["archiveSha256"]
+                elif job.get("artifact",{}).get("integrity")!="verified":
+                    continue
+                for path in sorted(dest.glob("*.webp")):
+                    if not ART.fullmatch(path.name) or not path.is_file() or path.is_symlink():continue
+                    name=f"{label}/{path.name}"
+                    manifest[name]=sha(path)
+                    bundle.write(path,name)
+            bundle.writestr("sha256.json",json.dumps(manifest,sort_keys=True))
+        if not manifest:
+            print("No verified Office WebPs available for export")
+            return
+        certificate=os.environ["EXPORT_CERTIFICATE"]
+        if len(certificate)>8192:raise SystemExit("Export certificate exceeds the allowed size")
+        cert=tmp/"recipient.pem"
+        cert.write_bytes(base64.b64decode(certificate,validate=True))
+        out=Path(os.environ["RUNNER_TEMP"])/"republic-office-art.cms"
+        rc,_=run(["openssl","cms","-encrypt","-binary","-aes-256-gcm","-in",archive,
+                  "-outform","DER","-out",out,cert],timeout=30)
+        if rc or not out.is_file():raise SystemExit("Could not encrypt verified Office assets")
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as output:
+            output.write("encrypted=true\n")
+        print(f"Encrypted {len(manifest)} verified Office WebPs for the recipient")
 def hosted_publish(out,records):
     token=os.environ.get("GH_TOKEN")
     if not token:raise RuntimeError("GitHub publication authorization missing")
@@ -442,24 +506,33 @@ def self_test():
         def fake_cli(*args,**kwargs):
             assert args[2]=="owner/republic-test/1"
             if args[1]=="logs":return 0,"unknown private content"
-            assert args[1]=="output" and args[-1]=="(?!)"
-            (Path(args[4])/"republic-test.log").write_text("RuntimeError: CUDA out of memory secret",encoding="utf-8")
+            assert args[1]=="output" and args[-1]==r"(^|/)worker-[01]\.log$"
+            (Path(args[4])/"worker-0.log").write_text("RuntimeError: CUDA out of memory secret",encoding="utf-8")
             return 0,""
         with patch("__main__.cli",side_effect=fake_cli):
             evidence=failure_evidence("owner/republic-test/1",t)
-            assert evidence["errorClass"]=="gpu-memory" and evidence["logSource"]=="kernels-output"
+            assert evidence["errorClass"]=="gpu-memory" and evidence["logSource"]=="kernels-worker-output"
             assert "secret" not in json.dumps(evidence)
+            evidence=failure_evidence("owner/republic-test/1",t,"Failure message: CUDA out of memory")
+            assert evidence["errorClass"]=="gpu-memory" and evidence["logSource"]=="kernels-status"
+        marker='REPUBLIC_FAILURE {"stage":"load","errorClass":"gpu-memory","detail":"private-value"}'
+        with patch("__main__.cli",side_effect=[(0,"unclassified"),(0,marker)]):
+            evidence=failure_evidence("owner/republic-test/1",t)
+            assert evidence["stage"]=="load" and evidence["logSource"]=="kernels-log-stream"
+            assert "private-value" not in json.dumps(evidence)
         denied="Access kernel owner/private was denied. Private details."
-        with patch("__main__.cli",return_value=(1,denied)) as command:
+        with patch("__main__.cli",return_value=(1,denied)):
             evidence=failure_evidence("owner/republic-test/1",t)
             assert evidence["retrievalError"]=="access-denied"
             assert "Private details" not in json.dumps(evidence)
-            command.assert_called_once()
     with tempfile.TemporaryDirectory() as t:
+        from PIL import Image
         dest=Path(t)
         filename="republic-office-art-results.zip"
         kind="kaggle-office-art-v1"
-        payload=b"synthetic artifact bytes"
+        buffer=io.BytesIO()
+        Image.new("RGB",(1152,640),"white").save(buffer,format="WEBP")
+        payload=buffer.getvalue()
         image="citizen-office-1.webp"
         manifest={"kind":kind,"state":"failed","width":1152,"height":640,
                   "checkpointSha256":"31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
@@ -498,8 +571,9 @@ def self_test():
     assert hosted_provenance({"GITHUB_RUN_ID":"secret","GITHUB_SHA":"bad","GITHUB_EVENT_NAME":"private"})=={}
     print("Collector self-test passed")
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");ap.add_argument("--export-office-art",action="store_true");a=ap.parse_args()
     if a.self_test:self_test()
+    elif a.export_office_art:export_office_art()
     else:
         result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json"
         result["health"]=evidence_health(result)
