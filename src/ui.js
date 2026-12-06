@@ -46,6 +46,26 @@ const TABS=[["Office","office","Office"],["Stories","book","Stories"],["People",
 const openPro=id=>{PRO=id;HLP=0;MNU=0;render()},closeDw=()=>{PRO=null;HLP=0;MNU=0;render()};
 function sealSvg(){return`<svg class="seal" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9a24e" stroke-width="1.600"/><circle cx="20" cy="20" r="14" fill="#151d28" stroke="#c9a24e" stroke-width=".8"/><path d="M20 9l2.700 6.500 7 .6-5.300 4.600 1.600 6.900L20 24l-6 3.600 1.600-6.900-5.300-4.600 7-.6z" fill="#c9a24e"/></svg>`}
 const chip=(i,l,v,k,sub)=>`<span class="chip" tabindex="0" data-t="${esc(HELP[k]||"")}">${ic(i,17)}<span class="cx"><small>${l}</small><b>${v}</b></span>${sub?`<span class="cs">${sub}</span>`:""}</span>`,slotPips=()=>{const mx=slotMax();return`<span class="pips" aria-hidden="true">${Array.from({length:mx},(_,i)=>`<i class="${i<G.cap?"on":""}"></i>`).join("")}</span>`};
+/* The dossier ribbon presents existing values; it never updates the simulation. */
+function ribbonMetric(key,label,value,detail,extra=""){
+ return `<div class="chip dossier-metric dossier-${key}" tabindex="0" data-t="${esc(HELP[key]||"")}" data-metric="${key}"><small class="dossier-label">${esc(label)}</small><div class="dossier-value">${esc(String(value))}</div>${extra}<small class="dossier-detail">${esc(detail)}</small></div>`;
+}
+function dossierRibbonH(ap){
+ const job=pwJob(),rating=job?ap:Math.round(pwNid()),mx=slotMax(),open=G.cap;
+ const meter=`<span class="dossier-meter" aria-hidden="true"><i style="width:${cl(rating,0,100)}%"></i></span>`;
+ const slots=`<span class="dossier-slots" aria-hidden="true">${Array.from({length:mx},(_,i)=>`<i class="${i<open?"on":""}"></i>`).join("")}</span>`;
+ const party=G.me.aff==="I"?`Independent, caucuses with the ${G.me.p==="D"?"Democrats":"Republicans"}`:G.me.p==="D"?"Democrat":"Republican";
+ return `<header class="top dossier-ribbon" aria-label="Career status"><div class="who dossier-identity">${portrait(G.me,48,"sq priority")}<div class="dossier-person"><small class="dossier-label">Political dossier</small><h2>${esc(G.me.nm)}</h2><div class="sub">${esc(OFF())} · ${esc(sn(G.home))} · ${esc(party)}</div></div></div>
+ <div class="chips dossier-resources">
+ ${ribbonMetric(job?"appr":"nid",job?"Job approval":"Name recognition",rating+"%",job?"Public job rating":"Voters who know you",meter)}
+ ${ribbonMetric("slots","Quarter schedule",open+" / "+mx,"Actions available",slots)}
+ <div class="dossier-group" aria-label="Office resources">
+ ${ribbonMetric("bud","Office budget","$"+Math.round(G.bud||0)+"k",job?"Public office funds":"No office held")}
+ ${ribbonMetric("staff","Office staff",String(G.stf||0),job?"Staff on payroll":"No office payroll")}
+ </div>
+ ${ribbonMetric("funds","Campaign funds","$"+Math.round(G.cash)+"k","Campaign cash on hand")}
+ </div><button class="s dossier-guide" onclick="openGuide()" data-t="Open the guide to this screen. Shortcut: H" aria-label="Guide to this screen">${ic("help",18)}<span>Guide</span></button></header>`;
+}
 function slotDots(){const mx=slotMax();return Array.from({length:mx},(_,i)=>i<G.cap?"●":"○").join("")}
 const dKey=()=>PRO+"|"+HLP+"|"+MNU;
 function drawerH(){const nw=dKey()!=LD?" nw":"";if(PRO!=null){const m=who(PRO);if(m)return`<div class="scrim${nw}" onclick="closeDw()"></div><aside class="drawer${nw}" role="dialog" aria-modal="true" aria-label="Profile"><button class="x" onclick="closeDw()" aria-label="Close">×</button>${proH(m)}</aside>`}
@@ -59,7 +79,6 @@ function render0(){const a=$("app"),b=$("bar");
  const ni=openI().length,h=h0(),ap=appr(),nxt=calendar()[0];b.style.display="flex";if(!TABS.some(t=>t[0]==tab))tab="Office";
  const V={Office:vOf,Stories:vSt,State:vO,Economy:vEc,Justice:vJust,Energy:vEnergy,Legislature:vL,People:vP,Draft:vD,Laws:vLaws,Elections:vE,News:vN,Executive:vX,Courts:vCt,History:vHist};
  a.innerHTML=`<div class="shell"><aside class="rail"><div class="brand">${sealSvg()}<div><h1>Republic</h1><small>Political sandbox</small></div></div><nav>${TABS.map(t=>`${NAVG[t[0]]?`<div class="ng">${NAVG[t[0]]}</div>`:""}<button class="nv ${t[0]==tab?"on":""}" onclick="tab='${t[0]}';PRO=null;render()" title="${t[2]}" aria-label="${t[2]}">${ic(t[1],19)}<span>${t[2]}</span>${t[0]=="Office"&&ni?`<span class="nb">${ni}</span>`:""}</button>`).join("")}</nav><div class="foot"><button class="nv" aria-label="How to play" onclick="openGuide('welcome',0)" title="Republic Handbook: the full guide (the H key opens help for the current screen)">${ic("help",19)}<span>How to Play</span></button><button class="nv" onclick="MNU=1;PRO=null;HLP=0;render()" aria-label="Save and load" title="Save and load">${ic("save",19)}<span>Save &amp; Load</span></button><button class="nv" onclick="mnGo('set')" aria-label="Settings" title="Settings">${ic("gear",19)}<span>Settings</span></button><button class="nv" onclick="mnGo('main')" aria-label="Main menu" title="Main menu">${ic("home",19)}<span>Main Menu</span></button></div></aside>
- <div class="main"><div class="top"><div class="who">${portrait(G.me,40,"sq priority")}<div><h2>${esc(G.me.nm)}</h2><div class="sub">${OFF()} · ${sn(G.home)} · ${G.me.aff=="I"?`Independent, caucuses with the ${G.me.p=="D"?"Democrats":"Republicans"}`:G.me.p=="D"?"Democrat":"Republican"}</div></div></div><div class="chips">
-  ${(pwJob()?chip("star","Job Approval",ap+"%","appr"):chip("star","Name ID",Math.round(pwNid())+"%","nid"))}${chip("clock","Schedule",slotPips(),"slots",G.cap+" of "+slotMax()+" open")}${chip("office","Office Budget","$"+Math.round(G.bud||0)+"k","bud")}${chip("coin","Campaign Funds","$"+Math.round(G.cash)+"k","funds")}${chip("people","Staff",String(G.stf||0),"staff")}<button class="chip gbtn" onclick="openGuide()" data-t="Open the guide to this screen. Shortcut: H" aria-label="Guide to this screen">${ic("help",18)}<span class="cx"><small>Guide</small><b>Help</b></span></button></div></div>
+ <div class="main">${dossierRibbonH(ap)}
  <main class="view${tab!=LT?" fx":""}" data-screen="${tab}">${banner()}${V[tab]()}</main></div></div>${drawerH()}${(()=>nightH()||momentH())()}<div class="toasts">${msg&&ST.toast?`<div class="toast">${esc(msg).slice(0,420)}</div>`:""}</div>`;msg="";LT=tab;LD=dKey();
  b.className="cmd";b.innerHTML=`<span class="when">${dt()}</span><span class="nx">${nxt?`Next: ${esc(nxt.t)} · ${esc(nxt.lab)}`:"Nothing scheduled"}</span><button onclick="nq(1)" class="big">${ic("clock",16)} Advance a quarter</button><button class="s" onclick="nq(4)">Advance a year</button>`}
