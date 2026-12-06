@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T16:19:03.375Z",
+  "observedAt": "2026-12-06T16:24:32.932Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 4498,
+    "freeRamMB": 2512,
     "load1": 0,
-    "cpuPct": 10
+    "cpuPct": 87
   },
   "sessions": {
     "active": 2,
@@ -295,7 +295,7 @@
       "behind": 0,
       "pushed": null,
       "active": true,
-      "lastActivity": "2026-12-06T16:19:08.680Z",
+      "lastActivity": "2026-12-06T16:25:22.730Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Merge pull request #101 from QuanKing20/chatgpt/independent-semantic-review-01",
@@ -334,7 +334,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 69,
+        "ramMB": 54,
         "floor": true
       },
       "pullRequest": {
