@@ -31,3 +31,4 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 010 | tools/qa/lab/planner.js (43), read in full; windowWait had no test and parses the game's prose (flat 8 quarters for the Senate): every branch pinned, exact calendar read stays open | `build-batch-010.js` |
 | 011 | tools/qa/lab/intel.js (42 new of 44), read in full; defect fixed: the campaign price list was NaN (the tier was passed as the word "rec"), so the money reserve never applied; one improvement open (duplicate promise rule) | `build-batch-011.js` |
 | 012 | tools/qa/gui/profile.js (44), read in full; the pure helpers (args, pct, table) had no test: now pinned | `build-batch-012.js` |
+| 013 | tools/ci/shard.js (28 new of 32), read in full; defect fixed: an unreadable test-times.json silently unbalanced the shards, it is now reported | `build-batch-013.js` |

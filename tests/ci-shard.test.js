@@ -45,3 +45,15 @@ test("the CLI CI uses: the shards named by `files` are every test file exactly o
   const p = run("plan", "--of=3"); assert.equal(p.status, 0); assert.equal((p.stdout.match(/^  shard \d+:/gm) || []).length, 3); assert.match(p.stdout, new RegExp(`^${all.length} test files, .* 3 shards`, "m")); assert.match(p.stdout, /predicted critical path/);
   assert.deepEqual(run("files", "--shard=2", "--of=4").stdout, run("files", "--shard=2", "--of=4").stdout, "the plan is the same on every call");
 });
+
+test("an unreadable times file is reported, a missing one is not, and either way every file is still planned", () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "shard-")), bad = path.join(d, "times.json"), say = [], err = console.error;
+  fs.writeFileSync(path.join(d, "a.test.js"), "x".repeat(100)); fs.writeFileSync(bad, "{ this is not json");
+  console.error = m => say.push(String(m));
+  try {
+    assert.deepEqual(S.readTimes(bad), { _meta: {}, files: {} }, "an unreadable file reads as no times");
+    assert.equal(say.length, 1, "and says so once"); assert.match(say[0], /could not be read/); assert.match(say[0], /estimated from its size/);
+    say.length = 0; assert.deepEqual(S.readTimes(path.join(d, "absent.json")), { _meta: {}, files: {} }); assert.equal(say.length, 0, "a missing file is a first run and stays quiet");
+  } finally { console.error = err; }
+  assert.deepEqual(S.plan(2, { dir: d, timesFile: bad }).shards.flatMap(s => s.files), ["a.test.js"], "the file is still run");
+});
