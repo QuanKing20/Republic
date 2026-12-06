@@ -12,6 +12,15 @@
     "test:qa": "node --test tests/qa-diag.test.js",
     "qa:publish": "node tools/qa/qa.js quick && node tools/qa/publish.js --dir=qa-report/quick --name=quick",
     "qa:verify": "node tools/qa/qa.js verify",
-    "qa:repository": "node tools/qa/repository-audit.js"
+    "qa:repository": "node tools/qa/repository-audit.js",
+    "test:auto": "node tools/dev/run.js test --cache",
+    "test:quick": "node tools/dev/run.js test --cache --suite=quick",
+    "test:changed": "node tools/dev/run.js test --cache --changed",
+    "select": "node tools/dev/select.js",
+    "bench": "node tools/dev/bench.js --workers=4,8,15 --suite=all",
+    "dev:status": "node tools/dev/plan.js",
+    "dev:gpu": "node tools/dev/gpu.js status",
+    "dev:report": "node tools/dev/report.js",
+    "dev:triage": "node tools/dev/triage.js"
   }
 }
