@@ -50,10 +50,10 @@ function artSummary(){
   return {state:"available",revision:HASH.test(s.revision||"")?s.revision:null,missing:Array.isArray(s.missing)?s.missing.length:null,accepted:Array.isArray(s.accepted)?s.accepted.length:null,held:Array.isArray(s.held)?s.held.length:null,integrated:Array.isArray(s.integrated)?s.integrated.length:null};
  }catch{return {state:"unavailable"}}
 }
-async function snapshot(repair=null){
+async function snapshot(repair=null,artPlan=null){
  const [q,t,p]=await Promise.all([api("http://127.0.0.1:8188/queue"),api("http://127.0.0.1:11434/api/tags"),api("http://127.0.0.1:11434/api/ps")].map(x=>x.catch(()=>null)));
  let disk=null;try{if(typeof fs.statfsSync==="function"){const s=fs.statfsSync(HOME);disk=mb(s.bavail*s.bsize)}}catch{}
- return {schema:1,observedAt:new Date().toISOString(),memory:{totalMiB:mb(os.totalmem()),freeMiB:mb(os.freemem())},diskFreeMiB:disk,gpu:gpu(),comfy:comfySummary(q),ollama:ollamaSummary(t,p),workspaces:Object.fromEntries(Object.entries(WORK).map(([k,v])=>[k,workspace(path.join(HOME,v))])),artwork:artSummary(),repair};
+ return {schema:1,observedAt:new Date().toISOString(),memory:{totalMiB:mb(os.totalmem()),freeMiB:mb(os.freemem())},diskFreeMiB:disk,gpu:gpu(),comfy:comfySummary(q),ollama:ollamaSummary(t,p),workspaces:Object.fromEntries(Object.entries(WORK).map(([k,v])=>[k,workspace(path.join(HOME,v))])),artwork:artSummary(),repair,artPlan};
 }
 function repairScreenshots(){
  const dir=path.join(HOME,WORK.artwork),s=workspace(dir);
@@ -76,8 +76,11 @@ function repairScreenshots(){
 function plan(){
  const dir=path.join(HOME,WORK.artwork),s=workspace(dir);
  if(s.state!=="available"||s.revision!==ART_REV||!s.detached||s.count!==0)throw Error("Artwork plan requires the exact clean detached checkout");
- const r=cp.spawnSync(process.execPath,[path.join(dir,"tools","qa","artwork-autopilot.js"),"--plan","--expect-revision="+ART_REV],{cwd:dir,stdio:"inherit",windowsHide:true,timeout:30000});
+ const r=cp.spawnSync(process.execPath,[path.join(dir,"tools","qa","artwork-autopilot.js"),"--plan","--expect-revision="+ART_REV],{cwd:dir,encoding:"utf8",windowsHide:true,timeout:30000,maxBuffer:1024*1024});
  if(r.error||r.status!==0)throw Error("Artwork plan failed");
+ const line=r.stdout.split(/\r?\n/).find(x=>x.startsWith("Scene inventory: "));if(!line)throw Error("Artwork plan output not found");
+ const p=JSON.parse(line.slice("Scene inventory: ".length));if(!["missing","existing","unplanned"].every(k=>Array.isArray(p[k])))throw Error("Invalid artwork plan");
+ console.log(line);return {state:"complete",missing:p.missing.length,existing:p.existing.length,unplanned:p.unplanned.length};
 }
 function save(r){fs.mkdirSync(OUT,{recursive:true});const p=path.join(OUT,"latest.json");const temp=p+"."+process.pid+".tmp";fs.writeFileSync(temp,JSON.stringify(r,null,2)+"\n");fs.renameSync(temp,p)}
 function publish(r){
@@ -96,7 +99,7 @@ function publish(r){
   g(["push",REMOTE,commit+":"+REF]);return commit;
  }finally{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3})}
 }
-function signature(r){return JSON.stringify({comfy:r.comfy,ollama:r.ollama,workspaces:r.workspaces,artwork:r.artwork,repair:r.repair})}
+function signature(r){return JSON.stringify({comfy:r.comfy,ollama:r.ollama,workspaces:r.workspaces,artwork:r.artwork,repair:r.repair,artPlan:r.artPlan})}
 function selfTest(){
  const a=parseStatus(" M "+SHOTS[0]+"\0 M "+SHOTS[1]+"\0");assert.equal(a.repairEligible,true);assert.equal(a.count,2);
  for(const x of ["M  "+SHOTS[0],"?? private-token.txt"," D "+SHOTS[0]," M unrelated.txt"])assert.equal(parseStatus(x+"\0").repairEligible,false);
@@ -110,11 +113,11 @@ async function main(){
  if([...flags].some(f=>!allowed.includes(f)))throw Error("Unknown option; no action taken");
  if(flags.has("--self-test")){if(flags.size!==1)throw Error("Self-test must be run alone");return selfTest()}
  if(flags.has("--watch")&&(flags.has("--repair-artwork-screenshots")||flags.has("--art-plan")))throw Error("Local repair and plan must be one-shot");
- let repair=null;if(flags.has("--repair-artwork-screenshots"))repair=repairScreenshots();
- if(flags.has("--art-plan"))try{plan()}catch(e){console.error(e.message)}
+ let repair=null,artPlan=null;if(flags.has("--repair-artwork-screenshots"))try{repair=repairScreenshots();if(repair.state==="still-dirty")process.exitCode=1}catch(e){console.error(e.message);repair={state:"refused-or-failed"};process.exitCode=1}
+ if(flags.has("--art-plan"))try{artPlan=plan()}catch(e){console.error(e.message);artPlan={state:"blocked"};process.exitCode=1}
  let lastSig=null,lastSent=0;
  do{
-  const r=await snapshot(repair);save(r);console.log(JSON.stringify(r,null,2));
+  const r=await snapshot(repair,artPlan);save(r);console.log(JSON.stringify(r,null,2));
   const sig=signature(r),now=Date.now();
   if(flags.has("--publish")&&(!lastSent||now-lastSent>=1800000||(sig!==lastSig&&now-lastSent>=300000))){
    try{console.log("Public diagnostic commit:",publish(r));lastSent=Date.now();lastSig=sig}catch{console.error("Publish failed; local report retained. Check existing Git credentials/network.");if(!flags.has("--watch"))process.exitCode=1}
