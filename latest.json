@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "observedAt": "2026-12-06T11:44:45.572Z",
+  "observedAt": "2026-12-06T11:44:49.229Z",
   "memory": {
     "totalMiB": 15805,
-    "freeMiB": 3686
+    "freeMiB": 3698
   },
   "diskFreeMiB": 1263220,
   "gpu": [
     {
       "totalMiB": 8151,
-      "usedMiB": 1340,
+      "usedMiB": 1329,
       "utilizationPercent": 0
     }
   ],
@@ -129,6 +129,12 @@
       "id": "local-1796557480536",
       "action": "art-plan",
       "state": "complete",
+      "error": null
+    },
+    {
+      "id": "auto-art-bc345a7ba39b",
+      "action": "artwork-batch",
+      "state": "running",
       "error": null
     }
   ],
