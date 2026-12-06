@@ -36,6 +36,6 @@ function natStep(n){natInit(n);const F=G.F;fedTick();const f=G.fed; // read the 
  if(n.gap<-1.8&&!n.rec){n.rec=1;news("Recession begins",`Output sits ${f1(-n.gap)}% below trend after policy rates reached ${f1(n.r)}% (inflation ${f1(n.inf)}%). Rate-sensitive states with cyclical industries shed jobs first.`)}
  else if(n.rec&&n.gap>-.4){n.rec=0;news("Recovery takes hold","Output is back near trend as credit eases and firms resume hiring.")}}
 // ---- national aggregates after the states have stepped: GDP, growth, history for charts
-function natAgg(){const n=G.n,A=Object.values(G.S),g=A.reduce((a,s)=>a+(s.ec?s.ec.gdp:0),0),real=A.reduce((a,s)=>a+(s.ec?s.ec.gdp/(s.ec.cpi*(s.ec.w0?1:1)):0),0);
+function natAgg(){const n=G.n,A=Object.values(G.S),g=A.reduce((a,s)=>a+(s.ec?s.ec.gdp:0),0),real=A.reduce((a,s)=>a+(s.ec?s.ec.gdp/s.ec.cpi:0),0);
  n.hist=n.hist||[];const prev=n.hist[n.hist.length-4];n.gdp=g;n.rgdp=real;n.gg=prev&&prev[1]>0?(real/prev[1]-1)*100:n.gg;
  n.hist.push([n.q,real,n.gg,n.inf,n.u,n.r,n.mr,G.F?G.F.def:0,G.F?G.F.dpt:0,n.cr]);if(n.hist.length>200)n.hist.shift()}

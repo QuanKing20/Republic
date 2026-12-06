@@ -88,3 +88,17 @@ test("recentTitles: a law enacted within three years or still in force blocks it
    return{recentActive:has(s,'Recent Active'),recentLapsed:has(s,'Recent Lapsed'),oldActive:has(s,'Old Active'),oldStruck:has(s,'Old Struck Item'),oldWage:has(s,'Old Wage'),oldLapsed:has(s,'Old Lapsed'),repealed:has(s,'Repealed Recent'),stateSeesFed:has(s,'Federal Act'),fedSeesFed:has(f,'Federal Act'),fedSeesState:has(f,'Recent Active')}})()`));
   assert.deepEqual(JSON.parse(JSON.stringify(o)), { recentActive: true, recentLapsed: true, oldActive: true, oldStruck: true, oldWage: true, oldLapsed: false, repealed: false, stateSeesFed: false, fedSeesFed: true, fedSeesState: false });
 });
+
+test("budget text: a negative reserve is described as arrears, never as a malformed amount like $-120", () => {
+  const g = fresh();
+  g.run("{const s=G.S[G.home];s.res=-.6*s.tot;stepS(s,G.n)}");
+  const why = g.run("G.S[G.home].why.b");
+  assert.match(why, /arrears of \$\d+/);
+  assert.doesNotMatch(why, /\$-/);
+  const html = g.run("ecState()"); // the state-economy view: KPI strip and "The state budget" card
+  assert.match(html, /arrears \$\d+ each/);
+  assert.match(html, /arrears of \$\d+/);
+  assert.doesNotMatch(html, /\$-\d/);
+  g.run("G.S[G.home].res=50;stepS(G.S[G.home],G.n)");
+  assert.match(g.run("G.S[G.home].why.b"), /reserve \$\d+/);
+});

@@ -1,5 +1,5 @@
 "use strict";
-const CUTCAP=.25,y=s=>s.w*1000*(s.ls||.48)*(1-s.u/100),// base erosion (avoidance, relocation, cross-border shopping, profit shifting) makes very high rates raise less than their face value: a Laffer curve
+const CUTCAP=.25,resTxt=r=>r<0?`arrears of $${-Math.round(r)}`:`reserve $${Math.round(r)}`,y=s=>s.w*1000*(s.ls||.48)*(1-s.u/100),// base erosion (avoidance, relocation, cross-border shopping, profit shifting) makes very high rates raise less than their face value: a Laffer curve
 base=(r,k,x)=>Math.max(.3,1-k*Math.max(0,r-x)**1.25),eIn=s=>base(s.tx.inc,.02,6),eSa=s=>base(s.tx.sal,.025,5),eCo=s=>base(s.tx.corp,.03,7),
 rev=s=>y(s)*(s.tx.inc/100*RF.inc*eIn(s)+s.tx.sal/100*RF.sal*(s.cf||1)*eSa(s)+s.tx.corp/100*RF.corp*s.inv*eCo(s)+s.tx.prop/100*RF.prop)+(s.px?s.px.rev:0),ev=s=>G&&G.ev?G.ev[s.id]:Math.max(3,Math.round(2+s.pop*1.3));
 function mk(a){const[id,p,l]=a.split(":"),lean=+l,pop=+p,pb=rnd()*5,s={id,pop,lean,pb,lw:.12+rnd()*.18,beta:.7+rnd()*.7,risk:rnd(),w:56+rnd()*16+Math.max(0,lean)*.12,mw:[7.25,7.25,8,9.5,11,12,13][Math.floor(rnd()*7)],u:4,inv:1,h:4+rnd()*3,pov:9+pb,reg:5,mood:0,sh:0,cutT:0,cutq:0,du:0,rwg:0,mig:0,tx:{inc:4.5,sal:5.5,corp:6,prop:1.1},sp:{},mn:{},pend:[],laws:[],hist:[],why:{}};s.w0=s.w;const r=rev(s);for(const k in SH)s.sp[k]=r*SH[k];s.b={...s.sp};s.oth=r*.12;s.res=r*.1;ecInit(s);return s}
@@ -27,5 +27,5 @@ function stepS(s,n){n={...NATD(),...n};
  p:`Net migration ${sg(s.mig)}% a year (pay vs. nation ${sg((s.w/n.aw-1)*100)}%, joblessness gap ${sg(s.u-n.u)}, housing-cost gap ${sg(s.h-n.h)}); births less deaths add ${sg(ec.dm.nat)}% a year.`,
  h:`Prices run ${f1(n.inf)}% inflation, ${sg(R.mig*480)}% from migration, ${sg(-.0035*(n.mr-6.5)*400)}% from mortgage rates (${f1(n.mr)}%), ${sg((1-ec.hs.st)*400)}% from the supply of homes (stock index ${f2(ec.hs.st)}, vacancy ${f1(ec.hs.vac)}%), minus pay growth.`,
  pov:`Poverty ${f1(s.pov)}%: the bottom fifths’ real after-tax income after housing costs is ${sg(100*(.65*ec.hh[0].rd+.35*ec.hh[1].rd))}% against the start (jobs, wages, benefits, taxes, rents).`,
- b:`Revenue $${Math.round(rv)} vs. spending $${Math.round(tot)} per person; reserve $${Math.round(s.res)}.${s.cutq?` Balanced-budget rule cut programs ${f1(s.cutq*100)}%.`:""}`}}
+ b:`Revenue $${Math.round(rv)} vs. spending $${Math.round(tot)} per person; ${resTxt(s.res)}.${s.cutq?` Balanced-budget rule cut programs ${f1(s.cutq*100)}%.`:""}`}}
 function agg(){const A=Object.values(G.S),P=A.reduce((a,s)=>a+s.pop,0),av=f=>A.reduce((a,s)=>a+f(s)*s.pop,0)/P,n=G.n;n.u=av(s=>s.u);n.h=av(s=>s.h);n.aw=av(s=>s.w);n.mood=av(s=>s.mood);n.tb=av(s=>rev(s)/y(s)*100)}
