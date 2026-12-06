@@ -9,8 +9,8 @@ HOME=Path(r"D:\Documents\Republic")
 REMOTE="https://github.com/QuanKing20/Republic.git"
 REF="refs/heads/qa-cloud-reports"
 REPORT="kaggle/collector.json"
-JOBS=[("office-art-v1","dquannking/republic-office-art-v1",1,"republic-office-art-results.zip","kaggle-office-art-v1"),
-      ("sdxl-pilot","dquannking/republic-sdxl-pilot",1,"republic-pilot-results.zip","kaggle-sdxl-pilot")]
+JOBS=[("office-art-v1","dquannking/republic-office-art-v1",1,"republic-office-art-results.zip","kaggle-office-art-v1")]
+# Historic SDXL pilot already retrieved by owner; its Kaggle version is unverified.
 TASKS=[("republic-office-reasoning-v1",["gemini-3.8-flash"],"republic-office-reasoning-v1",12),
        ("republic-office-source-trace-v2",["gemini-3.8-flash","gpt-6.2-astra","claude-opus-5-5-default"],"republic-office-source-trace-v2",16)]
 STATE=re.compile(r"KernelWorkerStatus\.([A-Z_]+)")
@@ -64,6 +64,8 @@ def validate_archive(archive,dest,kind):
         if len({i.filename for i in infos})!=len(infos):raise ValueError("duplicate archive names")
         r=json.loads(z.read("report.json"))
         if r.get("kind")!=kind or r.get("state")!="complete":raise ValueError("not completed")
+        if r.get("checkpointSha256")!="31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b":raise ValueError("checkpoint mismatch")
+        if kind=="kaggle-office-art-v1" and (r.get("width"),r.get("height"))!=(1152,640):raise ValueError("dimensions")
         rows=[x for w in r.get("workers",[]) for x in w.get("images",[])]
         expected=24 if kind=="kaggle-office-art-v1" else 33
         if len(rows)!=expected:raise ValueError("image count")
@@ -75,6 +77,7 @@ def validate_archive(archive,dest,kind):
             data=z.read(name)
             if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("hash mismatch")
             (dest/name).write_bytes(data);names.add(name);hashes.add(digest)
+        if kind=="kaggle-office-art-v1" and len(hashes)!=expected:raise ValueError("duplicate artwork hashes")
         if "contact-sheet.jpg" in z.namelist():(dest/"contact-sheet.jpg").write_bytes(z.read("contact-sheet.jpg"))
         (dest/"report.json").write_bytes(z.read("report.json"))
     return {"candidates":len(names),"uniqueHashes":len(hashes),"gpuCount":num(r.get("gpuCount")),"wallSeconds":num(r.get("totalWallSeconds")),"medianSeconds":num(r.get("perImageMedianSeconds")),"width":num(r.get("width")),"height":num(r.get("height")),"archiveSha256":sha(archive),"integrity":"verified","visualReview":"pending"}
@@ -109,14 +112,17 @@ def collect():
         if not version:out["benchmarks"][task]={"status":"unavailable"};continue
         for model in models:
             m=re.search(r"(?im)^\s*"+re.escape(model)+r"\s+([A-Za-z_]+)",s)
-            st=m[1].lower() if m else "not-listed";item={"status":st}
+            st=m[1].lower() if m else "not-listed"
+            if st not in ("not-listed","scheduled","running","pending","queued","completed","complete","succeeded","success","failed","error","errored","cancelled","canceled"):st="unknown"
+            item={"status":st}
             cache=root/"scores"/task/version[1]/(model+".json")
-            old=read(cache)
-            if old:item["score"]=old
-            elif st in ("completed","complete","succeeded","success"):
+            if st in ("completed","complete","succeeded","success"):
                 rc,log=cli("benchmarks","tasks","log",task,"-m",model,timeout=45)
                 g=score(log,kind,total) if rc==0 else None
-                if g:item["score"]=g;write(cache,g)
+                if g:
+                    run_id=re.search(r"Run\s+(\d+)",log)
+                    if run_id:g["runId"]=int(run_id[1])
+                    item["score"]=g;write(cache,g)
             result[model]=item
         out["benchmarks"][task]={"version":int(version[1]),"models":result}
     return out
