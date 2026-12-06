@@ -1,0 +1,88 @@
+{
+ "packet": "claude-qa-0208",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "010",
+ "decisions": [
+  {
+   "key": "f52fff210911313f355c31a320f78dfdd36213e5957c0981d7ffd2d2162752aa",
+   "body": "050db830dfa5a3ccd778f178687bc91aac53136a4c937e5c3c4c73a32795d2fd",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => i.t.split(\" \")[0] + (i.have != null ? \" \" + i.have + \"/\" + i.need… - short label of an unmet item with its have/need for the report, inside invest()."
+  },
+  {
+   "key": "f9a402b5e62a7698517b5c3513fce882666fdd83d268c0b2c83651bf311ba016",
+   "body": "ef78cbcaabd53c008c5b73413cb909b9ad5ee4042ae5a989af2753ab6461c011",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(goal) { const b = this.b; let n = 0; const items = b.call(\"openI\", \"o… - answers open inbox and story questions by the same trial; promise discipline removes options that promise what the player cannot deliver (a pledge to constituents or groups; a vote when they hold no vote) unless nothing else is open; locked options are never chosen; at most five inbox items and three story rounds per quarter."
+  },
+  {
+   "key": "991880fd6216d1b627aed67ce05fe6183a0c0e03db376c6bdd3d6027bc510dee",
+   "body": "07b4e3a3958e306c1a892c6db39c18974f2b8e62b028bdcf0b5dd374499ded58",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !it.lk.includes(o) - removes locked options, inside decide()."
+  },
+  {
+   "key": "ce4c81d0b005c41bced108f78fa36630b48828c932ef7461d27cf140c482c478",
+   "body": "8b5a5eafd81f62afbae3d3ccef00f6928398a21626156fe6d8587cfceea6b138",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => (it.k === \"con\" || it.k === \"grp\") && o === \"pledge\" || it.k ===… - predicate: the option is a promise the player may not be able to keep."
+  },
+  {
+   "key": "1f1092567284abc277e58f8b280efc4574de354ff660d1dcbb9121cdec6fe3b8",
+   "body": "8a033a75c7384a01bb819783226c917b6a76e5961b929a327cfe549ff630793a",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !binding(o) - removes binding promises, inside decide()."
+  },
+  {
+   "key": "27fa81be539f2af2448be16105727ad349b4ca475ea3573dfb67092e5e9669a8",
+   "body": "70f4c25f7d94cb2c25dcc19e78f004700bfb01a4fbfba0fd4026011f9ba2f1df",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.g.run(`inboxAct(${it.id},${j(o)})`) - the trial action of one option: the same call the interface makes, inside decide()."
+  },
+  {
+   "key": "43e537ba30af5d16e8202c4bd3b0852e64f02b17029541dbc16a6764c83ce754",
+   "body": "f550074ad9d318239a249e27e32bb64f397b1f30067cec738a71eb3e67c7d884",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.g.run(`sxDo(${id},${j(o)})`) - the trial action of one option: the same call the interface makes, inside decide()."
+  },
+  {
+   "key": "5988d3d4aee9afebb1d66888bfb9d8c4b0d383d08d1553a6d9c399f0742febbf",
+   "body": "13454935066741c013759dc33417d3eb832c1296a79ed9ab4bdad000a652d71d",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(i) { const b = this.b; if (this.exact === null) { this.exact = F.self… - one planned quarter: self-test of the rewind once (rollouts are switched off and an exception recorded when it is not exact), observe, choose a goal and count replans, decide, declare when the rung is open, ready and viable, otherwise gather, then spend the slots."
+  }
+ ]
+}

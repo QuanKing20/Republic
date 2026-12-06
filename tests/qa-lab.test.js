@@ -168,6 +168,16 @@ test("planner: the declared fact follows the real campaign (it used to be a cons
   assert.deepEqual(q.steps, ["declare", "campaign"], "a ready, undeclared candidate declares first");
 });
 
+test("planner: windowWait reads the year from the game's sentence, and says so when the sentence has none", () => {
+  const { windowWait } = require("../tools/qa/lab/planner"), o = { yr: 2027, q: 0, fo: true };
+  assert.equal(windowWait({ ok: 1, why: "" }, o), 0, "open now and filing is open: no wait");
+  assert.equal(windowWait({ ok: 1, why: "" }, { ...o, fo: false }), 1, "open, but filing is not: next quarter");
+  assert.equal(windowWait({ ok: 0, why: "Ohio elects its governor in 2030, not in 2028." }, o), 12, "the latest year the sentence names, in quarters");
+  assert.equal(windowWait({ ok: 0, why: "Ohio elects its governor in 2030, not in 2028." }, { ...o, q: 3 }), 9, "later in the year, fewer quarters remain");
+  assert.equal(windowWait({ ok: 0, why: "Neither of your state\u2019s Senate seats is up this cycle." }, o), 8, "no year in the sentence: the documented default of two years");
+  assert.equal(windowWait({ ok: 0, why: "The last vote was in 2020." }, o), 8, "a year in the past is not a window");
+});
+
 test("portrait performance tool: arguments, limits and the report table", () => {
   const pp = require("../tools/qa/gui/portrait-perf");
   assert.deepEqual(pp.args(["--ids=300", "--missing", "--lib=/x"]), { ids: "300", missing: true, lib: "/x" });
