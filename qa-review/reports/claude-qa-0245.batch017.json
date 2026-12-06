@@ -1,0 +1,238 @@
+{
+ "packet": "claude-qa-0245",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "017",
+ "decisions": [
+  {
+   "key": "0654c87fd7e3e4953732527b1933e2e8f4f27bf85d923e05ebeaeaabf9382a66",
+   "body": "fbdcb17da4f7b333fe8db9f32fe320d7eeb38bd7d1ea4348a649300dc209c024",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b=>crypto.createHash(\"sha256\").update(b).digest(\"hex\") - SHA-256 hex of a buffer (64 characters; asserted by the self-test)."
+  },
+  {
+   "key": "5fb9f525e480783772b12f3c34c85b4fb428c801f36250d8613f3551d1ab77a5",
+   "body": "2b38551dc9f2fca25244082e63e2de6d43119cfad41490940eb7abaa19ec2211",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(...a)=>cp.execFileSync(\"git\",a,{cwd:root,encoding:\"utf8\",maxBuffer:32… - runs git with an argument list (no shell) in the repository root, with a 32 MiB output bound; used for the revision and the tracked-file list only."
+  },
+  {
+   "key": "38ac063d019158e830b54f257b0c06e2d6cc2f43299c70023a65bb27a4efb176",
+   "body": "2190af6d9a2f534d6aaf3decfbdbd6ce8de86107b38431e229dcbafd05be9298",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m=>m[1] - first capture group (inside matchAll)."
+  },
+  {
+   "key": "80a76c6d90a942fe1ceb99b6b4214ff9efbc7dc82c6cf4c0d8e2756fd7c6c261",
+   "body": "5c8adbc72b1248007fbeb33661e47764ecb9b36bc260f07b3cbebe956440c4de",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(s,r)=>Array.from(s.matchAll(r),m=>m[1]) - the first capture group of every match of a regular expression."
+  },
+  {
+   "key": "5d006b41a6af87e976d36937d2352de99b33c3ea9a670d65f4da22c1698d7c13",
+   "body": "a8bd516fb16a36fe39f930659e6beff708b3875390477d2e659a5ff38b570af1",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p=>path.extname(p).toLowerCase()||\"(none)\" - lower-case file extension, or \"(none)\"."
+  },
+  {
+   "key": "ad78b26f3359a375e4069a4930038104d30f9843a3f837b1f7861c5bf650532e",
+   "body": "5c3df05dc4293cb4366d98b01843e8df29057ddc32a0bec6a025892790ce5b36",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "improvement",
+   "evidence": "function group(p){ if(p.startsWith(\"assets/portraits/\"))return \"portra… - classifies a tracked path into one of eleven areas by its folder (portrait assets, other assets, historical QA evidence, CI, game source or stylesheets, regression tests, QA tooling, other tooling, Windows launchers, documentation, root and legacy). Every group now has an assertion.",
+   "nextAction": "None: the self-test covered two rules and one group and no npm test ran it. It now asserts every rule (positive and negative) and every group, and tests/qa-repository-audit.test.js runs it and proves it fails when a rule is broken.",
+   "status": "fixed"
+  },
+  {
+   "key": "05e6332c226304b202bf6b569867c11b393a9cfd47d53656e5b8665b36fb342b",
+   "body": "a0b23af05cb5648aea8dec84fef16c4b5cc10c01a6b6339834a8e867b8d6b3d0",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "improvement",
+   "evidence": "function inspect(p,s,findings){ const add=(id,severity,evidence)=>find… - the review rules: tracked Python bytecode; in workflows a mutable action reference (not pinned to a 40-hex commit and not local), a privileged pull_request_target trigger, a self-hosted or larger runner, a missing permissions block, an unpinned QA tool install; in game source a module over 1100 lines or 50 KB and an innerHTML assignment (a review candidate, explicitly not a vulnerability claim); dynamic PowerShell. Regex findings are candidates, not confirmed bugs, and the report says so. Every rule now has a positive and, where it matters, a negative assertion.",
+   "nextAction": "None: the self-test covered two rules and one group and no npm test ran it. It now asserts every rule (positive and negative) and every group, and tests/qa-repository-audit.test.js runs it and proves it fails when a rule is broken.",
+   "status": "fixed"
+  },
+  {
+   "key": "efcd85c05b8ba4194ceb5aa104e1853a26a6c29cb3db909c868c36d55afe4a5b",
+   "body": "44a192915b49c143e251761482001d777163b88986fb577e31fc1ac6a4823cc3",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(id,severity,evidence)=>findings.push({id,severity,file:p,evidence}) - records one review finding (id, severity, file, evidence) (inside inspect)."
+  },
+  {
+   "key": "39448b2917c8921a56d675d7991572968504c9ff2abce19e1e7ae52237b631d3",
+   "body": "6770bea02218f86058237beb7b4535a4567787431c22fc0dfcce6f3e71d0f6f1",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "improvement",
+   "evidence": "function selfTest(){const f=[];inspect(\".github/workflows/x.yml\",\"perm… - the classifier self-test: asserts the rules and groups above and prints a pass line; a failing assertion exits non-zero. Extended this batch and run by tests/qa-repository-audit.test.js.",
+   "nextAction": "None: the self-test covered two rules and one group and no npm test ran it. It now asserts every rule (positive and negative) and every group, and tests/qa-repository-audit.test.js runs it and proves it fails when a rule is broken.",
+   "status": "fixed"
+  },
+  {
+   "key": "b48a1c36f6133075d7f56dd621afe349bb83ef8e042cf7f7d275ae1c4f818d9b",
+   "body": "747113a0b98336dc1aea1f16f26ca6eebff7819911b545830ccdf5eafb4f290b",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.id===\"mutable-action-ref\" - filters one finding id (inside the self-test)."
+  },
+  {
+   "key": "b8cb0c4d3d1ee2886c319d6b4c06faca6a6730aaee56c9f5ecba527436fced52",
+   "body": "2fb665ccc6b69a6d61168078f42d9232f16a24e61e65c242415686f4ade2e0dc",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.id===\"unpinned-tool-install\" - filters one finding id (inside the self-test)."
+  },
+  {
+   "key": "a95d1baa377cf149246c9015a06213dfe8ef3d118a82ffc4d33738b25a7a2e26",
+   "body": "f2ae26fa2a34faafe7a5e9d78ae6e453d55c6b55708758eed7d8d584ee7f58ca",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function check(cmd,args){const r=cp.spawnSync(cmd,args,{cwd:root,encod… - runs a command (30 s timeout, bounded output) and answers pass, fail or unavailable; an error (including a timeout) is `unavailable`, not `fail`, which is documented in the report as a limitation of the check."
+  },
+  {
+   "key": "c8a63a97bb80375149ff727956848561349d624c9edb9ccb720aaaf90d0b0317",
+   "body": "ff1a355869cce9afdc750a893fdee94bd0ac02a8dac769dd3d9a1b41d96ed42c",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function run(){ const revision=git(\"rev-parse\",\"HEAD\").trim(),tracked=… - the audit: lists tracked files from git, classifies each, hashes it, flags case collisions, non-regular paths and duplicate large binaries, parses JavaScript (node --check), JSON and Python (ast, without importing or creating bytecode) for syntax, collects external require() names against package.json and the lockfile, and writes qa-report/repository-audit/audit.json and REPORT.md. It reads only tracked files (no network, no installs, no saves, no private logs) and exits 1 on a syntax failure or a case collision; the other findings are evidence for review."
+  },
+  {
+   "key": "df95cd8f639786e38608fa6e4dd9930862a4776864edc53906b7cf24e430d13b",
+   "body": "72a4c358520e9a7471755ab70958671b24221390ba5298f530443abe16f391e9",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.file===p - finds the inventory row of a Python file to attach its syntax result."
+  },
+  {
+   "key": "c655f4670e1eeb5e7db8354cf8f98fdbbd96bf5a64bda87d6080aca1b2cfce8c",
+   "body": "23d5bca007293a25aac51618761a95b848b650a9b90198552537f2fb66d050b5",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([a],[b])=>a.localeCompare(b) - dependencies in name order, so the report is identical on every machine."
+  },
+  {
+   "key": "ed5dd9212364ef3eced692a307a1389e211ecf2d417f062d453c11064506c194",
+   "body": "469d856b235da0d04d1cabb96e5ae10b48611b3391dc5bc8a0dc30076989845b",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([name,files])=>({name,declared:declared[name]||null,users:[...files].… - one dependency row: its name, the version declared in package.json (null when undeclared) and the sorted files that use it."
+  },
+  {
+   "key": "bd39a79a78dd99a47e6f45345ee9149a8646a61a6fc754fc52e1e025e6830a3e",
+   "body": "897866a9ba2d5da360118e19b5b3e12eab59f0bf3375a188c481c505febca7fe",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d=>!d.declared - a dependency without a declared version, which raises the no-lockfile finding when no lockfile is tracked."
+  },
+  {
+   "key": "318b74e151dca5f4a07cb3520d8f81352442b9c67ddef1f3e61c2337e8f1bbea",
+   "body": "74b9553054403727a3b0410fc6278ae59a4a8099be6d1ff0d1c61dbc79afd6e3",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.extension===\".pyc\" - lists tracked bytecode files in the report."
+  },
+  {
+   "key": "3b6f6b82c1557428ca885747abf2152c37c2056bd1ce704328ec12db4648a6e9",
+   "body": "7cfab622c34f9f796c861fa3f02e73f0e057ffde4121cd822f6c7f31de966271",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.file - lists tracked bytecode files in the report."
+  },
+  {
+   "key": "109a7c87b37414e486c9e0c73da0179478c77411517f3d5f6af2f50528afe28f",
+   "body": "a89523a23546f757912f47678a57125f735de2bfaaca538af6501b6093df586d",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([k,v])=>\"| \"+k+\" | \"+v.files+\" | \"+(v.bytes/1048576).toFixed(2)+\" |\" - one row of the inventory table: group, files, MiB."
+  },
+  {
+   "key": "19081369114e8f8fe6b215412a71edc0b2e5df07e39dc357a4bd8ad31b906ebf",
+   "body": "482a8b721dc37c0290a3f43b1bad2cadaee8176ea2e86812736ebbd1f02b1427",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>\"- \"+x - one limitation line of the report."
+  },
+  {
+   "key": "9af787042bf51abe30d76f74812aab86b2910d714b4f3286fc4f1aac0af7d453",
+   "body": "3fa33f3dc8f2593df57d2be061e108b209eb675f2750360fcca44b9ab3b311ac",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>\"- \"+x.severity+\" / \"+x.id+\" / \"+x.file+\": \"+x.evidence - one finding line of the report: severity, id, file, evidence."
+  },
+  {
+   "key": "b08943d77555415432841a9ace8d53f64fc6a8daf5938b88f2ac6a74adab2b82",
+   "body": "665537616a52f285d93dfa897afec0dffdfd166fa50a06cc2bf790b8e6c9328b",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.severity===\"high\" - counts high findings for the summary line."
+  },
+  {
+   "key": "9f74cf764f0546c492c3173356c5f136e9044c7ca27c3941db4d2a4bf05bc998",
+   "body": "6ffe171113e79b63d9e4a59db2333f5f409e249b8c159f5ddf3fe09feef64f7a",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.id===\"case-collision\" - a case collision (two tracked paths equal ignoring case, fatal on Windows and macOS) fails the run."
+  },
+  {
+   "key": "fb3087852447b29d887c823344ad020cb697430c3b97348d83061591272f92fc",
+   "body": "baeb4644a3fe621f98f40cc5a22510d5de843a2998898d64bc220702b39ce4dd",
+   "contextBlobs": [
+    "f08eb5790bbb0d0494bbbcba2424072fd9918fb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>x.fail>0 - any syntax failure fails the run."
+  }
+ ]
+}

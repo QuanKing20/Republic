@@ -35,7 +35,16 @@ function inspect(p,s,findings){
  }
  if(/\.ps1$/.test(p)&&/\bInvoke-Expression\b/.test(s))add("dynamic-powershell","review","Review provenance of any dynamically executed text.");
 }
-function selfTest(){const f=[];inspect(".github/workflows/x.yml","permissions: read-all\nsteps:\n - uses: actions/checkout@v4\n - run: npm install playwright",f);assert.equal(f.filter(x=>x.id==="mutable-action-ref").length,1);assert.equal(f.filter(x=>x.id==="unpinned-tool-install").length,1);assert.equal(group("assets/portraits/a.webp"),"portrait-assets");assert.equal(hash(Buffer.from("a")).length,64);console.log("Repository audit classifier self-test passed");}
+function selfTest(){const f=[];inspect(".github/workflows/x.yml","permissions: read-all\nsteps:\n - uses: actions/checkout@v4\n - run: npm install playwright",f);assert.equal(f.filter(x=>x.id==="mutable-action-ref").length,1);assert.equal(f.filter(x=>x.id==="unpinned-tool-install").length,1);assert.equal(group("assets/portraits/a.webp"),"portrait-assets");assert.equal(hash(Buffer.from("a")).length,64);const ids=(path,text)=>{const g=[];inspect(path,text,g);return g.map(x=>x.id).sort()};
+ const sha="a".repeat(40),wf=".github/workflows/z.yml";
+ assert.deepEqual(ids(wf,"permissions: read-all\nsteps:\n - uses: actions/checkout@"+sha+"\n - uses: ./local-action\n"),[],"a pinned action, a local action and explicit permissions raise nothing");
+ assert.deepEqual(ids(wf,"on:\n  pull_request_target:\njobs:\n j:\n  runs-on: ubuntu-latest\n"),["implicit-ci-permissions","privileged-pr-trigger"],"a privileged trigger and no permissions block");
+ assert.deepEqual(ids(wf,"permissions: read-all\njobs:\n j:\n  runs-on: self-hosted\n"),["runner-cost-trust"],"a self-hosted runner is a trust and cost question");
+ assert.deepEqual(ids("tools/x.py__pycache__/y.pyc",""),["tracked-generated-cache"],"tracked bytecode");
+ assert.deepEqual(ids("src/big.js","x\n".repeat(1200)),["large-module"],"over 1100 lines"); assert.deepEqual(ids("src/ui.js","a.innerHTML = b;"),["html-rendering-boundary"],"dynamic HTML is a review candidate");
+ assert.deepEqual(ids("tools/p.ps1","Invoke-Expression $x"),["dynamic-powershell"]); assert.deepEqual(ids("tools/q.js","Invoke-Expression"),[],"only PowerShell files are judged for it");
+ for(const [p,g] of [["qa/a.png","historical-qa-evidence"],[".github/workflows/a.yml","ci"],["src/a.js","game-source"],["src/a.css","stylesheets"],["tests/a.test.js","regression-tests"],["tools/qa/a.js","qa-tooling"],["tools/a.js","other-tooling"],["scripts/a.cmd","windows-launchers"],["docs/a.md","documentation"],["README.md","root-and-legacy"],["assets/a.png","other-assets"]])assert.equal(group(p),g,p);
+ console.log("Repository audit classifier self-test passed");}
 function check(cmd,args){const r=cp.spawnSync(cmd,args,{cwd:root,encoding:"utf8",windowsHide:true,timeout:30000,maxBuffer:1024*1024});return r.error?"unavailable":r.status===0?"pass":"fail";}
 function run(){
  const revision=git("rev-parse","HEAD").trim(),tracked=git("ls-files","-z").split("\0").filter(Boolean).sort();

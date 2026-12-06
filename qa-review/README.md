@@ -35,3 +35,4 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 014 | tools/qa/lab/perf.js (26 new of 31), read in full; perf.measure no longer swallows a throwing strategy (counted, reported, finding raised); the batch-001 improvement is closed | `build-batch-014.js` |
 | 015 | tools/qa/play/strategies.js (31 new of 32), read strategy by strategy; no defect (controlled strategies are labelled and flagged, seeded draws only, setRun is the function the screen calls) | `build-batch-015.js` |
 | 016 | tools/qa/play/aggregate.js (30), read in full; two of ten gameplay observations had a failing test, now all do, with the exemptions pinned | `build-batch-016.js` |
+| 017 | tools/qa/repository-audit.js (25), read in full; its self-test covered 2 of 8 rules and no npm test ran it: now all rules and groups, run by `npm test`, and proven able to fail | `build-batch-017.js` |
