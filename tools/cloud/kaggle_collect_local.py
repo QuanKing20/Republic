@@ -2,7 +2,7 @@
 sanitized public GitHub diagnostics. Never submits jobs or reads token files.
 Run with the existing Kaggle virtual environment's Python.
 """
-import argparse, datetime as dt, hashlib, json, os, re, subprocess, tempfile, zipfile
+import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, tempfile, time, zipfile
 from pathlib import Path
 
 HOME=Path(r"D:\Documents\Republic")
@@ -101,6 +101,7 @@ def collect():
                     matches=list(Path(t).rglob(filename))
                     if len(matches)!=1:raise ValueError("missing archive")
                     item["artifact"]=validate_archive(matches[0],dest,kind)
+                    shutil.copy2(matches[0],dest/filename)
                     write(dest/"verified.json",item["artifact"])
             except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile):item["artifact"]={"integrity":"not-verified"}
         out["jobs"][label]=item
@@ -155,5 +156,9 @@ if __name__=="__main__":
     if a.self_test:self_test()
     else:
         result=collect();path=HOME/"KaggleResults"/"AutoCollector"/"latest.json";write(path,result)
-        if a.publish:publish(result)
+        if a.publish:
+            sig=hashlib.sha256(json.dumps({k:v for k,v in result.items() if k!="observedAt"},sort_keys=True).encode()).hexdigest()
+            state=path.with_name("published-state.json");prev=read(state) or {}
+            if prev.get("signature")!=sig or time.time()-prev.get("sentAt",0)>=3600:
+                publish(result);write(state,{"signature":sig,"sentAt":time.time()})
         print(json.dumps(result,indent=2))
