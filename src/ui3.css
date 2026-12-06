@@ -573,5 +573,13 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .career-task small{display:block;font-size:12px;color:#cbd4db;line-height:1.45;margin-top:3px}
 .career-task button{flex-shrink:0;min-height:36px;max-width:45%;white-space:normal}
 @media(max-width:760px){.career-tasks{grid-template-columns:1fr}.career-brief-head{padding:13px;gap:10px}.career-brief-head h3{font-size:21px}.career-task{gap:8px}}
+.dossier-motive{padding:12px 0;margin:8px 0;border-top:1px solid #65717a;border-bottom:1px solid #65717a}
+.dossier-motive p{font-size:14px;line-height:1.45;margin:4px 0 10px}
+.economic-year-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.economic-year-grid>div{border-left:2px solid var(--br);padding:4px 10px;min-width:0}
+.economic-year-grid b,.economic-year-grid small{display:block}
+.economic-year-grid b{font:600 23px var(--serif);margin:4px 0}
+#exec-decisions,#exec-program,#exec-cabinet{scroll-margin-top:18px}
+@media(max-width:760px){.economic-year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
