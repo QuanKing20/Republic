@@ -1,0 +1,198 @@
+{
+ "note": "Advisory ids per installed package version as returned by OSV for the published inventory 50e91356 (hosted run 47660546001 of PR #97); ids read from PyPI per-version records, counts verified equal to the hosted run.",
+ "rows": [
+  {
+   "ecosystem": "PyPI",
+   "name": "accelerate",
+   "installedVersion": "1.7.0",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "checks": [
+    {
+     "kind": "exact",
+     "queriedVersion": "1.7.0",
+     "advisories": [
+      "GHSA-4j2p-28q2-5m79",
+      "PYSEC-2026-3804"
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "diffusers",
+   "installedVersion": "0.33.1",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "checks": [
+    {
+     "kind": "exact",
+     "queriedVersion": "0.33.1",
+     "advisories": [
+      "GHSA-7wx4-6vff-v64p",
+      "GHSA-98h9-4798-4q5v",
+      "PYSEC-2026-2446",
+      "PYSEC-2026-40",
+      "PYSEC-2026-41"
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "transformers",
+   "installedVersion": "4.52.4",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "checks": [
+    {
+     "kind": "exact",
+     "queriedVersion": "4.52.4",
+     "advisories": [
+      "GHSA-29pf-2h5f-8g72",
+      "GHSA-4w7r-h757-3r74",
+      "GHSA-59p9-h35m-wg4g",
+      "GHSA-69w3-r845-3855",
+      "GHSA-9356-575x-2w9m",
+      "GHSA-fgcw-684q-jj6r",
+      "GHSA-rcv9-qm8p-9p6j",
+      "GHSA-x9r9-c232-4q39",
+      "GHSA-xrqw-3rrv-vx5w",
+      "PYSEC-2025-211",
+      "PYSEC-2025-212",
+      "PYSEC-2025-213",
+      "PYSEC-2025-214",
+      "PYSEC-2025-215",
+      "PYSEC-2025-216",
+      "PYSEC-2025-217",
+      "PYSEC-2025-218",
+      "PYSEC-2026-1980",
+      "PYSEC-2026-1981",
+      "PYSEC-2026-1983",
+      "PYSEC-2026-1988",
+      "PYSEC-2026-2288",
+      "PYSEC-2026-2289",
+      "PYSEC-2026-2290",
+      "PYSEC-2026-3929",
+      "PYSEC-2026-4174"
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "torch",
+   "installedVersion": "2.7.1+cu128",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "checks": [
+    {
+     "kind": "exact",
+     "queriedVersion": "2.7.1+cu128",
+     "advisories": [
+      "GHSA-63cw-57p8-fm3p",
+      "GHSA-887c-mr87-cxwp",
+      "GHSA-qfhq-4f3w-5fph",
+      "GHSA-rrmf-rvhw-rf47",
+      "GHSA-vgrw-7cvw-pwgx",
+      "PYSEC-2025-203",
+      "PYSEC-2025-204",
+      "PYSEC-2025-206",
+      "PYSEC-2026-139",
+      "PYSEC-2026-1970",
+      "PYSEC-2026-2286"
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "torch",
+   "installedVersion": "2.11.0+cu128",
+   "environments": [
+    "primary-project-.venv"
+   ],
+   "checks": [
+    {
+     "kind": "exact",
+     "queriedVersion": "2.11.0+cu128",
+     "advisories": [
+      "GHSA-rrmf-rvhw-rf47"
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "filelock",
+   "installedVersion": "4.2.4",
+   "environments": [
+    "primary-project-.venv",
+    "running-comfy-python"
+   ],
+   "checks": [
+    {
+     "kind": "exact",
+     "queriedVersion": "4.2.4",
+     "advisories": [
+      "GHSA-22wc-j8c9-7gxg",
+      "GHSA-386w-3w6q-9c53",
+      "GHSA-57mc-wxv7-332q",
+      "GHSA-5qxg-3g64-7g62",
+      "GHSA-69rv-9gxw-r2jh",
+      "GHSA-6hxh-7x44-pwfg",
+      "GHSA-6w8w-m5rc-xhvp",
+      "GHSA-7mx6-8qvh-pvc4",
+      "GHSA-8f2v-28m2-26xx",
+      "GHSA-8gxc-gmm5-cjc4",
+      "GHSA-c7vg-7rqj-fjhq",
+      "GHSA-cx2x-xp53-fq3w",
+      "GHSA-f37p-fqrx-f498",
+      "GHSA-f65c-c2qh-wf3m",
+      "GHSA-fff3-xpx8-wvvv",
+      "GHSA-fmp2-7mgr-gp5h",
+      "GHSA-gqj6-5294-r46r",
+      "GHSA-gvhc-qmqx-22pq",
+      "GHSA-h4mc-mqxc-5vrm",
+      "GHSA-hjx8-83j4-9x3q",
+      "GHSA-j77v-qg7h-37qr",
+      "GHSA-jcf5-mpj4-xfg8",
+      "GHSA-jcqr-c9r9-vgjh",
+      "GHSA-jw9g-h6rh-jp8v",
+      "GHSA-q5j8-xrw5-8mhf",
+      "GHSA-qg3h-xpfc-449f",
+      "GHSA-qhq2-c99f-cqjv",
+      "GHSA-v72p-9mx4-gh3c",
+      "GHSA-vggp-mrgc-7g8j",
+      "GHSA-x3f4-g3q6-f985"
+     ]
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "setuptools",
+   "installedVersion": "78.1.0",
+   "environments": [
+    "primary-project-.venv"
+   ],
+   "checks": [
+    {
+     "kind": "exact",
+     "queriedVersion": "78.1.0",
+     "advisories": [
+      "GHSA-5rjg-fvgr-3xxf",
+      "GHSA-h35f-9h28-mq5c",
+      "GHSA-xmj3-9gf7-h52w",
+      "PYSEC-2025-49",
+      "PYSEC-2026-3447"
+     ]
+    }
+   ]
+  }
+ ]
+}

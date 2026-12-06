@@ -1,0 +1,612 @@
+{
+ "schema": 1,
+ "reviewedAt": "2026-12-06",
+ "reviewer": "Claude 2 (claude-qa lane)",
+ "source": {
+  "inventoryCommit": "50e913561422a8e09639a7fc012289f73bb93403",
+  "inventoryRevision": "62df73b5cd938292b7a8ede4eec09261cada9241",
+  "osvRun": "47660546001 (PR #97, installed-stack-verification)",
+  "advisoryText": "PyPI per-version vulnerability records (OSV data), read 2026-12-06",
+  "uniqueInstalledVersions": 138,
+  "packagesWithAdvisories": 7
+ },
+ "environments": {
+  "integrated-qa-.venv-gpu": "Python 3.12.10; torch 2.7.1+cu128, diffusers 0.33.1, transformers 4.52.4, accelerate 1.7.0, peft 0.15.2: the set pinned in tools/gpu/requirements-gpu.txt. filelock 4.3.3 and setuptools 84.2.1 already patched.",
+  "primary-project-.venv": "Python 3.12.10; torch 2.11.0+cu128, diffusers 0.43.0, transformers 5.26.0, accelerate 1.16.0. Only filelock 4.2.4, setuptools 78.1.0 and torch 2.11.0 match.",
+  "running-comfy-python": "ComfyUI 0.47.0 embedded Python 3.13.14; torch 2.14.1+cu130. Only filelock 4.2.4 matches. Not modified."
+ },
+ "openFindings": {
+  "unpinnedModelLoads": [
+   {
+    "file": "tools/portraits_ai/gen.py",
+    "owner": "ChatGPT",
+    "why": "StableDiffusionPipeline.from_pretrained and load_lora_weights without revision=; relies on HF_HUB_OFFLINE=1 and the local cache"
+   },
+   {
+    "file": "tools/portraits_ai/scene_factory.py",
+    "owner": "ChatGPT",
+    "why": "Flux2KleinPipeline.from_pretrained without revision= and without an offline switch; also cannot run on diffusers 0.33.1"
+   }
+  ],
+  "floatingGpuPins": [
+   {
+    "file": "tools/gpu/requirements-gpu.txt",
+    "why": "numpy<2.3, pillow>=10.4, opencv-python-headless>=4.10 float; the file pins the vulnerable GPU set exactly"
+   }
+  ]
+ },
+ "packages": [
+  {
+   "ecosystem": "PyPI",
+   "name": "accelerate",
+   "version": "1.7.0",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "groups": [
+    {
+     "id": "accelerate-shard-path",
+     "title": "Path traversal in sharded-checkpoint index (load_checkpoint_in_model, load_checkpoint_and_dispatch)",
+     "advisories": [
+      "GHSA-4j2p-28q2-5m79",
+      "PYSEC-2026-3804"
+     ],
+     "cves": [
+      "CVE-2026-69112"
+     ],
+     "symbols": [
+      "load_checkpoint_in_model",
+      "load_checkpoint_and_dispatch"
+     ],
+     "used": "no",
+     "exposure": "Needs an attacker-supplied sharded checkpoint index. Republic never calls either function and passes no device_map to from_pretrained; diffusers offload uses accelerate hooks, which do not read shard indexes.",
+     "fixedIn": null,
+     "verdict": "no-upstream-fix",
+     "action": "No released fix: utils/modeling.py shard handling is unchanged between accelerate 1.14.0 and 1.16.0 (diffed). Do not load sharded checkpoints from untrusted repositories; keep this entry open and re-check on each accelerate release."
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "diffusers",
+   "version": "0.33.1",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "groups": [
+    {
+     "id": "diffusers-remote-code-bypass",
+     "title": "trust_remote_code bypass in DiffusionPipeline.from_pretrained (cross-repo custom_pipeline, local snapshot with custom components, 'None.py', model_index custom class)",
+     "advisories": [
+      "GHSA-7wx4-6vff-v64p",
+      "GHSA-98h9-4798-4q5v",
+      "PYSEC-2026-2446",
+      "PYSEC-2026-40",
+      "PYSEC-2026-41"
+     ],
+     "cves": [
+      "CVE-2026-44513",
+      "CVE-2026-44827",
+      "CVE-2026-45804"
+     ],
+     "symbols": [
+      "DiffusionPipeline.from_pretrained",
+      "StableDiffusionPipeline.from_pretrained",
+      "Flux2KleinPipeline.from_pretrained"
+     ],
+     "used": "yes",
+     "exposure": "The vulnerable entry point is used by tools/portraits_ai/gen.py (Stable Diffusion 1.5) and scene_factory.py (FLUX.2 klein). Exploitation needs a model repository or local snapshot that ships Python files; neither call passes revision=, so a changed upstream repository would be loaded. gen.py sets HF_HUB_OFFLINE=1 (cached snapshot only).",
+     "fixedIn": "0.38.0",
+     "verdict": "needs-action",
+     "action": "Owner of the art tools (ChatGPT): pin revision= to a reviewed commit for both loads and refuse a snapshot that contains *.py files before from_pretrained. Fix: diffusers >= 0.38.0; scene_factory.py also needs it because Flux2KleinPipeline does not exist in 0.33.1. primary-project-.venv already has 0.43.0 (not matched). Verified statically: 0.38.0 and 0.43.0 export Flux2KleinPipeline, StableDiffusionPipeline, StableDiffusionImg2ImgPipeline and LCMScheduler."
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "transformers",
+   "version": "4.52.4",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "groups": [
+    {
+     "id": "transformers-redos",
+     "title": "Regular-expression denial of service in TF weight-name conversion, Marian tokenizer, number normalizer and the AdamWeightDecay optimizer",
+     "advisories": [
+      "GHSA-4w7r-h757-3r74",
+      "GHSA-59p9-h35m-wg4g",
+      "GHSA-9356-575x-2w9m",
+      "GHSA-rcv9-qm8p-9p6j",
+      "PYSEC-2026-1980",
+      "PYSEC-2026-1981",
+      "PYSEC-2026-1983",
+      "PYSEC-2026-1988"
+     ],
+     "cves": [
+      "CVE-2025-5197",
+      "CVE-2025-6051",
+      "CVE-2025-6638",
+      "CVE-2025-6921"
+     ],
+     "symbols": [
+      "convert_tf_weight_name_to_pt_weight_name",
+      "MarianTokenizer",
+      "AdamWeightDecay"
+     ],
+     "used": "no",
+     "exposure": "Republic loads only the DINOv2 image encoder and image processor.",
+     "fixedIn": "4.53.0",
+     "verdict": "not-affected-by-use",
+     "action": "None required; resolved by any upgrade to >= 4.53.0."
+    },
+    {
+     "id": "transformers-conversion-rce",
+     "title": "Deserialization and code injection in model-conversion scripts (Perceiver, Transformer-XL, Megatron GPT-2, SEW, SEW-D, HuBERT, X-CLIP, GLM4)",
+     "advisories": [
+      "PYSEC-2025-211",
+      "PYSEC-2025-212",
+      "PYSEC-2025-213",
+      "PYSEC-2025-214",
+      "PYSEC-2025-215",
+      "PYSEC-2025-216",
+      "PYSEC-2025-217",
+      "PYSEC-2025-218"
+     ],
+     "cves": [
+      "CVE-2025-14920",
+      "CVE-2025-14921",
+      "CVE-2025-14924",
+      "CVE-2025-14926",
+      "CVE-2025-14927",
+      "CVE-2025-14928",
+      "CVE-2025-14929",
+      "CVE-2025-14930"
+     ],
+     "symbols": [
+      "convert_perceiver",
+      "convert_transfo_xl",
+      "convert_megatron_gpt2",
+      "convert_sew",
+      "convert_hubert",
+      "convert_x_clip",
+      "convert_glm4"
+     ],
+     "used": "no",
+     "exposure": "The conversion scripts are developer tools run by hand; Republic never runs them.",
+     "fixedIn": null,
+     "verdict": "not-affected-by-use",
+     "action": "None. Do not run transformers conversion scripts on untrusted checkpoints."
+    },
+    {
+     "id": "transformers-attn-implementation",
+     "title": "Config field _attn_implementation_internal downloads and runs kernel code, bypassing trust_remote_code (AutoModel*.from_pretrained)",
+     "advisories": [
+      "GHSA-29pf-2h5f-8g72",
+      "PYSEC-2026-2289"
+     ],
+     "cves": [
+      "CVE-2026-4372"
+     ],
+     "symbols": [
+      "AutoModel.from_pretrained",
+      "AutoImageProcessor.from_pretrained"
+     ],
+     "used": "yes",
+     "exposure": "tools/qa/style-neural-gate.py calls AutoModel.from_pretrained for facebook/dinov2-small. The call pins revision to an immutable commit hash and sets use_safetensors=True and trust_remote_code=False, so exploitation needs that exact commit to be malicious. Run only on ephemeral GitHub runners with contents: read.",
+     "fixedIn": "5.3.0",
+     "verdict": "mitigated",
+     "action": "Keep the commit pin (enforced by tests/qa-dependency-exposure.test.js). Upgrade is a major version (5.x): behaviour equivalence is measured by the dependency-compat workflow before any pin changes."
+    },
+    {
+     "id": "transformers-trainer-rng",
+     "title": "Trainer._load_rng_state code execution",
+     "advisories": [
+      "GHSA-69w3-r845-3855",
+      "PYSEC-2026-2288"
+     ],
+     "cves": [
+      "CVE-2026-1839"
+     ],
+     "symbols": [
+      "Trainer(",
+      "_load_rng_state"
+     ],
+     "used": "no",
+     "exposure": "No training code in Republic.",
+     "fixedIn": "5.0.0",
+     "verdict": "not-affected-by-use",
+     "action": "None."
+    },
+    {
+     "id": "transformers-lightglue",
+     "title": "LightGlue config overrides trust_remote_code",
+     "advisories": [
+      "GHSA-fgcw-684q-jj6r",
+      "PYSEC-2026-2290"
+     ],
+     "cves": [
+      "CVE-2026-5241"
+     ],
+     "symbols": [
+      "LightGlue"
+     ],
+     "used": "no",
+     "exposure": "LightGlue is not loaded. The advisory text describes 5.2.0; OSV's range also matches 4.52.4.",
+     "fixedIn": "5.5.0",
+     "verdict": "not-affected-by-use",
+     "action": "None."
+    },
+    {
+     "id": "transformers-custom-generate",
+     "title": "load_custom_generate writes remote Python before the consent check",
+     "advisories": [
+      "GHSA-x9r9-c232-4q39",
+      "PYSEC-2026-4174"
+     ],
+     "cves": [
+      "CVE-2026-80047"
+     ],
+     "symbols": [
+      "load_custom_generate",
+      "custom_generate"
+     ],
+     "used": "no",
+     "exposure": "No text generation through transformers in Republic (local language models run in Ollama).",
+     "fixedIn": null,
+     "verdict": "not-affected-by-use",
+     "action": "None."
+    },
+    {
+     "id": "transformers-chat-template-write",
+     "title": "Path traversal in save_pretrained() of tokenizers and processors via chat_template keys",
+     "advisories": [
+      "GHSA-xrqw-3rrv-vx5w",
+      "PYSEC-2026-3929"
+     ],
+     "cves": [
+      "CVE-2026-9856"
+     ],
+     "symbols": [
+      "save_pretrained"
+     ],
+     "used": "no",
+     "exposure": "Republic downloads and reads models; it never saves a tokenizer or processor.",
+     "fixedIn": "5.10.0",
+     "verdict": "not-affected-by-use",
+     "action": "None."
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "torch",
+   "version": "2.7.1+cu128",
+   "environments": [
+    "integrated-qa-.venv-gpu"
+   ],
+   "groups": [
+    {
+     "id": "torch-weights-only",
+     "title": "weights_only unpickler memory corruption (torch.load(..., weights_only=True))",
+     "advisories": [
+      "GHSA-63cw-57p8-fm3p",
+      "PYSEC-2026-2286"
+     ],
+     "cves": [
+      "CVE-2026-24747"
+     ],
+     "symbols": [
+      "torch.load"
+     ],
+     "used": "indirect",
+     "exposure": "Republic code never calls torch.load. Only a pickle checkpoint (.pth/.bin) can reach it; every Republic model load uses safetensors (use_safetensors=True, .safetensors weights).",
+     "fixedIn": "2.10.0",
+     "verdict": "mitigated",
+     "action": "Policy enforced by tests: no torch.load, no pickle checkpoints. Upgrade to >= 2.10 removes it; ComfyUI already runs torch 2.14.1+cu130 on the same RTX 5070."
+    },
+    {
+     "id": "torch-jit-script",
+     "title": "torch.jit.script memory corruption",
+     "advisories": [
+      "GHSA-rrmf-rvhw-rf47"
+     ],
+     "cves": [
+      "CVE-2025-3000"
+     ],
+     "used": "no",
+     "verdict": "not-affected-by-use",
+     "symbols": [
+      "jit.script"
+     ],
+     "exposure": "TorchScript is not used. Local-attack, no Republic call site.",
+     "fixedIn": "2.13.0",
+     "action": "None; resolved by torch >= 2.13."
+    },
+    {
+     "id": "torch-ctc-loss",
+     "title": "torch.nn.functional.ctc_loss memory corruption",
+     "advisories": [
+      "GHSA-887c-mr87-cxwp",
+      "PYSEC-2026-1970"
+     ],
+     "cves": [
+      "CVE-2025-3730"
+     ],
+     "used": "no",
+     "verdict": "not-affected-by-use",
+     "symbols": [
+      "ctc_loss"
+     ],
+     "exposure": "No speech or sequence-loss code.",
+     "fixedIn": "2.8.0",
+     "action": "None."
+    },
+    {
+     "id": "torch-lstm-cell",
+     "title": "torch.lstm_cell memory corruption",
+     "advisories": [
+      "GHSA-qfhq-4f3w-5fph"
+     ],
+     "cves": [
+      "CVE-2025-3001"
+     ],
+     "used": "no",
+     "verdict": "not-affected-by-use",
+     "symbols": [
+      "lstm_cell"
+     ],
+     "exposure": "No recurrent networks.",
+     "fixedIn": "2.10.0",
+     "action": "None."
+    },
+    {
+     "id": "torch-unpack-sequence",
+     "title": "torch.nn.utils.rnn.unpack_sequence memory corruption",
+     "advisories": [
+      "GHSA-vgrw-7cvw-pwgx"
+     ],
+     "cves": [
+      "CVE-2025-2999"
+     ],
+     "used": "no",
+     "verdict": "not-affected-by-use",
+     "symbols": [
+      "unpack_sequence"
+     ],
+     "exposure": "No recurrent networks.",
+     "fixedIn": "2.9.1",
+     "action": "None."
+    },
+    {
+     "id": "torch-op-dos",
+     "title": "Denial of service or wrong results in torch.linalg.lu, rot90 with randn_like, and nan_to_num(...).long()",
+     "advisories": [
+      "PYSEC-2025-203",
+      "PYSEC-2025-204",
+      "PYSEC-2025-206"
+     ],
+     "cves": [
+      "CVE-2025-55551",
+      "CVE-2025-55552",
+      "CVE-2025-55554"
+     ],
+     "used": "no",
+     "verdict": "not-affected-by-use",
+     "symbols": [
+      "linalg.lu",
+      "rot90",
+      "nan_to_num"
+     ],
+     "exposure": "Republic never calls these operators. Library internals may use them on trusted inputs only.",
+     "fixedIn": "2.9.0",
+     "action": "None."
+    },
+    {
+     "id": "torch-pt2-loading",
+     "title": "pt2 loading handler deserialization (torch.export archives)",
+     "advisories": [
+      "PYSEC-2026-139"
+     ],
+     "cves": [
+      "CVE-2026-4538"
+     ],
+     "used": "no",
+     "verdict": "no-upstream-fix",
+     "symbols": [
+      "torch.export",
+      "aoti",
+      "torch._inductor"
+     ],
+     "exposure": "No .pt2 archives are loaded.",
+     "fixedIn": null,
+     "action": "No fixed version listed by OSV. Never load .pt2 files from untrusted sources."
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "torch",
+   "version": "2.11.0+cu128",
+   "environments": [
+    "primary-project-.venv"
+   ],
+   "groups": [
+    {
+     "id": "torch-jit-script",
+     "title": "torch.jit.script memory corruption",
+     "advisories": [
+      "GHSA-rrmf-rvhw-rf47"
+     ],
+     "cves": [
+      "CVE-2025-3000"
+     ],
+     "symbols": [
+      "jit.script"
+     ],
+     "used": "no",
+     "exposure": "TorchScript is not used. Local-attack, no Republic call site.",
+     "fixedIn": "2.13.0",
+     "verdict": "not-affected-by-use",
+     "action": "Optional: torch >= 2.13 (ComfyUI's 2.14.1+cu130 shows it runs on the RTX 5070). No urgency."
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "filelock",
+   "version": "4.2.4",
+   "environments": [
+    "primary-project-.venv",
+    "running-comfy-python"
+   ],
+   "groups": [
+    {
+     "id": "filelock-local-accounts",
+     "title": "Lock-file races and denial of service that need another local account with write or read access to a shared lock directory",
+     "advisories": [
+      "GHSA-22wc-j8c9-7gxg",
+      "GHSA-386w-3w6q-9c53",
+      "GHSA-57mc-wxv7-332q",
+      "GHSA-5qxg-3g64-7g62",
+      "GHSA-69rv-9gxw-r2jh",
+      "GHSA-6hxh-7x44-pwfg",
+      "GHSA-6w8w-m5rc-xhvp",
+      "GHSA-7mx6-8qvh-pvc4",
+      "GHSA-8f2v-28m2-26xx",
+      "GHSA-8gxc-gmm5-cjc4",
+      "GHSA-c7vg-7rqj-fjhq",
+      "GHSA-cx2x-xp53-fq3w",
+      "GHSA-f37p-fqrx-f498",
+      "GHSA-f65c-c2qh-wf3m",
+      "GHSA-fff3-xpx8-wvvv",
+      "GHSA-fmp2-7mgr-gp5h",
+      "GHSA-gqj6-5294-r46r",
+      "GHSA-gvhc-qmqx-22pq",
+      "GHSA-h4mc-mqxc-5vrm",
+      "GHSA-hjx8-83j4-9x3q",
+      "GHSA-j77v-qg7h-37qr",
+      "GHSA-jcf5-mpj4-xfg8",
+      "GHSA-jcqr-c9r9-vgjh",
+      "GHSA-jw9g-h6rh-jp8v",
+      "GHSA-q5j8-xrw5-8mhf",
+      "GHSA-qg3h-xpfc-449f",
+      "GHSA-qhq2-c99f-cqjv",
+      "GHSA-v72p-9mx4-gh3c",
+      "GHSA-vggp-mrgc-7g8j",
+      "GHSA-x3f4-g3q6-f985"
+     ],
+     "cves": [
+      "CVE-2026-144333",
+      "CVE-2026-144334",
+      "CVE-2026-144335",
+      "CVE-2026-144336",
+      "CVE-2026-144338",
+      "CVE-2026-144339",
+      "CVE-2026-144340",
+      "CVE-2026-144342",
+      "CVE-2026-144349",
+      "CVE-2026-144350",
+      "CVE-2026-144351",
+      "CVE-2026-144352",
+      "CVE-2026-144353",
+      "CVE-2026-144381",
+      "CVE-2026-144382",
+      "CVE-2026-144383",
+      "CVE-2026-144384",
+      "CVE-2026-144385",
+      "CVE-2026-144386",
+      "CVE-2026-144387",
+      "CVE-2026-144388",
+      "CVE-2026-144389",
+      "CVE-2026-144391",
+      "CVE-2026-144392",
+      "CVE-2026-144393",
+      "CVE-2026-144394",
+      "CVE-2026-144395",
+      "CVE-2026-144403",
+      "CVE-2026-144404",
+      "CVE-2026-144405"
+     ],
+     "symbols": [
+      "FileLock",
+      "SoftFileLock",
+      "ReadWriteLock",
+      "StrictSoftFileLock"
+     ],
+     "used": "indirect",
+     "exposure": "Republic code never uses filelock directly; huggingface_hub and torch lock their caches with it. Every advisory requires a second local account (or a user namespace) sharing a lock directory; the workstation is a single-user laptop. 29 of 30 are fixed in 4.3.0 and one (GHSA-386w-3w6q-9c53) in 4.2.12.",
+     "fixedIn": "4.3.0",
+     "verdict": "low-risk-fix-available",
+     "action": "filelock is a leaf library (Python >= 3.11, no dependencies). Upgrade to >= 4.3.3 in primary-project-.venv (integrated-qa-.venv-gpu is already on 4.3.3). Leave ComfyUI's embedded Python alone: it is a working environment and the exposure is the same single-user case."
+    }
+   ]
+  },
+  {
+   "ecosystem": "PyPI",
+   "name": "setuptools",
+   "version": "78.1.0",
+   "environments": [
+    "primary-project-.venv"
+   ],
+   "groups": [
+    {
+     "id": "setuptools-packageindex",
+     "title": "PackageIndex path traversal (easy_install-style downloads)",
+     "advisories": [
+      "GHSA-5rjg-fvgr-3xxf",
+      "PYSEC-2025-49"
+     ],
+     "cves": [
+      "CVE-2025-47273"
+     ],
+     "symbols": [
+      "PackageIndex",
+      "easy_install"
+     ],
+     "used": "no",
+     "exposure": "Nothing in Republic downloads through setuptools.package_index; pip does not use it.",
+     "fixedIn": "78.1.1",
+     "verdict": "not-affected-by-use",
+     "action": "None beyond the group below."
+    },
+    {
+     "id": "setuptools-sdist",
+     "title": "MANIFEST.in directives can include files outside the project when building an sdist",
+     "advisories": [
+      "GHSA-h35f-9h28-mq5c",
+      "PYSEC-2026-3447"
+     ],
+     "cves": [
+      "CVE-2026-59890"
+     ],
+     "symbols": [
+      "sdist",
+      "MANIFEST.in"
+     ],
+     "used": "no",
+     "exposure": "Republic builds no Python distributions.",
+     "fixedIn": "83.0.0",
+     "verdict": "not-affected-by-use",
+     "action": "None beyond the group below."
+    },
+    {
+     "id": "setuptools-legacy-wheel",
+     "title": "Windows: namespace_packages.txt in a wheel can create __init__.py outside the target (legacy install_as_egg path)",
+     "advisories": [
+      "GHSA-xmj3-9gf7-h52w"
+     ],
+     "cves": [],
+     "symbols": [
+      "install_as_egg"
+     ],
+     "used": "no",
+     "exposure": "pip installs wheels itself and never calls Wheel.install_as_egg.",
+     "fixedIn": "84.1.0",
+     "verdict": "low-risk-fix-available",
+     "action": "Upgrade setuptools to >= 84.1.0 in primary-project-.venv (ComfyUI and integrated-qa-.venv-gpu are already on 84.2.1). Nothing in Republic builds C++ extensions, so the newer setuptools has no consumer to break; verify with pip check in a copy of the venv first."
+    }
+   ]
+  }
+ ]
+}
