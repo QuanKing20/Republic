@@ -1,0 +1,932 @@
+{
+  "revision": "3be00b1f7807945c73b32ad7cdd065a3f366a566",
+  "atlasPassed": true,
+  "captures": 294,
+  "domScreens": 60,
+  "overflow": [],
+  "accessibility": [
+    {
+      "file": "screen-1920-Office-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Stories-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-People-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          ".relationship-distribution"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-People-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Elections-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Legislature-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Legislature-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select[onchange=\"setPcm(0,this.value)\"]"
+        ],
+        [
+          "select[onchange=\"setPcm(1,this.value)\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Draft-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Draft-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Laws-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Executive-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Courts-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          "i[title=\"Alex Jablonski\"]"
+        ],
+        [
+          "i[title=\"Dev Rossi\"]"
+        ],
+        [
+          "i[title=\"Frances Kowalski\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Courts-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Justice-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-State-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-State-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Economy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-Energy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-News-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1920-History-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Office-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Stories-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-People-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          ".relationship-distribution"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-People-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Elections-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Legislature-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Legislature-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select[onchange=\"setPcm(0,this.value)\"]"
+        ],
+        [
+          "select[onchange=\"setPcm(1,this.value)\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Draft-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Laws-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Executive-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          "i[title=\"Alex Jablonski\"]"
+        ],
+        [
+          "i[title=\"Dev Rossi\"]"
+        ],
+        [
+          "i[title=\"Frances Kowalski\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Courts-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Justice-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-State-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-State-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Economy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-Energy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-News-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1440-History-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Office-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Stories-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-People-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          ".relationship-distribution"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-People-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Elections-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Legislature-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Legislature-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select[onchange=\"setPcm(0,this.value)\"]"
+        ],
+        [
+          "select[onchange=\"setPcm(1,this.value)\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Draft-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Draft-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Laws-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Executive-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Courts-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          "i[title=\"Alex Jablonski\"]"
+        ],
+        [
+          "i[title=\"Dev Rossi\"]"
+        ],
+        [
+          "i[title=\"Frances Kowalski\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Courts-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Justice-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-State-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-State-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Economy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-Energy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-News-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-1280-History-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Office-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Stories-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-People-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          ".relationship-distribution"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-People-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Elections-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Legislature-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Legislature-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select[onchange=\"setPcm(0,this.value)\"]"
+        ],
+        [
+          "select[onchange=\"setPcm(1,this.value)\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Draft-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Draft-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Laws-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Executive-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Courts-top.png",
+      "id": "aria-prohibited-attr",
+      "impact": "serious",
+      "description": "Elements must only use permitted ARIA attributes",
+      "targets": [
+        [
+          "i[title=\"Alex Jablonski\"]"
+        ],
+        [
+          "i[title=\"Dev Rossi\"]"
+        ],
+        [
+          "i[title=\"Frances Kowalski\"]"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Courts-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Justice-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-State-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-State-top.png",
+      "id": "select-name",
+      "impact": "critical",
+      "description": "Select element must have an accessible name",
+      "targets": [
+        [
+          "select"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Economy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-Energy-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-News-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    },
+    {
+      "file": "screen-420-History-top.png",
+      "id": "aria-tooltip-name",
+      "impact": "serious",
+      "description": "ARIA tooltip nodes must have an accessible name",
+      "targets": [
+        [
+          "#tip"
+        ]
+      ]
+    }
+  ],
+  "incompleteChecks": 120,
+  "visionState": "in-progress",
+  "calibration": false,
+  "visionReviewed": 0,
+  "visionIssues": [],
+  "errors": 0,
+  "differences": []
+}
