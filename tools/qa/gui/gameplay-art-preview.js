@@ -55,10 +55,17 @@ async function portraitProof(page,screenshot,selector){
     const before=await page.evaluate(()=>saveText());
     const ribbon=await page.evaluate(()=>{
      const r=document.querySelector(".dossier-ribbon"),box=r.getBoundingClientRect(),metrics=[...r.querySelectorAll("[data-metric]")].map(e=>({key:e.dataset.metric,value:e.querySelector(".dossier-value").textContent,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,tooltip:e.getAttribute("data-t")}));
-     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:pwJob()?{appr:appr()+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"}:{nid:Math.round(pwNid())+"%",slots:G.cap+" / "+slotMax(),org:String(oo().org),allies:String(ooStand().al),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
+     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,officeResources:r.querySelectorAll('[aria-label="Office resources"]').length,pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
     });
+    const expectedMetrics=await page.evaluate(holdsOffice=>({
+     [holdsOffice?"appr":"nid"]:(holdsOffice?appr():Math.round(pwNid()))+"%",
+     slots:G.cap+" / "+slotMax(),
+     ...(holdsOffice?{bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0)}:{org:String(G.me.oo?.org||0),allies:String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length)}),
+     funds:"$"+Math.round(G.cash)+"k"
+    }),office>=0);
     assert.equal(ribbon.metrics.length,5);
-    assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),ribbon.expected);
+    assert.equal(ribbon.officeResources,office>=0?1:0);
+    assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),expectedMetrics);
     assert.ok(ribbon.within&&ribbon.overflow<=1,JSON.stringify(ribbon));
     assert.ok(ribbon.metrics.every(m=>m.left>=-1&&m.right<=width+1&&m.tooltip),JSON.stringify(ribbon));
     assert.equal(ribbon.pips,ribbon.open);
@@ -71,15 +78,49 @@ async function portraitProof(page,screenshot,selector){
     await page.getByRole("dialog",{name:"How to Play"}).getByRole("button",{name:"Close",exact:true}).click();
     assert.equal(await page.evaluate(()=>saveText()),before,"ribbon guide mutated game state");
     await page.evaluate(()=>{document.activeElement?.blur();window.tipHide?.()});await page.mouse.move(0,0);
-    const header=page.locator(".office-head");await header.waitFor();
-    await page.locator(".office-head-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
-    const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}
-    const d=await page.evaluate(()=>{const e=document.querySelector(".office-head"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h1").textContent,attention:officeWork().total,deskCount:+(document.querySelector(".office-count")?.textContent||0),repeatedCount:(e.innerText.match(/waiting/g)||[]).length,bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".office-head-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
-    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.equal(d.deskCount,d.attention,"the desk badge is the only live count");assert.equal(d.repeatedCount,0,"the identity header must not repeat the desk count");assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
+    const header=page.getByRole("region",{name:"Your office",exact:true});
+    await header.waitFor();
+    const portrait=header.getByRole("button",{name:"Open your own dossier",exact:true});
+    assert.equal(await portrait.locator(".pt").count(),1);
+    await portrait.locator("img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
+    assert.equal(await header.getByRole("heading",{level:1}).textContent(),"Jordan Ellis");
+    const paint=header.locator("img.scene-paint"),paintCount=await paint.count();
+    if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(paintCount,1,"missing painted scene");
+    if(paintCount)await header.locator("img.scene-paint.is-ready").evaluate(i=>i.decode());
+    const d=await header.evaluate(e=>{
+     const r=e.getBoundingClientRect(),badge=document.querySelector(".office-desk .office-count");
+     return {role:+e.dataset.office,attention:officeWork().total,displayedAttention:badge?Number(badge.textContent):null,
+      bounds:{left:r.left,right:r.right},view:innerWidth,sceneKey:officeSceneKey(G.off),
+      painted:e.querySelector(".scene-paint.is-ready")?.dataset.scene||null,bodyOverflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    assert.equal(d.role,office);
+    assert.equal(d.displayedAttention,d.attention||null,"Desk count must match live decisions");
+    assert.equal(await header.getByText(/\b\d+ waiting\b/).count(),0,"Identity must not repeat the desk count");
+    if(paintCount)assert.equal(d.painted,d.sceneKey,"Office should paint the current role's scene");
+    assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1&&d.bodyOverflow<=1,JSON.stringify(d));
+    assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
     await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon});
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
    const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".office-head .scene-paint")&&!document.querySelector(".office-head svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   // Citizens can reach the ballot actions without scrolling through the decision desk.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Dana Whitfield",age:36,bg:"teacher",start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;for(let q=0;q<4;q++)tick(1);G.en=null;tab="Office";render()});
+   const pathPanel=page.locator(".office-path");
+   const collect=pathPanel.getByRole("button",{name:"Collect ballot signatures",exact:true});
+   assert.ok(await collect.evaluate(e=>e.getBoundingClientRect().bottom<=document.querySelector("#bar").getBoundingClientRect().top),"First career action must be above the fixed bottom bar");
+   const beforePetition=await page.evaluate(()=>({slots:G.cap,signatures:petHave("seat")}));
+   await collect.focus();await page.keyboard.press("Enter");
+   const afterPetition=await page.evaluate(()=>({slots:G.cap,signatures:petHave("seat")}));
+   assert.equal(afterPetition.slots,beforePetition.slots-1);
+   assert.ok(afterPetition.signatures>beforePetition.signatures);
+   const afterPetitionSave=await page.evaluate(()=>saveText());
+   const steps=pathPanel.locator("summary");
+   await steps.focus();await page.keyboard.press("Enter");
+   assert.equal(await pathPanel.locator("details").getAttribute("open"),"");
+   await pathPanel.getByRole("button",{name:"Build local relationships",exact:true}).click();
+   assert.equal(await page.evaluate(()=>tab),"Stories");
+   assert.equal(await page.evaluate(()=>saveText()),afterPetitionSave,"Career navigation must not alter the save");
+   report.push({width,case:"office-career-actions",beforePetition,afterPetition,roadmap:true,navigationSaveUnchanged:true});
    // Controlled presentation review of the owner-prioritized legacy screens.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render();scrollTo(0,0)});
    const beforeStories=await page.evaluate(()=>saveText());
