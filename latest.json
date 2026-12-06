@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-06T15:39:45.801Z",
+  "observedAt": "2026-12-06T15:45:18.193Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 4358,
+    "freeRamMB": 4183,
     "load1": 0,
-    "cpuPct": 10
+    "cpuPct": 15
   },
   "sessions": {
     "active": 2,
@@ -303,7 +303,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 70,
+        "ramMB": 68,
         "floor": true
       },
       "pullRequest": {
