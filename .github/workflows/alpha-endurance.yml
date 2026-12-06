@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser-endurance:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'chatgpt/alpha-endurance-ui'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/alpha-endurance-ui' || github.head_ref == 'chatgpt/graphics-endurance-repair')
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
@@ -21,7 +21,9 @@ jobs:
           - { state: TX, party: R, seed: 8, quarters: 160 }
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
@@ -34,12 +36,14 @@ jobs:
           path: qa-report/endurance/
           retention-days: 14
   active-career:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'chatgpt/alpha-endurance-ui'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/alpha-endurance-ui' || github.head_ref == 'chatgpt/graphics-endurance-repair')
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - name: Natural scripted strategist career with repeated save and reload

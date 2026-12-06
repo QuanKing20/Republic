@@ -10,12 +10,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   graphics-inspector:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'chatgpt/deep-graphics-qa'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright axe-core pngjs pixelmatch && npx playwright install --with-deps chromium
@@ -29,12 +31,14 @@ jobs:
           path: qa-report/deep-graphics/
           retention-days: 14
   interaction-inspector:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'chatgpt/deep-graphics-qa'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'chatgpt/deep-graphics-qa' || github.head_ref == 'chatgpt/graphics-endurance-repair')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: {persist-credentials: false}
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
