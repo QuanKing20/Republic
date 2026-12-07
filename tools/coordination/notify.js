@@ -17,6 +17,13 @@ function digest(reg, notices, now, overflow = 0) {
   const a = reg.authority || { kind: "local" }, head = `**Coordination digest** — registry rev ${reg.rev}, ${a.kind === "remote" ? "shared registry" : "NOT the shared registry (" + a.kind + ")"}, ${new Date(now).toISOString().slice(0, 16)}Z`;
   const show = notices.slice(0, MAX), more = notices.length - show.length + overflow;
   const lines = show.map(n => `- **${n.title}** \`${n.task}\`: ${n.summary} ${n.action} ${mark(n.key)}`);
+  for (const n of show) {
+    const docs = H.brief(reg.tasks[n.task], a).sources.filter(link => link.includes("/blob/")).slice(0, 2);
+    for (const link of docs) {
+      const name = link.slice(link.lastIndexOf("/") + 1);
+      lines.push("  - [" + name + "](" + link + ")");
+    }
+  }
   if (more > 0) lines.push(`- …and ${more} more (run \`cli.js notices\`).`);
   return { body: [head, "", ...lines].join("\n") + H.FOOT, keys: show.map(n => n.key), omitted: Math.max(0, more) };
 }
