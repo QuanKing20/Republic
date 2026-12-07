@@ -61,18 +61,21 @@ async function measure(p) {
     const portrait=document.querySelector(".office-head-portrait img.pt"), header=document.querySelector(".office-head"), scene=header?.querySelector("img.scene-paint");
     const pr=portrait?.getBoundingClientRect(), ps=portrait&&getComputedStyle(portrait), pa=scene&&getComputedStyle(scene);
     const paint={width:pr?.width||0,visible:!!(portrait?.complete&&portrait.naturalWidth&&pr?.width&&pr.height&&ps.display!=="none"&&ps.visibility==="visible"&&Number(ps.opacity)>0),source:portrait?.getAttribute("src")||null,scene:!!(scene?.complete&&scene.naturalWidth&&Number(pa.opacity)>0)};
-    const bar = document.querySelector(".bar");
+    const bar = document.querySelector("#bar.cmd");
     const barTop = bar ? bar.getBoundingClientRect().top : null;
     const focusables = [...document.querySelectorAll("main.view button,main.view a,main.view input,main.view select")].filter(e => {
       const r = e.getBoundingClientRect(), s = getComputedStyle(e);
       return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
     });
-    const underBar = barTop == null ? 0 : focusables.filter(e => e.getBoundingClientRect().bottom > barTop + 1).length;
+    // Content below the fold is legitimate; only the initially focused control must not be obscured.
+    const active=document.activeElement, ar=active?.getBoundingClientRect();
+    const underBar=barTop!==null&&focusables.includes(active)&&ar.top<innerHeight&&ar.bottom>barTop+1?1:0;
+    const overflowNodes=[...document.querySelectorAll("main.view *, .dossier-ribbon *")].map(e=>({e,r:e.getBoundingClientRect()})).filter(({r})=>r.width>1&&r.right>innerWidth+1).sort((a,b)=>b.r.right-a.r.right).slice(0,12).map(({e,r})=>({tag:e.tagName,cls:typeof e.className==="string"?e.className:"svg",right:Math.round(r.right),width:Math.round(r.width)}));
     return {
       viewport: innerWidth + "x" + innerHeight,
       scrollWidth: document.documentElement.scrollWidth,
       overflowX: document.documentElement.scrollWidth > innerWidth + 1,
-      images: imgs.length, broken, underBar, paint,
+      images: imgs.length, broken, underBar, paint, overflowNodes,
       firstActionBottom:document.querySelector(".office-career-action")?.getBoundingClientRect().bottom??null, barTop,
     };
   });
@@ -104,7 +107,7 @@ async function measure(p) {
       await settle(p);
       const m = await measure(p);
       m.portraitDefect=!m.paint.visible||!m.paint.scene||!m.paint.source?.startsWith("assets/portraits/")||(ts===100&&m.paint.width<(vp.width>=1100?150:78)-1);
-      m.actionDefect=ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.barTop!==null&&m.firstActionBottom>m.barTop+1;
+      m.actionDefect=m.barTop===null||(ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.firstActionBottom>m.barTop+1);
       await p.screenshot({ path: path.join(OUT, `${role.id}-${name}.png`) });
       if (name === "desktop") await p.screenshot({ path: path.join(OUT, `${role.id}-desktop-full.png`), fullPage: true });
       captures.push({ role: role.id, view: name, portraitId: info.portrait, ...m });

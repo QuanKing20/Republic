@@ -1,0 +1,46 @@
+name: natural-career-verification
+on:
+  push:
+    branches: [chatgpt/playable-integration-candidate]
+    paths: ['.github/workflows/natural-career-verification.yml','tools/qa/play/career-browser.js','src/**','index.html']
+permissions:
+  contents: read
+jobs:
+  career:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {st: NY, pt: D, sd: 7, age: 30, goal: 2}
+          - {st: GA, pt: R, sd: 19, age: 35, goal: 1}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - name: Natural 200-quarter career
+        env:
+          ST: ${{ matrix.st }}
+          PT: ${{ matrix.pt }}
+          SD: ${{ matrix.sd }}
+          AGE: ${{ matrix.age }}
+          GOAL: ${{ matrix.goal }}
+        run: |
+          node tools/qa/play/career-browser.js --st="$ST" --pt="$PT" --sd="$SD" --age="$AGE" --start=citizen --q=200 --tag=natural-acceptance
+          node - <<'NODE'
+          const r=require("./qa/screenshots/intel/natural-acceptance/report.json"), a=require("node:assert/strict");
+          const reloads=r.milestones.reloads||[], reached=[...new Set(r.quarters.map(x=>x.off))];
+          console.log("NATURAL_CAREER_PROOF "+JSON.stringify({revision:process.env.GITHUB_SHA,cfg:r.cfg,quarters:r.quarters.length,reached,laws:r.final?.laws,elections:r.final?.elections,reloads:reloads.length,failedReloads:reloads.filter(x=>!x.same),errors:r.errors,failures:r.failures.length}));
+          a.equal(r.controlled,null);a.equal(r.cfg.start,"citizen");a.equal(r.quarters.length,200);a.equal(r.errors.length,0);a.equal(reloads.length,16);a.ok(reloads.every(x=>x.same));a.ok(reached.includes(Number(process.env.GOAL)),"Historical milestone did not reproduce; investigate strategy or simulation, do not grant office");
+          a.equal(r.actions.filter(x=>x.includes("dispatch click")).length,0);
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: natural-career-${{ matrix.st }}-${{ matrix.sd }}
+          path: qa/screenshots/intel/natural-acceptance/
+          retention-days: 7
