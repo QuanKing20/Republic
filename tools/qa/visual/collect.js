@@ -44,6 +44,7 @@ function collect(opts) {
   // ---- text facts (line boxes of the real glyph runs, effective colour, effects pixel sampling cannot judge)
   const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "OPTION", "HEAD", "TITLE", "META", "LINK"]);
   const all = scope.querySelectorAll("*");
+  const clipTexts = [];
   // fixed and sticky bars: scrolled content passes under their border and shadow, so a line that touches one is not measured against the bar's edge (it is measured at the scroll position where it is clear)
   const bars = []; for (const f of document.querySelectorAll("body *")) { const ps = getComputedStyle(f).position; if (ps !== "fixed" && ps !== "sticky") continue; const br = f.getBoundingClientRect(); if (br.width > 40 && br.height > 20 && br.right > 0 && br.bottom > 0 && br.left < W && br.top < H) bars.push(br); }
   const nearBar = rs => rs.some(r => bars.some(b => r.x < b.right + 3 && r.x + r.w > b.left - 3 && r.y < b.bottom + 3 && r.y + r.h > b.top - 3));
@@ -54,8 +55,23 @@ function collect(opts) {
     const cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || inClosed(el)) continue;
     const rects = []; for (const n of nodes) { const rg = document.createRange(); rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width > 1 && r.height > 1) rects.push(r); }
     if (!rects.length) continue;
-    // keep the part of each line box that is on screen
-    const on = rects.map(r => ({ x: Math.max(0, r.left), y: Math.max(0, r.top), w: Math.min(W, r.right) - Math.max(0, r.left), h: Math.min(H, r.bottom) - Math.max(0, r.top) })).filter(r => r.w > 1 && r.h > 1);
+    // Keep structural clipping checks for intersecting text. Sample contrast only on individual lines fully inside
+    // the vertical scrollport so its edge or border cannot stand in for the text background.
+    let top = -Infinity, bottom = Infinity;
+    for (let child = el, a = el.parentElement; a && a !== document.body; child = a, a = a.parentElement) {
+      if (getComputedStyle(child).position === "fixed") break;
+      const overflowY = getComputedStyle(a).overflowY;
+      if (!["auto", "scroll"].includes(overflowY) || a.scrollHeight <= a.clientHeight + 1) continue;
+      const start = a.getBoundingClientRect().top + a.clientTop;
+      top = Math.max(top, start);
+      bottom = Math.min(bottom, start + a.clientHeight);
+    }
+    const intersecting = rects.map(r => ({ x: Math.max(0, r.left), y: Math.max(0, r.top), w: Math.min(W, r.right) - Math.max(0, r.left), h: Math.min(H, r.bottom) - Math.max(0, r.top), inside: r.top >= top && r.bottom <= bottom }))
+      .filter(r => r.w > 1 && r.h > 1 && Math.min(r.y + r.h, bottom) - Math.max(r.y, top) > 1);
+    if (!intersecting.length) continue;
+    const sel = cssPath(el), text = own.slice(0, 60);
+    clipTexts.push({ el, sel, text });
+    const on = intersecting.filter(r => r.inside);
     if (!on.length) continue;
     let alpha = 1, effects = [], bgImg = false; const fg = rgba(cs.color); if (!fg) continue;
     for (let a = el; a && a.nodeType === 1; a = a.parentElement) {
@@ -111,9 +127,9 @@ function collect(opts) {
   for (const f of scope.querySelectorAll("*")) { if (out.fixed.length > 8) break; const s = getComputedStyle(f); if ((s.position === "fixed" || s.position === "sticky") && vis(f)) { const r = f.getBoundingClientRect(); if (r.width > 40 && r.height > 20) out.fixed.push({ sel: cssPath(f), position: s.position, rect: box(r) }); } }
 
   // ---- clipping: text whose glyph boxes leave the box that clips them
-  for (const t of out.texts) {
+  for (const t of clipTexts) {
     if (out.clips.length >= 200) break;
-    const el = document.querySelector(t.sel); if (!el) continue; const cs = getComputedStyle(el);
+    const el = t.el, cs = getComputedStyle(el);
     let clipBox = null, clipper = null;
     for (let a = el; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (/(hidden|clip)/.test(s.overflowX + s.overflowY) || (/(auto|scroll)/.test(s.overflowX + s.overflowY) && false)) { clipBox = a.getBoundingClientRect(); clipper = a; break; } }
     const rg = document.createRange(); rg.selectNodeContents(el); const rs = [...rg.getClientRects()].filter(r => r.width > 1);

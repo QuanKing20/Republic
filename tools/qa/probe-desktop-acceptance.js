@@ -3,11 +3,12 @@
 // Desktop alpha acceptance through the real interface (no injected outcomes): navigation across all workspaces,
 // legislative drafting, a declared campaign and its hiring controls, and a save/reload round-trip.
 // Objective facts only: console errors, rendered text, control state, cash arithmetic, geometry and overflow.
-//   node tools/qa/probe-desktop-acceptance.js [--sizes=1920x1080,2560x1440]
+//   node tools/qa/probe-desktop-acceptance.js [--sizes=1920x1080,2560x1440] [--out=DIR] [--screenshots=DIR]
 const fs = require("node:fs"), path = require("node:path");
-const ROOT = path.resolve(__dirname, "../.."), OUT = path.join(ROOT, "qa-report");
-const SHOTS = path.join(ROOT, "qa/screenshots/alpha-verify");
+const ROOT = path.resolve(__dirname, "../..");
 const arg = n => { const a = process.argv.find(x => x === "--" + n || x.startsWith("--" + n + "=")); return a === undefined ? null : a.includes("=") ? a.slice(n.length + 3) : true; };
+const OUT = path.resolve(arg("out") || path.join(ROOT, "qa-report"));
+const SHOTS = path.resolve(arg("screenshots") || path.join(ROOT, "qa/screenshots/alpha-verify"));
 const SIZES = (arg("sizes") || "1920x1080,2560x1440").split(",").map(s => s.split("x").map(Number));
 // rail label → internal tab key (the rail says Chamber/Drafting/Nation/Press; the screens are Legislature/Draft/State/News)
 const TABS = [["Office", "Office"], ["Stories", "Stories"], ["People", "People"], ["Elections", "Elections"], ["Chamber", "Legislature"], ["Drafting", "Draft"], ["Laws", "Laws"], ["Executive", "Executive"], ["Courts", "Courts"], ["Justice", "Justice"], ["Nation", "State"], ["Economy", "Economy"], ["Energy", "Energy"], ["Press", "News"], ["History", "History"]];
@@ -156,6 +157,42 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
     ok("the save reloads the same career", loaded.office === saved.office && loaded.name === saved.name, { saved: saved.name, loaded: loaded.name });
     await page.screenshot({ path: path.join(SHOTS, `reloaded-${w}.png`) });
 
+    // 6. Career phases: the same interface driven in the governor's mansion, a House office and the Oval Office.
+    //    Each state is entered through the game's own seating functions and then operated with real clicks.
+    const phases = [[1, "Governor"], [4, "U.S. Representative"], [2, "President"]];
+    for (const [off, label] of phases) {
+      await page.evaluate(k => {
+        G.off = k; syncSeat(); if (k === 1) setExec("gov", G.me); if (k === 2) setExec("pres", G.me);
+        G.inbox = []; tab = "Office"; render();
+      }, off);
+      await page.waitForTimeout(350);
+      const txt = await page.evaluate(() => document.querySelector("#main-content").innerText.replace(/\s+/g, " "));
+      ok(`${label}: Office names the office`, txt.includes(label), txt.slice(0, 90));
+      ok(`${label}: Office has real actions`, await page.locator("#main-content button:not([disabled])").count() >= 2, null);
+      const before = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.or || []).length, tab }));
+      const main = page.locator("#main-content");
+      let acted = null;
+      for (const selector of [".office-order button:enabled", ".office-act-row button:enabled", ".office-desk button:enabled"]) {
+        const action = main.locator(selector).first();
+        if (!await action.count()) continue;
+        acted = (await action.innerText()).trim().slice(0, 40);
+        await action.click({ timeout: 4000 });
+        break;
+      }
+      await page.waitForTimeout(400);
+      const after = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.or || []).length, tab, msg: typeof msg === "string" ? msg.slice(0, 80) : "" }));
+      // an effect is a spent slot, a signed order, a quarter passed, or a real navigation (a desk card that opens the drafting desk)
+      ok(`${label}: a desk action runs and changes state`, !!acted && (after.cap !== before.cap || after.ord !== before.ord || after.q !== before.q || after.tab !== before.tab), { acted, before, after });
+      await page.screenshot({ path: path.join(SHOTS, `career-${off}-${w}.png`) });
+    }
+    // the House roll is reachable from the rail and shows the federal chamber, not the state one
+    await page.evaluate(() => { G.off = 4; syncSeat(); tab = "Office"; render(); });
+    await page.getByRole("button", { name: "Chamber", exact: true }).first().click();
+    await page.locator('#main-content button[onclick^="CHV=\'USH\'"]').first().click();
+    await page.waitForTimeout(300);
+    const house = await page.evaluate(() => ({ chv: CHV, txt: document.querySelector("#main-content").innerText.replace(/\s+/g, " ").slice(0, 120) }));
+    ok("the House chamber opens the federal roll", house.chv === "USH" && /House/.test(house.txt), house.txt.slice(0, 80));
+
     ok("no console or page errors", errors.length === 0, errors.slice(0, 3));
     run.passed = run.checks.filter(c => c.ok).length;
     run.failed = run.checks.length - run.passed;
@@ -164,6 +201,7 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
   }
   await b.close();
   report.revision = (() => { try { return require("node:child_process").execSync("git rev-parse HEAD", { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { return null; } })();
+  fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "desktop-acceptance.json"), JSON.stringify(report, null, 1) + "\n");
   const total = report.runs.reduce((n, r) => n + r.checks.length, 0), passed = report.runs.reduce((n, r) => n + r.passed, 0);
   console.log(`desktop acceptance · ${report.runs.map(r => r.size.join("x")).join(" + ")} · ${passed}/${total} checks pass · ${report.failures.length} failures`);

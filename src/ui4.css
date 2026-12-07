@@ -569,3 +569,6 @@
  .view[data-screen="Stories"] .sxh{margin-bottom:2px}
  .view[data-screen="Stories"] .case-stakes{margin-top:4px}
 }
+
+/* 24 px pointer target for inline name links (ui4 loads after ui3, so the base rule lives here). */
+.view button.lnk{padding:3px 0;line-height:1.4}

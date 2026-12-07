@@ -1,5 +1,12 @@
 # Development log
 
+## Dec 7 Freebuff desktop sprint reconciliation
+
+Ported the visual and desktop QA changes from `5d38e565` onto `96603085`. The candidacy card keeps the combined
+candidate's eligibility messages and ballot-access actions while requiring an active campaign for the selected office
+before it shows Running. Scroll-pane calibration now checks genuine nested clipping and text revealed by scrolling.
+The sprint report includes a view of the bottom of Settings. See [the sprint notes](docs/VISUAL-SPRINT.md).
+
 ## Dec 7 desktop alpha integration verification (branch `freebuff/visual-alpha-verify`, base `5bc628c`)
 
 Integration trial: staging candidate `5bc628c` (PR #145 head) plus the visual pass, built on a local branch and verified as one tree. The only conflicts were in Claude 2's audit tooling, which staging already ships in a newer form; theirs was kept unchanged and only the source changes were applied.
