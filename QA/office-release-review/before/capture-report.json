@@ -1,0 +1,1089 @@
+{
+ "tag": "baseline-review",
+ "seed": 21,
+ "portrait": -40,
+ "generated": "2026-12-07T02:37:10.702Z",
+ "roles": [
+  {
+   "id": "citizen",
+   "label": "Private citizen (natural start)"
+  },
+  {
+   "id": "organizer",
+   "label": "Community organizer (natural start)"
+  },
+  {
+   "id": "legislator",
+   "label": "State representative (natural start)"
+  },
+  {
+   "id": "senator",
+   "label": "State senator"
+  },
+  {
+   "id": "governor",
+   "label": "Governor (controlled scenario)"
+  },
+  {
+   "id": "president",
+   "label": "President (controlled scenario)"
+  },
+  {
+   "id": "former",
+   "label": "Former officeholder (controlled scenario)"
+  }
+ ],
+ "captures": [
+  {
+   "role": "citizen",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 665,
+    "bottom": 702,
+    "aboveBar": true
+   },
+   "bottomReach": {
+    "bottom": -30,
+    "barTop": 829,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "citizen",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 665,
+    "bottom": 702,
+    "aboveBar": true
+   },
+   "bottomReach": {
+    "bottom": 165,
+    "barTop": 1009,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "citizen",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 114.6,
+    "h": 141.3,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 888,
+    "bottom": 941,
+    "aboveBar": true
+   },
+   "bottomReach": {
+    "bottom": 229,
+    "barTop": 1346,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "citizen",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 1096,
+    "bottom": 1136,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": 335,
+    "barTop": 769,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "citizen",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 1347,
+    "bottom": 1387,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": 298,
+    "barTop": 752,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "citizen",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 968,
+    "bottom": 1013,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": -436,
+    "barTop": 820,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "citizen",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 1268,
+    "bottom": 1326,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": -1163,
+    "barTop": 806,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "organizer",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 685,
+    "bottom": 722,
+    "aboveBar": true
+   },
+   "bottomReach": {
+    "bottom": -231,
+    "barTop": 829,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "organizer",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 665,
+    "bottom": 702,
+    "aboveBar": true
+   },
+   "bottomReach": {
+    "bottom": -16,
+    "barTop": 1009,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "organizer",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "portrait": {
+    "w": 114.6,
+    "h": 141.3,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 888,
+    "bottom": 941,
+    "aboveBar": true
+   },
+   "bottomReach": {
+    "bottom": -17,
+    "barTop": 1346,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "organizer",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 1176,
+    "bottom": 1216,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": 373,
+    "barTop": 769,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "organizer",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 321,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 1396,
+    "bottom": 1436,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": 354,
+    "barTop": 752,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "organizer",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 968,
+    "bottom": 1013,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": -737,
+    "barTop": 820,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "organizer",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 5,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 1368,
+    "bottom": 1426,
+    "aboveBar": false
+   },
+   "bottomReach": {
+    "bottom": -1629,
+    "barTop": 806,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "legislator",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 4,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -1095,
+    "barTop": 829,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "legislator",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 4,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -777,
+    "barTop": 1009,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "legislator",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 4,
+   "broken": [],
+   "portrait": {
+    "w": 114.6,
+    "h": 141.3,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -1057,
+    "barTop": 1346,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "legislator",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 4,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 393,
+    "barTop": 769,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "legislator",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 4,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 335,
+    "barTop": 752,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "legislator",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 4,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -2279,
+    "barTop": 820,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "legislator",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 4,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -4335,
+    "barTop": 806,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "senator",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 75,
+    "barTop": 829,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "senator",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 315,
+    "barTop": 1009,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "senator",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 114.6,
+    "h": 141.3,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 412,
+    "barTop": 1346,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "senator",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 125,
+    "barTop": 769,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "senator",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 29,
+    "barTop": 752,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "senator",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -510,
+    "barTop": 820,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "senator",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -1530,
+    "barTop": 806,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "governor",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 322,
+    "barTop": 829,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "governor",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 541,
+    "barTop": 1009,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "governor",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 114.6,
+    "h": 141.3,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 742,
+    "barTop": 1346,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "governor",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 145,
+    "barTop": 769,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "governor",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 67,
+    "barTop": 752,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "governor",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 196,
+    "barTop": 820,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "governor",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -197,
+    "barTop": 806,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "president",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 323,
+    "barTop": 829,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "president",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 522,
+    "barTop": 1009,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "president",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 114.6,
+    "h": 141.3,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 692,
+    "barTop": 1346,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "president",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 126,
+    "barTop": 769,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "president",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 70,
+    "barTop": 752,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "president",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 151,
+    "barTop": 820,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "president",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -173,
+    "barTop": 806,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "former",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 286,
+    "barTop": 829,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "former",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 485,
+    "barTop": 1009,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "former",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 114.6,
+    "h": 141.3,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 289,
+    "barTop": 1346,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "former",
+   "view": "mobile",
+   "viewport": "390x844",
+   "scrollWidth": 390,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 70,
+    "barTop": 769,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "former",
+   "view": "small-320",
+   "viewport": "320x844",
+   "scrollWidth": 320,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 70,
+    "h": 86,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -44,
+    "barTop": 752,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "former",
+   "view": "text140",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": 153,
+    "barTop": 820,
+    "last": "Open press"
+   }
+  },
+  {
+   "role": "former",
+   "view": "text200",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 2,
+   "broken": [],
+   "portrait": {
+    "w": 86,
+    "h": 106,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "bottomReach": {
+    "bottom": -363,
+    "barTop": 806,
+    "last": "Open press"
+   }
+  }
+ ],
+ "errors": []
+}
