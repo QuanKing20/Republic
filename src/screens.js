@@ -294,7 +294,7 @@ function officePeopleH(){
  add(rv||byRel[byRel.length-1],rv?"is working against you":"the colleague who trusts you least");
  const mem=m=>{const e=(m.mem||[]).slice().reverse().find(x=>x&&x.t);return e?e.t:""};
  return`<section class="c office-people" aria-label="Relationships that matter"><header class="office-sec-head"><div><small class="command-kicker">Relationships</small><h3>The people who matter</h3></div><button class="s" onclick="tab='People';render()">Everyone</button></header>
-  ${rows.map(({m,why})=>`<div class="office-person"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div>`).join("")}
+  ${rows.map(({m,why})=>`<div class="office-person">${portrait(m,34,"office-person-face")}<div class="office-person-body"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div></div>`).join("")}
   <p class="m office-work-foot">Trust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.</p></section>`}
 // Constituent casework is real state: every letter is a named resident with a mood.
 // This panel counts what the office has actually done, never an invented approval bonus.
