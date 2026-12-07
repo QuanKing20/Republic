@@ -133,7 +133,7 @@ async function loadCoordination(){
     ad.textContent="Advisory only: developer identities are self-asserted, so nothing here authorizes a release.";
     if(trust==="unavailable"||trust==="unverified"||!c.report){st.textContent="— "+(c.message||"no report");clear();return}
     const r=c.report,rel=r.release,n=rel.blockers.length;
-    st.textContent="— "+c.message+" Registry rev "+r.registryRev+" ("+r.authority.kind+"), built "+r.generatedAt+". Recorded blockers: "+(trust==="fresh"&&rel.noRecordedBlockers?"none":String(n))+". Integration: "+(r.integration.pending?"work waiting":"clear")+".";
+    st.textContent="— "+c.message+" Registry rev "+r.registryRev+" ("+r.authority.kind+"), built "+r.generatedAt+". Recorded blockers: "+(trust==="fresh"&&rel.noRecordedBlockers?"none":String(n))+". Integration queue: "+(r.integration.pending?"work waiting":n?"held by blockers":"clear")+".";
     $("coord-dev").replaceChildren(...r.developers.map(d=>{const tr=document.createElement("tr");for(const v of [d.id,d.state,d.holding+"/"+d.limit,d.reason]){const td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}));
     const items=[["Ready",r.queues.ready],["Awaiting review",r.queues.awaitingReview],["Integration order",r.queues.integrationReady],["Stalled",r.stalled],["Blocked",r.blocked.map(b=>b.id)],["Revision drift",(r.drift||[]).map(d=>d.id)]];
     $("coord-lists").replaceChildren(...items.map(x=>{const li=document.createElement("li");li.textContent=x[0]+": "+(x[1].length?x[1].join(", "):"none");return li}));
