@@ -1,5 +1,21 @@
 # Development log
 
+## Dec 7 visual intelligence pass (base `a3e304c`)
+
+Measured with Claude 2's deterministic audit (`30e6d14`, `tools/qa/visual-audit.js`) against this tree as `--root`: calibration still scores precision 1, recall 1, 12/12 localised, 0 false positives; the game run covers 11 scenarios × 4 views (initial, end of page, 200 % zoom, 200 % text), 44/44 views, 0 page errors. Findings went from 192 (35 high, 16 medium) to 152 (3 high, 10 medium); every remaining high/medium is one class explained below.
+
+Fixed (each is pinned by `tests/visual-intelligence.test.js`, mutation-checked):
+- **Dossier figures met their own meters.** The 22 px value used 1.05 leading, so its 30 px glyph box reached into the 3 px gap and the gold track began directly under the ink ("4 / 4" 1.92:1, "48%" 1.55:1, 10 + 7 findings). The leading is now 1.34 in `src/ui3.css`; the number keeps its own line box and the meter sits clear.
+- **The guide `?` was pale ink over whatever card it sat in** (1.07:1 beside a badge, 2.37–3.3:1 on office cards). It is now an opaque 18 px plate with its own ink, and paper contexts get a light plate with dark ink.
+- **The rail count badge painted outside its pill** (1.07:1, five findings): 11 px ink in a 13 px pill. It is an 18 px inline-flex pill that contains its digit (`src/style.css`).
+- **The Elections banner caption sat on the bright part of the painting** (3.21–3.49:1 at 200 % zoom). The editorial-hero scrim now stays ~85 % dark under the text column and fades only after it (`src/ui3.css`); the approved art is untouched.
+- **The compact dossier name was clipped 3.6 px** at 200 % zoom (11 `clip.text` findings). The ≤760 px ellipsis now carries 1.4 leading.
+- **The bar's next-event line was ellipsized under the primary key** at 200 % zoom. The quarter already carries the year, so the visible label drops the repeated date ("Next: General election · Q4 2028") and the full wording stays in `data-t` (`src/ui.js`).
+
+Open, not fixed (measured, one class): the footer bar is fixed and 95 % opaque, so text at rest behind it is sampled against the gold key underneath — 2 press headlines and 11 clipped next-event labels, all at `high`/`medium` by measurement only: the visible glyphs end 14 px before the key (rect right 336.5, key left 350.5). The remedy belongs in the collector (clip text line boxes to their clipping ancestor and treat text under a fixed bar as below-the-fold), proposed to Claude 2 rather than patched here.
+
+Checks: `npm test` 1218/1219 (the one failure is the pre-existing history finding on `2e781a1342`, `tests/coordination-store.test.js`, already recorded in #65); `audit-m16` no errors, defects or overflow. 34 low advisories remain (comfort contrast, 16 px help targets, small metadata) and are listed in the findings document.
+
 ## Dec 7 Windows alpha integration
 
 - Staging brings together targeted Claude 1 simulation fixes, Claude 2 QA and parser repairs, and Freebuff Office decisions and story briefings. Save migration and approved art stay on the existing staging lineage.
