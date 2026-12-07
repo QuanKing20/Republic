@@ -40,3 +40,13 @@ test("Campaign strategy rows wrap instead of clipping their action buttons at en
   assert.match(css, /\.career-task\{flex-wrap:wrap\}/); assert.match(css, /\.career-task button\{[^}]*max-width:100%[^}]*overflow-wrap:anywhere/);
   assert.doesNotMatch(css, /\.career-task button\{[^}]*flex-shrink:0/, "a non-shrinking button is what overflowed the card");
 });
+test("the Office first-day briefing is readable on the dark document (4.5:1)", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) };
+  const bg = "#0d121a"; // computed background of .view[data-screen="Office"] .doc, measured in the browser
+  for (const sel of ['.step.done span', '.step small.m', '.fdd']) {
+    const m = css.match(new RegExp('\\.view\\[data-screen="Office"\\] \\.doc ' + sel.replace(/\./g, "\\.") + '\\{(?:[^}]*;)?color:(#[0-9a-f]{6})'));
+    assert.ok(m, sel + " has an Office-specific ink"); assert.ok(ratio(m[1], bg) >= 4.5, sel + " " + m[1] + " is " + ratio(m[1], bg).toFixed(2) + ":1");
+  }
+});

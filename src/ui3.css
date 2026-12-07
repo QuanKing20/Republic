@@ -920,3 +920,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .night .hero-folio small{letter-spacing:.09em;color:#dec79b}
 .night .hero-folio strong{font:600 22px/1 var(--serif);color:#f0e4cf;overflow-wrap:anywhere}
 .night .hero-folio span{font-size:12px;color:#c8d2de}
+
+/* The first-day briefing on the Office tab sits on the dark document. The paper inks used for the same step list (.step.done span #3b3426, .fdd #2a2417, small.m #4a4231) were about 1.5:1 on that background, so the completed step and the "you may add one more issue" line could not be read. Light inks, same layout. */
+.view[data-screen="Office"] .doc .step.done span{color:#aab6c6}
+.view[data-screen="Office"] .doc .step small.m{color:#c3cdd6}
+.view[data-screen="Office"] .doc .fdd{color:#e9e1d2;border-color:#586473;background:rgba(201,162,78,.12)}
