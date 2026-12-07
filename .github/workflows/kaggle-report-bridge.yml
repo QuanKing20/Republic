@@ -8,6 +8,9 @@ on:
       - 'tools/cloud/kaggle_office_art.py'
       - 'tools/cloud/kaggle_office_pilot.py'
       - '.github/workflows/kaggle-report-bridge.yml'
+  # Owner-only read-only refresh; no comment text is passed to a shell or checkout.
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       office_art_pilot:
@@ -19,11 +22,18 @@ on:
         type: string
         default: ''
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '13,43 * * * *'
 permissions:
   contents: read
 jobs:
   selftest:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.repository == 'QuanKing20/Republic' && github.ref == 'refs/heads/main' &&
+       github.event.issue.number == 65 && !github.event.issue.pull_request &&
+       github.event.comment.author_association == 'OWNER' &&
+       github.event.comment.user.login == github.repository_owner &&
+       github.event.comment.body == '/republic-collect-artwork')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
