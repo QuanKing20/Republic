@@ -60,6 +60,22 @@ test("occlusion: a control reached by 0% of its probe points is a blocker when n
   assert.equal(C.judgeControls([ctl({ vis: 0.4, hits: hits(9), reach: { best: 0.4, clear: false } })], ctx).filter(f => f.check === "occlusion.cut-off").length, 1);
   assert.equal(C.judgeControls([ctl({ vis: 0.4, hits: hits(9), reach: { best: 1, clear: true } })], ctx).filter(f => f.check === "occlusion.cut-off").length, 0, "half visible at the fold of a scrolling page is normal");
 });
+test("occlusion: a covered edge strip or covered words are findings even when 80% or more of the probe grid reaches the control", () => {
+  const grid = (cover, by = ".badge") => { const o = []; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const c = cover(i, j); o.push({ hit: c ? "other" : "self", by: c ? by : null, centre: i === 3 && j === 2, edge: i === 0 || i === 6 || j === 0 || j === 4, row: j, col: i }); } return o; };
+  const ctl = o => ({ sel: "button.y", name: "Sign the petition", rect: R(10, 400, 200, 40), vis: 1, critical: true, disabled: false, inline: false, reach: { best: 1, clear: true }, label: { n: 12, covered: 0, by: [] }, ...o });
+  const run = (o, c = ctx) => C.judgeControls([ctl(o)], c).map(f => f.check);
+  assert.deepEqual(run({ hits: grid(() => false) }), [], "nothing covered");
+  assert.deepEqual(run({ hits: grid((i, j) => j === 4) }), ["occlusion.edge-strip"], "a whole bottom row (20% of the probe grid) is under a bar: exactly at the old 80% tolerance, so only the strip check sees it");
+  assert.deepEqual(run({ hits: grid((i, j) => i === 6) }), ["occlusion.edge-strip"], "a right edge column");
+  assert.deepEqual(run({ hits: grid((i, j) => i === 3 && j === 4) }), [], "one covered edge point is within tolerance, not a strip");
+  assert.deepEqual(run({ hits: grid(() => false), label: { n: 12, covered: 4, by: [".badge"] } }), ["occlusion.label"], "words covered while the button is mostly clear");
+  assert.deepEqual(run({ hits: grid(() => false), label: { n: 2, covered: 2, by: [".badge"] } }), [], "too few label points to say");
+  assert.equal(C.judgeControls([ctl({ hits: grid(() => false), label: { n: 12, covered: 4, by: [".badge"] } })], ctx)[0].severity, "high", "words hidden on a critical control");
+  assert.equal(C.judgeControls([ctl({ critical: false, hits: grid(() => false), label: { n: 12, covered: 4, by: [".badge"] } })], ctx)[0].severity, "low", "an ordinary control whose words sit under the fixed bar at the fold is advisory");
+  assert.equal(C.judgeControls([ctl({ hits: grid(() => false), label: { n: 12, covered: 4, by: [".badge"] }, reach: { best: 0.8, clear: false } })], ctx)[0].severity, "blocker", "trapped under a cover that never moves");
+  assert.deepEqual(run({ hits: grid(() => false), label: { n: 12, covered: 4, by: [".badge"] } }, { ...ctx, state: { label: "end-of-page" } }), [], "below the fold at the end of the page is not reported again");
+  assert.deepEqual(run({ hits: grid((i, j) => j >= 3) }), ["occlusion.hit-test"], "a larger covered share is reported once, by the hit test");
+});
 test("clipping: cut-off text is a defect, a labelled ellipsis is not, an unlabelled one is advisory", () => {
   const clip = o => ({ sel: ".c", text: "Long text", overX: 30, overY: 0, ellipsis: false, clamp: false, labelled: false, rect: R(0, 0, 100, 20), clippedBy: ".box", ...o });
   assert.equal(C.judgeClips([clip({})], ctx)[0].check, "clip.text"); assert.equal(C.judgeClips([clip({ overX: 1 })], ctx).length, 0, "sub-pixel rounding is tolerated");
@@ -160,4 +176,30 @@ test("source localisation: CSS rules keep their line numbers and the render site
   const js = LOC.parseJs("function foo(){\n  return `<div class=\"card on\">`;\n}\nconst bar = () => `<b id=\"x1\">`;\n", "y.js"); assert.equal(js.get(".card")[0].fn, "foo"); assert.equal(js.get(".card")[0].line, 2); assert.equal(js.get("#x1")[0].fn, "bar");
   assert.deepEqual(LOC.tokensOf("main > article.case > div.dec:nth-of-type(5) > button.s.lk"), [".case", ".dec", ".s", ".lk"]);
   const hit = LOC.locate(path.join(__dirname, ".."), "contrast.text", "div.story-case-meta > div.tab"); assert.ok(hit.css.length > 0 && hit.css[0].file.startsWith("src/") && hit.css[0].line > 0, "found a real rule: " + JSON.stringify(hit.css[0]));
+});
+test("contrast: a line that a fixed bar covers is not measured against the bar's colour (a centre-only probe misses a line half under a bar)", () => {
+  const { RGBA } = {}; void RGBA;
+  const W = 200, H = 40, data = Buffer.alloc(W * H * 4); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = (y * W + x) * 4, gold = x >= 100; data[o] = gold ? 0xd2 : 0x0b; data[o + 1] = gold ? 0xae : 0x0e; data[o + 2] = gold ? 0x57 : 0x14; data[o + 3] = 255; }
+  const img = { w: W, h: H, data }, ctx2 = { scenario: "s", state: { label: "initial" } };
+  const item = o => ({ sel: "p.note", text: "The count is final", rects: [{ x: 10, y: 10, w: 180, h: 16 }], color: [238, 242, 247], alpha: 1, size: 14, bold: false, disabled: false, core: true, svg: false, effects: [], bgImage: false, covered: null, ...o });
+  assert.equal(C.judgeContrast([item({})], img, ctx2, null).findings.filter(f => f.check === "contrast.text").length, 1, "uncorrected: the gold half drags the measurement under 4.5:1");
+  const cut = C.judgeContrast([item({ covered: "#bar > button", coveredShare: 0.2, clearRects: [{ x: 10, y: 10, w: 90, h: 16 }] })], img, ctx2, null);
+  assert.equal(cut.findings.length, 0, "only the uncovered columns are measured; the text over the dark panel passes"); assert.equal(cut.hidden, 0);
+  const most = C.judgeContrast([item({ covered: "#bar", coveredShare: 0.6, clearRects: [{ x: 10, y: 10, w: 40, h: 16 }] })], img, ctx2, null);
+  assert.equal(most.findings.length, 0); assert.equal(most.hidden, 1, "a line mostly under the bar is counted as hidden here and measured where it is clear");
+});
+test("contrast: the background is read around the painted glyphs, not across decorations that share the line box (a badge ring, a rule)", () => {
+  const W = 100, H = 30, mk = withGlyphs => { const d = Buffer.alloc(W * H * 4); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = (y * W + x) * 4; let c = [0x0b, 0x0e, 0x14]; if (x >= 60 && x < 70) c = [0x78, 0x89, 0xa2]; if (withGlyphs && x >= 10 && x < 30 && y >= 10 && y < 20) c = [0xee, 0xf2, 0xf7]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; } return { w: W, h: H, data: d }; };
+  const item = { sel: "span.hp", text: "?", rects: [{ x: 5, y: 8, w: 85, h: 14 }], color: [238, 242, 247], alpha: 1, size: 14, bold: false, disabled: false, core: true, svg: false, effects: [], bgImage: false, covered: null };
+  const ctx2 = { scenario: "s", state: { label: "initial" } };
+  const withMask = C.judgeContrast([item], mk(false), ctx2, mk(true)), without = C.judgeContrast([item], mk(false), ctx2, null);
+  assert.equal(without.findings.filter(f => f.check === "contrast.text").length, 1, "line-box sampling counts the ring as background");
+  assert.equal(withMask.findings.filter(f => f.check === "contrast.text").length, 0, "glyph-pixel sampling does not");
+});
+test("contrast: a line that touches a fixed bar in a scrolled view is deferred to the view where it is clear, but is still measured at rest", () => {
+  const W = 60, H = 30, d = Buffer.alloc(W * H * 4); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = (y * W + x) * 4, edge = y < 4; d[o] = edge ? 0x59 : 0x0b; d[o + 1] = edge ? 0x60 : 0x0e; d[o + 2] = edge ? 0x6a : 0x14; d[o + 3] = 255; }
+  const img = { w: W, h: H, data: d }, item = { sel: "small.k", text: "Responsibilities", rects: [{ x: 2, y: 1, w: 50, h: 14 }], color: [217, 187, 129], alpha: 1, size: 11.5, bold: false, disabled: false, core: true, svg: false, effects: [], bgImage: false, covered: null, nearBar: true };
+  const at = state => C.judgeContrast([item], img, { scenario: "s", state }, null);
+  assert.equal(at({ label: "end-of-page", scroll: [0, 900] }).findings.length, 0); assert.equal(at({ label: "end-of-page", scroll: [0, 900] }).hidden, 1);
+  assert.equal(at({ label: "initial", scroll: [0, 0] }).findings.length, 1, "at rest the same pixels are a real measurement");
 });

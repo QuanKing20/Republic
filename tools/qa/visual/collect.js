@@ -44,6 +44,9 @@ function collect(opts) {
   // ---- text facts (line boxes of the real glyph runs, effective colour, effects pixel sampling cannot judge)
   const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "OPTION", "HEAD", "TITLE", "META", "LINK"]);
   const all = scope.querySelectorAll("*");
+  // fixed and sticky bars: scrolled content passes under their border and shadow, so a line that touches one is not measured against the bar's edge (it is measured at the scroll position where it is clear)
+  const bars = []; for (const f of document.querySelectorAll("body *")) { const ps = getComputedStyle(f).position; if (ps !== "fixed" && ps !== "sticky") continue; const br = f.getBoundingClientRect(); if (br.width > 40 && br.height > 20 && br.right > 0 && br.bottom > 0 && br.left < W && br.top < H) bars.push(br); }
+  const nearBar = rs => rs.some(r => bars.some(b => r.x < b.right + 3 && r.x + r.w > b.left - 3 && r.y < b.bottom + 3 && r.y + r.h > b.top - 3));
   for (const el of all) {
     if (skip.has(el.tagName) || out.texts.length >= (opts && opts.maxTexts || 1200)) continue;
     let own = ""; const nodes = []; for (const n of el.childNodes) if (n.nodeType === 3 && norm(n.textContent)) { own += " " + n.textContent; nodes.push(n); }
@@ -63,10 +66,21 @@ function collect(opts) {
       if (s.backdropFilter && s.backdropFilter !== "none" && a !== el) { /* backdrop is in the pixels */ }
       if (a === el && (s.webkitBackgroundClip === "text" || s.backgroundClip === "text")) effects.push("background-clip:text");
     }
-    const cx = on[0].x + on[0].w / 2, cy = on[0].y + on[0].h / 2, top = document.elementFromPoint(Math.min(W - 1, cx), Math.min(H - 1, cy));
-    const covered = top && !rel(el, top) && getComputedStyle(top).display !== "none" && !top.closest("svg") ? cssPath(top) : null;
+    // multi-point coverage: every ~6 px along each line box, at three heights; a column is covered when another painted element is on top at any of them. The measured rects are then
+    // cut down to the uncovered columns, so a bar over half a line cannot lend its colour to the contrast measurement (a centre-only probe misses a line half under a bar)
+    let covered = null, colsAll = 0, colsCov = 0; const clearRects = [];
+    for (const r of on) {
+      const n = Math.max(1, Math.ceil(r.w / 6)), cw = r.w / n; let run = null;
+      for (let c = 0; c < n; c++) {
+        const x = Math.min(W - 1, Math.max(0, r.x + cw * (c + .5))); let hit = null;
+        for (const f of [.2, .5, .8]) { const y = Math.min(H - 1, Math.max(0, r.y + r.h * f)), top = document.elementFromPoint(x, y); if (top && !rel(el, top) && getComputedStyle(top).display !== "none" && !top.closest("svg")) { hit = cssPath(top); break; } }
+        colsAll++; if (hit) { colsCov++; covered = covered || hit; if (run) { clearRects.push(run); run = null; } } else if (run) run.w += cw; else run = { x: r.x + cw * c, y: r.y, w: cw, h: r.h };
+      }
+      if (run) clearRects.push(run);
+    }
+    const coveredShare = colsAll ? colsCov / colsAll : 0;
     const px = parseFloat(cs.fontSize), disabled = !!(el.disabled || el.closest("[disabled],[aria-disabled=true]"));
-    out.texts.push({ sel: cssPath(el), text: own.slice(0, 60), rects: on.map(r => ({ x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.w * 10) / 10, h: Math.round(r.h * 10) / 10 })), color: fg.slice(0, 3), alpha: Math.max(0, Math.min(1, fg[3] * alpha)), size: px, bold: +cs.fontWeight >= 700, disabled, core: !!el.closest("main,#app,.view") && !el.closest("nav,header,footer,.rail,.top"), svg: !!el.closest("svg"), effects, bgImage: bgImg, covered });
+    out.texts.push({ sel: cssPath(el), text: own.slice(0, 60), rects: on.map(r => ({ x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.w * 10) / 10, h: Math.round(r.h * 10) / 10 })), color: fg.slice(0, 3), alpha: Math.max(0, Math.min(1, fg[3] * alpha)), size: px, bold: +cs.fontWeight >= 700, disabled, core: !!el.closest("main,#app,.view") && !el.closest("nav,header,footer,.rail,.top"), svg: !!el.closest("svg"), effects, bgImage: bgImg, nearBar: nearBar(on), covered, coveredShare: Math.round(coveredShare * 100) / 100, clearRects: coveredShare > 0 ? clearRects.filter(c => c.w >= 6).map(c => ({ x: Math.round(c.x * 10) / 10, y: Math.round(c.y * 10) / 10, w: Math.round(c.w * 10) / 10, h: Math.round(c.h * 10) / 10 })) : null });
   }
 
   // ---- controls: hit test on a 3x3 grid inside the part of the control that is inside the window and its clipping ancestors
@@ -84,12 +98,15 @@ function collect(opts) {
       if (/(auto|scroll)/.test(ps.overflowY) && p.scrollHeight > p.clientHeight + 1) scrollReach = true;
     }
     const vw = Math.max(0, vx1 - vx0), vh = Math.max(0, vy1 - vy0), frac = r.width * r.height ? (vw * vh) / (r.width * r.height) : 0;
-    const hits = []; if (vw > 2 && vh > 2) for (const [a, b] of [[.2, .2], [.5, .2], [.8, .2], [.2, .5], [.5, .5], [.8, .5], [.2, .8], [.5, .8], [.8, .8]]) {
-      const x = vx0 + vw * a, y = vy0 + vh * b, t = document.elementFromPoint(Math.min(W - 1, x), Math.min(H - 1, y));
-      hits.push({ hit: !t ? "none" : rel(el, t) ? "self" : "other", by: t && !rel(el, t) ? cssPath(t) : null, centre: a === .5 && b === .5 });
+    // dense probe: a 7x5 grid whose outer ring sits 2 px inside every edge and corner (so a bar that hides only the bottom strip or one corner is seen), plus points along the label glyph boxes
+    const hits = []; if (vw > 2 && vh > 2) for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) {
+      const a = i / 6, b = j / 4, x = vx0 + 2 + Math.max(0, vw - 4) * a, y = vy0 + 2 + Math.max(0, vh - 4) * b, t = document.elementFromPoint(Math.min(W - 1, x), Math.min(H - 1, y));
+      hits.push({ hit: !t ? "none" : rel(el, t) ? "self" : "other", by: t && !rel(el, t) ? cssPath(t) : null, centre: i === 3 && j === 2, edge: i === 0 || i === 6 || j === 0 || j === 4, row: j, col: i });
     }
+    const label = { n: 0, covered: 0, by: [] };
+    try { const rg = document.createRange(); rg.selectNodeContents(el); for (const lr of rg.getClientRects()) { if (lr.width < 3 || lr.height < 3) continue; for (const [a, b] of [[.1, .5], [.35, .5], [.65, .5], [.9, .5], [.5, .25], [.5, .75]]) { const x = lr.left + lr.width * a, y = lr.top + lr.height * b; if (x < vx0 || x >= vx1 || y < vy0 || y >= vy1) continue; label.n++; const t = document.elementFromPoint(Math.min(W - 1, x), Math.min(H - 1, y)); if (t && !rel(el, t)) { label.covered++; const by = cssPath(t); if (!label.by.includes(by)) label.by.push(by); } } } } catch (e) { }
     let fixed = false; for (let a = el; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).position === "fixed") { fixed = true; break; }
-    out.controls.push({ critical: !!(opts && opts.critical && el.matches(opts.critical)), sel: cssPath(el), name: name(el), rect: box(r), vis: frac, hits, disabled: !!(el.disabled || el.getAttribute("aria-disabled") === "true"), inline: getComputedStyle(el).display === "inline" && el.tagName === "A", scrollReach: scrollReach && frac < 0.98, fixed });
+    out.controls.push({ critical: !!(opts && opts.critical && el.matches(opts.critical)), sel: cssPath(el), name: name(el), rect: box(r), vis: frac, hits, label, disabled: !!(el.disabled || el.getAttribute("aria-disabled") === "true"), inline: getComputedStyle(el).display === "inline" && el.tagName === "A", scrollReach: scrollReach && frac < 0.98, fixed });
   }
   for (const f of scope.querySelectorAll("*")) { if (out.fixed.length > 8) break; const s = getComputedStyle(f); if ((s.position === "fixed" || s.position === "sticky") && vis(f)) { const r = f.getBoundingClientRect(); if (r.width > 40 && r.height > 20) out.fixed.push({ sel: cssPath(f), position: s.position, rect: box(r) }); } }
 
@@ -160,7 +177,7 @@ function focusFacts(sel) {
   const el = document.activeElement; if (!el || el === document.body) return null;
   const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, cs = getComputedStyle(el);
   const fully = r.left >= -1 && r.top >= -1 && r.right <= W + 1 && r.bottom <= H + 1;
-  let cover = null; for (const [a, b] of [[.5, .5], [.2, .5], [.8, .5]]) { const x = Math.min(W - 1, Math.max(0, r.left + r.width * a)), y = Math.min(H - 1, Math.max(0, r.top + r.height * b)); const t = document.elementFromPoint(x, y); if (t && !(t === el || el.contains(t) || t.contains(el))) { cover = t.id ? "#" + t.id : t.tagName.toLowerCase() + (typeof t.className === "string" && t.className ? "." + t.className.trim().split(/\s+/)[0] : ""); break; } }
+  let cover = null; for (const [a, b] of [[.5, .5], [.1, .5], [.9, .5], [.5, .1], [.5, .9], [.1, .1], [.9, .1], [.1, .9], [.9, .9]]) { const x = Math.min(W - 1, Math.max(0, r.left + r.width * a)), y = Math.min(H - 1, Math.max(0, r.top + r.height * b)); const t = document.elementFromPoint(x, y); if (t && !(t === el || el.contains(t) || t.contains(el))) { cover = t.id ? "#" + t.id : t.tagName.toLowerCase() + (typeof t.className === "string" && t.className ? "." + t.className.trim().split(/\s+/)[0] : ""); break; } }
   return { rect: { x: r.left, y: r.top, w: r.width, h: r.height }, fullyVisible: fully, coveredBy: cover, outline: cs.outlineStyle + " " + cs.outlineWidth + " " + cs.outlineColor, shadow: cs.boxShadow, name: (el.getAttribute("aria-label") || el.innerText || el.value || el.tagName).replace(/\s+/g, " ").trim().slice(0, 50), tag: el.tagName.toLowerCase() };
 }
 
@@ -169,7 +186,7 @@ function focusFacts(sel) {
 async function reach(sel) {
   const el = document.querySelector(sel); if (!el) return { best: 0, clear: false, missing: true };
   const y0 = scrollY, x0 = scrollX, W = innerWidth, H = innerHeight, rel = (a, b) => a === b || a.contains(b) || b.contains(a), frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const share = () => { const r = el.getBoundingClientRect(), hits = []; for (const [a, b] of [[.2, .2], [.5, .2], [.8, .2], [.2, .5], [.5, .5], [.8, .5], [.2, .8], [.5, .8], [.8, .8]]) { const x = r.left + r.width * a, y = r.top + r.height * b; if (x < 0 || y < 0 || x >= W || y >= H) { hits.push(false); continue; } const t = document.elementFromPoint(x, y); hits.push(!!t && rel(el, t)); } return hits.filter(Boolean).length / hits.length; };
+  const share = () => { const r = el.getBoundingClientRect(), hits = []; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const x = r.left + 2 + Math.max(0, r.width - 4) * i / 6, y = r.top + 2 + Math.max(0, r.height - 4) * j / 4; if (x < 0 || y < 0 || x >= W || y >= H) { hits.push(false); continue; } const t = document.elementFromPoint(x, y); hits.push(!!t && rel(el, t)); } return hits.filter(Boolean).length / hits.length; };
   // only scrolling a person can do counts: a container with overflow hidden or clip can be moved by script (scrollIntoView) but not by a hand
   const rootOk = axis => { const ov = e => getComputedStyle(e)[axis === "x" ? "overflowX" : "overflowY"]; return !/(hidden|clip)/.test(ov(document.documentElement)) && !/(hidden|clip)/.test(ov(document.body)) || (ov(document.documentElement) === "visible" && !/(hidden|clip)/.test(ov(document.body))); };
   const chain = []; for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) chain.push([p, p.scrollTop, p.scrollLeft]);

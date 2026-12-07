@@ -91,20 +91,36 @@ function paintedShare(imgText, imgBg, rects) {
   for (const r of rects) for (let y = Math.max(0, Math.floor(r.y)); y < Math.min(imgBg.h, Math.ceil(r.y + r.h)); y += step) for (let x = Math.max(0, Math.floor(r.x)); x < Math.min(imgBg.w, Math.ceil(r.x + r.w)); x += step) { const o = (y * imgBg.w + x) * 4; n++; if (Math.abs(imgText.data[o] - imgBg.data[o]) + Math.abs(imgText.data[o + 1] - imgBg.data[o + 1]) + Math.abs(imgText.data[o + 2] - imgBg.data[o + 2]) > 12) d++; }
   return n ? d / n : 1;
 }
+/** Background pixels around the glyphs themselves: where the normal and the text-hidden screenshots differ (a glyph is painted there), widened by 2 px so strokes whose colour equals the background are still represented.
+ *  Decorations inside the line box that are the same in both screenshots (a badge's ring, a rule, a shadow edge) are not the background the text is read against and stay out. Returns null when too few glyph pixels exist (tiny or unpainted text): the caller then samples the whole line box. */
+function glyphPixels(img, imgText, rects, cap = 900) {
+  if (!imgText) return null; const keep = new Map();
+  for (const r of rects) {
+    const x0 = Math.max(0, Math.floor(r.x)), y0 = Math.max(0, Math.floor(r.y)), x1 = Math.min(img.w, Math.ceil(r.x + r.w)), y1 = Math.min(img.h, Math.ceil(r.y + r.h));
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * img.w + x) * 4; if (Math.abs(imgText.data[o] - img.data[o]) + Math.abs(imgText.data[o + 1] - img.data[o + 1]) + Math.abs(imgText.data[o + 2] - img.data[o + 2]) > 24) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= x0 && xx < x1 && yy >= y0 && yy < y1) keep.set(yy * img.w + xx, 1); } }
+  }
+  if (keep.size < 12) return null; const ks = [...keep.keys()], step = Math.max(1, Math.ceil(ks.length / cap)), pts = [];
+  for (let i = 0; i < ks.length; i += step) { const o = ks[i] * 4; pts.push([img.data[o], img.data[o + 1], img.data[o + 2]]); }
+  return pts;
+}
 function judgeContrast(items, img, ctx, imgText) {
   const out = [], review = []; let hidden = 0;
-  for (const t of items) {
+  for (let t of items) {
     const base = { scenario: ctx.scenario, state: ctx.state, selector: t.sel, text: t.text, rect: t.rects[0] };
     const painted = imgText ? paintedShare(imgText, img, t.rects.filter(r => r.w > 0 && r.h > 0)) : 1;
     // text that another element fully covers is not visible to a person: it is not a contrast question (a covered control is the occlusion check's business), but it is counted
-    if (t.covered) { hidden++; continue; }
+    // a line more than a quarter covered is not measured here (it is clear in another view of the page); a smaller covered part is cut out of the measured area
+    if (t.covered && (t.coveredShare == null || t.coveredShare >= 0.25 || !(t.clearRects && t.clearRects.length))) { hidden++; continue; }
+    // scrolled past and touching a fixed bar: the bar's edge and shadow are not this line's background; the line is measured in the view where it is clear
+    if (t.nearBar && ctx.state && (ctx.state.label === "end-of-page" || (ctx.state.scroll && ctx.state.scroll[1] > 0))) { hidden++; continue; }
+    if (t.clearRects && t.clearRects.length) t = { ...t, rects: t.clearRects };
     if (painted < 0.01 && t.size < 9) { out.push(finding({ ...base, check: "text.tiny", severity: "low", key: "tiny", measurement: { metric: "font-size", value: round(t.size, 1), unit: "px" }, threshold: { op: ">=", value: 9 }, standard: "legibility (advisory)", message: `"${t.text}" is set at ${round(t.size, 1)} px and barely paints` })); continue; }
     const why = painted < 0.01 ? "not painted in this view (covered by painted content, clipped, or fully transparent)" : t.effects.length ? "text uses " + t.effects.join(", ") : t.svg ? "text inside SVG" : null;
     if (why) { review.push(finding({ ...base, check: "contrast.unresolved", severity: "review", measurement: { metric: "contrast", value: null, reason: why }, threshold: { op: ">=", value: null }, message: `contrast of "${t.text}" cannot be computed from pixels: ${why}; needs review` })); continue; }
     const rects = t.rects.filter(r => r.w > 0 && r.h > 0); if (!rects.length || t.alpha <= 0) continue;
-    const bgs = samplePixels(img, rects); const m = worstContrast(t.color, t.alpha, bgs); if (!m) continue;
+    const gp = glyphPixels(img, imgText, rects), bgs = gp || samplePixels(img, rects); const m = worstContrast(t.color, t.alpha, bgs); if (!m) continue;
     const large = isLarge(t.size, t.bold), need = large ? THRESHOLDS.largeTextContrast : THRESHOLDS.textContrast;
-    const measurement = { metric: "contrast", value: round(m.p05), worst: round(m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: m.worstBg, samples: m.n, sizePx: round(t.size, 1), large };
+    const measurement = { metric: "contrast", value: round(m.p05), worst: round(m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: m.worstBg, samples: m.n, basis: gp ? "glyph-pixels" : "line-box", sizePx: round(t.size, 1), large };
     if (t.disabled) continue; // WCAG exempts inactive components
     if (m.p05 < need) out.push(finding({ ...base, check: "contrast.text", severity: m.p05 < 3 ? "high" : "medium", measurement, threshold: { op: ">=", value: need }, standard: "WCAG 2.2 1.4.3", message: `"${t.text}" has ${round(m.p05)}:1 contrast, below ${need}:1` }));
     else if (!large && t.core && m.p05 < THRESHOLDS.comfortContrast) out.push(finding({ ...base, check: "contrast.comfort", severity: "low", measurement, threshold: { op: ">=", value: THRESHOLDS.comfortContrast }, standard: "Republic reading-comfort target", message: `"${t.text}" meets AA but is below the ${THRESHOLDS.comfortContrast}:1 comfort target (${round(m.p05)}:1)` }));
@@ -126,7 +142,16 @@ function judgeControls(controls, ctx) {
       if (!trapped && ctx.state && ctx.state.label === "end-of-page") continue;
       // where a control is merely below the fold, severity follows its role: scenario-declared critical controls (a decision, the primary action) are held to "visible at first view"
       const severity = trapped ? "blocker" : c.critical ? (straddle ? "high" : "medium") : "low";
-      out.push(finding({ ...base, check: "occlusion.hit-test", severity, measurement: { metric: "hit-share", value: round(self), unit: "share of 9 probe points that reach the control", coveredBy: others.slice(0, 3), centreReached: !dead, bestShareWhenScrolled: c.reach ? c.reach.best : null, trapped }, threshold: { op: ">=", value: THRESHOLDS.hitMin }, standard: "WCAG 2.2 2.4.11", message: `"${c.name}" is covered by ${others.slice(0, 2).join(", ") || "something"}: ${Math.round(self * 100)}% of probe points reach it${trapped ? "; no scroll position brings it clear (trapped)" : straddle ? "; half hidden at first view, clear after scrolling" : "; hidden at first view, clear after scrolling"}` }));
+      out.push(finding({ ...base, check: "occlusion.hit-test", severity, measurement: { metric: "hit-share", value: round(self), unit: "share of 35 probe points (7x5 grid including edges and corners) that reach the control", coveredBy: others.slice(0, 3), centreReached: !dead, bestShareWhenScrolled: c.reach ? c.reach.best : null, trapped }, threshold: { op: ">=", value: THRESHOLDS.hitMin }, standard: "WCAG 2.2 2.4.11", message: `"${c.name}" is covered by ${others.slice(0, 2).join(", ") || "something"}: ${Math.round(self * 100)}% of probe points reach it${trapped ? "; no scroll position brings it clear (trapped)" : straddle ? "; half hidden at first view, clear after scrolling" : "; hidden at first view, clear after scrolling"}` }));
+    }
+    // blind spots of a coarse grid: a bar that hides only a strip (the bottom row of a button) or only the words inside it still leaves most probe points clear
+    if (self >= THRESHOLDS.hitMin && c.vis >= 0.3) {
+      const rows = {}, cols = {}; for (const h of c.hits) { (rows[h.row] = rows[h.row] || []).push(h); (cols[h.col] = cols[h.col] || []).push(h); }
+      const dead = g => g && g.length && g.every(h => h.hit === "other"), strips = [dead(rows[0]) && "top", dead(rows[4]) && "bottom", dead(cols[0]) && "left", dead(cols[6]) && "right"].filter(Boolean);
+      const lab = c.label && c.label.n >= 3 ? c.label.covered / c.label.n : 0, trapped = c.reach ? !c.reach.clear : !!(c.trial && c.trial.blocked);
+      const skip = !trapped && ctx.state && ctx.state.label === "end-of-page", severity = trapped ? "blocker" : c.critical ? "high" : "low";
+      if (lab > 0 && !skip) out.push(finding({ ...base, check: "occlusion.label", severity, key: "label", measurement: { metric: "label-covered", value: round(lab), unit: "share of probe points on the control's words that another element covers", coveredBy: (c.label.by || []).slice(0, 3), controlHitShare: round(self), trapped }, threshold: { op: "==", value: 0 }, standard: "WCAG 2.2 2.4.11", message: `part of the words on "${c.name}" is covered by ${(c.label.by || []).slice(0, 2).join(", ") || "something"} (${Math.round(lab * 100)}% of the label), although most of the button is clear` }));
+      else if (strips.length && !skip) out.push(finding({ ...base, check: "occlusion.edge-strip", severity: trapped ? "blocker" : c.critical ? "medium" : "low", key: "strip", measurement: { metric: "covered-edge", value: strips.join("+"), unit: "side whose whole probe row is covered", controlHitShare: round(self), trapped }, threshold: { op: "==", value: 0 }, standard: "WCAG 2.2 2.4.11", message: `the ${strips.join(" and ")} edge of "${c.name}" is covered by another element` }));
     }
     if (!c.disabled && Math.min(c.rect.w, c.rect.h) < THRESHOLDS.tinyTarget && c.vis >= 0.5 && !c.inline) out.push(finding({ ...base, check: "target.small", severity: "low", measurement: { metric: "min-side", value: round(Math.min(c.rect.w, c.rect.h), 1), unit: "px" }, threshold: { op: ">=", value: THRESHOLDS.tinyTarget }, standard: "WCAG 2.2 2.5.8", message: `"${c.name}" is ${Math.round(c.rect.w)}x${Math.round(c.rect.h)} px, below the ${THRESHOLDS.tinyTarget} px target size` }));
     if (c.trial && c.trial.blocked) out.push(finding({ ...base, check: "occlusion.click", severity: "blocker", key: "trial", measurement: { metric: "click-actionability", value: 0, interceptedBy: c.trial.by }, threshold: { op: "==", value: 1 }, standard: "WCAG 2.2 2.4.11", message: `a real click on "${c.name}" is intercepted by ${c.trial.by}` }));

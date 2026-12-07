@@ -11,6 +11,8 @@ const PACK = "republic.visual.inspection-pack/1", ANSWER = "republic.visual.insp
 const VERDICTS = ["confirmed", "contradicted", "uncertain"];
 const QUESTIONS = {
   "occlusion.hit-test": c => `Is the control "${c.text}" in the crop partly or fully covered by another element (a bar, panel or overlay)?`,
+  "occlusion.label": c => `Are some of the words on the control "${c.text}" in the crop hidden behind another element (a badge, bar or panel)?`,
+  "occlusion.edge-strip": c => `Is one edge of the control "${c.text}" in the crop hidden behind another element, so that part of the button cannot be seen or pressed?`,
   "occlusion.cut-off": c => `Is the control "${c.text}" cut off by the window edge or by a container so that part of it cannot be seen?`,
   "occlusion.click": c => `Is the control "${c.text}" covered where a person would click it?`,
   "contrast.text": c => `Is the text "${c.text}" hard to read against its background in the crop?`,

@@ -39,7 +39,9 @@ Unit tests of every rule, with no browser: `node --test tests/qa-visual-core.tes
 | `contrast.text` | contrast of the glyph colour (with its alpha and every ancestor opacity) against **the real pixels behind the text**: a screenshot with all glyphs made transparent is sampled under the line boxes, so gradients, translucent layers, pseudo-elements and artwork are handled by construction; the 5th-percentile pixel is judged and the worst is reported | 4.5:1 text, 3:1 large (>= 24 px, or >= 18.66 px bold), WCAG 2.2 1.4.3 |
 | `contrast.comfort` | the same measurement against the Republic reading-comfort target for normal-size core text | 7:1, advisory (`low`) |
 | `contrast.unresolved` (review) | text whose colour cannot be judged from pixels: blend modes, filters, `background-clip:text`, SVG text, or glyphs that are not painted in this view | needs a person; never a pass |
-| `occlusion.hit-test` | nine points inside the visible part of every control, `elementFromPoint`; then **reachability**: whether any scroll position a person can reach (page scroll, scrollable ancestors, `scrollIntoView`; containers with `overflow: hidden` do not count) brings it clear | blocker when trapped (no position clears it); for scenario-declared critical controls `high` (half hidden) or `medium` (hidden at first view); `low` otherwise |
+| `occlusion.hit-test` | a 7 x 5 grid (35 points, outer ring 2 px inside every edge and corner) inside the visible part of every control, `elementFromPoint`; then **reachability**: whether any scroll position a person can reach (page scroll, scrollable ancestors, `scrollIntoView`; containers with `overflow: hidden` do not count) brings it clear | blocker when trapped (no position clears it); for scenario-declared critical controls `high` (half hidden) or `medium` (hidden at first view); `low` otherwise |
+| `occlusion.edge-strip` | a whole edge row or column of that grid is covered while the rest is clear (a 6 px bar over the bottom of a button leaves exactly 80 % reaching it, so the share test alone passes it) | any covered side |
+| `occlusion.label` | probe points along the control's own words: part of the label is hidden behind a badge, bar or panel although most of the button is clear (>= 3 points on the words; any covered point reports) | 0 covered |
 | `occlusion.cut-off` | control cut by the window edge or a clipping container with no scroll position that shows it | 98 % visible |
 | `occlusion.click` | Playwright `click({trial:true})` actionability for controls the hit test doubts: the real "intercepts pointer events" answer | blocker |
 | `clip.text` / `clip.truncated` | glyph boxes versus the box that clips them (`overflow`, line clamp, ellipsis); an ellipsis with the full text in `title`/`aria-label` is accepted | 1.5 px tolerance |
@@ -114,3 +116,12 @@ Rules enforced by `validateAnswer()`:
 ## Relation to axe-core
 
 The pages' automated accessibility audit (`tools/qa/deep-graphics.js`, axe-core) remains the authority for semantics (names, roles, ARIA). axe reports colour contrast as `incomplete` (cannot determine) for gradients, images and overlapping content; those are exactly the cases this tool measures from pixels. Treat an axe `incomplete` as "review", never as a pass.
+
+
+### Measurement corrections found by independent verification (a3e304c)
+
+Re-measuring the seven contrast findings of the first run on `a3e304c` against the saved pixel crops showed three false-positive classes in this tool. All three are fixed and have a unit test and a clean-fixture case:
+
+1. **Centre-only coverage of text.** A line half under the fixed quarter bar borrowed the bar's gold as its background. Coverage is now probed every ~6 px along every line box at three heights; the measured area is cut to the uncovered columns, and a line more than 25 % covered is counted as hidden in that view and measured where it is clear.
+2. **Decorations inside the line box.** A badge ring or rule is the same pixels in the normal and the text-hidden screenshot, so it is not the background the glyphs are read against. Contrast is now taken on the pixels around painted glyphs (difference between the two screenshots, widened by 2 px); the whole line box is only the fallback for tiny or unpainted text. Findings record `basis`.
+3. **Content scrolled under a fixed bar.** A line that touches a fixed or sticky bar in a scrolled view is deferred to the view where it is clear (it is still measured at rest).
