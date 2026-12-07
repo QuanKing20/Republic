@@ -38,12 +38,13 @@ define({ id: "leg.duplicate-bills", system: "legislature", sev: "medium", title:
   } });
 
 define({ id: "leg.credit", system: "legislature", sev: "medium", title: "Credit for enacted bills is recorded wrongly",
-  src: ["src/congress.js:lawOf", "src/congress.js:fileBill"], expect: "Every enacted bill the player sponsored on their own initiative is in the player's record exactly once; bills filed at an executive's request (req) are never counted as the player's own legislative achievements; the record lists no law that does not exist.",
+  src: ["src/congress.js:lawOf", "src/congress.js:fileBill"], expect: "Every enacted bill the player sponsored on their own initiative is in the player's record exactly once; bills filed at an executive's request (req) are recorded only as flagged administration achievements (ex), never as the player's own sponsored bills; the record lists no law that does not exist.",
   run(P, R) {
     const acc = P.G.me.acc || [], laws = P.G.done.filter(b => b.st === "law");
     const mine = laws.filter(b => b.sp && b.sp.id === 0 && !b.req), req = laws.filter(b => b.req);
     for (const b of mine) { if (!acc.some(a => a.t === b.t)) R("missing", `enacted bill "${b.t}" (id ${b.id}) is not in the player's record`); }
-    for (const b of req) { const tt = acc.filter(a => a.t === b.t).length; if (tt && !mine.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement`); }
+    // lawOf records a law the player asked for as Governor or President as an administration achievement (entry flagged ex:1, with the sponsor in "by"); that is the design. It is a defect only when such a law is credited as if it were the player's own bill (no ex flag).
+    for (const b of req) { const tt = acc.filter(a => a.t === b.t && !a.ex).length; if (tt && !mine.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement (not flagged as an administration request)`); }
     const titles = new Set(laws.map(b => b.t)); for (const a of acc) if (!titles.has(a.t) && !(P.G.arch || []).some(b => b.t === a.t && b.st === "law")) R("phantom", `record lists "${a.t}" but no enacted bill has that title`, { sev: "low" });
     // Credit is per enacted bill: a player may legitimately pass two different bills with the same title (a repeated appropriation, an amended re-filing) in one quarter. It is double credit
     // only when a title is credited more often than enacted bills carry that title (the enacted lists are G.done plus the archive).
@@ -200,7 +201,9 @@ define({ id: "save.roundtrip", heavy: true, system: "saves", sev: "medium", titl
   src: ["src/sim.js:saveText", "src/sim.js:loadText", "src/sim.js:migrate"], expect: "Loading a save into a fresh game and saving again produces identical state; the save fits in browser storage.", when: P => P._g && P.saveText,
   run(P, R) {
     const txt = P.saveText();
-    if (txt.length > 4.9e6) R("size", `save is ${(txt.length / 1e6).toFixed(2)} MB (browser storage limit about 5 MB)`, { sev: "high" });
+    // What the browser stores is the packed text once a save is large (sv() -> saveStored()), so the quota is measured on that, not on the plain JSON.
+    const stored = P.saveStored ? P.saveStored() : txt;
+    if (stored.length > 4.9e6) R("size", `save is ${(stored.length / 1e6).toFixed(2)} MB as stored (plain ${(txt.length / 1e6).toFixed(2)} MB; browser storage limit about 5 MB)`, { sev: "high" });
     const g2 = hooks.load(); const ok = g2.run(`loadText(${JSON.stringify(txt)})`); if (!ok) { R("load", "a save written by this game version could not be loaded again: " + g2.run("msg"), { sev: "critical" }); return; }
     const a = JSON.parse(txt), b = JSON.parse(g2.run("saveText()")); const keyDiff = (x, y, p = "", d = 0, out = []) => { if (out.length > 2 || d > 5) return out; if (x === y) return out; if (typeof x !== typeof y || x === null || y === null || typeof x !== "object") { out.push(p + ": " + String(JSON.stringify(x)).slice(0, 40) + " vs " + String(JSON.stringify(y)).slice(0, 40)); return out; } for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) keyDiff(x[k], y[k], p + "." + k, d + 1, out); return out; };
     const d = keyDiff(a, b); if (d.length) R("diff", "reloaded game differs from the saved one at " + d.join("; "), { sev: "medium" });

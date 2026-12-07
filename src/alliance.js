@@ -73,7 +73,7 @@ function wrMentee(it,oid,m,done){const A=wrS();if(oid=="yes"){if(G.cap<1){msg="Y
 function wrTick(){const me=G.me,A=me.al;if(A)A.xp=+(A.xp*.985).toFixed(2);if(G.off<0)return;
  if(A&&A.mt){const m=who(A.mt.id);if(!m||!m.id||relOf(m)<0)mtEnd("the relationship has soured")}
  for(const id of A?A.pr||[]:[]){const m=who(id);if(m&&!m.P&&(m.hi||0)>=1&&!(A.pd||[]).includes(id)){A.pd=(A.pd||[]).concat(id);digest(`${m.nm}, whom you mentored, has moved up.`);pub("press",.3,`${m.nm}, whom you mentored, has moved up`)}}
- if((me.yrs||0)>=6&&((A&&A.pr)||[]).length<2&&G.n.q%2==0&&hn(me.id||1,G.n.q+211)<.25){const ch=pch(),c=members(ch).filter(m=>!m.P&&m.p==me.p&&(m.yrs||0)<=3&&!((A&&A.pr)||[]).includes(m.id)&&Math.abs(m.ideo-me.ideo)<.5&&!G.inbox.some(i=>i.mid==m.id&&i.sub=="mentee")).sort((a,b)=>a.id-b.id)[0];
+ if(pch()&&(me.yrs||0)>=6&&((A&&A.pr)||[]).length<2&&G.n.q%2==0&&hn(me.id||1,G.n.q+211)<.25){const ch=pch(),c=members(ch).filter(m=>!m.P&&m.p==me.p&&(m.yrs||0)<=3&&!((A&&A.pr)||[]).includes(m.id)&&Math.abs(m.ideo-me.ideo)<.5&&!G.inbox.some(i=>i.mid==m.id&&i.sub=="mentee")).sort((a,b)=>a.id-b.id)[0];
   if(c)post("ask",{key:"mn"+c.id,mid:c.id,sub:"mentee",t:`${c.nm} asks you for guidance`,body:`${c.nm} (${c.p}), in their first years in the ${CHN[ch]}, wants to learn from you how the place works. Taking them on costs you a slot; they will remember who gave them a start.`,why:"Mentoring builds a lasting tie that outlasts most favors, and a protégé votes with people who helped them.",dl:3,opts:[{id:"yes",l:"Take them on (1 slot)"},{id:"no",l:"Decline"}],pri:1})}}
 // ---- the campaign: allies endorse a run for higher office
 function wrSlate(C,s){const me=G.me,A=me.al;if(!A)return[];const out=[];let t=0;
