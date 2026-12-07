@@ -330,3 +330,16 @@
 .shell .view .c table td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
 .shell .view .people-layout{grid-template-columns:minmax(0,1.85fr) minmax(0,.95fr)}
 .shell .view .office-standing-grid small,.shell .view .tag{font-size:calc(12px * var(--ts,1))}
+
+/* Campaign headquarters: affordable and unavailable hires remain recognizable
+   against either institutional card surface. Preserve native disabled behavior. */
+.shell .view[data-screen="Elections"] .hq-role button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv){
+  background:#40566e;color:#f4f7fb;border:1px solid #b2c4d6;opacity:1;
+}
+.shell .view[data-screen="Elections"] .hq-role button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):hover{
+  background:#526c87;border-color:#e1ecf7;color:#fff;
+}
+.shell .view[data-screen="Elections"] .hq-role button.s:disabled{
+  background:#303943!important;color:#c1cbd5!important;border:1px solid #a0afbf!important;
+  opacity:1;cursor:not-allowed;box-shadow:none!important;
+}

@@ -59,3 +59,11 @@ test("the desktop-only presentation layer preserves shared narrow reflow",()=>{
   assert.match(html,/<link rel="stylesheet" href="src\/ui4\.css" media="\(min-width: 1000px\)">/);
   assert.ok(html.indexOf("src/interface.css")<html.indexOf("src/ui4.css"));
 });
+
+test("campaign hiring controls retain bounded enabled and disabled surfaces",()=>{
+ const enabled=blockOf('.shell .view[data-screen="Elections"] .hq-role button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv)');
+ const disabled=blockOf('.shell .view[data-screen="Elections"] .hq-role button.s:disabled');
+ assert.match(enabled,/background:#40566e/);assert.match(enabled,/border:1px solid #b2c4d6/);
+ assert.match(disabled,/border:1px solid #a0afbf!important/);assert.match(disabled,/cursor:not-allowed/);
+ assert.match(disabled,/opacity:1/);
+});
