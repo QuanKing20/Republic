@@ -431,3 +431,14 @@
 .view .k.hq-role{background:#101a24;border-color:#3b4b5d}
 .view .k.hq-role button.s{background:linear-gradient(#31465a,#243449);border-color:#6a7f96}
 .view .k.hq-role button.s:disabled{background:#2b3644!important;border-color:#5b6b7e!important}
+
+/* A quiet quarter is a briefing on the chamber, not an empty card: three ruled columns. */
+.view[data-screen="Office"] .office-watch-grid{display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #223042;margin-top:4px}
+.view[data-screen="Office"] .office-watch-grid>div{padding:12px 14px;border-left:1px solid #223042}
+.view[data-screen="Office"] .office-watch-grid>div:first-child{border-left:0;padding-left:0}
+.view[data-screen="Office"] .office-watch-grid .n{padding:6px 0}
+.view[data-screen="Office"] .office-watch-grid .command-kicker{display:block;margin-bottom:6px}
+@media(max-width:1100px){.view[data-screen="Office"] .office-watch-grid{grid-template-columns:1fr}
+ .view[data-screen="Office"] .office-watch-grid>div{border-left:0;border-top:1px solid #223042;padding-left:0}
+ .view[data-screen="Office"] .office-watch-grid>div:first-child{border-top:0}}
+.view[data-screen="Office"] .office-watch-keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}

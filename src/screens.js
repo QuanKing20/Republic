@@ -246,6 +246,23 @@ function officeStoryRow(s){
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
  return`<div class="office-row office-signature"><div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}
+// A quiet quarter used to leave the desk as a large empty card. A member's quarter is not
+// empty: the chamber has business, they hold committee seats and the next election has a
+// date. Every line here is read from the model; nothing is invented and nothing is a bonus.
+function officeChamberH(){
+ const ch=pch();if(!ch)return"";
+ const seats=((G.cm&&G.cm[ch])||[]).filter(c=>(c.mem||[]).includes(0));
+ const live=(G.bills||[]).filter(b=>b.ch===ch&&["committee","calendar","floor"].includes(b.st));
+ const floor=live.filter(b=>b.st==="calendar"||b.st==="floor"),pick=(floor.length?floor:live).slice(0,2);
+ const nx=calendar().find(e=>e.k==="elect"),ld=(G.ld&&G.ld[ch])||{},maj=ld.maj||"",M=members(ch);
+ const dn=M.filter(m=>m.p==="D").length,rn=M.length-dn;
+ return`<section class="c office-desk office-watch" aria-label="What the chamber is doing">
+  <header class="office-sec-head"><div><small class="command-kicker">This quarter</small><h2>What the ${esc(CHN[ch])} is doing</h2><p class="office-desk-note">Nothing waits on your answer. This is the work you can start.</p></div><div class="office-watch-keys"><span class="office-count" aria-label="${live.length} bills moving">${live.length}</span><button class="s" onclick="tab='Elections';render()">Your election</button> <button onclick="tab='Legislature';render()">Open the Chamber</button></div></header>
+  <div class="office-watch-grid">
+   <div><small class="command-kicker">Your committees</small>${seats.length?seats.map(c=>`<div class="n"><b>${esc(c.nm)}</b><br><small class="m">${c.chair==0?"you hold the gavel":c.rank==0?"you are the ranking member":"member"}</small></div>`).join(""):`<p class="m">No committee seat yet; seniority and goodwill earn one.</p>`}</div>
+   <div><small class="command-kicker">Moving in the chamber</small>${pick.length?pick.map(b=>`<div class="n"><small class="tag">${esc(STG[b.st]||b.st)}</small> <b>${esc(b.t)}</b><br><small class="m">${esc(statusOf(b))}</small></div>`).join(""):`<p class="m">No bill is moving in this chamber right now.</p>`}</div>
+   <div><small class="command-kicker">The chamber</small><p class="m">${maj==="D"?"Democratic":"Republican"} majority, ${dn}\u2013${rn}. You sit in the ${maj===G.me.p?"majority":"minority"}.${nx?` The next election is ${esc(nx.lab)}.`:''}</p><p class="m">${pick.length?`${pick.length} of these ${pick.length===1?"is":"are"} on the calendar now; the rest wait on a chair.`:"Nothing is scheduled."}</p></div>
+  </div></section>`}
 function officeDeskH(W){
  const rows=[];
  if(W.brk)rows.push(`<div class="office-urgent" style="--k:${sxKc(W.brk)}"><span class="pulse"></span><div><small class="tag">Breaking</small><b>${esc(W.brk.t)}</b><p>${esc((W.brk.log[W.brk.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${W.brk.id};tab='Stories';render()">${esc(sxStatus(W.brk).lbl)}</button></div>`);
@@ -253,6 +270,9 @@ function officeDeskH(W){
  for(const s of W.dec)if(s!==W.brk)rows.push(officeStoryRow(s));
  for(const s of W.other.slice(0,2))rows.push(officeStoryRow(s));
  for(const b of W.sig)rows.push(officeSignatureRow(b));
+ // A member with nothing pending sees what the chamber is doing instead of an empty card.
+ // Stories that are readable but not decision points still count as rows.
+ if(!rows.length&&pch())return officeChamberH();
  const note=W.total?(G.off<0?"Answer what matters; the rest can wait.":G.stf>=1?"Your staff handles the routine; these are the decisions that stay with you.":"No staff yet, so these are yours to answer."):"Nothing waits on you.";
  return`<section class="c office-desk" aria-label="Decisions awaiting you">
   <header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What needs a decision</h2></div>${W.total?`<span class="office-count" aria-label="${W.total} waiting">${W.total}</span><small class="office-desk-note">${esc(note)}</small>`:""}</header>

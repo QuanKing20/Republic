@@ -8,6 +8,8 @@ const path = require("path"), fs = require("fs"), crypto = require("crypto");
 const ROOT = path.join(__dirname, "..", "..");
 const TAG = (process.argv.find(a => a.startsWith("--tag=")) || "--tag=before").split("=")[1];
 const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").split("=")[1] || "";
+// --desk: only the three desktop widths, for the above-the-fold acceptance check.
+const DESK = process.argv.includes("--desk");
 const OUT = path.join(ROOT, "qa", "screenshots", "office", TAG);
 fs.mkdirSync(OUT, { recursive: true });
 const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
@@ -75,19 +77,33 @@ const VIEWS = [
 async function settle(p) {
   return p.evaluate(async () => {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const imgs = [...document.images].filter(i => {
+    const vis = i => {
       const r = i.getBoundingClientRect(), s = getComputedStyle(i);
       return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
-    });
-    await Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
-    // The painted scene fades in with a finite transition. A screenshot taken
-    // during it is a different picture, so wait for finite animations to end
-    // (infinite ones, like a pulse, are ignored) and then for two frames.
-    const finite = (typeof document.getAnimations === "function" ? document.getAnimations() : [])
-      .filter(a => !a.effect || (a.effect.getTiming().iterations !== Infinity));
-    await Promise.all(finite.map(a => a.finished.catch(() => {})));
+    };
+    // A lazy image below the fold may never start loading, and its decode promise then
+    // stays pending for ever: that is what made a capture hang for minutes. Decoding is
+    // bounded per image, and an image that has not started is reported as pending, not
+    // as a broken image with no pixels.
+    const imgs = [...document.images].filter(vis);
+    const bounded = list => Promise.all(list.map(i => Promise.race([
+      i.decode ? i.decode().catch(() => {}) : Promise.resolve(),
+      new Promise(r => setTimeout(r, 1500)),
+    ])));
+    await bounded(imgs);
+    // The painted scene fades in with a finite transition. A screenshot taken during it
+    // is a different picture, so wait for finite animations (infinite ones are ignored)
+    // and then for two frames. Re-read the live list: a replaced transition can leave a
+    // stale finished promise pending.
+    const started = Date.now();
+    while (Date.now() - started < 2000) {
+      const running = (typeof document.getAnimations === "function" ? document.getAnimations() : [])
+        .some(a => (a.pending || a.playState === "running") && a.effect && a.effect.getTiming().iterations !== Infinity);
+      if (!running) break;
+      await new Promise(r => requestAnimationFrame(r));
+    }
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    return imgs.length;
+    return { images: imgs.length, pending: imgs.filter(i => !i.complete).length };
   });
 }
 async function measure(p) {
@@ -143,6 +159,28 @@ async function measure(p) {
         top: Math.round(cbr.top), bottom: Math.round(cbr.bottom),
         aboveBar: barTop == null || (cbr.bottom <= barTop + 1 && cbr.top >= 0),
       } : null,
+      // The first decision a sitting member can actually make, measured for every role:
+      // the audit found the Office acceptable only when this is readable without scrolling.
+      firstDecision: (() => {
+        // The first thing a player can actually do on the reading column, in document order:
+        // a desk decision for a sitting member, the career step before they hold office.
+        const main = document.querySelector("main.view .office-main") || document.querySelector("main.view");
+        if (!main) return null;
+        const ctrl = [...main.querySelectorAll("button,[role=button],a[href],input,select,summary")]
+          .filter(e => {
+            const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+            return r.width > 1 && r.height > 1 && !e.disabled && s.visibility !== "hidden" && s.display !== "none" && !e.closest("[aria-hidden=true]");
+          })
+          .sort((a, b) => (a.getBoundingClientRect().top + scrollY) - (b.getBoundingClientRect().top + scrollY))[0];
+        if (!ctrl) return null;
+        const r = ctrl.getBoundingClientRect();
+        return {
+          label: (ctrl.getAttribute("aria-label") || ctrl.textContent || "").replace(/\s+/g, " ").trim().slice(0, 44),
+          top: Math.round(r.top), bottom: Math.round(r.bottom),
+          section: ctrl.closest(".office-desk") ? "desk" : ctrl.closest(".office-path") ? "path" : "main",
+          aboveBar: barTop == null || (r.bottom <= barTop + 1 && r.top >= 0),
+        };
+      })(),
     };
   });
 }
@@ -168,7 +206,7 @@ async function measure(p) {
       return { off: G.off, role: OFFN(), name: G.me.nm, portrait: G.me.fx, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length };
     }, { ...role, seed: SEED, portrait: PORTRAIT });
     if (info.err) { errors.push(role.id + ": " + info.err); await p.close(); continue; }
-    for (const [name, vp, ts] of VIEWS) {
+    for (const [name, vp, ts] of (DESK ? VIEWS.filter(v => v[0] === "desktop" || v[0].startsWith("wide")) : VIEWS)) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
       await p.evaluate(() => window.scrollTo(0, 0));
@@ -186,11 +224,15 @@ async function measure(p) {
       // scrolling, clear of the fixed quarter bar.
       const needsCareer = (role.id === "citizen" || role.id === "organizer") && vp.width <= 700;
       const careerHidden = needsCareer && (!m.careerAction || !m.careerAction.aboveBar);
-      const bad = m.overflowX || m.broken.length || portraitShrunk || pixelsFlat || careerHidden;
+      // Desktop acceptance for every role: the first decision must be readable without
+      // scrolling. A role whose desk starts below the fold fails here, by name.
+      const foldHidden = vp.width >= 1100 && (!m.firstDecision || !m.firstDecision.aboveBar);
+      const bad = m.overflowX || m.broken.length || portraitShrunk || pixelsFlat || careerHidden || foldHidden;
       const file = path.join(OUT, `${role.id}-${name}.png`);
       m.hash = sha256(file);
       captures[captures.length - 1].hash = m.hash;
-      if (bad) console.log("DEFECT", role.id, name, JSON.stringify({ overflowX: m.overflowX, broken: m.broken, portrait: m.portrait, minPortrait, portraitPixels: m.portraitPixels, careerAction: m.careerAction }));
+      if (bad) console.log("DEFECT", role.id, name, JSON.stringify({ overflowX: m.overflowX, broken: m.broken, portrait: m.portrait, minPortrait, portraitPixels: m.portraitPixels, careerAction: m.careerAction, firstDecision: m.firstDecision, foldHidden }));
+      if (vp.width >= 1100) console.log("FOLD", role.id.padEnd(10), name.padEnd(10), m.firstDecision ? `${m.firstDecision.section} "${m.firstDecision.label}" ${m.firstDecision.top}-${m.firstDecision.bottom} ${m.firstDecision.aboveBar ? "above" : "BELOW"}` : "no control");
     }
     await p.evaluate(() => stSet("ts", 100, 1));
     const pixels = captures.filter(c => c.role === role.id && c.portraitPixels).map(c => c.portraitPixels);
@@ -206,7 +248,8 @@ async function measure(p) {
   const defs = captures.filter(c => c.overflowX || c.broken.length ||
     !c.portrait || c.portrait.w < (parseInt(c.viewport.split("x")[0], 10) >= 1200 ? 150 : parseInt(c.viewport.split("x")[0], 10) >= 330 ? 82 : 74) ||
     !c.portraitPixels || c.portraitPixels.error || c.portraitPixels.sd < 8 || c.portraitPixels.opaque < 95 ||
-    ((c.role === "citizen" || c.role === "organizer") && parseInt(c.viewport.split("x")[0], 10) <= 700 && (!c.careerAction || !c.careerAction.aboveBar)));
+    ((c.role === "citizen" || c.role === "organizer") && parseInt(c.viewport.split("x")[0], 10) <= 700 && (!c.careerAction || !c.careerAction.aboveBar)) ||
+    (parseInt(c.viewport.split("x")[0], 10) >= 1100 && (!c.firstDecision || !c.firstDecision.aboveBar)));
   const missingGoldens = [];
   if (GOLDEN) {
     for (const c of captures) {

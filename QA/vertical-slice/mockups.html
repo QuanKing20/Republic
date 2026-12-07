@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Republic — vertical slice mockups</title>
+<style>
+/* Mockups for the Office → Stories → People → Elections slice. They use the game's own
+   tokens and panel grammar so the implementation is a translation, not a new invention. */
+:root{
+  --bg:#0b121a;--pan:#141d27;--pan2:#18222d;--line:#26333f;--line2:#38485a;
+  --tx:#e8eef4;--tx2:#a9b6c5;--tx3:#7c8b9b;--br:#c9a24e;--br2:#8a6a1f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter",-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#070c11;color:var(--tx);font:14px/1.5 var(--sans);padding:28px}
+h1{font:600 26px/1.2 var(--serif);margin:0 0 4px}
+.sub{color:var(--tx2);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+figure{margin:0}
+figcaption{color:var(--tx3);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 0}
+.sheet{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.head{position:relative;height:150px;background:linear-gradient(120deg,#1b2735,#0f1720);display:flex;align-items:flex-end;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.head .face{width:78px;height:96px;border-radius:3px;background:linear-gradient(160deg,#3c4a5a,#25303c);border:1px solid #4a5a6b}
+.kick{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--br)}
+.head h2{font:600 24px/1.1 var(--serif);margin:2px 0 3px}
+.head p{margin:0;color:var(--tx2);font-size:12.5px}
+.body{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:18px}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:6px}
+.panel>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.panel h3{font:600 17px/1.2 var(--serif);margin:0}
+.panel .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-top:1px solid #1f2b36}
+.row:first-of-type{border-top:0}
+.row b{display:block;font-size:14.5px;font-weight:600}
+.row .tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--br)}
+.row p{margin:2px 0 0;color:var(--tx2);font-size:12.5px;line-height:1.45}
+.key{background:var(--br);color:#20180a;border:0;border-radius:4px;font:600 12px var(--sans);padding:8px 12px;white-space:nowrap}
+.key.ghost{background:#222e3a;color:#dbe4ec;border:1px solid var(--line2)}
+.count{font:600 26px var(--serif);color:var(--br)}
+.rail{display:flex;flex-direction:column;gap:14px}
+.person{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:10px 12px;border-top:1px solid #1f2b36}
+.person:first-of-type{border-top:0}
+.person .pf{width:46px;height:56px;border-radius:3px;background:linear-gradient(160deg,#465565,#2a3543);border:1px solid #4d5c6c}
+.person b{font-size:13.5px}
+.person small{color:var(--tx3);display:block;font-size:11px}
+.meter{height:4px;background:#22303d;border-radius:2px;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--br)}
+.spine{display:flex;gap:0;border-top:1px solid var(--line);margin-top:2px}
+.step{flex:1;padding:10px 12px;border-right:1px solid var(--line);font-size:11.5px;color:var(--tx3)}
+.step:last-child{border-right:0}
+.step b{display:block;color:var(--tx);font-size:12px;margin-bottom:2px}
+.step.done b::before{content:"✓ ";color:#7fb08a}
+.paper{background:#f7f1de;color:#221c10;padding:16px 18px;border-radius:4px;font:14px/1.6 var(--serif)}
+.paper h3{font:600 20px/1.25 var(--serif);margin:0 0 6px;color:#221c10}
+.paper .dateline{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b5216;margin-bottom:8px}
+.paper p{margin:0 0 8px}
+.paper .who{font-size:12px;color:#574a33}
+.decision{border-left:3px solid var(--br);background:#1a2431;padding:12px 14px;margin:0 0 10px}
+.decision .k{color:var(--br)}
+.decision h4{font:600 16px/1.25 var(--serif);margin:3px 0 4px}
+.decision p{margin:0 0 10px;color:var(--tx2);font-size:12.5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.effect{font-size:11.5px;color:var(--tx3);margin-top:8px}
+</style></head><body>
+<h1>Vertical slice — mockups before implementation</h1>
+<p class="sub">Proposed compositions for the Office desk, a story decision, and the People rail, drawn with the game's own tokens. Left: proposed. Right: what the same screen shows today.</p>
+<div class="grid">
+
+  <figure><div class="sheet">
+    <div class="head"><div class="face"></div><div>
+      <div class="kick">Governor’s Mansion · Q2 2030</div>
+      <h2>Dana Whitfield</h2>
+      <p>Governor of Ohio · Democrat · 3 years in office; the next general election is November 2030.</p>
+    </div></div>
+    <div class="body"><div style="display:flex;flex-direction:column;gap:14px">
+      <section class="panel"><header><div><div class="k">Your desk</div><h3>What needs a decision</h3></div><span class="count">3</span></header>
+        <div class="row"><div><span class="tag">Budget</span><b>The transportation package is short $240 million</b><p>The House will not move it without a funding source. Your line-item veto is a real option, not a gesture.</p></div><button class="key">Decide</button></div>
+        <div class="row"><div><span class="tag">Appointment</span><b>Health department still has no confirmed head</b><p>Eleven weeks vacant. The agency’s performance is falling and the press has noticed.</p></div><button class="key ghost">Nominate</button></div>
+        <div class="row"><div><span class="tag">Story</span><b>Teachers’ strike enters its third week</b><p>Both sides are waiting on you to call them in.</p></div><button class="key">Open the file</button></div>
+      </section>
+      <section class="panel"><header><div><div class="k">Responsibilities</div><h3>Running the state government</h3></div><button class="key ghost" style="padding:6px 10px">Executive</button></header>
+        <div class="row"><div><b>14 agencies</b><p>2 without a confirmed head · weakest: Transportation at 41/100.</p></div><button class="key ghost">Review</button></div>
+      </section>
+      <div class="spine">
+        <div class="step done"><b>State representative</b>2027–2029</div>
+        <div class="step"><b>Governor</b>In office</div>
+        <div class="step"><b>U.S. Senate</b>Next step</div>
+      </div>
+    </div>
+    <div class="rail">
+      <section class="panel"><header><h3>Who decides your quarter</h3></header>
+        <div class="person"><div class="pf"></div><div><b>Speaker Harlan Voss</b><small>R · sets the floor calendar</small><div class="meter"><i style="width:64%"></i></div><small>Allied — kept two promises</small></div></div>
+        <div class="person"><div class="pf"></div><div><b>Sen. Ruth Okafor</b><small>D · your strongest ally</small><div class="meter"><i style="width:78%"></i></div><small>Friendly — “you carried her bill”</small></div></div>
+      </section>
+      <section class="panel"><header><h3>In the papers</h3></header>
+        <div class="row" style="grid-template-columns:1fr"><div><b style="font:600 14px var(--serif)">Strike talks collapse as both sides dig in</b><p>The Capitol Ledger · Q2 2030</p></div></div>
+      </section>
+    </div></div>
+  </div><figcaption>Office — one desk, a career spine, the two people who actually decide the quarter</figcaption></figure>
+
+  <figure><div class="sheet"><div style="padding:16px 18px">
+    <div class="decision"><div class="k">Teachers’ strike · week three</div><h4>The district says it cannot pay; the union says it will not move</h4>
+      <p>Your education commissioner can convene both sides, or you can let the strike run and keep the budget intact.</p>
+      <div class="opts"><button class="key">Convene both sides</button><button class="key ghost">Let it run</button><button class="key ghost">Offer state mediation funds</button></div>
+      <div class="effect">Convening costs one schedule slot and your commissioner’s standing; it does not guarantee a settlement.</div>
+    </div>
+    <div class="paper"><div class="dateline">Case record · opened Q1 2030 · Ohio</div>
+      <h3>Teachers’ strike enters its third week</h3>
+      <p>Columbus schools closed for a ninth day as the district and the teachers’ union failed to agree on class size. The governor’s office has not commented.</p>
+      <p class="who">People and institutions — Dana Whitfield (you), Ruth Okafor (Senate), the Ohio Education Association, the Columbus district board.</p>
+    </div>
+  </div></div><figcaption>Stories — a decision printed like a document, with its cost stated before the choice</figcaption></figure>
+
+</div>
+</body></html>

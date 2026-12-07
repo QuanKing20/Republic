@@ -1,0 +1,859 @@
+{
+ "tag": "fold5",
+ "revision": "b58327a238da7261339698d8c37e1c0e75b4e5fb",
+ "expectRevision": null,
+ "seed": 21,
+ "portrait": -40,
+ "generated": "2026-12-07T07:36:45.065Z",
+ "scenes": {
+  "manifest": "assets/scenes/index.js",
+  "checked": 16,
+  "missing": [],
+  "altered": [],
+  "ok": [
+   "citizen-office",
+   "governor-office",
+   "legislative-office",
+   "president-office",
+   "campaign-hq",
+   "legislative-chamber",
+   "judicial-chamber",
+   "news-room",
+   "archives",
+   "national-atlas",
+   "economic-office",
+   "power-grid",
+   "drafting-room",
+   "law-library",
+   "house-office",
+   "senate-office"
+  ]
+ },
+ "roles": [
+  {
+   "id": "citizen",
+   "label": "Private citizen (natural start)"
+  },
+  {
+   "id": "organizer",
+   "label": "Community organizer (natural start)"
+  },
+  {
+   "id": "legislator",
+   "label": "State representative (natural start)"
+  },
+  {
+   "id": "senator",
+   "label": "State senator"
+  },
+  {
+   "id": "house",
+   "label": "U.S. Representative"
+  },
+  {
+   "id": "ussenate",
+   "label": "U.S. Senator"
+  },
+  {
+   "id": "governor",
+   "label": "Governor (controlled scenario)"
+  },
+  {
+   "id": "president",
+   "label": "President (controlled scenario)"
+  },
+  {
+   "id": "former",
+   "label": "Former officeholder (controlled scenario)"
+  }
+ ],
+ "captures": [
+  {
+   "role": "citizen",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 498,
+    "bottom": 535,
+    "aboveBar": true
+   },
+   "firstDecision": {
+    "label": "Collect: Collect ballot signatures",
+    "top": 498,
+    "bottom": 535,
+    "section": "path",
+    "aboveBar": true
+   },
+   "hash": "1b8375c4ab1e2b5981a7eb0753584bd8121f4f800b1d43445c3c7cabd05b9892"
+  },
+  {
+   "role": "citizen",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 502,
+    "bottom": 539,
+    "aboveBar": true
+   },
+   "firstDecision": {
+    "label": "Collect: Collect ballot signatures",
+    "top": 502,
+    "bottom": 539,
+    "section": "path",
+    "aboveBar": true
+   },
+   "hash": "68e233f0062a2588194aa83a7dddb5f98d60463d93659fe8421a9a44503a376e"
+  },
+  {
+   "role": "citizen",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Collect",
+    "top": 672,
+    "bottom": 725,
+    "aboveBar": true
+   },
+   "firstDecision": {
+    "label": "Collect: Collect ballot signatures",
+    "top": 672,
+    "bottom": 725,
+    "section": "path",
+    "aboveBar": true
+   },
+   "hash": "9b5196980aaefae60c379fcdd0f39e055145f5e36b3a3b9f6e82f51f8bfe0906"
+  },
+  {
+   "role": "organizer",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 498,
+    "bottom": 535,
+    "aboveBar": true
+   },
+   "firstDecision": {
+    "label": "Plan: Plan the next election",
+    "top": 498,
+    "bottom": 535,
+    "section": "path",
+    "aboveBar": true
+   },
+   "hash": "b33f4bb321f0e4793d5da663bc3dbc6053d56ff51bcbdf65e6d0fd3bdca3ff4b"
+  },
+  {
+   "role": "organizer",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 502,
+    "bottom": 539,
+    "aboveBar": true
+   },
+   "firstDecision": {
+    "label": "Plan: Plan the next election",
+    "top": 502,
+    "bottom": 539,
+    "section": "path",
+    "aboveBar": true
+   },
+   "hash": "cfbb2186da5713ac3562bf75cf161d8c31385027e8556315fdbc9346ac2f29d9"
+  },
+  {
+   "role": "organizer",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": {
+    "label": "Plan",
+    "top": 672,
+    "bottom": 725,
+    "aboveBar": true
+   },
+   "firstDecision": {
+    "label": "Plan: Plan the next election",
+    "top": 672,
+    "bottom": 725,
+    "section": "path",
+    "aboveBar": true
+   },
+   "hash": "5e1c358d48f425733f508ede5c3b8649c1fcc84dfa37cc425512dcc085866eea"
+  },
+  {
+   "role": "legislator",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 8,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Vote Yea",
+    "top": 599,
+    "bottom": 636,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "f368d046321fed7ad5cecd3d3768d6071963fde9fae2f9492587b7c35b67ad51"
+  },
+  {
+   "role": "legislator",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 8,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Vote Yea",
+    "top": 583,
+    "bottom": 620,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "1a239a8338b90e26a8e0a7e1ea6d2d0a7150bf9fa28110667b2bc20d89c7f882"
+  },
+  {
+   "role": "legislator",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 8,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Vote Yea",
+    "top": 784,
+    "bottom": 836,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "8307f13bc0202aff151772076a919897b5054f0e6beac5f399114ef194cec86e"
+  },
+  {
+   "role": "senator",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Vote Yea",
+    "top": 599,
+    "bottom": 636,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "ece6e49bdfab36a1201bd00677937897861ba2d6b17536db284542954d36f644"
+  },
+  {
+   "role": "senator",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Vote Yea",
+    "top": 583,
+    "bottom": 620,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "5672376670ea30e667581d1ded0154125c9d3abfc90663fcc922dd2e085c4852"
+  },
+  {
+   "role": "senator",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Vote Yea",
+    "top": 784,
+    "bottom": 836,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "be4bde52d0c830607e531d9e5050ad6d3c43df98e3664a221b480f5247b65734"
+  },
+  {
+   "role": "house",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Your election",
+    "top": 400,
+    "bottom": 437,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "f930e2366bb812da103971d16566c7910383e915475610010b093ec4c36ce9d8"
+  },
+  {
+   "role": "house",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Your election",
+    "top": 404,
+    "bottom": 441,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "7dc5bacead2b54e404262787db02e6bc1ad6168753a003a60aae3ffa4baa2972"
+  },
+  {
+   "role": "house",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Your election",
+    "top": 540,
+    "bottom": 593,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "0cc34b96114a335f7743138c2e3e0af67cb5a0553f89fb02c6227054a4b8915e"
+  },
+  {
+   "role": "ussenate",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 462,
+    "bottom": 499,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "6e77955f892dbc6bf00e862b5a07963b80519b146a673d5da74fc10893a40c45"
+  },
+  {
+   "role": "ussenate",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 466,
+    "bottom": 503,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "7ed19a1d124947c20bfbda7c8d10ca0bc6fb7c3d41fb6a3652ef76c22684a4c5"
+  },
+  {
+   "role": "ussenate",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 625,
+    "bottom": 678,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "dab083181f31e0b1d0c4becde3dddcaad8ae6ae23ec8c6f950bf5d7a981e4f9d"
+  },
+  {
+   "role": "governor",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 462,
+    "bottom": 499,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "89b46c02f408d0fd9d8e624f8c27cf0512cbc873147def351fe54ec49cdabfe8"
+  },
+  {
+   "role": "governor",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 466,
+    "bottom": 503,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "f972da5ebc72af9f9ff153fe305ca1c3cedcea253bf907fddca6d52f607a4948"
+  },
+  {
+   "role": "governor",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 625,
+    "bottom": 678,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "eefa1d3a481980296039db173e84354eb47f96dce4207861a2c3dc5570fa4e28"
+  },
+  {
+   "role": "president",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 462,
+    "bottom": 499,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "f32d796490fd04814cda546f5688a432dc5d66d84945e5d5f6253abc4f44484a"
+  },
+  {
+   "role": "president",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 466,
+    "bottom": 503,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "124e66b6618cee8495a823475aa7bb1f3f10143daba030b0f3095ed70fda82c1"
+  },
+  {
+   "role": "president",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 6,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Read briefing",
+    "top": 625,
+    "bottom": 678,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "176327f60a533e58fa20821915a2f837ff81b41a911448e47371b7fc4ab9df72"
+  },
+  {
+   "role": "former",
+   "view": "desktop",
+   "viewport": "1440x900",
+   "scrollWidth": 1440,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Review decision",
+    "top": 492,
+    "bottom": 529,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "c87442df4ecb05b949c49f3420123150adee4c4d6f05ae7bb7f5387234811c94"
+  },
+  {
+   "role": "former",
+   "view": "wide-1920",
+   "viewport": "1920x1080",
+   "scrollWidth": 1920,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 172,
+    "h": 206.4,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Review decision",
+    "top": 496,
+    "bottom": 533,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "1b83a4d90cd9afe5cf1e11b95b225a7959c8fc7b05e8a3ded11a35975432a4b4"
+  },
+  {
+   "role": "former",
+   "view": "wide-2560",
+   "viewport": "2560x1440",
+   "scrollWidth": 2560,
+   "overflowX": false,
+   "images": 3,
+   "broken": [],
+   "portraitPixels": {
+    "mean": 71.2,
+    "sd": 30.4,
+    "opaque": 100
+   },
+   "portrait": {
+    "w": 229.3,
+    "h": 275.1,
+    "src": "cast295b.webp"
+   },
+   "careerAction": null,
+   "firstDecision": {
+    "label": "Review decision",
+    "top": 665,
+    "bottom": 718,
+    "section": "desk",
+    "aboveBar": true
+   },
+   "hash": "18ba633675ffcd584696f3ce4497b9c14215a185088f0389d7bf329dc4108591"
+  }
+ ],
+ "errors": []
+}

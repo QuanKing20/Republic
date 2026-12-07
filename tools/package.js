@@ -9,5 +9,15 @@ if (fs.existsSync(path.join(root, "assets"))) fs.cpSync(path.join(root, "assets"
 fs.writeFileSync(path.join(out, "HOW_TO_PLAY.txt"), "Republic: Political Sandbox\n\nDouble-click index.html to play. It works offline in any modern browser. Your career saves in the browser on this computer.\n");
 const html = fs.readFileSync(path.join(out, "index.html"), "utf8"), missing = [...html.matchAll(/(?:src|href)="((?:src|assets)\/[^"]+)"/g)].map(m => m[1]).filter(f => !fs.existsSync(path.join(out, f)));
 if (missing.length) { console.error("missing files:", missing); process.exit(1); }
-try { cp.execSync("zip -qr Republic.zip Republic", { cwd: path.join(root, "dist") }); console.log("dist/Republic.zip"); } catch (e) { console.log("(zip not installed; copy the dist/Republic folder instead)"); }
+// A player double-clicks the archive, so the build must produce one on the platform it
+// is built on: Windows has no `zip`, but its tar.exe writes a real ZIP with -a.
+const archive = process.platform === "win32"
+  ? ["tar.exe", ["-a", "-cf", "Republic.zip", "Republic"]]
+  : ["zip", ["-qr", "Republic.zip", "Republic"]];
+try {
+  cp.execFileSync(archive[0], archive[1], { cwd: path.join(root, "dist"), stdio: "ignore" });
+  console.log("dist/Republic.zip");
+} catch (e) {
+  console.log("(archive tool unavailable; copy the dist/Republic folder instead)");
+}
 console.log("playable build in dist/Republic (" + fs.readdirSync(path.join(out, "src")).length + " source files)");
