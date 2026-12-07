@@ -26,7 +26,6 @@ const STRATEGIES = {
     quarter(b, i) {
       b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
       const s = b.state(); if (s.off >= 0 && i % 3 === 0) { const [t, x] = BILLS[(i + b.cfg.sd) % BILLS.length]; b.file(x, t); }
-      if (i % 4 === 3) b.call("age", "G.me.age0=Math.max(G.me.age0||0,0)");
       if (s.cap > 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
       if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
       if (!s.camp && i % 4 === 1) b.climb();
@@ -40,7 +39,7 @@ const STRATEGIES = {
         for(const bl of mine){if((bl.cos||[]).length>=2)continue;const c=cosCands(bl).filter(x=>x.ok);const x=c.find(y=>y.x)||c[0];if(x&&G.cap>=1)cosAsk(bl.id,x.m.id)}
         if(!(G.me.al&&G.me.al.mt)){const c=mtCands()[0];if(c&&G.cap>=1)mtAsk(c.m.id)}else if(G.cap>=1)mtMeet();
         if(G.cap>=2&&typeof wrRound=="function"&&G.n.q%2==0)wrRound();
-        if(G.cap>=2){const o=G.bills.find(x=>x.sp.id&&x.sp.id!=0&&!x.req&&["committee","calendar"].includes(x.st)&&pch()==x.ch&&!(x.cos||[]).includes(0)&&who(x.sp.id)&&who(x.sp.id).p==G.me.p);if(o&&(i%4==0))cosJoin(o.id)}
+        if(G.cap>=2){const o=G.bills.find(x=>x.sp.id&&x.sp.id!=0&&!x.req&&["committee","calendar"].includes(x.st)&&pch()==x.ch&&!(x.cos||[]).includes(0)&&who(x.sp.id)&&who(x.sp.id).p==G.me.p);if(o&&(${i}%4==0))cosJoin(o.id)}
       }catch(e){throw e}})()`);
       if (s.cap > 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
       if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
