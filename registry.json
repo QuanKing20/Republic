@@ -1,0 +1,304 @@
+{
+ "version": 1,
+ "rev": 11,
+ "chain": 1,
+ "head": "0ff1024f019d351853ad",
+ "developers": {
+  "chatgpt": {
+   "role": "integration",
+   "integrator": true,
+   "reviewer": true,
+   "branches": [
+    "chatgpt/*"
+   ]
+  },
+  "claude1": {
+   "role": "simulation",
+   "branches": [
+    "claude/eloquent-*",
+    "claude/coordination-*"
+   ]
+  },
+  "claude2": {
+   "role": "independent QA",
+   "reviewer": true,
+   "branches": [
+    "claude/elegant-*"
+   ]
+  },
+  "freebuff": {
+   "role": "visual design",
+   "branches": [
+    "freebuff/*"
+   ]
+  }
+ },
+ "tasks": {
+  "INT-145": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [
+    {
+     "id": "b1-1796675550661",
+     "text": "Hold for exact hosted acceptance, visual review, and the owner's Windows release decision.",
+     "since": "2026-12-07T20:32:30.661Z"
+    }
+   ],
+   "deps": [],
+   "files": [
+    "docs/MASTER-AUDIT-IMPLEMENTATION.md",
+    "docs/VISUAL-QA.md"
+   ],
+   "systems": [],
+   "acceptance": [
+    "Record exact regression, deep and integrated results",
+    "Keep the Windows save/reopen check and owner authorization explicit"
+   ],
+   "owner": "chatgpt",
+   "lease": {
+    "owner": "chatgpt",
+    "since": "2026-12-07T20:32:30.660Z",
+    "expires": "2026-12-08T20:32:30.660Z",
+    "renewals": 0
+   },
+   "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+   "branch": "chatgpt/staging-reconcile-dec7",
+   "lastVerified": "2026-12-07T20:32:30.660Z",
+   "id": "INT-145",
+   "kind": "integration",
+   "priority": "P0",
+   "title": "Record exact combined acceptance for Republic",
+   "pr": 145,
+   "releaseBlocker": true,
+   "status": "blocked",
+   "resumeTo": "claimed"
+  },
+  "COORD-REV": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "docs/COORDINATION.md",
+    "docs/COORDINATION-ACCEPTANCE.md",
+    "docs/COORDINATION-WINDOWS-SETUP.md"
+   ],
+   "systems": [],
+   "acceptance": [
+    "Use the advisory registry and revision-pinned documents",
+    "Review hosted integration in the existing workflow before enabling write permissions"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": "b1f22e54572b97ae56f700a672db2e3ca1871d47",
+   "branch": "claude/coordination-candidate-dec7",
+   "lastVerified": null,
+   "id": "COORD-REV",
+   "kind": "infra",
+   "priority": "P1",
+   "title": "Verify the shared coordination rollout",
+   "status": "ready"
+  },
+  "VIS-AUD": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "docs/VISUAL-QA.md"
+   ],
+   "systems": [],
+   "acceptance": [
+    "Review unresolved unpainted text using the same 44-view audit",
+    "Preserve measured contrast, clipping, approved art and desktop reflow"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+   "branch": "chatgpt/staging-reconcile-dec7",
+   "lastVerified": null,
+   "id": "VIS-AUD",
+   "kind": "qa",
+   "priority": "P1",
+   "title": "Triages for unpainted text in the visual inspection",
+   "pr": 145,
+   "status": "ready"
+  },
+  "WIN-ACC": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "docs/MASTER-AUDIT-IMPLEMENTATION.md"
+   ],
+   "systems": [],
+   "acceptance": [
+    "Open the revision-identified Windows ZIP",
+    "Create a career, save, close, load and record the owner release decision"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+   "branch": "chatgpt/staging-reconcile-dec7",
+   "lastVerified": null,
+   "id": "WIN-ACC",
+   "kind": "qa",
+   "priority": "P0",
+   "title": "Owner Windows package play and save verification",
+   "pr": 145,
+   "releaseBlocker": true,
+   "status": "ready"
+  }
+ },
+ "events": [
+  {
+   "id": "created:INT-145:once",
+   "at": "2026-12-07T20:32:30.658Z",
+   "type": "created",
+   "task": "INT-145",
+   "actor": "chatgpt",
+   "data": {
+    "kind": "integration",
+    "priority": "P0"
+   },
+   "h": "82ef9f37810da6fcb801"
+  },
+  {
+   "id": "transition:INT-145:queued>ready",
+   "at": "2026-12-07T20:32:30.659Z",
+   "type": "transition",
+   "task": "INT-145",
+   "actor": "chatgpt",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   },
+   "h": "8476925eed83d1ce8ed3"
+  },
+  {
+   "id": "claimed:INT-145:chatgpt",
+   "at": "2026-12-07T20:32:30.660Z",
+   "type": "claimed",
+   "task": "INT-145",
+   "actor": "chatgpt",
+   "data": {
+    "expires": "2026-12-08T20:32:30.660Z",
+    "overlapAck": []
+   },
+   "h": "6b716f70b1a44e85565f"
+  },
+  {
+   "id": "blocker:INT-145:chatgpt",
+   "at": "2026-12-07T20:32:30.661Z",
+   "type": "blocker-added",
+   "task": "INT-145",
+   "actor": "chatgpt",
+   "data": {
+    "text": "Hold for exact hosted acceptance, visual review, and the owner's Windows release decision."
+   },
+   "h": "65d775bf16940d2cb0ec"
+  },
+  {
+   "id": "transition:INT-145:claimed>blocked",
+   "at": "2026-12-07T20:32:30.661Z",
+   "type": "transition",
+   "task": "INT-145",
+   "actor": "chatgpt",
+   "data": {
+    "from": "claimed",
+    "to": "blocked"
+   },
+   "h": "e5fd4dee83d832a00b40"
+  },
+  {
+   "id": "created:COORD-REV:once",
+   "at": "2026-12-07T20:32:30.662Z",
+   "type": "created",
+   "task": "COORD-REV",
+   "actor": "chatgpt",
+   "data": {
+    "kind": "infra",
+    "priority": "P1"
+   },
+   "h": "a8bc50c7332c9a5dd39a"
+  },
+  {
+   "id": "transition:COORD-REV:queued>ready",
+   "at": "2026-12-07T20:32:30.663Z",
+   "type": "transition",
+   "task": "COORD-REV",
+   "actor": "chatgpt",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   },
+   "h": "a68fac9a7a6bfd22b332"
+  },
+  {
+   "id": "created:VIS-AUD:once",
+   "at": "2026-12-07T20:32:30.664Z",
+   "type": "created",
+   "task": "VIS-AUD",
+   "actor": "chatgpt",
+   "data": {
+    "kind": "qa",
+    "priority": "P1"
+   },
+   "h": "f4a4189ce437244c6611"
+  },
+  {
+   "id": "transition:VIS-AUD:queued>ready",
+   "at": "2026-12-07T20:32:30.665Z",
+   "type": "transition",
+   "task": "VIS-AUD",
+   "actor": "chatgpt",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   },
+   "h": "066365b3b4b123bed64b"
+  },
+  {
+   "id": "created:WIN-ACC:once",
+   "at": "2026-12-07T20:32:30.666Z",
+   "type": "created",
+   "task": "WIN-ACC",
+   "actor": "chatgpt",
+   "data": {
+    "kind": "qa",
+    "priority": "P0"
+   },
+   "h": "c7f0299f07f67d4d11bf"
+  },
+  {
+   "id": "transition:WIN-ACC:queued>ready",
+   "at": "2026-12-07T20:32:30.667Z",
+   "type": "transition",
+   "task": "WIN-ACC",
+   "actor": "chatgpt",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   },
+   "h": "0ff1024f019d351853ad"
+  }
+ ],
+ "requiredChecks": {
+  "tests": [
+   "Regression shard 1/4",
+   "Regression shard 2/4",
+   "Regression shard 3/4",
+   "Regression shard 4/4"
+  ],
+  "hosted": [
+   "integrated-simulation",
+   "deep"
+  ],
+  "browser": [
+   "visual-atlas",
+   "real-interface",
+   "integrated-browser"
+  ]
+ }
+}
