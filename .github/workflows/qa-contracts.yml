@@ -1,0 +1,55 @@
+name: qa-contracts
+# Semantic interaction contracts in a real browser (issue #53). Free public runner, no paid service. The job FAILS when the browser, a report or an asset is missing, when a
+# contract is red/blocked/unrun, or (with "mutants") when an injected defect is not noticed. It never approves a visual change: baselines are updated only by a person, locally.
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'index.html'
+      - 'assets/**'
+      - 'tools/qa/contracts/**'
+      - '.github/workflows/qa-contracts.yml'
+  workflow_dispatch:
+    inputs:
+      mutants:
+        description: "Also run the mutation proof (every injected defect must be noticed; about 15 minutes)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: qa-contracts-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install test tools (nothing is added to package.json)
+        run: npm install --no-save --no-audit --no-fund playwright@1.63 fast-check@4
+      - name: Install the browser (a missing browser fails the gate; it is never skipped)
+        run: npx playwright install --with-deps chromium
+      - name: Contracts and gate
+        env:
+          QA_WORKERS: 2
+        run: node tools/qa/qa.js contracts --out=qa-contracts ${{ github.event_name == 'workflow_dispatch' && inputs.mutants && '--mutants' || '' }}
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f qa-contracts/REPORT.md ]; then head -c 60000 qa-contracts/REPORT.md >> "$GITHUB_STEP_SUMMARY"; else echo "No contract report was written - the gate failed before any contract ran." >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-contracts
+          path: |
+            qa-contracts/REPORT.md
+            qa-contracts/ledger.json
+            qa-contracts/mutation/mutation.json
+            qa-contracts/artifacts/**
+          if-no-files-found: error
+          retention-days: 14

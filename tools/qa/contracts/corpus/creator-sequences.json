@@ -1,0 +1,11 @@
+{
+  "note": "Regression corpus for the model-based creator sequences (issue #53), written for the portrait-first creator of PR #52. Every entry is a command sequence that exposed a defect, or a hand-written path that must stay green. Entries are replayed before any random exploration. Never delete an entry because it is red: red means the defect is still in the game. Commands: [page,+1|-1] [pick,k] [continue] [back] [rail,n] [name,text] [suggest] [age,v] [begin]",
+  "sequences": [
+    { "id": "SEQ-101", "found": "hand-written: the portrait gate - stepper and Continue stay locked until a portrait is picked", "commands": [["rail", 1], ["rail", 3], ["pick", 2], ["continue"]] },
+    { "id": "SEQ-102", "found": "hand-written: the choice survives paging forward, back, and a visit to the identity step", "commands": [["pick", 5], ["page", 1], ["page", 1], ["page", -1], ["continue"], ["back"], ["page", -1]] },
+    { "id": "SEQ-103", "found": "hand-written: the name gate - Beliefs and later stay locked until a name exists", "commands": [["pick", 0], ["continue"], ["rail", 3], ["name", "   "], ["rail", 4], ["name", "Ada Lovelace"], ["rail", 5]] },
+    { "id": "SEQ-104", "found": "hand-written: age changes keep the person and move the age stage", "commands": [["pick", 7], ["continue"], ["age", 70], ["age", 25], ["age", 62], ["back"], ["continue"]] },
+    { "id": "SEQ-105", "found": "hand-written: markup in the name is shown as text and the career begins with the same face", "commands": [["page", 1], ["pick", 3], ["continue"], ["name", "<b>x</b> Q"], ["age", 55], ["begin"]] },
+    { "id": "SEQ-106", "found": "hand-written: last page, last portrait", "commands": [["page", 1], ["page", 1], ["page", 1], ["page", 1], ["page", 1], ["page", 1], ["page", 1], ["page", 1], ["pick", 3], ["continue"], ["suggest"], ["begin"]] }
+  ]
+}

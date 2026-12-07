@@ -1,0 +1,9 @@
+{
+  "note": "Regression corpus for the model-based creator sequences (issue #53). Every entry is a command sequence that once exposed a defect, or a hand-written path that must stay green. Entries are replayed before any random exploration. Never delete an entry because it is red: red means the defect is still in the game.",
+  "sequences": [
+    { "id": "SEQ-001", "found": "CR-030 / PR #52 head: a face picked under one presentation stays after switching to the other", "commands": [["presentation", 2], ["next"], ["pick", 1], ["back"], ["presentation", 0], ["next"]] },
+    { "id": "SEQ-002", "found": "PR #52 defect branch: Neutral shows faces of another presentation", "commands": [["presentation", 1], ["next"], ["skin", 0], ["skin", 7]] },
+    { "id": "SEQ-003", "found": "hand-written: reset forgets an explicit pick and later filters still apply", "commands": [["presentation", 2], ["next"], ["pick", 3], ["reset"], ["skin", 0], ["skin", 7]] },
+    { "id": "SEQ-004", "found": "hand-written: randomize after a pick, then begin the career", "commands": [["presentation", 0], ["next"], ["pick", 2], ["randomize"], ["randomize"], ["begin"]] }
+  ]
+}

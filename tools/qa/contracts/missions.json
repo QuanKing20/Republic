@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "about": "Coverage missions for the local vision playtester (the worker itself belongs to ChatGPT; this file is only the contract). A mission names an area of the game that has no verified contract yet, what the worker must try, and what counts as evidence. Missions are scored by missions.js, never by number of actions.",
+  "rules": [
+    "Before every action the worker writes what it expects to see; after it, what it saw. A step with no expectation, or no before and after screenshot, scores nothing.",
+    "A step that leaves the page unchanged twice in a row ends the mission as 'stuck'; the worker must report the control and move to the next mission, not retry.",
+    "Open nested panels, dialogs, tabs and forms before leaving them; type into every field with ordinary, empty, long and markup-like text; use the keyboard (Tab, Enter, Escape, arrows) for every control it opens by mouse.",
+    "Any visible oddity (clipped text, overlap, broken image, a button that does nothing, wording that contradicts the screen) is reported with its screenshot even when no contract covers it.",
+    "The worker never edits game state or storage to reach a screen. A screen it cannot reach by play is reported as blocked, with the last step taken."
+  ],
+  "missions": [
+    { "id": "M-001", "area": "creator", "goal": "Create a career with a portrait from page 3 of the gallery, a name with an apostrophe and a markup character, age 66, then begin. Check the face on the first game screen matches the preview.", "needs": ["gallery:page", "identity:name", "identity:age", "creator:begin-career"], "covered_by": ["CR-203", "CR-211", "CR-220", "CR-250"] },
+    { "id": "M-002", "area": "creator", "goal": "Walk every step of the creator with the keyboard only, including backing up through the stepper and changing an earlier choice; report any choice that is forgotten.", "needs": ["creator:stepper", "keyboard"], "covered_by": ["CR-212", "CR-230", "CR-231"] },
+    { "id": "M-003", "area": "menu", "goal": "Use every main-menu entry in a running career (Resume, Save game, Load career, Settings, New career, Save and quit) and come back; the career must be unchanged.", "needs": ["menu:*"], "covered_by": ["CR-400", "CR-401", "CR-402", "CR-403", "CR-404"] },
+    { "id": "M-004", "area": "save", "goal": "Save to each slot, advance a quarter, load each slot, and compare date, office and face with what the slot card promised.", "needs": ["save:slot", "load:slot"], "covered_by": ["CR-405"] },
+    { "id": "M-005", "area": "constituency", "goal": "Start a career in a safe, a competitive and an uphill seat for each party; read how the creator describes the seat and the first poll.", "needs": ["constituency:seat"], "covered_by": ["CR-325"] },
+    { "id": "M-101", "area": "office", "goal": "Open every tab of the first screen after starting, open every nested dialog each tab offers, and close each with Escape.", "needs": ["tab:*", "dialog:*"], "covered_by": [] },
+    { "id": "M-102", "area": "legislation", "goal": "Draft a bill with the form (title, text, chamber), analyse it, change one word, and confirm the analysis becomes stale; file it only after reading the report.", "needs": ["drafting:*"], "covered_by": [] },
+    { "id": "M-103", "area": "campaign", "goal": "Declare for the next office, buy each campaign activity once, and compare the money shown before and after with the activity's price.", "needs": ["campaign:*"], "covered_by": [] },
+    { "id": "M-104", "area": "inbox", "goal": "Answer each inbox decision with a different option across three careers; report options that change nothing or contradict their description.", "needs": ["inbox:*"], "covered_by": [] },
+    { "id": "M-105", "area": "settings", "goal": "Change every setting, reload the page, and check each persisted; check text size and contrast on three screens.", "needs": ["settings:*"], "covered_by": [] }
+  ],
+  "report_schema": {
+    "mission": "M-nnn",
+    "status": "verified | failed | blocked | stuck | untried",
+    "steps": [{ "n": 1, "control": "visible label or aria-label", "expect": "text written before acting", "saw": "text written after acting", "before": "screenshot path", "after": "screenshot path", "matched": true }],
+    "findings": [{ "what": "one sentence", "screenshot": "path" }]
+  }
+}
