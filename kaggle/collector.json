@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-07T07:49:24.724389+00:00",
+  "observedAt": "2026-12-07T07:59:30.286991+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -135,9 +135,49 @@
     }
   },
   "discovery": {
-    "kernels": "unavailable",
+    "kernels": "available",
     "tasks": "available"
   },
-  "discoveredKernels": {},
+  "discoveredKernels": {
+    "republic-office-art-pilot": {
+      "status": "complete",
+      "report": {
+        "reportSha256": "ea65b8d6a8a4a483e4f1207d73f917ef71435c56f6768bf1b23d59156d602feb",
+        "state": "complete",
+        "schema": 2,
+        "gpuCount": 2,
+        "candidates": 4,
+        "uniqueHashes": 4,
+        "totalWallSeconds": 149.173,
+        "perImageMedianSeconds": 17.869,
+        "width": 1152,
+        "height": 640,
+        "steps": 24,
+        "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+        "toolSha256": "c7172166e45e22d12633c11b46734bc0077f8e56e9cd9d93804fca3313211c14",
+        "kind": "kaggle-office-art-pilot"
+      }
+    },
+    "republic-sdxl-pilot": {
+      "status": "complete",
+      "report": {
+        "reportSha256": "1654fc5cb7e4ddd15901a7282626aac4bfd8bf945a2059d5ad6a55d724fc0d3e",
+        "state": "complete",
+        "schema": 1,
+        "gpuCount": 2,
+        "baselineImages": 6,
+        "identityImages": 27,
+        "totalWallSeconds": 377.726,
+        "perImageMedianSeconds": 14.412,
+        "aggregatePortraitsPerHour": 468.34,
+        "width": 768,
+        "height": 960,
+        "steps": 20,
+        "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
+        "toolSha256": "4ed4b441c8f1b1557b2b2e7b2b87f8891f3cb5c1b4593957827e98adb6bd5a58",
+        "kind": "kaggle-sdxl-pilot"
+      }
+    }
+  },
   "discoveredTasks": {}
 }
