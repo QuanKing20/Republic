@@ -1,8 +1,8 @@
 {
  "version": 1,
- "rev": 66,
+ "rev": 67,
  "chain": 1,
- "head": "8471d687142aed5b53c9",
+ "head": "37ef0c3738b33cd30265",
  "developers": {
   "chatgpt": {
    "role": "integration",
@@ -465,6 +465,16 @@
      "runId": "146955341564",
      "at": "2026-12-07T20:39:20.000Z",
      "by": "github"
+    },
+    {
+     "kind": "security",
+     "result": "fail",
+     "revision": "5bc628c9502ea5d3fae866ac0a0cc1fb6c80a234",
+     "check": "repository-wide history scan",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47913369712",
+     "runId": "47913369712",
+     "at": "2026-12-07T20:42:42.328Z",
+     "by": "chatgpt"
     }
    ],
    "reviews": [],
@@ -1406,6 +1416,19 @@
     "revision": "5bc628c9502e"
    },
    "h": "8471d687142aed5b53c9"
+  },
+  {
+   "id": "evidence:INT-145:2b7d4a494187ed5d12dec64d96ec03a4dc7cbff3626af5864d32114005f7d32c",
+   "at": "2026-12-07T20:42:42.328Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "chatgpt",
+   "data": {
+    "kind": "security",
+    "result": "fail",
+    "revision": "5bc628c9502e"
+   },
+   "h": "37ef0c3738b33cd30265"
   }
  ],
  "requiredChecks": {
