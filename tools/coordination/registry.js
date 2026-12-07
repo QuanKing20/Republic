@@ -4,8 +4,8 @@
 //   Ownership is a lease, not a fact: an expired lease is reported and noticed, never silently reassigned (takeover needs an expired lease, a grace period and
 //   a notice that went out first), because an unresponsive developer is not an absent one.
 const fs = require("node:fs"), path = require("node:path");
-const S = require("./schema"), G = require("./gates"), { filesOverlap } = require("./graph");
-const HOUR = 3600e3, DEFAULTS = { requireAuthority: true, signalGapMs: 5 * 60e3, leaseMs: 24 * HOUR, graceMs: 48 * HOUR, noticeMs: 24 * HOUR, wip: 3, maxEvents: 5000 };
+const S = require("./schema"), G = require("./gates"), I = require("./integrity"), { filesOverlap } = require("./graph");
+const HOUR = 3600e3, DEFAULTS = { requireAuthority: true, signalGapMs: 5 * 60e3, leaseMs: 24 * HOUR, graceMs: 48 * HOUR, noticeMs: 24 * HOUR, wip: 3, maxEvents: 5000, clockSkewMs: 5 * 60e3, deliveryTtlMs: 10 * 60e3, maxDeliveries: 500 };
 class CoordError extends Error { constructor(code, message, details) { super(message); this.name = "CoordError"; this.code = code; this.details = details || null; } }
 const fail = (code, msg, d) => { throw new CoordError(code, msg, d); };
 const ms = t => { const v = typeof t === "number" ? t : Date.parse(t); if (!Number.isFinite(v)) fail("BAD_TIME", "time must be an ISO string or milliseconds"); return v; };
@@ -19,7 +19,7 @@ class Registry {
     // Where this copy came from. Only a store that just read the shared remote sets kind "remote"; a file on disk is "local" and cannot accept work.
     this.authority = opts.authority || { kind: "local" };
   }
-  static empty(developers = {}, opts) { return new Registry({ version: 1, rev: 0, developers, tasks: {}, events: [] }, opts); }
+  static empty(developers = {}, opts) { return new Registry({ version: 1, rev: 0, chain: 1, head: "", developers, tasks: {}, events: [] }, opts); }
   static parse(text, opts) { let d; try { d = JSON.parse(text); } catch (e) { fail("MALFORMED", "registry is not valid JSON: " + e.message); } return new Registry(d, opts); }
   static load(file, opts) { return Registry.parse(fs.readFileSync(file, "utf8"), opts); }
   toJSON() { return this.d; }
@@ -29,9 +29,13 @@ class Registry {
   task(id) { const t = this.d.tasks[id]; if (!t) fail("NO_TASK", `no task ${id}`); return t; }
   dev(id) { if (!this.d.developers[id]) fail("NO_DEVELOPER", `${id} is not a registered developer`); return this.d.developers[id]; }
   seen(id) { if (!this._seen) this._seen = new Set(this.d.events.map(e => e.id)); return this._seen.has(id); }
+  _clockOk(now) { const last = this.d.events[this.d.events.length - 1]; if (now === undefined || !last || this.cfg.clockSkewMs == null) return; const t = iso(now); if (Date.parse(t) < Date.parse(last.at) - this.cfg.clockSkewMs) fail("CLOCK_BACKWARDS", `time ${t} is more than ${Math.round(this.cfg.clockSkewMs / 60e3)} min before the last recorded event (${last.at}); the event log only moves forward`); }
   _emit(id, type, task, actor, now, data) {
-    this.d.events.push({ id, at: iso(now), type, task: task || null, actor: actor || null, data: data || {} }); this._seen && this._seen.add(id);
-    if (this.d.events.length > this.cfg.maxEvents) { const drop = this.d.events.splice(0, this.d.events.length - this.cfg.maxEvents); this.d.dropped = (this.d.dropped || 0) + drop.length; if (this._seen) for (const e of drop) this._seen.delete(e.id); }
+    const e = { id, at: iso(now), type, task: task || null, actor: actor || null, data: data || {} }, last = this.d.events[this.d.events.length - 1];
+    if (last && this.cfg.clockSkewMs != null && Date.parse(e.at) < Date.parse(last.at) - this.cfg.clockSkewMs) fail("CLOCK_BACKWARDS", `time ${e.at} is more than ${Math.round(this.cfg.clockSkewMs / 60e3)} min before the last recorded event (${last.at}); the event log only moves forward`);
+    if (this.d.chain === 1) { e.h = I.link(last ? last.h : this.d.anchor || "", e); this.d.head = e.h; }
+    this.d.events.push(e); this._seen && this._seen.add(id);
+    if (this.d.events.length > this.cfg.maxEvents) { const drop = this.d.events.splice(0, this.d.events.length - this.cfg.maxEvents); this.d.dropped = (this.d.dropped || 0) + drop.length; if (this.d.chain === 1) this.d.anchor = drop[drop.length - 1].h; if (this._seen) for (const x of drop) this._seen.delete(x.id); }
     this.d.rev++;
   }
   _eid(type, task, now, key) { return `${type}:${task}:${key || ms(now)}`; }
@@ -110,6 +114,7 @@ class Registry {
     if (from === to) return { duplicate: true, task: t };
     if (!S.TRANSITIONS[from].includes(to)) fail("BAD_TRANSITION", `${from} -> ${to} is not allowed (allowed: ${S.TRANSITIONS[from].join(", ") || "none"})`);
     this.dev(actor);
+    if (to === "claimed") fail("USE_CLAIM", `${id}: a task becomes claimed only through claim(), which takes the lease, the work-in-progress limit and the file-overlap check`);
     if (to !== "queued" && !(t.acceptance || []).length) fail("NO_ACCEPTANCE", `${id} has no acceptance criteria; add at least one before it leaves queued`);
     if (["claimed", "active", "testing"].includes(from) || ["active", "testing"].includes(to)) { if (!t.lease || t.owner !== actor) { if (!(to === "blocked" && o.anyone)) fail("NOT_OWNER", `${actor} does not hold ${id}`); } }
     if (["claimed", "active", "testing"].includes(to) && this.leaseState(t, n) === "expired" && t.owner === actor) fail("LEASE_EXPIRED", `renew the lease on ${id} first`);
@@ -120,7 +125,7 @@ class Registry {
     if (to === "review-ready") { const g = G.testingGate(this.d, t); if (!g.ok) fail("EVIDENCE_MISSING", g.problems[0], g.problems); }
     if (to === "integration-ready") { const ap = G.approvals(t); if (ap.approve.length < G.reviewsNeeded(t)) fail("REVIEW_MISSING", `needs ${G.reviewsNeeded(t)} independent approval(s) at this revision, has ${ap.approve.length}`); if (ap.changes.length) fail("CHANGES_REQUESTED", `changes requested by ${ap.changes.join(", ")}`); const g = G.testingGate(this.d, t); if (!g.ok) fail("EVIDENCE_MISSING", g.problems[0], g.problems); }
     if (to === "accepted" && this.cfg.requireAuthority && !(this.authority && this.authority.kind === "remote")) fail("NOT_AUTHORITATIVE", `acceptance is recorded only against the shared registry; this copy is "${this.authority && this.authority.kind}"`);
-    if (to === "accepted") { const g = G.acceptGate(this.d, t); if (!g.ok) fail("GATE_FAILED", g.problems[0], g.problems); if (actor === t.owner) fail("SELF_ACCEPT", "the owner cannot accept their own task"); t.consolidated = t.consolidated === undefined ? false : t.consolidated; t.lease = null; }
+    if (to === "accepted") { const g = G.acceptGate(this.d, t); if (!g.ok) fail("GATE_FAILED", g.problems[0], g.problems); if (actor === t.owner) fail("SELF_ACCEPT", "the owner cannot accept their own task"); if (this.dev(actor).role !== "integrator") fail("ROLE", `only an integrator can record acceptance; ${actor} is a ${this.dev(actor).role}`); t.consolidated = t.consolidated === undefined ? false : t.consolidated; t.lease = null; }
     t.status = to; if (from === "blocked") delete t.resumeTo; if (to !== "blocked" && o.verified !== false) t.lastVerified = iso(n);
     this._emit(this._eid("transition", id, n, `${from}>${to}`), "transition", id, actor, n, { from, to }); return { duplicate: false, task: t };
   }
@@ -153,6 +158,19 @@ class Registry {
     t.reviews.push({ reviewer: rv.reviewer, verdict: rv.verdict, revision: rv.revision, at: iso(rv.at || n), url: rv.url ? String(rv.url).slice(0, 300) : undefined }); this._emit(this._eid("review", id, n, rv.reviewer + ":" + rv.verdict), "review", id, rv.reviewer, n, { verdict: rv.verdict });
     return { duplicate: false };
   }
+  // ---------------------------------------------------------------- notification delivery
+  // Posting a notice is not undoable and two environments may try at once, so the shared registry is the arbiter: a key is CLAIMED through the compare-and-swap write
+  // before anything is posted, and only the writer whose claim lands may post it. A claim that is never confirmed (a crash) expires after `deliveryTtlMs` and can be
+  // claimed again; a confirmed key is never delivered twice. The map is bounded.
+  deliveredKeys(now) { const n = ms(now), out = new Set(); for (const [k, v] of Object.entries(this.d.deliveries || {})) if (v.state === "posted" || n - Date.parse(v.at) < this.cfg.deliveryTtlMs) out.add(k); return out; }
+  claimDelivery(keys, token, now) {
+    const n = ms(now), m = (this.d.deliveries = this.d.deliveries || {}), mine = []; if (!token) fail("BAD_TOKEN", "a delivery claim needs a token");
+    for (const k of [...new Set(keys)]) { const v = m[k]; if (!v || (v.state === "claimed" && n - Date.parse(v.at) >= this.cfg.deliveryTtlMs) || (v.state === "claimed" && v.by === token)) { m[k] = { state: "claimed", by: token, at: iso(n) }; mine.push(k); } }
+    const eid = this._eid("delivery", "-", n, "claim-" + token); if (mine.length && !this.seen(eid)) this._emit(eid, "delivery-claimed", null, null, n, { keys: mine.length }); this._pruneDeliveries(); return { claimed: mine };
+  }
+  confirmDelivery(keys, token, now) { const n = ms(now), m = this.d.deliveries || {}, done = []; for (const k of keys) if (m[k] && m[k].by === token && m[k].state === "claimed") { m[k] = { state: "posted", by: token, at: iso(n) }; done.push(k); } const eid = this._eid("delivery", "-", n, "post-" + token); if (done.length && !this.seen(eid)) this._emit(eid, "delivery-posted", null, null, n, { keys: done.length }); return { confirmed: done }; }
+  releaseDelivery(keys, token, now) { const n = ms(now), m = this.d.deliveries || {}, rel = []; for (const k of keys) if (m[k] && m[k].by === token && m[k].state === "claimed") { delete m[k]; rel.push(k); } const eid = this._eid("delivery", "-", n, "release-" + token); if (rel.length && !this.seen(eid)) this._emit(eid, "delivery-released", null, null, n, { keys: rel.length }); return { released: rel }; }
+  _pruneDeliveries() { const m = this.d.deliveries, ks = Object.keys(m); if (ks.length <= this.cfg.maxDeliveries) return; for (const k of ks.sort((a, b) => Date.parse(m[a].at) - Date.parse(m[b].at)).slice(0, ks.length - this.cfg.maxDeliveries)) delete m[k]; }
   /** Record that an accepted task's commits are in the integration branch. Repeating it with the same commit is a no-op. */
   consolidate(id, sha, actor, now) { const t = this.task(id); if (t.status !== "accepted") fail("NOT_ACCEPTED", `${id} is ${t.status}; only accepted tasks are consolidated`); if (!S.SHA_RE.test(String(sha))) fail("BAD_REVISION", "needs a 40-character commit id"); if (t.consolidated === sha) return { duplicate: true }; t.consolidated = sha; this._emit(this._eid("consolidated", id, now, sha.slice(0, 12)), "consolidated", id, actor, now, { sha }); return { duplicate: false }; }
 }
@@ -169,5 +187,12 @@ function withLock(file, fn, { staleMs = 30000 } = {}) {
   try { fs.writeFileSync(lock, String(process.pid), { flag: "wx" }); }
   catch (e) { if (e.code !== "EEXIST") throw e; let age = 0; try { age = Date.now() - fs.statSync(lock).mtimeMs; } catch (x) { } if (age > staleMs) { fs.rmSync(lock, { force: true }); return withLock(file, fn, { staleMs }); } fail("LOCKED", "the registry is being updated by another process; retry"); }
   try { return fn(); } finally { fs.rmSync(lock, { force: true }); }
+}
+// A rejected call must leave the registry exactly as it was, so the clock rule is checked before any method starts to change anything.
+// Position of the `now` argument for each method that records an event.
+const NOW_AT = { addTask: 2, claim: 2, renew: 2, release: 2, sweep: 0, notice: 2, takeover: 2, touch: 2, observe: 3, noteHead: 2, transition: 3, block: 3, unblock: 3, complete: 2, setRevision: 3, addEvidence: 3, addReview: 2, claimDelivery: 2, confirmDelivery: 2, releaseDelivery: 2, consolidate: 3 };
+for (const [name, at] of Object.entries(NOW_AT)) {
+  const orig = Registry.prototype[name]; if (typeof orig !== "function") continue;
+  Registry.prototype[name] = function (...a) { this._clockOk(a[at]); return orig.apply(this, a); };
 }
 module.exports = { Registry, CoordError, save, withLock, DEFAULTS, HOUR };

@@ -12,7 +12,9 @@ const ready = (r, id, h = 0) => { r.transition(id, "ready", "dev-a", at(h)); ret
 function toTesting(r, id, dev = "dev-a", rev = A, h = 1) {
   if (r.task(id).status === "queued") r.transition(id, "ready", dev, at(h));
   r.claim(id, dev, at(h)); r.transition(id, "active", dev, at(h)); r.setRevision(id, rev, dev, at(h));
-  r.addEvidence(id, { kind: "tests", result: "pass", revision: rev, runId: "r1" }, dev, at(h)); r.complete(id, dev, at(h)); return r;
+  r.addEvidence(id, { kind: "tests", result: "pass", revision: rev, runId: "r1" }, "github", at(h)); r.complete(id, dev, at(h)); return r;
 }
 const throwsCode = (fn, code) => { try { fn(); } catch (e) { if (e.code === code) return true; throw new Error(`expected ${code}, got ${e.code || e.message}`); } throw new Error(`expected ${code}, nothing was thrown`); };
-module.exports = { Registry, rec, make, ready, toTesting, throwsCode, at, H, A, B, SHA, DEVS };
+/** Text read from a checkout may have CRLF line endings (Windows, zip downloads). */
+const lf = s => String(s).replace(/\r\n/g, "\n");
+module.exports = { lf, Registry, rec, make, ready, toTesting, throwsCode, at, H, A, B, SHA, DEVS };

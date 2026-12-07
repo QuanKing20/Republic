@@ -1,7 +1,7 @@
 "use strict";
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), cp = require("node:child_process");
-const { Registry, rec, make, ready, toTesting, throwsCode, at, H, A, B, SHA } = require("./coordination-helpers");
+const { lf, Registry, rec, make, ready, toTesting, throwsCode, at, H, A, B, SHA } = require("./coordination-helpers");
 const { analyze } = require("../tools/coordination/graph"), Rep = require("../tools/coordination/report"), Hf = require("../tools/coordination/handoff"), Hk = require("../tools/coordination/hooks"), Gh = require("../tools/coordination/github"), CI = require("../tools/coordination/ci");
 const ROOT = path.join(__dirname, ".."), tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "coord-io-"));
 
@@ -61,8 +61,8 @@ test("the opt-in Claude Code settings template passes its own safety check, and 
 });
 
 test("the Actions template names real workflows, pins every action, keeps credentials out of URLs, asks for minimal permissions and is not installed", () => {
-  const y = fs.readFileSync(path.join(ROOT, "tools/coordination/actions/coordination-events.example.yml"), "utf8"), code = y.split("\n").filter(l => !/^\s*#/.test(l)).join("\n");
-  const wfDir = path.join(ROOT, ".github/workflows"), real = fs.existsSync(wfDir) ? fs.readdirSync(wfDir).filter(f => /\.ya?ml$/.test(f)).map(f => (/^name:\s*["']?([^"'\n]+?)["']?\s*$/m.exec(fs.readFileSync(path.join(wfDir, f), "utf8")) || [])[1]).filter(Boolean) : null;
+  const y = lf(fs.readFileSync(path.join(ROOT, "tools/coordination/actions/coordination-events.example.yml"), "utf8")), code = y.split("\n").filter(l => !/^\s*#/.test(l)).join("\n");
+  const wfDir = path.join(ROOT, ".github/workflows"), real = fs.existsSync(wfDir) ? fs.readdirSync(wfDir).filter(f => /\.ya?ml$/.test(f)).map(f => (/^name:\s*["']?([^"'\n]+?)["']?\s*$/m.exec(lf(fs.readFileSync(path.join(wfDir, f), "utf8"))) || [])[1]).filter(Boolean) : null;
   const listed = JSON.parse(code.match(/workflows: (\[[^\]]*\])/)[1]); assert.ok(listed.length >= 3); if (real) for (const n of listed) assert.ok(real.includes(n), `workflow "${n}" does not exist; workflow_run would never fire. Real names: ${real.join(", ")}`);
   assert.ok(!listed.includes("coordination-events"), "loop guard: it does not listen to itself");
   const uses = [...code.matchAll(/uses:\s*(\S+)/g)].map(m => m[1]); assert.ok(uses.length >= 2); for (const u of uses) assert.match(u, /^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/, "pinned to a full commit SHA: " + u);
@@ -114,7 +114,7 @@ test("the scheduler respects dependencies, is deterministic, balances workers an
 });
 
 test("the report matches its contract, is deterministic, small, and says when it is stale or unknown", () => {
-  const r = toTesting(make("AA-001", rec("AA-002", { releaseBlocker: true }), "AA-003"), "AA-001"); ready(r, "AA-003"); r.transition("AA-001", "review-ready", "dev-a", at(2));
+  const r = toTesting(make("AA-001", rec("AA-002", { releaseBlocker: true }), "AA-003"), "AA-001"); ready(r, "AA-003", 2); r.transition("AA-001", "review-ready", "dev-a", at(2));
   const a = Rep.build(r, at(3)), b = Rep.build(Registry.parse(r.text(), { authority: r.authority }), at(3)); assert.deepEqual(Rep.validate(a), []); assert.deepEqual(a, b, "same registry, same time, same report"); assert.ok(JSON.stringify(a).length < 8000);
   assert.equal(a.freshness, "fresh"); assert.equal(Rep.build(r, at(24 * 10)).freshness, "stale"); assert.equal(Rep.build(Registry.empty({ "dev-a": { role: "d" } }), at(1)).freshness, "unknown");
   assert.deepEqual(a.queues.awaitingReview, ["AA-001"]); assert.equal(a.release.noRecordedBlockers, false); assert.ok(a.release.blockers.some(x => x.task === "AA-002")); assert.equal(a.testing.find(x => x.id === "AA-001").missing.length, 0);
@@ -147,7 +147,11 @@ test("end to end through the CLI on a shared git registry: ready, claim, evidenc
   assert.match(go("dev-a", "move", "AA-001", "accepted").err, /BAD_TRANSITION/, "cannot skip from active to accepted"); assert.equal(go("dev-a", "complete", "AA-001").code, 0);
   assert.match(go("dev-a", "move", "AA-001", "review-ready").err, /EVIDENCE_MISSING/); assert.equal(go("dev-a", "evidence", "AA-001", "tests", "pass", A, "--run=1").code, 0); assert.equal(go("dev-a", "move", "AA-001", "review-ready").code, 0);
   assert.match(go("dev-a", "review", "AA-001", "approve", A).err, /SELF_REVIEW/); assert.match(go("dev-c", "review", "AA-001", "approve", B).err, /REVISION_MISMATCH/); assert.equal(go("dev-c", "review", "AA-001", "approve", A).code, 0);
-  assert.equal(go("boss", "move", "AA-001", "integration-ready").code, 0); assert.match(go("dev-a", "move", "AA-001", "accepted").err, /SELF_ACCEPT/); assert.equal(go("boss", "move", "AA-001", "accepted").code, 0); assert.equal(go("boss", "consolidate", "AA-001", B).code, 0);
+  assert.equal(go("boss", "move", "AA-001", "integration-ready").code, 0);
+  assert.match(go("boss", "move", "AA-001", "accepted").err, /GATE_FAILED[\s\S]*typed by a person|typed by a person/, "tests a person typed in cannot satisfy acceptance");
+  const payload = path.join(dir, "run.json"); fs.writeFileSync(payload, JSON.stringify({ workflow_run: { id: 901, run_attempt: 1, name: "tests", head_sha: A, conclusion: "success", status: "completed", updated_at: at(0) } }));
+  assert.equal(go("boss", "ingest-run", `--event=${payload}`).code, 0, "a workflow result read from GitHub is recorded as GitHub's");
+  assert.match(go("dev-a", "move", "AA-001", "accepted").err, /SELF_ACCEPT/); assert.match(go("dev-c", "move", "AA-001", "accepted").err, /ROLE/, "a reviewer is not an integrator"); assert.equal(go("boss", "move", "AA-001", "accepted").code, 0); assert.equal(go("boss", "consolidate", "AA-001", B).code, 0);
   const rep = JSON.parse(go("boss", "report").out); assert.equal(rep.counts.accepted, 1); assert.equal(rep.authority.kind, "remote"); assert.equal(rep.release.noRecordedBlockers, true, JSON.stringify(rep.release));
   const log = cp.execFileSync("git", ["--git-dir=" + remote, "log", "--format=%s", "coordination/registry"], { encoding: "utf8" }).trim().split("\n"); assert.ok(log.length >= 10 && log.some(l => /claimed AA-001 by dev-a/.test(l)), "the branch history is the audit log: " + log.slice(0, 3));
   fs.rmSync(dir, { recursive: true, force: true });

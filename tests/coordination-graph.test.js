@@ -34,13 +34,13 @@ test("file ownership overlap is detected for exact, directory and glob claims, a
   assert.ok(filesOverlap(["src/office.js"], ["src/office.js"]).length); assert.deepEqual(filesOverlap(["docs/"], ["src/"]), []);
   const r = make(rec("AA-001", { files: ["src/office.js"] }), rec("AA-002", { files: ["src/"] }), rec("AA-003", { files: ["docs/x.md"] }));
   assert.deepEqual(an(r).overlaps, [], "unstarted work does not own files yet");
-  for (const [id, dev] of [["AA-001", "dev-a"], ["AA-002", "dev-b"], ["AA-003", "dev-b"]]) { ready(r, id); r.claim(id, dev, at(1), { overlapAck: ["AA-001"] }); }
+  for (const [id, dev] of [["AA-001", "dev-a"], ["AA-002", "dev-b"], ["AA-003", "dev-b"]]) { ready(r, id, 1); r.claim(id, dev, at(1), { overlapAck: ["AA-001"] }); }
   const o = an(r).overlaps; assert.equal(o.length, 1); assert.deepEqual([o[0].a, o[0].b].sort(), ["AA-001", "AA-002"]);
 });
 
 test("integration-first: completed work is integrated before new feature work is offered", () => {
   const r = make("AA-001", "AA-002", rec("AA-003", { kind: "integration" })); toTesting(r, "AA-001"); r.transition("AA-001", "review-ready", "dev-a", at(2));
-  ready(r, "AA-002"); ready(r, "AA-003");
+  ready(r, "AA-002", 2); ready(r, "AA-003", 2);
   let a = an(r); assert.equal(a.integrationPending, true); assert.ok(a.held.some(h => h.id === "AA-002" && /integration-first/.test(h.reason)), "the feature is held"); assert.ok(!a.suggestions.some(s => s.id === "AA-002"), "and not suggested"); assert.ok(a.suggestions.some(s => s.id === "AA-003"), "integration work is still offered");
   assert.deepEqual(a.awaitingReview, ["AA-001"]); assert.equal(a.actions[0].type, "review", "the first action is to review finished work");
   assert.ok(analyze(r.toJSON(), at(2), { allowFeatures: true }).suggestions.some(s => s.id === "AA-002"), "an explicit override releases features");

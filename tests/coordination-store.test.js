@@ -37,7 +37,7 @@ test("a writer holding an old read is rejected by the remote; update() re-applie
 });
 
 test("only the shared registry can record acceptance: a local seed or a cached copy refuses with NOT_AUTHORITATIVE", () => {
-  const prep = reg => { reg.addTask(rec("AA-001"), "dev-a", at(0)); reg.transition("AA-001", "ready", "dev-a", at(0)); reg.claim("AA-001", "dev-a", at(1)); reg.transition("AA-001", "active", "dev-a", at(1)); reg.setRevision("AA-001", A, "dev-a", at(1)); reg.addEvidence("AA-001", { kind: "tests", result: "pass", revision: A, runId: "1" }, "dev-a", at(1)); reg.complete("AA-001", "dev-a", at(1)); reg.transition("AA-001", "review-ready", "dev-a", at(2)); reg.addReview("AA-001", { reviewer: "dev-c", verdict: "approve", revision: A }, at(3)); reg.transition("AA-001", "integration-ready", "boss", at(4)); };
+  const prep = reg => { reg.addTask(rec("AA-001"), "dev-a", at(0)); reg.transition("AA-001", "ready", "dev-a", at(0)); reg.claim("AA-001", "dev-a", at(1)); reg.transition("AA-001", "active", "dev-a", at(1)); reg.setRevision("AA-001", A, "dev-a", at(1)); reg.addEvidence("AA-001", { kind: "tests", result: "pass", revision: A, runId: "1" }, "github", at(1)); reg.complete("AA-001", "dev-a", at(1)); reg.transition("AA-001", "review-ready", "dev-a", at(2)); reg.addReview("AA-001", { reviewer: "dev-c", verdict: "approve", revision: A }, at(3)); reg.transition("AA-001", "integration-ready", "boss", at(4)); };
   const local = Registry.empty(devs()); prep(local); throwsCode(() => local.transition("AA-001", "accepted", "boss", at(5)), "NOT_AUTHORITATIVE");
   const dir = tmp(), f = path.join(dir, "r.json"), loc = Registry.empty(devs()); prep(loc); fs.writeFileSync(f, loc.text()); throwsCode(() => update(new FileStore(f), r => r.transition("AA-001", "accepted", "boss", at(5))), "NOT_AUTHORITATIVE");
   const R = remote(); update(R.store, r => prep(r)); const cached = view(R.mk("a"), { cacheOnly: true }); assert.equal(cached.authority.kind, "cache"); throwsCode(() => cached.transition("AA-001", "accepted", "boss", at(5)), "NOT_AUTHORITATIVE");
@@ -119,5 +119,33 @@ test("the cache lock: a crashed holder's old lock is cleared, a live one is wait
   const { classify } = require("../tools/coordination/store"); for (const m of ["fatal: Unable to create '/x/shallow.lock': File exists.", "fatal: shallow file has changed since we read it", "Another git process seems to be running in this repository"]) assert.equal(classify(m), "LOCKED", m);
   fs.writeFileSync(lock, `${process.pid} ${Date.now()}`); const t0 = Date.now(), impatient = new GitStore({ remote: R.bare, cacheDir: store.cache, lockWaitMs: 300 });
   throwsCode(() => impatient.read(), "LOCKED"); assert.ok(Date.now() - t0 >= 250, "it waited before giving up"); assert.equal(fs.existsSync(lock), true, "and did not steal a live lock"); fs.unlinkSync(lock);
+  R.done();
+});
+
+const Nt = require("../tools/coordination/notify");
+function sharedLedger(store, token, t) { return { claim: k => update(store, r => r.claimDelivery(k, token, at(t))).result.claimed, confirm: k => update(store, r => r.confirmDelivery(k, token, at(t + 0.01))), release: k => update(store, r => r.releaseDelivery(k, token, at(t + 0.02))) }; }
+test("two environments deliver at the same moment: both read the empty thread, only one claim lands, the notice is posted exactly once", () => {
+  const R = remote([rec("AA-001")]); const a = R.mk("a"), b = R.mk("b"); update(a, r => r.block("AA-001", "waiting on a decision", "dev-a", at(1)));
+  const thread = [], poster = (extra) => ({ list: () => { const seen = thread.slice(); if (extra) extra(); return seen; }, post: body => thread.push(body) });
+  // environment A reads the (empty) thread; before it can post, environment B runs its whole delivery. A then goes on with the stale view it already has.
+  const viewA = view(a), listedA = [];
+  const outB = () => Nt.deliver(view(b), at(10), poster(), { ledger: sharedLedger(b, "env-b", 10) });
+  const pa = { list: () => { listedA.push(thread.length); outB(); return []; }, post: body => thread.push(body) };
+  const resA = Nt.deliver(viewA, at(10), pa, { ledger: sharedLedger(a, "env-a", 10) });
+  assert.deepEqual(listedA, [0], "A listed an empty thread, as in the real race"); assert.equal(thread.length, 1, "exactly one digest was posted: " + JSON.stringify(resA)); assert.equal(resA.posted, false); assert.equal(resA.raced, true);
+  const final = view(a).toJSON(); assert.ok(Object.values(final.deliveries).every(v => v.state === "posted"), "every claimed key ended confirmed"); assert.equal(Nt.deliver(view(b), at(11), poster(), { dryRun: true }).notices, 0);
+  R.done();
+});
+
+test("four real processes run `notify --deliver` at once with a fake gh: exactly one digest is posted", { skip: process.platform === "win32" && "the fake gh is a POSIX script" }, async () => {
+  const R = remote([rec("AA-001"), rec("AA-002")]); update(R.store, r => { r.block("AA-001", "waiting on a decision", "dev-a", at(1)); r.block("AA-002", "needs a design call", "dev-b", at(1)); });
+  const bin = path.join(R.dir, "bin"), log = path.join(R.dir, "gh.log"); fs.mkdirSync(bin); fs.writeFileSync(log, "");
+  fs.writeFileSync(path.join(bin, "gh"), `#!${process.execPath}\nconst fs=require("fs"),a=process.argv.slice(2),log=${JSON.stringify(log)};\nconst posts=fs.readFileSync(log,"utf8").split("\\n").filter(Boolean).map(l=>JSON.parse(l).body);\nif(a.includes("POST")){const i=fs.readFileSync(0,"utf8");fs.appendFileSync(log,JSON.stringify(JSON.parse(i))+"\\n");process.stdout.write("{}");}\nelse if(/comments\\?/.test(a[a.length-1])){process.stdout.write(JSON.stringify(posts.map(b=>({body:b}))));}\nelse process.stdout.write(JSON.stringify({comments:posts.length}));\n`, { mode: 0o755 });
+  const env = { PATH: bin + path.delimiter + process.env.PATH }, base = [`--store=git:${R.bare}#coordination/registry`];
+  const res = await Promise.all([0, 1, 2, 3].map(i => spawn(["notify", "--deliver", "--online", "--repo=o/r", "--issue=65", ...base, `--cache=${path.join(R.dir, "n" + i)}`, `--now=${at(10)}`], env)));
+  assert.ok(res.every(r => r.code === 0), JSON.stringify(res.map(r => [r.code, r.err.slice(0, 120)])));
+  const posts = fs.readFileSync(log, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l).body); assert.equal(posts.length, 1, "one digest in the thread, not " + posts.length);
+  assert.equal((posts[0].match(/<!-- coord:/g) || []).length, 2, "it carries both notices"); const outs = res.map(r => JSON.parse(r.out)); assert.equal(outs.filter(o => o.posted).length, 1, "exactly one process reports posting");
+  const reg = view(R.store).toJSON(); assert.equal(Object.keys(reg.deliveries).length, 2); assert.ok(Object.values(reg.deliveries).every(v => v.state === "posted"));
   R.done();
 });

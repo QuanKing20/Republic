@@ -15,7 +15,7 @@ function build(reg, now, o = {}) {
     return { id, role: v.role, holding: mine.length, limit: v.wip || 3, tasks: mine.map(t => t.id), state: pr.state, reason: pr.reason, lastSignal: pr.lastSignal }; });
   const drift = Object.values(T).filter(t => t.status !== "accepted" && t.headSeen && t.revision && t.headSeen.sha !== t.revision).map(t => ({ id: t.id, recorded: short(t.revision), seen: short(t.headSeen.sha), seenAt: t.headSeen.at }));
   const testing = Object.values(T).filter(t => ["testing", "review-ready", "integration-ready"].includes(t.status)).map(t => { const ev = G.evidenceStatus(t, d); return brief(t, { revision: short(t.revision), have: ev.have, missing: ev.missing, failing: ev.failing, staleEvidence: ev.staleCount, approvals: G.approvals(t).approve.length, approvalsNeeded: G.reviewsNeeded(t) }); });
-  const sec = Object.values(T).filter(t => t.security).map(t => brief(t, { revision: short(t.revision), approvals: G.approvals(t).approve.length, approvalsNeeded: G.reviewsNeeded(t), evidenceOk: G.evidenceStatus(t, d).ok }));
+  const sec = Object.values(T).filter(t => G.isSecurity(t)).map(t => brief(t, { revision: short(t.revision), approvals: G.approvals(t).approve.length, approvalsNeeded: G.reviewsNeeded(t), evidenceOk: G.evidenceStatus(t, d).ok }));
   const rg = G.releaseGate(d, an); if (au.kind !== "remote") rg.blockers.unshift({ task: "(registry)", why: `this report was built from a ${au.kind} copy; only a copy just read from the shared registry can show "no recorded blockers"` }), rg.ok = false;
   const rep = {
     schema: SCHEMA, generatedAt: new Date(n).toISOString(), validUntil: new Date(n + ttl).toISOString(), registryRev: d.rev, freshness: fresh,

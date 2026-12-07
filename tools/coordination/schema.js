@@ -72,6 +72,7 @@ function validateRegistry(r) {
   if (!isObj(r.developers)) e.push("developers must be an object"); else for (const [d, v] of Object.entries(r.developers)) { if (!DEV_RE.test(d)) e.push(`developer id ${d} is invalid`); if (!isObj(v) || !str(v.role, 40)) e.push(`developer ${d} needs a role`); else if (v.wip != null && !(Number.isInteger(v.wip) && v.wip > 0 && v.wip < 20)) e.push(`developer ${d}: wip must be 1-19`); }
   if (r.requiredChecks != null) { if (!isObj(r.requiredChecks) || !Object.entries(r.requiredChecks).every(([k, v]) => EVIDENCE_KINDS.includes(k) && isArr(v, x => str(x, 120)))) e.push("requiredChecks must map an evidence kind to a list of check names"); }
   if (r.signals != null && !isObj(r.signals)) e.push("signals must be an object");
+  if (r.deliveries != null) { if (!isObj(r.deliveries) || Object.keys(r.deliveries).length > 600) e.push("deliveries must be an object of at most 600 entries"); else for (const [k, v] of Object.entries(r.deliveries)) if (k.length > 160 || !isObj(v) || !["claimed", "posted"].includes(v.state) || !str(v.by, 80) || !isIso(v.at)) { e.push("deliveries entries need a state (claimed or posted), by and at"); break; } }
   if (isObj(r.developers)) for (const [d, v] of Object.entries(r.developers)) if (isObj(v) && v.branches != null && !isArr(v.branches, x => str(x, 120))) e.push(`developer ${d}: branches must be a list of branch patterns`);
   if (!isObj(r.tasks)) e.push("tasks must be an object"); else for (const [id, t] of Object.entries(r.tasks)) e.push(...validateTask(t, id));
   if (isObj(r.tasks) && isObj(r.developers)) for (const [id, t] of Object.entries(r.tasks)) if (isObj(t)) {
@@ -79,6 +80,7 @@ function validateRegistry(r) {
     for (const rv of Array.isArray(t.reviews) ? t.reviews : []) if (isObj(rv) && !r.developers[rv.reviewer]) e.push(`${id}: reviewer ${rv.reviewer} is not a registered developer`);
   }
   if (!Array.isArray(r.events)) e.push("events must be a list"); else for (const v of r.events) if (!isObj(v) || !str(v.id, 120) || !isIso(v.at) || !str(v.type, 40)) { e.push("events need id, at and type"); break; }
+  if (!e.length) e.push(...require("./integrity").check(r));
   return e;
 }
 module.exports = { STATES, TRANSITIONS, KINDS, PRIORITIES, EVIDENCE_KINDS, RESULTS, VERDICTS, REQUIRED_EVIDENCE, ID_RE, DEV_RE, SHA_RE, validateTask, validateRegistry, isIso };

@@ -9,7 +9,7 @@ test("a task walks the whole lifecycle only through validated transitions", () =
   throwsCode(() => r.transition("AA-001", "accepted", "dev-a", at(1)), "BAD_TRANSITION");
   throwsCode(() => r.transition("AA-001", "active", "dev-a", at(1)), "BAD_TRANSITION");
   ready(r, "AA-001"); r.claim("AA-001", "dev-a", at(1)); r.transition("AA-001", "active", "dev-a", at(2));
-  r.setRevision("AA-001", A, "dev-a", at(2)); r.addEvidence("AA-001", { kind: "tests", result: "pass", revision: A, runId: "1" }, "dev-a", at(3));
+  r.setRevision("AA-001", A, "dev-a", at(2)); r.addEvidence("AA-001", { kind: "tests", result: "pass", revision: A, runId: "1" }, "github", at(3));
   r.complete("AA-001", "dev-a", at(3)); assert.equal(r.task("AA-001").status, "testing");
   r.transition("AA-001", "review-ready", "dev-a", at(4));
   throwsCode(() => r.transition("AA-001", "integration-ready", "dev-a", at(5)), "REVIEW_MISSING");
@@ -160,7 +160,7 @@ test("the event log is bounded and keeps the newest events", () => {
 test("a completion event redelivered after the task was reopened does not complete it again", () => {
   const r = make("AA-001"); ready(r, "AA-001"); r.claim("AA-001", "dev-a", at(1)); r.transition("AA-001", "active", "dev-a", at(1)); r.setRevision("AA-001", A, "dev-a", at(1));
   assert.equal(r.complete("AA-001", "dev-a", at(2), "evt-1").duplicate, false); r.setRevision("AA-001", B, "dev-a", at(3)); assert.equal(r.task("AA-001").status, "active", "new commit reopened the work");
-  assert.equal(r.complete("AA-001", "dev-a", at(2), "evt-1").duplicate, true, "the same event id is not a new completion"); assert.equal(r.task("AA-001").status, "active");
+  assert.equal(r.complete("AA-001", "dev-a", at(3.5), "evt-1").duplicate, true, "the same event id is not a new completion"); assert.equal(r.task("AA-001").status, "active");
   assert.equal(r.complete("AA-001", "dev-a", at(4), "evt-2").duplicate, false); assert.equal(r.task("AA-001").status, "testing", "a genuinely new completion still works");
 });
 

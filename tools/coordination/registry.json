@@ -1,6 +1,8 @@
 {
  "version": 1,
  "rev": 19,
+ "chain": 1,
+ "head": "6f2bfdc602bcb786ad2f",
  "developers": {
   "chatgpt": {
    "role": "integrator",
@@ -340,7 +342,8 @@
    "data": {
     "kind": "integration",
     "priority": "P0"
-   }
+   },
+   "h": "cc16a0820cbeaf75a3de"
   },
   {
    "id": "transition:INT-145:queued>ready",
@@ -351,7 +354,8 @@
    "data": {
     "from": "queued",
     "to": "ready"
-   }
+   },
+   "h": "faf72661a6dc2b86c21e"
   },
   {
    "id": "created:SIM-112:once",
@@ -362,7 +366,8 @@
    "data": {
     "kind": "feature",
     "priority": "P1"
-   }
+   },
+   "h": "674fe195a0c6427c10e8"
   },
   {
    "id": "transition:SIM-112:queued>ready",
@@ -373,7 +378,8 @@
    "data": {
     "from": "queued",
     "to": "ready"
-   }
+   },
+   "h": "653c5d90d411d8964d32"
   },
   {
    "id": "created:ELEC-REC:once",
@@ -384,7 +390,8 @@
    "data": {
     "kind": "integration",
     "priority": "P1"
-   }
+   },
+   "h": "0fefd2ad230ee401eac8"
   },
   {
    "id": "transition:ELEC-REC:queued>ready",
@@ -395,7 +402,8 @@
    "data": {
     "from": "queued",
     "to": "ready"
-   }
+   },
+   "h": "44d632f20d5fba9be66b"
   },
   {
    "id": "created:FIX-LEDGER:once",
@@ -406,7 +414,8 @@
    "data": {
     "kind": "fix",
     "priority": "P0"
-   }
+   },
+   "h": "04d654e62421c3906446"
   },
   {
    "id": "transition:FIX-LEDGER:queued>ready",
@@ -417,7 +426,8 @@
    "data": {
     "from": "queued",
     "to": "ready"
-   }
+   },
+   "h": "a66ccf6260774004f689"
   },
   {
    "id": "created:COORD-REV:once",
@@ -428,7 +438,8 @@
    "data": {
     "kind": "qa",
     "priority": "P1"
-   }
+   },
+   "h": "a3fb088f2c5f431f259a"
   },
   {
    "id": "transition:COORD-REV:queued>ready",
@@ -439,7 +450,8 @@
    "data": {
     "from": "queued",
     "to": "ready"
-   }
+   },
+   "h": "0d057efa156f20ab3682"
   },
   {
    "id": "created:WIN-ACC:once",
@@ -450,7 +462,8 @@
    "data": {
     "kind": "qa",
     "priority": "P1"
-   }
+   },
+   "h": "81dd5b988f05795ae0cc"
   },
   {
    "id": "created:FISC-REP:once",
@@ -461,7 +474,8 @@
    "data": {
     "kind": "fix",
     "priority": "P2"
-   }
+   },
+   "h": "56f6901971872c53d587"
   },
   {
    "id": "created:COMM-CON:once",
@@ -472,7 +486,8 @@
    "data": {
     "kind": "feature",
     "priority": "P2"
-   }
+   },
+   "h": "a41e1abc8975121c1606"
   },
   {
    "id": "created:COORD-001:once",
@@ -483,7 +498,8 @@
    "data": {
     "kind": "infra",
     "priority": "P2"
-   }
+   },
+   "h": "a3524a5221e389895319"
   },
   {
    "id": "transition:COORD-001:queued>ready",
@@ -494,7 +510,8 @@
    "data": {
     "from": "queued",
     "to": "ready"
-   }
+   },
+   "h": "d8d99888fd31b5a29159"
   },
   {
    "id": "claimed:COORD-001:claude1",
@@ -505,7 +522,8 @@
    "data": {
     "expires": "2026-12-14T12:00:00.000Z",
     "overlapAck": []
-   }
+   },
+   "h": "26124bae3529e08ea8e3"
   },
   {
    "id": "transition:COORD-001:claimed>active",
@@ -516,7 +534,8 @@
    "data": {
     "from": "claimed",
     "to": "active"
-   }
+   },
+   "h": "4aa18cad44099e884e40"
   },
   {
    "id": "claimed:SIM-112:claude1",
@@ -527,7 +546,8 @@
    "data": {
     "expires": "2026-12-14T12:00:00.000Z",
     "overlapAck": []
-   }
+   },
+   "h": "63263417931668cedcd6"
   },
   {
    "id": "transition:SIM-112:claimed>active",
@@ -538,7 +558,8 @@
    "data": {
     "from": "claimed",
     "to": "active"
-   }
+   },
+   "h": "6f2bfdc602bcb786ad2f"
   }
  ],
  "requiredChecks": {
