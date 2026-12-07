@@ -4,21 +4,21 @@
  "summary": {
   "role": "claude-qa",
   "tasks": 6287,
-  "reviewed": 2984,
-  "unreviewed": 3303,
-  "findings": 129,
+  "reviewed": 2987,
+  "unreviewed": 3300,
+  "findings": 133,
   "bySeverity": {
-   "low": 77,
-   "high": 16,
-   "medium": 36
+   "low": 78,
+   "high": 17,
+   "medium": 38
   },
   "byStatus": {
    "open": 49,
-   "fixed": 80
+   "fixed": 84
   },
   "byDisposition": {
-   "improvement": 105,
-   "reviewed-no-finding": 1553,
+   "improvement": 109,
+   "reviewed-no-finding": 1552,
    "defect": 24,
    "historical-hold": 1302
   },
@@ -291,11 +291,11 @@
   {
    "path": "tests/policy.test.js",
    "tasks": 28,
-   "reviewed": 0,
-   "unreviewed": 28,
+   "reviewed": 1,
+   "unreviewed": 27,
    "findings": {
     "open": 0,
-    "fixed": 0
+    "fixed": 1
    }
   },
   {
@@ -1809,16 +1809,6 @@
    }
   },
   {
-   "path": "tests/game.test.js",
-   "tasks": 5,
-   "reviewed": 1,
-   "unreviewed": 4,
-   "findings": {
-    "open": 0,
-    "fixed": 1
-   }
-  },
-  {
    "path": "tests/integrity.test.js",
    "tasks": 4,
    "reviewed": 0,
@@ -2079,6 +2069,16 @@
    }
   },
   {
+   "path": "tests/game.test.js",
+   "tasks": 5,
+   "reviewed": 3,
+   "unreviewed": 2,
+   "findings": {
+    "open": 0,
+    "fixed": 3
+   }
+  },
+  {
    "path": "tests/globals.test.js",
    "tasks": 2,
    "reviewed": 0,
@@ -2305,7 +2305,7 @@
    "unreviewed": 1,
    "findings": {
     "open": 0,
-    "fixed": 2
+    "fixed": 3
    }
   },
   {
@@ -9712,6 +9712,32 @@
    "evidence": "The staleness test ended with `assert.ok(net0 !== undefined)`, which cannot fail (net0 is read from an analysis the test just made). Replaced in this branch with `typeof net0 === \"number\"`. The rest of the test (freshness lost after tick(1), message text, stale bill not filed, refreshed analysis fresh again) is exact."
   },
   {
+   "key": "694f1fb0c2b93216893a68d9ce29b8dc29554c4d81746489536bf098d0390aa6",
+   "disposition": "improvement",
+   "severity": "medium",
+   "status": "fixed",
+   "path": "tests/game.test.js",
+   "name": "(anonymous)",
+   "line": 10,
+   "batch": "030",
+   "report": "claude-qa-0027.batch030.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "() => { const a = newGame(\"TX\", \"R\", 5), b = newGame(\"TX\", \"R\", 5); fo… - compared one state out of fifty-plus after 20 quarters, so nondeterminism in people, other states or the federal ledger passed. Compares the whole world, checks the quarters ran, and has a different-seed control."
+  },
+  {
+   "key": "9fce56b3e63ebc00c9929c710e28e06f41c9ee58450ee2c7fdab885cc20e59d2",
+   "disposition": "improvement",
+   "severity": "medium",
+   "status": "fixed",
+   "path": "tests/game.test.js",
+   "name": "(anonymous)",
+   "line": 15,
+   "batch": "030",
+   "report": "claude-qa-0027.batch030.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "() => { const g = newGame(); g.run(\"tick(1);sv('1',1)\"); const q = g.r… - asserted only the quarter counter after load; a load that dropped or altered the states or the player passed. Compares states, player and federal ledger."
+  },
+  {
    "key": "f58a627b86f5ec316535746fb5db4394cb7894c61effcd2f51b4dbd635787785",
    "disposition": "improvement",
    "severity": "low",
@@ -9790,6 +9816,19 @@
    "evidence": "() => { const mk = friends => { const g = fresh(44); g.run(\"lbills=fun… - the chair-race test could not fail: an early return before the first assertion in every run (found by the assertion census: 0 assertions executed). Rebuilt as described in the batch header; the unreachable assertions ran for the first time and passed once the story was presented, so the game was right and the test was dead."
   },
   {
+   "key": "40d323fc2f9bc02c444372494bb2b4104059fa124192c7f9e9713ed211e4eb86",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "fixed",
+   "path": "tests/policy.test.js",
+   "name": "(anonymous)",
+   "line": 150,
+   "batch": "030",
+   "report": "claude-qa-0076.batch030.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "() => { const g = fresh(); enact(g, \"Cap rent increases at 3%. Build 4… - never checked that the laws were enacted or that the run really lasted forty years. Both asserted."
+  },
+  {
    "key": "c63a54922bc76a4eb42c71ecbf3fa10542f24a953ad42466ddecf3d3fba9d73f",
    "disposition": "improvement",
    "severity": "medium",
@@ -9866,6 +9905,19 @@
    "report": "claude-qa-0089.batch024.json",
    "nextAction": "None: superseded by the final test, which requires each check to have fired on an injected defect (a quoted id in a quiet-only test or a comment no longer satisfies it).",
    "evidence": "c => !me.includes('\"' + c.id + '\"') - the old existence guard: every registered check id appears quoted in this file."
+  },
+  {
+   "key": "d60d587fee1701b59eacac6f14e5caed5f6ce9efd6fbe0ae7af0af8388aa83b4",
+   "disposition": "improvement",
+   "severity": "high",
+   "status": "fixed",
+   "path": "tests/qa-lab.test.js",
+   "name": "(anonymous)",
+   "line": 86,
+   "batch": "025",
+   "report": "claude-qa-0090.batch025.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "() => { const PR = L(\"props\"); for (const c of PR.loadCorpus()) assert… - test body - properties: the engine is seeded, shrinks to the boundary case, counts exceptions as failures; the game's rules hold for generated input; the corpus replays; a career in several legal starts plays. CORRECTED in batch 030: this review missed that the corpus file did not exist, so the replay loop ran over zero cases and the test could not fail. Seeded with the leading-zero decimal counterexample, required non-empty, mutation-checked by removing the parser fix (7af2122)."
   },
   {
    "key": "0b0a2ea3ba4979aee05d135c2b6e3e45039e469be32bf6daec47a12f40ecb538",
