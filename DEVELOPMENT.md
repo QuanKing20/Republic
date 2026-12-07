@@ -1,5 +1,15 @@
 # Development log
 
+## Dec 7 desktop alpha integration verification (branch `freebuff/visual-alpha-verify`, base `5bc628c`)
+
+Integration trial: the staging candidate `5bc628c` (PR #145 head) plus this visual pass, verified as one tree. The only conflicts were in Claude 2's audit tooling, which staging already ships newer; theirs was kept and only the source changes applied.
+
+- **Desktop acceptance** (real controls, 1920x1080 and 2560x1440): all 15 workspaces, drafting and reading an analysis, declaring a campaign, raising money, hiring with exact charge arithmetic, and a save/reload round-trip. **90/90 checks**, no console errors. Evidence in `qa/screenshots/alpha-verify/`.
+- **GUI acceptance** (four widths): 5 low advisories only.
+- **Visual audit** (21 screens x 4 views): 0 medium, 0 page errors; the 5 high are the atlas focus bounding-box artifact. Fixed here: the bar's shortened next-event line now has a title (21 clipped advisories to 0), and the current tab adds weight and an underline below the desktop stylesheet (4 colour-only to 0).
+- **Preservation**: assets, portraits, scenes and map data byte-identical to `5bc628c`; save reload returns the same career at the same quarter.
+- **Checks**: `npm test` 1230/1231 (known repository-wide historical fixture), `audit-m16` clean, calibration passes.
+
 ## Dec 7 visual intelligence pass II (base `05aa01d`, staging `5bc628c` unchanged)
 
 Claude 2's deterministic audit is reused unchanged (imported from `origin/claude/elegant-johnson-wlx0tc`; its newer collector removed 18 partial-coverage artifacts). Two probes were added on top of it, not beside it: `tools/qa/probe-svg-labels.js` (pixel contrast for SVG text, which the collector can only mark for review) and `tools/qa/probe-visual-sweep.js` (the audit's engine over the ten workspaces it did not cover).
