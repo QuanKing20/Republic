@@ -6,7 +6,7 @@
 //              if anyone else pushed first, the push is rejected, nothing is lost, and the caller re-reads and re-applies its change against the new state.
 //              Each update is one commit, so the branch history is also the audit log.
 const fs = require("node:fs"), path = require("node:path"), os = require("node:os"), cp = require("node:child_process"), crypto = require("node:crypto");
-const { Registry, CoordError } = require("./registry"), { redact } = require("../qa/lab/redact");
+const { Registry, CoordError, takeLock } = require("./registry"), { redact } = require("../qa/lab/redact");
 /** Per-user data directory (cache of the shared registry, hook spool): %LOCALAPPDATA% on Windows, ~/.cache elsewhere. Never inside the repository. */
 const dataDir = () => path.join(process.env.REPUBLIC_COORD_HOME || process.env.LOCALAPPDATA || path.join(os.homedir(), ".cache"), "republic-coordination");
 /** `origin` -> the URL configured in the working repository; anything that looks like a URL or path is used as given. */
@@ -32,9 +32,9 @@ class FileStore {
   authority(r) { return { kind: "local", store: this.desc, version: r.version }; }
   read() { let text; try { text = fs.readFileSync(this.file, "utf8"); } catch (e) { fail("NO_STORE", "no registry file at " + path.basename(this.file)); } return { text, version: sha(text), fetchedAt: new Date(this.clock()).toISOString() }; }
   write(text, expected) {
-    const lock = this.file + ".lock"; try { fs.writeFileSync(lock, String(process.pid), { flag: "wx" }); } catch (e) { if (e.code !== "EEXIST") throw e; let age = 0; try { age = Date.now() - fs.statSync(lock).mtimeMs; } catch (x) { } if (age < 30000) fail("LOCKED", "the registry file is being written by another process; retry"); fs.rmSync(lock, { force: true }); return this.write(text, expected); }
+    const release = takeLock(this.file + ".lock", 30000); if (!release) fail("LOCKED", "the registry file is being written by another process; retry");
     try { const cur = fs.existsSync(this.file) ? sha(fs.readFileSync(this.file, "utf8")) : null; if (expected && cur !== expected) fail("REV_CONFLICT", "the registry file changed since it was read"); const tmp = this.file + "." + process.pid + ".tmp"; fs.writeFileSync(tmp, text); fs.renameSync(tmp, this.file); return { version: sha(text) }; }
-    finally { fs.rmSync(lock, { force: true }); }
+    finally { release(); }
   }
 }
 
@@ -64,13 +64,13 @@ class GitStore {
    *  ("shallow file has changed", "Unable to create ...lock"), so cache operations take turns through one lock file (created exclusively; a lock older than 60 s is a crashed
    *  process and is removed). This guards the local cache only; correctness across computers still comes from the non-forced push. */
   _locked(fn) {
-    fs.mkdirSync(this.cache, { recursive: true }); const lock = path.join(this.cache, "coord.lock"), t0 = Date.now(); let fd, n = 0;
+    fs.mkdirSync(this.cache, { recursive: true }); const lock = path.join(this.cache, "coord.lock"), t0 = Date.now(); let release, n = 0;
     for (;;) {
-      try { fd = fs.openSync(lock, "wx"); fs.writeSync(fd, `${process.pid} ${Date.now()}`); break; }
-      catch (e) { if (e.code !== "EEXIST") throw e; try { if (Date.now() - fs.statSync(lock).mtimeMs > 60000) { fs.unlinkSync(lock); continue; } } catch (x) { continue; }
-        if (Date.now() - t0 > this.lockWaitMs) fail("LOCKED", "another coordination command on this computer is using the cache; try again in a moment"); sleepSync(15 + parseInt(sha(process.pid + ":" + n++).slice(0, 3), 16) % 60); }
+      release = takeLock(lock, 60000); if (release) break;
+      if (Date.now() - t0 > this.lockWaitMs) fail("LOCKED", "another coordination command on this computer is using the cache; try again in a moment");
+      sleepSync(15 + parseInt(sha(process.pid + ":" + n++).slice(0, 3), 16) % 60);
     }
-    try { return fn(); } finally { try { fs.closeSync(fd); } catch (e) { } try { fs.unlinkSync(lock); } catch (e) { } }
+    try { return fn(); } finally { release(); }
   }
   _ensure() { if (!fs.existsSync(path.join(this.cache, "HEAD"))) { fs.mkdirSync(this.cache, { recursive: true }); cp.execFileSync(this.git, ["init", "--bare", "-q", this.cache], { stdio: "ignore", windowsHide: true }); } }
   _stamp(at) { try { fs.writeFileSync(path.join(this.cache, "coord-fetched.json"), JSON.stringify({ at })); } catch (e) { } }

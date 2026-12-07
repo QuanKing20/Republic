@@ -1,4 +1,5 @@
 "use strict";
+process.env.REPUBLIC_COORD_TEST_CLOCK = "1"; // lets spawned CLI processes take --now, which is refused otherwise
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), cp = require("node:child_process");
 const { Registry, rec, DEVS, throwsCode, at, H, A, B, SHA } = require("./coordination-helpers"), { GitStore, FileStore, update, view } = require("../tools/coordination/store"), Rep = require("../tools/coordination/report");
@@ -148,4 +149,16 @@ test("four real processes run `notify --deliver` at once with a fake gh: exactly
   assert.equal((posts[0].match(/<!-- coord:/g) || []).length, 2, "it carries both notices"); const outs = res.map(r => JSON.parse(r.out)); assert.equal(outs.filter(o => o.posted).length, 1, "exactly one process reports posting");
   const reg = view(R.store).toJSON(); assert.equal(Object.keys(reg.deliveries).length, 2); assert.ok(Object.values(reg.deliveries).every(v => v.state === "posted"));
   R.done();
+});
+
+test("stale lock recovery is atomic: many processes recovering one dead lock never remove a live holder's lock", async () => {
+  const { takeLock, breakStale } = require("../tools/coordination/registry"), dir = tmp(), lock = path.join(dir, "x.lock");
+  fs.writeFileSync(lock, "dead 1 1"); const old = new Date(Date.now() - 120e3); fs.utimesSync(lock, old, old);
+  assert.equal(breakStale(lock, 60000), true); assert.equal(fs.existsSync(lock), false, "a dead holder's lock is recovered");
+  const rel = takeLock(lock, 60000); assert.equal(typeof rel, "function"); assert.equal(takeLock(lock, 60000), null, "a live lock is respected"); assert.equal(breakStale(lock, 60000), false);
+  fs.writeFileSync(lock, "someone else's"); rel(); assert.equal(fs.existsSync(lock), true, "release removes only a lock that is still ours");
+  fs.rmSync(lock); fs.writeFileSync(lock, "dead"); fs.utimesSync(lock, old, old);
+  const script = `const {takeLock}=require(${JSON.stringify(path.join(ROOT, "tools/coordination/registry"))});const r=takeLock(${JSON.stringify(lock)},60000);if(r){process.stdout.write("won");setTimeout(()=>{},700);}else process.stdout.write("lost");`;
+  const outs = await Promise.all([0, 1, 2, 3, 4, 5].map(() => new Promise(res => { const p = cp.spawn(process.execPath, ["-e", script]); let o = ""; p.stdout.on("data", d => o += d); p.on("close", () => res(o)); })));
+  assert.equal(outs.filter(o => o === "won").length, 1, "exactly one process takes a recovered lock: " + outs); fs.rmSync(dir, { recursive: true, force: true });
 });

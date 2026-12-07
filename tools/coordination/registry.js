@@ -181,12 +181,31 @@ function save(file, reg, expectedRev) {
   if (cur != null && expectedRev != null && cur !== expectedRev) fail("REV_CONFLICT", `registry changed on disk (rev ${cur}, you loaded ${expectedRev}); reload and retry`);
   const tmp = file + "." + process.pid + ".tmp"; fs.writeFileSync(tmp, reg.text()); fs.renameSync(tmp, file); return reg.rev;
 }
-/** An exclusive lock file with stale detection (a lock older than `staleMs` from a dead holder is removed with a note). */
+/** Remove a lock only if it is stale, without two processes both "recovering" it and the second deleting the first one's fresh lock.
+ *  The stale file is moved aside under a unique name (an atomic rename), then looked at again: if what was moved turns out to be fresh it is put back. Returns true when the way is clear to try again. */
+function breakStale(lock, staleMs) {
+  let st; try { st = fs.statSync(lock); } catch (e) { return true; }
+  if (Date.now() - st.mtimeMs <= staleMs) return false;
+  const moved = `${lock}.stale.${process.pid}.${Date.now()}.${Math.floor(Math.random() * 1e9)}`;
+  try { fs.renameSync(lock, moved); } catch (e) { return true; }
+  let m; try { m = fs.statSync(moved); } catch (e) { return true; }
+  if (Date.now() - m.mtimeMs > staleMs) { fs.rmSync(moved, { force: true }); return true; }
+  try { fs.linkSync(moved, lock); } catch (e) { /* someone else already holds a new lock: leave theirs */ }
+  fs.rmSync(moved, { force: true }); return false;
+}
+/** Take a lock file exclusively and return a release function that removes it only if it is still ours. Returns null when another live holder has it. */
+function takeLock(lock, staleMs) {
+  const mine = `${process.pid} ${Date.now()} ${Math.floor(Math.random() * 1e12)}`;
+  for (let n = 0; n < 3; n++) {
+    try { fs.writeFileSync(lock, mine, { flag: "wx" }); return () => { try { if (fs.readFileSync(lock, "utf8") === mine) fs.unlinkSync(lock); } catch (e) { } }; }
+    catch (e) { if (e.code !== "EEXIST") throw e; if (!breakStale(lock, staleMs)) return null; }
+  }
+  return null;
+}
+/** An exclusive lock file with stale detection (a lock older than `staleMs` from a dead holder is recovered atomically). */
 function withLock(file, fn, { staleMs = 30000 } = {}) {
-  const lock = file + ".lock";
-  try { fs.writeFileSync(lock, String(process.pid), { flag: "wx" }); }
-  catch (e) { if (e.code !== "EEXIST") throw e; let age = 0; try { age = Date.now() - fs.statSync(lock).mtimeMs; } catch (x) { } if (age > staleMs) { fs.rmSync(lock, { force: true }); return withLock(file, fn, { staleMs }); } fail("LOCKED", "the registry is being updated by another process; retry"); }
-  try { return fn(); } finally { fs.rmSync(lock, { force: true }); }
+  const release = takeLock(file + ".lock", staleMs); if (!release) fail("LOCKED", "the registry is being written by another process; retry");
+  try { return fn(); } finally { release(); }
 }
 // A rejected call must leave the registry exactly as it was, so the clock rule is checked before any method starts to change anything.
 // Position of the `now` argument for each method that records an event.
@@ -195,4 +214,4 @@ for (const [name, at] of Object.entries(NOW_AT)) {
   const orig = Registry.prototype[name]; if (typeof orig !== "function") continue;
   Registry.prototype[name] = function (...a) { this._clockOk(a[at]); return orig.apply(this, a); };
 }
-module.exports = { Registry, CoordError, save, withLock, DEFAULTS, HOUR };
+module.exports = { Registry, CoordError, save, withLock, takeLock, breakStale, DEFAULTS, HOUR };

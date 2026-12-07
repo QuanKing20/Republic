@@ -1,4 +1,5 @@
 "use strict";
+process.env.REPUBLIC_COORD_TEST_CLOCK = "1"; // lets spawned CLI processes take --now, which is refused otherwise
 const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path"), cp = require("node:child_process");
 const { lf, Registry, rec, make, ready, toTesting, throwsCode, at, H, A, B, SHA } = require("./coordination-helpers");

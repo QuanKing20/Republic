@@ -14,7 +14,7 @@ const results = []; const check = (name, fn) => { try { const d = fn(); results.
 const need = (c, why) => { if (!c) throw new Error(why); };
 async function main() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "coord-accept-")), remote = path.join(tmp, "remote.git"), home = path.join(tmp, "home");
-  const env = { ...process.env, REPUBLIC_COORD_HOME: home, REPUBLIC_COORD_STORE: "git:" + remote + "#coordination/registry", REPUBLIC_DEV: "", REPUBLIC_COORD_TOKEN: "", REPUBLIC_COORD_FILE: "", REPUBLIC_COORD_REPORT: "" };
+  const env = { ...process.env, REPUBLIC_COORD_HOME: home, REPUBLIC_COORD_STORE: "git:" + remote + "#coordination/registry", REPUBLIC_DEV: "", REPUBLIC_COORD_TOKEN: "", REPUBLIC_COORD_FILE: "", REPUBLIC_COORD_REPORT: "", REPUBLIC_COORD_TEST_CLOCK: "1" };
   const cli = (a, o = {}) => { const r = cp.spawnSync(process.execPath, [CLI, ...a], { encoding: "utf8", windowsHide: true, env: { ...env, ...(o.env || {}) }, input: o.input || "" }); return { code: r.status, out: r.stdout || "", err: r.stderr || "" }; };
   try {
     check("environment: Node 20+ and Git 2.31+ (needed for token-free authentication)", () => { const n = +process.versions.node.split(".")[0], g = /(\d+)\.(\d+)/.exec(git(["--version"])), ok = g && (+g[1] > 2 || (+g[1] === 2 && +g[2] >= 31)); need(n >= 20, "Node " + process.version); need(ok, "git " + git(["--version"]).trim()); return `node ${process.version}, ${git(["--version"]).trim()}, ${process.platform}`; });

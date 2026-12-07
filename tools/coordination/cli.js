@@ -13,6 +13,8 @@ const Rep = require("./report"), H = require("./handoff"), Hk = require("./hooks
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "status", pos = args.filter(a => !a.startsWith("--")).slice(1);
 const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const [k, ...v] = a.slice(2).split("="); return [k, v.length ? v.join("=") : true]; }));
 const SPOOL = () => path.resolve(opt.spool || process.env.REPUBLIC_COORD_SPOOL || path.join(dataDir(), "spool.jsonl"));
+// `--now` exists so tests are reproducible. Without the test switch it is refused: a person must not be able to back-date or future-date a registry event.
+if (opt.now && process.env.REPUBLIC_COORD_TEST_CLOCK !== "1") { console.error("--now is only for tests (set REPUBLIC_COORD_TEST_CLOCK=1); the clock is read from this computer"); process.exit(2); }
 const now = () => opt.now || new Date().toISOString(), who = () => opt.as || process.env.REPUBLIC_DEV || "";
 const out = x => console.log(typeof x === "string" ? x : JSON.stringify(x, null, opt.json === true || opt.compact ? 0 : 1));
 const fail = e => { const c = e instanceof CoordError ? e : null; console.error(JSON.stringify({ error: c ? c.code : "ERROR", message: e.message, details: c && c.details })); process.exit(c ? 2 : 1); };
