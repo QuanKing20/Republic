@@ -43,7 +43,7 @@ let HDR_OBSERVER;
 function hdrPad(){
  if(!hasDom()||typeof ResizeObserver==="undefined")return;
  HDR_OBSERVER??=new ResizeObserver(([entry])=>{
-  const size=entry.borderBoxSize[0]?.blockSize??entry.target.getBoundingClientRect().height;
+  const size=entry.borderBoxSize?.[0]?.blockSize??entry.target.getBoundingClientRect().height;
   const value=Math.ceil(size)+"px",style=document.documentElement.style;
   if(style.getPropertyValue("--hdr")!==value)style.setProperty("--hdr",value);
  });
