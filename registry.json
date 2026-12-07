@@ -1,8 +1,8 @@
 {
  "version": 1,
- "rev": 31,
+ "rev": 32,
  "chain": 1,
- "head": "ff3dea61a231d84849c0",
+ "head": "c1cd6390af5e7354f2c1",
  "developers": {
   "chatgpt": {
    "role": "integration",
@@ -232,7 +232,7 @@
     "expires": "2026-12-08T20:32:30.660Z",
     "renewals": 0
    },
-   "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+   "revision": "5bc628c9502ea5d3fae866ac0a0cc1fb6c80a234",
    "branch": "chatgpt/staging-reconcile-dec7",
    "lastVerified": "2026-12-07T20:32:30.660Z",
    "id": "INT-145",
@@ -702,6 +702,18 @@
     "revision": "88c71f65a728"
    },
    "h": "ff3dea61a231d84849c0"
+  },
+  {
+   "id": "revision:INT-145:5bc628c9502e",
+   "at": "2026-12-07T20:35:16.179Z",
+   "type": "revision",
+   "task": "INT-145",
+   "actor": "chatgpt",
+   "data": {
+    "sha": "5bc628c9502ea5d3fae866ac0a0cc1fb6c80a234",
+    "movedBackFrom": null
+   },
+   "h": "c1cd6390af5e7354f2c1"
   }
  ],
  "requiredChecks": {
