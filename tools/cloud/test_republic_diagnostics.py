@@ -75,5 +75,35 @@ class DiagnosticsTests(unittest.TestCase):
             self.assertEqual(diagnostics.scheduled_bridge(now)["state"], "success")
 
 
+    def test_exact_triggered_bridge_attempt(self):
+        now = dt.datetime.now(dt.UTC)
+        run = {"id": 123, "run_attempt": 2, "head_branch": "main",
+               "head_repository": {"full_name": diagnostics.REPO}, "event": "workflow_dispatch",
+               "path": ".github/workflows/kaggle-report-bridge.yml", "head_sha": self.sha,
+               "created_at": now.isoformat(), "status": "completed", "conclusion": "success"}
+        jobs = {"jobs": [{"name": "sync", "conclusion": "success"},
+                         {"name": "collector", "conclusion": "success"}]}
+        with patch.object(diagnostics, "read_api", side_effect=[run, jobs]) as api:
+            result = diagnostics.triggered_bridge(123, 2, now)
+            self.assertEqual(result["state"], "success")
+            self.assertEqual(result["runAttempt"], 2)
+            self.assertEqual([call.args[0] for call in api.call_args_list],
+                             ["/actions/runs/123/attempts/2", "/actions/runs/123/attempts/2/jobs?per_page=100"])
+        jobs["jobs"][1]["conclusion"] = "skipped"
+        with patch.object(diagnostics, "read_api", side_effect=[run, jobs]):
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "failed")
+        for change in ({"run_attempt": 1}, {"event": "pull_request"}, {"head_branch": "other"},
+                       {"head_repository": {"full_name": "someone/else"}}, {"path": "other.yml"}):
+            with self.subTest(change=change):
+                with patch.object(diagnostics, "read_api", return_value={**run, **change}) as api:
+                    self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "invalid")
+                    self.assertEqual(api.call_count, 1)
+        with patch.object(diagnostics, "read_api", return_value={**run, "conclusion": "failure"}):
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "failed")
+        with patch.object(diagnostics, "read_api", return_value={**run,
+                "created_at": (now - dt.timedelta(hours=3)).isoformat()}):
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "stale")
+
+
 if __name__ == "__main__":
     unittest.main()
