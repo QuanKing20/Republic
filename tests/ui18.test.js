@@ -1,5 +1,5 @@
 // UI completion pass: citizen start, Poll Watch, tooltips, first-day checklist, help (contrast of key styles).
-const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), { load } = require("./harness");
+const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), { load } = require("./harness"), { htmlToText } = require("../tools/qa/html-text.js");
 const cfg = (start, extra = "") => `({st:"OH",pt:"D",sd:"21",se:"comp",nm:"Cass <i>Rowe</i>",ix:-40,start:"${start}",pri:["edu","hlt"]${extra}})`;
 function begin(start) { const g = load(); g.run(`newGame(${cfg(start)})`); g.run("render=function(){}"); return g; }
 
@@ -81,7 +81,7 @@ test("the guide: every topic is reachable, searchable, well formed and covers ev
   const ids = g.run("GT.map(t=>t.id)"), cats = g.run("GCAT.map(c=>c[0])");
   assert.equal(new Set(ids).size, ids.length, "topic ids are unique");
   assert.ok(ids.length >= 30, "a real guide, not a stub: " + ids.length);
-  for (const t of g.run("GT")) { assert.ok(cats.includes(t.c), t.id + " has a category"); assert.ok(t.h.replace(/<[^>]+>/g, "").length > 40, t.id + " has content"); assert.ok(!/\b[Cc]entre\b|\bfavour|\bcolour/.test(t.h), t.id + " uses American English"); }
+  for (const t of g.run("GT")) { assert.ok(cats.includes(t.c), t.id + " has a category"); assert.ok(htmlToText(t.h, { drop: [], sep: "", decode: false }).length > 40, t.id + " has content"); assert.ok(!/\b[Cc]entre\b|\bfavour|\bcolour/.test(t.h), t.id + " uses American English"); }
   for (const [tab, id] of Object.entries(g.run("GTAB"))) { assert.ok(ids.includes(id), tab + " maps to a topic"); assert.ok(g.run("TABS.some(t=>t[0]==" + JSON.stringify(tab) + ")"), tab + " is a real tab"); }
   for (const t of g.run("TABS.map(t=>t[0])")) assert.ok(g.run(`GTAB[${JSON.stringify(t)}]`), t + " has a screen guide");
   g.run('GQ="quorum"'); assert.match(g.run("gListH()"), /Glossary/); g.run('GQ="zzzzqq"'); assert.match(g.run("gListH()"), /No topic matches/);

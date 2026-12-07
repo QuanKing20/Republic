@@ -106,7 +106,7 @@ test("placebo: a law that does nothing is rarely judged to work or backfire, and
   assert.equal(power.k, "bad", "a three-point rise in unemployment with higher poverty is detected as backfiring"); assert.ok(power.b >= 2);
 });
 test("evidence strength drops when a law is only partly in force, shares its period with other laws, or meets a national swing", () => {
-  const g = newGame("PA", "D", 21), lv = c => JSON.parse(g.run(`JSON.stringify((()=>{const h=h0(),s={q:0,t:'T',nu:G.n.u,u:h.u,pov:h.pov,h:h.h};const orig=lgContext;lgContext=()=>(${JSON.stringify(c)});const e=lawLedger(s,12);lgContext=orig;return e.ev})())`));
+  const g = newGame("PA", "D", 21), lv = c => JSON.parse(g.run(`JSON.stringify((()=>{const h=h0(),s={q:0,t:'T',nu:G.n.u,u:h.u,pov:h.pov,h:h.h};const orig=lgContext;lgContext=()=>(__qaData.c);const e=lawLedger(s,12);lgContext=orig;return e.ev})())`, { c }));
   const base = lv({ impl: 1, court: 0, ov: [], shock: null }), part = lv({ impl: .5, court: 0, ov: [], shock: null }), ov = lv({ impl: 1, court: 0, ov: ["A", "B", "C"], shock: null }), sh = lv({ impl: 1, court: 1, ov: [], shock: 2 });
   assert.ok(part.n < base.n && /50% of its provisions/.test(part.why.join(" "))); assert.ok(ov.n < base.n && /3 other laws/.test(ov.why.join(" "))); assert.ok(sh.n < base.n && /court/.test(sh.why.join(" ")) && /national swing/.test(sh.why.join(" ")));
 });

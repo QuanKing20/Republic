@@ -1,6 +1,6 @@
 "use strict";
 // Checks: legislative procedure, political memory and relationships, references, state-versus-display contradictions, saves, integration.
-const { define, hooks } = require("./engine");
+const { define, hooks } = require("./engine"), { htmlToText } = require("../html-text");
 const isNum = v => typeof v === "number";
 const STAGES = ["committee", "calendar", "conference", "exec", "law", "dead"];
 const fedCh = c => c === "USH" || c === "USS";
@@ -141,7 +141,7 @@ define({ id: "ref.people", system: "people", sev: "high", title: "Stored person 
 define({ id: "disp.header", heavy: true, system: "interface", sev: "high", title: "Top bar contradicts the simulation state",
   src: ["src/ui.js:render0", "src/ui.js:chip"], expect: "The top bar shows the player's real campaign funds, office budget, staff and schedule; the bottom bar shows the current quarter.", when: P => P._g,
   run(P, R) {
-    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => htmlToText(s, { drop: [], squash: true });
     const T = txt(h.app), G = P.G;
     const m = re => { const x = T.match(re); return x ? x[1] : null; };
     // Missing metrics are defects too; no silent pass after a visual redesign.
@@ -174,7 +174,7 @@ define({ id: "disp.tokens", heavy: true, system: "interface", sev: "medium", tit
   run(P, R) {
     const g = P._g;
     for (const t of g.run("TABS.map(t=>t[0])")) { let h; try { h = g.run(`tab=${JSON.stringify(t)};render0();$("app").innerHTML`); } catch (e) { continue; }
-      const T = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      const T = htmlToText(h, { gone: ["svg"], decode: false, squash: true });
       const m = T.match(/.{0,40}(\bundefined\b|\bNaN\b|\[object |\bInfinity\b).{0,40}/); if (m) R("tok:" + t, `${t}: "${m[0].trim()}"`); }
   } });
 
@@ -182,7 +182,7 @@ define({ id: "disp.seats", heavy: true, system: "interface", sev: "high", title:
   src: ["src/screens.js:vL", "src/art.js:hemi"], expect: "Any 'D n, R n' seat summary shown on the Legislature tab matches the members.", when: P => P._g && P.G.off >= -1,
   run(P, R) {
     const g = P._g; let h; try { h = g.run(`tab="Legislature";render0();$("app").innerHTML`); } catch (e) { return; }
-    const T = h.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const T = htmlToText(h, { drop: [], gone: ["svg"], decode: false, squash: true });
     const m = T.match(/Democrats \((\d+)\)\s+Republicans \((\d+)\)/); if (!m) return;
     const sums = P.CHALL.map(ch => { const M = P.members(ch); return [M.filter(x => x.p === "D").length, M.filter(x => x.p === "R").length]; });
     if (!sums.some(([d, r]) => d === +m[1] && r === +m[2])) R("seats", `Legislature tab says Democrats ${m[1]}, Republicans ${m[2]}; no chamber has that split (${sums.map(x => x.join("-")).join(", ")})`);
