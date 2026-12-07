@@ -183,6 +183,39 @@ def scheduled_bridge(now):
         return {"state": error_status(error)}
 
 
+
+def triggered_bridge(run_id, attempt, now):
+    """Verify the exact trusted upstream workflow attempt, not a newer or older run."""
+    try:
+        if type(run_id) is not int or run_id < 1 or type(attempt) is not int or attempt < 1:
+            raise ValueError("upstream run identity")
+        route = f"/actions/runs/{run_id}/attempts/{attempt}"
+        run = read_api(route)
+        if (run["id"] != run_id or run["run_attempt"] != attempt
+                or run["head_branch"] != "main"
+                or run["head_repository"]["full_name"] != REPO
+                or run["event"] not in {"schedule", "workflow_dispatch", "issue_comment"}
+                or run["path"].split("@", 1)[0] != ".github/workflows/kaggle-report-bridge.yml"
+                or not re.fullmatch(r"[a-f0-9]{40}", run["head_sha"])):
+            raise ValueError("upstream workflow identity")
+        started = dt.datetime.fromisoformat(run["created_at"])
+        if started.tzinfo is None or started - now > dt.timedelta(minutes=5):
+            raise ValueError("upstream timestamp")
+        state = "failed"
+        if now - started > dt.timedelta(hours=2):
+            state = "stale"
+        elif run["status"] == "completed" and run["conclusion"] == "success":
+            jobs = read_api(route + "/jobs?per_page=100")["jobs"]
+            conclusions = {job["name"]: job["conclusion"] for job in jobs}
+            if all(conclusions.get(name) == "success" for name in ("sync", "collector")):
+                state = "success"
+        return {"state": state, "runId": run_id, "runAttempt": attempt,
+                "commitSha": run["head_sha"], "event": run["event"],
+                "createdAt": started.astimezone(dt.UTC).isoformat()}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+        return {"state": error_status(error)}
+
+
 def collect(now):
     branches = sorted({spec[0] for spec in SOURCES.values()})
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(SOURCES)) as workers:
@@ -205,8 +238,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--require-current-schedule", action="store_true")
+    parser.add_argument("--bridge-run-id", type=int)
+    parser.add_argument("--bridge-run-attempt", type=int)
     args = parser.parse_args()
-    evidence = collect(dt.datetime.now(dt.UTC))
+    if (args.bridge_run_id is None) != (args.bridge_run_attempt is None):
+        parser.error("upstream run ID and attempt must be provided together")
+    now = dt.datetime.now(dt.UTC)
+    evidence = collect(now)
+    if args.bridge_run_id is not None:
+        evidence["triggeredBridge"] = triggered_bridge(args.bridge_run_id, args.bridge_run_attempt, now)
     args.output.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     verified = sum(row["retrieval"] == "verified" for row in evidence["sources"].values())
     stale = [name for name, row in evidence["sources"].items() if row.get("freshness") == "stale"]
@@ -217,6 +257,8 @@ def main():
              f"- Latest scheduled Kaggle bridge: {schedule}"]
     if run_id := evidence["scheduledBridge"].get("runId"):
         lines[-1] += f" ([run {run_id}](https://github.com/{REPO}/actions/runs/{run_id}))"
+    if trigger := evidence.get("triggeredBridge"):
+        lines.append(f"- Exact triggering bridge attempt: {trigger[\'state\']}")
     lines.extend(["", "| Source | Retrieval | Freshness |", "| --- | --- | --- |"])
     lines.extend(f"| {name} | {row['retrieval']} | {row.get('freshness', 'unknown')} |"
                  for name, row in evidence["sources"].items())
@@ -226,6 +268,9 @@ def main():
         with open(path, "a", encoding="utf-8") as stream:
             stream.write(summary + "\n")
     if verified != len(SOURCES) or pilot != "verified":
+        return 1
+    if args.bridge_run_id is not None and (evidence["triggeredBridge"]["state"] != "success" or
+                                             evidence["sources"]["kaggle-hosted"]["freshness"] != "fresh"):
         return 1
     if args.require_current_schedule and (schedule != "success" or
                                           evidence["sources"]["kaggle-hosted"]["freshness"] != "fresh"):
