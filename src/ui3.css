@@ -930,3 +930,6 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .shell .editorial-hero .hero-folio{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
 .shell .editorial-hero .hero-folio small{color:#ecd9ad}
 .shell .editorial-hero .hero-folio span{color:#dbe3ec}
+
+/* A row of pill buttons wraps instead of widening the page (Energy > The nation has five metric pills, which pushed the page 120px sideways at 390px). */
+.subnav{flex-wrap:wrap}

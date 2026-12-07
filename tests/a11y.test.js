@@ -56,3 +56,7 @@ test("the banner folio sits on a dark scrim so it reads over any scene", () => {
   assert.ok(m, "folio has a scrim");
   const [r, g, b, a] = m[1].split(",").map(Number); assert.ok(a >= .7 && r < 30 && g < 30 && b < 40, "scrim is dark and mostly opaque: " + m[1]);
 });
+test("pill rows wrap on a narrow screen instead of widening the page", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  assert.match(css, /(^|\n)\.subnav\{flex-wrap:wrap\}/);
+});
