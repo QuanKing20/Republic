@@ -1,8 +1,8 @@
 {
  "version": 1,
- "rev": 52,
+ "rev": 53,
  "chain": 1,
- "head": "bcd720db48de3db1fdfc",
+ "head": "b15d72d185117bd33959",
  "developers": {
   "chatgpt": {
    "role": "integration",
@@ -1130,6 +1130,17 @@
     "movedBackFrom": null
    },
    "h": "bcd720db48de3db1fdfc"
+  },
+  {
+   "id": "delivery:-:claim-79d0ffc7d5d65abb",
+   "at": "2026-12-07T20:36:36.860Z",
+   "type": "delivery-claimed",
+   "task": null,
+   "actor": null,
+   "data": {
+    "keys": 1
+   },
+   "h": "b15d72d185117bd33959"
   }
  ],
  "requiredChecks": {
@@ -1155,6 +1166,13 @@
     "at": "2026-12-07T20:32:15.000Z",
     "source": "push"
    }
+  }
+ },
+ "deliveries": {
+  "blocked|INT-145|5bc628c9502ea5d3fae866ac0a0cc1fb6c80a234|b1-1796675550661": {
+   "state": "claimed",
+   "by": "79d0ffc7d5d65abb",
+   "at": "2026-12-07T20:36:36.860Z"
   }
  }
 }
