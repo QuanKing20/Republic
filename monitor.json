@@ -1,23 +1,23 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-07T06:20:21.870Z",
+  "observedAt": "2026-12-07T06:26:56.541Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 491,
+    "freeRamMB": 1091,
     "load1": 0,
-    "cpuPct": 86,
+    "cpuPct": 87,
     "gpu": {
       "state": "available",
-      "utilizationPct": 1,
-      "usedMiB": 6496,
+      "utilizationPct": 4,
+      "usedMiB": 6707,
       "totalMiB": 8151
     }
   },
   "sessions": {
-    "active": 3,
+    "active": 1,
     "total": 59,
     "reported": 12,
     "omitted": 47,
@@ -29,46 +29,6 @@
     }
   },
   "agents": [
-    {
-      "label": "Republic",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "2f71b33745da02d9f18f7ed8704ce6a5c6285c6c",
-      "state": "available",
-      "changes": 155,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Use the staging Office capture readiness fix",
-        "at": "2026-12-07T00:07:03-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-07T06:07:23.934Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Use the staging Office capture readiness fix",
-      "blockers": [],
-      "phase": null,
-      "failures": [],
-      "test": {
-        "state": "available",
-        "at": "2026-12-07T06:04:05.810Z",
-        "pass": null,
-        "fail": null,
-        "tests": null,
-        "files": null
-      },
-      "resources": {
-        "processes": 12,
-        "ramMB": 1035,
-        "floor": true
-      },
-      "pullRequest": null
-    },
     {
       "label": "Republic",
       "agent": "ChatGPT",
@@ -96,8 +56,8 @@
       "failures": [],
       "test": null,
       "resources": {
-        "processes": 12,
-        "ramMB": 1035,
+        "processes": 8,
+        "ramMB": 1265,
         "floor": true
       },
       "pullRequest": {
@@ -110,63 +70,30 @@
       "agent": "detached",
       "branch": null,
       "detached": true,
-      "revision": "b58327a238da7261339698d8c37e1c0e75b4e5fb",
+      "revision": "426537da2af1da00ebf0e2fe61a8ed1a97f25f30",
       "state": "available",
-      "changes": 96,
+      "changes": 2,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
-        "subject": "Match the disabled-control assertion to the shipped design tokens",
-        "at": "2026-12-06T23:49:56-06:00"
+        "subject": "Track Republic audit findings and desktop acceptance evidence",
+        "at": "2026-12-07T00:25:18-06:00"
       },
       "ahead": null,
       "behind": null,
       "pushed": null,
       "active": true,
-      "lastActivity": "2026-12-07T06:07:52.195Z",
+      "lastActivity": "2026-12-07T06:25:18.437Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
-      "latestTask": "Match the disabled-control assertion to the shipped design tokens",
+      "latestTask": "Track Republic audit findings and desktop acceptance evidence",
       "blockers": [],
       "phase": null,
       "failures": [],
       "test": null,
       "resources": {
-        "processes": 12,
-        "ramMB": 1035,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Republic",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "a76d085ac28ce38e8acb1885b99f083f7228c935",
-      "state": "available",
-      "changes": 6,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Bound Office capture readiness across text scales",
-        "at": "2026-12-07T00:01:18-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-07T06:17:56.604Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Bound Office capture readiness across text scales",
-      "blockers": [],
-      "phase": null,
-      "failures": [],
-      "test": null,
-      "resources": {
-        "processes": 12,
-        "ramMB": 1035,
+        "processes": 8,
+        "ramMB": 1265,
         "floor": true
       },
       "pullRequest": null
@@ -443,6 +370,72 @@
         "number": 123,
         "title": "Correct South Carolina and South Dakota election calendars with version compatibility"
       }
+    },
+    {
+      "label": "Freebuff-Consolidated",
+      "agent": "Freebuff",
+      "branch": "freebuff/consolidated-candidate",
+      "detached": false,
+      "revision": "d0ce1febb3a31a58b34a15b18095e26ee1184b91",
+      "state": "available",
+      "changes": 0,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Verify all 50 states' full-chamber and staggered schedules",
+        "at": "2026-12-06T12:31:51-06:00"
+      },
+      "ahead": 0,
+      "behind": 0,
+      "pushed": true,
+      "active": false,
+      "lastActivity": "2026-12-06T18:22:24.412Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Verify all 50 states' full-chamber and staggered schedules",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Freebuff-Differential",
+      "agent": "Freebuff",
+      "branch": "freebuff/longcareer-storage",
+      "detached": false,
+      "revision": "21997581ebd8e440c4111012903b8d5c0c55b387",
+      "state": "available",
+      "changes": 60,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Record the 200-quarter heap, packed-save and quarter-time baseline",
+        "at": "2026-12-06T10:48:00-06:00"
+      },
+      "ahead": 0,
+      "behind": 0,
+      "pushed": true,
+      "active": false,
+      "lastActivity": "2026-12-06T16:48:00.592Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Record the 200-quarter heap, packed-save and quarter-time baseline",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 0,
+        "ramMB": 0,
+        "floor": true
+      },
+      "pullRequest": null
     }
   ],
   "resourcesState": "available",
@@ -450,7 +443,7 @@
     "gpu": {
       "state": "fresh",
       "at": "2026-12-06T15:43:58Z",
-      "ageMinutes": 876,
+      "ageMinutes": 883,
       "environments": [
         {
           "label": "integrated-qa",
@@ -479,7 +472,7 @@
     "retrieval": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 820,
+      "ageMinutes": 827,
       "models": [
         {
           "model": "qwen3-embedding:4b",
@@ -514,7 +507,7 @@
     "inference": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 820,
+      "ageMinutes": 827,
       "models": [
         {
           "model": "qwen3.5:9b",
@@ -3401,7 +3394,7 @@
     "state": "available"
   },
   "freshness": {
-    "observedAt": "2026-12-07T06:20:21.870Z",
+    "observedAt": "2026-12-07T06:26:56.541Z",
     "sources": {
       "gpu": "fresh",
       "retrieval": "fresh",
