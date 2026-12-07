@@ -26,3 +26,27 @@ absence of the new notebook. The four 1152×640 WebPs use the pinned SDXL model
 and production settings, with a 20-minute Kaggle session cap. The collector
 checks version 1 of that pilot independently. An ambiguous submit or an
 existing pilot must be investigated before any further submission.
+
+## Hourly diagnostics evidence
+
+The separate `republic-diagnostics` workflow reads seven fixed GitHub reports.
+It resolves each report branch once, reads all files at the resulting commit,
+and records a hash, timestamp, and retrieval state for each report. It verifies
+the exact four Office pilot preview names and source-hash paths, checks the PNG
+byte hashes, and decodes the pixels. The summary and seven-day JSON artifact
+contain provenance and statuses only. They exclude report bodies and image bytes.
+
+On scheduled runs, the evidence job also checks the most recent scheduled
+Kaggle bridge run and requires successful sync and collector jobs. A bridge run
+older than two hours, an incomplete run, or a stale hosted report fails that
+check. A stale local gameplay or artwork report remains visible in the evidence
+without being mistaken for a retrieval failure. Pull requests exercise the
+same read-only checks against live report branches without requiring a recent
+bridge schedule.
+
+The bridge keeps its existing schedule and main-only Kaggle environment. Sync
+and collector run in sequence under one live concurrency slot, and a sync
+failure still allows the collector to run. Preview publication continues to
+require the existing `REPUBLIC_PUBLISH_GENERATED_PREVIEWS=true` setting. The
+collector checks the pinned pilot even when discovery omits it and publishes its
+preview paths only when the complete verified set is available.

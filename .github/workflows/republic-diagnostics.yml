@@ -1,0 +1,39 @@
+name: republic-diagnostics
+on:
+  pull_request:
+    paths:
+      - 'tools/cloud/republic_diagnostics.py'
+      - 'tools/cloud/test_republic_diagnostics.py'
+      - '.github/workflows/republic-diagnostics.yml'
+  schedule:
+    - cron: '31 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    if: github.repository == 'QuanKing20/Republic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check 'Pillow==12.2.0'
+      - run: python3 tools/cloud/test_republic_diagnostics.py
+      - name: Read exact report revisions and verify published preview pixels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          args=()
+          if [ "$EVENT_NAME" = "schedule" ]; then args+=(--require-current-schedule); fi
+          python3 tools/cloud/republic_diagnostics.py "$RUNNER_TEMP/republic-diagnostics.json" "${args[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: republic-diagnostics
+          path: ${{ runner.temp }}/republic-diagnostics.json
+          if-no-files-found: error
+          retention-days: 7
