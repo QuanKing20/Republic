@@ -248,8 +248,14 @@ function targetedPlan(obs,controls,history){
  }
  if(legislator&&slots>0&&obs.outcomes?.activeBills>0){
   if(current==="Legislature"){
-   const talks=controls.filter(c=>["focusBill","talk","cvAct","offerAm","rally"].includes(c.handler)&&!tried(c.handler));
-   if(talks.length)return act(talks,"advance-bill");
+   const negotiate=controls.filter(c=>c.handler==="cvAct"&&!/^End meeting$/i.test(c.name)&&!local.some(h=>h.handler==="cvAct"&&h.control===c.name));
+   if(negotiate.length)return act(negotiate,"negotiate-bill");
+   const talks=controls.filter(c=>c.handler==="talk"&&!local.some(h=>h.handler==="talk"&&h.control===c.name));
+   if(talks.length&&tried("talk")<2)return act(talks,"advance-bill");
+   const open=controls.find(c=>c.handler==="openCareerBill"||c.handler==="focusBill"&&/^Run the campaign$/i.test(c.name));
+   if(open&&tried(open.handler)<1)return {phase:"open-bill",controls:[open],route:true};
+   const work=controls.filter(c=>["offerAm","rally"].includes(c.handler)&&!tried(c.handler));
+   if(work.length)return act(work,"advance-bill");
   }else{const chamber=route("Legislature","route-bill");if(chamber)return chamber}
  }
  const story=controls.filter(c=>c.handler==="sxDo"&&!/^(ignore|wait|skip|come back|not now|do nothing)/i.test(c.name));
@@ -339,11 +345,13 @@ async function observe(page){
    const hit=centerVisible?document.elementFromPoint(centerX,centerY):null;
    const obstructed=!!hit&&!e.contains(hit)&&!hit.contains(e);
    const name=(e.getAttribute("aria-label")||e.innerText||e.textContent||e.getAttribute("title")||e.getAttribute("placeholder")||e.getAttribute("name")||e.id||"").trim().replace(/\s+/g," ").slice(0,180);
-   const handler=(e.getAttribute("onclick")||"").match(/^\s*(sxDo|inboxAct|cdAsk|cdFile|cdCancel|cdSel|balDrive|fund|nq|outreach|prepDebate|appear|fieldBuy|openPro|platToggle|platSet|tab|dfAccept|dfReview|intro|an|focusBill|talk|cvAct|offerAm|rally)\b/)?.[1]||null;
+   const command=e.getAttribute("onclick")||"";
+   const handler=/^G\.foc=\d+;render\(\)$/.test(command)&&name==="Open bill"?"openCareerBill":command.match(/^\s*(sxDo|inboxAct|cdAsk|cdFile|cdCancel|cdSel|balDrive|fund|nq|outreach|prepDebate|appear|fieldBuy|openPro|platToggle|platSet|tab|dfAccept|dfReview|intro|an|focusBill|talk|cvAct|offerAm|rally)\b/)?.[1]||null;
    const field=e.id==="ttl"?"bill title":e.id==="tx"?"bill text":null;
    return {e,id:i+1,tag,name,handler,field,obstructed,availability:e.dataset.availability||null,type:e.getAttribute("type"),value:typeof e.value==="string"?e.value.slice(0,800):undefined,checked:typeof e.checked==="boolean"?e.checked:undefined,selected:e.getAttribute("aria-selected")||e.getAttribute("aria-pressed")||(e.classList.contains("on")?"on":null),visible:b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth,options:tag==="select"?[...e.options].slice(0,40).map(o=>({value:o.value,label:o.text})):undefined};
   });
-  const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
+  const essential=items.filter(x=>x.field||["openCareerBill","focusBill","talk","cvAct","dfReview","intro"].includes(x.handler));
+  const chosen=[...new Set([...essential,...items.filter(x=>x.visible),...items.filter(x=>!x.visible)])].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
   const live=typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on;
   const mine=b=>b.sp?.id===0&&!b.req;
@@ -351,7 +359,7 @@ async function observe(page){
   const outcomes=live?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,
    playerBills:records.length,activeBills:(G.bills||[]).filter(mine).length,billsEnacted:records.filter(b=>b.st==="law").length,
    policiesReviewed:(G.snap||[]).filter(s=>Object.values(s.lg||{}).some(Boolean)).length,
-   commitmentsKept:(G.dl||[]).filter(d=>d.st==="kept").length,electionsWon:(G.me.car||[]).filter(e=>/^Elected:/.test(e.t||"")).length,
+   commitmentsRecorded:(G.dl||[]).length,commitmentsKept:(G.dl||[]).filter(d=>d.st==="kept").length,electionsWon:(G.me.car||[]).filter(e=>/^Elected:/.test(e.t||"")).length,
    campaignDebated:G.camp?.debated===1,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,
    organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null;
   return {title:document.title,scope,dialog:layer?.getAttribute("aria-label")||null,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:live?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,activeCampaign:!!(G.camp&&!G.camp.dead&&typeof inRace==="function"&&inRace(G.camp)),filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes,scroll:[Math.round(scrollX),Math.round(scrollY)]};
@@ -699,7 +707,10 @@ function selfTest(){
  assert.deepEqual(fillProtocol.format.required,["choice","text"]);
  assert.throws(()=>decodeChoiceReply({message:{content:'{"choice":"fill:1","text":" "}'}},fillProtocol,new Set([1])));
  assert.equal(decodeChoiceReply({message:{content:'{"choice":"fill:1","text":"Road Repair Act"}'}},fillProtocol,new Set([1])).action.value,"Road Repair Act");
- assert.equal(targetedPlan({...fresh,screen:"Legislature",outcomes:{playerBills:1,activeBills:1}},[{tag:"button",handler:"talk"}],[]).phase,"advance-bill");
+ const liveBill={...fresh,screen:"Legislature",outcomes:{playerBills:1,activeBills:1}};
+ assert.equal(targetedPlan(liveBill,[{tag:"button",handler:"talk",name:"Talk to the chair"}],[]).phase,"advance-bill");
+ assert.equal(targetedPlan(liveBill,[{tag:"button",handler:"openCareerBill",name:"Open bill"}],[]).phase,"open-bill");
+ assert.equal(targetedPlan(liveBill,[{tag:"button",handler:"cvAct",name:"Offer an amendment"}],[]).phase,"negotiate-bill");
  assert.equal(targetedPlan({...fresh,outcomes:{playerBills:1,policiesReviewed:1}},[{tag:"button",handler:"tab",name:"Laws"}],[]).phase,"review-policy");
  const expected="a".repeat(40);
  const gitStub=(head,changes)=>(_cmd,args)=>args[0]==="rev-parse"?head+"\n":changes+"\n";

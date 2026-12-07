@@ -48,7 +48,7 @@ function summary(r){
  medianInferenceMs:metrics.length?n(metrics[Math.floor(metrics.length/2)]):null,
  failure:r.failure?category(r.failure):null,
  actionCounts:Object.fromEntries(KINDS.map(k=>[k,a.filter(x=>x.action.kind===k).length])),
- outcomes:r.outcomes?{...Object.fromEntries(["storyDecisions","platformIssues","playerBills","activeBills","billsEnacted","policiesReviewed","commitmentsKept","electionsWon","petitions","organization"].map(key=>[key,n(r.outcomes[key])])),campaignDebated:typeof r.outcomes.campaignDebated==="boolean"?r.outcomes.campaignDebated:null,heldOffice:r.outcomes.heldOffice===true,office:Number.isInteger(r.outcomes.office)&&r.outcomes.office>=-1&&r.outcomes.office<=5?r.outcomes.office:null}:null,
+ outcomes:r.outcomes?{...Object.fromEntries(["storyDecisions","platformIssues","playerBills","activeBills","billsEnacted","policiesReviewed","commitmentsRecorded","commitmentsKept","electionsWon","petitions","organization"].map(key=>[key,n(r.outcomes[key])])),campaignDebated:typeof r.outcomes.campaignDebated==="boolean"?r.outcomes.campaignDebated:null,heldOffice:r.outcomes.heldOffice===true,office:Number.isInteger(r.outcomes.office)&&r.outcomes.office>=-1&&r.outcomes.office<=5?r.outcomes.office:null}:null,
  screenVisits:Object.fromEntries(["Office","Stories","People","Elections","Draft","Legislature","Economy","Justice","Energy","Courts","Executive","State","News","History","Laws"].map(k=>[k,a.filter(x=>x.afterScreen===k&&x.beforeScreen!==k).length])),
  actionSources:Object.fromEntries(["model","recovery","scripted-assist"].map(k=>[k,a.filter(x=>x.source===k).length])),
  handlerCounts:Object.fromEntries(HANDLERS.map(k=>[k,a.filter(x=>x.handler===k).length])),
