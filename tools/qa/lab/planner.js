@@ -12,11 +12,11 @@ const NEXT = { "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"]
 const j = x => JSON.stringify(x);
 
 /** one in-game read of everything the agent plans with */
-const OBS = ks => `(()=>{const o={q:G.n.q,off:G.off,cap:G.cap,max:slotMax(),cash:G.cash,yr:Y0(),nx:NEXTY(),fo:filingOpen(),appr:appr(),fav:G.me.fav||0,nid:G.me.nid||0,enacted:(G.me.acc||[]).length,
+const OBS = `(()=>{const o={q:G.n.q,off:G.off,cap:G.cap,max:slotMax(),cash:G.cash,yr:Y0(),nx:NEXTY(),fo:filingOpen(),appr:appr(),fav:G.me.fav||0,nid:G.me.nid||0,enacted:(G.me.acc||[]).length,
  camp:G.camp&&!G.camp.dead?{k:G.camp.k,ph:G.camp.ph}:null,live:G.bills.filter(x=>x.sp.id==0&&!x.req&&x.st!='dead'&&x.st!='law').length,rungs:{}};
- for(const k of ${j(ks)}){let a={},l={items:[]},e="",v=0,rd=[];try{rd=ready(k).items.map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need}))}catch(x){}try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,why:a.why||"",legal:!!l.ok,bar:l.bar||"",items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need})),rd,elig:e,v}}
+ for(const k of __qaData.ks){let a={},l={items:[]},e="",v=0,rd=[];try{rd=ready(k).items.map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need}))}catch(x){}try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,why:a.why||"",legal:!!l.ok,bar:l.bar||"",items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need})),rd,elig:e,v}}
  try{const b=pwBallot();o.poll=b&&b.you!=null?(b.opp>0?b.two:b.you):null}catch(x){}return o})()`;
-const UTIL = (goal) => `(()=>{let u=0;const O={"-1":0,0:1,3:2,4:3,5:4,1:4.6,2:6};u+=10*(O[G.off]||0);try{u+=${goal ? `20*viab(${j(goal)}).s` : "0"}}catch(e){}
+const UTIL = `(()=>{let u=0;const O={"-1":0,0:1,3:2,4:3,5:4,1:4.6,2:6};u+=10*(O[G.off]||0);try{u+=__qaData.goal?20*viab(__qaData.goal).s:0}catch(e){}
  {const W={committee:.35,floor:.8,exec:1.6};for(const b of G.bills)if(b.sp&&b.sp.id==0&&!b.req&&b.st!='dead'&&b.st!='law')u+=(W[b.st]||.6)}
  u+=.12*(G.me.fav||0)+.08*(G.me.nid||0)+2.5*Math.log10(1+Math.max(0,G.cash)/1000)+1.2*(G.me.acc||[]).length+.06*appr();
  try{if(G.camp&&!G.camp.dead){const b=pwBallot();const s=b&&b.you!=null?(b.opp>0?b.two:b.you):50;u+=.35*(s-50)}}catch(e){}return u})()`;
@@ -37,11 +37,11 @@ function plan(facts, cost) {
 
 class Planner {
   constructor(bot, opts = {}) { this.b = bot; this.goal = null; this.rate = { viab: 0.04, cash: 1.5, sig: 20 }; this.opts = { rollouts: true, ...opts }; this.m = bot.m.plan = { goals: {}, steps: {}, trials: 0, trialMs: 0, decisions: 0, replans: 0, quarters: 0, lastPlan: "" }; this.exact = null; }
-  obs(ks) { return this.b.call("observe", OBS(ks)) || {}; }
+  obs(ks) { return this.b.call("observe", OBS, { ks }) || {}; }
   /** score a what-if: do `doIt`, play one quarter, read the utility, rewind. Returns the utility. */
   trial(snap, doIt, goal) {
     const b = this.b, t0 = Date.now(), m0 = j(b.m), prev = b.quiet; b.quiet = true; this.m.trials++;
-    try { doIt(); try { b.g.run("tick(1)"); } catch (e) { return -1e9; } const u = b.g.run(UTIL(goal)); return Number.isFinite(u) ? u : -1e9; }
+    try { doIt(); try { b.g.run("tick(1)"); } catch (e) { return -1e9; } const u = b.g.run(UTIL, { goal }); return Number.isFinite(u) ? u : -1e9; }
     catch (e) { return -1e9; } finally { F.restore(b, snap); b.m = JSON.parse(m0); b.m.plan = this.m; b.quiet = prev; this.m.trialMs += Date.now() - t0; }
   }
   // ---------------------------------------------------------------- layer 1: strategy
