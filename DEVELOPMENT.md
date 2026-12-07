@@ -1,5 +1,15 @@
 # Development log
 
+## Release review: Office portrait and phone ballot path (2026-12)
+- Reconciled the two design decisions worth taking from PR #134 (portrait prominence, a first ballot action visible on a phone) with this branch's #128 Office: relationships, casework and staffing panels unchanged.
+- Removed the late CSS override that shrank the office portrait to 96×118px (64×80px on phones). It now runs 120–172px on desktop and 78–108px on phones, with an auto grid column.
+- A citizen or organizer now sees the ballot path before the decision desk; the first action ends at y=653 at 390×844 and y=661 at 320×844 against a bar at y=769/752.
+- Ribbon labels are 11px and scale with the text setting; large text uses fewer metric columns so labels never break mid-word; volunteer organization prints at two decimals.
+- `office-shots.js` now measures the computed portrait width and the first ballot action against `#bar` (previously `.bar`, which resolved to the wrong element) and scrolls to the end to prove the last control clears the bar. The same script reports 49 defects on `67240ab` and 0 on this candidate.
+- Verification: 986 tests, `office-shots --tag=release-review` 49 captures / 0 defects, `office-audit --tag=release-review` 0 no-op, 0 broken, 79/79 keyboard checks, `audit-m16` clean.
+
+Known issue (documentation): the file repeats an older copy of the log from its second `# Development log` heading; entries are not merged.
+
 ## Done (Milestone 0: foundation)
 - Original game backed up in `legacy/`.
 - Split single 36 KB HTML file into `src/` modules + `style.css`; still runs offline from `index.html`.

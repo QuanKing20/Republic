@@ -58,18 +58,32 @@ async function measure(p) {
     });
     const broken = imgs.filter(i => !i.complete || !i.naturalWidth || !i.naturalHeight)
       .map(i => ({ src: (i.getAttribute("src") || "").split("/").pop(), complete: i.complete, w: i.naturalWidth }));
-    const bar = document.querySelector(".bar");
+    const bar = document.getElementById("bar");
     const barTop = bar ? bar.getBoundingClientRect().top : null;
+    const pt = document.querySelector("main.view .office-head-portrait .pt, main.view .office-head-portrait img");
+    const pr = pt ? pt.getBoundingClientRect() : null;
+    const career = document.querySelector("main.view .office-path");
+    const careerBtn = career ? [...career.querySelectorAll("button")].find(e => {
+      const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && !e.disabled;
+    }) : null;
+    const cbr = careerBtn ? careerBtn.getBoundingClientRect() : null;
     const focusables = [...document.querySelectorAll("main.view button,main.view a,main.view input,main.view select")].filter(e => {
       const r = e.getBoundingClientRect(), s = getComputedStyle(e);
       return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
     });
-    const underBar = barTop == null ? 0 : focusables.filter(e => e.getBoundingClientRect().bottom > barTop + 1).length;
     return {
       viewport: innerWidth + "x" + innerHeight,
       scrollWidth: document.documentElement.scrollWidth,
       overflowX: document.documentElement.scrollWidth > innerWidth + 1,
-      images: imgs.length, broken, underBar,
+      images: imgs.length, broken,
+      // Measured, not asserted here: the run below compares these against the
+      // prominence and first-view budgets (the two regressions this guards).
+      portrait: pr ? { w: +pr.width.toFixed(1), h: +pr.height.toFixed(1), src: (pt.getAttribute("src") || "").split("/").pop() } : null,
+      careerAction: cbr ? {
+        label: ([...careerBtn.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("") || careerBtn.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40),
+        top: Math.round(cbr.top), bottom: Math.round(cbr.bottom),
+        aboveBar: barTop == null || (cbr.bottom <= barTop + 1 && cbr.top >= 0),
+      } : null,
     };
   });
 }
@@ -96,13 +110,38 @@ async function measure(p) {
     for (const [name, vp, ts] of VIEWS) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
+      await p.evaluate(() => window.scrollTo(0, 0));
       await settle(p);
       const m = await measure(p);
+      // Nothing may stay stranded behind the fixed quarter bar: scroll to the end
+      // and require the last control to clear it.
+      const reach = await p.evaluate(() => {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        const bar = document.getElementById("bar"), barTop = bar ? bar.getBoundingClientRect().top : innerHeight;
+        const focusables = [...document.querySelectorAll("main.view button,main.view a[href],main.view input,main.view select,main.view summary")].filter(e => {
+          const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+          return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+        });
+        const last = focusables[focusables.length - 1];
+        return { bottom: last ? Math.round(last.getBoundingClientRect().bottom) : 0, barTop: Math.round(barTop), last: last ? (last.getAttribute("aria-label") || last.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) : "" };
+      });
+      m.bottomReach = reach;
+      await p.evaluate(() => window.scrollTo(0, 0));
+      await settle(p);
       await p.screenshot({ path: path.join(OUT, `${role.id}-${name}.png`) });
       if (name === "desktop") await p.screenshot({ path: path.join(OUT, `${role.id}-desktop-full.png`), fullPage: true });
       captures.push({ role: role.id, view: name, ...m });
-      const bad = m.overflowX || m.broken.length || m.underBar;
-      if (bad) console.log("DEFECT", role.id, name, JSON.stringify(m));
+      // Portrait prominence (PR #134 reference): a later override must never shrink
+      // the portrait back to a thumbnail, whatever the viewport or text scale.
+      const minPortrait = vp.width >= 1200 ? 150 : vp.width >= 330 ? 82 : 74;
+      const portraitShrunk = !m.portrait || m.portrait.w < minPortrait;
+      // The first ballot action (citizen and organizer) must be readable without
+      // scrolling, clear of the fixed quarter bar.
+      const needsCareer = (role.id === "citizen" || role.id === "organizer") && vp.width <= 700;
+      const careerHidden = needsCareer && (!m.careerAction || !m.careerAction.aboveBar);
+      const unreachable = reach.bottom > reach.barTop + 1;
+      const bad = m.overflowX || m.broken.length || unreachable || portraitShrunk || careerHidden;
+      if (bad) console.log("DEFECT", role.id, name, JSON.stringify({ overflowX: m.overflowX, broken: m.broken, unreachable, bottomReach: m.bottomReach, portrait: m.portrait, minPortrait, careerAction: m.careerAction }));
     }
     await p.evaluate(() => stSet("ts", 100, 1));
     console.log(role.id.padEnd(10), JSON.stringify(info));
@@ -110,7 +149,9 @@ async function measure(p) {
   }
   const report = { tag: TAG, seed: SEED, portrait: PORTRAIT, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
   fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
-  const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar);
+  const defs = captures.filter(c => c.overflowX || c.broken.length || !c.bottomReach || c.bottomReach.bottom > c.bottomReach.barTop + 1 ||
+    !c.portrait || c.portrait.w < (parseInt(c.viewport.split("x")[0], 10) >= 1200 ? 150 : parseInt(c.viewport.split("x")[0], 10) >= 330 ? 82 : 74) ||
+    ((c.role === "citizen" || c.role === "organizer") && parseInt(c.viewport.split("x")[0], 10) <= 700 && (!c.careerAction || !c.careerAction.aboveBar)));
   console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
   await b.close();
   if (defs.length || errors.length) process.exitCode = 1;

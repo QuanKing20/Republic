@@ -363,7 +363,7 @@ function citizenBriefH(){
  const toElections=!tasks.some(x=>/tab='Elections'/.test(x.action)||/jumpCamp/.test(x.action));
  const verb=t=>/signature/i.test(t)?"Collect":/fund/i.test(t)?"Raise funds":/relationship/i.test(t)?"Build":/campaign headquarters/i.test(t)?"Open":/candidacy/i.test(t)?"Review":/eligibility/i.test(t)?"Review":"Plan";
  const rows=tasks.map(x=>`<div class="office-row"><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div><button class="s" onclick="${x.action}" ${x.disabled?"disabled":""} title="${x.disabled?"You have no schedule slots left this quarter.":""}">${verb(x.t)}<span class="sr-only">: ${esc(x.t)}</span></button></div>`).join("");
- return`<section class="c career-brief office-path"><header class="office-sec-head"><div><small class="command-kicker">Career briefing · ${esc(qlab(G.n.q))}</small><h2>Your path to the ballot</h2><p class="office-path-sub">${esc(sn(G.home))} · ${esc(officeFor("seat").t)}. From citizen to candidate: choose how to use your time. No action guarantees election.</p></div><div class="office-path-stat"><b>${G.cap}</b><small>slots</small><b>${esc(hqMoney(G.cash))}</b><small>funds</small></div></header>
+ return`<section class="c career-brief office-path"><header class="office-sec-head"><div><small class="command-kicker">Career briefing · ${esc(qlab(G.n.q))}</small><h2>Your path to the ballot</h2><p class="office-path-sub">${esc(sn(G.home))} · ${esc(officeFor("seat").t)}.<span class="office-path-note"> From citizen to candidate: choose how to use your time. No action guarantees election.</span></p></div><div class="office-path-stat"><b>${G.cap}</b><small>slots</small><b>${esc(hqMoney(G.cash))}</b><small>funds</small></div></header>
   <div class="office-path-tasks">${rows}</div>
   ${toElections?`<p style="margin:10px 0 0"><button class="big" onclick="tab='Elections';render()">Open the Elections tab</button></p>`:""}
   <div class="office-path-steps">${citSteps()}</div>
@@ -371,7 +371,7 @@ function citizenBriefH(){
 function vCit(){const me=G.me,h=h0(),d=me.dst,dk=d?DK.find(x=>x.k==d.ar)||DK[1]:DK[1],dl=d?d.dl:0,mg=Math.abs(Math.round(dl)),yr=NEXTY(),qs=Math.max(0,(yr-2027)*4+3-G.n.q),cal=calendar(),W=officeWork();
  return`${officeHeaderH()}
  <div class="office-front"><div class="office-main">
-  ${officeDeskH(W)}${citizenBriefH()}${crewH()}
+  ${citizenBriefH()}${officeDeskH(W)}${crewH()}
   <div class="doc office-brief"><div class="memo"><div class="dateline">Briefing · ${dt()} · ${esc(briefSource())}</div>
    <p>You are ${me.cit==2?"a community organizer":"a private citizen"} in ${d?`${esc(d.nm)}, ${dAn(dk.n)} district`:"your district"} of ${esc(sn(G.home))}. ${d?`It leans ${dl>=0?"Democratic":"Republican"} by ${mg} point${mg==1?"":"s"}; ${me.aff==="I"?"an independent must build a coalition across party lines":(me.p==="D")==(dl>0)?"it favors your party":"it is against your party"}.`:""}</p>
    <p>The next election is in ${yr}, about ${qs} quarter${qs==1?"":"s"} away. Nobody wins on name alone: the quarters before the filing window are for earning standing.</p></div></div>

@@ -4,7 +4,7 @@
 const STD={sc:100,ts:100,rm:0,nt:"urgent",toast:1,fx:1,au:1,pf:1};
 let ST=(()=>{try{return Object.assign({},STD,JSON.parse(localStorage.getItem("rpsSet")||"{}"))}catch(e){return{...STD}}})();
 function stApply(){const d=typeof document!="undefined"?document:null;if(!d||!d.documentElement||!d.documentElement.style||!d.body)return;
- const r=d.documentElement;r.style.setProperty("--ts",ST.ts/100);const w=typeof window!="undefined"&&window.innerWidth||1920,auto=ST.au?Math.max(1,Math.min(1.4,w/1920)):1;const z=+(ST.sc/100*auto).toFixed(3);d.body.style.zoom=z;r.style.setProperty("--z",z);d.body.classList.toggle("rm",!!ST.rm||!ST.fx)}
+ const r=d.documentElement;r.style.setProperty("--ts",ST.ts/100);const w=typeof window!="undefined"&&window.innerWidth||1920,auto=ST.au?Math.max(1,Math.min(1.4,w/1920)):1;const z=+(ST.sc/100*auto).toFixed(3);d.body.style.zoom=z;r.style.setProperty("--z",z);d.body.classList.toggle("rm",!!ST.rm||!ST.fx);d.body.classList.toggle("ts-lg",ST.ts>=140)}
 function stSet(k,v,quiet){ST[k]=v;try{localStorage.setItem("rpsSet",JSON.stringify(ST))}catch(e){}stApply();if(!quiet)render()}
 function stRange(k,el,lab){stSet(k,+el.value,1);el.style.setProperty("--p",(el.value-el.min)/(el.max-el.min)*100+"%");const l=$("sv-"+k);if(l)l.textContent=el.value+"%"}
 function fsToggle(){const d=document,e=d.documentElement;if(!e||!e.requestFullscreen){msg="This browser does not allow fullscreen from the page. Press F11 instead.";render();return}if(d.fullscreenElement)d.exitFullscreen();else e.requestFullscreen().catch(()=>{})}

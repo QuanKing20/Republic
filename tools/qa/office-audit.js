@@ -172,6 +172,22 @@ async function reset(p) {
     await p.waitForTimeout(400);
     const q1 = await p.evaluate(() => G.n.q);
     r.advance = { before: q0, after: q1, advanced: q1 > q0 };
+    // --- portrait prominence and the first ballot action in the first phone view
+    await p.setViewportSize({ width: 390, height: 844 });
+    await reset(p);
+    const phone = await p.evaluate(() => {
+      const view = document.querySelector("main.view"), bar = document.getElementById("bar");
+      const pt = view.querySelector(".office-head-portrait .pt, .office-head-portrait img");
+      const pr = pt ? pt.getBoundingClientRect() : null;
+      const path = view.querySelector(".office-path");
+      const btn = path ? [...path.querySelectorAll("button")].find(e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && !e.disabled; }) : null;
+      const br = btn ? btn.getBoundingClientRect() : null, barTop = bar ? bar.getBoundingClientRect().top : innerHeight;
+      return { portrait: pr ? Math.round(pr.width) : 0, decoded: !!(pt && pt.naturalWidth), action: btn ? (btn.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40) : "", above: br ? br.bottom <= barTop + 1 && br.top >= 0 : null, top: br ? Math.round(br.top) : null, barTop: Math.round(barTop) };
+    });
+    kb("The portrait keeps its prominence at 390px", phone.portrait >= 82 && phone.decoded, phone.portrait + "px wide, decoded " + phone.decoded);
+    if (role.id === "citizen" || role.id === "organizer") kb("The first ballot action is above the fixed bar at 390px", phone.above === true, (phone.action || "no action found") + " at y=" + phone.top + ", bar at " + phone.barTop);
+    await p.setViewportSize({ width: 1440, height: 900 });
+    await reset(p);
     r.summary = r.controls.reduce((a, x) => (a[x.verdict] = (a[x.verdict] || 0) + 1, a), {});
     report.roles.push(r);
     await p.close();

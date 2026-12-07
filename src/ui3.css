@@ -344,12 +344,12 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .dossier-person{min-width:0}
 .shell .dossier-identity h2{font:600 clamp(17px,1.55vw,24px)/1.15 var(--serif);white-space:normal;overflow-wrap:anywhere;color:#f2e5ce;margin:3px 0}
 .shell .dossier-identity .sub{display:block;font-size:11px;line-height:1.35;color:#bec9d4;overflow-wrap:anywhere}
-.dossier-label{display:block;font:600 10px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#d1b889;white-space:normal}
+.dossier-label{display:block;font:600 calc(11px*var(--ts))/1.25 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#e3cda3;white-space:normal}
 .shell .dossier-resources{display:flex;flex:0 1 auto;align-items:stretch;justify-content:flex-start;gap:0;margin:0;min-width:0}
 .shell .dossier-metric{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:3px 12px;background:none;border:0;border-left:1px solid #4c4b45;border-radius:0;box-shadow:none;line-height:1.2;cursor:help}
 .shell .dossier-metric:hover{background:#ffffff08;border-color:#a18a64}
 .dossier-value{font:600 22px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
-.shell .dossier-detail{font:400 10px/1.3 var(--sans);color:#b6c3d0;white-space:normal}
+.shell .dossier-detail{font:400 calc(11px*var(--ts))/1.35 var(--sans);color:#c4cfda;white-space:normal}
 .dossier-meter,.dossier-slot-track{display:flex;width:100%;height:5px;min-width:0;border-radius:1px;background:#34414b;overflow:hidden}
 .dossier-meter i{height:100%;background:#d9bb81}
 .dossier-slot-track{gap:3px;background:none}
@@ -375,8 +375,8 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 @media(max-width:480px){
  .shell .dossier-ribbon{position:relative}
  .shell .dossier-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
- .shell .dossier-detail{font-size:10px}
- .shell .dossier-label{font-size:10px}
+ .shell .dossier-detail{font-size:calc(11px*var(--ts))}
+ .shell .dossier-label{font-size:calc(11px*var(--ts))}
 }
 
 /* Targeted legacy screens: keep the existing art palette and functional visuals. */
@@ -413,7 +413,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .shell .dossier-metric{min-width:0;padding:3px 8px;overflow-wrap:anywhere}
 .shell .dossier-guide{justify-self:end}
 @media(max-width:1100px){.shell .dossier-ribbon{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:7px 10px}.shell .dossier-resources{grid-column:1/-1;grid-row:2}.shell .dossier-guide{grid-column:2;grid-row:1}.shell .dossier-detail{display:none}.shell .dossier-metric{gap:2px;padding:3px 6px}.shell .dossier-value{font-size:18px}}
-@media(max-width:600px){.shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.shell .dossier-metric{padding:2px 5px}.shell .dossier-label{font-size:10px}.shell .dossier-value{font-size:17px}.shell .dossier-identity h2{font-size:17px}.shell .dossier-identity .pt.sq{width:34px;height:38px}.shell .dossier-ribbon{position:relative}}
+@media(max-width:600px){.shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.shell .dossier-metric{padding:2px 5px}.shell .dossier-label{font-size:calc(11px*var(--ts))}.shell .dossier-value{font-size:17px}.shell .dossier-identity h2{font-size:17px}.shell .dossier-identity .pt.sq{width:34px;height:38px}.shell .dossier-ribbon{position:relative}}
 
 /* Office: the dossier ribbon owns recognition, approval and resource metrics. */
 .shell .command-brief{display:flex;justify-content:flex-start;align-items:center;max-width:250px}
@@ -1120,7 +1120,7 @@ body:before{background:none}
  padding:16px 20px;margin:0 0 16px;border:1px solid #4d5866;border-radius:7px;background:linear-gradient(108deg,#1a2733,#121b25 58%,#151d26);box-shadow:0 6px 18px #0005}
 .shell .view[data-screen="Office"] .office-head-portrait{background:none;border:0;padding:0;cursor:pointer;line-height:0}
 .shell .view[data-screen="Office"] .office-head-portrait:focus-visible{outline:2px solid #e5cda4;outline-offset:3px;border-radius:5px}
-.shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(112px,9vw,148px);height:auto;aspect-ratio:5/6;border-radius:5px;border:1px solid #8a744d;box-shadow:0 5px 16px #0008;display:block;object-fit:cover}
+.shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(120px,12vw,172px);height:auto;aspect-ratio:5/6;border-radius:5px;border:1px solid #8a744d;box-shadow:0 5px 16px #0008;display:block;object-fit:cover}
 .shell .view[data-screen="Office"] .office-head h1{font:600 calc(32px*var(--ts))/1.08 var(--serif);margin:2px 0 4px;color:#f4e9d4;letter-spacing:0;text-transform:none}
 .shell .view[data-screen="Office"] .office-head-role{margin:0;color:#d3dbe4;font-size:calc(14px*var(--ts));display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .shell .view[data-screen="Office"] .office-head-party{color:#aebbc9;font-size:calc(12px*var(--ts))}
@@ -1200,7 +1200,7 @@ body:before{background:none}
 }
 @media(max-width:600px){
  .shell .view[data-screen="Office"] .office-head{padding:13px;gap:12px}
- .shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(84px,20vw,104px);height:auto}
+ .shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(78px,24vw,108px);height:auto}
  .shell .view[data-screen="Office"] .office-head h1{font-size:calc(24px*var(--ts))}
  .shell .view[data-screen="Office"] .office-head-line{font-size:calc(12.5px*var(--ts))}
  .shell .view[data-screen="Office"] .office-exec-grid{grid-template-columns:minmax(0,1fr)}
@@ -1216,6 +1216,36 @@ body:before{background:none}
  .shell .view[data-screen="Office"] .office-urgent{flex-wrap:wrap}
  .shell .view[data-screen="Office"] .office-urgent>button{margin-left:0}
 }
+/* Phone: the ballot path's own explanation and stacked totals are secondary.
+   The first real action has to stay clear of the fixed quarter bar. */
+@media(max-width:600px){
+ .shell .view[data-screen="Office"] .office-path-note{display:none}
+ .shell .view[data-screen="Office"] .office-path-stat{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:2px 8px;text-align:left}
+ .shell .view[data-screen="Office"] .office-path .office-sec-head{gap:6px;margin-bottom:8px}
+ .shell .view[data-screen="Office"] .office-path-sub{margin-top:0;font-size:calc(12px*var(--ts))}
+ .shell .view[data-screen="Office"] .office-head{min-height:0}
+ .shell .view[data-screen="Office"] .office-head-line{font-size:calc(12px*var(--ts));margin-top:5px;max-width:38ch}
+}
+@media(max-width:360px){
+ .shell .view[data-screen="Office"] .office-head{padding:11px 12px;gap:10px}
+ .shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(74px,23vw,92px)}
+ .shell .view[data-screen="Office"] .office-head h1{font-size:calc(21px*var(--ts))}
+ .shell .view[data-screen="Office"] .office-head-line{display:none}
+ .shell .view[data-screen="Office"] .office-path{padding:12px}
+ .shell .view[data-screen="Office"] .office-path .office-sec-head{margin-bottom:6px}
+ .shell .view[data-screen="Office"] .office-sec-head h2{font-size:calc(18px*var(--ts))}
+ /* The smallest phones: the date is in the quarter bar, so the header keeps the
+    identity and drops the duplicated dateline, and the ribbon tightens. */
+ .shell .view[data-screen="Office"] .office-head-id .command-kicker{display:none}
+ .shell .dossier-ribbon{padding:6px 8px;gap:6px}
+ .shell .dossier-metric{gap:1px;padding:2px 4px}
+ .dossier-value{font-size:16px}
+ .shell .view[data-screen="Office"] .office-path .office-row{padding:8px 0;gap:6px}
+ /* 320px: two metric columns so no label breaks mid-word, and an icon-only
+    guide so the dossier name is not truncated. */
+ .shell .dossier-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .dossier-guide span{display:none}
+}
 
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
@@ -1228,15 +1258,17 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .shell .view[data-screen="Office"] .office-head.has-art{min-height:196px}
 .shell .view[data-screen="Office"] .office-head.has-art:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0f1720f5 0%,#0f1720d9 44%,#0f17204d 100%);pointer-events:none}
 .shell .view[data-screen="Office"] .office-head.has-art .office-head-line{color:#c4d0dc}
-.shell .view[data-screen="Office"] .office-head-portrait .pt{width:96px;height:118px;box-shadow:0 5px 16px #0009}
 @media(max-width:600px){
- .shell .view[data-screen="Office"] .office-head{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:13px 14px}
- .shell .view[data-screen="Office"] .office-head-portrait .pt{width:64px;height:80px}
+ .shell .view[data-screen="Office"] .office-head{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:13px 14px}
  .shell .view[data-screen="Office"] .office-head h1{font-size:calc(23px*var(--ts));letter-spacing:-.01em}
  .shell .view[data-screen="Office"] .office-head.has-art{min-height:0}
  .shell .view[data-screen="Office"] .office-head>.scene-paint{object-position:64% center}
  .shell .view[data-screen="Office"] .office-head.has-art:after{background:linear-gradient(180deg,#0f1720c9,#0f1720f2)}
 }
+
+/* Large text: fewer metric columns, so a ribbon label breaks at a space, never mid-word. */
+body.ts-lg .shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){body.ts-lg .shell .dossier-resources{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Standing labels wrap instead of clipping when the text scale or rail narrows. */
 .shell .view[data-screen="Office"] .office-standing-grid{grid-template-columns:repeat(auto-fit,minmax(84px,1fr))}

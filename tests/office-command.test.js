@@ -82,6 +82,37 @@ test("the citizen path is one list, not two competing ones", () => {
   assert.match(h, />Collect<span class="sr-only">/, "and keeps an accessible full label");
 });
 
+test("the ballot path comes before the desk for someone without an office", () => {
+  for (const start of ["citizen", "organizer"]) {
+    const h = begin(start).run("vOf()");
+    assert.ok(h.indexOf("Your path to the ballot") < h.indexOf("What needs a decision"),
+      start + ": the first ballot action is in the first view, above the decision desk");
+  }
+});
+
+test("the ribbon prints volunteer organization at a readable precision", () => {
+  const g = begin("organizer");
+  g.run("oo().org=7.0394129");
+  const h = g.run("dossierRibbonH(0)");
+  const shown = (h.match(/data-metric="org"[\s\S]*?class="dossier-value">([^<]*)</) || [])[1];
+  assert.equal(shown, "7.04", "a measured value, not a raw float");
+  assert.doesNotMatch(shown || "", /\.\d{3,}/, "no wall of decimals in the ribbon");
+});
+
+test("no later stylesheet rule shrinks the office portrait back to a thumbnail", () => {
+  const fs = require("fs"), path = require("path");
+  const css = fs.readFileSync(path.join(__dirname, "..", "src", "ui3.css"), "utf8");
+  const widths = [...css.matchAll(/\.office-head-portrait \.pt\{[^}]*width:([^;}]+)/g)].map(m => m[1].trim());
+  assert.ok(widths.length >= 2, "the office portrait is sized for desktop and phone");
+  for (const w of widths) {
+    const min = w.match(/clamp\((\d+(?:\.\d+)?)px/), fixed = w.match(/^(\d+(?:\.\d+)?)px$/);
+    assert.ok(min || fixed, "the portrait width is a length, not a keyword: " + w);
+    assert.ok(+(min ? min[1] : fixed[1]) >= 74, "portrait width " + w + " is a thumbnail, not the subject of the room (74px is the 320px-phone floor)");
+  }
+  const label = (css.match(/\.dossier-label\{([^}]*)\}/) || [])[1] || "";
+  assert.match(label, /calc\(11px\*var\(--ts\)\)/, "ribbon labels are 11px and scale with the text setting");
+});
+
 test("no office means no job approval, and no promises means no invented word score", () => {
   const g = begin(); asFormer(g);
   const h = g.run("vOf()");
