@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-07T07:19:20.811857+00:00",
+  "observedAt": "2026-12-07T07:39:21.585605+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -159,24 +159,7 @@
       }
     },
     "republic-sdxl-pilot": {
-      "status": "complete",
-      "report": {
-        "reportSha256": "1654fc5cb7e4ddd15901a7282626aac4bfd8bf945a2059d5ad6a55d724fc0d3e",
-        "state": "complete",
-        "schema": 1,
-        "gpuCount": 2,
-        "baselineImages": 6,
-        "identityImages": 27,
-        "totalWallSeconds": 377.726,
-        "perImageMedianSeconds": 14.412,
-        "aggregatePortraitsPerHour": 468.34,
-        "width": 768,
-        "height": 960,
-        "steps": 20,
-        "checkpointSha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b",
-        "toolSha256": "4ed4b441c8f1b1557b2b2e7b2b87f8891f3cb5c1b4593957827e98adb6bd5a58",
-        "kind": "kaggle-sdxl-pilot"
-      }
+      "status": "unavailable"
     }
   },
   "discoveredTasks": {}
