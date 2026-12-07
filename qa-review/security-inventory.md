@@ -12,6 +12,10 @@ Source: the `analyze (javascript-typescript)` job log of each head (the sandbox 
 | js/bad-tag-filter | 1 | `tests/office.test.js:156` | No (a test assertion) | No | The assertion only rejected the literal `<script>`; it now rejects any spelling and requires the escaped text to be present (mutation-checked: `esc` as identity fails it) |
 | js/weak-cryptographic-algorithm | 1 | `tools/qa/lab/provenance.js` | No | No. SHA-1 labelled an anonymised host | SHA-256 |
 
+## CodeQL on #141 `ff5dc4f` (newest head) — 4 results
+
+ChatGPT integrated `15094e9` (binding, one-pass HTML text, SHA-256) and the 51 other sites are gone. Four `js/bad-code-sanitization` results remain in tooling (`tools/qa/lab/planner.js:19`, `tools/sim-achievable.js:20`, `tools/sim-profile.js:14`, `tools/sim-verify.js:78`): constants serialised into a code string run in the test page. Not reachable from the game or from player input. Corrected by `qa-review/patches/codeql-4-on-ff5dc4f.patch` (same binding mechanism). No suppression.
+
 ## CodeQL on #110 `cc709e7` — 19 results, three of them in shipped code
 
 | Rule | Where | Verdict |

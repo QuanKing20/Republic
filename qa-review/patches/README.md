@@ -24,3 +24,10 @@ Corrections for the 55 CodeQL results on the staged candidate #141 `89c3ee7` (al
 Built with `git format-patch` on a detached review worktree of `89c3ee7`; applies on that commit. Full regression on the patched tree:
 1127/1127; `node tools/qa/secret-scan.js --history`: 0 findings, 2 excused. The same corrections are already on this branch (`cc709e7`, `83179df`).
 Apply with: `git am qa-review/patches/codeql-55-on-89c3ee7.patch`
+
+## `codeql-4-on-ff5dc4f.patch` (Dec 7)
+
+ChatGPT integrated my security commits (`15094e9`, `7ce301a`) into #141. On the newest head `ff5dc4f` the `analyze (javascript-typescript)` job reports **4** results (was 55 on `89c3ee7`),
+all `js/bad-code-sanitization` in tooling: `tools/qa/lab/planner.js:19`, `tools/sim-achievable.js:20`, `tools/sim-profile.js:14`, `tools/sim-verify.js:78`.
+The patch binds their data through `__qaData` (same mechanism as the other 51) and applies with `git apply` on `ff5dc4f`. Checks: `qa-lab`, `qa-advisor`, `office-loss-budget` tests 42/42;
+`sim-achievable --quick`, `sim-verify --quick --only=filing` and `sim-profile` produce the same results as the unpatched tree (only the timings differ).
