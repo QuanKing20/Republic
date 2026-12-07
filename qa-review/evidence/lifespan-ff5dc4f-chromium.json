@@ -1,0 +1,245 @@
+{
+ "browser": "chromium",
+ "origin": "file",
+ "node": "v22.23.5",
+ "results": [
+  {
+   "mode": "local",
+   "quarters": 200,
+   "inputChars": 5868287,
+   "steps": {
+    "load": {
+     "ms": 515,
+     "quarter": 200
+    },
+    "save1": {
+     "ok": true,
+     "ms": 286,
+     "failMsg": ""
+    },
+    "restart": {
+     "ms": 340,
+     "exact": true
+    },
+    "play4": {
+     "ms": 159,
+     "exact": true
+    },
+    "fail-quota": {
+     "told": "Browser storage is full, so this save did not go through."
+    },
+    "damaged-flip": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    },
+    "damaged-cut": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    }
+   },
+   "liveChars": 5868287,
+   "storedChars": 989404,
+   "verdict": "pass"
+  },
+  {
+   "mode": "local",
+   "quarters": 400,
+   "inputChars": 8106714,
+   "steps": {
+    "load": {
+     "ms": 843,
+     "quarter": 400
+    },
+    "save1": {
+     "ok": true,
+     "ms": 492,
+     "failMsg": ""
+    },
+    "restart": {
+     "ms": 388,
+     "exact": true
+    },
+    "play4": {
+     "ms": 150,
+     "exact": true
+    },
+    "fail-quota": {
+     "told": "Browser storage is full, so this save did not go through."
+    },
+    "damaged-flip": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    },
+    "damaged-cut": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    }
+   },
+   "liveChars": 8106714,
+   "storedChars": 1289160,
+   "verdict": "pass"
+  },
+  {
+   "mode": "local",
+   "quarters": 800,
+   "inputChars": 12147183,
+   "steps": {
+    "load": {
+     "ms": 1184,
+     "quarter": 800
+    },
+    "save1": {
+     "ok": true,
+     "ms": 516,
+     "failMsg": ""
+    },
+    "restart": {
+     "ms": 440,
+     "exact": true
+    },
+    "play4": {
+     "ms": 190,
+     "exact": true
+    },
+    "fail-quota": {
+     "told": "Browser storage is full, so this save did not go through."
+    },
+    "damaged-flip": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    },
+    "damaged-cut": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    }
+   },
+   "liveChars": 12147183,
+   "storedChars": 1864020,
+   "verdict": "pass"
+  },
+  {
+   "mode": "idb",
+   "quarters": 200,
+   "inputChars": 5868287,
+   "steps": {
+    "load": {
+     "ms": 654,
+     "quarter": 200
+    },
+    "save1": {
+     "ok": true,
+     "ms": 197,
+     "failMsg": ""
+    },
+    "restart": {
+     "ms": 211,
+     "exact": true
+    },
+    "play4": {
+     "ms": 226,
+     "exact": true
+    },
+    "fail-quota": {
+     "told": "Save failed. The previous committed save is preserved. Export the current career or retry."
+    },
+    "fail-abort": {
+     "told": "Save failed. The previous committed save is preserved. Export the current career or retry."
+    },
+    "damaged-flip": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    },
+    "damaged-cut": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    }
+   },
+   "liveChars": 5868287,
+   "storedChars": null,
+   "verdict": "pass"
+  },
+  {
+   "mode": "idb",
+   "quarters": 400,
+   "inputChars": 8106714,
+   "steps": {
+    "load": {
+     "ms": 877,
+     "quarter": 400
+    },
+    "save1": {
+     "ok": true,
+     "ms": 296,
+     "failMsg": ""
+    },
+    "restart": {
+     "ms": 216,
+     "exact": true
+    },
+    "play4": {
+     "ms": 125,
+     "exact": true
+    },
+    "fail-quota": {
+     "told": "Save failed. The previous committed save is preserved. Export the current career or retry."
+    },
+    "fail-abort": {
+     "told": "Save failed. The previous committed save is preserved. Export the current career or retry."
+    },
+    "damaged-flip": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    },
+    "damaged-cut": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    }
+   },
+   "liveChars": 8106714,
+   "storedChars": null,
+   "verdict": "pass"
+  },
+  {
+   "mode": "idb",
+   "quarters": 800,
+   "inputChars": 12147183,
+   "steps": {
+    "load": {
+     "ms": 1110,
+     "quarter": 800
+    },
+    "save1": {
+     "ok": true,
+     "ms": 297,
+     "failMsg": ""
+    },
+    "restart": {
+     "ms": 311,
+     "exact": true
+    },
+    "play4": {
+     "ms": 181,
+     "exact": true
+    },
+    "fail-quota": {
+     "told": "Save failed. The previous committed save is preserved. Export the current career or retry."
+    },
+    "fail-abort": {
+     "told": "Save failed. The previous committed save is preserved. Export the current career or retry."
+    },
+    "damaged-flip": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    },
+    "damaged-cut": {
+     "refused": true,
+     "told": "That save could not be read; your current game is untouched."
+    }
+   },
+   "liveChars": 12147183,
+   "storedChars": null,
+   "verdict": "pass"
+  }
+ ],
+ "errors": []
+}
