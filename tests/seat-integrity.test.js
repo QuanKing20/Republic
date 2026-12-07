@@ -1,9 +1,8 @@
 // QA-fde3cf (#113 run 47690706694): a retired politician still held a seat. Each test but the save/reload guard fails on 1fb4e13.
 const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness.js");
-const CH = ["SH", "SS", "USH", "USS"];
 
 // ---- who sits in a seat ----
-const seatProbe = `(()=>{const o=[],seen=new Map();for(const ch of ${JSON.stringify(CH)}){for(const m of members(ch)){if(!m||!m.id)continue;(seen.get(m.id)||seen.set(m.id,[]).get(m.id)).push(ch);const p=G.pool&&G.pool[m.id];if(p&&p.out)o.push(["out-and-seated",m.id,m.nm,ch,p.out.how])}}
+const seatProbe = `(()=>{const o=[],seen=new Map();for(const ch of CHALL){for(const m of members(ch)){if(!m||!m.id)continue;(seen.get(m.id)||seen.set(m.id,[]).get(m.id)).push(ch);const p=G.pool&&G.pool[m.id];if(p&&p.out)o.push(["out-and-seated",m.id,m.nm,ch,p.out.how])}}
  for(const[id,w]of seen)if(w.length>1)o.push(["multi-seat",id,w.join("+")]);return o})()`;
 const p0 = g => { g.run("render=function(){}"); return g };
 
@@ -27,7 +26,7 @@ test("when the incumbent a contest names has left the seat, the result applies t
   const r = JSON.parse(g.run(`JSON.stringify((()=>{const yr=Y0();G.off=0;const C=buildContest('ss',yr),x=C.seat,M=members('SS'),i=M.indexOf(x);
    retire(x,'resigned','Resigned amid scandal');const q0=x.out.q;G.n.q+=1;const h=heir(x,'SS');M[i]=Object.assign(h,{st:x.st,dist:x.dist,cls:x.cls});
    C.player=true;C.res={winner:G.me};applyContest(C,[]);
-   return{seated:members('SS').some(m=>m.P),off:G.off,want:CHOFF.SS,xHow:G.pool[x.id].out.how,xQ:G.pool[x.id].out.q===q0,xSeated:${JSON.stringify(CH)}.some(c=>members(c).includes(x)),heirOut:!!(G.pool[h.id]&&G.pool[h.id].out),heirSeated:members('SS').includes(h),probe:${seatProbe}}})())`));
+   return{seated:members('SS').some(m=>m.P),off:G.off,want:CHOFF.SS,xHow:G.pool[x.id].out.how,xQ:G.pool[x.id].out.q===q0,xSeated:CHALL.some(c=>members(c).includes(x)),heirOut:!!(G.pool[h.id]&&G.pool[h.id].out),heirSeated:members('SS').includes(h),probe:${seatProbe}}})())`));
   assert.equal(r.seated, true, "the player who won the seat holds it"); assert.equal(r.off, r.want, "the office changed with the seat");
   assert.equal(r.xHow, "resigned", "the person who resigned keeps that history: not rewritten as defeated"); assert.equal(r.xQ, true);
   assert.equal(r.xSeated, false); assert.equal(r.heirSeated, false, "the successor lost the seat to the player"); assert.equal(r.heirOut, true, "the successor is a former member, kept in the pool");
