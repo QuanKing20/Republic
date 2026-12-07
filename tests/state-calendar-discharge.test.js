@@ -21,4 +21,4 @@ for (const ch of ["SH","SS","USS"]) {
 }
 test("U.S. House retains its separate discharge petition",()=>{
   const r=callup("USH",8,.75);assert.equal(r.scheduled,false);assert.equal(r.disch,false);assert.equal(r.petition,false);
-}
+});
