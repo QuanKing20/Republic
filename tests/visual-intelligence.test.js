@@ -120,3 +120,13 @@ test("a bench card does not repeat the report masthead title", () => {
   assert.ok(!govts.includes('${esc(CTN(lv))}</h3>'), "the bench heading is no longer the masthead title");
   assert.match(govts, /\$\{lv==="F"\?"The justices":"The judges"\}<\/h3>/, "it names what the card actually lists");
 });
+
+test("the bar's shortened next-event line keeps a full accessible label", () => {
+  // Measured: 21 clipped-text advisories at 720 px where the visible line is ellipsized and only data-t carried the full text.
+  assert.match(uijs, /class="nx" data-t="\$\{esc\(nxtFull\)\}" title="\$\{esc\(nxtFull\)\}"/, "title carries the full wording for assistive use");
+});
+
+test("a selected tab is not told apart by colour alone below the desktop stylesheet", () => {
+  // Measured: 4 state.colour-only advisories at 720 px on the News, People and Legislature tab sets.
+  assert.match(ui3, /\.tabs button\.on\{font-weight:700;box-shadow:inset 0 -2px 0 currentColor\}/, "weight and an underline mark the current page");
+});

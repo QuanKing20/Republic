@@ -108,4 +108,4 @@ function render0(){const a=$("app"),b=$("bar");
  // The bar has room for one short line: the quarter already carries the year, so the date is not repeated in the
  // visible label (it was ellipsized under the primary key at 200 % zoom) and the full wording stays on the tooltip.
  const nxtT=nxt?String(nxt.t).split(",")[0]:null, nxtFull=nxt?`Next: ${nxt.t} · ${nxt.lab}`:"Nothing scheduled";
- b.className="cmd";b.innerHTML=`<span class="when">${dt()}</span><span class="nx" data-t="${esc(nxtFull)}">${nxt?`Next: ${esc(nxtT)} · ${esc(nxt.lab)}`:"Nothing scheduled"}</span><button onclick="nq(1)" class="big">${ic("clock",16)} Advance a quarter</button><button class="s" onclick="nq(4)">Advance a year</button>`}
+ b.className="cmd";b.innerHTML=`<span class="when">${dt()}</span><span class="nx" data-t="${esc(nxtFull)}" title="${esc(nxtFull)}">${nxt?`Next: ${esc(nxtT)} · ${esc(nxt.lab)}`:"Nothing scheduled"}</span><button onclick="nq(1)" class="big">${ic("clock",16)} Advance a quarter</button><button class="s" onclick="nq(4)">Advance a year</button>`}

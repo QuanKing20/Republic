@@ -659,6 +659,8 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 /* A map drawn in a narrow card scales its 975-unit viewBox down to ~0.42, so a 12.5-unit label would paint at 5 px. */
 .atlas-map.sm-map .sl{font-size:19px;stroke-width:3.2}
 .seg-sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;box-shadow:0 0 0 1px #0b121a99}
+/* Below the desktop stylesheet the tab set keeps one filled look, so the current page needs a cue that is not colour alone. */
+.tabs button.on{font-weight:700;box-shadow:inset 0 -2px 0 currentColor}
 .nation-map-legend.atlas-key{display:grid;gap:12px;margin:12px 4px 3px;color:#c0cbd3;font-size:12px}
 .atlas-scale>div:last-child,.atlas-legend-parties{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 .atlas-gradient{height:9px;border-radius:3px;margin-bottom:5px}
