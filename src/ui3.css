@@ -1258,7 +1258,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .shell .view[data-screen="Office"] .office-standing-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,84px),1fr))}
 .shell .view[data-screen="Office"] .office-standing-grid small{white-space:normal;line-height:1.3}
 /* Office: the relationship rows are quiet links, not a second People screen. */
-.shell .view[data-screen="Office"] .office-person{padding:9px 0;border-top:1px solid #3a4754}
+.shell .view[data-screen="Office"] .office-person{padding:9px 0;border-top:1px solid #3a4754;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:start}
+.shell .view[data-screen="Office"] .office-person-face{grid-row:1;width:34px;height:41px;border-radius:3px;border:1px solid #43392a;object-fit:cover;display:block;margin-top:1px}
+.shell .view[data-screen="Office"] .office-person-body{min-width:0}
 .shell .view[data-screen="Office"] .office-person:first-of-type{border-top:0}
 .shell .view[data-screen="Office"] .office-person b{font-size:calc(13px*var(--ts));color:#e9e0cf}
 .shell .view[data-screen="Office"] .office-person b .lnk{color:inherit;text-align:left;font:inherit;padding:0}
