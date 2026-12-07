@@ -398,7 +398,7 @@ def visual_records(out):
     records={}
     for label,item in out["jobs"].items():
         artifact=item.get("artifact",{})
-        if not re.fullmatch(r"office-art-v[1-9][0-9]{0,3}",label) or artifact.get("integrity")!="verified":continue
+        if not (label==PILOT_JOB[0] or re.fullmatch(r"office-art-v[1-9][0-9]{0,3}",label)) or item.get("status")!="complete" or artifact.get("integrity")!="verified":continue
         try:
             images=previews(root/label/f"v{item['version']}",artifact)
             for v in images:
@@ -578,6 +578,19 @@ def self_test():
     assert evidence_health({})["status"]=="incomplete"
     assert hosted_provenance({"GITHUB_RUN_ID":"123","GITHUB_RUN_ATTEMPT":"1","GITHUB_SHA":"a"*40,"GITHUB_EVENT_NAME":"schedule","KAGGLE_API_TOKEN":"secret"})=={"runId":123,"runAttempt":1,"commitSha":"a"*40,"event":"schedule"}
     assert hosted_provenance({"GITHUB_RUN_ID":"secret","GITHUB_SHA":"bad","GITHUB_EVENT_NAME":"private"})=={}
+    # A completed pilot must use the same verified, metadata-free publication path.
+    sample={"name":"citizen-office-1.webp","sourceSha256":"a"*64,"previewSha256":"b"*64,"pngBase64":"fixture"}
+    fixture={"jobs":{PILOT_JOB[0]:{"version":1,"status":"complete","artifact":{"integrity":"verified"}},
+                     "office-art-v1":{"version":1,"status":"error","artifact":{"integrity":"verified"}},
+                     "unrelated":{"version":1,"status":"complete","artifact":{"integrity":"verified"}}}}
+    with patch("__main__.previews",return_value=[sample]) as mock:
+        records=visual_records(fixture)
+        assert list(records)==["kaggle/previews/"+"a"*64+".json"]
+        assert fixture["jobs"][PILOT_JOB[0]]["previewState"]=="available"
+        assert mock.call_count==1 and mock.call_args.args[0].parent.name==PILOT_JOB[0]
+    fixture["jobs"][PILOT_JOB[0]]["artifact"]["integrity"]="not-verified"
+    with patch("__main__.previews",return_value=[sample]) as mock:
+        assert visual_records(fixture)=={} and mock.call_count==0
     print("Collector self-test passed")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--self-test",action="store_true");ap.add_argument("--publish",action="store_true");ap.add_argument("--publish-generated-previews",action="store_true");ap.add_argument("--export-office-art",action="store_true");a=ap.parse_args()
