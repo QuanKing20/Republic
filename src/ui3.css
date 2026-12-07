@@ -760,7 +760,10 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 
 /* Living World: election broadcast. Only actual reporting frames drive its visual signals. */
 .broadcast-night{background:radial-gradient(ellipse at 45% 10%,#172b3c,#080e16 72%);align-items:start}
-.broadcast-desk.nbox{background:linear-gradient(145deg,#273848,#111c28 42%,#101923);border:1px solid #96805a;border-radius:9px;box-shadow:0 25px 80px #0009,inset 0 1px #e8d2a528;min-width:0}
+.broadcast-desk.nbox{width:min(1080px,100%);background:linear-gradient(145deg,#273848,#111c28 42%,#101923);border:1px solid #96805a;border-radius:9px;box-shadow:0 25px 80px #0009,inset 0 1px #e8d2a528;min-width:0}
+.broadcast-desk.election-pres.nbox{width:min(1460px,100%)}
+.broadcast-scene .cap{align-items:flex-end;background:linear-gradient(90deg,#0c151ef5,#0c151ed9 32%,#0c151e2b 72%,transparent)}
+.broadcast-scene h2{margin:0;max-width:28ch;overflow-wrap:anywhere;text-shadow:0 2px 10px #05080d}
 .broadcast-masthead{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #596775;padding:4px 0 13px;margin-bottom:12px;flex-wrap:wrap}
 .broadcast-masthead>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .broadcast-brand{font:600 12px var(--sans);letter-spacing:.15em;text-transform:uppercase;color:#e7c996}

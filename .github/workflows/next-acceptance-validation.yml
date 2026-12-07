@@ -70,6 +70,7 @@ jobs:
             dist/REVISION.txt
             dist/SHA256SUMS
             qa/screenshots/build/dist-office.png
+            qa/screenshots/build/dist-election-night.png
           if-no-files-found: error
           retention-days: 7
   combined-full:
