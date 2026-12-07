@@ -25,7 +25,7 @@ Evidence in this folder: `qa-review/evidence/`. Rerun commands are at the end.
 1. **CodeQL: 4 results (was 55 on `89c3ee7`)**, all `js/bad-code-sanitization` in tooling, none in `src/`: `tools/qa/lab/planner.js:19`, `tools/sim-achievable.js:20`, `tools/sim-profile.js:14`, `tools/sim-verify.js:78`. Not reachable from the game or from player input. `qa-review/patches/codeql-4-on-ff5dc4f.patch` binds their data through `__qaData`; applies with `git apply`; qa-lab, qa-advisor and office-loss-budget tests 42/42; the three tools give the same results as before. No suppression used.
 2. **`combined-full`** on `ff5dc4f`: not finished at the time of writing. Acceptance of the hosted side depends on it.
 3. **Windows**: only the hosted `windows` job (success) is evidence; I cannot run Windows in this container. Packaged install on a real Windows desktop is unverified by me.
-4. **Natural career runs** (below) were made on the previous head `89c3ee7`, not `ff5dc4f`; see the note there.
+4. Natural career runs: four on the previous head `89c3ee7` and two on `ff5dc4f` itself (below).
 5. **Formal approval** (R08): blocked. Nobody but the author has write access; there are no rulesets or branch protection.
 6. Interface findings that belong to Freebuff, not changed by me: `$0k` is shown for zero campaign funds (Governor and Legislator headers); on the Elections tab at 2560 px the "Hire" control reads as a passive panel; the election-night view carries stock-market-style charts over a half-empty viewport.
 
@@ -41,6 +41,15 @@ Character wizard -> citizen -> signatures -> candidacy -> campaign -> election -
 | PA / D / 31 | Former official; 2 laws; lost 2046 (Governor) and 2050 (U.S. House) | 6 won, 2 lost after also losing the 2028 first race | 0 | yes |
 
 The only driver failures are the label `unavailable: open campaign` (the driver tried to open a campaign panel that did not exist at that moment); no game error.
+Two more on the exact head `ff5dc4f` (`qa-review/evidence/natural-career-ff5dc4f-*.json`, same method, 96 quarters, 0 page errors):
+
+| Start | Result | Elections |
+|---|---|---|
+| NY / D / 7 | Governor, elected 2050 | 6 won, 1 lost (2036 U.S. House); 14 deals: 7 kept, 2 broken, 5 open; 2 laws |
+| TX / R / 11 | Former official; 1 law | 3 won (state legislature 2040, 2044, 2048), 4 lost (U.S. House 2042, 2046, 2050, a special election); first win only in 2040 |
+
+The same NY seed ended as President on `89c3ee7` and as Governor on `ff5dc4f`: the heads differ in Office, deal and QA code, so the careers differ; both are plausible outcomes, neither guaranteed.
+
 Careers are not guaranteed to succeed: two reached high office, two ended out of it. The ladder is fast for a player who wins every early race (President at about 46 in the NY run); that is a balance question for Claude 1, not a defect.
 Explanations of a refused or failed candidacy (signature count, filing fee, window) were present in every Elections screenshot I reviewed; they state the requirement and the current number.
 
