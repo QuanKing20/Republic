@@ -44,7 +44,9 @@ define({ id: "leg.credit", system: "legislature", sev: "medium", title: "Credit 
     const mine = laws.filter(b => b.sp && b.sp.id === 0 && !b.req), req = laws.filter(b => b.req);
     for (const b of mine) { if (!acc.some(a => a.t === b.t)) R("missing", `enacted bill "${b.t}" (id ${b.id}) is not in the player's record`); }
     // lawOf records a law the player asked for as Governor or President as an administration achievement (entry flagged ex:1, with the sponsor in "by"); that is the design. It is a defect only when such a law is credited as if it were the player's own bill (no ex flag).
-    for (const b of req) { const tt = acc.filter(a => a.t === b.t && !a.ex).length; if (tt && !mine.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement (not flagged as an administration request)`); }
+    // The player's own earlier bill with the same title may already have left G.done for the archive (a repeated "Roads and Transit Act", found by tools/sim-long.js on a Governor/Senator career): look in both.
+    const mineAll = [...P.G.done, ...(P.G.arch || [])].filter(b => b.st === "law" && b.sp && b.sp.id === 0 && !b.req);
+    for (const b of req) { const tt = acc.filter(a => a.t === b.t && !a.ex).length; if (tt && !mine.some(m => m.t === b.t) && !mineAll.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement (not flagged as an administration request)`); }
     const titles = new Set(laws.map(b => b.t)); for (const a of acc) if (!titles.has(a.t) && !(P.G.arch || []).some(b => b.t === a.t && b.st === "law")) R("phantom", `record lists "${a.t}" but no enacted bill has that title`, { sev: "low" });
     // Credit is per enacted bill: a player may legitimately pass two different bills with the same title (a repeated appropriation, an amended re-filing) in one quarter. It is double credit
     // only when a title is credited more often than enacted bills carry that title (the enacted lists are G.done plus the archive).

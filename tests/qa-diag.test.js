@@ -113,6 +113,13 @@ test("an executive-requested law recorded as an administration achievement (ex f
   const g = newGame("OH", "D", 5); g.run("G.done.push({id:987013,t:'Admin Request Act',st:'law',sp:{id:0,p:'D'},req:1,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Admin Request Act',iss:[],ch:'SH',ex:1,by:'A. Ally'})");
   assert.ok(!fire(g, "leg.credit").some(x => /executive-requested/.test(x.actual)), "flagged administration credit is by design");
 });
+test("the player's own earlier law, already in the archive, with the same title as a later executive request is not a credit defect", () => {
+  const g = newGame("OH", "D", 5); g.run("render=function(){}");
+  g.run("(G.arch=G.arch||[]).push({id:987021,t:'Roads and Transit Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'inf',d:1}]});G.done.push({id:987022,t:'Roads and Transit Act',st:'law',sp:{id:0,p:'D'},req:1,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'inf',d:2}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Roads and Transit Act',iss:[],ch:'SH'},{q:20,t:'Roads and Transit Act',iss:[],ch:'SH',ex:1,by:'A. Ally'})");
+  assert.ok(!fire(g, "leg.credit").some(x => /executive-requested/.test(x.actual)), "the unflagged entry belongs to the archived own bill");
+  g.run("G.arch.length=0");
+  assert.ok(fire(g, "leg.credit").some(x => /executive-requested|credited/.test(x.actual)), "without the archived bill the unflagged credit is a defect (the check can still fail)");
+});
 expectFires("one enacted bill credited twice to the player", "leg.credit", g => g.run("G.done.push({id:987004,t:'Twice Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Twice Act',iss:[],ch:'SH'},{q:3,t:'Twice Act',iss:[],ch:'SH'})"), "twice");
 test("two different enacted bills with one title in the same quarter are two credits, not double credit", () => {
   const g = newGame("OH", "D", 41); g.run("render=function(){}");
