@@ -98,8 +98,10 @@ function plan(){
  console.log(line);return {state:"complete",missing:p.missing.length,existing:p.existing.length,unplanned:p.unplanned.length};
 }
 function save(r){fs.mkdirSync(OUT,{recursive:true});const p=path.join(OUT,"latest.json");const temp=p+"."+process.pid+".tmp";fs.writeFileSync(temp,JSON.stringify(r,null,2)+"\n");fs.renameSync(temp,p)}
-function publish(r){
+function publish(r,files="latest.json"){
  // New report-only branch; no remote worktree checkout, no force push and no execution of remote instructions.
+ if(!Array.isArray(files))files=[files];
+ if(!files.length||files.some(f=>!/^(latest|monitor)\.json$/.test(f)))throw Error("Invalid report file");
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),"Republic-agent-"));
  const env={GIT_AUTHOR_NAME:"Republic QA",GIT_AUTHOR_EMAIL:"republic-qa@users.noreply.github.com",GIT_COMMITTER_NAME:"Republic QA",GIT_COMMITTER_EMAIL:"republic-qa@users.noreply.github.com"};
  const g=a=>git(dir,["-c","core.hooksPath="+path.join(dir,"no-hooks"),...a],env).trim();
@@ -107,8 +109,9 @@ function publish(r){
   g(["init","-q"]);
   let parent=null,remote=null;try{remote=g(["ls-remote","--exit-code",REMOTE,REF])}catch(e){if(e.status!==2)throw e}
   if(remote!==null){if(!/^[a-f0-9]{40}\s+refs\/heads\/qa-agent-reports$/.test(remote))throw Error("Unexpected report ref");g(["fetch","--no-tags","--depth=1",REMOTE,REF]);parent=g(["rev-parse","FETCH_HEAD"]);if(!HASH.test(parent))throw Error("Invalid report parent")}
-  fs.writeFileSync(path.join(dir,"latest.json"),JSON.stringify(r,null,2)+"\n");
-  g(["add","--","latest.json"]);
+  const body=JSON.stringify(r,null,2)+"\n";
+  for(const file of files)fs.writeFileSync(path.join(dir,file),body);
+  g(["add","--",...files]);
   const tree=g(["write-tree"]),args=["-c","commit.gpgsign=false","commit-tree",tree];if(parent)args.push("-p",parent);
   args.push("-m","Republic local agent diagnostic snapshot");const commit=g(args);if(!HASH.test(commit))throw Error("Invalid report commit");
   g(["push",REMOTE,commit+":"+REF]);return commit;
