@@ -933,3 +933,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 
 /* A row of pill buttons wraps instead of widening the page (Energy > The nation has five metric pills, which pushed the page 120px sideways at 390px). */
 .subnav{flex-wrap:wrap}
+.report-hero .report-issue{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
+.report-hero .report-issue small{color:#ecd9ad}

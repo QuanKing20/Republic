@@ -60,3 +60,7 @@ test("pill rows wrap on a narrow screen instead of widening the page", () => {
   const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
   assert.match(css, /(^|\n)\.subnav\{flex-wrap:wrap\}/);
 });
+test("the report-hero issue block (Economy, Energy, Courts, History) has the same dark scrim", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  assert.match(css, /\.report-hero \.report-issue\{background:rgba\(8,12,19,\.78\)/);
+});
