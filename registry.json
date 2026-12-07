@@ -1,8 +1,8 @@
 {
  "version": 1,
- "rev": 55,
+ "rev": 56,
  "chain": 1,
- "head": "944252b1b1b5af5de5b0",
+ "head": "61293482bbe87d65fc50",
  "developers": {
   "chatgpt": {
    "role": "integration",
@@ -425,7 +425,7 @@
    ],
    "owner": null,
    "lease": null,
-   "revision": "de182acf312c817bbe1ed43d07bde57caad1a738",
+   "revision": "6ff420e37b52673851bdbf42a41f78957290d208",
    "branch": "claude/coordination-candidate-dec7",
    "lastVerified": null,
    "id": "COORD-REV",
@@ -1164,6 +1164,18 @@
     "movedBackFrom": null
    },
    "h": "944252b1b1b5af5de5b0"
+  },
+  {
+   "id": "revision:COORD-REV:6ff420e37b52",
+   "at": "2026-12-07T20:42:17.223Z",
+   "type": "revision",
+   "task": "COORD-REV",
+   "actor": "chatgpt",
+   "data": {
+    "sha": "6ff420e37b52673851bdbf42a41f78957290d208",
+    "movedBackFrom": null
+   },
+   "h": "61293482bbe87d65fc50"
   }
  ],
  "requiredChecks": {
