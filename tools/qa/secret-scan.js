@@ -37,26 +37,52 @@ function scanTree(root, allow) {
 }
 /** one `git log -p` pass over every ref; -G pre-filters commits with a cheap ERE of the rule prefixes, then the exact JS rules read only the added lines */
 const PREFILTER = "gh[pousr]_|github_pat_|sk-|AKIA|ASIA|AIza|xox[abprs]-|hf_|PRIVATE KEY|://[^ /]+:[^ /]+@";
-function scanHistory(root) {
-  const out = [], seen = new Set();
+function historyExceptions(entries) {
+  if (!Array.isArray(entries)) throw new Error("secret-scan allow list: history must be an array");
+  const keys = new Set();
+  for (const entry of entries) {
+    if (!entry || typeof entry.commit !== "string" || !/^[0-9a-f]{40}$/.test(entry.commit) ||
+        typeof entry.file !== "string" || !entry.file.trim() || !RULES.some(([rule]) => rule === entry.rule) ||
+        typeof entry.why !== "string" || !entry.why.trim()) {
+      throw new Error("secret-scan allow list: history entries need a full commit, file, known rule and reason");
+    }
+    const key = JSON.stringify([entry.commit, entry.file, entry.rule]);
+    if (keys.has(key)) throw new Error("secret-scan allow list: duplicate history entry");
+    keys.add(key);
+  }
+  return keys;
+}
+function collectHistory(root, entries) {
+  const exceptions = historyExceptions(entries), out = [], seen = new Set();
+  let excused = 0;
   const txt = cp.execFileSync("git", ["log", "--all", "-p", "--no-color", "--no-ext-diff", "-G", PREFILTER, "--format=@@commit %H"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
   let commit = "", file = "";
   for (const line of txt.split("\n")) {
-    if (line.startsWith("@@commit ")) { commit = line.slice(9, 19); continue; }
+    if (line.startsWith("@@commit ")) { commit = line.slice(9); file = ""; continue; }
     if (line.startsWith("+++ ")) { file = line.slice(6); continue; }
     if (!line.startsWith("+") || BINARY.test(file)) continue;
-    for (const [rule, re] of RULES) if (re.test(line)) { const k = commit + file + rule; if (!seen.has(k)) { seen.add(k); out.push({ file, commit, rule }); } }
+    for (const [rule, re] of RULES) {
+      if (!re.test(line)) continue;
+      const key = JSON.stringify([commit, file, rule]);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (exceptions.has(key)) excused++;
+      else out.push({ file, commit: commit.slice(0, 10), rule });
+    }
   }
-  return out;
+  return { findings: out, excused };
 }
+function scanHistory(root, entries = []) { return collectHistory(root, entries).findings; }
 function main() {
   const a = process.argv.slice(2), root = path.resolve((a.find(x => x.startsWith("--root=")) || "").slice(7) || path.join(__dirname, "../.."));
-  const allowFile = path.join(root, "tools/qa/data/secret-scan-allow.json"), allow = fs.existsSync(allowFile) ? JSON.parse(fs.readFileSync(allowFile, "utf8")).lines || [] : [];
-  const tree = scanTree(root, allow), hist = a.includes("--history") ? scanHistory(root) : null;
-  console.log(JSON.stringify({ trackedFilesScanned: trackedFiles(root).length, treeFindings: tree.length, historyScanned: !!hist, historyFindings: hist ? hist.length : "not scanned" }));
+  const allowFile = path.join(root, "tools/qa/data/secret-scan-allow.json");
+  const { lines = [], history = [] } = fs.existsSync(allowFile) ? JSON.parse(fs.readFileSync(allowFile, "utf8")) : {};
+  const tree = scanTree(root, lines);
+  const hist = a.includes("--history") ? collectHistory(root, history) : null;
+  console.log(JSON.stringify({ trackedFilesScanned: trackedFiles(root).length, treeFindings: tree.length, historyScanned: !!hist, historyFindings: hist ? hist.findings.length : "not scanned", historyExcused: hist ? hist.excused : 0 }));
   for (const f of tree) console.log(`TREE ${f.file}:${f.line} ${f.rule}`);
-  for (const f of hist || []) console.log(`HISTORY ${f.commit} ${f.file} ${f.rule}`);
-  process.exitCode = tree.length || (hist && hist.length) ? 1 : 0;
+  for (const f of hist?.findings || []) console.log(`HISTORY ${f.commit} ${f.file} ${f.rule}`);
+  process.exitCode = tree.length || hist?.findings.length ? 1 : 0;
 }
 if (require.main === module) main();
 module.exports = { scanText, scanTree, scanHistory, RULES };
