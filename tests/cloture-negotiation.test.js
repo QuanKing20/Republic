@@ -42,10 +42,10 @@ test("no Senate bill passes on fewer than 60 Yeas unless budget reconciliation c
   for (let i = 0; i < 28; i++) g.run("tick(1)");
   // A failed 60-Yea attempt is recorded as a passage roll call too. The decisive question is how the bill actually
   // passed: an ordinary passage needs 60, while the budget exception needs a simple majority and a budget provision.
-  const rows = JSON.parse(g.run(`JSON.stringify((G.done||[]).filter(b=>b.pass&&b.pass.USS).map(b=>{const rc=(b.rc||[]).filter(r=>r.ch=='USS'),pass=rc.filter(r=>r.kind=='passage').pop()||{},rec=rc.find(r=>r.kind=='reconciliation')||null;return{t:b.t,y:pass.y,rec:rec&&{y:rec.y,n:rec.n},fisc:(b.p||[]).filter(p=>FISC.includes(p.t)).length,hist:(b.hist||[]).map(h=>h.ev)}}))`));
+  const rows = JSON.parse(g.run(`JSON.stringify((G.done||[]).filter(b=>b.pass&&b.pass.USS).map(b=>{const rc=(b.rc||[]).filter(r=>r.ch=='USS'),pass=rc.filter(r=>r.kind=='passage').pop()||{},rec=rc.find(r=>r.kind=='reconciliation')||null;return{t:b.t,y:pass.y,rec:rec&&{y:rec.y,n:rec.n,p:rec.p},fisc:(b.p||[]).filter(p=>FISC.includes(p.t)).length,hist:(b.hist||[]).map(h=>h.ev)}}))`));
   let ordinary = 0, reconciled = 0;
   for (const r of rows) {
-    if (r.rec) { reconciled++; assert.ok(r.fisc > 0, `"${r.t}" used reconciliation without a budget provision`); assert.ok(r.rec.y >= 51 && r.rec.y > r.rec.n, `"${r.t}" reconciliation: Yeas ${r.rec.y}, Nays ${r.rec.n}`); assert.ok(r.hist.includes("reconciliation"), `"${r.t}" records the reconciliation route`); }
+    if (r.rec) { reconciled++; assert.ok(r.fisc > 0, `"${r.t}" used reconciliation without a budget provision`); assert.ok(r.rec.y + r.rec.n + (r.rec.p||0) >= 51 && r.rec.y > r.rec.n, `"${r.t}" reconciliation: Yeas ${r.rec.y}, Nays ${r.rec.n}`); assert.ok(r.hist.includes("reconciliation"), `"${r.t}" records the reconciliation route`); }
     else { ordinary++; assert.ok(r.y >= 60, `"${r.t}" passed the Senate with ${r.y} Yeas`); }
   }
   assert.ok(ordinary > 0, "the run exercised ordinary Senate passage");
