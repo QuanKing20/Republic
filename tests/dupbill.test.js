@@ -12,7 +12,17 @@ test("provisions that differ in timing, duration, amount or level have different
 });
 test("identical provisions have the same signature however the sentence is worded", () => {
   const g = fresh();
-  assert.equal(sig(g, "Raise sales tax by 0.2 points"), sig(g, "Raise sales tax by 0.2 points"));
+  const a = sig(g, "Raise sales tax by 0.2 points");
+  assert.ok(a.length > 10 && a.includes("0.2"), "the reference text produced a real provision: " + a);
+  for (const t of ["Increase the sales tax by 0.2 percentage points", "Raise the sales tax by 0.2 points.", "RAISE SALES TAX BY 0.2 POINTS"]) assert.equal(sig(g, t), a, t);
+  assert.notEqual(sig(g, "Raise sales tax by 0.3 points"), a, "a different amount is a different bill");
+});
+test("a decimal written without its leading zero keeps its size (.2 is 0.2, never 2)", () => {
+  const g = fresh();
+  const a = sig(g, "Raise sales tax by 0.2 points");
+  assert.equal(sig(g, "Raise sales tax by .2 points"), a);
+  assert.equal(sig(g, "Raise the sales tax by .2 points. Cut corporate tax by 1 point"), sig(g, "Raise the sales tax by 0.2 points. Cut corporate tax by 1 point"));
+  assert.equal(g.run(`parse("Raise the minimum wage by $.50",G.S.OH).P[0].d`), g.run(`parse("Raise the minimum wage by $0.50",G.S.OH).P[0].d`));
 });
 test("a different bill is filed, and the true duplicate is refused with a reason", () => {
   const g = fresh(); g.run("render=function(){};G.cap=9;G.bud=99999");
