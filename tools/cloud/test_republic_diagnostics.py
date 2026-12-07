@@ -103,6 +103,16 @@ class DiagnosticsTests(unittest.TestCase):
         with patch.object(diagnostics, "read_api", return_value={**run,
                 "created_at": (now - dt.timedelta(hours=3)).isoformat()}):
             self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "stale")
+        with patch.object(diagnostics, "read_api", return_value={**run,
+                "created_at": (now + dt.timedelta(minutes=6)).isoformat()}) as api:
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "invalid",
+                             "an upstream run claiming to start in the future is not trusted")
+            self.assertEqual(api.call_count, 1)
+        with patch.object(diagnostics, "read_api", side_effect=[{**run,
+                "created_at": (now + dt.timedelta(minutes=4)).isoformat()}, jobs]):
+            jobs["jobs"][1]["conclusion"] = "success"
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "success",
+                             "ordinary clock skew of a few minutes is tolerated")
 
 
     def test_publication_provenance_must_match_exact_attempt(self):
