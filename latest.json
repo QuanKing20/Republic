@@ -8,10 +8,10 @@
   "actionProtocol": "choice",
   "setup": "legislator",
   "startedAt": "2026-12-07T08:45:19.148Z",
-  "updatedAt": "2026-12-07T08:45:22.172Z",
-  "endedAt": null,
-  "state": "running",
-  "step": 1,
+  "updatedAt": "2026-12-07T08:45:52.228Z",
+  "endedAt": "2026-12-07T08:45:56.984Z",
+  "state": "error",
+  "step": 2,
   "actions": 1,
   "careerStarted": true,
   "paintedSceneVerified": true,
@@ -32,11 +32,11 @@
   "assistedActions": 1,
   "recoveryActions": 0,
   "actionFailures": 0,
-  "modelErrors": 0,
+  "modelErrors": 3,
   "normalizedReplies": 0,
   "browserErrors": 0,
   "medianInferenceMs": null,
-  "failure": null,
+  "failure": "inference-failure",
   "actionCounts": {
     "click": 1,
     "fill": 0,
@@ -152,5 +152,42 @@
       "failed": false
     }
   ],
-  "recentFailures": []
+  "recentFailures": [
+    {
+      "step": 2,
+      "kind": null,
+      "control": null,
+      "handler": null,
+      "controlTag": null,
+      "controlId": null,
+      "category": "invalid-action-value",
+      "inputTokens": 1999,
+      "outputTokens": 11,
+      "doneReason": "stop"
+    },
+    {
+      "step": 2,
+      "kind": null,
+      "control": null,
+      "handler": null,
+      "controlTag": null,
+      "controlId": null,
+      "category": "invalid-action-value",
+      "inputTokens": 1836,
+      "outputTokens": 11,
+      "doneReason": "stop"
+    },
+    {
+      "step": 2,
+      "kind": null,
+      "control": null,
+      "handler": null,
+      "controlTag": null,
+      "controlId": null,
+      "category": "invalid-action-value",
+      "inputTokens": 834,
+      "outputTokens": 11,
+      "doneReason": "stop"
+    }
+  ]
 }
