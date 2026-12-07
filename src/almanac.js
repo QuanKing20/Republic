@@ -77,7 +77,7 @@ function lgStory(s){const L=Object.assign({},s&&s.lg);if(s&&s.res&&!L[6])L[6]={d
  (e.se||[]).forEach(x=>{if(Math.abs(x[1])>=LGT.se)add(x[1]>0,`${x[0].toLowerCase()} employment is ${Math.abs(Math.round(x[1]))}% ${x[1]>0?"higher":"lower"} than it would track in other states`,Math.abs(x[1])/LGT.se)});
  const sort=a=>a.sort((x,y)=>y.m-x.m).slice(0,3),g=sort(G_),b=sort(B_),early=!L[6];
  const gp=g.filter(x=>!x.tr).length,bp=b.length,v=early?{k:"early",l:"Too early to judge"}:gp>=2&&!bp?{k:"good",l:"Working"}:bp>=2&&!gp?{k:"bad",l:"Backfiring"}:gp&&bp?{k:"mixed",l:"Mixed results"}:gp==1?{k:"hint",l:"One favorable signal, not yet convincing"}:bp==1?{k:"hint",l:"One troubling signal, not yet convincing"}:{k:"flat",l:g.length?"No visible effect on jobs or households":"No visible effect"};
- const thin=!early&&e.ev&&e.ev.n<2&&["good","bad","mixed"].includes(v.k);/* a verdict needs evidence: with thin evidence the ledger says what it saw and refuses to say what caused it */
+ const thin=!early&&e.ev&&e.ev.n<2&&(["good","bad","mixed"].includes(v.k)||v.k==="hint"&&e.cx?.matched===false);/* an unmatched entry can describe a change, but cannot attribute even one signal to the law */
  return{v:thin?{k:"thin",l:"Inconclusive: the evidence is too thin to say what the law did"}:v,g:g.map(x=>x.t),b:b.map(x=>x.t),k,early,ev:e.ev||null,thin}}
 // the multi-horizon ledger of one enacted law (office.js lawLedger): verdict, winners and losers, then households, the treasury, businesses, groups and the voters' verdict at 2, 6 and 12 quarters
 // a measured change with its normal-variation band: a figure inside the band is shown dimmed as "within normal swings"
