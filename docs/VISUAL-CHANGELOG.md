@@ -42,3 +42,11 @@ Base: `05aa01d` (staging visual pass). This batch: the SVG label, focus and work
 - **The Nation map labels look the same before and after** because every fill in that metric view already carried white at ≥4.5:1; the pair is kept as a control.
 - **Five `focus.obscured` findings on the atlas** are a sampling artifact of the audit's nine-point focus test: the corners of an irregular state's bounding box fall outside the state into a neighbour or the water. Verified point by point; not a visual defect and not "fixed" in the UI.
 - **One `heading.duplicate` remains** on the History tiles: two statistics legitimately both read 100%. The heading heuristic treats any short bold line as a title; the proposal is to exclude numeric-only stat values in the audit rule, not to change the figures.
+
+## Desktop quality sprint — career phases, long content, scaling (2026-12-07)
+
+20 career-phase scenarios × 5 views (1440×900, 1920×1080, 2560×1440, 125 % and 150 % text). **173 → 108 findings,
+7 high → 0, 8 medium → 0**, 0 page errors, `target.small` 42 → 1, all AA contrast failures cleared. Full method,
+measurements and the calibration note for Claude 2: `docs/VISUAL-SPRINT.md`.
+
+The original matched screenshots are available in [Freebuff PR #147](https://github.com/QuanKing20/Republic/pull/147). See [the sprint notes](VISUAL-SPRINT.md) for the reconciled checks.
