@@ -1,0 +1,220 @@
+{
+ "when": "2026-12-07T03:01:35.307Z",
+ "comfyui": "0.47.0",
+ "device": {
+  "name": "cuda:0 NVIDIA GeForce RTX 5070 Laptop GPU : cudaMallocAsync",
+  "vramTotalMB": 8123
+ },
+ "seeds": [
+  101,
+  102,
+  103
+ ],
+ "scenes": [
+  "statehouse",
+  "oval"
+ ],
+ "models": [
+  {
+   "file": "checkpoints/sd_xl_base_1.0.safetensors",
+   "present": true,
+   "bytes": 6938078334,
+   "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
+  },
+  {
+   "file": "ipadapter/ip-adapter_sdxl.safetensors",
+   "present": false,
+   "bytes": 0,
+   "sha256": null
+  },
+  {
+   "file": "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+   "present": false,
+   "bytes": 0,
+   "sha256": null
+  },
+  {
+   "file": "controlnet/controlnet-canny-sdxl-1.0.safetensors",
+   "present": false,
+   "bytes": 0,
+   "sha256": null
+  },
+  {
+   "file": "controlnet/controlnet-depth-sdxl-1.0.safetensors",
+   "present": false,
+   "bytes": 0,
+   "sha256": null
+  }
+ ],
+ "configs": [
+  {
+   "id": "sdxl",
+   "label": "Plain SDXL base 1.0, fp16",
+   "stack": [],
+   "checkpoint": "sd_xl_base_1.0.safetensors",
+   "blocked": null,
+   "missing": [],
+   "runs": [
+    {
+     "scene": "statehouse",
+     "seed": 101,
+     "ms": 18573,
+     "peakVramMB": 7370,
+     "baselineVramMB": 1290,
+     "samples": 57,
+     "images": [
+      {
+       "file": "qa-report/art/sdxl/statehouse-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 834421,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 102,
+     "ms": 10258,
+     "peakVramMB": 7460,
+     "baselineVramMB": 5937,
+     "samples": 32,
+     "images": [
+      {
+       "file": "qa-report/art/sdxl/statehouse-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 790481,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 103,
+     "ms": 10649,
+     "peakVramMB": 7388,
+     "baselineVramMB": 5940,
+     "samples": 32,
+     "images": [
+      {
+       "file": "qa-report/art/sdxl/statehouse-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 802664,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 101,
+     "ms": 10402,
+     "peakVramMB": 7418,
+     "baselineVramMB": 6051,
+     "samples": 31,
+     "images": [
+      {
+       "file": "qa-report/art/sdxl/oval-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 911701,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 102,
+     "ms": 10258,
+     "peakVramMB": 7388,
+     "baselineVramMB": 5820,
+     "samples": 31,
+     "images": [
+      {
+       "file": "qa-report/art/sdxl/oval-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 907498,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 103,
+     "ms": 10280,
+     "peakVramMB": 7467,
+     "baselineVramMB": 5920,
+     "samples": 31,
+     "images": [
+      {
+       "file": "qa-report/art/sdxl/oval-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 875819,
+       "ok": true
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "images": 6,
+    "usable": 6,
+    "meanSeconds": 11.74,
+    "peakVramMB": 7467,
+    "usablePerMinute": 5.11
+   }
+  },
+  {
+   "id": "ipadapter",
+   "label": "SDXL + IP-Adapter",
+   "stack": [
+    "ipadapter"
+   ],
+   "checkpoint": "sd_xl_base_1.0.safetensors",
+   "blocked": "missing model files",
+   "missing": [
+    "ipadapter/ip-adapter_sdxl.safetensors",
+    "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+   ],
+   "runs": []
+  },
+  {
+   "id": "ipadapter-canny",
+   "label": "SDXL + IP-Adapter + Canny",
+   "stack": [
+    "ipadapter",
+    "canny"
+   ],
+   "checkpoint": "sd_xl_base_1.0.safetensors",
+   "blocked": "missing model files",
+   "missing": [
+    "ipadapter/ip-adapter_sdxl.safetensors",
+    "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+    "controlnet/controlnet-canny-sdxl-1.0.safetensors"
+   ],
+   "runs": []
+  },
+  {
+   "id": "ipadapter-depth",
+   "label": "SDXL + IP-Adapter + Depth",
+   "stack": [
+    "ipadapter",
+    "depth"
+   ],
+   "checkpoint": "sd_xl_base_1.0.safetensors",
+   "blocked": "missing model files",
+   "missing": [
+    "ipadapter/ip-adapter_sdxl.safetensors",
+    "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+    "controlnet/controlnet-depth-sdxl-1.0.safetensors"
+   ],
+   "runs": []
+  }
+ ],
+ "system": {
+  "ramTotalMB": 15805,
+  "ramFreeMB": 3430
+ }
+}

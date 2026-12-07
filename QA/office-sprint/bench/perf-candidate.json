@@ -1,0 +1,138 @@
+{
+ "when": "2026-12-07T02:54:43.647Z",
+ "game": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\.review\\candidate",
+ "rows": [
+  {
+   "viewport": "desktop",
+   "size": "1440x900",
+   "seed": 21,
+   "portraitIndex": -40,
+   "revision": null,
+   "game": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\.review\\candidate",
+   "office": {
+    "off": 0,
+    "q": 0,
+    "domInteractive": 53.299999952316284,
+    "dcl": 53.299999952316284,
+    "load": 55.5,
+    "responseEnd": 4.099999904632568
+   },
+   "load": {
+    "fcp": 68,
+    "lcp": 148,
+    "resources": 0,
+    "scrolled": 0,
+    "images": 3,
+    "queueMs": 49.2
+   },
+   "decode": {
+    "sceneSrc": "legislative-office.webp",
+    "portraitSrc": "cast295b.webp",
+    "portraitW": 172,
+    "sceneResource": null,
+    "portraitResource": null,
+    "loadMs": 24
+   },
+   "navigation": [
+    {
+     "scenario": "Office from Chamber",
+     "ms": 34.6
+    },
+    {
+     "scenario": "Office from Elections",
+     "ms": 34.1
+    },
+    {
+     "scenario": "Office from Nation",
+     "ms": 32.2
+    }
+   ],
+   "frames": {
+    "n": 37,
+    "p50": 16.7,
+    "p95": 16.8,
+    "worst": 17.5
+   },
+   "paint": {
+    "renderMs": 2.4,
+    "scriptMs": 0,
+    "layoutMs": 1.06,
+    "styleMs": 0.55,
+    "taskMs": 2.59
+   },
+   "stability": {
+    "cls": 0,
+    "shifts": 0,
+    "longTasks": 0,
+    "worstLongTask": 0
+   },
+   "errors": []
+  },
+  {
+   "viewport": "mobile",
+   "size": "390x844",
+   "seed": 21,
+   "portraitIndex": -40,
+   "revision": null,
+   "game": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\.review\\candidate",
+   "office": {
+    "off": 0,
+    "q": 0,
+    "domInteractive": 43,
+    "dcl": 43,
+    "load": 43.09999990463257,
+    "responseEnd": 0.7999999523162842
+   },
+   "load": {
+    "fcp": 48,
+    "lcp": 132,
+    "resources": 0,
+    "scrolled": 0,
+    "images": 3,
+    "queueMs": 42.2
+   },
+   "decode": {
+    "sceneSrc": "legislative-office.webp",
+    "portraitSrc": "cast295b.webp",
+    "portraitW": 94,
+    "sceneResource": null,
+    "portraitResource": null,
+    "loadMs": 38
+   },
+   "navigation": [
+    {
+     "scenario": "Office from Chamber",
+     "ms": 34
+    },
+    {
+     "scenario": "Office from Elections",
+     "ms": 33.7
+    },
+    {
+     "scenario": "Office from Nation",
+     "ms": 33.1
+    }
+   ],
+   "frames": {
+    "n": 37,
+    "p50": 16.7,
+    "p95": 16.8,
+    "worst": 17.9
+   },
+   "paint": {
+    "renderMs": 2,
+    "scriptMs": 0,
+    "layoutMs": 0.93,
+    "styleMs": 0.5,
+    "taskMs": 2.33
+   },
+   "stability": {
+    "cls": 0,
+    "shifts": 0,
+    "longTasks": 0,
+    "worstLongTask": 0
+   },
+   "errors": []
+  }
+ ]
+}

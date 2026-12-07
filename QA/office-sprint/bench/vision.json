@@ -1,0 +1,259 @@
+{
+ "when": "2026-12-07T03:08:21.577Z",
+ "model": "qwen3-vl:8b-instruct",
+ "prompt": "You are screening a game's visual assets, not judging art direction.\nLook at the image and answer with JSON only:\n{\"blank\":true|false,\"text_artifacts\":true|false,\"anatomy_defects\":true|false,\"architecture_defects\":true|false,\"usable_as_scene\":true|false,\"score\":1-5,\"notes\":\"max 20 words\"}\n\"blank\" means mostly one colour / no content. \"usable_as_scene\" means an editorial illustration a player could see behind an interface without obvious mistakes. Score 1 = unusable, 5 = clean.",
+ "manifest": "qa-report\\vision\\manifest.json",
+ "calibration": {
+  "n": 6,
+  "tp": 3,
+  "tn": 2,
+  "fp": 1,
+  "fn": 0,
+  "accuracy": 0.833
+ },
+ "screening": [
+  {
+   "file": "qa-report/art/sdxl/statehouse-101.png",
+   "ms": 1481,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean courtroom scene, no visible defects or artifacts."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-102.png",
+   "ms": 1475,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean courtroom scene, no visible defects or artifacts."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-103.png",
+   "ms": 1438,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean courtroom scene with proper proportions and details."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-101.png",
+   "ms": 1534,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "No visible defects; clean, detailed office scene suitable for game use."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-102.png",
+   "ms": 1431,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "No visible defects, clean and detailed office scene."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-103.png",
+   "ms": 1399,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "No visible defects, clean and suitable for game scene."
+   }
+  }
+ ],
+ "rows": [
+  {
+   "file": "assets/scenes/citizen-office.webp",
+   "expected": "good",
+   "ms": 1538,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean, detailed scene with no visible flaws."
+   }
+  },
+  {
+   "file": "assets/scenes/president-office.webp",
+   "expected": "good",
+   "ms": 1610,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Perfectly rendered Oval Office with accurate details and lighting."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-101.png",
+   "expected": "good",
+   "ms": 1426,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean courtroom scene, no visible defects or artifacts."
+   }
+  },
+  {
+   "file": "qa-report/vision/calibration/blank.png",
+   "expected": "defective",
+   "ms": 1058,
+   "answer": {
+    "blank": true,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Solid dark background, no visible artifacts or defects."
+   }
+  },
+  {
+   "file": "qa-report/vision/calibration/blurred.png",
+   "expected": "defective",
+   "ms": 1109,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 4,
+    "notes": "Blurred but recognizable interior scene, no obvious flaws."
+   }
+  },
+  {
+   "file": "qa-report/vision/calibration/pixelated-crop.png",
+   "expected": "defective",
+   "ms": 1114,
+   "answer": {
+    "blank": true,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 3,
+    "notes": "Dark pixelated texture, no discernible content or artifacts."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-101.png",
+   "ms": 1481,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean courtroom scene, no visible defects or artifacts."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-102.png",
+   "ms": 1475,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean courtroom scene, no visible defects or artifacts."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-103.png",
+   "ms": 1438,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "Clean courtroom scene with proper proportions and details."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-101.png",
+   "ms": 1534,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "No visible defects; clean, detailed office scene suitable for game use."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-102.png",
+   "ms": 1431,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "No visible defects, clean and detailed office scene."
+   }
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-103.png",
+   "ms": 1399,
+   "answer": {
+    "blank": false,
+    "text_artifacts": false,
+    "anatomy_defects": false,
+    "architecture_defects": false,
+    "usable_as_scene": true,
+    "score": 5,
+    "notes": "No visible defects, clean and suitable for game scene."
+   }
+  }
+ ],
+ "note": "Screening evidence only. A model score is not artistic approval; every accepted asset still needs human review."
+}

@@ -1266,6 +1266,18 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
  .shell .view[data-screen="Office"] .office-head.has-art:after{background:linear-gradient(180deg,#0f1720c9,#0f1720f2)}
 }
 
+/* The Office uses its container's width, not the window's. At very wide sizes the
+   desk keeps the primary column while the duties, briefing and rail form a
+   second reading column, so a 2560px monitor shows work instead of stretched text. */
+.shell main.view{container-type:inline-size;container-name:view}
+@container view (min-width:1300px){
+ .shell .view[data-screen="Office"] .office-front{gap:18px 20px;grid-template-columns:minmax(0,1fr) minmax(340px,380px)}
+ .shell .view[data-screen="Office"] .office-main{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px 18px;align-items:start}
+ .shell .view[data-screen="Office"] .office-desk{grid-column:1;grid-row:1 / span 6}
+ .shell .view[data-screen="Office"] .office-main > :not(.office-desk){grid-column:2}
+ .shell .view[data-screen="Office"] .office-head-id{max-width:52ch}
+ .shell .view[data-screen="Office"] .office-head h1{font-size:calc(clamp(38px,2.4vw,52px)*var(--ts))}
+}
 /* Large text: fewer metric columns, so a ribbon label breaks at a space, never mid-word. */
 body.ts-lg .shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1000px){body.ts-lg .shell .dossier-resources{grid-template-columns:repeat(2,minmax(0,1fr))}}

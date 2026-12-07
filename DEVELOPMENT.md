@@ -1,5 +1,14 @@
 # Development log
 
+## Graphics sprint: wide Office composition, deterministic captures, artwork benchmarks (2026-12)
+- Office composition now uses a scoped container query (`main.view`, `@container view (min-width:1300px)`): at 1920 and 2560 the desk is the primary column, duties/briefing/agenda a second column and the rail a third, instead of one stretched column. Text measure is capped and the heading scales with the composition. Only `[data-screen="Office"]` is touched.
+- `office-shots.js` pins the exact revision (`--expect-revision`), waits for fonts, image decoding and **finite** animations instead of sleeping, verifies portrait pixels (sd ≥ 8, opaque ≥ 95 %), checks every scene against the manifest SHA-256, and supports `--golden=<dir>` hash regression. The removed 80 ms sleep was hiding mid-fade captures: two runs of the old harness differed by up to 3.7 MAE.
+- Determinism: 56 views captured twice, worst MAE 0.0, 49/49 golden hashes identical. Baseline `67240ab` reports 49 defects, the candidate 0/49.
+- `office-visual-diff.py` compares captures by pixel limits; `office-perf.js` records Office navigation (32–35 ms), render (1.9–2.4 ms), CLS 0, no long tasks.
+- Artwork: local ComfyUI 0.47.0, plain SDXL fp16 = 11.74 s/image, 7,467 MB peak VRAM, 5.11 usable/min, 6/6 intact. IP-Adapter/Canny/Depth blocked: adapter, CLIP-vision and ControlNet weights are not installed and are not downloaded here. WebP q90 at 960 px = 84.3 KB / 33.27 dB, q95 = 116.1 KB / 33.94 dB. Qwen3-VL 8B screening calibrated 5/6 (a blurred image passed), so it screens blanks and pixelation only and never approves art.
+- Evidence: `QA/office-sprint/` (before/after pairs, capture report, hashes, benchmark JSON, commands).
+- Verification: 986 tests, `office-shots --tag=after-sprint` 0/49 defects, `office-audit`, `audit-m16`, playable build via `node tools/package.js`.
+
 ## Release review: Office portrait and phone ballot path (2026-12)
 - Reconciled the two design decisions worth taking from PR #134 (portrait prominence, a first ballot action visible on a phone) with this branch's #128 Office: relationships, casework and staffing panels unchanged.
 - Removed the late CSS override that shrank the office portrait to 96×118px (64×80px on phones). It now runs 120–172px on desktop and 78–108px on phones, with an auto grid column.

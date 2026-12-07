@@ -1,0 +1,384 @@
+{
+ "before": ".review/base/QA/screenshots/office/before-sprint",
+ "after": "qa/screenshots/office/after-sprint",
+ "compared": 49,
+ "limits": {
+  "mae": 2.0,
+  "changed": 0.005,
+  "strong": 0.0005
+ },
+ "worst": [
+  {
+   "file": "president-text200.png",
+   "mae": 22.6099,
+   "changed": 0.44923,
+   "strong": 0.167465
+  },
+  {
+   "file": "senator-text200.png",
+   "mae": 22.4693,
+   "changed": 0.479742,
+   "strong": 0.164164
+  },
+  {
+   "file": "legislator-text200.png",
+   "mae": 21.93,
+   "changed": 0.476931,
+   "strong": 0.160515
+  },
+  {
+   "file": "citizen-text200.png",
+   "mae": 21.7557,
+   "changed": 0.427789,
+   "strong": 0.163534
+  },
+  {
+   "file": "organizer-text200.png",
+   "mae": 21.6893,
+   "changed": 0.425002,
+   "strong": 0.161334
+  },
+  {
+   "file": "legislator-text140.png",
+   "mae": 21.6394,
+   "changed": 0.497335,
+   "strong": 0.158415
+  },
+  {
+   "file": "senator-text140.png",
+   "mae": 21.4032,
+   "changed": 0.499473,
+   "strong": 0.155834
+  },
+  {
+   "file": "governor-text200.png",
+   "mae": 21.2462,
+   "changed": 0.44187,
+   "strong": 0.152757
+  }
+ ],
+ "failures": [
+  {
+   "file": "citizen-desktop-full.png",
+   "reason": "size (3, 1440, 1709) -> (3, 1440, 1817)"
+  },
+  {
+   "file": "citizen-desktop.png",
+   "mae": 16.4235,
+   "changed": 0.390544,
+   "strong": 0.125829
+  },
+  {
+   "file": "citizen-mobile.png",
+   "mae": 18.1714,
+   "changed": 0.33923,
+   "strong": 0.152746
+  },
+  {
+   "file": "citizen-small-320.png",
+   "mae": 17.1857,
+   "changed": 0.328084,
+   "strong": 0.130287
+  },
+  {
+   "file": "citizen-text140.png",
+   "mae": 18.366,
+   "changed": 0.43617,
+   "strong": 0.134623
+  },
+  {
+   "file": "citizen-text200.png",
+   "mae": 21.7557,
+   "changed": 0.427789,
+   "strong": 0.163534
+  },
+  {
+   "file": "citizen-wide-1920.png",
+   "mae": 15.4394,
+   "changed": 0.367152,
+   "strong": 0.107387
+  },
+  {
+   "file": "citizen-wide-2560.png",
+   "mae": 17.2335,
+   "changed": 0.454795,
+   "strong": 0.107844
+  },
+  {
+   "file": "former-desktop-full.png",
+   "reason": "size (3, 1440, 1191) -> (3, 1440, 1240)"
+  },
+  {
+   "file": "former-desktop.png",
+   "mae": 16.9109,
+   "changed": 0.426483,
+   "strong": 0.1317
+  },
+  {
+   "file": "former-mobile.png",
+   "mae": 20.054,
+   "changed": 0.348651,
+   "strong": 0.167393
+  },
+  {
+   "file": "former-small-320.png",
+   "mae": 15.8512,
+   "changed": 0.318572,
+   "strong": 0.12186
+  },
+  {
+   "file": "former-text140.png",
+   "mae": 19.9724,
+   "changed": 0.456033,
+   "strong": 0.148992
+  },
+  {
+   "file": "former-text200.png",
+   "mae": 21.2438,
+   "changed": 0.442485,
+   "strong": 0.161157
+  },
+  {
+   "file": "former-wide-1920.png",
+   "mae": 13.979,
+   "changed": 0.363358,
+   "strong": 0.097293
+  },
+  {
+   "file": "former-wide-2560.png",
+   "mae": 15.7207,
+   "changed": 0.445377,
+   "strong": 0.099286
+  },
+  {
+   "file": "governor-desktop-full.png",
+   "reason": "size (3, 1440, 1725) -> (3, 1440, 2118)"
+  },
+  {
+   "file": "governor-desktop.png",
+   "mae": 16.9252,
+   "changed": 0.474344,
+   "strong": 0.118984
+  },
+  {
+   "file": "governor-mobile.png",
+   "mae": 15.8597,
+   "changed": 0.306881,
+   "strong": 0.122141
+  },
+  {
+   "file": "governor-small-320.png",
+   "mae": 19.6055,
+   "changed": 0.396294,
+   "strong": 0.15672
+  },
+  {
+   "file": "governor-text140.png",
+   "mae": 19.9858,
+   "changed": 0.495719,
+   "strong": 0.140184
+  },
+  {
+   "file": "governor-text200.png",
+   "mae": 21.2462,
+   "changed": 0.44187,
+   "strong": 0.152757
+  },
+  {
+   "file": "governor-wide-1920.png",
+   "mae": 15.2418,
+   "changed": 0.407622,
+   "strong": 0.099177
+  },
+  {
+   "file": "governor-wide-2560.png",
+   "mae": 16.3937,
+   "changed": 0.493848,
+   "strong": 0.094626
+  },
+  {
+   "file": "legislator-desktop-full.png",
+   "reason": "size (3, 1440, 3142) -> (3, 1440, 3290)"
+  },
+  {
+   "file": "legislator-desktop.png",
+   "mae": 18.0823,
+   "changed": 0.43002,
+   "strong": 0.139985
+  },
+  {
+   "file": "legislator-mobile.png",
+   "mae": 15.4374,
+   "changed": 0.303907,
+   "strong": 0.118991
+  },
+  {
+   "file": "legislator-small-320.png",
+   "mae": 18.2609,
+   "changed": 0.475237,
+   "strong": 0.136734
+  },
+  {
+   "file": "legislator-text140.png",
+   "mae": 21.6394,
+   "changed": 0.497335,
+   "strong": 0.158415
+  },
+  {
+   "file": "legislator-text200.png",
+   "mae": 21.93,
+   "changed": 0.476931,
+   "strong": 0.160515
+  },
+  {
+   "file": "legislator-wide-1920.png",
+   "mae": 16.1961,
+   "changed": 0.413784,
+   "strong": 0.12047
+  },
+  {
+   "file": "legislator-wide-2560.png",
+   "mae": 17.4306,
+   "changed": 0.479473,
+   "strong": 0.119474
+  },
+  {
+   "file": "organizer-desktop-full.png",
+   "reason": "size (3, 1440, 1910) -> (3, 1440, 2018)"
+  },
+  {
+   "file": "organizer-desktop.png",
+   "mae": 16.2912,
+   "changed": 0.396991,
+   "strong": 0.120722
+  },
+  {
+   "file": "organizer-mobile.png",
+   "mae": 18.35,
+   "changed": 0.338328,
+   "strong": 0.149954
+  },
+  {
+   "file": "organizer-small-320.png",
+   "mae": 16.6041,
+   "changed": 0.345683,
+   "strong": 0.123252
+  },
+  {
+   "file": "organizer-text140.png",
+   "mae": 18.7958,
+   "changed": 0.43745,
+   "strong": 0.138053
+  },
+  {
+   "file": "organizer-text200.png",
+   "mae": 21.6893,
+   "changed": 0.425002,
+   "strong": 0.161334
+  },
+  {
+   "file": "organizer-wide-1920.png",
+   "mae": 14.6997,
+   "changed": 0.354354,
+   "strong": 0.102106
+  },
+  {
+   "file": "organizer-wide-2560.png",
+   "mae": 16.774,
+   "changed": 0.452068,
+   "strong": 0.10267
+  },
+  {
+   "file": "president-desktop-full.png",
+   "reason": "size (3, 1440, 1682) -> (3, 1440, 2192)"
+  },
+  {
+   "file": "president-desktop.png",
+   "mae": 17.8705,
+   "changed": 0.47823,
+   "strong": 0.130677
+  },
+  {
+   "file": "president-mobile.png",
+   "mae": 18.3973,
+   "changed": 0.367004,
+   "strong": 0.140412
+  },
+  {
+   "file": "president-small-320.png",
+   "mae": 19.3911,
+   "changed": 0.389785,
+   "strong": 0.148634
+  },
+  {
+   "file": "president-text140.png",
+   "mae": 20.346,
+   "changed": 0.491229,
+   "strong": 0.150516
+  },
+  {
+   "file": "president-text200.png",
+   "mae": 22.6099,
+   "changed": 0.44923,
+   "strong": 0.167465
+  },
+  {
+   "file": "president-wide-1920.png",
+   "mae": 16.0695,
+   "changed": 0.424334,
+   "strong": 0.107989
+  },
+  {
+   "file": "president-wide-2560.png",
+   "mae": 17.3613,
+   "changed": 0.505976,
+   "strong": 0.105184
+  },
+  {
+   "file": "senator-desktop-full.png",
+   "reason": "size (3, 1440, 1951) -> (3, 1440, 2097)"
+  },
+  {
+   "file": "senator-desktop.png",
+   "mae": 18.7542,
+   "changed": 0.447818,
+   "strong": 0.143589
+  },
+  {
+   "file": "senator-mobile.png",
+   "mae": 12.4035,
+   "changed": 0.23909,
+   "strong": 0.099945
+  },
+  {
+   "file": "senator-small-320.png",
+   "mae": 18.1661,
+   "changed": 0.465644,
+   "strong": 0.1368
+  },
+  {
+   "file": "senator-text140.png",
+   "mae": 21.4032,
+   "changed": 0.499473,
+   "strong": 0.155834
+  },
+  {
+   "file": "senator-text200.png",
+   "mae": 22.4693,
+   "changed": 0.479742,
+   "strong": 0.164164
+  },
+  {
+   "file": "senator-wide-1920.png",
+   "mae": 16.7456,
+   "changed": 0.41838,
+   "strong": 0.127001
+  },
+  {
+   "file": "senator-wide-2560.png",
+   "mae": 18.6213,
+   "changed": 0.497067,
+   "strong": 0.127428
+  }
+ ]
+}

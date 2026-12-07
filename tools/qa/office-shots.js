@@ -4,13 +4,41 @@
 // obstruction) rather than only saving pictures.
 // Usage: node tools/qa/office-shots.js --tag=before [--only=legislator]
 const { chromium } = require("playwright");
-const path = require("path"), fs = require("fs");
+const path = require("path"), fs = require("fs"), crypto = require("crypto");
 const ROOT = path.join(__dirname, "..", "..");
 const TAG = (process.argv.find(a => a.startsWith("--tag=")) || "--tag=before").split("=")[1];
 const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").split("=")[1] || "";
 const OUT = path.join(ROOT, "qa", "screenshots", "office", TAG);
 fs.mkdirSync(OUT, { recursive: true });
 const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
+const EXPECT = (process.argv.find(a => a.startsWith("--expect-revision=")) || "").split("=")[1] || "";
+const HEAD = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
+const GOLDEN = (process.argv.find(a => a.startsWith("--golden=")) || "").split("=")[1] || "";
+const sha256 = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+// The scene manifest is the reference for which painted assets ship; a missing
+// or altered file is a defect the screenshots alone would not name.
+function auditScenes() {
+  const dir = path.join(ROOT, "assets", "scenes"), manifestFile = path.join(dir, "index.js");
+  const src = fs.readFileSync(manifestFile, "utf8");
+  const rows = [...src.matchAll(/"([\w-]+)":\s*\{([^}]*)\}/g)].map(([, key, body]) => ({
+    key,
+    file: (body.match(/"file":\s*"([^"]+)"/) || [])[1],
+    sha: (body.match(/"sha256":\s*"([a-f0-9]{64})"/) || [])[1],
+    bytes: +((body.match(/"bytes":\s*(\d+)/) || [])[1] || 0),
+  }));
+  const out = { manifest: "assets/scenes/index.js", checked: 0, missing: [], altered: [], ok: [] };
+  for (const r of rows) {
+    if (!r.file) continue;
+    const file = path.join(dir, r.file);
+    if (!fs.existsSync(file)) { out.missing.push(r.key + ": " + r.file); continue; }
+    const buf = fs.readFileSync(file), digest = crypto.createHash("sha256").update(buf).digest("hex");
+    if ((r.sha && digest !== r.sha) || (r.bytes && buf.length !== r.bytes)) out.altered.push(r.key + ": " + r.file);
+    else out.ok.push(r.key);
+    out.checked++;
+  }
+  return out;
+}
+if (EXPECT && HEAD !== EXPECT) { console.error("revision mismatch: expected " + EXPECT + ", checkout is " + HEAD); process.exit(2); }
 
 // Pinned world seed and portrait index: every capture in this folder is the same
 // character, so before/after comparisons differ only in the code under review.
@@ -38,17 +66,25 @@ const VIEWS = [
 
 // Wait for fonts and for every visible image to have decoded pixels. A path that
 // exists but never paints is exactly the defect this check exists to catch.
+// Readiness is proven, never waited out: fonts ready, every visible image
+// decoded, then two animation frames. No fixed sleep.
 async function settle(p) {
-  await p.evaluate(async () => {
+  return p.evaluate(async () => {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const imgs = [...document.images].filter(i => {
       const r = i.getBoundingClientRect(), s = getComputedStyle(i);
       return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
     });
     await Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+    // The painted scene fades in with a finite transition. A screenshot taken
+    // during it is a different picture, so wait for finite animations to end
+    // (infinite ones, like a pulse, are ignored) and then for two frames.
+    const finite = (typeof document.getAnimations === "function" ? document.getAnimations() : [])
+      .filter(a => !a.effect || (a.effect.getTiming().iterations !== Infinity));
+    await Promise.all(finite.map(a => a.finished.catch(() => {})));
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return imgs.length;
   });
-  await p.waitForTimeout(80);
 }
 async function measure(p) {
   return p.evaluate(() => {
@@ -58,6 +94,25 @@ async function measure(p) {
     });
     const broken = imgs.filter(i => !i.complete || !i.naturalWidth || !i.naturalHeight)
       .map(i => ({ src: (i.getAttribute("src") || "").split("/").pop(), complete: i.complete, w: i.naturalWidth }));
+    // A decoded image can still paint nothing (an opaque or transparent asset).
+    // Sample the identity portrait's own pixels, not just its dimensions.
+    const pimg = document.querySelector("main.view .office-head-portrait img");
+    let portraitPixels = null;
+    if (pimg && pimg.naturalWidth) {
+      try {
+        const c = document.createElement("canvas"); c.width = 24; c.height = 29;
+        const g = c.getContext("2d", { willReadFrequently: true });
+        g.drawImage(pimg, 0, 0, 24, 29);
+        const d = g.getImageData(0, 0, 24, 29).data;
+        let n = 0, sum = 0, sum2 = 0, opaque = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          n++; const l = (d[i] * .2126 + d[i + 1] * .7152 + d[i + 2] * .0722);
+          sum += l; sum2 += l * l; if (d[i + 3] > 8) opaque++;
+        }
+        const mean = sum / n, sd = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
+        portraitPixels = { mean: +mean.toFixed(1), sd: +sd.toFixed(1), opaque: +(100 * opaque / n).toFixed(1) };
+      } catch (e) { portraitPixels = { error: String(e).slice(0, 60) }; }
+    }
     const bar = document.getElementById("bar");
     const barTop = bar ? bar.getBoundingClientRect().top : null;
     const pt = document.querySelector("main.view .office-head-portrait .pt, main.view .office-head-portrait img");
@@ -75,7 +130,7 @@ async function measure(p) {
       viewport: innerWidth + "x" + innerHeight,
       scrollWidth: document.documentElement.scrollWidth,
       overflowX: document.documentElement.scrollWidth > innerWidth + 1,
-      images: imgs.length, broken,
+      images: imgs.length, broken, portraitPixels,
       // Measured, not asserted here: the run below compares these against the
       // prominence and first-view budgets (the two regressions this guards).
       portrait: pr ? { w: +pr.width.toFixed(1), h: +pr.height.toFixed(1), src: (pt.getAttribute("src") || "").split("/").pop() } : null,
@@ -89,14 +144,16 @@ async function measure(p) {
 }
 
 (async () => {
-  const b = await chromium.launch();
+  // file:// pages taint a canvas drawn from a local image unless Chromium is
+  // told to treat local files as same-origin; the pixel check needs that.
+  const b = await chromium.launch({ args: ["--allow-file-access-from-files"] });
   const errors = [], captures = [];
   for (const role of ROLES) {
     if (ONLY && role.id !== ONLY) continue;
     const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
     p.on("pageerror", e => errors.push(role.id + ": " + e.message));
     await p.goto(url);
-    await p.waitForTimeout(150);
+    await p.waitForFunction(() => typeof newGame === "function" && typeof render === "function");
     const info = await p.evaluate(({ setup, mode, q, seed, portrait }) => {
       newGame({ st: "OH", pt: "D", sd: seed, ix: portrait, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: mode === "citizen" ? "citizen" : mode === "organizer" ? "organizer" : "office" });
       G.intro = 0; G.plat = ["edu", "hlt"]; G.foc = null;
@@ -120,23 +177,43 @@ async function measure(p) {
       // the portrait back to a thumbnail, whatever the viewport or text scale.
       const minPortrait = vp.width >= 1200 ? 150 : vp.width >= 330 ? 82 : 74;
       const portraitShrunk = !m.portrait || m.portrait.w < minPortrait;
+      const pixelsFlat = !m.portraitPixels || m.portraitPixels.error || m.portraitPixels.sd < 8 || m.portraitPixels.opaque < 95;
       // The first ballot action (citizen and organizer) must be readable without
       // scrolling, clear of the fixed quarter bar.
       const needsCareer = (role.id === "citizen" || role.id === "organizer") && vp.width <= 700;
       const careerHidden = needsCareer && (!m.careerAction || !m.careerAction.aboveBar);
-      const bad = m.overflowX || m.broken.length || portraitShrunk || careerHidden;
-      if (bad) console.log("DEFECT", role.id, name, JSON.stringify({ overflowX: m.overflowX, broken: m.broken, portrait: m.portrait, minPortrait, careerAction: m.careerAction }));
+      const bad = m.overflowX || m.broken.length || portraitShrunk || pixelsFlat || careerHidden;
+      const file = path.join(OUT, `${role.id}-${name}.png`);
+      m.hash = sha256(file);
+      captures[captures.length - 1].hash = m.hash;
+      if (bad) console.log("DEFECT", role.id, name, JSON.stringify({ overflowX: m.overflowX, broken: m.broken, portrait: m.portrait, minPortrait, portraitPixels: m.portraitPixels, careerAction: m.careerAction }));
     }
     await p.evaluate(() => stSet("ts", 100, 1));
-    console.log(role.id.padEnd(10), JSON.stringify(info));
+    const pixels = captures.filter(c => c.role === role.id && c.portraitPixels).map(c => c.portraitPixels);
+    if (pixels.some(x => x.error)) console.log("PORTRAIT PIXELS UNREADABLE", role.id, JSON.stringify(pixels.find(x => x.error)));
+    console.log(role.id.padEnd(10), JSON.stringify(info), "portrait px sd", pixels.map(x => x.sd).join("/"));
     await p.close();
   }
-  const report = { tag: TAG, seed: SEED, portrait: PORTRAIT, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
+  const scenes = auditScenes();
+  for (const miss of scenes.missing) console.log("MISSING SCENE", miss);
+  for (const alt of scenes.altered) console.log("ALTERED SCENE", alt);
+  const report = { tag: TAG, revision: HEAD, expectRevision: EXPECT || null, seed: SEED, portrait: PORTRAIT, generated: new Date().toISOString(), scenes, roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
   fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
   const defs = captures.filter(c => c.overflowX || c.broken.length ||
     !c.portrait || c.portrait.w < (parseInt(c.viewport.split("x")[0], 10) >= 1200 ? 150 : parseInt(c.viewport.split("x")[0], 10) >= 330 ? 82 : 74) ||
+    !c.portraitPixels || c.portraitPixels.error || c.portraitPixels.sd < 8 || c.portraitPixels.opaque < 95 ||
     ((c.role === "citizen" || c.role === "organizer") && parseInt(c.viewport.split("x")[0], 10) <= 700 && (!c.careerAction || !c.careerAction.aboveBar)));
-  console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
+  if (GOLDEN) {
+    for (const c of captures) {
+      const g = path.join(path.resolve(GOLDEN), c.role + "-" + c.view + ".png");
+      if (!fs.existsSync(g)) { defs.push(c); console.log("GOLDEN MISSING", path.basename(g)); continue; }
+      const want = sha256(g);
+      if (want !== c.hash) { defs.push(c); console.log("GOLDEN DIFF", path.basename(g), c.hash.slice(0, 12), "!=", want.slice(0, 12)); }
+    }
+  }
+  fs.writeFileSync(path.join(OUT, "hashes.json"), JSON.stringify(captures.map(c => ({ file: c.role + "-" + c.view + ".png", sha256: c.hash })), null, 1));
+  console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none",
+    "| scenes", scenes.ok.length + " ok,", scenes.missing.length + " missing,", scenes.altered.length + " altered");
   await b.close();
   if (defs.length || errors.length) process.exitCode = 1;
 })();

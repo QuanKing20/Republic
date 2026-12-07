@@ -1,0 +1,245 @@
+{
+ "folder": "qa-report/art/sdxl",
+ "display_width": 960,
+ "rows": [
+  {
+   "file": "oval-101.png",
+   "size": [
+    1024,
+    576
+   ],
+   "png_bytes": 911701,
+   "encodings": [
+    {
+     "width": 1024,
+     "quality": 90,
+     "webp_bytes": 108484,
+     "ratio": 0.119,
+     "psnr": 33.88
+    },
+    {
+     "width": 1024,
+     "quality": 95,
+     "webp_bytes": 148406,
+     "ratio": 0.1628,
+     "psnr": 34.27
+    },
+    {
+     "width": 960,
+     "quality": 90,
+     "webp_bytes": 101166,
+     "ratio": 0.111,
+     "psnr": 34.09
+    },
+    {
+     "width": 960,
+     "quality": 95,
+     "webp_bytes": 134396,
+     "ratio": 0.1474,
+     "psnr": 34.48
+    }
+   ]
+  },
+  {
+   "file": "oval-102.png",
+   "size": [
+    1024,
+    576
+   ],
+   "png_bytes": 907498,
+   "encodings": [
+    {
+     "width": 1024,
+     "quality": 90,
+     "webp_bytes": 110572,
+     "ratio": 0.1218,
+     "psnr": 33.17
+    },
+    {
+     "width": 1024,
+     "quality": 95,
+     "webp_bytes": 154940,
+     "ratio": 0.1707,
+     "psnr": 33.53
+    },
+    {
+     "width": 960,
+     "quality": 90,
+     "webp_bytes": 99706,
+     "ratio": 0.1099,
+     "psnr": 33.27
+    },
+    {
+     "width": 960,
+     "quality": 95,
+     "webp_bytes": 139696,
+     "ratio": 0.1539,
+     "psnr": 33.94
+    }
+   ]
+  },
+  {
+   "file": "oval-103.png",
+   "size": [
+    1024,
+    576
+   ],
+   "png_bytes": 875819,
+   "encodings": [
+    {
+     "width": 1024,
+     "quality": 90,
+     "webp_bytes": 104400,
+     "ratio": 0.1192,
+     "psnr": 33.46
+    },
+    {
+     "width": 1024,
+     "quality": 95,
+     "webp_bytes": 139892,
+     "ratio": 0.1597,
+     "psnr": 33.77
+    },
+    {
+     "width": 960,
+     "quality": 90,
+     "webp_bytes": 95196,
+     "ratio": 0.1087,
+     "psnr": 33.7
+    },
+    {
+     "width": 960,
+     "quality": 95,
+     "webp_bytes": 126928,
+     "ratio": 0.1449,
+     "psnr": 34.05
+    }
+   ]
+  },
+  {
+   "file": "statehouse-101.png",
+   "size": [
+    1024,
+    576
+   ],
+   "png_bytes": 834421,
+   "encodings": [
+    {
+     "width": 1024,
+     "quality": 90,
+     "webp_bytes": 88372,
+     "ratio": 0.1059,
+     "psnr": 34.41
+    },
+    {
+     "width": 1024,
+     "quality": 95,
+     "webp_bytes": 123460,
+     "ratio": 0.148,
+     "psnr": 34.79
+    },
+    {
+     "width": 960,
+     "quality": 90,
+     "webp_bytes": 79758,
+     "ratio": 0.0956,
+     "psnr": 34.81
+    },
+    {
+     "width": 960,
+     "quality": 95,
+     "webp_bytes": 111114,
+     "ratio": 0.1332,
+     "psnr": 35.23
+    }
+   ]
+  },
+  {
+   "file": "statehouse-102.png",
+   "size": [
+    1024,
+    576
+   ],
+   "png_bytes": 790481,
+   "encodings": [
+    {
+     "width": 1024,
+     "quality": 90,
+     "webp_bytes": 82010,
+     "ratio": 0.1037,
+     "psnr": 35.15
+    },
+    {
+     "width": 1024,
+     "quality": 95,
+     "webp_bytes": 115034,
+     "ratio": 0.1455,
+     "psnr": 35.57
+    },
+    {
+     "width": 960,
+     "quality": 90,
+     "webp_bytes": 74742,
+     "ratio": 0.0946,
+     "psnr": 35.53
+    },
+    {
+     "width": 960,
+     "quality": 95,
+     "webp_bytes": 104512,
+     "ratio": 0.1322,
+     "psnr": 36.03
+    }
+   ]
+  },
+  {
+   "file": "statehouse-103.png",
+   "size": [
+    1024,
+    576
+   ],
+   "png_bytes": 802664,
+   "encodings": [
+    {
+     "width": 1024,
+     "quality": 90,
+     "webp_bytes": 74820,
+     "ratio": 0.0932,
+     "psnr": 35.74
+    },
+    {
+     "width": 1024,
+     "quality": 95,
+     "webp_bytes": 107924,
+     "ratio": 0.1345,
+     "psnr": 36.21
+    },
+    {
+     "width": 960,
+     "quality": 90,
+     "webp_bytes": 67428,
+     "ratio": 0.084,
+     "psnr": 36.13
+    },
+    {
+     "width": 960,
+     "quality": 95,
+     "webp_bytes": 96468,
+     "ratio": 0.1202,
+     "psnr": 36.69
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "q90_960": {
+   "mean_kb": 84.3,
+   "min_psnr": 33.27
+  },
+  "q95_960": {
+   "mean_kb": 116.1,
+   "min_psnr": 33.94
+  }
+ },
+ "note": "Approved assets are not re-encoded; this measures the option only."
+}
