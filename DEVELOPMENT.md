@@ -1,10 +1,29 @@
-# Development log
-
 ## Dec 7 Windows alpha integration
 
 - Staging brings together targeted Claude 1 simulation fixes, Claude 2 QA and parser repairs, and Freebuff Office decisions and story briefings. Save migration and approved art stay on the existing staging lineage.
 - The QA dashboard reads all 68 audit requirements and can display a GitHub evidence snapshot with exact heads. The release collector verifies the revision and the package digest. Targeted local QA measures electoral and legislative outcomes through the existing interface.
 - Painted portraits are resolved once per render. In the matched desktop benchmark 80 portraits took 80 lookups, down from 160, with identical markup and save bytes. See the [implementation ledger](docs/MASTER-AUDIT-IMPLEMENTATION.md) for benchmarks and release gates.
+
+- Desktop acceptance pass on the integrated tree (Stories fold, statewide constituencies, campaign results,
+  people): the Stories decision was measured with `tools/qa/decision-fold.js` on a real two-option file, not inferred
+  from a control's starting Y. At 1440x900 the options began at y=805 under the quarter bar at y=829, so half of the
+  first row and all of the second were unreadable and unclickable, and keyboard focus parked the last control under
+  the bar. The situation header lost its duplicated title and second introduction, the cast shares a row with its
+  label, the briefing blocks are tighter, and `scroll-padding-bottom` clears focused controls. Measured after: all
+  four options fully visible and hit-testable at 1440, the first row visible at rest at 1280, nothing under the bar at
+  the end of the scroll at five widths. A president or governor no longer reads a district archetype as their
+  constituency: the panel branches by level of office (the states' partisan split and weighted economy for the
+  president, the state against the nation for a governor). `mkNight` keeps the count after the campaign object is
+  discarded, so Elections leads with an official result; `audit-m16` caught a presidential-night crash in that path
+  and it is covered by a test. People gains a coalition block (nearest and coolest member, alliances, rivalries) and a
+  dated memory ledger with an honest empty state. Research: `docs/research/election-reporting.md`. Artwork reviewed at
+  full size: only `campaign-hq.webp` recommended for replacement, none replaced, no generation submitted
+  (`docs/ART-COHERENCE.md`). Graphics measured: render 8-10 ms per quarter against autosave 89-138 ms, and compressing
+  the already-packed save buys 21% of its bytes for half the autosave budget (`tools/qa/save-codec-bench.js`) - neither
+  a renderer nor a codec change was adopted. Known remaining: `campaign-hq.webp` is visually flatter than the painted
+  offices; the executive shortlist stays two deliberate clicks (a render-time shortlist would consume the generator's
+  random stream); mid-page buttons can pass under the fixed bar while scrolling at 1920/2560 though reachable; Stories
+  reuse one painted scene per kind.
 
 ## Done (Milestone 0: foundation)
 - Original game backed up in `legacy/`.

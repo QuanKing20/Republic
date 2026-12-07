@@ -63,6 +63,15 @@ test("a locked option states why it is unavailable and still shows its cost", ()
   assert.match(h, /class="opt-cost">1 slot</);
 });
 
+test("the situation header does not put a second introduction above the files", () => {
+  const g = game(); makeStory(g);
+  const h = g.run("vSt()");
+  const head = h.slice(h.indexOf("story-command"), h.indexOf("story-case-meta"));
+  assert.doesNotMatch(head, /<p class="m">/, "no second introductory paragraph above the decision");
+  assert.match(head, /story-command-sub/, "the guidance is a single line beside the counts");
+  assert.match(h, /story-cast-row/, "the cast and its label share a row instead of stacking");
+});
+
 test("different political kinds are marked as different files", () => {
   const g = game();
   g.run('const s=sxMake("cor",G.home,{} ,{},"A contract was steered to a donor.");s.t="Contract inquiry"');
