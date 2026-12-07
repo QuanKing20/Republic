@@ -2,8 +2,8 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const fresh = (seed = 21, st = "OH", pt = "D") => { const g = newGame(st, pt, seed); g.run("lbills=function(){};scandal=function(){};G.bills=[]"); return g; };
 const tickN = (g, n) => { for (let i = 0; i < n; i++) g.run("tick(1)"); };
-const fed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid);return r})()`);
-const st = (g, txt, title = "State Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));enact(G.S.OH,{p:r.P,t:${JSON.stringify(title)}},${JSON.stringify(title)},G.n.q);return r})()`);
+const fed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid);return r})()`, { txt, title });
+const st = (g, txt, title = "State Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));enact(G.S.OH,{p:r.P,t:__qaData.title},__qaData.title,G.n.q);return r})()`, { txt, title });
 
 test("BUG1: a $400 million federal education bill adds about $0.4 billion in grants, not $13 billion", () => {
   const g = fresh(5), A = fresh(5), r = g.run("parse('Spend $400 million on education',G.S.OH,true)");

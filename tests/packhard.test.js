@@ -75,7 +75,7 @@ test("a valid save with data appended is refused, not silently accepted", () => 
   };
   for (const [what, bad] of Object.entries(cases)) assert.equal(unpack(g, bad), null, `${what} appended is refused`);
   // Appending bytes *inside* the payload then re-encoding it must also be refused (the reviewer's second case).
-  const bytes = g.run(`(()=>{const p=pkUn15(${JSON.stringify(packed.slice(5))});const b=new Uint8Array(p.length+8);b.set(p);b.set([9,9,9,9,9,9,9,9],p.length);return Array.from(b)})()`);
+  const bytes = g.run(`(()=>{const p=pkUn15(__qaData.v0);const b=new Uint8Array(p.length+8);b.set(p);b.set([9,9,9,9,9,9,9,9],p.length);return Array.from(b)})()`, { v0: packed.slice(5) });
   const reencoded = g.run(`(b)=>PK_PREFIX+pk15(Uint8Array.from(b))`)(bytes);
   assert.match(reencoded, /^RPP1:/);
   assert.equal(unpack(g, reencoded), null, "extra bytes inside the payload are refused");

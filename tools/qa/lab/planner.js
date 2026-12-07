@@ -98,13 +98,13 @@ class Planner {
       // act-on-it pledge to a constituent or a group they will not follow up. Binding options stay only when nothing else is open.
       const binding = o => (it.k === "con" || it.k === "grp") && o === "pledge" || it.k === "ask" && (o === "yes" || o === "swap") && /back/.test(it.t) && !lawmaker;
       const free = ok.filter(o => !binding(o)); if (free.length) ok = free; let pick = ok[0];
-      if (ok.length > 1 && this.opts.rollouts) { const snap = F.save(b); try { let bu = -1e18; for (const o of ok) { const u = this.trial(snap, () => b.g.run(`inboxAct(${it.id},${j(o)})`), goal); if (u > bu) { bu = u; pick = o; } } } finally { F.drop(b, snap); } this.m.decisions++; }
-      b.call("inboxAct " + it.k, `inboxAct(${it.id},${j(pick)})`); b.decided(it.k, ok.length); n++; }
+      if (ok.length > 1 && this.opts.rollouts) { const snap = F.save(b); try { let bu = -1e18; for (const o of ok) { const u = this.trial(snap, () => b.g.run("inboxAct(__qaData.id,__qaData.pick)",{id:it.id,pick:o}), goal); if (u > bu) { bu = u; pick = o; } } } finally { F.drop(b, snap); } this.m.decisions++; }
+      b.call("inboxAct " + it.k, "inboxAct(__qaData.id,__qaData.pick)",{id:it.id,pick}); b.decided(it.k, ok.length); n++; }
     for (let round = 0; round < 3; round++) { let any = 0;
       const ids = b.call("sxOpen", "sxOpen().filter(s=>s.pend&&s.sc==G.home).map(s=>s.id)") || [];
       for (const id of ids) { const ask = b.call("sxLiveAsk", `(()=>{const s=G.sx.st.find(x=>x.id==${id});const a=s&&sxLiveAsk(s);return a?{k:s.k,opts:a.opts.filter(o=>!o.lock).map(o=>o.id)}:null})()`); if (!ask || !ask.opts.length) continue; let pick = ask.opts[0];
-        if (ask.opts.length > 1 && this.opts.rollouts) { const snap = F.save(b); try { let bu = -1e18; for (const o of ask.opts) { const u = this.trial(snap, () => b.g.run(`sxDo(${id},${j(o)})`), goal); if (u > bu) { bu = u; pick = o; } } } finally { F.drop(b, snap); } this.m.decisions++; }
-        b.call("sxDo " + ask.k, `sxDo(${id},${j(pick)})`); b.decided("sx." + ask.k, ask.opts.length); any++; n++; }
+        if (ask.opts.length > 1 && this.opts.rollouts) { const snap = F.save(b); try { let bu = -1e18; for (const o of ask.opts) { const u = this.trial(snap, () => b.g.run("sxDo(__qaData.id,__qaData.pick)",{id,pick:o}), goal); if (u > bu) { bu = u; pick = o; } } } finally { F.drop(b, snap); } this.m.decisions++; }
+        b.call("sxDo " + ask.k, "sxDo(__qaData.id,__qaData.pick)",{id,pick}); b.decided("sx." + ask.k, ask.opts.length); any++; n++; }
       if (!any) break; }
     return n;
   }

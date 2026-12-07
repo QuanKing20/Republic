@@ -2,6 +2,10 @@
 
 Established 2026-12-04 from the owner's standing instructions across Republic development conversations. This is the shared policy for every new AI session and every development milestone, not a status report or a claim that work is complete. Read it alongside CLAUDE.md, docs/OPERATIONS.md, docs/COMPLETION.md, DEVELOPMENT.md, docs/STYLE.md and relevant research. Preserve the technical invariants in those documents. A newer explicit owner instruction supersedes older contradictory guidance. Do not silently change this policy.
 
+## Active owner directive — Desktop first (2026-12-06)
+
+All dedicated phone/tablet development, touch-specific features, phone art, narrow-phone polish and mobile-only QA are paused until the owner explicitly resumes. Preserve existing code/assets/evidence; prioritize PC simulation, presentation, integration and reliability. Desktop keyboard, text scaling, zoom/reflow, shared functionality, save safety and security remain mandatory. The 320 CSS pixel case is also desktop reflow (1280 CSS pixels at 400% zoom); retain it, and do not relabel a shared defect mobile-only. See https://www.w3.org/WAI/WCAG22/Understanding/reflow and coordination #65. Phone-specific QA may be isolated from desktop acceptance only after the changed profile and shared coverage are reviewed and verified. No existing failed check is retroactively passed. Do not bypass branch protection. Each agent must acknowledge #65 before new work and report its redirected scope.
+
 ## 1. Product goal and standard of quality
 
 Build and finish Republic: Political Sandbox as an exceptional standalone USA political strategy simulation. The player must be able to begin as an ordinary citizen, organizer or officeholder at state level and pursue a believable career through local/state politics, Congress, governorship and the presidency. No guaranteed victory or artificial advancement. A living world continues to develop independently of the player.

@@ -44,7 +44,14 @@ function migrate(x){if(!x||typeof x!="object"||!x.G||!x.G.S||!x.G.leg||!x.G.n||!
 let SVWARN=0,SVFAIL=""; // transient UI status, never part of the saved simulation
 const saveText=()=>JSON.stringify({app:"republic",v:SAVE_VER,G,R});
 // loading is transactional: the new game is built and smoke-tested on the side, and the current career is only replaced when everything works
-function saveCore(g){return!!(g&&typeof g=="object"&&g.S&&g.home&&g.S[g.home]&&g.me&&typeof g.me=="object"&&g.n&&Number.isFinite(g.n.q)&&Array.isArray(g.leg)&&Number.isFinite(g.cap))}
+// A save file is data from outside the game. Beyond the right fields it must have the right SHAPE: every loop over the states, the quarter counter and the office are
+// read as trusted by the rest of the game, so a map with an extra key, a negative or fractional quarter or an array in place of the player is refused here, before it can replace a running career.
+const plainObj=o=>!!o&&typeof o=="object"&&!Array.isArray(o);
+function saveShape(g){if(!plainObj(g.S)||!plainObj(g.me)||!plainObj(g.n))return false;const ks=Object.keys(g.S);if(!ks.length||ks.length>50)return false;for(const k of ks)if(!/^[A-Z]{2}$/.test(k)||!plainObj(g.S[k]))return false;
+ return Number.isInteger(g.n.q)&&g.n.q>=0&&g.n.q<=40000&&Number.isInteger(g.off)&&g.off>=-1&&g.off<=5&&g.cap>=0}
+function saveCore(g){return!!(g&&typeof g=="object"&&g.S&&g.home&&g.S[g.home]&&g.me&&typeof g.me=="object"&&g.n&&Number.isFinite(g.n.q)&&Array.isArray(g.leg)&&Number.isFinite(g.cap)&&saveShape(g))}
+// JSON.parse makes "__proto__" an ordinary own key, which every `for (id in map)` loop then treats as a person, a state or a bill. A game never writes one, so a file that has one is hostile or damaged: the key is dropped (values that merely contain the word are kept).
+const parseSave=t=>JSON.parse(t,/__proto__|\\u[0-9a-f]{4}/i.test(t)?(k,v)=>k==="__proto__"?undefined:v:undefined);
 function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&A(g.sen)&&A(g.USH)&&A(g.USS)&&A(g.bills)&&A(g.done)&&A(g.inbox)&&g.gov&&g.prs&&g.grp&&Number.isFinite(g.cap)&&Number.isFinite(g.off))}
 // JSON writes the player once per place they appear (chamber seat, candidate list, executive office...). After loading, every copy must be the one live object again,
 // otherwise votes, campaigns and the chamber read a stale player that no longer changes (this was the source of saved games drifting from the same game played straight through).
@@ -57,7 +64,7 @@ function relinkSeatCareer(){const me=G.me,ch=pch();if(!ch||ch==="SH")return;cons
  for(const k of ["vr","vs","vu","sv","al","oo"]){const a=me[k],b=seat[k];if(a&&b&&typeof a==="object"&&typeof b==="object"&&a!==b&&JSON.stringify(a)===JSON.stringify(b))seat[k]=a}
 }
 function loadText(t){const oG=G,oR=R,oIX=IX,oDR=DR,back=m=>{G=oG;R=oR;IX=oIX;DR=oDR;msg=m;return false};DR=null;
- try{const x=JSON.parse(t);if(!x||typeof x!="object")throw 0;const m=migrate(x);if(m.err)return back(m.err);if(!saveCore(m.G))return back("That save is damaged; your current game is untouched.");
+ try{const x=parseSave(t);if(!x||typeof x!="object")throw 0;const m=migrate(x);if(m.err)return back(m.err);if(!saveCore(m.G))return back("That save is damaged; your current game is untouched.");
   G=m.G;R=m.R;IX=null;MN.on=0;dfReset();if(!G.inst)initInst();if(!G.of)initOffice();campInit();exInit();ctInit();if(!G.sx)sxInit();
   if(!saveOk(G)||!Number.isFinite(R))throw 0;relinkMe();relinkSeatCareer();refreshDist(1);vOf();dt();appr();openI();SVWARN=0;SVFAIL="";return true}catch(e){return back("That save could not be read; your current game is untouched.")}}
 // Long careers outgrow the browser's ~5 MB localStorage quota (a 35-year save is about 6 MB of JSON), so slots are stored

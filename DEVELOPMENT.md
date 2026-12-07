@@ -1,5 +1,11 @@
 # Development log
 
+## Dec 7 Windows alpha integration
+
+- Staging brings together targeted Claude 1 simulation fixes, Claude 2 QA and parser repairs, and Freebuff Office decisions and story briefings. Save migration and approved art stay on the existing staging lineage.
+- The QA dashboard reads all 68 audit requirements and can display a GitHub evidence snapshot with exact heads. The release collector verifies the revision and the package digest. Targeted local QA measures electoral and legislative outcomes through the existing interface.
+- Painted portraits are resolved once per render. In the matched desktop benchmark 80 portraits took 80 lookups, down from 160, with identical markup and save bytes. See the [implementation ledger](docs/MASTER-AUDIT-IMPLEMENTATION.md) for benchmarks and release gates.
+
 ## Done (Milestone 0: foundation)
 - Original game backed up in `legacy/`.
 - Split single 36 KB HTML file into `src/` modules + `style.css`; still runs offline from `index.html`.

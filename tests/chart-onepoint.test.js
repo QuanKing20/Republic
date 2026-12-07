@@ -15,3 +15,17 @@ test("two quarters draw the real line again", () => {
   assert.doesNotMatch(h, /class="onept"/);
   assert.match(h, /<svg/);
 });
+
+test("sparse charts retain the latest actual reading and its quarter", () => {
+  const g=load(), h=g.run('lineChart([{n:"Growth",c:"#abcdef",d:[null,8,null,0,null]}],{labels:["Q1","Q2","Q3","Q4","Q5"]})');
+  assert.match(h,/class="onept"/);assert.match(h,/>0</);assert.match(h,/>Q4</);
+  assert.match(h,/2 recorded readings/);assert.match(h,/No consecutive/);assert.doesNotMatch(h,/<svg|NaN|undefined/);
+});
+test("a leading gap does not discard the only reading", () => {
+  const g=load(),h=g.run('lineChart([{n:"Growth",c:"#abcdef",d:[null,8,null]}],{labels:["Q1","Q2","Q3"]})');
+  assert.match(h,/>8</);assert.match(h,/>Q2</);
+});
+test("an adjacent run is not replaced by the sparse summary", () => {
+  const g=load(),h=g.run('lineChart([{n:"Growth",c:"#abcdef",d:[null,8,9,null,12]}])');
+  assert.match(h,/<polyline/);assert.match(h,/viz-isolated/);assert.doesNotMatch(h,/class="onept"/);
+});

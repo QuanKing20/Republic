@@ -48,17 +48,40 @@ function compare(label,a,b){
   compare("autosave vs manual save at q160",saved.a,saved.b);
   compare("manual save vs current rendered state",saved.b,saved.live);
   if(WORKER){
-   const timings=await p.evaluate(async()=>{
-    const result=[];
-    for(const worker of [false,true,true,false,false,true]){
-     history.replaceState(null,"","?storage=idb"+(worker?"&saveworker=1":""));
-     const t=performance.now(),pending=sv("2",1),dispatchMs=performance.now()-t;
-     const ok=await pending;result.push({worker,dispatchMs,durableMs:performance.now()-t,ok});
+   const defaultPage=await ctx.newPage();
+   const timings=[];
+   try{
+    await defaultPage.goto(URL);
+    assert.equal(await defaultPage.evaluate(raw=>loadText(raw)&&saveText()===raw,saved.live),true,"same fixture in default browser storage");
+    const modes=["default","indexeddb","indexeddb-worker"];
+    for(let i=0;i<=20;i++)for(const mode of [...modes.slice(i%3),...modes.slice(0,i%3)]){
+     const page=mode==="default"?defaultPage:p;
+     const row=await page.evaluate(async mode=>{
+      const local=mode==="default",worker=mode==="indexeddb-worker",slot=local?"3":"2";
+      if(!local)history.replaceState(null,"","?storage=idb"+(worker?"&saveworker=1":""));
+      if(SB.enabled===local||(!local&&saveWorkerEnabled()!==worker))throw Error("Unexpected storage mode");
+      const t=performance.now(),pending=sv(slot,1),dispatchMs=performance.now()-t;
+      const ok=await pending,durableMs=performance.now()-t;
+      const restored=local?slotText(slot):(await SB.store.read(slot)).text;
+      return {mode,dispatchMs,durableMs,readMs:performance.now()-t-durableMs,ok,exact:restored===saveText()};
+     },mode);
+     assert.ok(row.ok&&row.exact,mode+" retained the exact fixture");
+     if(i)timings.push(row);
     }
-    return result;
-   });
-   assert.ok(timings.every(t=>t.ok));compare("worker and direct commit at identical state",saved.live,await p.evaluate(async()=> (await SB.store.read("2")).text));
-   console.log("STORAGE TIMING (hosted, interleaved; no CI speed threshold):",JSON.stringify(timings));
+    await defaultPage.reload();
+    assert.equal(await defaultPage.evaluate(raw=>slotText("3")===raw,saved.live),true,"default slot survived a page reload");
+   }finally{
+    await p.evaluate(()=>{localStorage.removeItem("rps3");localStorage.removeItem("rpm3");history.replaceState(null,"","?storage=idb&saveworker=1")});
+    await defaultPage.close();
+   }
+   compare("worker and direct commit at identical state",saved.live,await p.evaluate(async()=> (await SB.store.read("2")).text));
+   const storageSummary=Object.fromEntries(["default","indexeddb","indexeddb-worker"].map(mode=>[
+    mode,Object.fromEntries(["dispatchMs","durableMs","readMs"].map(key=>{
+     const samples=timings.filter(row=>row.mode===mode).map(row=>row[key]).sort((a,b)=>a-b);
+     return [key,{p50:samples[9],p95:samples[18]}];
+    }))
+   ]));
+   console.log("STORAGE TIMING (hosted, interleaved; no CI speed threshold):",JSON.stringify({quarter:saved.q,n:20,storageSummary,timings}));
    assert.equal(await p.evaluate(async()=>{const p=sv("A",1);if(!SBWorker)throw Error("Worker not created");saveWorkerReset(SBWorker,Error("controlled worker failure"));return p}),false);
    compare("worker failure retained committed save",saved.a,await p.evaluate(async()=> (await SB.store.read("A")).text));
    assert.equal(await p.evaluate(()=>sv("A",1)),true,"worker can restart after failure");

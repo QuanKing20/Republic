@@ -90,7 +90,7 @@ const PROPS = [
     shrinks: v => shrinkRec(v, DEFAULT, { q: shrinkInt, sd: n => shrinkInt(n, 1), ix: shrinkInt, acts: shrinkList }),
     test(v) {
       const b = play(v); if (b.dead || b.errors.length) return null; // crashes are the other property's business
-      const a = b.g.run("saveText()"); b.g.run(`loadText(${JSON.stringify(a)})`); const c = b.g.run("saveText()");
+      const a = b.g.run("saveText()"); b.g.run("loadText(__qaData.a)", { a }); const c = b.g.run("saveText()");
       if (a === c) return null; let i = 0; while (i < a.length && a[i] === c[i]) i++; return `differs at byte ${i}: ${a.slice(Math.max(0, i - 30), i + 30)} | ${c.slice(Math.max(0, i - 30), i + 30)}`;
     } },
   { id: "parser-accounts", system: "bill parser", sev: "high", title: "Every sentence of a bill is either understood or reported as unsupported; none is silently dropped",
@@ -99,13 +99,13 @@ const PROPS = [
       return { s: Array.from({ length: r.int(1, 5) }, () => r.pick(F).replace(/%N/g, String(r.int(0, 900))).replace(/%D/g, (r.int(0, 40) / 10).toFixed(1)).replace(/%W/g, () => r.pick(W))), fed: r.bool(0.2) }; },
     shrinks: v => [...shrinkList(v.s).filter(l => l.length).map(s => ({ ...v, s })), ...(v.fed ? [{ ...v, fed: false }] : [])],
     test(v) {
-      const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(${JSON.stringify(sent)},G.S[G.home],${v.fed});return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
+      const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(__qaData.sent,G.S[G.home],__qaData.fed);return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`, { sent, fed: v.fed }), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
     } },
   { id: "esc-safe", system: "interface", sev: "high", title: "Escaping player-typed text leaves no raw markup characters",
     expect: "esc(text) contains no raw < > \" ' and no bare ampersand, for any text, and escaping twice changes nothing more.",
     gen: r => { const A = ["<", ">", "&", "\"", "'", "a", "b", " ", "&amp;", "&lt;", "&#39;", "<script>", "é", "\n", "&", "&x;"]; return { t: Array.from({ length: r.int(0, 14) }, () => r.pick(A)).join("") }; },
     shrinks: v => shrinkStr(v.t).map(t => ({ t })),
-    test(v) { const g = parserGame(), o = g.run(`esc(${JSON.stringify(v.t)})`); if (/[<>"']/.test(o)) return "raw character survived: " + o; if (/&(?!(amp|lt|gt|quot|#39);)/.test(o)) return "bare ampersand: " + o; return g.run(`esc(${JSON.stringify(o)})`) === o ? null : "not idempotent: " + o; } },
+    test(v) { const g = parserGame(), o = g.run("esc(__qaData.t)", { t: v.t }); if (/[<>"']/.test(o)) return "raw character survived: " + o; if (/&(?!(amp|lt|gt|quot|#39);)/.test(o)) return "bare ampersand: " + o; return g.run("esc(__qaData.t)", { t: o }) === o ? null : "not idempotent: " + o; } },
 ];
 let _pg = null; function parserGame() { if (_pg) return _pg; const { load } = require("../../../tests/harness.js"); _pg = load(); _pg.run(`newGame({st:"OH",pt:"D",sd:5,start:"office",se:"comp",nm:"X",ix:0,pri:["edu"]});render=function(){}`); return _pg; }
 
