@@ -206,7 +206,7 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
    if(r.y>=60){b.clo=1;log(b,ch,"cloture",`Cloture invoked, Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (60 Yeas needed).`)}
    else{b.cf++;log(b,ch,"cloture",`Cloture failed, Yeas ${r.y}, Nays ${r.n}${rcNote(r)}: 60 Yeas were needed and ${r.n} senators (${np}) sustained a filibuster (${ts(r.t)}).`);
     const fisc=V.filter(p=>FISC.includes(p.t));
-    if(pass&&fisc.length&&b.sp.p==ld.maj&&G.n.q-G.recon>=4&&!(ld.lead==0&&G.act["r"+b.id]===0)){const R=chamberVote(b,ch,fisc,"reconciliation");
+    if(pass&&fisc.length&&b.p.some(p=>FISC.includes(p.t))/* a budget vehicle as filed: a grant added later to win cloture does not make a defense or regulatory bill reconcilable */&&b.sp.p==ld.maj&&G.n.q-G.recon>=4&&!(ld.lead==0&&G.act["r"+b.id]===0)){const R=chamberVote(b,ch,fisc,"reconciliation");
      if(carried(ch,R)){G.recon=G.n.q;const st=V.filter(p=>!FISC.includes(p.t)).map(p=>p.t);relUpdate(R.M,b,R.yes);
       log(b,ch,"reconciliation",`Budget reconciliation avoids the filibuster (simple majority). The Byrd rule ${st.length?"struck non-budget provisions ("+st.join(", ")+")":"left every provision intact"}; passed, Yeas ${R.y}, Nays ${R.n}.`);return afterPass(b,ch,fisc)}}
     // Rule XXII in practice: a leader who is short of 60 can still find the last votes by accepting an amendment the
@@ -223,11 +223,11 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
 function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
  if(ch==b.org&&o&&members(o).length){b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);
   // a companion bill with identical provisions already waiting in that chamber is set aside: the chamber takes up the bill the other chamber passed
-  {const key=provSig(V),mine=b.sp.id==0&&!b.req,done=G.bills.find(x=>x!==b&&x.st=="exec"&&(provSig(x.p)==key||provSig((x.ver&&x.ver[x.ch])||x.p)==key));
+  {const mine=b.sp.id==0&&!b.req,done=G.bills.find(x=>x!==b&&x.st=="exec"&&(provNear(x.p,V)||provNear((x.ver&&x.ver[x.ch])||x.p,V)));
    if(done&&!mine){kill(b,o,`Set aside: an identical bill has already passed both chambers (${done.t}).`);return}
    // a twin is the same measure as it arrived, as it was filed, or as the bill that arrived was filed: a floor amendment in the first
    // chamber does not let an identical second-chamber bill survive alongside it (BL-004).
-   for(const x of G.bills.filter(x=>x!==b&&x.ch==o&&["committee","calendar","conference"].includes(x.st)&&!(x.sp.id==0&&!x.req)&&(provSig(x.ver[o]||x.p)==key||provSig(x.p)==key||provSig(x.p)==provSig(b.p)))){kill(x,o,`Set aside: the ${CHN[ch]} passed an identical bill (${b.t}) and the ${CHN[o]} took that one up instead.`);log(b,o,"companion",`${x.sp.id?nmOf(x.sp.id)+"’s":"A"} identical companion bill was set aside in favor of this one.`)}}carryPick(b,o);return}
+   for(const x of G.bills.filter(x=>x!==b&&x.ch==o&&["committee","calendar","conference"].includes(x.st)&&!(x.sp.id==0&&!x.req)&&(provNear(x.ver[o]||x.p,V)||provNear(x.p,V)||provNear(x.p,b.p)))){kill(x,o,`Set aside: the ${CHN[ch]} passed an identical bill (${b.t}) and the ${CHN[o]} took that one up instead.`);log(b,o,"companion",`${x.sp.id?nmOf(x.sp.id)+"’s":"A"} identical companion bill was set aside in favor of this one.`)}}carryPick(b,o);return}
  carryPick(b,o);
  if(o&&ch!=b.org&&JSON.stringify(b.ver[b.org])!=JSON.stringify(V)){b.st="conference";log(b,ch,"transfer",`The ${CHN[ch]} passed a different version; a conference committee is needed.`);return}
  b.st="exec";b.fin=V}
@@ -291,15 +291,15 @@ function leaderWhy(b){if(b.idle)return`No momentum: the leader sees no urgency b
 // Committees and negotiated amendments change bills independently, so two bills can converge on the same text in one chamber (as amended there). Duplicates are never left running:
 // the chamber takes up one and sets the other aside. A bill that has already cleared the floor and waits in conference or for the executive is always the one kept. Otherwise the player's own
 // bill is never the one set aside for another sponsor's (an identical twin of it is), an executive request is next, and then the older bill. Two of the player's own identical bills keep the older.
-function mergeTwins(){const seen=new Map(),late=b=>b.st=="conference"||b.st=="exec",own=b=>b.sp.id==0&&!b.req;
- for(const b of G.bills){if(!LIVE_ST.includes(b.st))continue;const k=b.ch+"|"+provSig((b.ver&&b.ver[b.ch])||b.p),f=seen.get(k);
-  if(!f){seen.set(k,b);continue}if(late(f)&&late(b))continue;
-  const keep=late(f)?f:late(b)?b:own(f)&&!own(b)?f:own(b)&&!own(f)?b:f.req&&!b.req?f:b.req&&!f.req?b:f.id<b.id?f:b,drop=keep===f?b:f;seen.set(k,keep);
-  kill(drop,drop.ch,`Set aside: it became identical to ${own(keep)&&own(drop)?"your bill ":""}“${keep.t}” (bill ${keep.id}) already in the ${CHN[drop.ch]}, which the chamber took up instead.`)}}
+function mergeTwins(){const seen=[],late=b=>b.st=="conference"||b.st=="exec",own=b=>b.sp.id==0&&!b.req,ver=b=>(b.ver&&b.ver[b.ch])||b.p;
+ for(const b of G.bills){if(!LIVE_ST.includes(b.st))continue;const f=seen.find(x=>x.ch==b.ch&&provNear(ver(x),ver(b)));
+  if(!f){seen.push(b);continue}if(late(f)&&late(b))continue;
+  const keep=late(f)?f:late(b)?b:own(f)&&!own(b)?f:own(b)&&!own(f)?b:f.req&&!b.req?f:b.req&&!f.req?b:f.id<b.id?f:b,drop=keep===f?b:f;seen[seen.indexOf(f)]=keep;
+  kill(drop,drop.ch,`Set aside: it became ${provSig(ver(keep))==provSig(ver(drop))?"identical":"nearly identical"} to ${own(keep)&&own(drop)?"your bill ":""}“${keep.t}” (bill ${keep.id}) already in the ${CHN[drop.ch]}, which the chamber took up instead.`)}}
 // ---- generation of ordinary legislative business
 // a bill identical to one already moving through the chamber (as introduced or as amended, including one that has passed and waits for the executive) adds nothing: no one files it
 const LIVE_ST=["committee","calendar","conference","exec"];
-function liveTwin(ch,P,skip){const key=provSig(P);return G.bills.find(b=>b!==skip&&b.ch==ch&&LIVE_ST.includes(b.st)&&(provSig(b.p)==key||provSig((b.ver&&b.ver[b.ch])||b.p)==key))||null}
+function liveTwin(ch,P,skip){return G.bills.find(b=>b!==skip&&b.ch==ch&&LIVE_ST.includes(b.st)&&(provNear(b.p,P)||provNear((b.ver&&b.ver[b.ch])||b.p,P)))||null}
 function billDup(ch,P,skip){return!!liveTwin(ch,P,skip)}
 // a sponsor whose bill failed remembers it (m.try): a few quarters later the same sponsor may bring back a narrower version, the way real members do, scaled down each time (at most three tries)
 // why a bill failed decides what its sponsor takes from it (BL-037): a bill that never got a hearing is not a bad bill, a few votes short is not a reason to shrink it, and a veto is about the executive, not the text

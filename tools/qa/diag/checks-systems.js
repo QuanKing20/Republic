@@ -30,9 +30,11 @@ const sigOf = b => JSON.stringify(((b.ver && b.ver[b.ch]) || b.p || []).map(p =>
 define({ id: "leg.duplicate-bills", system: "legislature", sev: "medium", title: "Two live bills in the same chamber do exactly the same thing",
   src: ["src/congress.js:fileBill", "src/drafting.js"], expect: "Filing a bill whose provisions are identical to one already moving through the same chamber is blocked or merged, whatever its title or sponsor.",
   run(P, R) {
-    const seen = new Map();
-    for (const b of P.G.bills) { if (b.st === "dead" || b.st === "law" || !b.p || !b.p.length) continue; const k = b.ch + "|" + sigOf(b), first = seen.get(k);
-      if (first) R("dup:" + b.ch, `bills ${first.id} "${first.t}" and ${b.id} "${b.t}" (sponsors ${first.sp.id}, ${b.sp.id}) carry identical provisions in ${b.ch}`, { sev: "medium" }); else seen.set(k, b); }
+    // identical, or (on builds that have provNear) the same measure apart from amounts within 1%: the chamber must not run both (QA-9720bf)
+    const live = [], ver = b => (b.ver && b.ver[b.ch]) || b.p;
+    for (const b of P.G.bills) { if (b.st === "dead" || b.st === "law" || !b.p || !b.p.length) continue;
+      const first = live.find(x => x.ch === b.ch && (typeof P.provNear === "function" ? P.provNear(ver(x), ver(b)) : sigOf(x) === sigOf(b)));
+      if (first) R("dup:" + b.ch, `bills ${first.id} "${first.t}" and ${b.id} "${b.t}" (sponsors ${first.sp.id}, ${b.sp.id}) carry ${sigOf(first) === sigOf(b) ? "identical" : "nearly identical"} provisions in ${b.ch}`, { sev: "medium" }); else live.push(b); }
   } });
 
 define({ id: "leg.credit", system: "legislature", sev: "medium", title: "Credit for enacted bills is recorded wrongly",
@@ -43,7 +45,11 @@ define({ id: "leg.credit", system: "legislature", sev: "medium", title: "Credit 
     for (const b of mine) { if (!acc.some(a => a.t === b.t)) R("missing", `enacted bill "${b.t}" (id ${b.id}) is not in the player's record`); }
     for (const b of req) { const tt = acc.filter(a => a.t === b.t).length; if (tt && !mine.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement`); }
     const titles = new Set(laws.map(b => b.t)); for (const a of acc) if (!titles.has(a.t) && !(P.G.arch || []).some(b => b.t === a.t && b.st === "law")) R("phantom", `record lists "${a.t}" but no enacted bill has that title`, { sev: "low" });
-    const seenA = new Set(); for (const a of acc) { const k = a.q + "|" + a.t; if (seenA.has(k)) R("twice", `"${a.t}" is credited twice in quarter ${a.q}`); seenA.add(k); }
+    // Credit is per enacted bill: a player may legitimately pass two different bills with the same title (a repeated appropriation, an amended re-filing) in one quarter. It is double credit
+    // only when a title is credited more often than enacted bills carry that title (the enacted lists are G.done plus the archive).
+    const lawsAll = [...P.G.done, ...(P.G.arch || [])].filter(b => b.st === "law"), nLaw = t => { const ids = new Set(); for (const b of lawsAll) if (b.t === t) ids.add(b.id); return ids.size; };
+    const byT = {}; for (const a of acc) (byT[a.t] = byT[a.t] || []).push(a);
+    for (const t in byT) if (byT[t].length > nLaw(t) && nLaw(t) > 0) R("twice", `"${t}" is credited ${byT[t].length} times but ${nLaw(t)} enacted bill(s) carry that title (quarter ${byT[t][byT[t].length - 1].q})`);
   } });
 
 define({ id: "mem.premature", system: "relationships", sev: "medium", title: "A memory describes an achievement that did not happen",

@@ -36,7 +36,7 @@ function locate(ref) {
 
 /** The probe exposes the live game through the vm context. Rebuilt for every sweep because load/new game replaces G. */
 const PROBE_SRC = `({G:G,R:R,
- who:typeof who=="function"?who:null, members:typeof members=="function"?members:null, CHALL:typeof CHALL!="undefined"?CHALL:["SH","SS","USH","USS"],
+ who:typeof who=="function"?who:null, provNear:typeof provNear=="function"?provNear:null, members:typeof members=="function"?members:null, CHALL:typeof CHALL!="undefined"?CHALL:["SH","SS","USH","USS"],
  NEXTY:typeof NEXTY=="function"?NEXTY:null, SAVE_VER:typeof SAVE_VER!="undefined"?SAVE_VER:null,
  saveText:typeof saveText=="function"?saveText:null, loadText:typeof loadText=="function"?loadText:null,
  relOf:typeof relOf=="function"?relOf:null, ev_:typeof ev_=="function"?ev_:null, ev:typeof ev=="function"?ev:null,
