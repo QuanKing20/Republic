@@ -134,7 +134,7 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
     if (spent < 2 && await has('button[onclick="prepDebate()"]')) await btn("debate prep", "Prepare", panel);
     // endorsements: a player asks the person they are on best terms with, and does not ask again someone who has already said no
     if (await has('button[onclick^="askEnd("]')) {
-      const pick = await page.evaluate(refused => { try { return endTargets().filter(t => !refused.includes(t.id)).map(t => ({ id: t.id, rel: who(t.id).rel })).sort((a, b) => b.rel - a.rel || a.id - b.id)[0] || null; } catch (e) { return null; } }, report.refusedEndorsements);
+      const pick = await page.evaluate(refused => { try { return endTargets().filter(t => !refused.includes(t.id) && (() => { const b = document.querySelector(`#campaign button[onclick="askEnd(${t.id})"]`), row = b && b.closest(".row"); return !row || !/unlikely to say yes/.test(row.textContent); })()).map(t => ({ id: t.id, rel: who(t.id).rel })).sort((a, b) => b.rel - a.rel || a.id - b.id)[0] || null; } catch (e) { return null; } }, report.refusedEndorsements);
       if (pick) {
         const e0 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
         if (await click("ask for an endorsement", `#campaign button[onclick="askEnd(${pick.id})"]`)) {
