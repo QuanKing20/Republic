@@ -340,16 +340,17 @@ test("a 4-point output-gap shock raises unemployment about 1.5 points and takes 
 // ---- the recession label follows measured activity
 test("recession label: begins with two quarterly declines in real output or a 0.8-point rise in unemployment, ends after two quarters of growth; not from the latent gap", () => {
   const g = fresh(); g.run("for(let i=0;i<8;i++)tick(1);");
-  const set = (rows) => g.run(`(()=>{const n=G.n;n.rec=0;n.recq=0;n.hist=${JSON.stringify(rows)};n.u=${rows[rows.length - 1][4]};n.gap=-5;natRec(n);return n.rec})()`);
+  const set = rows => g.run("(()=>{const n=G.n;n.rec=0;n.recq=0;n.hist=__qaData;n.u=n.hist.at(-1)[4];n.gap=-5;natRec(n);return n.rec})()", rows);
   const row = (y, u) => [0, y, 0, 2, u, 3, 6, 4, 100, 1];
   assert.equal(set([row(100, 4), row(101, 4), row(102, 4), row(103, 4), row(104, 4)]), 0, "growing output, flat jobs: no recession even with a deeply negative gap");
   assert.equal(set([row(100, 4), row(101, 4), row(103, 4), row(102, 4), row(101, 4)]), 1, "two quarterly declines");
   assert.equal(set([row(100, 4), row(101, 4), row(102, 4), row(103, 4.4), row(104, 4.9)]), 1, "unemployment up 0.9 from its low while output still grows");
   assert.equal(set([row(100, 4), row(101, 4), row(102, 4), row(103, 4.3), row(104, 4.6)]), 0, "unemployment up only 0.6");
   // recovery needs two quarters of growth and unemployment within 0.5 of its low
-  g.run(`(()=>{const n=G.n;n.rec=1;n.recq=0;n.q=10;n.hist=${JSON.stringify([row(100, 4), row(99, 5), row(100, 5), row(101, 4.2), row(102, 4.1)])};n.u=4.1;natRec(n)})()`);
+  const recover = rows => g.run("(()=>{const n=G.n;n.rec=1;n.recq=0;n.q=10;n.hist=__qaData;n.u=n.hist.at(-1)[4];natRec(n)})()", rows);
+  recover([row(100, 4), row(99, 5), row(100, 5), row(101, 4.2), row(102, 4.1)]);
   assert.equal(g.run("G.n.rec"), 0, "output grew two quarters and joblessness is back near its low");
-  g.run(`(()=>{const n=G.n;n.rec=1;n.recq=0;n.q=10;n.hist=${JSON.stringify([row(100, 4), row(99, 5), row(100, 5.2), row(101, 5.2), row(102, 5.1)])};n.u=5.1;natRec(n)})()`);
+  recover([row(100, 4), row(99, 5), row(100, 5.2), row(101, 5.2), row(102, 5.1)]);
   assert.equal(g.run("G.n.rec"), 1, "growing output with unemployment still above its low is not yet a recovery");
 });
 

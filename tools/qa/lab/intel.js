@@ -48,12 +48,12 @@ const num = (x, d = 2) => +Number(x).toFixed(d);
 
 /** One read of every candidate bill against the real model: committee, floor, other chamber and the executive. */
 function SCAN() {
-  return `(()=>{const ch=pch();if(!ch)return{ch:null,cands:[]};const h=G.S[G.home],ld=G.ld[ch],M=members(ch),fed=FEDQ(ch),out=[];
+  return `(()=>{const ch=pch()||introOpts()[0];if(!ch)return{ch:null,cands:[]};const h=G.S[G.home],ld=G.ld[ch],M=members(ch),fed=FEDQ(ch),out=[],executive=G.off===1||G.off===2,sponsor=executive?(ld.maj===G.me.p?ld.lead:ld.min):0;
    const oth=(c)=>c=="USH"?"USS":c=="USS"?"USH":c=="SH"&&G.sen.length?"SS":c=="SS"?"SH":null;
    for(const[nm,text] of ${j(TEXTS)}){
     let r;try{r=parse(text,h,fed)}catch(e){continue}
-    if(!r.P.length||r.bad.length)continue;
-    const b={id:-1,t:nm,p:r.P,sp:{id:0,p:G.me.p},i:bi(r.P),def:stat(h,r.P)/rev(h),ch,ver:{}};b.ver[ch]=b.p;
+    if(!r.P.length||r.bad.length||liveTwin(ch,r.P))continue;
+    const b={id:-1,t:nm,p:r.P,sp:{id:sponsor,p:G.me.p},i:bi(r.P),def:stat(h,r.P)/rev(h),ch,ver:{}};b.ver[ch]=b.p;
     const bb=bv(b,b.p),w=whip(b,ch);
     const C=cmte(ch,commOf(b)),cm=C.mem.map(who).filter(m=>m&&!m.P),need=Math.floor(cm.length/2)+1,cmY=cm.filter(m=>V(m,bb)>0).length;
     let cmF=cmY,cpx=0;if(cmY<need){const c=compromise(b,b.p,cm,need);cmF=yesN(cm,b,c.P);cpx=c.names.length}
@@ -65,7 +65,7 @@ function SCAN() {
     let veto=0;try{const x=fed?G.prs:G.gov;if(x&&vetoes(x,b,bb))veto=1}catch(e){}
     const x2=bx(bb),iss=[...x2.iss],sal=iss.reduce((a,k)=>a+((G.sal||{})[k]||0),0);
     let bel=0;try{bel=beliefTerm(G.me,x2.pv)[0]||0}catch(e){}
-    out.push({nm,text,def:+b.def.toFixed(4),y:w.yy,tot:w.tot,cmY,cmF,cmTot:cm.length,need,cpAmend:cpx,chairOk:cOk?1:0,chairV:cV,chairTxt:chair?chair.nm:"",
+    out.push({nm,text,ch,executive,def:+b.def.toFixed(4),y:w.yy,tot:w.tot,cmY,cmF,cmTot:cm.length,need,cpAmend:cpx,chairOk:cOk?1:0,chairV:cV,chairTxt:chair?chair.nm:"",
      leaderV:lv,ym:+ym.toFixed(2),sched,sal:+sal.toFixed(2),plat:(G.plat||[]).filter(k=>iss.includes(k)).length,dist:iss.includes(G.me.cat)?1:0,bel:+bel.toFixed(2),issues:iss,
      p2,oY,oT,veto,cmName:C.nm,chairId:chair?chair.id:0,chairRel:chair&&!chair.P?relOf(chair):0});
    }return{ch,cands:out,tot:M.length,needFloor:Math.floor(M.length/2)+1,cmName:G.cm&&G.cm[ch]?G.cm[ch].length:0}})()`;

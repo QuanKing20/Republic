@@ -291,6 +291,10 @@ test("casework counts the residents the office actually helped, disappointed or 
   assert.match(h, /1 disappointed/);
   assert.ok(h.includes("1 still waiting"), "the unanswered letter is counted as waiting, not dropped");
   assert.doesNotMatch(h, /10 still waiting/, "only residents who wrote are counted");
+  g.run("G.con[2].mood=2");
+  assert.match(g.run("vOf()"), /2 residents helped · 1 disappointed\./);
+  g.run("G.con[1].mood=2");
+  assert.match(g.run("vOf()"), /3 residents helped\. Most letters concern /);
 });
 
 test("the staff panel states the capacity and payroll the model actually gives", () => {
