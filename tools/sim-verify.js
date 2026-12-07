@@ -75,12 +75,12 @@ function seats() {
 function filing() {
   for (const [st, pt, sd, k] of [["OH", "D", 9, "gov"], ["GA", "R", 19, "gov"], ["NY", "D", 7, "pres"], ["TX", "R", 12, "uss"]]) {
     const g = newGame(st, pt, sd); g.run("render=function(){}"); g.run("G.yrs=12;G.me.hi=2;G.me.nid=60;G.cash=900");
-    const r = JSON.parse(g.run(`(()=>{const out={k:${JSON.stringify(k)},issues:[]};for(let i=0;i<48;i++){tick(1);G.inbox=[];if(G.en)G.en.seen=1;const nx=NEXTY();const a=avail(out.k,nx);if(a.ok&&filingOpen()&&!eligP(out.k)){G.cash=Math.max(G.cash,900);try{out.viab=viab(out.k).lbl}catch(e){}try{setRun(out.k)}catch(e){}}if(G.camp&&G.camp.k==out.k)break}
+    const r = JSON.parse(g.run(`(()=>{const out={k:__qaData.k,issues:[]};for(let i=0;i<48;i++){tick(1);G.inbox=[];if(G.en)G.en.seen=1;const nx=NEXTY();const a=avail(out.k,nx);if(a.ok&&filingOpen()&&!eligP(out.k)){G.cash=Math.max(G.cash,900);try{out.viab=viab(out.k).lbl}catch(e){}try{setRun(out.k)}catch(e){}}if(G.camp&&G.camp.k==out.k)break}
       const C=G.camp;if(!C||C.k!=out.k){out.camp=null;return JSON.stringify(out)}out.camp=1;
       for(let i=0;i<8&&C.ph!="gen"&&!C.dead;i++){tick(1);G.inbox=[];if(G.en)G.en.seen=1}
       for(const p of["D","R"]){const L=C.hop[p]||[];if(!L.length&&!C.nom[p])out.issues.push("no "+p+" candidate on a statewide ballot");for(const c of L)if(!c.P&&!eligible(c,C.k))out.issues.push(p+" hopeful "+c.nm+" is not eligible")}
       if(C.nom.D&&C.nom.R){const o=C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{},s=pollOf(C,o),r=shareOf(C,{...o,poll:1});/* same jurisdiction on both sides */if(Math.abs(s.sh-100*r.V.D)>12)out.issues.push("poll "+s.sh.toFixed(1)+" vs model "+(100*r.V.D).toFixed(1));out.poll=+s.sh.toFixed(1);out.margin=s.moe||s.margin||null}
-      out.q=G.n.q;return JSON.stringify(out)})()`));
+      out.q=G.n.q;return JSON.stringify(out)})()`, { k }));
     rec("filing", r.camp === null ? true : r.issues.length === 0, { case: `${k} ${st} ${pt} seed ${sd}`, ...r, note: r.camp === null ? "the player did not reach a legal statewide filing window in 48 quarters (reported, not a failure)" : undefined }); }
 }
 
