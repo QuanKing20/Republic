@@ -62,7 +62,7 @@ class Bot {
   act(name, code) { if (this.quiet) return this.call(name, code); this.m.actions[name] = (this.m.actions[name] || 0) + 1; return this.call(name, code); }
   /** write and file a bill; returns true if filed */
   file(text, title) {
-    const ok = this.call("draft", `(()=>{TXT=${JSON.stringify((title ? "Title: " + title + "\n" : "") + text)};if(typeof dfSplit=="function")dfSplit();G.cap=Math.max(G.cap,1);tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()`);
+    const ok = this.call("draft", `(()=>{TXT=${JSON.stringify((title ? "Title: " + title + "\n" : "") + text)};if(typeof dfSplit=="function")dfSplit();tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()`);
     this.m.bills.tried++; if (ok) this.m.bills.filed++; return !!ok;
   }
   /** work the votes on the player's own bills the way a player would: meet the nearest swing members, accept the fix that wins them, ask for a commitment, or trade.
