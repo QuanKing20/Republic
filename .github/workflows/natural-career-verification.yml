@@ -2,7 +2,7 @@ name: natural-career-verification
 on:
   push:
     branches: [chatgpt/playable-integration-candidate]
-    paths: ['.github/workflows/natural-career-verification.yml','tools/qa/play/career-browser.js','src/**','index.html']
+    paths: ['.github/workflows/natural-career-verification.yml','tools/qa/play/career-browser.js','tools/qa/lab/intel.js','src/**','index.html']
 permissions:
   contents: read
 jobs:

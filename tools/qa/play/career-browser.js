@@ -36,7 +36,7 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
   const click = (label, sel) => act(label, async () => { const l = page.locator(sel).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const btn = (label, name, root = page) => act(label, async () => { const l = root.getByRole("button", { name, exact: false }).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const nav = async name => { await overlays(); await click("navigate " + name, `.rail nav button[aria-label="${name}"]`); };
-  const state = () => page.evaluate(() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, cap: G.cap, run: G.run, camp: G.camp && !G.camp.dead ? { k: G.camp.k, ph: G.camp.ph, yr: G.camp.yr } : null, inRace: !!(G.camp && !G.camp.dead && inRace(G.camp)), live: G.bills.filter(b => b.sp.id == 0 && !b.req && b.st != "dead" && b.st != "law").map(b => ({ id: b.id, t: b.t, st: b.st, att: +(b.att || 0).toFixed(2), hn: b.hn || 0, hd: b.hd || 0 })), inbox: openI().filter(i => i.k != "sx").length, file: filingOpen(), legal: !!legal("seat").ok, ballot: (() => { try { return !!balRoute("seat").ok } catch (e) { return false } })(), deals: G.dl.length, laws: (G.me.acc || []).length, story: (G.sx && G.sx.st || []).filter(s => s.pend).map(s => s.id), nid: Math.round(G.me.nid || 0), fav: Math.round(G.me.fav || 0), appr: G.off >= 0 ? appr() : null, cnid: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).nid) : null, cfav: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).fav) : null, gnd: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).gnd) : null, end: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).end * 10) / 10 : null, sh: (() => { try { return G.camp && !G.camp.dead ? Math.round(pollOf(G.camp).sh) : null } catch (e) { return null } })(), shErr: (() => { try { pollOf(G.camp); return null } catch (e) { return String(e.message).slice(0, 80) } })(), car: (G.me.car || []).slice(-1) }));
+  const state = () => page.evaluate(() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, cap: G.cap, run: G.run, camp: G.camp && !G.camp.dead ? { k: G.camp.k, ph: G.camp.ph, yr: G.camp.yr } : null, inRace: !!(G.camp && !G.camp.dead && inRace(G.camp)), live: G.bills.filter(b => (b.sp.id == 0 && !b.req || b.req && b.lvl === (G.off===1?"S":G.off===2?"F":"")) && b.st != "dead" && b.st != "law").map(b => ({ id: b.id, ch:b.ch, req:!!b.req, t: b.t, st: b.st, att: +(b.att || 0).toFixed(2), hn: b.hn || 0, hd: b.hd || 0 })), inbox: openI().filter(i => i.k != "sx").length, file: filingOpen(), legal: !!legal("seat").ok, ballot: (() => { try { return !!balRoute("seat").ok } catch (e) { return false } })(), deals: G.dl.length, laws: (G.me.acc || []).length, story: (G.sx && G.sx.st || []).filter(s => s.pend).map(s => s.id), nid: Math.round(G.me.nid || 0), fav: Math.round(G.me.fav || 0), appr: G.off >= 0 ? appr() : null, cnid: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).nid) : null, cfav: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).fav) : null, gnd: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).gnd) : null, end: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).end * 10) / 10 : null, sh: (() => { try { return G.camp && !G.camp.dead ? Math.round(pollOf(G.camp).sh) : null } catch (e) { return null } })(), shErr: (() => { try { pollOf(G.camp); return null } catch (e) { return String(e.message).slice(0, 80) } })(), car: (G.me.car || []).slice(-1) }));
   async function overlays() {
     for (let i = 0; i < 10; i++) {
       if (await page.locator(".night").count()) { await btn("election night", "Skip to results", page.locator(".night")); await btn("election night continue", "Continue", page.locator(".night")); continue; }
@@ -171,6 +171,7 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
     try { const scan = await page.evaluate(intel.SCAN()); const ranked = intel.rank(scan, {}); chosen = ranked.find(c => c.pass) || ranked.find(c => c.feasible) || null; } catch (e) { chosen = null; }
     if (!chosen) { report.failures.push("no achievable bill found this quarter (spent the time on other work)"); return false; }
     await nav("Drafting");
+    if(chosen.ch){const chamber=page.getByLabel("Chamber for introduction");if(await chamber.count())await act("choose introduction chamber",async()=>{await chamber.selectOption(chosen.ch);return true})}
     await act("type title", async () => { await page.locator("#ttl").fill(chosen.nm); return true; });
     await act("type text", async () => { await page.locator("#tx").fill(chosen.text); return true; });
     const analyzed = await btn("analyze bill", "Analyze bill");
@@ -184,14 +185,26 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
   }
   // ---- chamber: open the bill campaign, meet the right people, accept a real compromise
   async function legislature() {
-    const s = await state(); if (s.off < 0 || s.off === 2) return;
+    const s = await state(); if (s.off < 0) return;
+    const executive=s.off===1||s.off===2;
+    if(executive){
+      // Use the real Office review control, then exercise the actual signature button.
+      await nav("Office");const reviews=page.getByRole("button",{name:"Review for signature",exact:true});
+      if(await reviews.count()&&await reviews.first().isVisible()){await act("review executive bill",async()=>{await reviews.first().click();return true});
+        const sign=page.locator(".bc").filter({hasText:"executive request"}).getByRole("button",{name:"Sign",exact:true}).first();
+        if(await sign.count()&&await sign.isVisible()&&await sign.isEnabled())await act("sign administration bill",async()=>{await sign.click();return true});}
+      if(!(await state()).live.length)await draft();return;
+    }
     const mine = s.live;
     if (!mine.length) { if (await draft()) return; }
     await nav("Chamber");
     for (const bill of (await state()).live.slice(0, 2)) {
+      if(bill.ch){const tab=page.locator(`.tabs button[onclick^="CHV=\'${bill.ch}\'"]`).first();if(await tab.count()&&await tab.isVisible())await act("choose bill chamber",async()=>{await tab.click();return true});}
       const card = page.locator(".bc").filter({ hasText: bill.t }).first();
       if (!(await card.count())) continue;
-      await act("open bill campaign: " + bill.t, async () => { await card.getByRole("button", { name: "Run the campaign" }).click(); return true; });
+      const open=card.getByRole("button",{name:"Run the campaign",exact:true});
+      if(await open.count()&&await open.isVisible())await act("open bill campaign: "+bill.t,async()=>{await open.click();return true});
+      else if(!(await card.getByRole("button",{name:"Close campaign",exact:true}).count()))continue;
       // witnesses before the hearing
       const boxes = page.locator(".bc").filter({ hasText: bill.t }).locator("label.wt input[type=checkbox]");
       for (let i = 0; i < Math.min(2, await boxes.count()); i++) if (!(await boxes.nth(i).isChecked())) await act("choose witness", async () => { await boxes.nth(i).check(); return true; });
@@ -218,7 +231,7 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
       if (await cos.count() && await cos.isEnabled()) await act("ask a co-sponsor", async () => { await cos.click(); return true; });
       const rallyBtn = card.getByRole("button", { name: /Rally public support/ }).first();
       if (await rallyBtn.count() && await rallyBtn.isEnabled()) await act("rally", async () => { await rallyBtn.click(); return true; });
-      await act("close campaign", async () => { await card.getByRole("button", { name: "Close campaign" }).click().catch(() => { }); return true; });
+      const close=card.getByRole("button",{name:"Close campaign",exact:true});if(await close.count()&&await close.isVisible())await act("close campaign",async()=>{await close.click();return true});
     }
   }
   // ---- ballots and declarations
