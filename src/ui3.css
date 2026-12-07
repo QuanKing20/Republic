@@ -1,7 +1,9 @@
 /* UI/UX completion pass: contrast, navigation, top bar, floating tooltips, section banners, help system. Loaded last. */
 :root{--mut:#a6b2c4;--pm:#554a36;--no:#e4786f;--tx:#e4e8ee}
 /* ---- contrast fixes */
-.hp{border-color:#7b8ca6;color:#a6b2c4}.hp:hover,.hp:focus{color:var(--br2)}
+/* The "?" is its own plate: it used to be 16 px of pale ink over whatever card it sat in (1.07–4.4:1 measured),
+   and its 10 px line box reached the corners of the circle, so the plate has to hold the whole glyph box. */
+.hp{border-color:#7b8ca6;color:#e6edf6;background:#18212c;box-shadow:inset 0 0 0 1px #0b1119;width:18px;height:18px;line-height:16px;font-size:10.5px;vertical-align:-3px}.hp:hover,.hp:focus{color:var(--br2)}
 .hp:hover:after,.hp:focus:after{content:none!important}
 .m,small.m,.sub{color:#a6b2c4}
 .stamp{color:#6b4f10;border-color:#6b4f10;opacity:1}
@@ -12,7 +14,7 @@ button:disabled,.s:disabled{color:#a9b3c3;opacity:.7}
 textarea{background:#f4eddb!important;color:#2a2417!important;border-color:#b9ab88!important;caret-color:#2a2417}
 textarea:hover{border-color:#8a6a1f!important}textarea:focus{background:#faf5e6!important;border-color:#8a6a1f!important}
 textarea::placeholder{color:#7a6e55}
-.paper .hp,.dossier .hp{border-color:#6a5e46;color:#554a36}
+.paper .hp,.dossier .hp{border-color:#6a5e46;color:#554a36;background:#f1e9d7;box-shadow:none}
 .mast{filter:brightness(.62) saturate(1.3)}
 /* ---- navigation */
 .rail nav{overflow-y:auto;scrollbar-width:thin}
@@ -36,7 +38,7 @@ textarea::placeholder{color:#7a6e55}
 /* ---- section banners: art sits on the right, text on a calm panel on the left */
 .scene{min-height:156px;background:linear-gradient(90deg,#0c121b,#101a29)}
 .scene svg.bgs{left:auto;right:0;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 24%,rgba(0,0,0,.55) 46%,#000 68%);mask-image:linear-gradient(90deg,transparent 0,transparent 24%,rgba(0,0,0,.55) 46%,#000 68%)}
-.scene .cap{background:linear-gradient(90deg,rgba(8,12,19,.96),rgba(8,12,19,.86) 38%,rgba(8,12,19,.2) 70%,transparent);min-height:156px}
+.scene .cap{background:linear-gradient(90deg,rgba(8,12,19,.97),rgba(8,12,19,.9) 40%,rgba(8,12,19,.74) 60%,rgba(8,12,19,.44) 79%,rgba(8,12,19,.1));min-height:156px}
 .scene .cap h2{text-shadow:none;font-size:clamp(24px,2.5vw,34px)}.scene .cap p{color:#d2dae6;max-width:52ch}.scene .cap small{color:#e0bd66}
 @media(max-width:700px){.scene svg.bgs{-webkit-mask-image:none;mask-image:none;opacity:.5}.scene .cap{background:linear-gradient(90deg,rgba(8,12,19,.92),rgba(8,12,19,.7))}}
 /* ---- labelled meters (trust, strength, support) */
@@ -81,7 +83,7 @@ textarea::placeholder{color:#7a6e55}
 .chip.gbtn{cursor:pointer;background:none;color:inherit;font:inherit}.chip.gbtn:hover{border-color:var(--br)}
 @media(max-width:760px){.gw{grid-template-columns:1fr}.gl{border-right:0;padding-right:0;border-bottom:1px solid #223046;padding-bottom:10px}.gdw .gl #gl{max-height:180px}.gb{max-height:none}.drawer.gdw{overflow:auto}}
 /* ---- contrast pass 2: controls and labels that sit on paper */
-.paper .hp,.doc .hp,.dossier .hp,.memo .hp,.front .hp{color:#4a4231;border-color:#7d704f}
+.paper .hp,.doc .hp,.dossier .hp,.memo .hp,.front .hp{color:#4a4231;border-color:#7d704f;background:#f1e9d7;box-shadow:none}
 .dossier .kk,.doc .kk,.paper .kk{color:#6b5216}
 .paper button.lnk,.doc button.lnk,.dossier button.lnk,.memo button.lnk,.front button.lnk{color:#5b4210}
 .paper button.lnk:hover,.doc button.lnk:hover,.memo button.lnk:hover{color:#2a1d04}
@@ -348,7 +350,9 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .shell .dossier-resources{display:flex;flex:0 1 auto;align-items:stretch;justify-content:flex-start;gap:0;margin:0;min-width:0}
 .shell .dossier-metric{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:3px 12px;background:none;border:0;border-left:1px solid #4c4b45;border-radius:0;box-shadow:none;line-height:1.2;cursor:help}
 .shell .dossier-metric:hover{background:#ffffff08;border-color:#a18a64}
-.dossier-value{font:600 22px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
+/* The value's line box has to contain its glyphs: at 1.05 the ink hung about 3 px into the gap and met the meter
+   track directly under it, which read as a struck-through or merged figure. */
+.dossier-value{font:600 22px/1.34 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
 .shell .dossier-detail{font:400 11px/1.3 var(--sans);color:#b6c3d0;white-space:normal}
 .dossier-meter,.dossier-slot-track{display:flex;width:100%;height:5px;min-width:0;border-radius:1px;background:#34414b;overflow:hidden}
 .dossier-meter i{height:100%;background:#d9bb81}
@@ -411,7 +415,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .shell .dossier-metric{min-width:0;padding:3px 8px;overflow-wrap:anywhere}
 .shell .dossier-guide{justify-self:end}
 @media(max-width:1100px){.shell .dossier-ribbon{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:7px 10px}.shell .dossier-resources{grid-column:1/-1;grid-row:2}.shell .dossier-guide{grid-column:2;grid-row:1}.shell .dossier-detail{display:none}.shell .dossier-metric{gap:2px;padding:3px 6px}.shell .dossier-value{font-size:18px}}
-@media(max-width:600px){.shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.shell .dossier-metric{padding:2px 5px}.shell .dossier-label{font-size:10px}.shell .dossier-value{font-size:17px}.shell .dossier-identity h2{font-size:17px}.shell .dossier-identity .pt.sq{width:34px;height:38px}.shell .dossier-ribbon{position:relative}}
+@media(max-width:600px){.shell .dossier-resources{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}.shell .dossier-metric{padding:2px 5px}.shell .dossier-label{font-size:10px}.shell .dossier-value{font-size:17px}.shell .dossier-identity h2{font-size:17px}.shell .dossier-identity .pt.sq{width:34px;height:38px}.shell .dossier-ribbon{position:relative;padding-block:3px;row-gap:5px}}
 
 /* Office: the dossier ribbon owns recognition, approval and resource metrics. */
 .shell .command-brief{display:flex;justify-content:flex-start;align-items:center;max-width:250px}
@@ -465,7 +469,9 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 /* Visual identity pass: different institutional compositions, shared materials and type. */
 .shell .view>.scene.editorial-hero{border:1px solid #9b845f;border-radius:5px;box-shadow:0 8px 24px #0004;background:#18232f}
 .shell .editorial-hero .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:150px;padding:22px 28px;gap:20px;background:linear-gradient(110deg,#101a26,#263542)}
-.shell .editorial-hero:has(>.scene-paint.is-ready) .cap{background:linear-gradient(90deg,#101a26f4,#101a26a3 55%,#101a2640)}
+/* Measured 3.21:1 for the caption over the painted hero at 200 % zoom: the scrim fell to 64 % under the text column.
+   The art stays, but the column it sits behind keeps its ink readable at every window width. */
+.shell .editorial-hero:has(>.scene-paint.is-ready) .cap{background:linear-gradient(90deg,#0b141efa,#101a26d9 48%,#101a26a8 72%,#101a2647)}
 .shell .editorial-hero .scene-heading{min-width:0}
 .shell .editorial-hero .scene-heading h2{font:600 clamp(25px,3vw,41px)/1.12 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere}
 .shell .editorial-hero .hero-folio{display:flex;flex-direction:column;gap:5px;min-width:132px;max-width:220px;border-left:1px solid #9b845f;padding:5px 0 5px 18px}
@@ -535,7 +541,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
    Keep the short label visible, tighten the bar, and let the guide (also in the left rail) step aside. */
 @media(max-width:760px){
  .top{gap:10px;padding:8px 10px}
- .top .who h2{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .top .who h2{font-size:16px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .chip{padding:4px 8px;gap:7px}
  .chip .cx small{display:block;font:600 9.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:#a6b2c4}
  .chip .cx b{font-size:13px}
@@ -642,10 +648,19 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .atlas-water{fill:#13232e}
 .atlas-map .st{stroke:#172932;stroke-width:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:filter .12s}
 .atlas-map .st.on,.atlas-map .st.home{stroke:#172932;stroke-width:.85}
-.atlas-map .st:hover,.atlas-map .st:focus-visible{filter:brightness(1.2);stroke:#f2e0b8;stroke-width:1.8;outline:none}
+.atlas-map .st:hover{filter:brightness(1.2);stroke:#f2e0b8;stroke-width:1.8;outline:none}
+/* Keyboard focus must be measurable, not decorative: a white 2.6 stroke plus a dark halo clears 3:1 on every fill. */
+/* Outranks `.shell .view .atlas-map .st` (four class selectors), which otherwise paints the ring in the border ink. */
+.shell .view .atlas-map .st:focus,.shell .view .atlas-map .st:focus-visible,.atlas-map .st:focus,.atlas-map .st:focus-visible{filter:none;stroke:#fff;stroke-width:5;paint-order:normal;outline:3px solid #fff;outline-offset:2px}
 .atlas-outline{stroke:#d9c59c;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .atlas-outline.selected{stroke:#f6df9e;stroke-width:2.6}
 .atlas-map .sl{font:600 12.5px var(--sans);fill:#f1eee5;paint-order:stroke;stroke:#192934;stroke-width:2.4;stroke-linejoin:round;text-shadow:none}
+.atlas-map .sl.dk{fill:#000;stroke:#f2eee1}
+/* A map drawn in a narrow card scales its 975-unit viewBox down to ~0.42, so a 12.5-unit label would paint at 5 px. */
+.atlas-map.sm-map .sl{font-size:19px;stroke-width:3.2}
+.seg-sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;box-shadow:0 0 0 1px #0b121a99}
+/* Below the desktop stylesheet the tab set keeps one filled look, so the current page needs a cue that is not colour alone. */
+.tabs button.on{font-weight:700;box-shadow:inset 0 -2px 0 currentColor}
 .nation-map-legend.atlas-key{display:grid;gap:12px;margin:12px 4px 3px;color:#c0cbd3;font-size:12px}
 .atlas-scale>div:last-child,.atlas-legend-parties{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 .atlas-gradient{height:9px;border-radius:3px;margin-bottom:5px}
@@ -1130,6 +1145,11 @@ body:before{background:none}
  background:linear-gradient(110deg,#14202b,#293039);box-shadow:0 10px 24px #0006
 }
 .office-head[data-office="-1"]{--office-accent:#d9bd90;--office-art-position:68% 52%}
+/* Leave space for the comeback decision above the quarter bar on short desktop screens. */
+@media(min-width:1100px) and (max-height:950px){
+ .shell .view[data-screen="Office"] .office-head.office-head-comeback{min-height:200px;padding-block:16px}
+ .shell .view[data-screen="Office"] .office-head.office-head-comeback .office-head-portrait .pt{width:154px}
+}
 .office-head[data-office="1"]{--office-accent:#dcb891;--office-art-position:72% 49%}
 .office-head[data-office="2"]{--office-accent:#edcd8b;--office-art-position:76% 51%}
 .office-head>.scene-paint{
@@ -1318,3 +1338,88 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 /* Desktop reflow (WCAG 1.4.10, 320 CSS px = 1280 px at 400% zoom) and enlarged text: wide tables scroll inside their card and rows of pill buttons wrap, so neither widens the page. Found on Energy (Power plants table; The nation metric pills). */
 @media (max-width:640px){.c>table.tb{display:block;max-width:100%;overflow-x:auto}}
 .subnav{flex-wrap:wrap}
+
+/* ---- Readability: measured contrast instead of taste. Owner review found body text,
+   metadata, secondary lines and bright panels straining at 1440. Small text now clears
+   4.5:1 on the darkest navy and 7:1 on paper; the numbers are in tools/qa/contrast-report.js. */
+:root{--mut:#c6d1de;--tx:#eef2f7}
+body,.view{color:#eef2f7}
+.m,small.m,.sub,.k small,.case .m,.n small,.row small,.view .n small{color:#c6d1de}
+.story-command-sub,.story-label,.case .cause{color:#ccd7e3}
+.official-shares small,.official-areas .row.n span{color:#ccd7e2}
+.people-coalition small.m,.people-ledger>.n,.pet-meter small{color:#d0dae4}
+.paper .m,.paper small,.dossier .m,.dossier small,.memo .m,.doc .m,.doc small{color:#3f3627}
+small.m,.case .story-case-meta,.chip .cs{font-size:12.5px}
+
+/* ---- Card states: one system for available, selected, locked, inactive and recommended.
+   Available is quiet; selected carries the brass edge; locked is dashed and muted; inactive
+   is dimmed but readable; recommended is the only fill that pulls the eye, and the game
+   applies it, never position in a list. */
+.view .k{background:#141d28;border-color:#2e3d4d;color:#eef2f7}
+.view .k:hover,.view .k:focus-visible{border-color:#b08d43}
+.view .k b{color:#f4efe4}
+.view .k small{color:#c6d1de}
+.view .k.on,.view .k[aria-pressed="true"]{border-color:var(--br);box-shadow:inset 3px 0 0 var(--br)}
+.view .k.rec{border-color:#8a6a1f;box-shadow:inset 3px 0 0 var(--br);background:#1a2430}
+.view .k.lk,.view .k[aria-disabled="true"]{border-style:dashed;border-color:#44525f;background:#111a24}
+.view .k.lk b,.view .k[aria-disabled="true"] b{color:#c2ccd6}
+.view .k.off{opacity:.78}
+
+/* ---- Stories: one situation read top to bottom (what happened, why, what you can do,
+   where the work happens) with the record folded underneath. */
+.case .story-now{margin:12px 0 0;padding:9px 12px;background:#111b25;border-left:3px solid var(--k,#c9a24e);border-radius:4px}
+.case .story-now p{margin:3px 0 0;color:#e6ecf3;line-height:1.55}
+.case .case-home{margin:12px 0 0;padding:10px 12px;background:#101a24;border:1px solid #33424f;border-radius:5px}
+.case .case-home p{margin:3px 0 8px;color:#ccd7e3;line-height:1.5}
+.case .case-record{margin:14px 0 0;border-top:1px solid #2b3946;padding-top:8px}
+.case .case-record>summary{cursor:pointer;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#cdb88a}
+.case .case-record>summary:hover{color:#f0dcae}
+.side-files>summary{cursor:pointer;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#cdb88a;padding:2px 0}
+.side-files>summary:hover{color:#f0dcae}
+/* An option is a costed choice, not a recommendation: same weight unless the game marks one. */
+.case .dec .opts button.s.av{background:linear-gradient(#243244,#1b2635);border-color:#54677c}
+.case .dec .opts button.s.av:hover,.case .dec .opts button.s.av:focus-visible{border-color:var(--br);background:linear-gradient(#2b3a4d,#1f2c3c)}
+.case .dec .opts button.s.rec{border-color:#b08d43;box-shadow:inset 3px 0 0 var(--br)}
+
+/* ---- Ballot access lives on Elections: a counted drive, not a story paragraph. */
+.pet-card .pet-meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.pet-bar{position:relative;flex:1 1 240px;height:10px;background:#0d1620;border:1px solid #2e3d4d;border-radius:6px;overflow:hidden}
+.pet-bar span{display:block;height:100%;background:linear-gradient(90deg,#b8903a,#e0bd66)}
+.pet-card .pet-meter b{font:600 20px/1 var(--serif);color:#f2e8d4}
+.pet-card .k{min-height:0}
+
+/* A brass-filled key is the one place the ink has to be dark. Scoped to Elections: the State
+   screen paints its selected metric olive and keeps its own light ink. */
+.shell .view[data-screen="Elections"] button.s.on:not(:disabled) b,.shell .view[data-screen="Elections"] button.s.on:not(:disabled) small,
+.shell .view[data-screen="Elections"] button.s.on:not(:disabled) .m,.shell .view[data-screen="Elections"] button.s.on:not(:disabled) .candidacy-reason,
+.shell .view[data-screen="Elections"] button[aria-pressed="true"] b,.shell .view[data-screen="Elections"] button[aria-pressed="true"] small,
+.shell .view[data-screen="Elections"] button[aria-pressed="true"] .m{color:#241a09!important}
+/* The fixed quarter bar covers the last row of a long page: the scroll area carries its
+   height as bottom padding so the final control can always be scrolled clear (campaign-shots
+   caught a closed-case button trapped under the bar at the end of the scroll at 2560). */
+.shell .view{padding-bottom:calc(22px + 96px)}
+
+/* The focus ring is re-declared last so no later block can remove it. */
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
+/* ---------- Sprint fixes (measured): candidacy status legibility and truthful state, readable empty slots,
+   a visible scroll affordance on the settings pane, and 24 px pointer targets for inline help and name links. */
+.candidacy-status.st-run{color:#8fdcaa}
+.candidacy-status.st-off{color:#bcc8d5}
+.candidacy-status.st-sig{color:#e8c684}
+.candidacy-status.st-bar{color:#ffa79b}
+/* the selected office card is gold, so every status ink on it is a dark proof colour instead of the dark-panel hue */
+.cdc.on .candidacy-status{color:#241d10}
+.slotc.empty{background:#131e28;border-color:#3d4b58;box-shadow:none}
+.slotc.empty .m{color:#a9b6c3}
+.mn .pane.menu-pane{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8d7c5c #0f1720;padding-bottom:26px}
+.hp{width:24px;height:24px;line-height:22px;vertical-align:-6px}
+.view button.lnk{padding:3px 0;line-height:1.4}
+/* The settings list is 11 rows; at 1440x900 its last rows were sliced by the panel edge (two highs: a cut "Audio"
+   and a contrast reading taken on a 3 px sliver). Tighter rows fit the whole list in the panel at that resolution,
+   and the pane still scrolls on shorter screens, now with a visible scrollbar. */
+.setr{padding:9px 0}
+.settings-group{margin:14px 0 3px;padding:6px 0}
+.setr input[type=range]{min-height:24px}
+/* Inline names inside the Office people list: same 24 px pointer target as every other name link. */
+.shell .view[data-screen="Office"] .office-person b .lnk{padding:3px 0;line-height:1.4}

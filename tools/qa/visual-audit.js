@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+"use strict";
+// Objective visual audit. Playwright + the facts in visual/collect.js + the judgement in visual/core.js. No model, no network, no paid service.
+//   node tools/qa/visual-audit.js --calibrate                 labelled clean/defective fixtures: precision, recall, localisation, false positives (exit 1 below the bar)
+//   node tools/qa/visual-audit.js --game [--scenarios=a,b]    the real game, pinned seeds, four views per scenario (initial, end of page, 200 % zoom, 200 % text)
+//   node tools/qa/visual-audit.js --recheck=findings.json     re-run the scenarios of a findings file and report which assertions now hold
+//   node tools/qa/visual-audit.js --pack=findings.json        write the targeted inspection pack for a vision model (candidates, crops, evidence ids)
+//   node tools/qa/visual-audit.js --validate-answer=pack.json,answer.json   hold a model answer to the pack (omissions, unknown ids, empty answers)
+// Options: --root=DIR (audit another checkout of the game, e.g. a worktree at an exact revision) --out=DIR (default qa-report/visual) --revision=SHA (refuse to run on another checkout) --browser=chromium|msedge|chrome --channel=NAME --json
+const fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process");
+const ROOT = path.resolve(__dirname, "../..");
+const C = require("./visual/core"), PNG = require("./visual/png"), COL = require("./visual/collect"), LOC = require("./visual/locate"), VIS = require("./visual/vision");
+const arg = n => { const a = process.argv.find(x => x === "--" + n || x.startsWith("--" + n + "=")); return a === undefined ? null : a.includes("=") ? a.slice(n.length + 3) : true; };
+const OUT = path.resolve(arg("out") || path.join(ROOT, "qa-report", "visual"));
+const GAME = path.resolve(arg("root") && arg("root") !== true ? arg("root") : ROOT); // the checkout whose game is audited (defaults to this one)
+const head = () => { try { return cp.execSync("git rev-parse HEAD", { cwd: GAME, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { return null; } };
+const TOOL = { name: "republic-visual-audit", version: 1, thresholds: C.THRESHOLDS };
+
+const launch = async () => {
+  const { chromium } = require("playwright"), ch = arg("channel") || (arg("browser") && arg("browser") !== "chromium" ? arg("browser") : null);
+  const b = await chromium.launch({ args: ["--allow-file-access-from-files", "--force-color-profile=srgb", "--font-render-hinting=none"], ...(ch ? { channel: ch } : {}) });
+  return b;
+};
+const shot = async (page, clip) => PNG.decode(await page.screenshot({ type: "png", ...(clip ? { clip } : {}) }));
+
+/** Judge the current view of `page`. state = {label, viewport, scroll, scale}. Returns {findings, review, facts, screenshot}. */
+async function auditView(page, ctx, o = {}) {
+  await page.evaluate(COL.freeze);
+  const facts = await page.evaluate(COL.collect, { scope: o.scope || null, critical: o.critical || null });
+  ctx = { ...ctx, state: { ...ctx.state, scroll: facts.scroll, viewport: facts.viewport } };
+  const buf0 = await page.screenshot({ type: "png" }), img0 = PNG.decode(buf0);
+  await page.evaluate(COL.hideText); const img1 = PNG.decode(await page.screenshot({ type: "png" })); await page.evaluate(COL.showText);
+  // can a person bring a covered control into the clear? (below the fold is not a defect; trapped is)
+  for (const c of facts.controls) if ((c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3) || (c.vis < 0.98 && c.vis > 0.05)) c.reach = await page.evaluate(COL.reach, c.sel);
+  const k = judgeAll(facts, img1, ctx, img0);
+  // a real click, as Playwright would perform it: only for controls the hit test doubts, plus a stable sample
+  const doubt = facts.controls.filter(c => c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3).slice(0, 12);
+  if (!o.noTrial) for (const c of doubt) {
+    const y0 = await page.evaluate(() => scrollY);
+    try { await page.locator(c.sel).first().click({ trial: true, timeout: 600 }); }
+    catch (e) { const m = String(e.message), by = (m.match(/(<[^>]{1,120}>[^\n]{0,80}) intercepts pointer events/) || [])[1]; if (by) c.trial = { blocked: true, by: by.slice(0, 120) }; }
+    await page.evaluate(y => scrollTo(0, y), y0);
+  }
+  const trialFindings = C.judgeControls(facts.controls.filter(c => c.trial), ctx).filter(f => f.check === "occlusion.click");
+  k.findings.push(...trialFindings);
+  return { ...k, facts, img0, buf0, ctx };
+}
+function judgeAll(facts, imgHidden, ctx, imgText) {
+  const t = C.judgeContrast(facts.texts, imgHidden, ctx, imgText), f = [...t.findings];
+  f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
+  f.push(...C.judgeClips(facts.clips, ctx), ...C.judgeStates(facts.groups, ctx), ...C.judgeHeadings(facts.headings, ctx));
+  if (facts.overflowX > 2) f.push(C.finding({ scenario: ctx.scenario, state: ctx.state, check: "clip.page-overflow", severity: "medium", selector: "html", measurement: { metric: "horizontal-overflow", value: facts.overflowX, unit: "px" }, threshold: { op: "<=", value: 2 }, standard: "WCAG 2.2 1.4.10 reflow", message: `the page is ${facts.overflowX}px wider than the window`, rect: { x: 0, y: 0, w: facts.viewport[0], h: 40 } }));
+  return { findings: f, review: t.review, hidden: t.hidden };
+}
+
+/** Walk the Tab order: for each stop, the focused and unfocused pixels of the control and its surroundings are compared. */
+async function focusPass(page, ctx, max = 40) {
+  const stops = [], seen = new Set(); await page.evaluate(() => { document.activeElement && document.activeElement.blur(); scrollTo(0, 0); });
+  for (let i = 0; i < max; i++) {
+    await page.keyboard.press("Tab"); const f = await page.evaluate(COL.focusFacts); if (!f) continue; const key = f.tag + "|" + f.name + "|" + Math.round(f.rect.x) + "," + Math.round(f.rect.y);
+    if (seen.has(key)) break; seen.add(key);
+    const pad = 8, vw = await page.evaluate(() => [innerWidth, innerHeight]), r = f.rect, x = Math.max(0, Math.floor(r.x - pad)), y = Math.max(0, Math.floor(r.y - pad)), w = Math.min(vw[0] - x, Math.ceil(r.w + 2 * pad)), h = Math.min(vw[1] - y, Math.ceil(r.h + 2 * pad));
+    if (w < 4 || h < 4 || r.w < 2) { stops.push({ ...f, changedPx: 99, maxRatio: 21, ring: "n/a" }); continue; }
+    const on = await shot(page, { x, y, width: w, height: h });
+    await page.evaluate(() => { window.__qaLast = document.activeElement; document.activeElement.blur(); }); const off = await shot(page, { x, y, width: w, height: h });
+    await page.evaluate(() => { window.__qaLast.focus({ preventScroll: true }); });
+    let changed = 0, maxR = 1; for (let p = 0; p < on.w * on.h; p++) { const o = p * 4, d = Math.abs(on.data[o] - off.data[o]) + Math.abs(on.data[o + 1] - off.data[o + 1]) + Math.abs(on.data[o + 2] - off.data[o + 2]); if (d > 24) { changed++; const q = C.ratio([on.data[o], on.data[o + 1], on.data[o + 2]], [off.data[o], off.data[o + 1], off.data[o + 2]]); if (q > maxR) maxR = q; } }
+    stops.push({ sel: await selectorOfActive(page), name: f.name, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, changedPx: changed, maxRatio: maxR, ring: f.outline.replace(/rgb\([^)]*\)/, "").trim() + (f.shadow !== "none" ? " +shadow" : ""), fullyVisible: f.fullyVisible, coveredBy: f.coveredBy });
+  }
+  return C.judgeFocus(stops, ctx).concat([]).map(x => x);
+}
+const selectorOfActive = page => page.evaluate(() => { const e = document.activeElement; if (!e) return "?"; if (e.id) return "#" + CSS.escape(e.id); let p = e.tagName.toLowerCase(); const c = (typeof e.className === "string" ? e.className : "").trim().split(/\s+/).filter(Boolean).slice(0, 2); if (c.length) p += "." + c.map(x => CSS.escape(x)).join("."); const par = e.parentElement; if (par) { const same = [...par.children].filter(x => x.tagName === e.tagName); if (same.length > 1) p += `:nth-of-type(${same.indexOf(e) + 1})`; } return p; });
+
+const dedupe = list => { const m = new Map(); for (const f of list) if (!m.has(f.id)) m.set(f.id, f); return [...m.values()]; };
+function attachEvidence(fs_, view, dir, base) {
+  for (const f of fs_) {
+    if (f.evidence && f.evidence.cropFile) continue; const c = f.evidence && f.evidence.crop; if (!c || !view.img0) continue;
+    const w = Math.max(1, Math.min(view.img0.w - c.x, c.w)), h = Math.max(1, Math.min(view.img0.h - c.y, c.h)); if (c.x >= view.img0.w || c.y >= view.img0.h) continue;
+    const sub = { w, h, data: Buffer.alloc(w * h * 4) }; for (let y = 0; y < h; y++) view.img0.data.copy(sub.data, y * w * 4, ((c.y + y) * view.img0.w + c.x) * 4, ((c.y + y) * view.img0.w + c.x + w) * 4);
+    const name = f.id.replace(/[^a-z0-9.-]/gi, "_") + ".png"; fs.mkdirSync(path.join(dir, "crops"), { recursive: true }); fs.writeFileSync(path.join(dir, "crops", name), PNG.encode(sub));
+    f.evidence = { screenshot: base, crop: c, cropFile: "crops/" + name };
+  }
+}
+const REPLAY = ctx => ({ scenario: ctx.scenario, fixture: ctx.fixture || null, state: ctx.state.label });
+
+// ---------------------------------------------------------------------------------------------------------------- calibration
+async function calibrate() {
+  const dir = path.join(ROOT, "tools/qa/visual/fixtures"), L = JSON.parse(fs.readFileSync(path.join(dir, "labels.json"), "utf8"));
+  const b = await launch(), preds = [], docs = {}; const all = [];
+  for (const [name, file] of Object.entries(L.fixtures)) {
+    const page = await b.newPage({ viewport: { width: L.viewport[0], height: L.viewport[1] }, deviceScaleFactor: 1 });
+    await page.goto("file://" + path.join(dir, file)); await page.waitForTimeout(100);
+    const ctx = { scenario: "fixture:" + name, fixture: name, state: { label: "initial", viewport: L.viewport } };
+    const v = await auditView(page, ctx); const fs_ = [...v.findings, ...await focusPass(page, ctx, 12)];
+    // the in-view scroll states and scaled views do not apply to the fixed-size fixtures
+    for (const f of fs_) preds.push({ fixture: name, check: f.check, selector: f.selector, rect: f.rect });
+    docs[name] = { findings: fs_, review: v.review }; all.push(...fs_);
+    await page.close();
+  }
+  await b.close();
+  const sc = VIS.score(L.labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"], cleanFixtures: L.clean });
+  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of;
+  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
+  fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "calibration.json"), JSON.stringify(res, null, 1) + "\n");
+  if (arg("json")) console.log(JSON.stringify(res, null, 1)); else {
+    console.log(`calibration on ${L.labels.length} labelled defects and ${L.clean.length} clean fixture(s)`);
+    console.log(`  precision ${sc.precision}  recall ${sc.recall}  false positives ${sc.falsePositives} (on clean: ${sc.falsePositiveOnClean})  located ${sc.localisation.located}/${sc.localisation.of}  mean IoU ${sc.localisation.meanIoU}`);
+    for (const r of res.perCheck) console.log(`  ${r.check.padEnd(22)} labelled ${r.labelled}  found ${r.found}${r.missed.length ? "  MISSED " + r.missed.join(",") : ""}`);
+    if (sc.falsePositiveList.length) console.log("  false positives: " + sc.falsePositiveList.join("; "));
+    console.log(pass ? "PASS" : "FAIL");
+  }
+  process.exit(pass ? 0 : 1);
+}
+function perCheck(labels, preds) { const out = {}; for (const l of labels) (out[l.check] = out[l.check] || { check: l.check, labelled: 0, found: 0, missed: [] }).labelled++; const s = VIS.score(labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"] }); for (const m of s.missed) { const l = labels.find(x => x.id === m); out[l.check].missed.push(m); } for (const o of Object.values(out)) o.found = o.labelled - o.missed.length; return Object.values(out); }
+
+// ---------------------------------------------------------------------------------------------------------------- the real game
+const VIEWS = [{ label: "initial", w: 1440, h: 900 }, { label: "end-of-page", w: 1440, h: 900, end: true }, { label: "zoom200", w: 720, h: 450, zoom: 2 }, { label: "text200", w: 1440, h: 900, text: 2 }];
+// --views=desktop adds the three review resolutions and the two common text scales; the default set above stays the
+// CI baseline, so nothing about the gate changes when this option is absent.
+const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w: 1920, h: 1080 }, { label: "w2560", w: 2560, h: 1440 }, { label: "text125", w: 1440, h: 900, text: 1.25 }, { label: "text150", w: 1440, h: 900, text: 1.5 }];
+const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : VIEWS; };
+async function game() {
+  const { SCENARIOS } = require("./visual/scenarios"), only = (arg("scenarios") || "").split(",").filter(Boolean), list = SCENARIOS.filter(s => !only.length || only.includes(s.id));
+  const rev = head(), want = arg("revision"); if (want && want !== true && rev !== want) { console.error(`revision mismatch: expected ${want}, checkout is ${rev}`); process.exit(2); }
+  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [], VIEWS = viewsOf();
+  const url = "file://" + path.join(GAME, "index.html");
+  fs.mkdirSync(path.join(OUT, "screens"), { recursive: true });
+  for (const s of list) for (const v of VIEWS) {
+    const page = await b.newPage({ viewport: { width: v.w, height: v.h }, deviceScaleFactor: 1 }); page.on("pageerror", e => errors.push(`${s.id}/${v.label}: ${e.message}`));
+    try {
+      await page.goto(url); await page.waitForFunction(() => typeof newGame === "function" && typeof render === "function", null, { timeout: 15000 });
+      await page.evaluate(() => { window.__render0 = render; }); await page.evaluate(s.boot); await page.evaluate(s.setup, s.arg);
+      if (v.text) await page.evaluate(k => { const st = document.createElement("style"); st.id = "__qa_text"; st.textContent = `html{font-size:${100 * k}% !important}`; document.head.appendChild(st); }, v.text);
+      await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
+      if (v.end) await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const ctx = { scenario: s.id, state: { label: v.label, viewport: [v.w, v.h], scale: v.zoom || v.text || 1, scaleKind: v.zoom ? "zoom" : v.text ? "text" : null } };
+      const view = await auditView(page, ctx, { critical: s.critical || null }); const extra = v.label === "initial" ? await focusPass(page, view.ctx, 40) : [];
+      const all = [...view.findings, ...extra, ...view.review]; const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
+      attachEvidence(all, view, OUT, shotName);
+      for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
+      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden });
+    } catch (e) { errors.push(`${s.id}/${v.label}: ${String(e.message).split("\n")[0]}`); }
+    await page.close();
+  }
+  await b.close();
+  // text and zoom views only add what scaling itself breaks, so the same defect is not counted four times
+  const doc = finish(findings, review, scen, viewsRun, errors, list.length * VIEWS.length);
+  write(doc);
+}
+function finish(findings, review, scen, viewsRun, errors, expectedViews) {
+  // one defect seen in several views of the same scenario is one finding that lists where it was seen (the first view's id and evidence are kept)
+  const merged = new Map(); for (const x of dedupe(findings)) { const k = x.check + "|" + x.scenario + "|" + x.selector; const m = merged.get(k); if (!m) { merged.set(k, { ...x, alsoIn: [] }); continue; } m.alsoIn.push(x.state.label); if (C.SEVERITY.indexOf(x.severity) < C.SEVERITY.indexOf(m.severity)) { m.severity = x.severity; m.measurement = x.measurement; m.message = x.message; } }
+  const f = C.sortFindings([...merged.values()]), r = dedupe(review);
+  return { schema: C.SCHEMA, revision: head(), tool: TOOL, environment: { node: process.version, platform: process.platform, browser: "chromium (Playwright)", deviceScaleFactor: 1 }, scenarios: viewsRun, coverage: { views: viewsRun.length, expected: expectedViews, complete: viewsRun.length === expectedViews && !errors.length, errors }, findings: f, review: r, summary: C.summarize(f) };
+}
+function write(doc) {
+  const probs = C.validateDocument(doc); if (probs.length) { console.error("findings document is invalid:\n  " + probs.slice(0, 10).join("\n  ")); process.exit(3); }
+  fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "visual-findings.json"), JSON.stringify(doc, null, 1) + "\n");
+  const pack = VIS.buildPack(doc); fs.writeFileSync(path.join(OUT, "inspection-pack.json"), JSON.stringify(pack, null, 1) + "\n");
+  if (arg("json")) { console.log(JSON.stringify(doc.summary)); } else {
+    console.log(`${doc.coverage.views}/${doc.coverage.expected} views · ${doc.summary.total} findings · ${doc.review.length} for review · coverage ${doc.coverage.complete ? "complete" : "INCOMPLETE"}`);
+    for (const [k, v] of Object.entries(doc.summary.bySeverity)) if (v) console.log(`  ${k.padEnd(8)} ${v}`);
+    for (const f of doc.findings.slice(0, 25)) console.log(`  [${f.severity}] ${f.scenario}/${f.state && f.state.label} ${f.check} ${f.selector}\n      ${f.message}${f.source && f.source.css[0] ? `\n      → ${f.source.css[0].file}:${f.source.css[0].line} ${f.source.css[0].selector}` : ""}`);
+    if (doc.coverage.errors.length) console.log("  errors: " + doc.coverage.errors.slice(0, 5).join(" | "));
+    console.log("written " + path.relative(ROOT, OUT));
+  }
+  const acc = VIS.acceptance(doc); process.exitCode = acc.pass ? 0 : 1;
+}
+// ---------------------------------------------------------------------------------------------------------------- model answer handling (no model is called here)
+function pack() { const doc = JSON.parse(fs.readFileSync(arg("pack"), "utf8")), p = VIS.buildPack(doc); const o = path.join(path.dirname(arg("pack")), "inspection-pack.json"); fs.writeFileSync(o, JSON.stringify(p, null, 1) + "\n"); console.log(`${p.count} candidates → ${o}`); }
+function validateAnswer() { const [pk, an] = String(arg("validate-answer")).split(","); const v = VIS.validateAnswer(JSON.parse(fs.readFileSync(pk, "utf8")), fs.existsSync(an) ? fs.readFileSync(an, "utf8") : ""); console.log(JSON.stringify({ status: v.status, ok: v.ok, problems: v.problems, omitted: v.omitted.length, classified: Object.keys(v.decisions).length }, null, 1)); process.exit(v.ok ? 0 : 1); }
+// ---------------------------------------------------------------------------------------------------------------- recheck
+async function recheck() {
+  const old = JSON.parse(fs.readFileSync(arg("recheck"), "utf8")), scen = [...new Set(old.findings.map(f => f.scenario))].filter(s => !s.startsWith("fixture:"));
+  process.argv.push("--scenarios=" + scen.join(",")); const prev = process.exitCode;
+  const { SCENARIOS } = require("./visual/scenarios"); void SCENARIOS;
+  console.error("recheck: re-running " + scen.join(", ")); await game(); const now = JSON.parse(fs.readFileSync(path.join(OUT, "visual-findings.json"), "utf8")), still = new Set(now.findings.map(f => f.id));
+  const rows = old.findings.map(f => ({ id: f.id, check: f.check, selector: f.selector, holds: !still.has(f.id) })); console.log(JSON.stringify({ revisionBefore: old.revision, revisionNow: head(), root: GAME, fixed: rows.filter(r => r.holds).length, stillOpen: rows.filter(r => !r.holds).length, rows: rows.slice(0, 50) }, null, 1)); void prev;
+}
+(async () => {
+  if (arg("calibrate")) await calibrate(); else if (arg("recheck")) await recheck(); else if (arg("pack")) pack(); else if (arg("validate-answer")) validateAnswer(); else if (arg("game")) await game();
+  else { console.log("usage: node tools/qa/visual-audit.js --calibrate | --game [--scenarios=a,b] | --recheck=file | --pack=file | --validate-answer=pack,answer   (see docs/VISUAL-QA.md)"); process.exit(2); }
+})().catch(e => { console.error(e && e.stack || e); process.exit(1); });

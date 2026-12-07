@@ -86,7 +86,8 @@ test("props: the game's own rules hold for generated input (escaping, parser acc
 });
 
 test("props: the saved regression corpus is replayed and still holds", () => {
-  const PR = L("props"); for (const c of PR.loadCorpus()) assert.ok(PR.PROPS.find(p => p.id === c.prop), "corpus names a property that exists: " + c.prop);
+  const PR = L("props"), cases = PR.loadCorpus(); assert.ok(cases.length >= 1, "the repository keeps at least one saved counterexample (an empty corpus made this test vacuous)");
+  for (const c of cases) assert.ok(PR.PROPS.find(p => p.id === c.prop), "corpus names a property that exists: " + c.prop);
   assert.deepEqual(PR.replayCorpus().map(f => f.why), []);
 });
 

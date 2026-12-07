@@ -114,7 +114,7 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
  if(["seat","ss","ush","uss"].includes(k)){seatNow(C);const M=members(C.ch),i=C.seat&&C.seat.P?M.findIndex(m=>m.P):M.indexOf(C.seat),sc=i>=0&&M[i]?M[i]:C.seat,s={st:sc&&sc.st,dist:sc&&sc.dist,cls:sc&&sc.cls,dl:sc&&sc.dl}; // the seat's own record (the player's contest seat is G.me, which carries no state or district)
  
   if(w===C.seat){if(!w.P){w.yrs+=2;w.sc=0}}
-  else if(won){if(C.seat&&!C.seat.P)retire(C.seat,C.runs===false?"retired":"defeated",C.runs===false?`Left the ${CHN[C.ch]} seat open; ${me.nm} won it`:`Lost the ${CHN[C.ch]} seat to ${me.nm}`);if(C.ch=="SH"){const j=G.leg.indexOf(C.seat);if(j>=0)G.leg[j]=me;G.off=0}else{seatPlayer(C.ch,C.seat);G.off=CHOFF[C.ch]}}
+  else if(won){if(G.off==1&&G.gov&&G.gov.P)setExec("gov",mkExec("Governor",me.p,h0().lean),"resigned");/* a governor who wins a seat in Congress leaves the governorship: nobody holds two offices (the party fields a successor) */if(C.seat&&!C.seat.P)retire(C.seat,C.runs===false?"retired":"defeated",C.runs===false?`Left the ${CHN[C.ch]} seat open; ${me.nm} won it`:`Lost the ${CHN[C.ch]} seat to ${me.nm}`);if(C.ch=="SH"){const j=G.leg.indexOf(C.seat);if(j>=0)G.leg[j]=me;G.off=0}else{seatPlayer(C.ch,C.seat);G.off=CHOFF[C.ch]}}
   else if(i>=0){if(C.seat.P)G.off=-1;else retire(C.seat,C.runs===false?"retired":"defeated",C.runs===false?`Left the ${CHN[C.ch]} seat open; ${w.nm} won it`:`Lost the ${CHN[C.ch]} seat to ${w.nm}`);
    // a candidate who already won a seat in the same year's chamber elections cannot hold two: the party fields a newcomer
    const lo=w&&!w.P&&chOf(w)&&chOf(w)!=C.ch&&w.mv!=Y0()?{ch:chOf(w)}:null; /* a state legislator who wins a higher seat leaves the lower one */seatIn(M,i,{w:w&&!w.P&&chOf(w)&&!lo?freshFor(C.ch,s.dl,w.p):w,from:lo},s,C.ch)}
@@ -130,8 +130,10 @@ function applyContest(C,out){const me=G.me,res=C.res,w=res.winner,pl=C.player,wo
   out.push([k=="pres"?`${C.yr} presidential election: ${PN(w.p)} ${w.nm} wins with ${res.ev[w.p]||0} electoral votes`:`${w.nm} (${w.p}${w.ind?", independent":""}) wins the governorship`,body])}
  return won}
 // Who got what, every total attributed to its candidate by name, the winner first. A presidential result never leads with the loser's electoral total.
-function ctLine(C,r){const c=[[C.nom.D,"D"],[C.nom.R,"R"],...(C.ind?[[C.ind,"I"]]:[])].filter(x=>x[0]);let pv=r.V||{};
- if(C.k=="pres"){let d=0,rr=0,i=0,t=0;for(const id in r.st){const w=id=="DC"?.7:G.S[id].pop,V=r.st[id].V;d+=V.D*w;rr+=V.R*w;i+=(V.I||0)*w;t+=w}pv={D:d/t,R:rr/t,I:i/t}}
+function contestPopularShares(C,r){if(C.k!=="pres")return r.V||{};
+ let d=0,rr=0,i=0,t=0;for(const id in r.st){const w=id==="DC"?.7:G.S[id].pop,V=r.st[id].V;d+=V.D*w;rr+=V.R*w;i+=(V.I||0)*w;t+=w}
+ return{D:d/t,R:rr/t,I:i/t}}
+function ctLine(C,r){const c=[[C.nom.D,"D"],[C.nom.R,"R"],...(C.ind?[[C.ind,"I"]]:[])].filter(x=>x[0]),pv=contestPopularShares(C,r);
  const rows=c.map(([m,p])=>({m,p,ev:C.k=="pres"?(r.ev&&r.ev[p])||0:0,pv:(pv[p]||0)*100}));rows.sort((a,b)=>C.k=="pres"?b.ev-a.ev||b.pv-a.pv:b.pv-a.pv);
  return rows.map(x=>`${x.m.nm} (${x.p=="I"?"independent":x.p}) ${C.k=="pres"?`${x.ev} electoral votes and `:""}${f1(x.pv)}% of the vote`).join("; ")}
 const pchron=t=>{const m=G.me;m.car=m.car||[];m.car.push({q:G.n.q,t});if(m.car.length>12)m.car.shift()};
@@ -143,7 +145,7 @@ function campElection(yr,out,mood){(G.inbox||[]).forEach(i=>{if(i.k=="camp"&&i.s
  for(const k of[...(govUpC(hs,yr)?["gov"]:[]),...(yr%4==0?["pres"]:[])])if(!done[k]){const N=npcRun(k,yr);applyContest(N,out);ex.push(N)}
  let pt=null;if(C){const won=applyContest(C,out),me=G.me;pt=won;const r=C.res,w=r.winner;
   const v=ctLine(C,r);
-  const pv=C.k=="pres"?(()=>{let d=0,rr=0,i=0,t=0;for(const id in r.st){const w=id=="DC"?.7:G.S[id].pop;d+=r.st[id].V.D*w;rr+=r.st[id].V.R*w;i+=r.st[id].V.I*w;t+=w}return{D:d/t,R:rr/t,I:i/t}})():r.V,mine=C.nom[me.p]===me||C.ind===me,sh=C.ind===me?pv.I*100:me.p=="D"?pv.D*100:pv.R*100;
+  const pv=contestPopularShares(C,r),mine=C.nom[me.p]===me||C.ind===me,sh=C.ind===me?pv.I*100:me.p=="D"?pv.D*100:pv.R*100;
   out.push([won?`You win the ${kn(C.k)} race`:mine?`You lose the ${kn(C.k)} race`:`You are not on the November ballot`,mine?`${w.nm} (${w.p=="D"?"D":w.p=="R"?"R":"ind."}) wins. Result: ${v}. You finished with ${f1(sh)}%. ${why(r.P||[],me.p=="D"?1:-1)}`:`You lost the primary, so ${w.nm} won the seat in November. Result: ${v}.`])}
  G.camp=null;G.en=mkNight(C,ex,R,yr,out);return R}
 function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.find(x=>x.k=="pres")||ex[0];if(!c||!c.res){en.none=1;return en}
@@ -155,6 +157,18 @@ function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.fi
    const D=d/tot,fin=r.V.D*100,I=r.V.I*100;en.fr.push({pct:Math.round(f*100),D:f==1?fin:D*(1-r.V.I),R:f==1?r.V.R*100:(100-D)*(1-r.V.I),I:f==1?I:I,note:f==1?"All precincts reporting.":note[seen[seen.length-1]]})}
   en.bl=r.bl;en.ord=ord}
  en.sum=[...(out||[]).slice(0,3),...R.SH.ev.slice(0,1),...(R.USS?R.USS.ev.slice(0,1):[]),...(R.USH?R.USH.ev.slice(0,1):[])].slice(0,6);
+ // The night that is over is still a record: the shares, the reporting areas, who was on the
+ // ballot and what the last published poll said. It is kept on the night itself because the
+ // campaign object is discarded once the race resolves.
+ // A presidential result carries no single national `V`: the popular shares are weighted
+ // across the states that reported, exactly as the result line prints them.
+ const pv=contestPopularShares(c,r);
+ en.shares={D:pv.D,R:pv.R,I:pv.I||0};en.names={D:r.D&&r.D.nm,R:r.R&&r.R.nm,I:r.I&&r.I.nm};en.bl=r.bl||null;
+ const me=G.me,ind=c.ind===me,onBallot=mine&&(ind||c.nom[me.p]===me),poll=c.hist?.at(-1)?.[1];
+ en.mine=mine;en.myShare=onBallot?(ind?pv.I:pv[me.p])*100:null;
+ // The history stores the Democratic share. Presidential entries are home-state polls,
+ // and a three-way race cannot infer Republican or independent support from that share.
+ en.myPoll=onBallot&&c.k!=="pres"&&(me.p==="D"&&!ind||me.p==="R"&&!c.ind)&&Number.isFinite(poll)?(me.p==="D"?poll:100-poll):null;
  en.cons=consq(C,r);return en}
 function consq(C,r){if(!C)return"";const me=G.me,w=r.winner,won=w===me,k=C.k,nx=NEXTY();
  if(won)return k=="pres"?"You are President of the United States. Congress, the press and the world are now watching every decision you make.":`You are sworn in as ${OFFN()}. The campaign account is spent; your donors expect to be heard, and your opponents will be back.`;

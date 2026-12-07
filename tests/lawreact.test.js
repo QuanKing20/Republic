@@ -138,3 +138,15 @@ test("law.ledger-null: a ledger entry with no baseline estimate cannot claim Wor
   const w = JSON.parse(g.run(`JSON.stringify((()=>{const h=h0();const s={q:G.n.q,t:'Null Act',iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99998,gs:{},vy:[]};G.snap.push(s);for(let i=0;i<14;i++){tick(1);G.inbox=[]}const e=s.lg&&s.lg[6];return{n:e&&e.ev.n,why:e&&e.ev.why.join('|'),k:lgStory(s).v.k}})())`));
   assert.ok(w.n <= 1, "evidence score: " + w.n); assert.match(w.why, /no baseline estimate/); assert.ok(["thin", "flat", "hint", "early"].includes(w.k), "never a causal verdict: " + w.k);
 });
+
+test("an unmatched ledger entry cannot attribute a signal even with a complete baseline", () => {
+  const g = newGame("PA", "D", 21);
+  const result = g.run(`JSON.stringify((()=>{const h=h0(),s={q:G.n.q,t:"Unlinked Act",id:99999,iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,pt:{u:0,p:0,h:0},o0:othersAvg(),bv:lgVals()};
+    const e=lawLedger(s,6);Object.assign(e,{du:3,dp:0,dh:0,dr:0,hq:[],se:[]});
+    return {matched:e.cx.matched, confidence:lgConf(s), actual:lgStory(s).v.k, recordedSignal:lgStory(s).b[0]}})())`);
+  const parsed = JSON.parse(result);
+  assert.equal(parsed.matched, false);
+  assert.equal(parsed.confidence.w, 0);
+  assert.equal(parsed.actual, "thin");
+  assert.match(parsed.recordedSignal, /unemployment rose/);
+});
