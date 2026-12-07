@@ -33,8 +33,8 @@ test("secondary controls are a raised key, never a transparent outline", () => {
 
 test("a disabled control stays readable instead of vanishing", () => {
   const d = blockOf(".shell .view button:disabled,.shell .view button.s:disabled");
-  assert.match(d, /color:#a9b4c1!/, "disabled text must keep a readable ink");
-  assert.match(d, /border-color:#4d5b6b!/, "a disabled control still needs a visible edge");
+  assert.match(d, /color:#b3becb!/, "disabled text must keep a readable ink");
+  assert.match(d, /border-color:#5b6b7e!/, "a disabled control still needs a visible edge");
   assert.doesNotMatch(d, /opacity:0?\.\d/, "disabled controls must not be faded into the panel");
 });
 
