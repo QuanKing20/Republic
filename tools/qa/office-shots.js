@@ -20,13 +20,14 @@ const ROLES = [
   { id: "citizen", label: "Private citizen (natural start)", mode: "citizen", setup: "", q: 4 },
   { id: "organizer", label: "Community organizer (natural start)", mode: "organizer", setup: "", q: 6 },
   { id: "legislator", label: "State representative (natural start)", mode: "office", setup: "", q: 5 },
-  { id: "senator", label: "State senator", mode: "office", setup: "G.off=3;syncSeat()", q: 7 },
+  { id: "senator", label: "State senator (controlled scenario)", mode: "office", setup: "G.off=3;syncSeat()", q: 7 },
   { id: "governor", label: "Governor (controlled scenario)", mode: "office", setup: "G.off=1;syncSeat();setExec('gov',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
   { id: "president", label: "President (controlled scenario)", mode: "office", setup: "G.off=2;syncSeat();setExec('pres',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 13 },
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
 ];
 
-const VIEW_PROFILE = process.env.REPUBLIC_VIEW_PROFILE || "all";
+const VIEW_PROFILE = process.env.REPUBLIC_VIEW_PROFILE || (process.argv.includes("--desktop-only") ? "desktop" : "all");
+if (process.argv.includes("--desktop-only") && VIEW_PROFILE !== "desktop") throw Error("Conflicting desktop-only flag and REPUBLIC_VIEW_PROFILE");
 if (!["all", "desktop", "mobile"].includes(VIEW_PROFILE)) throw Error("Unknown REPUBLIC_VIEW_PROFILE: " + VIEW_PROFILE);
 const ALL_VIEWS = [
   ["desktop", { width: 1440, height: 900 }, 100],
@@ -101,7 +102,7 @@ async function measure(p) {
       newGame({ st: "OH", pt: "D", sd: seed, ix: ideology, app:{...lkRand(seed,0),pid}, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: mode === "citizen" ? "citizen" : mode === "organizer" ? "organizer" : "office" });
       G.intro = 0; G.plat = ["edu", "hlt"]; G.foc = null;
       for (let i = 0; i < q; i++) tick(1);
-      if (mode === "former") { G.off = -1; G.me.cit = 0; G.me.held = 1; syncSeat(); }
+      if (mode === "former") { G.off = -1; G.me.cit = 0; G.me.held = 1; G.bud = 0; G.stf = 0; syncSeat(); }
       try { eval(setup); } catch (e) { return { err: e.message }; }
       G.en = null; G.intro = 0; tab = "Office"; PRO = null; HLP = 0; MNU = 0; render();
       return { off: G.off, role: OFFN(), name: G.me.nm, portrait: G.me.app?.pid, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length };

@@ -1,0 +1,4 @@
+"use strict";
+const {newGame}=require("../tests/harness"),{performance}=require("node:perf_hooks"),assert=require("node:assert/strict");
+const g=newGame("OH","D",42);g.run("render=function(){}");const result=[];const median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)];
+for(const q of [50,100,162,200]){while(g.run("G.n.q")<q)g.run("tick(1);G.inbox=[];if(G.en)G.en.seen=1");const s=g.run("saveText()"),times={legacy:[],native:[]};let ref;for(let i=0;i<8;i++){for(const k of i%2?["native","legacy"]:["legacy","native"]){if(k==="native")g.ctx.TextEncoder=TextEncoder;else delete g.ctx.TextEncoder;const t=performance.now(),p=g.run("packText")(s);const elapsed=performance.now()-t;assert.ok(p);assert.equal(g.run("unpackText")(p),s);if(ref===undefined)ref=p;assert.equal(p,ref);if(i)times[k].push(elapsed)}}result.push({q,chars:s.length,packed:ref.length,legacyMs:median(times.legacy),nativeMs:median(times.native),exact:true})}console.log("PACK_BENCH "+JSON.stringify(result));

@@ -51,7 +51,7 @@ jobs:
             qa-report/visual-style
           retention-days: 14
   neural-reference:
-    if: github.event.repository.private == false && (github.ref_name == 'chatgpt/art-coherence-preview' || github.ref_name == 'chatgpt/playable-art-validation' || github.ref_name == 'chatgpt/playable-integration-candidate')
+    if: github.event.repository.private == false && (github.ref_name == 'chatgpt/art-coherence-preview' || github.ref_name == 'chatgpt/playable-art-validation' || github.ref_name == 'chatgpt/playable-integration-candidate' || github.ref_name == 'chatgpt/desktop-qa-policy')
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:

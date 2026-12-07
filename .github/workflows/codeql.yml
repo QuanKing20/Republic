@@ -1,0 +1,49 @@
+name: codeql
+# Issue #65: free CodeQL code scanning (public repository). JavaScript covers the game and the QA tools; Python covers the GPU/art tooling.
+# `build-mode: none` needs no build, so no repository script runs during analysis. Results appear under Security > Code scanning.
+on:
+  push:
+    branches: [chatgpt/integrated-alpha, chatgpt/playable-integration-candidate, claude/elegant-johnson-wlx0tc]
+    paths: ['**.js', '**.py', '.github/workflows/codeql.yml', '.github/codeql/**']
+  pull_request:
+    branches: [chatgpt/integrated-alpha]
+    paths: ['**.js', '**.py', '.github/workflows/codeql.yml', '.github/codeql/**']
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config-file: ./.github/codeql/codeql-config.yml
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
+          output: codeql-results
+      - name: Print results into the log (readable without Code scanning API access)
+        if: always()
+        run: node tools/qa/sarif-summary.js codeql-results --max=10
