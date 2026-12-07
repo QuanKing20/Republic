@@ -12,7 +12,6 @@ test("failed import closes stale confirmation, retains career and exposes error"
   assert.equal(game.run("MN.v"), "load");
   assert.equal(game.run("MN.ask"), null);
   assert.equal(game.run("MN.txt"), null);
-  // render() consumes the message after writing it to the archive.
   assert.match(game.el("app").innerHTML, /could not be read/);
   assert.doesNotMatch(game.el("app").innerHTML, /Replace your current career/);
 });
@@ -25,4 +24,13 @@ test("failed import from empty menu permits retry", () => {
   assert.equal(game.run("MN.ask"), null);
   assert.match(game.el("app").innerHTML, /could not be read/);
   assert.match(game.el("app").innerHTML, /<input id="imp" type="file"/);
+});
+
+test("import failure survives a subsequent menu render and clears when navigating", () => {
+  const game = newGame();
+  game.run('MN.on=1;MN.v="ask";MN.ask="imp";MN.txt="invalid JSON";impDo();render()');
+  assert.match(game.el("app").innerHTML, /could not be read/);
+
+  game.run('mnGo("main");mnGo("load")');
+  assert.doesNotMatch(game.el("app").innerHTML, /could not be read/);
 });

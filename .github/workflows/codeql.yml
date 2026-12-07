@@ -46,4 +46,4 @@ jobs:
           output: codeql-results
       - name: Print results into the log (readable without Code scanning API access)
         if: always()
-        run: node tools/qa/sarif-summary.js codeql-results --max=10
+        run: node tools/qa/sarif-summary.js codeql-results --max=100
