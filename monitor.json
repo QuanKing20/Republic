@@ -1,23 +1,23 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-07T07:54:35.359Z",
+  "observedAt": "2026-12-07T08:01:07.598Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 3688,
+    "freeRamMB": 362,
     "load1": 0,
-    "cpuPct": 82,
+    "cpuPct": 86,
     "gpu": {
       "state": "available",
-      "utilizationPct": 98,
-      "usedMiB": 7167,
+      "utilizationPct": 10,
+      "usedMiB": 3142,
       "totalMiB": 8151
     }
   },
   "sessions": {
-    "active": 2,
+    "active": 1,
     "total": 59,
     "reported": 12,
     "omitted": 47,
@@ -56,47 +56,14 @@
       "failures": [],
       "test": null,
       "resources": {
-        "processes": 12,
-        "ramMB": 4726,
+        "processes": 14,
+        "ramMB": 5762,
         "floor": true
       },
       "pullRequest": {
         "number": 143,
         "title": "Reconcile Freebuff desktop workspaces and Windows packaging"
       }
-    },
-    {
-      "label": "Republic",
-      "agent": "detached",
-      "branch": null,
-      "detached": true,
-      "revision": "89c3ee7edc7aed44a9bfdbc926a845968a0b16e5",
-      "state": "available",
-      "changes": 103,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Add controlled artwork and desktop profiling evidence to the audit ledger",
-        "at": "2026-12-07T01:39:06-06:00"
-      },
-      "ahead": null,
-      "behind": null,
-      "pushed": null,
-      "active": true,
-      "lastActivity": "2026-12-07T07:44:43.097Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Add controlled artwork and desktop profiling evidence to the audit ledger",
-      "blockers": [],
-      "phase": null,
-      "failures": [],
-      "test": null,
-      "resources": {
-        "processes": 12,
-        "ramMB": 4726,
-        "floor": true
-      },
-      "pullRequest": null
     },
     {
       "label": "Republic-Alpha",
@@ -436,6 +403,42 @@
         "floor": true
       },
       "pullRequest": null
+    },
+    {
+      "label": "Freebuff-PoliticalIntelligence",
+      "agent": "Freebuff",
+      "branch": "freebuff/local-agent-monitor",
+      "detached": false,
+      "revision": "8d4090c5aa29952fb4e844f9be24309bdbcd2871",
+      "state": "available",
+      "changes": 49,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Report shared-checkpoint discovery status without publishing configured paths",
+        "at": "2026-12-06T10:56:15-06:00"
+      },
+      "ahead": 3,
+      "behind": 0,
+      "pushed": false,
+      "active": false,
+      "lastActivity": "2026-12-06T15:59:41.970Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Report shared-checkpoint discovery status without publishing configured paths",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 1,
+        "ramMB": 29,
+        "floor": true
+      },
+      "pullRequest": {
+        "number": 108,
+        "title": "Local agent: discover worktrees and report both agent sessions"
+      }
     }
   ],
   "resourcesState": "available",
@@ -443,7 +446,7 @@
     "gpu": {
       "state": "fresh",
       "at": "2026-12-06T15:43:58Z",
-      "ageMinutes": 971,
+      "ageMinutes": 977,
       "environments": [
         {
           "label": "integrated-qa",
@@ -472,7 +475,7 @@
     "retrieval": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 914,
+      "ageMinutes": 921,
       "models": [
         {
           "model": "qwen3-embedding:4b",
@@ -507,7 +510,7 @@
     "inference": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 914,
+      "ageMinutes": 921,
       "models": [
         {
           "model": "qwen3.5:9b",
@@ -3394,7 +3397,7 @@
     "state": "available"
   },
   "freshness": {
-    "observedAt": "2026-12-07T07:54:35.359Z",
+    "observedAt": "2026-12-07T08:01:07.598Z",
     "sources": {
       "gpu": "fresh",
       "retrieval": "fresh",
