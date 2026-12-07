@@ -1,0 +1,220 @@
+# Vertical slice — Office defects, Stories, People, Elections
+
+Tested source (sha256 prefix, first 16 hex):
+`src/screens.js fb620de230bf5b49` · `src/storyui.js a40bbb4dfb7aef4b` · `src/ui4.css cfa34088339bd900` ·
+`src/story.js 5506e1b39541ba25` · `src/hq.js 2a6cdbef60bbd56a`.
+The commit that carries these files is reported with the PR/issue comment; every capture below was
+taken after those files were final, on this branch (`freebuff/office-release-review`).
+
+## Priority 1 — Office defects
+
+| Defect | Cause | Fix | Evidence |
+| --- | --- | --- | --- |
+| President shown “Out of office: what now?” | The controlled presidential fixture set `G.off`/`setExec` but did not clear an off-year story the earlier ticks had spawned. The live game could also show such a file between election night and the next tick. | Fixture now clears the stale file and is still labelled a controlled scenario; the desk never counts an off-year file for a sitting official (`officeWork`), and the story engine closes it on the next tick with “You returned to office.” | `office/president-1440.png`, `tests/office-decisions.test.js` (2 tests) |
+| Governor/President offered a door (“Open the Executive tab”) where a decision belonged | The desk only knew inbox rows and app-destinations. | New `officeExecDeskH`: a pending nomination shows the three real hopefuls with the Senate’s current arithmetic (`cfV`), a vacancy offers a real shortlist (`openNom`), a court vacancy offers a real nomination (`ctNom`), and otherwise the two best-supported orders are offered with their legal authority (`ordAuth`) and affected groups. Every control calls the same model helper as the Executive tab (`xNom`, `xOrder`). | `office/president-1440.png`, `office/governor-1440.png`, `tests/office-decisions.test.js` |
+| A quiet member’s first control was navigation (“Your election”) | The chamber briefing’s header carried the tab links. | The briefing now leads with an act and its price: rally public support for a stalled bill ($8k + one schedule slot), a House discharge petition, or drafting a bill when none is moving. Tab links moved below the act; read-only files are never the first control. | `office/house-1440.png`, `office/legislator-1440.png`, `tests/office-decisions.test.js` (3 tests) |
+| Information density and hierarchy | Decisions and status competed in one stack. | The executive decision is a dedicated sheet (portrait, record, arithmetic, one key); the act row is ruled off from the briefing; the rail keeps its dossier rhythm. | all Office captures |
+
+Reconciliation with #141 (`chatgpt/next-acceptance-validation`): its only Office-unique change is the
+“Enacted law → review outcomes” row in `officeBillsH`; it is ported here and tested. No competing
+branch was created.
+
+## Priority 2 — Stories as political briefings
+
+The case file is now read in the order a politician reads it: people (portrait chips with their
+relationship to you), what is at stake, the decision with its deadline and every option, then the
+recorded consequences, then how the story started, its developments and the press. The illustrative
+scene follows the decision instead of pushing it below the fold. Schedule slots and dollar figures
+are printed as a price on the key (`opt-cost`) rather than buried in the label; locked options keep
+their reason. Kinds carry their own accent rule and, where approved art exists, their own scene.
+
+At 1440×900 the first option row begins at y=800 (fold ≈845); at 1920×1080 at y=761.
+Evidence: `stories/decision-1440.png`, `stories/decision-1920.png`, `stories/decision-2560.png`,
+`stories/decision-3840.png`; tests in `tests/story-briefing.test.js` (6).
+
+Design reference: `QA/vertical-slice/mockups.html` (story decision with stated cost), drawn before
+implementation.
+
+## Priority 3 — People and relationships
+
+Dossiers already carried portrait, career, votes, character, alignment, ties, ally/feud and dated
+memories. This pass makes the negotiation control state its real effect (“their view of the bill can
+change, and what they ask for is recorded”) as well as its cost, and endorsement asks state their
+cost and that an endorsement is standing, not votes (`askEnd` banked value).
+
+## Priority 4 — Elections
+
+Verified the existing separation: the race panel labels its number a “polling estimate” with a margin
+of error, the presidential model labels “projected electoral votes … three-way model”, and election
+night separates LIVE/FINAL reporting from the “Official result”. Endorsement rows now state their
+cost. **Not redesigned this pass:** debates, election-night reporting layout and the declaration
+sequence; see Remaining.
+
+## Priority 5 — Graphical QA
+
+- `npm test`: 1016 pass, 0 fail (13 new tests: 7 Office decisions, 6 story briefing).
+- `node tools/audit-m16.js`: no errors, no defects, no overflow.
+- `tools/qa/office-shots.js --desk`: 36 captures (1440, 1920, 2560, 3840 × 9 roles), 0 defects,
+  0 page errors, 16 scene assets verified unaltered; every role’s first control is an act and is
+  above the fold.
+- `tools/qa/screen-shots.js --tag=final-ui`: 45 captures (15 workspaces × 3 widths), 0 defects,
+  0 page errors.
+- `tools/qa/office-perf.js`: nav 33.6 ms, paint-ready 50 ms, frames p95 16.8 ms, CLS 0, 0 long
+  tasks, render 2.6 ms.
+- `node tools/package.js`: `dist/Republic` (62 source files) + `dist/Republic.zip`;
+  `build-check` BUILD OK, 59 files, 0 errors.
+
+Approved portraits and scenes were not replaced; the scene manifest check reports 16 unchanged.
+
+## Remaining weaknesses (not claimed as done)
+
+1. Executive desks at these quarters open on a real vacancy, so the first click is “Ask staff for a
+   shortlist” and the nominee choice is the second. Collapsing this into one sheet is the next step.
+2. Stories beyond the corruption/constituency/election kinds reuse approved scenes; no new artwork
+   was added. A kind-specific illustration set is still missing.
+3. People: the relationship distribution renders flat (all neutral) at career start because nobody
+   has dealt with the player yet — honest, but visually weak. No alliance graph.
+4. Elections: full campaign/election-night redesign (debates, reporting board, declaration as an
+   event) remains.
+5. 3840×2160 is verified for Office and Stories only; other workspaces are verified at 1440–2560.
+6. No new rendering technology was introduced in this pass. The baseline above is the reference for
+   the next attempt; nothing is claimed faster.
+
+---
+
+## Pass 2 — fold, state and national constituencies, campaign results, relationships (2026-12-07)
+
+Parent commit `dae981d` on `freebuff/office-release-review`. Every capture below was taken on
+this working tree; source digests (sha256, first 8): `screens.js be527183`, `storyui.js
+bc609be5`, `hq.js a505d625`, `career.js 3282f010`, `ui4.css c5ed557c`, `menu.js 13517d2e`.
+Research note for the election work: `docs/research/election-reporting.md`.
+
+### 1. Stories: the decision was under the fixed quarter bar (blocking defect, fixed)
+
+Measured with `tools/qa/decision-fold.js` on the same fixture (a real story engine decision
+with two priced options, one locked option and one decline), not by reading Y coordinates:
+
+| width | bar top | options before | options after | before | after |
+| --- | --- | --- | --- | --- | --- |
+| 1280×720 | 649 | 799–930 | 599–648 (first row) | 0 of 4 usable | first row fully visible, rest one scroll |
+| 1440×900 | 829 | 805–917 | 708–820 | **4 of 4 covered**, first row half hidden | **4 of 4 fully visible**, hit-testable |
+| 1920×1080 | 1009 | 808–883 | 712–787 | visible | visible |
+| 2560×1440 | 1346 | 1105–1211 | 971–1077 | visible | visible |
+| 3840×2160 | 2061 | 1162–1274 | 1162–1274 | visible | visible |
+
+Keyboard focus before the change left the last option at 842–898 with the bar at 829 (under
+it); after the change it lands at 746–802. `scroll-padding-bottom: 96px` now applies to the
+whole shell, so focus and `scrollIntoView` can never park a control under the bar. Hit tests
+at the top, middle and bottom edge of every option return the control itself. At the end of
+the scroll nothing is under the bar at any width.
+
+What changed, in order of measured effect: the situation header lost its duplicate title and
+its second introductory paragraph (143 → 97 px); the screen banner no longer repeats the
+title or carries a subtitle (128 → 56–72 px at short heights); the cast and its "People and
+institutions" label share one row (−21 px); the stakes block and the decision padding are
+tighter (−22 px); a 720 px-tall window drops the banner heading entirely. No text was
+removed from the file: the people, the stakes, the record and the history are all still
+above or below the decision, in the same order the earlier tests pin.
+
+Evidence: `QA/vertical-slice/campaign/story-decision-1440.png` (all four options visible,
+with their prices), `QA/screenshots/screens/campaign/final/decision-{1280,1440,1920,2560,3840}.png`.
+
+### 2. The presidential constituency panel described a district (fixed)
+
+`distH()` built the governor's and president's panel from a district archetype: the whole
+nation read "Competitive: evenly split; drifting <party>" and "incomes at the national
+average", and the governor read the archetype's industry label as the state's economy. The
+panel now branches by the level of office, using figures that level keeps:
+- **President** — the states' own partisan split (24 of 50 lean Democratic, 26 Republican),
+  which chamber they face, and population-weighted unemployment and pay.
+- **Governor** — the state's lean and competitiveness, the chamber that holds the
+  legislature, and the state's unemployment and pay against the national average.
+- **Member** — unchanged: district competitiveness, industry and drift.
+
+Tests: `tests/office-constituency.test.js` (5). Evidence:
+`QA/vertical-slice/office/president-1440.png`.
+
+### 3. Election night and the official result (one real defect found and fixed)
+
+- The night keeps its count. `G.camp` is discarded when a race resolves, so the result had
+  nowhere to live; `mkNight` now records the shares, the candidates, the reporting areas and
+  the last published poll on the night itself. Elections consequently **leads** with an
+  official result: winner, shares, how each kind of area reported, the last poll against the
+  outcome in points, and a link back to the night.
+- `audit-m16` caught a crash this introduced: a presidential result has no single national
+  `V`, so recording it naively threw inside the 420-quarter stress run. Presidential shares
+  are now weighted across the states that reported (the same computation the result line
+  prints) and the case is covered by a test.
+- Presentation: the night's illustration is a slim band under the LIVE masthead; the
+  duplicate "current edition" folio that overlapped the race title is gone. Numbers that were
+  printed as a percentage of a percentage ("5676.8% Democratic") are fixed.
+
+Tests: `tests/people-coalition.test.js` (5, including the presidential night). Evidence:
+`QA/vertical-slice/campaign/{election-night,official-result}-1440.png`. `campaign-shots`
+reports 0 controls under the bar in any state at any width, at rest or at the end of scroll.
+
+### 4. People: relationships that can be read, including when there are none
+
+People had one trust bar per card and a distribution that is all-neutral at the start of a
+career. It now carries a coalition block — nearest member, coolest member, open alliances,
+open rivalries — and a dated ledger, "What this chamber remembers", built from the memories
+the game already stores (a carried amendment, an unanswered letter, a broken promise, with
+the weight). When nobody has dealt with the player the block says so instead of drawing a
+flat chart that looks like data. "Most trusted" is only used at ≥15; below that the label is
+"Closest so far". Tests: `tests/people-coalition.test.js`. Evidence:
+`QA/vertical-slice/people-1440.png`.
+
+### 5. Artwork review (no replacement, no generation)
+
+Three environments inspected at full size; findings in `docs/ART-COHERENCE.md`. Only
+`campaign-hq.webp` is recommended for replacement: it is flatter and more graphic than the
+painted offices, repeats one laptop and one chair about ten times, and contains nothing
+specific to a campaign (no district map, walk lists, phones or posters). The Oval Office and
+legislative office are kept; their defect is a desk with no working equipment, invisible at
+the banner crop and not worth reopening the image for.
+
+### 6. Graphics technology (measured, not adopted)
+
+- Rendering is not the slow part. Chrome, 1440×900, 120 quarters: tick 20–34 ms, **render
+  8–10 ms**, autosave 89–138 ms, heap 35 MB, DOM 542 nodes, save 787k characters. A new
+  renderer or framework has nothing to win here; it was not introduced.
+- The remaining cost is persistence, so it was measured directly
+  (`tools/qa/save-codec-bench.js`, Node zlib): a 200-quarter career is **5,677 kB of JSON**,
+  **2,513 kB in the stored RPP1 form** the game already writes, 1,370 kB if that JSON were
+  gzipped (-6, 65 ms) and 1,087 kB with brotli q5 (83 ms). Compressing the *stored* text
+  again reaches 1,989 kB — 21% smaller for ~49 ms per save, half the current autosave budget.
+  Conclusion: the game's own packing is already doing the work; a second compressor is not
+  justified, and the quota wall is answered by the existing IndexedDB path (`?storage=idb`),
+  not by another codec. Both codecs round-trip losslessly (verified in the tool).
+
+### Checks run on this tree
+
+- `npm test`: **1027 / 1027 pass** (a run that overlapped two other browser suites failed 7
+  tests in five files and two devtools fingerprints with Windows subprocess errors
+  `0xC0000142`; all five files and both tests pass 67/67 when run alone, so the failures were
+  contention, not regressions).
+- `node tools/audit-m16.js`: no errors, no defects, no overflow (after the presidential-night
+  fix; the crash above was reported by this tool).
+- `office-shots --desk`: 36 captures, 0 defects, 0 page errors, 16 scenes unchanged, every
+  role's first control an act and above the fold (president: "Vet three candidates" 653–708
+  at 3840).
+- `screen-shots` (15 screens × 3 widths): 45 captures, 0 defects, 0 page errors.
+- `decision-fold`: 0 covered controls at 1280/1440/1920/2560/3840.
+
+### Remaining weaknesses (not fixed here)
+
+- `campaign-hq.webp` is still the one environment in a different visual language; replacing
+  it needs owner authorization for generation.
+- The executive nomination is two deliberate clicks: staff vet the candidates, then the
+  player nominates. Listing names at render time is forbidden (it consumes the generator's
+  random stream), and moving the shortlist into the tick would perturb every later seed, so
+  the first click is presented as the act it is rather than removed.
+- At 1920 and 2560, long pages still let mid-page buttons pass under the fixed bar while
+  scrolling (the office picker on Elections). They are reachable, measured clean at the end
+  of the scroll, and clearing it entirely would mean a nested scroll container that changes
+  how every screen preserves its scroll position.
+- Stories still reuse one painted scene per kind; there is no new art for the newest kinds.
+- The 1280×720 window needs one scroll to reach the second option row (the first row is
+  visible at rest, measured).
+- People has no relationship graph; the coalition block and the memory ledger are the
+  evidence-backed alternative to inventing edges the model does not keep.

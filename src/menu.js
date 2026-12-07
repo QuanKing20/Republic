@@ -257,7 +257,7 @@ function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;co
   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
   case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
   case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,112,"priority"),11);
-  case"Stories":return sceneH(ni>3?"crisis":"people","Developing situations","The week’s stories","What is unfolding, and what it asks of you.","",13);
+  case"Stories":return sceneH(ni>3?"crisis":"people","Situation room","Developing situations","","",13);
   case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
   case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);
   case"Laws":return sceneH("laws","The lawbook","Laws in force","Every enacted law, its provisions, its effects and its challenges.","",9);

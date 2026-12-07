@@ -17,3 +17,51 @@ The separate CSS file is not linked in index.html. Browser comparison captures s
 - [Victoria 3 graphic overview](https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-49-graphic-overview): shared visual pillars, palette complementary to map/illustrations and clear importance of interactive elements.
 - [Game Accessibility Guidelines — contrast](https://gameaccessibilityguidelines.com/provide-high-contrast-between-text-ui-and-background/).
 - [Game Accessibility Guidelines — clear formatting](https://gameaccessibilityguidelines.com/use-simple-clear-text-formatting/).
+
+## Pixel review of the painted environments (2026-12-07)
+
+Scope: the three environments the review touches most, inspected at full size, not as
+thumbnails. No asset was replaced, and no generation job was submitted.
+
+### `president-office.webp` — keep
+- **Architecture:** plausible Oval Office: curved south wall, cove cornice, three windows
+  with the Washington Monument beyond, correct flag pair and eagle rug. Perspective and the
+  sunset-to-lamplight balance hold together.
+- **Role identity:** unmistakable. It is the strongest of the three.
+- **Defects:** the desk is bare of modern working equipment (no phone, papers or screen), the
+  carved desk front and the rug medallion are soft where the brushwork smears, and the flag
+  stripes blur at the fly edge. None of these is visible at the banner crop's 128–150 px
+  height, so they do not justify replacement.
+- **Recommendation:** keep. If it is ever repainted, add a telephone, a document folder and a
+  reading lamp on the desk; keep the composition because interface overlays sit on the left.
+
+### `campaign-hq.webp` — recommend replacement before any further campaign work
+- **Style:** flatter and more graphic than the painted Oval Office and legislative office:
+  hard edges, saturated flat colour, minimal brush texture. It does not sit in the same
+  painted language as the approved portraits.
+- **Repetition:** roughly ten identical open laptops, identical folding chairs, two empty
+  cork boards and one abstract colour-block canvas. Nothing in the room is specific to a
+  political campaign: no district map, no printed walk lists, no phones, no candidate
+  poster, no county results board.
+- **Plausibility:** a campaign field office is recognisable, but the ceiling grid and the
+  blank windows read as generic stock office.
+- **Recommendation:** replace with a painted field-office interior in the same language as
+  the other environments, with a wall map, stacked literature and a phone bank. This needs
+  owner authorization for generation; until then the screen keeps this image rather than a
+  blank, and the caption already says the setting is illustrative.
+
+### `legislative-office.webp` — keep, with a noted weakness
+- **Architecture and light:** convincing state capitol office at dusk: sash windows, dome
+  beyond, bookcase, flags, leather chairs, brass lamp. Paint handling matches the portrait
+  stack.
+- **Defects:** the left wall is a large featureless dark panel; the desk is again bare of
+  working equipment (no papers, phone or laptop); two armchairs face the viewer with no
+  table between them; the trailing plant overlaps the bookcase awkwardly.
+- **Recommendation:** keep. The bare desk is the one thing worth fixing if the image is
+  reopened, because the Office screen now tells the player this is where the work happens.
+
+### What this means for the interface
+The banners crop to a 56–150 px band, so furniture-level defects are invisible in play;
+style mismatch and empty, generic rooms are not. The campaign headquarters is the only one
+of the three that reads as a different visual language, which is why it is the only
+recommendation to repaint.
