@@ -1,8 +1,8 @@
 {
  "version": 1,
- "rev": 12,
+ "rev": 31,
  "chain": 1,
- "head": "f4ce2e90f300ac2e33dc",
+ "head": "ff3dea61a231d84849c0",
  "developers": {
   "chatgpt": {
    "role": "integration",
@@ -35,7 +35,178 @@
  },
  "tasks": {
   "INT-145": {
-   "evidence": [],
+   "evidence": [
+    {
+     "kind": "security",
+     "result": "pass",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "CodeQL",
+     "url": "https://github.com/QuanKing20/Republic/runs/146954527763",
+     "runId": "146954527763",
+     "at": "2026-12-07T20:33:44.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "integrated-browser",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602584/job/146954036841",
+     "runId": "146954036841",
+     "at": "2026-12-07T20:33:01.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "tests",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "quick",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602584/job/146954036355",
+     "runId": "146954036355",
+     "at": "2026-12-07T20:33:00.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "skipped",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "integrated-browser",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912641102/job/146953972314",
+     "runId": "146953972314",
+     "at": "2026-12-07T20:32:52.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "tests",
+     "result": "skipped",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "quick",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912641102/job/146953971909",
+     "runId": "146953971909",
+     "at": "2026-12-07T20:32:52.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "hosted",
+     "result": "skipped",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "node-26-compatibility",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602334/job/146953901057",
+     "runId": "146953901057",
+     "at": "2026-12-07T20:32:39.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "hosted",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "windows",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602529/job/146953893202",
+     "runId": "146953893202",
+     "at": "2026-12-07T20:32:48.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "skipped",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "graphics-inspector",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602512/job/146953826113",
+     "runId": "146953826113",
+     "at": "2026-12-07T20:32:39.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "skipped",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "interaction-inspector",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602512/job/146953825329",
+     "runId": "146953825329",
+     "at": "2026-12-07T20:32:39.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "skipped",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "browser-endurance",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602654/job/146953825328",
+     "runId": "146953825328",
+     "at": "2026-12-07T20:32:39.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "tests",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "Regression shard 2/4",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602511/job/146953822814",
+     "runId": "146953822814",
+     "at": "2026-12-07T20:32:41.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "tests",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "Regression shard 4/4",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602511/job/146953822763",
+     "runId": "146953822763",
+     "at": "2026-12-07T20:32:41.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "tests",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "Regression shard 1/4",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602511/job/146953822619",
+     "runId": "146953822619",
+     "at": "2026-12-07T20:32:42.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "pass",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "visual-atlas",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602489/job/146953822257",
+     "runId": "146953822257",
+     "at": "2026-12-07T20:33:36.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "tests",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "Regression shard 3/4",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602511/job/146953822072",
+     "runId": "146953822072",
+     "at": "2026-12-07T20:32:41.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "pass",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "inventory",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602727/job/146953821804",
+     "runId": "146953821804",
+     "at": "2026-12-07T20:33:09.000Z",
+     "by": "github"
+    },
+    {
+     "kind": "browser",
+     "result": "pending",
+     "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+     "check": "real-interface",
+     "url": "https://github.com/QuanKing20/Republic/actions/runs/47912602489/job/146953821639",
+     "runId": "146953821639",
+     "at": "2026-12-07T20:32:41.000Z",
+     "by": "github"
+    }
+   ],
    "reviews": [],
    "blockers": [
     {
@@ -71,7 +242,11 @@
    "pr": 145,
    "releaseBlocker": true,
    "status": "blocked",
-   "resumeTo": "claimed"
+   "resumeTo": "claimed",
+   "headSeen": {
+    "sha": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+    "at": "2026-12-07T20:34:27.756Z"
+   }
   },
   "COORD-REV": {
    "evidence": [],
@@ -294,6 +469,239 @@
     "movedBackFrom": null
    },
    "h": "f4ce2e90f300ac2e33dc"
+  },
+  {
+   "id": "head:INT-145:88c71f65a728",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "head-seen",
+   "task": "INT-145",
+   "actor": null,
+   "data": {
+    "sha": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+    "drift": false
+   },
+   "h": "bdee584493bcff2aacb1"
+  },
+  {
+   "id": "evidence:INT-145:88805402edb1a23f7b5006f69a471ab7e6431fbb64fff5027dae44a7c561d96d",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "security",
+    "result": "pass",
+    "revision": "88c71f65a728"
+   },
+   "h": "8fb52a6d3e89709c5495"
+  },
+  {
+   "id": "evidence:INT-145:6b569ba61b71075596953242c01e0e6d265a85ab2fe8205c8ad1ce2f6adedc5e",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "7202317d9904ec46769e"
+  },
+  {
+   "id": "evidence:INT-145:5d68fb457bed6ef9cd9c679b9ebbd81ff90f043e867805571c44c28755fe159c",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "tests",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "d7877574ba5241c884f4"
+  },
+  {
+   "id": "evidence:INT-145:a5d5b17bf48a1b35cbb45cfe71a02143dab264b32a4f0a552295b12b46c8ad0e",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "skipped",
+    "revision": "88c71f65a728"
+   },
+   "h": "d7f6c016ca3dc4303f7f"
+  },
+  {
+   "id": "evidence:INT-145:a777aa70bd903d123a8ddd1d592853edb2edf6ea86289976cc4cdd6d67a18787",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "tests",
+    "result": "skipped",
+    "revision": "88c71f65a728"
+   },
+   "h": "cde485ebf65859f04c7d"
+  },
+  {
+   "id": "evidence:INT-145:500ba776e5bb01acba7fb312649f53e0d640b4cc81b06e56d212d4542e1cdf27",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "hosted",
+    "result": "skipped",
+    "revision": "88c71f65a728"
+   },
+   "h": "7755f2067ab2ee922908"
+  },
+  {
+   "id": "evidence:INT-145:ae210d698b21e5c56be395d41419f3c084058b08a863be6ce63bc2bcc4ab0744",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "hosted",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "8c52130e3f5c3b826c61"
+  },
+  {
+   "id": "evidence:INT-145:13dc367803cc6852ce8c66ee03fc7e0a22d606ddf5c2d263e71d1d98e3953c08",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "skipped",
+    "revision": "88c71f65a728"
+   },
+   "h": "44187443c6c9145d8e3e"
+  },
+  {
+   "id": "evidence:INT-145:30dbab527d4761229bcf2a00d4e0faed23e4ad50cdf25bc2584195f53c57ae32",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "skipped",
+    "revision": "88c71f65a728"
+   },
+   "h": "0ba47673f856997da176"
+  },
+  {
+   "id": "evidence:INT-145:edd79965157c91de5b3b8de680a14acd8abb8249f63bd992eb1ccad95ae4c7dd",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "skipped",
+    "revision": "88c71f65a728"
+   },
+   "h": "6fb26b044fb6cf3c300d"
+  },
+  {
+   "id": "evidence:INT-145:4b039b28543a2b3b520290918744ff4f0fc18484291ff60d3bb0510bf4aad46d",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "tests",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "655ba5eb92edbc20a0ee"
+  },
+  {
+   "id": "evidence:INT-145:dd4857cfa911f77d8b080a5bee6e8e25ba130aa288bd0ec9ebcd2f3f203bf230",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "tests",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "945b8404e83edd0ed6d8"
+  },
+  {
+   "id": "evidence:INT-145:ffc2d4825fd7796b67a6a8094aaf240c68278860c994c608414ce4802121f2ab",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "tests",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "64c2b83daf3cf2432846"
+  },
+  {
+   "id": "evidence:INT-145:a737f8cf6db70c6f48adc859683d4b225f5f4667830676deb4165c962c0c412b",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "pass",
+    "revision": "88c71f65a728"
+   },
+   "h": "5fe15662aeb7b88c49bd"
+  },
+  {
+   "id": "evidence:INT-145:ab37ee2424c02147b070bedb21e30e2698007a1e01ff8b0989670b68c049cf38",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "tests",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "75d3be29d1f943d63b20"
+  },
+  {
+   "id": "evidence:INT-145:10f38caa944af269054cc0c1a8a530ea1492d7fadf61c7acc5499037541b77fa",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "pass",
+    "revision": "88c71f65a728"
+   },
+   "h": "460490640789914088b6"
+  },
+  {
+   "id": "evidence:INT-145:ad9b7de128c631e85fb94b41a391a44096eac9d7fabb496b6e6f0e6555be50b3",
+   "at": "2026-12-07T20:34:27.756Z",
+   "type": "evidence",
+   "task": "INT-145",
+   "actor": "github",
+   "data": {
+    "kind": "browser",
+    "result": "pending",
+    "revision": "88c71f65a728"
+   },
+   "h": "ff3dea61a231d84849c0"
   }
  ],
  "requiredChecks": {
@@ -312,5 +720,13 @@
    "real-interface",
    "integrated-browser"
   ]
+ },
+ "signals": {
+  "chatgpt": {
+   "working": {
+    "at": "2026-12-07T20:32:15.000Z",
+    "source": "push"
+   }
+  }
  }
 }
