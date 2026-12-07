@@ -247,9 +247,9 @@ function officeSituation(){
   return`${ten}${nxt2?`; the next general election is ${nxt2.lab}`:""}. ${mine.length?`${mine.length} of your bill${mine.length==1?" is":"s are"} moving through the ${CHN[ch]||"legislature"}.`: "No bill of yours is moving yet."}`}
  if(G.me&&G.me.cit)return`You hold no office. ${nxt?`The next election is ${nxt.lab}.`:"Build a base and watch for the next opening."}`;
  return`You hold no office. ${nxt?`The next election is ${nxt.lab}.`:"Watch the calendar for the next opening."}`}
-function officeHeaderH(){
+function officeHeaderH(former=false){
  const me=G.me,fed=G.off===2,party=me.aff==="I"?`Independent, caucusing with the ${me.p==="D"?"Democrats":"Republicans"}`:me.p==="D"?"Democrat":"Republican",art=officeSceneH(G.off,"",((G.home||"OH").charCodeAt(0)+G.off+3));
- return`<section class="office-head${art?" has-art":""}" data-office="${G.off}" aria-label="Your office">${art}
+ return`<section class="office-head${art?" has-art":""}${former?" office-head-comeback":""}" data-office="${G.off}" aria-label="Your office">${art}
   <button class="office-head-portrait lnk" onclick="openPro(0)" aria-label="Open your own dossier" title="Open your own dossier">${portrait(me,170,"priority")}</button>
   <div class="office-head-id"><small class="command-kicker">${esc(officeRoom())} · ${esc(dt())}</small><h1>${esc(me.nm)}</h1>
    <p class="office-head-role">${esc(fed?"President of the United States":OFF())}${!fed?" · "+esc(sn(G.home)):""} <span class="office-head-party">${PB(me.p)} ${esc(party)}</span></p>
@@ -477,7 +477,7 @@ const guideCitH=()=>"";
 function vOf(){
  if(G.off<0&&G.me.cit&&!G.me.held)return vCit();
  const w=word(),ap=(G.apH||[]).slice(-16),mine=G.bills.filter(b=>b.sp.id==0&&!b.req),W=officeWork();
- return`${G.intro?firstDay():""}${officeHeaderH()}
+ return`${G.intro?firstDay():""}${officeHeaderH(G.off<0)}
  <div class="office-front"><div class="office-main">
   ${G.off<0?officeReturnH():""}${officeDeskH(W)}
   ${G.off===1||G.off===2?officeExecH():G.off>=0?officeBillsH(mine,!(W.total===0&&pch())):""}
