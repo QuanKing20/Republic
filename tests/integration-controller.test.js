@@ -3,7 +3,7 @@ const {test}=require("node:test"),assert=require("node:assert/strict");
 const {strictProtection,exactProof,matchesPRRun,exactPushProof}=require("../tools/ci/integration-controller");
 const base="a".repeat(40),head="b".repeat(40),combined="c".repeat(40);
 const pr={number:1,state:"open",draft:false,mergeable:true,base:{ref:"chatgpt/integrated-alpha",sha:base},head:{sha:head,repo:{full_name:"QuanKing20/Republic"}},merge_commit_sha:combined};
-const run={id:42,run_attempt:2,event:"pull_request",status:"completed",conclusion:"success",head_sha:head,path:".github/workflows/integration-gate.yml",pull_requests:[{number:1,base:{sha:base},head:{sha:head}}]};
+const run={id:42,run_attempt:2,event:"pull_request",status:"completed",conclusion:"success",head_sha:head,path:".github/workflows/integration-gate.yml",repository:{full_name:"QuanKing20/Republic"},head_repository:{full_name:"QuanKing20/Republic"},pull_requests:[{number:1,base:{sha:base},head:{sha:head}}]};
 const proof={schema:1,event:"pull_request",pr:1,base,head,combined,run:42,attempt:2};
 test("proof exact PR, base, head, combined and run attempt",()=>{assert.equal(exactProof(pr,run,proof,base),true);for(const [key,val] of Object.entries({pr:2,base:head,head:base,combined:head,run:99,attempt:1,event:"push"}))assert.equal(exactProof(pr,run,{...proof,[key]:val},base),false,key);});
 test("draft, conflict, failure or stale base cannot qualify",()=>{assert.equal(exactProof({...pr,draft:true},run,proof,base),false);assert.equal(exactProof({...pr,mergeable:false},run,proof,base),false);assert.equal(exactProof(pr,{...run,conclusion:"skipped"},proof,base),false);assert.equal(exactProof(pr,run,proof,head),false);});
