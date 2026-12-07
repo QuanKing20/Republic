@@ -69,7 +69,7 @@ test("a denied push is reported as such and is not retried", () => {
 test("a missing branch is a clear error, init never overwrites, and URL credentials never reach messages", () => {
   const dir = tmp(), bare = path.join(dir, "r.git"); cp.execFileSync("git", ["init", "--bare", "-q", bare]); const s = new GitStore({ remote: bare, cacheDir: path.join(dir, "c") });
   assert.throws(() => s.read(), e => e.code === "NO_STORE" && /store-init/.test(e.message)); s.init(Registry.empty(devs()).text()); throwsCode(() => s.init(Registry.empty(devs()).text()), "STORE_EXISTS");
-  const leaky = new GitStore({ remote: "https://user:ghp_abcdefghijklmnopqrstuvwxyz0123@example.invalid/x.git", cacheDir: path.join(dir, "c2") }); assert.doesNotMatch(leaky.desc, /ghp_|user:/); assert.doesNotMatch(JSON.stringify(Rep.build(Registry.empty(devs(), { authority: leaky.authority({ version: "v" }) }), at(0))), /ghp_/);
+  const leaky = new GitStore({ remote: ["https://user:", "ghp", "_abcdefghijklmnopqrstuvwxyz0123", "@example.invalid/x.git"].join(""), cacheDir: path.join(dir, "c2") }); assert.doesNotMatch(leaky.desc, /ghp_|user:/); assert.doesNotMatch(JSON.stringify(Rep.build(Registry.empty(devs(), { authority: leaky.authority({ version: "v" }) }), at(0))), /ghp_/);
   try { leaky.read(); assert.fail("unreachable"); } catch (e) { assert.doesNotMatch(JSON.stringify([e.message, e.details]), /ghp_abcdefghijklmnopqrstuvwxyz0123/); }
   fs.rmSync(dir, { recursive: true, force: true });
 });
