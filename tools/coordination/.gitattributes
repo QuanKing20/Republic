@@ -1,0 +1,3 @@
+# Line endings are pinned so that patches, registry snapshots, hashes and test fixtures are byte-identical on every platform.
+# Code and tests also tolerate CRLF (zip downloads, editors); see tests/coordination-ops.test.js.
+* text=auto eol=lf

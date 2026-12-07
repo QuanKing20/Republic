@@ -1,0 +1,6 @@
+# Local runtime files; the hook spool and registry cache normally live outside the repository (%LOCALAPPDATA% or ~/.cache).
+*.spool.jsonl
+.spool.jsonl
+*.lock
+.etag-cache*
+*.lock.stale.*

@@ -1,0 +1,49 @@
+{
+  "schema": "republic.coordination.contract/1",
+  "title": "Read-only coordination report for the QA dashboard",
+  "mode": "read-only",
+  "produce": "node tools/coordination/cli.js report --out=<file>",
+  "report": "republic.coordination.report/3",
+  "consumer_rules": [
+    "Read the file; never write to it, to registry.json or to the spool.",
+    "Use tools/coordination/dashboard.js (or reproduce its rules): every report is exactly one of fresh, stale, unavailable or unverified, always shown as a word, never by colour alone.",
+    "release is ADVISORY. Developer identities are self-asserted (one shared GitHub login), so release.authorizes is always false and nothing in this report may gate, approve or release anything. A consumer must treat authorizes=true, advisory=false or any assurance other than self-asserted as an invalid report.",
+    "Treat unknown fields as ignorable and missing optional fields as absent (additive changes only within /3).",
+    "All text fields are plain text: escape before inserting into HTML."
+  ],
+  "fields": {
+    "generatedAt": "ISO time the report was built",
+    "registryRev": "integer, increases with every accepted change",
+    "freshness": "fresh | stale | unknown (age of the shared read). The dashboard adapter turns this into one of fresh | stale | unavailable | unverified",
+    "counts": "tasks per state",
+    "developers[]": "id, role, holding, limit, tasks[], state active|idle|unknown, reason (why that state), lastSignal. Silence is shown as unknown, never as idle or abandoned",
+    "queues": "ready[], awaitingReview[], integrationReady[] (in integration order), awaitingConsolidation[], held[] of {id, reason}",
+    "blocked[]": "id, status, why[{kind,text}]",
+    "dependencies": "cycles[][], missing[], integrationOrder[], overlaps[]",
+    "integration": "pending (bool), policy, next",
+    "stalled[]": "task ids with an expired lease or stale activity; stalledDetail[] gives id, owner, leaseExpired, idleHours",
+    "testing[]": "tasks in testing/review-ready/integration-ready with evidence have/missing/failing and approvals",
+    "security": "tasks[] and open count",
+    "release": "noRecordedBlockers (bool: nothing is recorded as blocking; it is NOT permission), authorizes (always false), advisory (always true), assurance (always \"self-asserted\"), blockers[] of {task, why}",
+    "actions[]": "suggested next steps: type, task, owner, why",
+    "validUntil": "ISO time after which the report must not be relied on (15 minutes by default); the adapter reports an expired report as stale and never shows a clean check for it",
+    "authority": "kind remote|local|cache, store, version, fetchedAt, ageSec. Only remote (the shared registry just read) can show noRecordedBlockers=true",
+    "drift[]": "tasks whose branch head on GitHub differs from the recorded revision: id, recorded, seen, seenAt",
+    "ci": "optional: output of `cli.js ci --runs` (redundant CI execution) when passed to `report --ci=file`"
+  },
+  "limits": {
+    "maxBytes": 65536,
+    "tasksShown": "bounded per section"
+  },
+  "dashboard_integration": "Out of scope here. tools/qa/lab/dashboard.js is owned by ChatGPT and Claude 2, who review how (and whether) it reads this file.",
+  "changelog": [
+    "/2: authority and validUntil added; developers[].state is active|idle|unknown (was idle|active|quiet); drift[] added; stalled/held shapes unchanged. /1 was never consumed.",
+    "/3: release is advisory. `ok` is replaced by `noRecordedBlockers`, and authorizes=false, advisory=true, assurance=self-asserted are required. A consumer that read release.ok must be changed; /2 was never consumed outside this branch."
+  ],
+  "dashboard_trust": {
+    "fresh": "read from the shared registry within the last 15 minutes",
+    "stale": "from the shared registry or its cache but past its validity, or only a cached copy; may be out of date",
+    "unavailable": "no report exists or it cannot be read; nothing is known",
+    "unverified": "local copy (including the repository seed), malformed, oversized, future-dated or claiming more than self-asserted identity"
+  }
+}

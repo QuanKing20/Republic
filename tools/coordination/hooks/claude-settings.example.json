@@ -1,0 +1,8 @@
+{
+  "_readme": "OPT-IN EXAMPLE. Nothing installs this. A person reviews it, replaces C:\\path\\to\\Republic-coord with the full path of their own reviewed checkout (the path must be absolute: a relative path would run whichever repository is open), copies the hooks block into their own settings, then sets REPUBLIC_DEV. See docs/COORDINATION-WINDOWS-SETUP.md.",
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node C:\\path\\to\\Republic-coord\\tools\\coordination\\cli.js hook SessionStart", "timeout": 5 }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node C:\\path\\to\\Republic-coord\\tools\\coordination\\cli.js hook Stop", "timeout": 5 }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "node C:\\path\\to\\Republic-coord\\tools\\coordination\\cli.js hook Notification", "timeout": 5 }] }]
+  }
+}
