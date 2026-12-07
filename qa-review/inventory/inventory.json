@@ -4,20 +4,20 @@
  "summary": {
   "role": "claude-qa",
   "tasks": 6287,
-  "reviewed": 2981,
-  "unreviewed": 3306,
-  "findings": 126,
+  "reviewed": 2982,
+  "unreviewed": 3305,
+  "findings": 127,
   "bySeverity": {
    "low": 76,
-   "high": 14,
+   "high": 15,
    "medium": 36
   },
   "byStatus": {
    "open": 49,
-   "fixed": 77
+   "fixed": 78
   },
   "byDisposition": {
-   "improvement": 102,
+   "improvement": 103,
    "reviewed-no-finding": 1553,
    "defect": 24,
    "historical-hold": 1302
@@ -389,16 +389,6 @@
    }
   },
   {
-   "path": "tests/m10.test.js",
-   "tasks": 23,
-   "reviewed": 0,
-   "unreviewed": 23,
-   "findings": {
-    "open": 0,
-    "fixed": 0
-   }
-  },
-  {
    "path": "tests/m13.test.js",
    "tasks": 23,
    "reviewed": 0,
@@ -456,6 +446,16 @@
    "findings": {
     "open": 1,
     "fixed": 0
+   }
+  },
+  {
+   "path": "tests/m10.test.js",
+   "tasks": 23,
+   "reviewed": 1,
+   "unreviewed": 22,
+   "findings": {
+    "open": 0,
+    "fixed": 1
    }
   },
   {
@@ -9710,6 +9710,19 @@
    "report": "claude-qa-0021.batch004.json",
    "nextAction": "No further action: the corrected assertion is in this branch.",
    "evidence": "The staleness test ended with `assert.ok(net0 !== undefined)`, which cannot fail (net0 is read from an analysis the test just made). Replaced in this branch with `typeof net0 === \"number\"`. The rest of the test (freshness lost after tick(1), message text, stale bill not filed, refreshed analysis fresh again) is exact."
+  },
+  {
+   "key": "19d6370ebafeef6e16ed1cd8b0aeca4ba8336d6515d51f114420c1638b68a5eb",
+   "disposition": "improvement",
+   "severity": "high",
+   "status": "fixed",
+   "path": "tests/m10.test.js",
+   "name": "(anonymous)",
+   "line": 94,
+   "batch": "028",
+   "report": "claude-qa-0035.batch028.json",
+   "nextAction": "None: repaired in this branch. The remaining 22 functions of m10.test.js are unreviewed.",
+   "evidence": "() => { const g = fresh(44); clear(g); g.run(\"G.ex.ag.S[3].perf=40;G.e… - the consequence assertions (a helped constituent remembers; the story closes) sat inside if (helped), and with seed 44 the agency never moved the case, so they never ran. Now a twenty-seed sweep asserts the helped branch and the unhelped branch for every seed and requires at least five of each (measured 11 and 9). Mutation (remembering removed from STY.con) fails the new test at seed 45; the old test passed it."
   },
   {
    "key": "5a9a24ea3c46acb2f332c0d77515f548f39ec69a9f7b4b1cf9e71ff96b71f12c",

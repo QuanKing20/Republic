@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0035",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "028",
+ "decisions": [
+  {
+   "key": "19d6370ebafeef6e16ed1cd8b0aeca4ba8336d6515d51f114420c1638b68a5eb",
+   "body": "c398b34de341f5fa52ee4047834a0dd32a83c5694112577186072db1f63c25f3",
+   "contextBlobs": [
+    "bb772a27889d7a5b8e3ad498281ddd8bbe310209"
+   ],
+   "disposition": "improvement",
+   "severity": "high",
+   "status": "fixed",
+   "evidence": "() => { const g = fresh(44); clear(g); g.run(\"G.ex.ag.S[3].perf=40;G.e… - the consequence assertions (a helped constituent remembers; the story closes) sat inside if (helped), and with seed 44 the agency never moved the case, so they never ran. Now a twenty-seed sweep asserts the helped branch and the unhelped branch for every seed and requires at least five of each (measured 11 and 9). Mutation (remembering removed from STY.con) fails the new test at seed 45; the old test passed it.",
+   "nextAction": "None: repaired in this branch. The remaining 22 functions of m10.test.js are unreviewed."
+  }
+ ]
+}

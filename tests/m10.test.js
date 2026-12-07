@@ -97,13 +97,26 @@ test("M10 constituents: a person with a real problem at a real agency; help is r
   const s = story(g, id), c = g.run(`who(${s.cast.c.id})`); assert.ok(c.job && c.id >= 50000, "a persistent person with a job"); assert.match(s.why, /backlog of 20 points/);
   const head = g.run(`G.ex.ag.S[3].head`); assert.ok(g.run(`sxAskOf(G.sx.st[0]).opts.find(o=>o.id=='order').lock`), "a state representative cannot order an agency to expedite");
   g.run(`sxDo(${id},'staff')`); assert.equal(g.run("G.bud"), 50, "staff time costs office money");
-  let helped = story(g, id).d.res; for (let i = 0; i < 3 && !helped; i++) { g.run("G.cap=5;G.bud=60"); /* other actions remain */ g.run(`sxDo(${id},'call')`); helped = story(g, id).d.res; if (!helped) break; }
-  if (helped) { assert.ok(g.run(`relOf(who(${c.id}))`) > 0, "a helped constituent remembers"); tickN(g, 2); assert.equal(g.run(`G.sx.st.find(s=>s.id==${id}).open`), 0); }
+  // whether the agency moves the case is a seeded roll; the outcomes are asserted by the sweep in the next test, not by one lucky seed
   // as governor, ordering the case moved is certain but can look like favoritism
   const v = fresh(45); clear(v); asGov(v); const i2 = mkS(v, "STY.con.mk('S',G.ex.ag.S[3])"); v.run(`sxDo(${i2},'order')`); assert.equal(story(v, i2).d.res, 1);
   // ignoring the case has consequences: the constituent goes to the paper
   const w = fresh(46); clear(w); const i3 = mkS(w, "STY.con.mk('S',G.ex.ag.S[3])"); const pub0 = w.run("G.pub.length"); tickN(w, 4);
   assert.ok(w.run("G.sx.pr.some(p=>p.sid==" + i3 + ")"), "the paper ran the story"); assert.ok(w.run(`relOf(who(${w.run("G.sx.st.find(s=>s.id==" + i3 + ").cast.c.id")}))`) < 0 && w.run("G.pub.length") > pub0);
+});
+test("M10 constituents: a moved case is remembered and closes the story; a case that did not move leaves no goodwill and stays open", () => {
+  /* whether the agency acts is a seeded roll (rnd), so the outcome is measured over twenty seeds and BOTH branches must occur: a conditional assert that never ran hid this once (seed 44 never helped) */
+  const helpedRows = [], missedRows = [];
+  for (let seed = 44; seed < 64; seed++) {
+    const g = fresh(seed); clear(g); g.run("G.ex.ag.S[3].perf=40;G.ex.ag.S[3].bk=20");
+    const id = mkS(g, "STY.con.mk('S',G.ex.ag.S[3])"); g.run("G.cap=5;G.bud=60"); const cid = story(g, id).cast.c.id, rel0 = g.run(`relOf(who(${cid}))`);
+    g.run(`sxDo(${id},'staff')`); let helped = story(g, id).d.res; if (!helped) { g.run("G.cap=5;G.bud=60"); g.run(`sxDo(${id},'call')`); helped = story(g, id).d.res; }
+    const rel1 = g.run(`relOf(who(${cid}))`); tickN(g, 2); const open = g.run(`G.sx.st.find(s=>s.id==${id}).open`);
+    (helped ? helpedRows : missedRows).push({ seed, rel0, rel1, open });
+  }
+  assert.ok(helpedRows.length >= 5 && missedRows.length >= 5, `both outcomes occur (helped ${helpedRows.length}, not ${missedRows.length}; measured 11 and 9)`);
+  for (const r of helpedRows) { assert.ok(r.rel1 > r.rel0, "seed " + r.seed + ": a helped constituent remembers"); assert.equal(r.open, 0, "seed " + r.seed + ": a resolved case closes the story"); }
+  for (const r of missedRows) { assert.equal(r.rel1, r.rel0, "seed " + r.seed + ": no help, no goodwill"); assert.equal(r.open, 1, "seed " + r.seed + ": the case is still open"); }
 });
 
 test("M10 presentation: a signed law produces a memorable, escaped moment card with its real consequences", () => {
