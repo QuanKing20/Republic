@@ -46,24 +46,37 @@ const ALL_VIEWS = [
 const VIEWS = ALL_VIEWS.filter(([name]) => VIEW_PROFILE === "all" || (VIEW_PROFILE === "desktop" ? name !== "mobile" : name === "mobile" || name === "small-320"));
 if (!VIEWS.length) throw Error("Empty Office viewport profile");
 
-// Wait for fonts and for every visible image to have decoded pixels. A path that
-// exists but never paints is exactly the defect this check exists to catch.
+// Freeze finite transitions at their final state before measuring. Finite
+// transitions can stay pending after a viewport or text-scale change.
 async function settle(p) {
-  return p.evaluate(async () => {
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  await p.evaluate(async () => {
     const imgs = [...document.images].filter(i => {
       const r = i.getBoundingClientRect(), s = getComputedStyle(i);
       return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
     });
-    await Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
-    // The painted scene fades in with a finite transition. A screenshot taken
-    // during it is a different picture, so wait for finite animations to end
-    // (infinite ones, like a pulse, are ignored) and then for two frames.
-    const finite = (typeof document.getAnimations === "function" ? document.getAnimations() : [])
-      .filter(a => !a.effect || (a.effect.getTiming().iterations !== Infinity));
-    await Promise.all(finite.map(a => a.finished.catch(() => {})));
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    return imgs.length;
+    for (const img of imgs) {
+      if (img.loading === "lazy") img.loading = "eager";
+    }
+    const ready = async () => {
+      if (document.fonts) await document.fonts.ready;
+      await Promise.all(imgs.map(img => img.decode ? img.decode().catch(() => {}) : null));
+      for (const animation of document.getAnimations()) {
+        const timing = animation.effect?.getComputedTiming();
+        if (Number.isFinite(timing?.endTime) && animation.playbackRate !== 0) animation.finish();
+      }
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    };
+    let timer;
+    try {
+      await Promise.race([
+        ready(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("Office fonts, images or frames failed to settle")), 10000);
+        }),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
   });
 }
 async function measure(p) {
@@ -139,7 +152,8 @@ async function measure(p) {
     for (const [name, vp, ts] of VIEWS) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
-      await settle(p);
+      try { await settle(p); }
+      catch (error) { throw new Error(role.id + " " + name + ": " + error.message, { cause: error }); }
       const m = await measure(p);
       m.portraitDefect=!m.portraitPixels||!!m.portraitPixels.error||m.portraitPixels.sd<8||m.portraitPixels.opaque<95||!m.paint.visible||!m.paint.scene||!m.paint.source?.startsWith("assets/portraits/")||(ts===100&&m.paint.width<(vp.width>=1100?150:78)-1);
       m.actionDefect=m.barTop===null||(ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.firstActionBottom>m.barTop+1);
