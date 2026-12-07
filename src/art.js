@@ -88,10 +88,24 @@ function hemi(ch,o={}){
  return '<div class="chamber-plan"><div class="chamber-plan-title"><span>Assembly floor</span><small>'+(vf?"Projected vote":o.mode==="trust"?"Relationship view":"Party alignment")+' · '+N+' seats</small></div><svg class="hemi" viewBox="0 0 '+W+' '+H+'" width="100%" role="group" aria-label="'+esc(CHN[ch])+' seating"><g aria-hidden="true" pointer-events="none">'+arcs.join("")+'<path class="chamber-floor" d="M'+(cx-90)+' '+(cy-10)+' A90 90 0 0 1 '+(cx+90)+' '+(cy-10)+'Z"/><rect class="chamber-rostrum" x="'+(cx-45)+'" y="'+(cy-17)+'" width="90" height="19" rx="3"/></g>'+marks+'<g pointer-events="none" aria-hidden="true"><text x="'+cx+'" y="'+(cy-44)+'" text-anchor="middle" class="hc">'+N+'</text><text x="'+cx+'" y="'+(cy-27)+'" text-anchor="middle" class="hs">'+esc(CHN[ch])+'</text></g></svg></div>'
 }
 
+// ---- Map label ink: the fill painted under a state's abbreviation decides white or near-black ink, so a pale state is never
+// lettered white-on-cream. Halo stroke stays in both cases (paint-order:stroke), so the glyph is separated from a busy edge.
+const MAPVAR={"--un":[108,122,142],"--br":[201,162,78],"--br2":[230,200,120],"--D":[93,143,212],"--R":[208,96,90]};
+function cssRgb(s){
+ s=String(s||"").trim(); const v=/^var\((--[\w-]+)\)$/.exec(s); if(v&&MAPVAR[v[1]])return MAPVAR[v[1]];
+ const h=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s); if(h){const x=h[1].length===3?h[1].split("").map(c=>c+c).join(""):h[1];return [0,2,4].map(i=>parseInt(x.slice(i,i+2),16))}
+ const r=/^rgba?\(([^)]+)\)$/i.exec(s); if(r){const a=r[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return a.slice(0,3)}
+ const m=/^hsla?\(\s*([\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%/i.exec(s);
+ if(m){const H=+m[1],S=+m[2]/100,L=+m[3]/100,k=n=>(n+H/30)%12,a=S*Math.min(L,1-L),f=n=>L-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0),f(8),f(4)].map(x=>x*255)}
+ return null}
+const relLum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+function mapInk(fill){const c=cssRgb(fill);if(!c)return "";const L=relLum(c),dark=relLum([0,0,0]),light=relLum([241,238,229]);
+ return (light+.05)/(L+.05)>=(L+.05)/(dark+.05)?"":" dk"}
+
 // ---- US map (US Census cartographic boundaries via us-atlas; see src/mapdata.js)
 function usMap(o={}){
  const ids=Object.keys(MAPD),tip=id=>esc(o.tip?o.tip(id):id),paths=ids.map(id=>{const s=MAPD[id],f=o.fill?o.fill(id):"var(--un)",on=o.sel===id,home=o.home===id,click=o.click?('role="button" tabindex="0" aria-label="'+tip(id)+'" aria-pressed="'+on+'" onclick="'+o.click+'(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();'+o.click+'(\''+id+'\')}"'):'aria-label="'+tip(id)+'"';return '<path data-id="'+id+'" d="'+s.d+'" fill="'+esc(f)+'" class="st'+(on?" on":"")+(home?" home":"")+'" '+click+'><title>'+tip(id)+'</title></path>'}).join("");
  const outlines=ids.filter(id=>id===o.sel||id===o.home).map(id=>'<path class="atlas-outline '+(id===o.sel?"selected":"home-state")+'" d="'+MAPD[id].d+'" fill="none" pointer-events="none"/>').join("");
- const labels=o.labels===false?"":ids.filter(id=>!["DC","RI","DE","CT","NJ","MA","MD","NH","VT"].includes(id)).map(id=>'<text x="'+MAPD[id].c[0]+'" y="'+(MAPD[id].c[1]+4)+'" text-anchor="middle" class="sl">'+id+'</text>').join("");
- return '<svg class="usmap atlas-map" viewBox="0 0 975 610" width="100%" role="group" aria-label="Map of the United States"><rect class="atlas-water" x="0" y="0" width="975" height="610" rx="8"/><g class="atlas-states">'+paths+'</g><g aria-hidden="true" pointer-events="none">'+outlines+labels+'</g></svg>'
+ const labels=o.labels===false?"":ids.filter(id=>!["DC","RI","DE","CT","NJ","MA","MD","NH","VT"].includes(id)).map(id=>'<text x="'+MAPD[id].c[0]+'" y="'+(MAPD[id].c[1]+4)+'" text-anchor="middle" class="sl'+mapInk(o.fill?o.fill(id):"var(--un)")+'">'+id+'</text>').join("");
+ return '<svg class="usmap atlas-map'+(o.small?" sm-map":"")+'" viewBox="0 0 975 610" width="100%" role="group" aria-label="Map of the United States"><rect class="atlas-water" x="0" y="0" width="975" height="610" rx="8"/><g class="atlas-states">'+paths+'</g><g aria-hidden="true" pointer-events="none">'+outlines+labels+'</g></svg>'
 }

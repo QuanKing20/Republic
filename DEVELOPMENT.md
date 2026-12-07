@@ -1,5 +1,27 @@
 # Development log
 
+## Dec 7 desktop alpha integration verification (branch `freebuff/visual-alpha-verify`, base `5bc628c`)
+
+Integration trial: staging candidate `5bc628c` (PR #145 head) plus the visual pass, built on a local branch and verified as one tree. The only conflicts were in Claude 2's audit tooling, which staging already ships in a newer form; theirs was kept unchanged and only the source changes were applied.
+
+- **Desktop acceptance** (`tools/qa/probe-desktop-acceptance.js`, real controls, 1920x1080 and 2560x1440): navigation across all 15 workspaces, drafting a bill and reading its analysis, declaring a campaign, raising money and hiring with exact charge arithmetic, and a save/reload round-trip. **90/90 checks**, no console or page errors. Evidence: `qa/screenshots/alpha-verify/`.
+- **GUI acceptance** (`tools/qa/gui/gui.js`, full mode, four widths): 5 low advisories only (tiny text, small targets); 24 coverage items; contrast is measured by the visual audit instead.
+- **Visual audit** (Claude 2's engine, 21 screens x 4 views = 84 views): 0 medium, 0 page errors; 5 high are the atlas focus bounding-box artifact, verified point by point. Fixed two low classes found here: the bar's shortened next-event line now carries a title (21 clipped-text advisories to 0) and the current tab now carries weight and an underline below the 1000 px desktop stylesheet (4 colour-only advisories to 0).
+- **Preservation**: `assets/`, portraits, scenes and `src/mapdata.js` are byte-identical to `5bc628c`; save version and storage code untouched; the save reload returned the same career at the same quarter.
+- **Checks**: `npm test` 1230/1231 (the one failure is the repository-wide historical `2e781a1342` `credential-url` fixture, absent from the candidate's own ancestry); `audit-m16` no errors, defects or overflow; visual calibration passes.
+
+## Dec 7 visual intelligence pass II (base `05aa01d`, staging `5bc628c` unchanged)
+
+Claude 2's deterministic audit is reused unchanged (imported from `origin/claude/elegant-johnson-wlx0tc`; its newer collector removed 18 partial-coverage artifacts). Two probes were added on top of it, not beside it: `tools/qa/probe-svg-labels.js` (pixel contrast for SVG text, which the collector can only mark for review) and `tools/qa/probe-visual-sweep.js` (the audit's engine over the ten workspaces it did not cover).
+
+**The 98 SVG review items are settled by measurement.** Across 21 screens × 3 views: 338 labels, 190 pass, 0 fail, 0 unmeasurable, 0 collisions, 148 excluded because another surface covers them. Four were genuine failures: white state abbreviations on the pale Republican fill of the Electoral College card read 1.88–2.2:1. The map now chooses ink per fill (`mapInk` in `src/art.js`: white or near-black, both with the existing halo), and maps drawn in a narrow card declare `sm-map`, so their labels paint at 8.2 px instead of 5.4 px (`src/ui3.css`). The 8.2 px figure is the rendered size after the 975-unit viewBox is drawn 410 px wide; the type is not removed.
+
+**Coverage went from 11 scenarios (44 views) to 21 screens (40 new views)**: Draft, Laws, Executive, Courts, Justice, Nation, Economy, Energy, Press, History. Findings in those ten workspaces fell 88 → 58; `contrast.text` 18 → 0, `clip.text` 1 → 0, `heading.duplicate` 2 → 1, and the atlas focus indicator went from 2.28:1 to a pass. Fixed there: the Courts bench repeated the masthead title, budget legend keys were coloured `■` glyphs (2.75:1 / 3.37:1) now drawn as swatches, the energy chart caption was clipped 3.2 px, and keyboard focus on a state was invisible (a `paint-order:stroke` ring behind the fill, and a rule outranked by the shell's border ink).
+
+**Open, measured:** five `focus.obscured` on the atlas — the audit's nine-point focus test samples the corners of an irregular state's bounding box, which lie outside the state (verified point by point; not a visual defect). One `heading.duplicate` on the History tiles — two statistics both read 100% and the heuristic treats short bold lines as titles. Both are proposed as rule refinements to Claude 2 in #65 rather than worked around in the UI. 10 `clip.truncated` advisories remain on the command bar at 720 px.
+
+Checks: calibration precision 1 / recall 1 / 12 of 12 localised, 21 rule tests pass; `npm test` 1228/1229 (the one failure is the recorded `2e781a1342` `credential-url` fixture); `node tools/audit-m16.js` no errors, defects or overflow. Before/after captures at 1920×1080 and 2560×1440 are in `docs/VISUAL-CHANGELOG.md`.
+
 ## Dec 7 visual intelligence pass (base `a3e304c`)
 
 Measured with Claude 2's deterministic audit (`30e6d14`, `tools/qa/visual-audit.js`) against this tree as `--root`: calibration still scores precision 1, recall 1, 12/12 localised, 0 false positives; the game run covers 11 scenarios × 4 views (initial, end of page, 200 % zoom, 200 % text), 44/44 views, 0 page errors. Findings went from 192 (35 high, 16 medium) to 152 (3 high, 10 medium); every remaining high/medium is one class explained below.
