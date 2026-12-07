@@ -15,3 +15,11 @@ test("the duplicate-command check can fail", () => {
   const found = branches(sample); // the same function the real check uses, so the two cannot drift apart
   assert.deepEqual(found.filter((c, i) => found.indexOf(c) !== i), ["a"]);
 });
+
+// CodeQL js/identity-replacement found three no-op replacements in shipped code (src/almanac.js, src/office.js): a replace whose result can never differ from its input hides a mistake (usually a forgotten capital letter).
+test("no source file replaces a literal phrase with itself", () => {
+  const fs2 = require("node:fs"), path2 = require("node:path"), dir = path2.join(__dirname, "..", "src"), IDENT = /\.replace\(\/\^?([A-Za-z’' :,.-]{2,})\/[a-z]*,\s*(["'`])\1\2\)/g, hits = [];
+  for (const f of fs2.readdirSync(dir).filter(x => x.endsWith(".js"))) for (const m of fs2.readFileSync(path2.join(dir, f), "utf8").matchAll(IDENT)) hits.push(f + ": " + m[0]);
+  assert.deepEqual(hits, []);
+  const probe = 'x.replace(/^you /,"you ").replace(/ objects: /," objects: ")'; assert.equal([...probe.matchAll(IDENT)].length, 2, "the pattern can fail: it finds both no-ops in the old code");
+});

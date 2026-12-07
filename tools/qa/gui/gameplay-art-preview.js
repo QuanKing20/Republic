@@ -96,13 +96,24 @@ const widths=viewProfile==="mobile"?[420]:[1440,420];
     if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(paintCount,1,"missing painted scene");
     if(paintCount)await header.locator("img.scene-paint.is-ready").evaluate(i=>i.decode());
     const d=await header.evaluate(e=>{
-     const r=e.getBoundingClientRect(),badge=document.querySelector(".office-desk .office-count");
-     return {role:+e.dataset.office,attention:officeWork().total,displayedAttention:badge?Number(badge.textContent):null,
+     const r=e.getBoundingClientRect(), work=officeWork();
+     const decision=document.querySelector('section[aria-label="Decisions awaiting you"] .office-count');
+     const watch=document.querySelector(".office-watch .office-count");
+     const executive=document.querySelector(".office-decide");
+     const nominationOrVacancy=executive?.querySelector('button[onclick^="xNom("],button[onclick^="officeNameHead("],button[onclick^="officeCourtNom("]');
+     const executiveControls=executive?(nominationOrVacancy?1:executive.querySelectorAll('button[onclick^="xOrder("]').length):null;
+     const inboxCount=work.total-(executive?work.inbox.filter(i=>i.sub==="cab").length:0);
+     const count=el=>el?Number(el.textContent):null;
+     return {role:+e.dataset.office,attention:inboxCount,displayedAttention:count(decision),
+      chamberCount:count(watch),movingBills:watch?G.bills.filter(b=>b.ch===pch()&&["committee","calendar","floor"].includes(b.st)).length:null,
+      executiveCount:count(executive?.querySelector(".office-count")),executiveControls,
       bounds:{left:r.left,right:r.right},view:innerWidth,sceneKey:officeSceneKey(G.off),
       painted:e.querySelector(".scene-paint.is-ready")?.dataset.scene||null,bodyOverflow:document.documentElement.scrollWidth-innerWidth};
     });
     assert.equal(d.role,office);
-    assert.equal(d.displayedAttention,d.attention||null,"Desk count must match live decisions");
+    assert.equal(d.displayedAttention,d.attention||null,"Inbox count must match live decisions");
+    assert.equal(d.chamberCount,d.movingBills,"Chamber count must match active bills");
+    assert.equal(d.executiveCount,d.executiveControls,"Executive count must match signature or nomination decisions");
     assert.equal(await header.getByText(/\b\d+ waiting\b/).count(),0,"Identity must not repeat the desk count");
     if(paintCount)assert.equal(d.painted,d.sceneKey,"Office should paint the current role's scene");
     assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1&&d.bodyOverflow<=1,JSON.stringify(d));

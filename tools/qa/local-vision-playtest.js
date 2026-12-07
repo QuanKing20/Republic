@@ -79,7 +79,7 @@ function choiceProtocol(controls, observationControls,focused=false,allowDone=tr
  for(const c of controls){
   const full=byId.get(c.id);
   if(!full||full.obstructed)continue;
-  const choices=[add("click:"+c.id,"click",c.id)];if(!focused)choices.push(add("hover:"+c.id,"hover",c.id));
+  const choices=focused&&full.field&&controlSupports(full,"fill")?[]:[add("click:"+c.id,"click",c.id)];if(!focused)choices.push(add("hover:"+c.id,"hover",c.id));
   if(controlSupports(full,"fill"))choices.push(add("fill:"+c.id,"fill",c.id,"",true));
   if(controlSupports(full,"select"))for(let i=0;i<(c.options||[]).length;i++){
    const opt=full.options?.[i];
@@ -237,7 +237,7 @@ function targetedPlan(obs,controls,history){
  const legislator=["State Representative","State legislator","State Senator","U.S. Representative","U.S. Senator"].includes(obs.career.office);
  if(legislator&&slots>0&&obs.outcomes?.playerBills===0){
   if(current==="Draft"){
-   const next=controls.find(c=>c.handler==="dfAccept")||controls.find(c=>c.handler==="dfReview"&&!tried("dfReview"));
+   const next=controls.find(c=>c.handler==="dfAccept"||(c.handler==="intro"&&/^File this bill$/i.test(c.name)))||controls.find(c=>c.handler==="dfReview"&&!tried("dfReview"));
    if(next)return act([next],"file-draft");
    const blank=controls.filter(c=>c.field&&!c.value?.trim());
    if(blank.length)return act(blank,"write-draft");
@@ -338,7 +338,7 @@ async function observe(page){
    const hit=centerVisible?document.elementFromPoint(centerX,centerY):null;
    const obstructed=!!hit&&!e.contains(hit)&&!hit.contains(e);
    const name=(e.getAttribute("aria-label")||e.innerText||e.textContent||e.getAttribute("title")||e.getAttribute("placeholder")||e.getAttribute("name")||e.id||"").trim().replace(/\s+/g," ").slice(0,180);
-   const handler=(e.getAttribute("onclick")||"").match(/^\s*(sxDo|inboxAct|cdAsk|cdFile|cdCancel|cdSel|balDrive|fund|nq|outreach|prepDebate|appear|fieldBuy|openPro|platToggle|platSet|tab|dfAccept|dfReview|an|focusBill|talk|cvAct|offerAm|rally)\b/)?.[1]||null;
+   const handler=(e.getAttribute("onclick")||"").match(/^\s*(sxDo|inboxAct|cdAsk|cdFile|cdCancel|cdSel|balDrive|fund|nq|outreach|prepDebate|appear|fieldBuy|openPro|platToggle|platSet|tab|dfAccept|dfReview|intro|an|focusBill|talk|cvAct|offerAm|rally)\b/)?.[1]||null;
    const field=e.id==="ttl"?"bill title":e.id==="tx"?"bill text":null;
    return {e,id:i+1,tag,name,handler,field,obstructed,availability:e.dataset.availability||null,type:e.getAttribute("type"),value:typeof e.value==="string"?e.value.slice(0,800):undefined,checked:typeof e.checked==="boolean"?e.checked:undefined,selected:e.getAttribute("aria-selected")||e.getAttribute("aria-pressed")||(e.classList.contains("on")?"on":null),visible:b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth,options:tag==="select"?[...e.options].slice(0,40).map(o=>({value:o.value,label:o.text})):undefined};
   });
@@ -691,6 +691,9 @@ function selfTest(){
  assert.equal(targetedPlan(fresh,[{tag:"input",field:"bill title",value:""}],[]).phase,"write-draft");
  assert.equal(targetedPlan(fresh,[{tag:"button",handler:"an"}],[]).phase,"analyze-draft");
  assert.equal(targetedPlan(fresh,[{tag:"button",handler:"dfAccept"}],[]).phase,"file-draft");
+ assert.equal(targetedPlan(fresh,[{tag:"button",handler:"intro",name:"File this bill"}],[]).phase,"file-draft");
+ const field={id:1,tag:"input",type:"text",field:"bill title"};
+ assert.deepEqual([...choiceProtocol([field],[field],true).map.keys()],["fill:1"]);
  assert.equal(targetedPlan({...fresh,screen:"Legislature",outcomes:{playerBills:1,activeBills:1}},[{tag:"button",handler:"talk"}],[]).phase,"advance-bill");
  assert.equal(targetedPlan({...fresh,outcomes:{playerBills:1,policiesReviewed:1}},[{tag:"button",handler:"tab",name:"Laws"}],[]).phase,"review-policy");
  const expected="a".repeat(40);

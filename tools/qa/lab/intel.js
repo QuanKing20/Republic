@@ -239,7 +239,7 @@ class Brain {
     let pick = opts.find(o => o.startsWith("fix:")) || (opts.includes("ask") ? "ask" : null) || (opts.includes("trade") ? "trade" : null) || (opts.includes("thanks") ? "thanks" : null) || (opts.includes("leave") ? "leave" : null);
     if (!pick) { b.call("cvclose", "G.cv=null"); this.blocked["t" + t.id] = this.q; return 0; }
     const before = b.call("intel.deals", "G.dl.filter(d=>d.st=='open').length") || 0;
-    b.act("meet:" + pick.split(":")[0], `cvAct(${j(pick)})`);
+    b.act("meet:" + pick.split(":")[0], "cvAct(__qaData)", pick);
     const after = b.call("intel.deals", "G.dl.filter(d=>d.st=='open').length") || 0;
     b.m.intel = Object.assign(b.m.intel || {}, { meetings: ((b.m.intel && b.m.intel.meetings) || 0) + 1 });
     if (after > before) b.m.intel.deals = (b.m.intel.deals || 0) + (after - before);
