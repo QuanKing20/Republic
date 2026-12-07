@@ -13,20 +13,23 @@ const sha = t => crypto.createHash("sha256").update(t).digest("hex");
 function planDigest(plan) { return sha(JSON.stringify(plan.shards.map(s => ({ i: s.index, f: s.files })).sort((a, b) => a.i - b.i))); }
 const git = (...a) => { try { return cp.execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return ""; } };
 
-/** run `files` (names inside tests/) with the Node test runner and return the manifest body */
-async function runFiles(files, par) {
-  const { run } = require("node:test"), abs = files.map(f => path.join(ROOT, "tests", f)), byAbs = new Map(abs.map((a, i) => [path.resolve(a), files[i]]));
-  const rec = new Map(files.map(f => [f, { file: f, cases: [], first: null, last: null, crashed: false }])), t0 = Date.now(), now = () => Date.now() - t0;
-  const stream = run({ files: abs, concurrency: par });
+/** run `files` (names inside tests/) with the Node test runner, at most `par` files at a time (one process per file, as `node --test` does), and return the per-file records.
+ *  Each file gets its own runner so (a) every case is attributed to the right file, (b) a file's wall time is real (events of a file arrive in a burst when its process ends, so event times say nothing). */
+async function runOne(f, dir) {
+  const { run } = require("node:test"), abs = path.join(dir, f), r = { file: f, cases: [], crashed: false, wallMs: 0, sumMs: 0 }, t0 = Date.now();
+  const stream = run({ files: [abs], concurrency: 1 });
   const note = (d, status) => {
-    const f = d.file && byAbs.get(path.resolve(d.file)); if (!f) return; const r = rec.get(f), t = now(); r.first = r.first === null ? t : r.first; r.last = t;
-    if (status === "start") return;
-    if (d.nesting === 0 && path.resolve(d.name) === path.resolve(d.file)) { if (status === "fail") r.crashed = true; return; } // the file itself failed to load or exited non-zero
+    if (d.nesting === 0 && path.resolve(d.name) === abs) { if (status === "fail") r.crashed = true; return; } // the file itself failed to load or exited non-zero
     r.cases.push({ file: f, name: d.name, nesting: d.nesting, type: (d.details && d.details.type) || "test", status: d.skip ? "skipped" : d.todo ? "todo" : status, ms: Math.round((d.details && d.details.duration_ms) || 0) });
   };
-  stream.on("test:start", d => note(d, "start")); stream.on("test:pass", d => note(d, "pass")); stream.on("test:fail", d => note(d, "fail"));
+  stream.on("test:pass", d => note(d, "pass")); stream.on("test:fail", d => note(d, "fail")); stream.on("error", () => { r.crashed = true; });
   stream.resume(); await new Promise(res => stream.on("close", res).on("end", res));
-  return files.map(f => { const r = rec.get(f); const real = r.cases.filter(c => c.type !== "suite"); return { file: f, crashed: r.crashed, wallMs: r.first === null ? 0 : r.last - r.first, sumMs: real.reduce((a, c) => a + c.ms, 0), cases: r.cases }; });
+  r.wallMs = Date.now() - t0; r.sumMs = r.cases.filter(c => c.type !== "suite").reduce((a, c) => a + c.ms, 0); return r;
+}
+async function runFiles(files, par, dir = path.join(ROOT, "tests")) {
+  const out = new Array(files.length); let next = 0;
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(par, files.length)) }, async () => { for (;;) { const i = next++; if (i >= files.length) return; out[i] = await runOne(files[i], dir); } }));
+  return out;
 }
 function summarize(files) {
   const all = files.flatMap(f => f.cases).filter(c => c.type !== "suite");
@@ -38,7 +41,7 @@ async function main() {
   const of = +opt.of || 1, shard = +opt.shard || 1; if (!(of >= 1 && shard >= 1 && shard <= of)) { console.error("usage: run-shard.js --shard=K --of=N [--par=P] [--out=FILE]"); process.exit(2); }
   const plan = S.plan(of), mine = opt.files ? String(opt.files).split(",") : plan.shards.find(s => s.index === shard).files;
   const par = +opt.par || Math.max(1, Math.min(3, (os.availableParallelism ? os.availableParallelism() : 4) - 1)), started = new Date().toISOString(), t0 = Date.now();
-  const files = await runFiles(mine, par), wallMs = Date.now() - t0, tot = summarize(files);
+  const files = await runFiles(mine, par, opt.dir ? path.resolve(String(opt.dir)) : undefined), wallMs = Date.now() - t0, tot = summarize(files);
   const manifest = { schema: 2, kind: "shard-manifest", commit: git("rev-parse", "HEAD"), tree: git("rev-parse", "HEAD^{tree}"), dirty: git("status", "--porcelain", "--", "tests", "tools/ci", "src").length > 0, node: process.version, of, shard, par, planDigest: planDigest(plan),
     timesDigest: sha(fs.readFileSync(path.join(__dirname, "test-times.json"), "utf8")), run: { id: process.env.GITHUB_RUN_ID || null, attempt: process.env.GITHUB_RUN_ATTEMPT || null }, started, wallMs, files, totals: tot };
   const out = opt.out || path.join(ROOT, "qa-report", `shard-${shard}-of-${of}.json`); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(manifest));

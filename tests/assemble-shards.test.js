@@ -102,3 +102,12 @@ test("run-shard writes a manifest of what really ran and exits non-zero when a c
   assert.equal(m.schema, 2); assert.equal(m.totals.cases, 8); assert.equal(m.totals.fail, 0); assert.deepEqual(m.files.map(f => f.file).sort(), ["ci-shard.test.js", "integration-shards.test.js"]); assert.match(m.commit, /^[0-9a-f]{40}$/); assert.match(m.planDigest, /^[0-9a-f]{64}$/);
   fs.rmSync(d, { recursive: true, force: true });
 });
+
+test("run-shard marks a file that cannot load as crashed and a failing case as failed (exit 1), and the manifest is still written", () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "rs2-")), td = path.join(d, "t"), out = path.join(d, "m.json"); fs.mkdirSync(td);
+  fs.writeFileSync(path.join(td, "a-crash.test.js"), 'throw new Error("boom")'); fs.writeFileSync(path.join(td, "b-fail.test.js"), 'require("node:test").test("f",()=>{throw Error("x")})'); fs.writeFileSync(path.join(td, "c-ok.test.js"), 'require("node:test").test("g",()=>{})');
+  const r = cp.spawnSync(process.execPath, ["tools/ci/run-shard.js", "--shard=1", "--of=1", "--dir=" + td, "--files=a-crash.test.js,b-fail.test.js,c-ok.test.js", "--out=" + out], { cwd: path.join(__dirname, ".."), encoding: "utf8", env: Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith("NODE_TEST"))) });
+  assert.equal(r.status, 1); const m = JSON.parse(fs.readFileSync(out, "utf8")), by = Object.fromEntries(m.files.map(f => [f.file, f]));
+  assert.equal(by["a-crash.test.js"].crashed, true); assert.equal(by["b-fail.test.js"].cases[0].status, "fail"); assert.equal(by["c-ok.test.js"].cases[0].status, "pass"); assert.equal(m.totals.crashedFiles, 1); assert.equal(m.totals.fail, 1);
+  fs.rmSync(d, { recursive: true, force: true });
+});
