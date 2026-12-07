@@ -12,3 +12,5 @@ function autoTitle(txt){let t=String(txt||"").split(/[;\n]|\.(?!\d)/)[0].replace
  const tc=w=>w.trim().split(" ").map(x=>x[0].toUpperCase()+x.slice(1)).join(" "),c=t.match(/^(?:create|establish|enact|adopt|impose|set up|set)\s+(?:a|an|the)?\s*([a-z][a-z -]{2,28}?)(?:\s+(?:of|at|by|to|on|for|from|over|under|with|in)\b.*)?$/i),sp=t.match(/^(?:spend|invest|allocate|appropriate)\b.*?\b(?:on|for|in)\s+(?:the\s+)?([a-z][a-z -]{2,28})$/i);
  if(c||sp)return(c?tc(c[1])+" Act":tc(sp[1])+" Funding Act");
  if(t.length>56){t=t.slice(0,56);const i=t.lastIndexOf(" ");if(i>24)t=t.slice(0,i);t=t.replace(/[\s,:–-]+$/,"")}return t[0].toUpperCase()+t.slice(1)}
+/** "1 quarter", "3 quarters" (STYLE: no "(s)" after a count; util.js cnt() does the same for other nouns) */
+const qCount=n=>`${n} ${n==1?"quarter":"quarters"}`;
