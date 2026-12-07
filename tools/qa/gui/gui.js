@@ -11,6 +11,9 @@ const CFG = { st: "OH", pt: "D", sd: 42, nm: "GUI Tester", ix: -40, start: "offi
 const BAD = /\bundefined\b|\bNaN\b|\[object|\bInfinity\b|\{\{|\bnull\b|\bYes\b vote|vote yes\b|vote no\b/;
 
 // ---------------------------------------------------------------------------------------------- in-page audit (runs in the browser)
+// lazily loaded pictures (loading="lazy") are not "broken" just because the browser has not fetched them yet: load them, wait for the result, and only then judge
+const SETTLE_IMAGES = `Promise.all([...document.images].filter(i => !i.complete).map(i => new Promise(r => { i.loading = "eager"; i.addEventListener("load", r); i.addEventListener("error", r); setTimeout(r, 3000); })))`;
+const settleImages = page => page.evaluate(SETTLE_IMAGES).catch(() => {});
 const PAGE_AUDIT = `(() => {
   const out = [], W = innerWidth, H = innerHeight, vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); if (!(r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0.05)) return false; try { if (e.checkVisibility && !e.checkVisibility({ contentVisibilityAuto: true, opacityProperty: true, visibilityProperty: true })) return false } catch (x) { } return !e.closest("details:not([open]) > :not(summary)") };
   const sel = e => { if (e.id) return "#" + e.id; let s = e.tagName.toLowerCase(); const c = (typeof e.className === "string" ? e.className : "").trim().split(/\\s+/).filter(x => x && !/^(on|fx|sel|nw)$/.test(x)).slice(0, 2); if (c.length) s += "." + c.join("."); const p = e.parentElement; if (p && p !== document.body) { const pc = (typeof p.className === "string" ? p.className : "").trim().split(/\\s+/)[0]; s = (pc ? p.tagName.toLowerCase() + "." + pc : p.tagName.toLowerCase()) + " > " + s } return s };
@@ -131,7 +134,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
     page.on("requestfailed", r => { const u = r.url(); if (!/^data:/.test(u)) errs.push("request failed: " + u.slice(-80)); });
     page.on("response", r => { if (r.status() >= 400) errs.push("HTTP " + r.status() + " " + r.url().slice(-80)); });
     const flush = async (tab, extra) => { while (errs.length) { const m = errs.shift(); await record(page, "gui.console", { sev: /page error/.test(m) ? "high" : "medium", msg: m, text: "" }, { w, tab, extra }); } };
-    const audit = async (tab, extra) => { for (const d of await page.evaluate(PAGE_AUDIT).catch(e => [{ check: "gui.runner", sev: "info", msg: "audit failed: " + e.message, sel: "" }])) await record(page, d.check, d, { w, tab, extra }); for (const m of await page.evaluate(STATE_AUDIT).catch(() => [])) await record(page, "gui.misleading", { sev: "high", msg: m, sel: ".chips" }, { w, tab, extra }); await flush(tab, extra); };
+    const audit = async (tab, extra) => { await settleImages(page); for (const d of await page.evaluate(PAGE_AUDIT).catch(e => [{ check: "gui.runner", sev: "info", msg: "audit failed: " + e.message, sel: "" }])) await record(page, d.check, d, { w, tab, extra }); for (const m of await page.evaluate(STATE_AUDIT).catch(() => [])) await record(page, "gui.misleading", { sev: "high", msg: m, sel: ".chips" }, { w, tab, extra }); await flush(tab, extra); };
     try {
       await page.goto(URL); await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" }); await page.waitForTimeout(350); await flush("menu"); await audit("Main menu");
       // the real new-career wizard once per size (what a first-time player does)
@@ -304,7 +307,7 @@ async function dialogs(page, w, record, flush, cov) {
     if (still) { await record(page, "gui.dialog", { sev: "high", msg: "Escape does not close the dialog", sel: "aside.drawer" }, { w, tab: name }); await page.evaluate(() => closeDw()).catch(() => { }); }
     await flush(name);
   };
-  const audit = async (page, tab, w, record) => { for (const d of await page.evaluate(PAGE_AUDIT).catch(() => [])) if (!["gui.clipped", "gui.truncated"].includes(d.check)) await record(page, d.check, d, { w, tab }); };
+  const audit = async (page, tab, w, record) => { await settleImages(page); for (const d of await page.evaluate(PAGE_AUDIT).catch(() => [])) if (!["gui.clipped", "gui.truncated"].includes(d.check)) await record(page, d.check, d, { w, tab }); };
   await page.evaluate(() => { tab = "Office"; PRO = null; HLP = 0; MNU = 0; render(); }); 
   await open("Guide dialog", "openGuide()");
   await open("Save and load dialog", "MNU=1;PRO=null;HLP=0;render()");

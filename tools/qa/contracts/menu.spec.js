@@ -22,7 +22,7 @@ test("[CR-400] menu: a fresh start offers exactly New career, Load career, Setti
   await page.getByRole("button", { name: /← Menu/ }).click(); expect((await where(page)).v).toBe("main");
 });
 test("[CR-401] menu: with nothing saved the Load screen says every slot is empty and offers no Load button that works @semantic", async ({ app }, info) => {
-  const c = await fresh(app), page = app.page; await page.getByRole("button", { name: /Load career/ }).click(); await shot(info, page, "load-empty");
+  const c = await fresh(app), page = app.page; await page.getByRole("button", { name: /Load career/ }).click(); test.exec("menu:load-career"); await shot(info, page, "load-empty");
   const r = await page.evaluate(() => ({ empties: [...document.querySelectorAll(".slotc")].filter(s => /Empty/.test(s.innerText)).length, cards: document.querySelectorAll(".slotc").length, loads: [...document.querySelectorAll("button")].filter(b => b.innerText.trim() === "Load").map(b => b.disabled) }));
   expect(r.cards, "slot cards").toBe(4); expect(r.empties, "cards that say Empty").toBe(4); expect(r.loads.every(Boolean), "Load buttons all disabled").toBe(true);
 });
