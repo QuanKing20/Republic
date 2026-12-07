@@ -16,12 +16,15 @@ test("a supply shock raises inflation 0.9–2.5 points at its peak, lowers outpu
   assert.ok(m(dus) >= 0.8, `unemployment rises with the shock: +${m(dus).toFixed(2)} points`);
   assert.ok(m(dys) <= -1, `real output falls: ${m(dys).toFixed(2)}%`);
 });
-test("quarters of falling real output are 9–17% of quarters over three 28-year careers (history about 13%)", () => {
+// Sample size: the share of falling quarters differs a lot between single 26-year careers (5% to 30% on these seeds, standard deviation about 8 points), so three careers
+// made this check depend on which seeds an unrelated change (a different retirement draw) happened to land on. Eight careers put the standard error near 3 points; the range
+// is kept around the historical 13% with that error allowed for.
+test("quarters of falling real output are 8–19% of quarters over eight 28-year careers (history about 13%)", () => {
   let neg = 0, tot = 0;
-  for (const [st, pt, sd] of [["OH", "D", 611], ["TX", "R", 612], ["CA", "D", 613]]) {
+  for (const [st, pt, sd] of [["OH", "D", 611], ["TX", "R", 612], ["CA", "D", 613], ["NY", "R", 614], ["FL", "D", 615], ["WA", "R", 616], ["GA", "D", 617], ["MI", "R", 618]]) {
     const g = newGame(st, pt, sd); g.run("render=function(){}");
     for (let q = 0; q < 112; q++) { tick(g, 1); if (q >= 8) { tot++; if (g.run("G.n.gg") < 0) neg++; } }
   }
   const share = 100 * neg / tot;
-  assert.ok(share >= 9 && share <= 17, `share of quarters with falling output ${share.toFixed(1)}% (${neg} of ${tot})`);
+  assert.ok(share >= 8 && share <= 19, `share of quarters with falling output ${share.toFixed(1)}% (${neg} of ${tot})`);
 });
