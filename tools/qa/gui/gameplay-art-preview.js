@@ -16,10 +16,15 @@ async function portraitProof(page,screenshot,selector){
  assert.ok(ready.every(r=>r.decoded&&/^assets\/portraits\/[A-Za-z0-9_-]+\.webp$/.test(r.src)),"Visible portrait did not decode");
  return {screenshot,portraits:ready};
 }
+const viewProfile=process.env.REPUBLIC_VIEW_PROFILE||"all";
+if(!["all","desktop","mobile"].includes(viewProfile))throw Error("Unknown REPUBLIC_VIEW_PROFILE: "+viewProfile);
+// Keep the narrow desktop-context pass for shared reflow assertions pending
+// finer-grained accessibility coverage. Do not misclassify it as phone-only.
+const widths=viewProfile==="mobile"?[420]:[1440,420];
 (async()=>{
  fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,args:["--no-sandbox"]}),report=[],proof=[];
  try{
-  for(const width of [1440,420]){
+  for(const width of widths){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(url);await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
    // Actual title, settings and archive paths at both viewport widths.
@@ -401,5 +406,7 @@ async function portraitProof(page,screenshot,selector){
   }
  }finally{await browser.close()}
  fs.writeFileSync(path.join(out,"portrait-raster-proof.json"),JSON.stringify(proof,null,2));
+ assert.ok(widths.every(w=>report.some(r=>r.width===w&&r.case==="screen-atlas")),"Missing expected atlas viewport");
+ fs.writeFileSync(path.join(out,"viewport-profile.json"),JSON.stringify({profile:viewProfile,widths,narrowDesktopReflowRetained:viewProfile!=="mobile"},null,2));
  fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("Gameplay art verification:",JSON.stringify(report));
 })().catch(e=>{console.error(e);process.exitCode=1});
