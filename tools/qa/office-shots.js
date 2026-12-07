@@ -125,9 +125,10 @@ async function measure(p) {
     await p.close();
   }
   const report = { tag: TAG, viewportProfile: VIEW_PROFILE, selectedViews: VIEWS.map(([name])=>name), seed: SEED, ideology: IDEOLOGY, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
-  fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
   const expected = ROLES.filter(r=>!ONLY||r.id===ONLY).length * VIEWS.length;
   if (!expected || captures.length !== expected) errors.push(`Capture coverage mismatch: ${captures.length}/${expected}`);
+  report.expectedCaptures=expected;
+  fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
   const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar || c.portraitDefect || c.actionDefect);
   console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
   await b.close();
