@@ -258,7 +258,7 @@ def main():
     if run_id := evidence["scheduledBridge"].get("runId"):
         lines[-1] += f" ([run {run_id}](https://github.com/{REPO}/actions/runs/{run_id}))"
     if trigger := evidence.get("triggeredBridge"):
-        lines.append(f"- Exact triggering bridge attempt: {trigger[\'state\']}")
+        lines.append(f"- Exact triggering bridge attempt: {trigger['state']}")
     lines.extend(["", "| Source | Retrieval | Freshness |", "| --- | --- | --- |"])
     lines.extend(f"| {name} | {row['retrieval']} | {row.get('freshness', 'unknown')} |"
                  for name, row in evidence["sources"].items())
