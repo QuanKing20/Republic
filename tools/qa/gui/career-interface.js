@@ -14,7 +14,7 @@ async function shot(name){await page.screenshot({path:path.join(out,name+".png")
 async function stories(){await nav("Stories");const active=(await read()).campaign;for(let i=0;i<(active?2:4);i++){if(active&&(await read()).slots<=2)break;const opts=await page.locator('.case .dec button[onclick^="sxDo("]:not([disabled])').evaluateAll(es=>es.map(e=>({handler:e.getAttribute("onclick"),name:e.textContent})));let chosen=null;for(const k of PRI){chosen=opts.find(o=>o.handler.endsWith(",'"+k+"')"));if(chosen)break}if(!chosen)break;await handler(chosen.handler,"story: "+chosen.name,false);await overlays()}}
 async function advance(){const before=await read();await handler("nq(1)","advance quarter",false);await overlays();const after=await read();assert.ok(after.q>before.q,"quarter did not advance");report.quarters.push(after);save()}
 try{await page.goto(url);await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:8,nm:"Jordan Ellis",ix:-40,start:"citizen",pri:["edu","hlt"],se:"comp"});render()});await overlays();await shot("01-citizen");
-for(let i=0;i<20&&(await read()).office<0;i++){
+for(let i=0;i<40&&(await read()).office<0;i++){
  await stories();await nav("Elections");let st=await read();
  if(!st.campaign&&st.available&&st.file){await handler("cdSel('seat')");for(let j=0;j<3;j++){st=await read();if(st.legal||st.slots<1)break;if(!await handler("balDrive('seat')","collect signatures"))break}
  st=await read();if(st.legal){if(await handler("cdAsk('seat')","review candidacy"))await handler("cdFile('seat')","file candidacy",false);await overlays()}}

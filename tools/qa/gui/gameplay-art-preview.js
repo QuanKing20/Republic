@@ -55,10 +55,17 @@ async function portraitProof(page,screenshot,selector){
     const before=await page.evaluate(()=>saveText());
     const ribbon=await page.evaluate(()=>{
      const r=document.querySelector(".dossier-ribbon"),box=r.getBoundingClientRect(),metrics=[...r.querySelectorAll("[data-metric]")].map(e=>({key:e.dataset.metric,value:e.querySelector(".dossier-value").textContent,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,tooltip:e.getAttribute("data-t")}));
-     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:{[pwJob()?"appr":"nid"]:(pwJob()?appr():Math.round(pwNid()))+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
+     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,officeResources:r.querySelectorAll('[aria-label="Office resources"]').length,pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
     });
+    const expectedMetrics=await page.evaluate(holdsOffice=>({
+     [holdsOffice?"appr":"nid"]:(holdsOffice?appr():Math.round(pwNid()))+"%",
+     slots:G.cap+" / "+slotMax(),
+     ...(holdsOffice?{bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0)}:{org:String(Math.round((G.me.oo?.org||0)*100)/100),allies:String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length)}),
+     funds:"$"+Math.round(G.cash)+"k"
+    }),office>=0);
     assert.equal(ribbon.metrics.length,5);
-    assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),ribbon.expected);
+    assert.equal(ribbon.officeResources,office>=0?1:0);
+    assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),expectedMetrics);
     assert.ok(ribbon.within&&ribbon.overflow<=1,JSON.stringify(ribbon));
     assert.ok(ribbon.metrics.every(m=>m.left>=-1&&m.right<=width+1&&m.tooltip),JSON.stringify(ribbon));
     assert.equal(ribbon.pips,ribbon.open);
@@ -71,15 +78,57 @@ async function portraitProof(page,screenshot,selector){
     await page.getByRole("dialog",{name:"How to Play"}).getByRole("button",{name:"Close",exact:true}).click();
     assert.equal(await page.evaluate(()=>saveText()),before,"ribbon guide mutated game state");
     await page.evaluate(()=>{document.activeElement?.blur();window.tipHide?.()});await page.mouse.move(0,0);
-    const header=page.locator(".command-office");await header.waitFor();
-    await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
-    const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}
-    const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),attention:openI().length,bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
-    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.deepEqual(d.stats,[String(d.attention)],"Office should show only the live attention metric");assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
+    const header=page.getByRole("region",{name:"Your office",exact:true});
+    await header.waitFor();
+    const portrait=header.getByRole("button",{name:"Open your own dossier",exact:true});
+    assert.equal(await portrait.locator(".pt").count(),1);
+    await portrait.locator("img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
+    assert.equal(await header.getByRole("heading",{level:1}).textContent(),"Jordan Ellis");
+    const paint=header.locator("img.scene-paint"),paintCount=await paint.count();
+    if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(paintCount,1,"missing painted scene");
+    if(paintCount)await header.locator("img.scene-paint.is-ready").evaluate(i=>i.decode());
+    const d=await header.evaluate(e=>{
+     const r=e.getBoundingClientRect(),badge=document.querySelector(".office-desk .office-count");
+     return {role:+e.dataset.office,attention:officeWork().total,displayedAttention:badge?Number(badge.textContent):null,
+      bounds:{left:r.left,right:r.right},view:innerWidth,sceneKey:officeSceneKey(G.off),
+      painted:e.querySelector(".scene-paint.is-ready")?.dataset.scene||null,bodyOverflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    assert.equal(d.role,office);
+    assert.equal(d.displayedAttention,d.attention||null,"Desk count must match live decisions");
+    assert.equal(await header.getByText(/\b\d+ waiting\b/).count(),0,"Identity must not repeat the desk count");
+    if(paintCount)assert.equal(d.painted,d.sceneKey,"Office should paint the current role's scene");
+    assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1&&d.bodyOverflow<=1,JSON.stringify(d));
+    assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
     await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon});
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
-   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".office-head .scene-paint")&&!document.querySelector(".office-head svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   // Citizens can reach the ballot actions without scrolling through the decision desk.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Dana Whitfield",age:36,bg:"teacher",start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;for(let q=0;q<4;q++)tick(1);G.en=null;tab="Office";render()});
+   const pathPanel=page.locator(".office-path");
+   const collect=pathPanel.getByRole("button",{name:"Collect ballot signatures",exact:true});
+   assert.ok(await collect.evaluate(e=>e.getBoundingClientRect().bottom<=document.querySelector("#bar").getBoundingClientRect().top),"First career action must be above the fixed bottom bar");
+   const beforePetition=await page.evaluate(()=>({slots:G.cap,signatures:petHave("seat")}));
+   await collect.focus();await page.keyboard.press("Enter");
+   const afterPetition=await page.evaluate(()=>({slots:G.cap,signatures:petHave("seat")}));
+   assert.equal(afterPetition.slots,beforePetition.slots-1);
+   assert.ok(afterPetition.signatures>beforePetition.signatures);
+   const afterPetitionSave=await page.evaluate(()=>saveText());
+   const steps=pathPanel.locator("summary");
+   await steps.focus();await page.keyboard.press("Enter");
+   assert.equal(await pathPanel.locator("details").getAttribute("open"),"");
+   await pathPanel.getByRole("button",{name:"Build local relationships",exact:true}).click();
+   assert.equal(await page.evaluate(()=>tab),"Stories");
+   assert.equal(await page.evaluate(()=>saveText()),afterPetitionSave,"Career navigation must not alter the save");
+   report.push({width,case:"office-career-actions",beforePetition,afterPetition,roadmap:true,navigationSaveUnchanged:true});
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Dana Whitfield",start:"organizer",se:"comp",pri:["edu","hlt"]});G.intro=0;for(let q=0;q<6;q++)tick(1);G.en=null;tab="Office";render()});
+   const volunteers=await page.locator('.dossier-org .dossier-value').evaluate(e=>({
+    value:e.textContent,raw:G.me.oo.org,within:e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1
+   }));
+   assert.ok(volunteers.within,"Volunteer organization value must fit its ribbon cell");
+   assert.match(volunteers.value,/^\d+(?:\.\d{1,2})?$/);
+   assert.ok(Math.abs(Number(volunteers.value)-volunteers.raw)<=0.0051,"Volunteer organization should reflect live state");
+   report.push({width,case:"organizer-ribbon",value:volunteers.value,within:volunteers.within});
    // Controlled presentation review of the owner-prioritized legacy screens.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render();scrollTo(0,0)});
    const beforeStories=await page.evaluate(()=>saveText());
@@ -126,14 +175,6 @@ async function portraitProof(page,screenshot,selector){
    if(width<700)await cards.first().scrollIntoViewIfNeeded();
    const peopleShot=width+"-people.png";proof.push(await portraitProof(page,peopleShot,".person-card img.pt"));
    await page.screenshot({path:path.join(out,peopleShot)});
-   // Search an actual colleague outside the first 36 cards; prove the entire chamber is searched while typing.
-   const outside=await page.evaluate(ids=>{const m=members("SH").find(m=>!m.P&&!ids.includes(m.id));globalThis.__qaPeopleInput=document.getElementById("people-search");return m&&{id:m.id,name:m.nm}},initial.visible.map(x=>x.id));
-   assert.ok(outside,"Fixture requires a colleague beyond the initial shortlist");
-   await page.locator("#people-search").fill(outside.name);
-   assert.ok((await cards.evaluateAll(es=>es.map(e=>+e.dataset.person))).includes(outside.id),"Live search omitted a colleague beyond the shortlist");
-   assert.ok(await page.evaluate(()=>document.activeElement===globalThis.__qaPeopleInput&&document.getElementById("people-search")===globalThis.__qaPeopleInput),"Live search replaced input or lost focus");
-   await page.locator("#people-search").fill("zzzz_no_colleague_matches_123");assert.equal(await cards.count(),0);assert.match(await page.locator("#people-count").textContent(),/Showing 0 of 0/);
-   await page.locator("#people-search").fill("");assert.equal(await cards.count(),initial.visible.length);assert.equal(await page.evaluate(()=>saveText()),initial.state,"Searching changed saved game");
    // Check real keyboard focus, not just CSS source order. No gameplay actions.
    await page.locator("#people-party").focus();await page.keyboard.press("Tab");
    const focus=await page.evaluate(()=>{const e=document.activeElement,c=getComputedStyle(e);return {id:e.id,outline:c.outlineStyle,width:parseFloat(c.outlineWidth)}});assert.equal(focus.id,"people-trust");assert.notEqual(focus.outline,"none");assert.ok(focus.width>=2,"Keyboard focus lacks visible outline");

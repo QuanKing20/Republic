@@ -142,7 +142,9 @@ define({ id: "disp.header", heavy: true, system: "interface", sev: "high", title
     const T = txt(h.app), G = P.G;
     const m = re => { const x = T.match(re); return x ? x[1] : null; };
     // Missing metrics are defects too; no silent pass after a visual redesign.
-    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"};
+    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),funds:"$"+Math.round(G.cash)+"k"};
+    if(job||(G.bud||0)>0||(G.stf||0)>0){expected.bud="$"+Math.round(G.bud||0)+"k";expected.staff=String(G.stf||0)}
+    if(!job){expected.org=g.run("String(Math.round((G.me.oo?.org||0)*100)/100)");expected.allies=g.run("String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length)")}
     for(const [key,value] of Object.entries(expected)){
       const match=h.app.match(new RegExp('data-metric="'+key+'"[^>]*>[\\s\\S]*?class="dossier-value">([^<]*)<'));
       if(!match||match[1]!==value)R(key==="bud"?"budget":key,"dossier "+key+" shows "+(match?match[1]:"missing")+"; state says "+value);
