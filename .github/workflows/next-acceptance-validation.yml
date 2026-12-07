@@ -1,0 +1,47 @@
+name: next-acceptance-validation
+on:
+  push:
+    branches: [chatgpt/next-acceptance-validation]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: node --test tests/qa-data-binding.test.js tests/qa-natural-play.test.js tests/qa-advisor.test.js tests/qa-diag.test.js tests/executive-advisor.test.js tests/import-confirmation.test.js
+  native-storage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node tools/qa/lab/native-storage-benchmark.js --browser=${{ matrix.browser }}
+  desktop-office:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - run: node tools/qa/office-shots.js --tag=next-desktop --desktop-only --expect-revision="$GITHUB_SHA"
+      - run: node tools/qa/office-audit.js --tag=next-desktop
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: next-desktop-evidence
+          path: qa/screenshots/office/next-desktop/
+          retention-days: 7
