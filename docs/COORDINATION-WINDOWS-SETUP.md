@@ -2,7 +2,7 @@
 
 Everything here is **opt-in**. Nothing in the repository installs hooks, starts an AI session, writes to the shared registry or changes a workflow by itself. Each step says who does it and what it changes. Stop after any step; nothing later is needed to keep the game or the existing QA tools working.
 
-Tested on Linux with Node 22 and a real bare git remote. **Not run on Windows**: the code avoids Unix-only calls (`windowsHide`, argument arrays, no shell strings), and `%LOCALAPPDATA%` is the data folder, but nobody has yet run these steps on Windows. The first person to do it should report anything that differs (see "Verify" below).
+Tested on Linux with Node 22 and a real bare git remote, including a clone with `core.autocrlf=true` (Windows line endings in the working tree). Coordination files are pinned to LF by `.gitattributes`, and the code and tests accept CRLF anyway, so a default Git for Windows checkout behaves the same. **Not run on Windows**: the code avoids Unix-only calls (`windowsHide`, argument arrays, no shell strings), and `%LOCALAPPDATA%` is the data folder, but nobody has yet run these steps on Windows. The first person to do it should report anything that differs (see "Verify" below).
 
 ## 0. What you need
 
@@ -33,7 +33,7 @@ The pilot proves the infrastructure on **your** computer before anyone approves 
 node tools/coordination/acceptance.js --out=$env:TEMP\coord-acceptance.json
 ```
 
-Expected: twelve lines starting `PASS` (thirteen with the read-only remote probe), then `12 passed, 0 failed`, exit code 0 (`echo $LASTEXITCODE`). The checks are listed in [COORDINATION-ACCEPTANCE.md](COORDINATION-ACCEPTANCE.md). The JSON file records your Node and Git versions, the commit tested and a hash of each key file, so a second person can run the same command on the same commit and compare. Send that file's contents (no secrets are in it) to issue 65.
+Expected: thirteen lines starting `PASS` (fourteen with the read-only remote probe), then `13 passed, 0 failed`, exit code 0 (`echo $LASTEXITCODE`). The checks are listed in [COORDINATION-ACCEPTANCE.md](COORDINATION-ACCEPTANCE.md). The JSON file records your Node and Git versions, the commit tested and a hash of each key file, so a second person can run the same command on the same commit and compare. Send that file's contents (no secrets are in it) to issue 65.
 
 Also run the unit tests and the read-only commands:
 
@@ -43,7 +43,7 @@ node tools/coordination/cli.js validate
 node tools/coordination/cli.js status
 ```
 
-Expected: `# pass 76`, `# fail 0`; `validate` prints `"ok": true`; `status` prints `[local — NOT the shared registry]` and `release check (advisory, does not authorize a release)`. That label is correct: the file in the repository is only a **seed**.
+Expected: `# pass 85`, `# fail 0`; `validate` prints `"ok": true`; `status` prints `[local — NOT the shared registry]` and `release check (advisory, does not authorize a release)`. That label is correct: the file in the repository is only a **seed**.
 
 The pilot's one look at the real remote is a read-only `git ls-remote` (skip it with `--no-remote-probe`). Until the owner approves step 3 it reports that the registry branch is absent, which is the expected result.
 
@@ -94,15 +94,16 @@ Every write is one commit on `coordination/registry`. If two people write at onc
 
 This is the only step that changes a developer's own Claude Code configuration, so it is **never done for anyone else**. Each developer decides for themselves.
 
-1. Open the example: `tools\coordination\hooks\claude-settings.example.json`.
+1. Open the example: `tools\coordination\hooks\claude-settings.example.json`. Replace `C:\path\to\Republic-coord` in each command with the full path of the reviewed checkout from step 1. **The path must be absolute**: a relative `node tools/...` would run whichever repository Claude Code is opened in, so any repository you clone could supply the program a hook runs. `hooks.checkSettings` refuses relative paths.
 2. Copy its `hooks` block into **your own** project-local `.claude\settings.local.json` (create the file if it does not exist; if it already has `hooks`, merge the three events, do not replace yours). Claude Code keeps this file out of git.
 3. Restart Claude Code. At session start it prints one short context block; at "stop" and "waiting for input" it appends one line to a local file.
 
 What the hooks do and do not do:
 
-- `SessionStart` prints at most 1,200 bytes read from the **local cached copy** (no network) and appends a spool line.
+- `SessionStart` prints at most 1,200 bytes read from the **local cached copy** (no network) and appends a spool line. Task titles in it come from the shared registry, so they are reduced to plain words and the block says they are untrusted data, not instructions.
 - `Stop` and `Notification` append one sanitized line (event, time, a hash of the session id, a 160-character message at most). No transcript, no working folder, no prompts.
 - All three exit 0 and print nothing if anything goes wrong, so they cannot block or fail a session. Timeout 5 seconds.
+- Spool lines only record that a session was alive: they can delay a takeover, never extend a lease, claim, accept or attach evidence.
 - They never write to the shared registry, never call GitHub, never start a session.
 
 Spool lines reach the registry only when you run (by hand, or with step 7):

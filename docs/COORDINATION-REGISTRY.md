@@ -10,8 +10,12 @@ Setup for Windows, with every opt-in step separate, starting with a read-only pi
 2. **Workflow template hardened:** real workflow names (a test compares them with `.github/workflows`), actions pinned to the SHAs the repository already uses, no credential in any URL or command line (`CREDENTIAL_IN_URL` refuses it; a token reaches git as a host-scoped header in its environment), no default permissions and least permissions per job, no concurrency group, trusted code only.
 3. **Missed events:** a concurrency group can replace a queued run and silently drop events (GitHub's documented behaviour, not verifiable from the build environment). The design no longer depends on it: every run ends with `reconcile`, which re-reads GitHub for every open task and reports remaining `gaps`; it is idempotent and says when its call budget ran out.
 4. **Dashboard trust:** every report is exactly one of `fresh`, `stale`, `unavailable`, `unverified`, shown as a word; non-fresh reports never show a clean check.
-5. **Read-only pilot and acceptance runner** (`acceptance.js`, 12 checks plus one informational).
-6. **A real defect found by the acceptance runner:** processes on one computer share one private cache; git's own lock errors (`shallow.lock`, "shallow file has changed") were reported as `UNREACHABLE`. The earlier race tests gave each process its own cache, which hid it. Cache access now takes turns through a lock file (stale after 60 s), and those errors are classified `LOCKED` (retryable). Regression tests use one shared cache.
+5. **Read-only pilot and acceptance runner** (`acceptance.js`, 13 checks plus one informational).
+6. **Windows CRLF (Claude 2's independent run: 75 of 76 passed).** A test compared the workflow template with literal `\n` regexes and failed on a CRLF checkout. Tests now normalise line endings (`lf()`), coordination paths are pinned to LF in `.gitattributes`, hashes in the acceptance report are taken over LF-normalised text, the dashboard patch applies with `--ignore-whitespace`, and a test runs the parser, spool and settings checks on CRLF input. Verified in a clone with `core.autocrlf=true`.
+7. **Notification deduplication.** Two environments could both post the same notice. Posting now claims each notice key in the registry first (`claimDelivery`: one pushed commit, so the non-forced push decides the winner), then posts, then confirms or releases; a claim expires after 10 minutes so a crash cannot silence a notice for good. A real-process test shows exactly one comment is posted by concurrent runs. Delivery needs the shared registry.
+8. **Registry integrity.** Events form a SHA-1 hash chain (`h`, `head`, `anchor` after trimming). `validate` refuses an edited, inserted, reordered or deleted event, duplicate or orphan ids, and a `head` that does not match; `appendOnly(older, newer)` checks that a new version only extends an old one. **Limit:** someone who rewrites the whole file and recomputes every hash is detectable only by comparing against git history of the branch, which the audit log (one commit per change) provides.
+9. **Claude 2's security findings, applied** (status table below).
+10. **A real defect found by the acceptance runner:** processes on one computer share one private cache; git's own lock errors (`shallow.lock`, "shallow file has changed") were reported as `UNREACHABLE`. The earlier race tests gave each process its own cache, which hid it. Cache access now takes turns through a lock file (stale after 60 s), and those errors are classified `LOCKED` (retryable). Regression tests use one shared cache.
 
 It answers one question deterministically: **who holds what, what is ready, what is waiting on whom, and what must be integrated first**, in one place every isolated developer environment reads, without anyone relaying instructions by hand.
 
@@ -109,7 +113,7 @@ Predicted: `shardPrediction(4)` packs the recorded test durations into four shar
 
 ## What the tests prove
 
-76 tests in five files (`tests/coordination-registry|graph|io|store|ops.test.js`). They include:
+85 tests in five files (`tests/coordination-registry|graph|io|store|ops.test.js`). They include:
 - Duplicate and concurrent claims, in memory and as real concurrent processes against a bare git remote, repeated for stability: exactly one winner, the rest refused with a named code.
 - A lost race classified correctly (an earlier defect mislabelled a commit id containing `403` as a permission error).
 - `NOT_AUTHORITATIVE` for local and cached copies; stale cache labelled; offline fallback never accepts.
@@ -124,6 +128,24 @@ Predicted: `shardPrediction(4)` packs the recorded test durations into four shar
 **Mutation checks.** Two passes inject deliberate faults into the logic and require the suite to fail. The first pass found two untested behaviours; the second ran 25 mutants over the new logic and five survived. Each was answered by a new test (separate error phrases, a stop after recent work, a cancelled run that is not a duplicate); after that no mutant survived. The scripts are scratch tools and not committed.
 
 Defects found while building, all fixed with a test (the last one by the acceptance runner): the shared-cache lock collision above; ISO-versus-number time comparison in `analyze`; the release gate built without its graph in `report`; unowned blocked tasks reported as stalled; a dashboard route that answered any HTTP method; empty acceptance criteria accepted; a negative "read -348 min ago" when the clock passed in is earlier than the fetch time.
+
+## Security findings from Claude 2 (status)
+
+| # | Finding | Status |
+|---|---|---|
+| E1 | Evidence a person types could satisfy acceptance | **Fixed.** Tests, hosted-check and security evidence count for acceptance only when recorded by the GitHub reader; typed evidence still counts for review-ready but the gate says "typed by a person; run reconcile". |
+| E2 | `--now` let anyone back-date or future-date events | **Fixed.** Refused unless `REPUBLIC_COORD_TEST_CLOCK=1`; the registry also refuses events more than 5 minutes before the last recorded one (`CLOCK_BACKWARDS`), checked before any change so a refused call changes nothing. |
+| E3 | A task could dodge security review by editing `security` or `requires` | **Fixed.** Security is derived from `kind`; `requires` only adds. |
+| E5 | Stale-lock recovery raced (one process deleted another's fresh lock) | **Fixed.** Recovery moves the stale lock aside atomically and re-checks it; release removes only a lock that is still ours. Tested with six concurrent processes. |
+| E7 | Staleness relied on the registry's own timestamps | **Mitigated.** Freshness comes from when this computer last read the remote (`fetchedAt`); a cache or file can never open the gate. A `touch` from a hook refreshes liveness only. |
+| E8 | A lease could be created by moving a task to `claimed` | **Fixed.** `USE_CLAIM`; only `claim()` creates a lease. |
+| E10 | Registry text reached the model's context as if it were instructions | **Mitigated.** Titles are reduced to plain words, quoted, and the block says they are untrusted data. A determined author can still write misleading plain words; the content is a cooperating team's. |
+| E11 | Hook commands used a relative path (runs whichever repository is open) | **Fixed.** Absolute path required by template, `checkSettings` and `SAFE_CMD`. |
+| E12 | Spool signals could be used to hold a task indefinitely | **Mitigated.** Signals delay a takeover only; they never extend a lease. A person who keeps signalling can still hold the notice stage; the lease still expires. |
+| E13 | Any developer could record acceptance | **Fixed.** Only an integrator can (`ROLE`); the owner still cannot accept their own task. |
+| E4 | Identity is self-declared (`--as`, `REPUBLIC_DEV`) | **Not fixable here.** Reports say `authorizes: false`, the CLI prints the advisory label, and nothing may gate a merge or release on registry identities. |
+| E6 | No registry integrity (edit or removal of past events undetectable; orphan events) | **Fixed** (hash chain, orphan and duplicate id checks; limit stated in item 8 above). |
+| E9 | Spool and lock files not git-ignored | **Fixed.** `tools/coordination/.gitignore` ignores `*.lock`, spool and stale-lock files; spool and cache live outside the repository by default. |
 
 ## Limits
 

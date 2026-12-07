@@ -7,7 +7,7 @@ node --test tests/coordination-registry.test.js tests/coordination-graph.test.js
 node tools/coordination/acceptance.js --no-remote-probe --out=acceptance.json
 ```
 
-Expected: `# pass 76`, `# fail 0`; then `12 passed, 0 failed`, exit code 0. `acceptance.json` names the Node and Git versions, the commit and a hash of nine key files. Two people on the same commit get the same hashes.
+Expected: `# pass 85`, `# fail 0`; then `13 passed, 0 failed`, exit code 0. `acceptance.json` names the Node and Git versions, the commit and a hash of nine key files. Two people on the same commit get the same hashes.
 
 ## What `acceptance.js` checks (all against a throwaway bare git repository)
 
@@ -24,8 +24,9 @@ Expected: `# pass 76`, `# fail 0`; then `12 passed, 0 failed`, exit code 0. `acc
 | 9 | A credential inside a remote URL is refused and never echoed | the secret appears in output |
 | 10 | The dashboard adapter yields exactly `fresh`, `stale`, `unavailable`, `unverified` for four prepared reports, none authorizes, and no non-fresh report shows a clean check | two cases collapse, or a stale report looks clean |
 | 11 | `dashboard-integration.patch` applies to the current #145 dashboard and changes one file | patch drift |
+| 13 | A hand-edited registry (one event changed, one deleted) is refused by `validate` because the hash chain no longer closes | an edit or deletion is accepted |
 | 12 | Nothing is installed: no coordination workflow, no coordination hook in any settings file | an install by accident |
-| 13 | Informational: does the real registry branch exist yet (read-only `git ls-remote`) | never fails |
+| 14 | Informational: does the real registry branch exist yet (read-only `git ls-remote`) | never fails |
 
 ## What a human must still check (the tests cannot)
 
