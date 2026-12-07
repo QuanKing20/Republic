@@ -39,7 +39,18 @@ let DWRET=null;
 // Every modal layer: the side drawers (guide, profile, save and load) and the election-night broadcast. Focus moves into it, Tab stays inside it, and focus returns to the opener when it closes.
 const MODAL="aside.drawer,.night[role=dialog]";
 // The top bar is sticky and as tall as its content wraps, so the page reserves exactly that much room above a control the browser scrolls into view (WCAG 2.4.11 Focus Not Obscured).
-function hdrPad(){if(!hasDom())return;const h=document.querySelector("header.top");if(h)document.documentElement.style.setProperty("--hdr",Math.ceil(h.getBoundingClientRect().height)+"px")}
+let HDR_OBSERVER;
+function hdrPad(){
+ if(!hasDom()||typeof ResizeObserver==="undefined")return;
+ HDR_OBSERVER??=new ResizeObserver(([entry])=>{
+  const size=entry.borderBoxSize[0]?.blockSize??entry.target.getBoundingClientRect().height;
+  const value=Math.ceil(size)+"px",style=document.documentElement.style;
+  if(style.getPropertyValue("--hdr")!==value)style.setProperty("--hdr",value);
+ });
+ HDR_OBSERVER.disconnect();
+ const header=document.querySelector("header.top");
+ if(header)HDR_OBSERVER.observe(header,{box:"border-box"});
+}
 if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("resize",hdrPad);
 // A dialog (guide, profile, save and load) takes keyboard focus when it opens and gives it back to the control that opened it when it closes.
 function dwFocus(s){const d=document,dr=d.querySelector(MODAL);
