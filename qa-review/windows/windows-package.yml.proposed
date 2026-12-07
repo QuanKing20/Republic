@@ -1,0 +1,48 @@
+# PROPOSED (not active): copy to .github/workflows/windows-package.yml. Builds the playable zip ON WINDOWS (tools/package.js uses tar.exe there, a path no Linux run
+# exercises), then checks it as a player would use it: zip structure, extraction into a path with a space and a non-ASCII letter by Node AND by Expand-Archive
+# (byte-identical), offline file:// boot in the Edge that ships with Windows and in Playwright Chromium, and a save that survives a full browser restart.
+# Public repository, hosted runner: no cost. Pinned actions use the same commits as the other workflows in this repository.
+name: windows-package
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'assets/**'
+      - 'index.html'
+      - 'tools/package.js'
+      - 'tools/qa/package-acceptance.js'
+      - 'scripts/windows/accept-package.ps1'
+      - '.github/workflows/windows-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-package-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  windows-package:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Line endings of the checkout (git may have rewritten them on Windows)
+        shell: powershell
+        run: git config --get core.autocrlf; git ls-files --eol src/sim.js index.html
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2
+      - run: npx playwright install chromium
+      - name: Windows package acceptance (build, extract twice, open offline, save across a restart)
+        shell: powershell
+        run: |
+          node tools/qa/package-acceptance.js --build --os-extract --browsers=msedge,chromium --out=qa-report/package-acceptance
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: windows-package-report
+          path: qa-report/package-acceptance/report.json
+          retention-days: 14
