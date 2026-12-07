@@ -43,6 +43,6 @@ test("keeping your distance costs the friendship", () => {
 });
 test("a governor of another state who becomes President is never retired from the office they now hold", () => {
   const g = newGame("OH", "D", 66); g.run("render=function(){};lbills=function(){};scandal=function(){}");
-  const r = g.run(`(()=>{const st=Object.keys(G.sx.gv).find(k=>k!=G.home),m=who(G.sx.gv[st]);G.prs=m;m.now='President';m.gq=0;m.ap=20;for(let i=0;i<6;i++)govTick();return JSON.stringify({now:m.now,out:m.out||null,pres:G.prs===m,gv:G.sx.gv[st]!=m.id})})()`);
+  const r = g.run(`(()=>{const st=Object.keys(G.sx.gv).find(k=>k!=G.home),m=who(G.sx.gv[st]);G.prs=m;m.now='President';m.gq=0;m.ap=20;for(let i=0;i<6;i++){G.n.q=G.n.q-G.n.q%4+3;while(!govUpC(st,2027+Math.floor(G.n.q/4)))G.n.q+=4;govTick()}return JSON.stringify({now:m.now,out:m.out||null,pres:G.prs===m,gv:G.sx.gv[st]!=m.id})})()`);
   const o = JSON.parse(r); assert.equal(o.now, "President"); assert.equal(o.out, null); assert.equal(o.pres, true); assert.equal(o.gv, true, "the state got a new governor");
 });

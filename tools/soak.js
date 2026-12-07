@@ -28,7 +28,7 @@ for (let i = 0; i < N; i++) {
         const bad = g.run(`(()=>{const o=[];for(const b of G.bills){const C=cmte(b.ch,b.cm);if(!C||!who(C.chair))o.push('chair '+b.id)}const ids=new Set();for(const c of CHALL)for(const m of members(c)){if(m.id&&ids.has(m.id+c))o.push('dup '+m.id+' '+c+' '+(who(m.id)||{}).nm);ids.add(m.id+c)}
           if(!G.gov||!who(G.gov.id))o.push('governor');if(!G.prs)o.push('president');if(!Number.isFinite(G.cash)&&G.cash!==undefined)o.push('cash');if(!Number.isFinite(appr()))o.push('approval');if(!Number.isFinite(R))o.push('R');return o.slice(0,3).join(',')})()`);
         if (bad) note(tag, q, "invariant", bad);
-        if (q % 12 == 11) { const j = g.run("JSON.stringify(G)"); if (j.length > 4.5e6) note(tag, q, "save size", j.length); if (!g.run("loadText(saveText())")) note(tag, q, "reload", "failed"); }
+        if (q % 12 == 11) { const j = g.run("saveStored()"); /* what the browser actually stores: packed once large (sv -> saveStored) */ if (j.length > 4.5e6) note(tag, q, "stored save size", j.length); if (!g.run("loadText(saveText())")) note(tag, q, "reload", "failed"); }
       } catch (e) { note(tag, q, "invariant check", e); }
     }
   } catch (e) { note(`${cfg.st}/${cfg.pt}/${cfg.sd}`, -1, "outer", e); }
