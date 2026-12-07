@@ -1,7 +1,7 @@
 name: art-coherence-preview
 on:
   push:
-    branches: [chatgpt/art-coherence-preview, chatgpt/legacy-screen-polish, chatgpt/integrated-alpha, chatgpt/playable-art-validation, chatgpt/playable-integration-candidate]
+    branches: [chatgpt/art-coherence-preview, chatgpt/legacy-screen-polish, chatgpt/integrated-alpha, chatgpt/playable-art-validation, chatgpt/playable-integration-candidate, chatgpt/desktop-qa-policy]
     paths: ['.github/workflows/art-coherence-preview.yml','tools/qa/gui/art-coherence-preview.*','tools/qa/gui/gameplay-art-preview.js','tools/qa/office-shots.js','src/storyui.js','src/candidacy.js','tools/qa/local-vision-*.js','src/menu.js','src/pface.js','src/ui.js','src/screens.js','src/hq.js','src/ui3.css','src/scenes.js','src/govui.js','index.html','assets/scenes/**','tools/qa/scene-art-integrity.js','tools/qa/gui/visual-style-gate.js','tools/qa/style-pixel-gate.py','tools/qa/style-neural-gate.py','tools/qa/style-reference/**','tools/qa/portrait-screen-proof.py','tools/qa/style-recovery.py','tests/a11y.test.js','tests/review-crew.test.js','tests/polish20.test.js']
 permissions:
   contents: read
@@ -34,6 +34,8 @@ jobs:
       - run: node tools/qa/gui/visual-style-gate.js --structural-only
       - run: node tools/qa/gui/art-coherence-preview.js
       - run: node tools/qa/gui/gameplay-art-preview.js
+        env:
+          REPUBLIC_VIEW_PROFILE: desktop
       - if: github.ref_name != 'chatgpt/art-coherence-preview'
         run: |
           node tools/qa/local-vision-playtest.js --self-test
@@ -75,7 +77,7 @@ jobs:
           retention-days: 7
 
   integrated-office-preview:
-    if: github.ref_name == 'chatgpt/playable-integration-candidate'
+    if: github.ref_name == 'chatgpt/playable-integration-candidate' || github.ref_name == 'chatgpt/desktop-qa-policy'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -87,6 +89,8 @@ jobs:
       - run: node --test tests/office-command.test.js tests/autosave.test.js tests/perf-cache.test.js tests/a11y.test.js tests/m5.test.js tests/m9.test.js tests/m10.test.js
       - run: node tools/qa/office-audit.js --tag=integrated-preview
       - run: node tools/qa/office-shots.js --tag=integrated-preview
+        env:
+          REPUBLIC_VIEW_PROFILE: desktop
       - name: Check actual role interactions
         run: |
           node - <<'NODE'
