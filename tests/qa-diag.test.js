@@ -155,6 +155,13 @@ test("diagnostic disp.header reads every top-bar metric, not only the funds (a m
     assert.ok(fire(g, "disp.header").some(x => x.key === key), `a wrong ${metric} on the top bar is reported under "${key}"`);
   }
 });
+test("diagnostic disp.header: a citizen's ribbon may omit office budget and staff, but hiding real amounts is still a defect", () => {
+  const strip = '(()=>{const __qaR=render0;render0=function(){__qaR();const a=$("app");a.innerHTML=a.innerHTML.replace(/<div class="chip dossier-metric dossier-(bud|staff)"[\\s\\S]*?<\\/div>(<small class="dossier-detail">[^<]*<\\/small>)?<\\/div>/g,"")}})()';
+  const out = healthy(); out.run("G.off=-1;G.bud=0;G.stf=0;G.run='none'"); out.run(strip);
+  assert.deepEqual(ids(fire(out, "disp.header")).filter(k => /budget|staff/.test(k)), [], "no office, no budget or staff: omitting the chips is fine");
+  const held = healthy(); held.run(strip);
+  assert.ok(fire(held, "disp.header").some(x => x.key === "budget" || x.key === "staff"), "an officeholder whose ribbon hides the budget and staff is still reported");
+});
 test("diagnostic disp.header fires when the top bar disagrees with the state", () => {
   const g = healthy(); assert.deepEqual(ids(fire(g, "disp.header")), []);
   g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML=a.innerHTML.replace(/(data-metric=\"funds\"[^>]*>.*?class=\"dossier-value\">)[^<]+/s,'$1$999999k')}");
