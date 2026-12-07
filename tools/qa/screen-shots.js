@@ -7,6 +7,7 @@
 // Usage: node tools/qa/screen-shots.js --tag=before [--only=Economy,History] [--golden=DIR]
 const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs"), crypto = require("crypto");
+const { auditImages } = require("./gui/gui");
 const ROOT = path.join(__dirname, "..", "..");
 const arg = (n, d = "") => (process.argv.find(a => a.startsWith("--" + n + "=")) || "--" + n + "=" + d).split("=").slice(1).join("=");
 const TAG = arg("tag", "before");
@@ -36,15 +37,12 @@ const ROLES = {
 
 const SETTLE = async p => p.evaluate(async () => {
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
-  const imgs = [...document.images].filter(i => { const r = i.getBoundingClientRect(), s = getComputedStyle(i); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none"; });
-  await Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
   const fin = (typeof document.getAnimations === "function" ? document.getAnimations() : []).filter(a => !a.effect || a.effect.getTiming().iterations !== Infinity);
   // A paused or cancelled finite animation never settles. Readiness is still proven by
   // fonts, decoded images and two frames; the wait is bounded so a screen cannot hang
   // the audit, and the bound is reported rather than passed off as readiness.
   await Promise.race([Promise.all(fin.map(a => a.finished.catch(() => {}))), new Promise(r => setTimeout(r, 1200))]);
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  return imgs.length;
 });
 
 const MEASURE = (p, light) => p.evaluate(light => {
@@ -174,8 +172,10 @@ const MEASURE = (p, light) => p.evaluate(light => {
       for (const [w, h] of WIDTHS) {
         await p.setViewportSize({ width: w, height: h });
         await p.evaluate(() => { window.scrollTo(0, 0); });
+        const imageFindings = await auditImages(p);
         await SETTLE(p);
         const m = await MEASURE(p, w !== WIDTHS[0][0]);
+        m.broken = [...new Set([...m.broken, ...imageFindings.map(f => f.msg)])];
         const file = path.join(OUT, `${t}-${w}.png`);
         await p.screenshot({ path: file });
         if (w === 1920 && FULL) await p.screenshot({ path: path.join(OUT, `${t}-${w}-full.png`), fullPage: true });
