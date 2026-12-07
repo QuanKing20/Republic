@@ -54,7 +54,12 @@ function enMine(s,E){const g=E.g||{},H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab
  <div class="c"><h3>${ic("chart",14)} Where the power comes from</h3>${enStack(E)}</div>
  <div class="c"><h3>${ic("chart",14)} Price, reserve and emissions</h3>${reportSeriesH([{label:"Retail price",unit:"¢/kWh",color:EC[0],values:H.map(x=>x[6])},{label:"Spare capacity",unit:"% of peak",color:EC[1],values:H.map(x=>x[7])},{label:"Carbon emissions",unit:"million tons",color:EC[2],values:H.map(x=>x[8])}],qs)}
   <p class="m">Prices move with fuel quickly and with building costs slowly: a rate case lets the utility pass its capital and operating costs to customers a few quarters after it spends them.</p></div>
- <div class="c"><h3>${ic("office",14)} Power plants</h3><table class="tb"><thead><tr><th>Source</th><th>Capacity</th><th>Share of output</th><th>Running</th></tr></thead><tbody>${cap.map(([k,v])=>`<tr><td>${enPrivP(ENC[k])}${ENN[k]}</td><td>${f1(v)} GW</td><td>${enPct(g,[k])}%</td><td>${Math.round(100*(g[k]||0)/Math.max(.01,v*8.76))}% of the year</td></tr>`).join("")}</tbody></table>
+ <div class="c"><h3 id="power-plants-heading">${ic("office",14)} Power plants</h3>
+  <div class="power-plants-table" role="region" aria-labelledby="power-plants-heading" tabindex="0">
+   <table class="tb"><thead><tr><th scope="col">Source</th><th scope="col">Capacity</th><th scope="col">Share of output</th><th scope="col">Running</th></tr></thead>
+    <tbody>${cap.map(([k,v])=>`<tr><td>${enPrivP(ENC[k])}${ENN[k]}</td><td>${f1(v)} GW</td><td>${enPct(g,[k])}%</td><td>${Math.round(100*(g[k]||0)/Math.max(.01,v*8.76))}% of the year</td></tr>`).join("")}</tbody>
+   </table>
+  </div>
   <p class="m" style="margin-top:6px">${enJobs(E).toLocaleString("en-US")} people work in generation here. Wind and solar contribute only a fraction of their size when demand peaks; coal, gas and nuclear are mostly available on demand.</p></div>
  </div><div>
  <div class="c"><h3>${ic("laws",14)} Projects in the pipeline</h3>${pj.length?pj.map(j=>`<div class="n"><b>${esc(j.nm)}</b> <small class="m">${f1(j.gw)} GW ${ENN[j.src].toLowerCase()} · ${enOwn[j.own]||""}</small><br><small class="m">${j.st=="permit"?`In permitting: about ${yrN(Math.max(1,Math.round(j.tp/4*10)/10))} left${j.lit>0?`; in court (environmental lawsuit)`:j.opp>.5?`; strong local opposition`:""}`:`Under construction: ${yrN(Math.round(Math.max(1,j.tb)/4*10)/10)} to go, $${Math.round(j.cost).toLocaleString("en-US")} million${j.ov>.1?` (${Math.round(j.ov*100)}% over budget)`:""}`}</small>${j.why?`<br><small class="m">${esc(j.why)}</small>`:""}</div>`).join(""):`<p class="m">Nothing is permitted or under construction.</p>`}

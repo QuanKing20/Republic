@@ -106,3 +106,17 @@ html:has(.shell) {
     overflow-wrap: anywhere;
   }
 }
+
+.power-plants-table { max-inline-size: 100%; overflow-x: auto; }
+.power-plants-table .tb { font-size: calc(13px * var(--ts)); }
+.power-plants-table :is(th, td) { overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  .view[data-screen="Energy"] .subnav { flex-wrap: wrap; }
+  .power-plants-table .tb { table-layout: fixed; min-inline-size: calc(192px * var(--ts)); }
+  .power-plants-table :is(th, td) { padding-inline: 3px; }
+  .power-plants-table th { font-size: calc(11px * var(--ts)); letter-spacing: normal; text-transform: none; }
+  .power-plants-table th:first-child { width: 28%; }
+  .power-plants-table th:nth-child(2) { width: 25%; }
+  .power-plants-table th:nth-child(3) { width: 22%; }
+}
