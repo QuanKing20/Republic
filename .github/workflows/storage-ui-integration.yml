@@ -1,0 +1,35 @@
+name: storage-ui-integration
+on:
+  push:
+    branches: [chatgpt/storage-ui-integration, chatgpt/integrated-alpha, chatgpt/model-compat-storage-fixture, chatgpt/next-sprint-infrastructure]
+concurrency:
+  group: storage-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  storage-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 22}
+      - name: Infrastructure self-tests (offline, no model or GPU required)
+        if: github.ref_name == 'chatgpt/next-sprint-infrastructure'
+        run: |
+          python3 tools/qa/local-experience.py --self-test
+          node tools/qa/local-reference-edit.js --self-test
+          node tools/qa/local-visual-review.js --self-test
+          node tools/qa/procedural-art.js --self-test
+          node --check src/save-worker.js
+          node --check src/save-browser.js
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/local-vision-playtest.js --self-test
+      - run: node tools/qa/local-vision-report.js --self-test
+      - run: node --test tests/packhard.test.js
+      - run: node tools/qa/lab/save-storage-ui.js
+      - run: node tools/qa/lab/save-storage-ui.js --worker
+      - run: node --test tests/qa-longcareer.test.js

@@ -42,19 +42,17 @@ test("the character creator can list the identities that suit a look", () => {
   assert.equal(c.length, 6); assert.ok(c.every(x => x.startsWith("2:")), c.join());
 });
 test("the creator fixes a portrait for the career: what is chosen is what the game keeps", () => {
-  const g = load(); g.run("PFL=" + JSON.stringify(LIB)); g.run("MN.on=1;NG=NGD();NG.app={g:2,sk:5,hairC:0,facial:0,glasses:0,hair:1,gr:.5}");
-  const html = g.run("(MN.step=1,stepH())"); assert.match(html, /id="pfg"/); assert.equal((html.match(/class="pfo/g) || []).length, 12);
-  const a = g.run("NG.app.pid"); assert.equal(a, undefined, "nothing is fixed until the preview asks for it");
-  g.run("pvH()"); const pid = g.run("NG.app.pid"); assert.ok(pid, "the preview fixes the best match");
-  g.run("ngPid('t010')"); assert.equal(g.run("NG.app.pid"), "t010"); assert.match(g.run("pvH()"), /t010[abc]\.webp/);
-  g.run("ngA('sk',1);ngA('hairC',4);ngA('facial',1);ngA('glasses',1)"); assert.equal(g.run("NG.app.pid"), "t010", "a chosen face is permanent: cosmetic filters never swap it");
-  assert.equal(g.run("pfGridH().includes('data-v=\"t010\"')"), true, "and it stays on offer, marked as chosen");
-  g.run("ngRand()"); assert.ok(!g.run("NG.pl"), "randomizing starts over, deliberately: nothing is chosen any more");
-  g.run("ngA('sk',0);pvH()"); assert.ok(g.run("NG.app.pid"), "an unchosen preview follows the look");
-  assert.ok(g.run("pfIdx().get(NG.app.pid).sk.some(x=>Math.abs(x-0)<=1)"), "and the match suits the new skin tone");
-  g.run("ngPid('t010')"); assert.equal(g.run("cfgOf().app.pid"), "t010");
-  g.run("NG.nm='Test';"); g.run("PFL=" + JSON.stringify([]));
-  assert.match(g.run("(MN.step=1,stepH())"), /Face shape/, "without a library the drawn designer is used");
+  const g = load(); g.run("PFL=" + JSON.stringify(LIB)); g.run("MN.on=1;NG=NGD();MN.step=0");
+  const html=g.run("stepH()");assert.match(html,/id="pfg"/);assert.equal((html.match(/class="pfo/g)||[]).length,12);
+  assert.equal(g.run("NG.app.pid"),undefined);
+  assert.match(g.run("pvH()"),/No portrait selected/);
+  g.run("ngPid('t010')");assert.equal(g.run("NG.app.pid"),"t010");assert.match(g.run("pvH()"),/t010[abc]\.webp/);
+  g.run("NG.nm='Test';NG.age=52;ngGalleryPage(1);ngGalleryPage(-1)");
+  assert.equal(g.run("NG.app.pid"),"t010");assert.match(g.run("pfGridH()"),/data-v="t010" aria-pressed="true"/);
+  assert.match(g.run("(MN.step=1,stepH())"),/Give your character a name/);
+  assert.equal(g.run("cfgOf().app.pid"),"t010");
+  assert.match(g.run("ngPort(64,20)"),/t010c\.webp/);
+  g.run("PFL=[]");assert.match(g.run("(MN.step=1,stepH())"),/Face shape/);
 });
 test("a five-stage identity ages through five bands with one face, beside three-stage identities", () => {
   const g = game(); g.run("PFL.push({i:'c001',g:2,sk:[3],hc:1,fh:0,gl:0,b:[0,1,2,3,4],n:5});G.me.app.pid='c001'");

@@ -81,6 +81,8 @@ define({ id: "leg.committees", system: "legislature", sev: "high", title: "Commi
       const seen = new Set(); for (const id of C.mem || []) { if (!ids.has(id)) R("mem-out:" + ch, `${ch} ${C.id}: member ${id} is not in the chamber`); if (seen.has(id)) R("mem-dup:" + ch, `${ch} ${C.id}: member ${id} listed twice`); seen.add(id); } } }
   } });
 
+// BL-045: mentors may persist outside a legislature. Behavior is verified in tests/alliance.test.js.
+
 // ------------------------------------------------------------------ memories and relationships
 define({ id: "mem.entries", system: "relationships", sev: "medium", title: "Political memory is malformed",
   src: ["src/office.js:remember", "src/office.js:wt"], expect: "Each memory has an integer quarter no later than now, a finite bounded weight, a kind and a text; a person's memory list stays bounded; the stored relationship is finite and within -100..100.",
@@ -133,10 +135,12 @@ define({ id: "disp.header", heavy: true, system: "interface", sev: "high", title
     const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
     const T = txt(h.app), G = P.G;
     const m = re => { const x = T.match(re); return x ? x[1] : null; };
-    const funds = m(/Campaign Funds \$(-?\d+)k/); if (funds !== null && Math.abs(+funds - Math.round(G.cash)) > 1) R("funds", `top bar shows $${funds}k, state has ${G.cash}`);
-    const bud = m(/Office Budget \$(-?\d+)k/); if (bud !== null && Math.abs(+bud - Math.round(G.bud || 0)) > 1) R("budget", `top bar shows $${bud}k, state has ${G.bud}`);
-    const stf = m(/Staff (\d+)/); if (stf !== null && +stf !== (G.stf || 0)) R("staff", `top bar shows ${stf} staff, state has ${G.stf}`);
-    const slots = m(/(\d+) of \d+ open/); if (slots !== null && +slots !== G.cap) R("slots", `top bar shows ${slots} open slots, state has ${G.cap}`);
+    // Missing metrics are defects too; no silent pass after a visual redesign.
+    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"};
+    for(const [key,value] of Object.entries(expected)){
+      const match=h.app.match(new RegExp('data-metric="'+key+'"[^>]*>[\\s\\S]*?class="dossier-value">([^<]*)<'));
+      if(!match||match[1]!==value)R(key==="bud"?"budget":key,"dossier "+key+" shows "+(match?match[1]:"missing")+"; state says "+value);
+    }
     const when = T.match(/Q[1-4] 20\d\d/); const bar = txt(h.bar); const bw = bar.match(/Q([1-4]) (20\d\d)/); const want = "Q" + (G.n.q % 4 + 1) + " " + (2027 + Math.floor(G.n.q / 4));
     if (bw && bw[0] !== want) R("date", `bottom bar shows ${bw[0]}, state says ${want}`);
     if (/undefined|NaN|\[object|Infinity/.test(T)) R("token", "top-level screen contains a placeholder: " + (T.match(/.{25}(undefined|NaN|\[object|Infinity).{25}/) || [""])[0]);

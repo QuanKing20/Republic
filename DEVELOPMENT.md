@@ -358,3 +358,116 @@ Method change: research first (`docs/research/`), edit text to `docs/STYLE.md`, 
 - BL-100 relationships (PR on `claude/careers-relationships`): `src/alliance.js` adds the cumulative/consecutive service record (`svTick`; `me.sv`), co-sponsorship (`b.cos`, V term `cosTerm`), mentorship/protégés (`me.al`), cross-party record and defeat fade as contest terms, and the endorsement slate (`wrSlate`, now from every chamber and the governors). Measured cause of the 84 -> 5 -> 0 ally collapse in the governor career: votes and favors have half-lives of 10-12 quarters and a governor has no chamber to renew them. Fix: leaving a chamber converts working ties into `bond` memories (half-life 80 quarters); `wrTies/wrReach/wrRound` keep the national network warm for a slot; executives receive summit, delegation and campaign-appearance asks (`wrAsk`). Tests in `tests/alliance.test.js`.
 - BL-036/037: evidence gates reactions. `lgStory` returns an "Inconclusive" verdict when evidence is thin; `lgRemember`/`mdVuln`/`grpJudge`/`lawReview` scale by `lgConf`; this also clears `law.ledger-null`. Failed NPC bills are refiled by identified cause (`failCause`/`refiles`).
 - Executive relinking: after a governor's election `setExec` now installs the player object itself; the earlier partial copy diverged from a reload in term-gap marks (`gz`), a latent term-limit difference, so the 33 save/load field differences were not all harmless. Regression test in `tests/alliance.test.js`.
+
+## Session note (Freebuff, integrated candidate: packed saves restored, honest benchmark, 2026-12-05)
+Benchmarked this branch against the pinned baselines `7615eed` and `a1d5240` with the same harness (`tools/perf-browser.js`, 200 quarters, OH/D/42), two interleaved passes. The first result looked like a 65 ms/quarter win (55-59 ms). It was not: `index.html` no longer loaded `src/pack.js`, `sv()` wrote plain JSON, and the q200 save (6.19 MB) was refused by localStorage - `rpsA` held 0 characters and `SVWARN` had fired. The "gain" was a save that fails immediately; a long career could no longer autosave in the default configuration.
+Fixed on this branch:
+- `src/pack.js` restored and loaded after `util.js`; `sv()` stores packed text from `SAVE_PACK_AT` up; `ld()`, `mnLoad()` and `slotMeta()` read through `slotRaw`/`slotText`; plain JSON still loads.
+- `tests/pack.test.js` and `tests/packhard.test.js` restored, with the autosave test ported to this branch's `SVWARN`/`SVFAIL` contract.
+- `tools/qa/lab/longcareer.js` reports the bytes actually stored, and the quota test sizes its simulated quota below the packed save so the failure path is still exercised.
+Measured after the fix (interleaved, same harness): quarter p50 106.5-112.9 ms vs 120.9-122.4 (`7615eed`) and 115.5-121.6 (`a1d5240`); `render` 5.3-5.5 ms vs 17.4-19.3 ms (the painted Office banner is 663 DOM nodes instead of 3,795); `save` 85.5-93.0 ms and `tick` 14.5-15.1 ms, unchanged. q200 autosave is 984,880 characters and round-trips with no warning. p95 is worse (239-240 ms vs 159-209 ms): the first packed save at the 1.5 MB threshold is the spike, not investigated further.
+No duplicate rendering: 17 player actions each call `render()` exactly once (same on `7615eed`). Dead declarations verified with a substring scan but not deleted, because this branch is under active edit: `profileOf`, `posGap`, `posDist`, `balNeed`, `balOk`, `campCal`, `me0`, `ctMootAll`, `sceneSvg`, `grDone`, `chambersMine`, `isPacked`, `pwJobTxt`, `gameplayStageH`. `swp()` (switch party) has no control anywhere - that is missing functionality, not dead code.
+Pre-existing and not introduced here: `tests/review-crew.test.js` "citizen office, banner and active campaign use the same recognition value" and `tests/ui18.test.js` "the desk of a citizen renders..." fail on a clean `fb9ff15` checkout (both assert Office banner markup the visual pass replaced). This branch: 795 of 797 pass.
+
+### Rebased onto `50dfb7b` (current `chatgpt/integrated-alpha`), branch `freebuff/alpha-storage-pack-v2`
+The integration branch moved seven commits while this was measured; the missing codec is still missing on its head, so the fix was replayed there. Conflicts: `src/menu.js` only.
+Same harness, 200 quarters OH/D/42, one interleaved pass of each tree (the machine was busy, so these are ranges, not a ranking): head `50dfb7b` p50 62.5/78.6 ms with `save` 37.2/48.6 (the refused write), head + fix p50 138.6/152.3 with `save` 113.0/120.8, `a1d5240` p50 120.0/166.0 with `save` 86.6/119.3, `7615eed` p50 128.8/115.8 with `save` 93.8/84.3.
+What survives the noise: `render` is 6.8-7.3 ms on the head against 17.3-23.5 ms on the baselines (the painted banner), `tick` is 2-4 ms slower on the head (its newer systems), and the end-to-end quarter is inside the noise band against `a1d5240` once the save actually writes. Payload is comparable (`a1d5240` q200: 6,400,498 plain / 994,045 packed; head: 6,193,649 / 984,880), so the saved state did not grow. The head's own q200 autosave is 984,880 characters, 16% of a 5 MB quota, and reloads.
+Full suite on this rebased branch: 797 of 797, including the two Office-banner tests that fail on `fb9ff15` (their newer commits fixed them).
+
+## Session note (Freebuff, political intelligence, branch `freebuff/political-intelligence`, 2026-12-06)
+- Audited why the automated career's legislation failed. Two causes, one agent one game. Agent: the script filed bills
+  whose committee chair would never schedule a hearing and then refiled the same text (dominant `b.why` = `stall`). Game:
+  the calendar gate read momentum, which decays 40% a quarter, so a bill its committee had just reported 32-1 with 74 of
+  99 members leaning Yea was called abandoned two quarters later.
+- `src/congress.js` / `src/office.js`: pressing a bill (meeting the chair, amendment, public campaign, reintroduction) sets
+  `b.pressed`, which does not decay; the leader's urgency test and the chair's "not pressed lately" gate use it. The idle
+  bill still dies (`tests/office.test.js` invariant preserved; new test in `tests/political-intelligence.test.js`).
+- `src/sim.js`: `ideo` falls back to 0 when a config omits `ix` instead of becoming NaN (it silently poisoned polls and
+  every election for a whole career). Regression test added.
+- `src/drafting.js`: "Before you file" panel on the drafting desk — committee, chair, whether that chair would schedule a
+  hearing today, members leaning Yea vs needed. Read-only, uses `chairOK`/`V`, consumes nothing.
+- New QA tooling (no game state edits): `tools/qa/lab/intel.js` (reads the chamber model before filing, targets persuadable
+  members, learns from `b.why`), `career-audit.js`, `npc-audit.js`, `tools/qa/play/career-browser.js` (whole careers through
+  the real interface), plus `strategist`/`strategist-citizen` in `tools/qa/play/strategies.js`.
+- Measured (OH/D, seeds 3/8/12, 40 quarters): `strategist` 15 laws of 23 filed, 12/15 elections vs `legislator` 1 of 42,
+  9/15; campaign cash 18-57 instead of 0. Browser: 24-quarter natural career, 2 laws, 3 wins, 332 actions, 0 errors; labelled
+  controlled U.S. House career, 2 federal laws, 0 errors.
+- NPC autonomy (48 quarters, player idle): 161 new NPC bills, 13 laws, 121 sponsors, 56 NPC-to-NPC deals. Open: NPC output in
+  the U.S. House (1-2 laws per 12 years), favors almost never repaid (0 of 97), browser citizen start lost four races.
+- Fixed a pre-existing test-harness bug: `tools/qa/lab/provenance.js` glued an absolute temp path onto ROOT (only failed when
+  the temp directory was on another drive).
+- Verified: `node --test tests/` 841/841; `node --test tests/political-intelligence.test.js` 10/10.
+
+### Session note (Freebuff, political intelligence, second pass, 2026-12-06)
+- Pressing a bill is now a two-quarter window (`b.pq`), not a permanent flag: a press buys the quarters in which a
+  hearing or floor slot can be arranged, then it lapses. Older saves that carry only `b.pressed` keep the old behavior.
+- NPC favors were keyed backwards (`{c: debtor, d: creditor}` searched as the mirror image), so 0 of 97 autonomous
+  favors were ever repaid. Now: correct lookup, the sponsor's whip round starts with a debtor, a collection pass calls
+  debts in on bills the creditor supports, and the roll call settles them (`favSettle`). A broken debt makes rivals,
+  costs integrity and reaches the press. Measured: 381 debts made, 64 collected (17%), 5 broken over 3 seeds/48q;
+  seed 8 NPC audit 34 repayments where it was 0.
+- A bill that passed one chamber now gets a named carrier there (`carryPick`): a member who supports it, committee
+  membership first, with a player choice among up to three. A committee carrier can talk a hostile chair into a
+  hearing (`carryVouch`); one who is not on the committee cannot.
+- The executive now names its price for a signature (`signAsk`/`signAct`): the cheapest amendment that moves the bill
+  toward the executive, paid for in policy, honored by `execStep`, voided if the bill is rewritten. No conditional
+  signature; a veto can still be overridden.
+- Browser citizen career now wins office: the driver never bought field organization and never started community
+  projects (its story choices matched prose, not actions). Seed 12: lost 2028, elected county party chair, lost 2030,
+  won the seat 2032, re-elected 2034, 427 actions, 0 errors.
+- New QA: `tools/qa/lab/favor-audit.js` (debt creation, collection, breakage per seed). Full suite 846/846.
+
+## Political intelligence, session 3: congressional productivity (2026-12-06)
+
+- Found the cause with a new probe, `tools/qa/lab/congress-funnel.js` (stages per chamber plus a cause for every
+  death). Over two 10-year careers the U.S. House introduced 105 NPC bills and passed only 7 into law; the queue was
+  never full, but 41% of filings were skipped because the same thirteen bill templates were already law or moving.
+- Thirteen more bills (broadband, community schools, child care, small-business and sales-tax relief, rent
+  stabilization, public-housing renewal, regulatory relief, border security, defense readiness, trade enforcement,
+  open markets, legal immigration), each scored by the problem it answers in the real model. They form a **reservoir**:
+  the original thirteen keep first claim and every shared random draw, so no seeded outcome elsewhere shifts; the wider
+  set is used once the standing titles are all in force or moving. `genBill` also enforces jurisdiction (the `hard` set
+  and a per-template federal/state tag) instead of only receiving it, which also closes the old fallback that could file
+  a justice bill in Congress.
+- The majority leader can now place the majority's own bill directly on the calendar after a chair refuses it twice,
+  when a majority of the chamber supports it (Senate Rule XIV in practice; sources in the research note). The bill still
+  has to win the floor and the leader still decides when it is called up. A minority bill is unaffected.
+- Measured after: three 12-year careers produce 31 U.S. House laws (was 3.5 per 10-year career), 30 State House and 33
+  State Senate laws; the Senate still kills House bills in committee or by filibuster under divided government.
+- Full suite 850/850. Stored reference careers regenerated. One energy test's price comparison moved from 24 to 20
+  quarters because the two seeded worlds were diverging through endogenous local legislation, not through the cap.
+- Every bill that crosses chambers now gets a floor manager there, not only the player's: an NPC bill arriving in the
+  Senate is taken up by its best-placed supporter (committee membership first), whose standing is what can win a hearing
+  from a hostile chair. Seeds 8/12 over 12 years: Senate laws 7 → 12, with the full suite still green.
+- Obstruction has a cost: a majority-party committee chair that holds up a bill most of the chamber supports loses
+  standing with colleagues on its own side, and the chamber hears about it. One refusal costs nothing; a second does.
+
+## Political intelligence, session 4: whipping the second chamber (2026-12-06)
+
+- The floor manager now whips the chamber the bill passed into (`carryWhip`). Each quarter, before the leaders count, the
+  member carrying a bill on the calendar asks up to two colleagues within reach of a yes, starting with anyone who owes
+  them a favor. A commitment is stored in `b.cmt`, where every other vote commitment lives, so `V()` reads it like any
+  other deal; a collected favor is marked and settled by the roll call itself (`favSettle`), and a member who refuses the
+  ask keeps the debt. Deterministic (`hs`/`hn`), bounded to two asks per bill per quarter.
+- The first version whipped at the floor vote and changed nothing: the leader had already decided the bill had the votes
+  when it was scheduled. It now runs at the start of `procTick`, so the manager's commitments are in the tally the leader
+  reads. A/B on the same seeds, 48 quarters, player idle:
+
+  | seed | NPC laws without the whip | with the whip | of which U.S. House |
+  |---|---|---|---|
+  | 3 | 28 | 32 | 3 → 7 |
+  | 8 | 42 | 39 | 13 → 16 |
+  | 12 | 31 | 34 | 8 → 9 |
+
+  Across the three careers: 101 → 105 laws, the U.S. House 24 → 32, the State Senate 33 → 36; the U.S. Senate moved
+  against the trend (15 → 11) because its bottleneck is the filibuster and the companion rule, not floor whipping.
+- Fixed a real attribution bug from the previous session: the obstruction record was written with `remember()`, which
+  stores a member's memory of *the player*. Colleagues were therefore losing standing with the player because a committee
+  chair had blocked a bill. The record now belongs to the chair (`m.bot`), the sore colleagues carry it in their own
+  career record (`chron`), and `leadSc` and committee assignment weigh it (−2 per record for leadership, −2.5 for a
+  chair), so a serial bottler can lose the leadership or the committee at the next election. Nothing is written to any
+  member's memory of the player.
+- Full suite 854/854, including two new tests (the whip round and its favor, and the obstruction record costing a
+  leader the job) and a rewritten obstruction test that now asserts the player's standing is untouched.
+
