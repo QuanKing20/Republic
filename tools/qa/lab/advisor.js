@@ -135,7 +135,8 @@ function filingOf(o, g, goal) {
 function actionsOf(o, goal, offices, reqs) {
   const out = [], push = (kind, ui, why, extra) => out.push({ kind, ui, why, ...extra });
   const g = goal && offices.find(x => x.k === goal.k), r = g && o.rungs[g.k], step = goal && goal.pl.steps[0];
-  const sigNeed = reqs.find(x => x.lever === "sig"), declareOk = g && !o.camp && o.fo && (g.state === "ready" || (g.blocker === "VIABILITY" && r && r.v >= 0.4));
+  const canSwitch = !o.camp || o.camp.k === "seat" && o.off >= 0 && o.camp.ph !== "gen";
+  const sigNeed = reqs.find(x => x.lever === "sig"), declareOk = g && canSwitch && o.fo && (g.state === "ready" || (g.blocker === "VIABILITY" && r && r.v >= 0.4));
   if (declareOk) push("declare", `Declare candidacy for ${g.name} (Run tab), then File as a candidate`, g.state === "ready" ? `${g.name} is legal and the window is open` : `${g.name} is legal and the window is open, but the game rates the run ${Math.round(r.v * 100)}% viable; it can be filed now and is likelier to lose`, { k: g.k, match: "^(Declare candidacy|Seek re-election)", tab: "Run", fn: `setRun("${g.k}")` });
   if ((o.cap || 0) >= 1) {
     if (sigNeed && g && (g.state !== "closed")) push("sign", HOW.sig.ui, `${g.name} needs ${sigNeed.need} (have ${sigNeed.have}); ${HOW.sig.why}`, { k: g.k, match: HOW.sig.match, tab: "Run", fn: `balDrive("${g.k}")` });
@@ -184,10 +185,10 @@ function vet(a, p) {
     if (x.state === "closed") return { ok: false, why: `${x.name} is closed to you: ${x.why}`, instead: a.goal ? a.goal.k : "advance" };
     if (x.state === "held") return { ok: false, why: `you already hold ${x.name}`, instead: a.goal ? a.goal.k : "advance" };
     if (x.state === "wait") return { ok: false, why: `${x.name}: ${x.why} (about ${qs(x.quarters)})`, instead: "advance" };
-    if (x.state === "work" && x.blocker === "VIABILITY" && a.actions.some(y => y.kind === "declare" && y.k === x.k)) return a.campaign && !(a.campaign.k === "seat" && a.office !== "no office") ? { ok: false, why: "a campaign is already running", instead: "fund" } : late(a, x) || { ok: true, warn: x.why };
+    if (x.state === "work" && x.blocker === "VIABILITY" && a.actions.some(y => y.kind === "declare" && y.k === x.k)) return a.campaign && !(a.campaign.k === "seat" && a.office !== "no office" && a.campaign.ph !== "gen") ? { ok: false, why: "a campaign is already running", instead: "fund" } : late(a, x) || { ok: true, warn: x.why };
     if (x.state === "work") return { ok: false, why: `${x.name} is not yet fileable: ${x.why}`, instead: a.goal ? STEP_KIND[a.goal.steps[0]] || "advance" : "advance" };
     if (x.state === "far") return { ok: false, why: `${x.name} is ${x.why}`, instead: a.goal ? a.goal.k : "advance" };
-    if (a.campaign && !(a.campaign.k === "seat" && a.office !== "no office")) return { ok: false, why: "a campaign is already running", instead: "fund" }; return late(a, x) || { ok: true }; }
+    if (a.campaign && !(a.campaign.k === "seat" && a.office !== "no office" && a.campaign.ph !== "gen")) return { ok: false, why: "a campaign is already running", instead: "fund" }; return late(a, x) || { ok: true }; }
   if (p.kind === "answer") { const it = a.inbox.find(i => i.id === p.id); if (!it) return { ok: false, why: `no open item ${p.id}` };
     const op = it.options.find(x => x.id === p.option); if (!op) return { ok: false, why: `item ${p.id} has no option ${p.option}` }; if (op.locked) return { ok: false, why: `option ${p.option} is locked`, instead: it.recommend };
     if (op.binds && it.recommend !== p.option) return { ok: false, why: op.binds, instead: it.recommend }; return { ok: true }; }
