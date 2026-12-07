@@ -14,7 +14,7 @@ const game = () => {
 
 test("an untouched chamber is stated plainly, not drawn as a meaningful chart", () => {
   const g = game();
-  const h = g.run("peopleSummaryH(members('SH').filter(m=>!m.P),'SH')");
+  const h = g.run("PCH='SH';vPc()");
   assert.match(h, /No record yet/, "the empty state says there is no record");
   assert.match(h, /Trust stays neutral/, "it explains how trust is earned");
   assert.doesNotMatch(h, /Most trusted|Closest so far/, "no invented ally is named");
@@ -26,7 +26,7 @@ test("the coalition block names the members at each end of the trust distributio
     remember(M[0],'help',9,'you carried their amendment through committee');
     remember(M[1],'betray',-7,'you broke a promise on their bill');
     globalThis.__best=M[0].nm;globalThis.__worst=M[1].nm`);
-  const h = g.run("peopleSummaryH(members('SH').filter(m=>!m.P),'SH')");
+  const h = g.run("PCH='SH';vPc()");
   assert.match(h, /Most trusted|Closest so far/, "the nearest member is named, and not called trusted before they are");
   assert.match(h, /Coolest toward you/, "the least friendly member is named");
   assert.ok(h.includes(g.run("globalThis.__best")), "the name is the real member");
