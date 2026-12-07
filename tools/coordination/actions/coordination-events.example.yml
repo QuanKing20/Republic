@@ -1,0 +1,70 @@
+# OPT-IN TEMPLATE. Not installed: it lives outside .github/workflows on purpose. Nothing happens until an owner copies it to
+# .github/workflows/coordination-events.yml AFTER independent review (Claude 2 / ChatGPT) and after the shared registry has been created by the owner.
+#
+# Event-driven, no schedule: when a listed workflow completes, record its result in the shared registry, repair anything earlier events missed, and post one digest.
+#
+# Hardening decisions (each one is pinned by tests/coordination-io.test.js):
+#  - `workflows:` holds the real `name:` of existing workflows (the test compares them with .github/workflows/*.yml). A wrong name never fires and fails silently.
+#  - Every action is pinned to a full commit SHA, the same ones the repository's other workflows already use.
+#  - No credential in a URL or on a command line. The token reaches git only through its environment (REPUBLIC_COORD_TOKEN -> http.extraheader for github.com only).
+#  - Permissions start at none; each job asks for the least it needs. The recording job is the only one that can write contents (one non-forced push to coordination/registry).
+#  - No concurrency group on the recording job. GitHub keeps at most one pending run per group and is documented (to be verified; docs.github.com was not reachable
+#    when this was written) to replace an older pending run, which would silently drop events. Instead every run ends with `reconcile`, which re-reads GitHub for every open
+#    task, so a missed or cancelled delivery is repaired by the next run. Concurrent writers are safe because the registry push is a compare-and-swap with retry.
+#  - Trusted code only: the default branch is checked out, never the head of the run being reported; nothing from the event is interpolated into a script.
+#  - Pushes made with GITHUB_TOKEN do not start other workflows (to verify), and no existing workflow has a push trigger matching coordination/registry (checked).
+# Not verified here: GitHub runs a `workflow_run` workflow only from the default branch, so it takes effect only after the integrator merges it.
+name: coordination-events
+on:
+  workflow_run:
+    workflows: ["tests", "qa", "integration-gate", "windows-compatibility"]
+    types: [completed]
+permissions: {}
+env:
+  REPUBLIC_COORD_STORE: git:https://github.com/${{ github.repository }}.git#coordination/registry
+  REPUBLIC_COORD_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  REPO: ${{ github.repository }}
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write         # the one push to coordination/registry
+      checks: read            # read check runs at each task's exact commit
+      pull-requests: read     # read reviews
+      issues: read            # read `coord:` review markers in comments
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Record this run
+        env:
+          EVENT: ${{ toJson(github.event) }}
+        run: |
+          printf '%s' "$EVENT" > "$RUNNER_TEMP/event.json"
+          node tools/coordination/cli.js ingest-run --event="$RUNNER_TEMP/event.json"
+      - name: Repair anything an earlier event missed
+        if: ${{ always() }}
+        run: node tools/coordination/cli.js reconcile --online --repo="$REPO" --max-calls=60
+  notify:
+    needs: record
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read          # read the registry branch
+      issues: write           # one coalesced comment on the coordination issue
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: node tools/coordination/cli.js notify --deliver --online --repo="$REPO" --issue=65
