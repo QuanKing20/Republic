@@ -5,6 +5,7 @@
 // Usage: node tools/qa/office-shots.js --tag=before [--only=legislator]
 const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs");
+const { auditImages } = require("./gui/gui");
 const ROOT = path.join(__dirname, "..", "..");
 const TAG = (process.argv.find(a => a.startsWith("--tag=")) || "--tag=before").split("=")[1];
 const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").split("=")[1] || "";
@@ -49,22 +50,15 @@ if (!VIEWS.length) throw Error("Empty Office viewport profile");
 // Wait for fonts and for every visible image to have decoded pixels. A path that
 // exists but never paints is exactly the defect this check exists to catch.
 async function settle(p) {
-  return p.evaluate(async () => {
-    if (document.fonts && document.fonts.ready) await document.fonts.ready;
-    const imgs = [...document.images].filter(i => {
-      const r = i.getBoundingClientRect(), s = getComputedStyle(i);
-      return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
-    });
-    await Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
-    // The painted scene fades in with a finite transition. A screenshot taken
-    // during it is a different picture, so wait for finite animations to end
-    // (infinite ones, like a pulse, are ignored) and then for two frames.
-    const finite = (typeof document.getAnimations === "function" ? document.getAnimations() : [])
-      .filter(a => !a.effect || (a.effect.getTiming().iterations !== Infinity));
-    await Promise.all(finite.map(a => a.finished.catch(() => {})));
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-    return imgs.length;
-  });
+  await p.waitForFunction(() => {
+    if (document.fonts && document.fonts.status !== "loaded") return false;
+    // Re-read the live animations. A replaced Chromium transition can disappear
+    // while its old finished promise remains pending.
+    return !document.getAnimations?.().some(animation =>
+      (animation.pending || animation.playState === "running") &&
+      animation.effect?.getTiming().iterations !== Infinity);
+  }, null, { timeout: 5000 });
+  await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
 async function measure(p) {
   return p.evaluate(() => {
@@ -139,8 +133,10 @@ async function measure(p) {
     for (const [name, vp, ts] of VIEWS) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
+      const imageFindings = await auditImages(p);
       await settle(p);
       const m = await measure(p);
+      m.broken.push(...imageFindings.map(({ msg }) => ({ error: msg })));
       m.portraitDefect=!m.portraitPixels||!!m.portraitPixels.error||m.portraitPixels.sd<8||m.portraitPixels.opaque<95||!m.paint.visible||!m.paint.scene||!m.paint.source?.startsWith("assets/portraits/")||(ts===100&&m.paint.width<(vp.width>=1100?150:78)-1);
       m.actionDefect=m.barTop===null||(ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.firstActionBottom>m.barTop+1);
       await p.screenshot({ path: path.join(OUT, `${role.id}-${name}.png`) });
