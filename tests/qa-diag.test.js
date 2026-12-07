@@ -147,6 +147,18 @@ test("diagnostic disp.header fires when the top bar disagrees with the state", (
   g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML=a.innerHTML.replace(/(data-metric=\"funds\"[^>]*>.*?class=\"dossier-value\">)[^<]+/s,'$1$999999k')}");
   assert.ok(fire(g, "disp.header").some(x => x.key === "funds"), "wrong funds on the top bar");
 });
+test("controlled comeback starts without payroll and still flags injected stale office resources", () => {
+  const b = new Bot({st:"OH",pt:"D",sd:108,start:"office",se:"comp"},{controlled:true});
+  STRATEGIES.comeback.setup(b);
+  assert.equal(b.g.run("G.off"), -1);
+  assert.equal(b.g.run("G.bud"), 0);
+  assert.equal(b.g.run("G.stf"), 0);
+  assert.deepEqual(ids(fire(b.g,"disp.header")), []);
+  b.g.run("G.bud=8;G.stf=1");
+  const f=fire(b.g,"disp.header");
+  assert.ok(f.some(x=>x.key==="budget"));
+  assert.ok(f.some(x=>x.key==="staff"));
+});
 test("diagnostic disp.tokens fires on undefined text in a screen", () => {
   const g = healthy(); g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML+='<p>Balance: undefined million</p>'}");
   assert.ok(fire(g, "disp.tokens").length >= 1);

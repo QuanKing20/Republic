@@ -1150,7 +1150,8 @@ body:before{background:none}
 .shell .view[data-screen="Office"] .office-head-party{color:#d5dce3;font-size:calc(12px*var(--ts))}
 .shell .view[data-screen="Office"] .office-head-line{margin:9px 0 0;color:#d2dbe3;font-size:calc(13px*var(--ts));line-height:1.5;max-width:44ch}
 .shell .view[data-screen="Office"] .office-front{grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:16px}
-.shell .view[data-screen="Office"] .office-main,.shell .view[data-screen="Office"] .office-rail{display:grid;gap:14px;align-content:start;min-width:0}
+.shell .view[data-screen="Office"] .office-main,.shell .view[data-screen="Office"] .office-rail{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;min-width:0}
+.shell .view[data-screen="Office"] :is(.office-main,.office-rail)>*{min-width:0;overflow-wrap:anywhere}
 .shell .view[data-screen="Office"] .office-sec-head{display:flex;align-items:center;gap:12px;margin:0 0 6px;flex-wrap:wrap}
 .shell .view[data-screen="Office"] .office-sec-head h2{font:600 calc(22px*var(--ts))/1.2 var(--serif);margin:0;letter-spacing:0;text-transform:none;color:#f1e6d0}
 .shell .view[data-screen="Office"] .office-sec-head h3{font:600 calc(15px*var(--ts))/1.2 var(--sans);margin:0;letter-spacing:.02em;text-transform:none;color:#e7edf3}
@@ -1287,3 +1288,17 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .shell .editorial-hero .hero-folio span{color:#dbe3ec}
 .report-hero .report-issue{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
 .report-hero .report-issue small{color:#ecd9ad}
+
+/* The Office uses its container's width, not the window's. At very wide sizes the
+   desk keeps the primary column while the duties, briefing and rail form a
+   second reading column, so a 2560px monitor shows work instead of stretched text. */
+.shell main.view[data-screen="Office"]{container-type:inline-size;container-name:view}
+@container view (min-width:1300px){
+ .shell .view[data-screen="Office"] .office-front{gap:18px 20px;grid-template-columns:minmax(0,1fr) minmax(340px,380px)}
+ .shell .view[data-screen="Office"] .office-main{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px 18px;align-items:start}
+ .shell .view[data-screen="Office"] .office-desk{grid-column:1;grid-row:1 / span 6}
+ .shell .view[data-screen="Office"] .office-main > :not(.office-desk){grid-column:2}
+ .shell .view[data-screen="Office"] .office-head-id{max-width:52ch}
+ .shell .view[data-screen="Office"] .office-head h1{font-size:calc(clamp(38px,2.4vw,52px)*var(--ts))}
+}
+
