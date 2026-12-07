@@ -156,6 +156,36 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
     ok("the save reloads the same career", loaded.office === saved.office && loaded.name === saved.name, { saved: saved.name, loaded: loaded.name });
     await page.screenshot({ path: path.join(SHOTS, `reloaded-${w}.png`) });
 
+    // 6. Career phases: the same interface driven in the governor's mansion, a House office and the Oval Office.
+    //    Each state is entered through the game's own seating functions and then operated with real clicks.
+    const phases = [[1, "Governor"], [4, "U.S. Representative"], [2, "President"]];
+    for (const [off, label] of phases) {
+      await page.evaluate(k => {
+        G.off = k; syncSeat(); if (k === 1) setExec("gov", G.me); if (k === 2) setExec("pres", G.me);
+        G.inbox = []; tab = "Office"; render();
+      }, off);
+      await page.waitForTimeout(350);
+      const txt = await page.evaluate(() => document.querySelector("#main-content").innerText.replace(/\s+/g, " "));
+      ok(`${label}: Office names the office`, txt.includes(label), txt.slice(0, 90));
+      ok(`${label}: Office has real actions`, await page.locator("#main-content button:not([disabled])").count() >= 2, null);
+      const before = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.or || []).length, tab }));
+      const acted = await page.evaluate(() => {
+        const main = document.querySelector("#main-content");
+        const pick = main.querySelector(".office-order button:not([disabled])") || main.querySelector(".office-act-row button:not([disabled])") || main.querySelector(".office-desk button:not([disabled])");
+        if (!pick) return null; pick.click(); return (pick.textContent || "").trim().slice(0, 40);
+      });
+      await page.waitForTimeout(400);
+      const after = await page.evaluate(() => ({ cap: G.cap, q: G.n.q, ord: (G.ex && G.ex.or || []).length, tab, msg: typeof msg === "string" ? msg.slice(0, 80) : "" }));
+      // an effect is a spent slot, a signed order, a quarter passed, or a real navigation (a desk card that opens the drafting desk)
+      ok(`${label}: a desk action runs and changes state`, !!acted && (after.cap !== before.cap || after.ord !== before.ord || after.q !== before.q || after.tab !== before.tab), { acted, before, after });
+      await page.screenshot({ path: path.join(SHOTS, `career-${off}-${w}.png`) });
+    }
+    // the House roll is reachable from the rail and shows the federal chamber, not the state one
+    await page.evaluate(() => { G.off = 4; syncSeat(); tab = "Legislature"; CHV = "USH"; render(); });
+    await page.waitForTimeout(300);
+    const house = await page.evaluate(() => ({ chv: CHV, txt: document.querySelector("#main-content").innerText.replace(/\s+/g, " ").slice(0, 120) }));
+    ok("the House chamber opens the federal roll", house.chv === "USH" && /House/.test(house.txt), house.txt.slice(0, 80));
+
     ok("no console or page errors", errors.length === 0, errors.slice(0, 3));
     run.passed = run.checks.filter(c => c.ok).length;
     run.failed = run.checks.length - run.passed;

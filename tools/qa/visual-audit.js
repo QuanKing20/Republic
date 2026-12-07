@@ -115,10 +115,14 @@ function perCheck(labels, preds) { const out = {}; for (const l of labels) (out[
 
 // ---------------------------------------------------------------------------------------------------------------- the real game
 const VIEWS = [{ label: "initial", w: 1440, h: 900 }, { label: "end-of-page", w: 1440, h: 900, end: true }, { label: "zoom200", w: 720, h: 450, zoom: 2 }, { label: "text200", w: 1440, h: 900, text: 2 }];
+// --views=desktop adds the three review resolutions and the two common text scales; the default set above stays the
+// CI baseline, so nothing about the gate changes when this option is absent.
+const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w: 1920, h: 1080 }, { label: "w2560", w: 2560, h: 1440 }, { label: "text125", w: 1440, h: 900, text: 1.25 }, { label: "text150", w: 1440, h: 900, text: 1.5 }];
+const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : VIEWS; };
 async function game() {
   const { SCENARIOS } = require("./visual/scenarios"), only = (arg("scenarios") || "").split(",").filter(Boolean), list = SCENARIOS.filter(s => !only.length || only.includes(s.id));
   const rev = head(), want = arg("revision"); if (want && want !== true && rev !== want) { console.error(`revision mismatch: expected ${want}, checkout is ${rev}`); process.exit(2); }
-  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [];
+  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [], VIEWS = viewsOf();
   const url = "file://" + path.join(GAME, "index.html");
   fs.mkdirSync(path.join(OUT, "screens"), { recursive: true });
   for (const s of list) for (const v of VIEWS) {

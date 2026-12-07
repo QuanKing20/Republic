@@ -1,5 +1,16 @@
 # Development log
 
+## Dec 7 desktop visual quality sprint (`freebuff/visual-sprint`, base `9660308`)
+
+Career-phase visual audit and interaction pass: 20 new scenarios (governor, U.S. House, President, a real defeat, long
+names and legislation, a 28-quarter career, a conversation, menu/save/settings/handbook) at 1440x900, 1920x1080,
+2560x1440 and 125/150 % text = 100 views. **High findings 7 -> 0, medium 8 -> 0, total 173 -> 108, page errors 0.**
+
+Fixed: hidden order labels read as clipped text; a counted campaign still shown as RUNNING (green on gold, 1.68:1); the
+status palette ("Barred by law" 3.46:1); settings rows sliced by the panel edge; empty save slots at 3.7:1; 41 small
+pointer targets (help plates, name links). Desktop acceptance now also drives the governor, House and presidential desks
+with real clicks: **110/110**. Details, measurements and remaining weaknesses: `docs/VISUAL-SPRINT.md`.
+
 ## Dec 7 desktop alpha integration verification (branch `freebuff/visual-alpha-verify`, base `5bc628c`)
 
 Integration trial: staging candidate `5bc628c` (PR #145 head) plus the visual pass, built on a local branch and verified as one tree. The only conflicts were in Claude 2's audit tooling, which staging already ships in a newer form; theirs was kept unchanged and only the source changes were applied.

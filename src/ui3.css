@@ -1401,3 +1401,25 @@ small.m,.case .story-case-meta,.chip .cs{font-size:12.5px}
 
 /* The focus ring is re-declared last so no later block can remove it. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
+/* ---------- Sprint fixes (measured): candidacy status legibility and truthful state, readable empty slots,
+   a visible scroll affordance on the settings pane, and 24 px pointer targets for inline help and name links. */
+.candidacy-status.st-run{color:#8fdcaa}
+.candidacy-status.st-off{color:#bcc8d5}
+.candidacy-status.st-sig{color:#e8c684}
+.candidacy-status.st-bar{color:#ffa79b}
+/* the selected office card is gold, so every status ink on it is a dark proof colour instead of the dark-panel hue */
+.cdc.on .candidacy-status{color:#241d10}
+.slotc.empty{background:#131e28;border-color:#3d4b58;box-shadow:none}
+.slotc.empty .m{color:#a9b6c3}
+.mn .pane.menu-pane{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8d7c5c #0f1720;padding-bottom:26px}
+.hp{width:24px;height:24px;line-height:22px;vertical-align:-6px}
+.view button.lnk{padding:3px 0;line-height:1.4}
+/* The settings list is 11 rows; at 1440x900 its last rows were sliced by the panel edge (two highs: a cut "Audio"
+   and a contrast reading taken on a 3 px sliver). Tighter rows fit the whole list in the panel at that resolution,
+   and the pane still scrolls on shorter screens, now with a visible scrollbar. */
+.setr{padding:9px 0}
+.settings-group{margin:14px 0 3px;padding:6px 0}
+.setr input[type=range]{min-height:24px}
+/* Inline names inside the Office people list: same 24 px pointer target as every other name link. */
+.shell .view[data-screen="Office"] .office-person b .lnk{padding:3px 0;line-height:1.4}

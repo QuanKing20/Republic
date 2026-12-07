@@ -57,6 +57,19 @@ function collect(opts) {
     // keep the part of each line box that is on screen
     const on = rects.map(r => ({ x: Math.max(0, r.left), y: Math.max(0, r.top), w: Math.min(W, r.right) - Math.max(0, r.left), h: Math.min(H, r.bottom) - Math.max(0, r.top) })).filter(r => r.w > 1 && r.h > 1);
     if (!on.length) continue;
+    // A line that is not fully inside a scroll container's visible box is not reliably painted: part of it is scrolled
+    // away. It is reachable by scrolling, so it is neither clipped text nor a contrast sample in this view (the collector
+    // does not scroll panels); measuring it against the window edge read as a fake clip and once sampled the pane's gold
+    // border as the text background. Genuine clipping by a fixed-height box with overflow:hidden is unaffected: that
+    // ancestor is not scrollable.
+    let parked = false;
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const as = getComputedStyle(a); if (!/(auto|scroll)/.test(as.overflowY) || a.scrollHeight <= a.clientHeight + 1) continue;
+      const ar = a.getBoundingClientRect(); if (ar.height < 1) continue;
+      const er = el.getBoundingClientRect();
+      if (er.top < ar.top + 1 || er.bottom > ar.bottom - 1) { parked = true; break; }
+    }
+    if (parked) continue;
     let alpha = 1, effects = [], bgImg = false; const fg = rgba(cs.color); if (!fg) continue;
     for (let a = el; a && a.nodeType === 1; a = a.parentElement) {
       const s = getComputedStyle(a); alpha *= +s.opacity;

@@ -115,8 +115,12 @@ function sound(k){const nx=NEXTY();if(G.cap<1){msg="Your schedule is full this q
 // A missing petition is not a legal bar: say what is missing and that collecting it is the next step, or a first-time
 // candidate reads "Barred by law" on the one office they can actually win.
 const onlySig=(lg,k)=>!lg.ok&&(lg.items||[]).length>0&&lg.items.filter(i=>!i.ok).every(i=>/signature/i.test(i.t))?lg.items.filter(i=>!i.ok)[0]:null;
-function candCard(k,nx){const a=avail(k,nx),lg=legal(k),v=viab(k),o=officeFor(k),sel=CD.sel==k,run=G.run==k&&a.ok,sig=onlySig(lg,k),tag=!a.ok?["Not on the ballot","var(--mu)"]:sig?["Signatures needed","var(--br)"]:!lg.ok?["Barred by law","var(--no)"]:run?["Running","var(--ok)"]:[v.lbl,v.s>=.65?"var(--ok)":"var(--mu)"];
- return`<button class="k s cdc${sel?" on":""}" onclick="cdSel('${k}')" aria-pressed="${sel}" data-availability="${!a.ok?"off-cycle":!lg.ok?"ineligible":run?"running":"eligible"}"><b>${esc(o.t)}</b><span class="tag candidacy-status" style="color:${tag[1]}">${esc(tag[0])}</span><small class="m">${esc(calTerm(G.home,k)||o.term)} · ${esc(o.el)}</small>${!a.ok||!lg.ok?`<small class="candidacy-reason">${esc(!a.ok?a.why:sig?String(sig.have).replace(/ signatures?$/,"")+" of "+String(sig.need).replace(/ signatures?$/,"")+" signatures. Open this office to collect them.":lg.bar)}</small>`:""}</button>`}
+function candCard(k,nx){const a=avail(k,nx),lg=legal(k),v=viab(k),o=officeFor(k),sel=CD.sel==k,
+ // "Running" means a live campaign for this office, not merely the default path after an election: a defeated
+ // candidate was still shown as RUNNING on the result screen (measured 1.68:1 gold-on-gold).
+ run=G.run==k&&a.ok&&!!(G.camp&&!G.camp.dead),sig=onlySig(lg,k),
+ tag=!a.ok?["Not on the ballot","off"]:sig?["Signatures needed","sig"]:!lg.ok?["Barred by law","bar"]:run?["Running","run"]:[v.lbl,v.s>=.65?"run":"off"];
+ return`<button class="k s cdc${sel?" on":""}" onclick="cdSel('${k}')" aria-pressed="${sel}" data-availability="${!a.ok?"off-cycle":!lg.ok?"ineligible":run?"running":"eligible"}"><b>${esc(o.t)}</b><span class="tag candidacy-status st-${tag[1]}">${esc(tag[0])}</span><small class="m">${esc(calTerm(G.home,k)||o.term)} · ${esc(o.el)}</small>${!a.ok||!lg.ok?`<small class="candidacy-reason">${esc(!a.ok?a.why:sig?String(sig.have).replace(/ signatures?$/,"")+" of "+String(sig.need).replace(/ signatures?$/,"")+" signatures. Open this office to collect them.":lg.bar)}</small>`:""}</button>`}
 function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),inc=incOf(k,nx),fld=fieldOf(k,nx),X=G.exp&&G.exp.k==k&&G.exp.yr==nx?G.exp:null,open=filingOpen(),run=G.run==k;
  const ck=i=>`<div class="n"><small class="${i.ok?"up":"dn"}">${i.ok?"✓":"✗"}</small> ${esc(i.t)} <small class="m">${i.need?`${esc(String(i.have))} / ${esc(String(i.need))}`:esc(String(i.have))}${i.note?" — "+esc(i.note):""}</small></div>`;
  const openSeat=!!(inc&&!inc.P&&k=="seat"&&!willRun(inc,"seat",nx,G.home));
