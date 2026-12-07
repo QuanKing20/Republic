@@ -369,37 +369,17 @@
 .view[data-screen="Legislature"] .c table td:first-child{font-family:var(--sans);font-size:13.5px;color:#e7dcc7}
 .view[data-screen="Legislature"] .c table td:last-child{text-align:right;color:#cfd8e2}
 
-/* ---- Draft: a bill is a document, so the desk is ruled paper ------------------- */
+/* ---- Draft: a ruled document on the dark drafting desk ---------------------- */
 .view[data-screen="Draft"] .doc{
-  background:linear-gradient(180deg,#f8f2e1,#efe7d3);
-  color:#2a2417;
-  padding:clamp(14px,2vw,22px) clamp(14px,2.2vw,30px) clamp(14px,2vw,24px);
-  box-shadow:0 1px 0 #fff9 inset,0 14px 34px #0007;
+  padding:clamp(14px,2vw,22px) clamp(14px,2.2vw,30px);
+  box-shadow:inset 0 1px #e7edf114,0 14px 34px #0007;
 }
 .view[data-screen="Draft"] .doc h2,.view[data-screen="Draft"] .doc h3{letter-spacing:0}
-.view[data-screen="Draft"] .doc input.dft{
-  font:600 21px/1.3 var(--serif);border:0;border-bottom:1px solid #b9ab88;border-radius:0;
-  background:transparent!important;padding:4px 2px;
+.view[data-screen="Draft"] .doc input.dft{font:600 21px/1.3 var(--serif)}
+.view[data-screen="Draft"] .doc textarea#tx{
+  background-image:repeating-linear-gradient(180deg,transparent 0 25px,#c8d9e512 25px 26px)!important;
+  background-attachment:local!important;
 }
-/* The drafting paper carries dark inks throughout: the labels, helper text and the
-   bill body were still using the dark theme's light greys on cream. */
-.view[data-screen="Draft"] .doc textarea{
-  border-radius:2px;line-height:1.7;font-size:15px;
-  background-color:#fbf6e8!important;color:#221c10!important;border-color:#c8bd9d!important;
-  background-image:repeating-linear-gradient(180deg,transparent 0 25px,#c8bd9d33 25px 26px);
-  background-attachment:local;caret-color:#221c10;
-}
-.view[data-screen="Draft"] .doc .dfl{color:#6b5216!important}
-.view[data-screen="Draft"] .doc small,.view[data-screen="Draft"] .doc small.m,.view[data-screen="Draft"] .doc p.m{color:#574a33!important}
-.view[data-screen="Draft"] .doc .dfnote{background:#efe6cf;color:#392d10;border-left-color:#8a6a1f}
-.view[data-screen="Draft"] .doc .dfst{color:#3a2f12}
-.view[data-screen="Draft"] .doc .dfst.none{background:#ece5d0;color:#4a3f1f}
-.view[data-screen="Draft"] .doc .dfst.ok{background:#dcebd9;color:#1f4a2a}
-.view[data-screen="Draft"] .doc .dfst.old{background:#f3d9d4;color:#6a1f18}
-.view[data-screen="Draft"] .doc .dfconf{background:#f8f1de;color:#2a2417;border-color:#c9a24e}
-/* A bare paragraph wraps the desk's actions; it inherited the dark theme's light ink. */
-.view[data-screen="Draft"] .doc p{color:#2a2417!important}
-.view[data-screen="Draft"] .doc p.m{color:#574a33!important}
 
 /* ---- Laws: statutes read as a lawbook ---------------------------------------- */
 /* The lawbook keeps the dark institutional sheet (the paper override belongs to the
