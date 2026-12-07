@@ -216,6 +216,36 @@ def triggered_bridge(run_id, attempt, now):
         return {"state": error_status(error)}
 
 
+
+def hosted_provenance(report):
+    """Expose only bounded publication identity, never arbitrary report fields."""
+    if not isinstance(report, dict):
+        return None
+    p = report.get("provenance")
+    if not isinstance(p, dict):
+        return None
+    if (type(p.get("runId")) is not int or p["runId"] < 1
+            or type(p.get("runAttempt")) is not int or p["runAttempt"] < 1
+            or not isinstance(p.get("commitSha"), str)
+            or not re.fullmatch(r"[a-f0-9]{40}", p["commitSha"])
+            or p.get("event") not in {"schedule", "workflow_dispatch", "issue_comment"}):
+        return None
+    return {key: p[key] for key in ("runId", "runAttempt", "commitSha", "event")}
+
+
+def publication_matches(trigger, provenance, freshness):
+    if trigger.get("state") != "success":
+        return "upstream-unverified"
+    if freshness != "fresh":
+        return "hosted-not-fresh"
+    if provenance is None:
+        return "provenance-unavailable"
+    if any(trigger.get(key) != provenance.get(key)
+           for key in ("runId", "runAttempt", "commitSha", "event")):
+        return "different-publication"
+    return "verified"
+
+
 def collect(now):
     branches = sorted({spec[0] for spec in SOURCES.values()})
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(SOURCES)) as workers:
@@ -231,7 +261,8 @@ def collect(now):
                 hosted = report
         pilot = verify_pilot(hosted, pins["qa-cloud-reports"][0])
     return {"schema": 1, "checkedAt": now.isoformat(), "sources": sources,
-            "scheduledBridge": schedule.result(), "officePilot": pilot}
+            "scheduledBridge": schedule.result(), "officePilot": pilot,
+            "hostedProvenance": hosted_provenance(hosted)}
 
 
 def main():
@@ -247,6 +278,9 @@ def main():
     evidence = collect(now)
     if args.bridge_run_id is not None:
         evidence["triggeredBridge"] = triggered_bridge(args.bridge_run_id, args.bridge_run_attempt, now)
+        evidence["triggeredPublication"] = publication_matches(
+            evidence["triggeredBridge"], evidence["hostedProvenance"],
+            evidence["sources"]["kaggle-hosted"].get("freshness"))
     args.output.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     verified = sum(row["retrieval"] == "verified" for row in evidence["sources"].values())
     stale = [name for name, row in evidence["sources"].items() if row.get("freshness") == "stale"]
@@ -259,6 +293,7 @@ def main():
         lines[-1] += f" ([run {run_id}](https://github.com/{REPO}/actions/runs/{run_id}))"
     if trigger := evidence.get("triggeredBridge"):
         lines.append(f"- Exact triggering bridge attempt: {trigger['state']}")
+        lines.append(f"- Hosted publication matches trigger: {evidence['triggeredPublication']}")
     lines.extend(["", "| Source | Retrieval | Freshness |", "| --- | --- | --- |"])
     lines.extend(f"| {name} | {row['retrieval']} | {row.get('freshness', 'unknown')} |"
                  for name, row in evidence["sources"].items())
@@ -269,8 +304,7 @@ def main():
             stream.write(summary + "\n")
     if verified != len(SOURCES) or pilot != "verified":
         return 1
-    if args.bridge_run_id is not None and (evidence["triggeredBridge"]["state"] != "success" or
-                                             evidence["sources"]["kaggle-hosted"]["freshness"] != "fresh"):
+    if args.bridge_run_id is not None and evidence["triggeredPublication"] != "verified":
         return 1
     if args.require_current_schedule and (schedule != "success" or
                                           evidence["sources"]["kaggle-hosted"]["freshness"] != "fresh"):
