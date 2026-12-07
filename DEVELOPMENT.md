@@ -1071,3 +1071,15 @@ Baseline `d5310a8` (`chatgpt/interface-clarity-preview`). Scope: the Office scre
   and the executive roles were reached with labeled controlled scenarios rather than a natural career to the White House.
 
 - Office completion pass: role-aware briefings and attribution, honest desk notes, painted scene header, filtered press/history, non-decision stories on the desk, and a real keyboard contract in `tools/qa/office-audit.js` (70 checks). Full test suite, Office audit and screenshots at desktop/mobile/140% are green; details in `docs/research/office-interface.md`.
+
+- Office defects and stories briefing pass (vertical slice): the presidential "Out of office" capture was a stale
+  off-year story the fixture never cleared; the desk now excludes it for any sitting official and the story engine
+  closes it on the next tick. Quiet executive desks carry the decision itself (nominee shortlist with Senate
+  arithmetic, vacancy, court vacancy, orders with legal authority), quiet legislative desks lead with a real act and
+  its price (rally $8k + slot, House discharge, or drafting), and read-only files are never the first control. The
+  #141 staging candidate's enacted-law follow-up row is ported. Stories are briefings: people, stakes, decision,
+  recorded consequences, then history; option costs are printed as prices; approved scenes are reused per kind, none
+  replaced. Dossier and endorsement controls now state their effect as well as their cost. Known remaining: executive
+  shortlist is two clicks, no new artwork for story kinds, flat relationship distribution at career start, Elections
+  campaign/election-night redesign still to do, People/Elections/Chamber verified at 1440-2560 (Office and Stories at
+  3840). Evidence: QA/vertical-slice/PRIORITY-REPORT.md.

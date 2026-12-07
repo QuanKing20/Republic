@@ -55,8 +55,11 @@ const ROLES = [
   // out-of-office story behind; a sitting member's Office must be measured without it.
   { id: "house", label: "U.S. Representative", mode: "office", setup: "G.off=4;syncSeat();G.me.held=1;G.me.oo=0;G.sx.st=(G.sx.st||[]).filter(s=>s.k!=='out');G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 11 },
   { id: "ussenate", label: "U.S. Senator", mode: "office", setup: "G.off=5;syncSeat();G.me.held=1;G.me.oo=0;G.sx.st=(G.sx.st||[]).filter(s=>s.k!=='out');G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
-  { id: "governor", label: "Governor (controlled scenario)", mode: "office", setup: "G.off=1;syncSeat();setExec('gov',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
-  { id: "president", label: "President (controlled scenario)", mode: "office", setup: "G.off=2;syncSeat();setExec('pres',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 13 },
+  // The ticks can pass an election the fixture never contests, which leaves an out-of-office
+  // story behind. A controlled presidential scenario must not be measured with that stale file
+  // on the desk, or the capture reports a defect the live game never had.
+  { id: "governor", label: "Governor (controlled scenario)", mode: "office", setup: "G.off=1;syncSeat();setExec('gov',G.me);G.me.held=1;G.sx.st=(G.sx.st||[]).filter(s=>s.k!=='out');G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
+  { id: "president", label: "President (controlled scenario)", mode: "office", setup: "G.off=2;syncSeat();setExec('pres',G.me);G.me.held=1;G.sx.st=(G.sx.st||[]).filter(s=>s.k!=='out');G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 13 },
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
 ];
 
@@ -64,6 +67,9 @@ const VIEWS = [
   ["desktop", { width: 1440, height: 900 }, 100],
   ["wide-1920", { width: 1920, height: 1080 }, 100],
   ["wide-2560", { width: 2560, height: 1440 }, 100],
+  // The owner's largest requested desktop size. The capture is full-resolution evidence that
+  // the composition holds at 3840 rather than only at the three working widths.
+  ["wide-3840", { width: 3840, height: 2160 }, 100],
   ["mobile", { width: 390, height: 844 }, 100],
   ["small-320", { width: 320, height: 844 }, 100],
   ["text140", { width: 1440, height: 900 }, 140],

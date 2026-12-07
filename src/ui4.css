@@ -442,3 +442,47 @@
  .view[data-screen="Office"] .office-watch-grid>div{border-left:0;border-top:1px solid #223042;padding-left:0}
  .view[data-screen="Office"] .office-watch-grid>div:first-child{border-top:0}}
 .view[data-screen="Office"] .office-watch-keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* The first control on a quiet desk is an act with its price stated, never a tab switch. */
+.view[data-screen="Office"] .office-watch-act{border-top:1px solid #223042;padding:14px 0 12px;margin-top:2px}
+.view[data-screen="Office"] .office-watch-act>b{display:block;font:600 18px/1.3 var(--serif);color:#f2e8d4;margin:2px 0 4px}
+.view[data-screen="Office"] .office-act-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* A decision the officeholder alone can take: portrait, record, arithmetic, one key. */
+.view[data-screen="Office"] .office-decide .office-choice{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #223042}
+.view[data-screen="Office"] .office-decide .office-choice:first-of-type{border-top:0}
+.view[data-screen="Office"] .office-decide .office-choice b{display:inline;font:600 16px/1.3 var(--serif);color:#f2e8d4}
+.view[data-screen="Office"] .office-decide .office-choice small.up{color:var(--ok)}
+.view[data-screen="Office"] .office-decide .office-choice small.dn{color:var(--no)}
+.view[data-screen="Office"] .office-order-basis{font-size:12px;color:#93a1b1;font-style:italic}
+@media(max-width:700px){.view[data-screen="Office"] .office-decide .office-choice{grid-template-columns:36px minmax(0,1fr)}
+ .view[data-screen="Office"] .office-decide .office-choice>button{grid-column:2;justify-self:start}}
+
+/* A story file is a briefing, not a timeline with a footnote: the people involved and what
+   is at stake come first, then the decision with its price on the key, then the record. */
+.view[data-screen="Stories"] .cast-strip{margin:14px 0 2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.view[data-screen="Stories"] .case-stakes{margin:14px 0 12px;padding:12px 14px;background:#0f1b25;border-left:2px solid var(--k,#c9a24e)}
+.view[data-screen="Stories"] .case-stakes p{margin:4px 0 0;line-height:1.62;color:#e3e9ef}
+.view[data-screen="Stories"] .case .tab{border-left:3px solid var(--k,#c9a24e)}
+.view[data-screen="Stories"] .case-part{margin:10px 0 2px;padding:10px 12px;background:#131f2a;border:1px solid #33424f}
+.view[data-screen="Stories"] .case-part .n{padding:3px 0;color:#cfd9e2}
+.view[data-screen="Stories"] .opt-cost{display:block;margin-top:4px;font:700 10px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#eccd92}
+.view[data-screen="Stories"] .case .dec .opts button.lk .opt-cost{color:#c9b795}
+/* The kind is legible at a glance: corruption, rivalry, constituency and press files do not
+   share one grey provisional look, but they keep the same case-file language. */
+.view[data-screen="Stories"] .case[data-kind="cor"],.view[data-screen="Stories"] .case[data-kind="rvl"]{border-left-color:#b55a5a}
+.view[data-screen="Stories"] .case[data-kind="con"],.view[data-screen="Stories"] .case[data-kind="ald"]{border-left-color:#6aa58a}
+.view[data-screen="Stories"] .case[data-kind="int"],.view[data-screen="Stories"] .case[data-kind="ele"],.view[data-screen="Stories"] .case[data-kind="spe"]{border-left-color:#7aa7d9}
+.view[data-screen="Stories"] .case[data-kind="crt"],.view[data-screen="Stories"] .case[data-kind="agf"]{border-left-color:#9a8ac9}
+/* The briefing has to reach the decision within the first screen: the setting is a band,
+   the people are a single row of chips, and the situation header is not a second banner. */
+.view[data-screen="Stories"] .story-context{margin:12px 0 8px}
+.view[data-screen="Stories"] .story-context-image{height:clamp(96px,9vw,136px)}
+.view[data-screen="Stories"] .cast-strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.view[data-screen="Stories"] .cast-strip .cc{flex:0 1 auto;padding:5px 9px;gap:8px;background:#1b2836}
+.view[data-screen="Stories"] .cast-strip .cc svg,.view[data-screen="Stories"] .cast-strip .cc img,.view[data-screen="Stories"] .cast-strip .cc .pt{height:32px;width:auto;border-radius:3px}
+.view[data-screen="Stories"] .cast-strip+.story-label,.view[data-screen="Stories"] .cast-strip+.case-stakes{margin-top:10px}
+.view[data-screen="Stories"] .story-command{padding:14px 16px}
+.view[data-screen="Stories"] .story-command h2{font-size:26px;margin:2px 0 4px}
+.view[data-screen="Stories"] .story-command{padding:12px 16px}
+.view[data-screen="Stories"] .story-command p.m{margin:0;line-height:1.55}
+.view[data-screen="Stories"] .case{padding:clamp(14px,1.6vw,20px)}
+.view[data-screen="Stories"] .story-columns>.cols,.view[data-screen="Stories"] .cols.story-columns{gap:14px}
