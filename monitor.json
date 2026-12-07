@@ -1,31 +1,31 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-07T05:54:04.116Z",
+  "observedAt": "2026-12-07T05:59:55.925Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 2318,
+    "freeRamMB": 1096,
     "load1": 0,
-    "cpuPct": 38,
+    "cpuPct": 78,
     "gpu": {
       "state": "available",
-      "utilizationPct": 5,
-      "usedMiB": 6847,
+      "utilizationPct": 2,
+      "usedMiB": 6766,
       "totalMiB": 8151
     }
   },
   "sessions": {
-    "active": 2,
-    "total": 54,
+    "active": 3,
+    "total": 56,
     "reported": 12,
-    "omitted": 42,
+    "omitted": 44,
     "byAgent": {
       "other": 1,
-      "detached": 39,
-      "Freebuff": 13,
-      "ChatGPT": 1
+      "detached": 40,
+      "ChatGPT": 2,
+      "Freebuff": 13
     }
   },
   "agents": [
@@ -34,9 +34,75 @@
       "agent": "detached",
       "branch": null,
       "detached": true,
+      "revision": "7f716d33af8389187b2183bf324f2ca11f70eff3",
+      "state": "available",
+      "changes": 470,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Load offscreen Office portraits during desktop captures",
+        "at": "2026-12-06T23:58:55-06:00"
+      },
+      "ahead": null,
+      "behind": null,
+      "pushed": null,
+      "active": true,
+      "lastActivity": "2026-12-07T05:58:56.781Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Load offscreen Office portraits during desktop captures",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 9,
+        "ramMB": 857,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Republic",
+      "agent": "ChatGPT",
+      "branch": "chatgpt/freebuff-desktop-reconcile",
+      "detached": false,
+      "revision": "b175fec5619d34829456f3e7a4a7e9b9cc44a7a1",
+      "state": "available",
+      "changes": 51,
+      "conflicts": 0,
+      "operations": [],
+      "lastCommit": {
+        "subject": "Reconcile Freebuff desktop workspaces and restore Windows ZIP packaging",
+        "at": "2026-12-06T23:58:49-06:00"
+      },
+      "ahead": null,
+      "behind": null,
+      "pushed": true,
+      "active": true,
+      "lastActivity": "2026-12-07T05:59:16.772Z",
+      "assignment": null,
+      "assignmentSource": "unrecorded",
+      "latestTask": "Reconcile Freebuff desktop workspaces and restore Windows ZIP packaging",
+      "blockers": [],
+      "phase": null,
+      "failures": [],
+      "test": null,
+      "resources": {
+        "processes": 9,
+        "ramMB": 857,
+        "floor": true
+      },
+      "pullRequest": null
+    },
+    {
+      "label": "Republic",
+      "agent": "detached",
+      "branch": null,
+      "detached": true,
       "revision": "827622d4752a2efa08f498fe756a100ab1926658",
       "state": "available",
-      "changes": 465,
+      "changes": 51,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
@@ -47,7 +113,7 @@
       "behind": null,
       "pushed": null,
       "active": true,
-      "lastActivity": "2026-12-07T05:50:30.053Z",
+      "lastActivity": "2026-12-07T05:59:30.090Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Keep base disabled controls visible and fix reference capture tooling",
@@ -56,8 +122,8 @@
       "failures": [],
       "test": null,
       "resources": {
-        "processes": 2,
-        "ramMB": 50,
+        "processes": 9,
+        "ramMB": 857,
         "floor": true
       },
       "pullRequest": null
@@ -188,8 +254,8 @@
       "failures": [],
       "test": null,
       "resources": {
-        "processes": 0,
-        "ramMB": 0,
+        "processes": 3,
+        "ramMB": 745,
         "floor": true
       },
       "pullRequest": {
@@ -367,75 +433,6 @@
         "floor": true
       },
       "pullRequest": null
-    },
-    {
-      "label": "Freebuff-Differential",
-      "agent": "Freebuff",
-      "branch": "freebuff/longcareer-storage",
-      "detached": false,
-      "revision": "21997581ebd8e440c4111012903b8d5c0c55b387",
-      "state": "available",
-      "changes": 60,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Record the 200-quarter heap, packed-save and quarter-time baseline",
-        "at": "2026-12-06T10:48:00-06:00"
-      },
-      "ahead": 0,
-      "behind": 0,
-      "pushed": true,
-      "active": false,
-      "lastActivity": "2026-12-06T16:48:00.592Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Record the 200-quarter heap, packed-save and quarter-time baseline",
-      "blockers": [],
-      "phase": null,
-      "failures": [],
-      "test": null,
-      "resources": {
-        "processes": 0,
-        "ramMB": 0,
-        "floor": true
-      },
-      "pullRequest": null
-    },
-    {
-      "label": "Freebuff-PoliticalIntelligence",
-      "agent": "Freebuff",
-      "branch": "freebuff/local-agent-monitor",
-      "detached": false,
-      "revision": "8d4090c5aa29952fb4e844f9be24309bdbcd2871",
-      "state": "available",
-      "changes": 49,
-      "conflicts": 0,
-      "operations": [],
-      "lastCommit": {
-        "subject": "Report shared-checkpoint discovery status without publishing configured paths",
-        "at": "2026-12-06T10:56:15-06:00"
-      },
-      "ahead": 3,
-      "behind": 0,
-      "pushed": false,
-      "active": false,
-      "lastActivity": "2026-12-06T15:59:41.970Z",
-      "assignment": null,
-      "assignmentSource": "unrecorded",
-      "latestTask": "Report shared-checkpoint discovery status without publishing configured paths",
-      "blockers": [],
-      "phase": null,
-      "failures": [],
-      "test": null,
-      "resources": {
-        "processes": 1,
-        "ramMB": 46,
-        "floor": true
-      },
-      "pullRequest": {
-        "number": 108,
-        "title": "Local agent: discover worktrees and report both agent sessions"
-      }
     }
   ],
   "resourcesState": "available",
@@ -443,7 +440,7 @@
     "gpu": {
       "state": "fresh",
       "at": "2026-12-06T15:43:58Z",
-      "ageMinutes": 850,
+      "ageMinutes": 856,
       "environments": [
         {
           "label": "integrated-qa",
@@ -472,7 +469,7 @@
     "retrieval": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 794,
+      "ageMinutes": 800,
       "models": [
         {
           "model": "qwen3-embedding:4b",
@@ -507,7 +504,7 @@
     "inference": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 794,
+      "ageMinutes": 800,
       "models": [
         {
           "model": "qwen3.5:9b",
@@ -3394,7 +3391,7 @@
     "state": "available"
   },
   "freshness": {
-    "observedAt": "2026-12-07T05:54:04.116Z",
+    "observedAt": "2026-12-07T05:59:55.925Z",
     "sources": {
       "gpu": "fresh",
       "retrieval": "fresh",
