@@ -75,5 +75,57 @@ class DiagnosticsTests(unittest.TestCase):
             self.assertEqual(diagnostics.scheduled_bridge(now)["state"], "success")
 
 
+    def test_exact_triggered_bridge_attempt(self):
+        now = dt.datetime.now(dt.UTC)
+        run = {"id": 123, "run_attempt": 2, "head_branch": "main",
+               "head_repository": {"full_name": diagnostics.REPO}, "event": "workflow_dispatch",
+               "path": ".github/workflows/kaggle-report-bridge.yml", "head_sha": self.sha,
+               "created_at": now.isoformat(), "status": "completed", "conclusion": "success"}
+        jobs = {"jobs": [{"name": "sync", "conclusion": "success"},
+                         {"name": "collector", "conclusion": "success"}]}
+        with patch.object(diagnostics, "read_api", side_effect=[run, jobs]) as api:
+            result = diagnostics.triggered_bridge(123, 2, now)
+            self.assertEqual(result["state"], "success")
+            self.assertEqual(result["runAttempt"], 2)
+            self.assertEqual([call.args[0] for call in api.call_args_list],
+                             ["/actions/runs/123/attempts/2", "/actions/runs/123/attempts/2/jobs?per_page=100"])
+        jobs["jobs"][1]["conclusion"] = "skipped"
+        with patch.object(diagnostics, "read_api", side_effect=[run, jobs]):
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "failed")
+        for change in ({"run_attempt": 1}, {"event": "pull_request"}, {"head_branch": "other"},
+                       {"head_repository": {"full_name": "someone/else"}}, {"path": "other.yml"}):
+            with self.subTest(change=change):
+                with patch.object(diagnostics, "read_api", return_value={**run, **change}) as api:
+                    self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "invalid")
+                    self.assertEqual(api.call_count, 1)
+        with patch.object(diagnostics, "read_api", return_value={**run, "conclusion": "failure"}):
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "failed")
+        with patch.object(diagnostics, "read_api", return_value={**run,
+                "created_at": (now - dt.timedelta(hours=3)).isoformat()}):
+            self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "stale")
+
+
+    def test_publication_provenance_must_match_exact_attempt(self):
+        provenance = {"runId": 123, "runAttempt": 2, "commitSha": self.sha,
+                      "event": "workflow_dispatch"}
+        trigger = {**provenance, "state": "success"}
+        self.assertEqual(diagnostics.hosted_provenance(
+            {"provenance": {**provenance, "untrustedExtra": "ignored"}}), provenance)
+        self.assertEqual(diagnostics.publication_matches(trigger, provenance, "fresh"), "verified")
+        for change in ({"runId": 124}, {"runAttempt": 1},
+                       {"commitSha": "b" * 40}, {"event": "schedule"}):
+            with self.subTest(change=change):
+                self.assertEqual(diagnostics.publication_matches(
+                    trigger, {**provenance, **change}, "fresh"), "different-publication")
+        self.assertEqual(diagnostics.publication_matches(trigger, provenance, "stale"),
+                         "hosted-not-fresh")
+        self.assertEqual(diagnostics.publication_matches(trigger, None, "fresh"),
+                         "provenance-unavailable")
+        self.assertEqual(diagnostics.publication_matches(
+            {**trigger, "state": "failed"}, provenance, "fresh"), "upstream-unverified")
+        for malformed in (None, [], {}, {"runId": True}, {**provenance, "commitSha": "invalid"}):
+            self.assertIsNone(diagnostics.hosted_provenance({"provenance": malformed}))
+
+
 if __name__ == "__main__":
     unittest.main()
