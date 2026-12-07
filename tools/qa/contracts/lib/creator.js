@@ -48,6 +48,7 @@ class Creator {
       if (s.gallery && !s.selected) { if (o.id) await this.pickId(o.id); else await this.pickOnPage(o.index || 0); }
       if (s.nameInput !== null && !String(s.nameInput).trim()) await this.name(o.name || "Contract Tester");
       if (o.age && s.ageInput !== null && s.age !== o.age) await this.age(o.age);
+      if (o.start) { const b = page.locator(`[data-g="start"][data-v="${o.start}"]`); if (await b.count() && await b.first().isVisible()) await b.first().click(); }
       await this.continue();
     }
     await page.getByRole("button", { name: "Begin your career" }).click(); await page.waitForFunction(() => typeof G !== "undefined" && G && G.me && !MN.on, null, { timeout: 15000 }).catch(() => {});

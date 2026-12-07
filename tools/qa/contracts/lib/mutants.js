@@ -15,11 +15,11 @@ const MUTANTS = {
   "portrait-gate-removed": { file: "src/menu.js", why: "the creator behaves as though a portrait were always chosen", from: "const ngHasPortrait=()=>!!(NG.pl&&pfIdx().has(NG.app.pid));", to: "const ngHasPortrait=()=>true;" },
   "paging-clears-selection": { file: "src/menu.js", why: "changing gallery page forgets the chosen portrait", from: "(NG.pgp||0)+d));pfgUp()}", to: "(NG.pgp||0)+d));NG.pl=0;pfgUp()}" },
   "stepper-to-portrait-clears-selection": { file: "src/menu.js", why: "returning to the portrait step through the stepper forgets the choice", from: "function wzSet(n){MN.step=wzAllowed(n);render()}", to: "function wzSet(n){MN.step=wzAllowed(n);if(MN.step===0)NG.pl=0;render()}" },
-  "reuse-forgets-selection": { file: "src/menu.js", why: "Reuse last character restores the portrait id but not the 'explicitly chosen' flag", from: "NG.pl=1;NG.pgp=Math.floor(", to: "NG.pgp=Math.floor(" },
+  "reuse-resets-age": { file: "src/menu.js", why: "Reuse last character brings back the face and name but forgets the age", from: "NG=Object.assign(NGD(),o,{sd:\"\"});NG.app0={...NG.app};", to: "NG=Object.assign(NGD(),o,{sd:\"\",age:30});NG.app0={...NG.app};" },
   // ---- name and age
   "name-gate-removed": { file: "src/menu.js", why: "later steps open without a name", from: "if(n>1&&!NG.nm.trim())return 1", to: "" },
   "name-not-escaped-in-preview": { file: "src/menu.js", why: "the typed name is put into the preview unescaped", from: '${esc(NG.nm.trim()||"Your name")}</div><div class="pvt">', to: '${(NG.nm.trim()||"Your name")}</div><div class="pvt">' },
-  "age-leaves-gallery-stale": { file: "src/menu.js", why: "changing age no longer refreshes the gallery's age stage", from: "if(pfOn()){pfgUp();const p=$(\"pf-identity-preview\")", to: "if(pfOn()){const p=$(\"pf-identity-preview\")" },
+  "age-preview-not-refreshed": { file: "src/menu.js", why: "changing the age no longer re-draws the identity-step portrait, so the face stays at the old age", from: 'if(pfOn()){pfgUp();const p=$("pf-identity-preview");if(p)p.innerHTML=ngPort(112,0,1)}}', to: "if(pfOn()){pfgUp()}}" },
   "age-band-boundary-wrong": { file: "src/pface.js", why: "the third age stage starts three years early (62 instead of 65)", from: "age<50?1:age<65?2:age<79?3:4", to: "age<50?1:age<62?2:age<79?3:4" },
   // ---- carrying it into the game and saves
   "begin-drops-face": { file: "src/menu.js", why: "Begin your career does not carry the chosen face into the new game", from: "app:{...NG.app,...(pfOn()?{pid:(ngMe(),NG.app.pid)}:{})}", to: "app:{...NG.app,pid:undefined}" },

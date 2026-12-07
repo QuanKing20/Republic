@@ -88,3 +88,24 @@ test("missions: every contract a mission claims as covering it exists in the con
   const M = require("../tools/qa/contracts/missions"), dir = path.join(__dirname, "..", "tools", "qa", "contracts"), src = fs.readdirSync(dir).filter(f => f.endsWith(".spec.js")).map(f => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
   for (const m of M.MISSIONS) for (const id of m.covered_by) assert.ok(src.includes(`[${id}]`), `${m.id} cites ${id}, which no spec defines`);
 });
+
+test("ledger reporter: an interrupted test is its own status, never counted as a failure that 'caught' a defect", () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "ledger-")), r = new Rep({ out }), t = title => ({ title, annotations: [], parent: { project: () => ({ name: "chromium" }) } });
+  r.onTestEnd(t("[CR-001] a: x @semantic"), { status: "interrupted", duration: 1, errors: [], attachments: [] }); r.onTestEnd(t("[CR-002] a: y @semantic"), { status: "timedOut", duration: 1, errors: [], attachments: [] }); r.onEnd({ status: "interrupted" });
+  const d = JSON.parse(fs.readFileSync(path.join(out, "ledger.json"), "utf8")); assert.equal(d.interrupted, 1); assert.equal(d.failed, 1, "a timeout is a failure"); assert.equal(G.evaluate(d).pass, false); fs.rmSync(out, { recursive: true, force: true });
+});
+
+test("baselines: an image is trusted only after a named person approved exactly those bytes; edits, additions and deletions are reported", () => {
+  const B = require("../tools/qa/contracts/lib/baselines"), dir = fs.mkdtempSync(path.join(os.tmpdir(), "bl-"));
+  fs.mkdirSync(path.join(dir, "s")); fs.writeFileSync(path.join(dir, "s", "a.png"), "one"); fs.writeFileSync(path.join(dir, "s", "b.png"), "two");
+  assert.deepEqual(B.status(dir).unapproved, ["s/a.png", "s/b.png"]);
+  assert.throws(() => B.approve(["s/a.png"], "", dir), /name/);
+  B.approve(["s/a.png"], "A. Person", dir); let st = B.status(dir); assert.deepEqual(st.unapproved, ["s/b.png"]); assert.deepEqual(st.changed, []);
+  fs.writeFileSync(path.join(dir, "s", "a.png"), "edited"); st = B.status(dir); assert.deepEqual(st.changed, ["s/a.png"]);
+  B.approve(["s/a.png", "s/b.png"], "A. Person", dir); fs.rmSync(path.join(dir, "s", "b.png")); assert.deepEqual(B.status(dir).stale, ["s/b.png"]);
+  const l = ledger([row("CR-1", "verified"), row("CR-2", "verified", { axis: "visual", executed: [] })]);
+  assert.equal(G.evaluate(l, { requireVisual: true, baselines: { unapproved: ["x.png"], changed: [], stale: [] } }).pass, false);
+  assert.equal(G.evaluate(l, { requireVisual: true, baselines: { unapproved: [], changed: ["x.png"], stale: [] } }).pass, false);
+  assert.equal(G.evaluate(l, { requireVisual: true, baselines: { unapproved: [], changed: [], stale: [] } }).pass, true);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

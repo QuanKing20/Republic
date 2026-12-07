@@ -33,9 +33,7 @@ const SNAP = `()=>{const app=document.getElementById("app")||document.body,t=app
    over:!!document.querySelector(".drawer,.modal,.overlay,.mn,[role=dialog]")||(typeof MNU!="undefined"&&!!MNU)||(typeof PRO!="undefined"&&!!PRO)||(typeof MN!="undefined"&&!!MN.on),open:[...document.querySelectorAll("details")].filter(d=>d.open).length}}`;
 
 async function start(page, app, kind) {
-  const c = new Creator(page); await app.goto(); await c.open("Inventory Tester");
-  if (kind && kind !== "office") { for (let i = 0; i < 4; i++) await c.next(); const lab = { organizer: "Community organizer", citizen: "Private citizen" }[kind]; await page.locator("button.opt", { hasText: lab }).first().click(); await c.back(); await c.back(); await c.back(); await c.back(); }
-  await c.begin(); await page.waitForTimeout(300);
+  const c = new Creator(page); await app.goto(); await c.open(); await c.begin({ name: "Inventory Tester", start: kind && kind !== "office" ? kind : null }); await page.waitForTimeout(300);
 }
 async function explore(o = {}) {
   const root = path.resolve(o.root || DEFAULT_ROOT); process.env.REPUBLIC_ROOT = root;
@@ -96,7 +94,8 @@ async function explore(o = {}) {
       // hover contract: a control that carries a tooltip must show it
       if ((c.why || c.role === "button") && c.why && depth === 0) { const l = await find(c); if (l) { await l.hover({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(80); const tip = await page.evaluate(() => { const t = document.getElementById("tip"); return t && getComputedStyle(t).opacity !== "0" && getComputedStyle(t).display !== "none" && (t.innerText || "").trim() ? t.innerText.trim().slice(0, 60) : ""; }); row.hover = tip ? "shown" : "none"; if (!tip && row.status !== "failed") { row.hoverFinding = "tooltip-not-shown"; } } }
       // nested interface: what this click opened
-      if (depth < maxDepth && (changed.over || changed.n || (changed.dom && after.n > before.n)) && c.tag !== "input") { const kids = await list(); const sigs = new Set(); for (const k of kids) { const kk = sc.label + "|" + [...pth, c].map(p => p.sig).join(">") + "|" + k.sig + "#" + k.nth; if (!seen.has(kk) && !sigs.has(k.sig + k.nth)) { sigs.add(k.sig + k.nth); queue.push({ c: k, path: [...pth, c], depth: depth + 1 }); } } }
+      const opened = (after.over && !before.over) || after.open > before.open || (after.n > before.n && after.tab === before.tab); // only a panel, dialog or disclosure that opened ON TOP of this screen is nested; a rail or navigation click replaces the screen and is explored as a screen of its own
+      if (depth < maxDepth && opened && !c.inRail && c.tag !== "input") { const kids = await list(); const sigs = new Set(); for (const k of kids) { const kk = sc.label + "|" + [...pth, c].map(p => p.sig).join(">") + "|" + k.sig + "#" + k.nth; if (!seen.has(kk) && !sigs.has(k.sig + k.nth)) { sigs.add(k.sig + k.nth); queue.push({ c: k, path: [...pth, c], depth: depth + 1 }); } } }
     }
   }
   const calls = await page.evaluate("window.__qa.calls"), names = Object.keys(handlers).sort(), reached = names.filter(n => calls[n]), errs = app.errors.slice();

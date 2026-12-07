@@ -25,6 +25,8 @@ function evaluate(ledger, o = {}) {
   const vis = rows.filter(r => r.axis === "visual");
   if (visual && !vis.length) why.push("No visual contracts ran, so no screenshot was compared with a reviewed baseline.");
   for (const r of vis.filter(r => r.status === "failed" && /snapshot|baseline|not exist|doesn't exist|writing actual/i.test(r.error || ""))) why.push(`${r.id} has no reviewed baseline or does not match it; a person must review and update it explicitly`);
+  const bs = o.baselines; // {unapproved, changed, stale} from lib/baselines.js
+  if (visual && bs) { for (const f of bs.unapproved || []) why.push(`Visual baseline ${f} has not been approved by a person`); for (const f of bs.changed || []) why.push(`Visual baseline ${f} changed after it was approved; a person must look at it and approve it again`); for (const f of bs.stale || []) why.push(`Approved baseline ${f} no longer exists`); }
   if (need && !mutation) why.push("The mutation proof is required but no mutation report exists: the contracts were not shown to detect injected defects.");
   if (mutation) {
     const bad = (mutation.results || []).filter(x => x.status !== "KILLED");
@@ -46,6 +48,6 @@ module.exports = { evaluate, format, load, MANDATORY_FEATURES };
 if (require.main === module) {
   const a = process.argv.slice(2), arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; }, has = k => a.includes(k);
   const out = path.join(__dirname, "out"), ledger = load(arg("--ledger", path.join(out, "ledger.json"))), mutation = load(arg("--mutation", path.join(out, "mutation", "mutation.json")));
-  const v = evaluate(ledger, { mutation, requireMutation: has("--require-mutation"), requireVisual: has("--require-visual"), allowRed: (arg("--allow-red", "") || "").split(",").filter(Boolean) });
+  const v = evaluate(ledger, { baselines: has("--require-visual") ? require("./lib/baselines").status() : null, mutation, requireMutation: has("--require-mutation"), requireVisual: has("--require-visual"), allowRed: (arg("--allow-red", "") || "").split(",").filter(Boolean) });
   console.log(format(v)); process.exit(v.pass ? 0 : 1);
 }

@@ -31,5 +31,5 @@ const ledger = G.load(path.join(OUT, "ledger.json"));
 if (has("--mutants")) { const m = spawnSync("node", [path.join(__dirname, "mutation-proof.js"), "--root", ROOT, "--out", path.join(OUT, "mutation"), ...(arg("--only") ? ["--only", arg("--only")] : [])], { stdio: "inherit", env: process.env }); if (m.status === 2) console.log("mutation proof could not run"); }
 const mutation = G.load(path.join(OUT, "mutation", "mutation.json"));
 if (ledger) fs.writeFileSync(path.join(OUT, "REPORT.md"), R.build(ledger, mutation, { allowRed: (arg("--allow-red", "") || "").split(",").filter(Boolean) }));
-const v = G.evaluate(ledger, { mutation, requireMutation: has("--mutants"), requireVisual: has("--require-visual"), allowRed: (arg("--allow-red", "") || "").split(",").filter(Boolean) });
+const v = G.evaluate(ledger, { baselines: has("--require-visual") ? require("./lib/baselines").status() : null, mutation, requireMutation: has("--mutants"), requireVisual: has("--require-visual"), allowRed: (arg("--allow-red", "") || "").split(",").filter(Boolean) });
 console.log("\n" + G.format(v) + (ledger ? `\nreport: ${path.join(OUT, "REPORT.md")}` : "")); process.exit(v.pass ? 0 : 1);
