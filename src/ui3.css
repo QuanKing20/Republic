@@ -1,7 +1,9 @@
 /* UI/UX completion pass: contrast, navigation, top bar, floating tooltips, section banners, help system. Loaded last. */
 :root{--mut:#a6b2c4;--pm:#554a36;--no:#e4786f;--tx:#e4e8ee}
 /* ---- contrast fixes */
-.hp{border-color:#7b8ca6;color:#a6b2c4}.hp:hover,.hp:focus{color:var(--br2)}
+/* The "?" is its own plate: it used to be 16 px of pale ink over whatever card it sat in (1.07–4.4:1 measured),
+   and its 10 px line box reached the corners of the circle, so the plate has to hold the whole glyph box. */
+.hp{border-color:#7b8ca6;color:#e6edf6;background:#18212c;box-shadow:inset 0 0 0 1px #0b1119;width:18px;height:18px;line-height:16px;font-size:10.5px;vertical-align:-3px}.hp:hover,.hp:focus{color:var(--br2)}
 .hp:hover:after,.hp:focus:after{content:none!important}
 .m,small.m,.sub{color:#a6b2c4}
 .stamp{color:#6b4f10;border-color:#6b4f10;opacity:1}
@@ -12,7 +14,7 @@ button:disabled,.s:disabled{color:#a9b3c3;opacity:.7}
 textarea{background:#f4eddb!important;color:#2a2417!important;border-color:#b9ab88!important;caret-color:#2a2417}
 textarea:hover{border-color:#8a6a1f!important}textarea:focus{background:#faf5e6!important;border-color:#8a6a1f!important}
 textarea::placeholder{color:#7a6e55}
-.paper .hp,.dossier .hp{border-color:#6a5e46;color:#554a36}
+.paper .hp,.dossier .hp{border-color:#6a5e46;color:#554a36;background:#f1e9d7;box-shadow:none}
 .mast{filter:brightness(.62) saturate(1.3)}
 /* ---- navigation */
 .rail nav{overflow-y:auto;scrollbar-width:thin}
@@ -36,7 +38,7 @@ textarea::placeholder{color:#7a6e55}
 /* ---- section banners: art sits on the right, text on a calm panel on the left */
 .scene{min-height:156px;background:linear-gradient(90deg,#0c121b,#101a29)}
 .scene svg.bgs{left:auto;right:0;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 24%,rgba(0,0,0,.55) 46%,#000 68%);mask-image:linear-gradient(90deg,transparent 0,transparent 24%,rgba(0,0,0,.55) 46%,#000 68%)}
-.scene .cap{background:linear-gradient(90deg,rgba(8,12,19,.96),rgba(8,12,19,.86) 38%,rgba(8,12,19,.2) 70%,transparent);min-height:156px}
+.scene .cap{background:linear-gradient(90deg,rgba(8,12,19,.97),rgba(8,12,19,.9) 40%,rgba(8,12,19,.74) 60%,rgba(8,12,19,.44) 79%,rgba(8,12,19,.1));min-height:156px}
 .scene .cap h2{text-shadow:none;font-size:clamp(24px,2.5vw,34px)}.scene .cap p{color:#d2dae6;max-width:52ch}.scene .cap small{color:#e0bd66}
 @media(max-width:700px){.scene svg.bgs{-webkit-mask-image:none;mask-image:none;opacity:.5}.scene .cap{background:linear-gradient(90deg,rgba(8,12,19,.92),rgba(8,12,19,.7))}}
 /* ---- labelled meters (trust, strength, support) */
@@ -81,7 +83,7 @@ textarea::placeholder{color:#7a6e55}
 .chip.gbtn{cursor:pointer;background:none;color:inherit;font:inherit}.chip.gbtn:hover{border-color:var(--br)}
 @media(max-width:760px){.gw{grid-template-columns:1fr}.gl{border-right:0;padding-right:0;border-bottom:1px solid #223046;padding-bottom:10px}.gdw .gl #gl{max-height:180px}.gb{max-height:none}.drawer.gdw{overflow:auto}}
 /* ---- contrast pass 2: controls and labels that sit on paper */
-.paper .hp,.doc .hp,.dossier .hp,.memo .hp,.front .hp{color:#4a4231;border-color:#7d704f}
+.paper .hp,.doc .hp,.dossier .hp,.memo .hp,.front .hp{color:#4a4231;border-color:#7d704f;background:#f1e9d7;box-shadow:none}
 .dossier .kk,.doc .kk,.paper .kk{color:#6b5216}
 .paper button.lnk,.doc button.lnk,.dossier button.lnk,.memo button.lnk,.front button.lnk{color:#5b4210}
 .paper button.lnk:hover,.doc button.lnk:hover,.memo button.lnk:hover{color:#2a1d04}
@@ -348,7 +350,9 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .shell .dossier-resources{display:flex;flex:0 1 auto;align-items:stretch;justify-content:flex-start;gap:0;margin:0;min-width:0}
 .shell .dossier-metric{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:3px 12px;background:none;border:0;border-left:1px solid #4c4b45;border-radius:0;box-shadow:none;line-height:1.2;cursor:help}
 .shell .dossier-metric:hover{background:#ffffff08;border-color:#a18a64}
-.dossier-value{font:600 22px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
+/* The value's line box has to contain its glyphs: at 1.05 the ink hung about 3 px into the gap and met the meter
+   track directly under it, which read as a struck-through or merged figure. */
+.dossier-value{font:600 22px/1.34 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
 .shell .dossier-detail{font:400 11px/1.3 var(--sans);color:#b6c3d0;white-space:normal}
 .dossier-meter,.dossier-slot-track{display:flex;width:100%;height:5px;min-width:0;border-radius:1px;background:#34414b;overflow:hidden}
 .dossier-meter i{height:100%;background:#d9bb81}
@@ -465,7 +469,9 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 /* Visual identity pass: different institutional compositions, shared materials and type. */
 .shell .view>.scene.editorial-hero{border:1px solid #9b845f;border-radius:5px;box-shadow:0 8px 24px #0004;background:#18232f}
 .shell .editorial-hero .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:150px;padding:22px 28px;gap:20px;background:linear-gradient(110deg,#101a26,#263542)}
-.shell .editorial-hero:has(>.scene-paint.is-ready) .cap{background:linear-gradient(90deg,#101a26f4,#101a26a3 55%,#101a2640)}
+/* Measured 3.21:1 for the caption over the painted hero at 200 % zoom: the scrim fell to 64 % under the text column.
+   The art stays, but the column it sits behind keeps its ink readable at every window width. */
+.shell .editorial-hero:has(>.scene-paint.is-ready) .cap{background:linear-gradient(90deg,#0b141efa,#101a26d9 48%,#101a26a8 72%,#101a2647)}
 .shell .editorial-hero .scene-heading{min-width:0}
 .shell .editorial-hero .scene-heading h2{font:600 clamp(25px,3vw,41px)/1.12 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere}
 .shell .editorial-hero .hero-folio{display:flex;flex-direction:column;gap:5px;min-width:132px;max-width:220px;border-left:1px solid #9b845f;padding:5px 0 5px 18px}
@@ -535,7 +541,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
    Keep the short label visible, tighten the bar, and let the guide (also in the left rail) step aside. */
 @media(max-width:760px){
  .top{gap:10px;padding:8px 10px}
- .top .who h2{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .top .who h2{font-size:16px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .chip{padding:4px 8px;gap:7px}
  .chip .cx small{display:block;font:600 9.5px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:#a6b2c4}
  .chip .cx b{font-size:13px}
