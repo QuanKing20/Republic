@@ -26,3 +26,26 @@ test("the history scan finds a token that was added and later removed, on any br
   assert.throws(() => S.scanHistory(path.join(d, "no-such-dir")), /ENOENT|spawn|Command failed|not a git/i);
 });
 test("the repository itself has no tracked secret-shaped text", () => { assert.deepEqual(S.scanTree(path.join(__dirname, "..")), []); });
+
+// History exceptions (added after a synthetic test fixture was committed in 7cd681e and then removed: history cannot be rewritten, and the scan failed every branch that contained it).
+const sha40 = "ab".repeat(20);
+function histRepo(content) { const r = repo({ "a.js": "let a = 1;\n" }); r.g(["checkout", "-q", "-b", "side"]); fs.mkdirSync(path.join(r.d, "t"), { recursive: true }); fs.writeFileSync(path.join(r.d, "t/f.js"), content); r.g(["-c", "user.name=t", "-c", "user.email=t@t", "add", "-A"]); r.g(["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "fixture"]);
+  const full = cp.execFileSync("git", ["rev-parse", "HEAD"], { cwd: r.d, encoding: "utf8" }).trim(); r.g(["checkout", "-q", "-"]); return { ...r, full }; }
+test("a history exception excuses exactly one commit, file and rule, and nothing near it", () => {
+  const { d, full } = histRepo("let a = '" + fake.anthropic + "';\nlet b = '" + fake.github + "';\n");
+  assert.deepEqual(S.scanHistory(d).map(x => x.rule).sort(), ["anthropic-key", "github-token"], "without exceptions both are found");
+  const e = (rule, over = {}) => ({ commit: full, file: "t/f.js", rule, why: "synthetic fixture", ...over });
+  assert.deepEqual(S.scanHistory(d, [e("anthropic-key")]).map(x => x.rule), ["github-token"], "only the named rule is excused");
+  assert.deepEqual(S.scanHistory(d, [e("anthropic-key"), e("github-token")]), [], "both named: clean");
+  assert.equal(S.scanHistory(d, [e("anthropic-key", { file: "t/other.js" })]).length, 2, "another file is not excused");
+  assert.equal(S.scanHistory(d, [e("anthropic-key", { commit: sha40 })]).length, 2, "another commit is not excused");
+});
+test("a malformed history exception is an error, never a silent pass: short hash, unknown rule, missing file or reason", () => {
+  const { d, full } = histRepo("let a = 1;\n");
+  for (const bad of [{ commit: full.slice(0, 10) }, { rule: "no-such-rule" }, { file: "" }, { why: " " }, null]) assert.throws(() => S.scanHistory(d, [bad === null ? null : { commit: full, file: "t/f.js", rule: "github-token", why: "x", ...bad }]), /allow list/, JSON.stringify(bad));
+});
+test("the repository's own exceptions are valid and each one still matches a real finding or is harmlessly stale", () => {
+  const allow = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/data/secret-scan-allow.json"), "utf8")).history;
+  assert.ok(allow.length >= 2 && allow.every(e => /^[0-9a-f]{40}$/.test(e.commit) && String(e.why).length > 40), "entries are full-hash, each with a reason");
+  assert.deepEqual(S.scanHistory(path.join(__dirname, ".."), allow), [], "no finding is left once the exceptions apply");
+});

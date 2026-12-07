@@ -37,23 +37,28 @@ function scanTree(root, allow) {
 }
 /** one `git log -p` pass over every ref; -G pre-filters commits with a cheap ERE of the rule prefixes, then the exact JS rules read only the added lines */
 const PREFILTER = "gh[pousr]_|github_pat_|sk-|AKIA|ASIA|AIza|xox[abprs]-|hf_|PRIVATE KEY|://[^ /]+:[^ /]+@";
-function scanHistory(root) {
-  const out = [], seen = new Set();
+/** history exceptions: an entry names ONE commit (full 40-hex hash, so it covers exactly that content), one file and one rule, and says why. Nothing else is excused. */
+function historyAllow(list) {
+  return (list || []).map((e, i) => { if (!e || !/^[0-9a-f]{40}$/.test(e.commit || "") || !e.file || !RULES.some(r => r[0] === e.rule) || !String(e.why || "").trim()) throw new Error(`secret-scan allow list: history entry ${i} needs a full 40-character commit, a file, a known rule and a reason`); return e; });
+}
+function scanHistory(root, allow = []) {
+  const out = [], seen = new Set(), ok = historyAllow(allow);
   const txt = cp.execFileSync("git", ["log", "--all", "-p", "--no-color", "--no-ext-diff", "-G", PREFILTER, "--format=@@commit %H"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
   let commit = "", file = "";
   for (const line of txt.split("\n")) {
-    if (line.startsWith("@@commit ")) { commit = line.slice(9, 19); continue; }
+    if (line.startsWith("@@commit ")) { commit = line.slice(9); continue; }
     if (line.startsWith("+++ ")) { file = line.slice(6); continue; }
     if (!line.startsWith("+") || line.length > 4000 || BINARY.test(file)) continue;
-    for (const [rule, re] of RULES) if (re.test(line)) { const k = commit + file + rule; if (!seen.has(k)) { seen.add(k); out.push({ file, commit, rule }); } }
+    for (const [rule, re] of RULES) if (re.test(line)) { const k = commit + file + rule; if (!seen.has(k)) { seen.add(k); if (!ok.some(e => e.commit === commit && e.file === file && e.rule === rule)) out.push({ file, commit: commit.slice(0, 10), rule }); } }
   }
   return out;
 }
 function main() {
   const a = process.argv.slice(2), root = path.resolve((a.find(x => x.startsWith("--root=")) || "").slice(7) || path.join(__dirname, "../.."));
   const allowFile = path.join(root, "tools/qa/data/secret-scan-allow.json"), allow = fs.existsSync(allowFile) ? JSON.parse(fs.readFileSync(allowFile, "utf8")).lines || [] : [];
-  const tree = scanTree(root, allow), hist = a.includes("--history") ? scanHistory(root) : null;
-  console.log(JSON.stringify({ trackedFilesScanned: trackedFiles(root).length, treeFindings: tree.length, historyScanned: !!hist, historyFindings: hist ? hist.length : "not scanned" }));
+  const hallow = fs.existsSync(allowFile) ? JSON.parse(fs.readFileSync(allowFile, "utf8")).history || [] : [];
+  const tree = scanTree(root, allow), hist = a.includes("--history") ? scanHistory(root, hallow) : null;
+  console.log(JSON.stringify({ trackedFilesScanned: trackedFiles(root).length, treeFindings: tree.length, historyScanned: !!hist, historyFindings: hist ? hist.length : "not scanned", historyExcused: hist ? hallow.length : 0 }));
   for (const f of tree) console.log(`TREE ${f.file}:${f.line} ${f.rule}`);
   for (const f of hist || []) console.log(`HISTORY ${f.commit} ${f.file} ${f.rule}`);
   process.exitCode = tree.length || (hist && hist.length) ? 1 : 0;
