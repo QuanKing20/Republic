@@ -92,19 +92,24 @@ function lgRows(s){const L=Object.assign({},s&&s.lg);if(s&&s.res&&!L[6])L[6]={du
  +(st&&!st.early&&G.off>=0&&s.id!=null?`<div class="lgb"><button class="s" onclick="lgFollow(${s.id},'amend')">Draft an amendment</button> <button class="s" onclick="lgFollow(${s.id},'repeal')">Draft a repeal</button></div>`:"")}
 // follow up on a law from its ledger: open the drafting desk with the text started (the draft still has to be analyzed and filed like any other bill)
 function lgFollow(id,how){const s=(G.snap||[]).find(x=>x.id==id);if(!s)return;TTL=how=="repeal"?`Repeal of the ${s.t}`:`${s.t} Amendments`;TTLX=0;TXT=how=="repeal"?`Repeal the ${s.t}.`:`Amend the ${s.t}: `;DR=null;DRC=0;DFID=0;tab="Draft";PRO=null;render()}
+const ALSURP=.5,alSurplus=s=>s.res>ALSURP*rev(s);
 function alWant(m,s,st){const pos=posOf(m),sig=signature(m,3),mood=alMood(m,st),
- need={tax:s.res<.05*rev(s)?.9:0,housing:s.h>6.2?.9:0,labor:s.pov>14?.5:0,edu:s.sp.edu<s.b.edu*.95?.4:0,health:s.pov>13?.3:0,spend:s.u>6?.5:0,crime:s.jx&&s.jx.O&&s.jx.O.v>s.jx.V0*1.12?.8:0};
+ need={tax:s.res<.05*rev(s)||alSurplus(s)?.9:0,housing:s.h>6.2?.9:0,labor:s.pov>14?.5:0,edu:s.sp.edu<s.b.edu*.95?.4:0,health:s.pov>13?.3:0,spend:s.u>6?.5:0,crime:s.jx&&s.jx.O&&s.jx.O.v>s.jx.V0*1.12?.8:0};
  let best=-9,a=sig[0];for(const i of sig.concat(POL.map((x,i)=>need[x[0]]>.5?i:-1).filter(i=>i>=0))){const sc=salOf(m)[i]*(.4+Math.abs(pos[i]))+(need[POL[i][0]]||0)+hs(m.id,G.n.q+i)*.3-(mood.elec&&POL[i][0]=='tax'&&!(need.tax>.5)?.8:0)+(mood.lame&&sig.includes(i)?.3:0);if(sc>best){best=sc;a=i}}
+ if(s.res>rev(s))a=POL.findIndex(x=>x[0]=="tax"); // a full year of revenue in the bank is the first thing a legislature deals with
  let key=POL[a][0],side=alSide(m,a,need[key]||0,key);if(key=="tax"&&s.res<.05*rev(s)&&Math.abs(pos[a])<1.2)side=0;
+ // a state sitting on more than six months of revenue returns part of it (NASBO: statutory rainy-day caps run from a few weeks to a few months of spending); the reserve alone decides this
+ if(key=="tax"&&alSurplus(s)&&Math.abs(pos[a])<1.2)side=1;
  // a pragmatist with a real crime problem acts on it, whatever the label
  if(key=="crime"&&need.crime>.5&&Math.abs(pos[a])<1.2)side=1;return{a,key,side}}
 function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m.p,pty=L.p=="D"?"Democratic":"Republican",me=sn(st);
  // in divided government the opposing Speaker often moves a bill of their own that the governor must sign, veto or live with
  const own=div&&sp&&hn(m.id,G.n.q+9)<.5,pr=own?sp:m,W=alWant(pr,s,st),key=W.key,side=W.side,a=W.a;
  const rec=(r,t)=>{if(r=="none")return;(A.sa[st]=A.sa[st]||[]).unshift({q:G.n.q,a:key,r,t});if(A.sa[st].length>8)A.sa[st].pop()};
- const gov=`Gov. ${m.nm} (${m.p})`,who_=own?`Speaker ${pr.nm} (${pr.p})`:gov,B=alLaws(st),dup=B.find(e=>e.a==key&&e.sd==side&&(e.r=="statement"||alActive(st).includes(e)||e.r=="failed"&&G.n.q-e.q<8));
+ const gov=`Gov. ${m.nm} (${m.p})`,who_=own?`Speaker ${pr.nm} (${pr.p})`:gov,B=alLaws(st),relief=key=="tax"&&side==1&&alSurplus(s),dup=relief?null:B.find(e=>e.a==key&&e.sd==side&&(e.r=="statement"||alActive(st).includes(e)||e.r=="failed"&&G.n.q-e.q<8));
  if(dup){rec("none",`${POL[a][1]}: already on the books`);return}
- const T=ALT[key]?ALT[key][side]:null;
+ const yrN=2027+Math.floor(G.n.q/4),low=relief?["edu","hlt","inf","wel"].sort((x,y)=>s.sp[x]/s.b[x]-s.sp[y]/s.b[y])[0]:null,
+  T0=ALT[key]?ALT[key][side]:null,T=T0&&relief?(hn(m.id,G.n.q+13)<.5?{...T0,t:`${T0.t} of ${yrN}`}:{t:`Budget Restoration Act of ${yrN}`,p:s=>[{t:"sp",k:low,d:100}],x:`restores ${CATS[low]?CATS[low].toLowerCase():low} funding from the surplus`,mod:.5}):T0; // a state with a standing surplus can pass relief again; each law carries its year
  if(T&&alActive(st).some(e=>e.t==T.t)){rec("none",`${POL[a][1]}: ${T.t} is already in force`);return}
  // vote: both chambers combined; a bill's own party carries it, the other side crosses over in proportion to how moderate it is
  const N=Math.round(60+Math.sqrt(s.pop)*10),mj=Math.round(N*(.5+.3*L.m)),mn=N-mj,mod=T?T.mod:.7,ownP=pr.p;
