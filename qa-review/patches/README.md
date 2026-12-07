@@ -31,3 +31,10 @@ ChatGPT integrated my security commits (`15094e9`, `7ce301a`) into #141. On the 
 all `js/bad-code-sanitization` in tooling: `tools/qa/lab/planner.js:19`, `tools/sim-achievable.js:20`, `tools/sim-profile.js:14`, `tools/sim-verify.js:78`.
 The patch binds their data through `__qaData` (same mechanism as the other 51) and applies with `git apply` on `ff5dc4f`. Checks: `qa-lab`, `qa-advisor`, `office-loss-budget` tests 42/42;
 `sim-achievable --quick`, `sim-verify --quick --only=filing` and `sim-profile` produce the same results as the unpatched tree (only the timings differ).
+
+## `test-times-for-ff5dc4f.json` (Dec 7): shard rebalancing for #141
+
+Hosted shard times on #141 `ff5dc4f` were 109, 150, 166 and **337 s** (shards 1, 2, 4, 3). The recorded durations in `tools/ci/test-times.json` were stale: replaying the current assignment against the durations ingested from those four hosted logs
+(`node tools/ci/shard.js ingest <logs>`) puts **814 s of work** in shard 3 (govterms 159, mind 129, qa-diag 119, m14b 67, npc-governor-calendar 66, m14b-plants-nuclear 56) against 240, 380 and 423 s in the others, which accounts for the 337 s.
+Refitted file (copy it over `tools/ci/test-times.json` on #141): predicted critical path **159 s against about 271 s** (814 s / 3 parallel files), with the ideal also 159 s because `govterms.test.js` alone takes that long. `node tools/ci/shard.js verify --of=4` and `tests/ci-shard.test.js` pass with it.
+Not applied to #110: that branch's shards are already balanced (135-176 s at `83179df`) with its own file set. Splitting `govterms.test.js` (one test loops three seeds for 100 quarters) would lower the floor further but the test aggregates a maximum across the seeds, so I did not split it.
