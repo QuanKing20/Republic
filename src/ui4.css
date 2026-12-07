@@ -518,3 +518,54 @@
 .nbox header.scene .scene-heading p{display:none}
 .nbox header.scene .scene-paint{opacity:.55}
 
+/* A story decision has to be reachable in the first screen at 1440×900, where the bar sits
+   at y=829. The banner keeps its painting but loses the duplicated subtitle, the situation
+   header becomes one row, the cast is a single chip line with its label beside it, and the
+   briefing blocks lose the padding that was only decorative. Nothing is hidden: the same
+   text is still on the page, above the decision. */
+.view[data-screen="Stories"]>header.scene{min-height:0}
+.view[data-screen="Stories"]>header.scene .cap{padding-top:9px;padding-bottom:9px}
+.view[data-screen="Stories"]>header.scene .scene-heading h2{font-size:22px;line-height:1.2}
+.view[data-screen="Stories"]>header.scene .scene-heading p{display:none}
+.view[data-screen="Stories"] .story-command{padding:10px 14px;margin-bottom:12px}
+.view[data-screen="Stories"] .story-command h2{font-size:23px;margin:1px 0 0}
+.view[data-screen="Stories"] .story-command-sub{display:block;color:#a9b7c3;font-size:12.5px;margin-top:3px}
+.view[data-screen="Stories"] .story-command-stats strong{font-size:24px}
+.view[data-screen="Stories"] .story-cast-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.view[data-screen="Stories"] .story-cast-row>.story-label{margin:0;flex:none}
+.view[data-screen="Stories"] .story-cast-row>.cast-strip{margin:0}
+.view[data-screen="Stories"] .case-stakes{padding:9px 12px;margin:10px 0 8px}
+.view[data-screen="Stories"] .case-stakes p{line-height:1.5;margin-top:2px}
+.view[data-screen="Stories"] .case .dec{padding:12px 14px}
+.view[data-screen="Stories"] .case .dec .decision-heading{margin-bottom:7px}
+/* On a 720-pixel-tall screen the painted band stays but stops carrying a title the header
+   below already states, so the first option row is not pushed under the quarter bar. */
+@media(max-height:830px){
+ .view[data-screen="Stories"]>header.scene .scene-heading small,.view[data-screen="Stories"]>header.scene .scene-heading h2{display:none}
+ .view[data-screen="Stories"]>header.scene,.view[data-screen="Stories"]>header.scene .cap{min-height:56px}
+ .view[data-screen="Stories"]>header.scene .cap{padding:2px 12px}
+ .view[data-screen="Stories"]{padding-top:12px}
+ .view[data-screen="Stories"] .story-command{padding:8px 14px;margin-bottom:8px}
+ .view[data-screen="Stories"] .story-command h2{font-size:20px}
+ .view[data-screen="Stories"] .story-command-sub{display:none}
+ .view[data-screen="Stories"] .case{padding-top:8px}
+ .view[data-screen="Stories"] .case>h3{font-size:22px;margin-bottom:4px}
+ .view[data-screen="Stories"] .case .story-case-meta{margin-bottom:8px}
+ .view[data-screen="Stories"] .case-stakes{padding:7px 11px;margin:8px 0 7px}
+ .view[data-screen="Stories"] .case-stakes p{font-size:12.5px;line-height:1.45}
+ .view[data-screen="Stories"] .case .dec{padding:10px 12px}
+ .view[data-screen="Stories"] .case .dec .decision-heading{margin-bottom:5px}
+ .view[data-screen="Stories"] .case .opts{margin-top:4px}
+ .view[data-screen="Stories"] .cast-strip .cc{padding:4px 8px}
+}
+
+
+/* A 720-pixel-tall window still has to show the first option row: the case opens straight
+   under the situation line and its meta row loses four pixels, measured with
+   tools/qa/decision-fold.js. */
+@media(max-height:830px){
+ .view[data-screen="Stories"] .case{margin-top:0;padding-top:6px}
+ .view[data-screen="Stories"] .case .story-case-meta{margin-bottom:4px}
+ .view[data-screen="Stories"] .sxh{margin-bottom:2px}
+ .view[data-screen="Stories"] .case-stakes{margin-top:4px}
+}
