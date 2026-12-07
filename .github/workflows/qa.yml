@@ -98,7 +98,8 @@ jobs:
     # Only relevant main-branch changes; no full soak for every documentation edit.
     if: github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 45 minutes cancelled every run of this job (no completed hosted run in 300 qa runs); the same full suite with the GUI took 86 minutes on 5bc628c9.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
