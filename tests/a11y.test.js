@@ -50,3 +50,9 @@ test("the Office first-day briefing is readable on the dark document (4.5:1)", (
     assert.ok(m, sel + " has an Office-specific ink"); assert.ok(ratio(m[1], bg) >= 4.5, sel + " " + m[1] + " is " + ratio(m[1], bg).toFixed(2) + ":1");
   }
 });
+test("the banner folio sits on a dark scrim so it reads over any scene", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  const m = css.match(/\.shell \.editorial-hero \.hero-folio\{background:rgba\(([\d, .]+)\)/);
+  assert.ok(m, "folio has a scrim");
+  const [r, g, b, a] = m[1].split(",").map(Number); assert.ok(a >= .7 && r < 30 && g < 30 && b < 40, "scrim is dark and mostly opaque: " + m[1]);
+});
