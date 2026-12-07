@@ -1,0 +1,68 @@
+name: freebuff-story-acceptance
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'tools/qa/story-decision-fold.js'
+      - '.github/workflows/freebuff-story-acceptance.yml'
+      - 'src/ui4.css'
+permissions:
+  contents: read
+concurrency:
+  group: freebuff-story-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  exact-reference:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chatgpt/freebuff-story-acceptance'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dae981d209069ffcad93f77d8031c96fde0a09da
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - name: Verify original revision and run all tests
+        run: |
+          test "$(git rev-parse HEAD)" = dae981d209069ffcad93f77d8031c96fde0a09da
+          node --test --test-concurrency=4 tests/*.test.js
+      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/office-shots.js --desk
+      - run: node tools/qa/screen-shots.js --tag=independent-reference --expect-revision=dae981d209069ffcad93f77d8031c96fde0a09da
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-freebuff-reference
+          path: QA/screenshots/
+          retention-days: 3
+  decision-clearance:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chatgpt/freebuff-story-acceptance'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: candidate
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dae981d209069ffcad93f77d8031c96fde0a09da
+          persist-credentials: false
+          path: reference
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - working-directory: candidate
+        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Compare original and corrected full button bounds
+        run: |
+          test "$(git -C reference rev-parse HEAD)" = dae981d209069ffcad93f77d8031c96fde0a09da
+          node candidate/tools/qa/story-decision-fold.js reference evidence/reference --reference
+          node candidate/tools/qa/story-decision-fold.js candidate evidence/candidate
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: story-decision-clearance
+          path: evidence/
+          retention-days: 3
