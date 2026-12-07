@@ -259,9 +259,11 @@ function officeDeskH(W){
  </section>`}
 function officeBillsH(mine){
  const rows=mine.slice(0,3).map(b=>`<div class="office-row"><div><small class="tag">${esc(STG[b.st]||b.st)}</small><b>${esc(b.t)}</b><p>${esc(statusOf(b))}</p></div><button class="s" onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Open</button></div>`).join("");
+ const lastLaw=(G.snap||[]).at(-1);
+ const follow=lastLaw?`<div class="office-row"><div><small class="tag">Enacted law</small><b>${esc(lastLaw.t)}</b><p>Enacted ${esc(qlab(lastLaw.q))}. Follow implementation and the recorded outcome reviews.</p></div><button class="s" onclick="tab='Laws';render()">Review law outcomes</button></div>`:"";
  return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your legislation</h2></div><button class="s" onclick="tab='Draft';render()">Draft a bill</button></header>
   ${rows||'<p class="m">No bill of yours is in motion. Drafting one is the work that builds a record; the Chamber is where it has to pass.</p>'}
-  <p class="m office-work-foot">Your bills move only when you work them: talk to the chair, count the votes, answer objections.</p></section>`}
+  <p class="m office-work-foot">Your bills move only when you work them: talk to the chair, count the votes, answer objections.</p>${follow}</section>`}
 function officeExecH(){
  const l=exLv();if(!l)return"";
  const A=ags(l),vac=A.filter(a=>!headOf(a)),cs=G.ct.cs.filter(x=>x.st!="closed"),ord=(G.ex?G.ex.ord:[]).filter(o=>o.l==l&&o.st=="active"),low=A.slice().sort((a,b)=>a.perf-b.perf)[0];

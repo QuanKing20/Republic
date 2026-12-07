@@ -7,21 +7,24 @@
 //   node tools/qa/play/career-browser.js --st=OH --pt=D --sd=8 --start=citizen --q=48 --tag=citizen
 //   node tools/qa/play/career-browser.js --controlled=ush ...     (labelled CONTROLLED: seated in the U.S. House to reach federal play)
 //
-// The only injected step is the new-game configuration (the same object the wizard builds); every subsequent action is a
+// Use --wizard to start via the actual setup screens. Without it the fixture injects the new-game configuration. Every subsequent action is a
 // click on a button or a field the player can use. A movement this script cannot perform through the interface is recorded
 // in `skipped` rather than faked.
 const { chromium } = require("playwright");
 const path = require("node:path"), fs = require("node:fs");
+const { pathToFileURL } = require("node:url");
+const { execFileSync } = require("node:child_process");
 const intel = require("../lab/intel");
 
 const opt = Object.fromEntries(process.argv.slice(2).map(a => { const m = a.match(/^--([^=]+)=?(.*)$/); return m ? [m[1], m[2] === "" ? true : m[2]] : [a, true]; }));
 const CFG = { st: opt.st || "OH", pt: opt.pt || "D", sd: +(opt.sd || 8), start: opt.start || "office", se: opt.se || "comp", nm: opt.nm || "Jordan Ellis", age: +(opt.age || 45), pri: ["edu", "hlt"], ix: +(opt.ix != null ? opt.ix : -32), bg: opt.bg || "teacher" };
 const Q = +(opt.q || 40), controlled = opt.controlled ? String(opt.controlled) : null;
 const tag = opt.tag || `${CFG.start}-${CFG.st}-${CFG.pt}-${CFG.sd}`;
-const ROOT = path.resolve(__dirname, "../../.."), OUT = path.join(ROOT, "qa/screenshots/intel", tag);
+const ROOT = path.resolve(__dirname, "../../.."), OUT = opt.out ? path.resolve(opt.out) : path.join(ROOT, "qa/screenshots/intel", tag);
 fs.mkdirSync(OUT, { recursive: true });
-const url = "file://" + path.join(ROOT, "index.html");
-const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled ? `seated in ${controlled} to reach the office (labelled CONTROLLED)` : null, quarters: [], actions: [], failures: [], errors: [], milestones: {}, final: null, bills: [], deals: [] };
+const url = pathToFileURL(path.join(ROOT, "index.html")).href;
+const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim();
+const report = { revision, refusedEndorsements: [], tag, cfg: CFG, setup: opt.wizard ? "wizard" : "injected configuration", controlled: controlled ? `seated in ${controlled} to reach the office (labelled CONTROLLED)` : null, quarters: [], actions: [], failures: [], errors: [], milestones: {}, final: null, bills: [], deals: [] };
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -36,10 +39,49 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
   const click = (label, sel) => act(label, async () => { const l = page.locator(sel).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const btn = (label, name, root = page) => act(label, async () => { const l = root.getByRole("button", { name, exact: false }).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const nav = async name => { await overlays(); await click("navigate " + name, `.rail nav button[aria-label="${name}"]`); };
+  async function wizard() {
+    const next = () => page.locator("#wnext").click();
+    const pick = (group, value) => page.locator(`[data-g="${group}"][data-v="${value}"]`).click();
+    await page.getByRole("button", { name: "New career" }).click();
+    const gallery = page.locator(".pf-gallery .pfo").first();
+    const painted = await gallery.count();
+    if (painted) { await gallery.click(); await shot("00-portrait"); await next(); }
+    await page.locator("#ng-nm").fill(CFG.nm);
+    const age = page.locator("#ng-age");
+    await age.press("Home");
+    for (let i = 25; i < CFG.age; i++) await age.press("ArrowRight");
+    await shot("00-identity");
+    await next();
+    if (!painted) await next();
+    await pick("pa", CFG.pt);
+    await next();
+    await pick("bg", CFG.bg);
+    for (const priority of CFG.pri) {
+      const button = page.locator(`[data-g="pri"][data-v="${priority}"]`);
+      if (!(await button.evaluate(el => el.classList.contains("on")))) await button.click();
+    }
+    await next();
+    await page.locator("#ng-st").selectOption(CFG.st);
+    await pick("start", CFG.start);
+    await pick("se", CFG.se);
+    await next();
+    await page.locator("#ng-sd").fill(String(CFG.sd));
+    await shot("00-summary");
+    await next();
+    await page.waitForFunction(() => G && !MN.on);
+  }
   const state = () => page.evaluate(() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, cap: G.cap, run: G.run, camp: G.camp && !G.camp.dead ? { k: G.camp.k, ph: G.camp.ph, yr: G.camp.yr } : null, inRace: !!(G.camp && !G.camp.dead && inRace(G.camp)), live: G.bills.filter(b => (b.sp.id == 0 && !b.req || b.req && b.lvl === (G.off===1?"S":G.off===2?"F":"")) && b.st != "dead" && b.st != "law").map(b => ({ id: b.id, ch:b.ch, req:!!b.req, t: b.t, st: b.st, att: +(b.att || 0).toFixed(2), hn: b.hn || 0, hd: b.hd || 0 })), inbox: openI().filter(i => i.k != "sx").length, file: filingOpen(), legal: !!legal("seat").ok, ballot: (() => { try { return !!balRoute("seat").ok } catch (e) { return false } })(), deals: G.dl.length, laws: (G.me.acc || []).length, story: (G.sx && G.sx.st || []).filter(s => s.pend).map(s => s.id), nid: Math.round(G.me.nid || 0), fav: Math.round(G.me.fav || 0), appr: G.off >= 0 ? appr() : null, cnid: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).nid) : null, cfav: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).fav) : null, gnd: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).gnd) : null, end: G.camp && !G.camp.dead ? Math.round(cs(G.camp, G.me).end * 10) / 10 : null, sh: (() => { try { return G.camp && !G.camp.dead ? Math.round(pollOf(G.camp).sh) : null } catch (e) { return null } })(), shErr: (() => { try { pollOf(G.camp); return null } catch (e) { return String(e.message).slice(0, 80) } })(), car: (G.me.car || []).slice(-1) }));
   async function overlays() {
     for (let i = 0; i < 10; i++) {
-      if (await page.locator(".night").count()) { await btn("election night", "Skip to results", page.locator(".night")); await btn("election night continue", "Continue", page.locator(".night")); continue; }
+      if (await page.locator(".night").count()) {
+        if (!report.milestones.broadcast) {
+          await shot("04-election-night");
+          report.milestones.broadcast = await state();
+        }
+        await btn("election night", "Skip to results", page.locator(".night"));
+        await btn("election night continue", "Continue", page.locator(".night"));
+        continue;
+      }
       if (await page.locator(".mm").count()) { const b = page.locator(".mm button").first(); if (await b.count()) await b.click().catch(() => { }); else { await page.keyboard.press("Escape"); } continue; }
       if (await page.locator(".drawer").count()) { if (!(await click("close drawer", ".drawer .x"))) await page.keyboard.press("Escape"); continue; }
       if (await page.locator(".scrim").count()) { await page.locator(".scrim").first().click({ position: { x: 4, y: 4 } }).catch(() => { }); continue; }
@@ -290,10 +332,18 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
   }
   try {
     await page.goto(url);
-    await page.evaluate(cfg => { newGame(cfg); if (typeof MN !== "undefined") MN.on = 0; render(); }, CFG);
+    if (opt.wizard) await wizard();
+    else await page.evaluate(cfg => { newGame(cfg); if (typeof MN !== "undefined") MN.on = 0; render(); }, CFG);
     if (controlled === "ush") await page.evaluate(() => { const c = "USH", M = members(c), t = M.find(m => m.st == G.home && m.p == G.me.p) || M.find(m => m.st == G.home); const i = G.leg.indexOf(G.me); if (i >= 0) G.leg[i] = Object.assign(nmem(G.me.dl, G.me.p), { yrs: 0 }); seatPlayer(c, t); G.off = 4; IX = null; syncSeat(); refreshDist(); CHALL.forEach(organize); G.cap = slotMax(); render(); });
     await page.waitForTimeout(400); await shot("01-start");
     report.milestones.start = await state();
+    await overlays();
+    await nav("Office");
+    report.milestones.officeEntry = await page.locator(".office-path, .office-desk, .office-work")
+      .locator("button:enabled").evaluateAll(buttons => buttons.map(el => {
+        const r = el.getBoundingClientRect();
+        return { label: el.textContent.trim(), top: Math.round(r.top), bottom: Math.round(r.bottom) };
+      }).filter(entry => entry.top >= 0 && entry.bottom <= innerHeight).sort((a,b) => a.top-b.top)[0] || null);
     let stalls = 0, billSeen = {};
     for (let i = 0; i < Q; i++) {
       await base();
@@ -337,6 +387,12 @@ const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled 
     await nav("Office"); await shot("07-final-office");
     await nav("Chamber"); await shot("08-final-chamber");
     await nav("History"); await shot("09-history");
+    await nav("Laws");
+    const outcomes = page.locator(".policy-outcome");
+    if (await outcomes.count()) {
+      report.milestones.policyOutcomes = await outcomes.allTextContents();
+      await shot("10-policy-outcomes");
+    }
     fs.writeFileSync(path.join(OUT, "report.json"), JSON.stringify(report, null, 2));
     console.log(JSON.stringify({ tag, quarters: report.quarters.length, office: report.final.office, laws: report.final.laws, enacted: report.final.enacted, deals: report.deals.length, cash: report.final.cash, elections: report.final.elections, actions: report.actions.length, failures: report.failures.length, errors: report.errors.slice(0, 4) }, null, 1));
   } catch (e) {
