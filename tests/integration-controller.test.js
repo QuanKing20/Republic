@@ -27,3 +27,20 @@ test("post-merge proof must be the exact successful push and run attempt",()=>{
  for(const [k,v] of Object.entries({pr:1,base:combined,head:head,combined:head,run:99,attempt:1,event:"pull_request"}))assert.equal(exactPushProof(r,{...p,[k]:v},combined),false,k);
  assert.equal(exactPushProof({...r,conclusion:"failure"},p,combined),false);
 });
+
+const {auditJobs,auditLatest}=require("../tools/ci/integration-controller");
+test("stack audit refuses missing, skipped, failed, cancelled, duplicate and pending required jobs",()=>{
+ const good={name:"test",status:"completed",conclusion:"success"};
+ assert.equal(auditJobs(run,[good],["test"]).ok,true);
+ for(const j of [[],[{...good,conclusion:"skipped"}],[{...good,conclusion:"failure"}],[{...good,conclusion:"cancelled"}],[{...good,status:"in_progress"}],[good,good]])assert.equal(auditJobs(run,j,["test"]).ok,false);
+ assert.equal(auditJobs({...run,status:"in_progress"},[good],["test"]).ok,false);
+ assert.equal(auditJobs({...run,conclusion:"failure"},[good],["test"]).ok,false);
+ assert.equal(auditJobs(null,[good],["test"]).ok,false);
+});
+test("stack audit selects latest exact attempt and refuses dispatch, old base and unrelated PR",()=>{
+ const newest={...run,id:43,status:"in_progress",conclusion:null};
+ const other=[{...run,id:44,event:"workflow_dispatch"},{...run,id:45,pull_requests:[{number:1,base:{sha:head},head:{sha:head}}]},{...run,id:46,pull_requests:[{number:2,base:{sha:base},head:{sha:head}}]}];
+ assert.equal(auditLatest(pr,[run,newest,...other],"integration-gate.yml"),newest);
+ assert.equal(auditLatest(pr,other,"integration-gate.yml"),null);
+ assert.equal(auditLatest(pr,[run,{...run,run_attempt:3}],"integration-gate.yml").run_attempt,3);
+});

@@ -85,6 +85,58 @@ function inspect(n,base,protection){
  row.status="review-required";row.reasons=["Independent exact-revision review required; inspect domain-specific checks and unresolved findings"];row.run=run.id;
  return row;
 }
+
+/** Read-only evidence inventory. A successful job is not an authorization. Never borrow evidence from another PR/base, a stale run, or a dispatch. */
+function auditJobs(run,jobs,names){
+ const out={run:run?.id||null,attempt:run?.run_attempt||null,status:run?.status||"missing",conclusion:run?.conclusion||null,required:[],ok:false};
+ for(const name of names){
+  const found=(jobs||[]).filter(j=>j.name===name);
+  const j=found.length===1?found[0]:null;
+  out.required.push({name,status:found.length>1?"ambiguous":j?.status||"missing",conclusion:j?.conclusion||null,ok:!!(j&&j.status==="completed"&&j.conclusion==="success")});
+ }
+ out.ok=!!(run&&run.status==="completed"&&run.conclusion==="success"&&out.required.every(x=>x.ok));
+ return out;
+}
+function auditLatest(pr,runs,workflow){
+ return (runs||[]).filter(r=>matchesPRRun(pr,r,workflow)).sort((a,b)=>b.id-a.id||b.run_attempt-a.run_attempt)[0]||null;
+}
+// Explicitly scoped to the currently identified stack. These are baseline diagnostics, not a complete promotion contract.
+const STACK=[145,141,113,67];
+const AUDIT_BASELINE={
+ "test.yml":["test"],
+ "qa.yml":["quick","integrated-browser","integrated-simulation"],
+ "windows-compatibility.yml":["windows"],
+ "career-interface.yml":["real-interface","visual-atlas"],
+ "secret-scan.yml":["scan"]
+};
+function auditStack(numbers=STACK){
+ const rows=[];
+ for(const n of numbers){
+  try{
+   const pr=api("pulls/"+n),head=pr.head?.sha,base=pr.base?.sha;
+   if(!SHA.test(head||"")||!SHA.test(base||"")||pr.head.repo?.full_name!==REPO||pr.base.repo?.full_name!==REPO)throw Error("Untrusted or missing revision");
+   const row={pr:n,state:pr.state,draft:pr.draft,head,base,target:pr.base.ref,combined:pr.merge_commit_sha||null,checks:{},dispatches:[],supersession:null};
+   if(pr.state==="open"){
+    const runs=pages("actions/runs?head_sha="+head+"&per_page=100").flatMap(x=>x.workflow_runs||[]);
+    const specs={...AUDIT_BASELINE,...(pr.base.ref===BASE?{"integration-gate.yml":["plan","integration-required"]}:{})};
+    for(const [workflow,names] of Object.entries(specs)){
+     const run=auditLatest(pr,runs,workflow);
+     const jobs=run?pages("actions/runs/"+run.id+"/attempts/"+run.run_attempt+"/jobs?per_page=100"):[]; 
+     // GitHub returns wrapped job lists on each page.
+     row.checks[workflow]=auditJobs(run,jobs.flatMap(x=>x.jobs||[]),names);
+    }
+    row.dispatches=runs.filter(r=>r.event==="workflow_dispatch"&&r.head_sha===head).map(r=>({id:r.id,path:r.path,status:r.status,conclusion:r.conclusion,note:"separate evidence; validate checkout tree and artifacts before reuse"}));
+    const comp=api("compare/"+head+"..."+base);
+    row.supersession={headInTarget:comp.status==="ahead"||comp.status==="identical",status:comp.status,behind:comp.behind_by,note:"ancestry only; verify retained functionality before closure"};
+   }
+   const reread=api("pulls/"+n);
+   row.changedDuringAudit=reread.head?.sha!==head||reread.base?.sha!==base||reread.merge_commit_sha!==row.combined||reread.state!==pr.state||reread.draft!==pr.draft;
+   rows.push(row);
+  }catch(e){rows.push({pr:n,error:"Evidence read failed; no acceptance inferred"});}
+ }
+ console.log(JSON.stringify({schema:1,mode:"read-only-stack-audit",authorizes:false,notes:["Baseline checks may be inapplicable to non-alpha PRs; missing or skipped is never a pass here.","Independent technical review, artifacts, exact integration tree, security/CodeQL, and post-merge checks remain separate mandatory gates.","This command never merges, closes, dispatches or changes refs."],rows},null,2));
+}
+
 function readProtection(){try{return api("branches/"+encodeURIComponent(BASE)+"/protection");}catch{return null;}}
 function report(){
  const base=currentBase(), protection=readProtection(), prs=pages("pulls?state=open&base="+encodeURIComponent(BASE)+"&per_page=100");
@@ -117,8 +169,9 @@ function merge(n,reviewedBase,reviewedHead,reviewedCombined){
 if(require.main===module){
  const a=process.argv.slice(2);
  try{if(a.length===0||a.length===1&&a[0]==="--report")report();
+ else if(a[0]==="--audit-stack"&&a.slice(1).every(x=>/^[1-9][0-9]*$/.test(x)&&Number.isSafeInteger(Number(x)))&&a.length<=21)auditStack(a.length===1?undefined:[...new Set(a.slice(1).map(Number))]);
  else if(a.length===5&&a[0]==="--merge-reviewed")merge(Number(a[1]),a[2],a[3],a[4]);
- else throw Error("Usage: node tools/ci/integration-controller.js [--report | --merge-reviewed PR BASE HEAD COMBINED]");
+ else throw Error("Usage: node tools/ci/integration-controller.js [--report | --audit-stack [PR ...] | --merge-reviewed PR BASE HEAD COMBINED]");
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
-module.exports={strictProtection,exactProof,matchesPRRun,exactPushProof};
+module.exports={strictProtection,exactProof,matchesPRRun,exactPushProof,auditJobs,auditLatest};
