@@ -39,6 +39,9 @@ function career(st, pt, seed, q) {
     const s = b.state();
     if (s.off < 0) {
       b.call("crew", "(()=>{try{const c=(G.me.crew&&G.me.crew.offer)||null;if(typeof crewHire==\"function\"&&c&&c.length)crewHire(0)}catch(e){throw e}})()");
+      // Ballot access is played where a player plays it now: the petition drive spends a slot;
+      // the declaration follows once the game itself says the office is legal.
+      if (!s.camp && s.q >= 6) b.call("ballot", "(()=>{if(!legal('seat').ok&&G.cap>=1)balDrive('seat')})()");
       if (!s.camp && s.q >= 8 && i % 2 === 0) b.call("declare", "(()=>{if(legal('seat').ok&&avail('seat',NEXTY()).ok&&filingOpen())setRun('seat')})()");
       if (s.camp) b.call("campaign", "(()=>{for(const f of [()=>adBuy(\"rec\",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()");
     } else {
