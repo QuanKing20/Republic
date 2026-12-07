@@ -22,6 +22,10 @@ on:
     - cron: '17,47 * * * *'
 permissions:
   contents: read
+# Lock the live run once, so sync and collector never compete for the only pending slot.
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'kaggle-report-publisher' || format('kaggle-bridge-{0}', github.run_id) }}
+  cancel-in-progress: false
 jobs:
   selftest:
     runs-on: ubuntu-latest
@@ -44,9 +48,6 @@ jobs:
     environment: kaggle-monitor
     permissions:
       contents: write
-    concurrency:
-      group: kaggle-report-publisher
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -86,16 +87,15 @@ jobs:
           PY
 
   collector:
-    needs: selftest
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [selftest, sync]
+    if: >-
+      ${{ !cancelled() && needs.selftest.result == 'success' &&
+          github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: kaggle-monitor
     permissions:
       contents: write
-    concurrency:
-      group: kaggle-report-publisher
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:

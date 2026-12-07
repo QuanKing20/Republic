@@ -16,6 +16,7 @@ JOBS=[("office-art-v1","dquannking/republic-office-art-v1",1,"republic-office-ar
 PILOT_JOB=("office-art-pilot","dquannking/republic-office-art-pilot",1,
            "republic-office-pilot-results.zip","kaggle-office-art-pilot")
 OFFICE_KINDS={"kaggle-office-art-v1","kaggle-office-art-pilot"}
+PILOT_NAMES={f"{scene}-{i}.webp" for scene in ("citizen-office","campaign-hq") for i in (1,2)}
 # Historic SDXL pilot already retrieved by owner; its Kaggle version is unverified.
 TASKS=[("republic-office-reasoning-v1",["gemini-3.8-flash"],"republic-office-reasoning-v1",12),
        ("republic-office-source-trace-v2",["gemini-3.8-flash","gpt-6.2-astra","claude-opus-5-5-default"],"republic-office-source-trace-v2",16)]
@@ -109,7 +110,7 @@ def validate_archive(archive,dest,kind,*,recover=False):
                     im.load()
             payloads[name]=data;names.add(name);hashes.add(digest)
         if office and len(hashes)!=len(names):raise ValueError("duplicate artwork hashes")
-        if pilot and not names<={f"{scene}-{i}.webp" for scene in ("citizen-office","campaign-hq") for i in (1,2)}:
+        if pilot and (not names <= PILOT_NAMES or (not recover and names != PILOT_NAMES)):
             raise ValueError("unexpected pilot images")
         for name,data in payloads.items():
             (dest/name).write_bytes(data)
@@ -224,25 +225,42 @@ def failure_evidence(kernel,root,status_output=""):
     except (OSError,ValueError):pass
     first["fallbackAttempted"]=True
     return first
-def previews(dest,artifact):
+def previews(dest,artifact,*,pilot=False):
     # Only verified generated art; reconstruct a metadata-free RGB PNG.
     from PIL import Image
     result=[]
-    manifest=read(dest/"report.json") or {}
-    rows=[x for w in manifest.get("workers",[]) for x in w.get("images",[])]
-    for x in rows:
-        name=x.get("file","");digest=x.get("sha256","")
-        if not ART.fullmatch(name) or not HEX.fullmatch(digest):continue
+    archive=dest/(PILOT_JOB[3] if pilot else JOBS[0][3])
+    if sha(archive)!=artifact.get("archiveSha256"):
+        raise ValueError("preview archive hash mismatch")
+    with zipfile.ZipFile(archive) as bundle:
+        manifest=json.loads(bundle.read("report.json"))
+    rows=[x for w in manifest["workers"] for x in w["images"]]
+    names=set()
+    hashes=set()
+    for row in rows:
+        name=row["file"]
+        digest=row["sha256"]
+        if not ART.fullmatch(name) or not HEX.fullmatch(digest) or name in names or digest in hashes:
+            raise ValueError("invalid preview manifest")
         src=dest/name
-        if sha(src)!=digest:continue
-        with Image.open(src) as im:
-            if im.size!=(1152,640):continue
+        if src.is_symlink() or sha(src)!=digest:
+            raise ValueError("preview source hash mismatch")
+        names.add(name)
+        hashes.add(digest)
+        with Image.open(src,formats=["WEBP"]) as im:
+            if im.size!=(1152,640):
+                raise ValueError("invalid preview source dimensions")
             im=im.convert("RGB");im.thumbnail((480,280))
             clean=Image.new("RGB",im.size);clean.paste(im)
             buf=io.BytesIO();clean.save(buf,format="PNG",optimize=True)
         data=buf.getvalue()
-        if len(data)>350000:continue
+        if len(data)>350000:
+            raise ValueError("preview size")
         result.append({"name":name,"sourceSha256":digest,"previewSha256":hashlib.sha256(data).hexdigest(),"pngBase64":base64.b64encode(data).decode("ascii")})
+    if len(result)!=artifact.get("candidates") or len(hashes)!=artifact.get("uniqueHashes"):
+        raise ValueError("incomplete preview manifest")
+    if pilot and names!=PILOT_NAMES:
+        raise ValueError("unexpected pilot preview names")
     return result
 def generic_summary(kernel,root):
     # Automatically collect only conventional report.json outputs for newly discovered
@@ -276,8 +294,8 @@ def collect():
     out={"schema":2,"kind":"republic-kaggle-collector","observedAt":now(),"source":"hosted" if HOSTED else "local","jobs":{},"benchmarks":{},"quota":{}}
     kernels,tasks,discovery=discover();out["discovery"]=discovery
     out["discoveredKernels"]={};out["discoveredTasks"]={}
-    jobs=list(JOBS)
-    if PILOT_JOB[1] in kernels.values():jobs.append(PILOT_JOB)
+    # The completed pilot is pinned. The first discovery page can omit it.
+    jobs=[*JOBS,PILOT_JOB]
     for name,ref in sorted(kernels.items()):
         if re.fullmatch(r"republic-office-art-v[1-9][0-9]{0,3}",name) and ref not in {j[1] for j in jobs}:
             jobs.append((name.removeprefix("republic-"),ref,1,"republic-office-art-results.zip","kaggle-office-art-v1"))
@@ -366,7 +384,7 @@ def evidence_health(out):
     checks={}
     for key in ("kernels","tasks"):
         checks["discovery-"+key]=out.get("discovery",{}).get(key)=="available"
-    for label,_,_,_,_ in JOBS:
+    for label,_,_,_,_ in (*JOBS,PILOT_JOB):
         checks["job-"+label]=out.get("jobs",{}).get(label,{}).get("status") in (
             "complete","error","errored","running","queued","pending","cancelled","canceled","failed")
     completed={"completed","complete","succeeded","success"}
@@ -400,11 +418,12 @@ def visual_records(out):
         artifact=item.get("artifact",{})
         if not (label==PILOT_JOB[0] or re.fullmatch(r"office-art-v[1-9][0-9]{0,3}",label)) or item.get("status")!="complete" or artifact.get("integrity")!="verified":continue
         try:
-            images=previews(root/label/f"v{item['version']}",artifact)
+            images=previews(root/label/f"v{item['version']}",artifact,pilot=label==PILOT_JOB[0])
             for v in images:
                 p=f"kaggle/previews/{v['sourceSha256']}.json"
                 records[p]=v
-        except (ImportError,OSError,ValueError):item["previewState"]="unavailable"
+        except (ImportError,OSError,ValueError,KeyError,TypeError,AttributeError,SyntaxError,zipfile.BadZipFile):
+            item["previewState"]="unavailable"
         else:
             item["previewState"]="available" if images else "unavailable"
             item["previewPaths"]=[f"kaggle/previews/{v['sourceSha256']}.json" for v in images]
@@ -446,6 +465,22 @@ def export_office_art():
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as output:
             output.write("encrypted=true\n")
         print(f"Encrypted {len(manifest)} verified Office WebPs for the recipient")
+def verify_existing_preview(existing,expected):
+    # Encoders can produce different PNG bytes for the same RGB pixels.
+    from PIL import Image
+    if any(existing[key]!=expected[key] for key in ("name","sourceSha256")):
+        raise ValueError("existing immutable preview identity mismatch")
+    stored=base64.b64decode(existing["pngBase64"],validate=True)
+    if len(stored)>350000 or hashlib.sha256(stored).hexdigest()!=existing["previewSha256"]:
+        raise ValueError("existing immutable preview hash mismatch")
+    with Image.open(io.BytesIO(stored),formats=["PNG"]) as old:
+        if old.size!=(480,267) or old.mode!="RGB" or old.info:
+            raise ValueError("existing immutable preview format mismatch")
+        with Image.open(io.BytesIO(base64.b64decode(expected["pngBase64"])),formats=["PNG"]) as new:
+            if old.tobytes()!=new.tobytes():
+                raise ValueError("existing immutable preview pixel mismatch")
+
+
 def hosted_publish(out,records):
     token=os.environ.get("GH_TOKEN")
     if not token:raise RuntimeError("GitHub publication authorization missing")
@@ -460,7 +495,10 @@ def hosted_publish(out,records):
         except urllib.error.HTTPError as e:
             if e.code!=404:raise
             old=None
-        if old and immutable:return
+        if old and immutable:
+            existing=json.loads(base64.b64decode(old["content"]))
+            verify_existing_preview(existing,obj)
+            return
         body={"message":"Republic cloud evidence","branch":"qa-cloud-reports","content":base64.b64encode(data).decode()}
         if old:body["sha"]=old["sha"]
         request(path,body)
@@ -563,13 +601,46 @@ def self_test():
             assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"no-images"}
         with patch("__main__.cli",return_value=(0,"")):
             assert recover_artwork("owner/republic-test/1",dest,filename,kind)=={"integrity":"archive-missing"}
+    with tempfile.TemporaryDirectory() as t:
+        dest=Path(t)
+        rows=[]
+        archive=dest/PILOT_JOB[3]
+        with zipfile.ZipFile(archive,"w") as bundle:
+            for index,name in enumerate(sorted(PILOT_NAMES)):
+                picture=io.BytesIO()
+                Image.new("RGB",(1152,640),(index*50,100,200)).save(picture,format="WEBP",lossless=True)
+                payload=picture.getvalue()
+                rows.append({"file":name,"sha256":hashlib.sha256(payload).hexdigest()})
+                bundle.writestr(name,payload)
+            bundle.writestr("report.json",json.dumps({**manifest,"kind":PILOT_JOB[4],"state":"complete",
+                                                     "workers":[{"images":rows}]}))
+        artifact=validate_archive(archive,dest,PILOT_JOB[4])
+        images=previews(dest,artifact,pilot=True)
+        assert {image["name"] for image in images}==PILOT_NAMES
+        verify_existing_preview(images[0],images[0])
+        for stored in ({**images[0],"previewSha256":"0"*64},
+                       {**images[1],"name":images[0]["name"],"sourceSha256":images[0]["sourceSha256"]}):
+            try:
+                verify_existing_preview(stored,images[0])
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("tampered preview accepted")
+        (dest/rows[0]["file"]).write_bytes(b"tampered")
+        try:
+            previews(dest,artifact,pilot=True)
+        except ValueError as error:
+            assert str(error)=="preview source hash mismatch"
+        else:
+            raise AssertionError("incomplete pilot preview set accepted")
     assert classify_error("")=="empty-logs"
     assert classify_error("OSError: No space left on device")=="disk-capacity"
     assert classify_error("RuntimeError: CUDA out of memory")=="gpu-memory"
     assert classify_error("RuntimeError: CUDA error: device-side assert triggered")=="gpu-runtime"
     assert classify_error("ValueError: confidential message")=="python-runtime"
     assert classify_error("unknown confidential message")=="unclassified"
-    fixture={"discovery":{"kernels":"available","tasks":"available"},"jobs":{JOBS[0][0]:{"status":"error"}},"benchmarks":{}}
+    fixture={"discovery":{"kernels":"available","tasks":"available"},
+             "jobs":{JOBS[0][0]:{"status":"error"},PILOT_JOB[0]:{"status":"complete"}},"benchmarks":{}}
     for task,models,_,total in TASKS:
         fixture["benchmarks"][task]={"version":1,"models":{m:{"status":"completed","score":{"correct":0,"total":total,"formatValid":False}} for m in models}}
     assert evidence_health(fixture)["status"]=="verified"
@@ -601,6 +672,14 @@ if __name__=="__main__":
         result["health"]=evidence_health(result)
         if HOSTED:result["provenance"]=hosted_provenance(os.environ)
         records=visual_records(result) if a.publish and a.publish_generated_previews else {}
+        pilot=result["jobs"].get(PILOT_JOB[0],{})
+        if a.publish and a.publish_generated_previews and pilot.get("status")=="complete":
+            available=pilot.get("previewState")=="available"
+            health=result["health"]
+            health["checks"]["office-pilot-previews"]=available
+            if not available:
+                health["status"]="incomplete"
+                health["missing"].append("office-pilot-previews")
         write(path,result)
         if a.publish:
             sig=hashlib.sha256(json.dumps({k:v for k,v in result.items() if k!="observedAt"},sort_keys=True).encode()).hexdigest()
