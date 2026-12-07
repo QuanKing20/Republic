@@ -1,0 +1,323 @@
+/* Republic — desktop presentation layer (M18 visual pass, loaded last).
+   One editorial design language across every workspace: a printed dossier resting on a
+   dark institutional desk. Rules of the system:
+   - Controls are raised, bordered and unmistakable; panels are flat and quiet.
+   - Every panel opens with a masthead rule, so a column of cards reads as a document.
+   - Each political workspace carries its own accent; the paper is shared.
+   - Paper surfaces (.doc/.paper/.memo/.dossier) keep their own dark inks.
+   Nothing here invents data or moves a value; it is presentation only. */
+
+:root{
+  --desk:#0d121a; --sheet:#141d28; --sheet2:#1a2431;
+  --btn:#2c3f52; --btn2:#213040; --btnln:#5d7391; --btnln2:#a68a56;
+  --hair:#2d3b4c; --hair-lt:#ffffff10;
+  --acc:#d9bb81; --acc-dim:#d9bb8126;
+  --sp:16px;
+}
+
+/* ---------- 1. The desktop canvas ------------------------------------------------
+   A premium PC simulation uses the screen. At 1440 the page is already comfortable;
+   at 1920 and 2560 the old 1380 px cap left a third of the window empty, which is what
+   made the product read as a web dashboard rather than a workstation. */
+@media(min-width:1600px){
+  .view{max-width:1700px;padding:26px 34px 96px}
+  .cmd{padding:12px 34px}
+  .top{padding:10px 34px}
+}
+@media(min-width:2150px){
+  .view{max-width:1880px;padding:30px 46px 96px}
+  .cmd{padding:12px 46px}
+  .top{padding:10px 46px}
+}
+@media(min-width:1600px){
+  .cols{grid-template-columns:minmax(0,1.62fr) minmax(340px,1fr);gap:22px}
+  .office-front{grid-template-columns:minmax(0,1.34fr) minmax(320px,1fr);gap:20px}
+}
+
+/* ---------- 2. Workspace identity -------------------------------------------------
+   Five institutional families, muted enough to belong to one printed set. */
+.view[data-screen="Office"],.view[data-screen="Stories"]{--acc:#d9bb81}
+.view[data-screen="Legislature"],.view[data-screen="Draft"],.view[data-screen="Laws"]{--acc:#c8926c}
+.view[data-screen="Executive"],.view[data-screen="Courts"],.view[data-screen="Justice"]{--acc:#9db2cc}
+.view[data-screen="People"]{--acc:#8ab8ad}
+.view[data-screen="State"],.view[data-screen="Economy"],.view[data-screen="Energy"]{--acc:#95bfae}
+.view[data-screen="Elections"]{--acc:#d59a8b}
+.view[data-screen="News"],.view[data-screen="History"]{--acc:#c4b394}
+
+/* ---------- 3. Controls: raised, bordered, never mistakable for a panel ----------- */
+.view button{
+  background:linear-gradient(#d9b667,#b8913c);color:#1b1507;border:1px solid #8b6a22;
+  border-radius:6px;padding:7px 14px;font-weight:600;
+  box-shadow:0 1px 0 #f6e6b4 inset,0 2px 6px #0005;
+}
+.view button.big{padding:10px 22px;font-size:15px}
+.view button:hover{filter:brightness(1.07);border-color:#6f5317}
+.view button:active{transform:translateY(1px);box-shadow:0 1px 0 #0003 inset}
+/* Secondary actions are a raised slate key, not a transparent outline that blends
+   into the card it sits on. This is the measured affordance fix. */
+.view button.s{
+  background:linear-gradient(#2c3f52,#213040);color:#f4ecdd;
+  border:1px solid var(--btnln);box-shadow:0 1px 0 #ffffff14 inset,0 1px 4px #0004;
+}
+.view button.s:hover{background:linear-gradient(#304355,#22303f);border-color:var(--btnln2);color:#fff8ea}
+.view button.s:active{background:#1a2532}
+/* An unavailable control is still a control: it keeps a bounded surface and readable
+   ink, so the player can see what exists and why it is withheld. */
+.shell .view button:disabled,.shell .view button.s:disabled{
+  background:#2b3644!important;color:#b3becb!important;border-color:#5b6b7e!important;
+  box-shadow:0 1px 0 #ffffff0d inset!important;filter:none!important;
+}
+/* A chosen toggle is filled and ringed; an unchosen one stays a quiet key. */
+.view button.plat-chip{margin:2px 5px 2px 0}
+.view button.plat-chip.on{
+  background:linear-gradient(#4a3d22,#312a18)!important;color:#ffeec9!important;
+  border-color:#c9a24e!important;box-shadow:inset 0 0 0 1px #c9a24e66,0 1px 4px #0005!important;
+}
+.view button.plat-chip.on:hover{background:linear-gradient(#5a4a29,#3a3120)!important}
+.doc button:disabled,.paper button:disabled,.memo button:disabled{
+  background:#e6dfcc!important;color:#7d735d!important;border-color:#b9ab88!important;
+}
+.view button.lnk{
+  background:none;border:0;box-shadow:none;color:var(--br2);padding:0;font-weight:500;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.view button.lnk:hover{color:#fff3d4;background:none;filter:none}
+.view button:focus-visible,.view input:focus-visible,.view select:focus-visible,.view textarea:focus-visible,.view summary:focus-visible{
+  outline:2px solid #efcf8d;outline-offset:2px;
+}
+/* Paper keeps its own inks: a pencilled form, not a printed brass key. */
+.doc button,.paper button,.memo button,.dossier button,.front button{box-shadow:none}
+.doc button.s,.paper button.s,.memo button.s,.front button.s{
+  background:#f6efdc;color:#2a2417;border-color:#b3a483;box-shadow:0 1px 0 #ffffffee inset;
+}
+.doc button.s:hover,.paper button.s:hover,.memo button.s:hover,.front button.s:hover{
+  background:#fffaea;border-color:#8a6a1f;color:#20190c;
+}
+.doc button.lnk,.paper button.lnk,.memo button.lnk,.dossier button.lnk,.front button.lnk{
+  color:#6b4f10;background:none;border:0;
+}
+
+/* Inputs read as fields, not panels. */
+.view select,.view input[type="text"],.view input[type="search"],.view input:not([type]),.view textarea{
+  background:#0f1822;border:1px solid #3d4c5d;border-radius:6px;color:var(--tx);
+}
+.view select:hover,.view input:hover{border-color:#5d7189}
+.view select:focus,.view input:focus,.view textarea:focus{border-color:var(--acc);background:#0c141d}
+
+/* ---------- 4. Panels: flat sheet, masthead rule, quiet corners ------------------- */
+.view .c{
+  background:linear-gradient(180deg,#18222e,#121b25);
+  border:1px solid var(--hair);border-radius:9px;padding:15px 17px;
+  box-shadow:0 1px 0 #ffffff0a inset,0 2px 12px #0003;
+}
+.view .c>h3,.view details.c>summary{
+  margin:0 0 12px;padding:0 0 9px;border-bottom:1px solid var(--hair-lt);
+  display:flex;align-items:center;gap:8px;
+  font:600 11.5px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--acc);
+}
+.view details.c>summary{cursor:pointer;list-style:none;justify-content:space-between}
+.view details.c>summary::-webkit-details-marker{display:none}
+.view details.c>summary:after{content:"▾";color:#8d9bb0;font-size:12px;letter-spacing:0}
+.view details.c[open]>summary{margin-bottom:11px}
+.view details.c[open]>summary:after{content:"▴"}
+.view details.c>summary b{
+  font:600 12px/1 var(--sans);letter-spacing:.02em;color:#dfcb9f;text-transform:none;
+}
+/* A masthead that sits in a header row with a control on the right must not wrap it. */
+.view .c>h3 button,.view .office-sec-head button{flex:none;text-transform:none;letter-spacing:0;font-family:var(--sans)}
+
+/* Section headers inside a panel (sub-heads, not card titles). */
+.view .c h3.ch,.view .ch{
+  border:0;padding:0;margin:14px 0 6px;color:var(--acc);opacity:.95;
+  font:600 11px/1.2 var(--sans);letter-spacing:.13em;
+}
+
+/* Kickers across screens share one voice. */
+.view .command-kicker{color:var(--acc);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+
+/* ---------- 5. Tabs: an index of the workspace, with a filled current page -------- */
+.view .tabs{gap:6px;padding-bottom:2px;border-bottom:1px solid var(--hair);margin-bottom:14px}
+.view .tabs button{
+  background:#141e29;border:1px solid #29384a;border-radius:6px 6px 0 0;color:#b6c2d1;
+  box-shadow:none;font:600 12.5px/1 var(--sans);letter-spacing:.02em;padding:8px 14px;
+  position:relative;top:1px;
+}
+.view .tabs button:hover{background:#1b2836;color:#eef2f7;border-color:#3c5065}
+.view .tabs button.on{
+  background:linear-gradient(#2f2a1d,#231f15);color:#f7e9c8;border-color:#8d7645;
+  box-shadow:inset 0 2px 0 var(--acc);
+}
+.view .subnav button{background:#141e29;border:1px solid #2b3a4c;box-shadow:none;color:#c3ceda}
+.view .subnav button.on{background:#26313d;border-color:#8d7645;color:#f6e8c7}
+
+/* ---------- 6. Density: rows, tables, figures ------------------------------------ */
+.view .n{border-top:1px solid #223042;padding:9px 0}
+.view .row{gap:12px}
+.view table{border-collapse:collapse}
+.view .c table th{
+  text-align:left;font:600 10.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:#93a3b6;padding:6px 8px;border-bottom:1px solid #2b3a4c;
+}
+.view .c table td{padding:7px 8px;border-bottom:1px solid #1f2c3c}
+.view .c table tr:last-child td{border-bottom:0}
+.view .c table tbody tr:hover td,.view .c table tr:hover td{background:#ffffff05}
+
+/* Numeric figures get the print treatment: tabular, serif, aligned. */
+.view .dossier-value,.view .office-standing-grid b,.view .command-stat strong,.view .pwc b,.view .career-brief-stat b{
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+}
+
+/* Meters read as engraved rules, not web progress bars. */
+.view .mtb,.view .mtl .mtb,.view .dossier-meter,.view .pwr .mtb{border-radius:2px;background:#293747}
+.view .mtb i,.view .dossier-meter i,.view .pwr .mtb i{border-radius:2px}
+.view .whip{border-radius:3px;height:11px}
+.view .whip i{border-radius:3px}
+
+/* ---------- 6b. Wide compositions --------------------------------------------------
+   At 1600 and above the Office was splitting into two half-empty cards columns with a
+   tall void under the desk. A single reading column beside the dossier rail keeps the
+   page a document; the rail keeps its own width. */
+@media(min-width:1600px){
+  .shell .view[data-screen="Office"] .office-front{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr)}
+  .shell .view[data-screen="Office"] .office-main{display:block}
+  .shell .view[data-screen="Office"] .office-desk{grid-column:auto;grid-row:auto}
+  .shell .view[data-screen="Office"] .office-main>.c,.shell .view[data-screen="Office"] .office-main>.doc{margin-bottom:18px}
+}
+/* The Executive tab paints its own room hero; a second identical picture band above it
+   is repetition, not atmosphere. */
+.view[data-screen="Executive"]>.scene{display:none}
+/* A row action is a key, never a stacked label. */
+.view .row>button{white-space:nowrap;flex:none}
+
+/* ---------- 7. Office ------------------------------------------------------------- */
+.view[data-screen="Office"] .office-head{border-radius:10px;border-color:#60563f;box-shadow:0 8px 30px #0006}
+.view .office-sec-head{align-items:flex-end;gap:12px;margin-bottom:12px}
+.view .office-sec-head h2{font:600 25px/1.15 var(--serif);color:#f3e7d0;margin:0}
+.view .office-sec-head h3{font:600 18px/1.2 var(--serif);color:#f0e4cd;margin:0;letter-spacing:0;text-transform:none;border:0;padding:0}
+.view .office-count{background:var(--acc);color:#221a08;font:700 12px/1 var(--sans);border-radius:20px;padding:5px 10px;align-self:center}
+.view .office-desk-note{flex-basis:100%;order:3;margin:0}
+.view .office-row{border-top:1px solid #223042;padding:12px 0}
+.view .office-row:first-of-type{border-top:0;padding-top:2px}
+.view .office-row b{font:600 16.5px/1.3 var(--serif);color:#f2e8d4}
+.view .office-row p{margin:3px 0 0;color:#b9c5d2;font-size:13px}
+.view .office-row>button{flex:none;align-self:flex-start}
+.view .office-person{border-top:1px solid #223042;padding:10px 0;gap:11px}
+.view .office-person:first-of-type{border-top:0}
+/* The rail is a stack of dossier sheets; give it a consistent rhythm. */
+.view .office-rail>.c:last-child{margin-bottom:0}
+.view .office-standing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.view .office-standing-grid>div{border-left:1px solid #26333f;padding:2px 10px}
+.view .office-standing-grid>div:first-child{border-left:0;padding-left:0}
+.view .office-standing-grid small{display:block;font:600 10px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#9fadbe}
+.view .office-standing-grid b{display:block;font:600 24px/1.15 var(--serif);color:#f2e6cd;margin:3px 0 5px}
+.view .office-standing-grid span{display:block;font-size:11.5px;color:#aab7c5;line-height:1.35}
+
+/* ---------- 8. People: a directory of portraits, not a grid of boxes -------------- */
+.view .people-summary{padding:14px 17px}
+.view .people-summary h3{font:600 21px/1.2 var(--serif);margin:2px 0 6px}
+.view .people-layout{grid-template-columns:minmax(0,1.85fr) minmax(300px,.95fr);gap:20px}
+.view .k.person-card{
+  grid-template-columns:96px minmax(0,1fr);gap:13px;min-height:0;padding:11px;
+  align-items:stretch;border-radius:8px;border-color:#4b4536;
+}
+.view .person-art{align-self:start}
+.view .person-art .pt{width:96px;height:116px;max-height:none;aspect-ratio:5/6;object-fit:cover;border-radius:4px}
+.view .person-info{gap:2px;padding:1px 0}
+.view .person-name{display:block;font:600 17.5px/1.22 var(--serif);color:#f4e8d2;margin-bottom:1px}
+.view .person-info small{font-size:12px;line-height:1.35}
+.view .person-relationship{margin-top:auto;padding-top:7px;gap:4px}
+.view .person-relationship .rb2{max-width:none}
+.view .people-filters button{min-height:36px}
+
+/* ---------- 9. Dossier ribbon: one institutional bar ------------------------------ */
+.shell .dossier-ribbon{border-bottom:1px solid #4a4436;background:linear-gradient(105deg,#16212c,#111a24 60%,#182029)}
+.shell .dossier-value{color:#f5ead4}
+.shell .dossier-metric{border-left:1px solid #3a3f3c}
+
+/* ---------- 10. Scene banners: a painted plate with a printed caption -------------- */
+.scene{border-radius:10px;border-color:#4d4738;box-shadow:0 6px 24px #0005}
+.scene .cap h2{letter-spacing:.01em}
+.scene .cap small{text-transform:uppercase;letter-spacing:.13em}
+
+/* ---------- 11. Legislature and casework surfaces --------------------------------- */
+.view .path{border-left:3px solid var(--acc);background:#ffffff06;border-radius:0 7px 7px 0;padding:10px 13px}
+.view .path .pk{color:var(--acc)}
+.view .path .nx{color:#f2dfae}
+.view .stg span{border-radius:3px}
+.view .bc{border-top:1px solid #223042}
+.view .rollcall-desk,.view .career-brief{border-color:#4c4536}
+
+/* ---------- 11b. Briefing tasks: the sentence on the left, one key on the right ---
+   A full-width button bar under a paragraph reads as a panel. A compact key beside
+   the sentence reads as the one thing you can do about it. */
+/* The earlier layer sets a flex-column task tile; this rule must outrank it. */
+.shell .view .career-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px;padding:0}
+.shell .view .career-task{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;
+  padding:12px 14px;border:1px solid #2b3a4c;border-radius:7px;background:#141f2a;
+}
+.shell .view .career-task>div{min-width:0}
+.shell .view .career-task b{display:block;font:600 14.5px/1.3 var(--sans);color:#eee4cf}
+.shell .view .career-task small{display:block;color:#a9b6c5;line-height:1.4;margin-top:2px;font-size:12px}
+.shell .view .career-task button,.shell .view .career-task button.s{justify-self:end;align-self:center;width:auto;max-width:none;white-space:nowrap;min-height:38px}
+.view .career-brief-head{gap:18px;padding-bottom:12px;border-bottom:1px solid var(--hair-lt);margin-bottom:12px}
+.view .career-brief-head h3{font:600 23px/1.2 var(--serif);color:#f2e6d0;margin:3px 0 5px}
+.view .career-brief-head p{margin:0;color:#b3c0cd;font-size:13px;max-width:72ch}
+
+/* ---------- 11c. Executive cabinet: a roster, not a paragraph per agency ---------- */
+.view .ag{
+  display:grid;grid-template-columns:52px minmax(0,1fr) minmax(110px,150px);
+  gap:13px;align-items:center;padding:11px 0;border-top:1px solid #223042;
+}
+.view .ag:first-child{border-top:0;padding-top:2px}
+.view .ag b{font:600 15px/1.3 var(--sans);color:#f1e7d3}
+.view .ag small.m{display:block;line-height:1.45;margin-top:2px}
+.view .ag .mtr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;color:#aebbc9}
+.view .ag .mtr .mt{height:7px}
+.view .ag img.pt,.view .ag svg.pt{width:48px;height:48px;object-fit:cover;border-radius:4px}
+
+/* Agency performance reads as a gauge with its word, not a stray number. */
+.view .mtr{font-variant-numeric:tabular-nums}
+.view .mtr .mt{background:#293747;border-radius:2px;overflow:hidden}
+.view .mtr .mt i{background:linear-gradient(90deg,#6fae80,#9dc27f)}
+.view .mtr.lo .mt i{background:linear-gradient(90deg,#c26a5f,#d99a72)}
+
+/* ---------- 11d. Committees and the chamber roster ------------------------------- */
+.view .c table{width:100%}
+.view .c table td:first-child{font-family:var(--serif);font-size:15px;color:#f0e5cf}
+.view .c table td:nth-child(2){color:#9fadbe;white-space:nowrap}
+.view .c table td:last-child{text-align:right}
+.view .c table tr{transition:background .12s}
+.view .c table tr:hover{background:#ffffff07}
+
+/* ---------- 11e. The archive: a printed timeline, not a wall of empties ----------- */
+.view .career-timeline{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:1px solid #3a4657}
+.view .career-timeline li{position:relative;padding:0 0 12px 14px}
+.view .career-timeline li:before{content:"";position:absolute;left:-23px;top:4px;width:9px;height:9px;border-radius:50%;background:#1a2431;border:2px solid var(--acc)}
+.view .career-timeline time{display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#9fadbe}
+.view .career-timeline p{margin:2px 0 0;font-size:13.5px;color:#dbe2ea;line-height:1.45}
+/* A record tile row: even columns, ruled, so five figures read as one instrument. */
+.view .vrtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:0;border:1px solid #2b3a4c;border-radius:7px;overflow:hidden;margin:8px 0 4px}
+.view .vrtiles>div{padding:11px 8px;border-left:1px solid #2b3a4c;text-align:center;min-width:0}
+.view .vrtiles>div:first-child{border-left:0}
+.view .vrtiles b{display:block;font:600 25px/1.15 var(--serif);color:#f4e8d2;font-variant-numeric:tabular-nums}
+.view .vrtiles small{display:block;font-size:11px;color:#9fadbe;line-height:1.3;margin-top:2px}
+
+/* Charts that have only one quarter of data say so on a ruled card, never as a lone
+   dot on an empty grid. */
+.view .onept{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;padding:14px 4px;align-content:center;min-height:120px}
+.view .onept .viz-current{background:#0f1822;border:1px solid #2b3a4c;border-left:2px solid var(--acc);border-radius:5px;padding:9px 12px}
+.view .onept .viz-current small{display:block;font:600 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#9fadbe}
+.view .onept .viz-current b{display:block;font:600 24px/1.2 var(--serif);color:#f2e6cf;margin-top:2px;font-variant-numeric:tabular-nums}
+.view .onept>small.m{grid-column:1/-1;text-align:center;font-style:italic}
+
+/* ---------- 12. Small print and metadata ----------------------------------------- */
+.view .m,.view small.m,.view .sub{color:#a9b6c5}
+.view .tag{letter-spacing:.13em;font-size:10px}
+.view p{margin:6px 0;line-height:1.55}
+
+/* ---------- 13. Scrollbar + motion ------------------------------------------------ */
+.rail nav::-webkit-scrollbar,.drawer::-webkit-scrollbar,.view *::-webkit-scrollbar{width:10px;height:10px}
+.rail nav::-webkit-scrollbar-thumb,.view *::-webkit-scrollbar-thumb{background:#2f3d4d;border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+.rail nav::-webkit-scrollbar-thumb:hover,.view *::-webkit-scrollbar-thumb:hover{background:#46586c;background-clip:padding-box}
+@media(prefers-reduced-motion:reduce){.view{animation:none}.view *{transition:none!important}}

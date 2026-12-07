@@ -55,7 +55,11 @@ function lineChart(ser,o={}){
  const w=o.w||560,h=o.h||170,B=26,T=12,R=14,n=Math.max(...ser.map(s=>s.d.length));
  const fm=o.fmt||(v=>Math.abs(v)>=1e4?Math.round(v/100)/10+"k":Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10),fmt=v=>esc(String(fm(v)));
  let mn=Math.min(o.min??Infinity,...all),mx=Math.max(o.max??-Infinity,...all);if(mx-mn<1e-6){mx+=1;mn-=1}const pad=(mx-mn)*.08;if(o.min==null)mn-=pad;if(o.max==null)mx+=pad;
- if(n<2)return '<div class="onept">'+ser.filter(s=>vizFinite(s.d[0])).map(s=>'<div class="viz-current"><small>'+esc(s.n)+'</small><b>'+fmt(s.d[0])+'</b></div>').join("")+'<small class="m">'+esc((o.labels||[])[0]||"This quarter")+'. A second quarter draws the line.</small></div>';
+ // A series with a gap can hold more than one value yet no drawable run: that used to
+  // paint a lone dot on an empty grid, which reads as a broken chart. Show the reading
+  // instead until there are two consecutive quarters to join.
+  const runMax=Math.max(0,...ser.map(s=>{try{return Math.max(0,...vizRuns(s.d).map(r=>r.length))}catch(e){return s.d.filter(vizFinite).length}}));
+ if(runMax<2)return '<div class="onept">'+ser.filter(s=>vizFinite(s.d[0])).map(s=>'<div class="viz-current"><small>'+esc(s.n)+'</small><b>'+fmt(s.d[0])+'</b></div>').join("")+'<small class="m">'+esc((o.labels||[])[0]||"This quarter")+'. A second quarter draws the line.</small></div>';
  const L=Math.max(34,Math.max(...[mn,(mn+mx)/2,mx].map(v=>String(fm(v)).length))*6.5+12),X=i=>L+i/(n-1)*(w-L-R),Y=v=>T+(1-(v-mn)/(mx-mn))*(h-T-B);
  const grid=[0,.5,1].map(t=>{const v=mn+(mx-mn)*t,y=Y(v);return '<line x1="'+L+'" x2="'+(w-R)+'" y1="'+y+'" y2="'+y+'" class="gl"/><text x="'+(L-7)+'" y="'+(y+4)+'" text-anchor="end" class="ax">'+fmt(v)+'</text>'}).join("");
  const labels=(o.labels||[]).slice(0,n).map((t,i,a)=>{const k=Math.max(1,Math.ceil(a.length/5)),last=a.length-1,show=i===last||i%k===0&&last-i>=Math.ceil(k*.8);return show?'<text x="'+X(i)+'" y="'+(h-6)+'" text-anchor="'+(i===0?"start":i===last?"end":"middle")+'" class="ax">'+esc(t)+'</text>':""}).join("");
