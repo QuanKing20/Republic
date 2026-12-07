@@ -105,5 +105,27 @@ class DiagnosticsTests(unittest.TestCase):
             self.assertEqual(diagnostics.triggered_bridge(123, 2, now)["state"], "stale")
 
 
+    def test_publication_provenance_must_match_exact_attempt(self):
+        provenance = {"runId": 123, "runAttempt": 2, "commitSha": self.sha,
+                      "event": "workflow_dispatch"}
+        trigger = {**provenance, "state": "success"}
+        self.assertEqual(diagnostics.hosted_provenance(
+            {"provenance": {**provenance, "untrustedExtra": "ignored"}}), provenance)
+        self.assertEqual(diagnostics.publication_matches(trigger, provenance, "fresh"), "verified")
+        for change in ({"runId": 124}, {"runAttempt": 1},
+                       {"commitSha": "b" * 40}, {"event": "schedule"}):
+            with self.subTest(change=change):
+                self.assertEqual(diagnostics.publication_matches(
+                    trigger, {**provenance, **change}, "fresh"), "different-publication")
+        self.assertEqual(diagnostics.publication_matches(trigger, provenance, "stale"),
+                         "hosted-not-fresh")
+        self.assertEqual(diagnostics.publication_matches(trigger, None, "fresh"),
+                         "provenance-unavailable")
+        self.assertEqual(diagnostics.publication_matches(
+            {**trigger, "state": "failed"}, provenance, "fresh"), "upstream-unverified")
+        for malformed in (None, [], {}, {"runId": True}, {**provenance, "commitSha": "invalid"}):
+            self.assertIsNone(diagnostics.hosted_provenance({"provenance": malformed}))
+
+
 if __name__ == "__main__":
     unittest.main()
