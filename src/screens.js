@@ -307,7 +307,7 @@ function officeCaseH(){
  const iss={};C.forEach(c=>iss[c.iss]=(iss[c.iss]||0)+1);
  const top=Object.entries(iss).sort((a,b)=>b[1]-a[1])[0];
  return`<section class="c office-casework" aria-label="Constituency casework"><h3>Casework</h3>
-  <p class="m">${[helped?`${helped} resident${helped===1?"":"s"} helped`:"No case taken up yet",waiting?`${waiting} still waiting`:"",upset?`${upset} disappointed`:""].filter(Boolean).join(" · ")}.${top?` Most letters concern ${CATS[top[0]]}.`:""}</p>
+  <p class="m">${helped?`${helped} resident${helped===1?"":"s"} helped`:"No case taken up yet"}${waiting?` · ${waiting} still waiting`:""}${upset?` · ${upset} disappointed`:""}.${top?` Most letters concern ${CATS[top[0]]}.`:""}</p>
   <p class="m office-work-foot">Taking a case is a favor a resident remembers; a pledge is binding for six quarters. Letters that go unanswered are noticed.</p></section>`}
 function officeStandingH(ap,w){
  const dr={};for(const e of G.pub)dr[e.k]=(dr[e.k]||0)+wt(e);
