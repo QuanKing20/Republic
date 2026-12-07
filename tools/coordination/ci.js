@@ -47,4 +47,31 @@ function shardPrediction(n, timesFile = path.join(ROOT, "tools/ci/test-times.jso
   for (const [, s] of items) { let k = 0; for (let i = 1; i < n; i++) if (load[i] < load[k]) k = i; load[k] += s; }
   const total = items.reduce((a, [, s]) => a + s, 0); return { files: items.length, total, shards: load, longest: Math.max(...load), ideal: total / n, predicted: true };
 }
-module.exports = { workflows, findings, reuse, schedule, shardPrediction };
+
+/** Wall-clock minutes a run occupied (queue time excluded when run_started_at is known). Only completed runs have a duration. */
+const minutes = r => (r.status === "completed" && r.updated_at ? Math.min(360, Math.max(0, (Date.parse(r.updated_at) - Date.parse(r.run_started_at || r.created_at)) / 60e3)) : 0);
+/**
+ * Redundant CI execution from a list of workflow runs (the shape of GET /actions/runs, trimmed). Measured from timestamps; minutes are wall-clock run time, not billable minutes.
+ *  duplicate    the same workflow ran again at the same commit (a second trigger or a re-run): the earlier one repeated its result
+ *  superseded   a run kept going after a newer commit on the same branch had already started the same workflow: everything after that moment is work nobody will read
+ *  cancelled    runs already stopped early (cancel-in-progress doing its job), shown so the saving can be seen
+ * A workflow that shows superseded minutes and has no concurrency group (from `workflows()`) gets a recommendation. Nothing is edited.
+ */
+function redundancy(runs, o = {}) {
+  const ws = Object.fromEntries((o.workflows || []).map(w => [w.name, w])), by = {}, groups = {};
+  for (const r of runs) { const w = (by[r.name] = by[r.name] || { name: r.name, runs: 0, minutes: 0, duplicates: 0, duplicateMin: 0, superseded: 0, supersededMin: 0, cancelled: 0, cancelledMin: 0, skipped: 0, reruns: 0 }); w.runs++; w.minutes += minutes(r);
+    if (r.conclusion === "cancelled") { w.cancelled++; w.cancelledMin += minutes(r); } else if (r.conclusion === "skipped") w.skipped++; if ((r.run_attempt || 1) > 1) w.reruns++;
+    (groups[r.name + "|" + r.head_sha] = groups[r.name + "|" + r.head_sha] || []).push(r); }
+  for (const g of Object.values(groups)) if (g.length > 1) { g.sort((a, b) => (a.created_at < b.created_at ? -1 : 1)); for (const r of g.slice(0, -1)) if (r.conclusion !== "cancelled" && r.conclusion !== "skipped") { const w = by[r.name]; w.duplicates++; w.duplicateMin += minutes(r); } }
+  const lanes = {}; for (const r of runs) if (r.event === "pull_request" || r.event === "push") (lanes[r.name + "|" + r.head_branch] = lanes[r.name + "|" + r.head_branch] || []).push(r);
+  for (const l of Object.values(lanes)) { l.sort((a, b) => (a.created_at < b.created_at ? -1 : 1)); for (let i = 0; i < l.length; i++) { const r = l[i]; if (r.conclusion === "cancelled" || r.conclusion === "skipped" || r.status !== "completed") continue;
+    const next = l.slice(i + 1).find(x => x.head_sha !== r.head_sha); if (!next) continue; const over = (Date.parse(r.updated_at) - Date.parse(next.created_at)) / 60e3; if (over > 0.5) { const w = by[r.name]; w.superseded++; w.supersededMin += Math.min(over, minutes(r)); } } }
+  const list = Object.values(by).map(w => ({ ...w, minutes: r1(w.minutes), duplicateMin: r1(w.duplicateMin), supersededMin: r1(w.supersededMin), cancelledMin: r1(w.cancelledMin), concurrency: ws[w.name] ? ws[w.name].concurrency : null, cancelInProgress: ws[w.name] ? ws[w.name].cancelInProgress : null })).sort((a, b) => b.supersededMin + b.duplicateMin - a.supersededMin - a.duplicateMin || (a.name < b.name ? -1 : 1));
+  const sum = k => r1(list.reduce((a, w) => a + w[k], 0)), ts = runs.map(r => Date.parse(r.created_at)).filter(Number.isFinite);
+  const rec = list.filter(w => (w.supersededMin >= 10 || w.duplicates >= 3) && !w.cancelInProgress).map(w => ({ workflow: w.name, why: `${w.supersededMin} min after a newer commit had started${w.duplicates ? `, ${w.duplicates} repeats at the same commit` : ""}`, suggestion: w.concurrency ? "enable cancel-in-progress in its concurrency group" : "add a concurrency group (workflow + ref) with cancel-in-progress", needsReviewBy: "owner of the workflow" }));
+  return { window: { from: ts.length ? new Date(Math.min(...ts)).toISOString() : null, to: ts.length ? new Date(Math.max(...ts)).toISOString() : null, runs: runs.length },
+    totals: { runMinutes: sum("minutes"), duplicates: list.reduce((a, w) => a + w.duplicates, 0), duplicateMin: sum("duplicateMin"), superseded: list.reduce((a, w) => a + w.superseded, 0), supersededMin: sum("supersededMin"), cancelled: list.reduce((a, w) => a + w.cancelled, 0), cancelledMin: sum("cancelledMin"), skipped: list.reduce((a, w) => a + w.skipped, 0), reruns: list.reduce((a, w) => a + w.reruns, 0) },
+    byWorkflow: list, recommendations: rec, basis: "measured from run timestamps; wall-clock minutes, not billable minutes; nothing was changed" };
+}
+const r1 = x => Math.round(x * 10) / 10;
+module.exports = { redundancy, minutes, workflows, findings, reuse, schedule, shardPrediction };

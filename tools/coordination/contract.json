@@ -3,7 +3,7 @@
   "title": "Read-only coordination report for the QA dashboard",
   "mode": "read-only",
   "produce": "node tools/coordination/cli.js report --out=<file>",
-  "report": "republic.coordination.report/1",
+  "report": "republic.coordination.report/2",
   "consumer_rules": [
     "Read the file; never write to it, to registry.json or to the spool.",
     "Show generatedAt and freshness. If freshness is stale or unknown, say so; never present stale data as current.",
@@ -15,7 +15,7 @@
     "registryRev": "integer, increases with every accepted change",
     "freshness": "fresh | stale | unknown (age of the newest registry event)",
     "counts": "tasks per state",
-    "developers[]": "id, role, holding, limit, tasks[], lastActivity, state idle|active|quiet",
+    "developers[]": "id, role, holding, limit, tasks[], state active|idle|unknown, reason (why that state), lastSignal. Silence is shown as unknown, never as idle or abandoned",
     "queues": "ready[], awaitingReview[], integrationReady[] (in integration order), awaitingConsolidation[], held[] of {id, reason}",
     "blocked[]": "id, status, why[{kind,text}]",
     "dependencies": "cycles[][], missing[], integrationOrder[], overlaps[]",
@@ -24,8 +24,18 @@
     "testing[]": "tasks in testing/review-ready/integration-ready with evidence have/missing/failing and approvals",
     "security": "tasks[] and open count",
     "release": "ok (bool), blockers[] of {task, why}",
-    "actions[]": "suggested next steps: type, task, owner, why"
+    "actions[]": "suggested next steps: type, task, owner, why",
+    "validUntil": "ISO time after which the report must not be relied on (15 minutes by default); the dashboard adapter shows an expired report with a closed release gate",
+    "authority": "kind remote|local|cache, store, version, fetchedAt, ageSec. Only remote (the shared registry just read) can show an open release gate",
+    "drift[]": "tasks whose branch head on GitHub differs from the recorded revision: id, recorded, seen, seenAt",
+    "ci": "optional: output of `cli.js ci --runs` (redundant CI execution) when passed to `report --ci=file`"
   },
-  "limits": { "maxBytes": 65536, "tasksShown": "bounded per section" },
-  "dashboard_integration": "Out of scope here. tools/qa/lab/dashboard.js is owned by ChatGPT and Claude 2, who review how (and whether) it reads this file."
+  "limits": {
+    "maxBytes": 65536,
+    "tasksShown": "bounded per section"
+  },
+  "dashboard_integration": "Out of scope here. tools/qa/lab/dashboard.js is owned by ChatGPT and Claude 2, who review how (and whether) it reads this file.",
+  "changelog": [
+    "/2: authority and validUntil added; developers[].state is active|idle|unknown (was idle|active|quiet); drift[] added; stalled/held shapes unchanged. /1 was never consumed."
+  ]
 }

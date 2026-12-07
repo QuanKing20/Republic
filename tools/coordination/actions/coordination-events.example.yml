@@ -1,0 +1,43 @@
+# OPT-IN TEMPLATE. Not installed: it lives outside .github/workflows on purpose. It changes nothing until an owner copies it to
+# .github/workflows/coordination-events.yml after an independent review (Claude 2 / ChatGPT), because it can write to ONE branch and comment on ONE issue.
+#
+# What it does, event by event (no polling, no schedule):
+#   a listed workflow finishes  -> record the result as evidence in the shared registry (only at the exact commit it ran), then post a digest if a
+#                                  task finished, failed or became blocked
+#   a review is submitted       -> nothing here; reviews are read at the next completed run (a review needs an explicit `coord:` marker anyway)
+#
+# What it cannot do: touch code, other branches, labels, merges, releases or secrets. The token can push only because `contents: write` is granted,
+# and the registry code itself only ever pushes to the branch named below, never forced. Pushes made with GITHUB_TOKEN do not start other workflows
+# (GitHub documents this), and none of this repository's push triggers matches the branch `coordination/registry` (checked 2026-12-07).
+# Loop guard: this workflow is not in its own `workflows:` list.
+# Note: GitHub runs a `workflow_run` workflow only from the default branch, so it takes effect after it is merged there by the integrator.
+name: coordination-events
+on:
+  workflow_run:
+    workflows: ["test", "qa", "integration-gate", "windows-compatibility"]   # edit to the workflows whose results should be evidence
+    types: [completed]
+permissions:
+  contents: write      # push one commit to coordination/registry (compare-and-swap; never forced)
+  issues: write        # the notification digest on the coordination issue
+concurrency:
+  group: coordination-events          # one writer at a time; a queued run is enough because every run re-reads the registry
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}     # trusted code only; never the PR head of the run being reported
+          persist-credentials: false
+      - name: Record the result
+        env:
+          EVENT: ${{ toJson(github.event) }}
+          STORE: git:https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git#coordination/registry
+          REPUBLIC_COORD_HOME: ${{ runner.temp }}/coord
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$EVENT" > "$RUNNER_TEMP/event.json"
+          node tools/coordination/cli.js ingest-run --store="$STORE" --event="$RUNNER_TEMP/event.json"
+          node tools/coordination/cli.js notify --store="$STORE" --deliver --online --repo="${{ github.repository }}" --issue=65

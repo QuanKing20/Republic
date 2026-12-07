@@ -1,0 +1,50 @@
+diff --git a/tools/qa/lab/dashboard.js b/tools/qa/lab/dashboard.js
+index af36331..a8b1c78 100644
+--- a/tools/qa/lab/dashboard.js
++++ b/tools/qa/lab/dashboard.js
+@@ -6,6 +6,7 @@ const http = require("node:http"), fs = require("node:fs"), path = require("node
+ const ROOT = path.resolve(__dirname, "../../.."), REP = path.join(ROOT, "qa-report"), QA = path.join(ROOT, "tools/qa/qa.js");
+ const P = require("./provenance"), H = require("./history"), RES = require("./resources"), DR = require("./doctor");
+ const { readAudit } = require("./audit-ledger");
++const COORD = require("../../coordination/dashboard"); // read-only coordination report
+ const TASKS = { // what the buttons may start (a whitelist: the page can never run anything else)
+   doctor: ["doctor", "--network"], quick: ["quick"], full: ["full"], long: ["long", "--resume"], fixes: ["fixes"], props: ["props", "--runs=30"], perf: ["perf"], compare: ["compare", "--remote"],
+ };
+@@ -36,6 +37,7 @@ function create({ port = 8765, quiet = false } = {}) {
+       if (p === "/") return send(res, 200, PAGE, "text/html; charset=utf-8");
+       if (p === "/api/status") return send(res, 200, status());
+       if (p === "/api/audit") return send(res, 200, readAudit());
++      if (p === "/api/coordination" && req.method === "GET") return send(res, 200, COORD.read());
+       if (p === "/api/doctor") return send(res, 200, DR.diagnose({ network: u.searchParams.get("network") === "1" }));
+       if (p === "/api/log") { res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-store", Connection: "keep-alive" }); for (const l of logs.slice(-200)) res.write("data: " + JSON.stringify(l) + "\n\n"); subs.add(res); req.on("close", () => subs.delete(res)); return; }
+       if (req.method === "POST") { if (req.headers["x-token"] !== token) return send(res, 403, { error: "bad token" });
+@@ -66,6 +68,10 @@ a{color:#7db4ff}svg{vertical-align:middle}small{color:#8d96ab}</style>
+ <input id="audit-filter" type="search"><button class="sec" id="audit-reload">Reload evidence</button>
+ <p id="audit-count" aria-live="polite"></p><div style="overflow:auto;max-height:32rem">
+ <table><thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Priority and owner</th><th scope="col">Status in ledger</th></tr></thead><tbody id="audit-rows"></tbody></table></div></section>
++<section class="card" style="margin-top:14px" aria-labelledby="coord-heading"><h2 id="coord-heading">Coordination</h2>
++<p id="coord-status" class="sub" aria-live="polite"></p><div style="overflow:auto;max-height:20rem">
++<table><thead><tr><th scope="col">Developer</th><th scope="col">State</th><th scope="col">Holding</th><th scope="col">Why</th></tr></thead><tbody id="coord-dev"></tbody></table></div>
++<ul id="coord-lists"></ul></section>
+ <script>
+ let TOK="",busy=false;const $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+ const BTN=[["doctor","Check my PC"],["quick","Quick QA"],["full","Full QA"],["long","Long run (resumes)"],["fixes","Did the fixes work?"],["props","Random-input tests"],["perf","Speed test"],["compare","Compare commits"]];
+@@ -118,6 +124,18 @@ async function loadAudit(){
+ $("audit-filter").addEventListener("input",paintAudit);
+ $("audit-reload").addEventListener("click",loadAudit);
+ loadAudit();
++async function loadCoordination(){
++  try{
++    const c=await (await fetch("/api/coordination")).json(),st=$("coord-status");
++    if(!c.ok){st.textContent="Coordination: "+c.message;$("coord-dev").replaceChildren();$("coord-lists").replaceChildren();return}
++    const r=c.report,rel=r.release;
++    st.textContent="Registry rev "+r.registryRev+" ("+r.authority.kind+(c.expired?", EXPIRED":"")+") built "+r.generatedAt+" — release gate "+(rel.ok?"open":"closed ("+rel.blockers.length+" blocker"+(rel.blockers.length==1?"":"s")+")")+" — integration "+(r.integration.pending?"work waiting":"clear");
++    $("coord-dev").replaceChildren(...r.developers.map(d=>{const tr=document.createElement("tr");for(const v of [d.id,d.state,d.holding+"/"+d.limit,d.reason]){const td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}));
++    const items=[["Ready",r.queues.ready],["Awaiting review",r.queues.awaitingReview],["Integration order",r.queues.integrationReady],["Stalled",r.stalled],["Blocked",r.blocked.map(b=>b.id)],["Revision drift",(r.drift||[]).map(d=>d.id)]];
++    $("coord-lists").replaceChildren(...items.map(x=>{const li=document.createElement("li");li.textContent=x[0]+": "+(x[1].length?x[1].join(", "):"none");return li}));
++  }catch(e){$("coord-status").textContent="Coordination report unavailable"}
++}
++loadCoordination();setInterval(loadCoordination,30000);
+ async function doctor(){const d=await (await fetch("/api/doctor")).json();$("doctor").innerHTML="<h2>Is this PC ready?</h2><table>"+d.rows.map(r=>"<tr><td class='"+(r.level=="ok"?"ok":r.level=="warn"?"warn":"bad")+"'>"+(r.level=="ok"?"ok":r.level=="warn"?"note":"FAIL")+"</td><td>"+esc(r.name)+"</td><td><small>"+esc(r.detail)+(r.fix?"<br>-> "+esc(r.fix):"")+"</small></td></tr>").join("")+"</table><div style='margin-top:6px'><b>"+esc(d.summary)+"</b></div>"}
+ const es=new EventSource("/api/log");es.onmessage=e=>{const l=$("log"),atEnd=l.scrollTop+l.clientHeight>=l.scrollHeight-8;l.textContent+=JSON.parse(e.data)+"\\n";if(atEnd)l.scrollTop=l.scrollHeight;if(/^finished:/.test(JSON.parse(e.data))){refresh();doctor()}};
+ refresh();doctor();setInterval(refresh,4000);

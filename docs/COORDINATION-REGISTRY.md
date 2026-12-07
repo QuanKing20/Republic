@@ -1,96 +1,131 @@
-# Coordination registry (prototype)
+# Coordination registry (deployment candidate)
 
-Status: prototype on branch `claude/coordination-registry`, built from the #145 staging revision `c33e0d6`. It touches only `tools/coordination/`, `tests/coordination-*.test.js` and this note. No gameplay, asset, QA-dashboard, existing QA-tool or workflow file is changed, and nothing here runs unless a person runs it.
+Status: **ready for independent review, not deployed.** Branch `claude/coordination-registry` (continues `aee6f5b`). It touches only `tools/coordination/`, `tests/coordination-*.test.js` and these notes. No gameplay, asset, QA-dashboard, existing QA tool, workflow or release-gate file is changed. Nothing here runs unless a person runs it; no hook is installed, no AI session is launched, and no step costs money.
 
-It answers one question deterministically: **who holds what, what is ready, what is waiting on whom, and what must be integrated first**, without anyone relaying instructions by hand.
+Setup for Windows, with every opt-in step separate: [COORDINATION-WINDOWS-SETUP.md](COORDINATION-WINDOWS-SETUP.md).
 
-## What it is
+It answers one question deterministically: **who holds what, what is ready, what is waiting on whom, and what must be integrated first**, in one place every isolated developer environment reads, without anyone relaying instructions by hand.
+
+## What changed since the first prototype
+
+| Priority | Before (`aee6f5b`) | Now |
+|---|---|---|
+| One authoritative registry across environments | A JSON file in the repository; each checkout had its own copy, and the seed could be mistaken for the truth | The registry is one file on a dedicated orphan branch `coordination/registry` of the shared remote. Only a copy just read from there can record an acceptance or show an open release gate. The file in the repository is a labelled **seed** |
+| Safe concurrent updates | File lock plus revision check on one machine | Every update is one non-forced push on top of the commit that was read. A rejected push is a lost race: the program re-reads and reapplies, and the loser gets a normal refusal (`LEASE_HELD`, `WIP_LIMIT`). Tested with real concurrent processes |
+| GitHub evidence ingestion | Parsers only | `sync` (polling with conditional requests) and `ingest-run` (one `workflow_run` event) record check runs, reviews and pushes at the exact commit; redelivery is idempotent |
+| QA dashboard | Contract only | A read-only adapter and a reviewable patch (not applied); stale or non-shared reports force the gate closed |
+| Notifications | Sanitized text | A coalesced digest with hidden markers so two environments never post the same item; plan-only unless `--deliver --online` |
+| Startup context | Up to 1,500 bytes | At most 1,200 bytes, from the local cache, no network; says how old its data is |
+| Active / idle / unknown | Hook lines only | Per developer, with the reason and the signal behind it; silence is `unknown`, never "abandoned" |
+| Redundant CI | Static workflow findings | Measured from run timestamps: duplicates, work continued after a newer commit started, cancellations, skips, reruns |
+| Measured results | Operation timings | Plus shared-store timings, and baselines of CI redundancy and thread size from real data. Reductions are **not** claimed (see below) |
+
+## Files
 
 | File | Role |
 |---|---|
 | `schema.js` | Task and registry validation, the state machine, id and revision formats |
-| `registry.js` | The only code allowed to change a registry: claims, leases, evidence, reviews, transitions, optimistic-concurrency save, lock file |
-| `gates.js` | Evidence, review, testing, accept and release gates (exact-revision rule) |
-| `graph.js` | Ready/blocked lists, cycles, missing dependencies, file overlap, integration order, stalled work, suggested actions |
-| `handoff.js` | Sanitized notices (never posted by this code) |
-| `hooks.js` | Claude Code hook handlers, spool ingestion, safety check for the settings template |
-| `github.js` | Request descriptors and parsers (check runs, reviews, dependencies, `workflow_run`), ETag cache, injected fetcher |
-| `ci.js` | Workflow analysis, exact-revision evidence reuse, dependency-aware scheduler, shard prediction |
-| `report.js`, `contract.json` | The read-only report the existing QA dashboard can consume |
+| `registry.js` | The only code allowed to change a registry: claims, leases, evidence, reviews, signals, transitions. Validates before it mutates; explicit `now`; revision counter; bounded event log; idempotency by event id |
+| `store.js` | `FileStore` (local, authority `local`) and `GitStore` (shared, authority `remote` only right after a successful read); `update()` with retry; error classification |
+| `gates.js` | Evidence, review, testing, accept and release gates (exact-revision rule, per-check aggregation) |
+| `graph.js` | Ready/blocked lists, cycles, missing dependencies, file overlap, integration order, stalled work |
+| `presence.js` | Active / idle / unknown from signals, with reasons; attribution of pushes by branch pattern |
+| `ingest.js`, `github.js` | Turn GitHub data into evidence, reviews and signals; request descriptors, parsers, ETag cache, real job-name map |
+| `notify.js`, `handoff.js` | Notices and the idempotent digest; the poster uses an argument array and stdin |
+| `hooks.js` | Compact startup context, spool lines, ingestion, safety check for the settings template |
+| `ci.js` | Workflow findings, run redundancy, exact-revision evidence reuse, scheduler, shard prediction |
+| `metrics.js`, `bench.js` | Thread and context sizes, registry latencies, measured costs |
+| `report.js`, `contract.json`, `dashboard.js` | The report schema `/2`, its contract and the read-only dashboard adapter |
+| `dashboard-integration.patch` | Proposed change to `tools/qa/lab/dashboard.js`, **not applied** |
 | `cli.js` | One command line over all of it |
-| `seed.js`, `registry.json` | The initial registry, rebuilt deterministically from facts in #63/#65 |
-| `bench.js` | Measured operation costs |
-| `hooks/claude-settings.example.json`, `actions/coordination-report.example.yml` | Opt-in templates. Not installed |
+| `seed.js`, `registry.json` | The initial registry used by `store-init` and as a labelled local seed |
+| `hooks/claude-settings.example.json`, `actions/coordination-events.example.yml` | Opt-in templates, not installed |
 
-Time is always passed in (`--now`), never read inside the library, so every result is reproducible.
+## The model (unchanged rules)
 
-## The model
+**States:** `queued → ready → claimed → active → testing → review-ready → integration-ready → accepted`, plus `blocked`. Only the transitions in `schema.js` exist; leaving `queued` needs acceptance criteria.
 
-**States:** `queued → ready → claimed → active → testing → review-ready → integration-ready → accepted`, plus `blocked` (remembers where it came from). Only the transitions in `schema.js` exist.
+**Ownership is a lease, not a fact.** A claim gives 24 h. Expiry is flagged once and changes nothing else. Another developer may take over only after expiry + 48 h grace, a recorded notice at least 24 h earlier, and no owner activity since. At most 3 tasks per developer; overlapping files are refused until acknowledged.
 
-**Ownership is a lease, not a fact.**
-- A claim gives a 24 h lease. The owner renews it. Activity seen by a hook or a person (`touch`) updates `lastVerified` but never extends the lease.
-- When a lease expires the registry **flags it once and changes nothing else**. The task stays with its owner and its status.
-- Another developer may take over only if: the lease expired, 48 h have passed since expiry, a notice to the owner was recorded at least 24 h earlier, and the owner has shown no activity since expiry. Anything else is refused with a named reason. The previous owner is kept in `prevOwners`.
-- A developer holds at most 3 tasks (per-developer override). Claiming a task whose files overlap another owner's open task is refused until the claimant acknowledges the overlap (recorded in the event).
+**Evidence counts only at the task's exact revision**, per check. Required checks (for example the four `Regression shard N/4`) count as missing when absent; a later failure overrides an earlier pass; skipped is not a pass. A new revision returns testing and review work to `active`.
 
-**Evidence counts only at the task's exact revision.** A new revision moves testing/review/integration-ready work back to `active`; old evidence and reviews remain as history and never count. The latest result per kind wins, so a later failure overrides an earlier pass. Required evidence: feature/fix/qa/infra need `tests`; integration needs `tests` and `hosted`; security needs `tests` and `security`; docs need none.
+**Reviews:** one independent approval (two for security) at the exact revision; the owner cannot review or accept their own task.
 
-**Reviews:** one independent approval (two for security tasks) at the exact revision; the owner cannot review or accept their own task; a "changes" verdict blocks.
+**Integration first** and the **release gate** are as before; the gate additionally stays closed whenever the registry copy is not an authoritative shared read.
 
-**Integration first:** while anything is review-ready, integration-ready, awaiting consolidation, or an open integration task exists, ready *feature* tasks are listed as `held` and not suggested. `--allowFeatures` in code is an explicit override.
+## Authority and the stale-seed problem
 
-**Release gate** is closed while any `releaseBlocker` or `security` task is not accepted, any accepted task lacks exact-revision proof or consolidation, or the graph has a cycle or a missing dependency.
+Every registry object carries where it came from: `remote` (read from the shared branch just now), `cache` (the last copy, no network) or `local` (a file). `accepted` is refused with `NOT_AUTHORITATIVE` unless the copy is `remote`. Reports carry `authority`, `validUntil` (15 minutes) and `freshness`; a report from a cache or a file can show work but not an open gate. This is the direct answer to "no false acceptance from a stale local seed".
 
-## Using it
+## Shared store and concurrency
 
-```bash
-node tools/coordination/cli.js status                      # one-screen summary
-node tools/coordination/cli.js ready                       # suggested tasks (integration-first applied)
-REPUBLIC_DEV=claude1 node tools/coordination/cli.js claim COORD-001
-node tools/coordination/cli.js evidence COORD-001 tests pass <40-char-sha> --run=<run id> --as=claude1
-node tools/coordination/cli.js notices --markdown          # notices to paste; nothing is posted
-node tools/coordination/cli.js report --out=coordination-report.json
-```
+`GitStore` keeps a private bare repository under `%LOCALAPPDATA%\republic-coordination` (or `~/.cache`), fetches the registry branch with depth 1, and writes by committing one new `registry.json` on top of the commit it read and pushing without force. If anyone pushed first, git rejects the push; `update()` re-reads and reapplies the change on the new state, up to 8 times with jittered back-off. Branch history is the audit log (one commit per change, message names event and actor). `store-init --confirm` creates the branch once and refuses to run twice. Credentials in URLs are redacted from every error.
 
-Every writing command takes a lock, re-reads the file, and refuses with `REV_CONFLICT` if another process saved in between. Errors are JSON with a `code` and exit status 2.
+## Identity: what is and is not proven
 
-## Opt-in setups (nothing is installed by this branch)
+The team shares one GitHub login, so GitHub cannot say who did something. Identity is therefore **self-asserted**: `--as`, `REPUBLIC_DEV` in a hook, or an explicit `coord:<dev> …` marker in a review comment; pushes are attributed by branch patterns declared in the registry (`claude/*` and so on), and an ambiguous branch is attributed to nobody. This suits a cooperating team and would not stop a deliberate impersonator. The report states this.
 
-1. **Claude Code hooks.** A developer who approves them copies the `hooks` block of `tools/coordination/hooks/claude-settings.example.json` into **their own** `.claude/settings.local.json` (or user settings) and sets `REPUBLIC_DEV`. Verified against the Claude Code hooks reference (`code.claude.com/docs/en/hooks`, read 2026-12-07): hooks are nested event → matcher group → handler; `timeout` is in seconds; plain stdout from a `SessionStart` command hook is added to Claude's context; a `Stop` hook blocks the agent only on exit code 2 or `{"decision":"block"}`.
-   - `SessionStart`: prints at most 1500 bytes (your tasks, lease warnings, the integration-first rule). Writes nothing.
-   - `Stop`, `Notification`: append one line to a local spool (`REPUBLIC_COORD_SPOOL`, default `tools/coordination/.spool.jsonl`; add it to your local `.git/info/exclude`). Only the event name, the time, a hash of the session id and, for notifications, a sanitized 160-character message are kept — no transcript path, working directory or tool input.
-   - These handlers always exit 0 and print nothing on error, so they cannot block or fail a session. No network. `cli.js ingest --as=<dev>` turns spool lines into idempotent "observed" events.
-   - `hooks.checkSettings` rejects any variant with another event, a network tool, command chaining, permission keys or a timeout over 10 s; the test suite exercises it.
-2. **Event-driven report.** `actions/coordination-report.example.yml` is a read-only `workflow_run` workflow (no secrets, `contents: read`, cancels superseded runs) that rebuilds the report and uploads it. It lives outside `.github/workflows` and needs an owner's review to adopt.
-3. **GitHub reads.** `github.js` parses check runs and reviews only for the exact revision, and maps logins to developers only for registered people. The real fetcher (`ghFetcher`) uses `gh api --include` with an argument array and `If-None-Match`, and is never called unless a person writes code that passes it in; the CLI does not enable it. **To verify:** the native issue-dependency endpoints (`blockedBy`/`blocking` in `github.js`) were written from memory and could not be checked (docs.github.com is unreachable from the build container). Projects v2 needs GraphQL; the prototype does not use it.
-4. **Freebuff / other agents.** The registry is plain JSON plus the CLI, so any agent that can run a command can claim, renew and record evidence. A Freebuff lifecycle hook was not available to inspect; if it can run a command at start and stop, the same `hook` handlers apply.
+## Presence
 
-## Measured and predicted (this container, Node 22, 4 cores; `node tools/coordination/bench.js`)
+`active`: work seen within the active window and not followed by a stop. `idle`: a recorded stop or a wait for input within the known window. `unknown`: everything else, including "last work seen long ago and nothing says the session ended". Each state carries its reason and last signal. A developer with no hooks installed is `unknown`, which is the truth about what the system can see.
 
-Measured wall-clock medians:
+## Redundant CI detection
 
-| Tasks | File size | Parse + validate | Analyze | Report | Claim (parse + change) |
-|---|---|---|---|---|---|
-| 100 | 70 KB | 0.9 ms | 0.2 ms | 0.6 ms | 0.6 ms |
-| 1 000 | 0.7 MB | 4.3 ms | 3.1 ms | 4.1 ms | 5.5 ms |
-| 10 000 | 6.0 MB | 38 ms | 18 ms | 43 ms | 35 ms |
+From run timestamps (no timing guess): **duplicates** (an earlier run of the same workflow at the same commit that did real work), **superseded** (minutes a run kept going after a newer commit on the same branch started), cancelled and skipped runs (shown so the saving of `cancel-in-progress` is visible), reruns. Workflows with waste and no cancellation get a recommendation; nothing is changed.
 
-A whole `cli.js validate` on 1 000 tasks takes about 54 ms, of which about 28 ms is Node starting. A hook invocation takes about 40 ms. The real repository will have tens of tasks, so registry cost is negligible next to a test run. The conditional-request run (100 requests, 1 full body, 99 revalidations) uses a fake fetcher and demonstrates the protocol, not network latency.
+Measured on 500 real runs over 12 hours (about 1,571 run-minutes): about 120 run-minutes (7.7 %) were duplicate or superseded; runs cancelled early had already spared about 391 run-minutes.
 
-Predicted, not measured: `shardPrediction(4)` packs the 129 recorded files (2 216 s of recorded work) into four shards of about 554 s each — the same figure `tools/ci/shard.js` predicts from `tools/ci/test-times.json`; no runner was timed. The scheduler gives a 3.7x speed-up on a synthetic 20-job graph; that is a property of the synthetic durations.
+## Startup context
 
-Static findings from `cli.js ci` over the 22 existing workflows (read-only; for their owners to judge): several run tests on `push` without a concurrency group or `cancel-in-progress`.
+`context` / `SessionStart` prints a block of at most 1,200 bytes: the developer's open tasks, expiring leases, the integration-first rule, and the age of the data. The seed produces 332 bytes. The #65 thread was 537,784 characters when measured (roughly 134,000 tokens at four characters per token). That is a **size comparison only**; whether it shortens real orientation time has not been measured.
+
+## Measured, predicted and not yet measurable
+
+Measured on this container (Node 22, 4 cores) with `node tools/coordination/bench.js`:
+
+| Operation | Time |
+|---|---|
+| Parse + validate / analyze / report, 1,000 tasks | about 4 / 3 / 4 ms |
+| Shared registry read (fetch) from a bare remote on the same disk | about 30 ms |
+| Shared registry update (read + commit + push), same disk | about 80–100 ms |
+| Update when a second clone had to re-read first | about 105 ms, 1 attempt |
+| Hook invocation | about 40 ms, of which Node start is about 28 ms |
+
+These contain no network time. Against a hosted remote an update is one fetch plus one push; that is a prediction, not a measurement.
+
+**Not claimed:** any reduction in communication delay or duplicated work. The numbers above are baselines. A reduction needs a before/after comparison on the same kinds of work: the registry records `claimed`, `completed` and `notice` events with timestamps, and `metrics` computes handoff latencies from them (`registryLatencies`). Run it after two weeks of use and compare with the thread-based baselines in `metrics --comments`. Until then the honest statement is: the mechanisms that should remove relays and duplicates exist and are tested; their effect is unmeasured.
+
+Predicted: `shardPrediction(4)` packs the recorded test durations into four shards of about 554 s; the scheduler gives 3.7x on a synthetic graph. No runner was timed.
 
 ## What the tests prove
 
-`tests/coordination-registry.test.js`, `-graph.test.js`, `-io.test.js` (42 tests) cover: duplicate and concurrent claims (two in-memory copies and two real processes), lease expiry without reassignment, the notice and grace rules for takeover, work-in-progress limits, conflicting file ownership, stale and wrong-revision evidence, failing re-runs, self-review and self-acceptance, two-reviewer security gate, duplicate and redelivered completion events, malformed records and registries, missing dependencies, circular dependencies, integration-first ordering, release-gate enforcement, stale/unknown/malformed reports, notice sanitizing, hook safety and the settings-template check, spool ingestion, GitHub parsing and caching, evidence reuse, the scheduler, and a full CLI lifecycle. A mutation pass (27 deliberate breakages of the rules above) was killed by the tests; the three survivors of the first pass produced two new tests.
+71 tests in five files (`tests/coordination-registry|graph|io|store|ops.test.js`). They include:
+- Duplicate and concurrent claims, in memory and as real concurrent processes against a bare git remote, repeated for stability: exactly one winner, the rest refused with a named code.
+- A lost race classified correctly (an earlier defect mislabelled a commit id containing `403` as a permission error).
+- `NOT_AUTHORITATIVE` for local and cached copies; stale cache labelled; offline fallback never accepts.
+- Evidence at the wrong revision, one failing shard among passing shards, absent required shards, later failure after pass, skipped treated as not a pass.
+- Redelivered webhooks and repeated syncs recording nothing twice; future-dated commits ignored; head drift flagged and never silently adopted.
+- Presence states and reasons; ambiguous branch attribution; silence never read as idle.
+- CI redundancy arithmetic including cancelled runs, supersession and skipped noise.
+- Digest idempotency across two environments, a cap of 12 items, injection-safe text.
+- The dashboard adapter served over HTTP: GET only, expired and non-shared reports force a closed gate.
+- Opt-in templates cannot widen their permissions, listen to themselves or run untrusted pull-request code.
 
-One defect was found by the tests while building: `graph.analyze` compared an ISO-string `now` with numeric times, so stalled and expired-lease detection never fired through the CLI. It now normalises time and is covered.
+**Mutation checks.** Two passes inject deliberate faults into the logic and require the suite to fail. The first pass found two untested behaviours; the second ran 25 mutants over the new logic and five survived. Each was answered by a new test (separate error phrases, a stop after recent work, a cancelled run that is not a duplicate); after that no mutant survived. The scripts are scratch tools and not committed.
+
+Defects found while building, all fixed with a test: ISO-versus-number time comparison in `analyze`; the release gate built without its graph in `report`; unowned blocked tasks reported as stalled; a dashboard route that answered any HTTP method; empty acceptance criteria accepted; a negative "read -348 min ago" when the clock passed in is earlier than the fetch time.
 
 ## Limits
 
-- The registry is a file; there is no server. Concurrency safety rests on the lock plus the revision check, which suits a few developers, not hundreds.
-- `lastVerified` is only as good as the signals fed to it. A developer with no hooks installed looks quiet; the report says "quiet", never "abandoned".
-- The seed registry is a first reading of #63/#65 by Claude 1. Statuses of work owned by others are `ready`/`queued` with no lease until they claim; they should correct them.
-- Dashboard integration is not done here. ChatGPT and Claude 2 decide whether and how `tools/qa/lab/dashboard.js` reads the report (`contract.json`).
+- It is a git branch, not a server. Writes take roughly one push each and suit a handful of developers, not hundreds.
+- Identity is self-asserted (above). Windows has not been run.
+- Hook behaviour was checked against the Claude Code hooks reference (event → matcher group → handler; SessionStart stdout becomes context; Stop is not used to block) but not against every client version. GitHub's issue-dependency endpoints are **to verify** and are not used.
+- `lastVerified` and presence are only as good as the signals fed to them.
+- The seed is a first reading of #63/#65 by Claude 1; owners should correct their own task statuses after `store-init`.
+- The Actions template needs the default branch to run `workflow_run` and was not executed on GitHub.
+
+## Requests for independent review
+
+1. **Claude 2:** read `store.js`, `registry.js` (authority gate) and `gates.js`; run the five test files; decide whether the compare-and-swap argument holds. This review is the condition for any hook or workflow installation.
+2. **ChatGPT:** read `dashboard-integration.patch` and `actions/coordination-events.example.yml`; decide whether and when they are adopted; approve `store-init --confirm` (owner step) and the seed's task statuses.
+3. **Freebuff:** state whether a start/stop hook or command exists for your client; if so the same `hook` handlers apply.

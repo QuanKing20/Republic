@@ -5,7 +5,7 @@
 //   a notice that went out first), because an unresponsive developer is not an absent one.
 const fs = require("node:fs"), path = require("node:path");
 const S = require("./schema"), G = require("./gates"), { filesOverlap } = require("./graph");
-const HOUR = 3600e3, DEFAULTS = { leaseMs: 24 * HOUR, graceMs: 48 * HOUR, noticeMs: 24 * HOUR, wip: 3, maxEvents: 5000 };
+const HOUR = 3600e3, DEFAULTS = { requireAuthority: true, signalGapMs: 5 * 60e3, leaseMs: 24 * HOUR, graceMs: 48 * HOUR, noticeMs: 24 * HOUR, wip: 3, maxEvents: 5000 };
 class CoordError extends Error { constructor(code, message, details) { super(message); this.name = "CoordError"; this.code = code; this.details = details || null; } }
 const fail = (code, msg, d) => { throw new CoordError(code, msg, d); };
 const ms = t => { const v = typeof t === "number" ? t : Date.parse(t); if (!Number.isFinite(v)) fail("BAD_TIME", "time must be an ISO string or milliseconds"); return v; };
@@ -16,8 +16,10 @@ class Registry {
     this.cfg = { ...DEFAULTS, ...(opts.config || {}) };
     if (!opts.lenient) { const e = S.validateRegistry(data); if (e.length) fail("INVALID", `registry is invalid (${e.length} problem${e.length > 1 ? "s" : ""}): ${e[0]}`, e); }
     this.d = data; this._seen = null;
+    // Where this copy came from. Only a store that just read the shared remote sets kind "remote"; a file on disk is "local" and cannot accept work.
+    this.authority = opts.authority || { kind: "local" };
   }
-  static empty(developers = {}) { return new Registry({ version: 1, rev: 0, developers, tasks: {}, events: [] }); }
+  static empty(developers = {}, opts) { return new Registry({ version: 1, rev: 0, developers, tasks: {}, events: [] }, opts); }
   static parse(text, opts) { let d; try { d = JSON.parse(text); } catch (e) { fail("MALFORMED", "registry is not valid JSON: " + e.message); } return new Registry(d, opts); }
   static load(file, opts) { return Registry.parse(fs.readFileSync(file, "utf8"), opts); }
   toJSON() { return this.d; }
@@ -91,6 +93,16 @@ class Registry {
   /** An externally observed event (a hook, a workflow run). Idempotent by `eid`; updates lastVerified when later; never touches the lease. */
   observe(eid, id, actor, now, source) { const t = this.task(id), n = ms(now); if (!eid || this.seen("obs:" + eid)) return { duplicate: true }; if (!t.lastVerified || Date.parse(t.lastVerified) < n) t.lastVerified = iso(n); this._emit("obs:" + eid, "observed", id, actor, n, { source: String(source || "").slice(0, 60) }); return { duplicate: false }; }
 
+  /** The latest sign of life of a developer, by kind: working | stopped | waiting. Only moves forward, and updates closer together than signalGapMs are coalesced so a busy hook cannot flood a shared store. */
+  signal(dev, kind, at, source) {
+    this.dev(dev); if (!["working", "stopped", "waiting"].includes(kind)) fail("BAD_SIGNAL", "signal kind must be working, stopped or waiting"); const n = ms(at);
+    const s = (this.d.signals = this.d.signals || {}), m = (s[dev] = s[dev] || {}), cur = m[kind];
+    if (cur && n < Date.parse(cur.at) + this.cfg.signalGapMs) return { duplicate: true };
+    m[kind] = { at: iso(n), source: String(source || "").slice(0, 40) }; this.d.rev++; return { duplicate: false };
+  }
+  /** The remote head of a task's branch differs from its recorded revision: remember it (it is advice, never a silent revision change). */
+  noteHead(id, sha, now) { const t = this.task(id), n = ms(now); if (!S.SHA_RE.test(String(sha))) fail("BAD_REVISION", "needs a 40-character commit id"); if (t.headSeen && t.headSeen.sha === sha) return { duplicate: true }; t.headSeen = { sha, at: iso(n) }; this._emit(this._eid("head", id, n, sha.slice(0, 12)), "head-seen", id, null, n, { sha, drift: !!t.revision && t.revision !== sha }); return { duplicate: false }; }
+
   // ---------------------------------------------------------------- state changes
   transition(id, to, actor, now, o = {}) {
     const t = this.task(id), n = ms(now), from = t.status;
@@ -107,6 +119,7 @@ class Registry {
     if (from === "blocked") { if ((t.blockers || []).length) fail("OPEN_BLOCKERS", `${id} still has ${t.blockers.length} open blocker(s)`); }
     if (to === "review-ready") { const g = G.testingGate(this.d, t); if (!g.ok) fail("EVIDENCE_MISSING", g.problems[0], g.problems); }
     if (to === "integration-ready") { const ap = G.approvals(t); if (ap.approve.length < G.reviewsNeeded(t)) fail("REVIEW_MISSING", `needs ${G.reviewsNeeded(t)} independent approval(s) at this revision, has ${ap.approve.length}`); if (ap.changes.length) fail("CHANGES_REQUESTED", `changes requested by ${ap.changes.join(", ")}`); const g = G.testingGate(this.d, t); if (!g.ok) fail("EVIDENCE_MISSING", g.problems[0], g.problems); }
+    if (to === "accepted" && this.cfg.requireAuthority && !(this.authority && this.authority.kind === "remote")) fail("NOT_AUTHORITATIVE", `acceptance is recorded only against the shared registry; this copy is "${this.authority && this.authority.kind}"`);
     if (to === "accepted") { const g = G.acceptGate(this.d, t); if (!g.ok) fail("GATE_FAILED", g.problems[0], g.problems); if (actor === t.owner) fail("SELF_ACCEPT", "the owner cannot accept their own task"); t.consolidated = t.consolidated === undefined ? false : t.consolidated; t.lease = null; }
     t.status = to; if (from === "blocked") delete t.resumeTo; if (to !== "blocked" && o.verified !== false) t.lastVerified = iso(n);
     this._emit(this._eid("transition", id, n, `${from}>${to}`), "transition", id, actor, n, { from, to }); return { duplicate: false, task: t };
@@ -123,10 +136,10 @@ class Registry {
     this._emit(this._eid("revision", id, n, sha.slice(0, 12)), "revision", id, actor, n, { sha, movedBackFrom: moved }); return { duplicate: false, task: t, movedBackFrom: moved };
   }
   addEvidence(id, ev, actor, now) {
-    const t = this.task(id), n = ms(now); const e = { kind: ev.kind, result: ev.result, revision: ev.revision, url: ev.url ? String(ev.url).slice(0, 300) : undefined, runId: ev.runId != null ? String(ev.runId).slice(0, 40) : undefined, at: iso(ev.at || n), by: actor || undefined };
+    const t = this.task(id), n = ms(now); const e = { kind: ev.kind, result: ev.result, revision: ev.revision, check: ev.check ? String(ev.check).slice(0, 120) : undefined, url: ev.url ? String(ev.url).slice(0, 300) : undefined, runId: ev.runId != null ? String(ev.runId).slice(0, 40) : undefined, at: iso(ev.at || n), by: actor || undefined };
     if (!S.EVIDENCE_KINDS.includes(e.kind) || !S.RESULTS.includes(e.result) || !S.SHA_RE.test(String(e.revision))) fail("BAD_EVIDENCE", "evidence needs a known kind, result and 40-character revision");
-    const key = [e.kind, e.revision, e.runId || e.url || "", e.result].join("|");
-    if (t.evidence.some(x => [x.kind, x.revision, x.runId || x.url || "", x.result].join("|") === key)) return { duplicate: true, stale: false };
+    const kf = x => [x.kind, x.revision, x.check || "", x.runId || x.url || "", x.result].join("|"), key = kf(e);
+    if (t.evidence.some(x => kf(x) === key)) return { duplicate: true, stale: false };
     t.evidence.push(e); if (t.evidence.length > 60) t.evidence.splice(0, t.evidence.length - 60);
     const stale = !!t.revision && e.revision !== t.revision; this._emit(this._eid("evidence", id, n, key.slice(0, 60)), stale ? "evidence-stale" : "evidence", id, actor, n, { kind: e.kind, result: e.result, revision: e.revision.slice(0, 12) });
     return { duplicate: false, stale };

@@ -10,20 +10,24 @@ const API = {
   pull: (repo, n) => `repos/${repo}/pulls/${n}`,
   reviews: (repo, n) => `repos/${repo}/pulls/${n}/reviews?per_page=100`,
   checks: (repo, sha) => `repos/${repo}/commits/${sha}/check-runs?per_page=100`,
+  commits: (repo, branch) => `repos/${repo}/commits?sha=${encodeURIComponent(branch)}&per_page=1`,
+  comments: (repo, n) => `repos/${repo}/issues/${n}/comments?per_page=100`,
   blockedBy: (repo, n) => `repos/${repo}/issues/${n}/dependencies/blocked_by`,
   blocking: (repo, n) => `repos/${repo}/issues/${n}/dependencies/blocking`,
   projectItems: "GraphQL: organization/user projectV2 items (one query for all fields; not needed for the prototype)",
 };
 /** Which check-run names count as which kind of evidence. Conservative: an unmatched name is ignored, never guessed. */
-const KIND_MAP = [["security", /codeql|secret[- ]scan|security|dependency[- ]review/i], ["browser", /playwright|browser|graphics|playtest|art[- ]coherence|career[- ]interface/i], ["hosted", /integration|windows|endurance|installed|natural[- ]career|acceptance/i], ["tests", /^(test|qa|regression|unit)\b|\btests?\b/i]];
-const kindOf = name => { for (const [k, re] of KIND_MAP) if (re.test(name)) return k; return null; };
+const KIND_MAP = [["security", /codeql|secret[- ]scan|dependency[- ]review/i], ["browser", /real-interface|visual-atlas|inventory|interaction|graphics|browser|playwright|career-interface|art[- ]coherence/i], ["hosted", /^windows|integration|endurance|installed|natural[- ]career|acceptance|node-\d+/i], ["tests", /^test$|^quick$|regression shard|\btests?\b/i]];
+/** Which check-run names count as which kind of evidence. Names here are JOB names as GitHub reports them ("Regression shard 2/4", "windows"). A registry may override with `checkMap`. */
+const kindOf = (name, map) => { for (const [k, re] of (map || KIND_MAP)) if (re.test(name)) return k; return null; };
+const compileMap = m => (Array.isArray(m) ? m.map(x => [x.kind, new RegExp(x.match, "i")]) : null);
 const RESULT = { success: "pass", failure: "fail", timed_out: "fail", cancelled: "skipped", skipped: "skipped", neutral: "skipped", action_required: "pending", stale: "skipped", startup_failure: "fail" };
 /** check-runs payload -> evidence entries for the exact `sha` only. A run for any other commit is dropped here, so it cannot even be stored against this revision. */
-function parseChecks(payload, sha) {
+function parseChecks(payload, sha, map) {
   const out = [], seen = new Set(); for (const r of (payload && payload.check_runs) || []) {
-    if (!r || r.head_sha !== sha) continue; const kind = kindOf(String(r.name || "")); if (!kind) continue;
+    if (!r || r.head_sha !== sha) continue; const kind = kindOf(String(r.name || ""), map); if (!kind) continue;
     const result = r.status !== "completed" ? "pending" : (RESULT[r.conclusion] || "pending"); const k = kind + "|" + r.id; if (seen.has(k)) continue; seen.add(k);
-    out.push({ kind, result, revision: sha, runId: String(r.id), url: r.html_url || undefined, at: r.completed_at || r.started_at || undefined, name: r.name });
+    out.push({ kind, result, revision: sha, runId: String(r.id), url: r.html_url || undefined, at: r.completed_at || r.started_at || undefined, check: String(r.name).slice(0, 120) });
   } return out;
 }
 /** pull-request reviews -> review entries for the exact `sha` (commit_id). */
@@ -56,4 +60,4 @@ function ghFetcher(run = (args) => cp.execFileSync("gh", args, { encoding: "utf8
     return { status: m ? +m[1] : 0, etag: e ? e[1].trim() : null, body: body ? JSON.parse(body) : null };
   };
 }
-module.exports = { API, KIND_MAP, kindOf, parseChecks, parseReviews, parseDependencies, fromWorkflowRun, Cache, get, ghFetcher };
+module.exports = { API, KIND_MAP, kindOf, compileMap, parseChecks, parseReviews, parseDependencies, fromWorkflowRun, Cache, get, ghFetcher };

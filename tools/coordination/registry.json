@@ -1,23 +1,36 @@
 {
  "version": 1,
- "rev": 15,
+ "rev": 19,
  "developers": {
   "chatgpt": {
    "role": "integrator",
    "integrator": true,
-   "reviewer": true
+   "reviewer": true,
+   "branches": [
+    "chatgpt/*"
+   ]
   },
   "claude1": {
    "role": "simulation and gameplay systems",
-   "wip": 3
+   "wip": 3,
+   "branches": [
+    "claude/eloquent-*",
+    "claude/coordination-*"
+   ]
   },
   "claude2": {
    "role": "independent acceptance and security",
-   "reviewer": true
+   "reviewer": true,
+   "branches": [
+    "claude/elegant-*"
+   ]
   },
   "freebuff": {
    "role": "elections, presentation and art",
-   "reviewer": true
+   "reviewer": true,
+   "branches": [
+    "freebuff/*"
+   ]
   }
  },
  "tasks": {
@@ -41,7 +54,7 @@
    ],
    "owner": null,
    "lease": null,
-   "revision": "c33e0d6df75e42de31e364107b0833b87c5bce85",
+   "revision": "9bb302576a4db06dd8ad2749caec1bd5633a17fe",
    "branch": "chatgpt/staging-reconcile-dec7",
    "lastVerified": null,
    "releaseBlocker": true,
@@ -51,7 +64,8 @@
    "id": "INT-145",
    "title": "Consolidate the integrated alpha candidate (#145) and establish the accepted baseline",
    "kind": "integration",
-   "priority": "P0"
+   "priority": "P0",
+   "pr": 145
   },
   "SIM-112": {
    "evidence": [],
@@ -90,7 +104,8 @@
    "id": "SIM-112",
    "title": "Simulation lane: political intelligence, leadership and grudge memory (#112)",
    "kind": "feature",
-   "priority": "P1"
+   "priority": "P1",
+   "pr": 112
   },
   "ELEC-REC": {
    "evidence": [],
@@ -111,8 +126,8 @@
    ],
    "owner": null,
    "lease": null,
-   "revision": null,
-   "branch": null,
+   "revision": "cbf08ba5a6ffb2e55f6a525586289318c85776bc",
+   "branch": "freebuff/integration-145-r2",
    "lastVerified": null,
    "releaseBlocker": false,
    "security": false,
@@ -121,6 +136,65 @@
    "id": "ELEC-REC",
    "title": "Port the completed-election record (Freebuff bc79feb) onto the consolidated candidate",
    "kind": "integration",
+   "priority": "P1"
+  },
+  "FIX-LEDGER": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [],
+   "systems": [
+    "laws",
+    "qa"
+   ],
+   "acceptance": [
+    "Reproduced on the exact head and root cause named",
+    "Fixed without filtering or suppressing the test",
+    "Full regression green on the exact head"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": null,
+   "branch": null,
+   "lastVerified": null,
+   "releaseBlocker": true,
+   "security": false,
+   "consolidated": false,
+   "status": "ready",
+   "id": "FIX-LEDGER",
+   "title": "Reproduce and fix law.ledger-null (local 1179/1180 on 9bb3025): simulation defect or strengthened QA defect",
+   "kind": "fix",
+   "priority": "P0"
+  },
+  "COORD-REV": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "tools/coordination/"
+   ],
+   "systems": [
+    "coordination"
+   ],
+   "acceptance": [
+    "Review at the exact prototype revision",
+    "Hook template and workflow template approved or changed by the reviewer",
+    "Dashboard patch reviewed by its owners"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": null,
+   "branch": null,
+   "lastVerified": null,
+   "releaseBlocker": false,
+   "security": false,
+   "consolidated": false,
+   "status": "ready",
+   "id": "COORD-REV",
+   "title": "Independent review of the coordination prototype before any hook or workflow is installed",
+   "kind": "qa",
    "priority": "P1"
   },
   "WIN-ACC": {
@@ -324,6 +398,50 @@
    }
   },
   {
+   "id": "created:FIX-LEDGER:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "FIX-LEDGER",
+   "actor": "claude1",
+   "data": {
+    "kind": "fix",
+    "priority": "P0"
+   }
+  },
+  {
+   "id": "transition:FIX-LEDGER:queued>ready",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "FIX-LEDGER",
+   "actor": "claude1",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   }
+  },
+  {
+   "id": "created:COORD-REV:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "COORD-REV",
+   "actor": "claude1",
+   "data": {
+    "kind": "qa",
+    "priority": "P1"
+   }
+  },
+  {
+   "id": "transition:COORD-REV:queued>ready",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "COORD-REV",
+   "actor": "claude1",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   }
+  },
+  {
    "id": "created:WIN-ACC:once",
    "at": "2026-12-07T12:00:00.000Z",
    "type": "created",
@@ -422,5 +540,13 @@
     "to": "active"
    }
   }
- ]
+ ],
+ "requiredChecks": {
+  "tests": [
+   "Regression shard 1/4",
+   "Regression shard 2/4",
+   "Regression shard 3/4",
+   "Regression shard 4/4"
+  ]
+ }
 }

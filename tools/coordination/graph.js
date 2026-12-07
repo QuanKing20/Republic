@@ -85,7 +85,7 @@ function analyze(reg, nowIn, opts = {}) {
   const integrationOrder = order(T, ids.filter(i => ["review-ready", "integration-ready"].includes(T[i].status) || (T[i].status === "accepted" && T[i].consolidated === false)));
   // ---- stalled: an open task whose last verified activity is old, or whose lease ran out. Never "abandoned": the report asks, it does not reassign.
   const stalled = [];
-  for (const id of inflight) { const t = T[id], seen = t.lastVerified ? Date.parse(t.lastVerified) : null, expired = t.lease && Date.parse(t.lease.expires) <= now;
+  for (const id of inflight) { const t = T[id]; if (!t.owner) continue; const seen = t.lastVerified ? Date.parse(t.lastVerified) : null, expired = t.lease && Date.parse(t.lease.expires) <= now;
     if (expired || seen == null || now - seen > staleMs) stalled.push({ id, owner: t.owner, leaseExpired: !!expired, idleMs: seen == null ? null : now - seen }); }
   // ---- load and next actions
   const load = {}; for (const d of Object.keys(D)) load[d] = inflight.filter(i => T[i].owner === d && ["claimed", "active", "testing"].includes(T[i].status)).length;

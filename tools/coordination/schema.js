@@ -48,6 +48,8 @@ function validateTask(t, id) {
   else if (!t.acceptance.length && t.status !== "queued") bad("acceptance", "a task past queued needs at least one criterion");
   if (!Array.isArray(t.evidence)) bad("evidence", "must be a list");
   else for (const v of t.evidence) if (!isObj(v) || !EVIDENCE_KINDS.includes(v.kind) || !RESULTS.includes(v.result) || !SHA_RE.test(String(v.revision)) || !isIso(v.at)) { bad("evidence", "entries need kind, result, 40-character revision and ISO time"); break; }
+  if (t.pr != null && !(Number.isInteger(t.pr) && t.pr > 0)) bad("pr", "must be a pull request number");
+  if (Array.isArray(t.evidence)) for (const v of t.evidence) if (isObj(v) && v.check != null && !str(v.check, 120)) { bad("evidence", "check must be a name"); break; }
   if (!Array.isArray(t.reviews)) bad("reviews", "must be a list");
   else for (const v of t.reviews) if (!isObj(v) || !DEV_RE.test(String(v.reviewer)) || !VERDICTS.includes(v.verdict) || !SHA_RE.test(String(v.revision)) || !isIso(v.at)) { bad("reviews", "entries need reviewer, verdict, 40-character revision and ISO time"); break; }
   if (!Array.isArray(t.blockers)) bad("blockers", "must be a list");
@@ -68,6 +70,9 @@ function validateRegistry(r) {
   if (r.version !== 1) e.push("version must be 1");
   if (!Number.isInteger(r.rev) || r.rev < 0) e.push("rev must be a non-negative integer");
   if (!isObj(r.developers)) e.push("developers must be an object"); else for (const [d, v] of Object.entries(r.developers)) { if (!DEV_RE.test(d)) e.push(`developer id ${d} is invalid`); if (!isObj(v) || !str(v.role, 40)) e.push(`developer ${d} needs a role`); else if (v.wip != null && !(Number.isInteger(v.wip) && v.wip > 0 && v.wip < 20)) e.push(`developer ${d}: wip must be 1-19`); }
+  if (r.requiredChecks != null) { if (!isObj(r.requiredChecks) || !Object.entries(r.requiredChecks).every(([k, v]) => EVIDENCE_KINDS.includes(k) && isArr(v, x => str(x, 120)))) e.push("requiredChecks must map an evidence kind to a list of check names"); }
+  if (r.signals != null && !isObj(r.signals)) e.push("signals must be an object");
+  if (isObj(r.developers)) for (const [d, v] of Object.entries(r.developers)) if (isObj(v) && v.branches != null && !isArr(v.branches, x => str(x, 120))) e.push(`developer ${d}: branches must be a list of branch patterns`);
   if (!isObj(r.tasks)) e.push("tasks must be an object"); else for (const [id, t] of Object.entries(r.tasks)) e.push(...validateTask(t, id));
   if (isObj(r.tasks) && isObj(r.developers)) for (const [id, t] of Object.entries(r.tasks)) if (isObj(t)) {
     if (t.owner && !r.developers[t.owner]) e.push(`${id}: owner ${t.owner} is not a registered developer`);

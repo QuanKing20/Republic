@@ -2,16 +2,26 @@
 // Evidence and gate rules. Evidence counts only for the exact revision the task names now; a new revision makes older evidence history, not proof.
 const { REQUIRED_EVIDENCE } = require("./schema");
 const needs = t => t.requires || REQUIRED_EVIDENCE[t.kind] || [];
-/** The latest result of each evidence kind at the task's current revision (a later fail overrides an earlier pass, so a re-run that fails blocks acceptance). */
-function current(t) {
+/** The latest result of each (kind, check) at the task's exact revision. A later failing run of a check overrides its earlier pass; separate checks of one kind (test shards) never mask each other. */
+function latestChecks(t) {
   const out = {}; if (!t.revision) return out;
-  for (const e of t.evidence || []) if (e.revision === t.revision) { const p = out[e.kind]; if (!p || Date.parse(e.at) >= Date.parse(p.at)) out[e.kind] = e; }
+  for (const e of t.evidence || []) if (e.revision === t.revision) { const k = e.kind + "\u0000" + (e.check || ""); const p = out[k]; if (!p || Date.parse(e.at) >= Date.parse(p.at)) out[k] = e; }
+  return out;
+}
+const fold = rs => (rs.includes("fail") ? "fail" : rs.includes("pending") ? "pending" : rs.includes("pass") ? "pass" : "skipped");
+/** Per kind: fail if any check failed, pending if any is pending, pass only if at least one passed and none failed. */
+function current(t) {
+  const by = {}; for (const e of Object.values(latestChecks(t))) (by[e.kind] = by[e.kind] || []).push(e);
+  const out = {}; for (const [k, es] of Object.entries(by)) out[k] = { kind: k, result: fold(es.map(e => e.result)), revision: t.revision, at: es.map(e => e.at).sort().pop(), checks: es.map(e => ({ check: e.check || "", result: e.result })) };
   return out;
 }
 const stale = t => (t.evidence || []).filter(e => e.revision !== t.revision);
-function evidenceStatus(t) {
-  const cur = current(t), req = needs(t), have = [], missing = [], failing = [], pending = [];
-  for (const k of req) { const e = cur[k]; if (!e) missing.push(k); else if (e.result === "pass") have.push(k); else if (e.result === "fail") failing.push(k); else pending.push(k); }
+/** `reg.requiredChecks` (optional) names the checks that must each have passed for a kind, e.g. all four regression shards: a shard that never reported is missing, not passing. */
+function evidenceStatus(t, reg) {
+  const cur = current(t), req = needs(t), have = [], missing = [], failing = [], pending = [], must = (reg && reg.requiredChecks) || {}, lc = latestChecks(t);
+  for (const k of req) { const e = cur[k]; if (!e) { missing.push(k); continue; }
+    const absent = (must[k] || []).filter(n => !lc[k + "\u0000" + n] || lc[k + "\u0000" + n].result !== "pass");
+    if (e.result === "fail") failing.push(k); else if (e.result === "pending") pending.push(k); else if (e.result !== "pass") missing.push(k); else if (absent.length) missing.push(`${k} (${absent.join(", ")})`); else have.push(k); }
   return { required: req, have, missing, failing, pending, staleCount: stale(t).length, ok: !missing.length && !failing.length && !pending.length };
 }
 /** Independent approvals at the current revision: one vote per reviewer (their latest), never the owner. */
@@ -21,10 +31,10 @@ function approvals(t) {
 }
 const reviewsNeeded = t => (t.security ? 2 : 1);
 /** Can this task leave "testing" for "review-ready"? */
-function testingGate(reg, t) { const p = [], ev = evidenceStatus(t); if (!t.revision) p.push("no revision recorded"); for (const k of ev.missing) p.push(`no ${k} evidence for revision ${(t.revision || "").slice(0, 8)}`); for (const k of ev.failing) p.push(`${k} evidence failed`); for (const k of ev.pending) p.push(`${k} evidence still pending`); return { ok: !p.length, problems: p }; }
+function testingGate(reg, t) { const p = [], ev = evidenceStatus(t, reg); if (!t.revision) p.push("no revision recorded"); for (const k of ev.missing) p.push(`no ${k} evidence for revision ${(t.revision || "").slice(0, 8)}`); for (const k of ev.failing) p.push(`${k} evidence failed`); for (const k of ev.pending) p.push(`${k} evidence still pending`); return { ok: !p.length, problems: p }; }
 /** Can this task be accepted? Dependencies accepted, evidence on the exact revision, independent approvals, no open blocker, no standing change request. */
 function acceptGate(reg, t) {
-  const p = [], ev = evidenceStatus(t), ap = approvals(t);
+  const p = [], ev = evidenceStatus(t, reg), ap = approvals(t);
   for (const d of t.deps || []) if (!reg.tasks[d]) p.push(`dependency ${d} is not in the registry`); else if (reg.tasks[d].status !== "accepted") p.push(`dependency ${d} is ${reg.tasks[d].status}`);
   if (!t.revision) p.push("no revision recorded");
   for (const k of ev.missing) p.push(`no ${k} evidence for revision ${(t.revision || "").slice(0, 8)}`);
