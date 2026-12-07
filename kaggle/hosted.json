@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-07T00:14:08.383500+00:00",
+  "observedAt": "2026-12-07T03:34:08.313210+00:00",
   "source": "hosted",
   "jobs": {
     "office-art-v1": {
@@ -18,7 +18,26 @@
     },
     "office-art-pilot": {
       "version": 1,
-      "status": "queued"
+      "status": "complete",
+      "artifact": {
+        "candidates": 4,
+        "uniqueHashes": 4,
+        "gpuCount": 2,
+        "wallSeconds": 149.173,
+        "medianSeconds": 17.869,
+        "width": 1152,
+        "height": 640,
+        "archiveSha256": "fd4cf89d43746d560f90c35c6b319871e2d9e7cfd6eb1d39aee386478eb2532c",
+        "integrity": "verified",
+        "visualReview": "pending"
+      },
+      "previewState": "available",
+      "previewPaths": [
+        "kaggle/previews/5cdcc7e88646651ab331b4f8ef005017823a3e53801fa0ff76d6dc3b7c123584.json",
+        "kaggle/previews/1416b26e6da641e06062501f0134b485bb4388d528139502958f522417d76efd.json",
+        "kaggle/previews/ac25e13d52551e4a30dfc3179918a5a8f02500f3f30454a989438e029e27de0d.json",
+        "kaggle/previews/cbd36252d9f24e5602eadefc94a8beb6b56c49ddf210c59f2c06bf3263c889c5.json"
+      ]
     }
   },
   "benchmarks": {
@@ -121,8 +140,8 @@
   },
   "quota": {
     "gpu": {
-      "used": 0.16,
-      "remaining": 29.84,
+      "used": 0.2,
+      "remaining": 29.8,
       "total": 30.0,
       "refreshAt": "2026-12-12T00:00:00+00:00"
     },
@@ -142,7 +161,7 @@
       "used": 0.13,
       "remaining": 99.87,
       "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.896000"
+      "refreshAt": "2027-01-05T19:10:42.895000"
     }
   },
   "discovery": {
@@ -188,9 +207,9 @@
     "missing": []
   },
   "provenance": {
-    "runId": 47720900387,
+    "runId": 47743195933,
     "runAttempt": 1,
-    "commitSha": "0746cf2b3eb75864a3e994b183baa9449dafe8b9",
-    "event": "schedule"
+    "commitSha": "948335bea9b5552c911ac45dc996daeda3363c34",
+    "event": "workflow_dispatch"
   }
 }
