@@ -1083,3 +1083,28 @@ Baseline `d5310a8` (`chatgpt/interface-clarity-preview`). Scope: the Office scre
   shortlist is two clicks, no new artwork for story kinds, flat relationship distribution at career start, Elections
   campaign/election-night redesign still to do, People/Elections/Chamber verified at 1440-2560 (Office and Stories at
   3840). Evidence: QA/vertical-slice/PRIORITY-REPORT.md.
+
+- Desktop acceptance pass (fold, statewide constituencies, campaign results, people): the Stories decision was
+  measured, not assumed — at 1440×900 its options began at y=805 under a bar at y=829, so half of the first row and
+  all of the second were unusable, and keyboard focus also parked the last control under the bar. The situation
+  header lost its duplicate banner paragraph and title, the cast and its label share one row, the briefing blocks
+  are tighter, `scroll-padding-bottom` keeps a focused control clear of the bar, and a 720 px window drops the
+  banner's duplicated heading. Measured result: at 1440 all four options are fully visible, hit-testable and
+  keyboard-clear; at 1280 the first row is visible at rest and everything clears at the end of the scroll
+  (`tools/qa/decision-fold.js`, `tools/qa/campaign-shots.js`). The presidential constituency panel no longer
+  reports a district archetype's competitiveness, income index and drift: a governor reads the state's
+  unemployment against the national figure and the chamber they face; a president reads the states' partisan split,
+  the House balance and population-weighted pay. Election night is a broadcast with the folio removed and the race
+  title in a slim band; after the race the campaign object is gone, so the count is kept on the night itself and
+  Elections leads with an official result — winner, shares, reporting areas, and how far the last poll was from the
+  outcome. A presidential night crashed on a missing national share (found by `audit-m16`); it is now weighted
+  across the states and covered by a test. People gained a coalition block (nearest and coolest member, alliances,
+  rivalries) and a dated ledger of what the chamber remembers, with an honest empty state instead of a flat chart.
+  Research: `docs/research/election-reporting.md`. Artwork: three environments reviewed at full size, only
+  `campaign-hq.webp` recommended for replacement, none replaced, no generation submitted (`docs/ART-COHERENCE.md`).
+  Performance (120 quarters, Chrome, 1440×900): tick 20-34 ms, render 8-10 ms, autosave 89-138 ms, heap 35 MB,
+  save 787k chars — persistence, not graphics, is the remaining slow part.
+  Known remaining: `campaign-hq.webp` still shows a flatter, emptier language than the rest; the executive shortlist
+  is still two clicks (opening a shortlist consumes the generator's random stream, so it stays a deliberate act);
+  mid-page content can still pass under the fixed bar while scrolling at 1920/2560, though nothing is unreachable.
+  Evidence: QA/vertical-slice/PRIORITY-REPORT.md, QA/screenshots/screens/{final-ui,campaign}/.

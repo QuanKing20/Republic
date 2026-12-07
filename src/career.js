@@ -153,6 +153,15 @@ function mkNight(C,ex,R,yr,out){const en={yr,fr:[],sum:[],seen:0,t:0},c=C||ex.fi
    const D=d/tot,fin=r.V.D*100,I=r.V.I*100;en.fr.push({pct:Math.round(f*100),D:f==1?fin:D*(1-r.V.I),R:f==1?r.V.R*100:(100-D)*(1-r.V.I),I:f==1?I:I,note:f==1?"All precincts reporting.":note[seen[seen.length-1]]})}
   en.bl=r.bl;en.ord=ord}
  en.sum=[...(out||[]).slice(0,3),...R.SH.ev.slice(0,1),...(R.USS?R.USS.ev.slice(0,1):[]),...(R.USH?R.USH.ev.slice(0,1):[])].slice(0,6);
+ // The night that is over is still a record: the shares, the reporting areas, who was on the
+ // ballot and what the last published poll said. It is kept on the night itself because the
+ // campaign object is discarded once the race resolves.
+ // A presidential result carries no single national `V`: the popular shares are weighted
+ // across the states that reported, exactly as the result line prints them.
+ const pv=c.k==="pres"?(()=>{let d=0,rr=0,i=0,t=0;for(const id in r.st){const w=id==="DC"?.7:G.S[id].pop,V=r.st[id].V;d+=V.D*w;rr+=V.R*w;i+=(V.I||0)*w;t+=w}return{D:d/t,R:rr/t,I:i/t}})():r.V;
+ en.shares={D:pv.D,R:pv.R,I:pv.I||0};en.names={D:r.D&&r.D.nm,R:r.R&&r.R.nm,I:r.I&&r.I.nm};en.bl=r.bl||null;
+ const me=G.me;en.mine=!!mine&&!!C;en.myShare=en.mine?(C.ind===me?pv.I:pv[me.p])*100:null;
+ en.myPoll=en.mine&&C.hist&&C.hist.length?(me.p=="D"?C.hist[C.hist.length-1][1]:100-C.hist[C.hist.length-1][1]):null;
  en.cons=consq(C,r);return en}
 function consq(C,r){if(!C)return"";const me=G.me,w=r.winner,won=w===me,k=C.k,nx=NEXTY();
  if(won)return k=="pres"?"You are President of the United States. Congress, the press and the world are now watching every decision you make.":`You are sworn in as ${OFFN()}. The campaign account is spent; your donors expect to be heard, and your opponents will be back.`;

@@ -432,6 +432,38 @@
 .view .k.hq-role button.s{background:linear-gradient(#31465a,#243449);border-color:#6a7f96}
 .view .k.hq-role button.s:disabled{background:#2b3644!important;border-color:#5b6b7e!important}
 
+/* Coalition and opposition: the trust distribution is only half the picture, so the members
+   at each end of it, the alliances and the rivalries sit beside it, with the dated memories
+   that produced them. The ledger is what makes the numbers explainable. */
+.view .people-coalition{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px 18px;margin:-6px 0 12px;padding:12px 17px;background:#121c26;border:1px solid #2f3d4c;border-radius:8px}
+.view .people-coalition>div{min-width:0}
+.view .people-coalition b{display:block;font:600 15px/1.3 var(--serif);color:#efe4cf;margin:1px 0 2px;overflow-wrap:anywhere}
+.view .people-coalition small.m{font-size:12px}
+.view .people-coalition-empty{grid-column:1/-1}
+.view .people-coalition-empty p{margin:2px 0 0;max-width:70ch}
+.view .people-ledger{margin:0 0 12px;padding:0 17px}
+.view .people-ledger>.n{padding:7px 0;line-height:1.5;color:#cdd8e3}
+.view .people-ledger small.dn{color:var(--no)}
+/* An official result is a record, not a dashboard number: the winner, the shares, how each
+   kind of area reported, and what the polling missed. */
+.view .official-result{border-left:3px solid var(--br)}
+.view .official-shares{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 8px}
+.view .official-shares>div{padding:8px 11px;background:#16212c;border:1px solid #2f3d4c;border-radius:6px}
+.view .official-shares small{display:block;color:#a9b7c3;font-size:11.5px}
+.view .official-shares b{display:block;font:600 22px/1.2 var(--serif);color:#f2e8d4;font-variant-numeric:tabular-nums}
+.view .official-shares span{display:block;min-height:14px;font:700 10px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#eccd92}
+.view .official-areas .row.n span{color:#c3cfda}
+
+/* Election night is a broadcast, not a second copy of the screen banner: the setting is a
+   slim band under the LIVE masthead, the title is the race, and no edition folio competes
+   with the headline for the same corner of the illustration. */
+.nbox .hero-folio,.nbox .who2{display:none}
+.nbox header.scene{min-height:0;margin:0;border-radius:6px}
+.nbox header.scene .cap{min-height:0;padding:10px 15px;align-items:flex-end}
+.nbox header.scene .scene-heading h2{font-size:clamp(22px,2.1vw,32px);line-height:1.15}
+.nbox header.scene .scene-heading p{display:none}
+.nbox header.scene .scene-paint{opacity:.55}
+
 /* A quiet quarter is a briefing on the chamber, not an empty card: three ruled columns. */
 .view[data-screen="Office"] .office-watch-grid{display:grid;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #223042;margin-top:4px}
 .view[data-screen="Office"] .office-watch-grid>div{padding:12px 14px;border-left:1px solid #223042}
@@ -455,6 +487,51 @@
 .view[data-screen="Office"] .office-order-basis{font-size:12px;color:#93a1b1;font-style:italic}
 @media(max-width:700px){.view[data-screen="Office"] .office-decide .office-choice{grid-template-columns:36px minmax(0,1fr)}
  .view[data-screen="Office"] .office-decide .office-choice>button{grid-column:2;justify-self:start}}
+
+/* Keyboard focus and scrollIntoView must never park a control under the fixed quarter bar.
+   The bar is about 71 px tall at 1440×900; the padding keeps a whole control clear of it. */
+html{scroll-padding-bottom:96px}
+
+/* A story decision has to be reachable in the first screen at 1440×900, where the bar sits
+   at y=829. The banner keeps its painting but loses the duplicated subtitle, the situation
+   header becomes one row, the cast is a single chip line with its label beside it, and the
+   briefing blocks lose the padding that was only decorative. Nothing is hidden: the same
+   text is still on the page, above the decision. */
+.view[data-screen="Stories"]>header.scene{min-height:0}
+.view[data-screen="Stories"]>header.scene .cap{padding-top:9px;padding-bottom:9px}
+.view[data-screen="Stories"]>header.scene .scene-heading h2{font-size:22px;line-height:1.2}
+.view[data-screen="Stories"]>header.scene .scene-heading p{display:none}
+.view[data-screen="Stories"] .story-command{padding:10px 14px;margin-bottom:12px}
+.view[data-screen="Stories"] .story-command h2{font-size:23px;margin:1px 0 0}
+.view[data-screen="Stories"] .story-command-sub{display:block;color:#a9b7c3;font-size:12.5px;margin-top:3px}
+.view[data-screen="Stories"] .story-command-stats strong{font-size:24px}
+.view[data-screen="Stories"] .story-cast-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}
+.view[data-screen="Stories"] .story-cast-row>.story-label{margin:0;flex:none}
+.view[data-screen="Stories"] .story-cast-row>.cast-strip{margin:0}
+.view[data-screen="Stories"] .case-stakes{padding:9px 12px;margin:10px 0 8px}
+.view[data-screen="Stories"] .case-stakes p{line-height:1.5;margin-top:2px}
+.view[data-screen="Stories"] .case .dec{padding:12px 14px}
+.view[data-screen="Stories"] .case .dec .decision-heading{margin-bottom:7px}
+/* On a 720-pixel-tall screen the painted band stays but stops carrying a title the header
+   below already states, so the first option row is not pushed under the quarter bar. */
+@media(max-height:830px){
+ .view[data-screen="Stories"]>header.scene .scene-heading small,.view[data-screen="Stories"]>header.scene .scene-heading h2{display:none}
+ .view[data-screen="Stories"]>header.scene,.view[data-screen="Stories"]>header.scene .cap{min-height:56px}
+ .view[data-screen="Stories"]>header.scene .cap{padding:2px 12px}
+ .view[data-screen="Stories"]{padding-top:12px}
+ .view[data-screen="Stories"] .story-command{padding:8px 14px;margin-bottom:8px}
+ .view[data-screen="Stories"] .story-command h2{font-size:20px}
+ .view[data-screen="Stories"] .story-command-sub{display:none}
+ .view[data-screen="Stories"] .case{padding-top:8px}
+ .view[data-screen="Stories"] .case>h3{font-size:22px;margin-bottom:4px}
+ .view[data-screen="Stories"] .case .story-case-meta{margin-bottom:8px}
+ .view[data-screen="Stories"] .case-stakes{padding:7px 11px;margin:8px 0 7px}
+ .view[data-screen="Stories"] .case-stakes p{font-size:12.5px;line-height:1.45}
+ .view[data-screen="Stories"] .case .dec{padding:10px 12px}
+ .view[data-screen="Stories"] .case .dec .decision-heading{margin-bottom:5px}
+ .view[data-screen="Stories"] .case .opts{margin-top:4px}
+ .view[data-screen="Stories"] .cast-strip .cc{padding:4px 8px}
+}
 
 /* A story file is a briefing, not a timeline with a footnote: the people involved and what
    is at stake come first, then the decision with its price on the key, then the record. */
