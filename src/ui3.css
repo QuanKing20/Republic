@@ -1318,3 +1318,66 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 /* Desktop reflow (WCAG 1.4.10, 320 CSS px = 1280 px at 400% zoom) and enlarged text: wide tables scroll inside their card and rows of pill buttons wrap, so neither widens the page. Found on Energy (Power plants table; The nation metric pills). */
 @media (max-width:640px){.c>table.tb{display:block;max-width:100%;overflow-x:auto}}
 .subnav{flex-wrap:wrap}
+
+/* ---- Readability: measured contrast instead of taste. Owner review found body text,
+   metadata, secondary lines and bright panels straining at 1440. Small text now clears
+   4.5:1 on the darkest navy and 7:1 on paper; the numbers are in tools/qa/contrast-report.js. */
+:root{--mut:#c6d1de;--tx:#eef2f7}
+body,.view{color:#eef2f7}
+.m,small.m,.sub,.k small,.case .m,.n small,.row small,.view .n small{color:#c6d1de}
+.story-command-sub,.story-label,.case .cause{color:#ccd7e3}
+.official-shares small,.official-areas .row.n span{color:#ccd7e2}
+.people-coalition small.m,.people-ledger>.n,.pet-meter small{color:#d0dae4}
+.paper .m,.paper small,.dossier .m,.dossier small,.memo .m,.doc .m,.doc small{color:#3f3627}
+small.m,.case .story-case-meta,.chip .cs{font-size:12.5px}
+
+/* ---- Card states: one system for available, selected, locked, inactive and recommended.
+   Available is quiet; selected carries the brass edge; locked is dashed and muted; inactive
+   is dimmed but readable; recommended is the only fill that pulls the eye, and the game
+   applies it, never position in a list. */
+.view .k{background:#141d28;border-color:#2e3d4d;color:#eef2f7}
+.view .k:hover,.view .k:focus-visible{border-color:#b08d43}
+.view .k b{color:#f4efe4}
+.view .k small{color:#c6d1de}
+.view .k.on,.view .k[aria-pressed="true"]{border-color:var(--br);box-shadow:inset 3px 0 0 var(--br)}
+.view .k.rec{border-color:#8a6a1f;box-shadow:inset 3px 0 0 var(--br);background:#1a2430}
+.view .k.lk,.view .k[aria-disabled="true"]{border-style:dashed;border-color:#44525f;background:#111a24}
+.view .k.lk b,.view .k[aria-disabled="true"] b{color:#c2ccd6}
+.view .k.off{opacity:.78}
+
+/* ---- Stories: one situation read top to bottom (what happened, why, what you can do,
+   where the work happens) with the record folded underneath. */
+.case .story-now{margin:12px 0 0;padding:9px 12px;background:#111b25;border-left:3px solid var(--k,#c9a24e);border-radius:4px}
+.case .story-now p{margin:3px 0 0;color:#e6ecf3;line-height:1.55}
+.case .case-home{margin:12px 0 0;padding:10px 12px;background:#101a24;border:1px solid #33424f;border-radius:5px}
+.case .case-home p{margin:3px 0 8px;color:#ccd7e3;line-height:1.5}
+.case .case-record{margin:14px 0 0;border-top:1px solid #2b3946;padding-top:8px}
+.case .case-record>summary{cursor:pointer;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#cdb88a}
+.case .case-record>summary:hover{color:#f0dcae}
+.side-files>summary{cursor:pointer;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#cdb88a;padding:2px 0}
+.side-files>summary:hover{color:#f0dcae}
+/* An option is a costed choice, not a recommendation: same weight unless the game marks one. */
+.case .dec .opts button.s.av{background:linear-gradient(#243244,#1b2635);border-color:#54677c}
+.case .dec .opts button.s.av:hover,.case .dec .opts button.s.av:focus-visible{border-color:var(--br);background:linear-gradient(#2b3a4d,#1f2c3c)}
+.case .dec .opts button.s.rec{border-color:#b08d43;box-shadow:inset 3px 0 0 var(--br)}
+
+/* ---- Ballot access lives on Elections: a counted drive, not a story paragraph. */
+.pet-card .pet-meter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.pet-bar{position:relative;flex:1 1 240px;height:10px;background:#0d1620;border:1px solid #2e3d4d;border-radius:6px;overflow:hidden}
+.pet-bar span{display:block;height:100%;background:linear-gradient(90deg,#b8903a,#e0bd66)}
+.pet-card .pet-meter b{font:600 20px/1 var(--serif);color:#f2e8d4}
+.pet-card .k{min-height:0}
+
+/* A brass-filled key is the one place the ink has to be dark. Scoped to Elections: the State
+   screen paints its selected metric olive and keeps its own light ink. */
+.shell .view[data-screen="Elections"] button.s.on:not(:disabled) b,.shell .view[data-screen="Elections"] button.s.on:not(:disabled) small,
+.shell .view[data-screen="Elections"] button.s.on:not(:disabled) .m,.shell .view[data-screen="Elections"] button.s.on:not(:disabled) .candidacy-reason,
+.shell .view[data-screen="Elections"] button[aria-pressed="true"] b,.shell .view[data-screen="Elections"] button[aria-pressed="true"] small,
+.shell .view[data-screen="Elections"] button[aria-pressed="true"] .m{color:#241a09!important}
+/* The fixed quarter bar covers the last row of a long page: the scroll area carries its
+   height as bottom padding so the final control can always be scrolled clear (campaign-shots
+   caught a closed-case button trapped under the bar at the end of the scroll at 2560). */
+.shell .view{padding-bottom:calc(22px + 96px)}
+
+/* The focus ring is re-declared last so no later block can remove it. */
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}

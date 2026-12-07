@@ -294,3 +294,82 @@ decisions, quiet quarter, relationships, workspace identity, desktop design, cha
 office, Claude 2 props replay, game, policy) pass 89 of 90 with that same failure.
 Claude 1's preserved systems pass: `career-dual-office` (governor who wins a Senate seat leaves
 the governorship), `political-intelligence`, `npc-politics`, `office`.
+
+---
+
+## Pass 4 - owner review: Stories hand-off, readability, hierarchy, focus (2026-12-07)
+
+Reconciled onto the #145 queue at `9bb3025`; the integration branch `freebuff/integration-145-r2`
+carries these commits after `cbf08ba`. Evidence screenshots in `QA/vertical-slice/owner/`.
+
+### 1. Ballot access is an Elections workflow, not a story menu
+
+The "Gathering signatures" file posted three slot options inside Stories, so the execution of a
+ballot-access drive read like a narrative choice. It now works the other way round:
+
+- The story file is the trigger. `grTick` opens it without asking a question, titled "The ballot
+  is not open to you yet", with "What happened", the signature count and the deadline.
+- It carries a "Where this is handled" block that names Elections and links to the drive.
+- Elections owns the work: a **Petition drive** card at the top of the page for a citizen who
+  still needs signatures - counted progress (`62 of 100`), the state's rule, the filing window,
+  and three costed actions (door to door, volunteers, petition firm), each spending a real slot
+  or dollars. `balDrive("seat")` now routes to the same implementation, so there is one counter
+  instead of two.
+- `sxAskOf` no longer assumes every template has an `ask`; a briefing without a decision is a
+  legal state. New tests in `tests/grassroots.test.js` cover the hand-off, the slot charge and
+  the card being absent for an officeholder.
+
+### 2. Readability measured, not guessed
+
+`tools/qa/contrast-report.js` computes WCAG contrast for the sampled pairs; the measurement
+caught a real defect the eye alone had not: the selected candidacy card painted light metadata
+on the brass fill at **1.1:1**. After the pass:
+
+| pair | before | after |
+| --- | --- | --- |
+| secondary and metadata on navy | 8.01 | 11.11 |
+| secondary on a highlighted card | 7.60 | 10.54 |
+| story guidance line | 8.19 | 12.04 |
+| result figure labels | 7.96 | 11.17 |
+| paper body ink | 7.43 | 10.17 |
+| paper metadata ink | 5.70 | 10.17 |
+| locked option reason | 8.83 | 9.87 |
+| selected card on a brass fill | **1.10** | 11.02 |
+
+Small metadata is 12.5 px rather than 11-12. `tools/qa/owner-review-shots.js` repeats the
+measurement on the rendered page (computed ink over the nearest painted surface) and fails below
+4.5:1; at 1440 and 1920 the three reviewed screens now report 10-16:1 on every sampled element.
+
+### 3. One card-state system, and no option promoted by position
+
+Available, selected, locked, inactive and recommended now have single meanings in `ui3.css`:
+available is quiet, selected carries the brass edge, locked is dashed and muted with its reason,
+inactive is dimmed but readable, and `rec` is the only fill that pulls the eye. Story options
+were using the bright primary style for whichever option came first; they now all render as
+equal available choices, and a story option is never marked recommended.
+
+### 4. Stories answers four questions and folds the rest
+
+The file now reads: **What happened** (latest development with its date), **What is at stake**,
+the decision with costs on the keys, and **Where this is handled** when another screen owns the
+work. "How this started", developments, the recorded part and the press are inside one
+`<details>` record; the right column folds "Elsewhere, and who remembers you" behind a summary,
+so three separate panels no longer compete with the decision. Cases without a live decision
+still state their stakes.
+
+### Checks at this revision
+
+- `npm test`: 1188 of 1189. The single failure is the pre-existing `qa-lab` `check law.ledger-null`
+  case, reproduced at `9bb3025` without these changes.
+- `decision-fold`: 0 covered controls at 1280x720, 1440x900, 1920x1080, 2560x1440, 3840x2160;
+  the first option row is visible at rest at 720.
+- `screen-shots` (15 screens x 3 widths): 45 captures, 0 defects, 0 page errors - this run also
+  caught the State screen regression the first version of the brass rule caused, which is fixed
+  by scoping that rule to Elections.
+- `office-shots --desktop-only`: 42 captures, 0 defects, all seven desktop roles.
+- `campaign-shots`: 12 captures, 0 page errors, nothing trapped under the bar at the end of the
+  scroll; the shell now carries the bar's height as bottom padding, which is what closed the
+  last trapped-button case at 2560.
+- `owner-review-shots`: 6 captures (citizen Stories, citizen Elections, Office decision at 1440
+  and 1920), page errors none, every measured text sample clears 4.5:1.
+- `audit-m16`: no errors, no defects, no overflow.

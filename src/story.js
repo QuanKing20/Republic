@@ -62,7 +62,7 @@ function sxCover(s,h,d,her,dis){const X=G.sx,lean=G.S[s.sc]?G.S[s.sc].lean:0;new
 // a decision the player may take part in
 // every option is single-use within a stage (statements, endorsements, orders, promises and drafted bills can't be repeated for free; the draft stays in the Drafting tab); counted options opt out with rep
 const SXREP=["work","ign"];
-function sxAskOf(s){const a=STY[s.k].ask(s);if(!a)return a;for(const o of a.opts)if(!o.lock&&!o.rep&&!SXREP.includes(o.id)&&s.used&&s.used[s.stg+":"+o.id])o.lock="already done at this stage";for(const o of a.opts)if(!o.lock&&/\(1 slot\)/.test(o.l)&&G.cap<1)o.lock="your schedule is full this quarter";return a}
+function sxAskOf(s){const T=STY[s.k];if(!T||typeof T.ask!=="function")return null;const a=T.ask(s);if(!a)return a;for(const o of a.opts)if(!o.lock&&!o.rep&&!SXREP.includes(o.id)&&s.used&&s.used[s.stg+":"+o.id])o.lock="already done at this stage";for(const o of a.opts)if(!o.lock&&/\(1 slot\)/.test(o.l)&&G.cap<1)o.lock="your schedule is full this quarter";return a}
 // The single source of truth for what a story offers the player right now. Buttons, banners, notifications and the case file all read this.
 //  decide  - a live decision with at least one available option (deadline in due)
 //  wait    - you have acted and the world has not answered yet

@@ -1,5 +1,14 @@
 ## Dec 7 Windows alpha integration
 
+- Owner review pass: ballot access moved to Elections (a counted petition drive with costed actions),
+  the story file reduced to the trigger and the hand-off; Stories now answers what happened, why it
+  matters, what you can do and where the work is handled, with history and press folded into one record;
+  a single card-state system replaced position-based emphasis (the first story option was painting the
+  bright key); metadata ink raised to 4.5:1+ every sampled pair, including a real 1.1:1 defect on the
+  brass selected card that the contrast tool caught. The fixed bar's height is now bottom padding, so no
+  control is trapped at the end of a long screen. Evidence: `QA/vertical-slice/owner/`.
+
+
 - Staging brings together targeted Claude 1 simulation fixes, Claude 2 QA and parser repairs, and Freebuff Office decisions and story briefings. Save migration and approved art stay on the existing staging lineage.
 - The QA dashboard reads all 68 audit requirements and can display a GitHub evidence snapshot with exact heads. The release collector verifies the revision and the package digest. Targeted local QA measures electoral and legislative outcomes through the existing interface.
 - Painted portraits are resolved once per render. In the matched desktop benchmark 80 portraits took 80 lookups, down from 160, with identical markup and save bytes. See the [implementation ledger](docs/MASTER-AUDIT-IMPLEMENTATION.md) for benchmarks and release gates.
