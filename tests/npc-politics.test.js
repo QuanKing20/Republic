@@ -93,3 +93,11 @@ test("a person who has made enemies is the likelier target of an ethics probe, a
   assert.ok(r.lines.some((t) => /grudges are feeding the story/.test(t)), "the story names the cause: " + r.lines);
   assert.match(r.news, /scores to settle/);
 });
+
+test("the dossier shows what a person remembers about colleagues, escaped", () => {
+  const g = mk();
+  const h = g.run(`(()=>{const M=members('SH').filter(x=>!x.P);const a=M[0],b=M[1];b.nm='Al <b>X</b>';mdMark(a,b,-.8,'broke a promised vote');mdMark(a,M[2],.6,'kept their word on a favor');return mdRemembers(a)})()`);
+  assert.match(h, /Holds a grudge against Al &lt;b&gt;X&lt;\/b&gt;: broke a promised vote\./);
+  assert.match(h, /Is grateful to .*kept their word/);
+  assert.equal(g.run("mdRemembers(members('SH').filter(x=>!x.P).slice(-1)[0])"), "", "nothing is shown when nothing is remembered");
+});

@@ -152,3 +152,7 @@ function mdLeadTick(){if(!G.ld||G.n.q<8)return;G.ldh=G.ldh||[];
 // who has made enemies: a map id -> number of colleagues holding a real grudge (ledger below -.3) against them. Pure. Opponents with scores to settle feed investigations
 // (sim.js weights the quarterly ethics probe by this), so a scandal can follow a broken promise or a lost leadership fight instead of arriving from nowhere.
 function mdEnemies(){const o={};for(const c of CHALL)for(const m of members(c)){if(m.P||!m.gr)continue;for(const k in m.gr)if(mdLedger(m,k)<-.3)o[k]=(o[k]||0)+1}return o}
+
+// the dossier line "Remembers": the strongest living grudges and debts of gratitude this person holds toward colleagues (pure; names escaped)
+function mdRemembers(m){const L=Object.keys(m.gr||{}).map(k=>({w:mdLedger(m,k),p:who(+k),why:mdLedgerWhy(m,k)})).filter(x=>x.p&&Math.abs(x.w)>.1).sort((a,b)=>Math.abs(b.w)-Math.abs(a.w)).slice(0,3);
+ return L.length?`<small class="command-kicker">Remembers</small>${L.map(x=>`<p style="margin:2px 0">${x.w<0?"Holds a grudge against":"Is grateful to"} ${esc(x.p.nm)}: ${esc(x.why)}.</p>`).join("")}`:""}
