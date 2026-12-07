@@ -1,8 +1,8 @@
 {
  "version": 1,
- "rev": 32,
+ "rev": 33,
  "chain": 1,
- "head": "c1cd6390af5e7354f2c1",
+ "head": "74752cf389b19ef1bfe2",
  "developers": {
   "chatgpt": {
    "role": "integration",
@@ -289,7 +289,7 @@
    ],
    "owner": null,
    "lease": null,
-   "revision": "88c71f65a728dec6d8d2444b7f602c2bf902351e",
+   "revision": "5bc628c9502ea5d3fae866ac0a0cc1fb6c80a234",
    "branch": "chatgpt/staging-reconcile-dec7",
    "lastVerified": null,
    "id": "VIS-AUD",
@@ -714,6 +714,18 @@
     "movedBackFrom": null
    },
    "h": "c1cd6390af5e7354f2c1"
+  },
+  {
+   "id": "revision:VIS-AUD:5bc628c9502e",
+   "at": "2026-12-07T20:35:19.697Z",
+   "type": "revision",
+   "task": "VIS-AUD",
+   "actor": "chatgpt",
+   "data": {
+    "sha": "5bc628c9502ea5d3fae866ac0a0cc1fb6c80a234",
+    "movedBackFrom": null
+   },
+   "h": "74752cf389b19ef1bfe2"
   }
  ],
  "requiredChecks": {
