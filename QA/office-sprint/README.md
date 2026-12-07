@@ -126,3 +126,10 @@ Python provides both.
 * Qwen3-VL screening is calibrated on six images only; it cannot approve artwork.
 * The wide composition was verified at 1920 and 2560 CSS widths; 1440 and below keep the single
   column by design.
+* Model provenance: the checkpoint's full SHA-256 is in `bench/sdxl-bench.json`
+  (`31e35c80…`, SDXL base 1.0). No license file ships with the weights in this install, so the
+  license (CreativeML Open RAIL++-M) is marked **to verify** against the Stability AI model card
+  before any redistribution; nothing here redistributes model files.
+* Bounded experimental work not attempted: the existing SVG charts, hemicycle and map were
+  reviewed and left unchanged this sprint, and no WebGL prototype was built. Both would have
+  added rendering surface without a measured defect to fix.
