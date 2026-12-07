@@ -1,0 +1,59 @@
+From 13b13ab5da1032cac49cc2d03765779d86276c7b Mon Sep 17 00:00:00 2001
+From: Claude-2-claude-qa <qa@example.invalid>
+Date: Mon, 7 Dec 2026 17:04:46 +0000
+Subject: [PATCH 5/5] Migration check: report a version it could not test, and
+ run it as a test
+
+The old-save smoke check (tools/qa/play/determinism.js migrations) skipped any version whose strip step threw, and no test executed it. It now reports the failure, returns the versions it exercised, and tests/qa-migrations.test.js requires 10, 9, 8 and 7 to load and keep playing. Mutation-checked: a throwing strip step fails the test.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XVx4KXjxWopPapTsUoJKsw
+---
+ tests/qa-migrations.test.js  | 9 +++++++++
+ tools/qa/play/determinism.js | 7 ++++---
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+ create mode 100644 tests/qa-migrations.test.js
+
+diff --git a/tests/qa-migrations.test.js b/tests/qa-migrations.test.js
+new file mode 100644
+index 0000000..4c3eef2
+--- /dev/null
++++ b/tests/qa-migrations.test.js
+@@ -0,0 +1,9 @@
++// Claude 2 QA lane (issue #65): tools/qa/play/determinism.js `migrations` was never executed by any test, and it silently skipped a version whose
++// "strip" step threw. It now reports what it tested, and this test runs it: every supported old save version (10, 9, 8, 7) must load and play on.
++const test = require("node:test"), assert = require("node:assert/strict");
++const { migrations } = require("../tools/qa/play/determinism");
++test("old save versions 10, 9, 8 and 7 each load and keep playing, and none is silently skipped", () => {
++  const r = migrations({ st: "OH", pt: "D", sd: 4 });
++  assert.deepEqual(r.findings.map(f => f.title), []);
++  assert.deepEqual(r.tested, [10, 9, 8, 7], "all four older versions were exercised");
++});
+diff --git a/tools/qa/play/determinism.js b/tools/qa/play/determinism.js
+index e71776b..7e5dfd9 100644
+--- a/tools/qa/play/determinism.js
++++ b/tools/qa/play/determinism.js
+@@ -33,16 +33,17 @@ function determinism(spec) {
+ 
+ /** Migration smoke test: strip what each save version added, load, and keep playing. Synthetic (no archive of real old saves exists). */
+ function migrations(spec) {
+-  const out = [], cfg = { st: spec.st || "OH", pt: spec.pt || "D", sd: spec.sd || 4, label: "migrations" };
++  const out = [], tested = [], cfg = { st: spec.st || "OH", pt: spec.pt || "D", sd: spec.sd || 4, label: "migrations" };
+   const bot = play({ ...cfg, strategy: "legislator" }, 6), base = JSON.parse(bot.g.run("saveText()")), ver = base.v;
+   const strip = { 10: g => { delete g.cau; }, 9: g => { delete g.cau; delete g.cmo; delete g.sx; }, 8: g => { delete g.cau; delete g.cmo; delete g.sx; delete g.F; delete g.fed; delete g.nrg; for (const id in g.S) delete g.S[id].ec; }, 7: g => { strip[8](g); g.ex = null; g.ct = null; } };
+   for (const v of Object.keys(strip).map(Number).filter(v => v < ver).sort((x, y) => y - x)) {
+-    const old = JSON.parse(JSON.stringify(base)); old.v = v; try { strip[v](old.G); } catch (e) { continue; }
++    const old = JSON.parse(JSON.stringify(base)); old.v = v; try { strip[v](old.G); } catch (e) { out.push(mkF("save.migrate", "high", `The version-${v} migration check could not build its old save`, "Every supported old version is exercised.", String(e && e.message), { ...cfg, id: "v" + v }, ["tools/qa/play/determinism.js:migrations"], "Update the strip step for the current save shape; a skipped version is an untested migration.")); continue; }
++    tested.push(v);
+     const g2 = load(); let ok = false, err = "";
+     try { ok = g2.run(`loadText(${JSON.stringify(JSON.stringify(old))})`); if (!ok) err = String(g2.run("msg")); } catch (e) { err = "threw " + e.message; }
+     if (!ok) { out.push(mkF("save.migrate", "high", `A version-${v} save no longer loads`, "Existing saves keep loading (MIGR chain).", err, { ...cfg, id: "v" + v }, ["src/sim.js:migrate", "src/sim.js:MIGR"], "Add or repair MIGR[" + v + "] and its test.")); continue; }
+     try { g2.run("render=function(){}"); for (let i = 0; i < 4; i++) g2.run("tick(1)"); } catch (e) { out.push(mkF("save.migrate", "high", `A migrated version-${v} save crashes when played`, "A migrated save plays on.", String(e && e.message) + " " + String(e && e.stack).split("\n")[1], { ...cfg, id: "v" + v }, ["src/sim.js:MIGR"], "Make the migration rebuild every field that later code reads.")); }
+   }
+-  return { findings: out, runs: 1 };
++  return { findings: out, runs: 1, tested };
+ }
+ module.exports = { determinism, migrations };
+-- 
+2.43.0
+
