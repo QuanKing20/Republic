@@ -1,0 +1,8951 @@
+{
+  "refusedEndorsements": [
+    143,
+    1221,
+    1229,
+    1570,
+    1059,
+    4,
+    41,
+    1397,
+    50156,
+    53,
+    1583,
+    3772,
+    1592,
+    1511,
+    26,
+    1551,
+    38,
+    40,
+    1556,
+    1544,
+    88,
+    1,
+    1099,
+    5341,
+    1368,
+    3901,
+    1591,
+    1223,
+    6080,
+    3922,
+    2420,
+    84,
+    139,
+    4664,
+    1582,
+    6294,
+    7122
+  ],
+  "tag": "r-p134q-ny",
+  "cfg": {
+    "st": "NY",
+    "pt": "D",
+    "sd": 7,
+    "start": "citizen",
+    "se": "comp",
+    "nm": "Jordan Ellis",
+    "age": 30,
+    "pri": [
+      "edu",
+      "hlt"
+    ],
+    "ix": -32,
+    "bg": "teacher"
+  },
+  "controlled": null,
+  "quarters": [
+    {
+      "q": 1,
+      "off": -1,
+      "cash": 1,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 9,
+      "fav": 1,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [],
+      "camp": null
+    },
+    {
+      "q": 2,
+      "off": -1,
+      "cash": 2,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 12,
+      "fav": 2,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [],
+      "camp": null
+    },
+    {
+      "q": 3,
+      "off": -1,
+      "cash": 5,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 17,
+      "fav": 3,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [],
+      "camp": null
+    },
+    {
+      "q": 4,
+      "off": -1,
+      "cash": 8,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 16,
+      "fav": 3,
+      "appr": null,
+      "cnid": 18,
+      "cfav": 2,
+      "sh": 42,
+      "shErr": null,
+      "car": [],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2028
+      }
+    },
+    {
+      "q": 5,
+      "off": -1,
+      "cash": 22,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 16,
+      "fav": 3,
+      "appr": null,
+      "cnid": 19,
+      "cfav": 2,
+      "sh": 44,
+      "shErr": null,
+      "car": [],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2028
+      }
+    },
+    {
+      "q": 6,
+      "off": -1,
+      "cash": 12,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 16,
+      "fav": 3,
+      "appr": null,
+      "cnid": 23,
+      "cfav": 2,
+      "sh": 41,
+      "shErr": null,
+      "car": [],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2028
+      }
+    },
+    {
+      "q": 7,
+      "off": -1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 32,
+      "fav": 0,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 7,
+          "t": "Lost the 2028 race for legislative seat"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 8,
+      "off": -1,
+      "cash": 6,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 30,
+      "fav": 0,
+      "appr": null,
+      "cnid": 36,
+      "cfav": 1,
+      "sh": 46,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Lost the 2028 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 9,
+      "off": -1,
+      "cash": 15,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 30,
+      "fav": 0,
+      "appr": null,
+      "cnid": 38,
+      "cfav": 1,
+      "sh": 48,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Lost the 2028 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 10,
+      "off": -1,
+      "cash": 19,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 29,
+      "fav": 0,
+      "appr": null,
+      "cnid": 40,
+      "cfav": 1,
+      "sh": 46,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Lost the 2028 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 11,
+      "off": -1,
+      "cash": 24,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 29,
+      "fav": 0,
+      "appr": null,
+      "cnid": 43,
+      "cfav": 2,
+      "sh": 44,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Lost the 2028 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 12,
+      "off": -1,
+      "cash": 32,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 28,
+      "fav": 0,
+      "appr": null,
+      "cnid": 46,
+      "cfav": 3,
+      "sh": 47,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Lost the 2028 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 13,
+      "off": -1,
+      "cash": 36,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 29,
+      "fav": 0,
+      "appr": null,
+      "cnid": 53,
+      "cfav": 6,
+      "sh": 47,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Lost the 2028 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 14,
+      "off": -1,
+      "cash": 41,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 29,
+      "fav": 0,
+      "appr": null,
+      "cnid": 56,
+      "cfav": 5,
+      "sh": 44,
+      "shErr": null,
+      "car": [
+        {
+          "q": 14,
+          "t": "Led an unfinished project in Lakeside"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 15,
+      "off": -1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 61,
+      "fav": 0,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 15,
+          "t": "Lost the 2030 race for legislative seat"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 16,
+      "off": -1,
+      "cash": 1,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 59,
+      "fav": 1,
+      "appr": null,
+      "cnid": 63,
+      "cfav": 1,
+      "sh": 51,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Lost the 2030 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 17,
+      "off": -1,
+      "cash": 12,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 56,
+      "fav": 1,
+      "appr": null,
+      "cnid": 64,
+      "cfav": 1,
+      "sh": 48,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Lost the 2030 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 18,
+      "off": -1,
+      "cash": 25,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 53,
+      "fav": 1,
+      "appr": null,
+      "cnid": 69,
+      "cfav": 7,
+      "sh": 50,
+      "shErr": null,
+      "car": [
+        {
+          "q": 18,
+          "t": "The sale fell through after tenants organized to buy the building."
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 19,
+      "off": -1,
+      "cash": 39,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 51,
+      "fav": 1,
+      "appr": null,
+      "cnid": 70,
+      "cfav": 6,
+      "sh": 47,
+      "shErr": null,
+      "car": [
+        {
+          "q": 18,
+          "t": "Elected county party chair"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 20,
+      "off": -1,
+      "cash": 48,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 49,
+      "fav": 1,
+      "appr": null,
+      "cnid": 71,
+      "cfav": 5,
+      "sh": 47,
+      "shErr": null,
+      "car": [
+        {
+          "q": 18,
+          "t": "Elected county party chair"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 21,
+      "off": -1,
+      "cash": 38,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 47,
+      "fav": 1,
+      "appr": null,
+      "cnid": 76,
+      "cfav": 9,
+      "sh": 51,
+      "shErr": null,
+      "car": [
+        {
+          "q": 21,
+          "t": "Opened a free tutoring program in Lakeside"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 22,
+      "off": -1,
+      "cash": 48,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 45,
+      "fav": 1,
+      "appr": null,
+      "cnid": 76,
+      "cfav": 8,
+      "sh": 49,
+      "shErr": null,
+      "car": [
+        {
+          "q": 21,
+          "t": "Opened a free tutoring program in Lakeside"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 23,
+      "off": 0,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 74,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 24,
+      "off": 0,
+      "cash": 6,
+      "cap": 4,
+      "live": [
+        {
+          "id": 251,
+          "t": "Classroom Funding Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 25
+        }
+      ],
+      "deals": 0,
+      "laws": 0,
+      "nid": 66,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 25,
+      "off": 0,
+      "cash": 10,
+      "cap": 4,
+      "live": [
+        {
+          "id": 251,
+          "t": "Classroom Funding Act",
+          "st": "committee",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 1,
+      "laws": 0,
+      "nid": 60,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 26,
+      "off": 0,
+      "cash": 24,
+      "cap": 4,
+      "live": [
+        {
+          "id": 251,
+          "t": "Classroom Funding Act",
+          "st": "calendar",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 2,
+      "laws": 0,
+      "nid": 54,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 60,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 27,
+      "off": 0,
+      "cash": 28,
+      "cap": 4,
+      "live": [
+        {
+          "id": 251,
+          "t": "Classroom Funding Act",
+          "st": "calendar",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 3,
+      "laws": 0,
+      "nid": 48,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 28,
+      "off": 0,
+      "cash": 42,
+      "cap": 4,
+      "live": [
+        {
+          "id": 251,
+          "t": "Classroom Funding Act",
+          "st": "committee",
+          "att": 0.6,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 4,
+      "laws": 0,
+      "nid": 44,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 56,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 29,
+      "off": 0,
+      "cash": 58,
+      "cap": 4,
+      "live": [
+        {
+          "id": 251,
+          "t": "Classroom Funding Act",
+          "st": "calendar",
+          "att": 0.36,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 4,
+      "laws": 0,
+      "nid": 40,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 51,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 30,
+      "off": 0,
+      "cash": 58,
+      "cap": 4,
+      "live": [
+        {
+          "id": 251,
+          "t": "Classroom Funding Act",
+          "st": "calendar",
+          "att": 0.22,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 4,
+      "laws": 0,
+      "nid": 36,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 31,
+      "off": -1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 67,
+      "fav": 0,
+      "appr": null,
+      "cnid": 67,
+      "cfav": 0,
+      "sh": 56,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Lost the 2034 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 32,
+      "off": -1,
+      "cash": 9,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 61,
+      "fav": 0,
+      "appr": null,
+      "cnid": 68,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 32,
+          "t": "Left office after 2 years in public life"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 33,
+      "off": -1,
+      "cash": 17,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 55,
+      "fav": 0,
+      "appr": null,
+      "cnid": 69,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 32,
+          "t": "Left office after 2 years in public life"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 34,
+      "off": -1,
+      "cash": 28,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 49,
+      "fav": 0,
+      "appr": null,
+      "cnid": 72,
+      "cfav": 2,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 32,
+          "t": "Left office after 2 years in public life"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 35,
+      "off": -1,
+      "cash": 38,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 45,
+      "fav": 0,
+      "appr": null,
+      "cnid": 74,
+      "cfav": 2,
+      "sh": 55,
+      "shErr": null,
+      "car": [
+        {
+          "q": 32,
+          "t": "Left office after 2 years in public life"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 36,
+      "off": -1,
+      "cash": 44,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 41,
+      "fav": 0,
+      "appr": null,
+      "cnid": 75,
+      "cfav": 3,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 32,
+          "t": "Left office after 2 years in public life"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 37,
+      "off": -1,
+      "cash": 53,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 37,
+      "fav": 0,
+      "appr": null,
+      "cnid": 76,
+      "cfav": 8,
+      "sh": 56,
+      "shErr": null,
+      "car": [
+        {
+          "q": 37,
+          "t": "Opened a free tutoring program in Lakeside"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 38,
+      "off": -1,
+      "cash": 54,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 34,
+      "fav": 0,
+      "appr": null,
+      "cnid": 77,
+      "cfav": 7,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 37,
+          "t": "Opened a free tutoring program in Lakeside"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 39,
+      "off": -1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 70,
+      "fav": 0,
+      "appr": null,
+      "cnid": 70,
+      "cfav": 0,
+      "sh": 53,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Lost the 2036 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 40,
+      "off": -1,
+      "cash": 12,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 63,
+      "fav": 0,
+      "appr": null,
+      "cnid": 71,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Lost the 2036 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 41,
+      "off": -1,
+      "cash": 20,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 57,
+      "fav": 0,
+      "appr": null,
+      "cnid": 72,
+      "cfav": 2,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Lost the 2036 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 42,
+      "off": -1,
+      "cash": 26,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 51,
+      "fav": 0,
+      "appr": null,
+      "cnid": 74,
+      "cfav": 3,
+      "sh": 53,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Lost the 2036 race for legislative seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 43,
+      "off": -1,
+      "cash": 32,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 46,
+      "fav": 0,
+      "appr": null,
+      "cnid": 75,
+      "cfav": 7,
+      "sh": 52,
+      "shErr": null,
+      "car": [
+        {
+          "q": 43,
+          "t": "Opened a free tutoring program in Lakeside"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 44,
+      "off": -1,
+      "cash": 39,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 42,
+      "fav": 0,
+      "appr": null,
+      "cnid": 76,
+      "cfav": 6,
+      "sh": 55,
+      "shErr": null,
+      "car": [
+        {
+          "q": 43,
+          "t": "Opened a free tutoring program in Lakeside"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 45,
+      "off": -1,
+      "cash": 50,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 39,
+      "fav": 0,
+      "appr": null,
+      "cnid": 77,
+      "cfav": 5,
+      "sh": 52,
+      "shErr": null,
+      "car": [
+        {
+          "q": 45,
+          "t": "Lost the special election for Stan Hughes’s seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 46,
+      "off": -1,
+      "cash": 40,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 35,
+      "fav": 0,
+      "appr": null,
+      "cnid": 80,
+      "cfav": 6,
+      "sh": 54,
+      "shErr": null,
+      "car": [
+        {
+          "q": 45,
+          "t": "Lost the special election for Stan Hughes’s seat"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 47,
+      "off": 0,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 4,
+      "laws": 0,
+      "nid": 75,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 75,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 48,
+      "off": 0,
+      "cash": 6,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 49
+        }
+      ],
+      "deals": 4,
+      "laws": 0,
+      "nid": 68,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 76,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 49,
+      "off": 0,
+      "cash": 20,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 49
+        }
+      ],
+      "deals": 5,
+      "laws": 0,
+      "nid": 61,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 76,
+      "cfav": 0,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 50,
+      "off": 0,
+      "cash": 41,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 49
+        }
+      ],
+      "deals": 6,
+      "laws": 0,
+      "nid": 55,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 76,
+      "cfav": 0,
+      "sh": 62,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 51,
+      "off": 0,
+      "cash": 56,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.45,
+          "hn": 1,
+          "hd": 49
+        }
+      ],
+      "deals": 7,
+      "laws": 0,
+      "nid": 50,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 76,
+      "cfav": 0,
+      "sh": 63,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 52,
+      "off": 0,
+      "cash": 45,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.27,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 7,
+      "laws": 0,
+      "nid": 46,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 79,
+      "cfav": 1,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 53,
+      "off": 0,
+      "cash": 34,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 7,
+      "laws": 0,
+      "nid": 42,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 82,
+      "cfav": 2,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 54,
+      "off": 0,
+      "cash": 42,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 7,
+      "laws": 0,
+      "nid": 38,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 82,
+      "cfav": -2,
+      "sh": 65,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 55,
+      "off": 0,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 7,
+      "laws": 0,
+      "nid": 76,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 76,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 56,
+      "off": 0,
+      "cash": 13,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.06,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 7,
+      "laws": 0,
+      "nid": 69,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 57,
+      "off": 0,
+      "cash": 18,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.04,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 7,
+      "laws": 0,
+      "nid": 62,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 56,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 58,
+      "off": 0,
+      "cash": 22,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.02,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 8,
+      "laws": 0,
+      "nid": 56,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 60,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 59,
+      "off": 0,
+      "cash": 31,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 0,
+      "nid": 51,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 60,
+      "off": 0,
+      "cash": 44,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 0,
+      "nid": 47,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 61,
+      "off": 0,
+      "cash": 57,
+      "cap": 4,
+      "live": [
+        {
+          "id": 503,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 0,
+      "nid": 43,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 62,
+      "off": 0,
+      "cash": 46,
+      "cap": 4,
+      "live": [],
+      "deals": 11,
+      "laws": 1,
+      "nid": 40,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 80,
+      "cfav": 1,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 63,
+      "off": 0,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 77,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 64,
+      "off": 0,
+      "cash": 21,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "committee",
+          "att": 0.2,
+          "hn": 1,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 70,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 65,
+      "off": 0,
+      "cash": 21.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 64,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 70,
+      "cfav": 0,
+      "sh": 62,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 66,
+      "off": 0,
+      "cash": 32.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 59,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 70,
+      "cfav": 0,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 67,
+      "off": 0,
+      "cash": 53.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 54,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 71,
+      "cfav": 0,
+      "sh": 63,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 68,
+      "off": 0,
+      "cash": 17.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "calendar",
+          "att": 0.06,
+          "hn": 1,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 50,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 74,
+      "cfav": 1,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 69,
+      "off": 0,
+      "cash": 27.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "calendar",
+          "att": 0.04,
+          "hn": 1,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 47,
+      "fav": 2,
+      "appr": 48,
+      "cnid": 80,
+      "cfav": 1,
+      "sh": 66,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "gen",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 70,
+      "off": 0,
+      "cash": 24.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 617,
+          "t": "School Investment Act",
+          "st": "calendar",
+          "att": 0.02,
+          "hn": 1,
+          "hd": 64
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 44,
+      "fav": 2,
+      "appr": 48,
+      "cnid": 80,
+      "cfav": 1,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: legislative seat, 2042"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "gen",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 71,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 12,
+      "laws": 1,
+      "nid": 74,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 62,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 72,
+      "off": 4,
+      "cash": 16,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 73
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 69,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 73,
+      "off": 4,
+      "cash": 36,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.2,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 12,
+      "laws": 1,
+      "nid": 65,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 65,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 74,
+      "off": 4,
+      "cash": 45,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 13,
+      "laws": 1,
+      "nid": 62,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 68,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 75,
+      "off": 4,
+      "cash": 34,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 15,
+      "laws": 1,
+      "nid": 59,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 77,
+      "cfav": 1,
+      "sh": 68,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 76,
+      "off": 4,
+      "cash": 47,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 15,
+      "laws": 1,
+      "nid": 56,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 1,
+      "sh": 63,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 77,
+      "off": 4,
+      "cash": 34.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.06,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 15,
+      "laws": 1,
+      "nid": 54,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 80,
+      "cfav": 2,
+      "sh": 69,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 78,
+      "off": 4,
+      "cash": 40.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.04,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 15,
+      "laws": 1,
+      "nid": 52,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 80,
+      "cfav": 2,
+      "sh": 65,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: U.S. House, 2044"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2046
+      }
+    },
+    {
+      "q": 79,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.02,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 15,
+      "laws": 1,
+      "nid": 79,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 79,
+      "cfav": 0,
+      "sh": 66,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 80,
+      "off": 4,
+      "cash": 7,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 15,
+      "laws": 1,
+      "nid": 74,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 79,
+      "cfav": 0,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 81,
+      "off": 4,
+      "cash": 28,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 73
+        }
+      ],
+      "deals": 15,
+      "laws": 1,
+      "nid": 70,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 79,
+      "cfav": 0,
+      "sh": 65,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 82,
+      "off": 4,
+      "cash": 49,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.01,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 16,
+      "laws": 1,
+      "nid": 66,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 79,
+      "cfav": 0,
+      "sh": 68,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 83,
+      "off": 4,
+      "cash": 38,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 18,
+      "laws": 1,
+      "nid": 63,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 82,
+      "cfav": 1,
+      "sh": 69,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 84,
+      "off": 4,
+      "cash": 44,
+      "cap": 4,
+      "live": [
+        {
+          "id": 687,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 18,
+      "laws": 1,
+      "nid": 60,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 82,
+      "cfav": 1,
+      "sh": 67,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 85,
+      "off": 4,
+      "cash": 52.26,
+      "cap": 4,
+      "live": [],
+      "deals": 18,
+      "laws": 2,
+      "nid": 58,
+      "fav": 2,
+      "appr": 52,
+      "cnid": 88,
+      "cfav": 1,
+      "sh": 68,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 86,
+      "off": 4,
+      "cash": 41.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 87
+        }
+      ],
+      "deals": 18,
+      "laws": 2,
+      "nid": 57,
+      "fav": 2,
+      "appr": 53,
+      "cnid": 91,
+      "cfav": -3,
+      "sh": 69,
+      "shErr": null,
+      "car": [
+        {
+          "q": 79,
+          "t": "Elected: legislative seat, 2046"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 87,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.2,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 18,
+      "laws": 2,
+      "nid": 87,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 87,
+      "cfav": 0,
+      "sh": 71,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 88,
+      "off": 4,
+      "cash": 17,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 18,
+      "laws": 2,
+      "nid": 82,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 87,
+      "cfav": 0,
+      "sh": 67,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 89,
+      "off": 4,
+      "cash": 50.5,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 18,
+      "laws": 2,
+      "nid": 78,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 82,
+      "cfav": 0,
+      "sh": 69,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 90,
+      "off": 4,
+      "cash": 50.5,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 19,
+      "laws": 2,
+      "nid": 74,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 85,
+      "cfav": -4,
+      "sh": 70,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 91,
+      "off": 4,
+      "cash": 50.5,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.06,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 21,
+      "laws": 2,
+      "nid": 71,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 88,
+      "cfav": -7,
+      "sh": 66,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 92,
+      "off": 4,
+      "cash": 50.5,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.04,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 21,
+      "laws": 2,
+      "nid": 68,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 91,
+      "cfav": -5,
+      "sh": 72,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 93,
+      "off": 4,
+      "cash": 50.5,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.02,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 21,
+      "laws": 2,
+      "nid": 65,
+      "fav": 2,
+      "appr": 50,
+      "cnid": 100,
+      "cfav": -8,
+      "sh": 69,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 94,
+      "off": 4,
+      "cash": 50.5,
+      "cap": 4,
+      "live": [
+        {
+          "id": 798,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 87
+        }
+      ],
+      "deals": 21,
+      "laws": 2,
+      "nid": 63,
+      "fav": 2,
+      "appr": 51,
+      "cnid": 100,
+      "cfav": -11,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: legislative seat, 2048"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2050
+      }
+    },
+    {
+      "q": 95,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 94,
+      "fav": 0,
+      "appr": 50,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 96,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 90,
+      "fav": 0,
+      "appr": 50,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 97,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 0,
+      "appr": 51,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 98,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 84,
+      "fav": 0,
+      "appr": 48,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 99,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 81,
+      "fav": 0,
+      "appr": 45,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 100,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 79,
+      "fav": 0,
+      "appr": 43,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 101,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 77,
+      "fav": 0,
+      "appr": 43,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 102,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 75,
+      "fav": 0,
+      "appr": 44,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 103,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 74,
+      "fav": 0,
+      "appr": 43,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 72,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 104,
+      "off": 1,
+      "cash": 14,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 73,
+      "fav": 0,
+      "appr": 44,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 73,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 105,
+      "off": 1,
+      "cash": 24,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 72,
+      "fav": 0,
+      "appr": 44,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 74,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 106,
+      "off": 1,
+      "cash": 49,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 71,
+      "fav": 0,
+      "appr": 44,
+      "cnid": 74,
+      "cfav": 0,
+      "sh": 74,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 107,
+      "off": 1,
+      "cash": 49,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 70,
+      "fav": 0,
+      "appr": 43,
+      "cnid": 77,
+      "cfav": 1,
+      "sh": 78,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 108,
+      "off": 1,
+      "cash": 49,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 69,
+      "fav": 0,
+      "appr": 44,
+      "cnid": 80,
+      "cfav": 2,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 109,
+      "off": 1,
+      "cash": 45.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 69,
+      "fav": 2,
+      "appr": 44,
+      "cnid": 89,
+      "cfav": 2,
+      "sh": 72,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 110,
+      "off": 1,
+      "cash": 45.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 68,
+      "fav": 2,
+      "appr": 45,
+      "cnid": 92,
+      "cfav": 3,
+      "sh": 75,
+      "shErr": null,
+      "car": [
+        {
+          "q": 95,
+          "t": "Elected: Governor, 2050"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2054
+      }
+    },
+    {
+      "q": 111,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 43,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 112,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 89,
+      "fav": 0,
+      "appr": 44,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 113,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 86,
+      "fav": 0,
+      "appr": 44,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 114,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 84,
+      "fav": 0,
+      "appr": 45,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 115,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 0,
+      "appr": 43,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 116,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 80,
+      "fav": 0,
+      "appr": 44,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 117,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 79,
+      "fav": 0,
+      "appr": 45,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 118,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 78,
+      "fav": 0,
+      "appr": 43,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 119,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 77,
+      "fav": 0,
+      "appr": 42,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 75,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 120,
+      "off": 1,
+      "cash": 45,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 76,
+      "fav": 0,
+      "appr": 40,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 72,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 121,
+      "off": 1,
+      "cash": 45,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 75,
+      "fav": 0,
+      "appr": 41,
+      "cnid": 80,
+      "cfav": 1,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 122,
+      "off": 1,
+      "cash": 45,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 74,
+      "fav": 0,
+      "appr": 41,
+      "cnid": 83,
+      "cfav": 2,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 123,
+      "off": 1,
+      "cash": 45,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 73,
+      "fav": 0,
+      "appr": 40,
+      "cnid": 86,
+      "cfav": 3,
+      "sh": 73,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 124,
+      "off": 1,
+      "cash": 45,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 73,
+      "fav": 0,
+      "appr": 41,
+      "cnid": 89,
+      "cfav": 4,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 125,
+      "off": 1,
+      "cash": 41.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 73,
+      "fav": 2,
+      "appr": 43,
+      "cnid": 98,
+      "cfav": 4,
+      "sh": 78,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 126,
+      "off": 1,
+      "cash": 78.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 72,
+      "fav": 2,
+      "appr": 43,
+      "cnid": 98,
+      "cfav": 3,
+      "sh": 74,
+      "shErr": null,
+      "car": [
+        {
+          "q": 111,
+          "t": "Elected: Governor, 2054"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2058
+      }
+    },
+    {
+      "q": 127,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 42,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 128,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 94,
+      "fav": 0,
+      "appr": 43,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 129,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 91,
+      "fav": 0,
+      "appr": 43,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 130,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 89,
+      "fav": 0,
+      "appr": 44,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 131,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 132,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 85,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 133,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 84,
+      "fav": 0,
+      "appr": 42,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 134,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 0,
+      "appr": 42,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 135,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 81,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 81,
+      "cfav": 0,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 136,
+      "off": 1,
+      "cash": 24,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 80,
+      "fav": 0,
+      "appr": 40,
+      "cnid": 81,
+      "cfav": 0,
+      "sh": 69,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 137,
+      "off": 1,
+      "cash": 58,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 80,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 82,
+      "cfav": 0,
+      "sh": 70,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 138,
+      "off": 1,
+      "cash": 2,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 79,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 85,
+      "cfav": 1,
+      "sh": 71,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 139,
+      "off": 1,
+      "cash": 27,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 78,
+      "fav": 0,
+      "appr": 38,
+      "cnid": 85,
+      "cfav": 1,
+      "sh": 68,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 140,
+      "off": 1,
+      "cash": 61,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 78,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 85,
+      "cfav": 1,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 141,
+      "off": 1,
+      "cash": 1.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 78,
+      "fav": 2,
+      "appr": 41,
+      "cnid": 94,
+      "cfav": 2,
+      "sh": 73,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 142,
+      "off": 1,
+      "cash": 25.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 77,
+      "fav": 2,
+      "appr": 40,
+      "cnid": 94,
+      "cfav": 2,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 127,
+          "t": "Elected: Governor, 2058"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2062
+      }
+    },
+    {
+      "q": 143,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 39,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 144,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 90,
+      "fav": 0,
+      "appr": 39,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 145,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 88,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 146,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 147,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 86,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 148,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 85,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 149,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 84,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 150,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 84,
+      "fav": 0,
+      "appr": 42,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 151,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 83,
+      "fav": 0,
+      "appr": 40,
+      "cnid": 83,
+      "cfav": 0,
+      "sh": 73,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 152,
+      "off": 1,
+      "cash": 22,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 83,
+      "fav": 0,
+      "appr": 42,
+      "cnid": 83,
+      "cfav": 0,
+      "sh": 75,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 153,
+      "off": 1,
+      "cash": 38,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 0,
+      "appr": 42,
+      "cnid": 83,
+      "cfav": 0,
+      "sh": 74,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 154,
+      "off": 1,
+      "cash": 59,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 0,
+      "appr": 43,
+      "cnid": 83,
+      "cfav": 0,
+      "sh": 73,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 155,
+      "off": 1,
+      "cash": 3,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 0,
+      "appr": 42,
+      "cnid": 86,
+      "cfav": 1,
+      "sh": 79,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 156,
+      "off": 1,
+      "cash": 52,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 0,
+      "appr": 40,
+      "cnid": 86,
+      "cfav": 1,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 157,
+      "off": 1,
+      "cash": 48.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 2,
+      "appr": 40,
+      "cnid": 95,
+      "cfav": 2,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 158,
+      "off": 1,
+      "cash": 48.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 82,
+      "fav": 2,
+      "appr": 41,
+      "cnid": 98,
+      "cfav": 3,
+      "sh": 72,
+      "shErr": null,
+      "car": [
+        {
+          "q": 143,
+          "t": "Elected: Governor, 2062"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2066
+      }
+    },
+    {
+      "q": 159,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 98,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 160,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 161,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 94,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 162,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 93,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 163,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 37,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 164,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 91,
+      "fav": 0,
+      "appr": 38,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 165,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 90,
+      "fav": 0,
+      "appr": 39,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 166,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 89,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 167,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 89,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 89,
+      "cfav": 0,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 168,
+      "off": 1,
+      "cash": 48,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 88,
+      "fav": 0,
+      "appr": 40,
+      "cnid": 89,
+      "cfav": 0,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 169,
+      "off": 1,
+      "cash": 48,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 88,
+      "fav": 0,
+      "appr": 41,
+      "cnid": 92,
+      "cfav": 1,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 170,
+      "off": 1,
+      "cash": 48,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 95,
+      "cfav": -3,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 171,
+      "off": 1,
+      "cash": 48,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 0,
+      "appr": 37,
+      "cnid": 98,
+      "cfav": -1,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 172,
+      "off": 1,
+      "cash": 48,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 0,
+      "appr": 38,
+      "cnid": 100,
+      "cfav": 0,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 173,
+      "off": 1,
+      "cash": 44.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 2,
+      "appr": 39,
+      "cnid": 100,
+      "cfav": 1,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 174,
+      "off": 1,
+      "cash": 53.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 87,
+      "fav": 2,
+      "appr": 40,
+      "cnid": 100,
+      "cfav": 0,
+      "sh": 75,
+      "shErr": null,
+      "car": [
+        {
+          "q": 159,
+          "t": "Elected: Governor, 2066"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2070
+      }
+    },
+    {
+      "q": 175,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 98,
+      "fav": 0,
+      "appr": 38,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 176,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 97,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 177,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 178,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 95,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 179,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 94,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 180,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 94,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 181,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 93,
+      "fav": 0,
+      "appr": 42,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 182,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 93,
+      "fav": 0,
+      "appr": 42,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 183,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 40,
+      "cnid": 92,
+      "cfav": 0,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 184,
+      "off": 1,
+      "cash": 29,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 41,
+      "cnid": 92,
+      "cfav": 0,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 185,
+      "off": 1,
+      "cash": 55,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 93,
+      "cfav": 0,
+      "sh": 77,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 186,
+      "off": 1,
+      "cash": 55,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 96,
+      "cfav": 1,
+      "sh": 74,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 187,
+      "off": 1,
+      "cash": 55,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 38,
+      "cnid": 99,
+      "cfav": 2,
+      "sh": 80,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 188,
+      "off": 1,
+      "cash": 55,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 100,
+      "cfav": 3,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 189,
+      "off": 1,
+      "cash": 51.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 2,
+      "appr": 38,
+      "cnid": 100,
+      "cfav": 3,
+      "sh": 71,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 190,
+      "off": 1,
+      "cash": 51.5,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 92,
+      "fav": 2,
+      "appr": 39,
+      "cnid": 100,
+      "cfav": 3,
+      "sh": 75,
+      "shErr": null,
+      "car": [
+        {
+          "q": 175,
+          "t": "Elected: Governor, 2070"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2074
+      }
+    },
+    {
+      "q": 191,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 98,
+      "fav": 0,
+      "appr": 37,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 192,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 97,
+      "fav": 0,
+      "appr": 38,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 193,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 97,
+      "fav": 0,
+      "appr": 39,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 194,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 39,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 195,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 38,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 196,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 41,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 197,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 39,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 198,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 40,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 199,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 39,
+      "cnid": 96,
+      "cfav": 0,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2078
+      }
+    },
+    {
+      "q": 200,
+      "off": 1,
+      "cash": 33,
+      "cap": 4,
+      "live": [],
+      "deals": 22,
+      "laws": 2,
+      "nid": 96,
+      "fav": 0,
+      "appr": 37,
+      "cnid": 96,
+      "cfav": 0,
+      "sh": 76,
+      "shErr": null,
+      "car": [
+        {
+          "q": 191,
+          "t": "Elected: Governor, 2074"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2078
+      }
+    }
+  ],
+  "actions": [
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Knock doors in your district (1 slot)",
+    "story: Host a house meeting on your top issue (",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Knock doors in your district (1 slot)",
+    "story: Host a house meeting on your top issue (",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "hire a program leader",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "story: Hold a fundraiser for it (1 slot)",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Meet Jerome Dietrich (1 slot)",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "declare candidacy",
+    "confirm candidacy",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "hire a program leader",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Join an advocacy coalition on your platf",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Ask Jerome Gomez, a graduate student who",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "choose a seat",
+    "declare candidacy",
+    "confirm candidacy",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Run for county party chair (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "hire a program leader",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Have Omar Ulrich’s finance committee rai",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Speak at the public meeting (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Speak at the public meeting (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Speak at the public meeting (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Join an advocacy coalition on your platf",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "hire a program leader",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Speak at the public meeting (1 slot)",
+    "navigate Elections",
+    "choose a seat",
+    "declare candidacy",
+    "confirm candidacy",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Have Omar Ulrich’s finance committee rai",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Speak at the public meeting (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Run for county party chair (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Work a colleague’s hard race (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Work a colleague’s hard race (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Join an advocacy coalition on your platf",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Have Omar Ulrich’s finance committee rai",
+    "navigate Elections",
+    "navigate People",
+    "ask a mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Drafting",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "open bill campaign: Classroom Funding Act",
+    "choose witness",
+    "choose witness",
+    "meet Celeste Thatcher",
+    "meeting: Accept: Add a housing grant for local pr",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "open bill campaign: Classroom Funding Act",
+    "meet Jerome Walker",
+    "meeting: Accept: Strike #2",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a narrower replacement bill",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: Classroom Funding Act",
+    "meet Harold Zielinski",
+    "meeting: Accept: Add a healthcare grant for local",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Defend the ruling and the courts",
+    "navigate Elections",
+    "navigate People",
+    "ask a mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: Classroom Funding Act",
+    "meet Grace Ortega",
+    "meeting: Accept: Strike #2",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Attack the ruling as judicial overreach",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Let the agencies handle it",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call for the official to step aside",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "inbox: Announce a run for your old seat",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Join an advocacy coalition on your platf",
+    "story: Work a colleague’s hard race (1 slot)",
+    "story: Ask the governor for a board appointment",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "inbox: Announce a run for your old seat",
+    "navigate Stories",
+    "story: Have Omar Ulrich’s finance committee rai",
+    "story: Write for the local paper (1 slot)",
+    "story: Go and speak yourself (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Take the quarter off",
+    "story: Sit down with the opponents, one kitchen",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "inbox: Announce a run for your old seat",
+    "navigate Stories",
+    "story: Invite Jerome Dietrich to cut the ribbon",
+    "story: Sit them down together (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "inbox: Announce a run for your old seat",
+    "navigate Stories",
+    "story: Work a colleague’s hard race (1 slot)",
+    "story: Write for the local paper (1 slot)",
+    "story: Make your case at a public hearing (1 sl",
+    "navigate Elections",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Have Omar Ulrich’s finance committee rai",
+    "story: Take the quarter off",
+    "story: Go and speak yourself (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "inbox: Announce a run for your old seat",
+    "navigate Stories",
+    "story: Sit down with the opponents, one kitchen",
+    "story: Answer candidly, including the weak spot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Join an advocacy coalition on your platf",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Invite Jerome Dietrich to cut the ribbon",
+    "story: Work a colleague’s hard race (1 slot)",
+    "story: Ask the governor for a board appointment",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Write for the local paper (1 slot)",
+    "story: Tell Opal Garcia to take a quarter off",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "inbox: Announce a run for your old seat",
+    "navigate Stories",
+    "story: Take the quarter off",
+    "story: Seek your party’s nomination and run (1 ",
+    "story: Make your case at a public hearing (1 sl",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Have Omar Ulrich’s finance committee rai",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "inbox: Announce a run for your old seat",
+    "inbox: Accept",
+    "navigate Stories",
+    "story: Sit down with the opponents, one kitchen",
+    "story: Go and speak yourself (1 slot)",
+    "story: Work a colleague’s hard race (1 slot)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Invite Taylor Mbeki to cut the ribbon wi",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Drafting",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call for the official to step aside",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "choose witness",
+    "choose witness",
+    "meet Wendy Dietrich",
+    "meeting: Accept: Add a healthcare grant for local",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stand by the official until the facts ar",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Dwight Nakamura",
+    "meeting: Accept: Strike #2",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Endorse them",
+    "inbox: Have your office take their case",
+    "navigate Stories",
+    "story: Stay out of it",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Ask the utility to site new firm power n",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Chris Banks",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Call for resignation",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call the subsidies corporate welfare",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Tell a reporter about the case",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Pledge your first hearing to the largest",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Endorse them",
+    "inbox: Promise your vote",
+    "navigate Stories",
+    "story: Back Lila Mbeki and ask for a favor",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call for the official to step aside",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stand by the official until the facts ar",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Have your office take their case",
+    "inbox: Promise your vote",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Drafting",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "choose witness",
+    "choose witness",
+    "meet Hannah Yamada",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "explore other offices",
+    "select ush",
+    "declare for ush",
+    "file for ush",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "meet Walter Moreno",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "meet Harold Okafor",
+    "meet Quinn Hart",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "meet Harold Okafor",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publish a briefing that acknowledges the",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "meet Harold Okafor",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "meet Harold Okafor",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: School Investment Act",
+    "meet Harold Okafor",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Drafting",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "choose witness",
+    "choose witness",
+    "meet Jerome Osei",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Endorse them",
+    "navigate Stories",
+    "story: Ask the utility to site new firm power n",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Endorse them",
+    "inbox: Promise your vote",
+    "navigate Stories",
+    "story: Publish a briefing that acknowledges the",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Have your office take their case",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Pledge your first hearing to the largest",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Endorse them",
+    "inbox: Have your office take their case",
+    "navigate Stories",
+    "story: Back Wendy Abbott and ask for a favor",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Call the subsidies corporate welfare",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Drafting",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "choose witness",
+    "choose witness",
+    "meet Frances Abbott",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Elena Ortega",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "explore other offices",
+    "select gov",
+    "declare for gov",
+    "file for gov",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Pledge your first hearing to the largest",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Endorse them",
+    "navigate Stories",
+    "story: Back Boris Walker and ask for a favor",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Marisol Ellison",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Marisol Ellison",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Maya Mahoney",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Maya Mahoney",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Endorse them",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Maya Mahoney",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "inbox: Have your office take their case",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Leave it to state officials",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "explore other offices",
+    "select gov",
+    "declare for gov",
+    "file for gov",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Leave it to state officials",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "explore other offices",
+    "select gov",
+    "declare for gov",
+    "file for gov",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call the subsidies corporate welfare",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Leave it to state officials",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Leave it to state officials",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call the subsidies corporate welfare",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Press for a special industrial rate",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Leave it to state officials",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Offer a $12 million package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call the subsidies corporate welfare",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Offer a $13 million package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Go big: $24 million, with job guarantees",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a relief bill aimed at the cause",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly urge the company to stay",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Chamber",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Leave it to state officials",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Chamber",
+    "navigate History"
+  ],
+  "failures": [
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "unavailable: open campaign",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)",
+    "no achievable bill found this quarter (spent the time on other work)"
+  ],
+  "errors": [],
+  "milestones": {
+    "start": {
+      "q": 0,
+      "off": -1,
+      "office": "Private citizen",
+      "cash": 1,
+      "cap": 4,
+      "run": "none",
+      "camp": null,
+      "inRace": false,
+      "live": [],
+      "inbox": 0,
+      "file": true,
+      "legal": false,
+      "ballot": false,
+      "deals": 0,
+      "laws": 0,
+      "story": [
+        1,
+        2
+      ],
+      "nid": 5,
+      "fav": 0,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "gnd": null,
+      "end": null,
+      "sh": null,
+      "shErr": "Cannot read properties of undefined (reading 'k')",
+      "car": []
+    },
+    "declared": true,
+    "endorsements": {
+      "asked": 44,
+      "granted": 7
+    },
+    "reloads": [
+      {
+        "at": "quarter 12",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 24",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 36",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 48",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 60",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 72",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 84",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 96",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 108",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 120",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 132",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 144",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 156",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 168",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 180",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 192",
+        "same": true,
+        "diff": []
+      }
+    ],
+    "office": {
+      "q": 23,
+      "office": "State Representative"
+    },
+    "network": {
+      "mentor": 2,
+      "meet": 156,
+      "round": 161,
+      "visit": 88,
+      "allies": [
+        2,
+        3,
+        6,
+        5,
+        6,
+        8,
+        9,
+        13,
+        8,
+        9,
+        10,
+        9,
+        10,
+        11,
+        10,
+        12,
+        11,
+        12,
+        11,
+        13,
+        14,
+        15,
+        9,
+        8,
+        12,
+        13,
+        11,
+        10,
+        11,
+        13,
+        11,
+        12,
+        14,
+        12,
+        11,
+        13,
+        15,
+        14,
+        13,
+        14,
+        13,
+        15,
+        13,
+        14,
+        15,
+        14,
+        15,
+        12,
+        13,
+        12,
+        10,
+        9,
+        7,
+        6,
+        7,
+        6
+      ]
+    },
+    "ladder": {
+      "looked": 121,
+      "sought": [
+        {
+          "k": "ush",
+          "yr": 2044,
+          "q": 64,
+          "via": 1
+        },
+        {
+          "k": "gov",
+          "yr": 2050,
+          "q": 88,
+          "via": 1
+        },
+        {
+          "k": "gov",
+          "yr": 2054,
+          "q": 103,
+          "via": 1
+        },
+        {
+          "k": "gov",
+          "yr": 2058,
+          "q": 119,
+          "via": 1
+        }
+      ],
+      "blocked": {
+        "gov: not legal": 4,
+        "ush: not legal": 4,
+        "ss: not legal": 24,
+        "gov: not ready: Years in public office; Laws you got enacted; Party colleagues who back you": 8,
+        "ush: not ready: Years in public office; Laws you got enacted; Party colleagues who back you": 5,
+        "pres: not ready: Years in public office; Laws you got enacted; Party colleagues who back you": 9,
+        "ush: not ready: Laws you got enacted; Party colleagues who back you": 4,
+        "ush: not ready: Laws you got enacted": 6,
+        "uss: not legal": 33,
+        "uss: not ready: Years in public office; Laws you got enacted; Party colleagues who back you": 3,
+        "gov: not ready: Laws you got enacted; Standing with your party’s leaders; Held higher office, or a statewide profile (4 laws, 40 recognition)": 2,
+        "uss: not ready: Laws you got enacted; Standing with your party’s leaders; Held higher office, or a statewide profile (4 laws, 40 recognition)": 2,
+        "uss: not ready: Laws you got enacted; Held higher office, or a statewide profile (4 laws, 40 recognition)": 5,
+        "pres: not ready: Years in public office; Laws you got enacted; Standing with your party’s leaders": 3,
+        "gov: not ready: Laws you got enacted; Standing with your party’s leaders": 4,
+        "gov: not ready: Laws you got enacted": 1,
+        "pres: not ready: Laws you got enacted; Party colleagues who back you; Standing with your party’s leaders": 21,
+        "uss: not ready: Laws you got enacted; Standing with your party’s leaders": 5,
+        "pres: not ready: Laws you got enacted; Standing with your party’s leaders; Governor or U.S. senator, or a national profile": 3,
+        "pres: not ready: Laws you got enacted; Standing with your party’s leaders": 24,
+        "gov: not ready: Standing with your party’s leaders": 21,
+        "uss: not ready: Standing with your party’s leaders": 11,
+        "gov: not ready: Party colleagues who back you; Standing with your party’s leaders": 6,
+        "uss: not ready: Party colleagues who back you; Standing with your party’s leaders": 4
+      }
+    },
+    "deskGate": "BEFORE YOU FILE The committee gate (Education Committee) It goes first to the Education Committee, chaired by Lee Zielinski (D). The chair would schedule a hearing today. Of its 49 members, 46 lean Yea (25 needed to report it to the floor). This is the count t",
+    "firstFiled": {
+      "t": "Classroom Funding Act",
+      "text": "Spend $40 million on education."
+    },
+    "negotiation": {
+      "member": "Celeste Thatcher",
+      "objection": "There’s nothing in it for my district, where housing is the concern.",
+      "fixes": [
+        "Add a housing grant for local projects"
+      ]
+    },
+    "firstLaw": {
+      "q": 62,
+      "laws": 1
+    }
+  },
+  "final": {
+    "q": 200,
+    "office": "Governor",
+    "cash": 33,
+    "laws": 2,
+    "enacted": [
+      "Roads and Bridges Act",
+      "Roads and Bridges Act"
+    ],
+    "elections": [
+      "Elected: legislative seat, 2040",
+      "Elected: legislative seat, 2042",
+      "Elected: U.S. House, 2044",
+      "Elected: legislative seat, 2046",
+      "Elected: legislative seat, 2048",
+      "Elected: Governor, 2050",
+      "Elected: Governor, 2054",
+      "Elected: Governor, 2058",
+      "Elected: Governor, 2062",
+      "Elected: Governor, 2066",
+      "Elected: Governor, 2070",
+      "Elected: Governor, 2074"
+    ]
+  },
+  "bills": [
+    {
+      "t": "Transit Renewal Act",
+      "st": "dead",
+      "why": "The bill lost its sponsor when you left that chamber.",
+      "q": "Q2 2048"
+    },
+    {
+      "t": "Roads and Bridges Act",
+      "st": "law",
+      "why": "Became law.",
+      "q": "Q4 2044"
+    },
+    {
+      "t": "School Investment Act",
+      "st": "dead",
+      "why": "The bill lost its sponsor when you left that chamber.",
+      "q": "Q3 2042"
+    },
+    {
+      "t": "Roads and Bridges Act",
+      "st": "law",
+      "why": "Became law.",
+      "q": "Q4 2038"
+    },
+    {
+      "t": "Classroom Funding Act",
+      "st": "dead",
+      "why": "The bill lost its sponsor when you left that chamber.",
+      "q": "Q4 2032"
+    }
+  ],
+  "deals": [
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Classroom Funding Act"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Classroom Funding Act"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Classroom Funding Act"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Classroom Funding Act"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Roads and Bridges Act"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Roads and Bridges Act"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Victor Jensen"
+    },
+    {
+      "k": "pledge",
+      "st": "open",
+      "by": "me",
+      "t": "give the largest faction a hearing as chair"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Ingrid Petrov"
+    },
+    {
+      "k": "trade",
+      "st": "kept",
+      "by": "me",
+      "t": "vote for Property Tax Relief Act"
+    },
+    {
+      "k": "favor",
+      "st": "open",
+      "by": "them",
+      "t": "return the favor for backing them in the Education chair race"
+    },
+    {
+      "k": "trade",
+      "st": "kept",
+      "by": "me",
+      "t": "vote for Wage Uniformity Act"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Elena Jensen"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Avery Walker"
+    },
+    {
+      "k": "trade",
+      "st": "kept",
+      "by": "me",
+      "t": "vote for Health Access Act"
+    },
+    {
+      "k": "pledge",
+      "st": "open",
+      "by": "me",
+      "t": "give the largest faction a hearing as chair"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Robin Larsen"
+    },
+    {
+      "k": "favor",
+      "st": "open",
+      "by": "them",
+      "t": "return the favor for backing them in the Education chair race"
+    },
+    {
+      "k": "pledge",
+      "st": "open",
+      "by": "me",
+      "t": "give the largest faction a hearing as chair"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Jamie Holloway"
+    },
+    {
+      "k": "favor",
+      "st": "open",
+      "by": "them",
+      "t": "return the favor for backing them in the Education chair race"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Nora Espinoza"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+(copied tool into p134)
+=== p134 chromium
+STEP engine {"browser":"chromium","origin":"file","userAgent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36","storage":"localStorage ok"}
+STEP career created through the wizard {"name":"Dana Whitfield","q":0,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+STEP saved to a slot and exported {"exportBytes":1120469,"file":"republic-OH-Q1-2028.json"}
+STEP reload and Continue restores the career {"name":"Dana Whitfield","q":4,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+STEP import into an empty profile {"name":"Dana Whitfield","q":4,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+OPEN-DEFECT failed-import-leaves-stale-confirmation {"confirm":true,"told":false}
+STEP corrupted slot, corrupted import and newer-version saves are refused ["truncated","garbage","empty","wrongShape","newer","noVersion","nullRoot"]
+STEP migrations from versions 10, 9 and 8 {"v10":true,"v9":true,"v8":true,"q":4}
+CROSS-BROWSER CAREER PASS: {"browser":"chromium","origin":"file","steps":7}
+exit 0
+=== p134 firefox
+STEP engine {"browser":"firefox","origin":"http","userAgent":"Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0","storage":"localStorage ok"}
+STEP career created through the wizard {"name":"Dana Whitfield","q":0,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+STEP saved to a slot and exported {"exportBytes":1142991,"file":"republic-OH-Q1-2028.json"}
+STEP reload and Continue restores the career {"name":"Dana Whitfield","q":4,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+STEP import into an empty profile {"name":"Dana Whitfield","q":4,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+OPEN-DEFECT failed-import-leaves-stale-confirmation {"confirm":true,"told":false}
+STEP corrupted slot, corrupted import and newer-version saves are refused ["truncated","garbage","empty","wrongShape","newer","noVersion","nullRoot"]
+STEP migrations from versions 10, 9 and 8 {"v10":true,"v9":true,"v8":true,"q":4}
+CROSS-BROWSER CAREER PASS: {"browser":"firefox","origin":"http","steps":7}
+exit 0
+=== p134 webkit
+STEP engine {"browser":"webkit","origin":"http","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15","storage":"localStorage ok"}
+STEP career created through the wizard {"name":"Dana Whitfield","q":0,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+STEP saved to a slot and exported {"exportBytes":1159203,"file":"republic-OH-Q1-2028.json"}
+STEP reload and Continue restores the career {"name":"Dana Whitfield","q":4,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+STEP import into an empty profile {"name":"Dana Whitfield","q":4,"home":"OH","off":0,"ver":11,"tab":"Office","run":"seat"}
+OPEN-DEFECT failed-import-leaves-stale-confirmation {"confirm":true,"told":false}
+STEP corrupted slot, corrupted import and newer-version saves are refused ["truncated","garbage","empty","wrongShape","newer","noVersion","nullRoot"]
+STEP migrations from versions 10, 9 and 8 {"v10":true,"v9":true,"v8":true,"q":4}
+CROSS-BROWSER CAREER PASS: {"browser":"webkit","origin":"http","steps":7}
+exit 0

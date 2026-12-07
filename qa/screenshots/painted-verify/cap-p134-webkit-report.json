@@ -1,0 +1,1695 @@
+{
+ "revision": "d361c64",
+ "browser": "webkit",
+ "version": "27.2",
+ "rows": [
+  {
+   "view": "d1440",
+   "screen": "Office",
+   "file": "d1440-Office.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 14,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.13,
+   "contrastFail": [
+    {
+     "txt": "Close briefing",
+     "ratio": 2.15,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Choose your platform below (",
+     "ratio": 1.22,
+     "need": 4.5,
+     "fs": 15
+    },
+    {
+     "txt": "platform",
+     "ratio": 1.13,
+     "need": 4.5,
+     "fs": 15
+    },
+    {
+     "txt": "✓ Education",
+     "ratio": 3.81,
+     "need": 4.5,
+     "fs": 15
+    },
+    {
+     "txt": "✓ Healthcare",
+     "ratio": 3.81,
+     "need": 4.5,
+     "fs": 15
+    },
+    {
+     "txt": "Infrastructure",
+     "ratio": 2.15,
+     "need": 4.5,
+     "fs": 15
+    }
+   ],
+   "contrastFailN": 10
+  },
+  {
+   "view": "d1440",
+   "screen": "Stories",
+   "file": "d1440-Stories.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 14,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 2,
+   "contrastFail": [
+    {
+     "txt": "DEVELOPING",
+     "ratio": 2,
+     "need": 4.5,
+     "fs": 10
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "d1440",
+   "screen": "People",
+   "file": "d1440-People.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.17,
+   "contrastFail": [
+    {
+     "txt": "Wary 0",
+     "ratio": 2.36,
+     "need": 4.5,
+     "fs": 12
+    },
+    {
+     "txt": "State House",
+     "ratio": 1.17,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "State Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. House",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Former & candidates",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 6
+  },
+  {
+   "view": "d1440",
+   "screen": "Elections",
+   "file": "d1440-Elections.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 15,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.23,
+   "contrastFail": [
+    {
+     "txt": "Election cycle",
+     "ratio": 1.23,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Filing open",
+     "ratio": 1.37,
+     "need": 4.5,
+     "fs": 12
+    },
+    {
+     "txt": "Exploring another office",
+     "ratio": 2.15,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Withdraw from the race",
+     "ratio": 2.15,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Campaignnow",
+     "ratio": 1.42,
+     "need": 4.5,
+     "fs": 12
+    }
+   ],
+   "contrastFailN": 5
+  },
+  {
+   "view": "d1440",
+   "screen": "Chamber",
+   "file": "d1440-Chamber.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [
+    {
+     "tw": 1150,
+     "cw": 1184,
+     "scrolls": false,
+     "sc": false
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 1.43,
+   "contrastFail": [
+    {
+     "txt": "State House ★",
+     "ratio": 1.43,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "d1440",
+   "screen": "Drafting",
+   "file": "d1440-Drafting.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.03,
+   "contrastFail": [
+    {
+     "txt": "Working draft",
+     "ratio": 2.24,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Bill title",
+     "ratio": 1.22,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "+ Sales tax",
+     "ratio": 2.18,
+     "need": 4.5,
+     "fs": 12
+    },
+    {
+     "txt": "+ Income tax",
+     "ratio": 3.11,
+     "need": 4.5,
+     "fs": 12
+    },
+    {
+     "txt": "+ Spending",
+     "ratio": 3.06,
+     "need": 4.5,
+     "fs": 12
+    },
+    {
+     "txt": "+ Targeted program",
+     "ratio": 3.11,
+     "need": 4.5,
+     "fs": 12
+    }
+   ],
+   "contrastFailN": 14
+  },
+  {
+   "view": "d1440",
+   "screen": "Laws",
+   "file": "d1440-Laws.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 7.68,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "d1440",
+   "screen": "Executive",
+   "file": "d1440-Executive.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.32,
+   "contrastFail": [
+    {
+     "txt": "64",
+     "ratio": 1.55,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "61",
+     "ratio": 1.32,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "63",
+     "ratio": 1.55,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "d1440",
+   "screen": "Courts",
+   "file": "d1440-Courts.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.12,
+   "contrastFail": [
+    {
+     "txt": "Reporting period",
+     "ratio": 2.55,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 2.81,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Federal courts",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Open",
+     "ratio": 2.15,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Injunction",
+     "ratio": 1.12,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 5
+  },
+  {
+   "view": "d1440",
+   "screen": "Justice",
+   "file": "d1440-Justice.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.41,
+   "contrastFail": [
+    {
+     "txt": "Your state",
+     "ratio": 3.41,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "d1440",
+   "screen": "Nation",
+   "file": "d1440-Nation.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.36,
+   "contrastFail": [
+    {
+     "txt": "Union",
+     "ratio": 1.36,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "States · Ohio selected at ho",
+     "ratio": 1.47,
+     "need": 4.5,
+     "fs": 12
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "d1440",
+   "screen": "Economy",
+   "file": "d1440-Economy.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 2.18,
+   "contrastFail": [
+    {
+     "txt": "Reporting period",
+     "ratio": 2.18,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 3.29,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "The nation",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "d1440",
+   "screen": "Energy",
+   "file": "d1440-Energy.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [
+    {
+     "tw": 675,
+     "cw": 709,
+     "scrolls": false,
+     "sc": false
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 2.04,
+   "contrastFail": [
+    {
+     "txt": "Reporting period",
+     "ratio": 2.04,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 3.04,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Your grid",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "d1440",
+   "screen": "Press",
+   "file": "d1440-Press.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 14,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.17,
+   "contrastFail": [
+    {
+     "txt": "Newspapers",
+     "ratio": 1.33,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "The Capitol Ledger",
+     "ratio": 1.17,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Commonwealth Herald",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "The Free Dispatch",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 4
+  },
+  {
+   "view": "d1440",
+   "screen": "History",
+   "file": "d1440-History.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 72,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.46,
+   "contrastFail": [
+    {
+     "txt": "Historical record",
+     "ratio": 3.62,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 3.55,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Your career",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "t140",
+   "screen": "Office",
+   "file": "t140-Office.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.14,
+   "contrastFail": [
+    {
+     "txt": "Close briefing",
+     "ratio": 2.74,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Choose your platform below (",
+     "ratio": 1.25,
+     "need": 4.5,
+     "fs": 15
+    },
+    {
+     "txt": "platform",
+     "ratio": 1.14,
+     "need": 4.5,
+     "fs": 15
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "t140",
+   "screen": "Stories",
+   "file": "t140-Stories.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 14,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.27,
+   "contrastFail": [
+    {
+     "txt": "DEVELOPING",
+     "ratio": 3.27,
+     "need": 4.5,
+     "fs": 10
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "t140",
+   "screen": "People",
+   "file": "t140-People.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 7.68,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "t140",
+   "screen": "Elections",
+   "file": "t140-Elections.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 15,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.28,
+   "contrastFail": [
+    {
+     "txt": "Election cycle",
+     "ratio": 1.28,
+     "need": 4.5,
+     "fs": 15.4
+    },
+    {
+     "txt": "Filing open",
+     "ratio": 1.44,
+     "need": 4.5,
+     "fs": 12
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "t140",
+   "screen": "Chamber",
+   "file": "t140-Chamber.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [
+    {
+     "tw": 1078,
+     "cw": 1120,
+     "scrolls": false,
+     "sc": false
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 8.05,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "t140",
+   "screen": "Drafting",
+   "file": "t140-Drafting.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 2.77,
+   "contrastFail": [
+    {
+     "txt": "Working draft",
+     "ratio": 2.77,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "t140",
+   "screen": "Laws",
+   "file": "t140-Laws.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 7.99,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "t140",
+   "screen": "Executive",
+   "file": "t140-Executive.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 7.7,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "t140",
+   "screen": "Courts",
+   "file": "t140-Courts.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 2.73,
+   "contrastFail": [
+    {
+     "txt": "Reporting period",
+     "ratio": 2.73,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 2.87,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "t140",
+   "screen": "Justice",
+   "file": "t140-Justice.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.08,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "t140",
+   "screen": "Nation",
+   "file": "t140-Nation.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.37,
+   "contrastFail": [
+    {
+     "txt": "Union",
+     "ratio": 1.37,
+     "need": 4.5,
+     "fs": 15.4
+    },
+    {
+     "txt": "States · Ohio selected at ho",
+     "ratio": 1.51,
+     "need": 4.5,
+     "fs": 12
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "t140",
+   "screen": "Economy",
+   "file": "t140-Economy.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 2.18,
+   "contrastFail": [
+    {
+     "txt": "Reporting period",
+     "ratio": 2.18,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 3.55,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "t140",
+   "screen": "Energy",
+   "file": "t140-Energy.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [
+    {
+     "tw": 625,
+     "cw": 667,
+     "scrolls": false,
+     "sc": false
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 1.92,
+   "contrastFail": [
+    {
+     "txt": "Reporting period",
+     "ratio": 1.92,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 3.27,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Your grid",
+     "ratio": 2.86,
+     "need": 3,
+     "fs": 19.6
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "t140",
+   "screen": "Press",
+   "file": "t140-Press.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 14,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 7.49,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "t140",
+   "screen": "History",
+   "file": "t140-History.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 11,
+   "barH": 100,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.02,
+   "contrastFail": [
+    {
+     "txt": "Reporting period",
+     "ratio": 3.09,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Republic · Public record",
+     "ratio": 3.02,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "m390",
+   "screen": "Office",
+   "file": "m390-Office.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 9,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 4.26,
+   "contrastFail": [
+    {
+     "txt": "Close briefing",
+     "ratio": 4.26,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "m390",
+   "screen": "Stories",
+   "file": "m390-Stories.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 9,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 2,
+   "contrastFail": [
+    {
+     "txt": "DEVELOPING",
+     "ratio": 2,
+     "need": 4.5,
+     "fs": 10
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "m390",
+   "screen": "People",
+   "file": "m390-People.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.17,
+   "contrastFail": [
+    {
+     "txt": "State House",
+     "ratio": 1.17,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "State Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. House",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Former & candidates",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 5
+  },
+  {
+   "view": "m390",
+   "screen": "Elections",
+   "file": "m390-Elections.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 10,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.21,
+   "contrastFail": [
+    {
+     "txt": "Races, polls and the machine",
+     "ratio": 2.94,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Filing open",
+     "ratio": 2.76,
+     "need": 4.5,
+     "fs": 12
+    },
+    {
+     "txt": "Exploring another office",
+     "ratio": 2.22,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Withdraw from the race",
+     "ratio": 2.15,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Setting aside your filed cam",
+     "ratio": 1.21,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 5
+  },
+  {
+   "view": "m390",
+   "screen": "Chamber",
+   "file": "m390-Chamber.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [
+    {
+     "tw": 268,
+     "cw": 302,
+     "scrolls": false,
+     "sc": false
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 1.43,
+   "contrastFail": [
+    {
+     "txt": "State House ★",
+     "ratio": 1.43,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. House",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "m390",
+   "screen": "Drafting",
+   "file": "m390-Drafting.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.22,
+   "contrastFail": [
+    {
+     "txt": "Working draft",
+     "ratio": 2.13,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Bill title",
+     "ratio": 1.22,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "m390",
+   "screen": "Laws",
+   "file": "m390-Laws.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 8.46,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "m390",
+   "screen": "Executive",
+   "file": "m390-Executive.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 6.89,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "m390",
+   "screen": "Courts",
+   "file": "m390-Courts.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.46,
+   "contrastFail": [
+    {
+     "txt": "Federal courts",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "m390",
+   "screen": "Justice",
+   "file": "m390-Justice.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.41,
+   "contrastFail": [
+    {
+     "txt": "Your state",
+     "ratio": 3.41,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "m390",
+   "screen": "Nation",
+   "file": "m390-Nation.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.35,
+   "contrastFail": [
+    {
+     "txt": "Union",
+     "ratio": 1.35,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "States · Ohio selected at ho",
+     "ratio": 1.78,
+     "need": 4.5,
+     "fs": 12
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "m390",
+   "screen": "Economy",
+   "file": "m390-Economy.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.08,
+   "contrastFail": [
+    {
+     "txt": "The nation",
+     "ratio": 1.08,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "m390",
+   "screen": "Energy",
+   "file": "m390-Energy.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [
+    {
+     "tw": 293,
+     "cw": 302,
+     "scrolls": false,
+     "sc": true
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 3.46,
+   "contrastFail": [
+    {
+     "txt": "Your grid",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "m390",
+   "screen": "Press",
+   "file": "m390-Press.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 9,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.17,
+   "contrastFail": [
+    {
+     "txt": "Newspapers",
+     "ratio": 1.33,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "The Capitol Ledger",
+     "ratio": 1.17,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Commonwealth Herald",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "The Free Dispatch",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 4
+  },
+  {
+   "view": "m390",
+   "screen": "History",
+   "file": "m390-History.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 75,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.46,
+   "contrastFail": [
+    {
+     "txt": "Historical record",
+     "ratio": 3.8,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Your career",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "n320",
+   "screen": "Office",
+   "file": "n320-Office.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 9,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.23,
+   "contrastFail": [
+    {
+     "txt": "Close briefing",
+     "ratio": 3.23,
+     "need": 4.5,
+     "fs": 11
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "n320",
+   "screen": "Stories",
+   "file": "n320-Stories.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 9,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 6.73,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "n320",
+   "screen": "People",
+   "file": "n320-People.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.17,
+   "contrastFail": [
+    {
+     "txt": "State House",
+     "ratio": 1.17,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "State Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. House",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 4
+  },
+  {
+   "view": "n320",
+   "screen": "Elections",
+   "file": "n320-Elections.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 10,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 2.53,
+   "contrastFail": [
+    {
+     "txt": "Dana Whitfield for Ohio",
+     "ratio": 2.71,
+     "need": 3,
+     "fs": 25
+    },
+    {
+     "txt": "Races, polls and the machine",
+     "ratio": 2.53,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "n320",
+   "screen": "Chamber",
+   "file": "n320-Chamber.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [
+    {
+     "tw": 198,
+     "cw": 232,
+     "scrolls": false,
+     "sc": false
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 1.43,
+   "contrastFail": [
+    {
+     "txt": "State House ★",
+     "ratio": 1.43,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "State Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. House",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "U.S. Senate",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 4
+  },
+  {
+   "view": "n320",
+   "screen": "Drafting",
+   "file": "n320-Drafting.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.22,
+   "contrastFail": [
+    {
+     "txt": "Working draft",
+     "ratio": 2.13,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Bill title",
+     "ratio": 1.22,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "One provision per sentence. ",
+     "ratio": 1.23,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "n320",
+   "screen": "Laws",
+   "file": "n320-Laws.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 8.78,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "n320",
+   "screen": "Executive",
+   "file": "n320-Executive.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 5.88,
+   "contrastFail": [],
+   "contrastFailN": 0
+  },
+  {
+   "view": "n320",
+   "screen": "Courts",
+   "file": "n320-Courts.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.15,
+   "contrastFail": [
+    {
+     "txt": "Judicial record",
+     "ratio": 3.93,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Federal courts",
+     "ratio": 1.15,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 2
+  },
+  {
+   "view": "n320",
+   "screen": "Justice",
+   "file": "n320-Justice.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.08,
+   "contrastFail": [
+    {
+     "txt": "Your state",
+     "ratio": 1.08,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "n320",
+   "screen": "Nation",
+   "file": "n320-Nation.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.57,
+   "contrastFail": [
+    {
+     "txt": "States · Ohio selected at ho",
+     "ratio": 3.57,
+     "need": 4.5,
+     "fs": 12
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "n320",
+   "screen": "Economy",
+   "file": "n320-Economy.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.08,
+   "contrastFail": [
+    {
+     "txt": "The nation",
+     "ratio": 1.08,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 1
+  },
+  {
+   "view": "n320",
+   "screen": "Energy",
+   "file": "n320-Energy.png",
+   "errs": [],
+   "overflow": 66,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [
+    {
+     "tw": 293,
+     "cw": 232,
+     "scrolls": false,
+     "sc": true
+    }
+   ],
+   "obscured": [],
+   "contrastMin": 1.08,
+   "contrastFail": [
+    {
+     "txt": "Grid operations",
+     "ratio": 3.52,
+     "need": 4.5,
+     "fs": 11
+    },
+    {
+     "txt": "Infrastructure report",
+     "ratio": 3.89,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Your grid",
+     "ratio": 1.08,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 3
+  },
+  {
+   "view": "n320",
+   "screen": "Press",
+   "file": "n320-Press.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 9,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 1.17,
+   "contrastFail": [
+    {
+     "txt": "Newspapers",
+     "ratio": 1.33,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "The Capitol Ledger",
+     "ratio": 1.17,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Commonwealth Herald",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "The Free Dispatch",
+     "ratio": 4.16,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 4
+  },
+  {
+   "view": "n320",
+   "screen": "History",
+   "file": "n320-History.png",
+   "errs": [],
+   "overflow": 0,
+   "tiny": 6,
+   "barH": 109,
+   "tables": [],
+   "obscured": [],
+   "contrastMin": 3.46,
+   "contrastFail": [
+    {
+     "txt": "Historical record",
+     "ratio": 4.44,
+     "need": 4.5,
+     "fs": 14
+    },
+    {
+     "txt": "Your career",
+     "ratio": 3.46,
+     "need": 4.5,
+     "fs": 14
+    }
+   ],
+   "contrastFailN": 2
+  }
+ ]
+}
