@@ -22,3 +22,18 @@ Death is a retirement with `out.how="died"`: the person keeps their id and stays
 - A death is handled at the next election cycle (open-seat race), not by a special election.
 - Mean House tenure in idle worlds is about 12 years against about 8.5 in the real House: incumbents are slightly too safe over very long runs.
 - Remaining slow drift: mean unemployment rises by up to about 1.2 points between q0-200 and q400-800 in some worlds (state reserve hoarding by NPC states, the federal tax ratchet, the home-state public-sector squeeze). House price/income sits at its floor of 2. The people pool grows linearly (about 1.9 MB stored at q800, bounded under the 4.9 MB limit).
+
+## Elections audit: other states (tools/sim-elections.js)
+`node tools/sim-elections.js [quarters=160] [seeds=3]` snapshots every state's governor, legislature party and U.S. House delegation each quarter in idle worlds.
+
+| Measure | Before | After |
+|---|---|---|
+| Governor changes or re-elections outside the state's election year/quarter (2 worlds x 40 years) | 815 | 0 (resignation vacancies counted separately) |
+| Legislatures changing hands in a year with no election | 5 | 0 |
+| Governor party vs state lean (Spearman rho) | 0.36-0.41 | 0.35-0.61 |
+| Legislature control vs lean / U.S. House delegation vs lean | 0.73-0.77 / 0.78-0.88 | 0.66-0.81 / 0.70-0.89 |
+
+Defects corrected: (1) the other 49 governors ran a fixed 16-quarter clock (`gq`) that ignored `calendar.js`: New Hampshire and Vermont's two-year governors, the presidential-year states and the odd-year states (KY LA MS NJ VA) never voted in their real years. `govDue` in `story.js` now uses `govUpC` in the election quarter (careers created before the calendar keep the old clock). (2) A governor who resigned (`gz`) was sometimes "re-elected" at the next check; the lieutenant governor now takes over (`how:"resigned"`). (3) Other-state legislatures were evaluated every two years regardless of calendar; `alElecState` now evaluates a state when its lower house is on the ballot (every four years in AL LA MD MS ND, odd years in NJ VA).
+
+Real benchmarks (Ballotpedia, NCSL): about 36 governor races per even year plus 3-5 in odd years (the simulation: about 12.7 per year, 4-year average), chambers changing hands 2-8 per cycle (the simulation: 0.7-0.9 per year across 49 single-party legislatures, slightly low).
+Open: the abstract other-state legislature is one party with a margin, not two chambers; governors' correlation with state lean is lower than the legislature's (real governors do buck the lean, but rho 0.35 in one seed is at the low edge).

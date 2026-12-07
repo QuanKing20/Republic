@@ -123,8 +123,10 @@ function alAgenda(st,m,s){const A=alInit(),L=alLeg(st,1),sp=who(L.sp),div=L.p!=m
  rec("law",`${T.t} — ${POL[a][1]}`);alog("state",own&&pr.p!=m.p?`${me}: the ${T.t} ${sg}, ${Y}–${N-Y}; it ${T.x}.`:t,{w:(key=="crime"||ALT[key])&&s.pop>10?2:1,st,ids:own?[m.id,pr.id]:[m.id]});news(`${me}: ${T.t}`,t);chron(m,`Signed the ${T.t}`);if(own)chron(pr,`Carried the ${T.t}`);
  m.rec=m.rec||[];m.rec.push([a,side]);if(m.rec.length>12)m.rec.shift()}
 // legislatures are re-elected every two years and swing with the national mood, the governor's record and their own margin
-function alElecState(){const A=alInit(),q=G.n.q;if(q%8!=7)return;const pp=G.n.pp||"R";let flips=[];
- for(const st in G.S){if(st==G.home)continue;const L=alLeg(st,1),s=G.S[st],g=who((G.sx&&G.sx.gv||{})[st]),sup=(L.p==pp?1:-1)*G.n.mood-(g&&g.p==L.p?(g.ap-50)/80:0);
+// Each state's legislature is decided when its lower house is on the ballot (calendar.js: every two years in most states, every four in AL LA MD MS ND, odd years in NJ VA); careers
+// created before the calendar (no G.cal) keep the old rule of one evaluation every two years.
+function alElecState(){const A=alInit(),q=G.n.q,cal=calOn(),yr=2027+Math.floor(q/4);if(cal?q%4!=3:q%8!=7)return;const pp=G.n.pp||"R";let flips=[];
+ for(const st in G.S){if(st==G.home||cal&&!chUpC(st,"SH",yr))continue;const L=alLeg(st,1),s=G.S[st],g=who((G.sx&&G.sx.gv||{})[st]),sup=(L.p==pp?1:-1)*G.n.mood-(g&&g.p==L.p?(g.ap-50)/80:0);
   const pf=cl(.09-.09*sup-.28*L.m+(s.lean*(L.p=="D"?-1:1))/400,.01,.45);
   if(rnd()<pf){L.p=L.p=="D"?"R":"D";L.m=+(.05+.2*rnd()).toFixed(2);flips.push(st);const old=L.sp;L.sp=L.mn;L.mn=old;const sp=who(L.sp),mn=who(L.mn);
    if(sp){sp.now="Speaker of "+sn(st)+" legislature";chron(sp,"Became Speaker");}if(mn){mn.now="Minority leader of "+sn(st)+" legislature";chron(mn,"Lost the speakership");}

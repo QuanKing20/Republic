@@ -26,6 +26,8 @@ test("the real review path applies the judgment once and shows it in the record"
 });
 test("side effects come from the economy model, not a script: a big minimum wage cut hospitality jobs against other states, and a harmless law names nothing", () => {
   const run = prov => { const g = newGame("PA", "D", 7); g.run("G.cap=9;render=function(){}");
+    // stories are switched off: a company story ("Meridian Resorts closes its Pennsylvania operations") is a real hospitality shock and would be correctly reported as a side effect of nothing
+    g.run("sxTick=function(){}");
     g.run("for(let i=0;i<4;i++){tick(1);G.inbox=[]}");
     g.run(`(()=>{const s=G.S.PA,P=${prov};if(P.length)enact(s,{p:P,dl:0},"Law",G.n.q);G.snap.push({q:G.n.q,t:"Probe",iss:[],u:s.u,pov:s.pov,h:s.h,nu:G.n.u,id:999,gs:{},ie:indNow()})})()`);
     g.run("for(let i=0;i<8;i++){tick(1);G.inbox=[]}"); return JSON.parse(g.run("JSON.stringify(G.snap.find(x=>x.id==999).se||null)")); };

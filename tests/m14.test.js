@@ -37,7 +37,7 @@ test("M14 governors' approval is not inflated by passing laws", () => {
 
 test("M14 legislature leaders are persistent people who swap roles when control flips", () => {
   const g = newGame("OH", "D", 9); idle(g, 8);
-  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.S).find(x=>x!=G.home),L=alLeg(st,1),sp=L.sp,mn=L.mn;const p0=L.p;
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.S).find(x=>x!=G.home&&chUpC(x,'SH',2028)&&chUpC(x,'SH',2030)),L=alLeg(st,1),sp=L.sp,mn=L.mn;const p0=L.p;
    G.n.q=G.n.q-(G.n.q%8)+7;const L2=alLeg(st,1);let flipped=false;for(let i=0;i<400&&!flipped;i++){G.n.q+=8;const was=L2.p;alElecState();flipped=was!=L2.p&&L2.sp!=null}
    return{sp,mn,a:L2.sp,b:L2.mn,flipped,pa:who(sp).p,pb:who(mn).p,nowSp:who(L2.sp).p==L2.p}})())`));
   assert.ok(r.flipped, "a legislature eventually flips");
