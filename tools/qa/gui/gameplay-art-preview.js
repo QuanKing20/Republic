@@ -83,6 +83,9 @@ async function portraitProof(page,screenshot,selector){
     const portrait=header.getByRole("button",{name:"Open your own dossier",exact:true});
     assert.equal(await portrait.locator(".pt").count(),1);
     await portrait.locator("img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
+    const visiblePortrait=await portrait.locator("img.pt").evaluate(i=>{const r=i.getBoundingClientRect(),s=getComputedStyle(i);return {width:r.width,height:r.height,decoded:i.complete&&i.naturalWidth>0&&i.naturalHeight>0,visible:s.display!=="none"&&s.visibility==="visible"&&Number(s.opacity)>0,source:i.getAttribute("src")}});
+    assert.ok(visiblePortrait.decoded&&visiblePortrait.visible&&visiblePortrait.source?.startsWith("assets/portraits/"),"Required painted portrait is missing: "+JSON.stringify(visiblePortrait));
+    assert.ok(visiblePortrait.width>=(width>=1100?150:78)-1,"Legacy CSS shrank the Office portrait: "+JSON.stringify(visiblePortrait));
     assert.equal(await header.getByRole("heading",{level:1}).textContent(),"Jordan Ellis");
     const paint=header.locator("img.scene-paint"),paintCount=await paint.count();
     if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(paintCount,1,"missing painted scene");
@@ -99,7 +102,7 @@ async function portraitProof(page,screenshot,selector){
     if(paintCount)assert.equal(d.painted,d.sceneKey,"Office should paint the current role's scene");
     assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1&&d.bodyOverflow<=1,JSON.stringify(d));
     assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
-    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon});
+    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon,visiblePortrait});
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
    const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".office-head .scene-paint")&&!document.querySelector(".office-head svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");

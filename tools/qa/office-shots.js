@@ -14,7 +14,7 @@ const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
 
 // Pinned world seed and portrait index: every capture in this folder is the same
 // character, so before/after comparisons differ only in the code under review.
-const SEED = 21, PORTRAIT = -40;
+const SEED = 21, IDEOLOGY = -40; // Keep ideology separate from the explicit curated portrait identity.
 
 const ROLES = [
   { id: "citizen", label: "Private citizen (natural start)", mode: "citizen", setup: "", q: 4 },
@@ -58,6 +58,9 @@ async function measure(p) {
     });
     const broken = imgs.filter(i => !i.complete || !i.naturalWidth || !i.naturalHeight)
       .map(i => ({ src: (i.getAttribute("src") || "").split("/").pop(), complete: i.complete, w: i.naturalWidth }));
+    const portrait=document.querySelector(".office-head-portrait img.pt"), header=document.querySelector(".office-head"), scene=header?.querySelector("img.scene-paint");
+    const pr=portrait?.getBoundingClientRect(), ps=portrait&&getComputedStyle(portrait), pa=scene&&getComputedStyle(scene);
+    const paint={width:pr?.width||0,visible:!!(portrait?.complete&&portrait.naturalWidth&&pr?.width&&pr.height&&ps.display!=="none"&&ps.visibility==="visible"&&Number(ps.opacity)>0),source:portrait?.getAttribute("src")||null,scene:!!(scene?.complete&&scene.naturalWidth&&Number(pa.opacity)>0)};
     const bar = document.querySelector(".bar");
     const barTop = bar ? bar.getBoundingClientRect().top : null;
     const focusables = [...document.querySelectorAll("main.view button,main.view a,main.view input,main.view select")].filter(e => {
@@ -69,7 +72,8 @@ async function measure(p) {
       viewport: innerWidth + "x" + innerHeight,
       scrollWidth: document.documentElement.scrollWidth,
       overflowX: document.documentElement.scrollWidth > innerWidth + 1,
-      images: imgs.length, broken, underBar,
+      images: imgs.length, broken, underBar, paint,
+      firstActionBottom:document.querySelector(".office-career-action")?.getBoundingClientRect().bottom??null, barTop,
     };
   });
 }
@@ -83,34 +87,37 @@ async function measure(p) {
     p.on("pageerror", e => errors.push(role.id + ": " + e.message));
     await p.goto(url);
     await p.waitForTimeout(150);
-    const info = await p.evaluate(({ setup, mode, q, seed, portrait }) => {
-      newGame({ st: "OH", pt: "D", sd: seed, ix: portrait, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: mode === "citizen" ? "citizen" : mode === "organizer" ? "organizer" : "office" });
+    const info = await p.evaluate(({ setup, mode, q, seed, ideology }) => {
+      ST.pf=1; const pid=PFL[0]?.i; if(!pid)throw Error("Curated portrait catalog missing");
+      newGame({ st: "OH", pt: "D", sd: seed, ix: ideology, app:{...lkRand(seed,0),pid}, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: mode === "citizen" ? "citizen" : mode === "organizer" ? "organizer" : "office" });
       G.intro = 0; G.plat = ["edu", "hlt"]; G.foc = null;
       for (let i = 0; i < q; i++) tick(1);
       if (mode === "former") { G.off = -1; G.me.cit = 0; G.me.held = 1; syncSeat(); }
       try { eval(setup); } catch (e) { return { err: e.message }; }
       G.en = null; G.intro = 0; tab = "Office"; PRO = null; HLP = 0; MNU = 0; render();
-      return { off: G.off, role: OFFN(), name: G.me.nm, portrait: G.me.fx, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length };
-    }, { ...role, seed: SEED, portrait: PORTRAIT });
+      return { off: G.off, role: OFFN(), name: G.me.nm, portrait: G.me.app?.pid, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length };
+    }, { ...role, seed: SEED, ideology: IDEOLOGY });
     if (info.err) { errors.push(role.id + ": " + info.err); await p.close(); continue; }
     for (const [name, vp, ts] of VIEWS) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
       await settle(p);
       const m = await measure(p);
+      m.portraitDefect=!m.paint.visible||!m.paint.scene||!m.paint.source?.startsWith("assets/portraits/")||(ts===100&&m.paint.width<(vp.width>=1100?150:78)-1);
+      m.actionDefect=ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.barTop!==null&&m.firstActionBottom>m.barTop+1;
       await p.screenshot({ path: path.join(OUT, `${role.id}-${name}.png`) });
       if (name === "desktop") await p.screenshot({ path: path.join(OUT, `${role.id}-desktop-full.png`), fullPage: true });
-      captures.push({ role: role.id, view: name, ...m });
-      const bad = m.overflowX || m.broken.length || m.underBar;
+      captures.push({ role: role.id, view: name, portraitId: info.portrait, ...m });
+      const bad = m.overflowX || m.broken.length || m.underBar || m.portraitDefect || m.actionDefect;
       if (bad) console.log("DEFECT", role.id, name, JSON.stringify(m));
     }
     await p.evaluate(() => stSet("ts", 100, 1));
     console.log(role.id.padEnd(10), JSON.stringify(info));
     await p.close();
   }
-  const report = { tag: TAG, seed: SEED, portrait: PORTRAIT, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
+  const report = { tag: TAG, seed: SEED, ideology: IDEOLOGY, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
   fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
-  const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar);
+  const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar || c.portraitDefect || c.actionDefect);
   console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
   await b.close();
   if (defs.length || errors.length) process.exitCode = 1;
