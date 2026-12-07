@@ -40,6 +40,7 @@ function plan(n, { dir = TESTS, timesFile = TIMES } = {}) {
 }
 const fmt = s => s.toFixed(1).padStart(7) + " s";
 
+if (require.main === module) { // importing the planner (run-shard.js, tests) must not run a command
 if (cmd === "files") {
   const n = +opt.of || 4, k = +opt.shard; if (!(k >= 1 && k <= n)) { console.error("usage: shard.js files --shard=K --of=N"); process.exit(2); }
   const p = plan(n); const mine = p.shards.find(s => s.index === k); console.log(mine.files.map(f => "tests/" + f).join("\n"));
@@ -69,4 +70,5 @@ if (cmd === "files") {
   const times = readTimes(); times.files = times.files || {}; for (const [f, s] of Object.entries(per)) times.files[f] = +s.toFixed(1); times._meta = { ...times._meta, measured: new Date().toISOString().slice(0, 10), how: "ingest of GitHub Actions shard logs (hosted runner, summed per-test durations)" };
   fs.writeFileSync(TIMES, JSON.stringify(times, null, 1) + "\n"); console.log(`${tot} top-level tests, ${un} not matched to a file, ${Object.keys(per).length} files recorded`);
 } else { console.error("commands: files | plan | verify | measure | ingest"); process.exit(2); }
+}
 module.exports = { plan, pack, costs, listFiles };
