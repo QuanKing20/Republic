@@ -1,0 +1,128 @@
+// Office screen capture: every role at the owner's required sizes, with a pinned
+// seed and portrait identity. Controlled scenarios are labelled. The report records
+// measurable defects (page errors, undecoded images, horizontal overflow, fixed-bar
+// obstruction) rather than only saving pictures.
+// Usage: node tools/qa/office-shots.js --tag=before [--only=legislator]
+const { chromium } = require("playwright");
+const path = require("path"), fs = require("fs");
+const ROOT = path.join(__dirname, "..", "..");
+const TAG = (process.argv.find(a => a.startsWith("--tag=")) || "--tag=before").split("=")[1];
+const ONLY = (process.argv.find(a => a.startsWith("--only=")) || "").split("=")[1] || "";
+const OUT = path.join(ROOT, "qa", "screenshots", "office", TAG);
+fs.mkdirSync(OUT, { recursive: true });
+const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
+
+// Pinned world seed and portrait index: every capture in this folder is the same
+// character, so before/after comparisons differ only in the code under review.
+const SEED = 21, IDEOLOGY = -40; // Keep ideology separate from the explicit curated portrait identity.
+
+const ROLES = [
+  { id: "citizen", label: "Private citizen (natural start)", mode: "citizen", setup: "", q: 4 },
+  { id: "organizer", label: "Community organizer (natural start)", mode: "organizer", setup: "", q: 6 },
+  { id: "legislator", label: "State representative (natural start)", mode: "office", setup: "", q: 5 },
+  { id: "senator", label: "State senator", mode: "office", setup: "G.off=3;syncSeat()", q: 7 },
+  { id: "governor", label: "Governor (controlled scenario)", mode: "office", setup: "G.off=1;syncSeat();setExec('gov',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
+  { id: "president", label: "President (controlled scenario)", mode: "office", setup: "G.off=2;syncSeat();setExec('pres',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 13 },
+  { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
+];
+
+const DESKTOP_ONLY=process.argv.includes("--desktop-only");
+const VIEWS = [
+  ["desktop", { width: 1440, height: 900 }, 100],
+  ["wide-1920", { width: 1920, height: 1080 }, 100],
+  ["wide-2560", { width: 2560, height: 1440 }, 100],
+  ["mobile", { width: 390, height: 844 }, 100],
+  ["small-320", { width: 320, height: 844 }, 100],
+  ["text140", { width: 1440, height: 900 }, 140],
+  ["text200", { width: 1440, height: 900 }, 200],
+];
+
+// Wait for fonts and for every visible image to have decoded pixels. A path that
+// exists but never paints is exactly the defect this check exists to catch.
+async function settle(p) {
+  await p.evaluate(async () => {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const imgs = [...document.images].filter(i => {
+      const r = i.getBoundingClientRect(), s = getComputedStyle(i);
+      return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+    });
+    await Promise.all(imgs.map(i => (i.decode ? i.decode().catch(() => {}) : Promise.resolve())));
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
+  await p.waitForTimeout(80);
+}
+async function measure(p) {
+  return p.evaluate(() => {
+    const imgs = [...document.images].filter(i => {
+      const r = i.getBoundingClientRect(), s = getComputedStyle(i);
+      return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+    });
+    const broken = imgs.filter(i => !i.complete || !i.naturalWidth || !i.naturalHeight)
+      .map(i => ({ src: (i.getAttribute("src") || "").split("/").pop(), complete: i.complete, w: i.naturalWidth }));
+    const portrait=document.querySelector(".office-head-portrait img.pt"), header=document.querySelector(".office-head"), scene=header?.querySelector("img.scene-paint");
+    const pr=portrait?.getBoundingClientRect(), ps=portrait&&getComputedStyle(portrait), pa=scene&&getComputedStyle(scene);
+    const paint={width:pr?.width||0,visible:!!(portrait?.complete&&portrait.naturalWidth&&pr?.width&&pr.height&&ps.display!=="none"&&ps.visibility==="visible"&&Number(ps.opacity)>0),source:portrait?.getAttribute("src")||null,scene:!!(scene?.complete&&scene.naturalWidth&&Number(pa.opacity)>0)};
+    const bar = document.querySelector("#bar.cmd");
+    const barTop = bar ? bar.getBoundingClientRect().top : null;
+    const focusables = [...document.querySelectorAll("main.view button,main.view a,main.view input,main.view select")].filter(e => {
+      const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+      return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+    });
+    // Content below the fold is legitimate; only the initially focused control must not be obscured.
+    const active=document.activeElement, ar=active?.getBoundingClientRect();
+    const underBar=barTop!==null&&focusables.includes(active)&&ar.top<innerHeight&&ar.bottom>barTop+1?1:0;
+    const overflowNodes=[...document.querySelectorAll("main.view *, .dossier-ribbon *")].map(e=>({e,r:e.getBoundingClientRect()})).filter(({r})=>r.width>1&&r.right>innerWidth+1).sort((a,b)=>b.r.right-a.r.right).slice(0,12).map(({e,r})=>({tag:e.tagName,cls:typeof e.className==="string"?e.className:"svg",right:Math.round(r.right),width:Math.round(r.width)}));
+    return {
+      viewport: innerWidth + "x" + innerHeight,
+      scrollWidth: document.documentElement.scrollWidth,
+      overflowX: document.documentElement.scrollWidth > innerWidth + 1,
+      images: imgs.length, broken, underBar, paint, overflowNodes,
+      firstActionBottom:document.querySelector(".office-career-action")?.getBoundingClientRect().bottom??null, barTop,
+    };
+  });
+}
+
+(async () => {
+  const b = await chromium.launch();
+  const errors = [], captures = [];
+  for (const role of ROLES) {
+    if (ONLY && role.id !== ONLY) continue;
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    p.on("pageerror", e => errors.push(role.id + ": " + e.message));
+    await p.goto(url);
+    await p.waitForTimeout(150);
+    const info = await p.evaluate(({ setup, mode, q, seed, ideology }) => {
+      ST.pf=1; const pid=PFL[0]?.i; if(!pid)throw Error("Curated portrait catalog missing");
+      newGame({ st: "OH", pt: "D", sd: seed, ix: ideology, app:{...lkRand(seed,0),pid}, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: mode === "citizen" ? "citizen" : mode === "organizer" ? "organizer" : "office" });
+      G.intro = 0; G.plat = ["edu", "hlt"]; G.foc = null;
+      for (let i = 0; i < q; i++) tick(1);
+      if (mode === "former") { G.off = -1; G.me.cit = 0; G.me.held = 1; syncSeat(); }
+      try { eval(setup); } catch (e) { return { err: e.message }; }
+      G.en = null; G.intro = 0; tab = "Office"; PRO = null; HLP = 0; MNU = 0; render();
+      return { off: G.off, role: OFFN(), name: G.me.nm, portrait: G.me.app?.pid, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length };
+    }, { ...role, seed: SEED, ideology: IDEOLOGY });
+    if (info.err) { errors.push(role.id + ": " + info.err); await p.close(); continue; }
+    for (const [name, vp, ts] of VIEWS.filter(([name])=>!DESKTOP_ONLY||!["mobile","small-320"].includes(name))) {
+      await p.setViewportSize(vp);
+      await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
+      await settle(p);
+      const m = await measure(p);
+      m.portraitDefect=!m.paint.visible||!m.paint.scene||!m.paint.source?.startsWith("assets/portraits/")||(ts===100&&m.paint.width<(vp.width>=1100?150:78)-1);
+      m.actionDefect=m.barTop===null||(ts===100&&vp.width===390&&["citizen","organizer"].includes(role.id)&&m.firstActionBottom!==null&&m.firstActionBottom>m.barTop+1);
+      await p.screenshot({ path: path.join(OUT, `${role.id}-${name}.png`) });
+      if (name === "desktop") await p.screenshot({ path: path.join(OUT, `${role.id}-desktop-full.png`), fullPage: true });
+      captures.push({ role: role.id, view: name, portraitId: info.portrait, ...m });
+      const bad = m.overflowX || m.broken.length || m.underBar || m.portraitDefect || m.actionDefect;
+      if (bad) console.log("DEFECT", role.id, name, JSON.stringify(m));
+    }
+    await p.evaluate(() => stSet("ts", 100, 1));
+    console.log(role.id.padEnd(10), JSON.stringify(info));
+    await p.close();
+  }
+  const report = { scope: DESKTOP_ONLY?"desktop-only":"all-viewports", deferred: DESKTOP_ONLY?["mobile","small-320"]:[], tag: TAG, seed: SEED, ideology: IDEOLOGY, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
+  fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
+  const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar || c.portraitDefect || c.actionDefect);
+  console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
+  await b.close();
+  if (defs.length || errors.length) process.exitCode = 1;
+})();

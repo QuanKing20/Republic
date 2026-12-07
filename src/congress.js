@@ -181,7 +181,8 @@ function dischargeStep(){const M=members("USH");if(!M.length)return;const need=M
 // ---- floor
 function schedule(ch){const cal=G.bills.filter(b=>b.st=="calendar"&&b.ch==ch);if(!cal.length)return;const ld=G.ld[ch],L=who(ld.lead),M=members(ch),maj=M.filter(m=>m.p==ld.maj),out=[];
  for(const b of cal){const bb=bv(b,b.ver[ch]||b.p),all=M.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,M.length),ym=maj.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,maj.length),lv=L.P?vote(G.me,bb):vote(L,bb);
-  const disch=G.act["d"+b.id]&&all>=.5||!!b.disch,a=L.P?G.act["f"+b.id]:undefined;
+  // Model a majority-backed calendar call-up outside the U.S. House; its separate petition still requires signatures.
+  const disch=G.act["d"+b.id]&&all>=.5||!!b.disch||(ch!="USH"&&b.cal>=6&&all>=.6),a=L.P?G.act["f"+b.id]:undefined;
   // A broadly supported bill is not "abandoned" because its sponsor took a quarter off: the leader's urgency test applies only
   // while the count is genuinely uncertain. (A bill reported 32-1 by committee then waited out on the calendar under the older rule.)
   // Momentum fades each quarter, but the fact that the sponsor has pressed the bill does not: a bill that was worked once must not
@@ -218,7 +219,7 @@ function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sch
     if(b.cf>=3)kill(b,ch,`Abandoned after ${b.cf} failed cloture votes; the minority could block with 41 votes.`);return}}}
  relUpdate(r.M,b,r.yes);
  if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?" The Vice President voted Nay on the tie.":quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
- log(b,ch,"passage",`Passed the ${CHN[ch]}${isFedCh(ch)?"":" on third reading"}${path=="susp"?" under suspension of the rules (40 minutes of debate, no amendments, two thirds needed)":path=="rule"?" under a special rule from the Rules Committee":""}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?" Brought up by discharge petition.":""}`);afterPass(b,ch,V)}
+ log(b,ch,"passage",`Passed the ${CHN[ch]}${isFedCh(ch)?"":" on third reading"}${path=="susp"?" under suspension of the rules (40 minutes of debate, no amendments, two thirds needed)":path=="rule"?" under a special rule from the Rules Committee":""}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?(ch=="USH"?" Brought up by discharge petition.":" Brought up over the leadership’s objection."):""}`);afterPass(b,ch,V)}
 function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
  if(ch==b.org&&o&&members(o).length){b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);
   // a companion bill with identical provisions already waiting in that chamber is set aside: the chamber takes up the bill the other chamber passed

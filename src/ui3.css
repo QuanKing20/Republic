@@ -908,5 +908,382 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .draft-toolbar-caption{font-size:12px;color:#c3d0db}.draft-toolbar .draft-workspace-state{padding:4px 7px}
 @media(max-width:480px){.constituency-record .row.n{grid-template-columns:minmax(0,1fr);gap:3px}}
 
+
+
+
+/* Player-directed interface clarity preview, 2026-12-06.
+   Neutral reading surfaces; semantic controls; workspace accents are orientation,
+   not party affiliation. Keep game mechanics, layout breakpoints and art intact. */
+:root {
+  --clarity-canvas:#111317;
+  --clarity-rail:#0c0e12;
+  --clarity-card:#24272d;
+  --clarity-inset:#191b20;
+  --clarity-edge:#515963;
+  --clarity-text:#f4f5f7;
+  --clarity-muted:#c0c7d0;
+  --clarity-control:#39434e;
+  --clarity-action:#c8d2df;
+  --clarity-action-ink:#1b2634;
+  --clarity-control-hover:#485565;
+  --clarity-control-edge:#9aabbf;
+  --clarity-focus:#f5dd97;
+  --clarity-primary:#f0cb78;
+  --clarity-primary-ink:#211a10;
+}
+body{background:var(--clarity-canvas)}
+body:before{background:none}
+.shell{
+  --bg:var(--clarity-canvas);--rail:var(--clarity-rail);
+  --pan:var(--clarity-card);--pan2:#30343b;--ln:var(--clarity-edge);
+  --tx:var(--clarity-text);--mut:var(--clarity-muted);
+  --br:#d9bd87;--br2:#f0cb78;
+  color:var(--clarity-text)
+}
+.shell .rail{background:var(--clarity-rail);border-right-color:#414852}
+.shell .brand{border-bottom-color:#414852}
+.shell .rail .nv{background:none;color:#c4cbd4;box-shadow:none;border-left-color:transparent}
+.shell .rail .nv:hover:not(.on){background:#282d34;color:#fff}
+.shell .rail .nv.on{background:#343d49;color:#f4f5f7;border-left-color:#f0cb78;box-shadow:inset 0 0 0 1px #8190a2;font-weight:700}
+.shell .rail .nv.on .ic{color:#f0cb78}
+.shell .top.dossier-ribbon{background:#191c22;border-bottom:1px solid #59606a;box-shadow:0 4px 16px #0005}
+.shell .dossier-metric{border-left-color:#545c65;box-shadow:none}
+.shell .dossier-label{color:#bbc5d0}
+.shell .dossier-value{color:#fff}
+.shell .dossier-detail{color:#c1c7ce}
+.shell .cmd{background:#101217;border-top:1px solid #606974}
+.shell .cmd .when{color:#f2f3f5}
+.shell .cmd .nx{color:#c2c9d0}
+.shell .cmd button.big:not(:disabled){background:var(--clarity-primary);color:var(--clarity-primary-ink);border-color:#ffe3a0;box-shadow:0 3px 8px #0006;font-weight:750}
+.shell .cmd button.big:not(:disabled):hover{background:#ffe3a0;filter:none}
+.shell .view{--workspace-accent:#d4b68a}
+.shell .view[data-screen="Office"]{--workspace-accent:#c9b8ef}
+.shell .view[data-screen="People"],.shell .view[data-screen="Stories"]{--workspace-accent:#e4b5be}
+.shell .view[data-screen="Elections"],.shell .view[data-screen="Campaign"]{--workspace-accent:#b8cfdf}
+.shell .view[data-screen="State"],.shell .view[data-screen="Economy"],.shell .view[data-screen="Energy"]{--workspace-accent:#b4d7a3}
+.shell .view[data-screen="Legislature"],.shell .view[data-screen="Draft"],.shell .view[data-screen="Laws"]{--workspace-accent:#bfc8f5}
+.shell .view[data-screen="Executive"],.shell .view[data-screen="Courts"],.shell .view[data-screen="Justice"]{--workspace-accent:#e4c597}
+.shell .view[data-screen="News"],.shell .view[data-screen="History"]{--workspace-accent:#c9cdd4}
+/* Ordinary information cards are deliberately not styled as buttons.
+   Keep purpose-built career briefs, policy outcome cards and artwork intact. */
+.shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome){
+  background:var(--clarity-card);border:1px solid #515963;
+  box-shadow:0 3px 10px #0003;border-radius:8px
+}
+.shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome)>h3,
+.shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome)>.ch{
+  color:var(--workspace-accent);font-weight:750;line-height:1.35;
+  letter-spacing:.075em;padding-bottom:9px;border-bottom:1px solid #4b515a
+}
+.shell .view .c .m,.shell .view .c small.m{color:var(--clarity-muted)}
+/* Neutral secondary action buttons, with readable borders even before hover.
+   Scope away from party colors, navigation, inline links and special states. */
+.shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv),
+.shell .cmd button.s:not(:disabled):not(.on),
+.shell button.s.dossier-guide:not(:disabled){
+  color:#f4f5f7;background:var(--clarity-control);
+  border:1px solid var(--clarity-control-edge);
+  box-shadow:0 2px 3px #0005;font-weight:650;cursor:pointer
+}
+.shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):hover,
+.shell .cmd button.s:not(:disabled):not(.on):hover,
+.shell button.s.dossier-guide:not(:disabled):hover{
+  background:var(--clarity-control-hover);color:#fff;border-color:#e0e6ee;filter:none;box-shadow:0 3px 6px #0007
+}
+.shell .view button.s:not(:disabled):active{box-shadow:inset 0 2px 4px #0007}
+.shell .view button.lnk:not(:disabled){color:#cad8eb;text-decoration:underline;text-underline-offset:3px}
+.shell .view button:disabled{background:#272a30!important;color:#a9afb9!important;border-color:#60646a!important;box-shadow:none!important;cursor:not-allowed}
+.shell .view button.s.on:not(:disabled),.shell .view .subnav button.on:not(:disabled){background:#f0cb78;color:#211a10;border-color:#ffe3a0;box-shadow:inset 0 -3px #8d6a24;font-weight:750}
+.shell .view select{background-color:#303740;border-color:#929ca8;color:#f4f5f7}
+.shell .view input:not([type=range]):not([type=checkbox]):not([type=radio]),.shell .view textarea{border-color:#818b97}
+.shell .view .phase{background:#191c21;border-color:#626b75}
+.shell .view .phase span{background:#292d34;color:#cbd2db;border-right-color:#626b75}
+.shell .view .phase span.on{background:#424c5c;color:#f4f5f7;box-shadow:inset 0 -3px #f0cb78;font-weight:750}
+.shell .view .phase span.dn{color:#b4dfae}
+.shell .view .career-brief{border:1px solid #77717a;background:#24272d;box-shadow:0 5px 16px #0004}
+.shell .view .career-brief-head{background:#34313a;border-bottom:1px solid #716875}
+.shell .view .career-brief-head h3{color:#f3f5f8}
+.shell .view .career-brief-head .command-kicker{color:#e5cda4}
+.shell .view .career-brief-head p{color:#d9d6dc}
+.shell .view .career-brief-stat b{color:#f3f5f8}
+.shell .view .career-brief-stat small{color:#d9d6dc}
+.shell .view .career-task{border-bottom-color:#515963}
+.shell .view .career-task b{color:#f4f5f7}
+.shell .view .career-task small{color:#c0c7d0}
+.shell .view .career-task button{min-height:40px}
+.shell .view .atlas-map{background:#11181b;border-color:#75838b;box-shadow:none}
+.shell .view .atlas-water{fill:#11181b}
+.shell .view .atlas-map .st{stroke:#182022}
+.shell .view .atlas-outline.selected{stroke:#fff2bb}
+.shell .view .atlas-key{color:#e0e6eb}
+.shell .view .chart .ax{fill:#d1d8e0}
+.shell .view .chart .gl{stroke:#8f9aa5;stroke-opacity:.35}
+.shell .view .viz-chart{background:#191b20;border-radius:5px}
+.shell .view .viz-current b{color:#fff}
+.shell .view .viz-current small{color:#c7ced7}
+/* Preserve the established focus geometry and the original mobile breakpoints. */
+.shell button:focus-visible,.shell a:focus-visible,.shell select:focus-visible,.shell input:focus-visible,.shell textarea:focus-visible{outline:2px solid var(--clarity-focus)!important;outline-offset:3px!important}
+@media(max-width:600px){
+  .shell .view .career-task button{min-height:44px}
+  .shell .view .career-task>div{min-width:0;overflow-wrap:anywhere}
+}
+
+/* Review feedback: action hierarchy, not a uniform colored button wall.
+   Campaign action tiles are compact, consistent and visually separate from prose.
+   Review/inspection remains an outlined utility rather than a commitment. */
+.shell .view .career-tasks{gap:10px;padding:12px 14px 14px}
+.shell .view .career-task{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:10px;background:#303640;border:1px solid #626c79;border-radius:7px;padding:12px;min-width:0}
+.shell .view .career-task>div{min-width:0}
+.shell .view .career-task b{font-size:14px;line-height:1.35}
+.shell .view .career-task small{line-height:1.5}
+.shell .view .career-task button.s{max-width:none;width:100%;min-height:40px;white-space:normal;line-height:1.3}
+.shell .view .career-task button.s[data-action-kind="commit"]:not(:disabled){background:var(--clarity-action);color:var(--clarity-action-ink);border-color:#e0e6ee;box-shadow:0 2px 0 #12171d;font-weight:700}
+.shell .view .career-task button.s[data-action-kind="commit"]:not(:disabled):hover{background:#e0e6ee;color:var(--clarity-action-ink);border-color:#fff}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled){background:#303640;color:#f4f5f7;border:1px solid #b8c7d8;box-shadow:none}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled):hover{background:#485565;color:#fff;border-color:#e0e6ee}
+@media(max-width:760px){.shell .view .career-tasks{grid-template-columns:minmax(0,1fr)}.shell .view .career-task{padding:11px}.shell .view .career-task button.s{min-height:44px}}
+
+/* Editorial hierarchy: use scale, alignment and grouping before additional color.
+   Nation (State internally) deliberately distinguishes data from selectable metrics. */
+.shell .view{--clarity-label-size:calc(12px * var(--ts));--clarity-copy-size:calc(14px * var(--ts))}
+.shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome)>h3,
+.shell .view[data-screen] .c:not(.career-brief):not(.policy-outcome)>.ch{
+  font-size:var(--clarity-label-size);letter-spacing:.065em;
+  line-height:1.4;flex-wrap:wrap
+}
+.shell .view .career-task b{font-size:calc(15px * var(--ts));line-height:1.4}
+.shell .view .career-task small{font-size:calc(13px * var(--ts));line-height:1.5}
+.shell .view .career-task button.s{font-size:calc(13px * var(--ts));font-weight:650}
+.shell .view .career-brief-head p{font-size:var(--clarity-copy-size);line-height:1.55}
+.shell .view .career-brief-stat b{font-variant-numeric:tabular-nums}
+.shell .rail .ng{color:#b3a99b;letter-spacing:.09em;font-size:10.5px}
+.shell .rail .nv{line-height:1.35}
+.shell .rail .nv[aria-current="page"]{border-left-width:4px}
+.shell .dossier-label{letter-spacing:.035em;color:#c2c9d0}
+.shell .dossier-value{font-family:var(--sans);font-weight:700;letter-spacing:-.025em}
+.shell .dossier-metric.dossier-slots{background:#30323a;border-left:2px solid #c4a872}
+.shell .dossier-slot-track i.on{background:#e0bf7b}
+.shell .dossier-slot-track i:not(.on){background:#606571}
+.shell .dossier-metric.dossier-funds .dossier-value{color:#f0dfbc}
+.shell .view[data-screen="State"] .nation-atlas{border-top:3px solid #b4d7a3}
+.shell .view[data-screen="State"] .nation-atlas h3{align-items:center;gap:8px}
+.shell .view[data-screen="State"] .nation-atlas h3 select{max-width:100%;min-width:0}
+.shell .view[data-screen="State"] .nation-trend{border-top:3px solid #9db3cd}
+.shell .view[data-screen="State"] .nation-state-values{gap:0 12px}
+.shell .view[data-screen="State"] .nation-state-values>div{padding:10px 2px;border-bottom:1px solid #50555d;min-width:0;overflow-wrap:anywhere}
+.shell .view[data-screen="State"] .nation-state-values small{font-size:var(--clarity-label-size)}
+.shell .view[data-screen="State"] .nation-state-values b{font:650 calc(19px * var(--ts))/1.4 var(--sans);font-variant-numeric:tabular-nums;color:#f4f5f7}
+.shell .view[data-screen="State"] .nation-metric-help{margin:0 0 12px;font-size:calc(13px * var(--ts));line-height:1.5}
+.shell .view[data-screen="State"] .nation-metric-grid{gap:10px}
+.shell .view[data-screen="State"] .nation-metric-grid button.k{
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;
+  text-align:left;min-width:0;padding:12px;
+  background:#353c46;color:#f4f5f7;border:1px solid #9aabbf;
+  box-shadow:none;border-radius:6px;overflow-wrap:anywhere
+}
+.shell .view[data-screen="State"] .nation-metric-grid button.k small{color:#e0e6ee;font-size:var(--clarity-label-size)}
+.shell .view[data-screen="State"] .nation-metric-grid button.k b{font:650 calc(20px * var(--ts))/1.3 var(--sans);font-variant-numeric:tabular-nums}
+.shell .view[data-screen="State"] .nation-metric-grid button.k:hover{background:#485565;border-color:#e0e6ee;filter:none}
+.shell .view[data-screen="State"] .nation-metric-grid button.k[aria-pressed="true"]{
+  background:#3d493f;color:#f4f5f7;border:2px solid #b4d7a3;
+  padding:11px;box-shadow:inset 0 -3px #b4d7a3
+}
+.shell .view[data-screen="State"] .nation-metric-grid button.k[aria-pressed="true"] small{color:#e4f0e1}
+.shell .view[data-screen="State"] .nation-metric-indicator{
+  display:block;margin-top:auto;padding-top:6px;border-top:1px solid #737e8b;
+  color:#e0e6ee;font:650 calc(11px * var(--ts))/1.4 var(--sans)
+}
+.shell .view[data-screen="State"] .nation-metric-grid button.k[aria-pressed="true"] .nation-metric-indicator{color:#d6efc8;border-color:#91aa86}
+.shell .view[data-screen="State"] .nation-metric-grid button.k svg{max-width:100%;height:auto}
+@media(max-width:480px){
+  .shell .view[data-screen="State"] .nation-metric-grid{grid-template-columns:minmax(0,1fr)!important}
+  .shell .view[data-screen="State"] .nation-atlas h3 select{margin-left:0!important;flex:1 1 100%}
+}
+
+/* Consolidated interaction language: status is not a button, an inspection is
+   not a commitment, and a navigation destination has visible feedback. */
+.shell .view .career-task button.s[data-action-kind="inspect"]{font-weight:650}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled){background:#303640;border-color:#b8c7d8;color:#f4f5f7}
+.shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled):hover{background:#485565;border-color:#e0e6ee}
+.shell .view #campaign,.shell .view #exec-decisions,.shell .view #exec-program,.shell .view #exec-cabinet{scroll-margin-top:clamp(16px,3vh,32px)}
+.shell .view .workspace-destination{outline:2px solid #e5cda4;outline-offset:3px}
+.shell .view .workspace-destination h3:focus,.shell .view .workspace-destination h2:focus{outline:2px solid #e5cda4;outline-offset:3px}
+.shell .view .career-task small{color:#d1d6df}
+.shell .view .career-task{background:#2b3038}
+.shell .view .career-brief-head{background:#302e35}
+.shell .view .c>h3>small{color:#c0c7d0;font-weight:500;text-transform:none;letter-spacing:0}
+.shell .view .phase span.on small{color:#f4f5f7;opacity:1}
+
+/* Office command centre (interface sprint): one header, one decision desk,
+   role-appropriate duties, and a quieter rail. Scoped to the Office screen. */
+/* Keep the scene exposed on the right and a readable identity on the left. */
+.shell .view[data-screen="Office"] .office-head{
+ position:relative;isolation:isolate;overflow:hidden;display:grid;
+ grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(16px,2vw,30px);
+ min-height:244px;padding:24px;margin:0 0 18px;border:1px solid #766445;border-radius:8px;
+ background:linear-gradient(110deg,#14202b,#293039);box-shadow:0 10px 24px #0006
+}
+.office-head[data-office="-1"]{--office-accent:#d9bd90;--office-art-position:68% 52%}
+.office-head[data-office="1"]{--office-accent:#dcb891;--office-art-position:72% 49%}
+.office-head[data-office="2"]{--office-accent:#edcd8b;--office-art-position:76% 51%}
+.office-head>.scene-paint{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ object-position:var(--office-art-position,72% 50%);z-index:-2;opacity:0;pointer-events:none
+}
+.office-head>.scene-paint.is-ready{opacity:1}
+.office-head.has-art::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#0e151ee8 0%,#0e151ed9 32%,#0e151eb5 49%,#0e151e24 76%,#0e151e0d)
+}
+.shell .view[data-screen="Office"] .office-head-portrait{background:none;border:0;padding:0;cursor:pointer;line-height:0}
+.shell .view[data-screen="Office"] .office-head-portrait .pt{
+ width:clamp(118px,12vw,170px);height:auto;aspect-ratio:5/6;object-fit:cover;object-position:center 25%;
+ display:block;border:1px solid #aa8c59;border-radius:5px;box-shadow:0 6px 20px #0009
+}
+.office-head-id{min-width:0;max-width:46ch}
+.office-head-id .command-kicker{color:var(--office-accent,#dec59b)}
+.shell .view[data-screen="Office"] .office-head h1{
+ font:600 calc(clamp(32px,3vw,46px)*var(--ts))/1.03 var(--serif);margin:5px 0 8px;
+ color:#f4e9d4;letter-spacing:-.018em;text-transform:none;overflow-wrap:anywhere
+}
+.shell .view[data-screen="Office"] .office-head-role{margin:0;color:#f0e8da;font-size:calc(15px*var(--ts));display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.shell .view[data-screen="Office"] .office-head-party{color:#d5dce3;font-size:calc(12px*var(--ts))}
+.shell .view[data-screen="Office"] .office-head-line{margin:9px 0 0;color:#d2dbe3;font-size:calc(13px*var(--ts));line-height:1.5;max-width:44ch}
+.shell .view[data-screen="Office"] .office-front{grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:16px}
+.shell .view[data-screen="Office"] .office-main,.shell .view[data-screen="Office"] .office-rail{display:grid;gap:14px;align-content:start;min-width:0}
+.shell .view[data-screen="Office"] .office-sec-head{display:flex;align-items:center;gap:12px;margin:0 0 6px;flex-wrap:wrap}
+.shell .view[data-screen="Office"] .office-sec-head h2{font:600 calc(22px*var(--ts))/1.2 var(--serif);margin:0;letter-spacing:0;text-transform:none;color:#f1e6d0}
+.shell .view[data-screen="Office"] .office-sec-head h3{font:600 calc(15px*var(--ts))/1.2 var(--sans);margin:0;letter-spacing:.02em;text-transform:none;color:#e7edf3}
+.shell .view[data-screen="Office"] .office-sec-head>button,.shell .view[data-screen="Office"] .office-sec-head>.s{margin-left:auto}
+.shell .view[data-screen="Office"] .office-count{font:600 calc(20px*var(--ts))/1 var(--serif);color:#f0d6a0;border:1px solid #806c45;border-radius:20px;padding:4px 12px;background:#241f18}
+.shell .view[data-screen="Office"] .office-desk-note{margin-left:auto;color:#95a3b1;font-size:calc(12px*var(--ts))}
+.shell .view[data-screen="Office"] .office-desk .it{background:#182430;border:1px solid #33404d;border-left-width:4px;border-radius:5px;margin:8px 0;padding:12px 14px}
+.shell .view[data-screen="Office"] .office-desk .it b{font:600 calc(16px*var(--ts))/1.35 var(--serif);color:#f2e7d2}
+.shell .view[data-screen="Office"] .office-desk .it p{color:#b6c3d0;font-size:calc(13px*var(--ts));line-height:1.5}
+.shell .view[data-screen="Office"] .office-desk .it .why{color:#9dacba;font-size:calc(12.5px*var(--ts))}
+.shell .view[data-screen="Office"] .office-desk .it .why b{color:#dcc08a;font-size:inherit}
+.shell .view[data-screen="Office"] .office-desk .it .tag{color:#d7b87e}
+.shell .view[data-screen="Office"] .office-desk .it .m{color:#94a2b0}
+.shell .view[data-screen="Office"] .office-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:11px 0;border-top:1px solid #2a3642}
+.shell .view[data-screen="Office"] .office-row:first-of-type{border-top:0}
+.shell .view[data-screen="Office"] .office-row>div{min-width:0;flex:1}
+.shell .view[data-screen="Office"] .office-row b{font:600 calc(15.5px*var(--ts))/1.35 var(--serif);color:#f0e4cd;display:block}
+.shell .view[data-screen="Office"] .office-row p{margin:4px 0 0;font-size:calc(13px*var(--ts));color:#a7b5c3;line-height:1.5}
+.shell .view[data-screen="Office"] .office-row .tag{color:#d7b87e;margin-bottom:2px;display:inline-block}
+.shell .view[data-screen="Office"] .office-row>button{flex:none;align-self:center}
+.shell .view[data-screen="Office"] .office-urgent{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin:0 0 8px;border:1px solid #7c5b45;border-left:4px solid var(--k,#c9a24e);border-radius:5px;background:#2a211c}
+.shell .view[data-screen="Office"] .office-urgent .pulse{margin-top:6px}
+.shell .view[data-screen="Office"] .office-urgent b{display:block;font:600 calc(16px*var(--ts))/1.3 var(--serif);color:#f6e8cd}
+.shell .view[data-screen="Office"] .office-urgent p{margin:4px 0 0;color:#c4b8a5;font-size:calc(12.5px*var(--ts))}
+.shell .view[data-screen="Office"] .office-urgent>button{margin-left:auto;flex:none}
+.shell .view[data-screen="Office"] .office-empty{margin:8px 0 2px;color:#a7b5c3;font-size:calc(13.5px*var(--ts));line-height:1.55;max-width:62ch}
+.shell .view[data-screen="Office"] .office-exec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.shell .view[data-screen="Office"] .office-exec-grid>div{border:1px solid #34414e;border-radius:5px;padding:10px 12px;background:#151f29;min-width:0}
+.shell .view[data-screen="Office"] .office-exec-grid small{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:calc(10px*var(--ts));color:#93a2b1}
+.shell .view[data-screen="Office"] .office-exec-grid b{display:block;font:600 calc(22px*var(--ts))/1.15 var(--serif);color:#f0dcb2;margin:2px 0}
+.shell .view[data-screen="Office"] .office-exec-grid span{font-size:calc(12px*var(--ts));color:#a7b5c3;line-height:1.4}
+.shell .view[data-screen="Office"] .office-work-foot{margin:10px 0 0;color:#9fadba;font-size:calc(12.5px*var(--ts));line-height:1.5}
+.shell .view[data-screen="Office"] .office-standing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shell .view[data-screen="Office"] .office-standing-grid>div{min-width:0}
+.shell .view[data-screen="Office"] .office-standing-grid small{display:block;font-size:calc(10.5px*var(--ts));text-transform:uppercase;letter-spacing:.07em;color:#93a2b1}
+.shell .view[data-screen="Office"] .office-standing-grid b{display:block;font:600 calc(21px*var(--ts))/1.2 var(--serif);color:#f0dcb2;margin:2px 0}
+.shell .view[data-screen="Office"] .office-standing-grid span{display:block;font-size:calc(11.5px*var(--ts));color:#a1afbd;line-height:1.4}
+.shell .view[data-screen="Office"] .office-meter{display:block;height:5px;border-radius:3px;background:#2a3642;overflow:hidden;margin-top:4px}
+.shell .view[data-screen="Office"] .office-meter i{display:block;height:100%;background:var(--br)}
+.shell .view[data-screen="Office"] .office-standing .chart,.shell .view[data-screen="Office"] .office-standing svg{max-width:100%}
+.shell .view[data-screen="Office"] .office-drivers{margin:8px 0 0;font-size:calc(12px*var(--ts));color:#9fadba;line-height:1.5}
+.shell .view[data-screen="Office"] .office-platform summary{display:flex;align-items:center;gap:10px;cursor:pointer;font:600 calc(15px*var(--ts))/1.2 var(--sans);color:#e7edf3}
+.shell .view[data-screen="Office"] .office-platform summary b{margin-left:auto;font:600 calc(13px*var(--ts)) var(--sans);color:#d7b87e}
+.shell .view[data-screen="Office"] .office-platform .s{margin:2px 4px 2px 0}
+.shell .view[data-screen="Office"] .office-press article{border-top:1px solid #2a3642;padding:9px 0}
+.shell .view[data-screen="Office"] .office-press article:first-of-type{border-top:0}
+.shell .view[data-screen="Office"] .office-press h4{font:600 calc(15px*var(--ts))/1.35 var(--serif);color:#f0e4cd;margin:2px 0 3px}
+.shell .view[data-screen="Office"] .office-press p{margin:0;font-size:calc(12.5px*var(--ts));color:#a7b5c3;line-height:1.5}
+.shell .view[data-screen="Office"] .office-recent .n{font-size:calc(12.5px*var(--ts))}
+.shell .view[data-screen="Office"] .office-staff-note{margin:4px 0}
+.shell .view[data-screen="Office"] .office-brief{margin:0}
+.shell .view[data-screen="Office"] .office-brief .memo p{font-size:calc(13.5px*var(--ts))}
+.shell .view[data-screen="Office"] .office-agenda .office-sec-head{align-items:flex-start}
+.shell .view[data-screen="Office"] .office-agenda-sub{margin:4px 0 0;font-size:calc(12.5px*var(--ts))}
+.shell .view[data-screen="Office"] :is(.office-main,.office-rail)>.c{margin:0}
+.shell .view[data-screen="Office"] :is(.office-desk,.office-work,.office-path):not(.career-brief):not(.policy-outcome){
+ padding:clamp(14px,1.55vw,22px);border-color:#49505a;background:#17212b
+}
+.shell .view[data-screen="Office"] .office-path:not(.career-brief):not(.policy-outcome){
+ border-color:#776548;background:linear-gradient(125deg,#2a2725,#19242d 70%)
+}
+.office-path .office-path-sub{margin:4px 0 0;color:#d1d9df;line-height:1.5;font-size:calc(13px*var(--ts))}
+.shell .view[data-screen="Office"] .office-career-action{min-height:44px;white-space:normal}
+.office-path-tasks{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));
+ gap:12px;margin:14px 0 10px
+}
+.office-task{display:flex;flex-direction:column;gap:6px;min-width:0}
+.shell .view[data-screen="Office"] .office-task button{min-height:44px;text-align:left;white-space:normal;font-size:calc(13px*var(--ts))}
+.office-task p{margin:0;color:#c4cdd6;font-size:calc(12.5px*var(--ts));line-height:1.45}
+.office-path-steps{margin-top:12px;padding-top:10px;border-top:1px solid #535358}
+.office-path-steps summary{cursor:pointer;color:#e3cdab;font-size:calc(13px*var(--ts))}
+.office-path-steps .step{padding:6px 0;font-size:calc(13px*var(--ts));color:#c3cfdb}
+.office-path-steps .step i{background:#3c4854;color:#e7dcc6}
+.office-path-steps .step.done i{background:#3f5b3c;color:#eaf6e4}
+@media(max-width:1100px){
+ .shell .view[data-screen="Office"] .office-front{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .shell .view[data-screen="Office"] .office-head{min-height:164px;gap:13px;padding:14px}
+ .shell .view[data-screen="Office"] .office-head-portrait .pt{width:clamp(78px,16vw,116px)}
+ .shell .view[data-screen="Office"] .office-head h1{font-size:calc(22px*var(--ts))}
+ .shell .view[data-screen="Office"] .office-head-role{font-size:calc(13px*var(--ts))}
+ .office-head.has-art::after{background:linear-gradient(95deg,#0e151eac,#0e151edf 52%,#0e151ea6)}
+ .office-head>.scene-paint{object-position:var(--office-art-position,65% 50%)}
+}
+@media(max-width:600px){
+ .shell .view[data-screen="Office"] .office-exec-grid{grid-template-columns:minmax(0,1fr)}
+ .shell .view[data-screen="Office"] .office-standing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .view[data-screen="Office"] .office-row{flex-direction:column;gap:8px}
+ .shell .view[data-screen="Office"] .office-row>button{align-self:flex-start;min-height:40px}
+ .shell .view[data-screen="Office"] .office-sec-head h2{font-size:calc(19px*var(--ts))}
+ .shell .view[data-screen="Office"] .office-desk-note{margin-left:0;flex-basis:100%}
+ .shell .view[data-screen="Office"] .office-desk .it .row{flex-wrap:wrap;gap:4px 8px}
+ .shell .view[data-screen="Office"] .office-head-id{min-width:0}
+ .shell .view[data-screen="Office"] .office-head-role{gap:6px}
+ .shell .view[data-screen="Office"] .office-desk .it{padding:11px}
+ .shell .view[data-screen="Office"] .office-urgent{flex-wrap:wrap}
+ .shell .view[data-screen="Office"] .office-urgent>button{margin-left:0}
+}
+
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
+/* Standing labels wrap instead of clipping when the text scale or rail narrows. */
+.shell .view[data-screen="Office"] .office-standing-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,84px),1fr))}
+.shell .view[data-screen="Office"] .office-standing-grid small{white-space:normal;line-height:1.3}
+/* Office: the relationship rows are quiet links, not a second People screen. */
+.shell .view[data-screen="Office"] .office-person{padding:9px 0;border-top:1px solid #3a4754}
+.shell .view[data-screen="Office"] .office-person:first-of-type{border-top:0}
+.shell .view[data-screen="Office"] .office-person b{font-size:calc(13px*var(--ts));color:#e9e0cf}
+.shell .view[data-screen="Office"] .office-person b .lnk{color:inherit;text-align:left;font:inherit;padding:0}
+.shell .view[data-screen="Office"] .office-person b .lnk:hover{color:#f0d9a8}
+.shell .view[data-screen="Office"] .office-person-party{font-size:calc(11.5px*var(--ts));color:#aebbc9}
+.shell .view[data-screen="Office"] .office-person p{margin:3px 0 0;color:#b9c6d3;font-size:calc(12.5px*var(--ts));line-height:1.45}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Narrow Office/ribbon text may wrap rather than create page overflow. */
+@media(max-width:360px){
+ .shell .dossier-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shell .dossier-value{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+ .shell .view[data-screen="Office"] .office-task button{max-width:100%;overflow-wrap:anywhere}
+ .shell .view[data-screen="Office"] .office-sec-head>div{min-width:0;overflow-wrap:anywhere}
+}
+/* Role briefing uses light ink over the dark document, not legacy paper ink. */
+.view[data-screen="Office"] .doc .step.done span{color:#aab6c6}
+.view[data-screen="Office"] .doc .step small.m{color:#c3cdd6}
+.view[data-screen="Office"] .doc .fdd{color:#e9e1d2;border-color:#586473;background:rgba(201,162,78,.12)}
+
+/* Keep light report text readable over bright painted windows and photographs. */
+.shell .editorial-hero .hero-folio{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
+.shell .editorial-hero .hero-folio small{color:#ecd9ad}
+.shell .editorial-hero .hero-folio span{color:#dbe3ec}
+.report-hero .report-issue{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
+.report-hero .report-issue small{color:#ecd9ad}

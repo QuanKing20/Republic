@@ -220,7 +220,7 @@ function alStateH(x){const m=x.m,pos=posOf(m),sig=signature(m,3);
 // ---------- conversation context: what a politician says first comes from what really happened between you ----------
 function ctxLines(m,b,bb){const out=[],q=G.n.q;let best=null,bw=0;
  for(const e of m.mem||[]){if(!e.t||q-e.q>28||e.b&&e.b==b.id&&0)continue;const w=Math.abs(wt(e))*(1+(e.b&&e.b!=b.id?.15:0));if(w>bw){bw=w;best=e}}
- if(best&&bw>=1.6){const v=hn(m.id,best.q+b.id),pos=wt(best)>0,ago=q-best.q<=2?"last quarter":q-best.q<=5?"this past year":"a while back",t=best.t.replace(/^you /,"you ");
+ if(best&&bw>=1.6){const v=hn(m.id,best.q+b.id),pos=wt(best)>0,ago=q-best.q<=2?"last quarter":q-best.q<=5?"this past year":"a while back",t=best.t;
   out.push(pos?[`I haven’t forgotten that ${t}${ago=="a while back"?"":`, ${ago}`}.`,`It counts with me that ${t}.`,`${ago=="last quarter"?"Recently":"Not long ago"}, ${t}. That matters to me.`][Math.floor(v*3)]:[`I still remember that ${t}.`,`I’m not going to pretend ${t} didn’t happen.`,`It sticks with me that ${t}.`][Math.floor(v*3)])}
  const pv=bx(bb).pv,p=posOf(m),s=salOf(m);let ai=-1,sc=0;for(let a=0;a<POLN;a++){const c=Math.abs(pv[a])*s[a]*(.4+Math.abs(p[a])/2);if(c>sc){sc=c;ai=a}}
  if(ai>=0&&sc>.55&&Math.abs(p[ai])>=.8){const side=Math.sign(p[ai])*pv[ai]>0;out.push(side?`On ${POL[ai][1].toLowerCase()} I’ve never hidden where I stand: ${stLab(ai,p[ai]).toLowerCase()}. This bill is on my side of that.`:`On ${POL[ai][1].toLowerCase()} I’ve never hidden where I stand: ${stLab(ai,p[ai]).toLowerCase()}. This bill pulls the other way, and my voters know my record.`)}

@@ -131,5 +131,7 @@ test("the petition drive is offered again in a later cycle if it closed without 
 test("a waiting story is never described as nothing waiting on the citizen's front page", () => {
   const g = begin();
   assert.ok(g.run("sxOpen().some(s=>s.pend&&sxStatus(s).k=='decide')"));
-  const h = g.run("vCit()"); assert.match(h, /waiting on your desk/); assert.doesNotMatch(h, /Nothing is waiting/);
+  const h = g.run("vCit()"), n = g.run("officeWork().total");
+  assert.match(h, new RegExp('aria-label="' + n + ' waiting"'), "the desk count matches the live work");
+  assert.doesNotMatch(h, /Nothing is waiting|Nothing needs a decision this quarter/);
 });

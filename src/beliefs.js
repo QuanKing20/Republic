@@ -78,6 +78,8 @@ function pvOf(P,pc){const v=new Array(POLN).fill(0),add=(k,x)=>{v[POLX[k]]+=x},m
   else if(t=="repeal"){add("gov",.4)}}
  return v.map(x=>Math.max(-1,Math.min(1,x)))}
 // the belief term for V(): sum over areas of salience x (position/2) x what the bill does there
+// Vote-only path needs the identical numeric term, not the dominant-issue explanation.
+function beliefValue(m,pv){const p=posOf(m),s=salOf(m);let t=0;for(let a=0;a<POLN;a++){if(!pv[a])continue;t+=s[a]*(p[a]/2)*pv[a]}return Math.max(-1.6,Math.min(1.6,.62*t))}
 function beliefTerm(m,pv){const p=posOf(m),s=salOf(m);let t=0,best=0,bi=-1;for(let a=0;a<POLN;a++){if(!pv[a])continue;const c=s[a]*(p[a]/2)*pv[a];t+=c;if(Math.abs(c)>best){best=Math.abs(c);bi=a}}return[Math.max(-1.6,Math.min(1.6,.62*t)),bi]}
 // ---- identities and labels
 function nearestIdn(pos){let b=null,bd=1e9;for(const x of IDN_ALL){let d=0;for(let i=0;i<POLN;i++)d+=Math.abs(x[3][i]-pos[i])*POLW[i];if(d<bd){bd=d;b=x}}return{id:b[0],nm:b[1],d:bd/POLW.reduce((a,b)=>a+b,0)/2}}

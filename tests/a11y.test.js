@@ -22,3 +22,23 @@ test("dialogs take focus when they open and give it back when they close", () =>
   const src = fs.readFileSync(__dirname + "/../src/menu.js", "utf8");
   assert.match(src, /function dwFocus\(s\)/); assert.match(src, /dwFocus\(s\)\}/, "called at the end of restore");
 });
+test("the Office first-day briefing is readable on the dark document (4.5:1)", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2] };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) };
+  const bg = "#0d121a"; // computed background of .view[data-screen="Office"] .doc, measured in the browser
+  for (const sel of ['.step.done span', '.step small.m', '.fdd']) {
+    const m = css.match(new RegExp('\\.view\\[data-screen="Office"\\] \\.doc ' + sel.replace(/\./g, "\\.") + '\\{(?:[^}]*;)?color:(#[0-9a-f]{6})'));
+    assert.ok(m, sel + " has an Office-specific ink"); assert.ok(ratio(m[1], bg) >= 4.5, sel + " " + m[1] + " is " + ratio(m[1], bg).toFixed(2) + ":1");
+  }
+});
+test("the banner folio sits on a dark scrim so it reads over any scene", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  const m = css.match(/\.shell \.editorial-hero \.hero-folio\{background:rgba\(([\d, .]+)\)/);
+  assert.ok(m, "folio has a scrim");
+  const [r, g, b, a] = m[1].split(",").map(Number); assert.ok(a >= .7 && r < 30 && g < 30 && b < 40, "scrim is dark and mostly opaque: " + m[1]);
+});
+test("the report-hero issue block (Economy, Energy, Courts, History) has the same dark scrim", () => {
+  const css = fs.readFileSync(__dirname + "/../src/ui3.css", "utf8");
+  assert.match(css, /\.report-hero \.report-issue\{background:rgba\(8,12,19,\.78\)/);
+});

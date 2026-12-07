@@ -91,7 +91,20 @@ function cdAsk(k){CD.sel=k;CD.ask=k;render()}
 function cdCancel(){CD.ask=null;render()}
 function cdFile(k){CD.ask=null;setRun(k)}
 // the declared-candidate card is where a player looks for the campaign; bring the campaign tools into view instead of saying "below"
-function jumpCamp(){tab="Elections";render();if(typeof setTimeout=="function")setTimeout(()=>{const e=typeof document!=="undefined"&&document.getElementById&&document.getElementById("campaign");if(e&&e.scrollIntoView)e.scrollIntoView({block:"start"})},0)}
+// Review links navigate to a visible, keyboard-focusable destination rather than
+// silently rerendering the same screen. This never spends gameplay resources.
+function revealWorkspaceSection(id){
+ if(typeof document==="undefined"||!document.getElementById)return false;
+ const e=document.getElementById(id);if(!e)return false;
+ const prior=document.querySelector(".workspace-destination");if(prior)prior.classList.remove("workspace-destination");
+ e.classList.add("workspace-destination");
+ const heading=e.querySelector("h3,h2")||e;
+ if(!heading.hasAttribute("tabindex"))heading.setAttribute("tabindex","-1");
+ if(heading.focus)heading.focus({preventScroll:true});
+ if(e.scrollIntoView)e.scrollIntoView({block:"start",behavior:"instant"});
+ return true;
+}
+function jumpCamp(){tab="Elections";render();if(typeof setTimeout==="function")setTimeout(()=>{revealWorkspaceSection("campaign")},0)}
 // exploratory step: spend a schedule slot sounding out your party's leaders. Their answers come from their real relationship with you.
 function sound(k){const nx=NEXTY();if(G.cap<1){msg="Your schedule is full this quarter.";return render()}
  const L=CHALL.map(c=>G.ld[c]).filter(Boolean).map(l=>who(l.maj==G.me.p?l.lead:l.min)).filter(m=>m&&!m.P);if(!L.length){msg="There are no party leaders to ask.";return render()}

@@ -23,6 +23,14 @@ const PK_SCR = { ub: null, lz: null, prev: null, head: null };
 function pkUtf8(s) {
   const need = s.length + (s.length >> 2) + 16;
   let b = PK_SCR.ub && PK_SCR.ub.length >= need ? PK_SCR.ub : (PK_SCR.ub = new Uint8Array(need));
+  // Native UTF-8 encoding preserves the legacy byte stream for well-formed strings.
+  // Keep the original path for old engines and arbitrary malformed input.
+  if(typeof TextEncoder==="function"&&typeof s.isWellFormed==="function"&&s.isWellFormed()){
+    const enc=new TextEncoder();if(typeof enc.encodeInto==="function"){
+      let r=enc.encodeInto(s,b);if(r.read!==s.length){b=PK_SCR.ub=new Uint8Array(s.length*3+16);r=enc.encodeInto(s,b)}
+      if(r.read===s.length)return b.subarray(0,r.written);
+    }
+  }
   let o = 0;
   const grow = n => { if (o + n < b.length) return; const c = new Uint8Array(Math.max(b.length * 2, o + n + 16)); c.set(b.subarray(0, o)); b = PK_SCR.ub = c; };
   for (let i = 0; i < s.length; i++) {

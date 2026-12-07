@@ -129,7 +129,7 @@ const STRATEGIES = {
     setup(b) { b.call("promote", "(()=>{const c='USH',M=members(c),t=M.find(m=>m.st==G.home&&m.p==G.me.p)||M.find(m=>m.st==G.home);const i=G.leg.indexOf(G.me);if(i>=0)G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:0});seatPlayer(c,t);G.off=4;IX=null;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()})()"); },
     quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); const s = b.state(); if (s.off >= 0 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file("Federal. " + x, "[Federal] " + t); } if (!s.camp && i % 4 === 1) b.climb(["pres", "uss", "ush"]); } },
   comeback: { label: "[controlled] Defeated incumbent: out of office from the first quarter, rebuilding for a comeback", controlled: true, start: "office",
-    setup(b) { b.call("lose", "(()=>{const i=G.leg.indexOf(G.me);if(i>=0){G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:3});G.off=-1;G.run='none';IX=null;G.me.held=true;G.me.lost=1;syncSeat()}})()"); },
+    setup(b) { b.call("lose", "(()=>{const i=G.leg.indexOf(G.me);if(i>=0){G.leg[i]=Object.assign(nmem(G.me.dl,G.me.p),{yrs:3});G.off=-1;G.bud=0;G.stf=0;G.run='none';IX=null;G.me.held=true;G.me.lost=1;syncSeat()}})()"); },
     quarter(b, i) { STRATEGIES.grassroots.quarter(b, i); } },
 };
 module.exports = { STRATEGIES, BILLS, pickOpt, AFFIRM, CAUTIOUS, SXPRI, storyPick };
