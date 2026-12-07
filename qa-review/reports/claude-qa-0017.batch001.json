@@ -12,7 +12,8 @@
    ],
    "disposition": "improvement",
    "evidence": "`file` in tests/congress.test.js is declared but the file has no call site `file(` (0 matches), so it can never run: (g, t, ch) => { draft(g, t, ch); g.run(\"intro()\"); return g.run(\"G.bills[G.bills.length-1]\"); }. Dead test helper; removing it changes no test.",
-   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
   }
  ]
 }

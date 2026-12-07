@@ -139,6 +139,39 @@ function status(dir, reports, role) {
   return { role, tasks: tasks.size, decided: decided.size, remaining: tasks.size - decided.size, byKind: kinds, byDisposition: disp, findings: fixed, duplicateDecisions: dup.length, unreadableReports: bad };
 }
 
+/** Severity rubric (recorded in the decision as `severity`; a finding without one is reported as "unrated", never guessed):
+ *  high   = a gate, test or report could PASS or stay silent while the thing it guards is broken (false assurance);
+ *  medium = a QA tool misreports, loses evidence or checks the wrong thing under realistic conditions, or a player-facing defect with a workaround;
+ *  low    = robustness, wording, performance or a cosmetic fault with no effect on a verdict. */
+const SEVERITIES = ["high", "medium", "low"], FINDING = ["defect", "improvement", "needs-evidence"];
+
+/** Machine-readable inventory of every task in a lane: which functions (and historical assets/branches) were decided, which are not, and every finding with its
+ *  severity, evidence and corrective status. Built only from the plan and the reports: executing a function or opening its file never marks it reviewed. */
+function inventory(dir, reports, role) {
+  const plan = JSON.parse(fs.readFileSync(path.join(dir, "plan.json"), "utf8")), tasks = new Map(plan.packets.filter(p => p.owner === role).flatMap(p => p.tasks.map(t => [t.key, t])));
+  const decided = new Map(), dup = []; let bad = 0, orphans = 0;
+  for (const f of fs.existsSync(reports) ? fs.readdirSync(reports).filter(x => x.endsWith(".json")).sort() : []) {
+    let r; try { r = JSON.parse(fs.readFileSync(path.join(reports, f), "utf8")); } catch (e) { bad++; continue; }
+    for (const d of r.decisions || []) { if (!tasks.has(d.key)) { orphans++; continue; } if (decided.has(d.key)) dup.push(d.key); else decided.set(d.key, { ...d, report: f, batch: r.batch || null, reviewer: r.reviewer || null }); }
+  }
+  const where = t => t.kind === "function" ? t.path : t.kind === "asset" ? (t.paths ? t.paths[0] : t.path || "(asset)") : "(" + t.kind + ")";
+  const files = new Map(), unreviewed = [], findings = [];
+  for (const t of tasks.values()) {
+    const w = where(t), f = files.get(w) || { path: w, tasks: 0, reviewed: 0, unreviewed: 0, findings: { open: 0, fixed: 0 } }; files.set(w, f); f.tasks++;
+    const d = decided.get(t.key), o = (t.occurrences || []).find(x => x.current) || (t.occurrences || [])[0] || {};
+    if (!d) { f.unreviewed++; unreviewed.push({ key: t.key, kind: t.kind, current: !!t.current, path: w, name: t.name || null, line: o.line || null, endLine: o.endLine || null }); continue; }
+    f.reviewed++;
+    if (FINDING.includes(d.disposition)) {
+      const fx = d.status === "fixed"; f.findings[fx ? "fixed" : "open"]++;
+      findings.push({ key: d.key, disposition: d.disposition, severity: SEVERITIES.includes(d.severity) ? d.severity : "unrated", status: fx ? "fixed" : "open", path: w, name: t.name || null, line: o.line || null, batch: d.batch, report: d.report, nextAction: d.nextAction || null, evidence: String(d.evidence || "") });
+    }
+  }
+  const by = (a, k) => a.reduce((m, x) => (m[x[k]] = (m[x[k]] || 0) + 1, m), {});
+  const summary = { role, tasks: tasks.size, reviewed: decided.size, unreviewed: unreviewed.length, findings: findings.length, bySeverity: by(findings, "severity"), byStatus: by(findings, "status"), byDisposition: by(decided.size ? [...decided.values()] : [], "disposition"),
+    unratedFindings: findings.filter(x => x.severity === "unrated").length, duplicateDecisions: dup.length, decisionsForUnknownTasks: orphans, unreadableReports: bad };
+  return { schema: 1, ledgerRevision: plan.ledgerRevision || null, summary, files: [...files.values()].sort((a, b) => b.unreviewed - a.unreviewed || a.path.localeCompare(b.path)), findings, unreviewed };
+}
+
 function selfTest() {
   const assert = require("node:assert/strict"), os = require("node:os");
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "rpk-")); fs.mkdirSync(path.join(d, "claude-qa")); fs.mkdirSync(path.join(d, "freebuff"));
@@ -162,6 +195,10 @@ function selfTest() {
   const st = status(out, rep, "claude-qa"); assert.deepEqual([st.tasks, st.decided, st.remaining], [8, 0, 8], "no decisions yet: every task remains");
   fs.writeFileSync(path.join(rep, "b.json"), JSON.stringify({ packet: "claude-qa-0002", decisions: [{ key: "claude-qa2-0", disposition: "defect", status: "fixed" }, { key: "claude-qa2-1", disposition: "reviewed-no-finding" }, { key: "unknown-task", disposition: "defect" }] }));
   const st2 = status(out, rep, "claude-qa"); assert.equal(st2.decided, 2); assert.deepEqual(st2.findings, { fixed: 1, open: 0 }); assert.equal(st2.remaining, 6); assert.equal(st2.unreadableReports, 1, "the broken report file is counted, not hidden");
+  const iv = inventory(out, rep, "claude-qa"); assert.deepEqual([iv.summary.tasks, iv.summary.reviewed, iv.summary.unreviewed], [8, 2, 6]);
+  assert.equal(iv.findings.length, 1); assert.deepEqual([iv.findings[0].severity, iv.findings[0].status], ["unrated", "fixed"], "a finding without a recorded severity is unrated, never guessed");
+  assert.equal(iv.summary.decisionsForUnknownTasks, 1, "a decision for a task that is not in the plan is counted, not silently accepted"); assert.equal(iv.unreviewed.length, 6);
+  assert.equal(iv.unreviewed.some(u => u.key === "claude-qa2-0" || u.key === "claude-qa2-1"), false, "a decided task is not listed as unreviewed");
   console.log("Review packet delivery self-test passed");
 }
 
@@ -178,8 +215,13 @@ function main() {
     const r = fetchRun(run, out, arg(a, "repo")); console.log(JSON.stringify({ unpackedTo: out, files: r.files.length, archiveSha256: r.sha }));
   } else if (cmd === "show") console.log(show(out, arg(a, "packet"), arg(a, "coverage"), +arg(a, "lines", "30")));
   else if (cmd === "status") console.log(JSON.stringify(status(out, reports, arg(a, "role", "claude-qa")), null, 1));
-  else if (cmd === "next") console.log(JSON.stringify(next(out, reports, arg(a, "role", "claude-qa"), +arg(a, "n", "5")), null, 1));
-  else console.log("usage: review-packets.js export|fetch|next [--role=] [--n=] [--run=] [--out=] [--reports=] | --self-test");
+  else if (cmd === "inventory") {
+    const role = arg(a, "role", "claude-qa"), iv = inventory(out, reports, role), to = arg(a, "to"); if (!to) { console.log(JSON.stringify(iv.summary, null, 1)); return; }
+    fs.mkdirSync(to, { recursive: true });
+    fs.writeFileSync(path.join(to, "inventory.json"), JSON.stringify({ schema: iv.schema, ledgerRevision: iv.ledgerRevision, summary: iv.summary, files: iv.files, findings: iv.findings }, null, 1) + "\n");
+    fs.writeFileSync(path.join(to, "unreviewed.jsonl"), iv.unreviewed.map(u => JSON.stringify(u)).join("\n") + "\n"); console.log(JSON.stringify(iv.summary, null, 1));
+  } else if (cmd === "next") console.log(JSON.stringify(next(out, reports, arg(a, "role", "claude-qa"), +arg(a, "n", "5")), null, 1));
+  else console.log("usage: review-packets.js export|fetch|next|inventory [--role=] [--to=DIR] [--n=] [--run=] [--out=] [--reports=] | --self-test");
 }
 if (require.main === module) main();
-module.exports = { status, sourceOf, show, tarPack, tarUnpack, exportLines, parseLog, next, listFiles };
+module.exports = { inventory, status, sourceOf, show, tarPack, tarUnpack, exportLines, parseLog, next, listFiles };

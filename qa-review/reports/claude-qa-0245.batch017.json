@@ -57,7 +57,8 @@
    "disposition": "improvement",
    "evidence": "function group(p){ if(p.startsWith(\"assets/portraits/\"))return \"portra… - classifies a tracked path into one of eleven areas by its folder (portrait assets, other assets, historical QA evidence, CI, game source or stylesheets, regression tests, QA tooling, other tooling, Windows launchers, documentation, root and legacy). Every group now has an assertion.",
    "nextAction": "None: the self-test covered two rules and one group and no npm test ran it. It now asserts every rule (positive and negative) and every group, and tests/qa-repository-audit.test.js runs it and proves it fails when a rule is broken.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "05e6332c226304b202bf6b569867c11b393a9cfd47d53656e5b8665b36fb342b",
@@ -68,7 +69,8 @@
    "disposition": "improvement",
    "evidence": "function inspect(p,s,findings){ const add=(id,severity,evidence)=>find… - the review rules: tracked Python bytecode; in workflows a mutable action reference (not pinned to a 40-hex commit and not local), a privileged pull_request_target trigger, a self-hosted or larger runner, a missing permissions block, an unpinned QA tool install; in game source a module over 1100 lines or 50 KB and an innerHTML assignment (a review candidate, explicitly not a vulnerability claim); dynamic PowerShell. Regex findings are candidates, not confirmed bugs, and the report says so. Every rule now has a positive and, where it matters, a negative assertion.",
    "nextAction": "None: the self-test covered two rules and one group and no npm test ran it. It now asserts every rule (positive and negative) and every group, and tests/qa-repository-audit.test.js runs it and proves it fails when a rule is broken.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "efcd85c05b8ba4194ceb5aa104e1853a26a6c29cb3db909c868c36d55afe4a5b",
@@ -88,7 +90,8 @@
    "disposition": "improvement",
    "evidence": "function selfTest(){const f=[];inspect(\".github/workflows/x.yml\",\"perm… - the classifier self-test: asserts the rules and groups above and prints a pass line; a failing assertion exits non-zero. Extended this batch and run by tests/qa-repository-audit.test.js.",
    "nextAction": "None: the self-test covered two rules and one group and no npm test ran it. It now asserts every rule (positive and negative) and every group, and tests/qa-repository-audit.test.js runs it and proves it fails when a rule is broken.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "b48a1c36f6133075d7f56dd621afe349bb83ef8e042cf7f7d275ae1c4f818d9b",

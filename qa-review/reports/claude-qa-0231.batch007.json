@@ -52,7 +52,8 @@
    ],
    "disposition": "improvement",
    "evidence": "() => { try { return cs(G.camp, G.me).gnd } catch (e) { return 100 } } - OPEN IMPROVEMENT: an exception while reading the campaign's ground game is turned into 100, so field organization is silently skipped instead of the error being recorded (state() already reads `gnd` without the catch). (inside campaign)",
-   "nextAction": "Return the exception text in the report (as shErr does) instead of the value 100, and skip field organization only when the read really succeeded."
+   "nextAction": "Return the exception text in the report (as shErr does) instead of the value 100, and skip field organization only when the read really succeeded.",
+   "severity": "medium"
   },
   {
    "key": "cde22263f64ec6c231b6563bd6297335512398cb7c7772675859e252f1ce253b",

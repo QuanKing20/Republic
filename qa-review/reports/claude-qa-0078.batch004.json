@@ -233,7 +233,8 @@
    "disposition": "improvement",
    "evidence": "`assert.ok(x.tot > 0 && x.y >= 0, ...)`: a count is never negative, so the second half could not fail. Replaced in this branch with `Number.isInteger(x.y) && x.y <= x.tot`. The first assertion (shown === real, the desk answer equals the engine's chairOK) is the meaningful one and is unchanged.",
    "nextAction": "No further action: the corrected assertion is in this branch.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   }
  ]
 }

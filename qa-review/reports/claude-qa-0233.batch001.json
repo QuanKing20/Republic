@@ -39,7 +39,8 @@
    "disposition": "defect",
    "evidence": "`migrations` (save version 10, 9, 8, 7 checks) was never executed by any test, and when a version's \"strip\" step threw, `catch (e) { continue; }` silently skipped that version, so an untested migration looked like a passing one; the result also did not say which versions were tested (`runs: 1` is a constant). Run directly it passes for all four versions. Fixed in this branch: a throwing strip step is now a finding, the result lists `tested`, and tests/qa-migrations.test.js asserts [10, 9, 8, 7].",
    "nextAction": "Merge tests/qa-migrations.test.js with the determinism.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   }
  ]
 }

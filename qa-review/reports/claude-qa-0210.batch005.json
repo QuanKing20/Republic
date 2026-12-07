@@ -153,7 +153,8 @@
    "disposition": "defect",
    "evidence": "The finding's repro/fix text was `--replay='<json with every apostrophe removed>'`: a counterexample containing an apostrophe (the generator's own names \"O'Brien-Smith III\" and \"\\\"quoted\\\" & 'single'\") replayed as a different input, JSON in single quotes is not quoting in cmd.exe or PowerShell, and qa.js split every option on every \"=\" so the generator's name \"<img src=x onerror=alert(1)>\" crashed the replay with a JSON parse stack (reproduced). Fixed: replayCmd() encodes the counterexample as base64url (--replay-b64=), qa.js splits an option at the first \"=\" only, and a replay that is not JSON exits 2 with a message. The rest of runAll (replay of the saved corpus first, one finding per failed property, record adds each shrunk failure once) was read in full and is correct.",
    "nextAction": "Merge tests/qa-props-replay-cmd.test.js with the props.js and qa.js changes.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   }
  ]
 }

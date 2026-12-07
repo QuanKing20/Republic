@@ -12,7 +12,8 @@
    "disposition": "improvement",
    "evidence": "`r=>r.pass` is the callback of the `every` above: it was the only thing standing between an empty rating list and a pass. Fixed by the length assertion.",
    "nextAction": "Merge with the visual-style-gate.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "ccbe5f22f902aed68b2c274f213cd0ccad9cbe2f3f3a058fe6e2f87cef8124a2",

@@ -83,7 +83,8 @@
    "disposition": "defect",
    "evidence": "Shrinking compared failures by the leading word of the message only, and every exception message begins \"exception:\", so shrinking could slide from the defect that was found to an unrelated exception thrown by a smaller input and report that as the counterexample (reproduced: a property failing with exception A above 10 and exception B at 1-10 shrank to 1 and reported B). Fixed: exceptions are compared by the first 60 characters of their text with digits ignored; other messages still compare by their leading word, because messages that embed the shrinking input (an unescaped name) change while shrinking.",
    "nextAction": "Merge tests/qa-props-replay-cmd.test.js with the props.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "98b4258298dbba358fd0990d2743d6c9703e285bfa300bfffa53be6759450a19",
@@ -95,7 +96,8 @@
    "disposition": "defect",
    "evidence": "The tag function is the comparison that decided \"the same failure\" in shrink (see that task): every exception shared one tag. Fixed with the same change.",
    "nextAction": "Merge with the props.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "a169230bdf963dc10a5b114a9a5eaabaeb40c06f09b57f96c7886531b8ea6508",

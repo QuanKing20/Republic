@@ -11,7 +11,8 @@
    ],
    "disposition": "improvement",
    "evidence": "`rngState` in tests/audit4.test.js is declared but the file has no call site `rngState(` (0 matches), so it can never run: g => g.run(\"JSON.stringify(rndState())\"). Dead test helper; removing it changes no test.",
-   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
   }
  ]
 }

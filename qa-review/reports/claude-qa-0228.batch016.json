@@ -48,7 +48,8 @@
    "disposition": "improvement",
    "evidence": "function aggregate(runs) { const by = {}; for (const r of runs) (by[r.… - groups the careers by strategy and computes per strategy: elections won and rate, bills filed, enacted and rate, decisions and multi-option decisions per game year, mean slot use, share of distinct text, and the offices reached; then applies ten observation rules (doing nothing works as well as playing; an idle player keeps winning; elections nearly never lost or won; no bill becomes law in 12 or more filed, or almost every one does; no natural climber leaves the State House; a ladder rung never legally open in 40 or more samples; repetitive text; few real decisions; unused slots; passivity as good as effort). Thresholds are minimum sample sizes (6 to 40) so a small run says nothing. TESTED this batch: every rule has a firing case and the exemptions are pinned.",
    "nextAction": "None: tests/qa-diag.test.js now has a firing case for every observation rule, pins the cautious exemption and the minimum sample sizes, and requires a healthy mix to raise nothing.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "a60548afd6b6dfdec17e5c102ee48c9966efcc1a64e1f6a5082989fd1f3eef04",

@@ -127,7 +127,8 @@
    "disposition": "defect",
    "evidence": "(P, R) { const age = m => (m.age0 != null ? m.age0 : (m.age != null ?… - DEFECT: the original body read m.age0 / m.age, which only the player has, so its stated expectation (presidents 35, governors 30, senators 30, representatives 25) was never tested for any NPC. check pos.eligible: constitutional qualifications: the player's Senate age, a President elected at most twice, consecutive governor terms within the state's limit (asked of the game's govCap, for the sitting governor and the story engine's governors in the pool), a party of D, R or I for every member and executive; since this batch also the age of every NPC legislator, governor and President against campaign.js MINAGE. Fires in tests/qa-diag.test.js on: a president elected three times; a third consecutive governor term; party X; (batch 008) a President below 35; a Representative below 25.",
    "nextAction": "None: repaired in this branch. The check now asks the game for the age of every NPC legislator, the governor and the President (ageOf against MINAGE) and reports below-minimum ages; tests/qa-diag.test.js fires on a President below 35 and a Representative below 25 and fails without the repair.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "7858725db0004380250232fdfe2ef4228025936c9fd9bbd717d3b912a5c1af04",
@@ -143,7 +144,8 @@
    "disposition": "defect",
    "evidence": "m => (m.age0 != null ? m.age0 : (m.age != null ? m.age : null)) - Only reads fields the player has; NPCs never matched, so every NPC age claim was silently untested. age of a person from the fields the player has (age0 or age); NPCs have neither, which is why this helper alone could never test them (see the defect on pos.eligible). (helper of pos.eligible)",
    "nextAction": "None: part of the pos.eligible repair; the helper is kept for the player-only Senate rule, and NPC ages now come from the game's ageOf.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "c13715c7be1f5a23cb60d2ae866a0a248e9c520ccbbee94c88688010c3ee8fd3",
@@ -171,7 +173,8 @@
    "disposition": "improvement",
    "evidence": "(P, R) { const off = P.G.off, ch = { 0: \"SH\", 3: \"SS\", 4: \"USH\", 5: \"U… - Coverage gap closed: before this batch the test file fired one scenario only. check pos.player-seat: G.off agrees with where the player sits: a chamber seat for 0/3/4/5, G.gov for 1, G.prs for 2, nothing for -1, and the player's id is 0. Fires in tests/qa-diag.test.js on: a Senate seat while in the House; (batch 008) office Governor with G.gov elsewhere; no office while seated.",
    "nextAction": "None: the branches that no test fired (office Governor / no office while seated; a party-less House member and a short state house) now have tests in tests/qa-diag.test.js.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "3d005f95512038bfac93def7e01ec249f25f83501bf85cfeac4c44c92bd6ab18",
@@ -285,7 +288,8 @@
    "disposition": "improvement",
    "evidence": "(P, R) { const seated = new Set(); for (const ch of P.CHALL) for (cons… - The check's expectation promises more than its body reads (orders referencing real authority; federal agencies at level F). check auth.exec: every agency head resolves to a person who is not a sitting legislator; staffing is finite and not negative; performance lies in 0..100 (OPEN: the stated expectation also names orders and federal-level agencies, which this check does not read). Fires in tests/qa-diag.test.js on: an agency whose head does not exist; (batch 008) negative staffing; a performance of 150.",
    "nextAction": "Either read the orders' authority and the agencies' government level in this check, or narrow the `expect` text to what the body checks (heads, staffing, performance). The staffing and performance branches now have tests; the order and level claims still have none.",
-   "status": "open"
+   "status": "open",
+   "severity": "medium"
   },
   {
    "key": "1cfd2270396cca59ec742e8b538bdc6634bc6972d48ab5fbbf45eec8de014b62",

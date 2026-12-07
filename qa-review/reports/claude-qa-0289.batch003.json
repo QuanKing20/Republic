@@ -9,7 +9,8 @@
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
    "disposition": "improvement",
    "evidence": "Against current alpha fa3bf1b: 3 commit(s) not patch-equivalent, 0 equivalent. Documentation only: docs/AI-EFFICIENCY.md and docs/ROADMAP.md are absent from alpha, and docs/OWNER-DIRECTIVE.md lacks the 2026-12-05 owner clarification (design-first, evidence-per-defect, budget and session policy) that this branch adds. No code or behavior; compared by diffing the files, not by running anything.",
-   "nextAction": "ChatGPT (owner of the directive and roadmap documents) to merge or retire these three documents so the clarification is not lost."
+   "nextAction": "ChatGPT (owner of the directive and roadmap documents) to merge or retire these three documents so the clarification is not lost.",
+   "severity": "low"
   }
  ]
 }

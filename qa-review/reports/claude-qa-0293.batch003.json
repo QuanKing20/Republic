@@ -9,7 +9,8 @@
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
    "disposition": "improvement",
    "evidence": "Against current alpha fa3bf1b: 9 commit(s) not patch-equivalent, 0 equivalent. tests/local-agent.test.js fails on alpha only because tools/qa/local-agent is absent; the tool lives in the PR #81 -> #108 chain (base chatgpt/artwork-autopilot), which is not integrated.",
-   "nextAction": "Integrate through the existing PR chain; no duplicate work here."
+   "nextAction": "Integrate through the existing PR chain; no duplicate work here.",
+   "severity": "low"
   }
  ]
 }

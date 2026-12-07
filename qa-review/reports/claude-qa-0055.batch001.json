@@ -12,7 +12,8 @@
    ],
    "disposition": "improvement",
    "evidence": "`P` in tests/m5.test.js is declared but the file has no call site `P(` (0 matches), so it can never run: (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH).P`). Dead test helper; removing it changes no test.",
-   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
   }
  ]
 }

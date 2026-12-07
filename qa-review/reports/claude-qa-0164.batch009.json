@@ -198,7 +198,8 @@
    "disposition": "improvement",
    "evidence": "(P, R) { const G = P.G, mx = P._g ? P._g.run(\"slotMax()\") : 9; if (!Nu… - Dead clause and a NaN hole in the name-recognition test. check int.player: schedule slots are between 0 and slotMax, cash, budget and staff are finite, staff is not negative, debt is not below -500, name recognition is finite and within 0..100 (favorability is a signed score, deliberately not bounded here), approval is within 0..100. Fires in tests/qa-diag.test.js on: more slots than the maximum; NaN cash; (batch 009) name recognition of 140 and NaN.",
    "nextAction": "None: repaired in this branch. The name-recognition clause read `nid > 1.0001 && nid > 100` (the first half was dead) and a NaN passed it; it is now finite and within 0..100, and the stated expectation no longer claims favorability is checked (it is a signed score). Tested.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "33bb3291d814134f71e70a2eab1e498cb8409612c498765d12dd074ed2798562",

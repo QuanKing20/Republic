@@ -371,7 +371,8 @@
    "disposition": "improvement",
    "evidence": "async (scn) => { const SKIP = /mnGo\\(|new career|delete|erase|reset|lo… - the generic explorer: clicks every distinct onclick control of each tab once (skipping new-career, delete, erase, reset, load, import, export, download, save, quit, exit, retire, resign and menu controls), compares the game state hash and size, the screen, the message, the tab and the scroll position before and after, and reports a control that changes none of them. REPAIRED this batch: a game state that cannot be read is now counted as unreadable (it was compared as always different, which hid every inert control after one failed read), and the skip list and caps are in the report's limits.",
    "nextAction": "None: the explorer's skip list, the 200-control cap and the six-finding cap of the reachability probe are now listed in the report's limits, and a state that could not be read is counted.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "6820600e40dbc95c3b57f49283ff499a76555cb0096481a1283f71eb10fbd26d",
@@ -437,7 +438,8 @@
    "disposition": "defect",
    "evidence": "() => page.evaluate(() => { let g = \"\"; try { g = JSON.stringify(G) }… - reads the state for the explorer: a 32-bit hash over every seventh character of the saved state, its length, the screen size and drawer count, the message, the tab and the scroll position. DEFECT (repaired): when JSON.stringify(G) threw, the fallback was a random string, so the two readings always differed and no control after that point could be called inert; the reading now carries bad:true and sameView() answers null.",
    "nextAction": "None: repaired in this branch. An unreadable game state is reported as bad:true and sameView() answers null, so it is counted (and said in the coverage line) instead of being compared as always different. tests/qa-lab.test.js pins sameView.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "b9e01b2907438137bdee3864ca50d5594004b13322c5f2b2b2f498a30941b06d",

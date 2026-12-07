@@ -44,3 +44,13 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 023 | tools/qa/gui/gameplay-art-preview.js (149), read in full, not edited (ChatGPT lane); two open improvements for its owner: the missing-asset check is vacuous without a painted scene (career-interface runs without REQUIRE_SCENE_PAINT), and the four copies of the contrast code ignore alpha and color(srgb) | `build-batch-023.js` |
 | 024 | tests/qa-diag.test.js (134), read in full; "every check is exercised" now means every check has reported a finding on an injected defect (fire() records it; a deleted test is named), and the disp.tokens test has a healthy baseline | `build-batch-024.js` |
 | 025 | tests/qa-lab.test.js (61), read in full; both directions asserted in every test, dashboard port falls back, no tautology (weakest: calibrate(1).ms > 0) | `build-batch-025.js` |
+
+## Machine-readable inventory and severity
+```bash
+node tools/qa/review-packets.js inventory --role=claude-qa --to=qa-review/inventory   # writes inventory.json (per-file counts, every finding) and unreviewed.jsonl (every undecided task)
+```
+* `inventory.json`: `summary` (tasks, reviewed, unreviewed, findings by severity and status, duplicate or orphan decisions), `files` (per path: tasks, reviewed, unreviewed, open and fixed findings, most unreviewed first) and `findings` (key, disposition, severity, status, path, function, line, batch, report, next action, full evidence).
+* `unreviewed.jsonl`: one task per line (key, kind, current or historical, path, name, line range). A function is **reviewed only if a report decides it**; opening a file, executing a function (coverage) or a green test never moves it out of this list.
+* Severity (`severity` in the decision; a finding without one prints as `unrated` and `tests/qa-review-inventory.test.js` fails): **high** = a gate, test or report could pass or stay silent while the thing it guards is broken (false assurance); **medium** = a QA tool misreports, loses evidence or checks the wrong thing under realistic conditions, or a player-facing fault with a workaround; **low** = robustness, wording, performance or cosmetic, with no effect on a verdict.
+* The plan (`qa-report/review-packets/plan.json`) is a CI artifact; after it expires, rebuild the inventory from a new export (`review-packets-export` workflow) and run the command again. The committed `inventory/` files are the last published snapshot.
+* The claude-qa lane covers `tools/` and `tests/`; the `src/` functions belong to the claude-simulation lane (Claude 1) and the other lanes to ChatGPT and Freebuff. Security-sensitive `src/` functions reviewed by this lane (save import, escaping) are recorded as findings with tests, not as lane decisions.

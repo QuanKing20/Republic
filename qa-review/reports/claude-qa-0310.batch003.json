@@ -9,7 +9,8 @@
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
    "disposition": "improvement",
    "evidence": "Against current alpha fa3bf1b: 4 commit(s) not patch-equivalent, 0 equivalent. Branch tests run against alpha: save-growth passes; cloture-negotiation (1 of 3 pass), discharge-petition (dischargeStep is not defined) and electoral-competition (willRun is not defined) fail, so Senate cloture negotiation, House discharge petitions and the electoral-competition model are absent from alpha. The Freebuff checkpoint on issue #65 says PRs #105 and #106 carry them.",
-   "nextAction": "No action for this review; confirm PR #105/#106 include the three test files when they are integrated."
+   "nextAction": "No action for this review; confirm PR #105/#106 include the three test files when they are integrated.",
+   "severity": "low"
   }
  ]
 }

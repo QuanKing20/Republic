@@ -21,7 +21,8 @@
    "disposition": "improvement",
    "evidence": "async () => { const b = await chromium.launch(), p = await b.newPage({… - the whole interaction run: wizard focus, preview, portrait choice, beliefs, state, scroll preservation, shortcuts, save/load/aging, export/import, search focus, settings; now fails on a page error.",
    "nextAction": "None: the wizard section was ported to the portrait-first steps and the current tab order (the tool timed out on #ng-nm before), the Randomize/Reset assertion that could not fail was replaced, and a page error now fails the run. 25 checks pass at 1440x900; the census row is updated.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "7d0be4ec13de96adf2d9d3b181a9ff2a3edf8116b88811f1ea732cf8d0b2ee6e",
@@ -59,7 +60,8 @@
    "disposition": "improvement",
    "evidence": "() => NG.app.face - read of the old look editor's face value; no longer exists in the wizard.",
    "nextAction": "None: the keyboard-Enter check on the look editor was removed with the editor (the painted-portrait wizard has none); portrait choice is checked instead.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "11f5ee2563b5b4b02c80387fb807bdaab8623541da3640511ffe25aa34ac43ab",

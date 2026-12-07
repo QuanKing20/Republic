@@ -212,7 +212,8 @@
    "disposition": "improvement",
    "evidence": "async()=>{ fs.mkdirSync(out,{recursive:true});const browser=await chro… - the whole run: for each width (1440, 420) the title, settings, archive and wizard; four offices with the dossier ribbon and command header; the story, candidacy and nation screens; people and profile; negotiation and counteroffer; a controlled election night; economy and institutional sub-views; the editorial redesign checks; graphics cohesion; and the screen atlas, asserting at every step and failing on any page error. OPEN: the missing-asset check is vacuous without a painted scene (see the batch note).",
    "nextAction": "Record whether a painted scene was present before the manifest swap (and say 'not proved' in the report when it was not), or run the missing-asset check only where REQUIRE_SCENE_PAINT=1; career-interface.yml runs this script without it, so the check can pass without having tested anything.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "b1239a88d97f3532a855d50a821e3aaa9c607eed598aa1ee1d67024855319215",
@@ -646,7 +647,8 @@
    "disposition": "improvement",
    "evidence": "()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAIN… - swaps the office's painted-scene manifest entry for a missing file, redraws, requires that neither the painting nor the old SVG banner appears, and restores the entry. OPEN: passes without having tested anything when the office had no painted scene to begin with.",
    "nextAction": "Record whether a painted scene was present before the manifest swap (and say 'not proved' in the report when it was not), or run the missing-asset check only where REQUIRE_SCENE_PAINT=1; career-interface.yml runs this script without it, so the check can pass without having tested anything.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "7cc0c7854f9075800c8bc89a65444e9a9375d7a17b12dce9475474eaf38da9b8",

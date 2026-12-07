@@ -129,7 +129,8 @@
    "disposition": "improvement",
    "evidence": "Read in full (quick/full/long matrices, seeds sd0+i*13+len etc., no Math.random). `Q = +opt.quarters`, `+opt.seeds` and `+opt[\"seed-base\"]` were taken without validation: --quarters=abc is NaN and `NaN || default` silently ran the default size, a smaller run than the person asked for. Fixed: non-numeric or negative numeric options exit 2 before planning (tests/qa-fail-on.test.js).",
    "nextAction": "Merge with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "6f22ab0a613b36883e0e5f5317028cda3dafcc9c7f082b2538574eb3bcc41f9a",

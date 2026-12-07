@@ -39,7 +39,8 @@
    "disposition": "improvement",
    "evidence": "`measure` wraps S.quarter(bot,i) in try { } catch (e) { } with an empty handler, so a strategy that throws every quarter still yields timing numbers and nothing records that the scenario did not actually play. Performance numbers from a scenario that stopped doing anything are misleading (they look fast). It has zero calls in the V8 coverage of the 892-test npm test run.",
    "nextAction": "None: repaired in batch 014. measure() now counts the strategy’s exceptions and keeps the first message (strategyErrors, firstStrategyError); summarize() carries them per scenario and regressions() raises a medium finding. Tested in tests/qa-lab.test.js.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "ecb1ef1f272f177d4c74fd629a0d98c902ee0aba4f162887fe59b066d5cd7ea0",

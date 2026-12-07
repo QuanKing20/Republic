@@ -64,7 +64,8 @@
    "disposition": "improvement",
    "evidence": "(g, only) => D.sweep(g, { cfg: { test: 1 }, q: 14, only: Array.isArray… - runs the named diagnostic(s) on a game and returns its findings; now also records each check that reported anything (the 'every check has fired' test reads that set).",
    "nextAction": "None: fire() records every check that reported a finding, and the final test of the file fails for any registered check that never did (checked by deleting one expectFires).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "ccb4f8008ece7987025d7fda729a43e8cc6dd6e750890178bad46853dc4b9e6e",

@@ -9,7 +9,8 @@
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
    "disposition": "improvement",
    "evidence": "Against current alpha fa3bf1b: 5 commit(s) not patch-equivalent, 0 equivalent. Not in alpha: tools/qa/independent-playtest.js, tools/qa/independent-browser.js, .github/workflows/independent-playtest.yml and docs/INDEPENDENT-PLAYTEST-01.md. The playtest script was run unchanged against alpha fa3bf1b (about 8 minutes): both natural careers (OH citizen 48 quarters, PA 64 quarters) and both controlled starts finish with no engine action errors, and each save loads byte-identical twice. Three of its recorded findings were therefore checked on alpha: the 33-field save difference (governor save) does NOT reproduce (the PA career is now a U.S. Representative at q64; a short controlled governor career also round-trips with 0 differences, probed separately), the ally collapse 84 to 5 to 0 does not reproduce (allies stay 0 to 1 for this scripted player), and no natural presidential victory occurred in 64 quarters. NOT checked: the browser report (fixed bottom action bar clipping the Advance button at 420 px; the script needs the branch workflow) and the law.ledger-null remark, which concerned an older merge.",
-   "nextAction": "Decide whether to keep the independent playtest as a manual workflow; the clipping claim at 420 px should be re-tested with an element-bounds check in cross-browser-career.js."
+   "nextAction": "Decide whether to keep the independent playtest as a manual workflow; the clipping claim at 420 px should be re-tested with an element-bounds check in cross-browser-career.js.",
+   "severity": "low"
   }
  ]
 }

@@ -348,7 +348,8 @@
    "disposition": "improvement",
    "evidence": "() => { const g = healthy(); g.run(\"const __qaR=render0;render0=functi… - undefined text injected into a screen; was missing the healthy baseline.",
    "nextAction": "None: the test now checks silence on the healthy game first and that the finding names the undefined text.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "9e7086acb8e12ac5433aede370904e5bc0fd8b83bbcebd8d60a05ad43e686304",

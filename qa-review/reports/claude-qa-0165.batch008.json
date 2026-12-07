@@ -353,7 +353,8 @@
    "disposition": "improvement",
    "evidence": "(P, R) { if (P.G.USH.length !== 435) R(\"ush\", `U.S. House has ${P.G.US… - Coverage gap closed: before this batch the test file fired one scenario only. check elec.chambers: 435 U.S. House members, 100 senators, two senators per state, a party on every House member, House counts equal to the apportionment, state chamber sizes equal to state law (Nebraska's unicameral legislature excepted), no empty seat and no two members in one district. Fires in tests/qa-diag.test.js on: a missing House member; a senator removed; two members in one district; (batch 008) a House member without a party; a state house a seat short.",
    "nextAction": "None: the branches that no test fired (office Governor / no office while seated; a party-less House member and a short state house) now have tests in tests/qa-diag.test.js.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "5a5e52fd4d22115d92f052fcd0df3b27af517e7a6dd9b2624b438a44c88ef6cd",

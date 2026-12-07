@@ -9,7 +9,8 @@
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
    "disposition": "improvement",
    "evidence": "Against current alpha fa3bf1b: 42 commit(s) not patch-equivalent, 0 equivalent. Not in alpha: tools/qa/local-vision-{background,playtest,report,smoke}.js, docs/LOCAL-VISION-PLAYTEST.md and a Windows smoke workflow. The branch tools were run against alpha fa3bf1b without a model: the self-tests pass (65 playtester checks, 16 report checks). The vision-choice variant adds a 19-check grounded-choice protocol, which also passes. The mock-model smoke (tools/qa/local-vision-smoke.js) FAILS on alpha: the transport stage works, but the scripted guided citizen setup times out waiting for `#ng-nm`, a field of the old character wizard that alpha's portrait-first creator no longer has. So the tool as it stands cannot start a career on the current game. Real inference was not run (no Ollama here).",
-   "nextAction": "Port the guided citizen setup in local-vision-playtest.js to the current creator (read the ids in src/menu.js), re-run the smoke, then decide whether to adopt it on alpha. Until then it is not a usable independent playtester."
+   "nextAction": "Port the guided citizen setup in local-vision-playtest.js to the current creator (read the ids in src/menu.js), re-run the smoke, then decide whether to adopt it on alpha. Until then it is not a usable independent playtester.",
+   "severity": "low"
   }
  ]
 }

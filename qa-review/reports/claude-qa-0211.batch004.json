@@ -13,7 +13,8 @@
    "disposition": "defect",
    "evidence": "Ledger version: hashOf decoded every file as UTF-8 (two different images could hash the same), skipped a missing path silently, followed symbolic links and ignored unreadable directories, so a shrinking scope kept its hash. Fixed earlier in this branch (binary-safe, length-prefixed, problems recorded; TOOL_VERSION 4); tests/qa-provenance-scope.test.js.",
    "nextAction": "No further action; keep the regression tests in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "e8535b3a4f34e85cc89f17bdc1d13ef21f938b2506bd00d4ea5ae0d574753853",
@@ -34,7 +35,8 @@
    "disposition": "defect",
    "evidence": "Ledger version: hashOf decoded every file as UTF-8 (two different images could hash the same), skipped a missing path silently, followed symbolic links and ignored unreadable directories, so a shrinking scope kept its hash. Fixed earlier in this branch (binary-safe, length-prefixed, problems recorded; TOOL_VERSION 4); tests/qa-provenance-scope.test.js.",
    "nextAction": "No further action; keep the regression tests in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "361de01af9a360f2c7481066eeff4a1e3406878de5ed9cf7a2adcfb5f0934f9b",
@@ -86,7 +88,8 @@
    "disposition": "defect",
    "evidence": "`git()` answers \"\" when git fails or is missing, and capture() read that as no uncommitted changes: with no source control it returned commit \"unknown\" and dirty 0, i.e. a clean checkout (which lets prepareCareerShard and --require-resume proceed). Reproduced with PATH empty. Fixed: no commit means dirty 1 and gitUnavailable true; the new test fails on the old file.",
    "nextAction": "Merge with the provenance.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "24f2cb4dace6d180f590f8dea12f8915eb78620f6591076fca872419bb0f6f0c",

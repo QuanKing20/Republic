@@ -23,7 +23,8 @@
    "disposition": "defect",
    "evidence": "async () => { const n = await page.locator('button[onclick=\"nq(1)\"]').… - The fallback dispatchEvent('click') bypassed actionability, so a covered or off-screen Advance button (the class of defect run 47672094592 was about) would still advance the career and leave no trace in the failures list. FALLBACK click that skips actionability (see the fix: the failure is now recorded when it is needed). (inside the main driver)",
    "nextAction": "None: repaired in this branch. The fallback click now writes 'advance control was not clickable by a real click' into report.failures. No automated test: the driver needs a browser and is not run by npm test.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "7283e77619d3b1452068395ca881686cde510788af6791227a511ffe42563580",

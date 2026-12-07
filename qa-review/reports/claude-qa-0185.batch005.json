@@ -138,7 +138,8 @@
    "disposition": "improvement",
    "evidence": "The final decision was `assert.ok(report.vision.every(r => r.pass))`; `every` is true for an empty array, so a run that rated nothing would have reported \"calibrated-vision-pass\". The loop over the four required environments does fill it today, but the guard did not say so. Fixed: the run first asserts that exactly the required environments were rated. The rest of run was read in full: structural pass over every tab and the four role offices (legacy vector scenes rejected), model identity and digest recorded, the known-good and known-bad calibration must separate before any asset is judged, each asset is rated twice with the references in opposite order, and a failed asset goes to repair-queue.json with instructions that preserve portraits.",
    "nextAction": "Merge with the visual-style-gate.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "5778a693faa8bc2273779f072d35ffb08a4593a065e2eeb09ddf7ba31086325e",

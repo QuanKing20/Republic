@@ -99,7 +99,8 @@
    "disposition": "defect",
    "evidence": "When Playwright or the GUI module could not load or run, guiStage returned an info finding (or, for a failed require, no finding at all, only a limits line), so `qa.js full --gui --fail-on=high` (as .github/workflows/qa.yml runs it) passed without ever looking at the game. Fixed: R.guiUnavailable(message, required) is high when --gui was asked for explicitly and info otherwise; both failure paths now produce the finding (tests/qa-fail-on.test.js).",
    "nextAction": "Merge with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "f51f9632f86914d98a9c92cc603f3daa3d6f9cac316170dddf467d51c1674994",
@@ -197,7 +198,8 @@
    "disposition": "defect",
    "evidence": "`failOn` returned R.SEV[v] for any string: an unknown value (--fail-on=hgih, a bare --fail-on, --fail-on=toString) gave undefined, and `R.SEV[f.sev] <= undefined` is false for every finding, so every run exited 0 whatever it found. Reproduced before the fix (tests/qa-fail-on.test.js fails 4 of 4 on the old file). Fixed: unknown values and \"info\" are refused with exit 2 before any stage starts.",
    "nextAction": "Merge tests/qa-fail-on.test.js with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "216f12b06679b5abc8ad91913e2686801e1eb5b67a1c7fe2a23d5eb0dc15acf3",
@@ -231,7 +233,8 @@
    "disposition": "improvement",
    "evidence": "`exitCode` filtered findings itself while the single-stage commands static, gui and perf hard-coded `R.SEV[x.sev] <= 1` (high or worse) and ignored --fail-on altogether (--fail-on=never or =medium had no effect on them). Fixed: one pure `failsGate(findings, lim)` in report.js is used by exitCode and by the three commands; known issues and observations never fail the gate (unit-tested).",
    "nextAction": "Merge with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "e7c95ea1791817f0e3d0276677efe030a9fab21d3c4df96e80b3ac46ec71221a",
@@ -242,7 +245,8 @@
    "disposition": "improvement",
    "evidence": "async () => { if (opt[\"career-shard\"]) { await prepareCareerShard(cmd); process.exit(0); } else if (cmd === \"v…: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
    "nextAction": "Merge with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "6095d2c24110bef9d653c56557faa25fad7c58423c99ae1f8d0bfe2afce0fe4f",
@@ -318,7 +322,8 @@
    "disposition": "improvement",
    "evidence": "f => R.SEV[f.sev] <= 1 && !f.known: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
    "nextAction": "Merge with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "a47d28fac7cf72e5d4989e66625ccef4b9e7a4883c2522299460ed3c31b20774",
@@ -434,7 +439,8 @@
    "disposition": "improvement",
    "evidence": "x => !x.known && R.SEV[x.sev] <= 1: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
    "nextAction": "Merge with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "6160ef2db14e260dd51dd1debb3068e3c60dcc740678f4fbedbec539d955e1f5",
@@ -468,7 +474,8 @@
    "disposition": "improvement",
    "evidence": "x => R.SEV[x.sev] <= 1 && !x.known: hard-coded \"high or worse\" threshold in a single-stage command (static, gui or perf), so --fail-on did not apply to it. Fixed by routing the three commands through failing()/failsGate; a test fails if any `R.SEV[x.sev] <= 1` returns to qa.js.",
    "nextAction": "Merge with the qa.js change.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "d82e70faa0fd1a64052223511f93d476de0829ee1312e540fcd0de24d2f91bcc",

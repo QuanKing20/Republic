@@ -12,7 +12,8 @@
    "disposition": "defect",
    "evidence": "the default stamp named the game and QA hashes but not the Node version, so a result produced by another Node was reused. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
    "nextAction": "No further action; keep the regression tests in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "9ce2c93a64be44d55b7413b385da56c238a275bd5f8afe5de4c8c77e85116853",
@@ -23,7 +24,8 @@
    "disposition": "defect",
    "evidence": "sha1 of JSON.stringify(job) truncated to 16 hex: key order changed the key and 64 bits invited collisions. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
    "nextAction": "No further action; keep the regression tests in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "9676436b0de1d6cd5cfb005dd0d11c103fd23ced495ef5842564a88a00b87c54",
@@ -43,7 +45,8 @@
    "disposition": "defect",
    "evidence": "trusted the file name alone (a result copied under another job's name was returned) and accepted any truthy ok. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
    "nextAction": "No further action; keep the regression tests in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "2c7fc4d20b73b8533d07f035153ed02084930e7ddc9b9c78b9e4778dc5b1d52f",
@@ -54,7 +57,8 @@
    "disposition": "defect",
    "evidence": "wrote one fixed .tmp name per job, so two concurrent runs could clobber each other's partial file. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
    "nextAction": "No further action; keep the regression tests in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "488b8baeb1889d09d9d2b6efe40202582bf051ae3a9cb1fa0fe3d593751825b0",
@@ -92,7 +96,8 @@
    "disposition": "defect",
    "evidence": "wrote the run manifest non-atomically. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
    "nextAction": "No further action; keep the regression tests in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   }
  ]
 }

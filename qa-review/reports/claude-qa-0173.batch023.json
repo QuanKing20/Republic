@@ -38,7 +38,8 @@
    "disposition": "improvement",
    "evidence": "e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).col… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
    "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "a5791184dbf27b204d57d9d5ab11a084a57f1b263f47a88d3cf081ca52c6fd9f",
@@ -53,7 +54,8 @@
    "disposition": "improvement",
    "evidence": "es=>es.map(e=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedS… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
    "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "0b5a1036456aa3d317c0e31800a9a134e014263560b69aea984dcec5723933b7",
@@ -73,7 +75,8 @@
    "disposition": "improvement",
    "evidence": "x=>x/255 - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
    "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "29f713a411e58bb52625a75d2d3375868196685f8bd4be25271dc083c5e62b52",
@@ -93,7 +96,8 @@
    "disposition": "improvement",
    "evidence": "(a,x,i)=>a+x*[.2126,.7152,.0722][i] - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
    "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "66f84bff3282267cdfda2c2204e2043156eb907b4560250c1104a81617bc73cb",
@@ -108,7 +112,8 @@
    "disposition": "improvement",
    "evidence": "v=>v.match(/\\d+/g).slice(0,3).map(Number) - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
    "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "dcac19a7a0c95de492aa665f83a690e8c09c43a427b588804ad3b31144aa6e54",
@@ -123,7 +128,8 @@
    "disposition": "improvement",
    "evidence": "v=>rgb(v).map(x=>x/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.0… - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
    "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "ef246939fc3b4dbe055efbd903d31eab10f510385238298533528df082920636",
@@ -143,7 +149,8 @@
    "disposition": "improvement",
    "evidence": "x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4) - part of the contrast arithmetic or its colour read (WCAG relative luminance on sRGB 0-255 values; the ratio assumes light text on a dark surface). OPEN: one of four copies, with a parser that ignores alpha and the color(srgb ...) form.",
    "nextAction": "Move rgb/lum/contrast into one helper that reads alpha and the color(srgb ...) form (and walks up to the first opaque ancestor for a transparent background), and use it in all four places; today a transparent background reads as black and a color-mix result is mis-parsed. No current failure: the game has no color-mix.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "b207f748c62476f0355bfd1735a6e569dbaba98f2ce143f80f0dbb99d9644d7f",

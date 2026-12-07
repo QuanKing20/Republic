@@ -11,7 +11,8 @@
    ],
    "disposition": "improvement",
    "evidence": "`sx` in tests/m9.test.js is declared but the file has no call site `sx(` (0 matches), so it can never run: (g, code) => g.run(`(()=>{const s=G.sx.st.find(x=>x.open&&x.k=='${code.k}');return ${code.f}})()`). Dead test helper; removing it changes no test.",
-   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
   }
  ]
 }

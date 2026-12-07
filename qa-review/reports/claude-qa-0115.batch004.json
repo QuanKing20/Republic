@@ -66,7 +66,8 @@
    "disposition": "defect",
    "evidence": "In the ledger version a tick that returned without advancing (or advanced twice) was counted as a played quarter, so the gate could \"pass\" a stalled or skipping simulation and compare the wrong quarter's hash. The current file reads G.n.q before and after each tick and fails the run if it did not advance by exactly one; tests/perf-hash-gate.test.js \"a no-op or double-advance tick fails the deterministic gate\" covers both. Fixed upstream of this batch (verified: file and test read, test passes).",
    "nextAction": "No further action; keep tests/perf-hash-gate.test.js in the suite.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "high"
   },
   {
    "key": "2a0fb5bc572ac1fb69e8e1eadc037addb32b829ea6c88937372847a30b3c5a1f",

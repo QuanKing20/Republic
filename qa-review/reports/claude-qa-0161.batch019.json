@@ -57,7 +57,8 @@
    "disposition": "improvement",
    "evidence": "function activeQA(){const root=process.env.REPUBLIC_LOCAL_QA_HOME||pat… - true when the local gameplay worker's record names a live process (a pid that is an integer; EPERM means alive but not ours); no record or a non-integer pid is false; a corrupt record throws, so the launch stops. Now tested (tests/advance-local.test.js).",
    "nextAction": "None: the guard that keeps two GPU jobs apart had no test; it is exported and tested for no record, a live pid, a non-integer pid, an exited pid and a corrupt record.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "c507efd0b439de454cd7f00fc8ce1c84e7e89516f42b35cca4420619c81f81d1",
@@ -131,7 +132,8 @@
    "disposition": "improvement",
    "evidence": "function publishStatus(report){ const dir=fs.mkdtempSync(path.join(os.… - the opt-in public status: an isolated temporary repository, an ls-remote of the report ref (exit status 2 means the ref does not exist yet), a one-commit-depth fetch when it does, the summary written as latest.json, hooks disabled, a commit-tree with the old head as parent, and a non-forced push of that commit to refs/heads/qa-infrastructure-reports; every git failure throws 'Status publication failed at <command>' without output; the temporary directory is always removed. Its summary is now built by statusSummary, which is tested.",
    "nextAction": "None: the summary is now statusSummary(report, reader) and tests/advance-local.test.js fails when an error string, path or model note is added to it (checked by adding error:s.error).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "6a1c9db5e8020d984a8e202c700ba06d90faa5e68888b8eb8626e554e7531991",
@@ -196,7 +198,8 @@
    "disposition": "improvement",
    "evidence": "async function main(){ if(!process.argv.includes(\"--all\"))throw Error(… - the sequence: requires --all, requires an explicit exact revision and a clean runtime, creates the exclusive lock, then runs each stage in order (preflight, reference art, art memory handoff, procedural art, game and artwork visual QA, private experience, and with --play one memory-driven career), records every stage's state and time in advance-local-status.json, marks the run failed on the first error and always writes the report, publishes status only with --publish-public-status, closes and removes the lock.",
    "nextAction": "Catch the EEXIST of the exclusive lock and say that another advance sequence is running or that a killed one left Republic-Advance.lock to be checked and removed by hand; today the raw file error is printed. No behaviour change otherwise (the lock must never be removed automatically).",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "2f5189d375bc5d674fd1fefd4e6f34adaea2333fae5b544fab3b03ea710f7cb3",

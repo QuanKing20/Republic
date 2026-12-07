@@ -183,7 +183,8 @@
    "disposition": "defect",
    "evidence": "function render(a, max = 12) { const L = [`Quarter ${a.q} (${a.year}).… - Compact prompt text. All branches ran in tests except the 'missing:' list and the 'avoid' clause; both were run here on a synthetic readout and print correctly. Found while reading render(): the prompt said \"about 1 quarters\". Fixed with a quarter/quarters helper in advisor.js and a test that fails on the old code.",
    "nextAction": "None: repaired in this branch; tests/qa-advisor.test.js pins the singular and plural wording.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "4b7cd7d86243d1f2c4ed181621968265eb13505d9a50657dfb68a187d0da5f22",

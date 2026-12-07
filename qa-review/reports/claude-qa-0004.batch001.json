@@ -11,7 +11,8 @@
    ],
    "disposition": "improvement",
    "evidence": "`start` in tests/ally.test.js is declared but the file has no call site `start(` (0 matches), so it can never run: (g, id) => g.run(`(()=>{const t=STY.ald.mk(who(${id}));return t.id})()`). Dead test helper; removing it changes no test.",
-   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
   },
   {
    "key": "2089a30508b45a9c93ecc644f0dc577b493ec46114908ca54a24abeee03f4b04",
@@ -21,7 +22,8 @@
    ],
    "disposition": "improvement",
    "evidence": "`story` in tests/ally.test.js is declared but the file has no call site `story(` (0 matches), so it can never run: (g) => JSON.parse(g.run(\"JSON.stringify(G.sx.o?G.sx.o.filter(s=>s.k=='ald').map(s=>({id:s.id,st:s.st,d:s.d,t0:s.t0})):[]…. Dead test helper; removing it changes no test.",
-   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
   }
  ]
 }

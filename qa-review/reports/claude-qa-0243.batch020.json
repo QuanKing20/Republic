@@ -14,7 +14,8 @@
    "disposition": "improvement",
    "evidence": "f => \"QA-\" + crypto.createHash(\"sha1\").update(f.check + \"|\" + String(f… - stable finding id: QA- and six hex characters of a hash of the check and the key with every number replaced by #, so the same defect keeps its id when a count or a quarter differs (tested: same id for different digits, different id for a different check).",
    "nextAction": "None: only one branch of each was tested; the new test pins every branch (tests/qa-diag.test.js, 'report ids, repro commands and the backlog status').",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "16b914881ff2ec3aac9a588ce930bc15db8112800b2c669f847ac256519720f5",
@@ -36,7 +37,8 @@
    "disposition": "improvement",
    "evidence": "function reproCmd(f) { const c = f.cfg || (f.examples && f.examples[0]… - the reproduction command of a finding: the finding's own for prop. and gui. checks, the static, determinism (also save.migrate) and balance commands for their families, quick when there is no strategy, and otherwise a repro command with strategy, state, party, seed, the quarter (0 is kept) and the check; the first example supplies the configuration when the finding has none. Every branch is now tested.",
    "nextAction": "None: only one branch of each was tested; the new test pins every branch (tests/qa-diag.test.js, 'report ids, repro commands and the backlog status').",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "b4916c190bae22d8e36c042c27917bcfc1453b238a663c2dfe4f5e0e3a18c02d",
@@ -48,7 +50,8 @@
    "disposition": "improvement",
    "evidence": "function annotate(findings, known) { return findings.map(f => { const… - adds the root cause (from diag/roots, null if that module is unavailable), the id, the repro command and the matching backlog entry (a check equal to the entry's, or matching its trailing-* wildcard, and a key starting with the entry's key).",
    "nextAction": "None: only one branch of each was tested; the new test pins every branch (tests/qa-diag.test.js, 'report ids, repro commands and the backlog status').",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "f4a84df567f3da9900ffa963debf12a51ddaa8e24f342ae924fa9218a520c61b",
@@ -131,7 +134,8 @@
    "disposition": "improvement",
    "evidence": "function md(rep) { const L = [], S = rep.summary; L.push(`# Republic Q… - REPORT.md: the one-line summary (now through sevText), the disclaimer that checks are not a playtest, coverage, root causes, new findings, known findings, gameplay observations (never defects), the strategy table, backlog status, fix verdicts, career bottlenecks, performance, provenance, per-stage time and the limits of the run.",
    "nextAction": "None: the severity line now comes from sevText (an unranked severity is named, not dropped), and a test puts markup in every text field of html() and fails if one escape is removed.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "c2ed1b1afab0e59d2cdcfc045f9820637dd0a67365145a9590fb77197ed8395b",
@@ -261,7 +265,8 @@
    "disposition": "improvement",
    "evidence": "function html(rep) { const S = rep.summary, col = { critical: \"#ff6b6b… - report.html: the same content as REPORT.md in a filterable page (all, new only, critical, high); every text field goes through esc(); numbers come from the tool. Tested with markup in every text field.",
    "nextAction": "None: the severity line now comes from sevText (an unranked severity is named, not dropped), and a test puts markup in every text field of html() and fails if one escape is removed.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "ee6dc64a9fe03b34465ee2d2f8249a636b7fd6eb8dbebb8d6b3f435987f2a809",

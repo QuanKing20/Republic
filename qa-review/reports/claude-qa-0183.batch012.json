@@ -15,7 +15,8 @@
    "disposition": "improvement",
    "evidence": "argv => { const o = {}; for (const a of argv) { const m = /^--([^=]+)(… - command-line parser: --key=value (the first = splits) or a bare --flag becomes true; words without -- are ignored. TESTED this batch.",
    "nextAction": "None: the helper had no test; tests/qa-lab.test.js now pins its behaviour (and pct is exported for it).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "9b402a35cbd22ec95f7716194e8693716d8cbee93d41d3a44c6a2f69bef52e9e",
@@ -29,7 +30,8 @@
    "disposition": "improvement",
    "evidence": "(a, p) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x… - percentile by index floor(n * p) of a sorted copy (the input is not sorted in place), clamped to the last sample, 0 for no samples. TESTED this batch; exported for it.",
    "nextAction": "None: the helper had no test; tests/qa-lab.test.js now pins its behaviour (and pct is exported for it).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "a140eef21cf1d984237b3f35090641327a61d890621c0d65844823191c052eeb",

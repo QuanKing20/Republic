@@ -84,7 +84,8 @@
    "disposition": "defect",
    "evidence": "function COSTS() { return `(()=>{const C=G.camp&&!G.camp.dead?G.camp:n… - DEFECT: page-side read of campaign prices: the office, the phase, cash, slots and the price of an advertisement and of a field operation. DEFECT (repaired): the original asked adAmt(race, \"rec\"), but the second argument is the spending tier (0, 1, 2) the same way adBuy and fieldBuy take it; \"rec\" made TIERS[\"rec\"] undefined and the price NaN.",
    "nextAction": "None: repaired in this branch. COSTS now asks adAmt for tier 0, the tier adBuy and fieldBuy are called with by campaign(). tests/political-intelligence.test.js asserts the quoted price equals the game's own price and fails without the repair (it was NaN, so finance() never raised funds in a campaign and campaign() priced every advertisement at 1).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "d8492632bed38e3e124b8aecf89d4b6d2cd1ca2fdb9077378d3412fc5261ae9e",
@@ -149,7 +150,8 @@
    "disposition": "improvement",
    "evidence": "o => (it.k === \"con\" || it.k === \"grp\") && o === \"pledge\" || it.k ===… - predicate: the option is a binding promise (a pledge to a constituent or group, a vote the player does not hold). OPEN IMPROVEMENT: lab/planner.js carries a second copy of the same rule (BL-039), which can drift.",
    "nextAction": "Export one `binding` rule (for example from lab/intel.js) and use it in lab/planner.js decide(), so the promise discipline of BL-039 cannot diverge between the two decision makers.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "edec007ae8bb7d30f53b7859620a4dbfba72758220db96f767714b5cfdfe8608",

@@ -51,7 +51,8 @@
    "disposition": "improvement",
    "evidence": "() => { const me = fs.readFileSync(__filename, \"utf8\"); const missing… - the old existence guard: every registered check id appears quoted in this file.",
    "nextAction": "None: superseded by the final test, which requires each check to have fired on an injected defect (a quoted id in a quiet-only test or a comment no longer satisfies it).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "dbb78dc189ea41972de86f06b5fdfef8d06883b62ea67d7bcfabb194107c9f65",
@@ -69,7 +70,8 @@
    "disposition": "improvement",
    "evidence": "c => !me.includes('\"' + c.id + '\"') - the old existence guard: every registered check id appears quoted in this file.",
    "nextAction": "None: superseded by the final test, which requires each check to have fired on an injected defect (a quoted id in a quiet-only test or a comment no longer satisfies it).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "db3213a66439891616aba929bae43c0d6a3c543a15f50c883b26bf34ad8b2ff8",

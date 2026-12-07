@@ -183,7 +183,8 @@
    "disposition": "improvement",
    "evidence": "The staleness test ended with `assert.ok(net0 !== undefined)`, which cannot fail (net0 is read from an analysis the test just made). Replaced in this branch with `typeof net0 === \"number\"`. The rest of the test (freshness lost after tick(1), message text, stale bill not filed, refreshed analysis fresh again) is exact.",
    "nextAction": "No further action: the corrected assertion is in this branch.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "2071e796f5511aff2a0be7755ffbef2a5c2f634d163438310fa38cec57fa9f60",

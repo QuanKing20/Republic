@@ -12,7 +12,8 @@
    ],
    "disposition": "improvement",
    "evidence": "`sh` in tests/m8.test.js is declared but the file has no call site `sh(` (0 matches), so it can never run: (g, e) => g.run(e). Dead test helper; removing it changes no test.",
-   "nextAction": "Remove the unused helper, or use it in the test it was written for."
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
   }
  ]
 }

@@ -9,7 +9,8 @@
    "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
    "disposition": "improvement",
    "evidence": "Against current alpha fa3bf1b: 6 commit(s) not patch-equivalent, 0 equivalent. Subset of claude/career-hub history (merged into it). Its tests/long-career.test.js passes against alpha (reload equivalence at 200 quarters), tests/integrity.test.js and tests/road.test.js fail for the reasons recorded under claude/career-hub (cmHeal, roadOf absent).",
-   "nextAction": "Same port as claude/career-hub; no separate work."
+   "nextAction": "Same port as claude/career-hub; no separate work.",
+   "severity": "low"
   }
  ]
 }

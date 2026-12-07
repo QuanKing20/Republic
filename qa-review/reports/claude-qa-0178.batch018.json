@@ -332,7 +332,8 @@
    "disposition": "improvement",
    "evidence": "async function keyboard(page, tab, w, record) { // Tab through the pag… - Tab through the screen with real key presses: every stop must be visible and change appearance when focused, and the page must offer at least min(controls, 6) reachable stops; reports up to three controls without a focus indicator. OPEN IMPROVEMENT: the first page.evaluate dispatches one synthetic Tab and breaks (a dead loop) and computes `sig`, which no caller reads.",
    "nextAction": "Delete the dead loop (one synthetic Tab keydown, then break) and the unused `sig` and `sigHelp` from keyboard(); the real focus walk below them does the work. No behaviour changes, so a regression test is the existing keyboard-reach audit.",
-   "status": "open"
+   "status": "open",
+   "severity": "medium"
   },
   {
    "key": "6eab1a675230d9be145a0747b25992f41a33831752bf5f4117f15f6d9b8f80d5",
@@ -368,7 +369,8 @@
    "disposition": "improvement",
    "evidence": "e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlin… - style signature of an element (outline, box-shadow, colours, decoration, transform) used to tell whether focus changes how it looks; its result `sigHelp` is returned but never read (part of the open keyboard() improvement).",
    "nextAction": "Delete the dead loop (one synthetic Tab keydown, then break) and the unused `sig` and `sigHelp` from keyboard(); the real focus walk below them does the work. No behaviour changes, so a regression test is the existing keyboard-reach audit.",
-   "status": "open"
+   "status": "open",
+   "severity": "medium"
   },
   {
    "key": "0c57cdbb6fe27bebeceec96241d6cc1d7ad1a29fe0b9a14e12c556ae309c3203",

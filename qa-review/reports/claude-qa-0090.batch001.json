@@ -25,7 +25,8 @@
    "disposition": "improvement",
    "evidence": "p => p.id === c.prop runs once per saved corpus case, and the corpus (tools/qa/corpus/props.json) is not in the repository: loadCorpus() returns 0 cases, so the loop body and the replay assertion of \"the saved regression corpus is replayed and still holds\" never execute. The test cannot fail. Fixed in this branch by REPUBLIC_QA_CORPUS and tests/qa-props-replay.test.js, which prove the replay path (reproduced: fails on the old props.js).",
    "nextAction": "Merge the replay test; optionally commit a first real corpus case once the property engine finds one.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "eb50aa9724ce08cdb79bb6226f37028d32d4afc9c51504aac0ff6a46843f7808",
@@ -38,7 +39,8 @@
    "disposition": "improvement",
    "evidence": "f => f.why runs once per saved corpus case, and the corpus (tools/qa/corpus/props.json) is not in the repository: loadCorpus() returns 0 cases, so the loop body and the replay assertion of \"the saved regression corpus is replayed and still holds\" never execute. The test cannot fail. Fixed in this branch by REPUBLIC_QA_CORPUS and tests/qa-props-replay.test.js, which prove the replay path (reproduced: fails on the old props.js).",
    "nextAction": "Merge the replay test; optionally commit a first real corpus case once the property engine finds one.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   }
  ]
 }

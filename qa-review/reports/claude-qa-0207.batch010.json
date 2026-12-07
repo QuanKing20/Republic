@@ -57,7 +57,8 @@
    "disposition": "improvement",
    "evidence": "function windowWait(r, o) { if (r.ok) return o.fo ? 0 : 1; const m = /… - quarters until a filing window opens: 0 when open and filing is open, 1 when open but not filing, else the latest year named in the game's sentence that is not in the past, in quarters; a sentence with no such year (U.S. Senate) falls back to 8. TESTED this batch (tests/qa-lab.test.js). OPEN IMPROVEMENT: read the calendar functions instead of the prose, so the Senate wait is exact.",
    "nextAction": "Read the game's calendar functions (campaign.js / calendar.js) instead of parsing the sentence, so the U.S. Senate wait is exact instead of a flat 8 quarters. Every branch of the present behaviour is now pinned by tests/qa-lab.test.js.",
-   "status": "open"
+   "status": "open",
+   "severity": "low"
   },
   {
    "key": "6c1965fb3d14a288378bd277fea20d6201207660159d8734a908cd9fd6b8a728",

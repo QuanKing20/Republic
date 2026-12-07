@@ -23,7 +23,8 @@
    "disposition": "improvement",
    "evidence": "function table(r) { const L = [`Player-facing profile: ${r.quarters} q… - the text report: header, the per-part medians and shares, the per-40-quarter table, the sample table, the slowest tab, growth, cold loads, storage, warnings, then findings or 'No limit broken.'. Pure. TESTED this batch.",
    "nextAction": "None: the helper had no test; tests/qa-lab.test.js now pins its behaviour (and pct is exported for it).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "505d27b591ff8015009e5264fda6e73faffcb46664c002218b64b0aa45d81127",

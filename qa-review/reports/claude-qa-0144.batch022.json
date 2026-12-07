@@ -12,7 +12,8 @@
    "disposition": "defect",
    "evidence": "async () => { const b = await chromium.launch(), errs = [], p = await… - the whole career run: starts the Ohio citizen of seed 8, plays the open stories, declares at quarter 10 or later, runs the campaign, advances to the election and photographs ten milestones; now returns a failing exit when the win or a milestone is missing, on page errors and on thrown actions.",
    "nextAction": "None: repaired in this branch. The election-night photograph read G.en.me (renamed G.en.pl) and was never taken; the run now fails on a lost win, a missing milestone, page errors or thrown sxDo/cdAsk actions, and its output names them. tests/qa-lab.test.js pins the field name and the failing exit.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "3cacbd8cfbda92170c551fe63fadddedff47d1699f680539d948237831de477a",
@@ -86,7 +87,8 @@
    "disposition": "improvement",
    "evidence": "PRI => { for (let r = 0; r < 3; r++) for (const id of sxOpen().filter(… - plays the open story asks by priority through the game's own sxDo (skipping locked options, ignore and go, and slot-costing options when no slot is left); a thrown error is now recorded.",
    "nextAction": "None: an exception of sxDo is now recorded (window.__sw) and fails the run.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "710cb391c4c96997c1e40ae0185b04d59066e8c556403991b830fa330e8d1fd3",
@@ -169,7 +171,8 @@
    "disposition": "improvement",
    "evidence": "() => { tab = \"Elections\"; try { cdAsk(\"seat\") } catch (e) { } render(… - opens the declaration prompt for the seat through the game's own cdAsk; a thrown error is now recorded.",
    "nextAction": "None: an exception of cdAsk is now recorded and fails the run instead of being swallowed.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "3ad77a36098b50a7b31ac7e908514b9101d3562e323b9469266b51f7015cce53",
@@ -189,7 +192,8 @@
    "disposition": "improvement",
    "evidence": "() => { for (const f of [() => adBuy(\"rec\", 1), () => adBuy(\"rec\", 1),… - buys ads and field organisation, holds a town hall and prepares for a debate through the game's own functions; every exception is swallowed (OPEN: they should be counted).",
    "nextAction": "Count the exceptions of adBuy, fieldBuy, outreach and prepDebate as sxDo's are, once it is known whether a refused purchase throws or only returns a message; today every exception here is swallowed.",
-   "status": "open"
+   "status": "open",
+   "severity": "medium"
   },
   {
    "key": "7ca6f39a587411ef21c28763129570e1832b755f3c553ca09f78341c1dd0af1e",
@@ -245,7 +249,8 @@
    "disposition": "defect",
    "evidence": "() => ({ off: G.off, en: !!(G.en && !G.en.seen), you: !!(G.en && G.en.… - reads whether the election-night data is unseen and whether it is the player's own race; it asked for G.en.me, which the game stopped setting, so the player's night was never recognised (now G.en.pl; checked by the photograph 07-election-night.png).",
    "nextAction": "None: repaired in this branch (G.en.pl).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "8c21e579efa020507caafd3d6803fc68092993e180851e5dc293d2718892edd7",

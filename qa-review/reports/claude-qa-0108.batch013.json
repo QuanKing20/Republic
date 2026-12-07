@@ -57,7 +57,8 @@
    "disposition": "defect",
    "evidence": "(f = TIMES) => { try { return JSON.parse(fs.readFileSync(f, \"utf8\"));… - reads the recorded durations; a missing file is a first run (quiet), an unreadable one returns no times AND now reports it on stderr. DEFECT (repaired): the original swallowed the error silently, so the whole suite fell back to size estimates and the balance was lost without any sign.",
    "nextAction": "None: repaired in this branch. An unreadable times file is reported on stderr (a missing file stays quiet) and every file is still planned; tests/ci-shard.test.js pins both and fails without the repair.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "ae30f306156a87807674a541900719fc33b48b2496ede952949b107712ed424d",

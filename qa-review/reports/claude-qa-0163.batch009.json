@@ -197,7 +197,8 @@
    "disposition": "improvement",
    "evidence": "(P, R) { const re = /(shared the stage at the opening|opened your proj… - The exemption `(P.G.me.held ? 99 : 0)` switches the check off for every career that has ever held a seat. check mem.premature: no more 'opening' memories exist across all people than projects the player opened (out-of-office record); anyone who has held office is exempt (+99). OPEN: that exemption means the check cannot fire for a career that ever held a seat. Fires in tests/qa-diag.test.js on: an opening remembered when no project opened.",
    "nextAction": "Replace the +99 exemption for anyone who has held office with the real count of projects opened in office (the projects module keeps one), so the check can fire in a career that held a seat.",
-   "status": "open"
+   "status": "open",
+   "severity": "medium"
   },
   {
    "key": "5590d5715fef2e41ef90baacc1da67ea5f91c86a6626a22585bae61543005b7d",
@@ -212,7 +213,8 @@
    "disposition": "improvement",
    "evidence": "(P, R) { const all = [...P.G.bills, ...P.G.done], PASSP = { NM: 1, WI:… - A duplicated constant would drift from src/data.js and report false 'passed without votes' findings for a new PASSP state. check leg.rollcall: roll-call counts are non-negative integers and fit the chamber; a recorded passage satisfies the chamber's rule (federal quorum and Yeas over Nays, the Senate tie going to the Vice President; state majority of members elected, or of members present in the PASSP states); vote codes are 0..3. Fires in tests/qa-diag.test.js on: a passed bill whose recorded vote lost; a vote code of 7; (batch 009) a PASSP state.",
    "nextAction": "None: repaired in this branch. The check kept its own copy of the PASSP table ({NM, WI}); it now asks the game for it, so a state added to src/data.js is judged by the right rule. tests/qa-diag.test.js pins both outcomes and fails without the repair.",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "medium"
   },
   {
    "key": "524efe162dd3802bd1ba30a53af74590864f96370033e58a4aa3dc5a51ab51df",
@@ -366,7 +368,8 @@
    "disposition": "improvement",
    "evidence": "(P, R) { const g = P._g, h = g.run(`(()=>{const a=$(\"app\"),b=$(\"bar\");… - Coverage gap closed: three of four metrics had no failing test. check disp.header: the dossier (top bar) shows the player's real name recognition or approval, schedule slots, office budget, staff and campaign funds; the bottom bar shows the right quarter; no placeholder text on the screen. Fires in tests/qa-diag.test.js on: wrong funds (before batch 009); (batch 009) wrong slots, budget and staff.",
    "nextAction": "None: tests/qa-diag.test.js now damages the slots, budget and staff metrics one at a time and requires each to be reported under its own key (before, only funds was exercised).",
-   "status": "fixed"
+   "status": "fixed",
+   "severity": "low"
   },
   {
    "key": "8f6567cdbdc856e3a92b183796dd721c22d41a11ebb6511cb5d350ed3c777ff6",
