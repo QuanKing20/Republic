@@ -166,7 +166,9 @@ function briefing(){const h=h0(),H=h.hist||[],pv=H.length>1?H[H.length-2]:null,d
  if(w.length)P.push(w.join(", and ").replace(/^a/,"A")+".");
  return P.slice(0,3)}
 function togglePlat(k){G.plat=G.plat||[];const i=G.plat.indexOf(k);if(i>=0)G.plat.splice(i,1);else if(G.plat.length<3)G.plat.push(k);else msg="A platform has room for three promises. Drop one first.";render()}
-const platChips=()=>{G.plat=G.plat||[];return Object.keys(CATS).map(k=>`<button class="s" style="margin:2px 4px 2px 0;${G.plat.includes(k)?"background:#2a2417;color:#f0dfae;border-color:#8a6a1f":""}" onclick="togglePlat('${k}')">${G.plat.includes(k)?"✓ ":""}${CATS[k][0].toUpperCase()+CATS[k].slice(1)}</button>`).join("")};
+// A platform choice is a toggle, so its chosen state is carried by a class the design
+// layer can style; an inline colour left it indistinguishable from a passive chip.
+const platChips=()=>{G.plat=G.plat||[];return Object.keys(CATS).map(k=>`<button class="s plat-chip${G.plat.includes(k)?" on":""}" aria-pressed="${G.plat.includes(k)}" onclick="togglePlat('${k}')">${G.plat.includes(k)?"✓ ":""}${CATS[k][0].toUpperCase()+CATS[k].slice(1)}</button>`).join("")};
 // your agenda: for each promise on the platform, where your own legislation on it stands and what to do next (read-only; never creates anything)
 // An executive order's laws, read for the issues they touch (the same reading a bill gets).
 function ordHas(o,k){try{const r=o.refs&&o.refs[0],s=r&&G.S[r[0]],L=s&&(s.laws||[]).find(x=>x.id==r[1]);return!!L&&bx({p:(L.items||[]).map(i=>i.p)}).iss.has(k)}catch(e){return false}}

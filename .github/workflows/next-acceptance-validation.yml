@@ -45,3 +45,101 @@ jobs:
           name: next-desktop-evidence
           path: qa/screenshots/office/next-desktop/
           retention-days: 7
+
+  release-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: npm test
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - run: node tools/package.js && node tools/qa/build-check.js
+      - name: Identify packaged revision
+        run: |
+          test -s dist/Republic.zip
+          printf '%s\n' "$GITHUB_SHA" > dist/REVISION.txt
+          sha256sum dist/Republic.zip > dist/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: republic-desktop-candidate-${{ github.sha }}
+          path: |
+            dist/Republic.zip
+            dist/REVISION.txt
+            dist/SHA256SUMS
+            qa/screenshots/build/dist-office.png
+          if-no-files-found: error
+          retention-days: 7
+  combined-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - run: node tools/qa/qa.js full --jobs=3 --gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/acceptance
+      - name: Require full combined evidence
+        run: |
+          node - <<'NODE'
+          const r=require("./qa-report/acceptance/report.json");
+          if(r.provenance?.commit!==process.env.GITHUB_SHA || r.provenance?.dirty!==0 || r.mode!=="full" || !Object.keys(r.metrics||{}).length || !r.coverage?.some(x=>/tabs audited at \d+px/.test(x)) || !r.coverage?.some(x=>/new-career wizard: [1-9]/.test(x)) || !Array.isArray(r.limits) || r.limits.some(x=>/could not run|module unavailable/i.test(x)) || !Object.hasOwn(r.timings||{},"graphical checks")) throw Error("Missing combined evidence");
+          NODE
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: acceptance-full-evidence
+          path: qa-report/acceptance/
+          if-no-files-found: error
+          retention-days: 7
+  independent-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [combined, freebuff]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - name: Reproduce exact desktop comparison
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/reference"
+          if [ "$TARGET" = freebuff ]; then
+            git fetch --depth=1 origin f4a2714c4feb6787ee44e87226952d01b70c1fb5
+            git worktree add --detach "$RUNNER_TEMP/reference" f4a2714c4feb6787ee44e87226952d01b70c1fb5
+            cp tools/qa/screen-shots.js "$RUNNER_TEMP/reference/tools/qa/screen-shots.js"
+            export NODE_PATH="$GITHUB_WORKSPACE/node_modules"
+            cd "$RUNNER_TEMP/reference"
+            revision=f4a2714c4feb6787ee44e87226952d01b70c1fb5
+            only=(--only=Office,People,Elections,Economy,Executive,History)
+          else
+            revision="$GITHUB_SHA"
+            only=()
+          fi
+          # Both variants run even on a detected visual defect; the job fails if either fails.
+          set +e
+          node tools/qa/screen-shots.js --tag=baseline --css-off --expect-revision="$revision" "${only[@]}"
+          before=$?
+          node tools/qa/screen-shots.js --tag=candidate --expect-revision="$revision" "${only[@]}"
+          after=$?
+          set -e
+          mkdir -p "$GITHUB_WORKSPACE/visual-evidence/$TARGET"
+          cp -r QA/screenshots/screens/baseline QA/screenshots/screens/candidate "$GITHUB_WORKSPACE/visual-evidence/$TARGET/"
+          printf 'baseline=%s\ncandidate=%s\nrevision=%s\n' "$before" "$after" "$revision" > "$GITHUB_WORKSPACE/visual-evidence/$TARGET/status.txt"
+          test "$before" = 0 && test "$after" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-visual-${{ matrix.target }}
+          path: visual-evidence/${{ matrix.target }}/
+          if-no-files-found: error
+          retention-days: 7
