@@ -71,7 +71,10 @@ function markdown(summary) {
   if (!summary.failures.length) out.push("No failing tests in this log.");
   else {
     out.push("| kind | test | likely source | reproduction |", "|---|---|---|---|");
-    for (const f of summary.failures) out.push(`| ${f.kind} | ${String(f.name).replace(/\|/g, "\\|")} | ${f.likelySource || "-"} | ${f.repro ? "`" + f.repro + "`" : "-"} |`);
+    for (const f of summary.failures) {
+      const name = String(f.name).replace(/[\\|]/g, "\\$&");
+      out.push(`| ${f.kind} | ${name} | ${f.likelySource || "-"} | ${f.repro ? "`" + f.repro + "`" : "-"} |`);
+    }
     out.push("", "## Messages", "");
     for (const f of summary.failures) out.push(`- **${f.kind}** ${f.name}: ${f.message}`);
   }
