@@ -103,6 +103,16 @@ const PROPS = [
     test(v) {
       const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(__qaData.sent,G.S[G.home],__qaData.fed);return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`, { sent, fed: v.fed }), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
     } },
+  { id: "parser-decimal-forms", system: "bill parser", sev: "high", title: "A decimal amount means the same thing with or without its leading zero",
+    expect: "\"by 0.2 points\" and \"by .2 points\" (and \"$0.50\" / \"$.50\") parse to identical provisions; the old parser read \".2\" as 2, a tax change ten times too large.",
+    gen: r => ({ tenths: r.int(1, 99), tax: r.pick(["income", "sales", "corporate"]) }),
+    shrinks: v => shrinkInt(v.tenths, 1).map(tenths => ({ ...v, tenths })),
+    test(v) {
+      const g = parserGame(), pts = v.tenths / 10, a = `Raise ${v.tax} tax by ${pts.toFixed(1)} points.`, b = a.replace(/by 0\./, "by ."), sig = sent => g.run("JSON.stringify(parse(__qaData.s,G.S[G.home],false).P||[])", { s: sent });
+      if (b === a) return null; // a whole number of points has no ".d" spelling
+      const x = sig(a), y = sig(b); if (x === "[]") return `the control sentence was not understood: "${a}"`;
+      return x === y ? null : `"${a}" parses as ${x} but "${b}" parses as ${y}`;
+    } },
   { id: "esc-safe", system: "interface", sev: "high", title: "Escaping player-typed text leaves no raw markup characters",
     expect: "esc(text) contains no raw < > \" ' and no bare ampersand, for any text, and escaping twice changes nothing more.",
     gen: r => { const A = ["<", ">", "&", "\"", "'", "a", "b", " ", "&amp;", "&lt;", "&#39;", "<script>", "é", "\n", "&", "&x;"]; return { t: Array.from({ length: r.int(0, 14) }, () => r.pick(A)).join("") }; },
