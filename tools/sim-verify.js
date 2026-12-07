@@ -146,14 +146,14 @@ async function browser(wantStale, wantDom) {
       const val = k => { const e = document.querySelector(`.dossier-metric[data-metric="${k}"] .dossier-value`); return e ? e.textContent.trim() : null };
       const sub = (document.querySelector(".dossier-person .sub") || {}).textContent || "";
       return { vis: { appr: val("appr"), nid: val("nid"), slots: val("slots"), bud: val("bud"), staff: val("staff"), funds: val("funds"), sub: sub.trim() },
-        live: { rating: (pwJob() ? appr() : Math.round(pwNid())) + "%", job: !!pwJob(), slots: G.cap + " / " + slotMax(), bud: "$" + Math.round(G.bud || 0) + "k", staff: String(G.stf || 0), funds: "$" + Math.round(G.cash) + "k", off: OFF(), home: sn(G.home) },
+        live: { rating: (pwJob() ? appr() : Math.round(pwNid())) + "%", job: !!pwJob(), slots: G.cap + " / " + slotMax(), bud: "$" + Math.round(G.bud || 0) + "k", staff: String(G.stf || 0), funds: "$" + Math.round(G.cash) + "k", off: OFF(), office: G.off >= 0, home: sn(G.home) },
         elections: (() => { const t = document.body.innerText; return { hasCycle: /ELECTION CYCLE/i.test(t), poll: (t.match(/Polling estimate\s*\n?\s*([\d.]+)%/) || [])[1] || null } })() };
     });
     const cmp = async (label, expectElections) => {
       await p.evaluate(() => { render(); }); const d = await dump(), bad = [];
       const v = d.vis, l = d.live; const rating = l.job ? v.appr : v.nid;
-      if (rating !== l.rating) bad.push(`rating ${rating} vs ${l.rating}`); if (v.slots !== l.slots) bad.push(`slots ${v.slots} vs ${l.slots}`); if (v.bud !== l.bud) bad.push(`budget ${v.bud} vs ${l.bud}`);
-      if (v.staff !== l.staff) bad.push(`staff ${v.staff} vs ${l.staff}`); if (v.funds !== l.funds) bad.push(`funds ${v.funds} vs ${l.funds}`);
+      if (rating !== l.rating) bad.push(`rating ${rating} vs ${l.rating}`); if (v.slots !== l.slots) bad.push(`slots ${v.slots} vs ${l.slots}`); if (l.office ? v.bud !== l.bud : v.bud !== null) bad.push(`budget ${v.bud} vs ${l.office ? l.bud : "hidden (no office)"}`);
+      if (l.office ? v.staff !== l.staff : v.staff !== null) bad.push(`staff ${v.staff} vs ${l.office ? l.staff : "hidden (no office)"}`); if (v.funds !== l.funds) bad.push(`funds ${v.funds} vs ${l.funds}`);
       if (!v.sub.includes(l.off) || !v.sub.includes(l.home)) bad.push(`subtitle "${v.sub}" vs ${l.off} · ${l.home}`);
       let polls = null;
       if (expectElections) { await p.evaluate(() => { tab = "Elections"; render(); }); const e = (await dump()).elections; polls = e;
