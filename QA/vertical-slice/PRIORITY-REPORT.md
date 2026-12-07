@@ -218,3 +218,79 @@ the banner crop and not worth reopening the image for.
   visible at rest, measured).
 - People has no relationship graph; the coalition block and the memory ledger are the
   evidence-backed alternative to inventing edges the model does not keep.
+
+---
+
+## Pass 3 - reconciled onto the #145 integration queue (2026-12-07)
+
+Integrated revision `ab0659d` (branch `freebuff/integration-145`), rebased onto the queue head
+`9bb3025`, which is `chatgpt/staging-reconcile-dec7`. Digests of the reconciled sources (sha256,
+first 8): `screens.js e579c4c8`, `hq.js 17023c33`, `career.js c15b18f9`, `storyui.js df72eed4`,
+`ui4.css edb35912`, `menu.js 3589cf15`. Nothing here is a new feature: this is the measured
+desktop pass applied to the shared candidate.
+
+### How the overlap was resolved
+
+- `career.js`, `menu.js`, `storyui.js`: three-way patch applied with no conflicts; Claude 1's
+  simulation work and ChatGPT's HQ/Stories markup are untouched.
+- `hq.js` and `screens.js`: a plain file-level merge could not be used. The incoming patch was
+  applied to the exact queue text of both files, so that:
+  - `chvSync`/`CHVO` (the chamber-follows-office block) survives in `screens.js`;
+  - `officialH()` is added above the existing `vE()` and the ladder order is preserved;
+  - `distH()` branches by level of office without touching the rest of the screen.
+  Verified by counting the staging-only symbols, not only by the new tests.
+- `ui4.css`: the queue already carries `html{scroll-padding-bottom:130px}` (kept, it is larger
+  than the 96 px measured on the alpha branch) and its own story-file styling (kept). The
+  Stories compaction had to be re-applied on top: without it the fold regressed to two options
+  clipped by 10 px at 1440x900. The queue's scoped `.hq-role` Elections affordance is not
+  overridden by the older batch-1 rule.
+- `QA/vertical-slice/`: the queue had no evidence directory; the report and five captures are
+  added at this revision.
+
+### Measured result on the reconciled revision
+
+`tools/qa/decision-fold.js` (whole control, hit test at top/middle/bottom edge, focus, end of
+scroll). 0 covered controls at every width:
+
+| width | bar top | options | hidden | hit test |
+| --- | --- | --- | --- | --- |
+| 1280x720 | 649 | 596-645 (first row) | 0 | yyy |
+| 1440x900 | 829 | 675-787 (four options) | 0 | yyy |
+| 1920x1080 | 1009 | 680-755 | 0 | yyy |
+| 2560x1440 | 1346 | 931-1037 | 0 | yyy |
+| 3840x2160 | 2061 | 977-1089 | 0 | yyy |
+
+At 720 the first option row is visible at rest; the second row is one scroll away and clears the
+bar at the end of the scroll. Keyboard focus lands fully above the bar at every width.
+
+### What was verified in the browser at `ab0659d`
+
+- `office-shots --desktop-only`: 42 captures, 0 defects, 0 page errors, across all seven desktop
+  roles (citizen, organizer, state representative, state senator, governor, president, former
+  official), one portrait id per career, no missing or altered scene.
+- `screen-shots --only=Office,Stories,People,Elections,Legislature`: 15 captures, 0 defects,
+  0 page errors.
+- `campaign-shots`: 12 captures (decision, night, result at four widths), 0 page errors, nothing
+  under the bar at the end of the scroll, 0 controls covered in the decision.
+- `audit-m16`: no errors, no defects, no overflow. One earlier run failed on a 1 s navigation
+  timeout and passed on the next attempt; that is reported as a flake, not a pass.
+
+Visual check of the four captures committed here: the decision shows all four options with their
+slot prices above the bar; the official result reads 53.4% / 46.6% with the poll comparison and
+the three area rows in real percentages; People shows the coalition block ("Closest so far",
+"Coolest toward you", alliances and rivalries) and a dated memory ledger; the president's
+constituency panel reads 24 of 50 states and the House balance, with weighted unemployment and
+pay, not a district archetype.
+
+### Tests
+
+`npm test` on `ab0659d`: 1179 of 1180 pass. The single failure is
+`qa-lab.test.js` "a career in any legal starting configuration plays" (`check law.ledger-null`
+expected `null`, got a judgement string). It fails identically at the untouched queue head
+`9bb3025` in a separate worktree, so it is a pre-existing queue defect in the QA lab, not a
+regression from this reconciliation; it is left for its owners rather than suppressed. The
+targeted suites for the reconciled systems (constituency, coalition, story briefing, Office
+decisions, quiet quarter, relationships, workspace identity, desktop design, chamber follows
+office, Claude 2 props replay, game, policy) pass 89 of 90 with that same failure.
+Claude 1's preserved systems pass: `career-dual-office` (governor who wins a Senate seat leaves
+the governorship), `political-intelligence`, `npc-politics`, `office`.
