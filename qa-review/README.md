@@ -47,6 +47,7 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 026 | tools/qa/publish.js (14), tools/qa/lab/shards.js (6), tools/qa/lab/save-store-browser.js (6); findings fixed in this batch: publish branch/remote guard, secret redaction, `stamp()` hash validation | `build-batch-026.js` |
 | 027 | tests/backlog.test.js (33) and tests/qa-advisor.test.js (37), read in full; two tests that could not fail (a BL-003 claim never asserted; a tautological advisor-agreement test) rebuilt with mutation checks, which exposed an advisor defect (vet() approved a declaration after the filing deadline) fixed in tools/qa/lab/advisor.js; one low finding open (BL-001 swallows strategy exceptions). Corrects batch 006, which read vet() and missed it | `build-batch-027.js` |
 | 028 | tests/m10.test.js, one function: the constituent-case test hid its consequence assertions inside `if (helped)` and the seeded game never helped; replaced by a twenty-seed sweep that must see both outcomes (mutation-checked). Found by scanning all tests for conditional and tautological assertions; m9.test.js and projects.test.js checked and fine | `build-batch-028.js` |
+| 029 | tests/m9.test.js (1) and tests/game.test.js (1), the two tests the assertion census found executing zero assertions out of 1,004 counted; the m9 chair test had returned before asserting anything in every run (game logic fine, test dead), now rebuilt with a friends-versus-strangers measurement | `build-batch-029.js` |
 
 ## Machine-readable inventory and severity
 ```bash

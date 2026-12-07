@@ -4,20 +4,20 @@
  "summary": {
   "role": "claude-qa",
   "tasks": 6287,
-  "reviewed": 2982,
-  "unreviewed": 3305,
-  "findings": 127,
+  "reviewed": 2984,
+  "unreviewed": 3303,
+  "findings": 129,
   "bySeverity": {
-   "low": 76,
-   "high": 15,
+   "low": 77,
+   "high": 16,
    "medium": 36
   },
   "byStatus": {
    "open": 49,
-   "fixed": 78
+   "fixed": 80
   },
   "byDisposition": {
-   "improvement": 103,
+   "improvement": 105,
    "reviewed-no-finding": 1553,
    "defect": 24,
    "historical-hold": 1302
@@ -109,16 +109,6 @@
    }
   },
   {
-   "path": "tests/m9.test.js",
-   "tasks": 44,
-   "reviewed": 1,
-   "unreviewed": 43,
-   "findings": {
-    "open": 1,
-    "fixed": 0
-   }
-  },
-  {
    "path": "tests/m14b.test.js",
    "tasks": 42,
    "reviewed": 0,
@@ -126,6 +116,16 @@
    "findings": {
     "open": 0,
     "fixed": 0
+   }
+  },
+  {
+   "path": "tests/m9.test.js",
+   "tasks": 44,
+   "reviewed": 2,
+   "unreviewed": 42,
+   "findings": {
+    "open": 1,
+    "fixed": 1
    }
   },
   {
@@ -1649,16 +1649,6 @@
    }
   },
   {
-   "path": "tests/game.test.js",
-   "tasks": 5,
-   "reviewed": 0,
-   "unreviewed": 5,
-   "findings": {
-    "open": 0,
-    "fixed": 0
-   }
-  },
-  {
    "path": "tests/long-career.test.js",
    "tasks": 5,
    "reviewed": 0,
@@ -1816,6 +1806,16 @@
    "findings": {
     "open": 0,
     "fixed": 0
+   }
+  },
+  {
+   "path": "tests/game.test.js",
+   "tasks": 5,
+   "reviewed": 1,
+   "unreviewed": 4,
+   "findings": {
+    "open": 0,
+    "fixed": 1
    }
   },
   {
@@ -9712,6 +9712,19 @@
    "evidence": "The staleness test ended with `assert.ok(net0 !== undefined)`, which cannot fail (net0 is read from an analysis the test just made). Replaced in this branch with `typeof net0 === \"number\"`. The rest of the test (freshness lost after tick(1), message text, stale bill not filed, refreshed analysis fresh again) is exact."
   },
   {
+   "key": "f58a627b86f5ec316535746fb5db4394cb7894c61effcd2f51b4dbd635787785",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "fixed",
+   "path": "tests/game.test.js",
+   "name": "(anonymous)",
+   "line": 26,
+   "batch": "029",
+   "report": "claude-qa-0027.batch029.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "() => { const g = newGame(); for (const off of [0, 1, 2, 3, 4, 5, -1])… - smoke test with no assertion: it fails only if tick or render throws. Now also asserts the quarter count and that the office codes stay real."
+  },
+  {
    "key": "19d6370ebafeef6e16ed1cd8b0aeca4ba8336d6515d51f114420c1638b68a5eb",
    "disposition": "improvement",
    "severity": "high",
@@ -9762,6 +9775,19 @@
    "report": "claude-qa-0061.batch001.json",
    "nextAction": "Remove the unused helper, or use it in the test it was written for.",
    "evidence": "`sx` in tests/m9.test.js is declared but the file has no call site `sx(` (0 matches), so it can never run: (g, code) => g.run(`(()=>{const s=G.sx.st.find(x=>x.open&&x.k=='${code.k}');return ${code.f}})()`). Dead test helper; removing it changes no test."
+  },
+  {
+   "key": "45f48b8a0338d543be898c60d380599fc030c17927c5ca74e023543b32f96f9e",
+   "disposition": "improvement",
+   "severity": "high",
+   "status": "fixed",
+   "path": "tests/m9.test.js",
+   "name": "(anonymous)",
+   "line": 203,
+   "batch": "029",
+   "report": "claude-qa-0062.batch029.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "() => { const mk = friends => { const g = fresh(44); g.run(\"lbills=fun… - the chair-race test could not fail: an early return before the first assertion in every run (found by the assertion census: 0 assertions executed). Rebuilt as described in the batch header; the unreachable assertions ran for the first time and passed once the story was presented, so the game was right and the test was dead."
   },
   {
    "key": "c63a54922bc76a4eb42c71ecbf3fa10542f24a953ad42466ddecf3d3fba9d73f",
