@@ -176,7 +176,7 @@ function askH(){if(!G)return mainH();const m=G.me,k=(["1","2","3"].find(x=>!slot
  <p style="margin-top:14px">${what} and this career goes away. Autosave slot A is overwritten the next time a quarter passes, so anything since then is lost unless you save it now.</p>
  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button onclick="askSave()">Save this career to Slot ${k}${over?" (replaces "+esc(over.nm||"an older save")+")":""}, then continue</button><button class="s" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div>`}
 function impPick(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{MN.txt=r.result;MN.fname=f.name;if(G){MN.v="ask";MN.ask="imp";render()}else impDo()};r.readAsText(f);inp.value=""}
-function impDo(){if(loadText(MN.txt)){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}MN.txt=null;MN.ask=null;render()}
+function impDo(){if(loadText(MN.txt)){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}else{MN.on=1;MN.v="load"}MN.txt=null;MN.ask=null;MN.fname=null;render()}
 function wzH(){return`<div class="wz"><aside class="steps"><div class="brand" style="border:0">${sealSvg()}<div><h1>Republic</h1><small>New career</small></div></div>${(pfOn()?["Portrait","Identity","Beliefs","Background","Constituency","Summary"]:WST).map((t,i)=>`<button class="stp-i${i==MN.step?" on":""}${i<MN.step?" ok":""}" onclick="wzSet(${i})"><i>${i<MN.step?"✓":i+1}</i><span>${t}</span></button>`).join("")}</aside>
  <div class="main" id="stp">${stepH()}</div><aside class="pv" id="pv">${pvH()}</aside><div class="nav" id="wnav">${navH()}</div></div>`}
 // ---- main menu, load, settings

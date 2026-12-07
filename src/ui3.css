@@ -1280,3 +1280,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .view[data-screen="Office"] .doc .step.done span{color:#aab6c6}
 .view[data-screen="Office"] .doc .step small.m{color:#c3cdd6}
 .view[data-screen="Office"] .doc .fdd{color:#e9e1d2;border-color:#586473;background:rgba(201,162,78,.12)}
+
+/* Keep light report text readable over bright painted windows and photographs. */
+.shell .editorial-hero .hero-folio{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
+.shell .editorial-hero .hero-folio small{color:#ecd9ad}
+.shell .editorial-hero .hero-folio span{color:#dbe3ec}
+.report-hero .report-issue{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
+.report-hero .report-issue small{color:#ecd9ad}
