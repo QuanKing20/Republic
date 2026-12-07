@@ -86,7 +86,7 @@ const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA",
  gzMark=m=>{if(m)m.gz={q:G.n.q,tm:m.tm||1,st:G.home}},
  // has this person already used up the governorship in this state? A sitting governor is barred at the consecutive cap; in a lifetime-limit state anyone who has won twice is barred for good.
  govBar=(m,st)=>{const n=govCap(st);if(n>=99)return false;if(m.now=="Governor"&&(m.tm||1)>=n)return true;if(govLife(st)&&(m.gn||0)>=2)return true;return false};
-function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;if(m.out&&m.out.how=="died"||(!m.now&&!chOf(m)&&age>COMEBACK_AGE))return false;
+function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;if(m.out&&m.out.how=="died"||(age>COMEBACK_AGE&&!m.now&&!chOf(m)))return false;
  if(k=="pres"){if((m.pt||0)>=2||(m===G.prs&&(m.tm||1)>=2))return false}
  if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false;if(/^Governor of /.test(m.now||""))return false;/* the sitting governor of another state cannot also run for this one */if(govLife(G.home)&&(m.gn||0)>=2)return false;if(govGapLeft(m,G.home))return false}
  return true}

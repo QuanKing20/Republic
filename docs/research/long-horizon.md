@@ -38,3 +38,9 @@ Defects corrected: (1) the other 49 governors ran a fixed 16-quarter clock (`gq`
 
 Real benchmarks (Ballotpedia, NCSL): about 36 governor races per even year plus 3-5 in odd years (the simulation: about 12.7 per year, 4-year average), chambers changing hands 2-8 per cycle (the simulation: 0.7-0.9 per year across 49 single-party legislatures, slightly low).
 Open: the abstract other-state legislature is one party with a margin, not two chambers; governors' correlation with state lean is lower than the legislature's (real governors do buck the lean, but rho 0.35 in one seed is at the low edge).
+
+## Performance (measured)
+`tools/sim-profile.js` (natural careers) and an idle-world phase profile at quarters 560-800: about 42-52 ms per quarter with no growth beyond the first 200 quarters (50 ms early, 55-75 ms in the last band as the people pool reaches 10,000). Election quarters dominate (`elect` 15-17 ms per quarter averaged, `chamberRace` about 10, `comebacks` about 6-8, `eligible` about 5 from 315,000 calls in 40 quarters). Two candidate optimizations (one pool scan per quarter shared by all `comebacks` keys, and pruning only the invalid head of the cached list) produced the byte-identical saved game (same md5 after 360 quarters) and no measurable change (42-45 ms per quarter before and after, CPU time), so they were not adopted; only the cheap-first ordering of the age test in `eligible` stayed. No hot spot justifies a change that risks the identical-save guarantee.
+
+## Final long careers (post changes)
+`tools/sim-long.js` 120 quarters, invariant sweep every 8 quarters, save/reload comparison: president OH D 41, governor TX R 42, statesman CA D 43 (State House to U.S. Senate to President), comeback NY R 44: 0 crashes, 0 errors, 0 findings, reload with 0 differences and no divergence.
