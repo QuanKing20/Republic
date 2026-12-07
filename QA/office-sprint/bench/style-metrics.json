@@ -1,0 +1,253 @@
+{
+ "references": [
+  {
+   "file": "president-office.webp",
+   "colorfulness": 44.22,
+   "luminance": 63.96,
+   "contrast": 40.22,
+   "edge_density": 0.18611
+  },
+  {
+   "file": "citizen-office.webp",
+   "colorfulness": 26.76,
+   "luminance": 51.12,
+   "contrast": 36.57,
+   "edge_density": 0.10757
+  },
+  {
+   "file": "governor-office.webp",
+   "colorfulness": 28.23,
+   "luminance": 48.49,
+   "contrast": 39.24,
+   "edge_density": 0.10667
+  }
+ ],
+ "reference_mean": {
+  "colorfulness": 33.07,
+  "luminance": 54.52333333333333,
+  "contrast": 38.67666666666667,
+  "edge_density": 0.13344999999999999
+ },
+ "groups": [
+  {
+   "name": "sdxl",
+   "images": 6,
+   "mean": {
+    "colorfulness": 78.84,
+    "luminance": 108.03,
+    "contrast": 70.29,
+    "edge_density": 0.22
+   },
+   "distance_from_reference": 77.18,
+   "rows": [
+    {
+     "file": "oval-101.png",
+     "colorfulness": 90.26,
+     "luminance": 122.17,
+     "contrast": 73.18,
+     "edge_density": 0.23757
+    },
+    {
+     "file": "oval-102.png",
+     "colorfulness": 78.9,
+     "luminance": 136.69,
+     "contrast": 75.71,
+     "edge_density": 0.27566
+    },
+    {
+     "file": "oval-103.png",
+     "colorfulness": 96.91,
+     "luminance": 124.4,
+     "contrast": 75.4,
+     "edge_density": 0.24105
+    },
+    {
+     "file": "statehouse-101.png",
+     "colorfulness": 67.1,
+     "luminance": 79.06,
+     "contrast": 56.7,
+     "edge_density": 0.21178
+    },
+    {
+     "file": "statehouse-102.png",
+     "colorfulness": 66.05,
+     "luminance": 91.6,
+     "contrast": 76.77,
+     "edge_density": 0.18473
+    },
+    {
+     "file": "statehouse-103.png",
+     "colorfulness": 73.82,
+     "luminance": 94.26,
+     "contrast": 63.98,
+     "edge_density": 0.15869
+    }
+   ]
+  },
+  {
+   "name": "ipadapter",
+   "images": 6,
+   "mean": {
+    "colorfulness": 67.75,
+    "luminance": 88.84,
+    "contrast": 51.18,
+    "edge_density": 0.18
+   },
+   "distance_from_reference": 50.37,
+   "rows": [
+    {
+     "file": "oval-101.png",
+     "colorfulness": 64.67,
+     "luminance": 92.52,
+     "contrast": 53.28,
+     "edge_density": 0.18662
+    },
+    {
+     "file": "oval-102.png",
+     "colorfulness": 65.17,
+     "luminance": 94.75,
+     "contrast": 51.39,
+     "edge_density": 0.19805
+    },
+    {
+     "file": "oval-103.png",
+     "colorfulness": 70.9,
+     "luminance": 93.34,
+     "contrast": 53.9,
+     "edge_density": 0.18568
+    },
+    {
+     "file": "statehouse-101.png",
+     "colorfulness": 65.48,
+     "luminance": 83.26,
+     "contrast": 49.89,
+     "edge_density": 0.18729
+    },
+    {
+     "file": "statehouse-102.png",
+     "colorfulness": 67.27,
+     "luminance": 83.77,
+     "contrast": 47.14,
+     "edge_density": 0.15956
+    },
+    {
+     "file": "statehouse-103.png",
+     "colorfulness": 73.02,
+     "luminance": 85.4,
+     "contrast": 51.5,
+     "edge_density": 0.18971
+    }
+   ]
+  },
+  {
+   "name": "canny",
+   "images": 6,
+   "mean": {
+    "colorfulness": 56.62,
+    "luminance": 65.89,
+    "contrast": 39.6,
+    "edge_density": 0.11
+   },
+   "distance_from_reference": 26.17,
+   "rows": [
+    {
+     "file": "oval-101.png",
+     "colorfulness": 59.5,
+     "luminance": 70.56,
+     "contrast": 41.34,
+     "edge_density": 0.11945
+    },
+    {
+     "file": "oval-102.png",
+     "colorfulness": 63.46,
+     "luminance": 77.96,
+     "contrast": 43.51,
+     "edge_density": 0.12407
+    },
+    {
+     "file": "oval-103.png",
+     "colorfulness": 66.52,
+     "luminance": 85.32,
+     "contrast": 46.19,
+     "edge_density": 0.13555
+    },
+    {
+     "file": "statehouse-101.png",
+     "colorfulness": 46.9,
+     "luminance": 49.18,
+     "contrast": 33.52,
+     "edge_density": 0.09437
+    },
+    {
+     "file": "statehouse-102.png",
+     "colorfulness": 50.74,
+     "luminance": 56.17,
+     "contrast": 36.23,
+     "edge_density": 0.09514
+    },
+    {
+     "file": "statehouse-103.png",
+     "colorfulness": 52.61,
+     "luminance": 56.17,
+     "contrast": 36.79,
+     "edge_density": 0.10796
+    }
+   ]
+  },
+  {
+   "name": "depth",
+   "images": 6,
+   "mean": {
+    "colorfulness": 65.08,
+    "luminance": 77.28,
+    "contrast": 48.49,
+    "edge_density": 0.15
+   },
+   "distance_from_reference": 40.48,
+   "rows": [
+    {
+     "file": "oval-101.png",
+     "colorfulness": 69.14,
+     "luminance": 82.38,
+     "contrast": 50.06,
+     "edge_density": 0.15732
+    },
+    {
+     "file": "oval-102.png",
+     "colorfulness": 65.85,
+     "luminance": 80.38,
+     "contrast": 48.81,
+     "edge_density": 0.13679
+    },
+    {
+     "file": "oval-103.png",
+     "colorfulness": 65.4,
+     "luminance": 86.1,
+     "contrast": 51.2,
+     "edge_density": 0.16278
+    },
+    {
+     "file": "statehouse-101.png",
+     "colorfulness": 66.47,
+     "luminance": 72.42,
+     "contrast": 47.9,
+     "edge_density": 0.15358
+    },
+    {
+     "file": "statehouse-102.png",
+     "colorfulness": 57.58,
+     "luminance": 70.33,
+     "contrast": 45.26,
+     "edge_density": 0.12563
+    },
+    {
+     "file": "statehouse-103.png",
+     "colorfulness": 66.01,
+     "luminance": 72.09,
+     "contrast": 47.71,
+     "edge_density": 0.16327
+    }
+   ]
+  }
+ ]
+}

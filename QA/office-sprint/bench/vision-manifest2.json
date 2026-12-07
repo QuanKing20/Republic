@@ -1,0 +1,80 @@
+{
+ "items": [
+  {
+   "file": "assets/scenes/citizen-office.webp",
+   "expected": "good"
+  },
+  {
+   "file": "assets/scenes/president-office.webp",
+   "expected": "good"
+  },
+  {
+   "file": "assets/scenes/governor-office.webp",
+   "expected": "good"
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-101.png",
+   "expected": "good"
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-102.png",
+   "expected": "good"
+  },
+  {
+   "file": "qa-report/vision/calibration/blank.png",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/vision/calibration/blurred.png",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/vision/calibration/blur-8.png",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/vision/calibration/blur-4.png",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/vision/calibration/pixelated-crop.png",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/vision/calibration/jpeg-q15.jpg",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/vision/calibration/mostly-flat.png",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/vision/calibration/noise.png",
+   "expected": "defective"
+  },
+  {
+   "file": "qa-report/art/sdxl/oval-101.png"
+  },
+  {
+   "file": "qa-report/art/sdxl/statehouse-101.png"
+  },
+  {
+   "file": "qa-report/art/ipadapter/oval-101.png"
+  },
+  {
+   "file": "qa-report/art/ipadapter/statehouse-101.png"
+  },
+  {
+   "file": "qa-report/art/canny/ipadapter-canny/oval-101.png"
+  },
+  {
+   "file": "qa-report/art/canny/ipadapter-canny/statehouse-101.png"
+  },
+  {
+   "file": "qa-report/art/depth/ipadapter-depth/oval-101.png"
+  },
+  {
+   "file": "qa-report/art/depth/ipadapter-depth/statehouse-101.png"
+  }
+ ]
+}

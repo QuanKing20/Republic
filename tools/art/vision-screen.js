@@ -17,13 +17,14 @@ const OLLAMA = arg("ollama", "http://127.0.0.1:11434");
 
 // The schema-style prompt is the default: a stricter free-text wording made the
 // model answer outside the schema and truncate (see report-strict.json).
-const MODE = arg("prompt", "base");
+const MODE = arg("prompt", "blur");
+const BLUR_RULE = `\nBlurred, smeared, low-resolution or pixelated framing is defective even when the\nsubject is recognisable. Answer only with the JSON object, no prose.`;
 const PROMPT = (MODE === "strict" ? `You are screening a game's visual assets, not judging art direction.
 Treat blurred, low-detail, stretched or pixelated images as defective even when the
 subject is recognisable. A flat single-colour image is blank and therefore unusable.` : `You are screening a game's visual assets, not judging art direction.
 Look at the image and answer with JSON only:
 {"blank":true|false,"text_artifacts":true|false,"anatomy_defects":true|false,"architecture_defects":true|false,"usable_as_scene":true|false,"score":1-5,"notes":"max 20 words"}
-"blank" means mostly one colour / no content. "usable_as_scene" means an editorial illustration a player could see behind an interface without obvious mistakes. Score 1 = unusable, 5 = clean.`);
+"blank" means mostly one colour / no content. "usable_as_scene" means an editorial illustration a player could see behind an interface without obvious mistakes. Score 1 = unusable, 5 = clean.` + (MODE === "blur" ? BLUR_RULE : ""));
 
 async function screen(file) {
   const b64 = fs.readFileSync(file).toString("base64");

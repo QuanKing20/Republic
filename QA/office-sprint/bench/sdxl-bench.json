@@ -1,5 +1,5 @@
 {
- "when": "2026-12-07T03:01:35.307Z",
+ "when": "2026-12-07T03:31:35.310Z",
  "comfyui": "0.47.0",
  "device": {
   "name": "cuda:0 NVIDIA GeForce RTX 5070 Laptop GPU : cudaMallocAsync",
@@ -22,29 +22,37 @@
    "sha256": "31e35c80fc4829d14f90153f4c74cd59c90b779f6afe05a74cd6120b893f7e5b"
   },
   {
-   "file": "ipadapter/ip-adapter_sdxl.safetensors",
-   "present": false,
-   "bytes": 0,
-   "sha256": null
+   "file": "ipadapter/ip-adapter_sdxl_vit-h.safetensors",
+   "present": true,
+   "bytes": 847517512,
+   "sha256": "3f5062b8400c94b7159665b21ba5c62acdcd7682262743d7f2aefedef00e6581"
   },
   {
    "file": "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
-   "present": false,
-   "bytes": 0,
-   "sha256": null
+   "present": true,
+   "bytes": 2528373448,
+   "sha256": "6ca9667da1ca9e0b0f75e46bb030f7e011f44f86cbfb8d5a36590fcd7507b030"
   },
   {
    "file": "controlnet/controlnet-canny-sdxl-1.0.safetensors",
-   "present": false,
-   "bytes": 0,
-   "sha256": null
+   "present": true,
+   "bytes": 2502139104,
+   "sha256": "bf47cd757ceaf2572c53321329ef819ea38c09a6e3783588387913cd94dff47c"
   },
   {
    "file": "controlnet/controlnet-depth-sdxl-1.0.safetensors",
-   "present": false,
-   "bytes": 0,
-   "sha256": null
+   "present": true,
+   "bytes": 2502139104,
+   "sha256": "ea3770af4c33ea8ba8dccc0106ec5d5c5c6e504eb382119a3ccac3c9d973d344"
   }
+ ],
+ "nodes": {
+  "ipadapter_plus": "a0f451a5113cf9becb0847b92884cb10cbdec0ef"
+ },
+ "control_images": [
+  "republic-ref/reference.png",
+  "republic-ref/canny.png",
+  "republic-ref/depth.png"
  ],
  "configs": [
   {
@@ -58,10 +66,12 @@
     {
      "scene": "statehouse",
      "seed": 101,
-     "ms": 18573,
-     "peakVramMB": 7370,
-     "baselineVramMB": 1290,
-     "samples": 57,
+     "ms": 8432,
+     "peakVramMB": 6585,
+     "minTorchVramFreeMB": 1124,
+     "peakSystemRamMB": 13577,
+     "baselineVramMB": 5832,
+     "samples": 25,
      "images": [
       {
        "file": "qa-report/art/sdxl/statehouse-101.png",
@@ -75,10 +85,12 @@
     {
      "scene": "statehouse",
      "seed": 102,
-     "ms": 10258,
-     "peakVramMB": 7460,
-     "baselineVramMB": 5937,
-     "samples": 32,
+     "ms": 8911,
+     "peakVramMB": 7204,
+     "minTorchVramFreeMB": 1170,
+     "peakSystemRamMB": 13907,
+     "baselineVramMB": 5927,
+     "samples": 27,
      "images": [
       {
        "file": "qa-report/art/sdxl/statehouse-102.png",
@@ -92,10 +104,12 @@
     {
      "scene": "statehouse",
      "seed": 103,
-     "ms": 10649,
-     "peakVramMB": 7388,
-     "baselineVramMB": 5940,
-     "samples": 32,
+     "ms": 8546,
+     "peakVramMB": 7216,
+     "minTorchVramFreeMB": 1189,
+     "peakSystemRamMB": 13413,
+     "baselineVramMB": 5924,
+     "samples": 26,
      "images": [
       {
        "file": "qa-report/art/sdxl/statehouse-103.png",
@@ -109,10 +123,12 @@
     {
      "scene": "oval",
      "seed": 101,
-     "ms": 10402,
-     "peakVramMB": 7418,
-     "baselineVramMB": 6051,
-     "samples": 31,
+     "ms": 9780,
+     "peakVramMB": 7264,
+     "minTorchVramFreeMB": 640,
+     "peakSystemRamMB": 13834,
+     "baselineVramMB": 6064,
+     "samples": 29,
      "images": [
       {
        "file": "qa-report/art/sdxl/oval-101.png",
@@ -126,10 +142,12 @@
     {
      "scene": "oval",
      "seed": 102,
-     "ms": 10258,
-     "peakVramMB": 7388,
-     "baselineVramMB": 5820,
-     "samples": 31,
+     "ms": 9233,
+     "peakVramMB": 7187,
+     "minTorchVramFreeMB": 1099,
+     "peakSystemRamMB": 13217,
+     "baselineVramMB": 5851,
+     "samples": 28,
      "images": [
       {
        "file": "qa-report/art/sdxl/oval-102.png",
@@ -143,10 +161,12 @@
     {
      "scene": "oval",
      "seed": 103,
-     "ms": 10280,
-     "peakVramMB": 7467,
-     "baselineVramMB": 5920,
-     "samples": 31,
+     "ms": 9304,
+     "peakVramMB": 7197,
+     "minTorchVramFreeMB": 1087,
+     "peakSystemRamMB": 13231,
+     "baselineVramMB": 5907,
+     "samples": 28,
      "images": [
       {
        "file": "qa-report/art/sdxl/oval-103.png",
@@ -158,27 +178,152 @@
      ]
     }
    ],
+   "warmupMs": 11270,
    "summary": {
     "images": 6,
     "usable": 6,
-    "meanSeconds": 11.74,
-    "peakVramMB": 7467,
-    "usablePerMinute": 5.11
+    "meanSeconds": 9.03,
+    "peakVramMB": 7264,
+    "minTorchVramFreeMB": 640,
+    "peakSystemRamMB": 13907,
+    "usablePerMinute": 6.64
    }
   },
   {
    "id": "ipadapter",
-   "label": "SDXL + IP-Adapter",
+   "label": "SDXL + IP-Adapter (ViT-H)",
    "stack": [
     "ipadapter"
    ],
    "checkpoint": "sd_xl_base_1.0.safetensors",
-   "blocked": "missing model files",
-   "missing": [
-    "ipadapter/ip-adapter_sdxl.safetensors",
-    "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+   "blocked": null,
+   "missing": [],
+   "runs": [
+    {
+     "scene": "statehouse",
+     "seed": 101,
+     "ms": 15542,
+     "peakVramMB": 7448,
+     "minTorchVramFreeMB": 723,
+     "peakSystemRamMB": 14043,
+     "baselineVramMB": 5841,
+     "samples": 45,
+     "images": [
+      {
+       "file": "qa-report/art/ipadapter/statehouse-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 906502,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 102,
+     "ms": 11957,
+     "peakVramMB": 7166,
+     "minTorchVramFreeMB": 794,
+     "peakSystemRamMB": 13615,
+     "baselineVramMB": 5758,
+     "samples": 36,
+     "images": [
+      {
+       "file": "qa-report/art/ipadapter/statehouse-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 887931,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 103,
+     "ms": 11833,
+     "peakVramMB": 7320,
+     "minTorchVramFreeMB": 723,
+     "peakSystemRamMB": 13462,
+     "baselineVramMB": 5813,
+     "samples": 36,
+     "images": [
+      {
+       "file": "qa-report/art/ipadapter/statehouse-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 931944,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 101,
+     "ms": 13439,
+     "peakVramMB": 7341,
+     "minTorchVramFreeMB": 584,
+     "peakSystemRamMB": 13720,
+     "baselineVramMB": 5878,
+     "samples": 40,
+     "images": [
+      {
+       "file": "qa-report/art/ipadapter/oval-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 900876,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 102,
+     "ms": 10888,
+     "peakVramMB": 7379,
+     "minTorchVramFreeMB": 765,
+     "peakSystemRamMB": 13699,
+     "baselineVramMB": 5996,
+     "samples": 33,
+     "images": [
+      {
+       "file": "qa-report/art/ipadapter/oval-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 924906,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 103,
+     "ms": 11561,
+     "peakVramMB": 7394,
+     "minTorchVramFreeMB": 802,
+     "peakSystemRamMB": 13729,
+     "baselineVramMB": 5892,
+     "samples": 35,
+     "images": [
+      {
+       "file": "qa-report/art/ipadapter/oval-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 905413,
+       "ok": true
+      }
+     ]
+    }
    ],
-   "runs": []
+   "warmupMs": 20022,
+   "summary": {
+    "images": 6,
+    "usable": 6,
+    "meanSeconds": 12.54,
+    "peakVramMB": 7448,
+    "minTorchVramFreeMB": 584,
+    "peakSystemRamMB": 14043,
+    "usablePerMinute": 4.79
+   }
   },
   {
    "id": "ipadapter-canny",
@@ -188,13 +333,134 @@
     "canny"
    ],
    "checkpoint": "sd_xl_base_1.0.safetensors",
-   "blocked": "missing model files",
-   "missing": [
-    "ipadapter/ip-adapter_sdxl.safetensors",
-    "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
-    "controlnet/controlnet-canny-sdxl-1.0.safetensors"
+   "blocked": null,
+   "missing": [],
+   "runs": [
+    {
+     "scene": "statehouse",
+     "seed": 101,
+     "ms": 35048,
+     "peakVramMB": 7455,
+     "minTorchVramFreeMB": 554,
+     "peakSystemRamMB": 13954,
+     "baselineVramMB": 5905,
+     "samples": 105,
+     "images": [
+      {
+       "file": "qa-report/art-canny/ipadapter-canny/statehouse-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 811881,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 102,
+     "ms": 31672,
+     "peakVramMB": 7388,
+     "minTorchVramFreeMB": 521,
+     "peakSystemRamMB": 13889,
+     "baselineVramMB": 6012,
+     "samples": 96,
+     "images": [
+      {
+       "file": "qa-report/art-canny/ipadapter-canny/statehouse-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 826950,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 103,
+     "ms": 32541,
+     "peakVramMB": 7494,
+     "minTorchVramFreeMB": 534,
+     "peakSystemRamMB": 14203,
+     "baselineVramMB": 5897,
+     "samples": 97,
+     "images": [
+      {
+       "file": "qa-report/art-canny/ipadapter-canny/statehouse-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 832407,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 101,
+     "ms": 37585,
+     "peakVramMB": 7400,
+     "minTorchVramFreeMB": 541,
+     "peakSystemRamMB": 14493,
+     "baselineVramMB": 5795,
+     "samples": 113,
+     "images": [
+      {
+       "file": "qa-report/art-canny/ipadapter-canny/oval-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 847014,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 102,
+     "ms": 35034,
+     "peakVramMB": 7209,
+     "minTorchVramFreeMB": 610,
+     "peakSystemRamMB": 15085,
+     "baselineVramMB": 5710,
+     "samples": 106,
+     "images": [
+      {
+       "file": "qa-report/art-canny/ipadapter-canny/oval-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 842223,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 103,
+     "ms": 37799,
+     "peakVramMB": 7336,
+     "minTorchVramFreeMB": 386,
+     "peakSystemRamMB": 15476,
+     "baselineVramMB": 5124,
+     "samples": 112,
+     "images": [
+      {
+       "file": "qa-report/art-canny/ipadapter-canny/oval-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 844969,
+       "ok": true
+      }
+     ]
+    }
    ],
-   "runs": []
+   "warmupMs": 34776,
+   "summary": {
+    "images": 6,
+    "usable": 6,
+    "meanSeconds": 34.95,
+    "peakVramMB": 7494,
+    "minTorchVramFreeMB": 386,
+    "peakSystemRamMB": 15476,
+    "usablePerMinute": 1.72
+   }
   },
   {
    "id": "ipadapter-depth",
@@ -204,17 +470,138 @@
     "depth"
    ],
    "checkpoint": "sd_xl_base_1.0.safetensors",
-   "blocked": "missing model files",
-   "missing": [
-    "ipadapter/ip-adapter_sdxl.safetensors",
-    "clip_vision/CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
-    "controlnet/controlnet-depth-sdxl-1.0.safetensors"
+   "blocked": null,
+   "missing": [],
+   "runs": [
+    {
+     "scene": "statehouse",
+     "seed": 101,
+     "ms": 122817,
+     "peakVramMB": 7348,
+     "minTorchVramFreeMB": 483,
+     "peakSystemRamMB": 15637,
+     "baselineVramMB": 5771,
+     "samples": 238,
+     "images": [
+      {
+       "file": "qa-report/art-depth/ipadapter-depth/statehouse-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 877421,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 102,
+     "ms": 77684,
+     "peakVramMB": 7345,
+     "minTorchVramFreeMB": 407,
+     "peakSystemRamMB": 15767,
+     "baselineVramMB": 5036,
+     "samples": 218,
+     "images": [
+      {
+       "file": "qa-report/art-depth/ipadapter-depth/statehouse-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 853724,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "statehouse",
+     "seed": 103,
+     "ms": 37543,
+     "peakVramMB": 7345,
+     "minTorchVramFreeMB": 359,
+     "peakSystemRamMB": 15751,
+     "baselineVramMB": 4972,
+     "samples": 112,
+     "images": [
+      {
+       "file": "qa-report/art-depth/ipadapter-depth/statehouse-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 884249,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 101,
+     "ms": 22356,
+     "peakVramMB": 7297,
+     "minTorchVramFreeMB": 602,
+     "peakSystemRamMB": 14090,
+     "baselineVramMB": 6017,
+     "samples": 67,
+     "images": [
+      {
+       "file": "qa-report/art-depth/ipadapter-depth/oval-101.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 898159,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 102,
+     "ms": 22281,
+     "peakVramMB": 7434,
+     "minTorchVramFreeMB": 509,
+     "peakSystemRamMB": 13976,
+     "baselineVramMB": 5783,
+     "samples": 67,
+     "images": [
+      {
+       "file": "qa-report/art-depth/ipadapter-depth/oval-102.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 865921,
+       "ok": true
+      }
+     ]
+    },
+    {
+     "scene": "oval",
+     "seed": 103,
+     "ms": 24571,
+     "peakVramMB": 7436,
+     "minTorchVramFreeMB": 340,
+     "peakSystemRamMB": 13980,
+     "baselineVramMB": 5749,
+     "samples": 74,
+     "images": [
+      {
+       "file": "qa-report/art-depth/ipadapter-depth/oval-103.png",
+       "width": 1024,
+       "height": 576,
+       "bytes": 879683,
+       "ok": true
+      }
+     ]
+    }
    ],
-   "runs": []
+   "warmupMs": 42671,
+   "summary": {
+    "images": 6,
+    "usable": 6,
+    "meanSeconds": 51.21,
+    "peakVramMB": 7436,
+    "minTorchVramFreeMB": 340,
+    "peakSystemRamMB": 15767,
+    "usablePerMinute": 1.17
+   }
   }
  ],
  "system": {
   "ramTotalMB": 15805,
-  "ramFreeMB": 3430
+  "ramFreeMB": 2099
  }
 }

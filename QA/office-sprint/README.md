@@ -64,23 +64,22 @@ not reproduce.
 
 ## Artwork benchmark
 
-`tools/art/comfy-bench.js` (local ComfyUI 0.47.0, SDXL base 1.0 fp16, dpmpp_2m/karras, 30 steps,
-1024×576, 2 scenes × 3 seeds):
+Full detail, licences and quality review: **`artwork.md`**. Warm timings after an untimed warm-up
+frame, 2 scenes × 3 seeds each:
 
-| configuration | images | mean s/image | peak VRAM | usable/min |
-|---|---|---|---|---|
-| plain SDXL | 6/6 intact | 11.74 | 7,467 MB | 5.11 |
-| SDXL + IP-Adapter | blocked: `ipadapter/ip-adapter_sdxl.safetensors`, `clip_vision/CLIP-ViT-H-14-*` absent | | | |
-| SDXL + IP-Adapter + Canny | blocked: the above + `controlnet/controlnet-canny-sdxl-1.0.safetensors` absent | | | |
-| SDXL + IP-Adapter + Depth | blocked: the above + `controlnet/controlnet-depth-sdxl-1.0.safetensors` absent | | | |
+| configuration | mean s/frame | peak VRAM | peak RAM | usable/min | style distance |
+|---|---|---|---|---|---|
+| plain SDXL | 9.03 | 7,264 MB | 13,907 MB | 6.64 | 77.18 |
+| + IP-Adapter | 12.54 | 7,448 MB | 14,043 MB | 4.79 | 50.37 |
+| + IP-Adapter + Canny | 34.95 | 7,494 MB | 15,476 MB | 1.72 | 26.17 |
+| + IP-Adapter + Depth | 51.21 | 7,436 MB | 15,767 MB | 1.17 | 40.48 |
 
-The 11.74 s mean is consistent with the owner's published 10.24 s for a different sampler/steps
-setting. Adapter comparison was not run because the weights are not installed, and the sprint
-forbids downloading them; the script reports the missing files instead of silently skipping.
-
-The six generated scenes are intact, legible, architecture-consistent interiors, but they read
-flatter and more illustrative than the approved painted library. They are benchmark output, not
-production assets, and were not promoted.
+The 9.03 s baseline is consistent with the owner's published 10.24 s for a different sampler
+setting. IP-Adapter follows the approved painted look best per unit time; Canny matches the
+reference composition and palette most closely but costs 4× the throughput; Depth is rejected on
+this 8 GB / 16 GB machine (340 MB allocator headroom, 15.8 GB peak RAM). Every leg rendered text
+artifacts in the rug emblem, so text-bearing props need cleanup. No generated frame was promoted
+to production.
 
 ## WebP at display resolution
 
@@ -120,10 +119,10 @@ Python provides both.
 
 ## Limits
 
-* IP-Adapter/Canny/Depth comparison is blocked on absent weights (no downloads allowed here).
-* Peak VRAM is sampled from `nvidia-smi` (device memory in use), not PyTorch
-  allocated/reserved counters, which would need a custom node.
-* Qwen3-VL screening is calibrated on six images only; it cannot approve artwork.
+* Peak VRAM is sampled from `nvidia-smi` (device memory in use) plus ComfyUI's allocator view;
+  a torch allocated/reserved counter would need a custom node.
+* Qwen3-VL screening is calibrated on 13 labelled images and scores 0.692 at best; it passes
+  blurred and JPEG-damaged frames, so it is triage for blank/broken frames only.
 * The wide composition was verified at 1920 and 2560 CSS widths; 1440 and below keep the single
   column by design.
 * Model provenance: the checkpoint's full SHA-256 is in `bench/sdxl-bench.json`
