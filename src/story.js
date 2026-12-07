@@ -97,6 +97,9 @@ function sxExpire(it){const s=G.sx.st.find(x=>x.id==it.sid);if(!s||!s.open)retur
 function sxTick(){sxInit();return sxRng(sxTick0)}
 function sxTick0(){const X=G.sx;X.halt=null;if(typeof pfAssign=="function")pfAssign();const q=G.n.q;
  govTick();bizTick();ooTick();crewTick();grTick();enTick();frTick();alTick();
+ // An out-of-office file cannot outlive the office. Election night stops the clock, so the
+ // guard runs here rather than waiting on the story's own step to notice.
+ for(const s of sxOpen())if(s.k==="out"&&G.off>=0)sxEnd(s,"You returned to office.");
  for(const s of sxOpen()){const T=STY[s.k];if(!T)continue;if(s.pend&&!sxLiveAsk(s)&&s.sc==G.home)s.pend=0;try{T.step(s)}catch(e){sxEnd(s,"The story fizzled out.")}if(s.open&&!s.pend&&!(T.once&&s.act.length)&&!sxMuted(s))sxAsk(s,!s.asked&&T.urgent&&T.urgent(s))}
  if(q>=1)sxSpawn();for(const s of sxOpen())if(!s.asked&&!s.pend&&s.sc==G.home){const T=STY[s.k];sxAsk(s,T.urgent&&T.urgent(s))}
  intTick();chrTick();

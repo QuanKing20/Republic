@@ -217,7 +217,9 @@ function firstDay(){const h=h0(),me=G.me,ch=pch(),ld=ch?G.ld[ch]:null,N=SIZES[G.
 function officeWork(){
  let inbox=[];try{inbox=openI().filter(i=>i.k!="sx"&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch())&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off))}catch(e){}
  let dec=[],other=[],brk=null;
- try{if(typeof sxOpen==="function"){const home=sxOpen().filter(s=>s.sc==G.home);
+   // An out-of-office story is not a sitting official's business. The story still closes on
+  // the next tick, but the desk must never show "Out of office" to someone in office.
+  try{if(typeof sxOpen==="function"){const home=sxOpen().filter(s=>s.sc==G.home&&!(s.k==="out"&&G.off>=0));
   dec=home.filter(s=>sxStatus(s).k=="decide");other=home.filter(s=>sxStatus(s).k!="decide");brk=dec.find(s=>s.urg)||null}}catch(e){}
  const sig=(G.bills||[]).filter(b=>b.st=="exec"&&G.off===(b.lvl=="F"?2:1));
  return{inbox,dec,other,brk,sig,total:inbox.length+dec.length+sig.length}}
@@ -245,25 +247,64 @@ function officeStoryRow(s){
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
  return`<div class="office-row office-signature"><div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}
+// A quiet quarter used to leave the desk as a large empty card. A member's quarter is not
+// empty: the chamber has business, they hold committee seats and the next election has a
+// date. Every line here is read from the model; nothing is invented and nothing is a bonus.
+// The first control is an act with its price, not a tab switch: take a stalled bill to the
+// public, pull it past the leadership in the House, or start the work by drafting one.
+function officeChamberH(){
+ const ch=pch();if(!ch)return"";
+ const seats=((G.cm&&G.cm[ch])||[]).filter(c=>(c.mem||[]).includes(0));
+ const live=(G.bills||[]).filter(b=>b.ch===ch&&["committee","calendar","floor"].includes(b.st));
+ const floor=live.filter(b=>b.st==="calendar"||b.st==="floor"),pick=(floor.length?floor:live).slice(0,2);
+ const mine=(G.bills||[]).filter(b=>b.sp&&b.sp.id===0&&!b.req&&b.ch===ch&&["committee","calendar"].includes(b.st)).sort((a,b)=>(b.st==="calendar")-(a.st==="calendar")||a.id-b.id);
+ const led=mine[0]||null;let wp=null;try{wp=led?whip(led,ch):null}catch(e){}
+ const nx=calendar().find(e=>e.k==="elect"),ld=(G.ld&&G.ld[ch])||{},maj=ld.maj||"",M=members(ch);
+ const dn=M.filter(m=>m.p==="D").length,rn=M.length-dn;
+ const act=led?`<div class="office-watch-act"><small class="command-kicker">Your move</small><b>${esc(led.t)}</b><p class="m">${esc(STG[led.st]||led.st)}${wp?` · ${wp.yy} of ${wp.tot} members would vote yes today`:''}. A public campaign costs $8k and a schedule slot and raises attention to the issue; it does not buy votes.</p><div class="office-act-row"><button onclick="rally(${led.id})" ${G.cash<8||G.cap<1?"disabled":""} title="${G.cap<1?"Your schedule is full this quarter.":G.cash<8?"You need $8k in campaign funds.":"Costs $8k and one schedule slot."}">Rally public support ($8k + 1 slot)</button>${ch==="USH"&&led.st==="calendar"&&!(G.act||{})["d"+led.id]?`<button class="s" onclick="discharge(${led.id})">Circulate a discharge petition</button>`:""}<button class="s" onclick="G.foc=${led.id};tab='Legislature';render()">Open the bill</button><button class="s" onclick="tab='Legislature';render()">Open the Chamber</button></div></div>`
+  :`<div class="office-watch-act"><small class="command-kicker">Your move</small><b>No bill of yours is moving in this chamber.</b><p class="m">Drafting is where a record starts: write the text, check what it costs and who it affects, then file it and work the committee.</p><div class="office-act-row"><button onclick="tab='Draft';render()">Draft a bill</button><button class="s" onclick="tab='Legislature';render()">Open the Chamber</button></div></div>`;
+ return`<section class="c office-desk office-watch" aria-label="What the chamber is doing">
+  <header class="office-sec-head"><div><small class="command-kicker">This quarter</small><h2>What the ${esc(CHN[ch])} is doing</h2><p class="office-desk-note">Nothing waits on your answer. This is the work you can start.</p></div><div class="office-watch-keys"><span class="office-count" aria-label="${live.length} bills moving">${live.length}</span></div></header>
+  ${act}
+  <div class="office-watch-grid">
+   <div><small class="command-kicker">Your committees</small>${seats.length?seats.map(c=>`<div class="n"><b>${esc(c.nm)}</b><br><small class="m">${c.chair==0?"you hold the gavel":c.rank==0?"you are the ranking member":"member"}</small></div>`).join(""):`<p class="m">No committee seat yet; seniority and goodwill earn one.</p>`}</div>
+   <div><small class="command-kicker">Moving in the chamber</small>${pick.length?pick.map(b=>`<div class="n"><small class="tag">${esc(STG[b.st]||b.st)}</small> <b>${esc(b.t)}</b><br><small class="m">${esc(statusOf(b))}</small></div>`).join(""):`<p class="m">No bill is moving in this chamber right now.</p>`}</div>
+   <div><small class="command-kicker">The chamber</small><p class="m">${maj==="D"?"Democratic":"Republican"} majority, ${dn}\u2013${rn}. You sit in the ${maj===G.me.p?"majority":"minority"}.${nx?` The next election is ${esc(nx.lab)}.`:''}</p><p class="m"><button class="s" onclick="tab='Elections';render()">Your election</button></p><p class="m">${pick.length?`${pick.length} of these ${pick.length===1?"is":"are"} on the calendar now; the rest wait on a chair.`:"Nothing is scheduled."}</p></div>
+  </div></section>`}
 function officeDeskH(W){
- const rows=[];
+ // An executive always has work only the officeholder can do. A pending nominee replaces the
+ // notification that merely pointed at the Executive tab: the shortlist itself sits on the
+ // desk, above the fold, with the Senate's arithmetic next to each name.
+ const exec=(G.off===1||G.off===2)?officeExecDeskH():"";
+ const cab=exec?W.inbox.filter(i=>i.sub==="cab"):[];
+ const rows=[],read=[];
  if(W.brk)rows.push(`<div class="office-urgent" style="--k:${sxKc(W.brk)}"><span class="pulse"></span><div><small class="tag">Breaking</small><b>${esc(W.brk.t)}</b><p>${esc((W.brk.log[W.brk.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${W.brk.id};tab='Stories';render()">${esc(sxStatus(W.brk).lbl)}</button></div>`);
- for(const it of W.inbox)rows.push(itemH(it));
+ for(const it of W.inbox)if(!cab.includes(it))rows.push(itemH(it));
  for(const s of W.dec)if(s!==W.brk)rows.push(officeStoryRow(s));
- for(const s of W.other.slice(0,2))rows.push(officeStoryRow(s));
  for(const b of W.sig)rows.push(officeSignatureRow(b));
- const note=W.total?(G.off<0?"Answer what matters; the rest can wait.":G.stf>=1?"Your staff handles the routine; these are the decisions that stay with you.":"No staff yet, so these are yours to answer."):"Nothing waits on you.";
- return`<section class="c office-desk" aria-label="Decisions awaiting you">
-  <header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What needs a decision</h2></div>${W.total?`<span class="office-count" aria-label="${W.total} waiting">${W.total}</span><small class="office-desk-note">${esc(note)}</small>`:""}</header>
+ for(const s of W.other.slice(0,2))read.push(officeStoryRow(s));
+ // A file that can only be read is never the first control. When nothing awaits an answer,
+ // the desk leads with the act (a nomination or the chamber's work) and the files follow.
+ if(!rows.length){
+  const lead=exec||(pch()?officeChamberH():"");
+  if(lead)return lead+(read.length?`<section class="c office-desk office-read" aria-label="Files to read"><header class="office-sec-head"><div><small class="command-kicker">Background</small><h3>Files to read</h3></div></header>${read.join("")}</section>`:"");
+ }
+ rows.push(...read);
+ const total=Math.max(0,W.total-cab.length);
+ const note=total?(G.off<0?"Answer what matters; the rest can wait.":G.stf>=1?"Your staff handles the routine; these are the decisions that stay with you.":"No staff yet, so these are yours to answer."):"Nothing waits on you.";
+ return exec+`<section class="c office-desk" aria-label="Decisions awaiting you">
+  <header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What needs a decision</h2></div>${total?`<span class="office-count" aria-label="${total} waiting">${total}</span><small class="office-desk-note">${esc(note)}</small>`:""}</header>
   ${rows.length?rows.join(""):`<p class="office-empty">Nothing needs a decision this quarter. Routine business runs itself.</p>`}
  </section>`}
-function officeBillsH(mine){
+function officeBillsH(mine,cta){
  const rows=mine.slice(0,3).map(b=>`<div class="office-row"><div><small class="tag">${esc(STG[b.st]||b.st)}</small><b>${esc(b.t)}</b><p>${esc(statusOf(b))}</p></div><button class="s" onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Open</button></div>`).join("");
- const lastLaw=(G.snap||[]).at(-1);
- const follow=lastLaw?`<div class="office-row"><div><small class="tag">Enacted law</small><b>${esc(lastLaw.t)}</b><p>Enacted ${esc(qlab(lastLaw.q))}. Follow implementation and the recorded outcome reviews.</p></div><button class="s" onclick="tab='Laws';render()">Review law outcomes</button></div>`:"";
- return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your legislation</h2></div><button class="s" onclick="tab='Draft';render()">Draft a bill</button></header>
-  ${rows||'<p class="m">No bill of yours is in motion. Drafting one is the work that builds a record; the Chamber is where it has to pass.</p>'}
-  <p class="m office-work-foot">Your bills move only when you work them: talk to the chair, count the votes, answer objections.</p>${follow}</section>`}
+ // Following a law into practice is a duty of the office. Ported from the #141 staging
+ // candidate, which connected the desk to the enacted law the player most recently made.
+ const lastLaw=(G.snap||[]).slice(-1)[0];
+ const follow=lastLaw?`<div class="office-row office-law"><div><small class="tag">Enacted law</small><b>${esc(lastLaw.t)}</b><p>Enacted ${esc(qlab(lastLaw.q))}. Its results are measured against other states; follow the outcome reviews.</p></div><button class="s" onclick="tab='Laws';render()">Review law outcomes</button></div>`:"";
+ return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your legislation</h2></div>${cta===false?"":`<button class="s" onclick="tab='Draft';render()">Draft a bill</button>`}</header>
+  ${rows||'<p class="m">No bill of yours is in motion. Drafting one is the work that builds a record; the Chamber is where it has to pass.</p>'}${follow}
+  <p class="m office-work-foot">Your bills move only when you work them: talk to the chair, count the votes, answer objections.</p></section>`}
 function officeExecH(){
  const l=exLv();if(!l)return"";
  const A=ags(l),vac=A.filter(a=>!headOf(a)),cs=G.ct.cs.filter(x=>x.st!="closed"),ord=(G.ex?G.ex.ord:[]).filter(o=>o.l==l&&o.st=="active"),low=A.slice().sort((a,b)=>a.perf-b.perf)[0];
@@ -275,6 +316,33 @@ function officeExecH(){
   </div>
   ${low?`<p class="m office-work-foot">Weakest department: <b>${esc(agNm(l,low.id))}</b> at ${Math.round(low.perf)}/100${low.stf<50?", with thin staffing":""}. ${vac.length?`Waiting for a nomination: ${vac.slice(0,2).map(a=>esc(agNm(l,a.id))).join(", ")}.`:""}</p>`:""}
  </section>`}
+// ---- the executive's own desk -------------------------------------------------
+// A governor or president always has a decision only they can take. The audit found the
+// Office offering "Open the Executive tab" where a decision belonged, so this panel performs
+// the act itself through the same helpers the Executive tab uses. Every figure here — the
+// confirmation arithmetic, the legal authority, the groups affected — is read from the model.
+function officeNameHead(l,id){if(!exCan(l,"Naming a nominee"))return;const a=agOf(l,id);if(!a)return;openNom(l,a);msg=`A shortlist for ${agNm(l,id)} is ready.`;render()}
+function officeCourtNom(lv,i){if(!exCan(lv,"Naming a justice"))return;const v=((G.ct&&G.ct.vac)||[]).find(x=>x.lv===lv&&x.i===i);if(!v)return;ctNom(lv,v);msg="Your staff prepared a shortlist for the court.";render()}
+function officeExecDeskH(){
+ const l=exLv();if(!l||!G.ex)return"";
+ const A=ags(l),vac=A.filter(a=>!headOf(a)),N=(G.ex&&G.ex.nom)||[],pick=N.find(n=>n.l===l&&n.st==="pick");
+ if(pick){
+  const jd=!!pick.jud,rows=pick.cands.map((m,i)=>{let o=null;try{o=(pick.proj||[])[i]||cfV(m,l,jd)}catch(e){}
+   const line=jd?`${m.job} · ${ph(m.ph)} · ${METH[m.me]}`:`${m.job} · ${m.cmp>.68?"highly capable":m.cmp<.45?"thin résumé":"capable"} · ${m.int>.65?"clean record":m.int<.4?"ethics questions":"ordinary record"}`;
+   return`<div class="office-choice">${portrait(m,40)}<div><b>${esc(m.nm)}</b> ${PB(m.p)}<br><small class="m">${esc(line)}</small><br><small class="${o&&o.ok?"up":"dn"}">${o?`${upN(l)} outlook: ${o.y}–${o.n}, ${o.ok?"likely confirmed":"likely rejected"}`:"No projection"}</small></div><button class="s" onclick="xNom(${pick.id},${i})">Nominate</button></div>`}).join("");
+  return`<section class="c office-desk office-decide" aria-label="A nomination awaiting your choice"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>${jd?`A seat on the ${CTN(l)} is yours to fill`:`Name your ${AGT[l][pick.ag]}`}</h2><p class="office-desk-note">The ${upN(l)} votes on the nominee. Outlook is today’s arithmetic, not a promise.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header>${rows}<p class="m office-work-foot">A defeat here costs a quarter and some standing, and the post stays with an acting head until someone is confirmed.</p></section>`;
+ }
+ if(vac.length){const a=vac[0];
+  return`<section class="c office-desk office-decide" aria-label="A vacancy awaiting a nominee"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>${esc(agNm(l,a.id))} has no confirmed head</h2><p class="office-desk-note">Performance is ${Math.round(a.perf)}/100 with ${Math.round(a.stf)}% of the staff it needs. The post is yours to fill.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header><div class="office-act-row"><button onclick="officeNameHead('${l}','${a.id}')">Ask staff for a shortlist</button><button class="s" onclick="tab='Executive';render()">See the department</button></div></section>`;}
+ const jv=((G.ct&&G.ct.vac)||[]).filter(v=>v.lv===l);
+ if(jv.length)return`<section class="c office-desk office-decide" aria-label="A court vacancy"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>The ${CTN(l)} sits one justice short</h2><p class="office-desk-note">A justice serves for decades and shapes every ruling that reaches the bench. Name someone the ${upN(l)} can confirm.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header><div class="office-act-row"><button onclick="officeCourtNom('${l}',${jv[0].i})">Ask staff for a shortlist</button></div></section>`;
+ const s=h0();
+ const orders=(l==="F"?["tariff","permit","stand","wage","opentrade"]:["permit","stand","wage"]).map(k=>({k,O:ORD[k]})).map(x=>Object.assign({},x,{au:ordAuth(l,x.O.key(null),x.O.proc,x.O.doc)})).sort((a,b)=>b.au.v-a.au.v).slice(0,2);
+ if(!orders.length)return"";
+ const row=({k,O,au})=>{const pc=Math.round(au.v*100),eff=O.P(s,null).map(p=>D(p,s)).join("; "),g=(O.g(null)||[]).map(([id,w])=>`${GNAME(id)} ${w>0?"+":""}${w}`).join(" · ");
+  return`<div class="office-row office-order"><div><small class="tag">Order · ${pc}% legal authority</small><b>${esc(O.nm(null))}</b><p>${esc(eff)}${g?` · ${esc(g)}`:''}</p><p class="office-order-basis">${esc(au.t)}${O.proc?"; issued through notice and comment":""}</p></div><button class="s" onclick="xOrder('${k}',null)" ${G.cap<1?"disabled":""} title="${G.cap<1?"Your schedule is full this quarter.":"Costs one schedule slot."}">Sign<span class="sr-only"> ${esc(O.nm(null))}</span></button></div>`};
+ return`<section class="c office-desk office-decide" aria-label="Orders awaiting your signature"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What only you can sign</h2><p class="office-desk-note">An order is only as strong as the law behind it. The authority figure is what a court would weigh.</p></div><span class="office-count" aria-label="${orders.length} decisions waiting">${orders.length}</span></header>${orders.map(row).join("")}<p class="m office-work-foot">Each order costs a schedule slot and binds the agencies that carry it out. The Executive tab has the full list and the litigation that follows.</p></section>`
+}
 function officeReturnH(){
  const next=calendar().find(e=>e.k=="elect");
  return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your comeback</h2></div><button class="s" onclick="tab='Elections';render()">Open Elections</button></header>
@@ -393,7 +461,7 @@ function vOf(){
  return`${G.intro?firstDay():""}${officeHeaderH()}
  <div class="office-front"><div class="office-main">
   ${G.off<0?officeReturnH():""}${officeDeskH(W)}
-  ${G.off===1||G.off===2?officeExecH():G.off>=0?officeBillsH(mine):""}
+  ${G.off===1||G.off===2?officeExecH():G.off>=0?officeBillsH(mine,!(W.total===0&&pch())):""}
   <div class="doc office-brief"><div class="memo"><div class="dateline">Briefing · ${dt()} · ${esc(briefSource())}</div>${briefing().map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
   ${G.intro?"":agendaH()}${G.intro?"":guideH()}
  </div><aside class="office-rail">
@@ -428,7 +496,7 @@ function proH(m){const ch=chOf(m),me=m.P,rec=recOf(m),car=careerOf(m),al=!me&&al
  const tr=[["Ambition",m.amb],["Integrity",m.int],["Party loyalty",m.loy],["Risk appetite",m.rsk]];
  return`<header class="profile-identity"><div class="profile-portrait">${portrait(m,104)}</div><div class="t"><small class="command-kicker">Political dossier</small><h2>${me?esc(m.nm)+" (you)":esc(m.nm)}</h2><div style="margin:4px 0">${PB(m.p)} <b>${m.aff=="I"?`${esc(m.pl||"Independent")} (caucuses with the ${m.p=="D"?"Democrats":"Republicans"})`:m.p=="D"?"Democrat":"Republican"}</b> · ${esc(FNAME(m.fac||facOf(m)))}</div><div class="m">${esc(ch?CHN[ch]:pstat(m))}${m.st?esc(", "+m.st):""}${m.dist?esc(", district "+m.dist):""} · ${esc(m.yrs||0)} ${(m.yrs||0)==1?"year":"years"} in office · age ${esc(ageOf(m))}</div>${role?`<span class="tag" style="margin-top:6px;display:inline-block">${role}</span>`:""}</div></header>
  <p class="memo" style="color:var(--tx);font-size:14.5px;margin:14px 0">${esc(me?`${m.nm} — ${(BGS.find(x=>x.id==m.bg)||{}).job||"newcomer"}. ${ideoW(m.ideo).replace(/^a /,"")} in the ${FNAME(facOf(m))}.`:bioOf(m))}</p>
- ${me?"":`<div class="c" style="background:var(--pan2)"><div class="row"><b>Toward you: ${relLbl(m)}</b>${rbar(m.rel)}</div><div class="dossier-motive"><small class="command-kicker">Political objective</small><p>${esc(mdAim(m)||mdWhy(m)||m.obj?.t||"No public ambition recorded")}.</p>${mem.length?`<small class="command-kicker">Most recent interaction</small><p>${esc(mem[0].t)} <small class="m">· ${qlab(mem[0].q)}</small></p>`:""}</div><small class="m">${m.kept||0} promise${(m.kept||0)==1?"":"s"} kept, ${m.wb||0} broken.${m.rv?" <b>Your rival.</b>":""}</small>${b?`<p style="margin:10px 0 0"><button onclick="PRO=null;talk(${m.id},${b.id})">Talk about “${esc(b.t.slice(0,28))}”</button> <small class="m">${m.rel>=30?"takes your call":"uses a schedule slot"}</small></p>`:""}</div>`}
+ ${me?"":`<div class="c" style="background:var(--pan2)"><div class="row"><b>Toward you: ${relLbl(m)}</b>${rbar(m.rel)}</div><div class="dossier-motive"><small class="command-kicker">Political objective</small><p>${esc(mdAim(m)||mdWhy(m)||m.obj?.t||"No public ambition recorded")}.</p>${mem.length?`<small class="command-kicker">Most recent interaction</small><p>${esc(mem[0].t)} <small class="m">· ${qlab(mem[0].q)}</small></p>`:""}</div><small class="m">${m.kept||0} promise${(m.kept||0)==1?"":"s"} kept, ${m.wb||0} broken.${m.rv?" <b>Your rival.</b>":""}</small>${b?`<p style="margin:10px 0 0"><button onclick="PRO=null;talk(${m.id},${b.id})">Talk about “${esc(b.t.slice(0,28))}”</button> <small class="m">${m.rel>=30?"takes your call; no schedule slot":"uses a schedule slot"} — their view of the bill can change, and what they ask for is recorded.</small></p>`:""}</div>`}
  <h3 class="ch" style="margin-top:14px">Character</h3>${tr.map(t=>`<div class="row" style="margin:3px 0"><small class="m" style="width:110px">${t[0]}</small><div style="flex:1">${hbar(t[1],1,"var(--br)")}</div></div>`).join("")}<div class="profile-alignment"><div><small class="command-kicker">Political alignment</small><b>${esc(ideoW(m.ideo))}</b></div><div class="profile-alignment-track" aria-hidden="true"><i style="left:${50+cl(m.ideo,-1,1)*50}%"></i></div><div class="profile-alignment-labels"><span>Left</span><span>Center</span><span>Right</span></div></div>
  ${ties.length?`<h3 class="ch" style="margin-top:14px">Interest groups</h3>${ties.map(t=>`<div class="n">${esc(GNAME(t[0]))} <small class="${t[1]>0?"up":"dn"}">${t[1]>0?"allied":"opposed"}</small></div>`).join("")}`:""}
  ${al||fd?`<h3 class="ch" style="margin-top:14px">Relationships</h3>${al?`<div class="row n"><span><small class="m">${m.al===al.id?"Established ally":"Likely political ally"}</small><br>${esc(al.nm)}</span><button class="s" onclick="openPro(${al.id})">View</button></div>`:""}${fd?`<div class="row n"><span><small class="m">In a feud with</small><br>${esc(fd.nm)}</span><button class="s" onclick="openPro(${fd.id})">View</button></div>`:""}`:""}
