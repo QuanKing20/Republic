@@ -46,7 +46,7 @@ test("the Office first-day briefing is readable on the dark document (4.5:1)", (
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) };
   const bg = "#0d121a"; // computed background of .view[data-screen="Office"] .doc, measured in the browser
   for (const sel of ['.step.done span', '.step small.m', '.fdd']) {
-    const m = css.match(new RegExp('\\.view\\[data-screen="Office"\\] \\.doc ' + sel.replace(/\./g, "\\.") + '\\{(?:[^}]*;)?color:(#[0-9a-f]{6})'));
+    const m = css.match(new RegExp('\\.view\\[data-screen="Office"\\] \\.doc ' + sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '\\{(?:[^}]*;)?color:(#[0-9a-f]{6})'));
     assert.ok(m, sel + " has an Office-specific ink"); assert.ok(ratio(m[1], bg) >= 4.5, sel + " " + m[1] + " is " + ratio(m[1], bg).toFixed(2) + ":1");
   }
 });

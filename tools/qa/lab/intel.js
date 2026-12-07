@@ -158,7 +158,7 @@ class Brain {
       const free = ok.filter(o => !binding(o));
       const list = free.length ? free : ok;
       const pick = AFF.find(x => list.includes(x)) || list[0];
-      b.call("inboxAct " + it.k, `inboxAct(${it.id},${j(pick)})`); b.decided(it.k, list.length); n++;
+      b.call("inboxAct " + it.k, "inboxAct(__qaData.id,__qaData.pick)", { id: it.id, pick }); b.decided(it.k, list.length); n++;
     }
     n += b.answerStories(it => ["speak", "coal", "press", "walk", "vol", "party", "adv", "proj", "inc", "end", "plan", "disc", "meet", "g1", "g2", "ed", "door", "fund", "hit", "pos"].find(x => it.opts.includes(x)) || it.opts.find(o => o !== "ign") || it.opts[0]);
     return n;
@@ -184,7 +184,7 @@ class Brain {
     const chosen = (!parked ? cands.find(c => c.feasible && (c.plat > 0 || c.dist > 0)) : null) || cands.find(c => c.pass) || cands.find(c => c.feasible) || null;
     if (!chosen) return null;
     const title = (fed ? "[Federal] " : "") + chosen.nm;
-    if (this.b.call("intel.dup", `(()=>{const r=parse(${j(chosen.text)},G.S[G.home],${!!fed});return !!liveTwin(pch(),r.P)})()`)) return null;
+    if (this.b.call("intel.dup", "(()=>{const r=parse(__qaData.text,G.S[G.home],__qaData.fed);return !!liveTwin(pch(),r.P)})()", { text: chosen.text, fed: !!fed })) return null;
     const ok = b.file(chosen.text, title);
     if (ok) b.m.intel = Object.assign(b.m.intel || {}, { filed: (b.m.intel?.filed || 0) + 1, lastChoice: chosen.text, lastPassable: chosen.pass });
     return ok ? chosen : null;
@@ -201,7 +201,7 @@ class Brain {
       // a hearing that has not happened yet: make sure the witnesses help rather than hurt
       if (bill.st === "committee" && !bill.hn && bill.wit === 0) {
         const ids = b.call("intel.wit", `(()=>{const bl=G.bills.find(x=>x.id==${bill.id});if(!bl)return[];const V0=bl.ver[bl.ch]||bl.p;return witCands(bl,V0).filter(w=>w.side>=0).sort((p,q)=>q.pow-p.pow).map(w=>w.id).slice(0,2)})()`) || [];
-        for (const id of ids) b.call("setWit", `setWit(${bill.id},${j(id)})`);
+        for (const id of ids) b.call("setWit", "setWit(__qaData.bid,__qaData.id)", { bid: bill.id, id });
         if (ids.length) { b.m.intel = Object.assign(b.m.intel || {}, { wit: ((b.m.intel && b.m.intel.wit) || 0) + 1 }); done++; }
       }
       // committee: the chair's gavel is the first gate; then the members whose vote is in play
@@ -240,7 +240,7 @@ class Brain {
     let pick = opts.find(o => o.startsWith("fix:")) || (opts.includes("ask") ? "ask" : null) || (opts.includes("trade") ? "trade" : null) || (opts.includes("thanks") ? "thanks" : null) || (opts.includes("leave") ? "leave" : null);
     if (!pick) { b.call("cvclose", "G.cv=null"); this.blocked["t" + t.id] = this.q; return 0; }
     const before = b.call("intel.deals", "G.dl.filter(d=>d.st=='open').length") || 0;
-    b.act("meet:" + pick.split(":")[0], `cvAct(${j(pick)})`);
+    b.act("meet:" + pick.split(":")[0], "cvAct(__qaData)", pick);
     const after = b.call("intel.deals", "G.dl.filter(d=>d.st=='open').length") || 0;
     b.m.intel = Object.assign(b.m.intel || {}, { meetings: ((b.m.intel && b.m.intel.meetings) || 0) + 1 });
     if (after > before) b.m.intel.deals = (b.m.intel.deals || 0) + (after - before);
@@ -304,7 +304,7 @@ class Brain {
     const NEXT = order || ({ "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"], 4: ["uss", "gov", "pres"], 5: ["pres"], 1: ["uss", "pres"] }[s.off] || []);
     if (s.camp) return null;
     for (const k of NEXT) {
-      const ok = b.call("cand", `(()=>{const a=avail(${j(k)},NEXTY());let r={ok:false};try{r=ready(${j(k)})}catch(e){}return a.ok&&!eligP(${j(k)})&&filingOpen()&&r.ok&&viab(${j(k)}).s>=.6})()`);
+      const ok = b.call("cand", "(()=>{const k=__qaData,a=avail(k,NEXTY());let r={ok:false};try{r=ready(k)}catch(e){}return a.ok&&!eligP(k)&&filingOpen()&&r.ok&&viab(k).s>=.6})()", k);
       if (!ok) continue;
       const p = b.prepare(k) || {}; if (!p.ready) continue;
       const r = b.climb([k]); if (r && r.ok) return k;

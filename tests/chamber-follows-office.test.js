@@ -7,7 +7,7 @@ test("the Chamber tab follows the player's chamber when the office changes, and 
   const g = newGame("OH", "D", 8); g.run("render=function(){}");
   g.run('CHV="SH";CHVO=null');
   const all = ["SH", "SS", "USH", "USS"];
-  const at = (po, pick) => g.run(`(()=>{${pick ? `CHV="${pick}";` : ""}return chvSync(${JSON.stringify(all)},${po ? `"${po}"` : "null"})})()`);
+  const at = (po, pick = null) => g.run("if (__qaData.pick) CHV = __qaData.pick; chvSync(__qaData.all, __qaData.po)", { all, po, pick });
   assert.equal(at("SH"), "SH", "a state representative sees the State House");
   assert.equal(at("SH", "SS"), "SS", "a chamber chosen by the player stays while the office is unchanged");
   assert.equal(at("USH"), "USH", "elected to the U.S. House: the tab moves to the U.S. House");

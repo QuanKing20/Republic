@@ -13,7 +13,7 @@ function career(c, q, every, strategy) {
     for (const x of a.offices) m.states[x.state]++;
     // a model that always reaches for the top rung it has not got (President, then Governor ...)
     const top = [...A.OFFICES].reverse().find(k => a.offices.find(x => x.k === k).state !== "held"); const v = A.vet(a, { kind: "declare", k: top });
-    const game = b.g.run(`(()=>{try{return !!(avail(${JSON.stringify(top)},NEXTY()).ok&&legal(${JSON.stringify(top)}).ok&&!eligP(${JSON.stringify(top)})&&filingOpen())}catch(e){return false}})()`);
+    const game = b.g.run("(()=>{const k=__qaData;try{return !!(avail(k,NEXTY()).ok&&legal(k).ok&&!eligP(k)&&filingOpen())}catch(e){return false}})()",top);
     m.topTry++; if (!v.ok) m.topRefused++; if (!game) m.topGameRefused++; if (v.ok !== game) m.disagree++;
     for (const it of a.inbox) { m.items++; if (it.options[0] && it.options[0].binds) m.firstBinding++; for (const o of it.options) { m.opts++; if (o.binds) m.optsBinding++; } } }
   m.peak = b.lastOff; return m;
