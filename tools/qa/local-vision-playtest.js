@@ -88,7 +88,8 @@ function choiceProtocol(controls, observationControls,focused=false,allowDone=tr
   listed.push({...c,choices});
  }
  const general=focused&&map.size?[]:[...["up","down"].map(v=>add("scroll:"+v,"scroll",0,v)),...["Escape","Tab","Enter","Shift+Tab"].map(v=>add("key:"+v,"key",0,v)),add("note","note",0,"",true),...(allowDone?[add("done","done",0)]:[])];
- return {map,controls:listed,general,format:{type:"object",properties:{choice:{type:"string",enum:[...map.keys()]},text:{type:"string",maxLength:800}},required:["choice"],additionalProperties:false}};
+ const mustFill=map.size>0&&[...map.values()].every(c=>c.kind==="fill");
+ return {map,controls:listed,general,format:{type:"object",properties:{choice:{type:"string",enum:[...map.keys()]},text:{type:"string",minLength:mustFill?1:0,maxLength:800}},required:mustFill?["choice","text"]:["choice"],additionalProperties:false}};
 }
 function decodeChoiceReply(j,protocol,ids){
  const metrics={doneReason:j?.done_reason??null,outputTokens:j?.eval_count??null,inputTokens:j?.prompt_eval_count??null,loadMs:Math.round((j?.load_duration||0)/1e6),totalMs:Math.round((j?.total_duration||0)/1e6)};
@@ -99,7 +100,7 @@ function decodeChoiceReply(j,protocol,ids){
   if(!a||typeof a!=="object"||Array.isArray(a)||Object.keys(a).some(k=>k!=="choice"&&k!=="text"))throw Error("Malformed action choice");
   if(typeof a.choice!=="string"||!protocol.map.has(a.choice))throw Error("Unknown current action choice");
   const c=protocol.map.get(a.choice);
-  if(c.text&&(typeof a.text!=="string"||a.text.length>800))throw Error("Missing or invalid action value");
+  if(c.text&&(typeof a.text!=="string"||a.text.length>800||(c.kind==="fill"&&!a.text.trim())))throw Error("Missing or invalid action value");
   // Optional unused text from constrained models is never executed or retained.
   if(!c.text&&a.text!==undefined){if(typeof a.text!=="string"||a.text.length>800)throw Error("Invalid unused action text");if(a.text!=="")metrics.ignoredActionText=true;}
   return {action:action({kind:c.kind,id:c.id,value:c.text?a.text:c.value,reason:"Grounded choice "+a.choice},ids),metrics};
@@ -693,7 +694,11 @@ function selfTest(){
  assert.equal(targetedPlan(fresh,[{tag:"button",handler:"dfAccept"}],[]).phase,"file-draft");
  assert.equal(targetedPlan(fresh,[{tag:"button",handler:"intro",name:"File this bill"}],[]).phase,"file-draft");
  const field={id:1,tag:"input",type:"text",field:"bill title"};
- assert.deepEqual([...choiceProtocol([field],[field],true).map.keys()],["fill:1"]);
+ const fillProtocol=choiceProtocol([field],[field],true);
+ assert.deepEqual([...fillProtocol.map.keys()],["fill:1"]);
+ assert.deepEqual(fillProtocol.format.required,["choice","text"]);
+ assert.throws(()=>decodeChoiceReply({message:{content:'{"choice":"fill:1","text":" "}'}},fillProtocol,new Set([1])));
+ assert.equal(decodeChoiceReply({message:{content:'{"choice":"fill:1","text":"Road Repair Act"}'}},fillProtocol,new Set([1])).action.value,"Road Repair Act");
  assert.equal(targetedPlan({...fresh,screen:"Legislature",outcomes:{playerBills:1,activeBills:1}},[{tag:"button",handler:"talk"}],[]).phase,"advance-bill");
  assert.equal(targetedPlan({...fresh,outcomes:{playerBills:1,policiesReviewed:1}},[{tag:"button",handler:"tab",name:"Laws"}],[]).phase,"review-policy");
  const expected="a".repeat(40);
