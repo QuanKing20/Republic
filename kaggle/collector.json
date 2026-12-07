@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-07T01:59:20.355765+00:00",
+  "observedAt": "2026-12-07T02:09:20.592009+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -110,8 +110,8 @@
   },
   "quota": {
     "gpu": {
-      "used": 0.16,
-      "remaining": 29.84,
+      "used": 0.18,
+      "remaining": 29.82,
       "total": 30.0,
       "refreshAt": "2026-12-12T00:00:00+00:00"
     },
@@ -140,7 +140,7 @@
   },
   "discoveredKernels": {
     "republic-office-art-pilot": {
-      "status": "queued"
+      "status": "running"
     },
     "republic-sdxl-pilot": {
       "status": "complete",
