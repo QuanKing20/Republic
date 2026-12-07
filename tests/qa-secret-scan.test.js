@@ -44,6 +44,15 @@ test("a malformed history exception is an error, never a silent pass: short hash
   const { d, full } = histRepo("let a = 1;\n");
   for (const bad of [{ commit: full.slice(0, 10) }, { rule: "no-such-rule" }, { file: "" }, { why: " " }, null]) assert.throws(() => S.scanHistory(d, [bad === null ? null : { commit: full, file: "t/f.js", rule: "github-token", why: "x", ...bad }]), /allow list/, JSON.stringify(bad));
 });
+test("the repository's real exceptions excuse nothing in any other history: the same file path and rule in a different commit is still a finding", () => {
+  const allow = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/data/secret-scan-allow.json"), "utf8")).history;
+  assert.ok(allow.length >= 2);
+  for (const e of allow) {
+    const { d } = repo({ [e.file]: "const x = '" + (e.rule === "github-token" ? fake.github : fake.anthropic) + "';\n" }); // a new commit that uses the excused path and the excused rule
+    const r = S.scanHistory(d, allow);
+    assert.ok(r.some(x => x.file === e.file && x.rule === (e.rule === "github-token" ? "github-token" : "anthropic-key")), `${e.file} / ${e.rule} in an unrelated commit is still reported with the real allow list in force: ` + JSON.stringify(r));
+  }
+});
 test("the repository's own exceptions are valid and each one still matches a real finding or is harmlessly stale", () => {
   const allow = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/data/secret-scan-allow.json"), "utf8")).history;
   assert.ok(allow.length >= 2 && allow.every(e => /^[0-9a-f]{40}$/.test(e.commit) && String(e.why).length > 40), "entries are full-hash, each with a reason");

@@ -17,7 +17,7 @@ test("M14b energy tab renders, drafts parse, the nation map and policy pages wor
 test("M14b every state starts from a believable grid: real mix, price, spare capacity", () => {
   const g = newGame("OH", "D", 5); idle(g, 1); const ids = ["OH", "WV", "WA", "TX", "CA", "VT", "WY", "FL"], rms = {}; ids.forEach(id => rms[id] = []);
   for (let i = 0; i < 8; i++) { idle(g, 1); for (const id of ids) rms[id].push(g.run(`G.S.${id}.en.rm`)); }
-  const r = J(g, `(()=>{const o={};for(const id of${JSON.stringify(ids)}){const s=G.S[id],sh=${SH}(s.en.g);o[id]={coal:sh.coal,gas:sh.gas,hyd:s.en.g.hyd/sh.T,nuc:sh.nuc,p:s.en.p,H:s.en.H}}return o})()`);
+  const r = J(g, `(()=>{const o={};for(const id of __qaData.ids){const s=G.S[id],sh=${SH}(s.en.g);o[id]={coal:sh.coal,gas:sh.gas,hyd:s.en.g.hyd/sh.T,nuc:sh.nuc,p:s.en.p,H:s.en.H}}return o})()`, { ids });
   assert.ok(r.WV.coal > .6, "West Virginia runs on coal: " + r.WV.coal);
   assert.ok(r.WA.hyd > .5, "Washington runs on rivers: " + r.WA.hyd);
   assert.ok(r.FL.gas > .6 && r.WY.coal > .6 && r.OH.coal > .2 && r.OH.coal < .5, JSON.stringify([r.FL.gas, r.WY.coal, r.OH.coal]));
@@ -38,7 +38,7 @@ test("M14b physical accounting: capacity is conserved, output meets demand, no p
 
 test("M14b jurisdiction: Congress can tax and subsidize, only states authorize plants, set rates and permit", () => {
   const g = newGame("OH", "D", 6); idle(g, 4);
-  const bad = (t, fed) => J(g, `(()=>{const r=parse(${JSON.stringify("Title: T\n" + t)},G.S.OH,${fed ? 1 : 0});return{p:r.P.length,why:r.bad.map(b=>b.why).join("|")}})()`);
+  const bad = (t, fed) => J(g, `(()=>{const r=parse(__qaData.v0,G.S.OH,${fed ? 1 : 0});return{p:r.P.length,why:r.bad.map(b=>b.why).join("|")}})()`, { v0: "Title: T\n" + t });
   assert.ok(/cannot authorize|siting|sited/.test(bad("Authorize a 1 gigawatt nuclear plant.", 1).why) && bad("Authorize a 1 gigawatt nuclear plant.", 1).p == 0, "no federal plant orders");
   assert.ok(/state utility commissions/.test(bad("Limit increases in electricity rates to 3 percent a year.", 1).why), "no federal rate caps");
   assert.equal(bad("Impose a carbon tax of $30 per ton on power plants.", 1).p, 1, "a federal carbon price is a federal power");
@@ -54,7 +54,7 @@ test("M14b jurisdiction: Congress can tax and subsidize, only states authorize p
 
 test("M14b unsupported or unsafe energy text is never silently dropped or widened", () => {
   const g = newGame("OH", "D", 6); idle(g, 2);
-  const P = t => J(g, `(()=>{const r=parse(${JSON.stringify("Title: T\n" + t)},G.S.OH,0);return{p:r.P.map(p=>p.t),bad:r.bad.map(b=>b.why)}})()`);
+  const P = t => J(g, `(()=>{const r=parse(__qaData.v0,G.S.OH,0);return{p:r.P.map(p=>p.t),bad:r.bad.map(b=>b.why)}})()`, { v0: "Title: T\n" + t });
   assert.ok(P("Provide a tax credit for solar power.").bad.some(w => /per megawatt/.test(w)), "a credit with no amount is rejected with a reason");
   assert.ok(P("Authorize a 9 gigawatt gas plant.").bad.some(w => /between 50 megawatts and 5 gigawatts/.test(w)), "oversized plants are rejected");
   assert.ok(P("Authorize a 1 gigawatt hydro plant.").bad.some(w => /hydro/.test(w)), "new large hydro is not modeled and says so");

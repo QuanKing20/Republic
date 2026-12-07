@@ -84,7 +84,7 @@ const STRATEGIES = {
       // 3. higher office only when the game rates it Competitive or better and ballot access is in hand
       const NEXT = { "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"], 4: ["uss", "gov", "pres"], 5: ["pres"], 1: ["uss", "pres"] }[s.off] || [];
       if (!s.camp || s.camp === "seat" && s.off >= 0) for (const k of NEXT) {
-        const ok = b.call("cand", `(()=>{const a=avail(${JSON.stringify(k)},NEXTY());return a.ok&&!eligP(${JSON.stringify(k)})&&filingOpen()&&viab(${JSON.stringify(k)}).s>=.65})()`); if (!ok) continue;
+        const ok = b.call("cand", `(()=>{const a=avail(__qaData.k,NEXTY());return a.ok&&!eligP(__qaData.k)&&filingOpen()&&viab(__qaData.k).s>=.65})()`, { k }); if (!ok) continue;
         const r = b.prepare(k) || {}; if (r.ready) b.climb([k]); break; }
       if (s.camp) b.call("campaign", CAMPAIGN);
       if (b.call("cap", "G.cap") > 0) b.act("fund", "fund()");
@@ -121,7 +121,7 @@ const STRATEGIES = {
   // ---- controlled scenarios: state is edited once, then the strategy plays as a normal player
   governor: { label: "[controlled] Governor from the first quarter: executive decisions, agencies, budgets, state-federal disputes", controlled: true, start: "office",
     setup(b) { b.call("promote", "G.off=1;setExec('gov',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },
-    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); if (i % 3 === 0) b.call("order", `(()=>{if(exLv())xOrder(${JSON.stringify(i % 2 ? "permit" : "surge")},${i % 2 ? "null" : JSON.stringify(["edu", "hlt", "inf"][i % 3])})})()`); } },
+    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); if (i % 3 === 0) b.call("order", "(()=>{if(exLv())xOrder(__qaData.kind,__qaData.target)})()", { kind: i % 2 ? "permit" : "surge", target: i % 2 ? null : ["edu", "hlt", "inf"][i % 3] }); } },
   president: { label: "[controlled] President from the first quarter: cabinet, orders, crises, courts, federal budget", controlled: true, start: "office",
     setup(b) { b.call("promote", "G.off=2;setExec('pres',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },
     quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); } },

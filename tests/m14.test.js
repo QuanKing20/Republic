@@ -97,7 +97,7 @@ test("M14 justice counterfactuals: police, prevention, sentencing, beds and decr
 
 test("M14 justice jurisdiction and honesty: federal justice bills and unmodelled drug markets are rejected with reasons", () => {
   const g = newGame("OH", "D", 3);
-  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`));
+  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
   const a = r("Legalize marijuana and tax its sale."); assert.equal(a.p, 0); assert.ok(a.bad.length && /not modeled/.test(a.bad.join()), "legal sale is not silently dropped: " + a.bad);
   const b = r("Hire 1,000 police officers.", true); assert.equal(b.p, 0, "a federal bill cannot staff state police: " + JSON.stringify(b));
   const c = r("Hire 1,000 police officers."); assert.equal(c.p, 1);
@@ -136,7 +136,7 @@ test("M14 phase 2 justice accounting: prison admissions come from processed case
 
 test("M14 phase 2 justice scope: substances, categories, places and zero units are honoured or refused", () => {
   const g = newGame("AL", "D", 3);
-  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`));
+  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
   assert.deepEqual(P("Decriminalize possession of marijuana.").p.map(p => p.sub), ["m"]);
   assert.deepEqual(P("Decriminalize possession of hard drugs.").p.map(p => p.sub), ["h"]);
   assert.deepEqual(P("Decriminalize possession of drugs.").p.map(p => p.sub), ["all"]);

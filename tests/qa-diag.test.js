@@ -343,9 +343,9 @@ test("publish.js writes a report to a results branch of a remote without touchin
 
 test("diagnostic law.ledger-null: fires when an empty law is judged to have worked, stays quiet when the verdict is 'no visible effect'", () => {
   const { ledgerNull } = require("../tools/qa/diag/checks-world.js");
-  const stub = v => `typeof hhNow=="undefined"&&(hhNow=()=>({h:[],o:[]}));lgStory=()=>({v:${JSON.stringify(v)},g:["households gained"],b:[]})`;
-  assert.match(ledgerNull(stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 6 in 6 worlds/); FIRED.add("law.ledger-null"); // its helper is run directly
-  assert.equal(ledgerNull(stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
+  const stub = v => ["typeof hhNow==\"undefined\"&&(hhNow=()=>({h:[],o:[]}));{const v=__qaData.v;lgStory=()=>({v,g:[\"households gained\"],b:[]})}", { v }]; // [code, data]: the verdict is bound (and captured here, because the binding is gone once the code has run), never spliced into the code
+  assert.match(ledgerNull(...stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 6 in 6 worlds/); FIRED.add("law.ledger-null"); // its helper is run directly
+  assert.equal(ledgerNull(...stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
   assert.equal(D.REGISTRY.filter(c => c.id === "law.ledger-null").length, 1, "the check is registered once");
 });
 

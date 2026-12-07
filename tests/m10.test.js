@@ -26,7 +26,7 @@ test("M10 audit: no story decision can be repeated within a stage, in any office
       for (const [id, k] of g.run("G.sx.st.filter(s=>s.open&&s.pend).map(s=>[s.id,s.k])")) {
         const opts = g.run(`(()=>{const s=G.sx.st.find(x=>x.id==${id});const a=sxAskOf(s);return a?a.opts.filter(o=>!o.lock).map(o=>o.id):[]})()`);
         for (const o of opts) { if (REP.includes(o)) continue;
-          const r = g.run(`(()=>{G.cap=9;G.bud=80;const s=G.sx.st.find(x=>x.id==${id});if(!s||!s.open||!s.pend)return null;const stg=s.stg,a0=s.act.length;sxDo(${id},${JSON.stringify(o)});const a1=s.act.length;if(s.stg!=stg||!s.open||!s.pend)return[a1-a0,0];sxDo(${id},${JSON.stringify(o)});return[a1-a0,s.act.length-a1]})()`);
+          const r = g.run(`(()=>{G.cap=9;G.bud=80;const s=G.sx.st.find(x=>x.id==${id});if(!s||!s.open||!s.pend)return null;const stg=s.stg,a0=s.act.length;sxDo(${id},__qaData.o);const a1=s.act.length;if(s.stg!=stg||!s.open||!s.pend)return[a1-a0,0];sxDo(${id},__qaData.o);return[a1-a0,s.act.length-a1]})()`, { o });
           if (r && r[0] == 1) { tested++; if (r[1] > 0) bad.push(`${seed}/${off} ${k}:${o}`); } } } }
   }
   assert.ok(tested >= 20, "the audit actually exercised decisions: " + tested); assert.deepEqual(bad, []);

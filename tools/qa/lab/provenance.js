@@ -60,7 +60,7 @@ function scope() {
 
 function git(args) { try { return cp.execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch (e) { return ""; } }
 function machine() {
-  const host = crypto.createHash("sha1").update(os.hostname() + "|" + os.userInfo().username).digest("hex").slice(0, 8), c = os.cpus();
+  const host = crypto.createHash("sha256").update(os.hostname() + "|" + os.userInfo().username).digest("hex").slice(0, 8), c = os.cpus();
   return { id: host, os: os.platform() + " " + os.release(), arch: os.arch(), cpu: (c[0] && c[0].model || "?").replace(/\s+/g, " ").trim(), cores: c.length, ramGB: +(os.totalmem() / 2 ** 30).toFixed(1), node: process.version };
 }
 /** versions of the tools that drive the browser; a report made with another Playwright or Chromium is not the same experiment */

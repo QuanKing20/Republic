@@ -64,7 +64,7 @@ test("ineffective repeats are flagged after two unchanged tries and cleared by a
 });
 
 /** what the game itself allows right now (candidacy.js and career.js setRun): the advisor is checked against this, never against its own readout */
-const gameAllows = (b, k) => b.g.run(`(()=>{try{return !!(avail(${j(k)},NEXTY()).ok&&legal(${j(k)}).ok&&!eligP(${j(k)})&&filingOpen())}catch(e){return false}})()`);
+const gameAllows = (b, k) => b.g.run(`(()=>{try{return !!(avail(__qaData.k,NEXTY()).ok&&legal(__qaData.k).ok&&!eligP(__qaData.k)&&filingOpen())}catch(e){return false}})()`, { k });
 
 test("agreement with the game, approvals: across guided citizen careers the advisor never approves a declaration the game refuses, and it does approve some", () => {
   const { AdvisorAgent } = require("../tools/qa/lab/advisor-agent.js"); let checked = 0, approved = 0; const bad = [];
