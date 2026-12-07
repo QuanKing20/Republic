@@ -17,3 +17,10 @@ Apply check on exact heads (`git apply --3way`):
 | #141 `a76d085` | conflicts in `src/almanac.js` and `src/ui3.css`; needs a hand merge by whoever owns those files |
 
 Apply with: `git apply --3way qa-review/patches/src-hardening-and-keyboard.diff`
+
+## `codeql-55-on-89c3ee7.patch` (Dec 7)
+
+Corrections for the 55 CodeQL results on the staged candidate #141 `89c3ee7` (all in `tests/` and `tools/`; see `qa-review/security-inventory.md`).
+Built with `git format-patch` on a detached review worktree of `89c3ee7`; applies on that commit. Full regression on the patched tree:
+1127/1127; `node tools/qa/secret-scan.js --history`: 0 findings, 2 excused. The same corrections are already on this branch (`cc709e7`, `83179df`).
+Apply with: `git am qa-review/patches/codeql-55-on-89c3ee7.patch`
