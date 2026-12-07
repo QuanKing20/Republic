@@ -25,9 +25,11 @@ test("a correct branch and remote pass the guard (the next refusal is about the 
   assert.equal(r.status, 2); assert.doesNotMatch(r.stderr, /results branch|the remote must/); assert.match(r.stderr, /git repository/); fs.rmSync(d, { recursive: true, force: true });
 });
 test("redact removes URL credentials, GitHub tokens, Authorization headers and key=value secrets, and leaves ordinary text alone", () => {
-  assert.equal(redact("fatal: unable to access 'https://ci-user:SECRETTOKEN123@github.com/o/r.git/'"), "fatal: unable to access 'https://***@github.com/o/r.git/'");
+  /* the fixtures are assembled at run time: a literal credential-shaped string would trip the repository's own secret scan (tests/qa-secret-scan.test.js) */
+  const cred = ["ci-user", "SECRETTOKEN123"].join(":"), ghp = ["gh", "p_", "abcdefghijklmnopqrstuvwxyz0123456789"].join(""), pat = ["github", "_pat_", "11ABCDEFG0123456789_abcdefghijklmnop"].join("");
+  assert.equal(redact(`fatal: unable to access 'https://${cred}@github.com/o/r.git/'`), "fatal: unable to access 'https://***@github.com/o/r.git/'");
   assert.equal(redact("ssh://git:pw@host/x and http://u@h/"), "ssh://***@host/x and http://***@h/");
-  assert.equal(redact("token ghp_abcdefghijklmnopqrstuvwxyz0123456789 and github_pat_11ABCDEFG0123456789_abcdefghijklmnop"), "token *** and ***");
+  assert.equal(redact(`token ${ghp} and ${pat}`), "token *** and ***");
   assert.equal(redact("curl -H 'Authorization: Bearer abc.def-123' x"), "curl -H 'Authorization: Bearer ***' x");
   assert.equal(redact("api_key=XYZ123&x=1 password: hunter2"), "api_key=*** &x=1 password: ***".replace("*** &","***&"));
   for (const plain of ["push failed after 3 tries: connection reset", "https://github.com/QuanKing20/Republic/pull/110", "a@b is an email, not a URL credential", 12, null]) assert.equal(redact(plain), String(plain));

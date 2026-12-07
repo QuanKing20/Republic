@@ -14,7 +14,7 @@ const by = (rows, name) => rows.find(r => r.test === name);
 test("every kind of assertion call is counted, in plain and strict assert, sync and async tests", () => {
   const { rows, status } = census(`
 const test = require("node:test"), assert = require("node:assert"), strict = require("node:assert/strict");
-test("plain", () => { assert.ok(true); assert.equal(1, 1); assert(true); assert.deepEqual([1], [1]); assert.throws(() => { throw new Error("x"); }); assert.match("ab", /a/); });
+test("plain", () => { assert.ok(1); assert.equal(1, 1); assert(2); assert.deepEqual([1], [1]); assert.throws(() => { throw new Error("x"); }); assert.match("ab", /a/); });
 test("strict", () => { strict.equal(2, 2); strict.deepEqual({ a: 1 }, { a: 1 }); strict.notEqual(1, 2); });
 test("async", async () => { await Promise.resolve(); assert.ok(1); await assert.rejects(Promise.reject(new Error("no"))); });
 `);
