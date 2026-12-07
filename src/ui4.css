@@ -486,3 +486,21 @@
 .view[data-screen="Stories"] .story-command p.m{margin:0;line-height:1.55}
 .view[data-screen="Stories"] .case{padding:clamp(14px,1.6vw,20px)}
 .view[data-screen="Stories"] .story-columns>.cols,.view[data-screen="Stories"] .cols.story-columns{gap:14px}
+
+
+/* Desktop briefing: retain painted context and all information, but prioritize decisions.
+   Short windows must not spend most of the visible area on two introductory banners. */
+.view[data-screen="Stories"]>.scene,.view[data-screen="Stories"]>.scene .cap{min-height:0}
+.view[data-screen="Stories"]>.scene .cap{padding:10px 18px}
+.view[data-screen="Stories"]>.scene .cap h2{font-size:clamp(23px,2vw,29px);margin:2px 0}
+.view[data-screen="Stories"]>.scene .cap p{margin:3px 0}
+.view[data-screen="Stories"] .story-command{padding:9px 14px;gap:8px;margin-bottom:10px}
+.view[data-screen="Stories"] .story-command>div:first-child{flex:1 1 420px}
+.view[data-screen="Stories"] .story-command h2{font-size:21px;margin:2px 0}
+.view[data-screen="Stories"] .story-command p.m{max-width:none;line-height:1.4}
+.view[data-screen="Stories"] .story-command-stats{gap:10px}
+.view[data-screen="Stories"] .story-command-stats strong{font-size:23px}
+.view[data-screen="Stories"] .case h3:empty{display:none}
+.view[data-screen="Stories"] .case-stakes{margin:8px 0;padding:9px 12px}
+.view[data-screen="Stories"] .case .dec{padding:12px}
+.view[data-screen="Stories"] .case .dec .opts button{scroll-margin-block:12px}
