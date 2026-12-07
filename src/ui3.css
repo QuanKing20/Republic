@@ -648,10 +648,17 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .atlas-water{fill:#13232e}
 .atlas-map .st{stroke:#172932;stroke-width:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:filter .12s}
 .atlas-map .st.on,.atlas-map .st.home{stroke:#172932;stroke-width:.85}
-.atlas-map .st:hover,.atlas-map .st:focus-visible{filter:brightness(1.2);stroke:#f2e0b8;stroke-width:1.8;outline:none}
+.atlas-map .st:hover{filter:brightness(1.2);stroke:#f2e0b8;stroke-width:1.8;outline:none}
+/* Keyboard focus must be measurable, not decorative: a white 2.6 stroke plus a dark halo clears 3:1 on every fill. */
+/* Outranks `.shell .view .atlas-map .st` (four class selectors), which otherwise paints the ring in the border ink. */
+.shell .view .atlas-map .st:focus,.shell .view .atlas-map .st:focus-visible,.atlas-map .st:focus,.atlas-map .st:focus-visible{filter:none;stroke:#fff;stroke-width:5;paint-order:normal;outline:3px solid #fff;outline-offset:2px}
 .atlas-outline{stroke:#d9c59c;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .atlas-outline.selected{stroke:#f6df9e;stroke-width:2.6}
 .atlas-map .sl{font:600 12.5px var(--sans);fill:#f1eee5;paint-order:stroke;stroke:#192934;stroke-width:2.4;stroke-linejoin:round;text-shadow:none}
+.atlas-map .sl.dk{fill:#000;stroke:#f2eee1}
+/* A map drawn in a narrow card scales its 975-unit viewBox down to ~0.42, so a 12.5-unit label would paint at 5 px. */
+.atlas-map.sm-map .sl{font-size:19px;stroke-width:3.2}
+.seg-sw{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;box-shadow:0 0 0 1px #0b121a99}
 .nation-map-legend.atlas-key{display:grid;gap:12px;margin:12px 4px 3px;color:#c0cbd3;font-size:12px}
 .atlas-scale>div:last-child,.atlas-legend-parties{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 .atlas-gradient{height:9px;border-radius:3px;margin-bottom:5px}
