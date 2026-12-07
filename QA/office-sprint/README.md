@@ -14,6 +14,28 @@ graphics were not used). Candidate revision `f4bf5af8c5fe070e91fcaaa88690d46a440
   scales with the composition. Nothing outside `[data-screen="Office"]` is affected.
 * No simulation, save, portrait, scene, control or content change.
 
+## New office environments
+
+The approved library had one painted room for every legislative office, so a U.S. Representative and
+a U.S. Senator saw the same state legislature office. Two distinct rooms are now shipped:
+
+| key | office | source master | shipped asset |
+|---|---|---|---|
+| `house-office` | U.S. House (off 4) | `master-us-house.png` (seed 201) | 830×464, 54.8 KB WebP |
+| `senate-office` | U.S. Senate (off 5) | `master-us-senate.png` (seed 202) | 830×464, 55.9 KB WebP |
+
+Both were generated with the verified pipeline (`tools/art/office-env.js`: SDXL base 1.0 + IP-Adapter
+ViT-H, weight 0.85, 40 steps, cfg 5.5, approved `legislative-office` as the style reference) and
+chosen from eight candidates by centre-band review, because the office hero shows a wide crop.
+`src/scenes.js` maps office 4 and 5 to the new keys, `assets/scenes/index.js` carries width, bytes
+and SHA-256 for both, and `assets/scenes/candidate-provenance.json` records the generator, seed and
+source hash with the review marked "owner visual approval pending". Masters and in-game captures are
+in `environments/`.
+
+State representative and state senator keep `legislative-office`; citizen, governor and president
+keep their rooms. `office-shots` now also covers the U.S. House and U.S. Senate (63 captures, 0
+defects) and `tests/office-scenes.test.js` pins the mapping, byte count and hash.
+
 ## Harness
 
 `tools/qa/office-shots.js`
@@ -65,7 +87,7 @@ not reproduce.
 ## Artwork benchmark
 
 Full detail, licences and quality review: **`artwork.md`**. Warm timings after an untimed warm-up
-frame, 2 scenes × 3 seeds each:
+frame, 2 prompts × 3 seeds each:
 
 | configuration | mean s/frame | peak VRAM | peak RAM | usable/min | style distance |
 |---|---|---|---|---|---|

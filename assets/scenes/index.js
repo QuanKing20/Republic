@@ -97,5 +97,19 @@ const SCENE_PAINT = {
     "height": 576,
     "bytes": 243190,
     "sha256": "ffe7d6a00f2f19c5868de0b2c844daac4cbb98f25a8005ae9db566c0a929fb9c"
+  },
+  "house-office": {
+    "file": "house-office.webp",
+    "width": 830,
+    "height": 464,
+    "bytes": 54832,
+    "sha256": "67dfa953f3e2e4deb5ac89fd4a371c5b853086c418745a53625c67b672ea47d3"
+  },
+  "senate-office": {
+    "file": "senate-office.webp",
+    "width": 830,
+    "height": 464,
+    "bytes": 55852,
+    "sha256": "f9f232046f88d4e58c8406aec88b26a025400e24210f64ab2f1e131565e1ce6e"
   }
 };

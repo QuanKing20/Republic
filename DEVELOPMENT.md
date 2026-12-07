@@ -1,5 +1,12 @@
 # Development log
 
+## Graphics sprint 2: distinct U.S. House and Senate offices (2026-12)
+- The approved library gave every legislative office the same room, so a U.S. Representative and a U.S. Senator saw a state legislature office. `house-office` and `senate-office` now ship as painted 830×464 WebP scenes, mapped for office 4 and 5 in `src/scenes.js`, registered in `assets/scenes/index.js` with bytes and SHA-256, and recorded in `candidate-provenance.json` with generator, seed and the review marked "owner visual approval pending".
+- Both were produced with the verified pipeline (`tools/art/office-env.js`, SDXL + IP-Adapter ViT-H at weight 0.85 / 40 steps / cfg 5.5, approved legislative office as style reference) and chosen from eight frames by how they read in the wide office band; masters and in-game captures are in `QA/office-sprint/environments/`.
+- `office-shots` gained U.S. House and U.S. Senate roles (63 captures, 0 defects) and isolates them from a fixture election loss that otherwise left an out-of-office story on a sitting member's desk.
+- `tests/office-scenes.test.js` pins the office-to-room mapping, asset byte count and hash; `scene-art-integrity.js` accepts the two new keys; 988 tests pass.
+- No existing asset, save format or simulation behaviour changed.
+
 ## Graphics sprint: wide Office composition, deterministic captures, artwork benchmarks (2026-12)
 - Office composition now uses a scoped container query (`main.view`, `@container view (min-width:1300px)`): at 1920 and 2560 the desk is the primary column, duties/briefing/agenda a second column and the rail a third, instead of one stretched column. Text measure is capped and the heading scales with the composition. Only `[data-screen="Office"]` is touched.
 - `office-shots.js` pins the exact revision (`--expect-revision`), waits for fonts, image decoding and **finite** animations instead of sleeping, verifies portrait pixels (sd ≥ 8, opaque ≥ 95 %), checks every scene against the manifest SHA-256, and supports `--golden=<dir>` hash regression. The removed 80 ms sleep was hiding mid-fade captures: two runs of the old harness differed by up to 3.7 MAE.

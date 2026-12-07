@@ -1,7 +1,7 @@
 "use strict";
 // Verify artwork without mutating any asset. Empty catalog is valid only in fallback mode.
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto"),assert=require("node:assert/strict");
-const root=path.resolve(__dirname,"../.."),dir=path.join(root,"assets","scenes"),keys=["citizen-office","legislative-office","governor-office","president-office"],optional=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","drafting-room","law-library"];
+const root=path.resolve(__dirname,"../.."),dir=path.join(root,"assets","scenes"),keys=["citizen-office","legislative-office","governor-office","president-office"],optional=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","drafting-room","law-library","house-office","senate-office"];
 const catalog=vm.runInNewContext(fs.readFileSync(path.join(dir,"index.js"),"utf8")+"\nSCENE_PAINT;",Object.create(null),{timeout:1000});
 const names=Object.keys(catalog),required=process.env.REQUIRE_SCENE_PAINT==="1";
 if(!names.length&&!required){console.log("Scene art: empty optional manifest; neutral fallback only.");process.exit(0)}

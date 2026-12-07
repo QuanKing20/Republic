@@ -63,6 +63,24 @@
       "sourceSha256": "acc85aa4635b931eab3c1e18f577bc6d9d6081010ffe24cd362ef70190aa4135",
       "score": 5,
       "issues": []
+    },
+    {
+      "key": "house-office",
+      "sourceSha256": "5574ee7222b0269ad4dcce6bdd04d28ed41ee6e18688f91dc672a125e7cad61f",
+      "score": null,
+      "issues": [],
+      "generator": "sdxl-base-1.0 + ip-adapter_sdxl_vit-h (weight 0.85, 40 steps, cfg 5.5)",
+      "seed": 201,
+      "review": "owner visual approval pending"
+    },
+    {
+      "key": "senate-office",
+      "sourceSha256": "049f1d489419bd356ac79b45a6a027da925bc5dd6b25e61453dd6ec474c1214e",
+      "score": null,
+      "issues": [],
+      "generator": "sdxl-base-1.0 + ip-adapter_sdxl_vit-h (weight 0.85, 40 steps, cfg 5.5)",
+      "seed": 202,
+      "review": "owner visual approval pending"
     }
   ],
   "gate": "local browser and asset integrity passed; final visual approval pending"

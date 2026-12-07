@@ -49,6 +49,10 @@ const ROLES = [
   { id: "organizer", label: "Community organizer (natural start)", mode: "organizer", setup: "", q: 6 },
   { id: "legislator", label: "State representative (natural start)", mode: "office", setup: "", q: 5 },
   { id: "senator", label: "State senator", mode: "office", setup: "G.off=3;syncSeat()", q: 7 },
+  // The ticks can pass an election the fixture never contests, which leaves an
+  // out-of-office story behind; a sitting member's Office must be measured without it.
+  { id: "house", label: "U.S. Representative", mode: "office", setup: "G.off=4;syncSeat();G.me.held=1;G.me.oo=0;G.sx.st=(G.sx.st||[]).filter(s=>s.k!=='out');G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 11 },
+  { id: "ussenate", label: "U.S. Senator", mode: "office", setup: "G.off=5;syncSeat();G.me.held=1;G.me.oo=0;G.sx.st=(G.sx.st||[]).filter(s=>s.k!=='out');G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
   { id: "governor", label: "Governor (controlled scenario)", mode: "office", setup: "G.off=1;syncSeat();setExec('gov',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 9 },
   { id: "president", label: "President (controlled scenario)", mode: "office", setup: "G.off=2;syncSeat();setExec('pres',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 13 },
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
