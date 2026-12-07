@@ -1042,6 +1042,7 @@ body:before{background:none}
 .shell .view .career-task button.s[data-action-kind="commit"]:not(:disabled):hover{background:#e0e6ee;color:var(--clarity-action-ink);border-color:#fff}
 .shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled){background:#303640;color:#f4f5f7;border:1px solid #b8c7d8;box-shadow:none}
 .shell .view .career-task button.s[data-action-kind="inspect"]:not(:disabled):hover{background:#485565;color:#fff;border-color:#e0e6ee}
+.shell .view :is(.office-staff,.career-task)>button.s:disabled{border-width:2px;border-color:#83909e!important}
 @media(max-width:760px){.shell .view .career-tasks{grid-template-columns:minmax(0,1fr)}.shell .view .career-task{padding:11px}.shell .view .career-task button.s{min-height:44px}}
 
 /* Editorial hierarchy: use scale, alignment and grouping before additional color.

@@ -117,6 +117,7 @@ jobs:
             git fetch --depth=1 origin f4a2714c4feb6787ee44e87226952d01b70c1fb5
             git worktree add --detach "$RUNNER_TEMP/reference" f4a2714c4feb6787ee44e87226952d01b70c1fb5
             cp tools/qa/screen-shots.js "$RUNNER_TEMP/reference/tools/qa/screen-shots.js"
+            cp tools/qa/gui/gui.js "$RUNNER_TEMP/reference/tools/qa/gui/gui.js"
             export NODE_PATH="$GITHUB_WORKSPACE/node_modules"
             cd "$RUNNER_TEMP/reference"
             revision=f4a2714c4feb6787ee44e87226952d01b70c1fb5
