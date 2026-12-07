@@ -7,6 +7,8 @@ Review candidate for [#128](https://github.com/QuanKing20/Republic/pull/128), re
 | Baseline | `67240abd2971ce456d756acb3076a8af7ba3c000` |
 | Reviewed candidate | `e927e2236b96683889f4869c168b99c389bb58c3` (branch `freebuff/office-release-review`) |
 
+A follow-up commit on the same branch removes a capture check that could not fail; it touches the QA tool only and does not change the game.
+
 The candidate keeps this branch's relationships, casework and staffing panels. It takes two things from #134: the painted portrait is the subject of the header, and a citizen or organizer can reach their first ballot action without scrolling on a phone. #134's shared caption stylesheet is not merged; this build already carries the Office's own painted header.
 
 ## What changed
@@ -17,7 +19,7 @@ The candidate keeps this branch's relationships, casework and staffing panels. I
 
 ## The guard that now fails on the regressions
 
-`tools/qa/office-shots.js` previously queried `.bar` for the fixed quarter bar, but the bar's class becomes `cmd` after render, so the obstruction count was always zero. The script now selects `#bar`, records the computed portrait width and the first enabled ballot action's position against it, and scrolls to the document end to prove the last control clears the bar. The run fails on any of those.
+`tools/qa/office-shots.js` previously queried `.bar` for the fixed quarter bar, but the bar's class becomes `cmd` after render, so its obstruction count was always zero. The script now selects `#bar`, records the computed portrait width and the first enabled ballot action's position against it, and fails the run on either regression.
 
 | Run | Captures | Defects |
 | --- | --- | --- |

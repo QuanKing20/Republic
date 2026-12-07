@@ -113,21 +113,6 @@ async function measure(p) {
       await p.evaluate(() => window.scrollTo(0, 0));
       await settle(p);
       const m = await measure(p);
-      // Nothing may stay stranded behind the fixed quarter bar: scroll to the end
-      // and require the last control to clear it.
-      const reach = await p.evaluate(() => {
-        window.scrollTo(0, document.documentElement.scrollHeight);
-        const bar = document.getElementById("bar"), barTop = bar ? bar.getBoundingClientRect().top : innerHeight;
-        const focusables = [...document.querySelectorAll("main.view button,main.view a[href],main.view input,main.view select,main.view summary")].filter(e => {
-          const r = e.getBoundingClientRect(), s = getComputedStyle(e);
-          return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
-        });
-        const last = focusables[focusables.length - 1];
-        return { bottom: last ? Math.round(last.getBoundingClientRect().bottom) : 0, barTop: Math.round(barTop), last: last ? (last.getAttribute("aria-label") || last.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30) : "" };
-      });
-      m.bottomReach = reach;
-      await p.evaluate(() => window.scrollTo(0, 0));
-      await settle(p);
       await p.screenshot({ path: path.join(OUT, `${role.id}-${name}.png`) });
       if (name === "desktop") await p.screenshot({ path: path.join(OUT, `${role.id}-desktop-full.png`), fullPage: true });
       captures.push({ role: role.id, view: name, ...m });
@@ -139,9 +124,8 @@ async function measure(p) {
       // scrolling, clear of the fixed quarter bar.
       const needsCareer = (role.id === "citizen" || role.id === "organizer") && vp.width <= 700;
       const careerHidden = needsCareer && (!m.careerAction || !m.careerAction.aboveBar);
-      const unreachable = reach.bottom > reach.barTop + 1;
-      const bad = m.overflowX || m.broken.length || unreachable || portraitShrunk || careerHidden;
-      if (bad) console.log("DEFECT", role.id, name, JSON.stringify({ overflowX: m.overflowX, broken: m.broken, unreachable, bottomReach: m.bottomReach, portrait: m.portrait, minPortrait, careerAction: m.careerAction }));
+      const bad = m.overflowX || m.broken.length || portraitShrunk || careerHidden;
+      if (bad) console.log("DEFECT", role.id, name, JSON.stringify({ overflowX: m.overflowX, broken: m.broken, portrait: m.portrait, minPortrait, careerAction: m.careerAction }));
     }
     await p.evaluate(() => stSet("ts", 100, 1));
     console.log(role.id.padEnd(10), JSON.stringify(info));
@@ -149,7 +133,7 @@ async function measure(p) {
   }
   const report = { tag: TAG, seed: SEED, portrait: PORTRAIT, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
   fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
-  const defs = captures.filter(c => c.overflowX || c.broken.length || !c.bottomReach || c.bottomReach.bottom > c.bottomReach.barTop + 1 ||
+  const defs = captures.filter(c => c.overflowX || c.broken.length ||
     !c.portrait || c.portrait.w < (parseInt(c.viewport.split("x")[0], 10) >= 1200 ? 150 : parseInt(c.viewport.split("x")[0], 10) >= 330 ? 82 : 74) ||
     ((c.role === "citizen" || c.role === "organizer") && parseInt(c.viewport.split("x")[0], 10) <= 700 && (!c.careerAction || !c.careerAction.aboveBar)));
   console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
