@@ -60,13 +60,19 @@ test("the opt-in Claude Code settings template passes its own safety check, and 
   for (const b of bad) assert.ok(Hk.checkSettings(b).length, "should be refused: " + JSON.stringify(b).slice(0, 120));
 });
 
-test("the Actions template can write only the registry branch and the digest issue, trusts no pull-request code and is not installed", () => {
+test("the Actions template names real workflows, pins every action, keeps credentials out of URLs, asks for minimal permissions and is not installed", () => {
   const y = fs.readFileSync(path.join(ROOT, "tools/coordination/actions/coordination-events.example.yml"), "utf8"), code = y.split("\n").filter(l => !/^\s*#/.test(l)).join("\n");
-  assert.match(code, /permissions:\s*\n\s+contents: write\s+#[^\n]*\n\s+issues: write/); assert.doesNotMatch(code, /pull-requests:|actions:|checks:|packages:|id-token:|statuses:|deployments:/, "no other permission");
+  const wfDir = path.join(ROOT, ".github/workflows"), real = fs.existsSync(wfDir) ? fs.readdirSync(wfDir).filter(f => /\.ya?ml$/.test(f)).map(f => (/^name:\s*["']?([^"'\n]+?)["']?\s*$/m.exec(fs.readFileSync(path.join(wfDir, f), "utf8")) || [])[1]).filter(Boolean) : null;
+  const listed = JSON.parse(code.match(/workflows: (\[[^\]]*\])/)[1]); assert.ok(listed.length >= 3); if (real) for (const n of listed) assert.ok(real.includes(n), `workflow "${n}" does not exist; workflow_run would never fire. Real names: ${real.join(", ")}`);
+  assert.ok(!listed.includes("coordination-events"), "loop guard: it does not listen to itself");
+  const uses = [...code.matchAll(/uses:\s*(\S+)/g)].map(m => m[1]); assert.ok(uses.length >= 2); for (const u of uses) assert.match(u, /^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/, "pinned to a full commit SHA: " + u);
+  assert.doesNotMatch(code, /:\/\/[^\s/@]+@|x-access-token|--token|-H\s+["']?Authorization/i, "no credential in a URL, argument or header");
+  assert.match(code, /^permissions: \{\}$/m, "no permission by default"); const jobs = code.split(/^jobs:/m)[1].split(/^  (?=[a-z]+:\s*$)/m).filter(x => /permissions:/.test(x));
+  assert.equal(jobs.length, 2); const perms = j => [...j.match(/permissions:\n((?:\s{6}[a-z-]+: (?:read|write)[^\n]*\n)+)/)[1].matchAll(/([a-z-]+): (read|write)/g)].map(m => m[1] + ":" + m[2]).sort();
+  assert.deepEqual(perms(jobs[0]), ["checks:read", "contents:write", "issues:read", "pull-requests:read"]); assert.deepEqual(perms(jobs[1]), ["contents:read", "issues:write"], "the notifying job cannot write contents");
+  assert.doesNotMatch(code, /pull_request_target|pull_request:|github\.event\.pull_request|head\.ref|head\.sha|auto_merge|pulls\/\d+\/merge|--force|gh pr /i); assert.doesNotMatch(code, /^\s+run:.*\$\{\{/m, "no expression is interpolated into a script");
   assert.deepEqual([...new Set(code.match(/secrets\.[A-Z_]+/g))], ["secrets.GITHUB_TOKEN"], "no secret other than the job token");
-  assert.doesNotMatch(code, /pull_request_target|pull_request:|github\.event\.pull_request|head\.ref|head\.sha|auto_merge|pulls\/\d+\/merge|--force|-f\b.*push|gh pr /i);
-  assert.match(code, /workflow_run:[\s\S]*types: \[completed\]/); assert.doesNotMatch(code.match(/workflows: \[[^\]]*\]/)[0], /coordination-events/, "loop guard: it does not listen to itself");
-  assert.match(code, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/, "checks out trusted code only"); assert.match(code, /persist-credentials: false/); assert.match(code, /cancel-in-progress: false/);
+  assert.doesNotMatch(code, /^\s*concurrency:/m, "no concurrency group on the recording job: a replaced pending run would drop events"); assert.match(code, /cli\.js reconcile --online/, "every run ends by reconciling"); assert.match(code, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/); assert.match(code, /persist-credentials: false/);
   assert.equal(fs.existsSync(path.join(ROOT, ".github/workflows/coordination-events.yml")), false, "not installed"); assert.equal(fs.existsSync(path.join(ROOT, ".github/workflows/coordination-report.yml")), false);
 });
 
@@ -111,7 +117,7 @@ test("the report matches its contract, is deterministic, small, and says when it
   const r = toTesting(make("AA-001", rec("AA-002", { releaseBlocker: true }), "AA-003"), "AA-001"); ready(r, "AA-003"); r.transition("AA-001", "review-ready", "dev-a", at(2));
   const a = Rep.build(r, at(3)), b = Rep.build(Registry.parse(r.text(), { authority: r.authority }), at(3)); assert.deepEqual(Rep.validate(a), []); assert.deepEqual(a, b, "same registry, same time, same report"); assert.ok(JSON.stringify(a).length < 8000);
   assert.equal(a.freshness, "fresh"); assert.equal(Rep.build(r, at(24 * 10)).freshness, "stale"); assert.equal(Rep.build(Registry.empty({ "dev-a": { role: "d" } }), at(1)).freshness, "unknown");
-  assert.deepEqual(a.queues.awaitingReview, ["AA-001"]); assert.equal(a.release.ok, false); assert.ok(a.release.blockers.some(x => x.task === "AA-002")); assert.equal(a.testing.find(x => x.id === "AA-001").missing.length, 0);
+  assert.deepEqual(a.queues.awaitingReview, ["AA-001"]); assert.equal(a.release.noRecordedBlockers, false); assert.ok(a.release.blockers.some(x => x.task === "AA-002")); assert.equal(a.testing.find(x => x.id === "AA-001").missing.length, 0);
   const contract = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/coordination/contract.json"), "utf8")); for (const k of Object.keys(a)) if (!["schema", "truncated", "stalledDetail", "lastEventAt", "generatedAt", "registryRev", "ci"].includes(k)) assert.ok(Object.keys(contract.fields).some(f => f.replace(/\[\]/, "") === k), `contract documents ${k}`);
   assert.ok(Rep.validate({ ...a, freshness: "maybe" }).length && Rep.validate({}).length && Rep.validate(null).length, "malformed reports are rejected");
   const bad = Rep.build(r, at(3)); delete bad.queues.ready; assert.ok(Rep.validate(bad).some(p => /ready/.test(p)));
@@ -127,7 +133,7 @@ test("the committed seed registry is valid, reproducible, honest about ownership
   const seed = require("../tools/coordination/seed"), onDisk = fs.readFileSync(path.join(ROOT, "tools/coordination/registry.json"), "utf8"); assert.equal(seed.build().text(), onDisk.replace(/\r\n/g, "\n"), "registry.json is exactly what seed.js builds (line endings aside)");
   const r = Registry.parse(onDisk.replace(/\r\n/g, "\n")); const owners = Object.values(r.tasks).filter(t => t.owner).map(t => t.owner); assert.ok(owners.every(o => o === "claude1"), "no one else's lease is invented"); assert.deepEqual(Rep.validate(Rep.build(r, "2026-12-07T13:00:00Z")), []);
   const a = analyze(r.toJSON(), "2026-12-07T13:00:00Z"); assert.deepEqual(a.cycles, []); assert.deepEqual(a.missing, []); assert.equal(a.integrationPending, true, "integration-first is in force");
-  const sr = Rep.build(r, "2026-12-07T13:00:00Z"); assert.equal(sr.release.ok, false, "the release gate is closed until INT-145 and WIN-ACC are accepted"); assert.equal(sr.authority.kind, "local"); assert.match(sr.release.blockers[0].why, /local copy/, "a local seed can never open the gate"); assert.equal(sr.freshness, "unknown");
+  const sr = Rep.build(r, "2026-12-07T13:00:00Z"); assert.equal(sr.release.noRecordedBlockers, false, "the release gate is closed until INT-145 and WIN-ACC are accepted"); assert.equal(sr.authority.kind, "local"); assert.match(sr.release.blockers[0].why, /local copy/, "a local seed can never open the gate"); assert.equal(sr.freshness, "unknown");
 });
 
 test("end to end through the CLI on a shared git registry: ready, claim, evidence, review, accept, consolidate, with a refused shortcut at each gate", () => {
@@ -142,7 +148,7 @@ test("end to end through the CLI on a shared git registry: ready, claim, evidenc
   assert.match(go("dev-a", "move", "AA-001", "review-ready").err, /EVIDENCE_MISSING/); assert.equal(go("dev-a", "evidence", "AA-001", "tests", "pass", A, "--run=1").code, 0); assert.equal(go("dev-a", "move", "AA-001", "review-ready").code, 0);
   assert.match(go("dev-a", "review", "AA-001", "approve", A).err, /SELF_REVIEW/); assert.match(go("dev-c", "review", "AA-001", "approve", B).err, /REVISION_MISMATCH/); assert.equal(go("dev-c", "review", "AA-001", "approve", A).code, 0);
   assert.equal(go("boss", "move", "AA-001", "integration-ready").code, 0); assert.match(go("dev-a", "move", "AA-001", "accepted").err, /SELF_ACCEPT/); assert.equal(go("boss", "move", "AA-001", "accepted").code, 0); assert.equal(go("boss", "consolidate", "AA-001", B).code, 0);
-  const rep = JSON.parse(go("boss", "report").out); assert.equal(rep.counts.accepted, 1); assert.equal(rep.authority.kind, "remote"); assert.equal(rep.release.ok, true, JSON.stringify(rep.release));
+  const rep = JSON.parse(go("boss", "report").out); assert.equal(rep.counts.accepted, 1); assert.equal(rep.authority.kind, "remote"); assert.equal(rep.release.noRecordedBlockers, true, JSON.stringify(rep.release));
   const log = cp.execFileSync("git", ["--git-dir=" + remote, "log", "--format=%s", "coordination/registry"], { encoding: "utf8" }).trim().split("\n"); assert.ok(log.length >= 10 && log.some(l => /claimed AA-001 by dev-a/.test(l)), "the branch history is the audit log: " + log.slice(0, 3));
   fs.rmSync(dir, { recursive: true, force: true });
 });

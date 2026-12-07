@@ -45,9 +45,9 @@ test("only the shared registry can record acceptance: a local seed or a cached c
 });
 
 test("a stale seed cannot open the gate: reports from local or cached copies show a closed release gate and say why", () => {
-  const R = remote(); const cur = view(R.store), rep = Rep.build(cur, at(1)); assert.equal(rep.authority.kind, "remote"); assert.equal(rep.release.ok, true, "an empty shared registry has nothing blocking");
-  const loc = Registry.parse(cur.text()), lrep = Rep.build(loc, at(1)); assert.equal(lrep.release.ok, false); assert.match(lrep.release.blockers[0].why, /local copy/);
-  const cache = view(R.mk("a"), { cacheOnly: true }), crep = Rep.build(cache, at(1)); assert.equal(crep.release.ok, false); assert.equal(crep.freshness, "stale"); assert.match(crep.release.blockers[0].why, /cache copy/);
+  const R = remote(); const cur = view(R.store), rep = Rep.build(cur, at(1)); assert.equal(rep.authority.kind, "remote"); assert.equal(rep.release.noRecordedBlockers, true, "an empty shared registry has nothing blocking");
+  const loc = Registry.parse(cur.text()), lrep = Rep.build(loc, at(1)); assert.equal(lrep.release.noRecordedBlockers, false); assert.match(lrep.release.blockers[0].why, /local copy/);
+  const cache = view(R.mk("a"), { cacheOnly: true }), crep = Rep.build(cache, at(1)); assert.equal(crep.release.noRecordedBlockers, false); assert.equal(crep.freshness, "stale"); assert.match(crep.release.blockers[0].why, /cache copy/);
   const old = Rep.build(Registry.parse(cur.text(), { authority: { kind: "remote", store: "x", fetchedAt: at(0) } }), at(2)); assert.equal(old.freshness, "stale", "a shared copy older than the report window is stale");
   R.done();
 });
@@ -69,8 +69,17 @@ test("a denied push is reported as such and is not retried", () => {
 test("a missing branch is a clear error, init never overwrites, and URL credentials never reach messages", () => {
   const dir = tmp(), bare = path.join(dir, "r.git"); cp.execFileSync("git", ["init", "--bare", "-q", bare]); const s = new GitStore({ remote: bare, cacheDir: path.join(dir, "c") });
   assert.throws(() => s.read(), e => e.code === "NO_STORE" && /store-init/.test(e.message)); s.init(Registry.empty(devs()).text()); throwsCode(() => s.init(Registry.empty(devs()).text()), "STORE_EXISTS");
-  const leaky = new GitStore({ remote: ["https://user:", "ghp", "_abcdefghijklmnopqrstuvwxyz0123", "@example.invalid/x.git"].join(""), cacheDir: path.join(dir, "c2") }); assert.doesNotMatch(leaky.desc, /ghp_|user:/); assert.doesNotMatch(JSON.stringify(Rep.build(Registry.empty(devs(), { authority: leaky.authority({ version: "v" }) }), at(0))), /ghp_/);
-  try { leaky.read(); assert.fail("unreachable"); } catch (e) { assert.doesNotMatch(JSON.stringify([e.message, e.details]), /ghp_abcdefghijklmnopqrstuvwxyz0123/); }
+  const tok = ["gh", "s_", "abcdefghijklmnopqrstuvwxyz0123"].join(""), withCred = ["https://x-access-token:", tok, "@example.invalid/x.git"].join("");
+  try { new GitStore({ remote: withCred, cacheDir: path.join(dir, "c2") }); assert.fail("a credential in the URL must be refused"); } catch (e) { assert.equal(e.code, "CREDENTIAL_IN_URL"); assert.doesNotMatch(JSON.stringify([e.message, e.details]), /abcdefghijklmnopqrstuvwxyz0123|x-access-token/, "the refusal does not repeat the secret"); }
+  assert.throws(() => new GitStore({ remote: "https://user@example.invalid/x.git", cacheDir: path.join(dir, "c3") }), e => e.code === "CREDENTIAL_IN_URL"); assert.doesNotThrow(() => new GitStore({ remote: "https://example.invalid/x.git", cacheDir: path.join(dir, "c4") }));
+  assert.doesNotThrow(() => new GitStore({ remote: "git@github.com:o/r.git", cacheDir: path.join(dir, "c5") }), "scp-style ssh remotes carry no secret"); assert.doesNotThrow(() => new GitStore({ remote: "C:\\repos\\r.git", cacheDir: path.join(dir, "c6") }));
+  const { authEnv } = require("../tools/coordination/store"), env = authEnv("https://github.com/o/r.git", tok);
+  assert.deepEqual([env.GIT_CONFIG_COUNT, env.GIT_CONFIG_KEY_0], ["1", "http.https://github.com/.extraheader"]); assert.equal(Buffer.from(env.GIT_CONFIG_VALUE_0.replace("AUTHORIZATION: basic ", ""), "base64").toString(), "x-access-token:" + tok);
+  assert.deepEqual(authEnv("https://github.com/o/r.git", ""), {}, "no token, no header"); assert.deepEqual(authEnv("/some/path.git", tok), {}, "a token is never sent to a local path"); assert.deepEqual(authEnv("http://example.invalid/r.git", tok), {}, "a token is never sent over plain http");
+  const eff = (url) => { try { return cp.execFileSync("git", ["config", "--get-urlmatch", "http.extraheader", url], { encoding: "utf8", env: { ...process.env, ...env } }).trim(); } catch (e) { return ""; } };
+  assert.match(eff("https://github.com/o/r.git"), /^AUTHORIZATION: basic /, "git itself applies the header to the named host"); assert.equal(eff("https://evil.example/o/r.git"), "", "and to no other host");
+  const seen = []; const spy = new GitStore({ remote: "https://example.invalid/o/r.git", token: tok, cacheDir: path.join(dir, "c7") }); spy._run = (args, o) => { seen.push(JSON.stringify(args)); throw Object.assign(new Error("stop"), { code: "UNREACHABLE" }); }; try { spy.read(); } catch (e) { }
+  assert.ok(seen.length && seen.every(a => !a.includes(tok) && !/x-access-token/.test(a)), "the token is never on a command line");
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -91,4 +100,23 @@ test("git failures are classified by phrase: a lost race is a conflict even when
   assert.equal(classify(" ! [rejected] a -> b (fetch first)"), "REV_CONFLICT"); assert.equal(classify(" ! [rejected] a -> b (non-fast-forward)"), "REV_CONFLICT");
   assert.equal(classify("remote: error: denied by protected branch rule"), "PUSH_DENIED"); assert.equal(classify("fatal: Authentication failed for 'https://x'"), "PUSH_DENIED"); assert.equal(classify("remote: Permission denied"), "PUSH_DENIED"); assert.equal(classify("error: The requested URL returned error: 403"), "PUSH_DENIED");
   assert.equal(classify("fatal: couldn't find remote ref refs/heads/nope"), "NO_STORE"); assert.equal(classify("fatal: unable to access 'x': Could not resolve host"), "UNREACHABLE");
+});
+
+test("processes on ONE computer share one private cache: eight at once all finish, one claim wins, and the cache lock never leaks", async () => {
+  const R = remote([rec("AA-001")]), base = [`--store=git:${R.bare}#coordination/registry`, `--cache=${path.join(R.dir, "shared")}`];
+  const who = ["dev-a", "dev-b", "dev-c", "dev-d", "boss", "dev-a", "dev-b", "dev-c"], res = await Promise.all(who.map(d => spawn(["claim", "AA-001", ...base, `--as=${d}`, `--now=${at(1)}`])));
+  assert.equal(res.filter(r => r.code === 0).length, 1, JSON.stringify(res.map(r => [r.code, r.err.slice(0, 90)])));
+  assert.ok(res.filter(r => r.code !== 0).every(r => /LEASE_HELD/.test(r.err)), "every loser is refused for the real reason, never UNREACHABLE: " + res.map(r => r.err.slice(0, 80)).join(" | "));
+  assert.equal(fs.existsSync(path.join(R.dir, "shared", "coord.lock")), false, "the lock file is released");
+  const readers = await Promise.all(Array.from({ length: 6 }, () => spawn(["status", ...base, "--json"]))); assert.ok(readers.every(r => r.code === 0), "concurrent readers all succeed: " + readers.map(r => r.err.slice(0, 80)).join("|"));
+  R.done();
+});
+
+test("the cache lock: a crashed holder's old lock is cleared, a live one is waited for and then refused with a clear code, and git's own lock errors are retryable", () => {
+  const R = remote(), store = R.mk("lk"); store.read(); const lock = path.join(store.cache, "coord.lock");
+  fs.writeFileSync(lock, "999999 0"); const old = new Date(Date.now() - 120e3); fs.utimesSync(lock, old, old); assert.doesNotThrow(() => store.read(), "a lock older than a minute is a crashed process"); assert.equal(fs.existsSync(lock), false);
+  const { classify } = require("../tools/coordination/store"); for (const m of ["fatal: Unable to create '/x/shallow.lock': File exists.", "fatal: shallow file has changed since we read it", "Another git process seems to be running in this repository"]) assert.equal(classify(m), "LOCKED", m);
+  fs.writeFileSync(lock, `${process.pid} ${Date.now()}`); const t0 = Date.now(), impatient = new GitStore({ remote: R.bare, cacheDir: store.cache, lockWaitMs: 300 });
+  throwsCode(() => impatient.read(), "LOCKED"); assert.ok(Date.now() - t0 >= 250, "it waited before giving up"); assert.equal(fs.existsSync(lock), true, "and did not steal a live lock"); fs.unlinkSync(lock);
+  R.done();
 });

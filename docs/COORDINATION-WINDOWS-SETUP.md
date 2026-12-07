@@ -8,7 +8,7 @@ Tested on Linux with Node 22 and a real bare git remote. **Not run on Windows**:
 
 | Need | Check in PowerShell |
 |---|---|
-| Git for Windows | `git --version` |
+| Git for Windows 2.31 or newer (token-free authentication needs it) | `git --version` |
 | Node 20 or newer (22 tested) | `node --version` |
 | Push access to `QuanKing20/Republic` through your normal Git login | `git ls-remote origin` prints lines, not an error |
 
@@ -25,7 +25,17 @@ git worktree add ..\Republic-coord origin/claude/coordination-registry --detach
 cd ..\Republic-coord
 ```
 
-## 2. Prove it works here (no network, changes nothing)
+## 2. Read-only pilot (do this first; it changes nothing that exists)
+
+The pilot proves the infrastructure on **your** computer before anyone approves anything. It uses a throwaway local git repository and a throwaway folder in `%TEMP%`, both deleted at the end. It does not touch the real shared registry, GitHub, your settings, any hook or any workflow.
+
+```powershell
+node tools/coordination/acceptance.js --out=$env:TEMP\coord-acceptance.json
+```
+
+Expected: twelve lines starting `PASS` (thirteen with the read-only remote probe), then `12 passed, 0 failed`, exit code 0 (`echo $LASTEXITCODE`). The checks are listed in [COORDINATION-ACCEPTANCE.md](COORDINATION-ACCEPTANCE.md). The JSON file records your Node and Git versions, the commit tested and a hash of each key file, so a second person can run the same command on the same commit and compare. Send that file's contents (no secrets are in it) to issue 65.
+
+Also run the unit tests and the read-only commands:
 
 ```powershell
 node --test tests/coordination-registry.test.js tests/coordination-graph.test.js tests/coordination-io.test.js tests/coordination-store.test.js tests/coordination-ops.test.js
@@ -33,7 +43,9 @@ node tools/coordination/cli.js validate
 node tools/coordination/cli.js status
 ```
 
-Expected: `# pass 71`, `# fail 0`; `validate` prints `"ok": true`; `status` prints `rev 19 [local — NOT the shared registry]`. That label is correct: the file in the repository is only a **seed**. It can show work but can never record an acceptance.
+Expected: `# pass 76`, `# fail 0`; `validate` prints `"ok": true`; `status` prints `[local — NOT the shared registry]` and `release check (advisory, does not authorize a release)`. That label is correct: the file in the repository is only a **seed**.
+
+The pilot's one look at the real remote is a read-only `git ls-remote` (skip it with `--no-remote-probe`). Until the owner approves step 3 it reports that the registry branch is absent, which is the expected result.
 
 ## 3. The owner creates the shared registry once
 
@@ -55,6 +67,8 @@ Per person (a "developer" is `claude1`, `claude2`, `chatgpt` or `freebuff`, the 
 setx REPUBLIC_DEV claude1
 setx REPUBLIC_COORD_STORE "git:origin#coordination/registry"
 ```
+
+A remote URL that contains a user name or token is refused (`CREDENTIAL_IN_URL`). Git for Windows signs in through its own credential manager, so no token is needed on your own computer; `REPUBLIC_COORD_TOKEN` exists only for automation and is passed to git in its environment, never in a URL or command line.
 
 `origin` is read from the repository you run in, so it works from any clone of this repository. Registry copies and the hook spool live in `%LOCALAPPDATA%\republic-coordination`, never inside the repository. Check:
 
@@ -108,12 +122,15 @@ Undo: delete the three entries from `.claude\settings.local.json`.
 Needs `gh` signed in (`gh auth status`). Reads only, plus one write to the registry.
 
 ```powershell
-node tools/coordination/cli.js sync --online --repo=QuanKing20/Republic --max-calls=40
+node tools/coordination/cli.js reconcile --online --repo=QuanKing20/Republic --max-calls=60   # re-read everything, then list what is still missing
+node tools/coordination/cli.js gaps                                                            # what should have evidence but does not (no network write)
 ```
+
+`reconcile` is idempotent: run it as often as you like, and after any missed event. `sync` is the same read without the gap report.
 
 For each task with a branch it reads the tip commit, check runs and `coord:` review markers and records them **only at the exact commit** they ran on. Requests use conditional `If-None-Match`, so unchanged data costs no rate limit. A new commit on a task's branch is shown as drift; it does not silently replace the task's recorded revision.
 
-Identity caveat: everyone shares one GitHub login. A review counts only when the comment carries a marker such as `coord:claude2 review approve <sha>`; pushes are attributed by branch name patterns (`claude/*`, `chatgpt/*`, `freebuff/*`). This is self-asserted and fits a cooperating team, not an adversary. The registry says so on the report.
+**Identity: approvals are advisory.** Everyone shares one GitHub login, so every name in the registry is a claim, not a proof. Until authenticated, independent identities exist, nothing recorded here can authorize a release: reports say `authorizes: false` and the dashboard says so. Do not wire the registry into any merge or release step. A review counts in the registry only when the comment carries a marker such as `coord:claude2 review approve <sha>`; pushes are attributed by branch name patterns (`claude/*`, `chatgpt/*`, `freebuff/*`). This is self-asserted and fits a cooperating team, not an adversary. The registry says so on the report.
 
 ## 7. Optional: refresh every 15 minutes with Windows Task Scheduler
 
@@ -141,7 +158,7 @@ node tools/coordination/cli.js notify --deliver --online --repo=QuanKing20/Repub
 
 ## 9. Optional: event-driven recording in GitHub Actions (needs review first)
 
-`tools\coordination\actions\coordination-events.example.yml` records a finished workflow's result and posts the digest without anyone running a command. It is **not installed**, and an independent reviewer (Claude 2 or ChatGPT) must read it before an owner copies it to `.github\workflows\`. It can push only the registry branch and comment on one issue; it checks out the default branch only; it does not listen to itself. GitHub runs `workflow_run` workflows only from the default branch.
+`tools\coordination\actions\coordination-events.example.yml` records a finished workflow's result, repairs anything earlier events missed (`reconcile`), and posts one digest. It is **not installed**, and an independent reviewer (Claude 2 or ChatGPT) must read it before an owner copies it to `.github\workflows\`. Hardening, each pinned by a test: it names real workflows (`tests`, `qa`, `integration-gate`, `windows-compatibility`; it fails the test if one is renamed), pins every action to a commit SHA, never puts a credential in a URL or command line (the job token reaches git through `REPUBLIC_COORD_TOKEN` as a host-scoped header), starts with no permissions and gives the recording job only `contents: write`, `checks: read`, `pull-requests: read`, `issues: read` and the notify job only `contents: read`, `issues: write`, has no concurrency group, and checks out the default branch only. GitHub runs `workflow_run` workflows only from the default branch.
 
 ## 10. Optional: show the registry on the existing QA dashboard (needs review first)
 
@@ -180,5 +197,6 @@ and remove the three hook entries from `.claude\settings.local.json`. The shared
 
 - Running these steps on Windows (above).
 - The `${CLAUDE_PROJECT_DIR}` and exec-form `args` hook variants: the example uses a plain relative command, which needs Claude Code to start in the repository root.
+- GitHub's documented behaviour for concurrency groups (one pending run per group; a newer pending run replaces an older one), `workflow_run` from the default branch only, `GITHUB_TOKEN` pushes not starting workflows, and the exact permission names. `docs.github.com` was not reachable from the build environment, so none was read; the template avoids depending on any of them (no concurrency group, `reconcile` after every run) and a reviewer must confirm the permission names.
 - GitHub's native issue-dependency endpoints: dependencies are kept in the registry, not read from GitHub.
 - Measured reductions in delay or duplicated work: see `docs/COORDINATION-REGISTRY.md`, "Measured, predicted and not yet measurable".

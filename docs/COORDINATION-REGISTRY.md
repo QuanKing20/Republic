@@ -1,8 +1,17 @@
 # Coordination registry (deployment candidate)
 
-Status: **ready for independent review, not deployed.** Branch `claude/coordination-registry` (continues `aee6f5b`). It touches only `tools/coordination/`, `tests/coordination-*.test.js` and these notes. No gameplay, asset, QA-dashboard, existing QA tool, workflow or release-gate file is changed. Nothing here runs unless a person runs it; no hook is installed, no AI session is launched, and no step costs money.
+Status: **final-integration candidate, not deployed.** Delivered as one clean commit on top of the #145 revision `9bb3025` (see the integration branch named in issue 65); development history is on `claude/coordination-registry`. It touches only `tools/coordination/`, `tests/coordination-*.test.js` and these notes. No gameplay, asset, QA-dashboard, existing QA tool, workflow or release-gate file is changed. Nothing here runs unless a person runs it; no hook is installed, no AI session is launched, and no step costs money.
 
-Setup for Windows, with every opt-in step separate: [COORDINATION-WINDOWS-SETUP.md](COORDINATION-WINDOWS-SETUP.md).
+Setup for Windows, with every opt-in step separate, starting with a read-only pilot: [COORDINATION-WINDOWS-SETUP.md](COORDINATION-WINDOWS-SETUP.md). Independent acceptance checks: [COORDINATION-ACCEPTANCE.md](COORDINATION-ACCEPTANCE.md).
+
+## Final-integration hardening (this revision)
+
+1. **Identity is advisory.** One shared GitHub login means every name is a claim. The release check now reports `noRecordedBlockers`, `authorizes: false`, `advisory: true`, `assurance: self-asserted` (report schema `/3`); a report that claims otherwise is invalid, and no data field in the registry can change this. Nothing here may gate a merge, approval or release until authenticated, independent identities exist.
+2. **Workflow template hardened:** real workflow names (a test compares them with `.github/workflows`), actions pinned to the SHAs the repository already uses, no credential in any URL or command line (`CREDENTIAL_IN_URL` refuses it; a token reaches git as a host-scoped header in its environment), no default permissions and least permissions per job, no concurrency group, trusted code only.
+3. **Missed events:** a concurrency group can replace a queued run and silently drop events (GitHub's documented behaviour, not verifiable from the build environment). The design no longer depends on it: every run ends with `reconcile`, which re-reads GitHub for every open task and reports remaining `gaps`; it is idempotent and says when its call budget ran out.
+4. **Dashboard trust:** every report is exactly one of `fresh`, `stale`, `unavailable`, `unverified`, shown as a word; non-fresh reports never show a clean check.
+5. **Read-only pilot and acceptance runner** (`acceptance.js`, 12 checks plus one informational).
+6. **A real defect found by the acceptance runner:** processes on one computer share one private cache; git's own lock errors (`shallow.lock`, "shallow file has changed") were reported as `UNREACHABLE`. The earlier race tests gave each process its own cache, which hid it. Cache access now takes turns through a lock file (stale after 60 s), and those errors are classified `LOCKED` (retryable). Regression tests use one shared cache.
 
 It answers one question deterministically: **who holds what, what is ready, what is waiting on whom, and what must be integrated first**, in one place every isolated developer environment reads, without anyone relaying instructions by hand.
 
@@ -10,7 +19,7 @@ It answers one question deterministically: **who holds what, what is ready, what
 
 | Priority | Before (`aee6f5b`) | Now |
 |---|---|---|
-| One authoritative registry across environments | A JSON file in the repository; each checkout had its own copy, and the seed could be mistaken for the truth | The registry is one file on a dedicated orphan branch `coordination/registry` of the shared remote. Only a copy just read from there can record an acceptance or show an open release gate. The file in the repository is a labelled **seed** |
+| One authoritative registry across environments | A JSON file in the repository; each checkout had its own copy, and the seed could be mistaken for the truth | The registry is one file on a dedicated orphan branch `coordination/registry` of the shared remote. Only a copy just read from there can record an acceptance or show "no recorded blockers". The file in the repository is a labelled **seed** |
 | Safe concurrent updates | File lock plus revision check on one machine | Every update is one non-forced push on top of the commit that was read. A rejected push is a lost race: the program re-reads and reapplies, and the loser gets a normal refusal (`LEASE_HELD`, `WIP_LIMIT`). Tested with real concurrent processes |
 | GitHub evidence ingestion | Parsers only | `sync` (polling with conditional requests) and `ingest-run` (one `workflow_run` event) record check runs, reviews and pushes at the exact commit; redelivery is idempotent |
 | QA dashboard | Contract only | A read-only adapter and a reviewable patch (not applied); stale or non-shared reports force the gate closed |
@@ -35,11 +44,12 @@ It answers one question deterministically: **who holds what, what is ready, what
 | `hooks.js` | Compact startup context, spool lines, ingestion, safety check for the settings template |
 | `ci.js` | Workflow findings, run redundancy, exact-revision evidence reuse, scheduler, shard prediction |
 | `metrics.js`, `bench.js` | Thread and context sizes, registry latencies, measured costs |
-| `report.js`, `contract.json`, `dashboard.js` | The report schema `/2`, its contract and the read-only dashboard adapter |
+| `report.js`, `contract.json`, `dashboard.js` | The report schema `/3`, its contract and the read-only dashboard adapter |
 | `dashboard-integration.patch` | Proposed change to `tools/qa/lab/dashboard.js`, **not applied** |
 | `cli.js` | One command line over all of it |
 | `seed.js`, `registry.json` | The initial registry used by `store-init` and as a labelled local seed |
 | `hooks/claude-settings.example.json`, `actions/coordination-events.example.yml` | Opt-in templates, not installed |
+| `acceptance.js` | Independent, read-only acceptance runner (throwaway repository) |
 
 ## The model (unchanged rules)
 
@@ -51,11 +61,11 @@ It answers one question deterministically: **who holds what, what is ready, what
 
 **Reviews:** one independent approval (two for security) at the exact revision; the owner cannot review or accept their own task.
 
-**Integration first** and the **release gate** are as before; the gate additionally stays closed whenever the registry copy is not an authoritative shared read.
+**Integration first** is as before; the **release check** (formerly "gate") only lists recorded blockers; the check additionally shows recorded blockers whenever the registry copy is not an authoritative shared read. It is advisory in every case (see Final-integration hardening).
 
 ## Authority and the stale-seed problem
 
-Every registry object carries where it came from: `remote` (read from the shared branch just now), `cache` (the last copy, no network) or `local` (a file). `accepted` is refused with `NOT_AUTHORITATIVE` unless the copy is `remote`. Reports carry `authority`, `validUntil` (15 minutes) and `freshness`; a report from a cache or a file can show work but not an open gate. This is the direct answer to "no false acceptance from a stale local seed".
+Every registry object carries where it came from: `remote` (read from the shared branch just now), `cache` (the last copy, no network) or `local` (a file). `accepted` is refused with `NOT_AUTHORITATIVE` unless the copy is `remote`. Reports carry `authority`, `validUntil` (15 minutes) and `freshness`; a report from a cache or a file can show work but never a clean check, and no report of any kind authorizes a release. This is the direct answer to "no false acceptance from a stale local seed".
 
 ## Shared store and concurrency
 
@@ -99,7 +109,7 @@ Predicted: `shardPrediction(4)` packs the recorded test durations into four shar
 
 ## What the tests prove
 
-71 tests in five files (`tests/coordination-registry|graph|io|store|ops.test.js`). They include:
+76 tests in five files (`tests/coordination-registry|graph|io|store|ops.test.js`). They include:
 - Duplicate and concurrent claims, in memory and as real concurrent processes against a bare git remote, repeated for stability: exactly one winner, the rest refused with a named code.
 - A lost race classified correctly (an earlier defect mislabelled a commit id containing `403` as a permission error).
 - `NOT_AUTHORITATIVE` for local and cached copies; stale cache labelled; offline fallback never accepts.
@@ -113,7 +123,7 @@ Predicted: `shardPrediction(4)` packs the recorded test durations into four shar
 
 **Mutation checks.** Two passes inject deliberate faults into the logic and require the suite to fail. The first pass found two untested behaviours; the second ran 25 mutants over the new logic and five survived. Each was answered by a new test (separate error phrases, a stop after recent work, a cancelled run that is not a duplicate); after that no mutant survived. The scripts are scratch tools and not committed.
 
-Defects found while building, all fixed with a test: ISO-versus-number time comparison in `analyze`; the release gate built without its graph in `report`; unowned blocked tasks reported as stalled; a dashboard route that answered any HTTP method; empty acceptance criteria accepted; a negative "read -348 min ago" when the clock passed in is earlier than the fetch time.
+Defects found while building, all fixed with a test (the last one by the acceptance runner): the shared-cache lock collision above; ISO-versus-number time comparison in `analyze`; the release gate built without its graph in `report`; unowned blocked tasks reported as stalled; a dashboard route that answered any HTTP method; empty acceptance criteria accepted; a negative "read -348 min ago" when the clock passed in is earlier than the fetch time.
 
 ## Limits
 

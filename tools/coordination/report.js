@@ -2,7 +2,7 @@
 // The compact, read-only report the existing QA dashboard can consume (see contract.json). Pure: (registry, now) -> object. No clock, no network, no writes.
 const { analyze } = require("./graph"), G = require("./gates"), S = require("./schema");
 const { presence } = require("./presence");
-const SCHEMA = "republic.coordination.report/2", MAX_BYTES = 64 * 1024, HOUR = 3600e3, TTL = 15 * 60e3;
+const SCHEMA = "republic.coordination.report/3", MAX_BYTES = 64 * 1024, HOUR = 3600e3, TTL = 15 * 60e3;
 const short = s => (s ? String(s).slice(0, 12) : null);
 function brief(t, extra) { return { id: t.id, title: String(t.title).slice(0, 80), status: t.status, priority: t.priority, kind: t.kind, owner: t.owner, ...extra }; }
 function build(reg, now, o = {}) {
@@ -16,7 +16,7 @@ function build(reg, now, o = {}) {
   const drift = Object.values(T).filter(t => t.status !== "accepted" && t.headSeen && t.revision && t.headSeen.sha !== t.revision).map(t => ({ id: t.id, recorded: short(t.revision), seen: short(t.headSeen.sha), seenAt: t.headSeen.at }));
   const testing = Object.values(T).filter(t => ["testing", "review-ready", "integration-ready"].includes(t.status)).map(t => { const ev = G.evidenceStatus(t, d); return brief(t, { revision: short(t.revision), have: ev.have, missing: ev.missing, failing: ev.failing, staleEvidence: ev.staleCount, approvals: G.approvals(t).approve.length, approvalsNeeded: G.reviewsNeeded(t) }); });
   const sec = Object.values(T).filter(t => t.security).map(t => brief(t, { revision: short(t.revision), approvals: G.approvals(t).approve.length, approvalsNeeded: G.reviewsNeeded(t), evidenceOk: G.evidenceStatus(t, d).ok }));
-  const rg = G.releaseGate(d, an); if (au.kind !== "remote") rg.blockers.unshift({ task: "(registry)", why: `this report was built from a ${au.kind} copy; only the shared registry can open the release gate` }), rg.ok = false;
+  const rg = G.releaseGate(d, an); if (au.kind !== "remote") rg.blockers.unshift({ task: "(registry)", why: `this report was built from a ${au.kind} copy; only a copy just read from the shared registry can show "no recorded blockers"` }), rg.ok = false;
   const rep = {
     schema: SCHEMA, generatedAt: new Date(n).toISOString(), validUntil: new Date(n + ttl).toISOString(), registryRev: d.rev, freshness: fresh,
     authority: { kind: au.kind, store: au.store || null, version: au.version ? String(au.version).slice(0, 12) : null, fetchedAt: au.fetchedAt || null, ageSec: age == null ? null : Math.round(age / 1000) }, lastEventAt: lastEv ? new Date(lastEv).toISOString() : null,
@@ -26,7 +26,7 @@ function build(reg, now, o = {}) {
     dependencies: { cycles: an.cycles, missing: an.missing, integrationOrder: an.integrationOrder, overlaps: an.overlaps.slice(0, 20) },
     integration: { pending: an.integrationPending, policy: "integration-first", next: an.integrationOrder[0] || null },
     stalled: an.stalled.map(x => x.id), stalledDetail: an.stalled.slice(0, 20).map(x => ({ id: x.id, owner: x.owner, leaseExpired: x.leaseExpired, idleHours: x.idleMs == null ? null : Math.round(x.idleMs / HOUR) })), testing, security: { tasks: sec, open: sec.filter(s => s.status !== "accepted").length },
-    release: { ok: rg.ok, blockers: rg.blockers.slice(0, 20) },
+    release: { noRecordedBlockers: rg.ok, authorizes: false, advisory: true, assurance: G.ADVISORY.assurance, blockers: rg.blockers.slice(0, 20) },
     drift, actions: an.actions.slice(0, 20),
   };
   if (o.ci) rep.ci = o.ci;
@@ -42,7 +42,8 @@ function validate(r) {
   if (r.authority && !["remote", "local", "cache"].includes(r.authority.kind)) p.push("authority.kind must be remote, local or cache");
   if (Array.isArray(r.developers)) for (const x of r.developers) if (!["active", "idle", "unknown"].includes(x.state)) { p.push("developer state must be active, idle or unknown"); break; }
   if (r.queues) has(r.queues, ["ready", "awaitingReview", "integrationReady", "awaitingConsolidation"], "queues");
-  if (r.release && typeof r.release.ok !== "boolean") p.push("release.ok must be boolean");
+  if (r.release && (typeof r.release.noRecordedBlockers !== "boolean" || "ok" in r.release)) p.push("release must carry noRecordedBlockers (boolean) and no `ok` field");
+  if (r.release && (r.release.authorizes !== false || r.release.advisory !== true || r.release.assurance !== "self-asserted")) p.push("release must be advisory: authorizes=false, assurance=self-asserted (identities are not authenticated)");
   if (JSON.stringify(r).length > MAX_BYTES * 1.5) p.push("report too large");
   return p;
 }

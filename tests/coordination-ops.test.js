@@ -132,16 +132,20 @@ test("git error classification: each phrase on its own decides the code, so one 
 
 const D = require("../tools/coordination/dashboard");
 const writeReport = (dir, reg, h, o = {}) => { const f = path.join(dir, "coordination-report.json"); fs.writeFileSync(f, JSON.stringify(Rep.build(reg, at(h), o))); return f; };
-test("dashboard adapter: a missing, broken, expired or non-shared report can never show an open release gate", () => {
-  const dir = tmp(), shared = () => Registry.empty(JSON.parse(JSON.stringify(DEVS)), { authority: { kind: "remote", store: "git:x#b", version: "abc", fetchedAt: at(0) } });
-  assert.deepEqual([D.read({ file: path.join(dir, "none.json") }).ok, D.read({ file: path.join(dir, "none.json") }).status], [false, "unavailable"]);
-  fs.writeFileSync(path.join(dir, "bad.json"), "{nope"); assert.equal(D.read({ file: path.join(dir, "bad.json") }).status, "invalid");
-  fs.writeFileSync(path.join(dir, "wrong.json"), JSON.stringify({ schema: "other" })); assert.equal(D.read({ file: path.join(dir, "wrong.json") }).status, "invalid");
-  fs.writeFileSync(path.join(dir, "big.json"), " ".repeat(300 * 1024)); assert.equal(D.read({ file: path.join(dir, "big.json") }).status, "invalid");
-  const f = writeReport(dir, shared(), 0); const cur = D.read({ file: f, now: at(0.1) }); assert.deepEqual([cur.ok, cur.status, cur.report.release.ok], [true, "current", true]);
-  const old = D.read({ file: f, now: at(1) }); assert.deepEqual([old.status, old.expired, old.report.release.ok], ["expired", true, false]); assert.match(old.report.release.blockers[0].why, /expired/);
-  const loc = Registry.empty(JSON.parse(JSON.stringify(DEVS))); const lf = writeReport(dir, loc, 0); const ns = D.read({ file: lf, now: at(0.1) }); assert.deepEqual([ns.status, ns.report.release.ok], ["not-shared", false]); assert.match(ns.report.release.blockers[0].why, /local copy/);
-  const tampered = JSON.parse(fs.readFileSync(f, "utf8")); tampered.release = { ok: true, blockers: [] }; tampered.authority.kind = "cache"; fs.writeFileSync(f, JSON.stringify(tampered)); assert.equal(D.read({ file: f, now: at(0.1) }).report.release.ok, false, "even a hand-edited report cannot open the gate from a cache copy");
+test("dashboard adapter: every report is exactly one of fresh, stale, unavailable or unverified, and none can authorize a release", () => {
+  const dir = tmp(), shared = () => Registry.empty(JSON.parse(JSON.stringify(DEVS)), { authority: { kind: "remote", store: "git:x#b", version: "abc", fetchedAt: at(0) } }), f0 = path.join(dir, "none.json");
+  const U = D.read({ file: f0 }); assert.deepEqual([U.trust, U.reason, U.ok, U.label], ["unavailable", "missing", false, "Unavailable"]);
+  for (const [name, body, reason] of [["bad.json", "{nope", "not-json"], ["wrong.json", JSON.stringify({ schema: "other" }), "invalid"], ["big.json", " ".repeat(300 * 1024), "too-large"]]) { fs.writeFileSync(path.join(dir, name), body); const r = D.read({ file: path.join(dir, name) }); assert.deepEqual([r.trust, r.reason, r.ok], ["unverified", reason, false], name); }
+  const f = writeReport(dir, shared(), 0), cur = D.read({ file: f, now: at(0.1) }); assert.deepEqual([cur.trust, cur.reason, cur.ok, cur.report.release.noRecordedBlockers], ["fresh", "current", true, true]);
+  for (const x of [cur, D.read({ file: f, now: at(1) })]) assert.deepEqual([x.authorizes, x.advisory, x.report.release.authorizes, x.report.release.advisory, x.report.release.assurance], [false, true, false, true, "self-asserted"], "fresh or not, a report never authorizes a release");
+  const old = D.read({ file: f, now: at(1) }); assert.deepEqual([old.trust, old.reason, old.expired, old.ok, old.report.release.noRecordedBlockers], ["stale", "expired", true, true, false]); assert.match(old.report.release.blockers[0].why, /expired/);
+  const loc = Registry.empty(JSON.parse(JSON.stringify(DEVS))), lf = writeReport(dir, loc, 0), ns = D.read({ file: lf, now: at(0.1) }); assert.deepEqual([ns.trust, ns.reason, ns.ok, ns.report.release.noRecordedBlockers], ["unverified", "local-copy", false, false]); assert.match(ns.message, /local file, not the shared registry/);
+  const cf = path.join(dir, "cache.json"); fs.writeFileSync(cf, JSON.stringify(Rep.build(Registry.empty(JSON.parse(JSON.stringify(DEVS)), { authority: { kind: "cache", store: "git:x#b", version: "abc", fetchedAt: at(0) } }), at(0.1))));
+  const ca = D.read({ file: cf, now: at(0.2) }); assert.deepEqual([ca.trust, ca.reason, ca.report.release.noRecordedBlockers], ["stale", "cached-copy", false]);
+  assert.deepEqual([D.read({ file: f, now: at(-1) }).trust, D.read({ file: f, now: at(-1) }).reason], ["unverified", "future"], "a report dated in the future is not believed");
+  const tamper = fn => { const j = JSON.parse(fs.readFileSync(f, "utf8")); fn(j); const tf = path.join(dir, "t" + Math.random() + ".json"); fs.writeFileSync(tf, JSON.stringify(j)); return D.read({ file: tf, now: at(0.1) }); };
+  for (const [what, fn] of [["authorizes:true", j => { j.release.authorizes = true; }], ["assurance upgraded", j => { j.release.assurance = "authenticated"; }], ["advisory false", j => { j.release.advisory = false; }], ["old ok field", j => { j.release.ok = true; }]]) { const t = tamper(fn); assert.deepEqual([t.trust, t.reason, t.authorizes], ["unverified", "invalid", false], what); }
+  assert.equal(tamper(j => { j.release.noRecordedBlockers = true; j.authority.kind = "cache"; }).report.release.noRecordedBlockers, false, "even a hand-edited report cannot show a clean check from a cache copy");
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -156,9 +160,9 @@ test("the dashboard patch applies to the pinned dashboard, serves /api/coordinat
   const reg = Registry.empty(JSON.parse(JSON.stringify(DEVS)), { authority: { kind: "remote", store: "git:x#b", version: "abc", fetchedAt: new Date().toISOString() } }); reg.addTask(rec("AA-001", { title: "<img src=x onerror=alert(1)>" }), "dev-a", at(0));
   fs.mkdirSync(path.join(root, "qa-report"), { recursive: true }); fs.writeFileSync(path.join(root, "qa-report/coordination-report.json"), JSON.stringify(Rep.build(reg, new Date().toISOString())));
   const dash = require(path.join(lab, "dashboard.js")), srv = await dash.create({ port: 0 }), get = (p, method = "GET") => new Promise((res, rej) => { const q = http.request(srv.url + p.slice(1), { method }, r => { let b = ""; r.on("data", d => b += d); r.on("end", () => res({ code: r.statusCode, body: b })); }); q.on("error", rej); q.end(); });
-  try { const r = await get("/api/coordination"), j = JSON.parse(r.body); assert.equal(r.code, 200); assert.deepEqual([j.ok, j.status, j.report.authority.kind, j.report.release.ok], [true, "current", "remote", true]); assert.equal(j.report.counts.queued, 1);
-    const page = await get("/"); assert.match(page.body, /id="coord-heading"/); assert.match(page.body, /loadCoordination/); assert.equal((await get("/api/coordination", "POST")).code, 403, "POST needs the dashboard's token, as for every other write route");
-    fs.rmSync(path.join(root, "qa-report"), { recursive: true }); assert.equal(JSON.parse((await get("/api/coordination")).body).status, "unavailable"); }
+  try { const r = await get("/api/coordination"), j = JSON.parse(r.body); assert.equal(r.code, 200); assert.deepEqual([j.ok, j.trust, j.report.authority.kind, j.report.release.noRecordedBlockers, j.authorizes], [true, "fresh", "remote", true, false]); assert.equal(j.report.counts.queued, 1);
+    const page = await get("/"); assert.match(page.body, /id="coord-heading"/); assert.match(page.body, /loadCoordination/); for (const w of ["FRESH", "STALE", "UNAVAILABLE", "UNVERIFIED", "Advisory only"]) assert.ok(page.body.includes(w), "the page names " + w + " in words, not colour alone"); assert.equal((await get("/api/coordination", "POST")).code, 403, "POST needs the dashboard's token, as for every other write route");
+    fs.rmSync(path.join(root, "qa-report"), { recursive: true }); assert.equal(JSON.parse((await get("/api/coordination")).body).trust, "unavailable"); }
   finally { await srv.stop(); fs.rmSync(root, { recursive: true, force: true }); }
 });
 
@@ -179,4 +183,37 @@ test("metrics: the thread baseline and registry latencies are computed from data
   const th = Mx.thread([{ created_at: at(0), len: 1000 }, { created_at: at(0.1), len: 3000 }, { created_at: at(0.5), len: 2000 }]); assert.deepEqual([th.comments, th.chars, th.approxTokens, th.medianChars, th.spanHours], [3, 6000, 1500, 2000, 0.5]); assert.equal(th.medianGapMin, 24);
   assert.equal(Mx.contextRatio(537784, 900).ratio, 598); assert.equal(Mx.compare(null, 5, "x").claim, "none"); assert.equal(Mx.compare(10, 4, "x").reductionPct, 60); assert.equal(Mx.compare(10, 4, "x").claim, "measured");
   const r = make("AA-001"); ready(r, "AA-001", 1); r.claim("AA-001", "dev-a", at(3)); const lat = Mx.registryLatencies(r); assert.deepEqual([lat.readyToClaim.n, lat.readyToClaim.medianMin], [1, 120]); assert.equal(lat.reviewReadyToReview.n, 0);
+});
+
+test("self-asserted identities: the release gate is advisory on every path, and no data field can make it authoritative", () => {
+  const r = make("AA-001"); const g = G.releaseGate(r.toJSON(), null); assert.deepEqual([g.ok, g.advisory, g.authorizes, g.assurance], [true, true, false, "self-asserted"], "even with nothing blocking, the gate does not authorize");
+  const j = JSON.parse(r.text()); j.identity = { assurance: "authenticated", authorizesRelease: true }; j.authority = { kind: "remote" }; j.release = { authorizes: true };
+  const q = Registry.parse(JSON.stringify(j), { authority: { kind: "remote", store: "git:x#b", version: "abc", fetchedAt: at(0) } }), rep = Rep.build(q, at(0.1));
+  assert.deepEqual([rep.release.authorizes, rep.release.advisory, rep.release.assurance, rep.release.noRecordedBlockers], [false, true, "self-asserted", true]);
+  assert.equal(Rep.validate(rep).length, 0); assert.ok(Rep.validate({ ...rep, release: { ...rep.release, authorizes: true } }).some(p => /advisory/.test(p)));
+  const run = (...a) => cp.execFileSync(process.execPath, [path.join(ROOT, "tools/coordination/cli.js"), ...a], { encoding: "utf8", env: { ...process.env, REPUBLIC_COORD_STORE: "", REPUBLIC_COORD_FILE: "" } });
+  assert.match(run("status", "--now=2026-12-07T18:00:00Z"), /release check \(advisory, does not authorize a release\)/);
+});
+
+test("reconciliation repairs evidence whose events were never delivered, reports what is still missing, and is idempotent", () => {
+  const r = testingTask(); r.toJSON().requiredChecks = { tests: SHARDS };
+  const routes = { [Gh.API.commits(REPO, "claude/x")]: [{ sha: A, commit: { committer: { date: at(9) } } }], [Gh.API.checks(REPO, A)]: { check_runs: SHARDS.map((n, i) => run(i + 1, n, A, "completed", "success", 1, 2)) }, [Gh.API.reviews(REPO, 7)]: [], [Gh.API.comments(REPO, 7)]: [] };
+  const gh = fakeGh(routes), cache = new Gh.Cache(), opts = { repo: REPO, fetcher: gh, cache, now: at(10) };
+  // Five workflow_run events finish together. A one-slot queue that replaces an older pending run delivers only the first and the last; the middle three are lost.
+  const events = SHARDS.map((n, i) => ({ workflow_run: { id: 100 + i, name: "tests", head_sha: A, status: "completed", conclusion: "success", run_attempt: 1, updated_at: at(2), html_url: "u" } }));
+  const delivered = [events[0], events[events.length - 1]]; for (const e of delivered) Ing.ingestRun(r, Gh.fromWorkflowRun(e), at(10));
+  const gapsBefore = Ing.gaps(r); assert.deepEqual(gapsBefore.map(g => g.id), ["AA-001"], "something is missing and the report says so"); assert.match(gapsBefore[0].missing.join(), /Regression shard/, "it names the absent shards");
+  const out = Ing.reconcile(r, opts); assert.deepEqual([out.gapsBefore, out.gaps.length, out.repaired, out.complete], [1, 0, 1, true]); assert.equal(G.evidenceStatus(r.task("AA-001"), r.toJSON()).ok, true, "all four shards are now on record from GitHub itself");
+  const rev = r.rev; const again = Ing.reconcile(r, { ...opts, now: at(11) }); assert.deepEqual([again.evidence, again.repaired, again.gaps.length], [0, 0, 0]); assert.equal(r.rev, rev, "a second reconciliation changes nothing");
+  const bad = testingTask(); bad.toJSON().requiredChecks = { tests: SHARDS }; const none = Ing.reconcile(bad, { ...opts, fetcher: fakeGh({}), cache: new Gh.Cache() }); assert.equal(none.gaps.length, 1, "when GitHub has nothing either, the gap stays visible instead of being papered over");
+  const budget = Ing.reconcile(testingTask(), { ...opts, fetcher: fakeGh(routes), cache: new Gh.Cache(), maxCalls: 1 }); assert.equal(budget.complete, false, "an exhausted call budget is reported as incomplete, never as success");
+  assert.deepEqual(Ing.gaps(make("AA-002")), [], "tasks that have not reached testing have no expectation");
+});
+
+test("the acceptance runner passes end to end on this tree, touches nothing outside its temporary folder, and reports what it tested", () => {
+  const before = cp.execFileSync("git", ["status", "--porcelain"], { cwd: ROOT, encoding: "utf8" }), out = path.join(tmp(), "acc.json");
+  const r = cp.spawnSync(process.execPath, [path.join(ROOT, "tools/coordination/acceptance.js"), "--no-remote-probe", "--out=" + out], { encoding: "utf8", cwd: ROOT }); assert.equal(r.status, 0, r.stdout.slice(-900));
+  const rep = JSON.parse(fs.readFileSync(out, "utf8")); assert.deepEqual([rep.schema, rep.failed, rep.passed >= 12], ["republic.coordination.acceptance/1", 0, true]); assert.ok(rep.results.every(x => x.ok)); assert.equal(Object.keys(rep.hashes).length, 9);
+  assert.match(r.stdout, /four developers claim the same task at once/); assert.match(r.stdout, /fresh,stale,unavailable,unverified/);
+  assert.equal(cp.execFileSync("git", ["status", "--porcelain"], { cwd: ROOT, encoding: "utf8" }), before, "the working tree is exactly as it was");
 });

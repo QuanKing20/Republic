@@ -53,6 +53,10 @@ function releaseGate(reg, graph) {
     if (t.status === "accepted" && t.consolidated === false) p.push({ task: t.id, why: "accepted but not yet consolidated into the integration branch" });
   }
   if (graph) { for (const c of graph.cycles) p.push({ task: c[0], why: "dependency cycle: " + c.join(" -> ") }); for (const m of graph.missing) p.push({ task: m.task, why: `missing dependency ${m.dep}` }); }
-  return { ok: !p.length, blockers: p };
+  return { ok: !p.length, blockers: p, ...ADVISORY };
 }
-module.exports = { current, stale, evidenceStatus, approvals, reviewsNeeded, testingGate, acceptGate, releaseGate, needs };
+/** Everyone shares one GitHub login, so every name in the registry (`--as`, `REPUBLIC_DEV`, a `coord:` marker, a branch pattern) is a claim, not a proof.
+ *  Until authenticated, independent identities exist, nothing recorded here may authorize a release: `ok` only means "no blocker is recorded". There is deliberately
+ *  no switch for this in the data; changing it means changing this code and its tests in review. */
+const ADVISORY = Object.freeze({ advisory: true, authorizes: false, assurance: "self-asserted" });
+module.exports = { ADVISORY, current, stale, evidenceStatus, approvals, reviewsNeeded, testingGate, acceptGate, releaseGate, needs };

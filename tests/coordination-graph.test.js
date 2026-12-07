@@ -19,7 +19,7 @@ test("circular dependencies are found, named, and keep every member out of the r
 test("a dependency on a task that does not exist is reported, not ignored", () => {
   const r = make(rec("AA-001", { deps: ["ZZ-999"] }), rec("AA-002")); const a = an(r);
   assert.deepEqual(a.missing, [{ task: "AA-001", dep: "ZZ-999" }]); assert.ok(a.blocked.some(b => b.id === "AA-001" && b.why.some(w => w.kind === "missing" && /ZZ-999/.test(w.text))));
-  assert.equal(Rep.build(r, at(2)).release.ok, false, "a registry with a missing dependency cannot pass the release gate"); assert.ok(Rep.build(r, at(2)).release.blockers.some(b => /missing dependency ZZ-999/.test(b.why)));
+  assert.equal(Rep.build(r, at(2)).release.noRecordedBlockers, false, "a registry with a missing dependency cannot pass the release gate"); assert.ok(Rep.build(r, at(2)).release.blockers.some(b => /missing dependency ZZ-999/.test(b.why)));
 });
 
 test("dependent tasks become ready only when their dependencies are accepted", () => {
