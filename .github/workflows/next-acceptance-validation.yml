@@ -115,21 +115,23 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/reference"
           if [ "$TARGET" = freebuff ]; then
-            git fetch --depth=1 origin f4a2714c4feb6787ee44e87226952d01b70c1fb5
-            git worktree add --detach "$RUNNER_TEMP/reference" f4a2714c4feb6787ee44e87226952d01b70c1fb5
+            git fetch --depth=1 origin dae981d209069ffcad93f77d8031c96fde0a09da
+            git worktree add --detach "$RUNNER_TEMP/reference" dae981d209069ffcad93f77d8031c96fde0a09da
             cp tools/qa/screen-shots.js "$RUNNER_TEMP/reference/tools/qa/screen-shots.js"
             cp tools/qa/gui/gui.js "$RUNNER_TEMP/reference/tools/qa/gui/gui.js"
             export NODE_PATH="$GITHUB_WORKSPACE/node_modules"
             cd "$RUNNER_TEMP/reference"
-            revision=f4a2714c4feb6787ee44e87226952d01b70c1fb5
+            revision=dae981d209069ffcad93f77d8031c96fde0a09da
             only=(--only=Office,People,Elections,Economy,Executive,History)
+            baseline_control=(--freebuff-negative-control)
           else
             revision="$GITHUB_SHA"
             only=()
+            baseline_control=()
           fi
           # Both variants run even on a detected visual defect; the job fails if either fails.
           set +e
-          node tools/qa/screen-shots.js --tag=baseline --css-off --expect-revision="$revision" "${only[@]}"
+          node tools/qa/screen-shots.js --tag=baseline --css-off "${baseline_control[@]}" --expect-revision="$revision" "${only[@]}"
           before=$?
           node tools/qa/screen-shots.js --tag=candidate --expect-revision="$revision" "${only[@]}"
           after=$?

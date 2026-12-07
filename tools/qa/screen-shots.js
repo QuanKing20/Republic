@@ -16,10 +16,16 @@ const GOLDEN = arg("golden", "");
 const EXPECT = arg("expect-revision", "");
 const FULL = process.argv.includes("--full");
 const CSS_OFF = process.argv.includes("--css-off");
+const FREEBUFF_CONTROL = process.argv.includes("--freebuff-negative-control");
+const FREEBUFF_REFERENCE = "dae981d209069ffcad93f77d8031c96fde0a09da";
 const OUT = path.join(ROOT, "QA", "screenshots", "screens", TAG);
 fs.mkdirSync(OUT, { recursive: true });
 const url = "file://" + path.join(ROOT, "index.html").replace(/\\/g, "/");
 const HEAD = (() => { try { return require("child_process").execSync("git rev-parse HEAD", { cwd: ROOT }).toString().trim(); } catch (e) { return null; } })();
+if (FREEBUFF_CONTROL && (!CSS_OFF || EXPECT !== FREEBUFF_REFERENCE || HEAD !== FREEBUFF_REFERENCE)) {
+  console.error("The Freebuff negative control requires CSS off and its exact pinned revision");
+  process.exit(2);
+}
 const sha = f => crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 if (EXPECT && HEAD !== EXPECT) { console.error("revision mismatch: expected " + EXPECT + ", checkout is " + HEAD); process.exit(2); }
 
@@ -204,5 +210,12 @@ const MEASURE = (p, light) => p.evaluate(light => {
   if (weakScreens.length) console.log("WEAK CONTROL AFFORDANCE", weakScreens.join(", "));
   console.log("screens:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none", GOLDEN ? `| golden diff ${goldenDiff}, missing ${goldenMissing}` : "");
   await b.close();
-  if (captures.length !== tabs.length*WIDTHS.length || defs.length || errors.length || goldenDiff || goldenMissing) process.exitCode = 1;
+  const expectedWeak = new Map([["Office", "Let one go"], ["Elections", "Strengthen field organization"]]);
+  // The CSS-off run must expose a known weakness and still fails on any other finding.
+  const knownWeakOnly = defs.length > 0 && defs.every(c => c.width === 2560 && !c.overflowX &&
+    !c.broken.length && !c.obscured.length && !c.lowContrastCount && c.textChars >= 80 &&
+    c.weakControls === 1 && c.weakSample.length === 1 && c.weakSample[0] === expectedWeak.get(c.screen));
+  if (FREEBUFF_CONTROL) console.log("Freebuff CSS-off control:", knownWeakOnly ? "expected weakness isolated" : "failed");
+  if (captures.length !== tabs.length*WIDTHS.length || (FREEBUFF_CONTROL ? !knownWeakOnly : defs.length) ||
+      errors.length || goldenDiff || goldenMissing) process.exitCode = 1;
 })();

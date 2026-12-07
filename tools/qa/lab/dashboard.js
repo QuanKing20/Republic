@@ -46,7 +46,7 @@ function create({ port = 8765, quiet = false } = {}) {
       send(res, 404, { error: "not found" });
     } catch (e) { send(res, 500, { error: String(e.message) }); }
   });
-  return new Promise((resolve, reject) => { let tries = 0; const go = pt => { server.once("error", e => { if (e.code === "EADDRINUSE" && tries++ < 20) go(pt + 1); else reject(e); }); server.listen(pt, "127.0.0.1", () => { server.removeAllListeners("error"); resolve({ server, port: pt, url: `http://127.0.0.1:${pt}/`, stop: () => { if (job) try { job.child.kill(); } catch (e) { } for (const r of subs) try { r.end(); } catch (e) { } return new Promise(r => server.close(r)); } }); }); }; go(port); });
+  return new Promise((resolve, reject) => { let tries = 0; const go = pt => { server.once("error", e => { if (e.code === "EADDRINUSE" && tries++ < 20) go(pt + 1); else reject(e); }); server.listen(pt, "127.0.0.1", () => { server.removeAllListeners("error"); const actualPort=server.address().port; resolve({ server, port: actualPort, url: `http://127.0.0.1:${actualPort}/`, stop: () => { if (job) try { job.child.kill(); } catch (e) { } for (const r of subs) try { r.end(); } catch (e) { } return new Promise(r => server.close(r)); } }); }); }; go(port); });
 }
 
 const PAGE = `<!doctype html><meta charset="utf-8"><title>Republic QA laboratory</title><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -108,6 +108,8 @@ async function loadAudit(){
     const items=[audit.baselineScores.length?"Independent baseline scores /100 — "+audit.baselineScores.map(x=>x.label+" "+x.score).join(" · "):"Baseline scores unavailable"];
     if(s){
       items.push("GitHub snapshot "+s.capturedAt+" — "+(s.pullRequests||[]).map(p=>"#"+p.number+" "+p.headRefOid.slice(0,7)+" "+p.state).join(" · "));
+      const run=s.runs?.[0];
+      if(run)items.push("Acceptance "+s.revision.slice(0,7)+" — "+run.jobs.map(job=>job.name+" "+(job.conclusion||job.status)).join(" · "));
       if(b.length)items.push("Benchmarks — "+b.map(x=>x.label+" "+x.value+" ("+x.revision.slice(0,7)+")").join(" · "));
     }else items.push("No local GitHub evidence snapshot.");
     $("audit-evidence").textContent=items.join(" | ");paintAudit();
