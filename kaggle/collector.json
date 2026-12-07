@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-07T08:49:25.166910+00:00",
+  "observedAt": "2026-12-07T08:59:21.656157+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
@@ -109,6 +109,18 @@
     }
   },
   "quota": {
+    "gpu": {
+      "used": 0.2,
+      "remaining": 29.8,
+      "total": 30.0,
+      "refreshAt": "2026-12-12T00:00:00+00:00"
+    },
+    "tpu": {
+      "used": 0.0,
+      "remaining": 20.0,
+      "total": 20.0,
+      "refreshAt": "2026-12-12T00:00:00+00:00"
+    },
     "daily": {
       "used": 0.13,
       "remaining": 9.87,
@@ -119,7 +131,7 @@
       "used": 0.13,
       "remaining": 99.87,
       "total": 100.0,
-      "refreshAt": "2027-01-05T19:10:42.896000"
+      "refreshAt": "2027-01-05T19:10:42.895000"
     }
   },
   "discovery": {
