@@ -44,6 +44,7 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 023 | tools/qa/gui/gameplay-art-preview.js (149), read in full, not edited (ChatGPT lane); two open improvements for its owner: the missing-asset check is vacuous without a painted scene (career-interface runs without REQUIRE_SCENE_PAINT), and the four copies of the contrast code ignore alpha and color(srgb) | `build-batch-023.js` |
 | 024 | tests/qa-diag.test.js (134), read in full; "every check is exercised" now means every check has reported a finding on an injected defect (fire() records it; a deleted test is named), and the disp.tokens test has a healthy baseline | `build-batch-024.js` |
 | 025 | tests/qa-lab.test.js (61), read in full; both directions asserted in every test, dashboard port falls back, no tautology (weakest: calibrate(1).ms > 0) | `build-batch-025.js` |
+| 026 | tools/qa/publish.js (14), tools/qa/lab/shards.js (6), tools/qa/lab/save-store-browser.js (6); findings fixed in this batch: publish branch/remote guard, secret redaction, `stamp()` hash validation | `build-batch-026.js` |
 
 ## Machine-readable inventory and severity
 ```bash

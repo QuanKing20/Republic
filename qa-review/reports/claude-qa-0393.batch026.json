@@ -1,0 +1,63 @@
+{
+ "packet": "claude-qa-0393",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "026",
+ "decisions": [
+  {
+   "key": "c76dd8ed5ec6cf65331ae18936f95d800b6f96623e2e2f5c35fcbddbffdba960",
+   "body": "078e7d32ca6452eaf5f95d696c5def85caf046c292749467fc54d280fb878671",
+   "contextBlobs": [
+    "0fa35d83add2b6dfb971e3fb0a3ce55407efc15e"
+   ],
+   "disposition": "improvement",
+   "evidence": "async()=>{ const g=newGame(\"OH\",\"D\",42);g.run(\"render=function(){}\");f… - save-store-browser.js (whole run): proves the adapter's rejection of a failed write by replacing IDBObjectStore.prototype.put with a function that throws synchronously, and then that the previous save is preserved. A real quota or disk failure surfaces as an ABORTED TRANSACTION after put() returned; that path is not exercised here. tools/qa/lab/save-lifespan.js (recovery tree) injects both (quota thrown from put, and put followed by transaction.abort()) in Chromium, Firefox and WebKit for 200, 400 and 800 quarter careers.",
+   "severity": "low",
+   "nextAction": "Deliver tools/qa/lab/save-lifespan.js (QA recovery, coordinate with ChatGPT in issue #65) so the abort variant runs in CI."
+  },
+  {
+   "key": "063f388e03ed8f4c4b6b3413cb10a59a7ef9d64362940177b3c311f091a9dddc",
+   "body": "75a5569e82506b8ef2ceadd989e01934bfc09d3f04f683b85b9793d12fb67198",
+   "contextBlobs": [
+    "0fa35d83add2b6dfb971e3fb0a3ce55407efc15e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async()=>{ctx=await chromium.launchPersistentContext(dir,{headless:tru… - save-store-browser.js helper or step (start the persistent browser profile, the adapter transaction checks, the controlled failed write, the restart and real game load): read in full; asserts both directions (legacy text unchanged, latest exact, failed write rejected, previous preserved, exact text after a browser restart, same number of people in the loaded game)."
+  },
+  {
+   "key": "c24df8c2265fea98627d023eacc7aee7985d3f861a802e12a8e0e4faa9e8780c",
+   "body": "aae964b86996d51e6f05558a5fde5320a3f918921b60523e01f2fb4ab7b083fd",
+   "contextBlobs": [
+    "0fa35d83add2b6dfb971e3fb0a3ce55407efc15e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async({old,latest})=>{ const store=RepublicSaveStore.create({name:\"rep… - save-store-browser.js helper or step (start the persistent browser profile, the adapter transaction checks, the controlled failed write, the restart and real game load): read in full; asserts both directions (legacy text unchanged, latest exact, failed write rejected, previous preserved, exact text after a browser restart, same number of people in the loaded game)."
+  },
+  {
+   "key": "26e809670745307a33c557eb9ee81f4530ca8c1f9596b6b842877e090349d744",
+   "body": "1a96c862a7c6672d371de6f264eaecb3e0adcafd33627ef2bb664b6223081d6e",
+   "contextBlobs": [
+    "0fa35d83add2b6dfb971e3fb0a3ce55407efc15e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function(){throw Error(\"controlled failed write\")} - save-store-browser.js helper or step (start the persistent browser profile, the adapter transaction checks, the controlled failed write, the restart and real game load): read in full; asserts both directions (legacy text unchanged, latest exact, failed write rejected, previous preserved, exact text after a browser restart, same number of people in the loaded game)."
+  },
+  {
+   "key": "df167796cf7e2530ab149f976ff071552bbb59ff98719e5cb0a5d9eeb757836c",
+   "body": "997e75ebf38f13eca2b0b2a92ce26556e6f1ec165017aa0bd33ff4d3bf8b64aa",
+   "contextBlobs": [
+    "0fa35d83add2b6dfb971e3fb0a3ce55407efc15e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async latest=>{ const store=RepublicSaveStore.create({name:\"republic-a… - save-store-browser.js helper or step (start the persistent browser profile, the adapter transaction checks, the controlled failed write, the restart and real game load): read in full; asserts both directions (legacy text unchanged, latest exact, failed write rejected, previous preserved, exact text after a browser restart, same number of people in the loaded game)."
+  },
+  {
+   "key": "269d20e21d0af1ea16b6dfda70f67c85c3551fc59f2766c26dab67d919c9d319",
+   "body": "f08e4f9eb265ad5670ce27ab25ab26814e46470064a4f986e11ee078636d7bca",
+   "contextBlobs": [
+    "0fa35d83add2b6dfb971e3fb0a3ce55407efc15e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{console.error(e);process.exitCode=1} - save-store-browser.js helper or step (start the persistent browser profile, the adapter transaction checks, the controlled failed write, the restart and real game load): read in full; asserts both directions (legacy text unchanged, latest exact, failed write rejected, previous preserved, exact text after a browser restart, same number of people in the loaded game)."
+  }
+ ]
+}

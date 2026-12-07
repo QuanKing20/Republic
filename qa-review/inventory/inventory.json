@@ -4,21 +4,21 @@
  "summary": {
   "role": "claude-qa",
   "tasks": 6287,
-  "reviewed": 2888,
-  "unreviewed": 3399,
-  "findings": 116,
+  "reviewed": 2912,
+  "unreviewed": 3375,
+  "findings": 122,
   "bySeverity": {
-   "low": 70,
-   "medium": 34,
+   "low": 74,
+   "medium": 36,
    "high": 12
   },
   "byStatus": {
-   "open": 46,
-   "fixed": 70
+   "open": 47,
+   "fixed": 75
   },
   "byDisposition": {
-   "improvement": 92,
-   "reviewed-no-finding": 1470,
+   "improvement": 98,
+   "reviewed-no-finding": 1488,
    "defect": 24,
    "historical-hold": 1302
   },
@@ -919,16 +919,6 @@
    }
   },
   {
-   "path": "tools/qa/publish.js",
-   "tasks": 12,
-   "reviewed": 0,
-   "unreviewed": 12,
-   "findings": {
-    "open": 0,
-    "fixed": 0
-   }
-  },
-  {
    "path": "tools/qa/qa.js",
    "tasks": 83,
    "reviewed": 71,
@@ -1642,26 +1632,6 @@
    "path": "tools/qa/lab/doctor.js",
    "tasks": 9,
    "reviewed": 3,
-   "unreviewed": 6,
-   "findings": {
-    "open": 0,
-    "fixed": 0
-   }
-  },
-  {
-   "path": "tools/qa/lab/save-store-browser.js",
-   "tasks": 6,
-   "reviewed": 0,
-   "unreviewed": 6,
-   "findings": {
-    "open": 0,
-    "fixed": 0
-   }
-  },
-  {
-   "path": "tools/qa/lab/shards.js",
-   "tasks": 6,
-   "reviewed": 0,
    "unreviewed": 6,
    "findings": {
     "open": 0,
@@ -9599,6 +9569,26 @@
    }
   },
   {
+   "path": "tools/qa/lab/save-store-browser.js",
+   "tasks": 6,
+   "reviewed": 6,
+   "unreviewed": 0,
+   "findings": {
+    "open": 1,
+    "fixed": 0
+   }
+  },
+  {
+   "path": "tools/qa/lab/shards.js",
+   "tasks": 6,
+   "reviewed": 6,
+   "unreviewed": 0,
+   "findings": {
+    "open": 0,
+    "fixed": 1
+   }
+  },
+  {
    "path": "tools/qa/play/aggregate.js",
    "tasks": 30,
    "reviewed": 30,
@@ -9606,6 +9596,16 @@
    "findings": {
     "open": 0,
     "fixed": 1
+   }
+  },
+  {
+   "path": "tools/qa/publish.js",
+   "tasks": 12,
+   "reviewed": 12,
+   "unreviewed": 0,
+   "findings": {
+    "open": 0,
+    "fixed": 4
    }
   },
   {
@@ -10648,6 +10648,19 @@
    "evidence": "`git()` answers \"\" when git fails or is missing, and capture() read that as no uncommitted changes: with no source control it returned commit \"unknown\" and dirty 0, i.e. a clean checkout (which lets prepareCareerShard and --require-resume proceed). Reproduced with PATH empty. Fixed: no commit means dirty 1 and gitUnavailable true; the new test fails on the old file."
   },
   {
+   "key": "589d266b469028e393803eee1fb0a13f2dbac79c32d256a707f17c338315337f",
+   "disposition": "improvement",
+   "severity": "medium",
+   "status": "fixed",
+   "path": "tools/qa/lab/shards.js",
+   "name": "stamp",
+   "line": 20,
+   "batch": "026",
+   "report": "claude-qa-0216.batch026.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "function stamp(prov, nodeVersion) { if (!/^[a-f0-9]{40}$/.test(prov.co… - stamp joined [gameHash, qaHash, commit, node] with '-': an undefined hash joined as an empty string, so two different working trees without provenance would share one stamp and therefore one result cache (a distributed run could assemble results made by other code). It now requires both content hashes (hex) and the Node version, as it already required a 40-hex commit. Fixed in this branch; tests/qa-shards.test.js fails on the previous function."
+  },
+  {
    "key": "3f4ccb68c3a0c5ae737fba78d151c43b0704fbf8f2b662c6a716477b1a57a880",
    "disposition": "improvement",
    "severity": "medium",
@@ -10698,6 +10711,45 @@
    "report": "claude-qa-0233.batch001.json",
    "nextAction": "Merge tests/qa-migrations.test.js with the determinism.js change.",
    "evidence": "`migrations` (save version 10, 9, 8, 7 checks) was never executed by any test, and when a version's \"strip\" step threw, `catch (e) { continue; }` silently skipped that version, so an untested migration looked like a passing one; the result also did not say which versions were tested (`runs: 1` is a constant). Run directly it passes for all four versions. Fixed in this branch: a throwing strip step is now a finding, the result lists `tested`, and tests/qa-migrations.test.js asserts [10, 9, 8, 7]."
+  },
+  {
+   "key": "004ac07a82234dac61bd54d4a78ff7b3f5a27557397e7eb2e2be2eccf108df7a",
+   "disposition": "improvement",
+   "severity": "medium",
+   "status": "fixed",
+   "path": "tools/qa/publish.js",
+   "name": "git",
+   "line": 17,
+   "batch": "026",
+   "report": "claude-qa-0239.batch026.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "(args, o = {}) => cp.execFileSync(\"git\", args, { encoding: \"utf8\", std… - git(): execFileSync with an argument array and no shell (no command injection), but the branch and remote names come from the command line and were passed unchecked: --branch=main would have written runs/, history/ and LATEST.md onto a source branch, and a name starting with a dash would be read by git as an option (--upload-pack=...). Both are now refused with exit code 2 before git runs (branch must be qa-results or qa-results/<name>, remote a plain name). tests/qa-publish-safety.test.js (3 tests fail on the previous file)."
+  },
+  {
+   "key": "4d543f3c15c8ea4552e70bdd79cb3dcffabad4a8fd15e20951251147784c3177",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "fixed",
+   "path": "tools/qa/publish.js",
+   "name": "record",
+   "line": 19,
+   "batch": "026",
+   "report": "claude-qa-0239.batch026.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "s => { try { fs.mkdirSync(path.dirname(statusFile), { recursive: true… - record(): writes qa-report/publish-status.json with the error text of a failed push; the text could contain a URL credential or token. The whole JSON is now passed through redact() (tools/qa/lab/redact.js, tested). A failure to write the status file is deliberately ignored (the exit code already tells the caller)."
+  },
+  {
+   "key": "3b30d51f22f6374b501a4d692849311bc46d5cea64caa44718fd7a75115d3817",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "fixed",
+   "path": "tools/qa/publish.js",
+   "name": "fail",
+   "line": 20,
+   "batch": "026",
+   "report": "claude-qa-0239.batch026.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "(code, m, extra) => { console.error(\"publish: \" + m); record({ ok: fal… - fail(): prints and records the message and exits with the documented code (2 usage, 4 stale, 5 unverified push, 6 push/network). The message is now redacted before it is printed or recorded."
   },
   {
    "key": "f1bbb3ec07f81bd0f5d21aa0a6c07f66c833cd90d756f78af9cc75243d88910e",
@@ -11127,6 +11179,32 @@
    "report": "claude-qa-0311.batch003.json",
    "nextAction": "None outstanding for the branch tip; the stored-size line on the load screen is a possible later polish for Freebuff to weigh.",
    "evidence": "Against current alpha fa3bf1b: 13 commit(s) not patch-equivalent, 0 equivalent. Same tree as freebuff/development and freebuff/visual-elections-v2 (tree 7de29b2; the three differ only in commit history). The src diff against alpha is three files: sim.js (localStorage save packing and a quota-failure marker), ui.js (a chip hunk alpha has since changed) and ui3.css. Save packing exists in alpha (pack.js, plus the IndexedDB store); the mobile .slotc wrap and the .prr primary-field styles are present in alpha's ui3.css. The branch's new and changed tests were run against alpha: autosave and packhard pass; grassroots (label text of the Name ID chip, which alpha changed to data-metric markup), pack test 7, perf-hash-gate (alpha now fails closed on no-op ticks) fail only because they assert older behavior. saveui was probed directly on alpha: one real defect, a damaged localStorage slot showed no \"Save here\" button and no explanation, so the player could not replace it from the load screen; FIXED in this branch (src/menu.js slotC, tests/qa-damaged-slot.test.js; IndexedDB mode deliberately offers no overwrite of an unreadable store). Not ported, by design: the stored-size line (alpha stores in IndexedDB and has export) and the G.svq blocked-autosave chip (alpha reports through SVFAIL)."
+  },
+  {
+   "key": "c76dd8ed5ec6cf65331ae18936f95d800b6f96623e2e2f5c35fcbddbffdba960",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "open",
+   "path": "tools/qa/lab/save-store-browser.js",
+   "name": "(anonymous)",
+   "line": 5,
+   "batch": "026",
+   "report": "claude-qa-0393.batch026.json",
+   "nextAction": "Deliver tools/qa/lab/save-lifespan.js (QA recovery, coordinate with ChatGPT in issue #65) so the abort variant runs in CI.",
+   "evidence": "async()=>{ const g=newGame(\"OH\",\"D\",42);g.run(\"render=function(){}\");f… - save-store-browser.js (whole run): proves the adapter's rejection of a failed write by replacing IDBObjectStore.prototype.put with a function that throws synchronously, and then that the previous save is preserved. A real quota or disk failure surfaces as an ABORTED TRANSACTION after put() returned; that path is not exercised here. tools/qa/lab/save-lifespan.js (recovery tree) injects both (quota thrown from put, and put followed by transaction.abort()) in Chromium, Firefox and WebKit for 200, 400 and 800 quarter careers."
+  },
+  {
+   "key": "b85b6d6409eca112feb6b957ad007cc6e33026be9e9864f52ea8189eda1788c1",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "fixed",
+   "path": "tools/qa/publish.js",
+   "name": "fail",
+   "line": 16,
+   "batch": "026",
+   "report": "claude-qa-0407.batch026.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "m => { console.error(\"publish: \" + m); process.exit(2) } - second occurrence of fail() in the ledger (same function); see the decision for 3b30d51f."
   }
  ]
 }
