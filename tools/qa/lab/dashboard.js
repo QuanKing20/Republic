@@ -5,6 +5,7 @@
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process"), crypto = require("node:crypto");
 const ROOT = path.resolve(__dirname, "../../.."), REP = path.join(ROOT, "qa-report"), QA = path.join(ROOT, "tools/qa/qa.js");
 const P = require("./provenance"), H = require("./history"), RES = require("./resources"), DR = require("./doctor");
+const { readAudit } = require("./audit-ledger");
 const TASKS = { // what the buttons may start (a whitelist: the page can never run anything else)
   doctor: ["doctor", "--network"], quick: ["quick"], full: ["full"], long: ["long", "--resume"], fixes: ["fixes"], props: ["props", "--runs=30"], perf: ["perf"], compare: ["compare", "--remote"],
 };
@@ -34,6 +35,7 @@ function create({ port = 8765, quiet = false } = {}) {
     try {
       if (p === "/") return send(res, 200, PAGE, "text/html; charset=utf-8");
       if (p === "/api/status") return send(res, 200, status());
+      if (p === "/api/audit") return send(res, 200, readAudit());
       if (p === "/api/doctor") return send(res, 200, DR.diagnose({ network: u.searchParams.get("network") === "1" }));
       if (p === "/api/log") { res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-store", Connection: "keep-alive" }); for (const l of logs.slice(-200)) res.write("data: " + JSON.stringify(l) + "\n\n"); subs.add(res); req.on("close", () => subs.delete(res)); return; }
       if (req.method === "POST") { if (req.headers["x-token"] !== token) return send(res, 403, { error: "bad token" });
@@ -59,6 +61,11 @@ a{color:#7db4ff}svg{vertical-align:middle}small{color:#8d96ab}</style>
 <h1>Republic QA laboratory</h1><div class="sub" id="sub">loading...</div>
 <div class="grid"><div class="card" id="res"></div><div class="card"><h2>Run</h2><div id="btns"></div><div id="runstate" class="sub"></div><pre id="log"></pre></div></div>
 <div class="grid" style="margin-top:14px"><div class="card" id="reports"></div><div class="card" id="hist"></div><div class="card" id="funnel"></div><div class="card" id="fixes"></div><div class="card" id="doctor"></div></div>
+<section class="card" style="margin-top:14px" aria-labelledby="audit-heading"><h2 id="audit-heading">Master audit</h2>
+<p id="audit-evidence" class="sub"></p><label for="audit-filter">Filter by ID, assignment, priority or status</label>
+<input id="audit-filter" type="search"><button class="sec" id="audit-reload">Reload evidence</button>
+<p id="audit-count" aria-live="polite"></p><div style="overflow:auto;max-height:32rem">
+<table><thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Priority and owner</th><th scope="col">Status in ledger</th></tr></thead><tbody id="audit-rows"></tbody></table></div></section>
 <script>
 let TOK="",busy=false;const $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const BTN=[["doctor","Check my PC"],["quick","Quick QA"],["full","Full QA"],["long","Long run (resumes)"],["fixes","Did the fixes work?"],["props","Random-input tests"],["perf","Speed test"],["compare","Compare commits"]];
@@ -79,6 +86,36 @@ function paint(s){TOK=s.token;busy=!!s.running;
  const fr=s.reports.find(x=>x.funnel);$("funnel").innerHTML="<h2>Career bottlenecks</h2>"+(fr?fr.funnel.map(l=>"<div>"+esc(l)+"</div>").join(""):"<div class=sub>Shows after a run that plays whole careers (full or fixes).</div>");
  const fx=s.reports.find(x=>x.fixes&&x.fixes.length);$("fixes").innerHTML="<h2>Gameplay fixes</h2>"+(fx?"<table>"+fx.fixes.map(v=>"<tr><td>"+esc(v.id)+"</td><td class='"+(v.verdict=="VERIFIED"?"ok":v.verdict=="STILL PRESENT"?"bad":"warn")+"'>"+esc(v.verdict)+"</td><td><small>"+esc(v.detail)+"</small></td></tr>").join("")+"</table>":"<div class=sub>Press 'Did the fixes work?'.</div>")}
 async function refresh(){try{paint(await (await fetch("/api/status")).json())}catch(e){$("sub").textContent="lost connection to the dashboard process"}}
+let audit;
+function paintAudit(){
+  if(!audit)return;
+  const query=$("audit-filter").value.trim().toLowerCase();
+  const rows=audit.requirements.filter(row=>Object.values(row).join(" ").toLowerCase().includes(query));
+  $("audit-count").textContent=rows.length+" of "+audit.requirements.length+" requirements";
+  $("audit-rows").replaceChildren(...rows.map(row=>{
+    const tr=document.createElement("tr");
+    for(const value of [row.id,row.title,row.priority+" · "+row.owner,row.status]){
+      const td=document.createElement("td");td.textContent=value;tr.append(td);
+    }
+    return tr;
+  }));
+}
+async function loadAudit(){
+  try{
+    const response=await fetch("/api/audit");if(!response.ok)throw Error("Audit unavailable");
+    audit=await response.json();
+    const s=audit.evidence,b=s?.benchmarks||[];
+    const items=[audit.baselineScores.length?"Independent baseline scores /100 — "+audit.baselineScores.map(x=>x.label+" "+x.score).join(" · "):"Baseline scores unavailable"];
+    if(s){
+      items.push("GitHub snapshot "+s.capturedAt+" — "+(s.pullRequests||[]).map(p=>"#"+p.number+" "+p.headRefOid.slice(0,7)+" "+p.state).join(" · "));
+      if(b.length)items.push("Benchmarks — "+b.map(x=>x.label+" "+x.value+" ("+x.revision.slice(0,7)+")").join(" · "));
+    }else items.push("No local GitHub evidence snapshot.");
+    $("audit-evidence").textContent=items.join(" | ");paintAudit();
+  }catch(e){$("audit-evidence").textContent=e.message}
+}
+$("audit-filter").addEventListener("input",paintAudit);
+$("audit-reload").addEventListener("click",loadAudit);
+loadAudit();
 async function doctor(){const d=await (await fetch("/api/doctor")).json();$("doctor").innerHTML="<h2>Is this PC ready?</h2><table>"+d.rows.map(r=>"<tr><td class='"+(r.level=="ok"?"ok":r.level=="warn"?"warn":"bad")+"'>"+(r.level=="ok"?"ok":r.level=="warn"?"note":"FAIL")+"</td><td>"+esc(r.name)+"</td><td><small>"+esc(r.detail)+(r.fix?"<br>-> "+esc(r.fix):"")+"</small></td></tr>").join("")+"</table><div style='margin-top:6px'><b>"+esc(d.summary)+"</b></div>"}
 const es=new EventSource("/api/log");es.onmessage=e=>{const l=$("log"),atEnd=l.scrollTop+l.clientHeight>=l.scrollHeight-8;l.textContent+=JSON.parse(e.data)+"\\n";if(atEnd)l.scrollTop=l.scrollHeight;if(/^finished:/.test(JSON.parse(e.data))){refresh();doctor()}};
 refresh();doctor();setInterval(refresh,4000);

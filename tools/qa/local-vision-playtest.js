@@ -18,7 +18,7 @@ function parse(args){
   if(!m)throw Error("Unknown option: "+arg);
   o[m[1]==="action-protocol"?"actionProtocol":m[1]==="expect-revision"?"expectRevision":m[1]]=["steps","context"].includes(m[1])?Number(m[2]):m[2];
  }
- if((o.expectRevision!==null&&!/^[a-f0-9]{40}$/.test(o.expectRevision))||!["legacy","choice"].includes(o.actionProtocol)||!["career","coverage","targeted"].includes(o.strategy)||!["guided","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, strategy, setup, step count (1-500), or goal");
+ if((o.expectRevision!==null&&!/^[a-f0-9]{40}$/.test(o.expectRevision))||!["legacy","choice"].includes(o.actionProtocol)||!["career","coverage","targeted"].includes(o.strategy)||!["guided","legislator","explore"].includes(o.setup)||!MODELS.has(o.model)||!Number.isInteger(o.steps)||o.steps<1||o.steps>500||o.goal.length>2000)throw Error("Invalid local model, strategy, setup, step count (1-500), or goal");
  if(![4096,8192,12288,16384].includes(o.context)||!["off","on"].includes(o.thinking)||(o.thinking==="on"&&!THINK_MODELS.has(o.model)))throw Error("Invalid context or thinking mode");
  if(o.benchmarkLatest&&(o.replayLatest||o.publish||o.headed||o.steps>24||o.actionProtocol!=="choice"))throw Error("Benchmark is local only: use --benchmark-latest --action-protocol=choice --steps=1..24");
  if(o.strategy==="targeted"&&o.actionProtocol!=="choice")throw Error("Targeted strategy requires --action-protocol=choice");
@@ -222,6 +222,9 @@ function targetedPlan(obs,controls,history){
   }
  }
  const advance=controls.find(c=>c.handler==="nq"&&c.tag==="button"&&/^Advance a quarter$/i.test(c.name));
+ if(obs.outcomes?.policiesReviewed>0&&!actions.some(h=>h.afterScreen==="Laws")){
+  const review=route("Laws","review-policy");if(review)return review;
+ }
  if(slots===0&&advance)return act([advance],"quarter-complete");
  if(active&&Number.isFinite(slots)&&slots>0){
   const work=controls.filter(c=>["outreach","prepDebate","appear","fieldBuy","fund"].includes(c.handler)&&tried(c.handler)<1);
@@ -230,6 +233,23 @@ function targetedPlan(obs,controls,history){
   const open=controls.filter(c=>c.tag==="button"&&/^(Open campaign headquarters|Open the campaign|Review your campaign)$/i.test(c.name)&&!local.some(h=>h.control===c.name));
   if(open.length)return act(open,"open-campaign");
   const x=route("Elections","route-campaign");if(x)return x;
+ }
+ const legislator=["State Representative","State legislator","State Senator","U.S. Representative","U.S. Senator"].includes(obs.career.office);
+ if(legislator&&slots>0&&obs.outcomes?.playerBills===0){
+  if(current==="Draft"){
+   const next=controls.find(c=>c.handler==="dfAccept")||controls.find(c=>c.handler==="dfReview"&&!tried("dfReview"));
+   if(next)return act([next],"file-draft");
+   const blank=controls.filter(c=>c.field&&!c.value?.trim());
+   if(blank.length)return act(blank,"write-draft");
+   const analyze=controls.find(c=>c.handler==="an"&&!tried("an"));
+   if(analyze)return act([analyze],"analyze-draft");
+  }else{const draft=route("Draft","route-draft");if(draft)return draft}
+ }
+ if(legislator&&slots>0&&obs.outcomes?.activeBills>0){
+  if(current==="Legislature"){
+   const talks=controls.filter(c=>["focusBill","talk","cvAct","offerAm","rally"].includes(c.handler)&&!tried(c.handler));
+   if(talks.length)return act(talks,"advance-bill");
+  }else{const chamber=route("Legislature","route-bill");if(chamber)return chamber}
  }
  const story=controls.filter(c=>c.handler==="sxDo"&&!/^(ignore|wait|skip|come back|not now|do nothing)/i.test(c.name));
  const review=controls.filter(c=>c.tag==="button"&&/^(Review decision|Decide now)$/i.test(c.name));
@@ -318,17 +338,28 @@ async function observe(page){
    const hit=centerVisible?document.elementFromPoint(centerX,centerY):null;
    const obstructed=!!hit&&!e.contains(hit)&&!hit.contains(e);
    const name=(e.getAttribute("aria-label")||e.innerText||e.textContent||e.getAttribute("title")||e.getAttribute("placeholder")||e.getAttribute("name")||e.id||"").trim().replace(/\s+/g," ").slice(0,180);
-   const handler=(e.getAttribute("onclick")||"").match(/^\s*(sxDo|inboxAct|cdAsk|cdFile|cdCancel|cdSel|balDrive|fund|nq|outreach|prepDebate|appear|fieldBuy|openPro|platToggle|platSet|tab)\b/)?.[1]||null;
-   return {e,id:i+1,tag,name,handler,obstructed,availability:e.dataset.availability||null,type:e.getAttribute("type"),value:typeof e.value==="string"?e.value.slice(0,800):undefined,checked:typeof e.checked==="boolean"?e.checked:undefined,selected:e.getAttribute("aria-selected")||e.getAttribute("aria-pressed")||(e.classList.contains("on")?"on":null),visible:b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth,options:tag==="select"?[...e.options].slice(0,40).map(o=>({value:o.value,label:o.text})):undefined};
+   const handler=(e.getAttribute("onclick")||"").match(/^\s*(sxDo|inboxAct|cdAsk|cdFile|cdCancel|cdSel|balDrive|fund|nq|outreach|prepDebate|appear|fieldBuy|openPro|platToggle|platSet|tab|dfAccept|dfReview|an|focusBill|talk|cvAct|offerAm|rally)\b/)?.[1]||null;
+   const field=e.id==="ttl"?"bill title":e.id==="tx"?"bill text":null;
+   return {e,id:i+1,tag,name,handler,field,obstructed,availability:e.dataset.availability||null,type:e.getAttribute("type"),value:typeof e.value==="string"?e.value.slice(0,800):undefined,checked:typeof e.checked==="boolean"?e.checked:undefined,selected:e.getAttribute("aria-selected")||e.getAttribute("aria-pressed")||(e.classList.contains("on")?"on":null),visible:b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth,options:tag==="select"?[...e.options].slice(0,40).map(o=>({value:o.value,label:o.text})):undefined};
   });
   const chosen=[...items.filter(x=>x.visible),...items.filter(x=>!x.visible)].slice(0,100);
   for(const x of chosen)x.e.setAttribute("data-localqa",String(x.id));
-  return {title:document.title,scope,dialog:layer?.getAttribute("aria-label")||null,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,activeCampaign:!!(G.camp&&!G.camp.dead&&typeof inRace==="function"&&inRace(G.camp)),filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes:typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,playerBills:[...(G.bills||[]),...(G.done||[]),...(G.arch||[])].filter(b=>b.sp?.id===0&&!b.req).length,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null,scroll:[Math.round(scrollX),Math.round(scrollY)]};
+  const live=typeof G!=="undefined"&&G&&typeof MN!=="undefined"&&!MN.on;
+  const mine=b=>b.sp?.id===0&&!b.req;
+  const records=live?[...new Map([...(G.arch||[]),...(G.done||[]),...(G.bills||[])].filter(mine).map(b=>[b.id,b])).values()]:[];
+  const outcomes=live?{storyDecisions:(G.sx?.st||[]).reduce((n,x)=>n+(Array.isArray(x.act)?x.act.length:0),0),platformIssues:(G.plat||[]).length,
+   playerBills:records.length,activeBills:(G.bills||[]).filter(mine).length,billsEnacted:records.filter(b=>b.st==="law").length,
+   policiesReviewed:(G.snap||[]).filter(s=>Object.values(s.lg||{}).some(Boolean)).length,
+   commitmentsKept:(G.dl||[]).filter(d=>d.st==="kept").length,electionsWon:(G.me.car||[]).filter(e=>/^Elected:/.test(e.t||"")).length,
+   campaignDebated:G.camp?.debated===1,petitions:Number.isFinite(G.me.gr?.sig)?G.me.gr.sig:null,
+   organization:Number.isFinite(G.me.oo?.org)?G.me.oo.org:null,heldOffice:G.off>=0,office:G.off}:null;
+  return {title:document.title,scope,dialog:layer?.getAttribute("aria-label")||null,screen:document.querySelector("main.view")?.dataset.screen||null,text:((layer||document.body).innerText||"").slice(0,9000),controls:chosen.map(({e,...x})=>x),allControlCount:items.length,scrollPanels:[...document.querySelectorAll("main.view,#stp,.pane,.drawer,.wz .pv")].filter(e=>e.clientHeight>0&&e.scrollHeight>e.clientHeight+8).map(e=>({name:e.id||e.className,top:Math.round(e.scrollTop),remaining:Math.round(e.scrollHeight-e.clientHeight-e.scrollTop)})),career:live?{quarter:G.n.q,office:OFF(),name:G.me.nm,home:G.home,slots:Number.isFinite(G.cap)?G.cap:null,campaign:typeof G.run==="string"?G.run:null,activeCampaign:!!(G.camp&&!G.camp.dead&&typeof inRace==="function"&&inRace(G.camp)),filing:typeof filingOpen==="function"?!!filingOpen():null}:null,outcomes,scroll:[Math.round(scrollX),Math.round(scrollY)]};
  });
 }
 async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  const controls=choicesFor(obs,blocked,attempt,history,o.strategy),ids=new Set(controls.map(c=>c.id));
- const compact={title:obs.title,scope:obs.scope,screen:obs.screen,career:obs.career,scrollPanels:obs.scrollPanels,text:obs.text.slice(0,attempt===1?1400:700),controls};
+ const compact={title:obs.title,scope:obs.scope,screen:obs.screen,career:obs.career,outcomes:obs.outcomes,scrollPanels:obs.scrollPanels,text:obs.text.slice(0,attempt===1?1400:700),controls};
+ if(controls.some(c=>c.field))compact.billHint="Fill the title and a concrete provision. A supported example is Spend $50 million on roads. Analyze before introducing the bill.";
  // Trim large option lists before they can dominate the context.
  while(JSON.stringify(compact).length>6500&&compact.controls.length>5)compact.controls.pop();
  ids.clear();for(const c of compact.controls)ids.add(c.id);
@@ -358,7 +389,8 @@ async function ask(o,obs,png,history,signal,attempt,blocked=[]){
  return {...reply,presentedIds:[...ids]};
 }
 // Explicit scripted setup through the real wizard, separate from AI play. No state injection.
-async function guidedSetup(page,out,report,stopped){
+async function guidedSetup(page,out,report,stopped,start="citizen"){
+ const office=start==="office",scene=office?"legislative-office":"citizen-office";
  const steps=report.setupActions=[];
  const doStep=async(label,fn)=>{
   if(stopped())throw Error("Setup stopped");
@@ -382,18 +414,18 @@ async function guidedSetup(page,out,report,stopped){
  await doStep("Identity: continue",()=>click("#wnext"));
  await doStep("Beliefs: retain defaults",()=>click("#wnext"));
  await doStep("Background: retain defaults",()=>click("#wnext"));
- await doStep("Choose private citizen",()=>click('[data-g="start"][data-v="citizen"]'));
+ await doStep(office?"Choose state representative":"Choose private citizen",()=>click('[data-g="start"][data-v="'+start+'"]'));
  await doStep("Choose Ohio",()=>page.locator("#ng-st").selectOption("OH"));
  await doStep("Constituency: continue",()=>click("#wnext"));
  await doStep("Set world seed 314",()=>page.locator("#ng-sd").fill("314"));
  await page.screenshot({path:path.join(out,"setup-summary.png")});
  await doStep("Begin career",()=>click("#wnext"));
  const check=await page.evaluate(()=>({active:!!G&&!MN.on,quarter:G?.n?.q,off:G?.off,home:G?.home,name:G?.me?.nm}));
- if(!check.active||check.quarter!==0||check.off>=0||check.home!=="OH"||check.name!=="Morgan Ellis")throw Error("Guided setup did not reach expected citizen career: "+JSON.stringify(check));
+ if(!check.active||check.quarter!==0||check.off!==(office?0:-1)||check.home!=="OH"||check.name!=="Morgan Ellis")throw Error("Guided setup reached a different career: "+JSON.stringify(check));
  report.careerStarted=true;report.startCareer=check;
  // Verify real raster content in the live game, rather than accepting a fallback.
- await doStep("Verify decoded citizen-office painting",async()=>{
-  await page.waitForFunction(()=>[...document.querySelectorAll('img[data-scene="citizen-office"]')].some(e=>e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0),{},{timeout:10000});
+ await doStep("Verify decoded "+scene+" painting",async()=>{
+  await page.waitForFunction(key=>[...document.querySelectorAll("img[data-scene]")].some(e=>e.dataset.scene===key&&e.complete&&e.naturalWidth>0&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0),scene,{timeout:10000});
  });
  report.paintedSceneVerified=true;
  report.paintedPortraitVerified=true;
@@ -458,7 +490,7 @@ async function replayLatest(o){
   await context.tracing.start({screenshots:true,snapshots:true,sources:false});
   const page=await context.newPage();page.setDefaultTimeout(5000);
   context.on("page",p=>{if(p!==page)p.close().catch(()=>{})});page.on("dialog",d=>d.dismiss().catch(()=>{}));
-  await page.goto(host.url);await guidedSetup(page,out,{},()=>false);
+  await page.goto(host.url);await guidedSetup(page,out,{},()=>false,previous.setup==="legislator"?"office":"citizen");
   for(const record of history){
    result.currentStep=record.step;const name=String(record.step).padStart(3,"0");
    const old=JSON.parse(fs.readFileSync(path.join(dir,name+".json"),"utf8"));
@@ -551,7 +583,7 @@ async function run(o){
  const stopFile=path.join(out,"STOP");const stop=new AbortController();
  const stopped=()=>stop.signal.aborted||fs.existsSync(stopFile);
  const monitor=setInterval(()=>{if(fs.existsSync(stopFile))stop.abort()},1000);monitor.unref();
- let host,browser,context;const history=[],errors=[],report={model:o.model,context:o.context,thinking:o.thinking,strategy:o.strategy,actionProtocol:o.actionProtocol,goal:o.goal,startedAt:new Date().toISOString(),history,errors,state:"running",revision:expectedHead};
+ let host,browser,context;const history=[],errors=[],report={model:o.model,context:o.context,thinking:o.thinking,strategy:o.strategy,actionProtocol:o.actionProtocol,setup:o.setup,goal:o.goal,startedAt:new Date().toISOString(),history,errors,state:"running",revision:expectedHead};
  const save=()=>fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));
  let publishing=null,lastPublish=0;
  const queueReport=()=>{
@@ -580,7 +612,7 @@ async function run(o){
   page.on("console",m=>{if(m.type()==="error")errors.push({kind:"console",step:report.step??null,message:m.text().slice(0,500)})});
   page.on("dialog",d=>d.dismiss().catch(()=>{}));
   await page.goto(host.url);progress("Game loaded");
-  if(o.setup==="guided"){progress("Guided citizen setup (scripted, not AI)");await guidedSetup(page,out,report,stopped);}
+  if(o.setup!=="explore"){progress("Opening the career through the character wizard");await guidedSetup(page,out,report,stopped,o.setup==="legislator"?"office":"citizen");}
   progress("Starting AI exploratory actions");
   for(let i=1;i<=o.steps;i++){
    if(stopped()){report.state="stopped";break}
@@ -649,11 +681,18 @@ async function run(o){
   if(browser)await browser.close();if(host)host.server.close();
   if(publishing)await publishing;
   queueReport();if(publishing)await publishing;
+  if(o.publish&&report.publishFailure&&!process.exitCode)process.exitCode=2;
   console.log("Evidence folder:",out);
  }
 }
 function selfTest(){
  const assert=require("node:assert/strict");
+ const fresh={scope:"game",screen:"Draft",career:{office:"State Representative",quarter:1,slots:2},outcomes:{playerBills:0}};
+ assert.equal(targetedPlan(fresh,[{tag:"input",field:"bill title",value:""}],[]).phase,"write-draft");
+ assert.equal(targetedPlan(fresh,[{tag:"button",handler:"an"}],[]).phase,"analyze-draft");
+ assert.equal(targetedPlan(fresh,[{tag:"button",handler:"dfAccept"}],[]).phase,"file-draft");
+ assert.equal(targetedPlan({...fresh,screen:"Legislature",outcomes:{playerBills:1,activeBills:1}},[{tag:"button",handler:"talk"}],[]).phase,"advance-bill");
+ assert.equal(targetedPlan({...fresh,outcomes:{playerBills:1,policiesReviewed:1}},[{tag:"button",handler:"tab",name:"Laws"}],[]).phase,"review-policy");
  const expected="a".repeat(40);
  const gitStub=(head,changes)=>(_cmd,args)=>args[0]==="rev-parse"?head+"\n":changes+"\n";
  assert.equal(requireExactRuntime(expected,"/unused",gitStub(expected,"")),expected);

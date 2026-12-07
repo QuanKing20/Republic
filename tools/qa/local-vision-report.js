@@ -8,7 +8,7 @@ const STATES=["running","stopped","model-stopped","step-budget-reached","stalled
 const KINDS=["click","fill","select","hover","scroll","key","note","done"];
 const OFFICES=["Private citizen","Community organizer","Former official","State Representative","State Senator","U.S. Representative","U.S. Senator","Governor","President","State legislator"];
 const LABELS=["Office","Stories","People","Elections","State","Economy","Justice","Energy","Legislature","Draft","Laws","Press","Executive","Courts","History","Advance a quarter","Advance a year","Knock doors in your district (1 slot)","Host a house meeting on your top issue (1 slot)","Work the county party committees (1 slot)","Hold a kitchen-table fundraiser (1 slot)","Speak at the public meeting (1 slot)","Back","← Back","Close","Return to office"];
-const HANDLERS=["sxDo","inboxAct","cdAsk","cdFile","cdCancel","cdSel","balDrive","fund","nq","outreach","prepDebate","appear","fieldBuy","openPro","platToggle","platSet","tab"];
+const HANDLERS=["sxDo","inboxAct","cdAsk","cdFile","cdCancel","cdSel","balDrive","fund","nq","outreach","prepDebate","appear","fieldBuy","openPro","platToggle","platSet","tab","dfAccept","dfReview","an","focusBill","talk","cvAct","offerAm","rally"];
 const TAGS=["button","input","textarea","select","summary","a","path","g","div","span"];
 const n=x=>Number.isFinite(x)&&x>=0?Math.min(x,1e12):null;
 const allow=(x,list)=>list.includes(x)?x:null;
@@ -38,7 +38,7 @@ function summary(r){
  const career=r.currentCareer||r.startCareer||{};
  const metrics=a.filter(x=>Number.isFinite(x.metrics?.totalMs)).map(x=>x.metrics.totalMs).sort((a,b)=>a-b);
  return {schema:1,revision:typeof r.revision==="string"&&/^[a-f0-9]{40}$/.test(r.revision)?r.revision:null,
- model:allow(r.model,["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct","qwen3.5:9b","mimo-v2.6:9b","qwen3.8:27b"]),context:[4096,8192,12288,16384].includes(r.context)?r.context:null,thinking:allow(r.thinking,["on","off"]),strategy:allow(r.strategy,["career","coverage","targeted"]),actionProtocol:allow(r.actionProtocol,["legacy","choice"]),
+ model:allow(r.model,["qwen3-vl:4b-instruct","qwen3-vl:8b-instruct","qwen3.5:9b","mimo-v2.6:9b","qwen3.8:27b"]),context:[4096,8192,12288,16384].includes(r.context)?r.context:null,thinking:allow(r.thinking,["on","off"]),strategy:allow(r.strategy,["career","coverage","targeted"]),actionProtocol:allow(r.actionProtocol,["legacy","choice"]),setup:allow(r.setup,["guided","legislator","explore"]),
  startedAt:stamp(r.startedAt),updatedAt:stamp(r.updatedAt),endedAt:stamp(r.endedAt),
  state:allow(r.state,STATES),step:n(r.step),actions:a.length,careerStarted:r.careerStarted===true,paintedSceneVerified:r.paintedSceneVerified===true,paintedPortraitVerified:r.paintedPortraitVerified===true,
  career:{quarter:n(career.quarter),office:allow(career.office,OFFICES),slots:n(career.slots),filing:typeof career.filing==="boolean"?career.filing:null,campaign:allow(career.campaign,["none","seat","ss","ush","uss","gov","pres"]),home:typeof career.home==="string"&&/^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)$/.test(career.home)?career.home:null},
@@ -48,7 +48,7 @@ function summary(r){
  medianInferenceMs:metrics.length?n(metrics[Math.floor(metrics.length/2)]):null,
  failure:r.failure?category(r.failure):null,
  actionCounts:Object.fromEntries(KINDS.map(k=>[k,a.filter(x=>x.action.kind===k).length])),
- outcomes:r.outcomes?{storyDecisions:n(r.outcomes.storyDecisions),platformIssues:n(r.outcomes.platformIssues),playerBills:n(r.outcomes.playerBills),petitions:n(r.outcomes.petitions),organization:n(r.outcomes.organization),heldOffice:r.outcomes.heldOffice===true,office:Number.isInteger(r.outcomes.office)&&r.outcomes.office>=-1&&r.outcomes.office<=5?r.outcomes.office:null}:null,
+ outcomes:r.outcomes?{...Object.fromEntries(["storyDecisions","platformIssues","playerBills","activeBills","billsEnacted","policiesReviewed","commitmentsKept","electionsWon","petitions","organization"].map(key=>[key,n(r.outcomes[key])])),campaignDebated:typeof r.outcomes.campaignDebated==="boolean"?r.outcomes.campaignDebated:null,heldOffice:r.outcomes.heldOffice===true,office:Number.isInteger(r.outcomes.office)&&r.outcomes.office>=-1&&r.outcomes.office<=5?r.outcomes.office:null}:null,
  screenVisits:Object.fromEntries(["Office","Stories","People","Elections","Draft","Legislature","Economy","Justice","Energy","Courts","Executive","State","News","History","Laws"].map(k=>[k,a.filter(x=>x.afterScreen===k&&x.beforeScreen!==k).length])),
  actionSources:Object.fromEntries(["model","recovery","scripted-assist"].map(k=>[k,a.filter(x=>x.source===k).length])),
  handlerCounts:Object.fromEntries(HANDLERS.map(k=>[k,a.filter(x=>x.handler===k).length])),
@@ -171,6 +171,8 @@ function selfTest(){
  const c=summary({strategy:"coverage",history:[{action:{kind:"click",id:1},handler:"fund",result:"ok",observedChange:true},{action:{kind:"click",id:2},handler:"fund",result:"action failed: timeout",observedChange:true},{action:{kind:"click",id:3},handler:"fund",result:"ok",observedChange:false}]});
  assert.equal(summary({actionProtocol:"choice"}).actionProtocol,"choice");assert.equal(summary({actionProtocol:secret}).actionProtocol,null);
  assert.equal(summary({outcomes:{storyDecisions:2,playerBills:1,organization:8,office:0,heldOffice:true,secret}}).outcomes.storyDecisions,2);assert.ok(!JSON.stringify(summary({outcomes:{secret}})).includes(secret));
+ const outcomes=summary({setup:"legislator",outcomes:{activeBills:2,billsEnacted:1,policiesReviewed:1,commitmentsKept:3,electionsWon:2,campaignDebated:true,secret}});
+ assert.equal(outcomes.setup,"legislator");assert.equal(outcomes.outcomes.commitmentsKept,3);assert.equal(outcomes.outcomes.campaignDebated,true);assert.ok(!JSON.stringify(outcomes).includes(secret));
  assert.equal(summary({model:"qwen3.8:27b",context:4096,thinking:"on"}).model,"qwen3.8:27b");assert.equal(summary({model:secret}).model,null);
  assert.equal(c.strategy,"coverage");assert.equal(c.handlerCounts.fund,3);assert.equal(c.changedHandlerCounts.fund,1);assert.equal(summary({strategy:"PRIVATE"}).strategy,null);
  const e=failureEvidence({revision:"b".repeat(40),state:"error",history:[{step:4,stage:"model/validation",error:"Unknown current action choice "+secret},{step:5,action:{kind:"click",value:secret},handler:"fund",beforeState:"c".repeat(24),afterState:"d".repeat(24),result:"action failed: timeout "+secret},{step:6,action:{kind:"click"},handler:"nq",result:"ok",observedChange:true}],errors:[{step:5,kind:"pageerror",message:secret},{kind:"console",message:secret}]});
