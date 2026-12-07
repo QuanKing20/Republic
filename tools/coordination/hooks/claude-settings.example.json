@@ -1,0 +1,8 @@
+{
+  "_readme": "OPT-IN EXAMPLE. Nothing installs this. To use it, a person reviews it and copies the hooks block into their own settings, then sets REPUBLIC_DEV. See docs/COORDINATION-REGISTRY.md.",
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node tools/coordination/cli.js hook SessionStart", "timeout": 5 }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node tools/coordination/cli.js hook Stop", "timeout": 5 }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "node tools/coordination/cli.js hook Notification", "timeout": 5 }] }]
+  }
+}

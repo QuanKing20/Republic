@@ -1,0 +1,25 @@
+# OPT-IN TEMPLATE. Not installed: it lives outside .github/workflows on purpose. To adopt it, an owner copies it there after review.
+# Event-driven, read-only: when a workflow finishes it rebuilds the report from the committed registry and uploads it as an artifact.
+# It has no secrets, no write permissions, never comments, never merges, and cancels superseded runs.
+name: coordination-report
+on:
+  workflow_run:
+    workflows: ["test", "qa", "integration-gate"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: coordination-report
+  cancel-in-progress: true
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/coordination/cli.js report --out=coordination-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coordination-report
+          path: coordination-report.json
+          retention-days: 7

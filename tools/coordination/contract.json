@@ -1,0 +1,31 @@
+{
+  "schema": "republic.coordination.contract/1",
+  "title": "Read-only coordination report for the QA dashboard",
+  "mode": "read-only",
+  "produce": "node tools/coordination/cli.js report --out=<file>",
+  "report": "republic.coordination.report/1",
+  "consumer_rules": [
+    "Read the file; never write to it, to registry.json or to the spool.",
+    "Show generatedAt and freshness. If freshness is stale or unknown, say so; never present stale data as current.",
+    "Treat unknown fields as ignorable and missing optional fields as absent (additive changes only within /1).",
+    "All text fields are plain text: escape before inserting into HTML."
+  ],
+  "fields": {
+    "generatedAt": "ISO time the report was built",
+    "registryRev": "integer, increases with every accepted change",
+    "freshness": "fresh | stale | unknown (age of the newest registry event)",
+    "counts": "tasks per state",
+    "developers[]": "id, role, holding, limit, tasks[], lastActivity, state idle|active|quiet",
+    "queues": "ready[], awaitingReview[], integrationReady[] (in integration order), awaitingConsolidation[], held[] of {id, reason}",
+    "blocked[]": "id, status, why[{kind,text}]",
+    "dependencies": "cycles[][], missing[], integrationOrder[], overlaps[]",
+    "integration": "pending (bool), policy, next",
+    "stalled[]": "task ids with an expired lease or stale activity; stalledDetail[] gives id, owner, leaseExpired, idleHours",
+    "testing[]": "tasks in testing/review-ready/integration-ready with evidence have/missing/failing and approvals",
+    "security": "tasks[] and open count",
+    "release": "ok (bool), blockers[] of {task, why}",
+    "actions[]": "suggested next steps: type, task, owner, why"
+  },
+  "limits": { "maxBytes": 65536, "tasksShown": "bounded per section" },
+  "dashboard_integration": "Out of scope here. tools/qa/lab/dashboard.js is owned by ChatGPT and Claude 2, who review how (and whether) it reads this file."
+}

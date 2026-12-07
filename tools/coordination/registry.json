@@ -1,0 +1,426 @@
+{
+ "version": 1,
+ "rev": 15,
+ "developers": {
+  "chatgpt": {
+   "role": "integrator",
+   "integrator": true,
+   "reviewer": true
+  },
+  "claude1": {
+   "role": "simulation and gameplay systems",
+   "wip": 3
+  },
+  "claude2": {
+   "role": "independent acceptance and security",
+   "reviewer": true
+  },
+  "freebuff": {
+   "role": "elections, presentation and art",
+   "reviewer": true
+  }
+ },
+ "tasks": {
+  "INT-145": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "src/",
+    "tests/",
+    "docs/"
+   ],
+   "systems": [
+    "integration"
+   ],
+   "acceptance": [
+    "Hosted full regression green on the exact merge candidate",
+    "Independent acceptance by Claude 2",
+    "Existing saves load; approved artwork unchanged"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": "c33e0d6df75e42de31e364107b0833b87c5bce85",
+   "branch": "chatgpt/staging-reconcile-dec7",
+   "lastVerified": null,
+   "releaseBlocker": true,
+   "security": false,
+   "consolidated": false,
+   "status": "ready",
+   "id": "INT-145",
+   "title": "Consolidate the integrated alpha candidate (#145) and establish the accepted baseline",
+   "kind": "integration",
+   "priority": "P0"
+  },
+  "SIM-112": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "src/mind.js",
+    "src/office.js",
+    "src/world.js",
+    "src/congress.js",
+    "tests/npc-politics.test.js"
+   ],
+   "systems": [
+    "npc-politics"
+   ],
+   "acceptance": [
+    "Reconciled with #145 without regression",
+    "Deterministic and byte-identical after save/load",
+    "Independent review at the exact head"
+   ],
+   "owner": "claude1",
+   "lease": {
+    "owner": "claude1",
+    "since": "2026-12-07T12:00:00.000Z",
+    "expires": "2026-12-14T12:00:00.000Z",
+    "renewals": 0
+   },
+   "revision": "8e8dcf3d02c6c4410e81eb67e33a1bc2a9c35c4c",
+   "branch": "claude/eloquent-lamport-yytbiv",
+   "lastVerified": "2026-12-07T12:00:00.000Z",
+   "releaseBlocker": false,
+   "security": false,
+   "consolidated": false,
+   "status": "active",
+   "id": "SIM-112",
+   "title": "Simulation lane: political intelligence, leadership and grudge memory (#112)",
+   "kind": "feature",
+   "priority": "P1"
+  },
+  "ELEC-REC": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "src/sim.js",
+    "src/hq.js",
+    "tests/"
+   ],
+   "systems": [
+    "elections"
+   ],
+   "acceptance": [
+    "Election night history survives save/load",
+    "Targeted election tests pass on the exact revision"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": null,
+   "branch": null,
+   "lastVerified": null,
+   "releaseBlocker": false,
+   "security": false,
+   "consolidated": false,
+   "status": "ready",
+   "id": "ELEC-REC",
+   "title": "Port the completed-election record (Freebuff bc79feb) onto the consolidated candidate",
+   "kind": "integration",
+   "priority": "P1"
+  },
+  "WIN-ACC": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [
+    "INT-145"
+   ],
+   "files": [],
+   "systems": [
+    "windows"
+   ],
+   "acceptance": [
+    "windows-compatibility workflow green at the accepted revision"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": null,
+   "branch": null,
+   "lastVerified": null,
+   "releaseBlocker": true,
+   "security": false,
+   "consolidated": false,
+   "status": "queued",
+   "id": "WIN-ACC",
+   "title": "Windows acceptance run of the consolidated candidate",
+   "kind": "qa",
+   "priority": "P1"
+  },
+  "FISC-REP": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [
+    "INT-145"
+   ],
+   "files": [
+    "src/fiscal.js",
+    "src/macro.js",
+    "src/econ.js"
+   ],
+   "systems": [
+    "economy"
+   ],
+   "acceptance": [
+    "Unemployment drift removed on seeds 55-58 over 50 years",
+    "Debt stays below 260% of GDP",
+    "tools/soak.js unchanged or better"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": null,
+   "branch": null,
+   "lastVerified": null,
+   "releaseBlocker": false,
+   "security": false,
+   "consolidated": false,
+   "status": "queued",
+   "id": "FISC-REP",
+   "title": "Repair fiscal demand and interest ratchet on matched seeds (economy-audit finding 7)",
+   "kind": "fix",
+   "priority": "P2"
+  },
+  "COMM-CON": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [
+    "INT-145"
+   ],
+   "files": [
+    "src/congress.js",
+    "src/office.js",
+    "src/screens.js"
+   ],
+   "systems": [
+    "legislature"
+   ],
+   "acceptance": [
+    "Hearings change bill outcomes through V() terms",
+    "Regression tests fail without the change"
+   ],
+   "owner": null,
+   "lease": null,
+   "revision": null,
+   "branch": null,
+   "lastVerified": null,
+   "releaseBlocker": false,
+   "security": false,
+   "consolidated": false,
+   "status": "queued",
+   "id": "COMM-CON",
+   "title": "Committee, hearing and lobbying consequences",
+   "kind": "feature",
+   "priority": "P2"
+  },
+  "COORD-001": {
+   "evidence": [],
+   "reviews": [],
+   "blockers": [],
+   "deps": [],
+   "files": [
+    "tools/coordination/",
+    "tests/coordination-*.test.js",
+    "docs/COORDINATION-REGISTRY.md"
+   ],
+   "systems": [
+    "coordination"
+   ],
+   "acceptance": [
+    "Deterministic tests for every required failure mode",
+    "Measured benchmarks, predictions marked as predictions",
+    "Opt-in hook template only; nothing installed"
+   ],
+   "owner": "claude1",
+   "lease": {
+    "owner": "claude1",
+    "since": "2026-12-07T12:00:00.000Z",
+    "expires": "2026-12-14T12:00:00.000Z",
+    "renewals": 0
+   },
+   "revision": null,
+   "branch": "claude/coordination-registry",
+   "lastVerified": "2026-12-07T12:00:00.000Z",
+   "releaseBlocker": false,
+   "security": false,
+   "consolidated": false,
+   "status": "active",
+   "id": "COORD-001",
+   "title": "Coordination registry prototype (this system)",
+   "kind": "infra",
+   "priority": "P2"
+  }
+ },
+ "events": [
+  {
+   "id": "created:INT-145:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "INT-145",
+   "actor": "claude1",
+   "data": {
+    "kind": "integration",
+    "priority": "P0"
+   }
+  },
+  {
+   "id": "transition:INT-145:queued>ready",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "INT-145",
+   "actor": "claude1",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   }
+  },
+  {
+   "id": "created:SIM-112:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "SIM-112",
+   "actor": "claude1",
+   "data": {
+    "kind": "feature",
+    "priority": "P1"
+   }
+  },
+  {
+   "id": "transition:SIM-112:queued>ready",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "SIM-112",
+   "actor": "claude1",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   }
+  },
+  {
+   "id": "created:ELEC-REC:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "ELEC-REC",
+   "actor": "claude1",
+   "data": {
+    "kind": "integration",
+    "priority": "P1"
+   }
+  },
+  {
+   "id": "transition:ELEC-REC:queued>ready",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "ELEC-REC",
+   "actor": "claude1",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   }
+  },
+  {
+   "id": "created:WIN-ACC:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "WIN-ACC",
+   "actor": "claude1",
+   "data": {
+    "kind": "qa",
+    "priority": "P1"
+   }
+  },
+  {
+   "id": "created:FISC-REP:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "FISC-REP",
+   "actor": "claude1",
+   "data": {
+    "kind": "fix",
+    "priority": "P2"
+   }
+  },
+  {
+   "id": "created:COMM-CON:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "COMM-CON",
+   "actor": "claude1",
+   "data": {
+    "kind": "feature",
+    "priority": "P2"
+   }
+  },
+  {
+   "id": "created:COORD-001:once",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "created",
+   "task": "COORD-001",
+   "actor": "claude1",
+   "data": {
+    "kind": "infra",
+    "priority": "P2"
+   }
+  },
+  {
+   "id": "transition:COORD-001:queued>ready",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "COORD-001",
+   "actor": "claude1",
+   "data": {
+    "from": "queued",
+    "to": "ready"
+   }
+  },
+  {
+   "id": "claimed:COORD-001:claude1",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "claimed",
+   "task": "COORD-001",
+   "actor": "claude1",
+   "data": {
+    "expires": "2026-12-14T12:00:00.000Z",
+    "overlapAck": []
+   }
+  },
+  {
+   "id": "transition:COORD-001:claimed>active",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "COORD-001",
+   "actor": "claude1",
+   "data": {
+    "from": "claimed",
+    "to": "active"
+   }
+  },
+  {
+   "id": "claimed:SIM-112:claude1",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "claimed",
+   "task": "SIM-112",
+   "actor": "claude1",
+   "data": {
+    "expires": "2026-12-14T12:00:00.000Z",
+    "overlapAck": []
+   }
+  },
+  {
+   "id": "transition:SIM-112:claimed>active",
+   "at": "2026-12-07T12:00:00.000Z",
+   "type": "transition",
+   "task": "SIM-112",
+   "actor": "claude1",
+   "data": {
+    "from": "claimed",
+    "to": "active"
+   }
+  }
+ ]
+}
