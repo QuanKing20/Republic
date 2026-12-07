@@ -11,9 +11,8 @@ const PHASES = [...PLAYER, "svTick", "wrTick", "natStep", "stepS", "agg", "fedPo
 function play(wrap) {
   const S = STRATEGIES[strategy], bot = new Bot({ st, pt, sd, start: S.start, se: S.se || "comp", ...(S.age ? { age: S.age } : {}) }, { label: "prof", controlled: S.controlled }); if (S.setup) S.setup(bot);
   if (wrap) bot.g.ctx.__now = () => performance.now();
-  if (wrap) bot.g.run(`(()=>{globalThis.__T={};globalThis.__TN={};for(const n of ${JSON.stringify(PHASES)}){let f;try{f=eval(n)}catch(e){continue}if(typeof f!="function")continue;
-    const w=function(...x){const t=__now();try{return f.apply(this,x)}finally{__T[n]=(__T[n]||0)+(__now()-t);__TN[n]=(__TN[n]||0)+1}};try{globalThis.__W=globalThis.__W||{};globalThis.__W[n]=w;(0,eval)(n+"=globalThis.__W['"+n+"']")}catch(e){}}})()`);
-  let tickMs = 0;
+  if (wrap) bot.g.run(`(()=>{globalThis.__T={};globalThis.__TN={};for(const n of __qaData.phases){let f;try{f=eval(n)}catch(e){continue}if(typeof f!="function")continue;
+    const w=function(...x){const t=__now();try{return f.apply(this,x)}finally{__T[n]=(__T[n]||0)+(__now()-t);__TN[n]=(__TN[n]||0)+1}};try{globalThis.__W=globalThis.__W||{};globalThis.__W[n]=w;(0,eval)(n+"=globalThis.__W['"+n+"']")}catch(e){}}})()`, { phases: PHASES });  let tickMs = 0;
   for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { } const t = process.hrtime.bigint(); bot.tick(); tickMs += Number(process.hrtime.bigint() - t) / 1e6; }
   return { bot, tickMs };
 }
