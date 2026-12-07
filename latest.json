@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-07T09:58:26.065Z",
+  "observedAt": "2026-12-07T10:04:09.330Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 3581,
+    "freeRamMB": 3732,
     "load1": 0,
-    "cpuPct": 0,
+    "cpuPct": 1,
     "gpu": {
       "state": "available",
       "utilizationPct": 3,
@@ -429,7 +429,7 @@
       "test": null,
       "resources": {
         "processes": 1,
-        "ramMB": 48,
+        "ramMB": 46,
         "floor": true
       },
       "pullRequest": {
@@ -443,7 +443,7 @@
     "gpu": {
       "state": "fresh",
       "at": "2026-12-06T15:43:58Z",
-      "ageMinutes": 1094,
+      "ageMinutes": 1100,
       "environments": [
         {
           "label": "integrated-qa",
@@ -472,7 +472,7 @@
     "retrieval": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 1038,
+      "ageMinutes": 1044,
       "models": [
         {
           "model": "qwen3-embedding:4b",
@@ -507,7 +507,7 @@
     "inference": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 1038,
+      "ageMinutes": 1044,
       "models": [
         {
           "model": "qwen3.5:9b",
@@ -3394,7 +3394,7 @@
     "state": "available"
   },
   "freshness": {
-    "observedAt": "2026-12-07T09:58:26.065Z",
+    "observedAt": "2026-12-07T10:04:09.330Z",
     "sources": {
       "gpu": "fresh",
       "retrieval": "fresh",
