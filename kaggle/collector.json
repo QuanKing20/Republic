@@ -1,23 +1,127 @@
 {
   "schema": 2,
   "kind": "republic-kaggle-collector",
-  "observedAt": "2026-12-07T22:10:09.950391+00:00",
+  "observedAt": "2026-12-07T22:29:20.415394+00:00",
   "source": "local",
   "jobs": {
     "office-art-v1": {
       "version": 1,
-      "status": "unavailable"
+      "status": "error",
+      "errorClass": "unclassified"
     }
   },
   "benchmarks": {
     "republic-office-reasoning-v1": {
-      "status": "unavailable"
+      "version": 2,
+      "models": {
+        "gemini-3.8-flash": {
+          "status": "completed",
+          "score": {
+            "correct": 12,
+            "total": 12,
+            "cases": {
+              "01": true,
+              "02": true,
+              "03": true,
+              "04": true,
+              "05": true,
+              "06": true,
+              "07": true,
+              "08": true,
+              "09": true,
+              "10": true,
+              "11": true,
+              "12": true
+            },
+            "formatValid": true,
+            "runId": 9005477
+          }
+        }
+      }
     },
     "republic-office-source-trace-v2": {
-      "status": "unavailable"
+      "version": 1,
+      "models": {
+        "gemini-3.8-flash": {
+          "status": "completed",
+          "score": {
+            "correct": 0,
+            "total": 16,
+            "formatValid": false,
+            "runId": 9005498
+          }
+        },
+        "gpt-6.2-astra": {
+          "status": "completed",
+          "score": {
+            "correct": 16,
+            "total": 16,
+            "cases": {
+              "01": true,
+              "02": true,
+              "03": true,
+              "04": true,
+              "05": true,
+              "06": true,
+              "07": true,
+              "08": true,
+              "09": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "15": true,
+              "16": true
+            },
+            "formatValid": true,
+            "runId": 9005499
+          }
+        },
+        "claude-opus-5-5-default": {
+          "status": "completed",
+          "score": {
+            "correct": 16,
+            "total": 16,
+            "cases": {
+              "01": true,
+              "02": true,
+              "03": true,
+              "04": true,
+              "05": true,
+              "06": true,
+              "07": true,
+              "08": true,
+              "09": true,
+              "10": true,
+              "11": true,
+              "12": true,
+              "13": true,
+              "14": true,
+              "15": true,
+              "16": true
+            },
+            "formatValid": true,
+            "runId": 9005500
+          }
+        }
+      }
     }
   },
-  "quota": {},
+  "quota": {
+    "daily": {
+      "used": 0.0,
+      "remaining": 10.0,
+      "total": 10.0,
+      "refreshAt": null
+    },
+    "monthly": {
+      "used": 0.13,
+      "remaining": 99.87,
+      "total": 100.0,
+      "refreshAt": "2027-01-05T19:10:42.895000"
+    }
+  },
   "discovery": {
     "kernels": "unavailable",
     "tasks": "unavailable"
