@@ -63,7 +63,7 @@ test("the desktop-only presentation layer preserves shared narrow reflow",()=>{
 test("campaign hiring controls retain bounded enabled and disabled surfaces",()=>{
  const enabled=blockOf('.shell .view[data-screen="Elections"] .hq-role button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv)');
  const disabled=blockOf('.shell .view[data-screen="Elections"] .hq-role button.s:disabled');
- assert.match(enabled,/background:#40566e/);assert.match(enabled,/border:1px solid #b2c4d6/);
- assert.match(disabled,/border:2px solid #a0afbf!important/);assert.match(disabled,/cursor:not-allowed/);
+ assert.match(enabled,/background:#40566e/);assert.match(enabled,/border:2px solid #b2c4d6/);
+ assert.match(disabled,/border:3px solid #a0afbf!important/);assert.match(disabled,/cursor:not-allowed/);
  assert.match(disabled,/opacity:1/);
 });

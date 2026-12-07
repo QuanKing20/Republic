@@ -334,12 +334,12 @@
 /* Campaign headquarters: affordable and unavailable hires remain recognizable
    against either institutional card surface. Preserve native disabled behavior. */
 .shell .view[data-screen="Elections"] .hq-role button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv){
-  background:#40566e;color:#f4f7fb;border:1px solid #b2c4d6;opacity:1;
+  background:#40566e;color:#f4f7fb;border:2px solid #b2c4d6;opacity:1;
 }
 .shell .view[data-screen="Elections"] .hq-role button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):hover{
   background:#526c87;border-color:#e1ecf7;color:#fff;
 }
 .shell .view[data-screen="Elections"] .hq-role button.s:disabled{
-  background:#303943!important;color:#c1cbd5!important;border:2px solid #a0afbf!important;
+  background:#303943!important;color:#c1cbd5!important;border:3px solid #a0afbf!important;
   opacity:1;cursor:not-allowed;box-shadow:none!important;
 }
