@@ -344,12 +344,12 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .dossier-person{min-width:0}
 .shell .dossier-identity h2{font:600 clamp(17px,1.55vw,24px)/1.15 var(--serif);white-space:normal;overflow-wrap:anywhere;color:#f2e5ce;margin:3px 0}
 .shell .dossier-identity .sub{display:block;font-size:11px;line-height:1.35;color:#bec9d4;overflow-wrap:anywhere}
-.dossier-label{display:block;font:600 10px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#d1b889;white-space:normal}
+.dossier-label{display:block;font:600 11px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#d1b889;white-space:normal}
 .shell .dossier-resources{display:flex;flex:0 1 auto;align-items:stretch;justify-content:flex-start;gap:0;margin:0;min-width:0}
 .shell .dossier-metric{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:3px 12px;background:none;border:0;border-left:1px solid #4c4b45;border-radius:0;box-shadow:none;line-height:1.2;cursor:help}
 .shell .dossier-metric:hover{background:#ffffff08;border-color:#a18a64}
 .dossier-value{font:600 22px/1.05 var(--serif);font-variant-numeric:tabular-nums;color:#f3e8d3;white-space:nowrap}
-.shell .dossier-detail{font:400 10px/1.3 var(--sans);color:#b6c3d0;white-space:normal}
+.shell .dossier-detail{font:400 11px/1.3 var(--sans);color:#b6c3d0;white-space:normal}
 .dossier-meter,.dossier-slot-track{display:flex;width:100%;height:5px;min-width:0;border-radius:1px;background:#34414b;overflow:hidden}
 .dossier-meter i{height:100%;background:#d9bb81}
 .dossier-slot-track{gap:3px;background:none}
@@ -375,8 +375,6 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 @media(max-width:480px){
  .shell .dossier-ribbon{position:relative}
  .shell .dossier-resources{grid-template-columns:repeat(2,minmax(0,1fr))}
- .shell .dossier-detail{font-size:10px}
- .shell .dossier-label{font-size:10px}
 }
 
 /* Targeted legacy screens: keep the existing art palette and functional visuals. */
@@ -726,7 +724,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .title-chapters i{width:16px;height:1px;background:#8d8066}
 .mn.mn-title .menu{background:linear-gradient(145deg,#33434eec,#1b2834f5 42%,#14212cf5);border:1px solid #7c7465;border-radius:9px;padding:20px;gap:9px;box-shadow:0 18px 48px #0008,inset 0 1px #e3d8be24}
 .menu-section-title{padding:2px 3px 10px}
-.menu-section-title small{font:600 10px var(--sans);color:#c5a979;text-transform:uppercase;letter-spacing:.16em}
+.menu-section-title small{font:600 11px var(--sans);color:#c5a979;text-transform:uppercase;letter-spacing:.16em}
 .menu-section-title h2{font:600 24px/1.25 var(--serif);color:#ede2cd;margin-top:3px}
 .mn.mn-title .menu .menu-action{display:grid;grid-template-columns:34px minmax(0,1fr) 12px;gap:11px;padding:12px 13px;min-height:58px;border-radius:5px;background:var(--material-gold);color:#21190f;border:1px solid #e6c68d;box-shadow:inset 0 1px #fff5,0 3px 6px #0004;text-shadow:none}
 .mn.mn-title .menu .menu-action.s{background:linear-gradient(145deg,#34444f,#25333d 65%,#202d38);color:#e2e8ec;border:1px solid #52616c;box-shadow:inset 0 1px #ffffff12,0 2px 5px #0003}
