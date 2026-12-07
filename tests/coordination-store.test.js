@@ -102,9 +102,10 @@ test("git failures are classified by phrase: a lost race is a conflict even when
   assert.equal(classify("fatal: couldn't find remote ref refs/heads/nope"), "NO_STORE"); assert.equal(classify("fatal: unable to access 'x': Could not resolve host"), "UNREACHABLE");
 });
 
-test("processes on ONE computer share one private cache: eight at once all finish, one claim wins, and the cache lock never leaks", async () => {
+test("processes on ONE computer share one private cache: five claimants and three readers at once all finish, one claim wins, and the cache lock never leaks", async () => {
   const R = remote([rec("AA-001")]), base = [`--store=git:${R.bare}#coordination/registry`, `--cache=${path.join(R.dir, "shared")}`];
-  const who = ["dev-a", "dev-b", "dev-c", "dev-d", "boss", "dev-a", "dev-b", "dev-c"], res = await Promise.all(who.map(d => spawn(["claim", "AA-001", ...base, `--as=${d}`, `--now=${at(1)}`])));
+  const who = ["dev-a", "dev-b", "dev-c", "dev-d", "boss"], all = await Promise.all([...who.map(d => spawn(["claim", "AA-001", ...base, `--as=${d}`, `--now=${at(1)}`])), ...[0, 1, 2].map(() => spawn(["status", ...base, "--json"]))]), res = all.slice(0, 5);
+  assert.ok(all.slice(5).every(r => r.code === 0), "readers running alongside the writers all succeed: " + all.slice(5).map(r => r.err.slice(0, 80)).join("|"));
   assert.equal(res.filter(r => r.code === 0).length, 1, JSON.stringify(res.map(r => [r.code, r.err.slice(0, 90)])));
   assert.ok(res.filter(r => r.code !== 0).every(r => /LEASE_HELD/.test(r.err)), "every loser is refused for the real reason, never UNREACHABLE: " + res.map(r => r.err.slice(0, 80)).join(" | "));
   assert.equal(fs.existsSync(path.join(R.dir, "shared", "coord.lock")), false, "the lock file is released");
