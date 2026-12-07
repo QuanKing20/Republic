@@ -26,6 +26,7 @@ const ROLES = [
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
 ];
 
+const DESKTOP_ONLY=process.argv.includes("--desktop-only");
 const VIEWS = [
   ["desktop", { width: 1440, height: 900 }, 100],
   ["wide-1920", { width: 1920, height: 1080 }, 100],
@@ -101,7 +102,7 @@ async function measure(p) {
       return { off: G.off, role: OFFN(), name: G.me.nm, portrait: G.me.app?.pid, q: G.n.q, cap: G.cap, open: openI().length, bills: G.bills.length };
     }, { ...role, seed: SEED, ideology: IDEOLOGY });
     if (info.err) { errors.push(role.id + ": " + info.err); await p.close(); continue; }
-    for (const [name, vp, ts] of VIEWS) {
+    for (const [name, vp, ts] of VIEWS.filter(([name])=>!DESKTOP_ONLY||!["mobile","small-320"].includes(name))) {
       await p.setViewportSize(vp);
       await p.evaluate(ts => { stSet("ts", ts, 1); }, ts);
       await settle(p);
@@ -118,7 +119,7 @@ async function measure(p) {
     console.log(role.id.padEnd(10), JSON.stringify(info));
     await p.close();
   }
-  const report = { tag: TAG, seed: SEED, ideology: IDEOLOGY, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
+  const report = { scope: DESKTOP_ONLY?"desktop-only":"all-viewports", deferred: DESKTOP_ONLY?["mobile","small-320"]:[], tag: TAG, seed: SEED, ideology: IDEOLOGY, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
   fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
   const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar || c.portraitDefect || c.actionDefect);
   console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");

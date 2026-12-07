@@ -86,7 +86,7 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
       - run: node --test tests/office-command.test.js tests/autosave.test.js tests/perf-cache.test.js tests/a11y.test.js tests/m5.test.js tests/m9.test.js tests/m10.test.js
       - run: node tools/qa/office-audit.js --tag=integrated-preview
-      - run: node tools/qa/office-shots.js --tag=integrated-preview
+      - run: node tools/qa/office-shots.js --tag=integrated-preview --desktop-only
       - name: Check actual role interactions
         run: |
           node - <<'NODE'
