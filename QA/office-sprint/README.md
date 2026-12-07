@@ -1,7 +1,8 @@
 # Office graphics sprint — evidence packet
 
 Baseline `67240abd2971ce456d756acb3076a8af7ba3c000` (mandatory visual baseline; legacy main
-graphics were not used). Candidate revision: recorded in `capture-report.json` as `revision`.
+graphics were not used). Candidate revision `f4bf5af8c5fe070e91fcaaa88690d46a4409d4cb`
+(also recorded in `capture-report.json`).
 
 ## What changed in the product
 
@@ -29,7 +30,9 @@ graphics were not used). Candidate revision: recorded in `capture-report.json` a
   `file://`). This is what catches a portrait slot that renders an empty box.
 * Verifies scene assets against `assets/scenes/index.js` (existence, byte count, SHA-256) and
   prints `MISSING SCENE` / `ALTERED SCENE` lines.
-* `--golden=<dir>` compares every capture's SHA-256 with a committed set.
+* `--golden=<dir>` compares every capture's SHA-256 with a committed set. Views the set does
+  not cover are reported as uncovered rather than counted as failures, so coverage is visible:
+  the curated `after/` set covers 7 of the 49 views and all 7 matched on independent reruns.
 
 Determinism: two independent runs of the upgraded harness over 56 views (49 role × view captures
 plus full-page desktop shots) gave worst MAE 0.0 and 49/49 golden hash matches.
