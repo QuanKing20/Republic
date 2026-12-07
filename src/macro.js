@@ -35,6 +35,9 @@ function fedTick(){const f=G.fed,n=G.n;if(n.q<f.end)return;const old=f.nm,c=fedC
   news(`${old} reappointed to chair the Federal Reserve`,`The ${n.pp=="D"?"Democratic":"Republican"} President renominates ${old} for another four-year term as chair, and the Senate confirms ${line}. ${f.hawk>.25?"Markets expect the same inflation-focused course.":f.hawk<-.25?"Markets expect the same employment-focused course.":"Markets expect continuity."}`);return}
  nom.q0=n.q;nom.end=n.q+16;G.fed=nom;
  news(`${nom.nm} confirmed to chair the Federal Reserve (${line})`,`${n.pp=="D"?"The Democratic":"The Republican"} President’s pick succeeds ${old}. ${nom.hawk>.25?"Markets read "+nom.nm+" as an inflation hawk who will lean toward higher rates.":nom.hawk<-.25?"Markets read "+nom.nm+" as a dove who prizes employment over inflation.":nom.nm+" is seen as a centrist."} The Fed sets rates independently of the White House.`)}
+// Calibration (docs/research/macro-shocks-calibration.md): the demand-shock sd and the pass-through of supply shocks (energy, supply chains) into inflation. Before: 0.75 and 0.55 gave
+// inflation sd 0.47 (max 3.4%), 7.7% of quarters with falling output and 2.1 two-quarter contractions per 40 years; an energy spike moved inflation 0.2 points. Now: see the note.
+const DEMAND_SD=.95,SUPPLY_PT=2.5;
 // ---- one quarter of national conditions
 function natStep(n){natInit(n);const F=G.F;fedTick();const f=G.fed; // read the chair AFTER the handover: the quarter a new chair takes office is set by that chair, not the predecessor (Federal Reserve Act s.10: the chair's four-year term, and so the policy lean, ends when the successor is designated)
 
@@ -45,8 +48,8 @@ function natStep(n){natInit(n);const F=G.F;fedTick();const f=G.fed; // read the 
  n.sk*=.8;n.pr=cl(.96*n.pr+.05*gs(),-1.2,1.2);
  const imp=F?(F.def-(F.dl==null?F.def:F.dl))*.35:0,real=n.r-n.inf;
  // demand: persistence + noise - monetary tightness + fiscal impulse - tariffs - credit crunch
- n.gap=.82*n.gap+.75*gs()-.25*Math.max(0,n.r-4.5)+imp-.013*n.tf*(1+.6*n.rt)-2.2*Math.max(0,1-n.cr)-.25*n.sk;
- n.inf=cl(n.inf+.15*(2+.45*n.gap+.55*n.sk+.11*n.tf*(1-.3*n.rt)+.06*(F?F.tpx||0:0)-n.inf)+.05*gs(),.2,9);
+ n.gap=.82*n.gap+DEMAND_SD*gs()-.25*Math.max(0,n.r-4.5)+imp-.013*n.tf*(1+.6*n.rt)-2.2*Math.max(0,1-n.cr)-.25*n.sk;
+ n.inf=cl(n.inf+.15*(2+.45*n.gap+SUPPLY_PT*n.sk+.11*n.tf*(1-.3*n.rt)+.06*(F?F.tpx||0:0)-n.inf)+.05*gs(),.2,9);
  // the Fed: Taylor-type rule shifted by the chair's lean; smoothing
  const tgt=1+1.4*n.inf+.4*n.gap+.6*f.hawk;n.r=cl(.85*n.r+.15*tgt,.25,12);
  // term premium on federal debt, mortgage rate, credit
