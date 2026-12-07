@@ -1,18 +1,18 @@
 {
   "schema": 2,
   "kind": "monitor",
-  "observedAt": "2026-12-07T03:59:43.335Z",
+  "observedAt": "2026-12-07T04:05:27.542Z",
   "machine": {
     "platform": "win32",
     "cores": 16,
     "ramMB": 15805,
-    "freeRamMB": 1977,
+    "freeRamMB": 937,
     "load1": 0,
-    "cpuPct": 19,
+    "cpuPct": 86,
     "gpu": {
       "state": "available",
       "utilizationPct": 5,
-      "usedMiB": 6383,
+      "usedMiB": 6256,
       "totalMiB": 8151
     }
   },
@@ -395,8 +395,8 @@
       "failures": [],
       "test": null,
       "resources": {
-        "processes": 1,
-        "ramMB": 44,
+        "processes": 3,
+        "ramMB": 130,
         "floor": true
       },
       "pullRequest": {
@@ -411,7 +411,7 @@
       "detached": false,
       "revision": "887c7f109aa3ef4cc8ce939e37503e5d89b062e6",
       "state": "available",
-      "changes": 355,
+      "changes": 453,
       "conflicts": 0,
       "operations": [],
       "lastCommit": {
@@ -422,7 +422,7 @@
       "behind": 0,
       "pushed": true,
       "active": true,
-      "lastActivity": "2026-12-07T03:59:51.667Z",
+      "lastActivity": "2026-12-07T04:03:59.080Z",
       "assignment": null,
       "assignmentSource": "unrecorded",
       "latestTask": "Run and document the four-way SDXL reference comparison",
@@ -438,8 +438,8 @@
         "files": null
       },
       "resources": {
-        "processes": 0,
-        "ramMB": 0,
+        "processes": 2,
+        "ramMB": 100,
         "floor": true
       },
       "pullRequest": null
@@ -450,7 +450,7 @@
     "gpu": {
       "state": "fresh",
       "at": "2026-12-06T15:43:58Z",
-      "ageMinutes": 736,
+      "ageMinutes": 741,
       "environments": [
         {
           "label": "integrated-qa",
@@ -479,7 +479,7 @@
     "retrieval": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 680,
+      "ageMinutes": 685,
       "models": [
         {
           "model": "qwen3-embedding:4b",
@@ -514,7 +514,7 @@
     "inference": {
       "state": "fresh",
       "at": "2026-12-06T16:40:07.725Z",
-      "ageMinutes": 680,
+      "ageMinutes": 685,
       "models": [
         {
           "model": "qwen3.5:9b",
@@ -3401,7 +3401,7 @@
     "state": "available"
   },
   "freshness": {
-    "observedAt": "2026-12-07T03:59:43.335Z",
+    "observedAt": "2026-12-07T04:05:27.542Z",
     "sources": {
       "gpu": "fresh",
       "retrieval": "fresh",
