@@ -26,7 +26,9 @@ const ROLES = [
   { id: "former", label: "Former officeholder (controlled scenario)", mode: "former", setup: "", q: 15 },
 ];
 
-const VIEWS = [
+const VIEW_PROFILE = process.env.REPUBLIC_VIEW_PROFILE || "all";
+if (!["all", "desktop", "mobile"].includes(VIEW_PROFILE)) throw Error("Unknown REPUBLIC_VIEW_PROFILE: " + VIEW_PROFILE);
+const ALL_VIEWS = [
   ["desktop", { width: 1440, height: 900 }, 100],
   ["wide-1920", { width: 1920, height: 1080 }, 100],
   ["wide-2560", { width: 2560, height: 1440 }, 100],
@@ -35,6 +37,10 @@ const VIEWS = [
   ["text140", { width: 1440, height: 900 }, 140],
   ["text200", { width: 1440, height: 900 }, 200],
 ];
+// Preserve 320 CSS px in desktop QA: this also models desktop reflow at high zoom.
+// 390px first-action phone composition is intentionally opt-in.
+const VIEWS = ALL_VIEWS.filter(([name]) => VIEW_PROFILE === "all" || (VIEW_PROFILE === "desktop" ? name !== "mobile" : name === "mobile" || name === "small-320"));
+if (!VIEWS.length) throw Error("Empty Office viewport profile");
 
 // Wait for fonts and for every visible image to have decoded pixels. A path that
 // exists but never paints is exactly the defect this check exists to catch.
@@ -118,8 +124,10 @@ async function measure(p) {
     console.log(role.id.padEnd(10), JSON.stringify(info));
     await p.close();
   }
-  const report = { tag: TAG, seed: SEED, ideology: IDEOLOGY, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
+  const report = { tag: TAG, viewportProfile: VIEW_PROFILE, selectedViews: VIEWS.map(([name])=>name), seed: SEED, ideology: IDEOLOGY, generated: new Date().toISOString(), roles: ROLES.map(r => ({ id: r.id, label: r.label })), captures, errors };
   fs.writeFileSync(path.join(OUT, "capture-report.json"), JSON.stringify(report, null, 1));
+  const expected = ROLES.filter(r=>!ONLY||r.id===ONLY).length * VIEWS.length;
+  if (!expected || captures.length !== expected) errors.push(`Capture coverage mismatch: ${captures.length}/${expected}`);
   const defs = captures.filter(c => c.overflowX || c.broken.length || c.underBar || c.portraitDefect || c.actionDefect);
   console.log("captures:", captures.length, "defects:", defs.length, "page errors:", errors.length ? errors : "none");
   await b.close();
