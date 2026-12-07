@@ -19,6 +19,7 @@ function preflight() {
 function pw(extra, env) { return spawnSync("npx", ["playwright", "test", "-c", CONFIG, ...extra], { stdio: "inherit", env: { ...process.env, REPUBLIC_ROOT: ROOT, QA_OUT: OUT, ...(arg("--seed") ? { QA_SEED: arg("--seed") } : {}), ...(arg("--runs") ? { QA_RUNS: arg("--runs") } : {}), ...env } }); }
 
 const miss = preflight(); if (miss.length) { console.log("CONTRACT GATE: FAIL\n" + miss.map(m => "  x mandatory browser verification cannot run: " + m).join("\n")); process.exit(3); }
+if (has("--inventory")) { const r = spawnSync(process.execPath, [path.join(__dirname, "inventory.js"), "--root", ROOT, "--out", OUT, ...(arg("--start") ? ["--start", arg("--start")] : [])], { stdio: "inherit" }); process.exit(r.status === null ? 1 : r.status); } // whole-game control inventory: observations with denominators, not a gate
 fs.rmSync(path.join(OUT, "ledger.json"), { force: true });
 if (has("--reproduce-pr52")) {
   const old = path.resolve(arg("--reproduce-pr52", "")); if (!fs.existsSync(path.join(old, "index.html"))) { console.error("--reproduce-pr52 needs the checkout of the defective revision"); process.exit(2); }

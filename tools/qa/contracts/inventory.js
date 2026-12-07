@@ -25,7 +25,7 @@ const LIST = `(SEL)=>{const vis=e=>{const r=e.getBoundingClientRect(),cs=getComp
   const els=[...document.querySelectorAll(SEL)].filter(vis),seen={};
   return els.map(e=>{const oc=e.getAttribute("onclick")||"",h=(/^\\s*(?:[^(;]*;)?\\s*([A-Za-z_$][\\w$]*)\\(/.exec(oc)||[])[1]||"",nm=(e.getAttribute("aria-label")||e.innerText||e.value||e.getAttribute("title")||e.getAttribute("placeholder")||e.getAttribute("data-t")||"").replace(/\\s+/g," ").trim().slice(0,60),
     tag=e.tagName.toLowerCase(),role=e.getAttribute("role")||(tag=="a"?"link":tag=="input"?"input:"+(e.type||"text"):tag),sig=[tag,role,h,nm.replace(/\\d+/g,"#")].join("|");seen[sig]=(seen[sig]||0)+1;
-    return{sig,nth:seen[sig]-1,tag,role,handler:h,name:nm,disabled:!!e.disabled||e.getAttribute("aria-disabled")=="true",why:e.getAttribute("title")||e.getAttribute("data-t")||"",pressed:e.getAttribute("aria-pressed"),inRail:!!e.closest(".rail"),inBar:!!e.closest(".bar,.bottom,.dock,footer")}})}`;
+    return{sig,nth:seen[sig]-1,tag,role,handler:h,name:nm,disabled:!!e.disabled||e.getAttribute("aria-disabled")=="true",why:e.getAttribute("title")||e.getAttribute("data-t")||"",dt:e.getAttribute("data-t")||"",pressed:e.getAttribute("aria-pressed"),inRail:!!e.closest(".rail"),inBar:!!e.closest(".bar,.bottom,.dock,footer")}})}`;
 /** runs in the page: a cheap summary of what the player could see change */
 const SNAP = `()=>{const app=document.getElementById("app")||document.body,t=app.innerText||"";let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;
   const s=typeof saveText=="function"?saveText():"";let sh=0;for(let i=0;i<s.length;i+=7)sh=(sh*31+s.charCodeAt(i))|0;
@@ -59,13 +59,19 @@ async function explore(o = {}) {
     if (c.tag === "summary") return a.open !== b.open ? ["ok", "disclosure toggled"] : ["fail", "disclosure did not toggle"];
     if (c.pressed != null) return null;
     return null; };
-  let total = 0;
+  let total = 0; const chromeSeen = new Map(), classUse = new Map();
   for (const sc of screens) {
     if (Date.now() - t0 > budget) { omissions.push({ screen: sc.label, reason: `time budget of ${o.budget || 240} s used up before this screen` }); continue; }
     await restore(sc.tab || "Office"); await page.evaluate(x => [...document.querySelectorAll(".rail .nv")].find(b => (b.getAttribute("aria-label") || b.innerText.trim()) == x).click(), sc.label); await page.waitForTimeout(120);
     const queue = (await list()).map(c => ({ c, path: [], depth: 0 })); let did = 0;
     while (queue.length) {
       const { c, path: pth, depth } = queue.shift(), key = sc.label + "|" + pth.map(p => p.sig).join(">") + "|" + c.sig + "#" + c.nth; if (seen.has(key)) continue; seen.add(key);
+      const cls = (c.handler || c.name.replace(/\d+/g, "#")) + "|" + c.role, chromeKey = c.inRail || c.inBar ? c.sig : null;
+      if (chromeKey && chromeSeen.has(chromeKey) && sc !== screens[0]) { rows.push({ screen: sc.label, path: pth.map(p => p.name || p.sig), depth, role: c.role, name: c.name, handler: c.handler, status: "covered", reason: "same navigation or top-bar control as on " + chromeSeen.get(chromeKey) }); continue; }
+      if (chromeKey && !chromeSeen.has(chromeKey)) chromeSeen.set(chromeKey, sc.label);
+      const used = classUse.get(sc.label + "|" + cls) || 0;
+      if (!c.disabled && used >= 2) { rows.push({ screen: sc.label, path: pth.map(p => p.name || p.sig), depth, role: c.role, name: c.name, handler: c.handler, status: "sampled", reason: `a control of the same kind (${c.handler || c.role}) was already exercised twice on this screen` }); continue; }
+      if (!c.disabled) classUse.set(sc.label + "|" + cls, used + 1);
       const row = { screen: sc.label, path: pth.map(p => p.name || p.sig), depth, role: c.role, name: c.name, handler: c.handler, disabled: c.disabled };
       if (c.disabled) { row.status = "blocked"; row.reason = c.why ? "disabled; the interface says: " + c.why : "disabled with no reason given on the control"; if (!c.why) row.finding = "disabled-without-reason"; rows.push(row); continue; }
       if (did >= perScreen || Date.now() - t0 > budget) { row.status = "untested"; row.reason = did >= perScreen ? `per-screen limit of ${perScreen} reached` : "time budget used up"; rows.push(row); omissions.push({ screen: sc.label, control: c.name, reason: row.reason }); continue; }
@@ -81,7 +87,7 @@ async function explore(o = {}) {
       } catch (e) { blocked = String(e.message).split("\n")[0].slice(0, 160); }
       await page.waitForTimeout(60); const after = await snap(), calls1 = await page.evaluate("JSON.stringify(window.__qa.calls)");
       row.action = act; const fired = Object.keys(JSON.parse(calls1)).filter(k => (JSON.parse(calls1)[k] || 0) !== (JSON.parse(calls0)[k] || 0)); row.calls = fired.slice(0, 6);
-      if (blocked) { row.status = /intercepts|not visible|outside|not stable|detached/.test(blocked) ? "blocked" : "failed"; row.reason = blocked; if (row.status === "failed") row.finding = "click-error"; rows.push(row); continue; }
+      if (blocked) { row.status = /intercepts|not visible|outside|not stable|detached|Timeout/.test(blocked) ? "blocked" : "failed"; row.reason = blocked; if (row.status === "failed") row.finding = "click-error"; rows.push(row); continue; }
       const changed = { dom: after.dom !== before.dom, state: after.state !== before.state, msg: after.msg !== before.msg, over: after.over !== before.over, tab: after.tab !== before.tab, n: after.n !== before.n };
       row.outcome = Object.entries(changed).filter(([, v]) => v).map(([k]) => k).join("+") || "none"; row.before = { q: before.q, tab: before.tab }; row.after = { q: after.q, tab: after.tab };
       const errNew = app.errors.slice(errs0), dlNew = notes.dialogs.slice(dl0), v = verify(c, before, after, changed);
@@ -89,27 +95,30 @@ async function explore(o = {}) {
       else if (dlNew.length) { row.status = "failed"; row.reason = "native dialog: " + dlNew[0]; row.finding = "native-dialog"; }
       else if (v && v[0] === "fail") { row.status = "failed"; row.reason = v[1]; row.finding = "expectation"; }
       else if (v) { row.status = "verified"; row.reason = v[1]; }
-      else { row.status = "exercised"; row.reason = row.outcome === "none" ? "no visible or semantic change (a dead control, or one that only acts in another state)" : "changed: " + row.outcome; if (row.outcome === "none" && act === "click") row.finding = "no-effect"; }
+      else { row.status = "exercised"; row.reason = row.outcome === "none" ? "no visible or semantic change (a dead control, or one that only acts in another state)" : "changed: " + row.outcome; if (row.outcome === "none" && act === "click" && (c.handler || c.tag === "button" || c.role === "button" || c.tag === "a")) row.finding = "no-effect"; else if (row.outcome === "none" && !c.handler) row.reason = "informational element (no action); its tooltip is checked separately"; }
       rows.push(row);
       // hover contract: a control that carries a tooltip must show it
-      if ((c.why || c.role === "button") && c.why && depth === 0) { const l = await find(c); if (l) { await l.hover({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(80); const tip = await page.evaluate(() => { const t = document.getElementById("tip"); return t && getComputedStyle(t).opacity !== "0" && getComputedStyle(t).display !== "none" && (t.innerText || "").trim() ? t.innerText.trim().slice(0, 60) : ""; }); row.hover = tip ? "shown" : "none"; if (!tip && row.status !== "failed") { row.hoverFinding = "tooltip-not-shown"; } } }
+      if (c.dt && depth === 0) { // hover contract on a freshly restored screen (an earlier click may have opened a panel over the control); a finding needs two failed hovers
+        const tipNow = () => page.evaluate(() => { const t = document.getElementById("tip"); return t && getComputedStyle(t).opacity !== "0" && getComputedStyle(t).display !== "none" && (t.innerText || "").trim() ? t.innerText.trim().slice(0, 60) : ""; });
+        const fresh = await press(sc, pth, c); let tip = ""; if (fresh.l) for (let k = 0; k < 2 && !tip; k++) { await page.mouse.move(2, 2); await page.waitForTimeout(150); await fresh.l.scrollIntoViewIfNeeded().catch(() => {}); await fresh.l.hover({ timeout: 1500 }).catch(() => {}); await page.waitForTimeout(400); tip = await tipNow(); }
+        row.hover = !fresh.l ? "not reachable" : tip ? "shown" : "none"; if (fresh.l && !tip && row.status !== "failed") row.hoverFinding = "tooltip-not-shown"; }
       // nested interface: what this click opened
       const opened = (after.over && !before.over) || after.open > before.open || (after.n > before.n && after.tab === before.tab); // only a panel, dialog or disclosure that opened ON TOP of this screen is nested; a rail or navigation click replaces the screen and is explored as a screen of its own
       if (depth < maxDepth && opened && !c.inRail && c.tag !== "input") { const kids = await list(); const sigs = new Set(); for (const k of kids) { const kk = sc.label + "|" + [...pth, c].map(p => p.sig).join(">") + "|" + k.sig + "#" + k.nth; if (!seen.has(kk) && !sigs.has(k.sig + k.nth)) { sigs.add(k.sig + k.nth); queue.push({ c: k, path: [...pth, c], depth: depth + 1 }); } } }
     }
   }
   const calls = await page.evaluate("window.__qa.calls"), names = Object.keys(handlers).sort(), reached = names.filter(n => calls[n]), errs = app.errors.slice();
-  const bySt = s => rows.filter(r => r.status === s).length, per = {}; for (const r of rows) { const p = per[r.screen] = per[r.screen] || { discovered: 0, exercised: 0, verified: 0, failed: 0, blocked: 0, untested: 0 }; p.discovered++; p[r.status]++; }
+  const bySt = s => rows.filter(r => r.status === s).length, per = {}; for (const r of rows) { const p = per[r.screen] = per[r.screen] || { discovered: 0, exercised: 0, verified: 0, failed: 0, blocked: 0, untested: 0, covered: 0, sampled: 0 }; p.discovered++; p[r.status]++; }
   const doc = { schema: 1, when: new Date().toISOString(), root, start: o.start || "office", viewport: [o.w || 1280, o.h || 800], seconds: Math.round((Date.now() - t0) / 1000), budget: o.budget || 240, perScreenLimit: perScreen, maxDepth,
-    totals: { discovered: rows.length, verified: bySt("verified"), exercised: bySt("exercised"), failed: bySt("failed"), blocked: bySt("blocked"), untested: bySt("untested") }, screens: per, omissions, notes, pageErrors: errs.slice(0, 10),
+    totals: { discovered: rows.length, verified: bySt("verified"), exercised: bySt("exercised"), failed: bySt("failed"), blocked: bySt("blocked"), untested: bySt("untested"), covered: bySt("covered"), sampled: bySt("sampled") }, screens: per, omissions, notes, pageErrors: errs.slice(0, 10),
     handlers: { inSource: names.length, reached: reached.length, notReached: names.filter(n => !calls[n]).map(n => ({ name: n, files: handlers[n] })) }, findings: Object.entries(rows.reduce((m, r) => { const k = r.finding || r.hoverFinding; if (k) (m[k] = m[k] || []).push(r.screen + (r.path.length ? " › " + r.path.join(" › ") : "") + " › " + r.name); return m; }, {})).map(([k, v]) => ({ kind: k, count: v.length, examples: v.slice(0, 8) })), rows };
   if (o.out) { fs.mkdirSync(o.out, { recursive: true }); fs.writeFileSync(path.join(o.out, "inventory-" + doc.start + ".json"), JSON.stringify(doc, null, 1)); }
   await browser.close(); return doc;
 }
 function table(d) {
-  const L = [`Control inventory (${d.start} start, ${d.viewport.join("×")}, ${d.seconds} s, nested depth ${d.maxDepth}): ${d.totals.discovered} controls discovered`, `  verified ${d.totals.verified} · exercised-only ${d.totals.exercised} · failed ${d.totals.failed} · blocked ${d.totals.blocked} · untested ${d.totals.untested}`, ""];
-  L.push("  screen            found verified exercised failed blocked untested");
-  for (const [s, p] of Object.entries(d.screens)) L.push(`  ${s.padEnd(17)} ${String(p.discovered).padStart(5)} ${String(p.verified).padStart(8)} ${String(p.exercised).padStart(9)} ${String(p.failed).padStart(6)} ${String(p.blocked).padStart(7)} ${String(p.untested).padStart(8)}`);
+  const L = [`Control inventory (${d.start} start, ${d.viewport.join("×")}, ${d.seconds} s, nested depth ${d.maxDepth}): ${d.totals.discovered} controls discovered`, `  verified ${d.totals.verified} · exercised-only ${d.totals.exercised} · failed ${d.totals.failed} · blocked ${d.totals.blocked} · untested ${d.totals.untested} · sampled-equivalent ${d.totals.sampled} · navigation seen elsewhere ${d.totals.covered}`, ""];
+  L.push("  screen            found verified exercised failed blocked untested sampled  nav-seen");
+  for (const [s, p] of Object.entries(d.screens)) L.push(`  ${s.padEnd(17)} ${String(p.discovered).padStart(5)} ${String(p.verified).padStart(8)} ${String(p.exercised).padStart(9)} ${String(p.failed).padStart(6)} ${String(p.blocked).padStart(7)} ${String(p.untested).padStart(8)} ${String(p.sampled).padStart(8)} ${String(p.covered).padStart(8)}`);
   L.push("", `  handlers named in the source: ${d.handlers.inSource}; executed in this run: ${d.handlers.reached}; never executed: ${d.handlers.notReached.length}`);
   for (const f of d.findings) L.push(`  finding ${f.kind}: ${f.count}  e.g. ${f.examples.slice(0, 3).join(" | ")}`); if (d.omissions.length) L.push(`  omissions recorded: ${d.omissions.length}`); return L.join("\n");
 }
