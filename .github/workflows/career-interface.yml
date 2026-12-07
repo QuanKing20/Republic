@@ -5,6 +5,8 @@ on:
     paths:
       - 'tools/qa/gui/career-interface.js'
       - 'tools/qa/gui/gameplay-art-preview.js'
+      - 'tools/qa/visual-audit.js'
+      - 'tools/qa/visual/**'
       - 'src/**'
       - '.github/workflows/career-interface.yml'
 permissions:
@@ -38,6 +40,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: node tools/qa/visual-audit.js --calibrate --out=qa-report/gameplay-art/calibration
       - run: node tools/qa/gui/gameplay-art-preview.js
         env:
           REPUBLIC_VIEW_PROFILE: desktop

@@ -2,6 +2,10 @@
 
 Checkpoint 2026-12-07, Central time. Engineering and release coordination live in [#63](https://github.com/QuanKing20/Republic/issues/63) and [#65](https://github.com/QuanKing20/Republic/issues/65). The release sequence is acceptance staging [#141](https://github.com/QuanKing20/Republic/pull/141), and integration gate [#113](https://github.com/QuanKing20/Republic/pull/113). Record future checkpoints here and in those issues. Use the existing hourly Republic sprint for read-only follow-up when it is active.
 
+## Dec 7 visual repair verification
+
+- **A20, A21, R04, D06.** Compared Freebuff `05aa01d` with #145 baseline `a3e304c` using the exact Claude 2 audit `d5bbdab`. Both reported 44/44 desktop views and zero page errors. High findings went from 10 to 0 and medium from 14 to 0. The strict game result remains open for review of 101 unpainted-text detections. Existing accessibility and acceptance checks still apply. See the [visual audit procedure](VISUAL-QA.md).
+
 ## Sources and evidence limits
 
 - The requested attachment is represented by a file placeholder in [Consolidate Development Knowledgebase](chatgpt-conversation://6b16316e-df28-83e9-a732-6c9221f1cada). The full directive body, from the title through “Take ownership of the outcome,” was recovered from its original [Game Audit Prompt](chatgpt-conversation://6b164779-2334-83ea-ad24-4adb3f127545) message `feb2bbd4-e1d3-473c-8b3e-a96c0fc7fe2c`. The attachment bytes could not be compared. Current owner assignments in this ledger govern where they differ from the surrounding source chat.
