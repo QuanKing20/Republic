@@ -1,0 +1,20 @@
+{
+ "packet": "claude-qa-0318",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "027",
+ "decisions": [
+  {
+   "key": "9e2cc0fc5dda0494302e9163cb66490e307cc1740203cddff850f41bb0dbd6a3",
+   "body": "87df40efc7c89fbaabf4575bef9e7c46de1bb5f459eb976a6c0bfc7747e38ce2",
+   "contextBlobs": [
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { const { Bot } = require(\"../tools/qa/play/bot\"), { STRATEGIES… - earlier form of the BL-001 test (fixed seed 122, same swallowed quarter exceptions); the current file uses the seed search. See the decision for 194e8639.",
+   "severity": "low",
+   "nextAction": "Covered by the 194e8639 follow-up."
+  }
+ ]
+}

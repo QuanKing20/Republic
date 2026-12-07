@@ -4,21 +4,21 @@
  "summary": {
   "role": "claude-qa",
   "tasks": 6287,
-  "reviewed": 2912,
-  "unreviewed": 3375,
-  "findings": 122,
+  "reviewed": 2981,
+  "unreviewed": 3306,
+  "findings": 126,
   "bySeverity": {
-   "low": 74,
-   "medium": 36,
-   "high": 12
+   "low": 76,
+   "high": 14,
+   "medium": 36
   },
   "byStatus": {
-   "open": 47,
-   "fixed": 75
+   "open": 49,
+   "fixed": 77
   },
   "byDisposition": {
-   "improvement": 98,
-   "reviewed-no-finding": 1488,
+   "improvement": 102,
+   "reviewed-no-finding": 1553,
    "defect": 24,
    "historical-hold": 1302
   },
@@ -199,16 +199,6 @@
    }
   },
   {
-   "path": "tests/qa-advisor.test.js",
-   "tasks": 37,
-   "reviewed": 0,
-   "unreviewed": 37,
-   "findings": {
-    "open": 0,
-    "fixed": 0
-   }
-  },
-  {
    "path": "tests/mind.test.js",
    "tasks": 36,
    "reviewed": 0,
@@ -253,16 +243,6 @@
    "tasks": 33,
    "reviewed": 0,
    "unreviewed": 33,
-   "findings": {
-    "open": 0,
-    "fixed": 0
-   }
-  },
-  {
-   "path": "tests/backlog.test.js",
-   "tasks": 33,
-   "reviewed": 1,
-   "unreviewed": 32,
    "findings": {
     "open": 0,
     "fixed": 0
@@ -9439,6 +9419,16 @@
    }
   },
   {
+   "path": "tests/backlog.test.js",
+   "tasks": 33,
+   "reviewed": 33,
+   "unreviewed": 0,
+   "findings": {
+    "open": 2,
+    "fixed": 1
+   }
+  },
+  {
    "path": "tests/drafting.test.js",
    "tasks": 22,
    "reviewed": 22,
@@ -9456,6 +9446,16 @@
    "findings": {
     "open": 0,
     "fixed": 0
+   }
+  },
+  {
+   "path": "tests/qa-advisor.test.js",
+   "tasks": 37,
+   "reviewed": 37,
+   "unreviewed": 0,
+   "findings": {
+    "open": 0,
+    "fixed": 1
    }
   },
   {
@@ -9660,6 +9660,32 @@
    "evidence": "`rngState` in tests/audit4.test.js is declared but the file has no call site `rngState(` (0 matches), so it can never run: g => g.run(\"JSON.stringify(rndState())\"). Dead test helper; removing it changes no test."
   },
   {
+   "key": "cae92d65c76fb2ce966005b9e6dd629522e5b8dcfd40e0a20121be139484d87e",
+   "disposition": "improvement",
+   "severity": "high",
+   "status": "fixed",
+   "path": "tests/backlog.test.js",
+   "name": "(anonymous)",
+   "line": 13,
+   "batch": "027",
+   "report": "claude-qa-0008.batch027.json",
+   "nextAction": "None: repaired in this branch.",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 96); g.run(\"render=function(){}\")… - BL-003 'the incumbent is retired into the pool, not deleted': the title promised the displaced incumbent is kept, but the only assertion was /^1,/ on the count of player seats, so deleting the incumbent instead of retiring them passed (the unused variables old, nid, lost and j show the check was never finished). Now the test records who left the chamber and asserts exactly one left, still resolves through who(), has out.how 'retired' and is in the pool, and the chamber keeps its size 99. Mutation: retire() made a no-op fails it ('the displaced incumbent is still a person'); the old assertion passed the same mutation."
+  },
+  {
+   "key": "194e8639016be8156582e63e9f0d7ef34862587af7c3dd2754c1f3c91f524c4a",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "open",
+   "path": "tests/backlog.test.js",
+   "name": "(anonymous)",
+   "line": 40,
+   "batch": "027",
+   "report": "claude-qa-0008.batch027.json",
+   "nextAction": "Count the caught exceptions and assert there are none (or name the allowed one).",
+   "evidence": "() => { const { Bot } = require(\"../tools/qa/play/bot\"), { STRATEGIES… - BL-001 House seat on a lost election: loops over eight seeds until the player is out of the House, then asserts the delegation equals the apportionment and every member has a state; fails if no seed loses (assert on G.off). The quarter call is wrapped in try { } catch (e) { } with no record, so an exception thrown by the strategy is invisible and can leave the scenario half-played; the final asserts would still fail only if the state is wrong."
+  },
+  {
    "key": "e4b17e42533b9f8c3007ce87f41189a48ee613e4fbe01178766451a455abc9ab",
    "disposition": "improvement",
    "severity": "low",
@@ -9736,6 +9762,19 @@
    "report": "claude-qa-0078.batch004.json",
    "nextAction": "No further action: the corrected assertion is in this branch.",
    "evidence": "`assert.ok(x.tot > 0 && x.y >= 0, ...)`: a count is never negative, so the second half could not fail. Replaced in this branch with `Number.isInteger(x.y) && x.y <= x.tot`. The first assertion (shown === real, the desk answer equals the engine's chairOK) is the meaningful one and is unchanged."
+  },
+  {
+   "key": "3f836477a9808c03bdc08e34ea722421524564184ccba4aed5f540ce7a30cff9",
+   "disposition": "improvement",
+   "severity": "high",
+   "status": "fixed",
+   "path": "tests/qa-advisor.test.js",
+   "name": "(anonymous)",
+   "line": 66,
+   "batch": "027",
+   "report": "claude-qa-0084.batch027.json",
+   "nextAction": "None: repaired in this branch. Note: batch 006 read vet() in full and did not notice that the filing window was not checked.",
+   "evidence": "() => { let checked = 0, approved = 0, closedSeen = 0; for (const [st,… - 'agreement with the game': the test ended with assert.ok(closedSeen > 0 || approved >= 0), which cannot fail, and over its three scripted careers (252 checks) the advisor approved 0 declarations and reported 0 offices closed, so neither guarded assertion ever ran: the claim 'the advisor never approves a declaration the game refuses' was untested. Measured: 48 of the 252 were allowed by the game and all 252 vetoed. Replaced by two tests that must produce evidence: guided citizen careers (3 x 40 quarters, 7 approvals measured, at least 3 required, none refused by the game) and a 22-year-old career (44 closed offices measured, at least 20 required, none allowed by the game). The first one found a real defect: vet() approved a declaration after this year's filing deadline (5 times in 3 careers) while setRun refuses it with 'The filing deadline for this year's election has passed'. Fixed in tools/qa/lab/advisor.js (late()), with a direct test of open window, closed window, a sitting member's own seat and a citizen. Both new tests and the vet test fail on the previous advisor.js."
   },
   {
    "key": "9bc82d1fe3d7c444aa017ee21ae3a484f84a4b446d6f97b2d91c4998368e90c1",
@@ -11179,6 +11218,19 @@
    "report": "claude-qa-0311.batch003.json",
    "nextAction": "None outstanding for the branch tip; the stored-size line on the load screen is a possible later polish for Freebuff to weigh.",
    "evidence": "Against current alpha fa3bf1b: 13 commit(s) not patch-equivalent, 0 equivalent. Same tree as freebuff/development and freebuff/visual-elections-v2 (tree 7de29b2; the three differ only in commit history). The src diff against alpha is three files: sim.js (localStorage save packing and a quota-failure marker), ui.js (a chip hunk alpha has since changed) and ui3.css. Save packing exists in alpha (pack.js, plus the IndexedDB store); the mobile .slotc wrap and the .prr primary-field styles are present in alpha's ui3.css. The branch's new and changed tests were run against alpha: autosave and packhard pass; grassroots (label text of the Name ID chip, which alpha changed to data-metric markup), pack test 7, perf-hash-gate (alpha now fails closed on no-op ticks) fail only because they assert older behavior. saveui was probed directly on alpha: one real defect, a damaged localStorage slot showed no \"Save here\" button and no explanation, so the player could not replace it from the load screen; FIXED in this branch (src/menu.js slotC, tests/qa-damaged-slot.test.js; IndexedDB mode deliberately offers no overwrite of an unreadable store). Not ported, by design: the stored-size line (alpha stores in IndexedDB and has export) and the G.svq blocked-autosave chip (alpha reports through SVFAIL)."
+  },
+  {
+   "key": "9e2cc0fc5dda0494302e9163cb66490e307cc1740203cddff850f41bb0dbd6a3",
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "open",
+   "path": "tests/backlog.test.js",
+   "name": "(anonymous)",
+   "line": 40,
+   "batch": "027",
+   "report": "claude-qa-0318.batch027.json",
+   "nextAction": "Covered by the 194e8639 follow-up.",
+   "evidence": "() => { const { Bot } = require(\"../tools/qa/play/bot\"), { STRATEGIES… - earlier form of the BL-001 test (fixed seed 122, same swallowed quarter exceptions); the current file uses the seed search. See the decision for 194e8639."
   },
   {
    "key": "c76dd8ed5ec6cf65331ae18936f95d800b6f96623e2e2f5c35fcbddbffdba960",

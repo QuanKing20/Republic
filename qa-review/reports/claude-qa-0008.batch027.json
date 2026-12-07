@@ -1,0 +1,364 @@
+{
+ "packet": "claude-qa-0008",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "027",
+ "decisions": [
+  {
+   "key": "0c11a4edd1b25aafcd97b55853f9629a5f9bc78ede8230ecb61fd05ace751b2b",
+   "body": "5de59131001210e848cb9915ee476b9e649b2a630e82f3872204aaa859a353ed",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 95); g.run(\"render=function(){};l… - BL-003 scandal: a sponsor who resigns amid scandal still resolves through who(), left the chamber, has out.how 'retired', and every bill sponsor still resolves. Four assertions, each of which fails if the member were deleted."
+  },
+  {
+   "key": "cae92d65c76fb2ce966005b9e6dd629522e5b8dcfd40e0a20121be139484d87e",
+   "body": "f4afa562dadb450fb681ff5023d2df70448d33f33af74889bd94afa91ce37998",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 96); g.run(\"render=function(){}\")… - BL-003 'the incumbent is retired into the pool, not deleted': the title promised the displaced incumbent is kept, but the only assertion was /^1,/ on the count of player seats, so deleting the incumbent instead of retiring them passed (the unused variables old, nid, lost and j show the check was never finished). Now the test records who left the chamber and asserts exactly one left, still resolves through who(), has out.how 'retired' and is in the pool, and the chamber keeps its size 99. Mutation: retire() made a no-op fails it ('the displaced incumbent is still a person'); the old assertion passed the same mutation.",
+   "severity": "high",
+   "status": "fixed",
+   "nextAction": "None: repaired in this branch."
+  },
+  {
+   "key": "8963be2f2ea9df0f2a95e86bfb3f911287b7f6222f380fcb82f7fa41acd6347a",
+   "body": "5081fc7c4d1b300ccdf42444c177f8e39a774320c9bd189f99728a0f1f1a1edb",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 97); g.run(\"render=function(){};l… - BL-004 companion bills: asserts the Senate's own identical bill is 'dead' and the House bill stays in committee; both must hold, a missing set-aside fails it."
+  },
+  {
+   "key": "0649982a7716e1c12dc919a2eb9260972b305213cac6fba8b56646da6e9820d1",
+   "body": "dc364035c79033ece10d0ab6592648c73ae79e53ef746db99d5d3da0c639f82f",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 98); g.run(\"render=function(){}\")… - BL-009 memories have text: a weightless memory without text is dropped (length 1), the kept one has text, and after 12 ticks no NPC memory is empty. Fails if either rule breaks."
+  },
+  {
+   "key": "cb6c8b965b7615bee069572328804df528d12657590b606aebabcd35227f43fa",
+   "body": "2fcebb047ef66a21d197300647ee93cf91340b91af405a9d35380676835628dd",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 99); g.run(\"render=function(){}\")… - BL-008 governors' election quarter vs terms served: more than 39 governors checked, all gq > 0 and tm null, again after 30 ticks."
+  },
+  {
+   "key": "e71e045eb1c42ec9de2027d7dc72e025d2f2f1a81e3fc467b37105d1e2989717",
+   "body": "0075e2adc6999013fcda5c35f0bf6d2c6d349985f86f996978bc752cc9e8e56d",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([gq, tm]) => gq > 0 && tm === null - predicate of the BL-008 check (gq positive and tm null)."
+  },
+  {
+   "key": "194e8639016be8156582e63e9f0d7ef34862587af7c3dd2754c1f3c91f524c4a",
+   "body": "492b492ba6038367862c93e843a6960b7265de94b3904b186c0417cca5a16ff8",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { const { Bot } = require(\"../tools/qa/play/bot\"), { STRATEGIES… - BL-001 House seat on a lost election: loops over eight seeds until the player is out of the House, then asserts the delegation equals the apportionment and every member has a state; fails if no seed loses (assert on G.off). The quarter call is wrapped in try { } catch (e) { } with no record, so an exception thrown by the strategy is invisible and can leave the scenario half-played; the final asserts would still fail only if the state is wrong.",
+   "severity": "low",
+   "nextAction": "Count the caught exceptions and assert there are none (or name the allowed one)."
+  },
+  {
+   "key": "e8535b785709b592b0c21e27ace8cee161ab25b935d40404566b1acc31c1cef5",
+   "body": "493c19f384c20b17419d1e925d55b25d598c23e7895240038f5ae029525143c8",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 100); g.run(\"render=function(){}\"… - BL-003/005 long-retired people are shrunk, not deleted: still resolves, memories dropped, pz is 1, dossier still renders (<div)."
+  },
+  {
+   "key": "abfeb46a7a0677873660707e62f050add1b8451f4bc2c47161c3e40c788aa934",
+   "body": "afff138514b0b53d9c6ca416586f9aaae77ebd8b504caa0bf7fb536330b63d0e",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "5c0f5d8d1f9c118c2e4b320beaad9fa06ad673a3",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"CA\", \"R\", 145); g.run(\"render=function(){}\"… - landslide share: asserts the exact caps 99.5 and 0.5 and that the vote fractions sum to one within 1e-9; fails on any drift."
+  },
+  {
+   "key": "bf7cdd072fa041f408b3c4cf64f89b64253ccff60b39607cd6fc8d81a794a577",
+   "body": "820a0af14f8899a6dc6be29a084ff46f20f04c354cace15ace94acdf6854b0e2",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 61); g.run(\"render=function(){};l… - BL-022 special-election candidacy lapses: player seat count stays 1, run flag reset, one seat by id. The unused meSeats value is harmless."
+  },
+  {
+   "key": "881caefd086fd1d1d1aac64adc3dc56a5d3f2046d6977e7aa8f2c312ed1bdd1e",
+   "body": "fe2ccf40dfedd9af15499253b1536f902decb4dcfdb46188f7ee0630fec78c6f",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 62); g.run(\"render=function(){}\")… - BL-024 justices never candidates: eligible() false for four offices and hopefuls() excludes the justice; the 'no justice' branch is an assertion (err undefined), not a skip."
+  },
+  {
+   "key": "2ce498997dae92feb756f167f1c0039b3dd7fab02147bdd8934dcbbcb5d69618",
+   "body": "642f16658fb1b1d4897a98be9feb786d4cb1af908d4633d9fcd0a1a1768500c0",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const { Bot } = require(\"../tools/qa/play/bot\"), { STRATEGIES… - BL-028 House district survives save and load: asserts the scenario seated the player (G.off 4), then equality of G.me.dst before and after loadText(saveText())."
+  },
+  {
+   "key": "508e71ddf3da30a94972cf3aee17da0b01caef5b732d89e493af4f8b11b63f54",
+   "body": "5f81597e794367e1991ee0255e2cd1da424acfc66aad9acff0d99b1a79221b7b",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 63); g.run(\"render=function(){};l… - BL-029 building a story cast list does not change saved state: relationship values compared before and after; the memories use weight 3 so a decay or write would show."
+  },
+  {
+   "key": "893570070c41e3f04995f70ad5c5d23f00eacbaa59bc975b91f61637e76da78f",
+   "body": "3712e023b473ba150d7391a2d3fb278a0756669d4e032113d9c5c59782e14396",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const { Bot } = require(\"../tools/qa/play/bot\"), { STRATEGIES… - BL-028b seat record and delegation count survive load, and a second save is identical to the first."
+  },
+  {
+   "key": "4d6ed9f31cd2ad6925dd23a069a4ee0bf8702de101a8bdffb081b6d771178cf8",
+   "body": "8e8866588acc7d645513e6a284a5930e0579d8e8ef07d37973c1c8948d74fb34",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => bot.g.run(\"JSON.stringify((m=>({st:m.st,dist:m.dist,cls:m.cls}))… - local helper of a test in this file (reads state through the page; no assertion of its own)."
+  },
+  {
+   "key": "7db02062d20b19bd6335fe72de456f7b1d23e4939142a95847d063e40825e6a9",
+   "body": "17c84f8f62242779b23fcd36492295f573c1002f5770b06d04fe87cce364a33c",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => bot.g.run(\"members('USH').filter(m=>m.st==G.home).length\") - local helper of a test in this file (reads state through the page; no assertion of its own)."
+  },
+  {
+   "key": "f7db8ddbd9222d0c844d7349793d137e7f7f3d0e0f09f09ae20dc832b1009df3",
+   "body": "4090fa80da81d0126d44639104b2f6a61f25a00e2eb2ad7d22f477f92532aa9e",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 1); g.run(\"render=function(){}\");… - BL-032 bills that lose their sponsor leave the live calendar: asserts the bill was live first (was), then not live, archived, and dead."
+  },
+  {
+   "key": "5e129676b5de6f8f095977b023dcf73f0345695e6f9b244a933befcb41c282aa",
+   "body": "4c84bbbdbd2b0d3efa9aaa7c0a27d5dd6ad0d56e9814f4cdac327b24f5e5ce64",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306",
+    "f449e3d179b6d9d4027a703edd43b2ca6aa2d845"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 3); g.run(\"render=function(){}\");… - BL-031 a person who becomes President leaves their seat even when the winner is a copy: both the presidency and the absence of any seat are asserted."
+  },
+  {
+   "key": "f334c78f3914964f40e89ac5846be30e24d34a4715fdcefeb2886ebc06ee725a",
+   "body": "7fe7abc7758a1e860085de0ad9ea600621ff151f6f3949d23904be68943bae55",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 95); const r = JSON.parse(g.run(`… - BL-025 pruning: inactive laws referenced by open or queued proceedings survive, then are pruned once the proceedings close; two explicit lists compared."
+  },
+  {
+   "key": "3049c94757005c88f3102a658ec4a99ce25523b1c7c631f4795d1b20b68e4bd0",
+   "body": "70dfce5995f5d6f43e932bd96f71571099792991ed660be11e777a3f920dc99b",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5",
+    "a8fe6fb6d4711b7631fa4aed540e7308ab92f306"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 96); const r = JSON.parse(g.run(`… - BL-025 an appeal can restore a struck provision: law, item and block counts compared as one object."
+  },
+  {
+   "key": "542d7b5abbfb232fc33324271629f14201832215bedd79596c3364cbc91799fe",
+   "body": "2477b535b1c7571d6fc65d1c4da0aba6cf3afcd59c0b6307a3cc62a92d5beab2",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { for (const off of [0, 3, 4, 5]) { const g = newGame(\"OH\", \"D\",… - save round trip for four offices: seat record equal after load and a second save identical, per office."
+  },
+  {
+   "key": "b939d19fd3a4143ee34cd30c86d9986db81dda8515077ca377d6130e16b97f0c",
+   "body": "a38fa09bc34ba31bd1bc1d4728ab6a3272fe17cb8770d2bc7438dbcf46e51947",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.run(\"JSON.stringify(CHALL.flatMap(c=>members(c).filter(m=>m.P))… - local helper of a test in this file (reads state through the page; no assertion of its own)."
+  },
+  {
+   "key": "2d4ab22b2d9ca503b85377c3f6f0f4853c1c930a7f70589382cb74b811ed9f80",
+   "body": "eb5d57ec9533688bd6418b7bc8a3a8c784c776b9210b8aa78f8c44cac1ad85a5",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 3); g.run(\"render=function(){}\");… - no two live bills in one chamber carry identical provisions over 45 quarters; the duplicate list must be empty and the message names the first three."
+  },
+  {
+   "key": "0338b36175882062989881d45efbb6dfb5bf8585c6202839a9ae995072a78d6f",
+   "body": "744b1345fb7faa2ee211bd19325bbd199e44709ce4139a3e64c2f0cd6f9b439b",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => JSON.parse(g.run(`JSON.stringify((()=>{const S=b=>JSON.stringify… - local helper of a test in this file (reads state through the page; no assertion of its own)."
+  },
+  {
+   "key": "86db35b28a87b286652f1f4e0798c2bcb44bb9b0734d6b7f534eef81b278727e",
+   "body": "9cc7ca50704d1f4156307aa9f8f8a1de335a095545b53729c66bce7afed23c99",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"TX\", \"R\", 118); g.run(\"render=function(){}\"… - BL-026 election prompts: states before, after eight quarters and after regaining office are all asserted with their resolution texts."
+  },
+  {
+   "key": "f78468d0bdb746985ba16e104b557d84b6ef47dd029334953b2c7e6a20b05271",
+   "body": "5e5f2c2165d9eabfaaaaa08a91f081657d31d197e3e4cc78cf8bc3e376c203b7",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const { determinism } = require(\"../tools/qa/play/determinism\"… - determinism of a saved and loaded game over 12 quarters (no findings) and no undefined keys in a promoted record."
+  },
+  {
+   "key": "3245e5ff45d58fb989a9339a0383ac6d0216c9558a229c0bf51ba942f190c975",
+   "body": "549d5d540dd0ac4bf27625cc7f0aa6922a54f2f393acf25b9b17cd2d98ec6dad",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"VT\", \"D\", 161); g.run(\"render=function(){}\"… - nobody is both President and governor; another state's governor is not eligible; both installed offices asserted."
+  },
+  {
+   "key": "3593804b49852fd70d68f003254b4d3a0785464acc68c41c29b4bdf46d21172d",
+   "body": "5b5ec60832c77ce55d426b4f59d0d56f23d44bd04aa9fc404746ecf0f819a72d",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 97); g.run(\"render=function(){};l… - BL-031b two NPC bills amended into the same text are merged: before, after and the reason text asserted."
+  },
+  {
+   "key": "a4dc2f988a72cd67dd0126e62efa2924fb52a9d1fe6319e57186a77ca4176864",
+   "body": "02ee19fd61eae9ab19876eceb433ac2cc5c5605f7ee0ff3f52f54b49162c439b",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63",
+    "2ee2af333267396e0477697cabd6b394ee7172d5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 98); g.run(\"render=function(){};l… - BL-031b the player's own bill is never merged: both bills stay in committee."
+  },
+  {
+   "key": "f5c089847d01b2e015ae2de1f657d7df6d77657a50f919ca65c90f849777724d",
+   "body": "91d712ba214fc87319b61373940ed7c427a63be6186a4a234f5c942c5ca1bee2",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 99); g.run(\"render=function(){};l… - BL-033 reintroducing a failed bill: prompt closed, filed once, never again, identical twin refused with its reason, amended text accepted; ten assertions."
+  },
+  {
+   "key": "fc5b1f257af9601312b18ae50d00418918c05344667261a08f0b3038ff7d9319",
+   "body": "0009e4a354d413cec37cc0f9e52586cb824b67937d43f5d40e6d1ff776093efe",
+   "contextBlobs": [
+    "2b103767fac45b770ac5457376c969acc84b3c63"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 99); g.run(\"render=function(){};l… - BL-033 with no room in the schedule the prompt stays open and nothing is filed."
+  }
+ ]
+}

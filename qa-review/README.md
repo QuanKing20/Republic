@@ -45,6 +45,7 @@ A new export: run the `review-packets-export` workflow (push to the lane branch 
 | 024 | tests/qa-diag.test.js (134), read in full; "every check is exercised" now means every check has reported a finding on an injected defect (fire() records it; a deleted test is named), and the disp.tokens test has a healthy baseline | `build-batch-024.js` |
 | 025 | tests/qa-lab.test.js (61), read in full; both directions asserted in every test, dashboard port falls back, no tautology (weakest: calibrate(1).ms > 0) | `build-batch-025.js` |
 | 026 | tools/qa/publish.js (14), tools/qa/lab/shards.js (6), tools/qa/lab/save-store-browser.js (6); findings fixed in this batch: publish branch/remote guard, secret redaction, `stamp()` hash validation | `build-batch-026.js` |
+| 027 | tests/backlog.test.js (33) and tests/qa-advisor.test.js (37), read in full; two tests that could not fail (a BL-003 claim never asserted; a tautological advisor-agreement test) rebuilt with mutation checks, which exposed an advisor defect (vet() approved a declaration after the filing deadline) fixed in tools/qa/lab/advisor.js; one low finding open (BL-001 swallows strategy exceptions). Corrects batch 006, which read vet() and missed it | `build-batch-027.js` |
 
 ## Machine-readable inventory and severity
 ```bash

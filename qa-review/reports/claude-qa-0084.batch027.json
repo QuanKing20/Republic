@@ -1,0 +1,325 @@
+{
+ "packet": "claude-qa-0084",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "027",
+ "decisions": [
+  {
+   "key": "0d12b7df604da57625758a3e081bbb064973ead3b5adc5d572aef4ac994d9435",
+   "body": "053fc74c4a5d26ab5aa48e2e48e509899e1b3481d756f7933fb832f913777693",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function career(st, pt, sd, q) { const b = new Bot({ st, pt, sd, start… - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "025a40885999e576548feee0fbbfb7fdb38ec2242aa6ece145ccb86753cb0a2b",
+   "body": "5f1b7e14788ffd49cebad23f18af9c0206ac519c923887a6cd8e7e4eed47101c",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(over = {}) => ({ q: 20, off: 0, cap: 4, max: 4, cash: 5000, yr: 2032,… - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "0fab179e50ed1fd6558bdc3d90e01bc532e3d93bfabb9a732bfd4a75e092b4d0",
+   "body": "3a1d43088404959d914c1170311d1abb483450b3071b08d78308487bb2572f4b",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(over = {}) => ({ ok: true, why: \"\", legal: true, bar: \"\", items: [],… - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "03b7f85b19de7174f16adaaf3c7a132665077cf357665f7d19f836acb9377ff9",
+   "body": "1116a6c0f8458f9ab4bb402b40f8d47a8da7dc45327788bac502bcb1c38055b2",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = career(\"OH\", \"D\", 1, 14), before = b.g.run(\"JSON.str… - the advisor reads the game without changing it: whole saved state and the random stream are compared before and after."
+  },
+  {
+   "key": "79ec87beb0eca41ebc0f2984c9e535b714519e62f3b01b2a6ab6a88b8724b100",
+   "body": "5d17c1c3fabbe3f5beddf10125d0130d8a4e5d7687a0fced5374bf3e7fa28f02",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => b.g.run(e) - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "a849ed6d6e14f7ee08055d76a25ab2789fccf29e414b174bbe643f0e61fc294b",
+   "body": "0f4346b6ced6d56a4085d07e96975634b80dc5f8cfb191635eab581f6c29ad7e",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.kind === \"advance\" - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "e15e9711f40442d27c6013134b385f3b8dea9720dc77d8fe8bb1628c539a90da",
+   "body": "a5512ebee875928457259129244383ee05e95ced1c80c7903d109e9b7432aa22",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = career(\"OH\", \"D\", 1, 14), x = A.adviseWith(e => b.g.… - a changed game changes the advice: the advice object and its rendering both differ after eight ticks."
+  },
+  {
+   "key": "050309f45c235e4259c2e759cb01591c5d89478be93e82a39cef496c26d96292",
+   "body": "d17b635035a7a2bd85bec0c4755daf7fb72a55d2fa6c062ec4e2649bdb56032c",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const o = raw({ off: 0, rungs: { seat: rung({ ok: true }), ss:… - office states: held, wait, work, closed, closed, far asserted as one object, the blockers AGE and TERM_LIMIT, the wait in quarters, and a legal open office is ready and vettable."
+  },
+  {
+   "key": "f2b7f7423c0ce5a3455ba0894ce6b8b8d8a101beb8e17cd430dcd9e1b926ce46",
+   "body": "831008aeb779cd268f3d1e36ab1e3a0314f22c4bf4ebccba6617ef81036bd10a",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => [x.k, x.state] - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "24c97caf11a56e2cf53a6202a193f41b07c5d49c4a499945b9724ece04dbbec5",
+   "body": "d63e28b016d25f39b5a1e3d47aacfb9f06840974960c81341134c6ba1ad1f4dd",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.k === \"uss\" - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "7f946b5985141812d96f5347e6e5b6052041524471f19a0b5cc8218abbd39042",
+   "body": "0c7ded6cd86fa1554ce79d9fb17ccd942f69120c93b3e0be1c58cdf7052efe9c",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.k === \"gov\" - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "5d79d8e11086c83bb5cb5b4797d6acfd18249168b0bc07e456fb9787d542eabb",
+   "body": "3e0b69651b43d905527f6bf15a3feb02b7ae12d50fd57ade43cd2f886702a749",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.k === \"ss\" - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "0bac0cb3507cbfa992d14575cab62979e9ccb25dde74c5669b66896aab4de573",
+   "body": "747c953e496ecb21f80f34ed5a0ece00521c9bb1a820cd297918be8441f5f324",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.k === \"ush\" - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "3f876575d46248630f3324991dd7f6358d1bfb6cf3c9e0d22af464afa62cb9a2",
+   "body": "afbb723e9437d99b590ea4bf038aaeed8620324829d8a6f2a0409e203f0e5f0f",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const o = raw({ rungs: { seat: rung(), ss: rung({ ok: false, w… - vet refuses every blocked office with the game's reason and an alternative; an unknown office and an already running campaign are refused."
+  },
+  {
+   "key": "06416c8be5f09c355d5eec7c37c5ea3dcee85523918e646f1c5d5b8b508c7e83",
+   "body": "b3ef390d3bd8fa5f3dd1ac4f2214193cd108c600f7f1348c5d993b789d80f0ca",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => JSON.stringify(x) - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "4df466d28ddd0026a2aa90d8eb2162590645feca0e7490d88f911636ad8dd03c",
+   "body": "9bea3d499e4ba1f545d88d3d70a50cf5212d3faa6c2204ee24c4e633fb6908d3",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const inbox = [{ id: 1, k: \"con\", t: \"A resident asks you to a… - promise discipline: pledges and unkeepable vote promises are named and avoided, locked options are never recommended, a legislator may promise a vote; recommendations and vet results asserted."
+  },
+  {
+   "key": "25ea80ba80f9c4a23f3239a70b9c822a52f0d0396e73bfb92531f47072261e68",
+   "body": "fec71136491fe0afe666a70edbf5bd7178650c66b2414485f18341fa33a2a652",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => [i.id, i] - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "b075975db0a163ebd652cbb44e5cda3df447119ed5211aae169a335987270e49",
+   "body": "6b7b5bcc3bbc0a16c4e9374a0aebeca6d64e6287dbe6650ced89d278695eea6b",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "e06fc31a77a16ba85bc43f1831c150fe2878ebd41eca46f0295657d01390fe24",
+   "body": "12cd934bf5ca61d225fa1572efb55a788fd780c37dd23f0dbdc35c8b26282b65",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const h = new A.History(2), o = raw({ cap: 2, camp: { k: \"gov\"… - ineffective repeats are flagged after two unchanged tries and cleared by a change; the render text names the skip."
+  },
+  {
+   "key": "b2ad971c0527830f5f8debab4b4047f9dff36bb2693100027c364eebfb2fc655",
+   "body": "8e60602ba6eb3ee19ac336e6df5a999ce98c96bff6afd66ddbfcb20018c30fd0",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.kind === \"fund\" - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "3f836477a9808c03bdc08e34ea722421524564184ccba4aed5f540ce7a30cff9",
+   "body": "b2386e13288e7ab069f35fd42a14673c83c0d5fa318fea2a6f73d6ee44d240b6",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => { let checked = 0, approved = 0, closedSeen = 0; for (const [st,… - 'agreement with the game': the test ended with assert.ok(closedSeen > 0 || approved >= 0), which cannot fail, and over its three scripted careers (252 checks) the advisor approved 0 declarations and reported 0 offices closed, so neither guarded assertion ever ran: the claim 'the advisor never approves a declaration the game refuses' was untested. Measured: 48 of the 252 were allowed by the game and all 252 vetoed. Replaced by two tests that must produce evidence: guided citizen careers (3 x 40 quarters, 7 approvals measured, at least 3 required, none refused by the game) and a 22-year-old career (44 closed offices measured, at least 20 required, none allowed by the game). The first one found a real defect: vet() approved a declaration after this year's filing deadline (5 times in 3 careers) while setRun refuses it with 'The filing deadline for this year's election has passed'. Fixed in tools/qa/lab/advisor.js (late()), with a direct test of open window, closed window, a sitting member's own seat and a citizen. Both new tests and the vet test fail on the previous advisor.js.",
+   "severity": "high",
+   "status": "fixed",
+   "nextAction": "None: repaired in this branch. Note: batch 006 read vet() in full and did not notice that the filing window was not checked."
+  },
+  {
+   "key": "98ea0e3858d5c20016b07fd2de4e1c430440509114446c622493f9484578d153",
+   "body": "e8643a7acafa84d83e30c89ae79c5f0a4bb55880ceab0b82cbde50583a523461",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.k === k - selector inside the replaced agreement test (office lookup by key)."
+  },
+  {
+   "key": "33b0879eeb7d2f4b334217ae0d14c5def9f5a23cc345aa093a9414de60c6c3dd",
+   "body": "31c28d73fb911068898c35c5481a1f7a89bea32c6f5bbaeec58532e76d822e0a",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = career(\"OH\", \"D\", 1, 20), a = A.adviseWith(e => b.g.… - render stays short enough for a vision prompt (under 1800 characters), names the quarter and 'Useful now'."
+  },
+  {
+   "key": "e3c48af6f81e46ef993846f17bbdbc72d95825d0f0ecfb919cc61c27cd202734",
+   "body": "a1c9623e65238cf7c4634a8efb22fc04e86920b30bd41f600116d1f6dd9d859b",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function citizen(st, pt, sd) { return new Bot({ st, pt, sd, start: \"ci… - fixture builder or small selector used by the tests in this file; no assertion of its own."
+  },
+  {
+   "key": "b0101a111b646ad6415dbde761e9bb3dd1b03509f062ee218005d8dba5a33edb",
+   "body": "1c2682b486ab9f2a7cdb0716d04269bb1cae8626022a77fbbdf0db0f13a9e1b6",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = citizen(\"OH\", \"R\", 314); for (let i = 0; i < 6; i++)… - a private citizen's requirements, filing window and story choices: unmet requirement fractions, lever mapping, filing steps, usable control matchers, open decisions first."
+  },
+  {
+   "key": "097c1d401eb3da0abb08044ba9f93ce5057b7038b36ebc9820c10706f0443bed",
+   "body": "ac96248a767642d93595ecf3130c3d65badd96409556e5c4c4c448c5786ef248",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.lever === \"funds\" && /Raise money/.test(r.how.ui) - predicate or matcher used inside the citizen test."
+  },
+  {
+   "key": "530e66e9897d41acbc7f7607347b3c794be5b553c042b338181b31eaa7b386de",
+   "body": "7a412d7e06c529f7060873df5831f0a2bc25bf793ed8f9399338bd27d2b90589",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.fr >= 0 && r.fr < 1 - predicate or matcher used inside the citizen test."
+  },
+  {
+   "key": "a0f50edce729d0b8bf3880f88742d37fc3d8a708c95d4fb599e33ff07ab1591a",
+   "body": "1f052f95ac4ed972993ef8174b07236eeef6d9917f7dc100fe4be250fa847988",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.lever === \"allies\" - predicate or matcher used inside the citizen test."
+  },
+  {
+   "key": "d4fd2a2f5b0b86babe497f353772295ba5e18a476e5a8954f0066043920f0e62",
+   "body": "b9e97c4dc1627b4ef8266d4977e18e2567d7b78935feb39c13ced4e58a424f99",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => new RegExp(x.match) - predicate or matcher used inside the citizen test."
+  },
+  {
+   "key": "5dbf7be9d5b2177962a0df9a967845d33f6941352320cc3ff56c79d7fde38509",
+   "body": "b6865508af1686a749bbb3128ee8b0b54199b47dd89e2b019f0ca21fa37ea4d8",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => i.kind === \"sx\" - predicate or matcher used inside the citizen test."
+  },
+  {
+   "key": "9ea4be96f30b21171270a18061db2d5b9e5e6099a929202c9fdfb8a3defbd1cb",
+   "body": "9cfc578639aa761a5754198ca29fd4025440a8cf0769e6d40dc499e9da06e61a",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const rungs = { seat: rung({ v: 0.5, vi: [{ t: \"Name recogniti… - a viable but unfinished run may be declared with a warning and a long shot may not."
+  },
+  {
+   "key": "22d7812de93638ac9952b99d0bbe153d60389cb6240ac9b301ef7a40cf579d11",
+   "body": "026564842cff333d0f1ded6eb9685dc5fbdbbc8542f4b9fd2d9b9ae5f426c3f5",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const guided = citizen(\"OH\", \"R\", 314), idle = citizen(\"OH\", \"… - following the recommendations is actionable: the guided citizen holds a seat by quarter 24 and the idle one does not; no vetoes and no exceptions."
+  },
+  {
+   "key": "a294e945f5dadeba2ec49a3088a80ff1db408591d39af4fc502d6740499e043c",
+   "body": "bba71e6ec1f6224de43835662e09d39d059013504cb13b5dcfc7f2d8e90e8943",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const refs = require(\"../tools/qa/lab/hybrid-refs.json\"), i =… - stored reference careers are current: re-measures one career and compares the first-office quarter, and requires idle citizens never reach office."
+  },
+  {
+   "key": "8ce505b520bb0e8ac793d9d29c50a7a2548287f7f35e4e65c5aba857438e49bd",
+   "body": "60eb7a368ae534722f751294948fe4fbfe0c22415cf37468b940b61da7f478c0",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x != null - predicate (non-null) in the reference-career check."
+  },
+  {
+   "key": "d562aa86d9c9fc53ae3c89638888c9e7dac1ca881d8dfb60d0e144b8f313fe7a",
+   "body": "b9132c190ec9a482e3f2f6400009fbaecde1d78cb7143d7661e86efac9ee151a",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const rep = { schema: 1, revision: \"abcdef1234\", model: \"m\", s… - scorecard separates autonomous decisions, assistance, outcome, coverage and visual defects; numbers asserted exactly."
+  }
+ ]
+}
