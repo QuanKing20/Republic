@@ -169,3 +169,13 @@ test("a review by the current owner never counts, even if it was recorded before
   const G = require("../tools/coordination/gates"); const t = rec("AA-001", { owner: "dev-c", revision: A, reviews: [{ reviewer: "dev-c", verdict: "approve", revision: A, at: at(1) }, { reviewer: "dev-d", verdict: "approve", revision: A, at: at(1) }] });
   assert.deepEqual(G.approvals(t).approve, ["dev-d"]);
 });
+
+test("checks sharing a long name prefix keep distinct evidence event identities", () => {
+  const r = toTesting(make("AA-001"), "AA-001");
+  const shared="desktop compatibility checks on Windows ";
+  for (const [runId,suffix] of [["1","and Chromium"],["2","and Edge"]]) {
+    r.addEvidence("AA-001", {kind:"browser",result:"pass",revision:A,check:shared+suffix,runId}, "dev-a", at(5));
+  }
+  const restored=Registry.parse(r.text());
+  assert.equal(restored.task("AA-001").evidence.filter(e=>e.kind==="browser").length, 2);
+});

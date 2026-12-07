@@ -7,7 +7,7 @@
 #  - `workflows:` holds the real `name:` of existing workflows (the test compares them with .github/workflows/*.yml). A wrong name never fires and fails silently.
 #  - Every action is pinned to a full commit SHA, the same ones the repository's other workflows already use.
 #  - No credential in a URL or on a command line. The token reaches git only through its environment (REPUBLIC_COORD_TOKEN -> http.extraheader for github.com only).
-#  - Permissions start at none; each job asks for the least it needs. The recording job is the only one that can write contents (one non-forced push to coordination/registry).
+#  - Permissions start at none; each job asks for the least it needs. Both jobs write only the coordination registry. The notification job reserves and confirms delivery.
 #  - No concurrency group on the recording job. GitHub keeps at most one pending run per group and is documented (to be verified; docs.github.com was not reachable
 #    when this was written) to replace an older pending run, which would silently drop events. Instead every run ends with `reconcile`, which re-reads GitHub for every open
 #    task, so a missed or cancelled delivery is repaired by the next run. Concurrent writers are safe because the registry push is a compare-and-swap with retry.

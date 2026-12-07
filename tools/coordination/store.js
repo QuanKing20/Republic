@@ -94,12 +94,12 @@ class GitStore {
   }
   write(text, expected, message, at) { return this._locked(() => this._write(text, expected, message, at)); }
   _write(text, expected, message, at) {
-    this._ensure(); if (!expected) fail("NO_STORE", "write needs the version that was read"); const c = this._commit(text, expected, message, at);
+    this._ensure(); if (!expected) fail("NO_STORE", "write needs the version that was read"); Registry.parse(text); const c = this._commit(text, expected, message, at);
     this._run(["push", "-q", this.remote, `${c}:refs/heads/${this.branch}`]); try { this._run(["update-ref", this.ref, c]); } catch (e) { } return { version: c };
   }
   /** One-time creation of the branch. Refuses if it exists (the push is not a force). */
   init(text, message) { return this._locked(() => this._init(text, message)); }
-  _init(text, message) { this._ensure(); if (this._run(["ls-remote", "--heads", this.remote, `refs/heads/${this.branch}`])) fail("STORE_EXISTS", `branch ${this.branch} already exists; nothing was changed`); const c = this._commit(text, null, message || "initialise coordination registry"); try { this._run(["push", "-q", this.remote, `${c}:refs/heads/${this.branch}`]); } catch (e) { if (e.code === "REV_CONFLICT") fail("STORE_EXISTS", `branch ${this.branch} already exists; nothing was changed`); throw e; } return { version: c }; }
+  _init(text, message) { this._ensure(); if (this._run(["ls-remote", "--heads", this.remote, `refs/heads/${this.branch}`])) fail("STORE_EXISTS", `branch ${this.branch} already exists; nothing was changed`); Registry.parse(text); const c = this._commit(text, null, message || "initialise coordination registry"); try { this._run(["push", "-q", this.remote, `${c}:refs/heads/${this.branch}`]); } catch (e) { if (e.code === "REV_CONFLICT") fail("STORE_EXISTS", `branch ${this.branch} already exists; nothing was changed`); throw e; } return { version: c }; }
 }
 
 /** Read, apply `fn` to the fresh registry, write back. If another writer got in first the change is re-applied to the NEW state (so a lost race becomes a normal refusal such as LEASE_HELD). */

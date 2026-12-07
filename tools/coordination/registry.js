@@ -3,7 +3,7 @@
 // leaves the registry byte-identical; every accepted one appends an event and bumps `rev`. Time is always passed in (never read), so runs are reproducible.
 //   Ownership is a lease, not a fact: an expired lease is reported and noticed, never silently reassigned (takeover needs an expired lease, a grace period and
 //   a notice that went out first), because an unresponsive developer is not an absent one.
-const fs = require("node:fs"), path = require("node:path");
+const fs = require("node:fs"), path = require("node:path"), { createHash } = require("node:crypto");
 const S = require("./schema"), G = require("./gates"), I = require("./integrity"), { filesOverlap } = require("./graph");
 const HOUR = 3600e3, DEFAULTS = { requireAuthority: true, signalGapMs: 5 * 60e3, leaseMs: 24 * HOUR, graceMs: 48 * HOUR, noticeMs: 24 * HOUR, wip: 3, maxEvents: 5000, clockSkewMs: 5 * 60e3, deliveryTtlMs: 10 * 60e3, maxDeliveries: 500 };
 class CoordError extends Error { constructor(code, message, details) { super(message); this.name = "CoordError"; this.code = code; this.details = details || null; } }
@@ -144,9 +144,10 @@ class Registry {
     const t = this.task(id), n = ms(now); const e = { kind: ev.kind, result: ev.result, revision: ev.revision, check: ev.check ? String(ev.check).slice(0, 120) : undefined, url: ev.url ? String(ev.url).slice(0, 300) : undefined, runId: ev.runId != null ? String(ev.runId).slice(0, 40) : undefined, at: iso(ev.at || n), by: actor || undefined };
     if (!S.EVIDENCE_KINDS.includes(e.kind) || !S.RESULTS.includes(e.result) || !S.SHA_RE.test(String(e.revision))) fail("BAD_EVIDENCE", "evidence needs a known kind, result and 40-character revision");
     const kf = x => [x.kind, x.revision, x.check || "", x.runId || x.url || "", x.result].join("|"), key = kf(e);
-    if (t.evidence.some(x => kf(x) === key)) return { duplicate: true, stale: false };
+    const eventId = this._eid("evidence", id, n, createHash("sha256").update(key).digest("hex"));
+    if (t.evidence.some(x => kf(x) === key) || this.seen(eventId)) return { duplicate: true, stale: false };
     t.evidence.push(e); if (t.evidence.length > 60) t.evidence.splice(0, t.evidence.length - 60);
-    const stale = !!t.revision && e.revision !== t.revision; this._emit(this._eid("evidence", id, n, key.slice(0, 60)), stale ? "evidence-stale" : "evidence", id, actor, n, { kind: e.kind, result: e.result, revision: e.revision.slice(0, 12) });
+    const stale = !!t.revision && e.revision !== t.revision; this._emit(eventId, stale ? "evidence-stale" : "evidence", id, actor, n, { kind: e.kind, result: e.result, revision: e.revision.slice(0, 12) });
     return { duplicate: false, stale };
   }
   addReview(id, rv, now) {
