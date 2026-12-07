@@ -44,12 +44,15 @@ fs.mkdirSync(out,{recursive:true});
     // A keyboard-reachable choice may naturally be below the fold in short/zoomed viewports.
     // Exercise real browser focus and a non-forced Playwright actionability check.
     await button.focus();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Tab");
     const focused=await measure();
-    await button.click({trial:true,timeout:5000});
+    let trialError=null;
+    try { await button.click({trial:true,timeout:5000}); } catch(e) { trialError=String(e.message).split("\n")[0]; }
     const actionable=await measure();
     const mustFit=scale===100&&w>=1440;
-    const pass=(!mustFit||(initial.full&&initial.hit))&&actionable.full&&actionable.hit&&focused.focused;
-    rows.push({width:w,height:h,scale,mustFit,initial,focused,actionable,pass});
+    const pass=(!mustFit||(initial.full&&initial.hit))&&!trialError&&actionable.full&&actionable.hit&&focused.focused&&focused.full&&focused.hit;
+    rows.push({width:w,height:h,scale,mustFit,initial,focused,actionable,trialError,pass});
    } finally {await page.close();}
   }
  }
