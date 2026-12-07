@@ -23,9 +23,11 @@ const kindOf = (name, map) => { for (const [k, re] of (map || KIND_MAP)) if (re.
 const compileMap = m => (Array.isArray(m) ? m.map(x => [x.kind, new RegExp(x.match, "i")]) : null);
 const RESULT = { success: "pass", failure: "fail", timed_out: "fail", cancelled: "skipped", skipped: "skipped", neutral: "skipped", action_required: "pending", stale: "skipped", startup_failure: "fail" };
 /** check-runs payload -> evidence entries for the exact `sha` only. A run for any other commit is dropped here, so it cannot even be stored against this revision. */
-function parseChecks(payload, sha, map) {
+function parseChecks(payload, sha, map, repo) {
   const out = [], seen = new Set(); for (const r of (payload && payload.check_runs) || []) {
-    if (!r || r.head_sha !== sha) continue; const kind = kindOf(String(r.name || ""), map); if (!kind) continue;
+    if (!r || r.head_sha !== sha) continue;
+    if (repo && (!["github-actions", "github-advanced-security"].includes(r.app?.slug) ||
+        !String(r.html_url || "").toLowerCase().startsWith("https://github.com/" + repo.toLowerCase() + "/"))) continue; const kind = kindOf(String(r.name || ""), map); if (!kind) continue;
     const result = r.status !== "completed" ? "pending" : (RESULT[r.conclusion] || "pending"); const k = kind + "|" + r.id; if (seen.has(k)) continue; seen.add(k);
     out.push({ kind, result, revision: sha, runId: String(r.id), url: r.html_url || undefined, at: r.completed_at || r.started_at || undefined, check: String(r.name).slice(0, 120) });
   } return out;

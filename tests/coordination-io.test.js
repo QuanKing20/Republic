@@ -70,7 +70,8 @@ test("the Actions template names real workflows, pins every action, keeps creden
   assert.doesNotMatch(code, /:\/\/[^\s/@]+@|x-access-token|--token|-H\s+["']?Authorization/i, "no credential in a URL, argument or header");
   assert.match(code, /^permissions: \{\}$/m, "no permission by default"); const jobs = code.split(/^jobs:/m)[1].split(/^  (?=[a-z]+:\s*$)/m).filter(x => /permissions:/.test(x));
   assert.equal(jobs.length, 2); const perms = j => [...j.match(/permissions:\n((?:\s{6}[a-z-]+: (?:read|write)[^\n]*\n)+)/)[1].matchAll(/([a-z-]+): (read|write)/g)].map(m => m[1] + ":" + m[2]).sort();
-  assert.deepEqual(perms(jobs[0]), ["checks:read", "contents:write", "issues:read", "pull-requests:read"]); assert.deepEqual(perms(jobs[1]), ["contents:read", "issues:write"], "the notifying job cannot write contents");
+  assert.deepEqual(perms(jobs[0]), ["checks:read", "contents:write", "issues:read", "pull-requests:read"]); assert.deepEqual(perms(jobs[1]), ["contents:write", "issues:write"], "the notifying job must claim a delivery in the registry");
+  assert.match(code, /head_repository\.full_name == github\.repository/); assert.match(code,/needs\.record\.result == 'success'/);
   assert.doesNotMatch(code, /pull_request_target|pull_request:|github\.event\.pull_request|head\.ref|head\.sha|auto_merge|pulls\/\d+\/merge|--force|gh pr /i); assert.doesNotMatch(code, /^\s+run:.*\$\{\{/m, "no expression is interpolated into a script");
   assert.deepEqual([...new Set(code.match(/secrets\.[A-Z_]+/g))], ["secrets.GITHUB_TOKEN"], "no secret other than the job token");
   assert.doesNotMatch(code, /^\s*concurrency:/m, "no concurrency group on the recording job: a replaced pending run would drop events"); assert.match(code, /cli\.js reconcile --online/, "every run ends by reconciling"); assert.match(code, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/); assert.match(code, /persist-credentials: false/);

@@ -4,6 +4,12 @@ Republic is built by several contributors who never share a conversation: the ow
 Claude Code sessions, and ChatGPT. This file is how they avoid duplicating or undoing each other's work. Read it at the start of every session and update
 it at the end.
 
+## Shared Windows pilot
+
+The public advisory registry on `coordination/registry` carries task IDs, exact revisions, acceptance criteria and pointers to the in-repository documents and ledgers. Open the existing QA dashboard with `REPUBLIC_COORD_STORE=git:https://github.com/QuanKing20/Republic.git#coordination/registry`. Its Coordination panel refreshes the public report while the dashboard is open and labels older reports as stale. From the coordination checkout, run `node tools/coordination/cli.js brief INT-145` with the same store to retrieve the pinned handoff for that task. Use the canonical document links and GitHub ledgers for supporting material. Keep private prompts, personal documents, and credentials out of the registry.
+
+The hosted write workflow and Claude session hooks remain optional pending a separate rollout. The registry provides advisory evidence under the [solo-development policy](https://github.com/QuanKing20/Republic/issues/63#issuecomment-7492543855). Release authorization remains with the owner.
+
 ## Roles
 | Who | Does | Does not |
 | --- | --- | --- |

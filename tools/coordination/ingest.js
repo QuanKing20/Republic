@@ -6,8 +6,10 @@ const G = require("./gates"), Gh = require("./github"), { branchOwner } = requir
 const OPEN = new Set(["claimed", "active", "testing", "review-ready", "integration-ready", "blocked"]);
 const SHA = /^[0-9a-f]{40}$/;
 /** `<!-- coord: review dev=dev-c verdict=approve rev=<40 hex> -->` in a comment. Identity inside a marker is self-asserted (the team shares one GitHub account), exactly like `--as`. */
-function parseMarkers(comments) {
-  const out = []; for (const c of Array.isArray(comments) ? comments : []) for (const m of String((c && c.body) || "").matchAll(/<!--\s*coord:\s*review\s+([^>]*?)-->/g)) {
+function parseMarkers(comments, trustedLogin) {
+  if (!trustedLogin) return [];
+  const trusted = (Array.isArray(comments) ? comments : []).filter(c => c?.author_association === "OWNER" && c.user?.login?.toLowerCase() === trustedLogin.toLowerCase());
+  const out = []; for (const c of trusted) for (const m of String((c && c.body) || "").matchAll(/<!--\s*coord:\s*review\s+([^>]*?)-->/g)) {
     const kv = Object.fromEntries(m[1].trim().split(/\s+/).map(x => x.split("=")).filter(x => x.length === 2));
     if (/^[a-z][a-z0-9_-]{1,23}$/.test(kv.dev || "") && ["approve", "changes", "comment"].includes(kv.verdict) && SHA.test(kv.rev || "")) out.push({ reviewer: kv.dev, verdict: kv.verdict, revision: kv.rev, at: c.created_at, url: c.html_url });
   } return out;
@@ -17,10 +19,10 @@ function syncTask(reg, t, ctx) {
   const guard = f => { try { f(); } catch (e) { if (e.code === "BUDGET") throw e; out.errors.push(String(e.code || e.message).slice(0, 80)); } };
   if (t.branch) guard(() => { const tip = (get(Gh.API.commits(ctx.repo, t.branch)) || [])[0]; if (!tip || !SHA.test(tip.sha || "")) return; out.head = tip.sha; reg.noteHead(t.id, tip.sha, ctx.now); out.drift = !!t.revision && t.revision !== tip.sha;
     const dev = branchOwner(reg, t.branch) || t.owner, when = Date.parse(tip.commit && tip.commit.committer && tip.commit.committer.date); if (dev && Number.isFinite(when) && when <= Date.parse(ctx.now) + 300e3) reg.signal(dev, "working", new Date(when).toISOString(), "push"); });
-  if (t.revision) guard(() => { for (const e of Gh.parseChecks(get(Gh.API.checks(ctx.repo, t.revision)), t.revision, ctx.map)) { const r = reg.addEvidence(t.id, e, "github", ctx.now); if (!r.duplicate) out.evidence++; } });
+  if (t.revision) guard(() => { for (const e of Gh.parseChecks(get(Gh.API.checks(ctx.repo, t.revision)), t.revision, ctx.map, ctx.repo)) { const r = reg.addEvidence(t.id, e, "github", ctx.now); if (!r.duplicate) out.evidence++; } });
   if (t.pr && t.revision) {
     guard(() => { for (const rv of Gh.parseReviews(get(Gh.API.reviews(ctx.repo, t.pr)), t.revision, ctx.logins || {})) { try { if (!reg.addReview(t.id, rv, ctx.now).duplicate) out.reviews++; } catch (e) { if (e instanceof CoordError) out.refused.push(`${rv.reviewer}: ${e.code}`); else throw e; } } });
-    guard(() => { for (const rv of parseMarkers(get(Gh.API.comments(ctx.repo, t.pr)))) { try { if (!reg.addReview(t.id, rv, ctx.now).duplicate) out.reviews++; } catch (e) { if (e instanceof CoordError) out.refused.push(`${rv.reviewer}: ${e.code}`); else throw e; } } });
+    guard(() => { for (const rv of parseMarkers(get(Gh.API.comments(ctx.repo, t.pr)), ctx.repo.split("/")[0])) { try { if (!reg.addReview(t.id, rv, ctx.now).duplicate) out.reviews++; } catch (e) { if (e instanceof CoordError) out.refused.push(`${rv.reviewer}: ${e.code}`); else throw e; } } });
   }
   return out;
 }

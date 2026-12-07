@@ -29,4 +29,16 @@ function read(o = {}) {
   r.release = { noRecordedBlockers: trust === "fresh" ? r.release.noRecordedBlockers : false, authorizes: false, advisory: true, assurance: "self-asserted", blockers: trust === "fresh" ? r.release.blockers || [] : [{ task: "(report)", why: message }, ...(r.release.blockers || [])].slice(0, 20) };
   return out(trust, reason, message, { ageSec, expired, report: r });
 }
-module.exports = { read, DEFAULT, LABEL };
+const PILOT = "git:https://github.com/QuanKing20/Republic.git#coordination/registry";
+let refreshStarted = -Infinity, refreshing;
+function refresh() {
+  if (process.env.REPUBLIC_COORD_STORE !== PILOT || process.env.REPUBLIC_COORD_REPORT ||
+      refreshing || Date.now() - refreshStarted < 60_000) return refreshing;
+  refreshStarted = Date.now();
+  refreshing = new Promise(resolve => {
+    require("node:child_process").execFile(process.execPath, [path.join(__dirname, "cli.js"), "report", "--out=" + DEFAULT],
+      { cwd: ROOT, timeout: 30_000, windowsHide: true }, () => resolve());
+  }).finally(() => { refreshing = null; });
+  return refreshing;
+}
+module.exports = { read, refresh, DEFAULT, LABEL, PILOT };

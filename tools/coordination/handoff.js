@@ -39,4 +39,15 @@ function check(n) {
   if (!/^republic\.coordination\.notice\/1$/.test(n.schema) || !n.key || !n.task) p.push("missing schema, key or task");
   return p;
 }
-module.exports = { sanitize, build, render, check, dedupeKey, FOOT };
+
+/** Public handoff metadata and revision-pinned document pointers, without transferring file contents. */
+function brief(task, authority) {
+  const project = "https://github.com/QuanKing20/Republic";
+  const docs = task.revision ? task.files.filter(file => /^docs\/[A-Za-z0-9_/-]+\.md$/.test(file))
+    .map(file => project + "/blob/" + task.revision + "/" + file) : [];
+  return { task: task.id, title: sanitize(task.title, 160), owner: task.owner, status: task.status,
+    revision: task.revision, criteria: task.acceptance.map(value => sanitize(value, 300)),
+    sources: [...(task.pr ? [project + "/pull/" + task.pr] : []), ...docs, project + "/issues/63", project + "/issues/65"],
+    source: authority.kind, advisory: true, authorizes: false };
+}
+module.exports = { sanitize, build, render, check, dedupeKey, FOOT, brief };

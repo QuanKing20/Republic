@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, ".."), tmp = () => fs.mkdtempSync(path.join(os
 
 /** a GitHub that honours If-None-Match, so caching behaviour is real */
 function fakeGh(routes) { const calls = []; const f = (p, o = {}) => { calls.push(p); const b = typeof routes[p] === "function" ? routes[p]() : routes[p]; if (b === undefined) return { status: 404 }; const tag = 'W/"' + require("node:crypto").createHash("sha1").update(JSON.stringify(b)).digest("hex").slice(0, 8) + '"'; return o.etag === tag ? { status: 304 } : { status: 200, etag: tag, body: b }; }; f.calls = calls; return f; }
-const run = (id, name, sha, status, conclusion, h0, h1) => ({ id, name, head_sha: sha, status, conclusion, html_url: "https://example.invalid/run/" + id, started_at: at(h0), completed_at: status === "completed" ? at(h1) : null });
+const run = (id, name, sha, status, conclusion, h0, h1) => ({ id, name, head_sha: sha, status, conclusion, app: {slug:"github-actions"}, html_url: "https://github.com/" + REPO + "/actions/runs/" + id, started_at: at(h0), completed_at: status === "completed" ? at(h1) : null });
 const SHARDS = [1, 2, 3, 4].map(i => `Regression shard ${i}/4`);
 function testingTask(extra = {}) { const r = make(rec("AA-001", { branch: "claude/x", pr: 7, files: ["src/a.js"], ...extra })); ready(r, "AA-001"); r.claim("AA-001", "dev-a", at(0)); r.transition("AA-001", "active", "dev-a", at(0)); r.setRevision("AA-001", A, "dev-a", at(0)); r.complete("AA-001", "dev-a", at(0)); return r; }
 const sync = (r, gh, cache, o = {}) => Ing.syncAll(r, { repo: REPO, fetcher: gh, cache, now: at(10), ...o });
@@ -43,8 +43,8 @@ test("a push to a task branch is a working signal for the branch's owner; a futu
 
 test("reviews come from PR reviews (when logins differ) or from coordination markers; self, wrong-commit and unregistered reviews are refused with a reason", () => {
   const r = toTesting(make(rec("AA-001", { branch: "claude/x", pr: 7 })), "AA-001"); r.transition("AA-001", "review-ready", "dev-a", at(2));
-  const mark = (dev, verdict, rev) => `looks fine <!-- coord: review dev=${dev} verdict=${verdict} rev=${rev} -->`, c = (b, i) => ({ body: b, created_at: at(3 + i), html_url: "https://example.invalid/c" + i });
-  const routes = { [Gh.API.comments(REPO, 7)]: [c(mark("dev-c", "approve", A), 0), c(mark("dev-a", "approve", A), 1), c(mark("dev-d", "approve", B), 2), c(mark("nobody", "approve", A), 3), c("<!-- coord: review dev=dev-c verdict=bogus rev=" + A + " -->", 4), c("plain comment", 5)], [Gh.API.reviews(REPO, 7)]: [{ state: "APPROVED", commit_id: A, user: { login: "rev-d" }, submitted_at: at(5) }] };
+  const mark = (dev, verdict, rev) => `looks fine <!-- coord: review dev=${dev} verdict=${verdict} rev=${rev} -->`, c = (b, i) => ({ body: b, user: {login: i===6 ? "unrelated-visitor" : REPO.split("/")[0]}, author_association: i===6 ? "NONE" : "OWNER", created_at: at(3 + i), html_url: "https://example.invalid/c" + i });
+  const routes = { [Gh.API.comments(REPO, 7)]: [c(mark("dev-c", "approve", A), 0), c(mark("dev-a", "approve", A), 1), c(mark("dev-d", "approve", B), 2), c(mark("nobody", "approve", A), 3), c("<!-- coord: review dev=dev-c verdict=bogus rev=" + A + " -->", 4), c("plain comment", 5), c(mark("dev-d", "changes", A), 6)], [Gh.API.reviews(REPO, 7)]: [{ state: "APPROVED", commit_id: A, user: { login: "rev-d" }, submitted_at: at(5) }] };
   const s = sync(r, fakeGh(routes), new Gh.Cache(), { logins: { "rev-d": "dev-d" } }); assert.equal(s.reviews, 2); assert.deepEqual(G.approvals(r.task("AA-001")).approve, ["dev-c", "dev-d"]);
   assert.deepEqual(s.refused.sort(), ["AA-001: dev-a: SELF_REVIEW", "AA-001: dev-d: REVISION_MISMATCH", "AA-001: nobody: NO_DEVELOPER"].sort());
   assert.equal(sync(r, fakeGh(routes), new Gh.Cache(), { logins: { "rev-d": "dev-d" } }).reviews, 0, "running again changes nothing");
@@ -108,7 +108,7 @@ test("a flood of blockers becomes capped digests: nothing is dropped, nothing is
 });
 
 test("the real poster uses an argument array, sends the body on stdin and reads only the last page of comments", () => {
-  const calls = []; const p = Nt.ghPoster("o/r", 65, (args, input) => { calls.push([args, input]); return args[1] === "o/r" || /issues\/65$/.test(args[args.length - 1]) ? JSON.stringify({ comments: 230 }) : JSON.stringify([{ body: "x <!-- coord:k|1 -->" }]); });
+  const calls = []; const p = Nt.ghPoster("o/r", 65, (args, input) => { calls.push([args, input]); return args[1] === "o/r" || /issues\/65$/.test(args[args.length - 1]) ? JSON.stringify({ comments: 230 }) : JSON.stringify([{ body: "x <!-- coord:k|1 -->", user: {login:"github-actions[bot]"} }]); });
   assert.deepEqual(p.list(), ["x <!-- coord:k|1 -->"]); assert.match(calls[1][0][1], /issues\/65\/comments\?per_page=100&page=3$/); p.post("hello");
   const post = calls[calls.length - 1]; assert.deepEqual(post[0], ["api", "--method", "POST", "repos/o/r/issues/65/comments", "--input", "-"]); assert.deepEqual(JSON.parse(post[1]), { body: "hello" });
 });
@@ -315,4 +315,15 @@ test("hooks: only an absolute handler path is accepted, registry text reaches th
   assert.equal(JSON.stringify(q.task("AA-002").lease), leaseBefore, "the lease is not extended by a spool line"); assert.equal(q.task("AA-002").status, "claimed"); assert.equal(q.task("AA-002").evidence.length, 0);
   assert.equal(q.sweep(at(2)).length, 1, "the lease expires on its own schedule"); assert.equal(q.leaseState(q.task("AA-002"), at(2)), "expired", "the lease still expires on its own schedule");
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("a shared handoff returns revision-pinned public documents and advisory criteria", () => {
+  const b = require("../tools/coordination/handoff").brief({
+    id: "AA-001", title: "Verify Windows", owner: null, status: "ready", revision: A, pr: 145,
+    acceptance: ["Report the exact result"], files: ["docs/VISUAL-QA.md", "src/sim.js", "docs/private*"]
+  }, {kind: "remote"});
+  assert.equal(b.authorizes, false);
+  assert.ok(b.sources.includes("https://github.com/QuanKing20/Republic/blob/" + A + "/docs/VISUAL-QA.md"));
+  assert.ok(b.sources.every(u=>u.startsWith("https://github.com/QuanKing20/Republic/")));
+  assert.ok(!JSON.stringify(b).includes("src/sim.js"));
 });

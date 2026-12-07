@@ -22,11 +22,19 @@ on:
 permissions: {}
 env:
   REPUBLIC_COORD_STORE: git:https://github.com/${{ github.repository }}.git#coordination/registry
-  REPUBLIC_COORD_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   REPO: ${{ github.repository }}
 jobs:
   record:
+    if: >-
+      github.repository == 'QuanKing20/Republic' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.head_branch == 'main' ||
+      startsWith(github.event.workflow_run.head_branch, 'chatgpt/') ||
+      startsWith(github.event.workflow_run.head_branch, 'claude/') ||
+      startsWith(github.event.workflow_run.head_branch, 'freebuff/'))
+    env:
+      REPUBLIC_COORD_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -53,11 +61,14 @@ jobs:
         run: node tools/coordination/cli.js reconcile --online --repo="$REPO" --max-calls=60
   notify:
     needs: record
-    if: ${{ always() }}
+    if: ${{ needs.record.result == 'success' }}
+    env:
+      REPUBLIC_COORD_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: read          # read the registry branch
+      contents: write         # claim and confirm a notice on the registry branch
       issues: write           # one coalesced comment on the coordination issue
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

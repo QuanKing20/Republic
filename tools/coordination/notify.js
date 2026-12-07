@@ -37,7 +37,7 @@ function deliver(reg, now, poster, opts = {}) {
 /** The real poster: `gh api` with an argument array and the body on stdin. Only constructed by an explicit --deliver --online. */
 function ghPoster(repo, issue, run) {
   const cp = require("node:child_process"), r = run || ((args, input) => cp.execFileSync("gh", args, { encoding: "utf8", input, maxBuffer: 32 << 20, windowsHide: true }));
-  return { list() { const meta = JSON.parse(r(["api", `repos/${repo}/issues/${issue}`])), pages = Math.max(1, Math.ceil((meta.comments || 0) / 100)); return JSON.parse(r(["api", `repos/${repo}/issues/${issue}/comments?per_page=100&page=${pages}`])).map(c => c.body || ""); },
+  return { list() { const meta = JSON.parse(r(["api", `repos/${repo}/issues/${issue}`])), pages = Math.max(1, Math.ceil((meta.comments || 0) / 100)); return JSON.parse(r(["api", `repos/${repo}/issues/${issue}/comments?per_page=100&page=${pages}`])).filter(c => c.user?.login === "github-actions[bot]" || (c.author_association === "OWNER" && c.user?.login?.toLowerCase() === repo.split("/")[0].toLowerCase())).map(c => c.body || ""); },
     post(body) { r(["api", "--method", "POST", `repos/${repo}/issues/${issue}/comments`, "--input", "-"], JSON.stringify({ body })); } };
 }
 module.exports = { plan, digest, deliver, ghPoster, mark, unmark, MAX };
