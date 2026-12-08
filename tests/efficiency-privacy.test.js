@@ -77,3 +77,18 @@ test("local OTLP HTTP replay drops raw payload, foreign origins and duplicate ev
   assert.equal(U.report(root,"claude2").groups[0].observations,1);
   assert.doesNotMatch(fs.readFileSync(path.join(root,fs.readdirSync(root)[0]),"utf8"),/adversarial/);
 });
+test("QA summary refuses mismatched or incomplete reports and preserves failure index order",()=>{
+  const p = {commit:"a".repeat(40),tree:"b".repeat(40),exitCode:1};
+  const report = {provenance:{commit:p.commit,dirty:0},summary:{total:2},findings:[
+    {sev:"low",q:7,known:{id:"known"},actual:"sensitive details"},
+    {sev:"high",q:8,actual:"sensitive details"}
+  ]};
+  const bytes = Buffer.from(JSON.stringify(report));
+  const x = C.extractReport(bytes,p,1);
+  assert.deepEqual(x.details,[{index:1,severity:"high",known:false,quarter:8}]);
+  assert.equal(x.omittedFindings,1);
+  assert.equal(x.known,1);
+  assert.doesNotMatch(JSON.stringify(x),/sensitive/);
+  assert.throws(()=>C.extractReport(bytes,{...p,commit:"c".repeat(40)}),/exact commit/);
+  assert.throws(()=>C.extractReport(Buffer.from(JSON.stringify({...report,findings:[]})),p),/complete report/);
+});

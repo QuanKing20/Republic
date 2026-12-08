@@ -34,8 +34,13 @@ function snapshot(run,jobs) {
   return {run,rows};
 }
 function sameStream(a,b) {
-  return a.workflow_id===b.workflow_id && a.path===b.path && a.event===b.event &&
-    a.head_branch===b.head_branch && a.head_repository?.full_name===b.head_repository?.full_name;
+  if (a.workflow_id!==b.workflow_id || a.path!==b.path || a.event!==b.event ||
+      a.head_branch!==b.head_branch || a.head_repository?.full_name!==b.head_repository?.full_name) return false;
+  if (a.event!=="pull_request") return true;
+  const key = r => (r.pull_requests ?? []).filter(pr=>positive(pr.id) && slug(pr.base?.ref) && positive(pr.base?.repo?.id))
+    .map(pr=>[pr.id,pr.base.repo.id,pr.base.ref].join("/")).sort().join(",");
+  const x = key(a), y = key(b);
+  return x && y ? x===y : a.head_sha===b.head_sha;
 }
 function change(current,previous) {
   if (previous && !sameStream(current.run,previous.run)) throw Error("Previous evidence is from a different workflow stream");

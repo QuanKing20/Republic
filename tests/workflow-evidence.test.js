@@ -18,3 +18,10 @@ test("workflow evidence is scoped, replayable and changes only when job state ch
   assert.throws(()=>change(current,snapshot({...run,head_branch:"other"},[job])),/different workflow/);
 });
 
+test("unattributed PR runs deduplicate only within an exact head",()=>{
+  const next = {...run,head_sha:"b".repeat(40)};
+  const a = snapshot(run,[job]), b = snapshot(next,[{...job,head_sha:next.head_sha}]);
+  assert.throws(()=>change(b,a),/different workflow/);
+  const pull_requests = [{id:5,base:{ref:"main",repo:{id:1}}}];
+  assert.equal(change(snapshot({...next,pull_requests},[{...job,head_sha:next.head_sha}]),snapshot({...run,pull_requests},[job])),"");
+});

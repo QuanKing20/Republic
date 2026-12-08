@@ -43,7 +43,7 @@ function brief([lane,scope,coord,knowledge,db,mode]) {
     try {
       const repo = pinned(knowledge,KNOWLEDGE,["tools/qa/republic-knowledge.py"]);
       if (!fs.statSync(db).isFile()) throw Error("Expected an indexed database");
-      const args = [path.join(repo,"tools/qa/republic-knowledge.py"),"--repo",repo,"--db",path.resolve(db),
+      const args = [path.join(repo,"tools/qa/republic-knowledge.py"),"--repo",path.resolve(__dirname,"../.."),"--db",path.resolve(db),
         "brief",spec.topic,"--limit","4","--max-chars","3500"];
       if (mode==="semantic") args.push("--supplement","--model","embeddinggemma:latest");
       output.knowledge = {revision:KNOWLEDGE,mode:mode ?? "lexical",brief:cappedExec("python",args,{cwd:repo,env})};

@@ -48,13 +48,31 @@ function extract(bytes, provenance, max = 60) {
     omittedMatchingLines:matches.length-kept.length,unclassifiedLines:lines.length-matches.length,
     textPolicy:"Raw output is retained locally. Refer to the numbered raw lines for failure messages and stack traces."};
 }
-function main([file,dest,commit,tree,exitCode]) {
-  if (!file || !dest || !/^\d+$/.test(exitCode ?? "")) throw Error("Use SOURCE NEW_DIRECTORY COMMIT TREE EXIT_CODE");
+function extractReport(bytes,provenance,max=60) {
+  const meta = extract(bytes,provenance,0);
+  const report = JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  if (report.provenance?.commit!==meta.commit || report.provenance.dirty!==0 ||
+      !Array.isArray(report.findings) || report.summary?.total!==report.findings.length ||
+      !Number.isSafeInteger(max) || max<0 || max>1000) throw Error("Expected a complete report for the exact commit");
+  const severities = ["critical","high","medium","low","info"];
+  const details = report.findings.map((f,i)=>{
+    if (!severities.includes(f?.sev)) throw Error("Unknown severity at raw finding index "+i);
+    return {index:i,severity:f.sev,known:!!f.known,...(Number.isSafeInteger(f.q) ? {quarter:f.q} : {})};
+  });
+  const counts = Object.fromEntries(severities.map(s=>[s,details.filter(d=>d.severity===s).length]));
+  return {schema:1,format:"qa-report",commit:meta.commit,tree:meta.tree,exitCode:meta.exitCode,
+    raw:{...meta.raw,file:"raw.json"},counts,findings:details.length,known:details.filter(d=>d.known).length,
+    details:details.sort((a,b)=>severities.indexOf(a.severity)-severities.indexOf(b.severity)||a.index-b.index).slice(0,max),
+    omittedFindings:Math.max(0,details.length-max),textPolicy:"Use raw.json findings[index] for exact messages, paths and examples."};
+}
+function main([file,dest,commit,tree,exitCode,mode]) {
+  if (!file || !dest || !/^\d+$/.test(exitCode ?? "") || (mode!==undefined && mode!=="--report")) throw Error("Use SOURCE NEW_DIRECTORY COMMIT TREE EXIT_CODE [--report]");
   const bytes = fs.readFileSync(file);
   fs.mkdirSync(dest,{mode:0o700});
-  fs.writeFileSync(path.join(dest,"raw.log"),bytes,{flag:"wx",mode:0o600});
-  const summary = extract(bytes,{commit,tree,exitCode:Number(exitCode)});
+  const report = mode==="--report";
+  fs.writeFileSync(path.join(dest,report ? "raw.json":"raw.log"),bytes,{flag:"wx",mode:0o600});
+  const summary = (report ? extractReport:extract)(bytes,{commit,tree,exitCode:Number(exitCode)});
   fs.writeFileSync(path.join(dest,"compact.json"),JSON.stringify(summary,null,2)+"\n",{flag:"wx",mode:0o600});
 }
 if (require.main === module) main(process.argv.slice(2));
-module.exports = {extract};
+module.exports = {extract,extractReport};

@@ -89,7 +89,7 @@ $code = $LASTEXITCODE
 node tools/efficiency/compact-log.js $inputLog $artifact $sha $tree $code
 ```
 
-`raw.log` preserves bytes with a SHA-256, byte count and line count. `compact.json` includes matched categories, test totals, selected error classes and exact raw line references. It reports unclassified lines and recognized lines beyond the display limit. Look up arbitrary failure text at its original line. Invalid UTF-8 fails safely after the input has been retained.
+`raw.log` preserves bytes with a SHA-256, byte count and line count. `compact.json` includes matched categories, test totals, selected error classes and exact raw line references. It reports unclassified lines and recognized lines beyond the display limit. Look up arbitrary failure text at its original line. Pass `--report` for a QA `report.json`. This retains `raw.json`, verifies report commit and findings count, and indexes each finding by severity and original array position. Invalid UTF-8 fails safely after the input has been retained.
 
 ## Coordination, retrieval and routing
 
@@ -99,7 +99,7 @@ The scoped context command uses the existing independently reviewed startup pilo
 $coord = 'C:\Users\dquan\.codex\worktrees\republic-efficiency-context\Republic'
 $kb = 'C:\Users\dquan\.codex\worktrees\republic-efficiency-knowledge\Republic'
 $db = Join-Path $env:LOCALAPPDATA 'Republic\Efficiency\knowledge.sqlite3'
-python "$kb/tools/qa/republic-knowledge.py" --repo $kb --db $db refresh --ref=aacbe22b2f486ccc8e5e261b79f2e050aec569ca
+python "$kb/tools/qa/republic-knowledge.py" --repo (Get-Location).Path --db $db refresh ("--ref=" + (git rev-parse HEAD)) --code
 node tools/efficiency/context.js work ci $coord $kb $db lexical
 ```
 
