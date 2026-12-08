@@ -39,9 +39,10 @@ install_locked_fonts() {
   local lock="$PWD/tools/ci/playwright-noble-chromium-fonts.sha256"
   local cache="${PLAYWRIGHT_FONT_CACHE:-}"
   [[ "$cache" == /* && ! -L "$cache" ]] || return 1
-  local hash relative file expected temp
+  local hash relative file expected temp name version installed plan action
   local failed=0 download
   local -a packages=() downloads=()
+  local -A locked_names=()
   mkdir -p "$cache" || return 1
   while read -r hash relative; do
     file="$cache/${relative##*/}"
@@ -68,7 +69,26 @@ install_locked_fonts() {
     wait "$download" || failed=1
   done
   [[ "$failed" == 0 && "${#packages[@]}" == 9 ]] || return 1
-  sudo apt-get install --no-remove --no-download --no-install-recommends --yes "${packages[@]}" || return 1
+  for file in "${packages[@]}"; do
+    name=$(dpkg-deb -f "$file" Package) || return 1
+    version=$(dpkg-deb -f "$file" Version) || return 1
+    installed=$(dpkg-query -W -f='${Version}' "$name" 2>/dev/null) || installed=
+    if [[ -n "$installed" ]] && dpkg --compare-versions "$installed" gt "$version"; then
+      echo "PLAYWRIGHT_FONT_CACHE refused downgrade: $name"
+      return 1
+    fi
+    locked_names["$name"]=1
+  done
+  plan=$(LC_ALL=C apt-get -s --no-remove --no-install-recommends install "${packages[@]}") || return 1
+  while read -r action name _; do
+    case "$action" in
+      Remv) return 1 ;;
+      Inst)
+        [[ -n "${locked_names[${name%%:*}]:-}" ]] || return 1
+        ;;
+    esac
+  done <<< "$plan"
+  sudo dpkg --install "${packages[@]}" || return 1
   "$cli" install-deps --dry-run "$browser"
 }
 
@@ -89,6 +109,7 @@ if [[ "$mode" != fallback && -n "$setup_path" ]]; then
 fi
 
 install_started=$SECONDS
+echo "PLAYWRIGHT_FALLBACK starting the original dependency installation"
 "$cli" install --with-deps "$browser"
 probe_browser
 echo "PLAYWRIGHT_SETUP mode=fallback browser=$browser browser_seconds=$((SECONDS - install_started)) total_seconds=$((SECONDS - started))"
