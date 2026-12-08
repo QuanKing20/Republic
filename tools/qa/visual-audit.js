@@ -52,7 +52,7 @@ function judgeAll(facts, imgHidden, ctx, imgText, o = {}) {
   if (!o.noControls) f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
   f.push(...C.judgeClips(facts.clips, ctx), ...C.judgeStates(facts.groups, ctx), ...C.judgeHeadings(facts.headings, ctx));
   if (facts.overflowX > 2) f.push(C.finding({ scenario: ctx.scenario, state: ctx.state, check: "clip.page-overflow", severity: "medium", selector: "html", measurement: { metric: "horizontal-overflow", value: facts.overflowX, unit: "px" }, threshold: { op: "<=", value: 2 }, standard: "WCAG 2.2 1.4.10 reflow", message: `the page is ${facts.overflowX}px wider than the window`, rect: { x: 0, y: 0, w: facts.viewport[0], h: 40 } }));
-  return { findings: f, review: t.review, hidden: t.hidden };
+  return { findings: f, review: t.review, hidden: t.hidden, measured: t.measured };
 }
 
 /** Walk the Tab order: for each stop, the focused and unfocused pixels of the control and its surroundings are compared. */
@@ -110,6 +110,18 @@ async function scrollCalibration(browser) {
     lowerTextMeasuredAfterScroll: !sampled(initial, "#later") && !!sampled(scrolled, "#later"),
   };
 }
+/** A collapsed card is not on the screen: the summary inside it keeps its layout box (a closed details hides its content with
+ *  content-visibility, not display:none), so the nearest-closed-details test alone still collected it. The same summary inside an
+ *  open card must stay collected: this is a false-negative guard, not an exclusion. */
+async function closedCalibration(browser) {
+  const page = await browser.newPage({ viewport: { width: 500, height: 300 } });
+  await page.setContent(`<style>body{margin:0;background:#fff;color:#111;font:14px/20px sans-serif}</style>
+    <details id="card"><summary>Bill record</summary><div style="background:#2b2b2b;padding:6px"><details><summary id="inner-history">History (3 events)</summary><p>Three events.</p></details></div></details>
+    <details id="shown-card" open><summary>Open card</summary><div><details><summary id="shown-history">History (4 events)</summary><p>Four events.</p></details></div></details>`);
+  const facts = await page.evaluate(COL.collect); await page.close();
+  const has = id => facts.texts.some(t => t.sel === "#" + id);
+  return { collapsedCardSummaryNotCollected: !has("inner-history"), openCardSummaryStillCollected: has("shown-history") };
+}
 async function calibrate() {
   const dir = path.join(ROOT, "tools/qa/visual/fixtures"), L = JSON.parse(fs.readFileSync(path.join(dir, "labels.json"), "utf8"));
   const b = await launch(), preds = [], docs = {}; const all = [];
@@ -123,11 +135,11 @@ async function calibrate() {
     docs[name] = { findings: fs_, review: v.review }; all.push(...fs_);
     await page.close();
   }
-  const scrollChecks = await scrollCalibration(b);
+  const scrollChecks = await scrollCalibration(b), closedChecks = await closedCalibration(b);
   await b.close();
   const sc = VIS.score(L.labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"], cleanFixtures: L.clean });
-  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && Object.values(scrollChecks).every(Boolean);
-  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
+  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && Object.values(scrollChecks).every(Boolean) && Object.values(closedChecks).every(Boolean);
+  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, closedChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "calibration.json"), JSON.stringify(res, null, 1) + "\n");
   if (arg("json")) console.log(JSON.stringify(res, null, 1)); else {
     console.log(`calibration on ${L.labels.length} labelled defects and ${L.clean.length} clean fixture(s)`);
@@ -135,6 +147,7 @@ async function calibrate() {
     for (const r of res.perCheck) console.log(`  ${r.check.padEnd(22)} labelled ${r.labelled}  found ${r.found}${r.missed.length ? "  MISSED " + r.missed.join(",") : ""}`);
     if (sc.falsePositiveList.length) console.log("  false positives: " + sc.falsePositiveList.join("; "));
     for (const [check, ok] of Object.entries(scrollChecks)) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
+    for (const [check, ok] of Object.entries(closedChecks)) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
     console.log(pass ? "PASS" : "FAIL");
   }
   process.exit(pass ? 0 : 1);
@@ -154,8 +167,9 @@ const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w:
  *  Returns the findings merged with the pane walk; `panes` lists what was walked, so a view with nothing scrollable is
  *  visibly empty rather than silently skipped. */
 async function panePass(page, s, v, base, dir) {
-  const list = await page.evaluate(COL.panes, 4), findings = [], review = [];
+  const list = await page.evaluate(COL.panes, 4), findings = [], review = [], bases = { halo: 0, glyph: 0, box: 0 };
   let texts = 0, controls = 0, first = null, scrolls = 0;
+  const countBasis = m => { if (m) for (const k of ["halo", "glyph", "box"]) bases[k] += m[k] || 0; };
   // the document first: the desktop views only ever judged the first screenful, so everything below it went unmeasured
   const room = await page.evaluate(COL.pageRoom);
   if (room > 20) for (const frac of [0.5, 1]) {
@@ -163,7 +177,7 @@ async function panePass(page, s, v, base, dir) {
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const ctx = { ...base, state: { ...base.state, label: "scrolled", at: frac } };
     const view = await auditView(page, ctx, { noTrial: true, noControls: true });
-    texts += view.facts.texts.length; controls += view.facts.controls.length; scrolls++;
+    texts += view.facts.texts.length; controls += view.facts.controls.length; scrolls++; countBasis(view.measured);
     const all = [...view.findings, ...view.review];
     attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
     for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
@@ -177,7 +191,7 @@ async function panePass(page, s, v, base, dir) {
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const ctx = { ...base, state: { ...base.state, label: "panes", pane: p.sel, at: frac } };
     const view = await auditView(page, ctx, { scope: p.sel, noTrial: true, noControls: true });
-    texts += view.facts.texts.length; controls += view.facts.controls.length;
+    texts += view.facts.texts.length; controls += view.facts.controls.length; countBasis(view.measured);
     const all = [...view.findings, ...view.review];
     attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
     for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
@@ -187,7 +201,7 @@ async function panePass(page, s, v, base, dir) {
   await page.evaluate(COL.paneReset);
   const shotName = `screens/${s.id}-panes.png`;
   if (first) { fs.mkdirSync(path.join(dir, "screens"), { recursive: true }); fs.writeFileSync(path.join(dir, shotName), first); }
-  return { findings, review, texts, controls, scrolls, pageRoom: room, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
+  return { findings, review, texts, controls, scrolls, pageRoom: room, contrastBasis: bases, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
 }
 const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : v === "panes" ? DESKTOP_VIEWS.filter(x => x.panes) : VIEWS; };
 async function game() {
@@ -215,14 +229,14 @@ async function game() {
       if (v.panes) {
         const pv = await panePass(page, s, v, ctx, OUT);
         findings.push(...pv.findings); review.push(...pv.review);
-        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, panes: pv.panes });
+        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, contrastBasis: pv.contrastBasis, panes: pv.panes });
         await page.close(); continue;
       }
       const view = await auditView(page, ctx, { critical: s.critical || null }); const extra = v.label === "initial" ? await focusPass(page, view.ctx, 40) : [];
       const all = [...view.findings, ...extra, ...view.review]; const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
       attachEvidence(all, view, OUT, shotName);
       for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
-      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden, ...(paneScroll === null ? {} : { paneScroll }) });
+      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden, contrastBasis: view.measured, ...(paneScroll === null ? {} : { paneScroll }) });
     } catch (e) { errors.push(`${s.id}/${v.label}: ${String(e.message).split("\n")[0]}`); }
     await page.close();
   }

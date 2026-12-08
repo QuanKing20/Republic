@@ -2,10 +2,13 @@
 // Objective visual QA, collection half: functions that run INSIDE the page (Playwright page.evaluate) and return plain JSON facts. They decide nothing;
 // core.js judges. Each is a real function (not a string) so a syntax error fails loudly in node --check.
 
-/** Make pixel sampling meaningful: freeze motion and hide all glyphs so a screenshot shows only what is behind the text. */
+/** Make pixel sampling meaningful: freeze motion and hide all glyphs so a screenshot shows only what is behind the text.
+ *  SVG text is painted by `fill`/`stroke`, which CSS `color` does not reach: without the second rule every label in the map,
+ *  the seating plan and the charts stayed painted in the "no text" frame, so it was identical to the normal one and the audit
+ *  could only say "not painted" about text a person reads on the screen. */
 function hideText() {
   const s = document.createElement("style"); s.id = "__qa_hide_text";
-  s.textContent = "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;text-decoration-color:transparent!important;transition:none!important;animation:none!important}::placeholder{color:transparent!important}";
+  s.textContent = "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;text-decoration-color:transparent!important;transition:none!important;animation:none!important}svg text,svg tspan{fill:transparent!important;stroke:transparent!important}::placeholder{color:transparent!important}";
   document.head.appendChild(s);
 }
 function showText() { const s = document.getElementById("__qa_hide_text"); if (s) s.remove(); }
@@ -19,7 +22,16 @@ function collect(opts) {
   const W = innerWidth, H = innerHeight;
   const norm = s => (s || "").replace(/\s+/g, " ").trim();
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0.01; };
-  const inClosed = e => { const d = e.closest("details:not([open])"); if (!d) return false; const sm = [...d.children].find(c => c.tagName === "SUMMARY"); return !(sm && sm.contains(e)); };
+  // every closed <details> on the way up, not only the nearest one: a card can itself be collapsed while a summary inside it
+  // is the inner details' own control. A closed details keeps its content laid out (content-visibility: hidden), so those
+  // boxes still report a rect and pass a nearest-ancestor test even though nothing of them is painted.
+  const inClosed = e => {
+    for (let d = e.closest("details:not([open])"); d; d = d.parentElement ? d.parentElement.closest("details:not([open])") : null) {
+      const sm = [...d.children].find(c => c.tagName === "SUMMARY");
+      if (!(sm && sm.contains(e))) return true;
+    }
+    return false;
+  };
   const hiddenByAncestor = e => { if (inClosed(e)) return true; for (let a = e; a && a !== document.documentElement; a = a.parentElement) { const s = getComputedStyle(a); if (s.display === "none" || s.visibility === "hidden" || +s.opacity === 0 || a.hidden || a.getAttribute("aria-hidden") === "true" && false) return true; } return false; };
   const cssPath = e => {
     if (e.id && document.querySelectorAll("#" + CSS.escape(e.id)).length === 1) return "#" + CSS.escape(e.id);
@@ -76,7 +88,14 @@ function collect(opts) {
     clipTexts.push({ el, sel, text });
     const on = intersecting.filter(r => r.inside);
     if (!on.length) continue;
-    let alpha = 1, effects = [], bgImg = false; const fg = rgba(cs.color); if (!fg) continue;
+    let alpha = 1, effects = [], bgImg = false;
+    // SVG text paints with `fill`; its stroke is the halo behind the glyph, and CSS `color` says nothing about either. A paint
+    // that is not a solid colour (a gradient or pattern reference) leaves no single ink to judge: that text goes to review.
+    const ink = (v, o) => { const c = rgba(v); if (!c || c[3] < 0.01) return null; const op = parseFloat(o); return [c[0], c[1], c[2], c[3] * (isFinite(op) ? Math.max(0, Math.min(1, op)) : 1)]; };
+    const inSvg = !!el.closest("svg");
+    let fg = inSvg ? ink(cs.fill, cs.fillOpacity) || ink(cs.stroke, cs.strokeOpacity) : rgba(cs.color);
+    const svgOpen = inSvg && !fg;
+    if (!fg) { if (!inSvg) continue; fg = [0, 0, 0, 1]; }
     for (let a = el; a && a.nodeType === 1; a = a.parentElement) {
       const s = getComputedStyle(a); alpha *= +s.opacity;
       if (a !== el || true) { if (s.backgroundImage !== "none") bgImg = true; }
@@ -98,8 +117,19 @@ function collect(opts) {
       if (run) clearRects.push(run);
     }
     const coveredShare = colsAll ? colsCov / colsAll : 0;
-    const px = parseFloat(cs.fontSize), disabled = !!(el.disabled || el.closest("[disabled],[aria-disabled=true]"));
-    out.texts.push({ sel: cssPath(el), text: own.slice(0, 60), rects: on.map(r => ({ x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.w * 10) / 10, h: Math.round(r.h * 10) / 10 })), color: fg.slice(0, 3), alpha: Math.max(0, Math.min(1, fg[3] * alpha)), size: px, bold: +cs.fontWeight >= 700, disabled, core: !!el.closest("main,#app,.view") && !el.closest("nav,header,footer,.rail,.top"), svg: !!el.closest("svg"), effects, bgImage: bgImg, nearBar: nearBar(on), covered, coveredShare: Math.round(coveredShare * 100) / 100, clearRects: coveredShare > 0 ? clearRects.filter(c => c.w >= 6).map(c => ({ x: Math.round(c.x * 10) / 10, y: Math.round(c.y * 10) / 10, w: Math.round(c.w * 10) / 10, h: Math.round(c.h * 10) / 10 })) : null });
+    // an SVG label is drawn at its viewBox scale: a 12.5-unit label in a 975-unit map painted 410 px wide is 5 px of type, and
+    // the large-text rule has to see the size a person reads, not the number in the stylesheet
+    let px = parseFloat(cs.fontSize), scale = 1;
+    if (inSvg) { const svg = el.closest("svg"), vb = svg.viewBox && svg.viewBox.baseVal, sr = svg.getBoundingClientRect(); if (vb && vb.width > 0 && sr && sr.width > 0) { scale = sr.width / vb.width; px *= scale; } }
+    // A halo (opaque stroke painted under the glyphs, paint-order:stroke) is the colour each letter is literally drawn inside.
+    // That, not whatever lies at the corner of the line box (a state border, the sea), is what a person reads the label against.
+    let halo = null;
+    if (inSvg && !svgOpen && /\bstroke\b/.test(cs.paintOrder || "")) {
+      const st = ink(cs.stroke, cs.strokeOpacity);
+      if (st && st[3] >= 0.99 && parseFloat(cs.strokeWidth) * scale >= 1) halo = st.slice(0, 3);
+    }
+    const disabled = !!(el.disabled || el.closest("[disabled],[aria-disabled=true]"));
+    out.texts.push({ sel: cssPath(el), text: own.slice(0, 60), rects: on.map(r => ({ x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.w * 10) / 10, h: Math.round(r.h * 10) / 10 })), color: fg.slice(0, 3), alpha: Math.max(0, Math.min(1, fg[3] * alpha)), size: px, bold: +cs.fontWeight >= 700, disabled, core: !!el.closest("main,#app,.view") && !el.closest("nav,header,footer,.rail,.top"), svg: svgOpen, halo, effects, bgImage: bgImg, nearBar: nearBar(on), covered, coveredShare: Math.round(coveredShare * 100) / 100, clearRects: coveredShare > 0 ? clearRects.filter(c => c.w >= 6).map(c => ({ x: Math.round(c.x * 10) / 10, y: Math.round(c.y * 10) / 10, w: Math.round(c.w * 10) / 10, h: Math.round(c.h * 10) / 10 })) : null });
   }
 
   // ---- controls: hit test on a 3x3 grid inside the part of the control that is inside the window and its clipping ancestors

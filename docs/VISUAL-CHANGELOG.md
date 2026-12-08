@@ -4,6 +4,30 @@ Owner-review record of interface changes. Every entry pairs captures of the **sa
 
 Base: `05aa01d` (staging visual pass). This batch: the SVG label, focus and workspace-coverage pass.
 
+## Dec 8 — the 232 contrast review samples, measured instead of excused
+
+On the alpha candidate (#160, head `5e23e13f`) the strict desktop audit had **0 findings and 232 review samples** over 66/66 views. They were one hole and one nesting bug, not 232 pictures to inspect:
+
+- **231 SVG samples** are 44 distinct labels (43 state abbreviations, the seat count and "State House") repeated across views. The hidden-glyph frame masked CSS `color` only; SVG text is painted by `fill`/`stroke`, so every label stayed painted, the two frames were identical and the sampler could only say "not painted".
+- **1 sample** was a `History (3 events)` summary inside a card that was itself collapsed. The nearest-closed-`<details>` test cannot see a second closed ancestor, and a closed details now keeps its content laid out (`content-visibility`), so the summary kept a rect while nothing of the card was painted.
+
+The correction is in the detector: the mask hides SVG glyphs, the ink comes from `fill` (or `stroke`), an SVG label is judged at its painted size, a halo is used as the colour the glyph is read against, and every closed `<details>` ancestor is checked. What that revealed is the reason it could not be waved through:
+
+| State of the detector | 66 desktop views |
+|---|---|
+| shipped (`5e23e13f`) | 0 findings · **232 review** |
+| measures SVG text and the nested card | **84 findings** — 12 `contrast.text` (4 high, 8 medium, worst **1.17:1**), 72 `contrast.comfort` |
+| + halo as the label's background | **0 findings · 0 review**, coverage complete |
+
+All 84 land on map abbreviations. The attached crop of the worst sample (`"FL" has 1.17:1`, [crop](QA/screenshots/a160-svg-contrast/fl-pixel-sample-1.17.png)) is the label as it appears on screen: dark ink inside a cream halo over a salmon state. The dark pixels in that sample are the state border and the sea at the corner of the line box — not what the letters are drawn on. Judged against the halo the label is **18.09:1** (cream halo, dark ink) or **12.86:1** (slate halo, cream ink), and the same rule still fails a dark halo under dark ink (unit test) and an unhaloed low-contrast label (calibration `L15`).
+
+| Surface | 1920 | 2560 |
+|---|---|---|
+| Electoral College card, all 44 labels measured | [capture](QA/screenshots/a160-svg-contrast/map-labels-1920.png) | [capture](QA/screenshots/a160-svg-contrast/map-labels-2560.png) |
+| The collapsed card whose summary was sampled | [capture](QA/screenshots/a160-svg-contrast/legislature-collapsed-card.png) | — |
+
+No pixel of the game changed. Evidence and provenance: [`QA/screenshots/a160-svg-contrast/README.md`](QA/screenshots/a160-svg-contrast/README.md). Gates on the correction: full regression 1299/1299, `--calibrate` PASS on 15 labelled defects with precision 1, recall 1, 0 false positives, and both new closed-card checks; `tools/audit-m16.js` no errors, defects or overflow; desktop acceptance 126/126 at 1920×1080 and 2560×1440.
+
 ## Dec 7 — SVG label ink and small-card map typography
 
 **Measured before:** four state abbreviations on the Electoral College card read 1.88–2.2:1 (white ink on the pale Republican fill); the same card painted its 12.5-unit labels at 5.4 px because its 975-unit viewBox is drawn 410 px wide.
