@@ -17,7 +17,7 @@ test("M14b energy tab renders, drafts parse, the nation map and policy pages wor
 test("M14b every state starts from a believable grid: real mix, price, spare capacity", () => {
   const g = newGame("OH", "D", 5); idle(g, 1); const ids = ["OH", "WV", "WA", "TX", "CA", "VT", "WY", "FL"], rms = {}; ids.forEach(id => rms[id] = []);
   for (let i = 0; i < 8; i++) { idle(g, 1); for (const id of ids) rms[id].push(g.run(`G.S.${id}.en.rm`)); }
-  const r = J(g, `(()=>{const o={};for(const id of${JSON.stringify(ids)}){const s=G.S[id],sh=${SH}(s.en.g);o[id]={coal:sh.coal,gas:sh.gas,hyd:s.en.g.hyd/sh.T,nuc:sh.nuc,p:s.en.p,H:s.en.H}}return o})()`);
+  const r = J(g, `(()=>{const o={};for(const id of __qaData.ids){const s=G.S[id],sh=${SH}(s.en.g);o[id]={coal:sh.coal,gas:sh.gas,hyd:s.en.g.hyd/sh.T,nuc:sh.nuc,p:s.en.p,H:s.en.H}}return o})()`, { ids });
   assert.ok(r.WV.coal > .6, "West Virginia runs on coal: " + r.WV.coal);
   assert.ok(r.WA.hyd > .5, "Washington runs on rivers: " + r.WA.hyd);
   assert.ok(r.FL.gas > .6 && r.WY.coal > .6 && r.OH.coal > .2 && r.OH.coal < .5, JSON.stringify([r.FL.gas, r.WY.coal, r.OH.coal]));
@@ -38,7 +38,7 @@ test("M14b physical accounting: capacity is conserved, output meets demand, no p
 
 test("M14b jurisdiction: Congress can tax and subsidize, only states authorize plants, set rates and permit", () => {
   const g = newGame("OH", "D", 6); idle(g, 4);
-  const bad = (t, fed) => J(g, `(()=>{const r=parse(${JSON.stringify("Title: T\n" + t)},G.S.OH,${fed ? 1 : 0});return{p:r.P.length,why:r.bad.map(b=>b.why).join("|")}})()`);
+  const bad = (t, fed) => J(g, `(()=>{const r=parse(__qaData.v0,G.S.OH,${fed ? 1 : 0});return{p:r.P.length,why:r.bad.map(b=>b.why).join("|")}})()`, { v0: "Title: T\n" + t });
   assert.ok(/cannot authorize|siting|sited/.test(bad("Authorize a 1 gigawatt nuclear plant.", 1).why) && bad("Authorize a 1 gigawatt nuclear plant.", 1).p == 0, "no federal plant orders");
   assert.ok(/state utility commissions/.test(bad("Limit increases in electricity rates to 3 percent a year.", 1).why), "no federal rate caps");
   assert.equal(bad("Impose a carbon tax of $30 per ton on power plants.", 1).p, 1, "a federal carbon price is a federal power");
@@ -54,7 +54,7 @@ test("M14b jurisdiction: Congress can tax and subsidize, only states authorize p
 
 test("M14b unsupported or unsafe energy text is never silently dropped or widened", () => {
   const g = newGame("OH", "D", 6); idle(g, 2);
-  const P = t => J(g, `(()=>{const r=parse(${JSON.stringify("Title: T\n" + t)},G.S.OH,0);return{p:r.P.map(p=>p.t),bad:r.bad.map(b=>b.why)}})()`);
+  const P = t => J(g, `(()=>{const r=parse(__qaData.v0,G.S.OH,0);return{p:r.P.map(p=>p.t),bad:r.bad.map(b=>b.why)}})()`, { v0: "Title: T\n" + t });
   assert.ok(P("Provide a tax credit for solar power.").bad.some(w => /per megawatt/.test(w)), "a credit with no amount is rejected with a reason");
   assert.ok(P("Authorize a 9 gigawatt gas plant.").bad.some(w => /between 50 megawatts and 5 gigawatts/.test(w)), "oversized plants are rejected");
   assert.ok(P("Authorize a 1 gigawatt hydro plant.").bad.some(w => /hydro/.test(w)), "new large hydro is not modeled and says so");
@@ -95,12 +95,21 @@ test("M14b stories: the rate case, grid emergency, plant dispute and employer de
 });
 
 test("M14b state-owned plants are paid by the state; utility plants by ratepayers", () => {
-  const run = own => { const g = newGame("OH", "D", 7); idle(g, 4); g.run(`(()=>{const s=G.S.OH;enact(s,{p:[{t:"eplant",src:"gas",gw:1,own:"${own}"}],dl:0},"Plant law",G.n.q)})()`);
+  // The rate base also grows with plants the market builds on its own, and the two worlds (public vs utility ownership) drift apart for that reason (one seed in a dozen shows the
+  // reverse order from background plants alone), so the rate-base claim is tested over six worlds: a public plant must almost always add less, and clearly less on average.
+  // the state is given the reserves to pay for a public plant, so every world exercises both ownerships
+  const run = (sd, own) => { const g = newGame("OH", "D", sd); idle(g, 4); g.run(`(()=>{const s=G.S.OH;s.res=Math.max(s.res,400);enact(s,{p:[{t:"eplant",src:"gas",gw:1,own:"${own}"}],dl:0},"Plant law",G.n.q)})()`);
     let dc = 0, rb0 = g.run("G.S.OH.en.rb"); for (let i = 0; i < 36; i++) { idle(g, 1); dc = Math.max(dc, g.run("G.S.OH.en.dc||0")); } return { dc, rb: g.run("G.S.OH.en.rb") - rb0, built: g.run("G.S.OH.en.cm||0") }; };
-  const pub = run("pub"), ut = run("util");
-  assert.ok(pub.dc > 0 && ut.dc == 0, "construction is on the state's books only for a public plant: " + pub.dc + " " + ut.dc);
-  assert.ok(ut.built > 0 && ut.rb > 0, "a utility plant joins the rate base when finished: " + JSON.stringify(ut));
-  assert.ok(pub.built > 0 && pub.rb < ut.rb, "a public plant does not enter the rate base: " + JSON.stringify([pub.rb, ut.rb]));
+  const diffs = [];
+  for (const sd of [7, 8, 9, 10, 11, 12]) {
+    const pub = run(sd, "pub"), ut = run(sd, "util");
+    assert.ok(pub.dc > 0 && ut.dc == 0, `construction is on the state's books only for a public plant (seed ${sd}): ${pub.dc} ${ut.dc}`);
+    assert.ok(ut.built > 0 && ut.rb > 0, `a utility plant joins the rate base when finished (seed ${sd}): ${JSON.stringify(ut)}`);
+    assert.ok(pub.built > 0, `the public plant is finished too (seed ${sd})`);
+    diffs.push(ut.rb - pub.rb);
+  }
+  const mean = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+  assert.ok(diffs.filter(d => d > 0).length >= 5 && mean >= 500, `a public plant does not enter the rate base: utility minus public rate-base growth ${JSON.stringify(diffs.map(Math.round))}, mean ${Math.round(mean)}`);
 });
 
 test("M14b save and load keep the grid, projects, people and stories exactly", () => {

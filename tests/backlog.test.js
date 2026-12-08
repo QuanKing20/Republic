@@ -181,11 +181,11 @@ test("BL-031b: two NPC bills that committees amend into the same text are merged
   assert.deepEqual(r.before, ["committee", "committee"]);
   assert.equal(r.a, "committee"); assert.equal(r.b, "dead"); assert.match(r.why, /Set aside/);
 });
-test("BL-031b: the player's own bill is never merged away", () => {
+test("BL-031b: the player's own bill is never merged away; the other sponsor's identical twin is set aside instead (QA-59ac08)", () => {
   const g = newGame("OH", "D", 98); g.run("render=function(){};lbills=function(){}");
   const st = g.run(`(()=>{const m=members('SH').find(x=>!x.P);const P=()=>[{t:'sp',k:'inf',d:77,o:1}];
-   const a=mkB('Roads Act',P(),{id:m.id,p:m.p},h0(),G.bid++),b=mkB('My Roads Act',P(),G.me,h0(),G.bid++);fileBill(a,'SH',false);fileBill(b,'SH',false);mergeTwins();return [a.st,b.st]})()`);
-  assert.deepEqual(st, ["committee", "committee"]);
+   const a=mkB('Roads Act',P(),{id:m.id,p:m.p},h0(),G.bid++),b=mkB('My Roads Act',P(),G.me,h0(),G.bid++);fileBill(a,'SH',false);fileBill(b,'SH',false);mergeTwins();return [a.st,b.st].join()})()`);
+  assert.equal(st, "dead,committee", "the player's bill stays; the identical NPC bill is the one set aside, so no two identical bills run side by side");
 });
 test("BL-033: reintroducing a failed bill closes its prompt, files it once, and refuses an identical live twin (an amended text is allowed)", () => {
   const g = newGame("OH", "D", 99); g.run("render=function(){};lbills=function(){};G.cap=9;G.stf=3");

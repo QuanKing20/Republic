@@ -4,7 +4,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 
 // a former state legislator of the home state who lost the seat well before this quarter
-const oldDefeated = (g, prop = {}) => g.run(`(()=>{const m=nmem(20,'D');m.amb=.9;m.hi=1;m.out={q:G.n.q-8,how:'defeated'};m.lv='SH';m.st=G.home;Object.assign(m,${JSON.stringify(prop)});pool()[m.id]=m;return m.id})()`);
+const oldDefeated = (g, prop = {}) => g.run(`(()=>{const m=nmem(20,'D');m.amb=.9;m.hi=1;m.out={q:G.n.q-8,how:'defeated'};m.lv='SH';m.st=G.home;Object.assign(m,__qaData.prop);pool()[m.id]=m;return m.id})()`, { prop });
 
 test("the comeback index holds a quarter's list while the pool grows, and drops anyone seated again", () => {
   const g = newGame("OH", "D", 21);
@@ -88,4 +88,10 @@ test("no performance cache is written into a save", () => {
   for (let i = 0; i < 6; i++) g.run("tick(1)");
   const text = g.run("saveText()");
   for (const mark of ["BXP", "CBCM", "CBCQ", "PJB"]) assert.ok(!text.includes(mark), mark + " is not in the saved game");
+});
+
+test("numeric vote-only belief path matches explained votes exactly and preserves explanations",()=>{
+ const g=newGame("OH","D",23);g.run("render=function(){}");for(let i=0;i<12;i++)g.run("tick(1)");
+ const r=g.run(`(()=>{let count=0,terms=0;const errors=[];for(const b of G.bills){const bill=bv(b,b.ver?.[b.ch]||b.p),x=bx(bill);for(const m of members(b.ch)){const plain=beliefValue(m,x.pv),detailed=beliefTerm(m,x.pv),out=[];const a=V(m,bill),z=V(m,bill,out);count++;if(detailed[0])terms++;if(!Object.is(plain,detailed[0])||!Object.is(a,z)||(detailed[0]&&!out.some(t=>t[0]==="beliefs"&&t[1]===detailed[0]&&typeof t[2]==="string"&&t[2].length)))errors.push([m.id,b.id])}}return {count,terms,errors}})()`);
+ assert.ok(r.count>0&&r.terms>0);assert.equal(r.errors.length,0,JSON.stringify(r.errors));
 });

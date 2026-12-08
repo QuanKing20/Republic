@@ -4,7 +4,9 @@ const begin = (start = "citizen", seed = 8) => { const g = load(); g.run(`newGam
 const PRI = ["speak","pet","coal","press","walk","vol","cap","pledge","story","plan","disc","expl","g1","g2","ed","door","meet","fund","party","adv","paper","proj","inc","end","hit","pos"], FREE = ["disc","deny","pledge","out","story","plan","hit","pos","inc","firm","end"];
 function play(g) { for (let r = 0; r < 3; r++) for (const id of g.run("sxOpen().filter(s=>s.pend).map(s=>s.id)")) {
   const o = g.run(`(()=>{const s=G.sx.st.find(x=>x.id==${id}),a=sxAskOf(s);return a?a.opts.filter(o=>!o.lock&&o.id!='ign'&&o.id!='go').map(o=>o.id):[]})()`), p = PRI.find(x => o.includes(x));
-  if (p && (g.run("G.cap") >= 1 || FREE.includes(p))) g.run(`sxDo(${id},'${p}')`); } }
+  if (p && (g.run("G.cap") >= 1 || FREE.includes(p))) g.run(`sxDo(${id},'${p}')`); }
+  // Collecting signatures is an Elections operation now, so a citizen plays it there.
+  if (g.run("G.off<0&&G.me.cit&&grSigNeed()>(G.me.gr.sig||0)") && g.run("G.cap") >= 1) g.run("grPetition('walk')"); }
 test("opinion: a private citizen has no job approval, only name identification", () => {
   const g = begin(); assert.equal(g.run("pwJob()"), false); assert.equal(g.run("pwTrue().job"), null);
   const h = g.run("pollWatchH()"); assert.match(h, /Not applicable/); assert.match(h, /Name identification/); assert.doesNotMatch(h, /NaN|undefined/);
@@ -131,5 +133,27 @@ test("the petition drive is offered again in a later cycle if it closed without 
 test("a waiting story is never described as nothing waiting on the citizen's front page", () => {
   const g = begin();
   assert.ok(g.run("sxOpen().some(s=>s.pend&&sxStatus(s).k=='decide')"));
-  const h = g.run("vCit()"); assert.match(h, /waiting on your desk/); assert.doesNotMatch(h, /Nothing is waiting/);
+  const h = g.run("vCit()"), n = g.run("officeWork().total");
+  assert.match(h, new RegExp('aria-label="' + n + ' waiting"'), "the desk count matches the live work");
+  assert.doesNotMatch(h, /Nothing is waiting|Nothing needs a decision this quarter/);
+});
+
+test("the petition drive is an Elections operation, and the story file only reports it", () => {
+  const g = begin(); g.run("G.n.q=3"); g.run("grTick()");
+  const s = g.run("sxOpen().find(x=>x.k=='grd')"); assert.ok(s, "the filing window opens a drive");
+  assert.equal(g.run(`sxStatus(G.sx.st.find(x=>x.id==${s.id})).k`), "read", "the file is a briefing, not a decision menu");
+  assert.equal(g.run("typeof STY.grd.ask"), "undefined", "no slot action is offered from the story");
+  const h = g.run(`sxCaseH(G.sx.st.find(x=>x.id==${s.id}),1)`);
+  assert.match(h, /Where this is handled/, "the file says where the work happens");
+  assert.match(h, /grOpenDrive\(\)/, "and offers the real destination");
+  assert.match(h, /Why it matters/, "a decision-less file still states the stakes");
+  const card = g.run("grPetitionH()");
+  assert.match(card, /Petition drive/); assert.match(card, /of 100/); assert.match(card, /grPetition\('walk'\)/);
+  const sig0 = g.run("G.me.gr.sig||0"); g.run("grPetition('walk')");
+  assert.ok(g.run("G.me.gr.sig") > sig0, "the drive advances the real signature count");
+  assert.equal(g.run("G.cap"), 3, "and spends a schedule slot");
+});
+test("a citizen without a ballot-access rule is not shown a drive", () => {
+  const g = load(); g.run('newGame({st:"OH",pt:"D",sd:8,nm:"Rep",ix:-40,start:"office",pri:["edu"],se:"comp"})');
+  assert.equal(g.run("grPetitionH()"), "", "the card is only for a citizen who still needs signatures");
 });

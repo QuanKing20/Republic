@@ -65,7 +65,7 @@ function ctSet(c,idx,mode){for(const[sid,lid]of c.refs){const s=G.S[sid],L=s&&(s
    it.blk=it.blk.filter(x=>x.c!=c.id);it.blk.push({c:c.id,m:mode});it.st=blkSt(it)}}
   if(L.st!="repealed"){if(L.items.length&&L.items.every(x=>x.st=="void"))L.st="struck";else if(L.st=="struck")L.st="active"}}}
 function ctClose(c,inv){c.st="closed";c.end=G.n.q;c.res=inv.length?(inv.length==c.provs.length?"struck":"partial"):"upheld";
- if(c.src=="order"){const o=G.ex.ord.find(x=>x.id==c.ord);if(o&&inv.length){o.st=inv.length==c.provs.length?"struck":"limited";o.end=G.n.q;const a=o.ag?agOf(o.l,o.ag):null;if(a){a.ov=(a.ov||0)+1.5;a.err=Math.min(1,a.err+.12)}CT().ov[o.l]=(CT().ov[o.l]||0)+1;const s=G.S[G.home];s.res=Math.max(0,s.res-rev(s)*.002);
+ if(c.src=="order"){const o=G.ex.ord.find(x=>x.id==c.ord);if(o&&inv.length){o.st=inv.length==c.provs.length?"struck":"limited";o.end=G.n.q;const a=o.ag?agOf(o.l,o.ag):null;if(a){a.ov=(a.ov||0)+1.5;a.err=Math.min(1,a.err+.12)}CT().ov[o.l]=(CT().ov[o.l]||0)+1;const s=G.S[G.home];s.res-=rev(s)*.002;
    if(chief(o.l).P)pub("court",-2.2,`A court ruled your order exceeded the law: ${o.nm}`);if(o.l=="F"&&chief("F").P||o.l=="S"&&chief("S").P)milestone("ovr"+c.id,`A court struck an order you issued`)}}
  else if(inv.length&&c.sp===0){pub("court",-1.4,`A court struck down part of your law: ${c.sub}`)}
  alCourt(c);if(c.sp===0&&c.res=="upheld")pub("court",.8,`A court upheld your law: ${c.sub}`);digest(`Court ${c.res=="upheld"?"upholds":c.res=="struck"?"strikes down":"partly strikes"} ${c.sub}`)}

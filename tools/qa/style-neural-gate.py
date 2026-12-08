@@ -139,7 +139,7 @@ def main(root):
         with tempfile.TemporaryDirectory(prefix='art-recovery-drill-') as td:
             source=Path(td)/'scenes';shutil.copytree(root/'assets/scenes',source)
             cat=recovery.read_manifest((source/'index.js').read_bytes())
-            original_hashes={k:sha((source/(k+'.webp')).read_bytes()) for k in REFERENCE}
+            original_hashes={k:sha((source/(k+'.webp')).read_bytes()) for k in cat}
             neg_img=next(r['image'] for r in records if r['label']=='legacy' and r['group']=='people' and r['variant']=='113')
             path=source/'legislative-office.webp';neg_img.save(path,format='WEBP',quality=85)
             raw=path.read_bytes();cat['legislative-office']=recovery.image_meta(raw,'legislative-office')
@@ -152,9 +152,33 @@ def main(root):
             for k,h in original_hashes.items():
                 if sha((root/'assets/scenes'/(k+'.webp')).read_bytes())!=h:raise RuntimeError('Recovery drill modified production assets')
             if sha(path.read_bytes())!=cat['legislative-office']['sha256']:raise RuntimeError('Recovery drill changed rejected source')
-            report['recoveryDrill']={'injected':'legislative-office','rejectedHash':cat['legislative-office']['sha256'],'recovered':plan['status'],'retested':len(plan['retest']),'productionUnchanged':True}
+            for k in plan['unscoredPreserved']:
+                if sha((destination/'assets/scenes'/(k+'.webp')).read_bytes())!=original_hashes[k]:raise RuntimeError('Recovery lost additional scene '+k)
+            report['recoveryDrill']={'injected':'legislative-office','rejectedHash':cat['legislative-office']['sha256'],'recovered':plan['status'],'retested':len(plan['retest']),'additionalPreserved':len(plan['unscoredPreserved']),'productionUnchanged':True}
         print('STYLE RECOVERY:',json.dumps(report['recoveryDrill']))
 
+        # Screen all additional families against the existing held-out classifier.
+        # No self-reference and no automatic recovery baseline for these images.
+        # A passing score is exploratory style evidence, not independent calibration.
+        scene_dir=root/'assets/scenes';catalog=recovery.read_manifest((scene_dir/'index.js').read_bytes())
+        additional=[]
+        for key in sorted(set(catalog)-set(REFERENCE)):
+            if not __import__('re').fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',key):raise RuntimeError('Unsafe scene key')
+            raw=(scene_dir/(key+'.webp')).read_bytes();recovery.validate_image(raw,key,catalog[key])
+            additional.append(record('additional-candidate',key,'current',Image.open(io.BytesIO(raw)),sha(raw)))
+        report['additionalCandidates']=[]
+        if additional:
+            extra_vec=features(model,processor,additional,torch)
+            for i,r in enumerate(additional):
+                p=[j for j in pos if records[j]['sourceHash']!=r['sourceHash']]
+                s=score(extra_vec[i],vec[p],vec[neg])
+                report['additionalCandidates'].append({k:v for k,v in r.items() if k!='image'}|s|{'calibration':'cross-family exploratory; no validated recovery source'})
+                if not s['pass']:
+                    report['repairQueue'].append({'key':r['group'],'sha256':r['sourceHash'],'action':'stage-regenerated-environment-and-retest','reason':'Additional uncalibrated scene below existing style margin; no approved replacement','evidence':s})
+        report['summary']['additionalTotal']=len(additional)
+        report['summary']['additionalPassed']=sum(r['pass'] for r in report['additionalCandidates'])
+        report['limitations'].append('Additional scene families are exploratory cross-family screens; do not infer independent aesthetic certification or use them as recovery references.')
+        if not all(r['pass'] for r in report['additionalCandidates']):raise RuntimeError('Additional scene screening flagged candidates; preserve originals and require regeneration and independent review')
         report['status']='neural-reference-pass'
     except Exception as e:report['error']=str(e)
     finally:

@@ -33,9 +33,9 @@ function favPrune(){if(!G.fav)return;for(const f of G.fav)if(f.called!=null&&!G.
  G.fav=G.fav.filter(f=>G.n.q-(f.q||0)<FAVAGE&&f.c!=null&&f.d!=null&&who(f.c)&&who(f.d))}
 function favOwed(b,sp,c){G.fav.push({c:c.id,d:sp.id,q:G.n.q,bill:b.id});G.favMade=(G.favMade||0)+1;if(G.fav.length>60)G.fav.shift();
  buzz("deal",`${nm2(sp)} won ${nm2(c)}’s vote for “${b.t}” and now owes a favor in return.`,[sp.id,c.id])}
-function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;
+function favPaid(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.fv=(c.fv||0)+1;G.favPaid=(G.favPaid||0)+1;mdMark(sp,c,.35,"kept their word on a favor");mdMark(c,sp,.15,"was treated fairly");
  buzz("favor",`${nm2(c)} repays ${nm2(sp)} and backs “${b.t}”.`,[c.id,sp.id])}
-function favBroken(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.wb=(c.wb||0)+1;G.favBroken=(G.favBroken||0)+1;c.int=cl((c.int||.5)-.07,.05,.95);
+function favBroken(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);c.wb=(c.wb||0)+1;G.favBroken=(G.favBroken||0)+1;mdMark(sp,c,-.65,"broke a promised vote");c.int=cl((c.int||.5)-.07,.05,.95);
  G.fd=G.fd||[];
  if(c.fd==null&&sp.fd==null){c.fd=sp.id;sp.fd=c.id;G.fd.push({a:c.id,b:sp.id,q:G.n.q});
   buzz("broke",`${nm2(c)} refused ${nm2(sp)} a vote on “${b.t}” despite a favor owed. ${nm2(sp)} will not forget it, and colleagues will ask what ${c.nm.split(" ")[0]}’s word is worth.`,[c.id,sp.id]);
@@ -44,9 +44,14 @@ function favBroken(f,b,sp,c){const i=G.fav.indexOf(f);if(i>=0)G.fav.splice(i,1);
  chron(c,`Refused ${sp.nm} a vote despite owing a favor`)}
 function allyOf(m,persist=true){if(m.al!=null){const a=who(m.al);if(a&&a!==m&&!a.P&&chOf(a)&&chOf(a)===chOf(m)&&a.p===m.p)return a}const ch=chOf(m);if(!ch)return null;let best=null,bd=9;for(const o of members(ch)){if(o===m||o.P||o.p!=m.p)continue;const d=Math.abs(o.ideo-m.ideo)+(o.fac==m.fac?0:.25)+hs(m.id*7+o.id,3)*.18;if(d<bd){bd=d;best=o}}if(persist){if(best)m.al=best.id;else delete m.al}return best}
 function nm2(m){const c=chOf(m);return(c=="SS"||c=="USS"?"Sen. ":"Rep. ")+m.nm}
-function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const mine=[...G.bills,...G.done].filter(b=>b.sp.id==0&&!b.req&&b.qn!=null&&G.n.q-b.qn<4&&b.p);
- for(const c of G.plat){if(mine.some(b=>bx(b).iss.has(c)))pub("platform",.5,`You acted on ${CATS[c]}, as you promised`);else{pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);post("sto",{key:"pl"+c+G.n.q,tab:"Draft",t:`Your platform on ${CATS[c]} is slipping`,body:`Voters expected action on ${CATS[c]} this year. Opponents say your platform was only words.`,why:"Platform promises are checked each year. Filing a bill on the issue answers the criticism.",dl:3,opts:[{id:"go",l:"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}}}
-function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();G.fav=G.fav||[];favPrune();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
+function platTick(){if(G.off<0||!G.plat||!G.plat.length||G.n.q%4!=3)return;const xl=G.off===1?"S":G.off===2?"F":null,mine=[...G.bills,...G.done].filter(b=>b.sp&&(xl?!!b.req&&b.lvl==xl:b.sp.id==0&&!b.req)&&b.qn!=null&&G.n.q-b.qn<4&&b.p);
+ const miss=[];
+ for(const c of G.plat){if(mine.some(b=>bx(b).iss.has(c)))pub("platform",.5,`You acted on ${CATS[c]}, as you promised`);else miss.push(c)}
+ if(!miss.length)return;
+ for(const c of miss)pub("platform",-.6,`You promised to focus on ${CATS[c]} and did nothing this year`);
+ const names=miss.map(c=>CATS[c]),one=names.length==1,list=one?names[0]:names.slice(0,-1).join(", ")+" and "+names[names.length-1];
+ post("sto",{key:"pl"+miss.join("")+G.n.q,off:G.off,tab:"Draft",t:one?`Your platform on ${list} is slipping`:`Your platform is slipping on ${list}`,body:one?`Voters expected action on ${list} this year. Opponents say your platform was only words.`:`Voters expected action on ${list} this year, and none of those promises produced ${xl?"a proposal":"a bill"}. Opponents say the platform was only words.`,why:`Platform promises are checked each year. ${xl?"Sending the legislature a proposal on":"Filing a bill on"} ${one?"the issue":"any of them"} answers the criticism.`,dl:3,opts:[{id:"go",l:xl?"Send a proposal":"Draft a bill"},{id:"ok",l:"Noted"}],pri:2})}
+function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{grSworn()}catch(e){}}platTick();try{pwRecord()}catch(e){}cauTick();mdLeadTick();G.fav=G.fav||[];favPrune();G.apH=G.apH||[];G.apH.push(appr());if(G.apH.length>160)G.apH.shift();
  // 1) NPC bills: sponsors line up undecided colleagues; favors are promised and later repaid
  const act=G.bills.filter(b=>b.sp.id!=0&&!b.req&&(b.st=="committee"||b.st=="calendar")&&members(b.ch).length);let n=0;
  for(const b of act){if(n>=3)break;if(hn(b.id,G.n.q+11)>.38)continue;const sp=who(b.sp.id),M=members(b.ch),P=b.ver[b.ch]||b.p,bb=bv(b,P);if(!sp||sp.P)continue;
@@ -83,7 +88,7 @@ function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{gr
  G.fd=G.fd||[];G.fd=G.fd.filter(f=>G.n.q-f.q<12&&who(f.a)&&who(f.b));
  if(G.fd.length<3&&hs(G.n.q,77)<.22){const ch=CHALL[Math.floor(hs(G.n.q,78)*4)];const M=members(ch).filter(m=>!m.P&&m.amb>.55&&m.fd==null);const a=M[Math.floor(hs(G.n.q,79)*M.length)];
   if(a){const rv=mdRival(a),b2=rv?rv.o:M.filter(o=>o!==a&&o.fac!=a.fac&&(o.p!=a.p||Math.abs(o.ideo-a.ideo)>.35)).sort((x,y)=>hs(x.id,G.n.q)-hs(y.id,G.n.q))[0];
-   if(b2){a.fd=b2.id;b2.fd=a.id;G.fd.push({a:a.id,b:b2.id,q:G.n.q});chron(a,`Feud with ${b2.nm}`);chron(b2,`Feud with ${a.nm}`);buzz("feud",`${nm2(a)} and ${nm2(b2)} are feuding over ${CATS[a.cat]}. Expect them to vote against each other’s bills.`,[a.id,b2.id]);
+   if(b2){a.fd=b2.id;b2.fd=a.id;G.fd.push({a:a.id,b:b2.id,q:G.n.q});mdMark(a,b2,-.5,"a public feud");mdMark(b2,a,-.5,"a public feud");chron(a,`Feud with ${b2.nm}`);chron(b2,`Feud with ${a.nm}`);buzz("feud",`${nm2(a)} and ${nm2(b2)} are feuding over ${CATS[a.cat]}. Expect them to vote against each other’s bills.`,[a.id,b2.id]);
     news(`${a.nm} and ${b2.nm} clash`,`The ${CHN[ch]} members, ${a.p==b2.p?"both "+a.p+" but of rival wings":a.p+" and "+b2.p}, are in a public feud over ${CATS[a.cat]}. Colleagues say it is now personal.`)}}}
  for(const m of CHALL.flatMap(members))if(m.fd!=null&&!G.fd.some(f=>f.a==m.id||f.b==m.id))m.fd=null}
 // ---- the press: three outlets cover the same events differently

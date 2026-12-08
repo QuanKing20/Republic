@@ -3,7 +3,7 @@
 // petition signatures, fee, viability) are classified into ONE binding obstacle, in the order a player meets them. Counting these over many careers shows
 // where careers actually stall: not "the climber never reached the Senate" but "in 62% of rung-quarters the player was waiting for the election window".
 const ORDER = ["AGE", "RESIDENCY", "TERM_LIMIT", "ELIGIBILITY", "WINDOW", "SIGNATURES", "FILING_FEE", "OTHER_REQUIREMENT", "VIABILITY", "NONE"];
-const EXPLAIN = { AGE: "below the minimum age", RESIDENCY: "residency or citizenship rule", TERM_LIMIT: "term limit", ELIGIBILITY: "legally ineligible", WINDOW: "waiting for the election / filing window", SIGNATURES: "petition signatures missing", FILING_FEE: "filing fee not yet raised", OTHER_REQUIREMENT: "another filing requirement", VIABILITY: "not yet a viable candidate (game rates the run below Competitive)", NONE: "nothing blocks the run: could declare now" };
+const EXPLAIN = { AGE: "below the minimum age", RESIDENCY: "residency or citizenship rule", TERM_LIMIT: "term limit", ELIGIBILITY: "legally ineligible", WINDOW: "waiting for the election / filing window", SIGNATURES: "petition signatures missing", FILING_FEE: "filing fee not yet raised", OTHER_REQUIREMENT: "another filing requirement", VIABILITY: "legally fileable, with viability below Competitive", NONE: "nothing blocks the run: could declare now" };
 const NEXT = { "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"], 4: ["uss", "gov", "pres"], 5: ["pres"], 1: ["uss", "pres"] };
 const OFFN = { seat: "State House", ss: "State Senate", ush: "U.S. House", uss: "U.S. Senate", gov: "Governor", pres: "President" };
 
@@ -12,18 +12,18 @@ function blocker(r) {
   if (r.elig) { const e = String(r.elig); return /must be \d+|minimum age|too young/i.test(e) ? "AGE" : /term|consecutive|two terms|limit/i.test(e) ? "TERM_LIMIT" : /resident|citizen/i.test(e) ? "RESIDENCY" : "ELIGIBILITY"; }
   const bad = (r.items || []).filter(i => !i.ok);
   if (bad.find(i => /age/i.test(i.t))) return "AGE"; if (bad.find(i => /resident|citizen/i.test(i.t))) return "RESIDENCY";
-  if (!r.ok) return "WINDOW";
+  if (!r.ok || r.open === false) return "WINDOW";
   if (bad.find(i => /signature/i.test(i.t))) return "SIGNATURES"; if (bad.find(i => /fee/i.test(i.t))) return "FILING_FEE";
   if (bad.length) return "OTHER_REQUIREMENT"; return r.v < 0.65 ? "VIABILITY" : "NONE";
 }
 /** in-game code that reads the rungs reachable from the current office */
-const READ = `(()=>{const N=${JSON.stringify(NEXT)},o={off:G.off,q:G.n.q,camp:G.camp&&!G.camp.dead?G.camp.k:null,rungs:{}};for(const k of N[G.off]||[]){let a={},l={items:[]},e="",v=0;try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,elig:e,v,items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok}))}}return o})()`;
+const READ = `(()=>{const N=__qaData.N,o={off:G.off,q:G.n.q,camp:G.camp&&!G.camp.dead?G.camp.k:null,rungs:{}};for(const k of N[G.off]||[]){let a={},l={items:[]},e="",v=0;try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,open:filingOpen(),elig:e,v,items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok}))}}return o})()`;
 /** add this quarter to the career's funnel record m.funnel */
 function record(m, o) {
   if (!o) return; m.funnel = m.funnel || {};
   for (const [k, r] of Object.entries(o.rungs)) {
     const f = m.funnel[k] = m.funnel[k] || { q: 0, blockers: {}, ready: null, declared: null }, b = blocker(r); f.q++; f.blockers[b] = (f.blockers[b] || 0) + 1;
-    if (f.ready == null && b === "NONE") f.ready = o.q; if (f.declared == null && o.camp === k) f.declared = o.q;
+    if (f.ready == null && (b === "NONE" || b === "VIABILITY")) f.ready = o.q; if (f.declared == null && o.camp === k) f.declared = o.q;
   }
 }
 /** many careers -> {byRung, byStrategy, summary lines} (natural careers only; controlled scenarios skip the ladder by design) */
@@ -41,4 +41,5 @@ function aggregate(runs) {
 }
 const table = f => { const rows = ["| Office | Careers | Rung-quarters | " + ORDER.join(" | ") + " | Able to declare | Declared |", "|---|---|---|" + ORDER.map(() => "---").join("|") + "|---|---|"];
   for (const [k, g] of Object.entries(f.byRung)) rows.push(`| ${OFFN[k] || k} | ${g.careers} | ${g.quarters} | ` + ORDER.map(b => g.quarters ? Math.round(100 * (g.blockers[b] || 0) / g.quarters) + "%" : "").join(" | ") + ` | ${g.ready} | ${g.declared} |`); return rows.join("\n"); };
-module.exports = { record, aggregate, blocker, READ, table, ORDER, EXPLAIN, NEXT, OFFN };
+const READ_DATA = { N: NEXT }; // bound as __qaData when READ runs, never spliced into the code
+module.exports = { record, aggregate, blocker, READ, READ_DATA, table, ORDER, EXPLAIN, NEXT, OFFN };

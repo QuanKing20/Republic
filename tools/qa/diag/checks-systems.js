@@ -1,6 +1,6 @@
 "use strict";
 // Checks: legislative procedure, political memory and relationships, references, state-versus-display contradictions, saves, integration.
-const { define, hooks } = require("./engine");
+const { define, hooks } = require("./engine"), { htmlToText } = require("../html-text");
 const isNum = v => typeof v === "number";
 const STAGES = ["committee", "calendar", "conference", "exec", "law", "dead"];
 const fedCh = c => c === "USH" || c === "USS";
@@ -30,20 +30,29 @@ const sigOf = b => JSON.stringify(((b.ver && b.ver[b.ch]) || b.p || []).map(p =>
 define({ id: "leg.duplicate-bills", system: "legislature", sev: "medium", title: "Two live bills in the same chamber do exactly the same thing",
   src: ["src/congress.js:fileBill", "src/drafting.js"], expect: "Filing a bill whose provisions are identical to one already moving through the same chamber is blocked or merged, whatever its title or sponsor.",
   run(P, R) {
-    const seen = new Map();
-    for (const b of P.G.bills) { if (b.st === "dead" || b.st === "law" || !b.p || !b.p.length) continue; const k = b.ch + "|" + sigOf(b), first = seen.get(k);
-      if (first) R("dup:" + b.ch, `bills ${first.id} "${first.t}" and ${b.id} "${b.t}" (sponsors ${first.sp.id}, ${b.sp.id}) carry identical provisions in ${b.ch}`, { sev: "medium" }); else seen.set(k, b); }
+    // identical, or (on builds that have provNear) the same measure apart from amounts within 1%: the chamber must not run both (QA-9720bf)
+    const live = [], ver = b => (b.ver && b.ver[b.ch]) || b.p;
+    for (const b of P.G.bills) { if (b.st === "dead" || b.st === "law" || !b.p || !b.p.length) continue;
+      const first = live.find(x => x.ch === b.ch && (typeof P.provNear === "function" ? P.provNear(ver(x), ver(b)) : sigOf(x) === sigOf(b)));
+      if (first) R("dup:" + b.ch, `bills ${first.id} "${first.t}" and ${b.id} "${b.t}" (sponsors ${first.sp.id}, ${b.sp.id}) carry ${sigOf(first) === sigOf(b) ? "identical" : "nearly identical"} provisions in ${b.ch}`, { sev: "medium" }); else live.push(b); }
   } });
 
 define({ id: "leg.credit", system: "legislature", sev: "medium", title: "Credit for enacted bills is recorded wrongly",
-  src: ["src/congress.js:lawOf", "src/congress.js:fileBill"], expect: "Every enacted bill the player sponsored on their own initiative is in the player's record exactly once; bills filed at an executive's request (req) are never counted as the player's own legislative achievements; the record lists no law that does not exist.",
+  src: ["src/congress.js:lawOf", "src/congress.js:fileBill"], expect: "Every enacted bill the player sponsored on their own initiative is in the player's record exactly once; bills filed at an executive's request (req) are recorded only as flagged administration achievements (ex), never as the player's own sponsored bills; the record lists no law that does not exist.",
   run(P, R) {
     const acc = P.G.me.acc || [], laws = P.G.done.filter(b => b.st === "law");
     const mine = laws.filter(b => b.sp && b.sp.id === 0 && !b.req), req = laws.filter(b => b.req);
     for (const b of mine) { if (!acc.some(a => a.t === b.t)) R("missing", `enacted bill "${b.t}" (id ${b.id}) is not in the player's record`); }
-    for (const b of req) { const tt = acc.filter(a => a.t === b.t).length; if (tt && !mine.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement`); }
+    // lawOf records a law the player asked for as Governor or President as an administration achievement (entry flagged ex:1, with the sponsor in "by"); that is the design. It is a defect only when such a law is credited as if it were the player's own bill (no ex flag).
+    // The player's own earlier bill with the same title may already have left G.done for the archive (a repeated "Roads and Transit Act", found by tools/sim-long.js on a Governor/Senator career): look in both.
+    const mineAll = [...P.G.done, ...(P.G.arch || [])].filter(b => b.st === "law" && b.sp && b.sp.id === 0 && !b.req);
+    for (const b of req) { const tt = acc.filter(a => a.t === b.t && !a.ex).length; if (tt && !mine.some(m => m.t === b.t) && !mineAll.some(m => m.t === b.t)) R("req-credited", `executive-requested law "${b.t}" (id ${b.id}) is counted as the player's own achievement (not flagged as an administration request)`); }
     const titles = new Set(laws.map(b => b.t)); for (const a of acc) if (!titles.has(a.t) && !(P.G.arch || []).some(b => b.t === a.t && b.st === "law")) R("phantom", `record lists "${a.t}" but no enacted bill has that title`, { sev: "low" });
-    const seenA = new Set(); for (const a of acc) { const k = a.q + "|" + a.t; if (seenA.has(k)) R("twice", `"${a.t}" is credited twice in quarter ${a.q}`); seenA.add(k); }
+    // Credit is per enacted bill: a player may legitimately pass two different bills with the same title (a repeated appropriation, an amended re-filing) in one quarter. It is double credit
+    // only when a title is credited more often than enacted bills carry that title (the enacted lists are G.done plus the archive).
+    const lawsAll = [...P.G.done, ...(P.G.arch || [])].filter(b => b.st === "law"), nLaw = t => { const ids = new Set(); for (const b of lawsAll) if (b.t === t) ids.add(b.id); return ids.size; };
+    const byT = {}; for (const a of acc) (byT[a.t] = byT[a.t] || []).push(a);
+    for (const t in byT) if (byT[t].length > nLaw(t) && nLaw(t) > 0) R("twice", `"${t}" is credited ${byT[t].length} times but ${nLaw(t)} enacted bill(s) carry that title (quarter ${byT[t][byT[t].length - 1].q})`);
   } });
 
 define({ id: "mem.premature", system: "relationships", sev: "medium", title: "A memory describes an achievement that did not happen",
@@ -132,11 +141,13 @@ define({ id: "ref.people", system: "people", sev: "high", title: "Stored person 
 define({ id: "disp.header", heavy: true, system: "interface", sev: "high", title: "Top bar contradicts the simulation state",
   src: ["src/ui.js:render0", "src/ui.js:chip"], expect: "The top bar shows the player's real campaign funds, office budget, staff and schedule; the bottom bar shows the current quarter.", when: P => P._g,
   run(P, R) {
-    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => htmlToText(s, { drop: [], squash: true });
     const T = txt(h.app), G = P.G;
     const m = re => { const x = T.match(re); return x ? x[1] : null; };
     // Missing metrics are defects too; no silent pass after a visual redesign.
-    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"};
+    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),funds:"$"+Math.round(G.cash)+"k"};
+    if(job||(G.bud||0)>0||(G.stf||0)>0){expected.bud="$"+Math.round(G.bud||0)+"k";expected.staff=String(G.stf||0)}
+    if(!job){expected.org=g.run("String(Math.round((G.me.oo?.org||0)*100)/100)");expected.allies=g.run("String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length)")}
     for(const [key,value] of Object.entries(expected)){
       const match=h.app.match(new RegExp('data-metric="'+key+'"[^>]*>[\\s\\S]*?class="dossier-value">([^<]*)<'));
       if(!match||match[1]!==value)R(key==="bud"?"budget":key,"dossier "+key+" shows "+(match?match[1]:"missing")+"; state says "+value);
@@ -163,7 +174,7 @@ define({ id: "disp.tokens", heavy: true, system: "interface", sev: "medium", tit
   run(P, R) {
     const g = P._g;
     for (const t of g.run("TABS.map(t=>t[0])")) { let h; try { h = g.run(`tab=${JSON.stringify(t)};render0();$("app").innerHTML`); } catch (e) { continue; }
-      const T = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      const T = htmlToText(h, { gone: ["svg"], decode: false, squash: true });
       const m = T.match(/.{0,40}(\bundefined\b|\bNaN\b|\[object |\bInfinity\b).{0,40}/); if (m) R("tok:" + t, `${t}: "${m[0].trim()}"`); }
   } });
 
@@ -171,7 +182,7 @@ define({ id: "disp.seats", heavy: true, system: "interface", sev: "high", title:
   src: ["src/screens.js:vL", "src/art.js:hemi"], expect: "Any 'D n, R n' seat summary shown on the Legislature tab matches the members.", when: P => P._g && P.G.off >= -1,
   run(P, R) {
     const g = P._g; let h; try { h = g.run(`tab="Legislature";render0();$("app").innerHTML`); } catch (e) { return; }
-    const T = h.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const T = htmlToText(h, { drop: [], gone: ["svg"], decode: false, squash: true });
     const m = T.match(/Democrats \((\d+)\)\s+Republicans \((\d+)\)/); if (!m) return;
     const sums = P.CHALL.map(ch => { const M = P.members(ch); return [M.filter(x => x.p === "D").length, M.filter(x => x.p === "R").length]; });
     if (!sums.some(([d, r]) => d === +m[1] && r === +m[2])) R("seats", `Legislature tab says Democrats ${m[1]}, Republicans ${m[2]}; no chamber has that split (${sums.map(x => x.join("-")).join(", ")})`);
@@ -192,7 +203,9 @@ define({ id: "save.roundtrip", heavy: true, system: "saves", sev: "medium", titl
   src: ["src/sim.js:saveText", "src/sim.js:loadText", "src/sim.js:migrate"], expect: "Loading a save into a fresh game and saving again produces identical state; the save fits in browser storage.", when: P => P._g && P.saveText,
   run(P, R) {
     const txt = P.saveText();
-    if (txt.length > 4.9e6) R("size", `save is ${(txt.length / 1e6).toFixed(2)} MB (browser storage limit about 5 MB)`, { sev: "high" });
+    // What the browser stores is the packed text once a save is large (sv() -> saveStored()), so the quota is measured on that, not on the plain JSON.
+    const stored = P.saveStored ? P.saveStored() : txt;
+    if (stored.length > 4.9e6) R("size", `save is ${(stored.length / 1e6).toFixed(2)} MB as stored (plain ${(txt.length / 1e6).toFixed(2)} MB; browser storage limit about 5 MB)`, { sev: "high" });
     const g2 = hooks.load(); const ok = g2.run(`loadText(${JSON.stringify(txt)})`); if (!ok) { R("load", "a save written by this game version could not be loaded again: " + g2.run("msg"), { sev: "critical" }); return; }
     const a = JSON.parse(txt), b = JSON.parse(g2.run("saveText()")); const keyDiff = (x, y, p = "", d = 0, out = []) => { if (out.length > 2 || d > 5) return out; if (x === y) return out; if (typeof x !== typeof y || x === null || y === null || typeof x !== "object") { out.push(p + ": " + String(JSON.stringify(x)).slice(0, 40) + " vs " + String(JSON.stringify(y)).slice(0, 40)); return out; } for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) keyDiff(x[k], y[k], p + "." + k, d + 1, out); return out; };
     const d = keyDiff(a, b); if (d.length) R("diff", "reloaded game differs from the saved one at " + d.join("; "), { sev: "medium" });

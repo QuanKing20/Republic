@@ -22,6 +22,8 @@ function fedOut(r){const F=G.F,n=G.n,A=Object.values(G.S),GDP=r.GDP;let ss=0,mc=
  // a debt reckoning: when borrowing runs far ahead of the economy, Congress eventually trims defense, nondefense programs and grants (never interest or entitlements)
  const k=F.cons||0;if(k>0){o.def*=1-.6*k;o.nd*=1-k;o.gr*=1-.5*k;o.ss*=1-.3*k;o.mc*=1-.3*k} // as in 1983, a true fiscal crisis also forces entitlement reform (never interest)
  o.tot=o.ss+o.mc+o.gr+o.def+o.om+o.nd+o.pol+o.int+o.bp;return o}
+// a one-off federal cost of $c billion (deployment, cyber recovery, a corruption loss): booked as outlays of the next quarterly step, so the deficit, outlays and debt all show it. Writing to F.debt directly moved the debt while the deficit never recorded the borrowing.
+const fxOneOff=c=>{if(G.F&&c>0)G.F.bp=(G.F.bp||0)+4*c};
 const fedSust=d=>d<90?"comfortable":d<120?"watchful":d<160?"strained":"unsustainable";
 function fedInit(){const A=Object.values(G.S),r=fedRev(),F=G.F={ar:FSH.ar0,tar:0,tpx:0,dfx:1,ndx:1,bp:0,debt:FSH.debt0*r.GDP,gdp0:r.GDP,nd0:0,mcu:0,def:FSH.def0,def0:FSH.def0,dpt:FSH.debt0*100,deals:0,yr:{}};
  let old=0;for(const s of A)old+=s.pop*s.ec.dm.ol*(s.w/s.w0);F.mcu=FSH.mc*r.GDP/old;
@@ -52,6 +54,7 @@ function fedNet(b){const h=h0();let t=0;for(const p of b.p){try{t+=PROV[p.t].sta
 // federal bills are written against the nation, not Ohio: the wage they react to is the national average (otherwise a state-only repeal re-opens the need and federal raises ratchet every state upward)
 const FEDNO=["jus","prison","sent","mand","decrim","divert","eplant","erate"]; // state-only provision types
 function npcBill(ch,m){const fed=FEDQ(ch),h=h0(),s0=fed?Object.assign(Object.create(h),{mw:Object.values(G.S).reduce((a,x)=>a+x.mw,0)/Object.keys(G.S).length}):h;const ex=recentTitles(fed),hard=new Set();if(fed)for(const x of BL)if(x[3](s0).some(p=>FEDNO.includes(p.t))){ex.add(x[0]);hard.add(x[0])} // policing, courts and prisons are state matters: Congress never files them
- let b=genBill(s0,m.ideo,m,ex,hard,fed?"F":"S");if(fed)for(let i=0;i<4&&fedNet(b)>0&&rnd()<fedBrake();i++)b=genBill(s0,m.ideo+gs()*.3,m,ex,hard,"F");return b}
+ let b=genBill(s0,m.ideo,m,ex,hard,fed?"F":"S");if(b&&fed)for(let i=0;i<4&&fedNet(b)>0&&rnd()<fedBrake();i++)b=genBill(s0,m.ideo+gs()*.3,m,ex,hard,"F");return b}
 // a law that is in force, or was enacted in the last three years, is not enacted a second time under the same title
-function recentTitles(fed){const o=new Set();for(const L of h0().laws||[]){if(L.st=='repealed'||!!L.fed!=!!fed||G.n.q-L.q>12&&L.st!='active')continue;if(G.n.q-L.q<=12||L.items.every(it=>it.st=='active'&&it.p.t!='mw'||true))o.add(L.title.replace(/^\[Federal\] /,''))}for(const b of G.bills||[])if(b.sp&&b.sp.id!==0&&b.st!='dead'&&b.st!='failed'&&!!(FEDQ(b.ch))==!!fed)o.add(b.t);return o}
+function recentTitles(fed){const o=new Set();for(const L of h0().laws||[]){if(L.st=='repealed'||!!L.fed!=!!fed||G.n.q-L.q>12&&L.st!='active')continue;o.add(L.title.replace(/^\[Federal\] /,''))}// kept: laws enacted within three years (whatever their state) and any older law still in force; the former per-item test ended in `||true` and never filtered anything (matched-seed run, 36 seeds x 80 quarters: removing it changes nothing measurable)
+for(const b of G.bills||[])if(b.sp&&b.sp.id!==0&&b.st!='dead'&&b.st!='failed'&&!!(FEDQ(b.ch))==!!fed)o.add(b.t);return o}

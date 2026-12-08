@@ -15,14 +15,14 @@ class Bot {
     this.g = load(); this.errors = []; this.seenErr = new Set(); this.col = new D.Collector();
     this.m = { quarters: 0, office: [], elections: [], bills: { filed: 0, enacted: 0, died: 0, tried: 0 }, decisions: { n: 0, multi: 0, kinds: {} }, idleSlots: 0, slotQuarters: 0, texts: [], actions: {}, reach: {}, ladder: {}, stuck: [] };
     this.trace = []; this.lastEn = null; this.lastOff = null;
-    try { if (this.cfg.age) this.cfg.app = this.g.run(`lkRand(${+this.cfg.sd || 1},0)`); this.g.run(`newGame(${JSON.stringify(this.cfg)})`); this.g.run("render=function(){}"); }
+    try { if (this.cfg.age) this.cfg.app = this.g.run(`lkRand(${+this.cfg.sd || 1},0)`); this.g.run("newGame(__qaData)",this.cfg); this.g.run("render=function(){}"); }
     catch (e) { this.exception("newGame", e); this.dead = true; }
   }
   repro(extra) { return { ...this.cfg, start: this.cfg.start, label: this.label, controlled: this.controlled, ...(extra || {}) }; }
   get q() { try { return this.g.run("G.n.q"); } catch (e) { return -1; } }
   /** run game code; exceptions become findings (with the place they happened) and never stop the whole run */
-  call(where, code) {
-    try { return this.g.run(code); }
+  call(where, code, data) {
+    try { return arguments.length===3?this.g.run(code,data):this.g.run(code); }
     catch (e) { this.exception(where, e); return undefined; }
   }
   exception(where, e) {
@@ -42,7 +42,7 @@ class Bot {
   answerInbox(policy) {
     let done = 0;
     const items = this.call("openI", "openI().filter(i=>i.opts&&i.opts.length&&i.k!='sx').map(i=>({id:i.id,k:i.k,t:i.t,opts:i.opts.map(o=>o.id),lk:i.opts.filter(o=>o.lock).map(o=>o.id)}))") || [];
-    for (const it of items.slice(0, 6)) { const pick = policy(it); if (!pick) continue; this.call("inboxAct " + it.k, `inboxAct(${it.id},${JSON.stringify(pick)})`); this.decided(it.k, it.opts.length - it.lk.length); done++; }
+    for (const it of items.slice(0, 6)) { const pick = policy(it); if (!pick) continue; this.call("inboxAct "+it.k,"inboxAct(__qaData.id,__qaData.pick)",{id:it.id,pick}); this.decided(it.k, it.opts.length - it.lk.length); done++; }
     return done;
   }
   answerStories(policy) {
@@ -52,17 +52,17 @@ class Bot {
       for (const id of ids) {
         const ask = this.call("sxLiveAsk", `(()=>{const s=G.sx.st.find(x=>x.id==${id});const a=s&&sxLiveAsk(s);return a?{k:s.k,opts:a.opts.filter(o=>!o.lock).map(o=>o.id),all:a.opts.length}:null})()`);
         if (!ask || !ask.opts.length) continue; const pick = policy({ id, k: ask.k, opts: ask.opts }); if (!pick) continue;
-        this.call("sxDo " + ask.k, `sxDo(${id},${JSON.stringify(pick)})`); this.decided("sx." + ask.k, ask.opts.length); done++; any++;
+        this.call("sxDo "+ask.k,"sxDo(__qaData.id,__qaData.pick)",{id,pick}); this.decided("sx." + ask.k, ask.opts.length); done++; any++;
       }
       if (!any) break;
     }
     return done;
   }
   decided(kind, n) { if (this.quiet) return; this.m.decisions.n++; if (n > 1) this.m.decisions.multi++; this.m.decisions.kinds[kind] = (this.m.decisions.kinds[kind] || 0) + 1; }
-  act(name, code) { if (this.quiet) return this.call(name, code); this.m.actions[name] = (this.m.actions[name] || 0) + 1; return this.call(name, code); }
+  act(name,code,...data){if(!this.quiet)this.m.actions[name]=(this.m.actions[name]||0)+1;return this.call(name,code,...data)}
   /** write and file a bill; returns true if filed */
   file(text, title) {
-    const ok = this.call("draft", `(()=>{TXT=${JSON.stringify((title ? "Title: " + title + "\n" : "") + text)};if(typeof dfSplit=="function")dfSplit();G.cap=Math.max(G.cap,1);tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()`);
+    const ok = this.call("draft", '(()=>{TXT=__qaData;if(typeof dfSplit=="function")dfSplit();tab="Draft";const n=G.bills.length+G.done.length;an();intro();return G.bills.length+G.done.length>n})()',(title?"Title: "+title+"\n":"")+text);
     this.m.bills.tried++; if (ok) this.m.bills.filed++; return !!ok;
   }
   /** work the votes on the player's own bills the way a player would: meet the nearest swing members, accept the fix that wins them, ask for a commitment, or trade.
@@ -79,7 +79,7 @@ class Bot {
       this.call("talk", `talk(${t.mid},${t.bid})`);
       const opts = this.call("cv", "G.cv&&G.cv.opts?G.cv.opts.map(o=>o.id):[]") || [];
       const pick = opts.find(o => o.startsWith("fix:")) || (opts.includes("ask") ? "ask" : null) || (opts.includes("trade") ? "trade" : null) || (opts.includes("thanks") ? "thanks" : null) || (opts.includes("leave") ? "leave" : null);
-      if (pick) { this.act("negotiate:" + pick.split(":")[0], `cvAct(${JSON.stringify(pick)})`); this.m.neg = this.m.neg || { talks: 0, deals: 0 }; this.m.neg.talks++; if (pick.startsWith("fix:") || pick === "ask" || pick === "trade") this.m.neg.deals++; n++; }
+      if (pick) { this.act("negotiate:" + pick.split(":")[0], "cvAct(__qaData)",pick); this.m.neg = this.m.neg || { talks: 0, deals: 0 }; this.m.neg.talks++; if (pick.startsWith("fix:") || pick === "ask" || pick === "trade") this.m.neg.deals++; n++; }
       this.call("cvclose", "G.cv=null");
     }
     return n;
@@ -87,15 +87,15 @@ class Bot {
   /** do what the game itself says is missing for ballot access (petition signatures, filing fee) until `legal(key).ok`; returns {ready, bad}.
    *  Readiness is asked of the game (legal/balRoute): signature counts live in different places for a State House seat (G.me.gr.sig) and other offices (G.me.pet). */
   prepare(key) {
-    return this.call("prepare", `(()=>{const K=${JSON.stringify(key)};let guard=0,l=legal(K);
+    return this.call("prepare", `(()=>{const K=__qaData;let guard=0,l=legal(K);
       while(!l.ok&&G.cap>=1&&guard++<4){const r=balRoute(K),b=r&&r.b||{};
         if(b.fee&&G.cash<b.fee&&(!b.sig||(r.have||0)>=b.sig*0.8||G.cash>=b.fee*0.5)){fund()}else if(b.sig&&!r.ok){balDrive(K)}else if(b.fee&&G.cash<b.fee){fund()}else break;
         l=legal(K)}
-      return{ready:!!l.ok,bad:l.items.filter(i=>!i.ok).map(i=>i.t)}})()`);
+      return{ready:!!l.ok,bad:l.items.filter(i=>!i.ok).map(i=>i.t)}})()`,key);
   }
   /** run for the next office up the ladder if legally open now */
   climb(order = ["pres", "gov", "uss", "ush", "ss", "seat"]) {
-    const r = this.call("climb", `(()=>{const nx=NEXTY();for(const k of ${JSON.stringify(order)}){const a=avail(k,nx);if(a.ok&&!eligP(k)&&filingOpen()){const was=G.run;setRun(k);return{k,ok:G.camp&&!G.camp.dead&&G.camp.k==k}}}return null})()`);
+    const r = this.call("climb", "(()=>{const nx=NEXTY();for(const k of __qaData){const a=avail(k,nx);if(a.ok&&!eligP(k)&&filingOpen()){const was=G.run;setRun(k);return{k,ok:G.camp&&!G.camp.dead&&G.camp.k==k}}}return null})()",order);
     if (r) this.act("declare:" + r.k, "0");
     return r;
   }
@@ -112,7 +112,7 @@ class Bot {
     const lad = this.call("ladder", `(()=>{const o={};for(const k of ["seat","ss","ush","uss","gov","pres"]){let a,l;try{a=avail(k,NEXTY());l=legal(k)}catch(e){continue}let v=null;try{v=viab(k).s}catch(e){}o[k]={ok:!!a.ok,legal:!!l.ok,v,why:a.ok?(l.ok?"":l.bar||""):a.why||""}}return o})()`) || {};
     for (const [k, v] of Object.entries(lad)) { const L = this.m.ladder[k] || (this.m.ladder[k] = { open: 0, legal: 0, seen: 0, why: {} }); L.seen++; if (v.ok) L.open++; if (v.ok && v.legal) L.legal++; if (v.v != null) { L.vmax = Math.max(L.vmax || 0, v.v); if (v.v >= 0.65 && L.ready === undefined) L.ready = s.q; }
       if (!v.ok || !v.legal) { const w = norm(v.why || "n/a").slice(0, 70); L.why[w] = (L.why[w] || 0) + 1; } }
-    FN.record(this.m, this.quiet ? null : this.call("funnel", FN.READ)); // where is this career stuck? (lab/funnel.js)
+    FN.record(this.m, this.quiet ? null : this.call("funnel", FN.READ, FN.READ_DATA));
     // texts for the repetition measure
     const t = this.call("texts", `(()=>{const o=[];for(const i of G.inbox.filter(x=>x.q==G.n.q))o.push('inbox:'+i.k+':'+i.t,'inbox-body:'+i.k+':'+i.body);for(const n of G.news.slice(0,8))if(n.q==dt())o.push('news:'+n.h);return o})()`) || [];
     for (const x of t) this.m.texts.push(norm(x));

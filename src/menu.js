@@ -34,15 +34,32 @@ const hasDom=()=>typeof document!="undefined"&&!!document.querySelectorAll;
 function wzMark(g,v){if(!hasDom())return;document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>{const on=String(b.dataset.v)==String(v);b.classList.toggle("on",on);if(b.getAttribute("role")==="radio"){b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1}else b.setAttribute("aria-pressed",on)})}
 function snap(){if(!hasDom())return null;const d=document,ae=d.activeElement,key=e=>{if(!e||e===d.body)return null;if(e.id)return"#"+e.id;if(e.classList&&e.classList.contains("nv")&&e.getAttribute("aria-label"))return'button.nv[aria-label="'+e.getAttribute("aria-label")+'"]';if(e.dataset&&e.dataset.k)return'[data-k="'+e.dataset.k+'"]';if(e.dataset&&e.dataset.g!=null)return'[data-g="'+e.dataset.g+'"][data-v="'+e.dataset.v+'"]';if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))return"@"+e.tagName+"#"+Array.from(d.querySelectorAll(e.tagName)).indexOf(e);return null};
  const sc={};["main.view","#stp",".pane",".drawer",".wz .pv",".mn .menu"].forEach(s=>{const e=d.querySelector(s);if(e)sc[s]=e.scrollTop});
- return{dw:!!d.querySelector("aside.drawer"),k:key(ae),ss:ae&&ae.selectionStart,se:ae&&ae.selectionEnd,val:ae&&ae.tagName=="TEXTAREA"?ae.value:null,sc,tab,mn:MN.on?MN.v+MN.step:"",win:window.scrollY}}
+ return{dw:!!d.querySelector(MODAL),k:key(ae),ss:ae&&ae.selectionStart,se:ae&&ae.selectionEnd,val:ae&&ae.tagName=="TEXTAREA"?ae.value:null,sc,tab,mn:MN.on?MN.v+MN.step:"",win:appMain()?appMain().scrollTop:window.scrollY}}
 let DWRET=null;
+// Every modal layer: the side drawers (guide, profile, save and load) and the election-night broadcast. Focus moves into it, Tab stays inside it, and focus returns to the opener when it closes.
+const MODAL="aside.drawer,.night[role=dialog]";
+// The top bar is sticky and as tall as its content wraps, so the page reserves exactly that much room above a control the browser scrolls into view (WCAG 2.4.11 Focus Not Obscured).
+let HDR_OBSERVER;
+function hdrPad(){
+ if(!hasDom()||typeof ResizeObserver==="undefined")return;
+ HDR_OBSERVER??=new ResizeObserver(([entry])=>{
+  const size=entry.borderBoxSize?.[0]?.blockSize??entry.target.getBoundingClientRect().height;
+  const value=Math.ceil(size)+"px",style=document.documentElement.style;
+  if(style.getPropertyValue("--hdr")!==value)style.setProperty("--hdr",value);
+ });
+ HDR_OBSERVER.disconnect();
+ const header=document.querySelector("header.top");
+ if(header)HDR_OBSERVER.observe(header,{box:"border-box"});
+}
+if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("resize",hdrPad);
 // A dialog (guide, profile, save and load) takes keyboard focus when it opens and gives it back to the control that opened it when it closes.
-function dwFocus(s){const d=document,dr=d.querySelector("aside.drawer");
+function dwFocus(s){const d=document,dr=d.querySelector(MODAL);
  if(dr&&!s.dw){DWRET=s.k;const x=dr.querySelector("button.x")||dr.querySelector("button,[tabindex]");if(x)try{x.focus({preventScroll:true})}catch(e){}return true}
  if(!dr&&s.dw){const k=DWRET;DWRET=null;if(k&&k[0]!='@')try{const e=d.querySelector(k);if(e)e.focus({preventScroll:true})}catch(x){}return true}
  return false}
-function restore(s){if(!s||!hasDom())return;const d=document,dc=!!d.querySelector("aside.drawer")!=s.dw;for(const k in s.sc){if(k=="main.view"&&s.tab!=tab)continue;if((k==".pane"||k=="#stp")&&s.mn!=(MN.on?MN.v+MN.step:""))continue;const e=d.querySelector(k);if(e)e.scrollTop=s.sc[k]}
- if(s.win!=null&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs(window.scrollY-s.win)>1)window.scrollTo(0,s.win);
+function restore(s){if(!s||!hasDom())return;const d=document,dc=!!d.querySelector(MODAL)!=s.dw;for(const k in s.sc){if(k=="main.view"&&s.tab!=tab)continue;if((k==".pane"||k=="#stp")&&s.mn!=(MN.on?MN.v+MN.step:""))continue;const e=d.querySelector(k);if(e)e.scrollTop=s.sc[k]}
+ const am=appMain();
+ if(s.win!=null&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs((am?am.scrollTop:window.scrollY)-s.win)>1){if(am)am.scrollTop=s.win;else window.scrollTo(0,s.win)}
  if(s.k&&!dc){try{const e=s.k[0]=='@'?d.querySelectorAll(s.k.slice(1).split('#')[0])[+s.k.split('#')[1]]:d.querySelector(s.k);if(e&&e!==d.activeElement){e.focus({preventScroll:true});if(s.ss!=null&&e.setSelectionRange&&e.type!="range"&&e.type!="checkbox")try{e.setSelectionRange(s.ss,s.se)}catch(x){}if(s.val!=null&&e.tagName=="TEXTAREA"&&e.value!=s.val)e.value=s.val}}catch(x){}};dwFocus(s)}
 const wzKeep=fn=>{const s=snap();fn();restore(s)};
 function stpUp(){const e=$("stp");if(!e)return;wzKeep(()=>{e.innerHTML=stepH()});navUp()}
@@ -175,8 +192,8 @@ function askH(){if(!G)return mainH();const m=G.me,k=(["1","2","3"].find(x=>!slot
  return`<div class="mn"><div class="pane" style="width:min(640px,94vw)"><h2>Replace your current career?</h2><div class="slotc" style="margin-top:14px">${portrait(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(OFF())} · ${sn(G.home)} · ${dt()}</small></div></div>
  <p style="margin-top:14px">${what} and this career goes away. Autosave slot A is overwritten the next time a quarter passes, so anything since then is lost unless you save it now.</p>
  <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button onclick="askSave()">Save this career to Slot ${k}${over?" (replaces "+esc(over.nm||"an older save")+")":""}, then continue</button><button class="s" onclick="proceed()">${what} without saving</button><button class="s" onclick="askCancel()">Cancel: keep my career</button></div></div></div>`}
-function impPick(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{MN.txt=r.result;MN.fname=f.name;if(G){MN.v="ask";MN.ask="imp";render()}else impDo()};r.readAsText(f);inp.value=""}
-function impDo(){if(loadText(MN.txt)){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}MN.txt=null;MN.ask=null;render()}
+function impPick(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{MN.importError="";MN.txt=r.result;MN.fname=f.name;if(G){MN.v="ask";MN.ask="imp";render()}else impDo()};r.readAsText(f);inp.value=""}
+function impDo(){MN.importError="";if(loadText(MN.txt)){MN.on=0;tab="Office";PRO=null;msg="Imported "+MN.fname+"."}else{MN.on=1;MN.v="load";MN.importError=msg||"That save could not be read; your current game is untouched."}MN.txt=null;MN.ask=null;MN.fname=null;render()}
 function wzH(){return`<div class="wz"><aside class="steps"><div class="brand" style="border:0">${sealSvg()}<div><h1>Republic</h1><small>New career</small></div></div>${(pfOn()?["Portrait","Identity","Beliefs","Background","Constituency","Summary"]:WST).map((t,i)=>`<button class="stp-i${i==MN.step?" on":""}${i<MN.step?" ok":""}" onclick="wzSet(${i})"><i>${i<MN.step?"✓":i+1}</i><span>${t}</span></button>`).join("")}</aside>
  <div class="main" id="stp">${stepH()}</div><aside class="pv" id="pv">${pvH()}</aside><div class="nav" id="wnav">${navH()}</div></div>`}
 // ---- main menu, load, settings
@@ -185,9 +202,9 @@ function slotMeta(k){if(typeof SB!=="undefined"&&SB.enabled)return SB.metas[Stri
 function saveMetaFrom(raw,m){if(!m){try{const g=JSON.parse(raw).G,me=g.me||g.leg.find(x=>x.P),q=g.n.q;m={nm:me.nm,off:"State legislator",home:g.home,when:"Q"+(q%4+1)+" "+(2027+Math.floor(q/4)),p:me.p,app:me.app||null,age:me.age0!=null?me.age0+Math.floor(q/4):null,ap:null}}catch(e){return{bad:1}}}return m}
 function metaOf(){const m=G.me;return{nm:m.nm,off:OFF(),home:G.home,when:dt(),p:m.p,app:m.app||null,age:ageFor(m),ap:appr(),ts:Date.now()}}
 function metaPort(m,sz){const pi=m.app&&pfImg({id:0,P:1,app:m.app,agx:m.age||45,p:m.p,nm:m.nm},sz,"");if(pi)return pi;return lkSvg(m.app||lkRand(3,2),{age:m.age||45,sz,p:m.p,nm:m.nm})}
-function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc" style="opacity:.55"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad)return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.</small></div></div>`;
+function slotC(k,btn){const m=slotMeta(k),lab=k=="A"?"Autosave":"Slot "+k;if(!m)return`<div class="slotc empty"><div class="t"><b>${lab}</b><small class="m">Empty</small></div>${G?btn:""}</div>`;if(m.bad){const own=!(typeof SB!=="undefined"&&SB.enabled);return`<div class="slotc"><div class="t"><b>${lab}</b><small class="m">This save could not be read.${own&&G?" Saving here replaces it.":""}</small></div>${own&&G?btn:""}</div>`}
  return`<div class="slotc">${metaPort(m,46)}<div class="t"><b>${esc(m.nm)}</b><small class="m">${esc(m.off||"")} · ${sn(m.home)} · ${esc(m.when||"")}${m.ap!=null?" · "+m.ap+"% approval":""}</small><small class="m" style="display:block">${lab}${m.ts?" · saved "+new Date(m.ts).toLocaleDateString():""}</small></div>${btn}</div>`}
-const mnGo=v=>{MN.on=1;MN.v=v;render()};
+const mnGo=v=>{MN.importError="";MN.on=1;MN.v=v;render()};
 function mnClose(){if(G){MN.on=0}else MN.v="main";render()}
 function mnLoad(k,ok){if(G&&ok!==1){MN.v="ask";MN.ask="load";MN.arg=k;render();return}if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserLoad(k);const raw=slotRaw(k);if(raw==null){msg="That slot is empty.";render();return}const t=unpackText(raw);if(t==null){msg="That save could not be read; your current game is untouched.";render();return}if(loadText(t)){MN.on=0;tab="Office";PRO=null;msg="Loaded "+(k=="A"?"autosave":"slot "+k)+"."}render()}
 function mnExit(){if(typeof SB!=="undefined"&&SB.enabled)return saveBrowserExit();if(G){if(!sv("A",1)){msg="Save failed. Your career remains open.";render();return false}G=null}MN.on=1;MN.v="bye";render();return true}
@@ -200,7 +217,7 @@ function mainH(){const b=bestSlot();
 function byeH(){return`<div class="mn"><div class="box" style="grid-template-columns:1fr;text-align:center;justify-items:center"><div><h1 style="font-size:clamp(30px,4vw,52px)">Until next time</h1><div class="tag-l">Your career has been saved. You can close this tab.</div><button class="big" onclick="mnGo('main')">Return to the menu</button></div></div></div>`}
 function loadH(){return`<div class="mn"><button class="s back" onclick="mnGo('main')">← Back</button><div class="pane menu-pane"><div class="pane-eyebrow">Career archive</div><h2>Load career</h2><p class="m">Saves live in this browser. Export a file to keep or move a career; imports keep your character’s look.</p>
  ${["A","1","2","3"].map(k=>slotC(k,`<span style="display:flex;gap:8px">${G?`<button class="s" onclick="sv('${k}')">Save here</button>`:""}<button onclick="mnLoad('${k}')" ${slotMeta(k)&&!slotMeta(k).bad?"":"disabled"}>Load</button></span>`)).join("")}
- <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">${G?`<button class="s" onclick="exportSave()">Export career to file</button>`:""}<button class="s" onclick="$('imp').click()">Import save file</button><input id="imp" type="file" accept=".json,application/json" hidden onchange="impPick(this)"></div><small class="m" style="display:block;margin-top:10px">${esc(msg)}</small></div></div>`}
+ <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">${G?`<button class="s" onclick="exportSave()">Export career to file</button>`:""}<button class="s" onclick="$('imp').click()">Import save file</button><input id="imp" type="file" accept=".json,application/json" hidden onchange="impPick(this)"></div><small class="m" role="status" style="display:block;margin-top:10px">${esc(MN.importError||msg)}</small></div></div>`}
 const setRow=(t,sub,ctl)=>`<div class="setr"><div><b>${t}</b><small>${sub}</small></div><div class="ctl">${ctl.replace('role="switch"','role="switch" aria-label="'+esc(t)+'"')}</div></div>`;
 const swc=(on,fn)=>`<button class="sw2${on?" on":""}" role="switch" aria-checked="${!!on}" onclick="${fn}"></button>`;
 const SHORT=[["1 – 9, 0","Open a screen in rail order (Office, Stories, People, Elections, Chamber, Drafting, Laws, Executive, Courts, Justice)"],["[  ]","Previous or next screen"],["N","Advance one quarter"],["Y","Advance one year"],["M","Save &amp; Load"],["H or ?","How to Play (opens the guide for the current screen)"],[",","Settings"],["F","Toggle fullscreen"],["Esc","Close a panel, or open the game menu"]];
@@ -219,7 +236,7 @@ function setH(){return`<div class="mn"><button class="s back" onclick="mnClose()
 function menuScreen(){const v=MN.v;return v=="ask"?askH():v=="newchoice"?newChoiceH():v=="new"?wzH():v=="load"?loadH():v=="set"?setH():v=="bye"?byeH():mainH()}
 // ---- keyboard shortcuts
 // Tab stays inside an open dialog; Shift+Tab from its first control wraps to its last.
-function dwTrap(e){const dr=hasDom()&&document.querySelector("aside.drawer");if(!dr||e.key!="Tab")return false;
+function dwTrap(e){const dr=hasDom()&&document.querySelector(MODAL);if(!dr||e.key!="Tab")return false;
  const F=Array.from(dr.querySelectorAll('button,[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')).filter(x=>!x.disabled&&x.offsetParent!==null);if(!F.length)return false;
  const f=F[0],l=F[F.length-1],a=document.activeElement,out=!dr.contains(a);
  if(out||(e.shiftKey&&a===f)||(!e.shiftKey&&a===l)){e.preventDefault();(e.shiftKey&&!out?l:f).focus();return true}return false}
@@ -236,12 +253,12 @@ function officeCommandH(ni=openI().length){const me=G.me,off=G.off,role=OFF(),ro
  return `<section class="command-office" data-office="${off}" aria-label="Your political office">${officeSceneH(off,kind,G.home.charCodeAt(0))}<div class="command-office-inner"><div class="command-identity"><div class="command-portrait">${portrait(me,170,"priority")}</div><div><small class="command-kicker">${esc(room)} · ${esc(dt())}</small><h2>${esc(me.nm)}</h2><p>${esc(role)} · ${esc(sn(G.home))}</p><small class="command-aff">${PB(me.p)} ${me.aff==="I"?"Independent":esc(PN(me.p))}</small></div></div><div class="command-brief"><div class="command-stat" data-office-attention><small>Matters awaiting attention</small><strong>${ni}</strong><p>${ni?"Review the matters on your desk and in Stories.":"Your desk is clear for now."}</p></div></div></div></section>`}
 function banner(ni){if(!G||!G.me)return"";if(ni===undefined)ni=openI().length;const me=G.me,lv=G.off==2?"federal":G.off==1?"state":"";
  switch(tab){
-  case"Office":return officeCommandH(ni);
+  case"Office":return""; // the Office screen renders its own command header
   case"History":case"Courts":case"Justice":case"Economy":case"Energy":return""; // Their institutional report owns the screen title.
   case"Legislature":return sceneH("chamber",G.off>=3?"Congress":"The legislature",esc((CHN&&CHN[CHV])||"The chamber"),"Click any seat to read that member’s dossier.","",CHV?CHV.length:3);
   case"Executive":return sceneH(G.off==1||G.off==2?"ceremony":"office",lv?(lv=="federal"?"The White House":"The Governor’s office"):"Executive branch",lv?esc(G.off==2?"President "+me.nm:"Governor "+me.nm):"The executive branch",lv?"Your orders, appointments, budget and crises.":"Who runs the agencies, and how well.","",5);
   case"Elections":return sceneH("hq","Campaign headquarters",esc(me.nm)+" for "+sn(G.home),"Races, polls and the machine that wins them.",portrait(me,112,"priority"),11);
-  case"Stories":return sceneH(ni>3?"crisis":"people","Developing situations","The week’s stories","What is unfolding, and what it asks of you.","",13);
+  case"Stories":return sceneH(ni>3?"crisis":"people","Situation room","Developing situations","","",13);
   case"People":return sceneH("people","Who’s who","People","Everyone who matters to your career.","",17);
   case"Draft":return sceneH("draft","Drafting desk","Write the law","Draft, analyze and introduce bills. Every provision is explained, costed and counted.","",5);
   case"Laws":return sceneH("laws","The lawbook","Laws in force","Every enacted law, its provisions, its effects and its challenges.","",9);

@@ -26,7 +26,8 @@ function organize(ch){const M=members(ch);if(!M.length){G.ld[ch]=null;G.cm[ch]=[
  const cnt=p=>M.filter(m=>m.p==p).length,maj=cnt("D")>cnt("R")?"D":cnt("R")>cnt("D")?"R":(FEDQ(ch)?G.n.pp:G.gov.p),mn=maj=="D"?"R":"D",med=a=>{const s=a.map(m=>m.ideo).sort((x,y)=>x-y);return s[Math.floor(s.length/2)]||0};
  const pick1=p=>{const cau=M.filter(m=>m.p==p),sc=leadSc(M,p);return cau.slice().sort((a,b)=>sc(b)-sc(a)||a.id-b.id)[0]};
  const lm=G.lov&&G.lov[ch]&&M.find(m=>m.id==G.lov[ch]&&m.p==maj);if(G.lov&&G.lov[ch]&&!lm)delete G.lov[ch];
- G.ld[ch]={maj,lead:(lm||pick1(maj)||M[0]).id,min:(pick1(mn)||M[0]).id,seats:{D:cnt("D"),R:cnt("R")}};
+ const pv=G.ld[ch],ldr=(lm||pick1(maj)||M[0]).id,same=pv&&pv.lead==ldr&&pv.maj==maj&&pv.q0!=null;
+ G.ld[ch]={maj,lead:ldr,min:(pick1(mn)||M[0]).id,seats:{D:cnt("D"),R:cnt("R")},q0:same?pv.q0:G.n.q,s0:same?pv.s0:+(cnt(maj)/M.length).toFixed(3),cq:pv?pv.cq:undefined};
  const size=Math.max(5,Math.ceil(M.length/3)),ms=cnt(maj)/M.length,mq=Math.min(size-1,Math.max(1,Math.round(size*ms))),pc=G.pcm||[];
  const used={c:new Set(),r:new Set()};G.cm[ch]=COMS.map(([id,nm],ci)=>{const aff=m=>(CAT2COM[m.cat]==id?3:0)+(id=="fin"?.25*m.yrs+m.amb:.1*m.yrs)+1.5*hn(m.id,ci+7)+(m.P&&pc.includes(id)?20:0)-2.5*(m.bot||0),
    top=(p,n)=>M.filter(m=>m.p==p).sort((a,b)=>aff(b)-aff(a)||a.id-b.id).slice(0,n);
@@ -161,10 +162,28 @@ function stepCommittee(b){const ch=b.ch,C=cmte(ch,b.cm),chair=who(C.chair),M=C.m
  if(y>=need){if(P2!==V0)b.am=(b.am||0)+names.length;b.ver[ch]=P2;b.st="calendar";b.cal=0;b.att=Math.max(b.att||0,.5);/* a committee majority reporting a bill is itself momentum: the bill must not look abandoned the week after */log(b,ch,"markup",`${names.length?names.join(" ")+" ":""}Markup: ${C.nm} Committee voted ${y}–${M.length-y} to report the bill to the floor${isFedCh(ch)?"":"; second reading, and the bill is placed on the calendar"}.`)}
  else kill(b,ch,`${C.nm} Committee ${y*2==M.length?`tied ${y}–${y}, so the motion to report failed`:`voted ${y}–${M.length-y} against reporting`}; no compromise amendment (budget offset, means-test, pilot, audits, local projects) could win a majority.`)}
 const me0=m=>m?"you":"a member";
+// ---- discharge petitions (House Rule XV, clause 2)
+// A bill the leadership will not call can still reach the floor if a majority signs a discharge petition. It is a House
+// procedure: the Senate has none, so no petition is modeled there. Signatures are collected over quarters, not in one
+// afternoon, and only from members who would vote Yea and are not wholly in the majority leadership's hands. A petition
+// is never filed on a bill a majority would not pass — that would be theater.
+function dischargeStep(){const M=members("USH");if(!M.length)return;const need=Math.floor(M.length/2)+1,ld=G.ld.USH,L=ld&&who(ld.lead);
+ for(const b of G.bills){if(b.ch!="USH"||b.st!="calendar"||b.req||b.disch||!b.sp.id||(b.cal||0)<2)continue;
+  const bb=bv(b,b.ver.USH||b.p),y=M.filter(m=>!m.P&&vote(m,bb)>0);if(y.length<need)continue;
+  if(!b.dp){if(hs(b.id,G.n.q+71)>.4)continue;b.dp={q:G.n.q,s:[],need}}
+  const willing=y.filter(m=>!b.dp.s.includes(m.id)&&!(L&&!L.P&&m.p==ld.maj&&(m.loy||.5)>.7));
+  if(!willing.length)continue;const take=Math.max(1,Math.round(willing.length/3)),fresh=willing.slice(0,take),first=!b.dp.s.length;
+  fresh.forEach(m=>b.dp.s.push(m.id));
+  if(first)fresh.forEach(m=>chron(m,`Signed the discharge petition on “${b.t}”`));
+  log(b,"USH","discharge",`Discharge petition on “${b.t}”: ${b.dp.s.length} of ${need} signatures (${fresh.length} added this quarter).`);
+  if(b.dp.s.length>=need){b.disch=1;b.att=Math.max(b.att||0,.5);
+   log(b,"USH","discharge",`The petition reached ${b.dp.s.length} signatures, a majority of the House, so “${b.t}” is called up over the leadership’s objection.`);
+   buzz("discharge",`A discharge petition forced “${b.t}” onto the ${CHN.USH} floor with ${b.dp.s.length} signatures${L&&!L.P?`, over ${nm2(L)}’s objection`:``}.`,[b.sp.id,...(L&&!L.P?[L.id]:[])])}}}
 // ---- floor
 function schedule(ch){const cal=G.bills.filter(b=>b.st=="calendar"&&b.ch==ch);if(!cal.length)return;const ld=G.ld[ch],L=who(ld.lead),M=members(ch),maj=M.filter(m=>m.p==ld.maj),out=[];
  for(const b of cal){const bb=bv(b,b.ver[ch]||b.p),all=M.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,M.length),ym=maj.filter(m=>!m.P&&vote(m,bb)>0).length/Math.max(1,maj.length),lv=L.P?vote(G.me,bb):vote(L,bb);
-  const disch=G.act["d"+b.id]&&all>=.5||(b.cal>=6&&all>=.6),a=L.P?G.act["f"+b.id]:undefined;
+  // Model a majority-backed calendar call-up outside the U.S. House; its separate petition still requires signatures.
+  const disch=G.act["d"+b.id]&&all>=.5||!!b.disch||(ch!="USH"&&b.cal>=6&&all>=.6),a=L.P?G.act["f"+b.id]:undefined;
   // A broadly supported bill is not "abandoned" because its sponsor took a quarter off: the leader's urgency test applies only
   // while the count is genuinely uncertain. (A bill reported 32-1 by committee then waited out on the calendar under the older rule.)
   // Momentum fades each quarter, but the fact that the sponsor has pressed the bill does not: a bill that was worked once must not
@@ -183,24 +202,33 @@ function chamberVote(b,ch,P,kind,need){const M=members(ch),bb=bv(b,P),yes=ballot
 const suspOK=r=>quorum(r)&&r.y+r.n>0&&r.y*3>=(r.y+r.n)*2,fpath=b=>b.ch=="USH"&&!b.disch?(b.sc&&b.sc.all>=.7&&!b.susp?"susp":"rule"):null;
 function floor(b){const ch=b.ch,V=b.ver[ch]||b.p,ld=G.ld[ch],path=fpath(b);b.sched=0;const r=chamberVote(b,ch,V,path=="susp"?"suspension":"passage"),tie=path=="susp"?false:vpTie(ch,r,b)&&vpYea(b,bv(b,V)),pass=path=="susp"?suspOK(r):carried(ch,r)||tie;
  if(path=="susp"&&!pass){b.susp=1;relUpdate(r.M,b,r.yes);log(b,ch,"calendar",`Failed under suspension of the rules: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}); two thirds of those voting were needed. The bill returns to the calendar and may come up again under a special rule from the Rules Committee, which needs only a majority.`);b.st="calendar";return}
- if(ch=="USS"&&r.y<60&&r.n>=41-r.nv&&!b.clo){const nays=r.M.filter(m=>m.v===0),np=nays.filter(m=>m.p=="D").length*2>=nays.length?"D":"R",gap=Math.abs(nays.reduce((a,m)=>a+m.ideo,0)/Math.max(1,nays.length)-bv(b,V).i);
-  if(np!=b.sp.p||gap>.35){
+ if(ch=="USS"&&r.y<60&&!b.clo){const nays=r.M.filter(m=>m.v===0),np=nays.filter(m=>m.p=="D").length*2>=nays.length?"D":"R";
+  {
    if(r.y>=60){b.clo=1;log(b,ch,"cloture",`Cloture invoked, Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (60 Yeas needed).`)}
    else{b.cf++;log(b,ch,"cloture",`Cloture failed, Yeas ${r.y}, Nays ${r.n}${rcNote(r)}: 60 Yeas were needed and ${r.n} senators (${np}) sustained a filibuster (${ts(r.t)}).`);
     const fisc=V.filter(p=>FISC.includes(p.t));
-    if(pass&&fisc.length&&b.sp.p==ld.maj&&G.n.q-G.recon>=4&&!(ld.lead==0&&G.act["r"+b.id]===0)){const R=chamberVote(b,ch,fisc,"reconciliation");
+    if(pass&&fisc.length&&b.p.some(p=>FISC.includes(p.t))/* a budget vehicle as filed: a grant added later to win cloture does not make a defense or regulatory bill reconcilable */&&b.sp.p==ld.maj&&G.n.q-G.recon>=4&&!(ld.lead==0&&G.act["r"+b.id]===0)){const R=chamberVote(b,ch,fisc,"reconciliation");
      if(carried(ch,R)){G.recon=G.n.q;const st=V.filter(p=>!FISC.includes(p.t)).map(p=>p.t);relUpdate(R.M,b,R.yes);
       log(b,ch,"reconciliation",`Budget reconciliation avoids the filibuster (simple majority). The Byrd rule ${st.length?"struck non-budget provisions ("+st.join(", ")+")":"left every provision intact"}; passed, Yeas ${R.y}, Nays ${R.n}.`);return afterPass(b,ch,fisc)}}
+    // Rule XXII in practice: a leader who is short of 60 can still find the last votes by accepting an amendment the
+    // holdouts want (a time agreement in the real Senate does the same work). compromise() returns the smallest amendment
+    // that reaches 60; the bill then waits for another vote, so nothing passes on fewer than 60 Yeas.
+    if(!b.cdeal&&r.y>=46){const d=compromise(b,V,r.M,60);
+     if(d.names.length&&yesN(r.M,b,d.P)>=60){const clean=d.names.map(s=>s.replace(/[.;]+$/,"")),nm0=clean[0];
+      if(b.sp.id==0&&!b.req){b.cdoffer={P:d.P,names:clean};post("floor",{key:"clot"+b.id,sub:"clot",bill:b.id,pri:2,dl:3,why:`Cloture failed, Yeas ${r.y}, Nays ${r.n}.`,t:"An amendment could win cloture on your bill",body:`${nm0}. The majority leader can hold the Senate long enough to vote again if the bill is amended to this text. Accepting changes what you filed; holding leaves the filibuster standing and the bill short of 60 Yeas.`,opts:[{id:"take",l:"Accept the amendment"},{id:"hold",l:"Hold the text"}]})}
+      else{b.cdeal=1;b.ver[ch]=d.P.map(p=>({...p}));log(b,ch,"cloture",`The majority leader accepted an amendment to win cloture: ${clean.join("; ")}.`);pub("floor",.3,`Senate leaders amended ${b.t} to break a filibuster`)}}}
     if(b.cf>=3)kill(b,ch,`Abandoned after ${b.cf} failed cloture votes; the minority could block with 41 votes.`);return}}}
  relUpdate(r.M,b,r.yes);
  if(!pass){kill(b,ch,`Failed on the ${CHN[ch]} floor: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${vpTie(ch,r,b)?" The Vice President voted Nay on the tie.":quorum(r)||!isFedCh(ch)?"":" No quorum was present."}${b.sp.id==0?" Your colleagues rejected your bill.":""}`);return}
- log(b,ch,"passage",`Passed the ${CHN[ch]}${isFedCh(ch)?"":" on third reading"}${path=="susp"?" under suspension of the rules (40 minutes of debate, no amendments, two thirds needed)":path=="rule"?" under a special rule from the Rules Committee":""}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?" Brought up by discharge petition.":""}`);afterPass(b,ch,V)}
+ log(b,ch,"passage",`Passed the ${CHN[ch]}${isFedCh(ch)?"":" on third reading"}${path=="susp"?" under suspension of the rules (40 minutes of debate, no amendments, two thirds needed)":path=="rule"?" under a special rule from the Rules Committee":""}: Yeas ${r.y}, Nays ${r.n}${rcNote(r)} (${ts(r.t)}).${tie&&!carried(ch,r)?" The Vice President voted Yea to break the tie.":""}${b.disch?(ch=="USH"?" Brought up by discharge petition.":" Brought up over the leadership’s objection."):""}`);afterPass(b,ch,V)}
 function afterPass(b,ch,V){b.pass[ch]=1;b.ver[ch]=V;const o=oth(ch);
  if(ch==b.org&&o&&members(o).length){b.ch=o;b.st="committee";b.age=0;b.hn=0;b.hd=0;b.fv=0;b.ix=0;b.clo=0;b.cf=0;b.ver[o]=V.map(p=>({...p}));b.cmt={};b.tst={};log(b,o,"transfer",`Sent to the ${CHN[o]}.`);
   // a companion bill with identical provisions already waiting in that chamber is set aside: the chamber takes up the bill the other chamber passed
-  {const key=provSig(V),mine=b.sp.id==0&&!b.req,done=G.bills.find(x=>x!==b&&x.st=="exec"&&(provSig(x.p)==key||provSig((x.ver&&x.ver[x.ch])||x.p)==key));
+  {const mine=b.sp.id==0&&!b.req,done=G.bills.find(x=>x!==b&&x.st=="exec"&&(provNear(x.p,V)||provNear((x.ver&&x.ver[x.ch])||x.p,V)));
    if(done&&!mine){kill(b,o,`Set aside: an identical bill has already passed both chambers (${done.t}).`);return}
-   for(const x of G.bills.filter(x=>x!==b&&x.ch==o&&["committee","calendar","conference"].includes(x.st)&&!(x.sp.id==0&&!x.req)&&(provSig(x.ver[o]||x.p)==key||provSig(x.p)==key))){kill(x,o,`Set aside: the ${CHN[ch]} passed an identical bill (${b.t}) and the ${CHN[o]} took that one up instead.`);log(b,o,"companion",`${x.sp.id?nmOf(x.sp.id)+"’s":"A"} identical companion bill was set aside in favor of this one.`)}}carryPick(b,o);return}
+   // a twin is the same measure as it arrived, as it was filed, or as the bill that arrived was filed: a floor amendment in the first
+   // chamber does not let an identical second-chamber bill survive alongside it (BL-004).
+   for(const x of G.bills.filter(x=>x!==b&&x.ch==o&&["committee","calendar","conference"].includes(x.st)&&!(x.sp.id==0&&!x.req)&&(provNear(x.ver[o]||x.p,V)||provNear(x.p,V)||provNear(x.p,b.p)))){kill(x,o,`Set aside: the ${CHN[ch]} passed an identical bill (${b.t}) and the ${CHN[o]} took that one up instead.`);log(b,o,"companion",`${x.sp.id?nmOf(x.sp.id)+"’s":"A"} identical companion bill was set aside in favor of this one.`)}}carryPick(b,o);return}
  carryPick(b,o);
  if(o&&ch!=b.org&&JSON.stringify(b.ver[b.org])!=JSON.stringify(V)){b.st="conference";log(b,ch,"transfer",`The ${CHN[ch]} passed a different version; a conference committee is needed.`);return}
  b.st="exec";b.fin=V}
@@ -233,7 +261,7 @@ function execStep(b){const f=b.lvl=="F",x=exOf(b),P=b.fin,bb=bv(b,P),mine=G.off=
  if(rs.every((r,i)=>overrides(cs[i],r))){log(b,b.ch,"override",`Veto overridden: ${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")} (${ovLab(cs[0])} needed in each chamber).`);lawOf(b,true)}
  else{kill(b,b.ch,`Veto sustained: override failed (${rs.map((r,i)=>CHN[cs[i]]+", Yeas "+r.y+", Nays "+r.n).join("; ")}; ${ovLab(cs[0])} needed in each chamber).`);news(`${b.t} vetoed`,b.why)}}
 function lawOf(b,ov){if(b.cos)wrLaw(b);const f=b.lvl=="F",P=b.fin,bill={...b,p:P};if(b.sp.id==0&&!b.req||b.req){/* the player's own bill, or the legislative request of the player as Governor or President (sponsored by a legislative ally): both are the player's accomplishment */const x=bx(bv(b,P)),h=h0(),xr=!!b.req,spn=xr?nmOf(b.sp.id):"";G.trk=(G.trk||0)+1.5;(G.me.acc=G.me.acc||[]).push({q:G.n.q,t:b.t,iss:[...x.iss],ch:b.ch,...(xr?{ex:1,by:spn}:{})});pub("law",3,xr?`Your administration’s ${b.t} became law`:`Your ${b.t} became law`);if((G.plat||[]).some(k=>x.iss.has(k)))pub("platform",1.2,`Your ${b.t} delivered on a platform promise`);if(x.tup>0)pub("tax",-Math.min(5,.9*x.tup),`Your ${b.t} raised taxes`);G.snap.push({q:G.n.q,t:b.t,iss:[...x.iss],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:b.id,gs:grpLaw(x,xr),ie:f?null:indNow(),fi:f?null:fiNow(),hq:f?null:hhNow(),vy:((b.rcl&&b.rcl.y)||[]).filter(id=>id).slice(0,120),pt:f?null:trSlope(),o0:f?null:othersAvg(),bv:f?null:lgVals()});const first=!G.ms.some(x=>x.k=="law1");milestone("law1",xr?`Your first legislative request became law: ${b.t}`:`Your first bill became law: ${b.t}`);{const rcs=(b.rc||[]).filter(r=>r.kind!="override").slice(-3),allies=((b.rcl&&b.rcl.y)||[]).map(id=>who(id)).filter(m=>m&&!m.P&&m.rel>=5).slice(0,3).map(m=>m.nm),plat=[...x.iss].filter(k=>(G.plat||[]).includes(k)).map(k=>CATS[k]||k);
- moment("law"+b.id,first?"Your first law":"Signed into law",b.t,[...(xr?[["Whose agenda:",`You asked for it as ${f?"President":"Governor"}; ${spn} carried it through the ${CHN[b.ch]} as sponsor. It counts as your accomplishment and as theirs.`]]:[]),["What it does:",P.map(p=>D(p,h0(),f)).slice(0,4).join("; ")+"."],(()=>{const o=provSig(b.p),n=provSig(P);return o==n?null:["Changed from your draft:",`the final text differs from what you introduced (${P.map(p=>D(p,h0(),f)).slice(0,3).join("; ")}). Check the Laws tab before assuming it does what you intended.`]})(),rcs.length?["The vote:",rcs.map(r=>`${CHN[r.ch]} ${r.y}–${r.n}`).join("; ")+(ov?" (veto overridden)":"")+"."]:null,["The road:",`${Math.max(1,G.n.q-(b.qn||G.n.q))} quarter(s) from filing to signature${b.am?`, with ${b.am} amendment(s) along the way`:""}.`],allies.length?["Who carried it with you:",allies.join(", ")+" will remember."]:null,plat.length?["A promise kept:",`you pledged action on ${plat.join(" and ")}. Voters will notice.`]:null,["What next:","Watch the Economy and Laws tabs: effects phase in as provisions take effect, and a court challenge is possible."]])}((b.rcl&&b.rcl.y)||[]).forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",3,`stood with you to pass ${b.t}`,b.id)})}
+ moment("law"+b.id,first?"Your first law":"Signed into law",b.t,[...(xr?[["Whose agenda:",`You asked for it as ${f?"President":"Governor"}; ${spn} carried it through the ${CHN[b.ch]} as sponsor. It counts as your accomplishment and as theirs.`]]:[]),["What it does:",P.map(p=>D(p,h0(),f)).slice(0,4).join("; ")+"."],(()=>{const o=provSig(b.p),n=provSig(P);return o==n?null:["Changed from your draft:",`the final text differs from what you introduced (${P.map(p=>D(p,h0(),f)).slice(0,3).join("; ")}). Check the Laws tab before assuming it does what you intended.`]})(),rcs.length?["The vote:",rcs.map(r=>`${CHN[r.ch]} ${r.y}–${r.n}`).join("; ")+(ov?" (veto overridden)":"")+"."]:null,["The road:",`${Math.max(1,G.n.q-(b.qn||G.n.q))} quarter${G.n.q-(b.qn||G.n.q)==1?"":"s"} from filing to signature${b.am?`, with ${b.am} amendment${b.am==1?"":"s"} along the way`:""}.`],allies.length?["Who carried it with you:",allies.join(", ")+" will remember."]:null,plat.length?["A promise kept:",`you pledged action on ${plat.join(" and ")}. Voters will notice.`]:null,["What next:","Watch the Economy and Laws tabs: effects phase in as provisions take effect, and a court challenge is possible."]])}((b.rcl&&b.rcl.y)||[]).forEach(id=>{const m=who(id);if(m&&!m.P)remember(m,"help",3,`stood with you to pass ${b.t}`,b.id)})}
  if(ov&&b.sp.id==0)milestone("ovr",`Congress or the legislature overrode a veto on ${b.t}`);b.st="law";b.why=`Became law${ov?" over a veto":""}${b.why?"":""}.`;
  log(b,b.ch,"law",`Signed into law by the ${f?"President":"Governor"}${ov?" (veto overridden)":""}.`);
  G.laws.unshift({q:dt(),t:(f?"[Federal] ":"")+b.t,fed:f?1:0});alLaw(b,f,P);
@@ -250,6 +278,7 @@ function pruneOtherStateLaws(){
 function procTick(){G.slots={};
  // the floor managers work their chambers before the leaders count: a commitment won here is in the tally the leader reads
  for(const b of G.bills)if(b.st=="calendar"&&b.carry)carryWhip(b,b.ch);
+ dischargeStep();
  CHALL.forEach(schedule);
  for(const b of [...G.bills]){if(b.st=="committee"){b.age++;stepCommittee(b)}else if(b.st=="calendar"){if(b.sched)floor(b);else if(b.fv&&b.fv>G.n.q){}else{b.cal++;if(b.cal==1||b.cal==5)log(b,b.ch,"calendar",`Not scheduled: ${leaderWhy(b)}`);if(b.cal>8)kill(b,b.ch,`Never reached the floor: ${leaderWhy(b)}`)}}
   else if(b.st=="conference")conference(b);else if(b.st=="exec")execStep(b)}
@@ -260,13 +289,18 @@ function procTick(){G.slots={};
  for(const k in G.act){const id=+k.slice(1);if(!G.bills.some(b=>b.id==id))delete G.act[k]}}
 const slimB=b=>({id:b.id,t:b.t,sp:b.sp,st:b.st,why:b.why,q0:b.q0,lvl:b.lvl,org:b.org,hist:b.sp.id==0?b.hist:b.hist.filter(e=>/passage|law|veto|override|dead/.test(e.ev)),hr:b.sp.id==0?b.hr:undefined,p:b.p,rc:[],slim:1});
 function leaderWhy(b){if(b.idle)return`No momentum: the leader sees no urgency because you have not pressed the bill. Lobby the leader or colleagues.`;const ld=G.ld[b.ch],L=who(ld.lead),s=b.sc||{};return `${CHN[b.ch]} ${ld.maj=="D"?"Democratic":"Republican"} leader ${L.P?"you":L.nm} did not schedule it (leader support ${sg(s.lv||0)}, ${Math.round((s.ym||0)*100)}% of the majority caucus in favor${b.sp.p!=ld.maj?"; sponsor is in the minority party":""}).`}
-// committees amend bills independently, so two NPC bills can converge on the same text in one chamber: the chamber keeps the older and sets the later one aside
-function mergeTwins(){const seen=new Map();for(const b of G.bills){if(!["committee","calendar"].includes(b.st)||(b.sp.id==0&&!b.req))continue;const k=b.ch+"|"+provSig((b.ver&&b.ver[b.ch])||b.p),f=seen.get(k);
- if(!f){seen.set(k,b);continue}const keep=f.req&&!b.req?f:b.req&&!f.req?b:f.id<b.id?f:b,drop=keep===f?b:f;seen.set(k,keep);kill(drop,drop.ch,`Set aside: it became identical to ${keep.t} (bill ${keep.id}) already in the ${CHN[drop.ch]}, which the chamber took up instead.`)}}
+// Committees and negotiated amendments change bills independently, so two bills can converge on the same text in one chamber (as amended there). Duplicates are never left running:
+// the chamber takes up one and sets the other aside. A bill that has already cleared the floor and waits in conference or for the executive is always the one kept. Otherwise the player's own
+// bill is never the one set aside for another sponsor's (an identical twin of it is), an executive request is next, and then the older bill. Two of the player's own identical bills keep the older.
+function mergeTwins(){const seen=[],late=b=>b.st=="conference"||b.st=="exec",own=b=>b.sp.id==0&&!b.req,ver=b=>(b.ver&&b.ver[b.ch])||b.p;
+ for(const b of G.bills){if(!LIVE_ST.includes(b.st))continue;const f=seen.find(x=>x.ch==b.ch&&provNear(ver(x),ver(b)));
+  if(!f){seen.push(b);continue}if(late(f)&&late(b))continue;
+  const keep=late(f)?f:late(b)?b:own(f)&&!own(b)?f:own(b)&&!own(f)?b:f.req&&!b.req?f:b.req&&!f.req?b:f.id<b.id?f:b,drop=keep===f?b:f;seen[seen.indexOf(f)]=keep;
+  kill(drop,drop.ch,`Set aside: it became ${provSig(ver(keep))==provSig(ver(drop))?"identical":"nearly identical"} to ${own(keep)&&own(drop)?"your bill ":""}“${keep.t}” (bill ${keep.id}) already in the ${CHN[drop.ch]}, which the chamber took up instead.`)}}
 // ---- generation of ordinary legislative business
 // a bill identical to one already moving through the chamber (as introduced or as amended, including one that has passed and waits for the executive) adds nothing: no one files it
 const LIVE_ST=["committee","calendar","conference","exec"];
-function liveTwin(ch,P,skip){const key=provSig(P);return G.bills.find(b=>b!==skip&&b.ch==ch&&LIVE_ST.includes(b.st)&&(provSig(b.p)==key||provSig((b.ver&&b.ver[b.ch])||b.p)==key))||null}
+function liveTwin(ch,P,skip){return G.bills.find(b=>b!==skip&&b.ch==ch&&LIVE_ST.includes(b.st)&&(provNear(b.p,P)||provNear((b.ver&&b.ver[b.ch])||b.p,P)))||null}
 function billDup(ch,P,skip){return!!liveTwin(ch,P,skip)}
 // a sponsor whose bill failed remembers it (m.try): a few quarters later the same sponsor may bring back a narrower version, the way real members do, scaled down each time (at most three tries)
 // why a bill failed decides what its sponsor takes from it (BL-037): a bill that never got a hearing is not a bad bill, a few votes short is not a reason to shrink it, and a veto is about the executive, not the text

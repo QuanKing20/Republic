@@ -48,12 +48,12 @@ const num = (x, d = 2) => +Number(x).toFixed(d);
 
 /** One read of every candidate bill against the real model: committee, floor, other chamber and the executive. */
 function SCAN() {
-  return `(()=>{const ch=pch();if(!ch)return{ch:null,cands:[]};const h=G.S[G.home],ld=G.ld[ch],M=members(ch),fed=FEDQ(ch),out=[];
+  return `(()=>{const ch=pch()||introOpts()[0];if(!ch)return{ch:null,cands:[]};const h=G.S[G.home],ld=G.ld[ch],M=members(ch),fed=FEDQ(ch),out=[],executive=G.off===1||G.off===2,sponsor=executive?(ld.maj===G.me.p?ld.lead:ld.min):0;
    const oth=(c)=>c=="USH"?"USS":c=="USS"?"USH":c=="SH"&&G.sen.length?"SS":c=="SS"?"SH":null;
    for(const[nm,text] of ${j(TEXTS)}){
     let r;try{r=parse(text,h,fed)}catch(e){continue}
-    if(!r.P.length||r.bad.length)continue;
-    const b={id:-1,t:nm,p:r.P,sp:{id:0,p:G.me.p},i:bi(r.P),def:stat(h,r.P)/rev(h),ch,ver:{}};b.ver[ch]=b.p;
+    if(!r.P.length||r.bad.length||liveTwin(ch,r.P))continue;
+    const b={id:-1,t:nm,p:r.P,sp:{id:sponsor,p:G.me.p},i:bi(r.P),def:stat(h,r.P)/rev(h),ch,ver:{}};b.ver[ch]=b.p;
     const bb=bv(b,b.p),w=whip(b,ch);
     const C=cmte(ch,commOf(b)),cm=C.mem.map(who).filter(m=>m&&!m.P),need=Math.floor(cm.length/2)+1,cmY=cm.filter(m=>V(m,bb)>0).length;
     let cmF=cmY,cpx=0;if(cmY<need){const c=compromise(b,b.p,cm,need);cmF=yesN(cm,b,c.P);cpx=c.names.length}
@@ -65,7 +65,7 @@ function SCAN() {
     let veto=0;try{const x=fed?G.prs:G.gov;if(x&&vetoes(x,b,bb))veto=1}catch(e){}
     const x2=bx(bb),iss=[...x2.iss],sal=iss.reduce((a,k)=>a+((G.sal||{})[k]||0),0);
     let bel=0;try{bel=beliefTerm(G.me,x2.pv)[0]||0}catch(e){}
-    out.push({nm,text,def:+b.def.toFixed(4),y:w.yy,tot:w.tot,cmY,cmF,cmTot:cm.length,need,cpAmend:cpx,chairOk:cOk?1:0,chairV:cV,chairTxt:chair?chair.nm:"",
+    out.push({nm,text,ch,executive,def:+b.def.toFixed(4),y:w.yy,tot:w.tot,cmY,cmF,cmTot:cm.length,need,cpAmend:cpx,chairOk:cOk?1:0,chairV:cV,chairTxt:chair?chair.nm:"",
      leaderV:lv,ym:+ym.toFixed(2),sched,sal:+sal.toFixed(2),plat:(G.plat||[]).filter(k=>iss.includes(k)).length,dist:iss.includes(G.me.cat)?1:0,bel:+bel.toFixed(2),issues:iss,
      p2,oY,oT,veto,cmName:C.nm,chairId:chair?chair.id:0,chairRel:chair&&!chair.P?relOf(chair):0});
    }return{ch,cands:out,tot:M.length,needFloor:Math.floor(M.length/2)+1,cmName:G.cm&&G.cm[ch]?G.cm[ch].length:0}})()`;
@@ -157,7 +157,7 @@ class Brain {
       const free = ok.filter(o => !binding(o));
       const list = free.length ? free : ok;
       const pick = AFF.find(x => list.includes(x)) || list[0];
-      b.call("inboxAct " + it.k, `inboxAct(${it.id},${j(pick)})`); b.decided(it.k, list.length); n++;
+      b.call("inboxAct " + it.k, "inboxAct(__qaData.id,__qaData.pick)",{id:it.id,pick}); b.decided(it.k, list.length); n++;
     }
     n += b.answerStories(it => ["speak", "coal", "press", "walk", "vol", "party", "adv", "proj", "inc", "end", "plan", "disc", "meet", "g1", "g2", "ed", "door", "fund", "hit", "pos"].find(x => it.opts.includes(x)) || it.opts.find(o => o !== "ign") || it.opts[0]);
     return n;
@@ -183,7 +183,7 @@ class Brain {
     const chosen = (!parked ? cands.find(c => c.feasible && (c.plat > 0 || c.dist > 0)) : null) || cands.find(c => c.pass) || cands.find(c => c.feasible) || null;
     if (!chosen) return null;
     const title = (fed ? "[Federal] " : "") + chosen.nm;
-    if (this.b.call("intel.dup", `(()=>{const r=parse(${j(chosen.text)},G.S[G.home],${!!fed});return !!liveTwin(pch(),r.P)})()`)) return null;
+    if (this.b.call("intel.dup", "(()=>{const r=parse(__qaData.text,G.S[G.home],__qaData.fed);return !!liveTwin(pch(),r.P)})()",{text:chosen.text,fed:!!fed})) return null;
     const ok = b.file(chosen.text, title);
     if (ok) b.m.intel = Object.assign(b.m.intel || {}, { filed: (b.m.intel?.filed || 0) + 1, lastChoice: chosen.text, lastPassable: chosen.pass });
     return ok ? chosen : null;
@@ -200,7 +200,7 @@ class Brain {
       // a hearing that has not happened yet: make sure the witnesses help rather than hurt
       if (bill.st === "committee" && !bill.hn && bill.wit === 0) {
         const ids = b.call("intel.wit", `(()=>{const bl=G.bills.find(x=>x.id==${bill.id});if(!bl)return[];const V0=bl.ver[bl.ch]||bl.p;return witCands(bl,V0).filter(w=>w.side>=0).sort((p,q)=>q.pow-p.pow).map(w=>w.id).slice(0,2)})()`) || [];
-        for (const id of ids) b.call("setWit", `setWit(${bill.id},${j(id)})`);
+        for (const id of ids) b.call("setWit", "setWit(__qaData.bid,__qaData.id)",{bid:bill.id,id});
         if (ids.length) { b.m.intel = Object.assign(b.m.intel || {}, { wit: ((b.m.intel && b.m.intel.wit) || 0) + 1 }); done++; }
       }
       // committee: the chair's gavel is the first gate; then the members whose vote is in play
@@ -239,7 +239,7 @@ class Brain {
     let pick = opts.find(o => o.startsWith("fix:")) || (opts.includes("ask") ? "ask" : null) || (opts.includes("trade") ? "trade" : null) || (opts.includes("thanks") ? "thanks" : null) || (opts.includes("leave") ? "leave" : null);
     if (!pick) { b.call("cvclose", "G.cv=null"); this.blocked["t" + t.id] = this.q; return 0; }
     const before = b.call("intel.deals", "G.dl.filter(d=>d.st=='open').length") || 0;
-    b.act("meet:" + pick.split(":")[0], `cvAct(${j(pick)})`);
+    b.act("meet:" + pick.split(":")[0], "cvAct(__qaData)", pick);
     const after = b.call("intel.deals", "G.dl.filter(d=>d.st=='open').length") || 0;
     b.m.intel = Object.assign(b.m.intel || {}, { meetings: ((b.m.intel && b.m.intel.meetings) || 0) + 1 });
     if (after > before) b.m.intel.deals = (b.m.intel.deals || 0) + (after - before);
@@ -303,7 +303,7 @@ class Brain {
     const NEXT = order || ({ "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"], 4: ["uss", "gov", "pres"], 5: ["pres"], 1: ["uss", "pres"] }[s.off] || []);
     if (s.camp) return null;
     for (const k of NEXT) {
-      const ok = b.call("cand", `(()=>{const a=avail(${j(k)},NEXTY());let r={ok:false};try{r=ready(${j(k)})}catch(e){}return a.ok&&!eligP(${j(k)})&&filingOpen()&&r.ok&&viab(${j(k)}).s>=.6})()`);
+      const ok = b.call("cand", "(()=>{const k=__qaData,a=avail(k,NEXTY());let r={ok:false};try{r=ready(k)}catch(e){}return a.ok&&!eligP(k)&&filingOpen()&&r.ok&&viab(k).s>=.6})()",k);
       if (!ok) continue;
       const p = b.prepare(k) || {}; if (!p.ready) continue;
       const r = b.climb([k]); if (r && r.ok) return k;

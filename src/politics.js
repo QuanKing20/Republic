@@ -6,7 +6,11 @@ function distBuild(lean,n,id){const u=(URB[id]||70)/100,w=dkw(u),T=w.reduce((a,b
  for(let i=0;i<n;i++){let r=rnd()*T,ai=0;for(let k=0;k<6;k++){r-=w[k];if(r<=0){ai=k;break}}const raw=DK[ai].off+gs()*10;out.push({ar:DK[ai].k,dl:cl(lean+(raw-mu)/sd*DSIG,-85,85),inc:+(DK[ai].inc*(.93+rnd()*.14)).toFixed(2),ind:pick(DK[ai].ind),nm:pick(DK[ai].nm)})}return out}
 const partyOf=dl=>(dl+gs()*3)>0?"D":"R";
 function mem(h,id,fp,pf){pf=pf||distBuild(h.lean,1,h.id)[0];const dl=pf.dl,p=fp||partyOf(dl);return dec({id,nm:pick(FN)+" "+pick(LN),p,ideo:ideoFor(p,dl),amb:rnd(),loy:rnd(),int:rnd(),rsk:rnd(),yrs:Math.floor(rnd()*8),cash:20+rnd()*30,rel:0,mem:[],cat:pick(DK.find(k=>k.k==pf.ar).pri),dl,sc:0,ar:pf.ar})}
-function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=cl(-dl/40,-1,1),P=[["Partisan lean",dl/2],["Economic mood",(ps=="D"?1:-1)*mood*3.5],["Ideology fit",4*(Math.abs(m-oi)-Math.abs(m-ci))],["Incumbency",iD?2.5:iR?-2.5:0],["Campaign money",2.2*Math.log10(1+sD/25)-2.2*Math.log10(1+sR/25)],...ex,["Local factors",nz===undefined?gs()*1.6:nz]];return{sh:50+P.reduce((a,x)=>a+x[1],0),P}}
+// Candidate-specific local factors in NPC chamber races (scandal, a strong challenger, a local issue). Measured against incumbents who ran: the sd of 1.6 produced
+// 1.6% general-election defeats; Ballotpedia reports 3.9% of state legislative incumbents lost general elections in 2022 and 94% of U.S. House
+// incumbents were re-elected (OpenSecrets), mean House tenure is 8.5 years (CRS R47470). 3.0 gives 3.3%. See docs/research/npc-electoral-calibration.md.
+const LOCAL_NZ=3;
+function vs(o){const{dl,ci,oi,mood,ps,iD,iR,sD,sR,ex=[],nz}=o,m=cl(-dl/40,-1,1),P=[["Partisan lean",dl/2],["Economic mood",(ps=="D"?1:-1)*mood*3.5],["Ideology fit",4*(Math.abs(m-oi)-Math.abs(m-ci))],["Incumbency",iD?2.5:iR?-2.5:0],["Campaign money",2.2*Math.log10(1+sD/25)-2.2*Math.log10(1+sR/25)],...ex,["Local factors",nz===undefined?gs()*LOCAL_NZ:nz]];return{sh:50+P.reduce((a,x)=>a+x[1],0),P}}
 const hn=(a,b)=>{const x=Math.sin(a*12.9898+b*78.233)*43758.5453;return x-Math.floor(x)};
 // the "uniform" wage a conservative reform returns to: the 2027 federal floor, kept in step with inflation, set as a level so a late-passing bill can never push wages below it
 const MWFLOOR=()=>Math.round(7.25*Math.pow(1.025,G.n.q/4)*4)/4;
@@ -43,8 +47,10 @@ function genBill(s,i,sp,ex,hard,lv){let best,bs=-9,ba=-1;const mm=sp&&sp.id>0&&s
   if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;
   if(v>bs){bs=v;best=c;ba=a}}
  // every standing title is already in force or moving through this chamber: the chamber turns to the wider reservoir, which
- // is filed on the same judgment (conditions first, beliefs second), so years of legislation no longer end in silence
- if(!best)for(let x=0;x<BL.length;x++){const c=BL[x];if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;const[v,a]=score(c);if(v>bs){bs=v;best=c;ba=a}}
+ // is filed on the same judgment (conditions first, beliefs second), so years of legislation no longer end in silence.
+ // The recent-title exclusion still applies here: a title already in force is not a label that can be reused. If every
+ // title is excluded, no bill is written and the caller skips the chamber this quarter.
+ if(!best)for(let x=0;x<BL.length;x++){const c=BL[x];if(ex&&ex.has(c[0]))continue;if(hard&&hard.has(c[0]))continue;if(c[4]&&lv&&c[4]!=lv)continue;const[v,a]=score(c);if(v>bs){bs=v;best=c;ba=a}}
  if(!best)return null;const b=mkB(best[0],best[3](s),sp,s);if(ba>=0)b.ag=ba;return b}
 // Every bill that reaches a hearing asks for a projection, and each call replays the same eight quarters for the
 // no-bill baseline. The baseline is kept for the state and quarter, validated against the full state text: if a law

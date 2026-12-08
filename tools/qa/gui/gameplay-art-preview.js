@@ -16,10 +16,15 @@ async function portraitProof(page,screenshot,selector){
  assert.ok(ready.every(r=>r.decoded&&/^assets\/portraits\/[A-Za-z0-9_-]+\.webp$/.test(r.src)),"Visible portrait did not decode");
  return {screenshot,portraits:ready};
 }
+const viewProfile=process.env.REPUBLIC_VIEW_PROFILE||"all";
+if(!["all","desktop","mobile"].includes(viewProfile))throw Error("Unknown REPUBLIC_VIEW_PROFILE: "+viewProfile);
+// Keep the narrow desktop-context pass for shared reflow assertions pending
+// finer-grained accessibility coverage. Do not misclassify it as phone-only.
+const widths=viewProfile==="mobile"?[420]:[1440,420];
 (async()=>{
  fs.mkdirSync(out,{recursive:true});const browser=await chromium.launch({headless:true,args:["--no-sandbox"]}),report=[],proof=[];
  try{
-  for(const width of [1440,420]){
+  for(const width of widths){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
    await page.goto(url);await page.addStyleTag({content:"*,*::before,*::after{animation:none!important;transition:none!important}"});
    // Actual title, settings and archive paths at both viewport widths.
@@ -55,10 +60,17 @@ async function portraitProof(page,screenshot,selector){
     const before=await page.evaluate(()=>saveText());
     const ribbon=await page.evaluate(()=>{
      const r=document.querySelector(".dossier-ribbon"),box=r.getBoundingClientRect(),metrics=[...r.querySelectorAll("[data-metric]")].map(e=>({key:e.dataset.metric,value:e.querySelector(".dossier-value").textContent,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,tooltip:e.getAttribute("data-t")}));
-     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,expected:{[pwJob()?"appr":"nid"]:(pwJob()?appr():Math.round(pwNid()))+"%",slots:G.cap+" / "+slotMax(),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"},pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
+     return {metrics,within:box.left>=-1&&box.right<=innerWidth+1,overflow:r.scrollWidth-r.clientWidth,officeResources:r.querySelectorAll('[aria-label="Office resources"]').length,pips:r.querySelectorAll(".dossier-slot-track i.on").length,open:G.cap};
     });
+    const expectedMetrics=await page.evaluate(holdsOffice=>({
+     [holdsOffice?"appr":"nid"]:(holdsOffice?appr():Math.round(pwNid()))+"%",
+     slots:G.cap+" / "+slotMax(),
+     ...(holdsOffice?{bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0)}:{org:String(Math.round((G.me.oo?.org||0)*100)/100),allies:String(CHALL.flatMap(members).filter(m=>!m.P&&m.p===G.me.p&&m.rel>=8).length)}),
+     funds:"$"+Math.round(G.cash)+"k"
+    }),office>=0);
     assert.equal(ribbon.metrics.length,5);
-    assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),ribbon.expected);
+    assert.equal(ribbon.officeResources,office>=0?1:0);
+    assert.deepEqual(Object.fromEntries(ribbon.metrics.map(m=>[m.key,m.value])),expectedMetrics);
     assert.ok(ribbon.within&&ribbon.overflow<=1,JSON.stringify(ribbon));
     assert.ok(ribbon.metrics.every(m=>m.left>=-1&&m.right<=width+1&&m.tooltip),JSON.stringify(ribbon));
     assert.equal(ribbon.pips,ribbon.open);
@@ -71,15 +83,71 @@ async function portraitProof(page,screenshot,selector){
     await page.getByRole("dialog",{name:"How to Play"}).getByRole("button",{name:"Close",exact:true}).click();
     assert.equal(await page.evaluate(()=>saveText()),before,"ribbon guide mutated game state");
     await page.evaluate(()=>{document.activeElement?.blur();window.tipHide?.()});await page.mouse.move(0,0);
-    const header=page.locator(".command-office");await header.waitFor();
-    await page.locator(".command-portrait img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
-    const paint=header.locator("img.scene-paint");if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(await paint.count(),1,"missing painted scene");if(await paint.count()){await paint.evaluate(i=>i.decode());await paint.locator("xpath=..").locator("img.is-ready").waitFor();}
-    const d=await page.evaluate(()=>{const e=document.querySelector(".command-office"),r=e.getBoundingClientRect();return {role:+e.dataset.office,name:e.querySelector("h2").textContent,stats:[...e.querySelectorAll(".command-stat strong")].map(x=>x.textContent),attention:openI().length,bounds:{left:r.left,right:r.right},view:innerWidth,portrait:!!e.querySelector(".command-portrait .pt"),sceneKey:officeSceneKey(G.off),painted:!!e.querySelector(".scene-paint.is-ready"),bodyOverflow:document.documentElement.scrollWidth-innerWidth}});
-    assert.equal(d.role,office);assert.equal(d.name,"Jordan Ellis");assert.deepEqual(d.stats,[String(d.attention)],"Office should show only the live attention metric");assert.equal(d.portrait,true);assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1,JSON.stringify(d));assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
-    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon});
+    const header=page.getByRole("region",{name:"Your office",exact:true});
+    await header.waitFor();
+    const portrait=header.getByRole("button",{name:"Open your own dossier",exact:true});
+    assert.equal(await portrait.locator(".pt").count(),1);
+    await portrait.locator("img").evaluateAll(async imgs=>{for(const i of imgs){i.loading="eager";await i.decode()}});
+    const visiblePortrait=await portrait.locator("img.pt").evaluate(i=>{const r=i.getBoundingClientRect(),s=getComputedStyle(i);return {width:r.width,height:r.height,decoded:i.complete&&i.naturalWidth>0&&i.naturalHeight>0,visible:s.display!=="none"&&s.visibility==="visible"&&Number(s.opacity)>0,source:i.getAttribute("src")}});
+    assert.ok(visiblePortrait.decoded&&visiblePortrait.visible&&visiblePortrait.source?.startsWith("assets/portraits/"),"Required painted portrait is missing: "+JSON.stringify(visiblePortrait));
+    assert.ok(visiblePortrait.width>=(width>=1100?150:78)-1,"Legacy CSS shrank the Office portrait: "+JSON.stringify(visiblePortrait));
+    assert.equal(await header.getByRole("heading",{level:1}).textContent(),"Jordan Ellis");
+    const paint=header.locator("img.scene-paint"),paintCount=await paint.count();
+    if(process.env.REQUIRE_SCENE_PAINT==="1")assert.equal(paintCount,1,"missing painted scene");
+    if(paintCount)await header.locator("img.scene-paint.is-ready").evaluate(i=>i.decode());
+    const d=await header.evaluate(e=>{
+     const r=e.getBoundingClientRect(), work=officeWork();
+     const decision=document.querySelector('section[aria-label="Decisions awaiting you"] .office-count');
+     const watch=document.querySelector(".office-watch .office-count");
+     const executive=document.querySelector(".office-decide");
+     const nominationOrVacancy=executive?.querySelector('button[onclick^="xNom("],button[onclick^="officeNameHead("],button[onclick^="officeCourtNom("]');
+     const executiveControls=executive?(nominationOrVacancy?1:executive.querySelectorAll('button[onclick^="xOrder("]').length):null;
+     const inboxCount=work.total-(executive?work.inbox.filter(i=>i.sub==="cab").length:0);
+     const count=el=>el?Number(el.textContent):null;
+     return {role:+e.dataset.office,attention:inboxCount,displayedAttention:count(decision),
+      chamberCount:count(watch),movingBills:watch?G.bills.filter(b=>b.ch===pch()&&["committee","calendar","floor"].includes(b.st)).length:null,
+      executiveCount:count(executive?.querySelector(".office-count")),executiveControls,
+      bounds:{left:r.left,right:r.right},view:innerWidth,sceneKey:officeSceneKey(G.off),
+      painted:e.querySelector(".scene-paint.is-ready")?.dataset.scene||null,bodyOverflow:document.documentElement.scrollWidth-innerWidth};
+    });
+    assert.equal(d.role,office);
+    assert.equal(d.displayedAttention,d.attention||null,"Inbox count must match live decisions");
+    assert.equal(d.chamberCount,d.movingBills,"Chamber count must match active bills");
+    assert.equal(d.executiveCount,d.executiveControls,"Executive count must match signature or nomination decisions");
+    assert.equal(await header.getByText(/\b\d+ waiting\b/).count(),0,"Identity must not repeat the desk count");
+    if(paintCount)assert.equal(d.painted,d.sceneKey,"Office should paint the current role's scene");
+    assert.ok(d.bounds.left>=-1&&d.bounds.right<=d.view+1&&d.bodyOverflow<=1,JSON.stringify(d));
+    assert.equal(await page.evaluate(()=>saveText()),before,"presentation altered game state");
+    await page.screenshot({path:path.join(out,width+"-office-"+office+".png")});report.push({width,case:"office",...d,ribbon,visiblePortrait});
    }
    // A missing asset must leave a mature neutral surface, not rejected illustration.
-   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".command-office .scene-paint")&&!document.querySelector(".command-office svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   const missing=await page.evaluate(()=>{const key=officeSceneKey(G.off),entry=SCENE_PAINT[key];SCENE_PAINT[key]={file:"wrong-file.webp"};render();const ok=!document.querySelector(".office-head .scene-paint")&&!document.querySelector(".office-head svg.bgs");if(entry)SCENE_PAINT[key]=entry;else delete SCENE_PAINT[key];render();return ok});assert.equal(missing,true,"invalid manifest reintroduced rejected illustration");
+   // Citizens can reach the ballot actions without scrolling through the decision desk.
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Dana Whitfield",age:36,bg:"teacher",start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;for(let q=0;q<4;q++)tick(1);G.en=null;tab="Office";render()});
+   const pathPanel=page.locator(".office-path");
+   const collect=pathPanel.getByRole("button",{name:"Collect ballot signatures",exact:true});
+   assert.ok(await collect.evaluate(e=>e.getBoundingClientRect().bottom<=document.querySelector("#bar").getBoundingClientRect().top),"First career action must be above the fixed bottom bar");
+   const beforePetition=await page.evaluate(()=>({slots:G.cap,signatures:petHave("seat")}));
+   await collect.focus();await page.keyboard.press("Enter");
+   const afterPetition=await page.evaluate(()=>({slots:G.cap,signatures:petHave("seat")}));
+   assert.equal(afterPetition.slots,beforePetition.slots-1);
+   assert.ok(afterPetition.signatures>beforePetition.signatures);
+   const afterPetitionSave=await page.evaluate(()=>saveText());
+   const steps=pathPanel.locator("summary");
+   await steps.focus();await page.keyboard.press("Enter");
+   assert.equal(await pathPanel.locator("details").getAttribute("open"),"");
+   await pathPanel.getByRole("button",{name:"Build local relationships",exact:true}).click();
+   assert.equal(await page.evaluate(()=>tab),"Stories");
+   assert.equal(await page.evaluate(()=>saveText()),afterPetitionSave,"Career navigation must not alter the save");
+   report.push({width,case:"office-career-actions",beforePetition,afterPetition,roadmap:true,navigationSaveUnchanged:true});
+   await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Dana Whitfield",start:"organizer",se:"comp",pri:["edu","hlt"]});G.intro=0;for(let q=0;q<6;q++)tick(1);G.en=null;tab="Office";render()});
+   const volunteers=await page.locator('.dossier-org .dossier-value').evaluate(e=>({
+    value:e.textContent,raw:G.me.oo.org,within:e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1
+   }));
+   assert.ok(volunteers.within,"Volunteer organization value must fit its ribbon cell");
+   assert.match(volunteers.value,/^\d+(?:\.\d{1,2})?$/);
+   assert.ok(Math.abs(Number(volunteers.value)-volunteers.raw)<=0.0051,"Volunteer organization should reflect live state");
+   report.push({width,case:"organizer-ribbon",value:volunteers.value,within:volunteers.within});
    // Controlled presentation review of the owner-prioritized legacy screens.
    await page.evaluate(()=>{newGame({st:"OH",pt:"D",sd:42,nm:"Jordan Ellis",ix:-30,start:"citizen",se:"comp",pri:["edu","hlt"]});G.intro=0;tab="Stories";render();scrollTo(0,0)});
    const beforeStories=await page.evaluate(()=>saveText());
@@ -349,5 +417,7 @@ async function portraitProof(page,screenshot,selector){
   }
  }finally{await browser.close()}
  fs.writeFileSync(path.join(out,"portrait-raster-proof.json"),JSON.stringify(proof,null,2));
+ assert.ok(widths.every(w=>report.some(r=>r.width===w&&r.case==="screen-atlas")),"Missing expected atlas viewport");
+ fs.writeFileSync(path.join(out,"viewport-profile.json"),JSON.stringify({profile:viewProfile,widths,narrowDesktopReflowRetained:viewProfile!=="mobile"},null,2));
  fs.writeFileSync(path.join(out,"report.json"),JSON.stringify(report,null,2));console.log("Gameplay art verification:",JSON.stringify(report));
 })().catch(e=>{console.error(e);process.exitCode=1});

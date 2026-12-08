@@ -88,7 +88,7 @@ test("BUG5: executive orders whose provisions have ended are marked expired, not
 });
 
 // ================= Part B: bug 6 and the economic engine
-const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid)})()`);
+const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid)})()`, { txt, title });
 const sh = (g, e) => g.run(e);
 test("BUG6: a shutdown closes services, builds backlogs, idles contractors and costs back pay (not just morale)", () => {
   const A = fresh(41), B = fresh(41);
@@ -156,7 +156,12 @@ test("extreme policy: confiscatory taxes, huge spending, wage shocks and housing
 });
 test("counterfactuals on identical seeds: tariffs, deficits and recessions have the expected causes", () => {
   const A = fresh(72), B = fresh(72); lawFed(B, "Raise tariffs by 15 points", "Tariff Act"); for (const g of [A, B]) tickN(g, 16);
-  assert.ok(B.run("G.n.tf") > 8, "effective tariff rises with a lag: " + B.run("G.n.tf")); const mi = g => g.run("G.n.hist.slice(-8).reduce((a,r)=>a+r[3],0)/8"); assert.ok(mi(B) > mi(A), "tariffs raise average inflation over the following two years: " + mi(B) + " vs " + mi(A));
+  assert.ok(B.run("G.n.tf") > 8, "effective tariff rises with a lag: " + B.run("G.n.tf")); const mi = g => g.run("G.n.hist.slice(-8).reduce((a,r)=>a+r[3],0)/8");
+  // One seed pair is dominated by unrelated random events (any other change to the random draws moves it by about a point), so the effect is measured over eight seed pairs:
+  // the mean difference is +0.5 to +0.8 points and seven of eight pairs are positive.
+  const dif = []; for (const sd of [72, 73, 74, 75, 76, 77, 78, 79]) { const a = fresh(sd), b = sd === 72 ? B : fresh(sd); if (sd !== 72) { lawFed(b, "Raise tariffs by 15 points", "Tariff Act"); tickN(a, 16); tickN(b, 16) } dif.push(sd === 72 ? mi(B) - mi(A) : mi(b) - mi(a)) }
+  const mean = dif.reduce((x, y) => x + y, 0) / dif.length;
+  assert.ok(mean > 0.2 && dif.filter(x => x > 0).length >= 6, "tariffs raise average inflation over the following two years: mean " + mean.toFixed(2) + " points, per seed " + dif.map(x => x.toFixed(2)));
   assert.ok(B.run("G.F.rev.tar") > A.run("G.F.rev.tar") * 5 + 20, "customs revenue appears"); assert.ok(B.run("G.n.rt") > A.run("G.n.rt"), "partners retaliate");
   assert.ok(B.run("G.n.rgdp") < A.run("G.n.rgdp") * 1.0, "real output ends lower with the tariff");
   // deficits: bigger unfunded federal spending raises the term premium and mortgage rate

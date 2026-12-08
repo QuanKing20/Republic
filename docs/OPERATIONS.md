@@ -58,6 +58,14 @@ The game remains the priority: benchmark against professional strategy/simulatio
 - Public branches, Actions logs and artifacts are visible to others. Use synthetic game data in cloud QA; never upload credentials, personal screenshots or private environment dumps. Use read-only workflow tokens, avoid pull_request_target execution of fork code and do not persist checkout credentials. Keep report artifacts small and short-lived; do not upload resumable job caches.
 - Review all GitHub changes, publish actionable evidence, provide the next executable PowerShell 5.1 command without requiring the owner to coordinate every developer. ChatGPT owns artwork tooling, orchestration integration and independent review; Claude 1 owns game systems; Claude 2 owns QA engineering. Owner retains merge approval.
 
+### Refresh the audit dashboard and retrieve a Windows package
+
+Run `node tools/qa/lab/release-evidence.js --revision=<40-character-staging-SHA>` with an authenticated GitHub CLI. The collector updates the existing dashboard snapshot and retrieves only the package job for that exact staging push. Open `QA/Dashboard.cmd` and filter by requirement ID, owner, priority or status. The downloadable package can be exercised while other checks run. Release approval still depends on the applicable test and independent review gates.
+
+For a zero-cost local legislative run, use an installed Ollama vision model with `node tools/qa/local-vision-playtest.js --model=qwen3.5:9b --strategy=targeted --action-protocol=choice --setup=legislator --steps=25 --expect-revision=<40-character-checkout-SHA>`. The fixture opens through the character wizard. Reports distinguish model actions, scripted route assists and recorded outcomes. Explicit `--publish` sends the sanitized report to the designated diagnostics branch. Benchmarks and screenshots stay local by default.
+
+GitHub evaluates scheduled workflows on the default branch. Scheduled runs can be delayed or dropped under load. Check the run's event, expected revision and artifact before crediting a schedule. [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
 ### Measured regression baseline
 
 PR #38 (single runner): 652/652 passing, test execution 1020.4 seconds. PR #39 (two shards): 289/289 in 471.44 seconds and 363/363 in 729.86 seconds; slower shard sets the critical path. Both passed, all 652 tests accounted for. About 28.5% less test execution wall time, excluding provisioning/aggregate gate; total shard execution was 1201.30 seconds, so speedup was not compute savings. The four-shard public configuration is a pilot, not a measured result yet. See Actions runs 47462052285 and 47464299079. Because runner sizing may change with repository visibility, do not attribute later gains entirely to sharding.

@@ -187,7 +187,7 @@ define({ id: "auth.exec", system: "executive", sev: "high", title: "Executive st
 
 // A causal-claim check for the law ledger (History tab): a "law" that changes nothing must not be judged as having worked or backfired. The ledger compares a state with the
 // other states, and states drift apart for their own reasons, so a threshold set below that natural drift hands out verdicts at random (and, since colleagues remember the
-// verdict and opponents campaign on it, random consequences). Method: put an empty entry (no provisions) in the ledger of fresh worlds, play 14 quarters, read the verdict.
+// verdict and opponents campaign on it, random consequences). Method: put an empty entry (no provisions) in the ledger of fresh worlds, play 14 quarters, read the verdict. Twenty worlds, not six: the verdict is hedged ("one signal, not yet convincing") in about one world in ten on both sides of the NPC-turnover calibration (18/20 quiet at local noise 1.6 and 3.0), so a six-world sample failed one run in nine on chance alone.
 // Only runs on builds that have the ledger verdict (lgStory); on others it does not apply.
 define({ id: "law.ledger-null", heavy: true, system: "legislation", sev: "high", title: "The law ledger judges a law that does nothing",
   src: ["src/almanac.js:lgStory", "src/office.js:lawLedger", "src/office.js:lgRemember"], expect: "A law with no provisions shows \"No visible effect\" or \"Too early\" in at least 80% of worlds: the verdict only claims what exceeds the natural difference between a state and the other states.",
@@ -197,11 +197,11 @@ define({ id: "law.ledger-null", heavy: true, system: "legislation", sev: "high",
     if (!LEDGER_NULL.done) LEDGER_NULL.done = true, LEDGER_NULL.res = ledgerNull(); if (LEDGER_NULL.res) R("verdict", LEDGER_NULL.res);
   } });
 const LEDGER_NULL = {};
-function ledgerNull(prep) {
+function ledgerNull(prep, data) {
     // Real snapshot fields (trend slope, other-state averages, baseline values) and 40 yes-voters, as a signed law would carry; 12 quarters of history first so the trend record exists.
-    const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6]], tally = {}; let n = 0, mem = 0, vul = 0, weak = 0, ex = [];
+    const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6], ...Array.from({ length: 14 }, (_, k) => [["MI", "GA", "WA", "PA", "TX", "OH", "CA"][k % 7], 7 + k])], tally = {}; let n = 0, mem = 0, vul = 0, weak = 0, ex = [];
     for (const [st, sd] of worlds) {
-      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
+      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) { if (data === undefined) g.run(prep); else g.run(prep, data); } for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
       g.run(`(()=>{const h=h0(),f=n=>typeof n=="function"?n():undefined;G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:members('SH').filter(m=>!m.P).slice(0,40).map(m=>m.id),pt:f(typeof trSlope=="function"&&trSlope),o0:f(typeof othersAvg=="function"&&othersAvg),bv:f(typeof lgVals=="function"&&lgVals)})})()`);
       for (let i = 0; i < 14; i++) g.run("tick(1);G.inbox=[];G.cap=4");
       const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);if(!t)return null;let m=0;for(const c of ["SH","SS"])for(const p of members(c))for(const e of (p.mem||[]))if(/voted for Null Act/.test(e.t))m++;const v1=typeof mdVuln=="function"?mdVuln(G.me):0,keep=G.snap;G.snap=G.snap.filter(x=>x.id!=99999);const v0=typeof mdVuln=="function"?mdVuln(G.me):0;G.snap=keep;return{k:t.v.k,l:t.v.l,g:t.g,b:t.b,m,dv:+(v1-v0).toFixed(3),ev:t.ev?t.ev.n:0}})())`)); if (!r) continue; n++; const lab = r.k === "thin" ? "No visible effect" : r.l; /* an "inconclusive" verdict is not a causal claim */ tally[lab] = (tally[lab] || 0) + 1;

@@ -17,7 +17,13 @@ test("an interrupted advance still autosaves where it stopped", () => {
 
 
 test("IndexedDB load does not read an older slot while worker serialization is pending", async()=>{
- const g=newGame("OH","D",5);g.run("render=function(){};SB.ready=true;SB.pending=1;var readCalls=0;SB.store={read:async()=>{readCalls++;return null}}");
+ const g=newGame("OH","D",5);g.run("render=function(){};SB.ready=true;SB.pending=1;var readCalls=0,forgetCalls=0,readObserve=null;SB.store={read:async(k,o)=>{readCalls++;readObserve=o.observe;return null},forget:()=>{forgetCalls++},acknowledge:()=>{throw Error('empty record must never be acknowledged')}}");
  const before=g.run("saveText()");assert.equal(await g.run("saveBrowserLoad('A')"),false);assert.equal(g.run("readCalls"),0);assert.equal(g.run("saveText()"),before);assert.match(g.run("SB.errors.A"),/still pending/);
- g.run("SB.pending=0");assert.equal(await g.run("saveBrowserLoad('A')"),false);assert.equal(g.run("readCalls"),1);
+ g.run("SB.pending=0");assert.equal(await g.run("saveBrowserLoad('A')"),false);assert.equal(g.run("readCalls"),1);assert.equal(g.run("readObserve"),false);assert.equal(g.run("forgetCalls"),1);
+});
+
+test("IndexedDB authorizes the exact record only after successful semantic load",async()=>{
+ const g=newGame("OH","D",5);g.run("render=function(){};SB.ready=true;var record={text:saveText()},reads=0,ack=0,forgets=0;SB.store={read:async(k,o)=>{if(o.observe!==false)throw Error('authorizing read');reads++;return record},acknowledge:(k,r)=>{if(r!==record)throw Error('wrong record');ack++},forget:()=>{forgets++}}");
+ const before=g.run("saveText()");assert.equal(await g.run("saveBrowserLoad('A')"),true);assert.equal(g.run("reads"),1);assert.equal(g.run("ack"),1);assert.equal(g.run("forgets"),0);assert.equal(g.run("saveText()"),before);
+ g.run("record={text:'{invalid save}'}");assert.equal(await g.run("saveBrowserLoad('A')"),false);assert.equal(g.run("reads"),2);assert.equal(g.run("ack"),1);assert.equal(g.run("forgets"),1);assert.equal(g.run("saveText()"),before);
 });
