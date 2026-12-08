@@ -4,7 +4,7 @@ set -euo pipefail
 browser=${1:?expected chromium, firefox or webkit}
 case "$browser" in chromium|firefox|webkit) ;; *) exit 2 ;; esac
 mode=${2:-probe}
-case "$mode" in probe|fallback) ;; *) exit 2 ;; esac
+case "$mode" in probe|cache|fallback) ;; *) exit 2 ;; esac
 started=$SECONDS
 npm install --no-save --no-audit --no-fund playwright@1.65.2
 cli=./node_modules/.bin/playwright
@@ -32,10 +32,58 @@ const engine = process.argv[2];
 NODE
 }
 
-if [[ "$mode" == probe ]] && "$cli" install-deps --dry-run "$browser"; then
+install_locked_fonts() {
+  [[ "$browser" == chromium ]] || return 1
+  [[ "$(dpkg --print-architecture)" == amd64 ]] || return 1
+  grep -qx 'VERSION_CODENAME=noble' /etc/os-release || return 1
+  local lock="$PWD/tools/ci/playwright-noble-chromium-fonts.sha256"
+  local cache="${PLAYWRIGHT_FONT_CACHE:-}"
+  [[ "$cache" == /* && ! -L "$cache" ]] || return 1
+  local hash relative file expected temp
+  local failed=0 download
+  local -a packages=() downloads=()
+  mkdir -p "$cache" || return 1
+  while read -r hash relative; do
+    file="$cache/${relative##*/}"
+    packages+=("$file")
+    expected="$hash  $file"
+    if [[ -e "$file" || -L "$file" ]]; then
+      if [[ ! -f "$file" || -L "$file" ]] || ! sha256sum -c --status <<< "$expected"; then
+        echo "PLAYWRIGHT_FONT_CACHE rejected invalid package: ${relative##*/}"
+        failed=1
+      fi
+      continue
+    fi
+    (
+      temp=$(mktemp "$cache/.download.XXXXXX") || exit 1
+      trap 'rm -f -- "$temp"' EXIT
+      curl --proto '=https' --fail --silent --show-error --connect-timeout 5 --max-time 15 \
+        --output "$temp" "https://archive.ubuntu.com/ubuntu/$relative" &&
+      sha256sum -c --status <<< "$hash  $temp" &&
+      mv -- "$temp" "$file"
+    ) &
+    downloads+=("$!")
+  done < "$lock"
+  for download in "${downloads[@]}"; do
+    wait "$download" || failed=1
+  done
+  [[ "$failed" == 0 && "${#packages[@]}" == 9 ]] || return 1
+  sudo apt-get install --no-remove --no-download --no-install-recommends --yes "${packages[@]}" || return 1
+  "$cli" install-deps --dry-run "$browser"
+}
+
+setup_path=preinstalled
+if [[ "$mode" != fallback ]] && ! "$cli" install-deps --dry-run "$browser"; then
+  setup_path=
+  if [[ "$mode" == cache ]] && install_locked_fonts; then
+    setup_path=pinned-fonts
+  fi
+fi
+
+if [[ "$mode" != fallback && -n "$setup_path" ]]; then
   install_started=$SECONDS
   if "$cli" install "$browser" && probe_browser; then
-    echo "PLAYWRIGHT_SETUP mode=preinstalled browser=$browser browser_seconds=$((SECONDS - install_started)) total_seconds=$((SECONDS - started))"
+    echo "PLAYWRIGHT_SETUP mode=$setup_path browser=$browser browser_seconds=$((SECONDS - install_started)) total_seconds=$((SECONDS - started))"
     exit 0
   fi
 fi

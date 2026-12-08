@@ -5,34 +5,66 @@ on:
     paths:
       - '.github/workflows/browser-dependency-timing.yml'
       - 'tools/ci/install-playwright-linux.sh'
+      - 'tools/ci/playwright-noble-chromium-fonts.sha256'
 permissions:
   contents: read
+env:
+  PLAYWRIGHT_FONT_CACHE: ${{ runner.temp }}/republic-noble-chromium-fonts
 jobs:
-  chromium:
-    name: Chromium (${{ matrix.mode }}, sample ${{ matrix.sample }})
+  cold:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {mode: probe, sample: 1}
-          - {mode: probe, sample: 2}
-          - {mode: probe, sample: 3}
-          - {mode: fallback, sample: 1}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: {node-version: '22.23.5'}
-      - name: Install browser dependencies and launch Chromium
+      - name: Measure cold locked package setup
         shell: bash
-        env:
-          SETUP_MODE: ${{ matrix.mode }}
-        run: bash tools/ci/install-playwright-linux.sh chromium "$SETUP_MODE" | tee /tmp/playwright-setup.log
+        run: |
+          bash tools/ci/install-playwright-linux.sh chromium cache | tee /tmp/playwright-setup.log
+          grep -F 'PLAYWRIGHT_SETUP mode=pinned-fonts' /tmp/playwright-setup.log >> "$GITHUB_STEP_SUMMARY"
       - name: Verify real packaged offline browser behavior
         run: node tools/package.js && node tools/qa/build-check.js
-      - name: Report setup path and runner
-        if: always()
+      - uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ env.PLAYWRIGHT_FONT_CACHE }}
+          key: republic-noble-amd64-playwright-1.65.2-fonts-${{ hashFiles('tools/ci/playwright-noble-chromium-fonts.sha256') }}
+
+  warm:
+    name: Cached Chromium (sample ${{ matrix.sample }})
+    needs: cold
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: [1, 2, 3, corrupt]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - name: Restore the locked package archive
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ env.PLAYWRIGHT_FONT_CACHE }}
+          key: republic-noble-amd64-playwright-1.65.2-fonts-${{ hashFiles('tools/ci/playwright-noble-chromium-fonts.sha256') }}
+          fail-on-cache-miss: true
+      - name: Corrupt one cached package
+        if: matrix.sample == 'corrupt'
+        run: printf 'damaged\n' > "$PLAYWRIGHT_FONT_CACHE/fonts-wqy-zenhei_0.9.45-8_all.deb"
+      - name: Check digest, install system dependencies and launch Chromium
+        shell: bash
+        env:
+          SAMPLE: ${{ matrix.sample }}
         run: |
-          grep -E 'PLAYWRIGHT_(SETUP|NPM|BROWSER)' /tmp/playwright-setup.log >> "$GITHUB_STEP_SUMMARY"
+          bash tools/ci/install-playwright-linux.sh chromium cache | tee /tmp/playwright-setup.log
+          if [ "$SAMPLE" = corrupt ]; then
+            grep -F 'PLAYWRIGHT_FONT_CACHE rejected invalid package:' /tmp/playwright-setup.log
+            grep -F 'PLAYWRIGHT_SETUP mode=fallback' /tmp/playwright-setup.log >> "$GITHUB_STEP_SUMMARY"
+          else
+            grep -F 'PLAYWRIGHT_SETUP mode=pinned-fonts' /tmp/playwright-setup.log >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Verify real packaged offline browser behavior
+        run: node tools/package.js && node tools/qa/build-check.js
