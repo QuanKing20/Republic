@@ -285,3 +285,37 @@ test("a valid new artifact with changed simulation output still requires fresh e
   assert.throws(() => proofFor(root, source, target, "42", request, Date.now(), source, "43"),
     /Hosted acceptance results differ: outcomeDigest/);
 });
+
+test("PR shadow evidence requires the authenticated synthetic tree and both ordered parents", t => {
+  const { root, source, sourceTree, target, git } = fixture(t);
+  const addEnvironment = ({ files, identity }) => {
+    files["environment.json"] = JSON.stringify(environments(identity));
+  };
+  const donor = remote(source, sourceTree, addEnvironment);
+  const receiver = remote(target, git("rev-parse", target + "^{tree}"), addEnvironment, 43);
+  const rawHead = "c".repeat(40), base = "d".repeat(40);
+  const donorBranch = "codex/staging-acceptance-reuse-proof";
+  const targetBranch = "codex/staging-acceptance-reuse-shadow-one";
+  Object.assign(donor.run, {
+    event: "pull_request", head_branch: donorBranch, head_sha: rawHead,
+    pull_requests: [{ number: 165, base: { ref: "chatgpt/next-acceptance-validation", sha: base, repo: { id: 5 } },
+      head: { ref: donorBranch, sha: rawHead, repo: { id: 5 } } }],
+  });
+  donor.jobs.forEach(job => { job.head_sha = rawHead; });
+  for (const artifact of donor.responses["actions/runs/42/artifacts?per_page=100"].artifacts) {
+    Object.assign(artifact.workflow_run, { head_branch: donorBranch, head_sha: rawHead });
+  }
+  receiver.run.head_branch = targetBranch;
+  for (const artifact of receiver.responses["actions/runs/43/artifacts?per_page=100"].artifacts) {
+    artifact.workflow_run.head_branch = targetBranch;
+  }
+  const merge = { sha: source, tree: { sha: sourceTree }, parents: [{ sha: base }, { sha: rawHead }] };
+  donor.responses["git/commits/" + source] = merge;
+  const request = endpoint => endpoint.startsWith("actions/runs/43") || /^actions\/artifacts\/(25|430\d)\/zip$/.test(endpoint)
+    ? receiver.request(endpoint) : donor.request(endpoint);
+  const verify = () => proofFor(root, source, target, "42", request, Date.now(), source, "43", true);
+  assert.equal(verify().status, "fresh-required");
+  assert.deepEqual(verify().environment.changedResults, []);
+  merge.parents.reverse();
+  assert.throws(verify, /exact ordered parents/);
+});
