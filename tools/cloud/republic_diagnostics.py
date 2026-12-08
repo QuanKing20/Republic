@@ -163,6 +163,11 @@ def scheduled_bridge(now):
         if type(run["id"]) is not int or not re.fullmatch(r"[a-f0-9]{40}", run["head_sha"]):
             raise ValueError("scheduled run revision")
         started = dt.datetime.fromisoformat(run["created_at"])
+        if started.tzinfo is None or started - now > dt.timedelta(minutes=5):
+            raise ValueError("scheduled run timestamp")
+        attempt = run["run_attempt"]
+        if type(attempt) is not int or attempt < 1:
+            raise ValueError("scheduled run attempt")
         if now - started > dt.timedelta(hours=2):
             state = "stale"
         elif run["status"] != "completed":
@@ -170,14 +175,12 @@ def scheduled_bridge(now):
         else:
             state = "failed"
             if run["conclusion"] == "success":
-                attempt = run["run_attempt"]
-                if type(attempt) is not int or attempt < 1:
-                    raise ValueError("scheduled run attempt")
                 jobs = read_api(f"/actions/runs/{run['id']}/attempts/{attempt}/jobs")["jobs"]
                 conclusions = {job["name"]: job["conclusion"] for job in jobs}
                 if all(conclusions.get(name) == "success" for name in ("sync", "collector")):
                     state = "success"
-        return {"state": state, "runId": run["id"], "commitSha": run["head_sha"],
+        return {"state": state, "runId": run["id"], "runAttempt": attempt,
+                "event": "schedule", "commitSha": run["head_sha"],
                 "createdAt": started.astimezone(dt.UTC).isoformat()}
     except (OSError, ValueError, TypeError, KeyError) as error:
         return {"state": error_status(error)}
@@ -260,9 +263,12 @@ def collect(now):
             if label == "kaggle-hosted":
                 hosted = report
         pilot = verify_pilot(hosted, pins["qa-cloud-reports"][0])
+    bridge = schedule.result()
+    provenance = hosted_provenance(hosted)
     return {"schema": 1, "checkedAt": now.isoformat(), "sources": sources,
-            "scheduledBridge": schedule.result(), "officePilot": pilot,
-            "hostedProvenance": hosted_provenance(hosted)}
+            "scheduledBridge": bridge, "officePilot": pilot, "hostedProvenance": provenance,
+            "scheduledPublication": publication_matches(bridge, provenance,
+                                                        sources["kaggle-hosted"].get("freshness"))}
 
 
 def main():
@@ -291,6 +297,7 @@ def main():
              f"- Latest scheduled Kaggle bridge: {schedule}"]
     if run_id := evidence["scheduledBridge"].get("runId"):
         lines[-1] += f" ([run {run_id}](https://github.com/{REPO}/actions/runs/{run_id}))"
+    lines.append(f"- Hosted publication matches schedule: {evidence['scheduledPublication']}")
     if trigger := evidence.get("triggeredBridge"):
         lines.append(f"- Exact triggering bridge attempt: {trigger['state']}")
         lines.append(f"- Hosted publication matches trigger: {evidence['triggeredPublication']}")
@@ -306,8 +313,7 @@ def main():
         return 1
     if args.bridge_run_id is not None and evidence["triggeredPublication"] != "verified":
         return 1
-    if args.require_current_schedule and (schedule != "success" or
-                                          evidence["sources"]["kaggle-hosted"]["freshness"] != "fresh"):
+    if args.require_current_schedule and evidence["scheduledPublication"] != "verified":
         return 1
     return 0
 

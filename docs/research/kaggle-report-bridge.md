@@ -39,10 +39,11 @@ contain provenance and statuses only. They exclude report bodies and image bytes
 On scheduled runs, the evidence job also checks the most recent scheduled
 Kaggle bridge run and requires successful sync and collector jobs. A bridge run
 older than two hours, an incomplete run, or a stale hosted report fails that
-check. A stale local gameplay or artwork report remains visible in the evidence
-without being mistaken for a retrieval failure. Pull requests exercise the
-same read-only checks against live report branches without requiring a recent
-bridge schedule.
+check. The hosted report must match the scheduled run ID, attempt, source
+revision and event. A fresh dispatch is recovery evidence and cannot satisfy
+the cron check. Stale local gameplay or artwork reports remain visible
+without counting as retrieval failures. Pull requests check the live report
+branches without requiring a recent bridge schedule.
 
 The bridge keeps its existing schedule and main-only Kaggle environment. Sync
 and collector run in sequence under one live concurrency slot, and a sync
@@ -50,3 +51,26 @@ failure still allows the collector to run. Preview publication continues to
 require the existing `REPUBLIC_PUBLISH_GENERATED_PREVIEWS=true` setting. The
 collector checks the pinned pilot even when discovery omits it and publishes its
 preview paths only when the complete verified set is available.
+
+The hourly diagnostics workflow has a separate main-only recovery job. It
+reads the pinned hosted report and refreshes overdue or missing evidence via
+the existing read-only bridge dispatch with `office_art_pilot=false`. It skips
+active bridge runs, backs off for two hours after any bridge dispatch and
+does not retry an ambiguous POST. Its Actions write permission is scoped to
+the recovery job. The evidence job, including bridge-completion and pull
+request runs, keeps read-only permissions. The bridge retains its publishing
+concurrency limit. An independent cron or manual run can still arrive between
+the status check and the dispatch. The fallback still needs a diagnostics
+clock tick, so it cannot cover a GitHub-wide scheduler outage on its own. For an independent
+hourly review or a person with workflow dispatch access, the same bounded
+decision is available through the **Check whether a read-only Kaggle bridge
+refresh is needed** input on the diagnostics workflow, on `main` only.
+
+For a manual refresh, open the
+[Kaggle report bridge](https://github.com/QuanKing20/Republic/actions/workflows/kaggle-report-bridge.yml),
+choose **Run workflow** on `main`, leave the Office artwork pilot unchecked
+and the certificate blank, and select **Run workflow** once. Check for an
+active bridge first. Verify that sync and collector succeeded, the submission
+step was skipped, and the downstream diagnostics matched the exact run and
+attempt. Keep that result labeled `workflow_dispatch` until an actual
+`schedule` run publishes independently verifiable evidence.

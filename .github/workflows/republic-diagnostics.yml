@@ -4,10 +4,17 @@ on:
     paths:
       - 'tools/cloud/republic_diagnostics.py'
       - 'tools/cloud/test_republic_diagnostics.py'
+      - 'tools/cloud/recover_kaggle_bridge.py'
+      - 'tools/cloud/test_recover_kaggle_bridge.py'
       - '.github/workflows/republic-diagnostics.yml'
   schedule:
     - cron: '31 * * * *'
   workflow_dispatch:
+    inputs:
+      recover_bridge:
+        description: Check whether a read-only Kaggle bridge refresh is needed
+        type: boolean
+        default: false
   workflow_run:
     workflows: [kaggle-report-bridge]
     types: [completed]
@@ -32,6 +39,7 @@ jobs:
           persist-credentials: false
       - run: python3 -m pip install --disable-pip-version-check 'Pillow==12.2.0'
       - run: python3 tools/cloud/test_republic_diagnostics.py
+      - run: python3 tools/cloud/test_recover_kaggle_bridge.py
       - name: Read exact report revisions and verify published preview pixels
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,3 +60,29 @@ jobs:
           path: ${{ runner.temp }}/republic-diagnostics.json
           if-no-files-found: error
           retention-days: 7
+
+  recover-bridge:
+    if: >-
+      github.repository == 'QuanKing20/Republic' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.recover_bridge)) &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: republic-diagnostics-bridge-recovery
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check 'Pillow==12.2.0'
+      - name: Refresh overdue hosted Kaggle evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/cloud/recover_kaggle_bridge.py
