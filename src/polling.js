@@ -23,6 +23,12 @@ function pwRace(){const C=G.camp;if(C&&!C.dead&&C.k&&inRace(C))return{k:C.k,C,op
  const k=pwKey(),yr=pwYear(k);return{k,C:null,opp:pwIncumbent(k,yr),yr,ph:"pre",scope:pwScopeOf(k),rk:[k,yr,pwScopeOf(k),"pre"].join("|")}}
 // the polls that belong to the race now being measured (records saved before this existed fall back to the office)
 const pwHere=(R)=>(G.pw||[]).filter(x=>x.rk?x.rk==R.rk:x.k==R.k);
+// The electorate a recognition or approval figure describes, in words. A percentage without its
+// population says nothing: the same 9% is a district of 120,000 people or a country of 330 million.
+function pwUniverse(k){const key=k||pwRace().k;if(key==="pres")return"voters nationwide";if(key==="gov"||key==="uss")return`voters statewide in ${esc(sn(G.home))}`;const d=G.me&&G.me.dst;return d&&d.nm?`voters in ${esc(d.nm)}`:`voters in ${esc(sn(G.home))}`}
+// The measured change in one figure over the last four quarters of the same race, so a rise can be
+// attributed to a period rather than asserted. Null when the record cannot support a comparison.
+function pwChange(field="nid"){const R=pwRace(),L=pwHere(R).filter(x=>x[field]!=null);if(L.length<2)return null;const now=L[L.length-1],old=L.find(x=>x.q>=now.q-4)||L[0];if(old===now||now.q===old.q)return null;const d=Math.round((now[field]-old[field])*10)/10;return d===0?null:{d,from:old.q,to:now.q}}
 // the field: every candidate with a share of the whole sample, and the undecided
 function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I",sgn=me.p=="D"?1:-1;
  const dl=R.k=="gov"||R.k=="uss"?G.S[G.home].lean:R.k=="pres"?0:me.dst&&Number.isFinite(me.dst.dl)?me.dst.dl:h.lean,nm=x=>x&&x.nm?x.nm:"";let cands=[],und,src="model",prim=false;

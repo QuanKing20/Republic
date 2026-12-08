@@ -141,3 +141,20 @@ test("legacy first-career story copy renders correctly without altering the save
   assert.equal(data.formerTitle, "Out of office: what now?");
   assert.match(data.formerCause, /a comeback is never guaranteed/);
 });
+
+test("inline fragments are read for unread values and double-escaped entities", () => {
+  const f = C.inlineHygiene([
+    { tag: "small", text: "Unemployment is undefined%" },
+    { tag: "span", text: "&amp; more" },
+    { tag: "b", text: "{{count}} seats" },
+    { tag: "em", text: "%s votes counted" },
+    { tag: "time", text: "Q2 2028" },
+    { tag: "small", text: "9.2% of voters in Maple Heights" },
+  ], { screen: "Press", state: "alpha", facts: { off: -1, cit: 1, held: 0 } });
+  assert.deepStrictEqual(f.map(x => x.check), ["inline.leftover", "inline.leftover", "inline.leftover", "inline.leftover"]);
+  assert.ok(f.every(x => x.severity === "medium" && x.screen === "Press" && x.state === "alpha"));
+  assert.match(f[0].text, /undefined/);
+  assert.match(f[1].text, /&amp;/);
+  // numbers, percentages and dates are ordinary content, not leftovers
+  assert.deepStrictEqual(C.inlineHygiene([{ tag: "time", text: "Q2 2028" }, { tag: "small", text: "9.2% of voters" }], { screen: "Press", state: "alpha" }), []);
+});

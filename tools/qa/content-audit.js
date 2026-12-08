@@ -125,11 +125,22 @@ const EXTRACT = function (screen) {
     });
   }
   const controls = [...main.querySelectorAll("button,a")].filter(el => el.offsetParent).map(el => (el.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  // Inline fragments that carry numbers, captions and labels: the prose rules never read them.
+  // Control labels are measured as controls, so they are left out here.
+  const inline = [];
+  for (const el of main.querySelectorAll("small,span,b,strong,em,time,label,abbr")) {
+    if (el.children.length && [...el.children].some(c => (c.innerText || "").trim())) continue;
+    const ics = getComputedStyle(el); if (ics.display === "none" || ics.visibility === "hidden") continue;
+    const ir = el.getBoundingClientRect(); if (!ir.width && !ir.height) continue;
+    if (el.closest("button,a") || el.closest("#screen-reader,script,style")) continue;
+    const it = (el.innerText || "").replace(/\s+/g, " ").trim(); if (!it) continue;
+    inline.push({ tag: el.tagName.toLowerCase(), cls: String(el.className || "").slice(0, 40), text: it.slice(0, 200) });
+  }
   const facts = {
     off: G.off, cit: G.me.cit || 0, held: !!G.me.held, q: G.n.q, nm: G.me.nm,
     office: typeof OFF === "function" ? OFF() : null, run: G.run,
   };
-  return { blocks, controls, facts, screen, state: null, heading: (main.querySelector("h1") || {}).innerText || "" };
+  return { blocks, controls, inline, facts, screen, state: null, heading: (main.querySelector("h1") || {}).innerText || "" };
 };
 
 (async () => {
@@ -181,7 +192,9 @@ const EXTRACT = function (screen) {
       sc.state = name;
       sc.heading = String(sc.heading || "").trim();
       report.screens.push({ state: name, screen: t, facts: sc.facts, blocks: sc.blocks, controls: sc.controls, heading: sc.heading, metrics: C.screenMetrics(sc.blocks) });
+      report.metrics.inline = (report.metrics.inline || 0) + (sc.inline || []).length;
       const out = C.checkScreen({ screen: t, state: name, facts: sc.facts, blocks: sc.blocks });
+      out.push(...C.inlineHygiene(sc.inline, { screen: t, state: name, facts: sc.facts }));
       report.abstained.push(...(out.skipped || []).map(x => ({ ...x, screen: t, state: name })));
       report.findings.push(...out);
       per.screens.push(t);

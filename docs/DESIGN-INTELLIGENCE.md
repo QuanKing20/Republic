@@ -52,3 +52,5 @@ The authored content calibration includes eight defect fixtures and eight contro
 The combined candidate preserves artwork and save schema 11. Legacy first-career records use corrected copy at display time. Stored story facts, random state and previous records retain their original values.
 
 Keep raw game captures local. Share coverage, counts and exact revision evidence in #63, and coordinate with the existing content, visual and simulation lanes in #65.
+
+Freebuff’s [content inventory and iteration notes](DESIGN-INTELLIGENCE-CONTENT.md) preserve the earlier lane evidence. Inline fragments now receive placeholder and entity checks. The runtime checks still distinguish state assertions from presentation observations.
