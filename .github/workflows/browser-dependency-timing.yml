@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 env:
-  PLAYWRIGHT_FONT_CACHE: ${{ runner.temp }}/republic-noble-chromium-fonts
+  PLAYWRIGHT_FONT_CACHE: /tmp/republic-noble-chromium-fonts
 jobs:
   cold:
     runs-on: ubuntu-24.04
