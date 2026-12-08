@@ -81,7 +81,7 @@ jobs:
     if: needs.plan.outputs.full == 'true'
     env:
       SOURCE_SHA: ${{ github.sha }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -91,11 +91,34 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: ${{ needs.plan.outputs.node_version }}
-      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - name: Restore pinned Chromium font packages
+        id: chromium-fonts
+        continue-on-error: true
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/republic-noble-chromium-fonts
+          key: republic-noble-amd64-playwright-1.65.2-fonts-${{ hashFiles('tools/ci/playwright-noble-chromium-fonts.sha256') }}
+      - name: Install pinned Playwright and verify a real Chromium launch
+        id: chromium-setup
+        shell: bash
+        env:
+          PLAYWRIGHT_FONT_CACHE: ${{ runner.temp }}/republic-noble-chromium-fonts
+        run: |
+          bash tools/ci/install-playwright-linux.sh chromium cache | tee "$RUNNER_TEMP/republic-playwright-setup.log"
+          if grep -Fq 'PLAYWRIGHT_SETUP mode=pinned-fonts' "$RUNNER_TEMP/republic-playwright-setup.log"; then
+            echo 'cacheable=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Run the original full browser sweep
         run: |
           mkdir -p qa-report
           node tools/ci/combined-full-evidence.js gui qa-report/acceptance-gui
+      - name: Save verified packages from the integrated-alpha push
+        if: github.event_name == 'push' && github.ref == 'refs/heads/chatgpt/integrated-alpha' && steps.chromium-setup.outputs.cacheable == 'true' && steps.chromium-fonts.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ${{ runner.temp }}/republic-noble-chromium-fonts
+          key: republic-noble-amd64-playwright-1.65.2-fonts-${{ hashFiles('tools/ci/playwright-noble-chromium-fonts.sha256') }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
