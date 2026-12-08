@@ -81,8 +81,7 @@ const MEASURE = (p, light) => p.evaluate(light => {
   const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none" && r.bottom > -400; };
   const view = document.querySelector("main.view");
   if (!view) return { missing: true };
-  const bar = document.getElementById("bar");
-  const barTop = bar ? bar.getBoundingClientRect().top : innerHeight;
+
 
   const texts = [...view.querySelectorAll("p,small,b,strong,h1,h2,h3,h4,span,td,th,li,div.dossier-value,button,summary,label,time,figcaption,cite")]
     .filter(el => visible(el) && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1) && !el.closest(".scene svg,.night,#tip"))
@@ -125,14 +124,7 @@ const MEASURE = (p, light) => p.evaluate(light => {
 
   const imgs = [...view.querySelectorAll("img")].filter(visible);
   const broken = imgs.filter(i => !i.complete || !i.naturalWidth).map(i => (i.getAttribute("src") || "").split("/").pop());
-  // Trapped content: interactive elements under the fixed quarter bar on a page that
-  // cannot scroll them clear. Below-the-fold content is not a defect.
-  const trapped = document.documentElement.scrollHeight - innerHeight < 4;
-  const obscured = trapped ? [...view.querySelectorAll("button,input,select,a")].filter(el => {
-    if (!visible(el)) return false;
-    const r = el.getBoundingClientRect();
-    return r.top < barTop - 1 && r.bottom > barTop + 1;
-  }).map(el => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)) : [];
+
   const cards = view.querySelectorAll(".c,.doc,.paper,.dossier,.case,.meeting-room").length;
   return {
     contrastMeasured: !light,
@@ -144,14 +136,75 @@ const MEASURE = (p, light) => p.evaluate(light => {
     cards, controls: view.querySelectorAll("button").length,
     weakControls: weak.length, weakSample: weak.slice(0, 5),
     lowContrast: lowContrast.slice(0, 6), lowContrastCount: lowContrast.length,
-    images: imgs.length, broken, obscured,
+    images: imgs.length, broken,
     scenePainted: !!view.querySelector(".scene-paint.is-ready,.view-stage.is-ready"),
     firstHeading: (view.querySelector("h1,h2,h3") || {}).textContent?.trim().slice(0, 48) || "",
   };
 });
 
+/** A bar-edge control is trapped only if user-accessible scrolling cannot bring it clear. */
+function barObstructions() {
+  const view = document.querySelector("main.view"), bar = document.getElementById("bar");
+  if (!view || !bar) return [];
+  const root = document.scrollingElement, barTop = bar.getBoundingClientRect().top;
+  const visible = el => {
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none";
+  };
+  const clear = el => {
+    const r = el.getBoundingClientRect(), edge = bar.getBoundingClientRect().top;
+    if (r.top < 0 || r.bottom > Math.min(edge + 1, innerHeight) || r.left < 0 || r.right > innerWidth) return false;
+    return [0.15, 0.5, 0.85].every(y => {
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height * y);
+      return hit === el || el.contains(hit);
+    });
+  };
+  const userCanScroll = (el, axis) => {
+    const overflow = axis === "x" ? "overflowX" : "overflowY";
+    if (el === root) return [document.documentElement, document.body].every(n => !/^(hidden|clip)$/.test(getComputedStyle(n)[overflow]));
+    return /^(auto|scroll)$/.test(getComputedStyle(el)[overflow]);
+  };
+  function reachable(el) {
+    const positions = [];
+    for (let n = el.parentElement; n; n = n.parentElement) positions.push([n,n.scrollTop,n.scrollLeft]);
+    try {
+      for (const block of ["nearest", "center"]) {
+        el.scrollIntoView({ block, inline: "nearest", behavior: "instant" });
+        const allowed = positions.every(([n,y,x]) =>
+          (n.scrollTop === y || userCanScroll(n,"y")) && (n.scrollLeft === x || userCanScroll(n,"x")));
+        if (allowed && clear(el)) return true;
+        for (const [n,y,x] of positions) n.scrollTo({top:y,left:x,behavior:"instant"});
+      }
+      return false;
+    } finally {
+      for (const [n,y,x] of positions) n.scrollTo({top:y,left:x,behavior:"instant"});
+    }
+  }
+  return [...view.querySelectorAll("button,input,select,a")].filter(el => {
+    const r = el.getBoundingClientRect();
+    return visible(el) && r.top < barTop - 1 && r.bottom > barTop + 1 && !reachable(el);
+  }).map(el => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30));
+}
+
+async function verifyBarProbe(browser) {
+  const page = await browser.newPage({ viewport: { width: 300, height: 200 } });
+  try {
+    const fixture = overflow => `<style>body{margin:0;overflow:hidden}main{height:150px;overflow:${overflow}}
+      button{display:block;margin-top:135px;height:32px}footer{position:fixed;inset:150px 0 0;background:#000}</style>
+      <main class="view"><button>At the bar</button><div style="height:140px"></div></main><footer id="bar"></footer>`;
+    await page.setContent(fixture("auto"));
+    if ((await page.evaluate(barObstructions)).length) throw Error("Probe called a scrollable button trapped");
+    if (await page.locator("main").evaluate(el => el.scrollTop) !== 0) throw Error("Probe did not restore scroll");
+    await page.setContent(fixture("hidden"));
+    if (!(await page.evaluate(barObstructions)).includes("At the bar")) throw Error("Probe missed a trapped button");
+  } finally {
+    await page.close();
+  }
+}
+
 (async () => {
   const b = await chromium.launch({ args: ["--allow-file-access-from-files"] });
+  await verifyBarProbe(b);
   const errors = [], captures = [];
   const tabs = TABS.filter(t => !ONLY.length || ONLY.includes(t));
   for (const [roleId, role] of Object.entries(ROLES)) {
@@ -181,6 +234,7 @@ const MEASURE = (p, light) => p.evaluate(light => {
         const imageFindings = await auditImages(p);
         await SETTLE(p);
         const m = await MEASURE(p, w !== WIDTHS[0][0]);
+        m.obscured = await p.evaluate(barObstructions);
         m.broken = [...new Set([...m.broken, ...imageFindings.map(f => f.msg)])];
         const file = path.join(OUT, `${t}-${w}.png`);
         await p.screenshot({ path: file });
