@@ -1,5 +1,29 @@
 # Development log
 
+## Dec 7 scrolled coverage, reading target and scanner reconciliation (`freebuff/visual-sprint-2`, base `freebuff/visual-sprint` @ `5d38e56`)
+
+Second pass on the desktop visual lane, on top of PR #147 rather than beside it.
+
+- **Scrolled panel testing.** The desktop views only ever judged the first screenful: `collect()` skips text parked outside
+  a scrollable box, and nothing scrolled the document. The `panes` view now walks the document to 50 % and 100 % and each
+  scrollable pane to its top, middle and bottom, scoped to the pane. **100 -> 120 views, 39 scroll positions, 0 page errors.**
+  `--views=panes` runs the walk alone, and a misspelled `--scenarios` is now an error instead of an empty document that
+  claimed complete coverage.
+- **Findings.** 182 -> 52 with the new coverage; on the identical 100 views **108 -> 50**, `contrast.comfort` 63 -> 6 (
+  worst reading 5.14:1 -> 6.07:1 across all 120), `target.small` 1 -> 0, AA contrast and clipping failures 0 throughout.
+  The 44 remaining occlusion findings all name the fixed `#bar` and every one is `trapped=false` with `focus.obscured` 0:
+  verified and documented in `docs/VISUAL-CHANGELOG.md`, not hidden by a rule change.
+- **Root causes fixed.** Party-badge fills (`#35629f`/`#a8403a` -> `#2f5891`/`#963630`, 24 readings); the 2026 clarity rule
+  that painted candidacy cards with a neutral `#39434e` plate (5.19:1) now scopes itself away from `.cdc`; the muted
+  secondary ink ramp; the hero scrim under scene art; the Yea/Nay inks in voting records; the "You" link's missing 0.2 px.
+- **Scanner reconciled, not loosened.** `tests/qa-secret-scan.test.js` is **10/10** with the already verified correction
+  (`31d53d43`): one exception pinned to a full hash, file and rule for the historical `2e781a1342` coordination fixture.
+  The same path and rule in any other commit is still reported, and a malformed entry is still an error.
+- **Interaction.** Desktop acceptance now signs an executive order from the Executive tab (asserting the order is recorded
+  and the quoted slot is spent), opens the U.S. House from the chamber tabs, and opens and closes a member's dossier:
+  **126/126 checks** at 1920x1080 and 2560x1440, 0 console errors (was 110/110).
+- Details, matched before/after pairs and the collector note for Claude 2: `docs/VISUAL-CHANGELOG.md`.
+
 ## Dec 7 desktop visual quality sprint (`freebuff/visual-sprint`, base `9660308`)
 
 Career-phase visual audit and interaction pass: 20 new scenarios (governor, U.S. House, President, a real defeat, long

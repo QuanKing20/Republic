@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 "use strict";
 // Desktop alpha acceptance through the real interface (no injected outcomes): navigation across all workspaces,
-// legislative drafting, a declared campaign and its hiring controls, and a save/reload round-trip.
+// legislative drafting, a declared campaign and its hiring controls, a save/reload round-trip, the governor/House/
+// presidential career phases, and the executive, congressional and legislative interactions (order, chamber, dossier).
 // Objective facts only: console errors, rendered text, control state, cash arithmetic, geometry and overflow.
 //   node tools/qa/probe-desktop-acceptance.js [--sizes=1920x1080,2560x1440]
 const fs = require("node:fs"), path = require("node:path");
@@ -185,6 +186,47 @@ const fail = (where, what, extra) => { report.failures.push({ where, what, ...(e
     await page.waitForTimeout(300);
     const house = await page.evaluate(() => ({ chv: CHV, txt: document.querySelector("#main-content").innerText.replace(/\s+/g, " ").slice(0, 120) }));
     ok("the House chamber opens the federal roll", house.chv === "USH" && /House/.test(house.txt), house.txt.slice(0, 80));
+
+    // 7. Executive, congressional and legislative interaction: a real order, a real chamber switch, a real dossier.
+    //    Each check reads state the click itself produced, so a control that renders but does nothing fails it.
+    await page.evaluate(() => { G.off = 2; syncSeat(); setExec("pres", G.me); tab = "Executive"; render(); });
+    await page.waitForTimeout(340);
+    const exBefore = await page.evaluate(() => ({ ord: ((G.ex && G.ex.ord) || []).length, cap: G.cap }));
+    const order = await page.evaluate(() => {
+      const b = [...document.querySelectorAll("#main-content button")].find(x => !x.disabled && (x.getAttribute("onclick") || "").startsWith("xOrder("));
+      if (!b) return null; const t = (b.textContent || "").replace(/\s+/g, " ").trim().slice(0, 46); b.click(); return t;
+    });
+    await page.waitForTimeout(400);
+    const exAfter = await page.evaluate(() => ({ ord: ((G.ex && G.ex.ord) || []).length, cap: G.cap, last: ((G.ex && G.ex.ord) || []).slice(-1)[0] || null }));
+    ok("an executive order is signed through the Executive tab", !!order && exAfter.ord === exBefore.ord + 1, { order, before: exBefore.ord, after: exAfter.ord });
+    ok("signing an order spends the slot its button quotes", !order || exAfter.cap === exBefore.cap - 1, { before: exBefore.cap, after: exAfter.cap });
+    ok("the signed order is recorded as an order", !order || !!(exAfter.last && Object.keys(exAfter.last).length >= 2), exAfter.last && Object.keys(exAfter.last).slice(0, 6));
+    await page.screenshot({ path: path.join(SHOTS, `executive-order-${w}.png`) });
+
+    // congressional: the chamber tabs switch a House member to the federal chamber, and the roll call desk follows
+    await page.evaluate(() => { G.off = 4; syncSeat(); tab = "Legislature"; CHV = "SH"; render(); });
+    await page.waitForTimeout(300);
+    const houseTab = page.locator('#main-content .tabs button:has-text("U.S. House")').first();
+    if (await houseTab.count()) { await houseTab.click(); await page.waitForTimeout(250); }
+    const sw = await page.evaluate(() => ({ chv: CHV, text: document.querySelector("#main-content").innerText.replace(/\s+/g, " ").slice(0, 400) }));
+    ok("the House opens from the chamber tabs", sw.chv === "USH" && /House/.test(sw.text), { chv: sw.chv });
+    ok("the congressional workspace shows a chamber record or seating", /roll call|seat|Yeas|members/i.test(sw.text), sw.text.slice(0, 90));
+
+    // legislative: a member's dossier opens from the chamber list and can be closed again
+    const memberLink = page.locator('#main-content button.lnk[onclick^="openPro("]').first();
+    const linkCount = await memberLink.count();
+    const memberName = linkCount ? (await memberLink.innerText()).trim() : null;
+    if (linkCount) { await memberLink.click(); await page.waitForTimeout(300); }
+    const drawer = await page.evaluate(() => {
+      const s = document.querySelector(".scrim");
+      const box = s && (s.querySelector(".drawer,.dossier,.panel,article,aside") || s.nextElementSibling);
+      return { open: !!s && getComputedStyle(s).display !== "none", overlay: s ? s.className : null, panel: box ? box.className : null, chars: box ? (box.innerText || "").trim().length : 0 };
+    });
+    ok("a member's dossier opens from the chamber list", !linkCount || (drawer.open && drawer.chars > 40), { links: linkCount, member: memberName, drawer });
+    const closed = await page.evaluate(() => { const s = document.querySelector(".scrim"); if (!s) return null; const x = document.querySelector(".scrim .x, .drawer .x"); if (x) x.click(); else s.click(); return true; });
+    await page.waitForTimeout(240);
+    ok("the dossier closes again without losing the workspace", closed === null || !(await page.evaluate(() => !!document.querySelector(".scrim"))), { closed });
+    ok("the workspace is intact after the dossier closes", (await page.evaluate(() => (document.querySelector("#main-content") || {}).innerText || "")).length > 200, null);
 
     ok("no console or page errors", errors.length === 0, errors.slice(0, 3));
     run.passed = run.checks.filter(c => c.ok).length;

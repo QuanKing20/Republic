@@ -60,3 +60,67 @@ Matched before/after (same scenario, same viewport):
 - long bill title at 2560 — [before](QA/screenshots/sprint-before/long-bill-w2560.png) / [after](QA/screenshots/sprint-after/long-bill-w2560.png)
 - long player name — [before](QA/screenshots/sprint-before/long-name-w1440.png) / [after](QA/screenshots/sprint-after/long-name-w1440.png)
 - governor Office at 150 % text — [before](QA/screenshots/sprint-before/gov-office-text150.png) / [after](QA/screenshots/sprint-after/gov-office-text150.png)
+
+## Scrolled coverage, the reading target, and the fixed-bar finding (2026-12-07, second pass)
+
+The 100-view set above judged only the first screenful of each state: `collect()` deliberately skips text parked outside a
+scrollable box (the `parked` rule), and the desktop view set never scrolled the document. So everything below either fold
+went unmeasured. This pass adds that measurement to the same engine rather than starting a second framework.
+
+**Coverage.** `DESKTOP_VIEWS` gained a `panes` walk: each scenario's document is scrolled to 50 % and 100 %, and each
+scrollable pane (up to four, largest hidden height first) is read at its top, middle and bottom, scoped to that pane.
+Controls keep being judged by the whole-page views, which own the `reach()` test that separates "below the fold" from
+"trapped". 20 scenarios: **100 → 120 views, 39 scroll positions, 1 real pane (the settings pane), 0 page errors.**
+`--views=panes` runs the walk alone; a misspelled `--scenarios` is now an error instead of an empty document that
+claimed complete coverage.
+
+**Findings.** With the new coverage, 182 → 52 (0 blocker, 0 high, 0 medium in both). On the identical 100-view set the
+comparison is apples to apples:
+
+| | before | after |
+|---|---|---|
+| total | 108 | **50** |
+| `contrast.comfort` (below the 7:1 reading target) | 63 | **6** |
+| `target.small` | 1 | **0** |
+| `contrast.text` (AA failures) | 0 | 0 |
+| `clip.text` | 0 | 0 |
+| `occlusion.*` | 44 | 44 |
+
+Across the 120 views `contrast.comfort` went 137 → 8 and the worst reading rose from 5.14:1 to 6.07:1.
+
+**What was actually wrong** (each fixed at its cause, no rule was relaxed):
+
+- **Party badges** were 24 of the comfort readings: white on `#35629f`/`#a8403a` measured 6.07-6.18:1. Both fills are now
+  two steps darker; the letters are unchanged.
+- **The candidacy card** read 5.19-6.15:1 not because its inks were wrong but because a 2026 "clarity" rule painted every
+  secondary button — cards included — with a `#39434e` plate. The rule now scopes itself away from `.cdc`, the card keeps
+  its own `#19242e`, and all four leaves of its ink hierarchy clear 7:1.
+- **The muted secondary ramp** (`#94a2b0`, `#9dacba`, `#9fadba`, `#9fadbe`, `#93a2b1`) sat at 6.04-6.78:1 on the Office,
+  History and career surfaces; it moved to `#a9b7c8`, still well below the `#f0e4cd` primary ink.
+- **The hero caption** reads over scene art; the scrim under it was too thin (a mid-brown pixel under the glyphs capped
+  the possible contrast at 6.5:1). The scrim is deeper and taller; the artwork itself is untouched.
+- **Yea/Nay inks** in voting records were 5.14:1 (Nay) on the record plate.
+- **"You"** in the governor's legislature measured 23.8 × 26 px: 0.2 px under the 24 px target.
+
+**The fixed command bar is not a defect class.** All 44 remaining occlusion findings name `#bar` and every one of them is
+`trapped=false`: `reach()` scrolls the page and brings each control fully clear, `focus.obscured` is 0 (no control is ever
+covered once focused), and the content's own bottom reserve (`.view{padding-bottom:22px+96px}`) already clears the bar at
+the end of the page. A fixed footer covers the bottom strip of whatever is mid-scroll; that is the approved interaction
+model, so the bar was not restyled and the shell was not restructured. The finding stays in the report rather than being
+filtered out.
+
+**Matched before/after** (same scenario, same viewport; before = the pre-fix run with the new coverage):
+
+- defeat result at 1920 — [before](../QA/screenshots/sprint2-before/defeat-result-w1920.png) / [after](../QA/screenshots/sprint2-after/defeat-result-w1920.png)
+- governor Office at 1440 — [before](../QA/screenshots/sprint2-before/gov-office-w1440.png) / [after](../QA/screenshots/sprint2-after/gov-office-w1440.png)
+- settings pane at 1440 — [before](../QA/screenshots/sprint2-before/menu-settings-w1440.png) / [after](../QA/screenshots/sprint2-after/menu-settings-w1440.png)
+- 28-quarter career at 1440 — [before](../QA/screenshots/sprint2-before/long-career-w1440.png) / [after](../QA/screenshots/sprint2-after/long-career-w1440.png)
+- President's Office at 1920 — [before](../QA/screenshots/sprint2-before/pres-office-w1920.png) / [after](../QA/screenshots/sprint2-after/pres-office-w1920.png)
+
+**Interaction acceptance** now also drives the executive, congressional and legislative workspaces with real controls:
+signing an executive order from the Executive tab (asserting the order is recorded and the quoted schedule slot is spent),
+opening the U.S. House from the chamber tabs, and opening and closing a member's dossier. **126/126 checks** at 1920×1080
+and 2560×1440, 0 console errors (was 110/110).
+
+**Preservation.** No artwork, portrait, scene, save shape or game value changed; the two CSS edits are ink and scrim values
+plus one rule scope, and `target.small`'s fix is padding on one inline link.
