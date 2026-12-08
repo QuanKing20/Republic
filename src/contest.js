@@ -89,10 +89,9 @@ function incHold(c){const v=cl(typeof mdVuln=="function"?mdVuln(c):0,-1,1);retur
 // Party leaders and primary voters read the same checklist the candidacy screen shows (years in office, laws, allies, standing with leaders, a higher office or a national
 // profile); viab() already caps the score at the weakest requirement plus one half, so the label the player sees is the standing used here. The screen promises that an unready run "will be uphill"; this is where that is true. Only the player is judged this way (NPC hopefuls carry their office in
 // `hi` and their record in primScore). Statewide and presidential nominations weigh it most. Cached per quarter because the checklist scans every chamber.
-const STDK={gov:5,uss:5,pres:5,ush:2.5,ss:2.5};let STDC=null;
+const STDK={gov:2.5,uss:5,pres:5};
 function stdTerm(C){const k=C&&C.k,w=STDK[k];if(!w||typeof ready!="function"||typeof viab!="function"||!G||!G.me)return 0;
- const key=G.n.q+"|"+k+"|"+(G.me.acc||[]).length+"|"+G.off+"|"+Math.round(G.yrs*4);if(STDC&&STDC.key==key)return STDC.v;
- let v=0;try{v=cl((viab(k).s-.85)*w,-4,1);if((G.me.hi||0)>=2)v=Math.max(v,0)/* a governor, senator or president who has held office is already a recognised figure in the party */}catch(e){v=0}STDC={key,v};return v}
+ let v=0;try{v=cl((viab(k).s-.85)*w,-4,1);if((G.me.hi||0)>=2)v=Math.max(v,0)/* a governor, senator or president who has held office is already a recognised figure in the party */}catch(e){v=0}return v}
 function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15+stdTerm(C):0)+(c.mo||0)-ageDoubt(c)*.4}
 // The primary, explained: the same factors pScore weighs, without the quarterly noise, so a player can see what to change.
 // A row's `gain` is a counterfactual on the real model: the player's share if they were level with the leader on that measure today.

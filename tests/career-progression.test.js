@@ -84,10 +84,10 @@ test("the readiness checklist counts in presidential and statewide primaries, ne
     G.me.hi=2;out.heldPres=stdTerm({k:"pres"});
     return JSON.stringify(out)})()`));
   assert.ok(r.pres <= -1.5, `an unready State House member is clearly behind for the presidential nomination: ${r.pres}`);
-  assert.ok(r.gov <= -1.5, `…and for governor: ${r.gov}`);
+  assert.ok(r.gov <= -.75 && r.gov > r.pres, `…and, less sharply, for governor (state nominations are less elite-driven): ${r.gov}`);
   assert.ok(r.pres >= -4 && r.gov >= -4, "the penalty is bounded: it is never a lock");
   assert.equal(r.seat, 0, "the State House seat has no checklist, so no term");
-  assert.ok(r.ush > r.pres, "a House seat weighs it less than the presidency");
+  assert.equal(r.ush, 0, "House and State Senate primaries are local contests: no experience term (state legislators routinely step up)");
   assert.ok(r.heldPres >= 0, `a governor, senator or president who has held office is a recognised figure: ${r.heldPres}`);
 });
 test("the player's primary score and the explained primary terms both carry the qualifications term", () => {

@@ -1,5 +1,14 @@
 # Development log
 
+## Dec 8 career progression: governor and president (lane `claude/career-progression`, base candidate `966030850394`)
+
+Research and measurements: `docs/research/career-progression.md`. Tool: `node tools/career-bench.js run --seeds=12 --q=200 --races` (48 natural careers, snapshots at 64/120/200 quarters, per-race terms).
+
+- **Confirmed defects**: age had no electoral effect and the player never aged out (median age at first presidency 75, maximum 101); the candidacy readiness checklist was cosmetic (a State House member with six years and no record won the presidency 23 quarters in); committee chairs and chamber leaders gained nothing; the QA `strategist` bot never climbed (guard bug, patch in `qa-review/patches/`).
+- **Changes** (`contest.js`, `candidacy.js`, `career.js`, `help.js`; no save change, no new randomness): a public "Age and stamina" election term and the same doubt in party primaries; a "Qualifications" primary term for governor, U.S. Senate and President taken from the readiness checklist (capped at the weakest requirement, never a lock); institutional leadership counts for recognition, standing with party leaders and fundraising; a pure Outlook line on the candidacy screen. House and State Senate primaries carry no qualifications term because it cut the owner's 40-quarter metric from 8/18 to 5/18.
+- **Result**: fastest presidency 55 quarters instead of 23, maximum age at first presidency 82 instead of 101, governor and president still reached naturally (12/48 and 9/48 by 120 quarters, 14/48 and 16/48 by 200); the owner's 40-quarter 6-career metric unchanged (2,3,3). Tests: `tests/career-progression.test.js`. Full suite 1246/1246.
+- **Open**: no player mortality or retirement; thin presidential primary field; home-state presidential poll share; QA bot guards (QA lane).
+
 ## Dec 7 desktop alpha integration verification (branch `freebuff/visual-alpha-verify`, base `5bc628c`)
 
 Integration trial: staging candidate `5bc628c` (PR #145 head) plus the visual pass, built on a local branch and verified as one tree. The only conflicts were in Claude 2's audit tooling, which staging already ships in a newer form; theirs was kept unchanged and only the source changes were applied.
