@@ -1425,3 +1425,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .setr input[type=range]{min-height:24px}
 /* Inline names inside the Office people list: same 24 px pointer target as every other name link. */
 .shell .view[data-screen="Office"] .office-person b .lnk{padding:3px 0;line-height:1.4}
+
+/* Pointer and keyboard targets measured under 24 px by the desktop sweep: the tooltip bar keeps its
+   look, and the disclosure gets a real target height. */
+.pwr .mtb{position:relative}
+.pwr .mtb:after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.office-path-steps > summary{min-height:24px;display:flex;align-items:center;gap:8px}

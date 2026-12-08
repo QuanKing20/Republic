@@ -8,6 +8,7 @@
 //   node tools/qa/visual-audit.js --validate-answer=pack.json,answer.json   hold a model answer to the pack (omissions, unknown ids, empty answers)
 // Options: --root=DIR (audit another checkout of the game, e.g. a worktree at an exact revision) --out=DIR (default qa-report/visual) --revision=SHA (refuse to run on another checkout) --browser=chromium|msedge|chrome --channel=NAME --json
 const fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process");
+const { pathToFileURL } = require("node:url");
 const ROOT = path.resolve(__dirname, "../..");
 const C = require("./visual/core"), PNG = require("./visual/png"), COL = require("./visual/collect"), LOC = require("./visual/locate"), VIS = require("./visual/vision");
 const arg = n => { const a = process.argv.find(x => x === "--" + n || x.startsWith("--" + n + "=")); return a === undefined ? null : a.includes("=") ? a.slice(n.length + 3) : true; };
@@ -15,6 +16,10 @@ const OUT = path.resolve(arg("out") || path.join(ROOT, "qa-report", "visual"));
 const GAME = path.resolve(arg("root") && arg("root") !== true ? arg("root") : ROOT); // the checkout whose game is audited (defaults to this one)
 const head = () => { try { return cp.execSync("git rev-parse HEAD", { cwd: GAME, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { return null; } };
 const TOOL = { name: "republic-visual-audit", version: 1, thresholds: C.THRESHOLDS };
+const AUDIT_INPUTS = ["visual-audit.js", "visual/design-evidence.js", "visual/core.js", "visual/collect.js",
+  "visual/scenarios.js", "visual/scenarios-career.js", "visual/png.js", "visual/locate.js", "visual/vision.js"];
+const auditDigest = design => design.sha256(AUDIT_INPUTS.map(file => design.hashFile(path.join(__dirname, file))).join(""));
+const trackedChanges = () => cp.execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], { cwd: GAME, encoding: "utf8" }).trim();
 
 const launch = async () => {
   const { chromium } = require("playwright"), ch = arg("channel") || (arg("browser") && arg("browser") !== "chromium" ? arg("browser") : null);
@@ -46,7 +51,10 @@ async function auditView(page, ctx, o = {}) {
   return { ...k, facts, img0, buf0, ctx };
 }
 function judgeAll(facts, imgHidden, ctx, imgText, o = {}) {
-  const t = C.judgeContrast(facts.texts, imgHidden, ctx, imgText), f = [...t.findings];
+  const readings = arg("design") ? [] : null;
+  const t = C.judgeContrast(facts.texts, imgHidden, ctx, imgText, readings ? reading => readings.push(reading) : undefined);
+  if (readings) facts.contrastReadings = readings;
+  const f = [...t.findings];
   // the scrolled-pane pass measures text, clipping, state and headings inside one pane; controls keep being judged by the
   // whole-page views, whose reach test can tell "below the fold" from "trapped".
   if (!o.noControls) f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
@@ -80,7 +88,7 @@ function attachEvidence(fs_, view, dir, base) {
     const w = Math.max(1, Math.min(view.img0.w - c.x, c.w)), h = Math.max(1, Math.min(view.img0.h - c.y, c.h)); if (c.x >= view.img0.w || c.y >= view.img0.h) continue;
     const sub = { w, h, data: Buffer.alloc(w * h * 4) }; for (let y = 0; y < h; y++) view.img0.data.copy(sub.data, y * w * 4, ((c.y + y) * view.img0.w + c.x) * 4, ((c.y + y) * view.img0.w + c.x + w) * 4);
     const name = f.id.replace(/[^a-z0-9.-]/gi, "_") + ".png"; fs.mkdirSync(path.join(dir, "crops"), { recursive: true }); fs.writeFileSync(path.join(dir, "crops", name), PNG.encode(sub));
-    f.evidence = { screenshot: base, crop: c, cropFile: "crops/" + name };
+    f.evidence = { screenshot: base, crop: c, cropFile: "crops/" + name, cropSha256: require("./visual/design-evidence").hashFile(path.join(dir, "crops", name)) };
   }
 }
 const REPLAY = ctx => ({ scenario: ctx.scenario, fixture: ctx.fixture || null, state: ctx.state.label });
@@ -194,6 +202,18 @@ const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w:
 async function panePass(page, s, v, base, dir) {
   const list = await page.evaluate(COL.panes, 4), findings = [], review = [], bases = { halo: 0, glyph: 0, box: 0 };
   let texts = 0, controls = 0, first = null, scrolls = 0;
+  const design = arg("design") ? require("./visual/design-evidence") : null;
+  const designSamples = [];
+  async function capturePane(view, ctx) {
+    if (!design) return "screens/" + s.id + "-panes.png";
+    const name = s.id + "-" + ctx.state.label + "-" + scrolls;
+    const screenshot = "screens/" + name + ".png";
+    fs.writeFileSync(path.join(dir, screenshot), view.buf0);
+    const trace = [{ action: "scroll", selector: ctx.state.pane || null, fraction: ctx.state.at }];
+    const evidence = await design.capture(page, view.facts, s, dir, name, trace, screenshot);
+    designSamples.push({ state: ctx.state, screenshot, evidence });
+    return screenshot;
+  }
   const countBasis = m => { if (m) for (const k of ["halo", "glyph", "box"]) bases[k] += m[k] || 0; };
   // the document first: the desktop views only ever judged the first screenful, so everything below it went unmeasured
   const room = await page.evaluate(COL.pageRoom);
@@ -204,7 +224,7 @@ async function panePass(page, s, v, base, dir) {
     const view = await auditView(page, ctx, { noTrial: true, noControls: true });
     texts += view.facts.texts.length; controls += view.facts.controls.length; scrolls++; countBasis(view.measured);
     const all = [...view.findings, ...view.review];
-    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    attachEvidence(all, view, dir, await capturePane(view, ctx));
     for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
     findings.push(...view.findings); review.push(...view.review);
     if (!first) first = view.buf0;
@@ -218,7 +238,7 @@ async function panePass(page, s, v, base, dir) {
     const view = await auditView(page, ctx, { scope: p.sel, noTrial: true, noControls: true });
     texts += view.facts.texts.length; controls += view.facts.controls.length; countBasis(view.measured);
     const all = [...view.findings, ...view.review];
-    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    attachEvidence(all, view, dir, await capturePane(view, ctx));
     for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
     findings.push(...view.findings); review.push(...view.review);
     if (!first) first = view.buf0;
@@ -226,22 +246,42 @@ async function panePass(page, s, v, base, dir) {
   await page.evaluate(COL.paneReset);
   const shotName = `screens/${s.id}-panes.png`;
   if (first) { fs.mkdirSync(path.join(dir, "screens"), { recursive: true }); fs.writeFileSync(path.join(dir, shotName), first); }
-  return { findings, review, texts, controls, scrolls, pageRoom: room, contrastBasis: bases, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
+  return { findings, review, texts, controls, scrolls, pageRoom: room, contrastBasis: bases, designSamples, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
 }
-const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : v === "panes" ? DESKTOP_VIEWS.filter(x => x.panes) : VIEWS; };
+const DESIGN_VIEWS = [...DESKTOP_VIEWS.filter(v => !v.text), { label: "windowed", w: 1200, h: 760 },
+  ...VIEWS.filter(v => v.zoom || v.text)];
+const viewsOf = () => { const v = arg("views"); return v === "design" ? DESIGN_VIEWS : v === "desktop" ? DESKTOP_VIEWS : v === "panes" ? DESKTOP_VIEWS.filter(x => x.panes) : VIEWS; };
 async function game() {
-  const { SCENARIOS } = require("./visual/scenarios"), only = (arg("scenarios") || "").split(",").filter(Boolean), list = SCENARIOS.filter(s => !only.length || only.includes(s.id));
-  // a typo in --scenarios used to produce an empty document that still claimed complete coverage
-  if (only.length && !list.length) { console.error(`no scenario matched ${only.join(",")}: known ids are ${SCENARIOS.map(s => s.id).join(",")}`); process.exit(2); }
-  const rev = head(), want = arg("revision"); if (want && want !== true && rev !== want) { console.error(`revision mismatch: expected ${want}, checkout is ${rev}`); process.exit(2); }
-  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [], VIEWS = viewsOf();
-  const url = "file://" + path.join(GAME, "index.html");
+  const design = arg("design") ? require("./visual/design-evidence") : null;
+  const requested = design ? design.scenarios() : require("./visual/scenarios").SCENARIOS;
+  const only = (arg("scenarios") || "").split(",").filter(Boolean);
+  const list = requested.filter(s => !only.length || only.includes(s.id));
+  if (only.length && !list.length) { console.error(`no scenario matched ${only.join(",")}: known ids are ${requested.map(s => s.id).join(",")}`); process.exit(2); }
+  const unknown = only.filter(id => !requested.some(s => s.id === id));
+  if (unknown.length) throw Error("Unknown scenarios: " + unknown.join(", "));
+  const rev = head(), want = arg("revision");
+  if (want && rev !== want) throw Error("Revision mismatch: expected " + want + ", checkout is " + rev);
+  if (design && (!want || !arg("out") || fs.existsSync(OUT))) {
+    throw Error("Design evidence requires --revision and a fresh --out directory");
+  }
+  const runStarted = Date.now();
+  const auditSha256 = design ? auditDigest(design) : null;
+  const pkg = design ? design.verifiedPackage(GAME, path.join(OUT, "package")) : null;
+  const root = design ? path.join(OUT, "package") : GAME;
+  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [];
+  const VIEWS = arg("views") ? viewsOf() : design ? DESIGN_VIEWS : viewsOf();
+  const url = pathToFileURL(path.join(root, "index.html")).href;
+  try {
   fs.mkdirSync(path.join(OUT, "screens"), { recursive: true });
   for (const s of list) for (const v of VIEWS) {
-    const page = await b.newPage({ viewport: { width: v.w, height: v.h }, deviceScaleFactor: 1 }); page.on("pageerror", e => errors.push(`${s.id}/${v.label}: ${e.message}`));
+    const page = await b.newPage({ viewport: { width: v.w, height: v.h }, deviceScaleFactor: 1, ...(design ? { offline: true, locale: "en-US", timezoneId: "UTC" } : {}) }); page.on("pageerror", e => errors.push(`${s.id}/${v.label}: ${e.message}`));
     try {
       await page.goto(url); await page.waitForFunction(() => typeof newGame === "function" && typeof render === "function", null, { timeout: 15000 });
-      await page.evaluate(() => { window.__render0 = render; }); await page.evaluate(s.boot); await page.evaluate(s.setup, s.arg);
+      const trace = [{ action: "boot-package" }];
+      if (s.boot) { await page.evaluate(s.boot); trace.push({ action: "seed-engine", scenario: s.id }); }
+      if (s.setup) { await page.evaluate(s.setup, s.arg); trace.push({ action: "setup-fixture", scenario: s.id }); }
+      if (s.action) { const steps = await s.action(page, s.arg); trace.push({ action: "browser-interaction", scenario: s.id, argument: s.arg }); if (Array.isArray(steps)) trace.push(...steps); }
+      if (design) await design.settle(page);
       if (v.text) await page.evaluate(k => { const st = document.createElement("style"); st.id = "__qa_text"; st.textContent = `html{font-size:${100 * k}% !important}`; document.head.appendChild(st); }, v.text);
       await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
       if (v.end) await page.evaluate(COL.pageEnd);
@@ -254,27 +294,45 @@ async function game() {
       if (v.panes) {
         const pv = await panePass(page, s, v, ctx, OUT);
         findings.push(...pv.findings); review.push(...pv.review);
-        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, contrastBasis: pv.contrastBasis, panes: pv.panes });
+        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, contrastBasis: pv.contrastBasis, panes: pv.panes, ...(design ? { samples: pv.designSamples } : {}) });
         await page.close(); continue;
       }
-      const view = await auditView(page, ctx, { critical: s.critical || null }); const extra = v.label === "initial" ? await focusPass(page, view.ctx, 40) : [];
-      const all = [...view.findings, ...extra, ...view.review]; const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
+      const view = await auditView(page, ctx, { critical: s.critical || null, noTrial: !!design });
+      const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
+      const evidence = design ? await design.capture(page, view.facts, s, OUT, s.id + "-" + v.label, trace, shotName) : null;
+      const extra = v.label === "initial" || (design && v.label === "windowed") ? await focusPass(page, view.ctx, 40) : [];
+      const all = [...view.findings, ...extra, ...view.review];
       attachEvidence(all, view, OUT, shotName);
       for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
-      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden, contrastBasis: view.measured, ...(paneScroll === null ? {} : { paneScroll }) });
+      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden, contrastBasis: view.measured, ...(evidence ? { evidence } : {}), ...(paneScroll === null ? {} : { paneScroll }) });
     } catch (e) { errors.push(`${s.id}/${v.label}: ${String(e.message).split("\n")[0]}`); }
     await page.close();
   }
-  await b.close();
+  } finally { await b.close(); }
   // text and zoom views only add what scaling itself breaks, so the same defect is not counted four times
-  const doc = finish(findings, review, scen, viewsRun, errors, list.length * VIEWS.length);
+  if (design && (head() !== rev || trackedChanges() || auditDigest(design) !== auditSha256)) {
+    errors.push("Checkout revision, tracked files or audit inputs changed during capture");
+  }
+  const doc = finish(findings, review, scen, viewsRun, errors, list.length * VIEWS.length, rev);
+  if (design) doc.design = {
+    package: pkg, runStarted: new Date(runStarted).toISOString(), elapsedMs: Date.now() - runStarted,
+    browserVersion: b.version(), playwrightVersion: require("playwright/package.json").version,
+    osRelease: require("node:os").release(),
+    auditSha256,
+    scenarioInventory: requested.map(x => ({ id: x.id, source: x.source })),
+    deferred: requested.filter(s => !list.includes(s)).map(s => s.id),
+    performed: list.map(s => s.id), views: VIEWS.map(v => v.label), scope: only.length ? "targeted" : "periodic",
+    semanticContractCases: viewsRun.flatMap(row => row.evidence?.contracts ?? []).length,
+    semanticContractFailures: viewsRun.flatMap(row => (row.evidence?.contracts ?? []).filter(c => !c.passed)
+      .map(contract => ({ scenario: row.scenario, view: row.view, ...contract }))),
+  };
   write(doc);
 }
-function finish(findings, review, scen, viewsRun, errors, expectedViews) {
+function finish(findings, review, scen, viewsRun, errors, expectedViews, revision = head()) {
   // one defect seen in several views of the same scenario is one finding that lists where it was seen (the first view's id and evidence are kept)
   const merged = new Map(); for (const x of dedupe(findings)) { const k = x.check + "|" + x.scenario + "|" + x.selector; const m = merged.get(k); if (!m) { merged.set(k, { ...x, alsoIn: [] }); continue; } m.alsoIn.push(x.state.label); if (C.SEVERITY.indexOf(x.severity) < C.SEVERITY.indexOf(m.severity)) { m.severity = x.severity; m.measurement = x.measurement; m.message = x.message; } }
   const f = C.sortFindings([...merged.values()]), r = dedupe(review);
-  return { schema: C.SCHEMA, revision: head(), tool: TOOL, environment: { node: process.version, platform: process.platform, browser: "chromium (Playwright)", deviceScaleFactor: 1 }, scenarios: viewsRun, coverage: { views: viewsRun.length, expected: expectedViews, complete: viewsRun.length === expectedViews && !errors.length, errors }, findings: f, review: r, summary: C.summarize(f) };
+  return { schema: C.SCHEMA, revision, tool: TOOL, environment: { node: process.version, platform: process.platform, browser: "chromium (Playwright)", deviceScaleFactor: 1 }, scenarios: viewsRun, coverage: { views: viewsRun.length, expected: expectedViews, complete: viewsRun.length === expectedViews && !errors.length, errors }, findings: f, review: r, summary: C.summarize(f) };
 }
 function write(doc) {
   const probs = C.validateDocument(doc); if (probs.length) { console.error("findings document is invalid:\n  " + probs.slice(0, 10).join("\n  ")); process.exit(3); }
@@ -287,7 +345,7 @@ function write(doc) {
     if (doc.coverage.errors.length) console.log("  errors: " + doc.coverage.errors.slice(0, 5).join(" | "));
     console.log("written " + path.relative(ROOT, OUT));
   }
-  const acc = VIS.acceptance(doc); process.exitCode = acc.pass ? 0 : 1;
+  const acc = VIS.acceptance(doc); process.exitCode = acc.pass && !doc.design?.semanticContractFailures.length ? 0 : 1;
 }
 // ---------------------------------------------------------------------------------------------------------------- model answer handling (no model is called here)
 function pack() { const doc = JSON.parse(fs.readFileSync(arg("pack"), "utf8")), p = VIS.buildPack(doc); const o = path.join(path.dirname(arg("pack")), "inspection-pack.json"); fs.writeFileSync(o, JSON.stringify(p, null, 1) + "\n"); console.log(`${p.count} candidates → ${o}`); }
@@ -301,6 +359,40 @@ async function recheck() {
   const rows = old.findings.map(f => ({ id: f.id, check: f.check, selector: f.selector, holds: !still.has(f.id) })); console.log(JSON.stringify({ revisionBefore: old.revision, revisionNow: head(), root: GAME, fixed: rows.filter(r => r.holds).length, stillOpen: rows.filter(r => !r.holds).length, rows: rows.slice(0, 50) }, null, 1)); void prev;
 }
 (async () => {
-  if (arg("calibrate")) await calibrate(); else if (arg("recheck")) await recheck(); else if (arg("pack")) pack(); else if (arg("validate-answer")) validateAnswer(); else if (arg("game")) await game();
+  if (arg("design-retest")) {
+    const paths = String(arg("design-retest")).split(",");
+    if (paths.length !== 2 || !arg("finding")) throw Error("Supply --design-retest=BEFORE,AFTER and --finding=ID");
+    const result = require("./visual/design-retest").compare(paths[0], paths[1], arg("finding"));
+    console.log(JSON.stringify(result, null, 2));
+    process.exitCode = result.status === "remeasured-clear" ? 0 : 1;
+  } else if (arg("design-holdout")) {
+    if (!arg("out")) throw Error("Supply --out for held-out evidence");
+    const b = await launch();
+    try {
+      const result = await require("./visual/design-calibration").calibrate(b, auditView, OUT, head());
+      console.log(JSON.stringify({ total: result.total, abstentions: result.abstentions, targetsMet: result.targetsMet }));
+      process.exitCode = result.targetsMet ? 0 : 1;
+    } finally { await b.close(); }
+  } else if (arg("design-inspect")) {
+    const dir = path.resolve(arg("design-inspect")), findingId = arg("finding");
+    if (!findingId || !/^[a-z0-9.:-]+$/i.test(findingId)) throw Error("Supply an exact --finding id");
+    const output = path.join(dir, "inspection-" + findingId.replaceAll(":", "_") + ".json");
+    const result = await require("./visual/design-review").inspect({ dir, model: arg("model") || "qwen3-vl:4b-instruct", output, findingId });
+    console.log(JSON.stringify({ revision: result.revision, status: result.answer.status, remainsOpen: result.reconciliation.entries.some(f => f.open) }));
+    process.exitCode = result.answer.ok ? 0 : 1;
+  } else if (arg("design-pairs")) {
+    const dir = path.resolve(arg("design-pairs"));
+    const result = await require("./visual/design-review").compare({ dir, model: arg("model") || "qwen3-vl:4b-instruct",
+      count: Number(arg("variants") || 1), output: path.join(dir, "pair-review.json") });
+    console.log(JSON.stringify(result.summaries));
+    process.exitCode = result.rows.some(row => row.choice === "unreviewed") ? 1 : 0;
+  } else if (arg("design-review")) {
+    const dir = path.resolve(arg("design-review"));
+    const result = await require("./visual/design-review").review({ dir, model: arg("model") || "qwen3-vl:4b-instruct",
+      screens: (arg("scenarios") || "").split(",").filter(Boolean), root: ROOT, output: path.join(dir, "design-review.json") });
+    console.log(JSON.stringify({ revision: result.revision, expected: result.expected,
+      reviewed: result.rows.filter(row => row.status !== "unreviewed").length, candidates: result.triage.length }));
+    process.exitCode = result.rows.some(row => row.status === "unreviewed") ? 1 : 0;
+  } else if (arg("calibrate")) await calibrate(); else if (arg("recheck")) await recheck(); else if (arg("pack")) pack(); else if (arg("validate-answer")) validateAnswer(); else if (arg("game")) await game();
   else { console.log("usage: node tools/qa/visual-audit.js --calibrate | --game [--scenarios=a,b] | --recheck=file | --pack=file | --validate-answer=pack,answer   (see docs/VISUAL-QA.md)"); process.exit(2); }
 })().catch(e => { console.error(e && e.stack || e); process.exit(1); });
