@@ -36,8 +36,15 @@ def main():
             try:
                 for dt in (torch.float32, torch.float16, torch.bfloat16):
                     a = torch.randn(2048, 2048, device="cuda", dtype=dt); b = torch.randn(2048, 2048, device="cuda", dtype=dt); torch.cuda.synchronize()
-                    t = time.time(); [a @ b for _ in range(20)]; torch.cuda.synchronize(); out[f"matmul_{str(dt).split('.')[-1]}_ms"] = round((time.time() - t) / 20 * 1000, 2)
-                x = torch.randn(1000, device="cuda"); assert abs(float((x.cpu() - x).abs().max())) == 0.0
+                    for _ in range(3): c = a @ b
+                    torch.cuda.synchronize()
+                    t = time.perf_counter()
+                    for _ in range(20): c = a @ b
+                    torch.cuda.synchronize(); out[f"matmul_{str(dt).split('.')[-1]}_ms"] = round((time.perf_counter() - t) / 20 * 1000, 2)
+                    del a, b, c
+                x = torch.randn(1000, device="cpu")
+                y = x.to("cuda")
+                if not torch.equal(x, y.cpu()): raise RuntimeError("GPU transfer round-trip mismatch")
             except Exception as e:
                 ok = False; notes.append(f"A test computation on the GPU failed: {e}")
     print(json.dumps(out, indent=1))
