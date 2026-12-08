@@ -101,6 +101,25 @@ test("diagnostic leg.duplicate-bills also reports bills that differ by under 1% 
 });
 expectFires("an enacted player bill missing from the player's record", "leg.credit", g => g.run("G.done.push({id:987002,t:'Credit Test Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]})"), "missing");
 expectFires("an executive-requested law counted as the player's own", "leg.credit", g => g.run("G.done.push({id:987003,t:'Request Act',st:'law',sp:{id:0,p:'D'},req:1,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Request Act',iss:[],ch:'SH'})"), "req-credited");
+test("save size is judged on what the browser stores (packed), not on the plain JSON", () => {
+  const big = newGame("OH", "D", 6); big.run("G.padx='abcdefghij'.repeat(600000)");            // 6 MB of plain text that packs to almost nothing
+  assert.ok(big.run("saveText().length") > 4.9e6 && big.run("saveStored().length") < 4.9e6);
+  assert.ok(!fire(big, "save.roundtrip").some(x => /MB/.test(x.actual)), "a compressible 6 MB save fits in storage once packed");
+  const wild = newGame("OH", "D", 6); wild.run("(()=>{let s=0x2545F491,o=[];for(let i=0;i<9000000;i++){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;o.push(String.fromCharCode(33+s%90))}G.padx=o.join('')})()");  // incompressible
+  assert.ok(wild.run("saveStored().length") > 4.9e6, "fixture must really be too big once packed: " + wild.run("saveStored().length"));
+  assert.ok(fire(wild, "save.roundtrip").some(x => /MB as stored/.test(x.actual)), "an incompressible oversize save is reported");
+});
+test("an executive-requested law recorded as an administration achievement (ex flag) is not a credit defect", () => {
+  const g = newGame("OH", "D", 5); g.run("G.done.push({id:987013,t:'Admin Request Act',st:'law',sp:{id:0,p:'D'},req:1,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Admin Request Act',iss:[],ch:'SH',ex:1,by:'A. Ally'})");
+  assert.ok(!fire(g, "leg.credit").some(x => /executive-requested/.test(x.actual)), "flagged administration credit is by design");
+});
+test("the player's own earlier law, already in the archive, with the same title as a later executive request is not a credit defect", () => {
+  const g = newGame("OH", "D", 5); g.run("render=function(){}");
+  g.run("(G.arch=G.arch||[]).push({id:987021,t:'Roads and Transit Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'inf',d:1}]});G.done.push({id:987022,t:'Roads and Transit Act',st:'law',sp:{id:0,p:'D'},req:1,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'inf',d:2}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Roads and Transit Act',iss:[],ch:'SH'},{q:20,t:'Roads and Transit Act',iss:[],ch:'SH',ex:1,by:'A. Ally'})");
+  assert.ok(!fire(g, "leg.credit").some(x => /executive-requested/.test(x.actual)), "the unflagged entry belongs to the archived own bill");
+  g.run("G.arch.length=0");
+  assert.ok(fire(g, "leg.credit").some(x => /executive-requested|credited/.test(x.actual)), "without the archived bill the unflagged credit is a defect (the check can still fail)");
+});
 expectFires("one enacted bill credited twice to the player", "leg.credit", g => g.run("G.done.push({id:987004,t:'Twice Act',st:'law',sp:{id:0,p:'D'},req:0,ch:'SH',org:'SH',pass:{SH:1},p:[{t:'sp',k:'edu',d:1}]});(G.me.acc=G.me.acc||[]).push({q:3,t:'Twice Act',iss:[],ch:'SH'},{q:3,t:'Twice Act',iss:[],ch:'SH'})"), "twice");
 test("two different enacted bills with one title in the same quarter are two credits, not double credit", () => {
   const g = newGame("OH", "D", 41); g.run("render=function(){}");
@@ -146,6 +165,18 @@ test("diagnostic disp.header fires when the top bar disagrees with the state", (
   const g = healthy(); assert.deepEqual(ids(fire(g, "disp.header")), []);
   g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML=a.innerHTML.replace(/(data-metric=\"funds\"[^>]*>.*?class=\"dossier-value\">)[^<]+/s,'$1$999999k')}");
   assert.ok(fire(g, "disp.header").some(x => x.key === "funds"), "wrong funds on the top bar");
+});
+test("controlled comeback starts without payroll and still flags injected stale office resources", () => {
+  const b = new Bot({st:"OH",pt:"D",sd:108,start:"office",se:"comp"},{controlled:true});
+  STRATEGIES.comeback.setup(b);
+  assert.equal(b.g.run("G.off"), -1);
+  assert.equal(b.g.run("G.bud"), 0);
+  assert.equal(b.g.run("G.stf"), 0);
+  assert.deepEqual(ids(fire(b.g,"disp.header")), []);
+  b.g.run("G.bud=8;G.stf=1");
+  const f=fire(b.g,"disp.header");
+  assert.ok(f.some(x=>x.key==="budget"));
+  assert.ok(f.some(x=>x.key==="staff"));
 });
 test("diagnostic disp.tokens fires on undefined text in a screen", () => {
   const g = healthy(); g.run("const __qaR=render0;render0=function(){__qaR();const a=$('app');a.innerHTML+='<p>Balance: undefined million</p>'}");
@@ -260,8 +291,8 @@ test("publish.js writes a report to a results branch of a remote without touchin
 
 test("diagnostic law.ledger-null: fires when an empty law is judged to have worked, stays quiet when the verdict is 'no visible effect'", () => {
   const { ledgerNull } = require("../tools/qa/diag/checks-world.js");
-  const stub = v => `typeof hhNow=="undefined"&&(hhNow=()=>({h:[],o:[]}));lgStory=()=>({v:${JSON.stringify(v)},g:["households gained"],b:[]})`;
-  assert.match(ledgerNull(stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 20 in 20 worlds/);
-  assert.equal(ledgerNull(stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
+  const stub = v => ["typeof hhNow==\"undefined\"&&(hhNow=()=>({h:[],o:[]}));{const v=__qaData.v;lgStory=()=>({v,g:[\"households gained\"],b:[]})}", { v }]; // [code, data]: the verdict is bound (and captured here, because the binding is gone once the code has run), never spliced into the code
+  assert.match(ledgerNull(...stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 20 in 20 worlds/);
+  assert.equal(ledgerNull(...stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
   assert.equal(D.REGISTRY.filter(c => c.id === "law.ledger-null").length, 1, "the check is registered once");
 });

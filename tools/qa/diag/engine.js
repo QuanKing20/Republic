@@ -38,7 +38,7 @@ function locate(ref) {
 const PROBE_SRC = `({G:G,R:R,
  who:typeof who=="function"?who:null, provNear:typeof provNear=="function"?provNear:null, members:typeof members=="function"?members:null, CHALL:typeof CHALL!="undefined"?CHALL:["SH","SS","USH","USS"],
  NEXTY:typeof NEXTY=="function"?NEXTY:null, SAVE_VER:typeof SAVE_VER!="undefined"?SAVE_VER:null,
- saveText:typeof saveText=="function"?saveText:null, loadText:typeof loadText=="function"?loadText:null,
+ saveText:typeof saveText=="function"?saveText:null, saveStored:typeof saveStored=="function"?saveStored:null, loadText:typeof loadText=="function"?loadText:null,
  relOf:typeof relOf=="function"?relOf:null, ev_:typeof ev_=="function"?ev_:null, ev:typeof ev=="function"?ev:null,
  seatUp:typeof seatUp=="function"?seatUp:null, TABS:typeof TABS!="undefined"?TABS:[], cmte:typeof cmte=="function"?cmte:null,
  tally:typeof tally=="function"?tally:null, carried:typeof carried=="function"?carried:null, exCan:typeof exCan=="function"?exCan:null,

@@ -2,17 +2,24 @@
 // Screens for the office layer: Office (inbox, calendar, commitments), Legislature (bill campaigns), People.
 const STG={committee:"in committee",calendar:"on the calendar",conference:"in conference",exec:"awaiting signature",dead:"failed",law:"became law"},LEADN={SH:"Speaker",USH:"Speaker",SS:"Majority Leader",USS:"Majority Leader"};
 const KIND={hear:"Hearing",obj:"Objections",floor:"Floor vote",ask:"Request",con:"Constituent",grp:"Interest group",vote:"Your vote",sto:"Developing story",fail:"Setback",run:"Comeback",exec:"Executive",camp:"Campaign",sx:"Developing story"};
-const PB=p=>`<span class="pb p${p}">${p}</span>`,rbar=r=>`<span class="rb2" tabindex="0" data-t="Trust ${r>0?"+":""}${Math.round(r)} on a scale from −100 (hostile) to +100 (close ally). A bar to the right of the center mark means they trust you; to the left means they do not."><u></u><i style="${r>=0?`left:50%;width:${r/2}%`:`right:50%;width:${-r/2}%`};background:${r>=15?"var(--ok)":r<=-15?"var(--no)":"#7b8ca6"}"></i></span>`;
+const PB=p=>`<span class="pb p${p}">${p}</span>`;
+const trustValue=r=>`Trust ${r>0?"+":""}${Math.round(r)}`;
+const trustLabel=r=>`${trustValue(r)} on a scale from −100 to +100`;
+const trustTip=r=>`${trustValue(r)} on a scale from −100 (hostile) to +100 (close ally). A bar to the right of the center mark means they trust you; to the left means they do not.`;
+function rbar(r, standalone=true){
+ const access=standalone?`tabindex="0" role="img" aria-label="${trustLabel(r)}" data-t="${trustTip(r)}"`:'aria-hidden="true"';
+ return `<span class="rb2" ${access}><u></u><i style="${r>=0?`left:50%;width:${r/2}%`:`right:50%;width:${-r/2}%`};background:${r>=15?"var(--ok)":r<=-15?"var(--no)":"#7b8ca6"}"></i></span>`;
+}
 const lines=a=>a.map(x=>`<div class="n"><small>${x.q}</small> ${esc(x.t)}</div>`).join("");
 const setAct=(k,v)=>{G.act[k]=v;msg="Recorded.";render()};
 function discharge(id){const b=G.bills.find(x=>x.id==id),ld=who(G.ld[b?b.ch:"SH"].lead);if(ld&&!ld.P)remember(ld,"slight",-6,"you went around them with a discharge petition",id);G.act["d"+id]=1;msg="You circulated a discharge petition; it succeeds only if a majority would vote yes.";render()}
 function setPcm(i,v){G.pcm=G.pcm||[];G.pcm[i]=v;G.pcm=[...new Set(G.pcm.filter(Boolean))].slice(0,2);CHALL.forEach(organize);msg="Committee requests updated (seniority and party quotas still apply).";render()}
-const nameL=ids=>ids.slice(0,14).map(i=>{const m=who(i);return m?`${m.nm} (${m.p})`:"?"}).join(", ");
+const nameL=ids=>ids.slice(0,14).map(i=>{const m=who(i);return m?`${esc(m.nm)} (${esc(m.p)})`:"?"}).join(", ");
 function histH(b){const rc=b.rcl,M=rc?members(rc.ch):[],maj={},def=[];
  if(rc){for(const p of["D","R"]){const ys=rc.y.filter(i=>(who(i)||{}).p==p).length,ns=rc.n.filter(i=>(who(i)||{}).p==p).length;maj[p]=ys>=ns?1:0}M.forEach(m=>{if(rc.nv&&rc.nv.includes(m.id)||rc.p&&rc.p.includes(m.id))return;const y=rc.y.includes(m.id);if(maj[m.p]!=(y?1:0))def.push(m.id)})}
  const hr=b.hr;
- return`<details><summary>History (${b.hist.length} events)</summary>${hr?`<div class="n"><b>Hearing record</b> <small>${hr.q} · ${esc(hr.c)}</small>${hr.wit.map(w=>`<div><small>${w.side>0?"▲ for":w.side<0?"▼ against":"● neutral"}${w.ch?" (chair’s witness)":""}</small> <b>${esc(w.nm)}</b>: ${esc(w.say)} <small class="m">(${esc(w.sup)})</small></div>`).join("")}${hr.obj.map(o=>`<div><small>Objection</small> <b>${esc(o.nm)}</b> <small>${esc(o.fac||"")}</small>: “${esc(o.txt)}”</div>`).join("")}</div>`:""}
- ${b.hist.map(e=>`<div class="n"><small>${e.q} · ${CHN[e.ch]} · ${e.ev}</small><br>${esc(e.t)}</div>`).join("")}${rc?`<p class="m">Last roll call (${CHN[rc.ch]}, ${rc.kind}): Yeas ${rc.y.length}, Nays ${rc.n.length}${rc.p&&rc.p.length?`, Present ${rc.p.length}`:""}${rc.nv&&rc.nv.length?`, Not Voting ${rc.nv.length}`:""}. Broke with their party: ${def.length?nameL(def):"none"}.</p>`:""}</details>`}
+ return`<details><summary>History (${b.hist.length} events)</summary>${hr?`<div class="n"><b>Hearing record</b> <small>${esc(hr.q)} · ${esc(hr.c)}</small>${hr.wit.map(w=>`<div><small>${w.side>0?"▲ for":w.side<0?"▼ against":"● neutral"}${w.ch?" (chair’s witness)":""}</small> <b>${esc(w.nm)}</b>: ${esc(w.say)} <small class="m">(${esc(w.sup)})</small></div>`).join("")}${hr.obj.map(o=>`<div><small>Objection</small> <b>${esc(o.nm)}</b> <small>${esc(o.fac||"")}</small>: “${esc(o.txt)}”</div>`).join("")}</div>`:""}
+ ${b.hist.map(e=>`<div class="n"><small>${esc(e.q)} · ${esc(CHN[e.ch])} · ${esc(e.ev)}</small><br>${esc(e.t)}</div>`).join("")}${rc?`<p class="m">Last roll call (${esc(CHN[rc.ch])}, ${esc(rc.kind)}): Yeas ${rc.y.length}, Nays ${rc.n.length}${rc.p&&rc.p.length?`, Present ${rc.p.length}`:""}${rc.nv&&rc.nv.length?`, Not Voting ${rc.nv.length}`:""}. Broke with their party: ${def.length?nameL(def):"none"}.</p>`:""}</details>`}
 // stage tracker for a bill
 function stages(b){const bi2=chs(FEDQ(b.org)).length>1,S=["Hearing","Markup","Floor"];if(bi2)S.push("Other chamber");S.push("Signature");
  let i=b.st=="law"?S.length:b.st=="exec"?S.length-1:b.ch!=b.org||b.st=="conference"?3:b.st=="calendar"?2:b.hn?1:0;if(!bi2&&i>=3)i=S.length-1;
@@ -81,7 +88,7 @@ function campaign(b){const ch=b.ch,M=members(ch),P=b.ver[ch]||b.p,w=whipN(b,ch),
  if(act){const gk=b.st=="committee"?C&&who(C.chair):who(G.ld[ch].lead);if(gk&&!gk.P)h+=`<div class="row n"><span><small>${b.st=="committee"?"Committee chair":LEADN[ch]}</small> ${PB(gk.p)} <button class="lnk" onclick="openPro(${gk.id})">${esc(gk.nm)}</button> <small>${FNAME(gk.fac)} · ${relLbl(gk)}</small></span><button class="s" onclick="talk(${gk.id},${b.id})">Talk</button></div>`}
  if(act)h+=coalH(b);
  h+=coH(b);
- if(act&&sw.length)h+=`<div class="n"><b>Swing votes</b> <small>(a meeting takes a slot in your schedule unless they already trust you; they tell you what it would take)</small>${sw.map(x=>{const o=objOf(x.m,b,P);return`<div class="row"><span>${PB(x.m.p)} <button class="lnk" onclick="openPro(${x.m.id})">${esc(x.m.nm)}</button> <small>${FNAME(x.m.fac)} · ${x.m.job} · ${relLbl(x.m)}</small><br><small class="m">“${esc(o.txt)}”</small></span><button class="s" onclick="talk(${x.m.id},${b.id})">Talk</button></div>`}).join("")}</div>`;
+ if(act&&sw.length)h+=`<div class="n"><b>Swing votes</b> <small>(a meeting takes a slot in your schedule unless they already trust you; they tell you what it would take)</small>${sw.map(x=>{const o=objOf(x.m,b,P);return`<div class="row"><span>${PB(x.m.p)} <button class="lnk" onclick="openPro(${x.m.id})">${esc(x.m.nm)}</button> <small>${esc(FNAME(x.m.fac))} · ${esc(x.m.job)} · ${relLbl(x.m)}</small><br><small class="m">“${esc(o.txt)}”</small></span><button class="s" onclick="talk(${x.m.id},${b.id})">Talk</button></div>`}).join("")}</div>`;
  if(act&&(b.am||0)<5){const base=C&&b.st=="committee"?C.mem.map(who).filter(Boolean):M,n0=yesN(base,b,P),opts=amendOpts(b,P).map(a=>({a,n:yesN(base,b,a.fn(P))})).sort((x,y)=>y.n-x.n).slice(0,8);
   h+=`<details class="n"><summary><b>Amend the bill</b> <small>(legislative counsel bills your office budget; you change what it does)</small></summary>${opts.map(o=>`<div class="row"><span>${esc(o.a.l)}<br><small class="m">${esc(o.a.d)} Votes ${b.st=="committee"?"in committee":"on the floor"}: ${n0} → <b>${o.n}</b>.</small></span><button class="s" onclick="offerAm(${b.id},'${o.a.id}')">Offer</button></div>`).join("")}</details>`}
  const dl=G.dl.filter(d=>d.bill==b.id&&d.st=="open");if(dl.length)h+=`<div class="n"><b>Understandings</b>${dl.map(d=>`<div><small>${d.by=="me"?"you promised":"they promised"}</small> ${esc(nmOf(d.mid||0))}: ${esc(d.t)}</div>`).join("")}</div>`;
@@ -98,7 +105,7 @@ function bCard(b){const ch=b.ch,pl=pch(),mine=b.sp.id==0&&!b.req,C=b.cm&&G.cm[ch
   if(mine&&!b.req&&b.ch!=b.org&&(b.st=="committee"||b.st=="calendar")&&G.off!=(b.lvl=="F"?2:1)&&!G.dl.some(d=>d.st=="open"&&d.k=="sign"&&d.bill==b.id))B.push(`<button class="s" onclick="signAsk(${b.id})" title="The executive names a condition; accepting it amends the bill and earns a promise to sign.">Ask the ${b.lvl=="F"?"President":"Governor"} to sign (1 slot)</button>`);
  if(b.st=="exec"&&G.off==(b.lvl=="F"?2:1))B.push(`<button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button>`);
  const open=G.foc==b.id||(mine&&G.foc==null&&false),att=mine?Math.round((b.att||0)*100):null;
- return`<div class="bc p${b.sp.p}"><div class="row"><span class="pf" style="gap:10px">${portrait(who(b.sp.id)||G.me,34)}<b>${esc(b.t)}</b></span><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":nmOf(b.sp.id)+" ("+b.sp.p+")"}${b.req?" · executive request":""}${b.cm?" · "+cmName(b.cm):""}${b.carry?" · carried by "+nmOf(b.carry):""}</small></div>
+ return`<div class="bc p${b.sp.p}"><div class="row"><span class="pf" style="gap:10px">${portrait(who(b.sp.id)||G.me,34)}<b>${esc(b.t)}</b></span><small>${b.lvl=="F"?"federal":"state"} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id)+" ("+b.sp.p+")")}${b.req?" · executive request":""}${b.cm?" · "+esc(cmName(b.cm)):""}${b.carry?" · carried by "+esc(nmOf(b.carry)):""}</small></div>
 ${stages(b)}<small class="m">${b.p.map(p=>D(p,h0(),b.lvl=="F")).join("; ")}.</small><p class="st">${esc(statusOf(b))}${mine&&(b.st=="committee"||b.st=="calendar")?` <span class="mo ${att>=55?"hi":att>=30?"mid":"lo"}" title="Momentum fades each quarter unless you work the bill.">momentum ${att>=55?"strong":att>=30?"fair":"fading"}</span>`:""}</p>
 ${mine||b.req?pathH(b):""}${b.st=="exec"&&G.off==(b.lvl=="F"?2:1)?deskH(b):""}<div>${B.join(" ")}</div>${mine&&(b.st=="committee"||b.st=="calendar")?`<button class="${open?"":"s"}" onclick="focusBill(${b.id})">${open?"Close campaign":"Run the campaign"}</button>${open?campaign(b):""}`:""}${histH(b)}</div>`}
 function convoH(){const cv=G.cv;if(!cv)return"";const m=who(cv.mid),b=G.bills.find(x=>x.id==cv.bid);if(!m||!b)return"";
@@ -138,21 +145,21 @@ function vL(){const all=CHALL.filter(c=>members(c).length);chvSync(all,pch());co
  return`<div class="tabs">${all.map(c=>`<button class="${c==ch?"on":""}" onclick="CHV='${c}';HM='party';render()">${CHN[c]}${pl==c?" ★":""}</button>`).join("")}</div>
  ${convoH()}${legislativeDeskH(ch,mine)}<div class="cols"><div class="c"><h3>${ic("chamber",14)} ${CHN[ch]} <select class="chamber-filter" onchange="HM=this.value;render()" aria-label="Color the chamber by" style="margin-left:auto;max-width:60%;min-width:0;text-overflow:ellipsis"><option value="party" ${HM=="party"?"selected":""}>Party and wing</option><option value="trust" ${HM=="trust"?"selected":""}>Trust in you</option>${BL2.slice(0,12).map(b=>`<option value="b${b.id}" ${HM=="b"+b.id?"selected":""}>Likely vote: ${esc(b.t.slice(0,32))}</option>`).join("")}</select></h3>${hemi(ch,{mode,bill:hb})}
  <div class="lgd" style="justify-content:center;margin-top:4px">${hb||mode=="trust"?`<i style="background:var(--ok)"></i>yes / trusts you <i style="background:var(--un)"></i>undecided <i style="background:var(--no)"></i>no / distrusts`:`<i style="background:hsl(210 38% 58%)"></i>Democrats (${d}) <i style="background:hsl(9 42% 58%)"></i>Republicans (${M.length-d}) · darker = further from the center`} · click any seat</div></div>
- <div class="c"><h3>Leadership</h3>${ldr(lead,LEADN[ch])}${ldr(mn,"Minority leader")}${ldr(FEDQ(ch)?G.prs:G.gov,FEDQ(ch)?"President":"Governor")}<p class="m" style="margin-top:10px">${ld.maj=="D"?"Democratic":"Republican"} majority. ${rule}</p><p class="m">${pl==ch?"You sit on: "+(G.cm[ch].filter(c=>c.mem.includes(0)).map(c=>c.nm+(c.chair==0?" (chair)":"")).join(", ")||"no committees"):"You are not a member of this chamber."}</p></div></div>
+ <div class="c"><h3>Leadership</h3>${ldr(lead,LEADN[ch])}${ldr(mn,"Minority leader")}${ldr(FEDQ(ch)?G.prs:G.gov,FEDQ(ch)?"President":"Governor")}<p class="m" style="margin-top:10px">${ld.maj=="D"?"Democratic":"Republican"} majority. ${rule}</p><p class="m">${pl==ch?"You sit on: "+(G.cm[ch].filter(c=>c.mem.includes(0)).map(c=>esc(c.nm)+(c.chair==0?" (chair)":"")).join(", ")||"no committees"):"You are not a member of this chamber."}</p></div></div>
  ${exAw.length?`<div class="c"><h3>Awaiting your signature</h3>${exAw.map(bCard).join("")}</div>`:""}
  ${rollcallDeskH(ch)}${cauH()}<div class="c"><h3>${ic("draft",14)} Your bills here</h3>${mine.length?mine.map(bCard).join(""):"<p class='m'>You have no bills in this chamber. Draft one in the Drafting desk, or answer a constituent’s letter in the Office to find something worth fighting for.</p>"}</div>
- <div class="c"><h3>Committees</h3><table style="width:100%;border-collapse:collapse">${G.cm[ch].map(c=>`<tr class="n"><td>${c.nm}</td><td class="m">${c.mem.length} members</td><td>Chair ${who(c.chair)?`<button class="lnk" onclick="openPro(${c.chair})">${esc(who(c.chair).nm)}</button> (${who(c.chair).p})`:"?"}</td></tr>`).join("")}</table>
+ <div class="c"><h3>Committees</h3><table style="width:100%;border-collapse:collapse">${G.cm[ch].map(c=>`<tr class="n"><td>${esc(c.nm)}</td><td class="m">${c.mem.length} members</td><td>Chair ${who(c.chair)?`<button class="lnk" onclick="openPro(${c.chair})">${esc(who(c.chair).nm)}</button> (${esc(who(c.chair).p)})`:"?"}</td></tr>`).join("")}</table>
  ${pl==ch?`<p class="m">Request seats: ${[0,1].map(i=>`<select aria-label="Committee seat preference ${i+1}" onchange="setPcm(${i},this.value)"><option value="">—</option>${COMS.map(c=>`<option value="${c[0]}" ${(G.pcm||[])[i]==c[0]?"selected":""}>${c[1]}</option>`).join("")}</select>`).join(" ")}</p>`:""}</div>
  <details class="c"><summary><b>Routine business in the ${CHN[ch]}</b> <small class="m">(${other.length} bill${other.length==1?"":"s"}, handled by the chamber)</small></summary>${other.map(bCard).join("")||"<p class='m'>Nothing pending.</p>"}</details>
  <div class="c"><h3>Recently resolved</h3>${DN.length?DN.map(b=>`<div class="n"><b>${esc(b.t)}</b> <small class="m">${STG[b.st]} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id))+" ("+b.sp.p+")"}</small><p class="m">${esc(b.why||"")}</p>${histH(b)}</div>`).join(""):"<p class='m'>None yet.</p>"}
- <details><summary class="m">Full legislative record (${G.done.length+G.arch.length} bill${G.done.length+G.arch.length==1?"":"s"})</summary>${G.done.slice(8).concat(G.arch).slice(0,200).map(b=>`<div class="n"><b>${esc(b.t)}</b> <small class="m">${b.q0||""} · ${STG[b.st]||b.st} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id))}</small><br><small class="m">${esc(b.why||"")}</small>${b.slim?"":histH(b)}</div>`).join("")}</details></div>`}
+ <details><summary class="m">Full legislative record (${G.done.length+G.arch.length} bill${G.done.length+G.arch.length==1?"":"s"})</summary>${G.done.slice(8).concat(G.arch).slice(0,200).map(b=>`<div class="n"><b>${esc(b.t)}</b> <small class="m">${esc(b.q0||"")} · ${esc(STG[b.st]||b.st)} · ${b.sp.id==0?"yours":esc(nmOf(b.sp.id))}</small><br><small class="m">${esc(b.why||"")}</small>${b.slim?"":histH(b)}</div>`).join("")}</details></div>`}
 // ---- Office
 const KT={ask:"var(--br)",con:"var(--ok)",grp:"var(--D)",sto:"var(--R)",hear:"var(--ok)",obj:"var(--br)",floor:"var(--R)",fail:"var(--mut)",vote:"var(--R)",exec:"var(--ac)",sx:"var(--br)"};
 function itemH(it){const m=it.mid?who(it.mid):null,left=it.due-G.n.q;
  // An action that needs an office is not offered to someone who holds none (inboxAct refuses it too).
  const opts=it.opts.filter(o=>!(o.id==="help"&&it.k==="con"&&G.off<0));
  return`<div class="it" style="border-left-color:${KT[it.k]||"var(--br)"}"><div class="row"><span class="pf" style="gap:10px;align-items:flex-start">${m?`<button class="lnk" onclick="openPro(${m.id})" aria-label="Open profile">${portrait(m,40)}</button>`:""}<span><small class="tag">${KIND[it.k]||"Note"}</small><b>${esc(it.t)}</b></span></span><small class="m">${left<=0?"decide this quarter":left==1?"by next quarter":left+" quarters left"}</small></div>
- <p>${esc(it.body)}</p>${m?`<small class="m">${m.job} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}${it.why?`<p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>`:""}
+ <p>${esc(it.body)}</p>${m?`<small class="m">${esc(m.job)} · ${relLbl(m)}${m.rv?" · your rival":""}</small>`:""}${it.why?`<p class="why"><b>Why it matters:</b> ${esc(it.why)}</p>`:""}
  <div>${opts.map((o,i)=>`<button class="${i?"s":""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></div>`}
 function briefSource(){if(G.off<0)return G.me.cit===2?"from your organizing notes":"from your own notes";if(G.off===2)return G.stf?"from your chief of staff":"from your own desk";if(G.off===1)return G.stf?"from your chief of staff":"from your own desk";return G.stf?"from your legislative director":"from your own desk"}
 function briefing(){const h=h0(),H=h.hist||[],pv=H.length>1?H[H.length-2]:null,du=pv?h.u-pv[0]:0,P=[],mine=G.bills.filter(b=>b.sp.id==0&&!b.req),fed=G.off===2;
@@ -166,7 +173,9 @@ function briefing(){const h=h0(),H=h.hist||[],pv=H.length>1?H[H.length-2]:null,d
  if(w.length)P.push(w.join(", and ").replace(/^a/,"A")+".");
  return P.slice(0,3)}
 function togglePlat(k){G.plat=G.plat||[];const i=G.plat.indexOf(k);if(i>=0)G.plat.splice(i,1);else if(G.plat.length<3)G.plat.push(k);else msg="A platform has room for three promises. Drop one first.";render()}
-const platChips=()=>{G.plat=G.plat||[];return Object.keys(CATS).map(k=>`<button class="s" style="margin:2px 4px 2px 0;${G.plat.includes(k)?"background:#2a2417;color:#f0dfae;border-color:#8a6a1f":""}" onclick="togglePlat('${k}')">${G.plat.includes(k)?"✓ ":""}${CATS[k][0].toUpperCase()+CATS[k].slice(1)}</button>`).join("")};
+// A platform choice is a toggle, so its chosen state is carried by a class the design
+// layer can style; an inline colour left it indistinguishable from a passive chip.
+const platChips=()=>{G.plat=G.plat||[];return Object.keys(CATS).map(k=>`<button class="s plat-chip${G.plat.includes(k)?" on":""}" aria-pressed="${G.plat.includes(k)}" onclick="togglePlat('${k}')">${G.plat.includes(k)?"✓ ":""}${CATS[k][0].toUpperCase()+CATS[k].slice(1)}</button>`).join("")};
 // your agenda: for each promise on the platform, where your own legislation on it stands and what to do next (read-only; never creates anything)
 // An executive order's laws, read for the issues they touch (the same reading a bill gets).
 function ordHas(o,k){try{const r=o.refs&&o.refs[0],s=r&&G.S[r[0]],L=s&&(s.laws||[]).find(x=>x.id==r[1]);return!!L&&bx({p:(L.items||[]).map(i=>i.p)}).iss.has(k)}catch(e){return false}}
@@ -193,8 +202,22 @@ function guideH(){if(G.guideOff||G.off!=0||G.n.q>=16||!G.me.dst)return"";const L
  return`<div class="c"><h3>${ic("flag",14)} Your first term ${hp("guide")} <button class="s" style="float:right;padding:1px 8px" onclick="G.guideOff=1;render()">Hide</button></h3><p class="m" style="margin:0 0 6px">Suggestions, not orders (${n} of ${L.length} done). Every career is different; do what suits you.</p>${L.map(x=>`<div class="row n"><span>${x[1]?"✔":"○"} ${x[0]}</span><small class="m">${x[1]?"":x[2]}</small></div>`).join("")}</div>`}
 const dAn=(w,c)=>{const a=/^[aeiou]/i.test(w)?"an":"a";return c?a[0].toUpperCase()+a.slice(1)+" "+w:a+" "+w};
 function distH(){const me=G.me,d=me.dst;if(!d||G.off<0||!me.P)return"";const k=DK.find(x=>x.k==d.ar)||DK[1],dl=me.dl!=null?me.dl:d.dl,mg=Math.abs(Math.round(dl)),side=dl>0?"Democratic":"Republican",own=(dl>0)==(me.p=="D"),kind=mg>=22?"safe":mg>=10?"leaning":"competitive",tr=k.tr>.4?"drifting Democratic":k.tr<-.4?"drifting Republican":"politically stable";
- const sw=d.sw,top=Object.entries(G.sal||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>CATS[x[0]]).filter(Boolean);
- return`<div class="c constituency-record"><h3>${ic("map",14)} ${sw?"Your constituency":"Your district"}: ${esc(d.nm)} ${hp("dist")}</h3><p class="m" style="margin:0 0 6px">${sw==2?"You answer to the whole country: every state, city and farm.":sw?`You answer to every voter in ${sn(G.home)}: its cities, suburbs and farms alike.`:`${dAn(k.n,1)} district in ${sn(G.home)}: ${k.dem}.`}</p><div class="row n"><span>Politics</span><b>${kind[0].toUpperCase()+kind.slice(1)}: ${mg?`${side} by ${mg} point${mg==1?"":"s"} (${own?"your party’s ground":"the other party’s ground"})`:"evenly split"}; ${tr}</b></div><div class="row n"><span>Economy</span><b>${esc(IND[d.ind][1])}; ${Math.abs(Math.round(d.inc*100-100))?`incomes ${Math.abs(Math.round(d.inc*100-100))}% ${d.inc>=1?"above":"below"} the ${sw==2?"national":"state"} average`:`incomes at the ${sw==2?"national":"state"} average`}</b></div><div class="row n"><span>What constituents care about</span><b>${(sw&&top.length?top:k.pri.map(x=>CATS[x])).join(", ")}</b></div></div>`}
+ const sw=d.sw,top=Object.entries(G.sal||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>CATS[x[0]]).filter(Boolean),h=G.S[G.home];
+ // A statewide or national office does not answer to one district. The district archetype's
+ // income index, industry label and drift describe a single seat, so the governor and the
+ // president read the figures their own level of government actually keeps: the state's
+ // unemployment and pay against the national average, the balance of the chamber they face,
+ // and the states' own partisan lean.
+ let politics,economy;
+ if(sw){const ids=Object.keys(G.S),dm=ids.filter(id=>G.S[id].lean>0).length,nat=(()=>{let p=0,u=0,w=0;for(const id in G.S){const s=G.S[id];p+=s.pop;u+=s.u*s.pop;w+=s.w*s.pop}return{u:p?u/p:h.u,w:p?w/p:h.w}})();
+  const fd=G.ld&&G.ld[sw==2?"USH":"SH"],fdp=fd&&fd.maj,fdl=fdp?`the ${CHN[sw==2?"USH":"SH"]} is held by the ${fdp=="D"?"Democrats":"Republicans"}`:"";
+  if(sw==2){politics=`${dm} of ${ids.length} states lean Democratic and ${ids.length-dm} Republican; ${fdl||"the House balance is not yet settled"}.`;
+   economy=`Unemployment ${f1(nat.u)}% and average pay $${f1(nat.w)}k, weighted across the states.`}
+  else{politics=`${kind[0].toUpperCase()+kind.slice(1)}: ${mg?`${side} by ${mg} point${mg==1?"":"s"}`:"evenly split"} (${own?"your party’s ground":"the other party’s ground"}); ${fdl||"the legislature is still organizing"}.`;
+   economy=`Unemployment ${f1(h.u)}%, ${h.u>nat.u?"above":"below"} the national ${f1(nat.u)}%; average pay $${f1(h.w)}k.`}
+ } else{politics=`${kind[0].toUpperCase()+kind.slice(1)}: ${mg?`${side} by ${mg} point${mg==1?"":"s"} (${own?"your party’s ground":"the other party’s ground"})`:"evenly split"}; ${tr}`;
+  economy=`${esc(IND[d.ind][1])}; ${Math.abs(Math.round(d.inc*100-100))?`incomes ${Math.abs(Math.round(d.inc*100-100))}% ${d.inc>=1?"above":"below"} the state average`:"incomes at the state average"}`}
+ return`<div class="c constituency-record"><h3>${ic("map",14)} ${sw?"Your constituency":"Your district"}: ${esc(d.nm)} ${hp("dist")}</h3><p class="m" style="margin:0 0 6px">${sw==2?"You answer to the whole country: every state, city and farm.":sw?`You answer to every voter in ${sn(G.home)}: its cities, suburbs and farms alike.`:`${dAn(k.n,1)} district in ${sn(G.home)}: ${k.dem}.`}</p><div class="row n"><span>Politics</span><b>${politics}</b></div><div class="row n"><span>Economy</span><b>${economy}</b></div><div class="row n"><span>What constituents care about</span><b>${(sw&&top.length?top:k.pri.map(x=>CATS[x])).join(", ")}</b></div></div>`}
 
 // first-day checklist: every step reflects real state and marks itself done
 const fdOK=()=>{const pl=(G.plat||[]).length,ans=(G.inbox||[]).some(i=>i.st!="open"),bill=[...G.bills,...G.done].some(b=>b.sp&&b.sp.id==0&&!b.req);return[pl>=1,ans,bill]};
@@ -215,7 +238,9 @@ function firstDay(){const h=h0(),me=G.me,ch=pch(),ld=ch?G.ld[ch]:null,N=SIZES[G.
 function officeWork(){
  let inbox=[];try{inbox=openI().filter(i=>i.k!="sx"&&!(i.k=="vote"&&!pch())&&!(i.ch&&i.ch!==pch())&&!(i.k=="run"&&G.off>=0)&&!(i.off!=null&&i.off!==G.off))}catch(e){}
  let dec=[],other=[],brk=null;
- try{if(typeof sxOpen==="function"){const home=sxOpen().filter(s=>s.sc==G.home);
+   // An out-of-office story is not a sitting official's business. The story still closes on
+  // the next tick, but the desk must never show "Out of office" to someone in office.
+  try{if(typeof sxOpen==="function"){const home=sxOpen().filter(s=>s.sc==G.home&&!(s.k==="out"&&G.off>=0));
   dec=home.filter(s=>sxStatus(s).k=="decide");other=home.filter(s=>sxStatus(s).k!="decide");brk=dec.find(s=>s.urg)||null}}catch(e){}
  const sig=(G.bills||[]).filter(b=>b.st=="exec"&&G.off===(b.lvl=="F"?2:1));
  return{inbox,dec,other,brk,sig,total:inbox.length+dec.length+sig.length}}
@@ -229,36 +254,77 @@ function officeSituation(){
   return`${ten}${nxt2?`; the next general election is ${nxt2.lab}`:""}. ${mine.length?`${mine.length} of your bill${mine.length==1?" is":"s are"} moving through the ${CHN[ch]||"legislature"}.`: "No bill of yours is moving yet."}`}
  if(G.me&&G.me.cit)return`You hold no office. ${nxt?`The next election is ${nxt.lab}.`:"Build a base and watch for the next opening."}`;
  return`You hold no office. ${nxt?`The next election is ${nxt.lab}.`:"Watch the calendar for the next opening."}`}
-function officeHeaderH(){
+function officeHeaderH(former=false){
  const me=G.me,fed=G.off===2,party=me.aff==="I"?`Independent, caucusing with the ${me.p==="D"?"Democrats":"Republicans"}`:me.p==="D"?"Democrat":"Republican",art=officeSceneH(G.off,"",((G.home||"OH").charCodeAt(0)+G.off+3));
- return`<section class="office-head${art?" has-art":""}" data-office="${G.off}" aria-label="Your office">${art}
+ return`<section class="office-head${art?" has-art":""}${former?" office-head-comeback":""}" data-office="${G.off}" aria-label="Your office">${art}
   <button class="office-head-portrait lnk" onclick="openPro(0)" aria-label="Open your own dossier" title="Open your own dossier">${portrait(me,170,"priority")}</button>
   <div class="office-head-id"><small class="command-kicker">${esc(officeRoom())} · ${esc(dt())}</small><h1>${esc(me.nm)}</h1>
    <p class="office-head-role">${esc(fed?"President of the United States":OFF())}${!fed?" · "+esc(sn(G.home)):""} <span class="office-head-party">${PB(me.p)} ${esc(party)}</span></p>
    <p class="office-head-line">${esc(officeSituation())}</p></div>
  </section>`}
 function officeStoryRow(s){
- const st=sxStatus(s);
- return`<div class="office-row office-story"><div><small class="tag">${esc((SXC[s.k]||SXC.clo)[2])}</small><b>${esc(s.t||((SXC[s.k]||SXC.clo)[2]||"A developing situation"))}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
+ const st=sxStatus(s),category=(SXC[s.k]||SXC.gen)[2];
+ return`<div class="office-row office-story"><div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
  return`<div class="office-row office-signature"><div><small class="tag">Awaiting your signature</small><b>${esc(b.t)}</b><p>${esc(line||"It has passed both chambers and waits on you.")}</p></div><button onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Review for signature</button></div>`}
+// A quiet quarter used to leave the desk as a large empty card. A member's quarter is not
+// empty: the chamber has business, they hold committee seats and the next election has a
+// date. Every line here is read from the model; nothing is invented and nothing is a bonus.
+// The first control is an act with its price, not a tab switch: take a stalled bill to the
+// public, pull it past the leadership in the House, or start the work by drafting one.
+function officeChamberH(){
+ const ch=pch();if(!ch)return"";
+ const seats=((G.cm&&G.cm[ch])||[]).filter(c=>(c.mem||[]).includes(0));
+ const live=(G.bills||[]).filter(b=>b.ch===ch&&["committee","calendar","floor"].includes(b.st));
+ const floor=live.filter(b=>b.st==="calendar"||b.st==="floor"),pick=(floor.length?floor:live).slice(0,2);
+ const mine=(G.bills||[]).filter(b=>b.sp&&b.sp.id===0&&!b.req&&b.ch===ch&&["committee","calendar"].includes(b.st)).sort((a,b)=>(b.st==="calendar")-(a.st==="calendar")||a.id-b.id);
+ const led=mine[0]||null;let wp=null;try{wp=led?whip(led,ch):null}catch(e){}
+ const nx=calendar().find(e=>e.k==="elect"),ld=(G.ld&&G.ld[ch])||{},maj=ld.maj||"",M=members(ch);
+ const dn=M.filter(m=>m.p==="D").length,rn=M.length-dn;
+ const act=led?`<div class="office-watch-act"><small class="command-kicker">Your move</small><b>${esc(led.t)}</b><p class="m">${esc(STG[led.st]||led.st)}${wp?` · ${wp.yy} of ${wp.tot} members would vote yes today`:''}. A public campaign costs $8k and a schedule slot and raises attention to the issue; it does not buy votes.</p><div class="office-act-row"><button onclick="rally(${led.id})" ${G.cash<8||G.cap<1?"disabled":""} title="${G.cap<1?"Your schedule is full this quarter.":G.cash<8?"You need $8k in campaign funds.":"Costs $8k and one schedule slot."}">Rally public support ($8k + 1 slot)</button>${ch==="USH"&&led.st==="calendar"&&!(G.act||{})["d"+led.id]?`<button class="s" onclick="discharge(${led.id})">Circulate a discharge petition</button>`:""}<button class="s" onclick="G.foc=${led.id};tab='Legislature';render()">Open the bill</button><button class="s" onclick="tab='Legislature';render()">Open the Chamber</button></div></div>`
+  :`<div class="office-watch-act"><small class="command-kicker">Your move</small><b>No bill of yours is moving in this chamber.</b><p class="m">Drafting is where a record starts: write the text, check what it costs and who it affects, then file it and work the committee.</p><div class="office-act-row"><button onclick="tab='Draft';render()">Draft a bill</button><button class="s" onclick="tab='Legislature';render()">Open the Chamber</button></div></div>`;
+ return`<section class="c office-desk office-watch" aria-label="What the chamber is doing">
+  <header class="office-sec-head"><div><small class="command-kicker">This quarter</small><h2>What the ${esc(CHN[ch])} is doing</h2><p class="office-desk-note">Nothing waits on your answer. This is the work you can start.</p></div><div class="office-watch-keys"><span class="office-count" aria-label="${live.length} bills moving">${live.length}</span></div></header>
+  ${act}
+  <div class="office-watch-grid">
+   <div><small class="command-kicker">Your committees</small>${seats.length?seats.map(c=>`<div class="n"><b>${esc(c.nm)}</b><br><small class="m">${c.chair==0?"you hold the gavel":c.rank==0?"you are the ranking member":"member"}</small></div>`).join(""):`<p class="m">No committee seat yet; seniority and goodwill earn one.</p>`}</div>
+   <div><small class="command-kicker">Moving in the chamber</small>${pick.length?pick.map(b=>`<div class="n"><small class="tag">${esc(STG[b.st]||b.st)}</small> <b>${esc(b.t)}</b><br><small class="m">${esc(statusOf(b))}</small></div>`).join(""):`<p class="m">No bill is moving in this chamber right now.</p>`}</div>
+   <div><small class="command-kicker">The chamber</small><p class="m">${maj==="D"?"Democratic":"Republican"} majority, ${dn}\u2013${rn}. You sit in the ${maj===G.me.p?"majority":"minority"}.${nx?` The next election is ${esc(nx.lab)}.`:''}</p><p class="m"><button class="s" onclick="tab='Elections';render()">Your election</button></p><p class="m">${pick.length?`${pick.length} of these ${pick.length===1?"is":"are"} on the calendar now; the rest wait on a chair.`:"Nothing is scheduled."}</p></div>
+  </div></section>`}
 function officeDeskH(W){
- const rows=[];
+ // An executive always has work only the officeholder can do. A pending nominee replaces the
+ // notification that merely pointed at the Executive tab: the shortlist itself sits on the
+ // desk, above the fold, with the Senate's arithmetic next to each name.
+ const exec=(G.off===1||G.off===2)?officeExecDeskH():"";
+ const cab=exec?W.inbox.filter(i=>i.sub==="cab"):[];
+ const rows=[],read=[];
  if(W.brk)rows.push(`<div class="office-urgent" style="--k:${sxKc(W.brk)}"><span class="pulse"></span><div><small class="tag">Breaking</small><b>${esc(W.brk.t)}</b><p>${esc((W.brk.log[W.brk.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${W.brk.id};tab='Stories';render()">${esc(sxStatus(W.brk).lbl)}</button></div>`);
- for(const it of W.inbox)rows.push(itemH(it));
+ for(const it of W.inbox)if(!cab.includes(it))rows.push(itemH(it));
  for(const s of W.dec)if(s!==W.brk)rows.push(officeStoryRow(s));
- for(const s of W.other.slice(0,2))rows.push(officeStoryRow(s));
  for(const b of W.sig)rows.push(officeSignatureRow(b));
- const note=W.total?(G.off<0?"Answer what matters; the rest can wait.":G.stf>=1?"Your staff handles the routine; these are the decisions that stay with you.":"No staff yet, so these are yours to answer."):"Nothing waits on you.";
- return`<section class="c office-desk" aria-label="Decisions awaiting you">
-  <header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What needs a decision</h2></div>${W.total?`<span class="office-count" aria-label="${W.total} waiting">${W.total}</span><small class="office-desk-note">${esc(note)}</small>`:""}</header>
+ for(const s of W.other.slice(0,2))read.push(officeStoryRow(s));
+ // A file that can only be read is never the first control. When nothing awaits an answer,
+ // the desk leads with the act (a nomination or the chamber's work) and the files follow.
+ if(!rows.length){
+  const lead=exec||(pch()?officeChamberH():"");
+  if(lead)return lead+(read.length?`<section class="c office-desk office-read" aria-label="Files to read"><header class="office-sec-head"><div><small class="command-kicker">Background</small><h3>Files to read</h3></div></header>${read.join("")}</section>`:"");
+ }
+ rows.push(...read);
+ const total=Math.max(0,W.total-cab.length);
+ const note=total?(G.off<0?"Answer what matters; the rest can wait.":G.stf>=1?"Your staff handles the routine; these are the decisions that stay with you.":"No staff yet, so these are yours to answer."):"Nothing waits on you.";
+ return exec+`<section class="c office-desk" aria-label="Decisions awaiting you">
+  <header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What needs a decision</h2></div>${total?`<span class="office-count" aria-label="${total} waiting">${total}</span><small class="office-desk-note">${esc(note)}</small>`:""}</header>
   ${rows.length?rows.join(""):`<p class="office-empty">Nothing needs a decision this quarter. Routine business runs itself.</p>`}
  </section>`}
-function officeBillsH(mine){
+function officeBillsH(mine,cta){
  const rows=mine.slice(0,3).map(b=>`<div class="office-row"><div><small class="tag">${esc(STG[b.st]||b.st)}</small><b>${esc(b.t)}</b><p>${esc(statusOf(b))}</p></div><button class="s" onclick="tab='Legislature';CHV='${b.ch}';G.foc=${b.id};render()">Open</button></div>`).join("");
- return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your legislation</h2></div><button class="s" onclick="tab='Draft';render()">Draft a bill</button></header>
-  ${rows||'<p class="m">No bill of yours is in motion. Drafting one is the work that builds a record; the Chamber is where it has to pass.</p>'}
+ // Following a law into practice is a duty of the office. Ported from the #141 staging
+ // candidate, which connected the desk to the enacted law the player most recently made.
+ const lastLaw=(G.snap||[]).slice(-1)[0];
+ const follow=lastLaw?`<div class="office-row office-law"><div><small class="tag">Enacted law</small><b>${esc(lastLaw.t)}</b><p>Enacted ${esc(qlab(lastLaw.q))}. Its results are measured against other states; follow the outcome reviews.</p></div><button class="s" onclick="tab='Laws';render()">Review law outcomes</button></div>`:"";
+ return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your legislation</h2></div>${cta===false?"":`<button class="s" onclick="tab='Draft';render()">Draft a bill</button>`}</header>
+  ${rows||'<p class="m">No bill of yours is in motion. Drafting one is the work that builds a record; the Chamber is where it has to pass.</p>'}${follow}
   <p class="m office-work-foot">Your bills move only when you work them: talk to the chair, count the votes, answer objections.</p></section>`}
 function officeExecH(){
  const l=exLv();if(!l)return"";
@@ -271,6 +337,38 @@ function officeExecH(){
   </div>
   ${low?`<p class="m office-work-foot">Weakest department: <b>${esc(agNm(l,low.id))}</b> at ${Math.round(low.perf)}/100${low.stf<50?", with thin staffing":""}. ${vac.length?`Waiting for a nomination: ${vac.slice(0,2).map(a=>esc(agNm(l,a.id))).join(", ")}.`:""}</p>`:""}
  </section>`}
+// ---- the executive's own desk -------------------------------------------------
+// A governor or president always has a decision only they can take. The audit found the
+// Office offering "Open the Executive tab" where a decision belonged, so this panel performs
+// the act itself through the same helpers the Executive tab uses. Every figure here — the
+// confirmation arithmetic, the legal authority, the groups affected — is read from the model.
+function officeNameHead(l,id){if(!exCan(l,"Naming a nominee"))return;const a=agOf(l,id);if(!a)return;openNom(l,a);msg=`A shortlist for ${agNm(l,id)} is ready.`;render()}
+function officeCourtNom(lv,i){if(!exCan(lv,"Naming a justice"))return;const v=((G.ct&&G.ct.vac)||[]).find(x=>x.lv===lv&&x.i===i);if(!v)return;ctNom(lv,v);msg="Your staff prepared a shortlist for the court.";render()}
+function officeExecDeskH(){
+ const l=exLv();if(!l||!G.ex)return"";
+ const A=ags(l),vac=A.filter(a=>!headOf(a)),N=(G.ex&&G.ex.nom)||[],pick=N.find(n=>n.l===l&&n.st==="pick");
+ if(pick){
+  const jd=!!pick.jud,tot=(members(upperOf(l))||[]).length,need=Math.floor(tot/2)+1,
+   rows=pick.cands.map((m,i)=>{let o=null;try{o=(pick.proj||[])[i]||cfV(m,l,jd)}catch(e){}
+   const line=jd?`${m.job} · ${ph(m.ph)} · ${METH[m.me]}`:`${m.job} · ${m.yrs} years in public life · ${m.cmp>.68?"highly capable":m.cmp<.45?"thin résumé":"capable"} · ${m.int>.65?"clean record":m.int<.4?"ethics questions":"ordinary record"}`;
+   // Whose agenda this would be is the decision itself, so the sheet names it from the
+   // nominee's own beliefs rather than leaving the player to guess.
+   const al=Math.abs(m.ideo-G.me.ideo)<.28?"politically close to you":(m.ideo>0)!==(G.me.ideo>0)?"from the other party’s wing":m.ideo>G.me.ideo?"to your right":"to your left";
+   return`<div class="office-choice">${portrait(m,40)}<div><b>${esc(m.nm)}</b> ${PB(m.p)}<br><small class="m">${esc(line)} · ${esc(al)}</small><br><small class="${o&&o.ok?"up":"dn"}">${o?`${upN(l)} outlook: ${esc(o.y)}–${esc(o.n)}, ${o.ok?"likely confirmed":"likely rejected"}`:"No projection"}</small></div><button class="s" onclick="xNom(${pick.id},${i})">Nominate</button></div>`}).join("");
+  return`<section class="c office-desk office-decide" aria-label="A nomination awaiting your choice"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>${jd?`A seat on the ${CTN(l)} is yours to fill`:`Name your ${AGT[l][pick.ag]}`}</h2><p class="office-desk-note">The ${upN(l)} has ${tot} members and it takes ${need} votes to confirm. Outlook is today’s arithmetic, not a promise.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header>${rows}<p class="m office-work-foot">A defeat here costs a quarter and some standing, and the post stays with an acting head until someone is confirmed.</p></section>`;
+ }
+ if(vac.length){const a=vac[0];
+  const tot=(members(upperOf(l))||[]).length;
+  return`<section class="c office-desk office-decide" aria-label="A vacancy awaiting a nominee"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>${esc(agNm(l,a.id))} has no confirmed head</h2><p class="office-desk-note">Performance is ${Math.round(a.perf)}/100 with ${Math.round(a.stf)}% of the staff it needs. Vetting three names and sending one to the ${upN(l)} (${tot} members, ${Math.floor(tot/2)+1} votes to confirm) is the work of filling this post.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header><div class="office-act-row"><button onclick="officeNameHead('${l}','${a.id}')">Vet three candidates</button><button class="s" onclick="tab='Executive';render()">See the department</button></div></section>`;}
+ const jv=((G.ct&&G.ct.vac)||[]).filter(v=>v.lv===l);
+ if(jv.length)return`<section class="c office-desk office-decide" aria-label="A court vacancy"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>The ${CTN(l)} sits one justice short</h2><p class="office-desk-note">A justice serves for decades and shapes every ruling that reaches the bench. Name someone the ${upN(l)} can confirm.</p></div><span class="office-count" aria-label="1 decision waiting">1</span></header><div class="office-act-row"><button onclick="officeCourtNom('${l}',${jv[0].i})">Ask staff for a shortlist</button></div></section>`;
+ const s=h0();
+ const orders=(l==="F"?["tariff","permit","stand","wage","opentrade"]:["permit","stand","wage"]).map(k=>({k,O:ORD[k]})).map(x=>Object.assign({},x,{au:ordAuth(l,x.O.key(null),x.O.proc,x.O.doc)})).sort((a,b)=>b.au.v-a.au.v).slice(0,2);
+ if(!orders.length)return"";
+ const row=({k,O,au})=>{const pc=Math.round(au.v*100),eff=O.P(s,null).map(p=>D(p,s)).join("; "),g=(O.g(null)||[]).map(([id,w])=>`${GNAME(id)} ${w>0?"+":""}${w}`).join(" · ");
+  return`<div class="office-row office-order"><div><small class="tag">Order · ${pc}% legal authority</small><b>${esc(O.nm(null))}</b><p>${esc(eff)}${g?` · ${esc(g)}`:''}</p><p class="office-order-basis">${esc(au.t)}${O.proc?"; issued through notice and comment":""}</p></div><button class="s" onclick="xOrder('${k}',null)" ${G.cap<1?"disabled":""} title="${G.cap<1?"Your schedule is full this quarter.":"Costs one schedule slot."}" aria-label="Sign: ${esc(O.nm(null))}">Sign</button></div>`};
+ return`<section class="c office-desk office-decide" aria-label="Orders awaiting your signature"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What only you can sign</h2><p class="office-desk-note">An order is only as strong as the law behind it. The authority figure is what a court would weigh.</p></div><span class="office-count" aria-label="${orders.length} decisions waiting">${orders.length}</span></header>${orders.map(row).join("")}<p class="m office-work-foot">Each order costs a schedule slot and binds the agencies that carry it out. The Executive tab has the full list and the litigation that follows.</p></section>`
+}
 function officeReturnH(){
  const next=calendar().find(e=>e.k=="elect");
  return`<section class="c office-work"><header class="office-sec-head"><div><small class="command-kicker">Responsibilities</small><h2>Your comeback</h2></div><button class="s" onclick="tab='Elections';render()">Open Elections</button></header>
@@ -295,7 +393,7 @@ function officePeopleH(){
  add(rv||byRel[byRel.length-1],rv?"is working against you":"the colleague who trusts you least");
  const mem=m=>{const e=(m.mem||[]).slice().reverse().find(x=>x&&x.t);return e?e.t:""};
  return`<section class="c office-people" aria-label="Relationships that matter"><header class="office-sec-head"><div><small class="command-kicker">Relationships</small><h3>The people who matter</h3></div><button class="s" onclick="tab='People';render()">Everyone</button></header>
-  ${rows.map(({m,why})=>`<div class="office-person"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div>`).join("")}
+  ${rows.map(({m,why})=>`<div class="office-person">${portrait(m,34,"office-person-face")}<div class="office-person-body"><b><button class="lnk" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}">${esc(role(m)||"Member")} · ${esc(m.nm)}</button></b> <span class="office-person-party">${PB(m.p)}</span><p>${esc(why)}. ${esc(relLbl(m))}${mem(m)?` — ${esc(mem(m))}`:""}</p></div></div>`).join("")}
   <p class="m office-work-foot">Trust is built in the Chamber and remembered. A leader who will not schedule a bill cannot be argued with from the Office.</p></section>`}
 // Constituent casework is real state: every letter is a named resident with a mood.
 // This panel counts what the office has actually done, never an invented approval bonus.
@@ -386,10 +484,10 @@ const guideCitH=()=>"";
 function vOf(){
  if(G.off<0&&G.me.cit&&!G.me.held)return vCit();
  const w=word(),ap=(G.apH||[]).slice(-16),mine=G.bills.filter(b=>b.sp.id==0&&!b.req),W=officeWork();
- return`${G.intro?firstDay():""}${officeHeaderH()}
+ return`${G.intro?firstDay():""}${officeHeaderH(G.off<0)}
  <div class="office-front"><div class="office-main">
   ${G.off<0?officeReturnH():""}${officeDeskH(W)}
-  ${G.off===1||G.off===2?officeExecH():G.off>=0?officeBillsH(mine):""}
+  ${G.off===1||G.off===2?officeExecH():G.off>=0?officeBillsH(mine,!(W.total===0&&pch())):""}
   <div class="doc office-brief"><div class="memo"><div class="dateline">Briefing · ${dt()} · ${esc(briefSource())}</div>${briefing().map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
   ${G.intro?"":agendaH()}${G.intro?"":guideH()}
  </div><aside class="office-rail">
@@ -399,10 +497,26 @@ function vOf(){
 // ---- People and dossiers
 let PCH="",PPF="all",PRF="all",PSORT="role";
 const personTrust=m=>(m.rel||0)>=15?"friendly":(m.rel||0)<=-15?"wary":"neutral";
-function personCardH(m,title,former=false,priority=false){const tr=personTrust(m);return `<button type="button" class="k s person-card" data-person="${m.id}" data-party="${m.aff==="I"?"I":m.p}" data-trust="${tr}" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}"><span class="person-art">${portrait(m,110,priority?"priority":"")}</span><span class="person-info"><span class="person-name">${PB(m.p)} ${esc(m.nm)}</span><small class="person-role">${esc(title)}${!former&&m.st?" · "+esc(m.st):""}</small><small class="person-background">${esc(m.job||"Public life")}</small><span class="person-relationship">${rbar(m.rel||0)}<small>${esc(relLbl(m))}${m.rv?" · rival":""}</small></span></span></button>`}
+function personCardH(m,title,former=false,priority=false){const tr=personTrust(m),relationship=m.rel||0;return `<button type="button" class="k s person-card" data-person="${m.id}" data-party="${m.aff==="I"?"I":m.p}" data-trust="${tr}" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}" aria-description="${trustLabel(relationship)}" data-t="${trustTip(relationship)}"><span class="person-art">${portrait(m,110,priority?"priority":"")}</span><span class="person-info"><span class="person-name">${PB(m.p)} ${esc(m.nm)}</span><small class="person-role">${esc(title)}${!former&&m.st?" · "+esc(m.st):""}</small><small class="person-background">${esc(m.job||"Public life")}</small><span class="person-relationship">${rbar(relationship,false)}<small>${esc(relLbl(m))}${m.rv?" · rival":""}</small></span></span></button>`}
+// Who actually stands with you, who stands against you, and what is on the record. Every
+// line reads a relationship the game already keeps: a distribution of trust, the members at
+// each end of it, the alliances on the books, the rivalries, and the dated memories that
+// produced them. Nothing is inflated to make the chart look fuller than the state is.
+function peopleCoalitionH(M){
+ const dealt=M.filter(m=>(m.mem||[]).length).sort((a,b)=>(b.rel||0)-(a.rel||0)),best=dealt[0],worst=dealt[dealt.length-1],
+  rivals=M.filter(m=>m.rv),allies=M.filter(m=>m.al!=null),mem=[];
+ for(const m of M)for(const e of m.mem||[])if(e.t)mem.push({m,e});
+ const last=mem.sort((a,b)=>b.e.q-a.e.q).slice(0,4);
+ return `<div class="people-coalition" aria-label="Coalition and opposition">
+  ${dealt.length?`<div><small class="command-kicker">${best.rel>=15?"Most trusted":"Closest so far"}</small><b>${esc(best.nm)}</b><small class="m">${esc(relLbl(best))} · ${best.rel>0?"+":""}${Number(best.rel)||0}</small></div>
+  <div><small class="command-kicker">Coolest toward you</small><b>${esc(worst.nm)}</b><small class="m">${esc(relLbl(worst))} · ${Number(worst.rel)||0}</small></div>`:`<div class="people-coalition-empty"><small class="command-kicker">No record yet</small><p class="m">Nobody in this chamber has dealt with you. Trust stays neutral until a bill, a promise or a favor is actually on the record.</p></div>`}
+  <div><small class="command-kicker">Alliances</small><b>${allies.length?allies.length:"None"}</b><small class="m">${allies.length?`declared ally${allies.length==1?"":"ies"}`:"no alliance declared"}</small></div>
+  <div><small class="command-kicker">Rivalries</small><b>${rivals.length?rivals.length:"None"}</b><small class="m">${rivals.length?`rival${rivals.length==1?"":"s"} working against your bills`:"no open rivalry"}</small></div>
+ </div>
+ ${last.length?`<div class="people-ledger"><small class="command-kicker">What this chamber remembers</small>${last.map(x=>`<div class="n"><small class="m">${esc(qlab(x.e.q))}</small> <b>${esc(x.m.nm)}</b> ${esc(x.e.t)}${x.e.w<0?` <small class="dn">${f1(x.e.w)}</small>`:""}</div>`).join("")}</div>`:""}`}
 function peopleSummaryH(M,ch){const counts={friendly:0,neutral:0,wary:0};M.forEach(m=>counts[personTrust(m)]++);const n=M.length||1;return `<div class="people-summary c" aria-label="Chamber relationships"><div><small class="command-kicker">Relationships · ${esc(CHN[ch])}</small><h3>${M.length} colleagues</h3><div class="relationship-distribution" aria-hidden="true">${["friendly","neutral","wary"].map(k=>`<span class="${k}" style="width:${counts[k]/n*100}%"></span>`).join("")}</div><div class="relationship-labels">${["friendly","neutral","wary"].map(k=>`<span><i class="${k}"></i>${k[0].toUpperCase()+k.slice(1)} ${counts[k]}</span>`).join("")}</div></div><div class="people-summary-note">Relationships reflect actual trust. Friendly ≥15 · wary ≤−15. Open a dossier to learn what each politician remembers.</div></div>`}
 function peopleResults(){const all=CHALL.filter(c=>members(c).length),ch=PCH&&all.includes(PCH)?PCH:(pch()&&all.includes(pch())?pch():all[0]);PCH=ch;const q=PQ.trim().toLowerCase(),cats=G.cm[ch],ld=G.ld[ch];
- const role=m=>m.id==ld.lead?LEADN[ch]:m.id==ld.min?"Minority leader":(cats.find(c=>c.chair==m.id)?"Chair, "+cats.find(c=>c.chair==m.id).nm:"");
+ const role=m=>m.id==ld.lead?LEADN[ch]:m.id==ld.min?"Minority leader":(cats.find(c=>c.chair==m.id)?"Chair, "+esc(cats.find(c=>c.chair==m.id).nm):"");
  const chamber=members(ch).filter(m=>!m.P),matches=chamber.filter(m=>(PPF==="all"||(m.aff==="I"?"I":m.p)===PPF)&&(PRF==="all"||personTrust(m)===PRF)&&(!q||m.nm.toLowerCase().includes(q)||(m.job||"").toLowerCase().includes(q)||FNAME(m.fac).toLowerCase().includes(q)));
  const compare=(a,b)=>PSORT==="trust"?b.rel-a.rel:PSORT==="seniority"?b.yrs-a.yrs:PSORT==="name"?a.nm.localeCompare(b.nm):(b.id==ld.lead)-(a.id==ld.lead)||(!!role(b)-!!role(a))||Math.abs(b.rel)-Math.abs(a.rel)||b.yrs-a.yrs;
  const M=matches.slice().sort(compare).slice(0,q?60:36);return {all,ch,chamber,matches,M,role};}
@@ -416,15 +530,15 @@ function vPc(){const r=peopleResults(),{all,ch,chamber}=r;
  return `<div class="people-directory">${peopleSummaryH(chamber,ch)}<div class="tabs people-tabs">${all.map(c=>`<button class="${c==ch?"on":""}" onclick="PCH='${c}';render()">${CHN[c]}</button>`).join("")}<input placeholder="Search name, job or wing" id="people-search" aria-label="Search people" value="${esc(PQ)}" oninput="PQ=this.value;peopleRefresh()"></div>
  <div class="people-filters">${select("Party","people-party",PPF,[["all","All parties"],["D","Democratic"],["R","Republican"],["I","Independent"]],"PPF")}${select("Relationship","people-trust",PRF,[["all","All relationships"],["friendly","Friendly"],["neutral","Neutral"],["wary","Wary"]],"PRF")}${select("Sort by","people-sort",PSORT,[["role","Leadership first"],["trust","Trust"],["seniority","Seniority"],["name","Name"]],"PSORT")}<button class="s" onclick="PPF='all';PRF='all';PSORT='role';PQ='';render()">Clear filters</button></div>
  <div class="cols people-layout"><div><p class="m people-count" id="people-count" role="status">${peopleCountH(r)}</p><div class="g people-grid" id="people-cards">${peopleGridH(r)}</div></div>
- <div>${wrCard()}<div class="c"><h3>Interest groups</h3>${GROUPS.map(g=>`<div class="row n"><span><b>${g[1]}</b> <small class="m">${rbar(G.grp[g[0]].rel)}</small></span><small class="m">${G.grp[g[0]].rel>=20?"supports you":G.grp[g[0]].rel<=-20?"opposes you":"neutral"}</small></div>`).join("")}</div>
+ <div>${peopleCoalitionH(chamber)}${wrCard()}<div class="c"><h3>Interest groups</h3>${GROUPS.map(g=>`<div class="row n"><span><b>${g[1]}</b> <small class="m">${rbar(G.grp[g[0]].rel)}</small></span><small class="m">${G.grp[g[0]].rel>=20?"supports you":G.grp[g[0]].rel<=-20?"opposes you":"neutral"}</small></div>`).join("")}</div>
  <div class="c"><h3>Constituents who wrote</h3>${G.con.map(c=>`<div class="row n"><span>${esc(c.nm)} <small class="m">${esc(c.job)}, ${esc(c.town)} · cares about ${CATS[c.iss]}</small></span><small class="m">${c.mood>=1?"satisfied":c.mood<=-1?"disappointed":"waiting"}</small></div>`).join("")}</div></div></div></div>`}
 
 function proH(m){const ch=chOf(m),me=m.P,rec=recOf(m),car=careerOf(m),al=!me&&allyOf(m,false),fd=!me&&m.fd!=null?who(m.fd):null,ties=Object.entries(m.ties||{}).filter(x=>Math.abs(x[1])>.25).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3),b=G.foc?G.bills.find(x=>x.id==G.foc&&x.sp.id==0):null,mem=(m.mem||[]).slice(-14).reverse().filter(e=>e.t);
  const role=!ch?"":m.id==G.ld[ch].lead?LEADN[ch]:m.id==G.ld[ch].min?"Minority leader":(G.cm[ch].find(c=>c.chair==m.id)?"Committee chair":"");
  const tr=[["Ambition",m.amb],["Integrity",m.int],["Party loyalty",m.loy],["Risk appetite",m.rsk]];
- return`<header class="profile-identity"><div class="profile-portrait">${portrait(m,104)}</div><div class="t"><small class="command-kicker">Political dossier</small><h2>${me?esc(m.nm)+" (you)":esc(m.nm)}</h2><div style="margin:4px 0">${PB(m.p)} <b>${m.aff=="I"?`${esc(m.pl||"Independent")} (caucuses with the ${m.p=="D"?"Democrats":"Republicans"})`:m.p=="D"?"Democrat":"Republican"}</b> · ${esc(FNAME(m.fac||facOf(m)))}</div><div class="m">${ch?CHN[ch]:pstat(m)}${m.st?", "+m.st:""}${m.dist?", district "+m.dist:""} · ${m.yrs||0} ${(m.yrs||0)==1?"year":"years"} in office · age ${ageOf(m)}</div>${role?`<span class="tag" style="margin-top:6px;display:inline-block">${role}</span>`:""}</div></header>
+ return`<header class="profile-identity"><div class="profile-portrait">${portrait(m,104)}</div><div class="t"><small class="command-kicker">Political dossier</small><h2>${me?esc(m.nm)+" (you)":esc(m.nm)}</h2><div style="margin:4px 0">${PB(m.p)} <b>${m.aff=="I"?`${esc(m.pl||"Independent")} (caucuses with the ${m.p=="D"?"Democrats":"Republicans"})`:m.p=="D"?"Democrat":"Republican"}</b> · ${esc(FNAME(m.fac||facOf(m)))}</div><div class="m">${esc(ch?CHN[ch]:pstat(m))}${m.st?esc(", "+m.st):""}${m.dist?esc(", district "+m.dist):""} · ${esc(m.yrs||0)} ${(m.yrs||0)==1?"year":"years"} in office · age ${esc(ageOf(m))}</div>${role?`<span class="tag" style="margin-top:6px;display:inline-block">${role}</span>`:""}</div></header>
  <p class="memo" style="color:var(--tx);font-size:14.5px;margin:14px 0">${esc(me?`${m.nm} — ${(BGS.find(x=>x.id==m.bg)||{}).job||"newcomer"}. ${ideoW(m.ideo).replace(/^a /,"")} in the ${FNAME(facOf(m))}.`:bioOf(m))}</p>
- ${me?"":`<div class="c" style="background:var(--pan2)"><div class="row"><b>Toward you: ${relLbl(m)}</b>${rbar(m.rel)}</div><div class="dossier-motive"><small class="command-kicker">Political objective</small><p>${esc(mdAim(m)||mdWhy(m)||m.obj?.t||"No public ambition recorded")}.</p>${mem.length?`<small class="command-kicker">Most recent interaction</small><p>${esc(mem[0].t)} <small class="m">· ${qlab(mem[0].q)}</small></p>`:""}</div><small class="m">${m.kept||0} promise${(m.kept||0)==1?"":"s"} kept, ${m.wb||0} broken.${m.rv?" <b>Your rival.</b>":""}</small>${b?`<p style="margin:10px 0 0"><button onclick="PRO=null;talk(${m.id},${b.id})">Talk about “${esc(b.t.slice(0,28))}”</button> <small class="m">${m.rel>=30?"takes your call":"uses a schedule slot"}</small></p>`:""}</div>`}
+ ${me?"":`<div class="c" style="background:var(--pan2)"><div class="row"><b>Toward you: ${relLbl(m)}</b>${rbar(m.rel)}</div><div class="dossier-motive"><small class="command-kicker">Political objective</small><p>${esc(mdAim(m)||mdWhy(m)||m.obj?.t||"No public ambition recorded")}.</p>${mem.length?`<small class="command-kicker">Most recent interaction</small><p>${esc(mem[0].t)} <small class="m">· ${qlab(mem[0].q)}</small></p>`:""}${mdRemembers(m)}</div><small class="m">${m.kept||0} promise${(m.kept||0)==1?"":"s"} kept, ${m.wb||0} broken.${m.rv?" <b>Your rival.</b>":""}</small>${b?`<p style="margin:10px 0 0"><button onclick="PRO=null;talk(${m.id},${b.id})">Talk about “${esc(b.t.slice(0,28))}”</button> <small class="m">${m.rel>=30?"takes your call; no schedule slot":"uses a schedule slot"} — their view of the bill can change, and what they ask for is recorded.</small></p>`:""}</div>`}
  <h3 class="ch" style="margin-top:14px">Character</h3>${tr.map(t=>`<div class="row" style="margin:3px 0"><small class="m" style="width:110px">${t[0]}</small><div style="flex:1">${hbar(t[1],1,"var(--br)")}</div></div>`).join("")}<div class="profile-alignment"><div><small class="command-kicker">Political alignment</small><b>${esc(ideoW(m.ideo))}</b></div><div class="profile-alignment-track" aria-hidden="true"><i style="left:${50+cl(m.ideo,-1,1)*50}%"></i></div><div class="profile-alignment-labels"><span>Left</span><span>Center</span><span>Right</span></div></div>
  ${ties.length?`<h3 class="ch" style="margin-top:14px">Interest groups</h3>${ties.map(t=>`<div class="n">${esc(GNAME(t[0]))} <small class="${t[1]>0?"up":"dn"}">${t[1]>0?"allied":"opposed"}</small></div>`).join("")}`:""}
  ${al||fd?`<h3 class="ch" style="margin-top:14px">Relationships</h3>${al?`<div class="row n"><span><small class="m">${m.al===al.id?"Established ally":"Likely political ally"}</small><br>${esc(al.nm)}</span><button class="s" onclick="openPro(${al.id})">View</button></div>`:""}${fd?`<div class="row n"><span><small class="m">In a feud with</small><br>${esc(fd.nm)}</span><button class="s" onclick="openPro(${fd.id})">View</button></div>`:""}`:""}

@@ -37,7 +37,7 @@ test("M14 governors' approval is not inflated by passing laws", () => {
 
 test("M14 legislature leaders are persistent people who swap roles when control flips", () => {
   const g = newGame("OH", "D", 9); idle(g, 8);
-  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.S).find(x=>x!=G.home),L=alLeg(st,1),sp=L.sp,mn=L.mn;const p0=L.p;
+  const r = JSON.parse(g.run(`JSON.stringify((()=>{const st=Object.keys(G.S).find(x=>x!=G.home&&chUpC(x,'SH',2028)&&chUpC(x,'SH',2030)),L=alLeg(st,1),sp=L.sp,mn=L.mn;const p0=L.p;
    G.n.q=G.n.q-(G.n.q%8)+7;const L2=alLeg(st,1);let flipped=false;for(let i=0;i<400&&!flipped;i++){G.n.q+=8;const was=L2.p;alElecState();flipped=was!=L2.p&&L2.sp!=null}
    return{sp,mn,a:L2.sp,b:L2.mn,flipped,pa:who(sp).p,pb:who(mn).p,nowSp:who(L2.sp).p==L2.p}})())`));
   assert.ok(r.flipped, "a legislature eventually flips");
@@ -102,7 +102,7 @@ test("M14 justice counterfactuals: police, prevention, sentencing, beds and decr
 
 test("M14 justice jurisdiction and honesty: federal justice bills and unmodelled drug markets are rejected with reasons", () => {
   const g = newGame("OH", "D", 3);
-  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`));
+  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
   const a = r("Legalize marijuana and tax its sale."); assert.equal(a.p, 0); assert.ok(a.bad.length && /not modeled/.test(a.bad.join()), "legal sale is not silently dropped: " + a.bad);
   const b = r("Hire 1,000 police officers.", true); assert.equal(b.p, 0, "a federal bill cannot staff state police: " + JSON.stringify(b));
   const c = r("Hire 1,000 police officers."); assert.equal(c.p, 1);
@@ -141,7 +141,7 @@ test("M14 phase 2 justice accounting: prison admissions come from processed case
 
 test("M14 phase 2 justice scope: substances, categories, places and zero units are honoured or refused", () => {
   const g = newGame("AL", "D", 3);
-  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`));
+  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
   assert.deepEqual(P("Decriminalize possession of marijuana.").p.map(p => p.sub), ["m"]);
   assert.deepEqual(P("Decriminalize possession of hard drugs.").p.map(p => p.sub), ["h"]);
   assert.deepEqual(P("Decriminalize possession of drugs.").p.map(p => p.sub), ["all"]);

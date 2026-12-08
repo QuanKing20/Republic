@@ -2,7 +2,7 @@
 const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness");
 const fresh = (seed = 41, st = "OH", pt = "D") => { const g = newGame(st, pt, seed); g.run("lbills=function(){};scandal=function(){};G.bills=[];render=function(){}"); return g; };
 const tickN = (g, n) => { for (let i = 0; i < n; i++) g.run("tick(1)"); };
-const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid)})()`);
+const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid)})()`, { txt, title });
 
 test("M17 immigration text parses into a federal provision with a size, and refuses to guess without one", () => {
   const g = fresh();

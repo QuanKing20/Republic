@@ -35,6 +35,9 @@ function ecInit(s){const raw=IND.map((r,i)=>{let e=r[2];if(MIXT[r[0]]&&MIXT[r[0]
 // default national context for projections and tests: a neutral economy
 // Transmission of the national output gap into industry demand. Calibrated by impulse response (tools/sim-macro-irf.js, docs/research/sim-fiscal-fed-review.md section 8): a 4-point negative gap must raise unemployment by about 1.5 points at the peak and take real GDP about as far below its path as the gap says (Okun's law, roughly 0.5 points of unemployment per point of output gap). The earlier value 2.2 produced 0.4 and 0.6.
 const OKUNK=6;
+// Labor productivity compounds without a ceiling in the real record (BLS: nonfarm business output per hour grew about 2.1% a year from 1948 to 2024, roughly 7.5-fold in 76 years). A hard cap of 3 froze productivity after about 70
+// game years while wages and prices kept compounding, which pushed unemployment, borrowing costs and debt steadily upward in long worlds. The bound below only guards the arithmetic.
+const PROD_MAX=60;
 const NATD=()=>({gap:0,inf:2.5,r:3.8,u:4,h:5,tb:6.6,aw:65,mr:6.5,cr:1,tf:0,rt:.6,ex:1,pr:0,sk:0,tp:.5});
 // ------------------------------------------------------------------------------------------------------------
 function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NATD(),...n},cw=X.cw||s.cmw||0,sdn=G&&G.ex&&G.ex.sd,sdF=sdn&&sdn.l=="F",sdS=sdn&&sdn.l=="S"&&G.home==s.id,R={};
@@ -52,7 +55,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  hs.bd=cl(hs.bd+.3*(bt-hs.bd),.2,3.5);hs.st=cl(hs.st*(1+hs.bd/400-.0016-.0005*Math.max(0,hs.vac-6.5)-gr-.0006),.85,1.2);hs.vac=cl(6.5+60*(hs.st-1),2,14);
  hs.rt=cl(hs.rt*(1+.009*(6.5-hs.vac)/6.5*Em-.001*(E("hou")-1)),.7,1.6);
  // ---- 3. industries: demand for labor, margins, investment, firm formation and bankruptcy
- const stress=cl(Math.max(0,N.mr-6.5)/3+Math.max(0,ec.dsr-.2),0,2),dgap=N.gap/100,Cdev=ec.cons/(ec.prod*s.ls/.48)-1,T=N.tf/100,tcorp=(s.tx.corp-6)/100+(s.ftx.corp-FED_RATE0.corp)/100*.45;
+ const stress=cl(Math.max(0,N.mr-6.5)/3+Math.max(0,ec.dsr-.2),0,2),dgap=N.gap/100,Cdev=(ec.consR||ec.cons)/(s.ls/.48)-1,T=N.tf/100,tcorp=(s.tx.corp-6)/100+(s.ftx.corp-FED_RATE0.corp)/100*.45;
  const ulc=(s.w/ec.w0)/(ec.prod*ec.cpi),spend=(Object.values(s.sp).reduce((a,b)=>a+b,0)+s.oth)/s.spb0*(s.w/ec.w0)/(ec.cpi*ec.prod);let Dem=0,Ehi=0,INV=0;
  for(let i=0;i<ec.ind.length;i++){const z=ec.ind[i],r=IND[i],wi=s.w*r[3],mwr=(s.mw)/(wi*1000/2080*.8),mwp=r[7]*Math.max(0,mwr-.4)*Em,k=r[0];
   let dT=1+r[5]*dgap*OKUNK+r[11]*Cdev*.5-mwp-r[6]*.07*stress*(k=="fin"?-.3:1)-r[6]*.4*Math.max(0,1-N.cr)-1.6*(ulc-1)+2*(1-(ec.Dn||1))-r[9]*.5*T*N.rt-r[11]*.2*T+r[10]*.35*T;
@@ -72,7 +75,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
  const m=s.mw/(s.w*1000/2080*.8),bd=Math.max(0,m-.4),lwE=ec.ind.reduce((a,z,i)=>a+z.sh*IND[i][7],0),mwE=Math.max(0,bd);
  const utn=3.8+14*lwE*mwE*Em+.12*(s.reg-5)+2.5*Math.max(0,1-N.cr)+N.sk*.6,ut=utn+(Dn<1?55:22)*(1-Dn),ut2=ut+4*(1-s.inv)+s.sh,u0=s.u;s.u=cl(u0+.35*(ut2-u0),2.2,16);s.du=s.u-u0;s.sh*=.7;
  const it=1-.012*(s.tx.corp-6)*Em-.025*(s.reg-5)*Em+.08*(E("inf")-1)+.1*(E("edu")-1)-.02*Math.max(0,N.r-4)-X.inv+.1*(ig-1)+.1*(N.cr-1)-.012*Math.max(0,N.tp-.5)*2;s.inv=cl(s.inv+.15*(cl(it,.6,1.3)-s.inv),.6,1.25);
- const ppq=.0030+.0009*(E("edu")-1)+.0007*(E("inf")-1)+.002*(s.inv-1)+.0006*(N.pr||0);ec.prod=cl(ec.prod*(1+ppq),.8,3);
+ const ppq=.0030+.0009*(E("edu")-1)+.0007*(E("inf")-1)+.002*(s.inv-1)+.0006*(N.pr||0);ec.prod=cl(ec.prod*(1+ppq),.8,PROD_MAX);
  const wg=N.inf/400+ppq+.0012*(utn+.3-s.u)-.04*(ulc-1)+.0006*(E("edu")-1)+.006*lwE*mwE+cw*s.gcs*s.lw*.48*2080/(s.w*1000)*.25;
  s.w*=1+wg;s.rwg=wg*400-N.inf;
  // ---- 5. house prices (price-to-income ratio s.h) respond to inflation, migration, supply, rents, mortgage rates and housing-barrier laws
@@ -91,7 +94,7 @@ function ecStep(s,n,X,E){const ec=s.ec,dm=ec.dm,hs=ec.hs,Em=EL.m,q=.25,N={...NAT
   z.rd=Math.log(Math.max(1,disp)/(z.Yb*cpi))-QS.hb[c]*(hci-1)-.5*Math.log(ec.prod);const bo=QS.hb[c]*(ec.h0/H0)*hci*Math.exp(-z.rd*.5),dsr=z.db*irh/100,hard=1/(1+Math.exp(-((bo+dsr-.6)/.07)));
   z.inc=gross;z.disp=disp;z.tax=sT+fT;z.cons=cons;z.hd=hard;z.dsr=dsr;z.svr=svr;z.bo=bo;z.db=cl(z.db+(hard>.25?.004:-.002),.3,1.8);
   Ytot+=disp*.2;Ctot+=cons*.2;Stot+=(disp-cons)*.2;Dsr+=dsr*.2;Hard+=hard*.2;fedPc+=fT*.2}
- if(!ec.C0)ec.C0=Ctot;ec.cons=cl(Ctot/ec.C0/cpi,.6,1.4);s.cf=cl(.55+.45*ec.cons,.7,1.3);ec.hard=Hard;ec.dsr=Dsr;ec.sav=Stot/Math.max(1,Ytot);ec.disp=Ytot;ec.fedPc=fedPc;ec.ft=ft;
+ if(!ec.C0)ec.C0=Ctot;ec.cons=cl(Ctot/ec.C0/cpi,.6,1.4);ec.consR=cl(Ctot/ec.C0/cpi/ec.prod,.4,1.6);s.cf=cl(.55+.45*ec.cons,.7,1.3);ec.hard=Hard;ec.dsr=Dsr;ec.sav=Stot/Math.max(1,Ytot);ec.disp=Ytot;ec.fedPc=fedPc;ec.ft=ft;
  s.pov=cl(100*Phi(ec.z0-(.65*hh[0].rd+.35*hh[1].rd)/SIGP),1.5,40);
  s.mood=cl(.5*s.mood+.5*(.5*(s.rwg-.5)-.6*s.du*4),-3,3);
  s.hd=Hard*100;ec.gdp=y(s)*2.6*s.pop/1000;Object.assign(R,{ut,ut2,Dn,wg,mig,gp,stress,bd,m,lwE,gr,ig,tb,hci,irh});ec.R=R;return R}

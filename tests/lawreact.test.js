@@ -26,6 +26,8 @@ test("the real review path applies the judgment once and shows it in the record"
 });
 test("side effects come from the economy model, not a script: a big minimum wage cut hospitality jobs against other states, and a harmless law names nothing", () => {
   const run = prov => { const g = newGame("PA", "D", 7); g.run("G.cap=9;render=function(){}");
+    // stories are switched off: a company story ("Meridian Resorts closes its Pennsylvania operations") is a real hospitality shock and would be correctly reported as a side effect of nothing
+    g.run("sxTick=function(){}");
     g.run("for(let i=0;i<4;i++){tick(1);G.inbox=[]}");
     g.run(`(()=>{const s=G.S.PA,P=${prov};if(P.length)enact(s,{p:P,dl:0},"Law",G.n.q);G.snap.push({q:G.n.q,t:"Probe",iss:[],u:s.u,pov:s.pov,h:s.h,nu:G.n.u,id:999,gs:{},ie:indNow()})})()`);
     g.run("for(let i=0;i<8;i++){tick(1);G.inbox=[]}"); return JSON.parse(g.run("JSON.stringify(G.snap.find(x=>x.id==999).se||null)")); };
@@ -104,7 +106,7 @@ test("placebo: a law that does nothing is rarely judged to work or backfire, and
   assert.equal(power.k, "bad", "a three-point rise in unemployment with higher poverty is detected as backfiring"); assert.ok(power.b >= 2);
 });
 test("evidence strength drops when a law is only partly in force, shares its period with other laws, or meets a national swing", () => {
-  const g = newGame("PA", "D", 21), lv = c => JSON.parse(g.run(`JSON.stringify((()=>{const h=h0(),s={q:0,t:'T',nu:G.n.u,u:h.u,pov:h.pov,h:h.h};const orig=lgContext;lgContext=()=>(${JSON.stringify(c)});const e=lawLedger(s,12);lgContext=orig;return e.ev})())`));
+  const g = newGame("PA", "D", 21), lv = c => JSON.parse(g.run(`JSON.stringify((()=>{const h=h0(),s={q:0,t:'T',nu:G.n.u,u:h.u,pov:h.pov,h:h.h};const orig=lgContext;lgContext=()=>(__qaData.c);const e=lawLedger(s,12);lgContext=orig;return e.ev})())`, { c }));
   const base = lv({ impl: 1, court: 0, ov: [], shock: null }), part = lv({ impl: .5, court: 0, ov: [], shock: null }), ov = lv({ impl: 1, court: 0, ov: ["A", "B", "C"], shock: null }), sh = lv({ impl: 1, court: 1, ov: [], shock: 2 });
   assert.ok(part.n < base.n && /50% of its provisions/.test(part.why.join(" "))); assert.ok(ov.n < base.n && /3 other laws/.test(ov.why.join(" "))); assert.ok(sh.n < base.n && /court/.test(sh.why.join(" ")) && /national swing/.test(sh.why.join(" ")));
 });
@@ -135,4 +137,16 @@ test("law.ledger-null: a ledger entry with no baseline estimate cannot claim Wor
   // the real path: lawLedger on a snapshot without a baseline records a low evidence score that says why
   const w = JSON.parse(g.run(`JSON.stringify((()=>{const h=h0();const s={q:G.n.q,t:'Null Act',iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99998,gs:{},vy:[]};G.snap.push(s);for(let i=0;i<14;i++){tick(1);G.inbox=[]}const e=s.lg&&s.lg[6];return{n:e&&e.ev.n,why:e&&e.ev.why.join('|'),k:lgStory(s).v.k}})())`));
   assert.ok(w.n <= 1, "evidence score: " + w.n); assert.match(w.why, /no baseline estimate/); assert.ok(["thin", "flat", "hint", "early"].includes(w.k), "never a causal verdict: " + w.k);
+});
+
+test("an unmatched ledger entry cannot attribute a signal even with a complete baseline", () => {
+  const g = newGame("PA", "D", 21);
+  const result = g.run(`JSON.stringify((()=>{const h=h0(),s={q:G.n.q,t:"Unlinked Act",id:99999,iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,pt:{u:0,p:0,h:0},o0:othersAvg(),bv:lgVals()};
+    const e=lawLedger(s,6);Object.assign(e,{du:3,dp:0,dh:0,dr:0,hq:[],se:[]});
+    return {matched:e.cx.matched, confidence:lgConf(s), actual:lgStory(s).v.k, recordedSignal:lgStory(s).b[0]}})())`);
+  const parsed = JSON.parse(result);
+  assert.equal(parsed.matched, false);
+  assert.equal(parsed.confidence.w, 0);
+  assert.equal(parsed.actual, "thin");
+  assert.match(parsed.recordedSignal, /unemployment rose/);
 });

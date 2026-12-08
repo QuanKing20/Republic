@@ -1,5 +1,146 @@
 # Development log
 
+## Dec 8 the 232 contrast review samples: SVG text and a collapsed card (`freebuff/svg-contrast-160`, from #160 head `5e23e13f`)
+
+The alpha candidate's strict desktop audit reached 66/66 views with 0 findings but 232 review items, which the acceptance procedure holds as a promotion block because a person has to dispose of them. They were two detector defects, and measuring honestly showed they were standing over a third:
+
+- **231 SVG samples = one hole.** `hideText()` hid glyphs with `color: transparent` only. SVG lettering is painted by `fill`/`stroke`, so map, seating-plan and chart labels stayed painted in the "no text" frame; the frames were identical, `paintedShare` was 0, and every label was reported as *not painted* (44 distinct labels: 43 state abbreviations, the seat count, "State House"). The mask now also hides `svg text`/`tspan` fills and strokes.
+- **Ink.** With the glyphs hidden, the text fact still used the computed CSS `color`, which says nothing about SVG text. The ink is now the computed `fill` (falling back to `stroke`), with `fill-opacity` folded into the alpha; a fill that is not a solid colour (gradient/pattern) keeps the item in review, which is the only thing `t.svg` means now.
+- **Size.** An SVG label is judged at its painted size (font size × viewBox scale). The narrow Electoral College map draws 12.5-unit labels at ~8 px; the stylesheet number would have granted it the 3:1 large-text rule.
+- **Halo.** With the labels measured, 84 findings appeared (12 AA failures, worst 1.17:1, all map abbreviations). The crop attached to the 1.17:1 sample is the label as a person sees it — dark ink in a cream halo over a salmon state — and the dark pixels in the sample are the state border and the sea at the corner of the line box. A label with an opaque halo (`paint-order:stroke`, solid stroke ≥ 1 painted px) is now judged against the halo (18.09:1 / 12.86:1), reported as `basis:"halo"` with the halo hex; nothing else changes, and a dark halo under dark ink still fails. `scenarios[].contrastBasis {halo,glyph,box}` records how each view's text was measured (final run: 228 halo, 6180 glyph-pixel, 0 line-box of 7281 text facts).
+- **The last sample, a collapsed card.** `History (3 events)` sat in a card `<details>` that was itself collapsed. `inClosed()` only tested the nearest closed details, and a closed details hides its content with `content-visibility` rather than `display:none`, so the summary kept a rect and was collected while nothing of the card was painted. Every closed-details ancestor is now checked; controls use the same predicate.
+- **Evidence.** `QA/screenshots/a160-svg-contrast/` (4 captures + provenance), `docs/VISUAL-CHANGELOG.md` § Dec 8, `tools/qa/visual/fixtures` + labels: new `L15` is an unhaloed SVG label at 1.1:1 the detector must find (recall would drop without the mask fix), the clean twin carries the same label legibly and a collapsed card with dark-on-dark text that must stay silent, and `--calibrate` gains `collapsedCardSummaryNotCollected` / `openCardSummaryStillCollected`.
+- **Gates on the correction.** 66/66 views, 0 findings, 0 review (was 232); `--calibrate` PASS, precision 1, recall 1, 0 false positives, 15/15 located; full regression 1299/1299; `tools/audit-m16.js` no errors, defects or overflow; `tools/qa/probe-desktop-acceptance.js` 126/126 at 1920×1080 and 2560×1440. No game pixel, save, artwork, scanner or workflow file is touched.
+
+## Dec 8 save/load seat aliasing (`claude/save-seat-alias-fix`, from #152 head `8712d1d`)
+
+Replays of the career-progression tree found stored-state divergences after save and load (`G.USH.234.car` NE/D/135, `G.USS.33.acc` KY/R/213 family, CA/R/148). One cause for all of them:
+
+- **Cause.** `seatPlayer()` builds the higher-office seat with `{...me}`, so every object the player owns (chronicle `car`, accomplishments `acc`, `eff`, `fld`, `crew`, `dst`, `dst0`, `vr/vs/vu/sv/al/oo`, `app`, `gr`, ...) is the same array or object in the player and the seat. JSON writes that twice. `relinkSeatCareer()` restored the sharing for only six fields, so after a load `pchron()` and new laws reached `G.me` but not the seat, and the two stored copies drifted apart (visible in the next save, first seen 1 to 7 quarters after a load). Nothing a player can see was found to differ; the seat copy is read by member-keyed code.
+- **Fix.** `relinkSeatCareer()` now shares every player-owned object whose seat copy is identical, except `mem` (the seat's memory list is deliberately its own). Load-time only: no new state, `SAVE_VER` stays 11, no `rnd()`, no person created. Unequal copies in an older save are two histories and are kept untouched.
+- **Evidence.** `tests/seat-alias.test.js` (9 tests) and `tests/leadership-reload.test.js` (13: chair, ranking member, chamber leader and minority leader in each chamber, plus the office ladder state house, state senate, U.S. House, U.S. Senate, governor, president and back); mutation-checked, 6 and 8 of them fail on the old code. Full regression 1269/1269 before the leadership file was added, 22/22 for both new files after. Reload comparison (`lab/reload.js`, 10 and 8 quarters ahead, stored state compared field by field): the old build shows 9 divergences in 56 checkpoints (`G.USH.234.car`, `G.USH.169.car`, `G.USH.61.car`, `G.USS.84.acc`); the fixed build shows 0 in those 56 and 0 in 80 more across 16 other careers (every office from state house to president), 30 careers in all. Saves written by the old build (fresh and written after a reload) load with 0 changed fields and the same generator state.
+- **Audited, not changed.** The only other shared objects lost across a load are `G.ex.nom[].cands[]` = the seated nominee in `G.pool`, and `G.leg[].try.p[].cats` = a done bill's provision categories. Both are read-only after the sharing starts, so they cannot diverge.
+
+## Dec 8 U1 and U2: the command bar leaves the content plane, and the last reading samples (`freebuff/visual-u1-u2`, stacked on consolidated #152)
+
+Closes the two findings the independent review left open on the visual lane (coordination ledger #65, comment 7501056132).
+Only presentation, the visual audit and its tests changed: no simulation, storage, scanner, workflow or asset file is touched.
+
+- **U1, the real defect.** The bar was a fixed overlay, so it *painted over* content: on the Stories petition decision at
+  1920×1080 the bar's top sat at y=1009 while the decision block ran from y=724 to y=1494, and the row of outreach buttons
+  at y=959-1052 was 47 % covered at every probe point (42 % of one label at 2560). Bottom padding cannot move content that
+  is drawn over, so the shell is now a frame: `body:has(.shell)` is a 100vh column, `#bar` is `position:relative` with the
+  rail offset, and `.shell > .main` is the scroll region that ends exactly at the bar's top edge (1008.5 px at 1920,
+  1345.72 px at 2560; measured, no sub-pixel overlap). The desktop zoom (`body.style.zoom` 1.333 at 2560) is divided back
+  out of the frame height, or the frame would be 4/3 too tall and push the bar off-screen.
+- **Scroll plumbing.** The window no longer scrolls, so the four places that moved it move the column instead: `appMain()`
+  (`ui.js`, guarded because the test harness has no `querySelector`), the render snapshot/restore in `menu.js`, a finished
+  conversation returning to the top (`office.js`), and the skip link.
+- **The audit follows the same region.** `pageRoom`/`pageTo`/`pageEnd` read the column (inlined, since Playwright serialises
+  the function source), the end-of-page view scrolls it, `reach()` steps the nearest scrollable ancestor, the page's own
+  column is left out of the pane walk (it is measured by the page pass), and horizontal overflow is read from the column's
+  `scrollWidth` so a clipped body cannot hide a reflow defect. Label probes keep the 1 px inset the hit grid already had: the
+  single surviving label finding was a probe 0.07 px above the seam on a control that was 35/35 reachable.
+- **U2, measured inks.** The muted ramp was raised at the token (`--mut` `#c6d1de`→`#dbe2eb`, `--clarity-muted`
+  `#c0c7d0`→`#d5dce5`), and seven individual pairs were fixed where they were read: press mast labels 5.39-6.05→7.1-10:1,
+  the case-file kind label 5.06-5.19→9-10:1 (mixed towards white so each case keeps its hue), the decision slot price
+  6.57→7.7:1, the candidacy status 6.66→8.4:1, negative differences 5.87-6.39→7.3:1 (also `--no`), trail coverage
+  5.67→7.4:1, and the election-cycle labels that inherited `opacity:.8` from `style.css` (6.40-6.53→9.1:1). The record
+  disclosure under a case was an 11 px-tall click target and is now 25 px.
+- **Result, same command both sides** (`node tools/qa/visual-audit.js --game --views=desktop`, 11 scenarios × 6 views,
+  0 page errors, coverage complete): **186 → 9 findings**; high 4 → 0, medium 2 → 0; `occlusion.hit-test` 26 → 0,
+  `occlusion.edge-strip` 9 → 0, `occlusion.label` 3 → 0, `contrast.comfort` 137 → 0, `target.small` 11 → 9. The nine
+  left are one advisory family: the 84 × 8 focusable trust bar (`span.rb2`, `role="img"`) is measured as a small pointer
+  target although it is a focusable indicator, not a button; it stays in the report rather than being filtered.
+- **Tests.** Five new pins in `tests/sprint-visual.test.js` (frame rules, scroll plumbing, audit region, seam tolerance,
+  measured inks). Full suite **1253/1253**.
+
+## Dec 7 Freebuff desktop sprint reconciliation
+## Dec 7 scrolled coverage, reading target and scanner reconciliation (`freebuff/visual-sprint-2`, base `freebuff/visual-sprint` @ `5d38e56`)
+
+Second pass on the desktop visual lane, on top of PR #147 rather than beside it.
+
+- **Scrolled panel testing.** The desktop views only ever judged the first screenful: `collect()` skips text parked outside
+  a scrollable box, and nothing scrolled the document. The `panes` view now walks the document to 50 % and 100 % and each
+  scrollable pane to its top, middle and bottom, scoped to the pane. **100 -> 120 views, 39 scroll positions, 0 page errors.**
+  `--views=panes` runs the walk alone, and a misspelled `--scenarios` is now an error instead of an empty document that
+  claimed complete coverage.
+- **Findings.** 182 -> 52 with the new coverage; on the identical 100 views **108 -> 50**, `contrast.comfort` 63 -> 6 (
+  worst reading 5.14:1 -> 6.07:1 across all 120), `target.small` 1 -> 0, AA contrast and clipping failures 0 throughout.
+  The 44 remaining occlusion findings all name the fixed `#bar` and every one is `trapped=false` with `focus.obscured` 0:
+  verified and documented in `docs/VISUAL-CHANGELOG.md`, not hidden by a rule change.
+- **Root causes fixed.** Party-badge fills (`#35629f`/`#a8403a` -> `#2f5891`/`#963630`, 24 readings); the 2026 clarity rule
+  that painted candidacy cards with a neutral `#39434e` plate (5.19:1) now scopes itself away from `.cdc`; the muted
+  secondary ink ramp; the hero scrim under scene art; the Yea/Nay inks in voting records; the "You" link's missing 0.2 px.
+- **Collector rule after reconciliation.** #149 was written against the older `parked` rule (text not fully inside a scroll pane is neither clipped nor sampled). #148 had already replaced it: contrast is sampled only on lines fully inside the scroll pane, while clipping is still checked on every intersecting line. This tree keeps #148's rule (the stricter one: nothing that was clipped is lost) and #149's pane walk on top of it; the source test was retargeted accordingly and the browser calibration (`visual-audit.js --calibrate`, including its four scroll controls) passes.
+- **Scanner: not part of this reconciliation.** Commit `6c55c61d` (a blanket history exception for the `2e781a1342` coordination fixture)
+  is deliberately not imported: the integrated candidate (#145) already carries the stricter exception pinned to the exact added line
+  (`lineSha256`) with the verified-fixture report, and `tools/qa/data/secret-scan-allow.json` and `tools/qa/secret-scan.js` are unchanged here.
+- **Interaction.** Desktop acceptance now signs an executive order from the Executive tab (asserting the order is recorded
+  and the quoted slot is spent), opens the U.S. House from the chamber tabs, and opens and closes a member's dossier:
+  **126/126 checks** at 1920x1080 and 2560x1440, 0 console errors (was 110/110).
+- Details, matched before/after pairs and the collector note for Claude 2: `docs/VISUAL-CHANGELOG.md`.
+
+## Dec 7 desktop visual quality sprint (`freebuff/visual-sprint`, base `9660308`)
+
+Ported the visual and desktop QA changes from `5d38e565` onto `96603085`. The candidacy card keeps the combined
+candidate's eligibility messages and ballot-access actions while requiring an active campaign for the selected office
+before it shows Running. Scroll-pane calibration now checks genuine nested clipping and text revealed by scrolling.
+The sprint report includes a view of the bottom of Settings. See [the sprint notes](docs/VISUAL-SPRINT.md).
+
+## Dec 8 career progression: governor and president (lane `claude/career-progression`, base candidate `966030850394`)
+
+Research and measurements: `docs/research/career-progression.md`. Tool: `node tools/career-bench.js run --seeds=12 --q=200 --races` (48 natural careers, snapshots at 64/120/200 quarters, per-race terms).
+
+- **Confirmed defects**: age had no electoral effect and the player never aged out (median age at first presidency 75, maximum 101); the candidacy readiness checklist was cosmetic (a State House member with six years and no record won the presidency 23 quarters in); committee chairs and chamber leaders gained nothing; the QA `strategist` bot never climbed (guard bug, patch in `qa-review/patches/`).
+- **Changes** (`contest.js`, `candidacy.js`, `career.js`, `help.js`; no save change, no new randomness): a public "Age and stamina" election term and the same doubt in party primaries; a "Qualifications" primary term for governor, U.S. Senate and President taken from the readiness checklist (capped at the weakest requirement, never a lock); institutional leadership counts for recognition, standing with party leaders and fundraising; a pure Outlook line on the candidacy screen. House and State Senate primaries carry no qualifications term because it cut the owner's 40-quarter metric from 8/18 to 5/18.
+- **Result**: fastest presidency 55 quarters instead of 23, maximum age at first presidency 82 instead of 101, governor and president still reached naturally (12/48 and 9/48 by 120 quarters, 14/48 and 16/48 by 200); the owner's 40-quarter 6-career metric unchanged (2,3,3). Tests: `tests/career-progression.test.js`. Full suite 1246/1246.
+- **Open**: no player mortality or retirement; thin presidential primary field; home-state presidential poll share; QA bot guards (QA lane).
+
+## Dec 7 desktop alpha integration verification (branch `freebuff/visual-alpha-verify`, base `5bc628c`)
+
+Integration trial: staging candidate `5bc628c` (PR #145 head) plus the visual pass, built on a local branch and verified as one tree. The only conflicts were in Claude 2's audit tooling, which staging already ships in a newer form; theirs was kept unchanged and only the source changes were applied.
+
+- **Desktop acceptance** (`tools/qa/probe-desktop-acceptance.js`, real controls, 1920x1080 and 2560x1440): navigation across all 15 workspaces, drafting a bill and reading its analysis, declaring a campaign, raising money and hiring with exact charge arithmetic, and a save/reload round-trip. **90/90 checks**, no console or page errors. Evidence: `qa/screenshots/alpha-verify/`.
+- **GUI acceptance** (`tools/qa/gui/gui.js`, full mode, four widths): 5 low advisories only (tiny text, small targets); 24 coverage items; contrast is measured by the visual audit instead.
+- **Visual audit** (Claude 2's engine, 21 screens x 4 views = 84 views): 0 medium, 0 page errors; 5 high are the atlas focus bounding-box artifact, verified point by point. Fixed two low classes found here: the bar's shortened next-event line now carries a title (21 clipped-text advisories to 0) and the current tab now carries weight and an underline below the 1000 px desktop stylesheet (4 colour-only advisories to 0).
+- **Preservation**: `assets/`, portraits, scenes and `src/mapdata.js` are byte-identical to `5bc628c`; save version and storage code untouched; the save reload returned the same career at the same quarter.
+- **Checks**: `npm test` 1230/1231 (the one failure is the repository-wide historical `2e781a1342` `credential-url` fixture, absent from the candidate's own ancestry); `audit-m16` no errors, defects or overflow; visual calibration passes.
+
+## Dec 7 visual intelligence pass II (base `05aa01d`, staging `5bc628c` unchanged)
+
+Claude 2's deterministic audit is reused unchanged (imported from `origin/claude/elegant-johnson-wlx0tc`; its newer collector removed 18 partial-coverage artifacts). Two probes were added on top of it, not beside it: `tools/qa/probe-svg-labels.js` (pixel contrast for SVG text, which the collector can only mark for review) and `tools/qa/probe-visual-sweep.js` (the audit's engine over the ten workspaces it did not cover).
+
+**The 98 SVG review items are settled by measurement.** Across 21 screens × 3 views: 338 labels, 190 pass, 0 fail, 0 unmeasurable, 0 collisions, 148 excluded because another surface covers them. Four were genuine failures: white state abbreviations on the pale Republican fill of the Electoral College card read 1.88–2.2:1. The map now chooses ink per fill (`mapInk` in `src/art.js`: white or near-black, both with the existing halo), and maps drawn in a narrow card declare `sm-map`, so their labels paint at 8.2 px instead of 5.4 px (`src/ui3.css`). The 8.2 px figure is the rendered size after the 975-unit viewBox is drawn 410 px wide; the type is not removed.
+
+**Coverage went from 11 scenarios (44 views) to 21 screens (40 new views)**: Draft, Laws, Executive, Courts, Justice, Nation, Economy, Energy, Press, History. Findings in those ten workspaces fell 88 → 58; `contrast.text` 18 → 0, `clip.text` 1 → 0, `heading.duplicate` 2 → 1, and the atlas focus indicator went from 2.28:1 to a pass. Fixed there: the Courts bench repeated the masthead title, budget legend keys were coloured `■` glyphs (2.75:1 / 3.37:1) now drawn as swatches, the energy chart caption was clipped 3.2 px, and keyboard focus on a state was invisible (a `paint-order:stroke` ring behind the fill, and a rule outranked by the shell's border ink).
+
+**Open, measured:** five `focus.obscured` on the atlas — the audit's nine-point focus test samples the corners of an irregular state's bounding box, which lie outside the state (verified point by point; not a visual defect). One `heading.duplicate` on the History tiles — two statistics both read 100% and the heuristic treats short bold lines as titles. Both are proposed as rule refinements to Claude 2 in #65 rather than worked around in the UI. 10 `clip.truncated` advisories remain on the command bar at 720 px.
+
+Checks: calibration precision 1 / recall 1 / 12 of 12 localised, 21 rule tests pass; `npm test` 1228/1229 (the one failure is the recorded `2e781a1342` `credential-url` fixture); `node tools/audit-m16.js` no errors, defects or overflow. Before/after captures at 1920×1080 and 2560×1440 are in `docs/VISUAL-CHANGELOG.md`.
+
+## Dec 7 visual intelligence pass (base `a3e304c`)
+
+Measured with Claude 2's deterministic audit (`30e6d14`, `tools/qa/visual-audit.js`) against this tree as `--root`: calibration still scores precision 1, recall 1, 12/12 localised, 0 false positives; the game run covers 11 scenarios × 4 views (initial, end of page, 200 % zoom, 200 % text), 44/44 views, 0 page errors. Findings went from 192 (35 high, 16 medium) to 152 (3 high, 10 medium); every remaining high/medium is one class explained below.
+
+Fixed (each is pinned by `tests/visual-intelligence.test.js`, mutation-checked):
+- **Dossier figures met their own meters.** The 22 px value used 1.05 leading, so its 30 px glyph box reached into the 3 px gap and the gold track began directly under the ink ("4 / 4" 1.92:1, "48%" 1.55:1, 10 + 7 findings). The leading is now 1.34 in `src/ui3.css`; the number keeps its own line box and the meter sits clear.
+- **The guide `?` was pale ink over whatever card it sat in** (1.07:1 beside a badge, 2.37–3.3:1 on office cards). It is now an opaque 18 px plate with its own ink, and paper contexts get a light plate with dark ink.
+- **The rail count badge painted outside its pill** (1.07:1, five findings): 11 px ink in a 13 px pill. It is an 18 px inline-flex pill that contains its digit (`src/style.css`).
+- **The Elections banner caption sat on the bright part of the painting** (3.21–3.49:1 at 200 % zoom). The editorial-hero scrim now stays ~85 % dark under the text column and fades only after it (`src/ui3.css`); the approved art is untouched.
+- **The compact dossier name was clipped 3.6 px** at 200 % zoom (11 `clip.text` findings). The ≤760 px ellipsis now carries 1.4 leading.
+- **The bar's next-event line was ellipsized under the primary key** at 200 % zoom. The quarter already carries the year, so the visible label drops the repeated date ("Next: General election · Q4 2028") and the full wording stays in `data-t` (`src/ui.js`).
+
+Open, not fixed (measured, one class): the footer bar is fixed and 95 % opaque, so text at rest behind it is sampled against the gold key underneath — 2 press headlines and 11 clipped next-event labels, all at `high`/`medium` by measurement only: the visible glyphs end 14 px before the key (rect right 336.5, key left 350.5). The remedy belongs in the collector (clip text line boxes to their clipping ancestor and treat text under a fixed bar as below-the-fold), proposed to Claude 2 rather than patched here.
+
+Checks: `npm test` 1218/1219 (the one failure is the pre-existing history finding on `2e781a1342`, `tests/coordination-store.test.js`, already recorded in #65); `audit-m16` no errors, defects or overflow. 34 low advisories remain (comfort contrast, 16 px help targets, small metadata) and are listed in the findings document.
+
+## Dec 7 Windows alpha integration
+
+- Staging brings together targeted Claude 1 simulation fixes, Claude 2 QA and parser repairs, and Freebuff Office decisions and story briefings. Save migration and approved art stay on the existing staging lineage.
+- The QA dashboard reads all 68 audit requirements and can display a GitHub evidence snapshot with exact heads. The release collector verifies the revision and the package digest. Targeted local QA measures electoral and legislative outcomes through the existing interface.
+- Painted portraits are resolved once per render. In the matched desktop benchmark 80 portraits took 80 lookups, down from 160, with identical markup and save bytes. See the [implementation ledger](docs/MASTER-AUDIT-IMPLEMENTATION.md) for benchmarks and release gates.
+
 ## Done (Milestone 0: foundation)
 - Original game backed up in `legacy/`.
 - Split single 36 KB HTML file into `src/` modules + `style.css`; still runs offline from `index.html`.

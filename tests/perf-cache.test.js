@@ -4,7 +4,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 
 // a former state legislator of the home state who lost the seat well before this quarter
-const oldDefeated = (g, prop = {}) => g.run(`(()=>{const m=nmem(20,'D');m.amb=.9;m.hi=1;m.out={q:G.n.q-8,how:'defeated'};m.lv='SH';m.st=G.home;Object.assign(m,${JSON.stringify(prop)});pool()[m.id]=m;return m.id})()`);
+const oldDefeated = (g, prop = {}) => g.run(`(()=>{const m=nmem(20,'D');m.amb=.9;m.hi=1;m.out={q:G.n.q-8,how:'defeated'};m.lv='SH';m.st=G.home;Object.assign(m,__qaData.prop);pool()[m.id]=m;return m.id})()`, { prop });
 
 test("the comeback index holds a quarter's list while the pool grows, and drops anyone seated again", () => {
   const g = newGame("OH", "D", 21);

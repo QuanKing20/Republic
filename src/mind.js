@@ -72,6 +72,7 @@ function mdRival(a){const ba=mdBest(a);if(!ba)return null;let best=null;
 // how goals shape a deal between a sponsor and a colleague they are courting: [value, reason]. Ambitious members trade with people who can help their climb (a senior colleague of
 // their party who already holds a higher or equal rung is worth cultivating); two people after the same office, in the same party and state, are rivals and give each other nothing.
 function mdTie(c,sp){if(!c||!sp||c.P||sp.P)return[0,""];
+ {const lg=mdLedger(c,sp.id);if(Math.abs(lg)>.15)return[+(lg*.35).toFixed(2),lg<0?`a grudge (${mdLedgerWhy(c,sp.id)})`:`goodwill (${mdLedgerWhy(c,sp.id)})`]}
  const bc=mdBest(c),bs=mdBest(sp);
  if(bc&&bs&&bc.k==bs.k&&c.p==sp.p&&(c.st||G.home)==(sp.st||G.home))return[-.18,"rivals for the same office"];
  if((c.amb||0)>.55&&c.p==sp.p&&(sp.yrs||0)>(c.yrs||0)+3&&(sp.loy||0)>.4)return[.14,"courting a senior colleague"];
@@ -100,3 +101,58 @@ function mdSucceed(m,ch){const k=MDCH[ch];if(!k||!m||m.P||(m.st&&m.st!=G.home&&(
  for(const[lc,L]of low)for(const c of L){if(c.P||c===m||contested(c)||c.p!=p||(c.yrs||0)<2||c.sc||(c.amb||0)<=.3||!eligible(c,k))continue;
   const r=mdUtil(c,k,{open:true,inc:0}),tie=app?mdTie(app,c)[0]+(c.fac&&c.fac==app.fac?.1:0)+((c.loy||0)-.5)*.2:0,u=r.u+tie;if(u>.45&&(!best||u>best.u))best={w:c,u,from:{ch:lc},T:r.T,app}}
  if(!best)return null;best.how=app?`appointed by Governor ${app.nm} (${app.p})`:`chosen to fill the vacancy`;return best}
+
+// ---- NPC political memory (docs/research/npc-politics.md): who kept faith and who broke it, remembered by the person wronged.
+// m.gr = {otherId:[weight -1..1, quarter, reason]}; weight fades linearly over MDGR quarters, so an old betrayal stops mattering unless it is repeated.
+// Read by V() (the "grudge" term), mdTie (courting a colleague) and the caucus leadership vote; written where the wrong happens (favBroken, favPaid, feuds, leadership fights).
+const MDGR=20;
+function mdLedger(a,id){const e=a&&a.gr&&a.gr[id];if(!e)return 0;const age=G.n.q-e[1];return age>=MDGR?0:+(e[0]*(1-Math.max(0,age)/MDGR)).toFixed(3)}
+const mdLedgerWhy=(a,id)=>{const e=a&&a.gr&&a.gr[id];return e?e[2]:""};
+function mdMark(a,b,w,why){if(!a||!b||a.P||b.P||a===b||a.id==null||b.id==null)return;a.gr=a.gr||{};
+ a.gr[b.id]=[cl(+(mdLedger(a,b.id)+w).toFixed(3),-1,1),G.n.q,why];
+ const ks=Object.keys(a.gr);if(ks.length>8){let w0=null,k0=null;for(const k of ks){const v=Math.abs(mdLedger(a,k));if(w0==null||v<w0){w0=v;k0=k}}delete a.gr[k0]}}
+// ---- caucus leadership politics. The majority leader (Speaker, Majority Leader) holds the floor and committee assignments, and the caucus can replace them.
+// A leader's standing is a sum of named terms (pure); an ambitious member with a grievance challenges when the leader looks weak; the caucus votes by ideology, faction, grudges and the leader's standing.
+// Deterministic (hn only). The player's own chamber keeps its interactive "lead" story (office.js); the player is never the leader or challenger here.
+const MDLQ=16;
+function mdLeadStanding(c){const ld=G.ld&&G.ld[c],L=ld&&who(ld.lead);if(!L||L.P)return null;const M=members(c).filter(m=>m.p==ld.maj&&!m.P&&m.id!=L.id);if(M.length<4)return null;
+ const T=[["Control of the floor and the committees",.45]],ids=M.map(m=>m.ideo).sort((a,b)=>a-b),med=ids[Math.floor(ids.length/2)]||0;
+ if(ld.s0!=null){const all=members(c).length||1,sh=members(c).filter(m=>m.p==ld.maj).length/all,d=cl((sh-ld.s0)*8,-.7,.5);if(Math.abs(d)>.05)T.push([d>0?"The caucus has grown on their watch":"The caucus has lost seats on their watch",+d.toFixed(2)])}
+ if(L.sc)T.push(["A scandal around the leader",-.6]);
+ const age=mdAge(L);if(age>74)T.push(["Age: colleagues look to the next generation",+cl(-(age-74)*.06,-.5,0).toFixed(2)]);
+ const dist=Math.abs(L.ideo-med);if(dist>.15)T.push(["Far from the center of their own caucus",+cl(-dist*1.0,-.7,0).toFixed(2)]);
+ if(ld.q0!=null){const yrs=(G.n.q-ld.q0)/4;if(yrs<2)T.push(["A new leader is given time",.25]);else if(yrs>8)T.push(["A long tenure breeds challengers",+cl(-(yrs-8)*.04,-.4,0).toFixed(2)])}
+ let gs=0,n=0;for(const m of M){const g=mdLedger(m,L.id);if(g){gs+=g;n++}}if(n){const g=cl(gs/M.length*4,-.8,.5);if(Math.abs(g)>.04)T.push([g<0?"Colleagues remember how the leader treated them":"Colleagues owe the leader",+g.toFixed(2)])}
+ if(L.wb)T.push(["Promises the leader broke",+cl(-.12*L.wb,-.4,0).toFixed(2)]);
+ const s=+T.reduce((x,t)=>x+t[1],0).toFixed(2);return{L,M,med,T,s,ld}}
+function mdChallengerFor(st){const L=st.L;let best=null;
+ for(const m of st.M){if((m.amb||0)<.55||(m.yrs||0)<2||m.sc)continue;
+  const g=mdLedger(m,L.id),T=[["Ambition",+((m.amb||0)*.9).toFixed(2)]];if(m.fd==L.id)T.push(["A feud with the leader",.35]);if(g<0)T.push(["A grievance against the leader",+(-g*.6).toFixed(2)]);if(m.fac&&m.fac!=L.fac)T.push(["Leads a rival wing",.15]);
+  const u=+T.reduce((x,t)=>x+t[1],0).toFixed(2);if(!best||u>best.u||(u==best.u&&m.id<best.m.id))best={m,u,T}}
+ return best}
+function mdLeadVote(st,ch){const L=st.L;let y=0,n=0;const sup=[];
+ for(const m of st.M){if(m.id==ch.id)continue;
+  const v=(Math.abs(m.ideo-L.ideo)-Math.abs(m.ideo-ch.ideo))*1.0+(m.fac&&m.fac==ch.fac&&m.fac!=L.fac?.25:m.fac&&m.fac==L.fac&&m.fac!=ch.fac?-.25:0)+(mdLedger(m,ch.id)-mdLedger(m,L.id))*.6-(st.s-.4)*.6-.15+((m.loy||0)-.5)*-.2+(hn(m.id,G.n.q+L.id)-.5)*.2;
+  if(v>0){y++;if(sup.length<12)sup.push(m)}else n++}
+ return{y:y+1,n:n+1,sup}}
+function mdLeadTick(){if(!G.ld||G.n.q<8)return;G.ldh=G.ldh||[];
+ for(const c of CHALL){if(c==pch())continue;const ld=G.ld[c];if(!ld||(ld.cq!=null&&G.n.q-ld.cq<MDLQ))continue;const st=mdLeadStanding(c);if(!st)continue;
+  const ch=mdChallengerFor(st);if(!ch||ch.u-st.s<1.15||hn(st.L.id+ch.m.id,G.n.q)>.35)continue;
+  const r=mdLeadVote(st,ch.m),win=r.y>r.n,L=st.L,X=ch.m;ld.cq=G.n.q;
+  const why=st.T.filter(t=>t[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,2).map(t=>t[0].toLowerCase()).join(" and ")||"ambition";
+  G.ldh.push({q:G.n.q,c,l:L.id,ch:X.id,y:r.y,n:r.n,w:win?X.id:L.id,why});if(G.ldh.length>30)G.ldh.shift();
+  mdMark(L,X,-.7,"challenged them for the leadership");mdMark(X,L,-.6,win?"was ousted by them":"beat their challenge");
+  for(const m of r.sup)mdMark(L,m,win?-.1:-.3,"voted to replace them");
+  if(win){G.lov=G.lov||{};G.lov[c]=X.id;organize(c);chron(X,`Elected ${LEADN[c]||"leader"} of the ${CHN[c]} caucus`);chron(L,`Ousted as ${LEADN[c]||"leader"}`)}
+  else chron(X,`Lost a challenge to ${L.nm}`);
+  buzz("lead",`${nm2(X)} ${win?"ousts "+nm2(L)+" as":"fails to unseat "+nm2(L)+" as"} ${LEADN[c]||"leader"} of the ${CHN[c]}, ${Math.max(r.y,r.n)}–${Math.min(r.y,r.n)}. The cause: ${why}.`,[X.id,L.id]);
+  news(`${X.nm} ${win?"ousts "+L.nm:"fails to unseat "+L.nm}`,`The ${CHN[c]} ${ld.maj=="D"?"Democratic":"Republican"} caucus voted ${Math.max(r.y,r.n)}–${Math.min(r.y,r.n)} ${win?"to replace the leader":"to keep the leader"}. Colleagues pointed to ${why}.`);
+  if(typeof alog=="function")alog("lead",`${X.nm} ${win?"ousts "+L.nm+" as":"fails to unseat "+L.nm+" as"} ${LEADN[c]||"leader"} of the ${CHN[c]}`,{w:2,ids:[X.id,L.id]})}}
+
+// who has made enemies: a map id -> number of colleagues holding a real grudge (ledger below -.3) against them. Pure. Opponents with scores to settle feed investigations
+// (sim.js weights the quarterly ethics probe by this), so a scandal can follow a broken promise or a lost leadership fight instead of arriving from nowhere.
+function mdEnemies(){const o={};for(const c of CHALL)for(const m of members(c)){if(m.P||!m.gr)continue;for(const k in m.gr)if(mdLedger(m,k)<-.3)o[k]=(o[k]||0)+1}return o}
+
+// the dossier line "Remembers": the strongest living grudges and debts of gratitude this person holds toward colleagues (pure; names escaped)
+function mdRemembers(m){const L=Object.keys(m.gr||{}).map(k=>({w:mdLedger(m,k),p:who(+k),why:mdLedgerWhy(m,k)})).filter(x=>x.p&&Math.abs(x.w)>.1).sort((a,b)=>Math.abs(b.w)-Math.abs(a.w)).slice(0,3);
+ return L.length?`<small class="command-kicker">Remembers</small>${L.map(x=>`<p style="margin:2px 0">${x.w<0?"Holds a grudge against":"Is grateful to"} ${esc(x.p.nm)}: ${esc(x.why)}.</p>`).join("")}`:""}
