@@ -87,17 +87,19 @@ function scenarios() {
     { id: "archive-roundtrip", action: async page => {
       const trace = await startCitizen(page);
       await page.getByRole("button", { name: "Save and load", exact: true }).press("Enter");
-      const slot = page.locator(".slotc").filter({ hasText: "Slot 1" });
+      const drawer = page.getByRole("dialog", { name: "Game menu" });
       const before = sha256(await page.evaluate(() => saveText()));
-      await slot.getByRole("button", { name: "Save here" }).click();
-      const load = slot.getByRole("button", { name: "Load", exact: true });
-      await page.waitForFunction(() => [...document.querySelectorAll(".slotc")].some(row => row.textContent.includes("Slot 1") &&
-        [...row.querySelectorAll("button")].some(button => button.textContent === "Load" && !button.disabled)));
-      await load.click();
-      await page.getByRole("button", { name: "Load that save without saving", exact: true }).click();
+      await drawer.getByLabel("Career save slot").selectOption("1");
+      await drawer.getByRole("button", { name: "Save", exact: true }).click();
+      await drawer.getByLabel("Career save slot").selectOption("1");
+      await drawer.getByRole("button", { name: "Load", exact: true }).click();
       await page.locator('main[data-screen="Office"]').waitFor();
       const after = sha256(await page.evaluate(() => saveText()));
       if (after !== before) throw Error("Manual archive round-trip changed the career");
+      if (await drawer.isVisible()) await drawer.getByRole("button", { name: "Close", exact: true }).click();
+      await page.getByRole("button", { name: "Main menu", exact: true }).click();
+      await menu(page, /^Load career/);
+      await page.locator(".slotc").filter({ hasText: "Slot 1" }).getByRole("button", { name: "Load", exact: true }).waitFor();
       return [...trace, { action: "save-and-load-manual-slot", status: "verified", before, after }];
     } },
     { id: "setup", action: async page => { await title(page); await menu(page, /^New career/); await page.locator(".wz").waitFor(); } },
@@ -156,7 +158,20 @@ async function capture(page, facts, s, dir, name, trace, screenshot) {
       return { target: cabinet === e ? "cabinet" : "court-hero", color: c.color, background: c.backgroundColor, border: c.borderColor,
         backgroundImage: c.backgroundImage.startsWith("url(") ? "image" : c.backgroundImage };
     });
-    return { screen: document.querySelector("main[data-screen]")?.dataset.screen || null, game,
+    const active = document.querySelector(".rail nav [aria-current=page]");
+    const screen = document.querySelector("main[data-screen]")?.dataset.screen || null;
+    const roleMetric = game ? (pwJob() ? "appr" : "nid") : null;
+    const value = roleMetric ? document.querySelector('[data-metric="' + roleMetric + '"] .dossier-value')?.textContent : null;
+    const archive = document.querySelector(".mn .menu-pane");
+    const contracts = screen && game ? [
+      { check: "route-active", expected: screen, actual: /tab='([^']+)'/.exec(active?.getAttribute("onclick") || "")?.[1] || null },
+      { check: "status-role-metric", expected: (roleMetric === "nid" ? Math.round(pwNid()) : appr()) + "%", actual: value },
+      { check: "schedule-slots", expected: G.cap + " / " + slotMax(), actual: document.querySelector('[data-metric=slots] .dossier-value')?.textContent || null },
+    ] : [];
+    if (archive?.querySelector(".slotc") && !game) contracts.push({
+      check: "empty-archive-slots", expected: 4, actual: archive.querySelectorAll(".slotc.empty").length,
+    });
+    return { screen, game, contracts,
       surfaces, registered: typeof TABS !== "undefined" ? TABS.map(t => t[0]) : [], elements, scroll: [scrollX, scrollY] };
   });
   if (s.screen && snapshot.screen !== s.screen) throw Error("Desktop screen did not match the atlas entry");
@@ -175,7 +190,8 @@ async function capture(page, facts, s, dir, name, trace, screenshot) {
   fs.mkdirSync(path.join(dir, "evidence"), { recursive: true });
   const file = path.join(dir, relative);
   fs.writeFileSync(file, JSON.stringify(evidence));
-  return { file: relative, sha256: hashFile(file), screenshotSha256: hashFile(path.join(dir, screenshot)), source: s.source,
+  return { file: relative, sha256: hashFile(file), contracts: snapshot.contracts.map(row => ({ ...row, passed: row.expected === row.actual })),
+    surfaces: snapshot.surfaces, screenshotSha256: hashFile(path.join(dir, screenshot)), source: s.source,
     assets: assets.size, undecoded: snapshot.elements.filter(row => row.asset && !row.asset.decoded).length };
 }
 

@@ -195,6 +195,18 @@ const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w:
 async function panePass(page, s, v, base, dir) {
   const list = await page.evaluate(COL.panes, 4), findings = [], review = [], bases = { halo: 0, glyph: 0, box: 0 };
   let texts = 0, controls = 0, first = null, scrolls = 0;
+  const design = arg("design") ? require("./visual/design-evidence") : null;
+  const designSamples = [];
+  async function capturePane(view, ctx) {
+    if (!design) return "screens/" + s.id + "-panes.png";
+    const name = s.id + "-" + ctx.state.label + "-" + scrolls;
+    const screenshot = "screens/" + name + ".png";
+    fs.writeFileSync(path.join(dir, screenshot), view.buf0);
+    const trace = [{ action: "scroll", selector: ctx.state.pane || null, fraction: ctx.state.at }];
+    const evidence = await design.capture(page, view.facts, s, dir, name, trace, screenshot);
+    designSamples.push({ state: ctx.state, screenshot, evidence });
+    return screenshot;
+  }
   const countBasis = m => { if (m) for (const k of ["halo", "glyph", "box"]) bases[k] += m[k] || 0; };
   // the document first: the desktop views only ever judged the first screenful, so everything below it went unmeasured
   const room = await page.evaluate(COL.pageRoom);
@@ -205,7 +217,7 @@ async function panePass(page, s, v, base, dir) {
     const view = await auditView(page, ctx, { noTrial: true, noControls: true });
     texts += view.facts.texts.length; controls += view.facts.controls.length; scrolls++; countBasis(view.measured);
     const all = [...view.findings, ...view.review];
-    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    attachEvidence(all, view, dir, await capturePane(view, ctx));
     for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
     findings.push(...view.findings); review.push(...view.review);
     if (!first) first = view.buf0;
@@ -219,7 +231,7 @@ async function panePass(page, s, v, base, dir) {
     const view = await auditView(page, ctx, { scope: p.sel, noTrial: true, noControls: true });
     texts += view.facts.texts.length; controls += view.facts.controls.length; countBasis(view.measured);
     const all = [...view.findings, ...view.review];
-    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    attachEvidence(all, view, dir, await capturePane(view, ctx));
     for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
     findings.push(...view.findings); review.push(...view.review);
     if (!first) first = view.buf0;
@@ -227,7 +239,7 @@ async function panePass(page, s, v, base, dir) {
   await page.evaluate(COL.paneReset);
   const shotName = `screens/${s.id}-panes.png`;
   if (first) { fs.mkdirSync(path.join(dir, "screens"), { recursive: true }); fs.writeFileSync(path.join(dir, shotName), first); }
-  return { findings, review, texts, controls, scrolls, pageRoom: room, contrastBasis: bases, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
+  return { findings, review, texts, controls, scrolls, pageRoom: room, contrastBasis: bases, designSamples, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
 }
 const DESIGN_VIEWS = [...DESKTOP_VIEWS.filter(v => !v.text), { label: "windowed", w: 1200, h: 760 },
   ...VIEWS.filter(v => v.zoom || v.text)];
@@ -273,7 +285,7 @@ async function game() {
       if (v.panes) {
         const pv = await panePass(page, s, v, ctx, OUT);
         findings.push(...pv.findings); review.push(...pv.review);
-        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, contrastBasis: pv.contrastBasis, panes: pv.panes });
+        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, contrastBasis: pv.contrastBasis, panes: pv.panes, ...(design ? { samples: pv.designSamples } : {}) });
         await page.close(); continue;
       }
       const view = await auditView(page, ctx, { critical: s.critical || null, noTrial: !!design });
@@ -293,9 +305,15 @@ async function game() {
   if (design) doc.design = {
     package: pkg, runStarted: new Date(runStarted).toISOString(), elapsedMs: Date.now() - runStarted,
     browserVersion: b.version(), playwrightVersion: require("playwright/package.json").version,
-    osRelease: require("node:os").release(), scenarioInventory: requested.map(x => ({ id: x.id, source: x.source })),
+    osRelease: require("node:os").release(),
+    auditSha256: design.sha256(["visual-audit.js", "visual/design-evidence.js", "visual/core.js", "visual/collect.js", "visual/scenarios.js", "visual/scenarios-career.js"]
+      .map(file => design.hashFile(path.join(__dirname, file))).join("")),
+    scenarioInventory: requested.map(x => ({ id: x.id, source: x.source })),
     deferred: requested.filter(s => !list.includes(s)).map(s => s.id),
     performed: list.map(s => s.id), views: VIEWS.map(v => v.label), scope: only.length ? "targeted" : "periodic",
+    semanticContractCases: viewsRun.flatMap(row => row.evidence?.contracts ?? []).length,
+    semanticContractFailures: viewsRun.flatMap(row => (row.evidence?.contracts ?? []).filter(c => !c.passed)
+      .map(contract => ({ scenario: row.scenario, view: row.view, ...contract }))),
   };
   write(doc);
 }
@@ -316,7 +334,7 @@ function write(doc) {
     if (doc.coverage.errors.length) console.log("  errors: " + doc.coverage.errors.slice(0, 5).join(" | "));
     console.log("written " + path.relative(ROOT, OUT));
   }
-  const acc = VIS.acceptance(doc); process.exitCode = acc.pass ? 0 : 1;
+  const acc = VIS.acceptance(doc); process.exitCode = acc.pass && !doc.design?.semanticContractFailures.length ? 0 : 1;
 }
 // ---------------------------------------------------------------------------------------------------------------- model answer handling (no model is called here)
 function pack() { const doc = JSON.parse(fs.readFileSync(arg("pack"), "utf8")), p = VIS.buildPack(doc); const o = path.join(path.dirname(arg("pack")), "inspection-pack.json"); fs.writeFileSync(o, JSON.stringify(p, null, 1) + "\n"); console.log(`${p.count} candidates → ${o}`); }
@@ -330,7 +348,13 @@ async function recheck() {
   const rows = old.findings.map(f => ({ id: f.id, check: f.check, selector: f.selector, holds: !still.has(f.id) })); console.log(JSON.stringify({ revisionBefore: old.revision, revisionNow: head(), root: GAME, fixed: rows.filter(r => r.holds).length, stillOpen: rows.filter(r => !r.holds).length, rows: rows.slice(0, 50) }, null, 1)); void prev;
 }
 (async () => {
-  if (arg("design-holdout")) {
+  if (arg("design-retest")) {
+    const paths = String(arg("design-retest")).split(",");
+    if (paths.length !== 2 || !arg("finding")) throw Error("Supply --design-retest=BEFORE,AFTER and --finding=ID");
+    const result = require("./visual/design-retest").compare(paths[0], paths[1], arg("finding"));
+    console.log(JSON.stringify(result, null, 2));
+    process.exitCode = result.status === "remeasured-clear" ? 0 : 1;
+  } else if (arg("design-holdout")) {
     if (!arg("out")) throw Error("Supply --out for held-out evidence");
     const b = await launch();
     try {

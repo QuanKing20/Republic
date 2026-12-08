@@ -6,7 +6,6 @@ fail-closed: one missed negative or flagged original blocks neural certification
 import argparse, hashlib, importlib.util, io, json, os, subprocess, sys, time
 from pathlib import Path
 from PIL import Image, ImageEnhance, ImageFilter
-import cairosvg
 import numpy as np
 
 MODEL='facebook/dinov2-small'
@@ -51,6 +50,7 @@ def main(root):
     start=time.perf_counter();out=root/'qa-report/visual-style';out.mkdir(parents=True,exist_ok=True)
     report={'mode':'neural-reference-screening','model':MODEL,'modelRevision':REVISION,'minimumPromotionMargin':MIN_MARGIN,'status':'blocked','referenceHashes':REFERENCE,'validation':[],'candidates':[],'repairQueue':[],'limitations':['DINOv2 is a general visual encoder, not an aesthetic expert; features can encode content as well as style.','Four painted environments and generated legacy variants are a narrow benchmark, not independent generalization evidence.','Leave-one-environment-family-out excludes all variants of a tested original.','The 0.025 buffer was selected after the first benchmark exposed a near tie; seeds 97 and 113 are newly generated holdout variants.','Pinned reference weights and images, no paid inference or external image upload.']}
     try:
+        import cairosvg
         import torch
         from transformers import AutoImageProcessor, AutoModel
         from huggingface_hub import hf_hub_download
