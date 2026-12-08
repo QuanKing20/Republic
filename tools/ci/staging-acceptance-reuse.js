@@ -7,8 +7,8 @@ const { readZip, entryData } = require("../qa/package-acceptance");
 const REPO = "QuanKing20/Republic";
 const { isDeepStrictEqual } = require("node:util");
 const STAGING = "chatgpt/next-acceptance-validation";
+const SHADOW_PR_BRANCH = "codex/staging-acceptance-reuse-proof";
 const SHADOW_BRANCHES = new Set([
-  "codex/staging-acceptance-reuse-proof",
   "codex/staging-acceptance-reuse-shadow-one",
   "codex/staging-acceptance-reuse-shadow-two",
 ]);
@@ -62,14 +62,23 @@ function compareInputs(cwd, source, target) {
 }
 
 function validateRun(run, id, source, shadow) {
+  const pull = shadow && run.event === "pull_request" && run.head_branch === SHADOW_PR_BRANCH &&
+    run.pull_requests?.find(pr => pr.number === 165);
+  const repositoryId = run.repository?.id;
+  const correctRef = pull
+    ? pull.base?.ref === STAGING && pull.base.repo?.id === repositoryId &&
+      pull.head?.ref === SHADOW_PR_BRANCH && pull.head.repo?.id === repositoryId &&
+      pull.head.sha === run.head_sha && SHA.test(pull.base.sha) && SHA.test(pull.head.sha)
+    : run.event === "push" && (shadow ? SHADOW_BRANCHES.has(run.head_branch) : run.head_branch === STAGING) &&
+      run.head_sha === source;
   if (run.id !== id || run.repository?.full_name !== REPO || run.head_repository?.full_name !== REPO ||
-      !Number.isSafeInteger(run.repository.id) || run.repository.id < 1 || run.head_repository.id !== run.repository.id ||
-      run.workflow_id !== WORKFLOW_ID || run.event !== "push" || run.path !== WORKFLOW ||
-      (shadow ? !SHADOW_BRANCHES.has(run.head_branch) : run.head_branch !== STAGING) ||
-      run.head_sha !== source || run.status !== "completed" || run.conclusion !== "success" ||
+      !Number.isSafeInteger(repositoryId) || repositoryId < 1 || run.head_repository.id !== repositoryId ||
+      run.workflow_id !== WORKFLOW_ID || run.path !== WORKFLOW || !correctRef ||
+      run.status !== "completed" || run.conclusion !== "success" ||
       !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) {
     throw Error("Expected a successful bounded staging run on the exact source commit");
   }
+  return pull;
 }
 
 function validateJobs(jobs, run) {
@@ -259,11 +268,18 @@ function hostedEvidence(revision, tree, runId, request, now, shadow = false) {
   const runPath = "actions/runs/" + runId;
   const json = endpoint => JSON.parse(request(endpoint).toString("utf8"));
   const run = json(runPath);
-  validateRun(run, Number(runId), revision, shadow);
+  const pull = validateRun(run, Number(runId), revision, shadow);
+  if (pull) {
+    const merge = json("git/commits/" + revision);
+    if (merge.sha !== revision || merge.tree?.sha !== tree ||
+        !isDeepStrictEqual(merge.parents?.map(parent => parent.sha), [pull.base.sha, pull.head.sha])) {
+      throw Error("Shadow PR evidence must match the GitHub merge tree and exact ordered parents");
+    }
+  }
   validateJobs(json(runPath + "/attempts/" + run.run_attempt + "/jobs?per_page=100").jobs, run);
   const artifacts = json(runPath + "/artifacts?per_page=100").artifacts;
   const artifact = validateArtifact(artifacts, run, now);
-  const { environment, assemblyEnvironment, ...provenance } = verifyArchive(artifactBytes(artifact, request), run, tree);
+  const { environment, assemblyEnvironment, ...provenance } = verifyArchive(artifactBytes(artifact, request), { ...run, head_sha: revision }, tree);
   const identity = { commit: revision, tree, run: String(run.id), attempt: String(run.run_attempt) };
   if (environment) authenticateEnvironment(environment, assemblyEnvironment, identity, run, artifacts, request, now);
   const latest = json(runPath);

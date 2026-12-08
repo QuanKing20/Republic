@@ -3,7 +3,6 @@ on:
   push:
     branches:
       - chatgpt/next-acceptance-validation
-      - codex/staging-acceptance-reuse-proof
       - codex/staging-acceptance-reuse-shadow-one
       - codex/staging-acceptance-reuse-shadow-two
 permissions:
