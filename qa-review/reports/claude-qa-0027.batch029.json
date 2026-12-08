@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0027",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "029",
+ "decisions": [
+  {
+   "key": "f58a627b86f5ec316535746fb5db4394cb7894c61effcd2f51b4dbd635787785",
+   "body": "22d0732d5c06c3ce713dfbea5a6df074fcf2f2fa426cb521095993e409f6194c",
+   "contextBlobs": [
+    "e6d4a535352cce402716e7c602d2e6dd228a5f41"
+   ],
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "fixed",
+   "evidence": "() => { const g = newGame(); for (const off of [0, 1, 2, 3, 4, 5, -1])… - smoke test with no assertion: it fails only if tick or render throws. Now also asserts the quarter count and that the office codes stay real.",
+   "nextAction": "None: repaired in this branch."
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "packet": "claude-qa-0271",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "002",
+ "decisions": [
+  {
+   "key": "1a5283295192546301b2527f30772adafaeb159837e1aaf8b32aa11be7ce741e",
+   "blob": "cefab8f6a70bf64ffdef1709491613f172fdafb2",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob cefab8f6a7 present, 254322 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/ui/help/search-1440.png (first added e93c208 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "7da6f7d26b615bfe4a0ffdcb45c616bad74ac2d1946d7f19e06adf1bf447b8f2",
+   "blob": "acd9298fccfa02d86217de4eec6e001bdab03545",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob acd9298fcc present, 74635 bytes, SHA-256 and 420x860 header match the ledger. qa/screenshots/ui/help/search-420.png (first added e93c208 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "89f9fe95cd2125339e39599fa855c1156682402bce42a982e3b58596d66f7f39",
+   "blob": "adc6af9ba19d6cafdc0515be312fa89f40328501",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob adc6af9ba1 present, 347184 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/ui/help/topic-1440.png (first added e93c208 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "689b5a7189cdc68591b8882249d6d41f10b1476a9535ed5b78c19cab5772e979",
+   "blob": "e52c9039e6a6c0b2c3a1d9c0f0b0c7f7a017ebb6",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob e52c9039e6 present, 99546 bytes, SHA-256 and 420x860 header match the ledger. qa/screenshots/ui/help/topic-420.png (first added e93c208 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "4e5dc58c76a1f500752716f6ea3b1387b676cedd10dc471c72a07b85ec9147a8",
+   "blob": "634876e3ecd5f02161b0b5a488469c43453ed26d",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 634876e3ec present, 292688 bytes, SHA-256 and 1280x720 header match the ledger. qa/screenshots/ui/menu/main-1280.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "e1d3834b9e0a935ae8615255b1738b65983abafce413c72bc8f522e08a37de10",
+   "blob": "fa2133c5f35746622edcc82ee27af354001ec6c9",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob fa2133c5f3 present, 333071 bytes, SHA-256 and 1600x900 header match the ledger. qa/screenshots/ui/menu/main-1600.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "b430e1885e079d0a690dc03c6f7e1ed63f461028271f4e2f9ee91db95292ef4f",
+   "blob": "b48f22f88bfbabe81f9d3c2468a204c2b4bf6b76",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob b48f22f88b present, 157960 bytes, SHA-256 and 390x800 header match the ledger. qa/screenshots/ui/menu/main-390.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "941d13ff0bd2d1c490b85fdfbe302ae7d10a0ed3e7c195300e93e514e2feaac1",
+   "blob": "41713043753f22f0617452c5b18273ddc9e13b0d",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 4171304375 present, 399009 bytes, SHA-256 and 1280x720 header match the ledger. qa/screenshots/ui/menu/new-1280.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "770c8a35425602c26d595581bef09e4cfdcd93142708f1c90e5133b6af46d050",
+   "blob": "5892015a70efe94aa2499d4eb54824399f747167",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 5892015a70 present, 438355 bytes, SHA-256 and 1600x900 header match the ledger. qa/screenshots/ui/menu/new-1600.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "312e32f36ab25a3d640d24f57ba6f2c652f6d16e9cd1f64b19545fbfb304027f",
+   "blob": "f1c5ba97da88d96d6a278a4809441522ed0bdcf6",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob f1c5ba97da present, 128616 bytes, SHA-256 and 390x800 header match the ledger. qa/screenshots/ui/menu/new-390.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "ece532fe2159cfa40c0a64d0eebd20bb347e501b9fd46b0d3bd4ca90ffe9ee3f",
+   "blob": "ca2b8d07e294c31a596841b0f6e88e9c2553eb6d",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob ca2b8d07e2 present, 371435 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/ui/odd/va-after-2027.png (first added 730fea4 2026-12-04; still tracked; named by a tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "0b45ac9c91645ff3ed73c6408879ee80262d5df0280047d4e586dfd577835570",
+   "blob": "f59283bce8c03f26ac65ab62f58e81d4632d7982",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob f59283bce8 present, 993198 bytes, SHA-256 and 1440x3113 header match the ledger. qa/screenshots/ui/odd/va-declare.png (first added 730fea4 2026-12-04; still tracked; named by a tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "d6d90182890d6837d97dd23240de7803c9866d5d402063317aff3bc5b9e56a10",
+   "blob": "2a671acc4b695c4e80d36a84acd8a5d27d17f9a6",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 2a671acc4b present, 595276 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/ui/odd/va-elections.png (first added 730fea4 2026-12-04; still tracked; named by a tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "9c0b20a668a608ce5b910929454680048004d20b15f2599d67b0f4ed79c52921",
+   "blob": "182a818d144e795b3b0b8e9ae0d82790d7cd7b62",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 182a818d14 present, 593818 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/ui/odd/va-governor.png (first added 730fea4 2026-12-04; still tracked; named by a tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "d2c5908a55598c429c85e6ef754c40d7bc40f0f6e202d7366649cf9761a9cba3",
+   "blob": "e8b648cf9f84f299a7e516317dc10b5ac2c564cc",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob e8b648cf9f present, 1032633 bytes, SHA-256 and 1440x3354 header match the ledger. qa/screenshots/ui/odd/va-sit-out.png (first added 730fea4 2026-12-04; still tracked; named by a tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "803993c5d945cfa582cd881d715096ff8a01d7b1e20e828b8e92d5f846bd694a",
+   "blob": "9a8fd3dc83c4519dcb4a78fc24c37541331c3ebb",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 9a8fd3dc83 present, 1963120 bytes, SHA-256 and 1500x1320 header match the ledger. qa/screenshots/ui/portraits-painted.png (first added 79f98a7 2026-12-04; still tracked; named by a tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "18ba5b0a00e260ff3a430eedf982f940e46cc1c09f0e20e2b66ce64981843589",
+   "blob": "325bee69216c6a235623a141e3abfade8b6da3c7",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 325bee6921 present, 586957 bytes, SHA-256 and 1280x900 header match the ledger. qa/working-relationships.png (first added 95c7e90 2026-12-05; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "abeb967915f2590fc62fe0f14d5f37143469f5bc1344f04181a0fd7aaaf6e101",
+   "blob": "044ddd57c73bbdb71534601f0384aeac2630f169",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 044ddd57c7 present, 537560 bytes, SHA-256 and 1440x1608 header match the ledger. qa/screenshots/m16/audit/1440-Chamber.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "3150a786e56c6f19e389fb03f77cc92429c28a680d59760a8bdb1606d8f5cfb6",
+   "blob": "b8cf42c26c4ccb62d3918c5adde50db268096b1a",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob b8cf42c26c present, 554890 bytes, SHA-256 and 1440x1394 header match the ledger. qa/screenshots/m16/audit/1440-Courts.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "3b77c4b0cab51dd3b5b86ec5af1225c7070c6c6449ad82401cdb2d12d46e2d13",
+   "blob": "0f20b85ae784e8ca72fadf82b4f94ad7e6457a9f",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 0f20b85ae7 present, 419447 bytes, SHA-256 and 1440x982 header match the ledger. qa/screenshots/m16/audit/1440-Drafting.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "5e372083e72fc05bad39c174eaa49fbc3ed21d4572838b63c6bac461c6877613",
+   "blob": "324a97f8541e810b29a7ae5e9a4e0397b14d58b0",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 324a97f854 present, 490372 bytes, SHA-256 and 1440x1487 header match the ledger. qa/screenshots/m16/audit/1440-Economy.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "ee4af737630bdc5be275dda7b0c4621c77a816f798838ee891a825bf74db8455",
+   "blob": "89dbb94de1dec92994f357fad3402b248b130371",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 89dbb94de1 present, 671519 bytes, SHA-256 and 1440x1671 header match the ledger. qa/screenshots/m16/audit/1440-Elections.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "7ad888105aa1baa61287812ff799c5fddbdee8b9af6b38bf48acd57bdf56955d",
+   "blob": "701f43141e0c6a0a1ee0694059511f5b8d0a8b3d",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 701f43141e present, 647139 bytes, SHA-256 and 1440x1650 header match the ledger. qa/screenshots/m16/audit/1440-Energy.png (first added 2caaff8 2026-12-04; still tracked; named by a tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "fc4c3c823af391f7c8b8a997bfcf32774a976d53ebd0a9593516d5fbd02678e3",
+   "blob": "a245c3b2f3b5e439693801fc9102daad1f116604",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob a245c3b2f3 present, 661437 bytes, SHA-256 and 1440x1304 header match the ledger. qa/screenshots/m16/audit/1440-Executive.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "7f2891d2ae42ccf94b0f80add87545ba687263c889ce4a2ac5c3cb7892f54954",
+   "blob": "648efac8923e28e8d569473f648fbe4c7915e2d9",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 648efac892 present, 487497 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/m16/audit/1440-History.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "ccaa0914d2338c6fd4e986dc3489a86683a8da6100712bfba5043ddfca87a2dc",
+   "blob": "c54c2c3670d27c52da545680eb80448c1c5d9a73",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob c54c2c3670 present, 647964 bytes, SHA-256 and 1440x1986 header match the ledger. qa/screenshots/m16/audit/1440-Justice.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "c2821b2a242193881403cbe432c8288c2ebaf659233a70d0c9b3862849f87775",
+   "blob": "a851f8f1fcfe10d96989dd0a8833369eb795133d",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob a851f8f1fc present, 388102 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/m16/audit/1440-Laws.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "a5477f1a68bed49a741815dbc4339810a4a35e7f76dda592ddf0586d210b10c0",
+   "blob": "1db59c6f788c9dd89721ff1ad4f6f75f3a184edd",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 1db59c6f78 present, 568958 bytes, SHA-256 and 1440x1365 header match the ledger. qa/screenshots/m16/audit/1440-Nation.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "d587a1df53583ec3960fc865f6877476b523ead72d483013a664ec71d9a4464b",
+   "blob": "1fc12bce73ab7bd1b3a46e6ad636140af3dbaa9f",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 1fc12bce73 present, 651104 bytes, SHA-256 and 1440x1827 header match the ledger. qa/screenshots/m16/audit/1440-Office.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "de635459a75f454aa8389281081700a463fe0cf484713ba690dd09e61e749bfb",
+   "blob": "dc8fab736985de56e179fbfaec948dc013eb4bb1",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob dc8fab7369 present, 1087210 bytes, SHA-256 and 1440x2527 header match the ledger. qa/screenshots/m16/audit/1440-People.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "bedf4b25edbffadd0907d39aa31aad7c6b2887cad826d26a841302ab2737471c",
+   "blob": "533ec1f2704fb9cacbc75cb32deb5f81acd8a844",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 533ec1f270 present, 362598 bytes, SHA-256 and 1440x912 header match the ledger. qa/screenshots/m16/audit/1440-Press.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "2114734c0e96b521bd2ee6e43f26995eaba1f7e31a20ce0658036de9145495ce",
+   "blob": "7857b8fb0bb1bf853c6e2b2ede9c332ba7506587",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 7857b8fb0b present, 300476 bytes, SHA-256 and 1440x900 header match the ledger. qa/screenshots/m16/audit/1440-Republic_Handbook_the_full_guide_the_H_key_opens_help_for_the_current_screen_.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "ecc2dd7fadbb217725e510746f4ed6eb185d2050d539f4db3a4c84dfe8aed59b",
+   "blob": "8dbff49ff84ba32b480d1703b00f8fab83c15830",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 8dbff49ff8 present, 433324 bytes, SHA-256 and 1440x1052 header match the ledger. qa/screenshots/m16/audit/1440-Stories.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "6dbfbc69f6e87da96b701086052ec38c8a63ce1193f053bdf123d0d49afc74b7",
+   "blob": "092bd9c607b077bc4d879c9380ef7386bfafb0b0",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 092bd9c607 present, 298462 bytes, SHA-256 and 420x2448 header match the ledger. qa/screenshots/m16/audit/420-Chamber.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "632654348ffec6c2ee6577963967241e89e0c8f49502af2695071462b988bf2c",
+   "blob": "32c7901127d1227c2feade31731ecf948a56ea70",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 32c7901127 present, 410660 bytes, SHA-256 and 420x3310 header match the ledger. qa/screenshots/m16/audit/420-Courts.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "e236ff2ffb4c673586e3078c5a3a7ddda88c8f7f19d1812111dbbb91aaf03f6a",
+   "blob": "cad9a7b9b23ae11e75486b42dd5eb22c21592ad5",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob cad9a7b9b2 present, 263308 bytes, SHA-256 and 420x1897 header match the ledger. qa/screenshots/m16/audit/420-Drafting.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "3a14a7739945804faffbb7888e61b49d0209bef1df88b346b3aaa4ea089100ed",
+   "blob": "e8ce9c41a27978be52303eda93ff54c2f61cc5df",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob e8ce9c41a2 present, 317550 bytes, SHA-256 and 420x2420 header match the ledger. qa/screenshots/m16/audit/420-Economy.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "f621e9ed236696cccc3bb4fcd0f200929af5623003956b4a7266dac07f2a1ae0",
+   "blob": "46cdcd96bd758effc76cc1bada339131a1c21312",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 46cdcd96bd present, 441820 bytes, SHA-256 and 420x3363 header match the ledger. qa/screenshots/m16/audit/420-Elections.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "ef83664b9e7f5e1d39e3b5ab5f4445b741149b49cea00f23db5122ca7dd42a4c",
+   "blob": "fb4318797ceff3b8b54463b1d3590cc28f8aceca",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob fb4318797c present, 437010 bytes, SHA-256 and 420x2991 header match the ledger. qa/screenshots/m16/audit/420-Energy.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "3b294197a58d447af053dab7e8b02704c00e3e1587a4e5f8d0a041a753bf4af8",
+   "blob": "a6ef3c489226b3c08a5bced6223bf8b847304797",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob a6ef3c4892 present, 411038 bytes, SHA-256 and 420x3451 header match the ledger. qa/screenshots/m16/audit/420-Executive.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "ef59226ef545ff901724f9347a725bbf2743278c537c940f7a24d2448b5388b3",
+   "blob": "34edaef268763c1ee94d0fc9e19e9e8d2aac8a34",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 34edaef268 present, 200268 bytes, SHA-256 and 420x1444 header match the ledger. qa/screenshots/m16/audit/420-History.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "7a340e73a316fccf351a68a8a72960d3f67da5ba4cb530495cac09b04963c952",
+   "blob": "0bf580e78fedf2481c9bb6e2cc4c62f009c181e4",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 0bf580e78f present, 454836 bytes, SHA-256 and 420x3458 header match the ledger. qa/screenshots/m16/audit/420-Justice.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "9bd3f97052ae7662c1a81123879e1c8818aff932f12b41da87b8cb1d8d7bf7d3",
+   "blob": "a2c4da2e00c8f78b196e6c66532b2f2801e09577",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob a2c4da2e00 present, 163294 bytes, SHA-256 and 420x860 header match the ledger. qa/screenshots/m16/audit/420-Laws.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "253ef3f4d0ca2f7bc7e64de7c28a3159c3333e670f4d10b00d47dbad439973ca",
+   "blob": "47e069ae40c3779c99d78a54ce33fcdb8489bfef",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 47e069ae40 present, 306290 bytes, SHA-256 and 420x2192 header match the ledger. qa/screenshots/m16/audit/420-Nation.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "529c8d9f28e967e74a2a06f14f369fd4574bcc51348343188c145fefed8ef5ba",
+   "blob": "b7008b22a94d564db8553221c4d3d7217e5c0239",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob b7008b22a9 present, 466432 bytes, SHA-256 and 420x3667 header match the ledger. qa/screenshots/m16/audit/420-Office.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "6338cc32785192bbd5175df63d6181c9a53eca3a40daaca68c8fd257b94f8acd",
+   "blob": "fd14e250200a3de19a1ca3b8cc73080805e1af37",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob fd14e25020 present, 835710 bytes, SHA-256 and 420x5944 header match the ledger. qa/screenshots/m16/audit/420-People.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "f61ce6c6e637e2cf8eeadb011af29717183ba5c59b684fa72c2da8dad90f39ce",
+   "blob": "23c777d91d737e2761e6e487ec82689457afdaf1",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 23c777d91d present, 249791 bytes, SHA-256 and 420x2603 header match the ledger. qa/screenshots/m16/audit/420-Press.png (first added 2caaff8 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  },
+  {
+   "key": "9d3e4c7e97e59bf71e8249924c91845643eca0bc2ef0a3ede2b0a006226e98ca",
+   "blob": "4ab19b9160023e2eb1e80fc0ee25e3e07f17c0bf",
+   "scope": "provenance",
+   "disposition": "historical-hold",
+   "evidence": "Provenance only, no visual review: blob 4ab19b9160 present, 154441 bytes, SHA-256 and 420x1444 header match the ledger. qa/screenshots/m16/audit/420-Republic_Handbook_the_full_guide_the_H_key_opens_help_for_the_current_screen_.png (first added 0c06a50 2026-12-04; still tracked; not named by any tracked text file). Historical interface capture from QA, not shipped artwork; kept, not deleted."
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "packet": "claude-qa-0203",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "5a494be038eaaa05ae4f582329510de7ebc7a7f191e3b7fb03ee13f785b885a8",
+   "body": "afca0699eab76ba48620761d025ebfea69950b44b4428ae527bcdaee8da8b0d0",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "defect",
+   "evidence": "the default stamp named the game and QA hashes but not the Node version, so a result produced by another Node was reused. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
+   "nextAction": "No further action; keep the regression tests in the suite.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "9ce2c93a64be44d55b7413b385da56c238a275bd5f8afe5de4c8c77e85116853",
+   "body": "76e11640d57727d4f3b76e400f80275beff2151ee9f93bd8404caed7410d9749",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "defect",
+   "evidence": "sha1 of JSON.stringify(job) truncated to 16 hex: key order changed the key and 64 bits invited collisions. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
+   "nextAction": "No further action; keep the regression tests in the suite.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "9676436b0de1d6cd5cfb005dd0d11c103fd23ced495ef5842564a88a00b87c54",
+   "body": "75ac6a35cb022a74c43d81d233eef8e4e1d76f1a5a81eb0500cd673eb81ae9f5",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(job) { return path.join(this.dir, this.key(job) + \".json\"); }: removes only .json/.tmp files from its own directory (the current temp names still end in .tmp), counts stored successes, or maps get over a job list; no path from outside the directory. Read in full in both versions."
+  },
+  {
+   "key": "ccb6602b363cf3df21082f0f39dbd5caf1f597f836a375d5b979ebd9b2a25f5a",
+   "body": "1da5c3c8178d30d819b39ddab35cd6ab538f62917d0fbe15c0376a10f9ab9f72",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "defect",
+   "evidence": "trusted the file name alone (a result copied under another job's name was returned) and accepted any truthy ok. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
+   "nextAction": "No further action; keep the regression tests in the suite.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "2c7fc4d20b73b8533d07f035153ed02084930e7ddc9b9c78b9e4778dc5b1d52f",
+   "body": "4c70849ff95466d3740d9d5567570d6ae1836bdc41710d89b3324b68e8f4dd8b",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "defect",
+   "evidence": "wrote one fixed .tmp name per job, so two concurrent runs could clobber each other's partial file. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
+   "nextAction": "No further action; keep the regression tests in the suite.",
+   "status": "fixed",
+   "severity": "low"
+  },
+  {
+   "key": "488b8baeb1889d09d9d2b6efe40202582bf051ae3a9cb1fa0fe3d593751825b0",
+   "body": "0e97a82885268dedc63520bfb896398f4357c60f7cc9b93c2617443ea07e10e6",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() { for (const f of fs.readdirSync(this.dir)) if (/\\.(json|tmp)$/.test(f)) { try { fs.unlinkSync(path.join(th…: removes only .json/.tmp files from its own directory (the current temp names still end in .tmp), counts stored successes, or maps get over a job list; no path from outside the directory. Read in full in both versions."
+  },
+  {
+   "key": "61dc82436f3fc12e18bed7068ef9377ff74daa17b344c366a8695a6e3d8b7cdb",
+   "body": "8e5e5a17000f404afe577da7f037e853a45aa88173076b3d740510f20a25a332",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "j => this.get(j): removes only .json/.tmp files from its own directory (the current temp names still end in .tmp), counts stored successes, or maps get over a job list; no path from outside the directory. Read in full in both versions."
+  },
+  {
+   "key": "b6bcae9ff7f121376f9c4f879200b2edc9f9556ab2c7f3a383f1c0a899887c1a",
+   "body": "81dedf52b857fe9647d8fbecd6dc3a914abc04a0f7a884ab7180f31021158121",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(jobs) { return jobs.filter(j => this.get(j)).length; }: removes only .json/.tmp files from its own directory (the current temp names still end in .tmp), counts stored successes, or maps get over a job list; no path from outside the directory. Read in full in both versions."
+  },
+  {
+   "key": "17979d6aa30277748c2cfac15dd5089c566a408630ebcd677461feda660b148c",
+   "body": "f3c06477fdc79b54a30d2a0bea8f6cb56d966fa9a721cb156a9e20fd76814a42",
+   "contextBlobs": [
+    "82e3d28e9125f3394f14ab30fc6eb7fb8caea1d0"
+   ],
+   "disposition": "defect",
+   "evidence": "wrote the run manifest non-atomically. Fixed earlier in this branch (canonical JSON, 128-bit sha256 key, job equality check on read, unique wx temp names, Node version in the stamp); tests/qa-provenance-scope.test.js has four job-cache tests.",
+   "nextAction": "No further action; keep the regression tests in the suite.",
+   "status": "fixed",
+   "severity": "low"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "packet": "claude-qa-0186",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "005",
+ "decisions": [
+  {
+   "key": "3b4ff054488a99ab2d7f52bb647bc6c5374eead9cbf8b147ad11e2a57cdd8639",
+   "body": "228d0070b86d3e837f0b90fb74cd69929133cde9b0cea3972f75601f319df08d",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "improvement",
+   "evidence": "`r=>r.pass` is the callback of the `every` above: it was the only thing standing between an empty rating list and a pass. Fixed by the length assertion.",
+   "nextAction": "Merge with the visual-style-gate.js change.",
+   "status": "fixed",
+   "severity": "high"
+  },
+  {
+   "key": "ccbe5f22f902aed68b2c274f213cd0ccad9cbe2f3f3a058fe6e2f87cef8124a2",
+   "body": "f08e4f9eb265ad5670ce27ab25ab26814e46470064a4f986e11ee078636d7bca",
+   "contextBlobs": [
+    "433d0d20e2ce51bb3e69e72ed4a06e8d027b3f96"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e=>{console.error(e);process.exitCode=1}: small projection used by the gate (schema property builder, range check, absolute difference, base64, reason text, filter, or the repair-queue record). Read in full."
+  }
+ ]
+}

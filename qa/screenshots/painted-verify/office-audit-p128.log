@@ -1,0 +1,17 @@
+citizen    {"dialog":1,"navigated":5,"state-change":1,"ui-change":1} disabled 0 advance {"before":4,"after":5,"advanced":true}
+organizer  {"dialog":1,"navigated":6,"state-change":3,"ui-change":1} disabled 0 advance {"before":6,"after":7,"advanced":true}
+legislator {"dialog":4,"navigated":6,"state-change":6,"ui-change":1} disabled 1 advance {"before":5,"after":6,"advanced":true}
+senator    {"dialog":4,"navigated":5,"state-change":7,"ui-change":1} disabled 1 advance {"before":7,"after":8,"advanced":true}
+governor   {"dialog":4,"state-change":10,"navigated":7,"ui-change":1} disabled 1 advance {"before":9,"after":10,"advanced":true}
+president  {"dialog":4,"state-change":7,"navigated":7,"ui-change":1} disabled 1 advance {"before":13,"after":14,"advanced":true}
+former     {"dialog":1,"navigated":5,"ui-change":1} disabled 0 advance {"before":15,"after":16,"advanced":true}
+
+NO-OP (0):
+
+BROKEN (0):
+
+DISABLED WITHOUT REASON (0):
+KEYBOARD CHECKS: 70, FAILED: 0
+
+DIALOGS: []
+exit 0

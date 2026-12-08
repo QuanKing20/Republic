@@ -17,7 +17,8 @@ const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { c
 // `node --test` runs files in parallel processes (cores - 1; a 4-core hosted runner runs 3), so a shard takes about max(its biggest file, its work / PAR)
 const PAR = +process.env.TEST_PAR || Math.max(1, require("node:os").availableParallelism ? Math.min(3, require("node:os").availableParallelism() - 1) : 3);
 const listFiles = (dir = TESTS) => fs.readdirSync(dir).filter(f => /\.test\.js$/.test(f)).sort();
-const readTimes = (f = TIMES) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return { _meta: {}, files: {} }; } };
+// a missing file is a first run and is quiet; a file that exists but cannot be read must be said aloud, or every file silently becomes a size estimate and the shards lose their balance
+const readTimes = (f = TIMES) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { if (fs.existsSync(f)) console.error(`warning: ${f} could not be read (${String(e.message).split("\n")[0]}); every test file is estimated from its size`); return { _meta: {}, files: {} }; } };
 
 /** estimated seconds for each file: recorded when known, else bytes x median seconds-per-byte of the recorded files (never zero) */
 function costs(files, times, dir = TESTS) {
@@ -69,4 +70,4 @@ if (cmd === "files") {
   const times = readTimes(); times.files = times.files || {}; for (const [f, s] of Object.entries(per)) times.files[f] = +s.toFixed(1); times._meta = { ...times._meta, measured: new Date().toISOString().slice(0, 10), how: "ingest of GitHub Actions shard logs (hosted runner, summed per-test durations)" };
   fs.writeFileSync(TIMES, JSON.stringify(times, null, 1) + "\n"); console.log(`${tot} top-level tests, ${un} not matched to a file, ${Object.keys(per).length} files recorded`);
 } else { console.error("commands: files | plan | verify | measure | ingest"); process.exit(2); }
-module.exports = { plan, pack, costs, listFiles };
+module.exports = { plan, pack, costs, listFiles, readTimes };

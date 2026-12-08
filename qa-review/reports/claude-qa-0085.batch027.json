@@ -1,0 +1,25 @@
+{
+ "packet": "claude-qa-0085",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "027",
+ "decisions": [
+  {
+   "key": "23ee4537c34c46b3d9a202cb4baf4bed83c4afb13c00a9d131e1f9110c16356b",
+   "body": "565079d03cad862ad3c0a7cbf7d950b4211c5014a406807e83c2bd1a199c7ec3",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const o = raw({ off: -1, cit: true, cap: 2, fo: true, camp: {… - recommendations map onto observer controls, skipping covered and stale ones; the binding pledge is never suggested."
+  },
+  {
+   "key": "7cb2f809f54121dac1fb4728da3a2c03691104832c87ee525f0563a48eb295d0",
+   "body": "689d277ce4091da2f4a971a768ab86cb37cbe9589b300374550ef8e5abff5e8b",
+   "contextBlobs": [
+    "1a9fe20e7fa845322e222f3bd63bad19d275599d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id === 1 || x.id === 4 || x.id === 5 - predicate in the suggestion check (controls that must never be suggested)."
+  }
+ ]
+}

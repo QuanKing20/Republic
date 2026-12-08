@@ -1,0 +1,356 @@
+{
+ "packet": "claude-qa-0230",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "007",
+ "decisions": [
+  {
+   "key": "2adc5df7b16e228ce51583d6ce80f5c41b86fd2f3095d090ebc014bd5d3772b0",
+   "body": "1040fe995a45909a82156bc355a3c3f31c25fc9961e3e5ea55a8c0bedc1009c5",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => { const m = a.match(/^--([^=]+)=?(.*)$/); return m ? [m[1], m[2]… - command-line parser: --key=value or a bare flag becomes true; no validation, which is acceptable for a developer tool that reads only known keys. (inside the main driver)"
+  },
+  {
+   "key": "972d067cbd7229f01796cf67edcdf5bfd6ffddc158102dc693a1d04d1b9d11ff",
+   "body": "3c514a20a736b77f19b408ed1c6c4b756ac0401a4a2afbf022629f2a6a047031",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const browser = await chromium.launch({ headless: true }… - CONTROLLED setup: seats the player in the U.S. House to reach federal play; the report labels the run 'CONTROLLED' so it is never read as natural progress. (inside the main driver)"
+  },
+  {
+   "key": "1dbb981ce825199d621a824447caaee38f2380f34c5f99cb6ed90b58d0ab6016",
+   "body": "fadab4c9fe88189d06f15edd324d0ae1ade382cc2cd1cb2682d379b4432e7e64",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => report.errors.push(String(e.message).slice(0, 200)) - page error / console error listener: appends the first 200 characters to report.errors, so no browser error is silent. (inside the main driver)"
+  },
+  {
+   "key": "6a43d26c1319678157a1905f68249419ffe22022e96490e29eda27506d325d51",
+   "body": "18dcdc5dd361a4b7f447ae4fc6c86cfbb77e27e6322437a54aa7b6df93bf62b0",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => { if (m.type() === \"error\") report.errors.push(m.text().slice(0,… - page error / console error listener: appends the first 200 characters to report.errors, so no browser error is silent. (inside the main driver)"
+  },
+  {
+   "key": "c46b167437495e3f6f1818dc148ca01b426ce577a8158999898c72090d59870b",
+   "body": "1fefe470cb1c8e8736e53f3a8d52a4e136b1bd2e9620397e553bf81741c49cb0",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async n => { await page.screenshot({ path: path.join(OUT, n + \".png\")… - Writes one PNG named by the caller into the per-run screenshot folder. No game state touched."
+  },
+  {
+   "key": "ee20c9ebccf01a7e6354ad85d106cea338137f03b6e4dc1a0f0bf56c062036df",
+   "body": "c2a1a780d563cb34f554fff3585379ce5bfa93cc9bb4ae907c3fd268609e14b6",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async (label, fn) => { try { const r = await fn(); if (r !== false) {… - Wrapper for every driver action: runs the closure; a closure that returns false is recorded as 'unavailable', a throw (usually a Playwright actionability timeout after 4 s) as a failure with the first line of the message; success is recorded in actions. Never throws, so the career continues, and every miss is in the report."
+  },
+  {
+   "key": "089a3bc6977e1fb3d0a806433f73ed4e51cd65cac903086ed9e465981d92aba7",
+   "body": "2452dc3d0d457f4e42f0c5699268194cbecdb723fce4ec6410df27b0c250d0ff",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(label, sel) => act(label, async () => { const l = page.locator(sel).f… - act() around a click on the first matching element, only when it exists, is visible and enabled; otherwise 'unavailable'. A real Playwright click, so scrolling, stability and hit-target checks apply."
+  },
+  {
+   "key": "9d76aedfde1f2bb15deb448c2bf01c52f0f854301dc10e83383cad7d2af946d6",
+   "body": "a6e7dae81d50a2500beeb595fc213b6051becd774cefc62397bae95ff3ab8f29",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const l = page.locator(sel).first(); if (!(await l.count… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside click)"
+  },
+  {
+   "key": "20b4c0066ed40d314a7cd02942868a71c9aa996fd64bbf356c5bfb14d4b1d78b",
+   "body": "642b37c52f5238e65386477f9ad91803ebc662bb0d744d0d65e9fe9cb6089bf8",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(label, name, root = page) => act(label, async () => { const l = root.… - Same as click() but by accessible button name (substring match) inside an optional root. Real click."
+  },
+  {
+   "key": "796dcd492c20ea409126450e7cec11384436e2b45f628f5794ce561d13ca0978",
+   "body": "18494e84b6e63d80aff432a33c8cb4a88bf87c99ee6e1fc7a5be8c3b53906494",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const l = root.getByRole(\"button\", { name, exact: false… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside btn)"
+  },
+  {
+   "key": "54d5c002a1e496c6edc996439b597d8e2da2630ec723653bb77663c0f9b52894",
+   "body": "ef0da074d5f1ba04426a14727cee2ca84a08c4a645feecca2961e5589c742f8b",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async name => { await overlays(); await click(\"navigate \" + name, `.ra… - Closes overlays, then clicks the rail button for a tab; the destination is verified by later reads, not here."
+  },
+  {
+   "key": "0c03a8b148cbf8711fff3515f6f58604d6689e9d144c200dc66bdd33351ef86f",
+   "body": "4160b5994072e17850c904166f145c58c422bc3fb905159bfbc7fdbdb4785fed",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, cap: G.ca… - the page-side body of state(); read-only (see state). (inside state)"
+  },
+  {
+   "key": "24a9807710631cbddc2f31110e08bb771ab447891c90d2bc9cd505777b4dcce3",
+   "body": "d02a98d3ef2d2c4b5d50d75972f6bd05bae9a0deac1846e3d5ddb9c61745aa3d",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => page.evaluate(() => ({ q: G.n.q, off: G.off, office: OFFN(), cas… - One page-side read of the career (office, money, slots, race, live bills, inbox count, filing and ballot access, polls). Read-only; the two readings that can throw (`ballot`, `sh`) are caught and the poll error text is kept in `shErr`, so it is not silent."
+  },
+  {
+   "key": "32496da186c3810a69dc18e5dc593c6ce5c0f0b9407fbdd18a1c41e901eec5e6",
+   "body": "2fb2ef44da0452e36d97d57c1bc8b304114e83d4d3a9d64d2191b29911718c06",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { return !!balRoute(\"seat\").ok } catch (e) { return false… - ballot access read; an exception means 'not met' (false), which keeps the driver from declaring early. (inside state)"
+  },
+  {
+   "key": "455a8581d37adb3b956e2105e11d704abbee4c70add40c50943539413c9a3d3f",
+   "body": "0b8bfd8adbbb125f63681e5f1e34e395b7acb29a748ea63477b7bd9b0fb27215",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => ({ id: b.id, t: b.t, st: b.st, att: +(b.att || 0).toFixed(2), hn:… - projection of fields (read-only) (inside state)"
+  },
+  {
+   "key": "7035f29f4e04c395596b3765b2376a9501f51198c6d23365aa781db88e598233",
+   "body": "34292d8fbf3e2ca64faf7ecd5c1393f50031b5c07a887f4efaaf8b9a8ed9f76e",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.sp.id == 0 && !b.req && b.st != \"dead\" && b.st != \"law\" - projection of fields (read-only) (inside state)"
+  },
+  {
+   "key": "9e81eaaeb18058742b1f1978b61153feb0473fff1f85611631cbe69d7057df9c",
+   "body": "820d72dd21d3e7e43c1260a7f2a7b433b28b9bc0cc193fbb6e3ad7b6a3b064eb",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.id - predicate or selector on one value (inside state)"
+  },
+  {
+   "key": "d58d6b822ddcb1e52d58795dd4032a7f15667f64a4b42af3e578c8d52bbbcd46",
+   "body": "dd5564bf248d2128b808fc54f09024b3a4db7b6ac490eb73c1df89977e9a70e9",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => i.k != \"sx\" - projection of fields (read-only) (inside state)"
+  },
+  {
+   "key": "e385751ad793be174d1742e73b4b10ae19efd2b2e01b9d2d03b51e1b75d90099",
+   "body": "48d69b491d229e07914287072dc34ee5ded42c30e55fc315818eefa4b1709789",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { pollOf(G.camp); return null } catch (e) { return String(… - keeps the poll model's exception text (first 80 characters) in the report as shErr. (inside state)"
+  },
+  {
+   "key": "fa3753e6f21e87b144788a0b58a6245fcbe807d9e01bded1e162354a74c43af0",
+   "body": "2fa1cdea821997d9b0da12bce4f44fcc47060275b1071393dc1f6306eee23920",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { return G.camp && !G.camp.dead ? Math.round(pollOf(G.camp… - poll share, null when the poll model throws (the error is reported by shErr beside it). (inside state)"
+  },
+  {
+   "key": "fe4895a46ca6c66832b380a4c4beaa489ebf4b7ba32dd33e491a3357adf1c0c1",
+   "body": "b7780fc62f7c8c382a39ac4bfd6bc6d31444a80be2099f1abc5210bcaf342d54",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.pend - predicate or selector on one value (inside state)"
+  },
+  {
+   "key": "91b26fec063758966ddff66ac20a71851e2cb4f04a07c44a561b680d43a29b86",
+   "body": "e1ea64e3969bb7fa298b52a96337a29e9993748e8d447b463acec743bc840c67",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function overlays() { for (let i = 0; i < 10; i++) { if (await p… - Dismisses whatever blocks the page (election night, main menu, drawers, scrims, meeting rooms) up to 10 times, using the controls a player would use; Escape is used only when no panel is open to avoid opening the game menu. The `.mm` branch swallows a failed click with .catch, so an unclickable menu button is not reported (minor, left as is)."
+  },
+  {
+   "key": "f67346d222f8e20f7533c8f852dc6816d2cfc644ef75e30082efca8a89da9bcd",
+   "body": "d7c45694086281b3f969040685b2b65bc38e8a9bdf5083e22351bd49971d9c59",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { } - no-op. (inside overlays)"
+  },
+  {
+   "key": "1937acf69832517a1ae47d9ce902005363eeec146ecfd7e53551da40aad892f1",
+   "body": "27e5a499be14abadc7f6e5150cb935c3cd9b3c27aaa666d05c1b270a52df8705",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function decisions() { await overlays(); await nav(\"Office\"); fo… - Answers up to two inbox cards with an affirmative option that does not promise what the player cannot deliver (a fixed allow-list of labels), then story decisions (one in office, three out of office, chosen by action id). Real clicks. The allow-list is a heuristic and is documented as one."
+  },
+  {
+   "key": "5eb9483f497e203346c87373bb0e834cc1600bfc4246adc77dbcac9dfa5d1b12",
+   "body": "004661494638772a095d640798bb37bc53f50d51b4c2970cb2b678a7b2588c33",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(t, k) => [t.trim(), k] - projection of fields (read-only) (inside decisions)"
+  },
+  {
+   "key": "d8ce2dc94bb13b926dc10ca79377ef3bb392d2df7fca8e1a53db2a1de3151805",
+   "body": "65574929e762b520d0826e232f696628477015d0e4e11f3b8f385e4e8c4a3b4f",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([t]) => /^(Endorse them|Promise your vote|Agree if they back|Announce… - predicate or matcher on one value (pure) (inside decisions)"
+  },
+  {
+   "key": "72ced28edc0d5ff4aab06cf2391e20e59c1fde2e3501200f571848b174b2b321",
+   "body": "44a142de53b4ea47829bbdaffd83925228afb1c007f7f30af763dd6f899434fa",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await card.locator(\"button\").nth(pick[1]).click(); retur… - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside decisions)"
+  },
+  {
+   "key": "8d0e60120193c1962e14970f954222dbdfc5dd89c257664fc2e14a921191ac0d",
+   "body": "440798cccf2d64f6fba208fa0fcd0d599ab9f2a830f25cd0d5022cda8d738c57",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => t.trim() - projection of fields (read-only) (inside decisions)"
+  },
+  {
+   "key": "26f7ccb75066dcec4cc7f99ca293e84f7e12fb278e305af0f92fb4c75052b023",
+   "body": "44ec9be82809d3c826ccc6ee67dda58a5a6e18ce05c2b3c31fe9af336f4896e0",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "n => { const m = /sxDo\\(\\s*\\d+\\s*,\\s*'([^']+)'\\s*\\)/.exec(n.getAttribu… - projection of fields (pure, read-only) (inside decisions)"
+  },
+  {
+   "key": "c3b289e806e5215b80ec2964795b5a89caa920f6f3a21affcd3149bafc6ccfa7",
+   "body": "782f7484dce9c852468dc1139778c244253626d7cbf6edf245082d2cd299d9ce",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "ns => ns.map(n => { const m = /sxDo\\(\\s*\\d+\\s*,\\s*'([^']+)'\\s*\\)/.exec… - projection of fields (read-only) (inside decisions)"
+  },
+  {
+   "key": "400dbd3273c95544340e0001097e9fb2c7caf83a8b67f27e34fad9b89505fb50",
+   "body": "3835cfad6bed514c32fbf42e3fa8583c6f0b9c993d4f0e4428b13f82929af893",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x === p || x.startsWith(p) - predicate or selector on one value (inside decisions)"
+  },
+  {
+   "key": "2f34aadb449a7af4aa318dfa2d012bee28d95367db10938fea111cb3eb528b3e",
+   "body": "df9257b1bb022fd9d4b38dd500d8482b259557d10ee268f527f1231bb4d73fe7",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => !/\\(1 slot\\)/i.test(t) - predicate or selector on one value (inside decisions)"
+  },
+  {
+   "key": "9bf9a25c12d0237a0e54692732a34b44a3ecf407820ef75bac2f03a2ba4aca28",
+   "body": "8fe3b0aa93d8a71af8b518ab2b2dd8032bd6c4a194b59e1ff836669b4c7ff973",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await opts.nth(idx).click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside decisions)"
+  },
+  {
+   "key": "c13ea90be8754ae0298b34a2f72814504e31443f56d5bd0bd7bb9dff7470efa6",
+   "body": "20999d3e1069d37c20b9bec8b3567d174a5126d8ded0705cf7afc72824bcaa95",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function base() { const s = await state(); if (s.off >= 0) retur… - Out of office: hires program leaders and raises money until a race is affordable; stops when slots or money allow. Real clicks only."
+  },
+  {
+   "key": "ce243afb8975a8566e05e6f90c142ddd62623c03503a7f64ae3aa736458eae7e",
+   "body": "4b77cb9f719daf159a9cac73356b9b31a20bcad2f44a4cffca4fe0697b5c2ea2",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { await hire.click(); return true; } - closure passed to act(): performs one real Playwright click, check or fill (actionability waits apply) and reports success. (inside base)"
+  }
+ ]
+}

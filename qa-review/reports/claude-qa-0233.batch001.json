@@ -1,0 +1,46 @@
+{
+ "packet": "claude-qa-0233",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "6a1227b551a3e57dc7fad354799c010f3e7580f558917d03af309f65114e3bea",
+   "body": "65ef656b6d4c24df328fc4b1d4bc575300c5547bca541a0fdc26470fab5c0aee",
+   "contextBlobs": [
+    "e71776bc72249bdf876c99b7cc0fb4af28ef47ca"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => crypto.createHash(\"sha1\").update(s).digest(\"hex\").slice(0, 12): hash/format helper for determinism findings (sha1 prefix, finding constructor, first-difference excerpt with bounded context). Pure. It has zero calls in the V8 coverage of the 892-test npm test run: reached only when a finding is produced. Read in full, no defect."
+  },
+  {
+   "key": "bee1691b187579caa75c9644d8b09b4dc11a5af2f658a76b4543f581df924534",
+   "body": "51a04cf0a3d9472c936709016dad6538e067ca85f5e4f5b423d5cb18058d5f7e",
+   "contextBlobs": [
+    "e71776bc72249bdf876c99b7cc0fb4af28ef47ca"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(check, sev, title, expect, actual, spec, src, fix) => ({ check, key: check + \":\" + (spec.id || \"\"), system: \"saves\", se…: hash/format helper for determinism findings (sha1 prefix, finding constructor, first-difference excerpt with bounded context). Pure. It has zero calls in the V8 coverage of the 892-test npm test run: reached only when a finding is produced. Read in full, no defect."
+  },
+  {
+   "key": "1b8a437bb4ce96b94dddb5a97e528887cc8af68474be64688423b2306fab4ab8",
+   "body": "8d348dad7bfac8958ba84a98cf893106b0d69c1d8ea6237740c3ef9ed8ce4d8b",
+   "contextBlobs": [
+    "e71776bc72249bdf876c99b7cc0fb4af28ef47ca"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => { let i = 0; const n = Math.min(a.length, b.length); while (i < n && a[i] === b[i]) i++; return `...${a.slice(…: hash/format helper for determinism findings (sha1 prefix, finding constructor, first-difference excerpt with bounded context). Pure. It has zero calls in the V8 coverage of the 892-test npm test run: reached only when a finding is produced. Read in full, no defect."
+  },
+  {
+   "key": "32ebaeb11ed507680859b5e3eb748f605d35d0523d7ba4e9ef96a6a79b145dfc",
+   "body": "b914255b510d82af5d34a8a44befc0a8d4ff71c2278fc0493d4421512826dd69",
+   "contextBlobs": [
+    "e71776bc72249bdf876c99b7cc0fb4af28ef47ca"
+   ],
+   "disposition": "defect",
+   "evidence": "`migrations` (save version 10, 9, 8, 7 checks) was never executed by any test, and when a version's \"strip\" step threw, `catch (e) { continue; }` silently skipped that version, so an untested migration looked like a passing one; the result also did not say which versions were tested (`runs: 1` is a constant). Run directly it passes for all four versions. Fixed in this branch: a throwing strip step is now a finding, the result lists `tested`, and tests/qa-migrations.test.js asserts [10, 9, 8, 7].",
+   "nextAction": "Merge tests/qa-migrations.test.js with the determinism.js change.",
+   "status": "fixed",
+   "severity": "high"
+  }
+ ]
+}

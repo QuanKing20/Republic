@@ -1,0 +1,569 @@
+{
+ "packet": "claude-qa-0179",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "018",
+ "decisions": [
+  {
+   "key": "33e2e62d6d5739be04ae364e6fda9a87d27388a84fc4f819bfcad2d553acdeeb",
+   "body": "70f507d0b293af6f92061c63b67921c02b871feb00daa6bd056b969e4bcaec6b",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const o = {}; for (const e of document.querySelectorAll(\"[data… - closure in wizard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "ba7521abb8460768b64b1f99e533969760b8c264f3ad9ca2b156a0b0f25388d1",
+   "body": "2cfb97adb03d4ad68b6e839f5ddaca6d1d4a8ce14d448b4c3abd0b14c1523ba4",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([g, v]) => { const e = document.querySelector(`[data-g=\"${g}\"][data-v… - closure in wizard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "f7bc02c30fae8c3094650d83b077750b06d872b48b4a9bbc77e6d92e25188e2b",
+   "body": "102df6fbebeab46b6789d23fc84de77a72ddc2e69d35418faed75b8550616b22",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => typeof G !== \"undefined\" && G && G.me && G.me.nm - closure in wizard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "c9d680b89a4ef3cf7fbf40d610c93eeb8420f95b3d6f9c7cca0fd003eea285bf",
+   "body": "982f8ad95b20f0659937efbdfc28deab5da10f1c58edbadf19ceea9d772f968f",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function flows(page, w, record, flush, cov, cfg) { await page.ev… - real-player flows: typing in the drafting desk keeps focus and the text (the 'typing must never re-render the page' rule), a negotiation conversation is opened and answered by clicking (the reply must change the conversation), then the generic explorer at the first scenario and as a controlled governor; native dialogs are accepted and counted."
+  },
+  {
+   "key": "f9d578673e83ebb37d8af39d9dcd2ed2664ee2247896da2c35478d761ad7a94c",
+   "body": "67823061963d89ae97c7880cefd0c1142081bef58bb85defa321fc30074abff2",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => { try { closeDw() } catch (e) { } newGame(c); tick(3); tab = \"Off… - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "84363043d3e4ee6fc997ea258267facc1d6935fedf87ef0ed0dc189710edbd77",
+   "body": "4fa7d4985b2891eafd521a542bcda628ddb66ecd6dc3a8e3a72528ff49aa7dec",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { tab = \"Draft\"; PRO = null; HLP = 0; MNU = 0; render(); } - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "c8803062bda017e7ca18d245ee7454cefc8bc268f453c602a7e8637db38d7a30",
+   "body": "ff02d73ad69029f5f412a62ecdcba27abfcec8dc54323730ee407db3ca52a05e",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { window.__tx = document.getElementById(\"tx\") } - closure in flows: stores a reference to the text area so a later read can tell whether typing re-rendered it (DOM only)."
+  },
+  {
+   "key": "8d02ce321f2c06b45af039505bb5794249ad08e25e90e7b303a48db5b5fdfa81",
+   "body": "209f14ff0fbab9909cf6de64271348ebf2c55409a0a27fe508ca5e8290457739",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const t = document.getElementById(\"tx\"); return { same: t ===… - closure in flows: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "dedc219c9fd01145747c309979c83c456284f3a67fa5b86b4c4ce36f8f95fc2e",
+   "body": "79d7deee542ded1cea21ccb2b244dfc4a1cbc340ccc3bb8470e49f8cd75b8fe3",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { if (typeof dfReset == \"function\") dfReset(); TXT = \"Titl… - closure in flows: test setup that EDITS game state on purpose (schedule slots raised so a conversation can open, or the controlled governor promotion of the explorer's second run, which the report labels controlled)."
+  },
+  {
+   "key": "04d24512e753111ff7956e46f1f2b85eb9d4f2f10a067353bbfccc153c6e8c2a",
+   "body": "22fb6c67cd3b82871d26738e18d0ee71e16975a8424ce052a07c6d0c597c9d7b",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.sp && b.sp.id == 0 && b.st != \"dead\" && b.st != \"law\" - closure in flows: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "1d5fbfd8ac28e54965e17ac2735cb10cbe73dfd05a9a75d41c0b59ea7d2bb22a",
+   "body": "2a44af72c2ef9fca6f338eae6bb557161028831df70d15ef570530d6c0305975",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => !m.P - closure in flows: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "397e17625a2a5473ec2a7b1696051c239feb3b97c28d69c692c9b1864eaa88a2",
+   "body": "4da89458a1d105f019dfa7be69103d4a48e0cc0cba60b568d998c6d54c7e725b",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = G.bills.find(b => b.sp && b.sp.id == 0 && b.st != \"d… - closure in flows: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "ae13f54d90a7b515960ae90f8c114f3b34374b12046360bd8f22f1952abf08aa",
+   "body": "5a2c0dfa8dd9ee087f5e3607599a2e306ea06e740ca3f9eb15e286563e2a24a2",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => !m.P && m.p != G.me.p - closure in flows: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "f17547707d600b1ef74381a670c0bcb23469c99f738f288c69795bc2a807f2e2",
+   "body": "0398a8543ce176ef6a851183c43a4160a5c1b9752ad7e4701ef8649b5b90ab55",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([m, b]) => { G.cap = Math.max(G.cap, 3); if (G.met) delete G.met[m];… - closure in flows: test setup that EDITS game state on purpose (schedule slots raised so a conversation can open, or the controlled governor promotion of the explorer's second run, which the report labels controlled)."
+  },
+  {
+   "key": "673d4a2736da7e791875c5256897427b5dcb0e719e50a5de7f066c4a2cf8ab95",
+   "body": "0f38b89e884cb3981769ebc25e9040416581e0eed9fff60426031a8bf8e3f21b",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => e.offsetParent - closure in flows: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "b0a66b340dc8d93dc20223d50bca5d8df9dad2d2fe39b8ebdb4590e7a3bc42bb",
+   "body": "d0d4965739adf44f0290f08be3e0ddff23a900dcb2378405d30c00830184d4fe",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => e.textContent.trim().slice(0, 40) - closure in flows: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "ddca7aeeaca9b3e231902a59707c7663b35d8111ac5042d98ac1c738dbe011a4",
+   "body": "22e5389c5d8d3d4c6937a4420ceec070ea614b0e4c07877daafccbdaff3f0f8d",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const c = document.querySelector(\".cvx,.conv,[class*=cv]\"); re… - closure in flows: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "2e9cf6303638eb6d74e265449b66285b387c608d9dda213900f9515fc77c4b51",
+   "body": "54ed5209bdc50f75ce93ef8e92c2da151ae7d309e198f3e33beb35187a294407",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o.id - closure in flows: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "824b9c20d2aa65b06ff931d70a4b7183d45329464ab91cd3e31dcef88fca28d9",
+   "body": "86dd0b8bb2004aaddfbeea9c0bb6a07f54010fab46b8de126dc6bcfe769a4028",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => JSON.stringify({ l: G.cv.lines.length, o: G.cv.opts.map(o => o.i… - closure in flows: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "1711782bc3305ed236d3c27591e8c6e3086c41d0e5ce46582a04274cc73b6be6",
+   "body": "a81be5f9302c374a590be54c9a5dd8b650a7e5a92b22670a80c0487036e41f19",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => JSON.stringify({ l: G.cv ? G.cv.lines.length : -1, o: G.cv ? G.c… - closure in flows: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "2381e46b653a3f74755910f16bae646531fff8377a449d189cd5135386b17575",
+   "body": "8ae3155e2e8b0c53f297fdd2c3d92e68f3b78491bea362dd201d3086eacf1248",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { cvAct(\"leave\") } catch (e) { } } - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "0eed2482e53a2e8c686820291e4eee3f871cb78275207650eddbede3ae0a5af1",
+   "body": "25deb0b684c2eea1bc539872fce4575610a0417f899d865ed8bd1c2f651842ba",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => { dlgs++; d.accept().catch(() => { }) } - accepts every native confirm or alert and counts it, so the explorer is never blocked and the number is in the coverage line."
+  },
+  {
+   "key": "8b412e47295dad29a07c62af0670b0ce73cfcb676870cff3e514815f34cec9e1",
+   "body": "b9a2491379290f95a2222f40da6f846006601db78fe1fc045d1a77334928f5b3",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "improvement",
+   "evidence": "async (scn) => { const SKIP = /mnGo\\(|new career|delete|erase|reset|lo… - the generic explorer: clicks every distinct onclick control of each tab once (skipping new-career, delete, erase, reset, load, import, export, download, save, quit, exit, retire, resign and menu controls), compares the game state hash and size, the screen, the message, the tab and the scroll position before and after, and reports a control that changes none of them. REPAIRED this batch: a game state that cannot be read is now counted as unreadable (it was compared as always different, which hid every inert control after one failed read), and the skip list and caps are in the report's limits.",
+   "nextAction": "None: the explorer's skip list, the 200-control cap and the six-finding cap of the reachability probe are now listed in the report's limits, and a state that could not be read is counted.",
+   "status": "fixed",
+   "severity": "low"
+  },
+  {
+   "key": "6820600e40dbc95c3b57f49283ff499a76555cb0096481a1283f71eb10fbd26d",
+   "body": "67d4eca7a572768c8172ddb7eae0f96c9974730f7894adde87c311ac7c84c462",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => { tab = i; PRO = null; HLP = 0; MNU = 0; try { closeDw() } catch… - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "7c7e0946676f39e8b83a753b3233640b6d9715187a5f6a6b25db4e6536f06ba5",
+   "body": "09a6fbe4bbcdac011dbc089e3107aaa81640347bbdf223d6602012e66d934fc5",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => { d.open = true } - closure in flows: opens every collapsed section so controls inside are explored (DOM only)."
+  },
+  {
+   "key": "856e1ba6fb8519026dd0c293bb834b02a82ba9c89fce22006e2fab0b4525065d",
+   "body": "8667d0a2e8cbc0df97b6a947685e8b3cf500d4b31951852f2820575960b99861",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { document.querySelectorAll(\"#app details\").forEach(d => { d.ope… - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "6fbbad979a2d5dd26b8e8b5f2e6db1f91009b33cb53b9a8dd675d0fd4bf964c5",
+   "body": "065ac541236079348b0565b188156f4c4643cc00991eec46f9c254d5dce88596",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "defect",
+   "evidence": "() => page.evaluate(() => { let g = \"\"; try { g = JSON.stringify(G) }… - reads the state for the explorer: a 32-bit hash over every seventh character of the saved state, its length, the screen size and drawer count, the message, the tab and the scroll position. DEFECT (repaired): when JSON.stringify(G) threw, the fallback was a random string, so the two readings always differed and no control after that point could be called inert; the reading now carries bad:true and sameView() answers null.",
+   "nextAction": "None: repaired in this branch. An unreadable game state is reported as bad:true and sameView() answers null, so it is counted (and said in the coverage line) instead of being compared as always different. tests/qa-lab.test.js pins sameView.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "b9e01b2907438137bdee3864ca50d5594004b13322c5f2b2b2f498a30941b06d",
+   "body": "69ae60b3eab575952cacc07f374020e92079e52ad757a2a08dad54de17d872b4",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { let g = \"\"; try { g = JSON.stringify(G) } catch (e) { g = Stri… - closure in flows: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "6a05f78bbeef612a2ac70f646be701284158548a86fc01a7e3591fc903091835",
+   "body": "2e0956c091551b5853f807a1f1680e6d3f5d4a25c17c87ca211bf26254721ff0",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => document.querySelectorAll(\"#app details\").forEach(d => { d.open… - closure in flows: opens every collapsed section so controls inside are explored (DOM only)."
+  },
+  {
+   "key": "93e8a19497e62c38298f24b88e3768a5f567bc8feb76ada2ff9aa79ecfe553e3",
+   "body": "a0315c2c21e73bec912c1b5c6a9f119cde970e578cd7754cf40ee47e94c1dc31",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => { try { closeDw() } catch (e) { } tab = i; PRO = null; HLP = 0; M… - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "d139d4d57e05c24cc19d1dbcd0134325a75f6fe5c942ce0e95ee9db5cc27e4e7",
+   "body": "9f5d291cb4fe778e5397144f8e90d6e3aaeac82f3009c2f5839678269ed91e54",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { closeDw() } catch (x) { } } - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "dd51c7c9b35dc32df84d81df77f89c8328c1c4bed5f306384e06928e368c3c2f",
+   "body": "5d7fd100ae3496a0b9a071f453edf83a832eeff32a32f6e02fb423280c7f6775",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { closeDw() } catch (e) { } } - closure in flows: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "68a7202d7c70b0946ed1d45c8ed34e64253d3d9454149f2d61ba72dfc2ed49a4",
+   "body": "2f10e5ab4ad1ac7d23d29837b59271360012a92132ec352621e22244533d7d22",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => { newGame(c); tick(2); G.off = 1; setExec(\"gov\", G.me); G.me.P =… - closure in flows: test setup that EDITS game state on purpose (schedule slots raised so a conversation can open, or the controlled governor promotion of the explorer's second run, which the report labels controlled)."
+  },
+  {
+   "key": "4022b94dba6cc3148d5fb3aed450745aa680d5e3244e1d1e4e82a1c6cfa32f73",
+   "body": "90b4c3ef6de44eead45c243a9650a879ae5b0e04731b610e70aef6948419f87e",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function dialogs(page, w, record, flush, cov) { const open = asy… - opens the guide, the save/load dialog and a person dossier and checks each: it opens, has a role and an accessible name, no stacked overlays, stays inside the window, has a close button, takes focus and keeps it (forty Tab presses, at most three escapes), closes on Escape; nested dialogs leave one drawer and one scrim and one Escape returns to the page; the H shortcut; and the election-night overlay is not wider than the window and has a Skip or Close button."
+  },
+  {
+   "key": "a8303fa9b734ec691b21511622a0405910af173d89ee47f60d06fa5af0f9fb6f",
+   "body": "b2ffc0be65375a657d6145f27f5b8f925f0d5c56c80b8201cd4cdd401d8706e3",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async (name, code, closer) => { await page.evaluate(code).catch(e => n… - opens one named dialog by the game's own code, records its faults and closes it with Escape (a dialog that does not close is a high finding)."
+  }
+ ]
+}

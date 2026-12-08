@@ -1,6 +1,6 @@
 // Milestone 9 NATURAL playtest: a bot plays several years with the real on-screen controls only (clicks, typed bill text, "Advance").
 // It never edits game state; it reads state only to LOG what the player would see. Usage: NODE_PATH=$(npm root -g) node tools/playtest-m9.js [seed] [state] [party] [quarters]
-const { chromium } = require("playwright"), path = require("path"), fs = require("fs");
+const { openCareer } = require("./lib/open-career"), { chromium } = require("playwright"), path = require("path"), fs = require("fs");
 const out = path.join(__dirname, "..", "qa", "screenshots", "m9"); fs.mkdirSync(out, { recursive: true });
 const url = "file://" + path.join(__dirname, "..", "index.html"), log = [], errs = [];
 const SEED = process.argv[2] || "7", ST = process.argv[3] || "OH", PARTY = process.argv[4] || "Democrat", Q = +(process.argv[5] || 16);
@@ -11,9 +11,8 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "OH", PARTY = proce
   const say = t => log.push(t), nap = (ms = 90) => p.waitForTimeout(ms), ev = f => p.evaluate(f);
   const tab = async t => { await p.click(`.nv[title="${t}"]`); await nap(150); };
   await p.goto(url); await nap(300);
-  await p.click(`.usmap path[data-id="${ST}"]`); await p.fill('input[maxlength="30"]', "Dana Whitfield"); await p.click(`text=${PARTY}`); await p.fill("#sd", SEED).catch(() => { });
-  await p.click("text=Begin your career"); await nap(500);
-  await p.click("button:has-text('Education')"); await p.click("button:has-text('Healthcare')"); await p.click("button:has-text('Infrastructure')"); await p.click("text=Got it");
+  await openCareer(p, { st: ST, nm: "Dana Whitfield", party: PARTY, seed: SEED, pri: ["Education", "Healthcare", "Infrastructure"] }); // the shared opener drives the current wizard
+  await p.click("text=Got it", { timeout: 1500 }).catch(() => { });
   const seen = {}, decided = [], counts = { decisions: 0, intr: 0, urgent: 0, idle: 0 };
   const draft = async (i) => {
     await tab("Drafting"); const txt = await ev(() => document.querySelector("#tx").value);
@@ -59,5 +58,5 @@ const SEED = process.argv[2] || "7", ST = process.argv[3] || "OH", PARTY = proce
   await tab("Stories"); await shot("stories-final", true); await tab("Press"); await shot("press", false);
   const sum = await ev(() => ({ yrs: G.yrs, ap: appr(), hist: G.sx.hist.map(h => h.k + ":" + (h.sc == G.home ? "home" : h.sc)), kinds: G.sx.st.map(s => s.k).join(","), pr: G.sx.pr.length, mem: [...G.sx.biz, ...G.sx.jr].filter(x => (x.mem || []).length).map(x => x.nm + " " + relOf(x)).slice(0, 8), pub: G.pub.slice(0, 8).map(e => e.t) }));
   say("SUMMARY " + JSON.stringify(sum)); say("COUNTS " + JSON.stringify(counts)); say("page errors: " + (errs.length ? errs.slice(0, 6).join(" | ") : "none"));
-  fs.writeFileSync(path.join(out, "playtest-log.txt"), log.join("\n")); console.log(log.join("\n")); await b.close();
+  fs.writeFileSync(path.join(out, "playtest-log.txt"), log.join("\n")); console.log(log.join("\n")); if (errs.length) process.exitCode = 1; await b.close();
 })();

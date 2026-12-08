@@ -5,7 +5,7 @@
 // Reports, by decade: median and 95th-percentile quarter time split into simulation, autosave and render, the save
 // size, the DOM size and the heap after a forced collection. Chrome comes from CHROME_PATH (default: installed Chrome).
 const path = require("path"), os = require("os");
-const { chromium } = require("playwright-core");
+const { chromium } = require("playwright");
 const Q = +process.argv[2] || 200, ST = process.argv[3] || "OH", PT = process.argv[4] || "D", SD = +process.argv[5] || 42;
 const GAME = path.resolve(process.argv[6] || path.join(__dirname, ".."));
 const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";

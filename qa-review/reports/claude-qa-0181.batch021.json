@@ -1,0 +1,284 @@
+{
+ "packet": "claude-qa-0181",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "021",
+ "decisions": [
+  {
+   "key": "5cbf2f2532c65d23aa86451e620972b06cba27144cc61c374eccbffe95cfa4bf",
+   "body": "f431fe5e6bebebb9652d8d693722b2c68b5718bbc41bd71e8c91b21f64109efc",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function args(argv) { const o = {}; for (const a of argv) { const m =… - parses --name=value and bare --flag (true) arguments; a bare --lib or --missing becomes true, which the callers turn into a path or a number that fails loudly (tested)."
+  },
+  {
+   "key": "efa9b9d7d0401909bc0cf3f566c318d6c24f45a1fcc304f17c61d7e79f484660",
+   "body": "8957b94859477e35f67ed2f516a52cdc65903d626e2569515583ccdb9f289da2",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => { const rel = path.relative(root, s); return !rel || !skip.has(re… - the copy filter: everything under the repository root except the first-level folders node_modules, .git, qa, qa-report, screenshots, legacy, tests, docs, tools, QA, scripts and .github, so the game (and its assets) is measured in a temporary copy and the real artwork is never touched."
+  },
+  {
+   "key": "2051e032e4c4b54fb02a584133c87c978f29b23a6da8115b318212e2dce66800",
+   "body": "07c4543c9871341c3ceb77efa9be852d5e61c0e57757aaabe09e4848512383b9",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, j, a) => a.indexOf(x) === j - removes duplicate skin stages of a synthetic identity."
+  },
+  {
+   "key": "22cb92dca3f6fc231005a49faa94801b6b13f0a935857fe4bea0a7d49775d48a",
+   "body": "994153462c0730f646b3d591eea8725466061b3293037e61d2705bb1d193e3aa",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async ({ lib }) => { const out = {}, c = document.createElement(\"canva… - page side: paints five age stages per identity on a canvas and encodes real webp files (painterly noise keeps the size near a real portrait); returns base64 by file name."
+  },
+  {
+   "key": "5d894d740bf0d34ff30bf50ad31d4587b205370924fa218dbf61b465d5f86ce2",
+   "body": "f2fae758ec4d801264d8ad0c56aa046ad0aa581a1fe4f897a4bcde4d2df75ec9",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296 - tiny seeded generator (LCG) inside the page used to paint the synthetic faces: the same id gives the same file on every run, no Math.random."
+  },
+  {
+   "key": "fa1ba1e967fa08f40df43cb5c7630920dc505b6d8d1359735a85a688a72cf777",
+   "body": "03d6a37d8d72e73f51038c6d5f8d8f6ffb6bfbdb99e99d49486caa46045b76a5",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { document.scrollingElement.scrollTop = 0; } catch (e) { }… - scrolls the page to the top before measuring a screen (errors ignored)."
+  },
+  {
+   "key": "8839b688da4b169e554c013f7cc36e54a13ee030cd9981a57ea231de76767dd5",
+   "body": "24337f048ca3721d73f70e934ed2bab0dc8815c3fa14f97dd09b94a95fe4e12b",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => /\\.(webp|png|jpg)$/.test(f) - counts the image files of a supplied library."
+  },
+  {
+   "key": "3041121019bf098568f6e1318eec850872991552c778e03d3d96a1dddec9db3f",
+   "body": "1423d0892f16c83241149899af2de060f960c2e2b7d18626fe1e3d3f867b0807",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.endsWith(\".webp\") - the webp files that may be removed for --missing."
+  },
+  {
+   "key": "3f71451dd74d8cc9c4479e74a1557984de5a32a2be315bb47c3c0beeca027965",
+   "body": "5a369e23e19e588bc675c423faf2850495a5035bed1bfdd6612c8b5338f9b2bf",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => errs.push(String(e)) - records an uncaught page error (always a finding)."
+  },
+  {
+   "key": "60f9305fd7e886da79bb741577b59ceb555b4b0a651e8f3616642b436c01fdc6",
+   "body": "e4e0fea9a310904f2e521c817bf799334481068bd1258e89cd930aa1335b9548",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => { if (m.type() === \"error\" && !/Failed to load resource/.test(m.t… - records console errors except the browser's own 'Failed to load resource' line (failed loads are counted from the request events instead)."
+  },
+  {
+   "key": "ec31d5a0ef102200de6a1d09f6b5fce4aa8087e7727093e35c225508fa680752",
+   "body": "b8c940f1c8f244fe9e7f6d0cb49a7da6c7dae7b173b1573de2bea036664238d8",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => failed.add(decodeURIComponent(r.url().split(\"/\").pop())) - records the file name of every failed request."
+  },
+  {
+   "key": "56a82d06e2ec2c4902cfa5a8e24b45136a04c577c3309116cd98626e4494efce",
+   "body": "dbed4d1c25a30399379ba7d0c8fee214b0339eb43c67fe0260081353e53cf73e",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => l.getEntries().forEach(e => window.__lt.push(e.duration)) - long-task observer callback."
+  },
+  {
+   "key": "cf4dc9274830589257f58278feed33244ecc85f3d8658bf24d5c30334cc471fd",
+   "body": "37d423c2405a6439922cbcb8ea571fdd12ff31e0fae9477b3156bb8a180c139c",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => window.__lt.push(e.duration) - stores each long task's duration."
+  },
+  {
+   "key": "fe1788c1ff3a1021507f5efaf4653e960a4a75c0fc2a862370a4f5ffcf989d1f",
+   "body": "b6004dc0415026b8653d5e3ee284b486df1da5e427acdbe703f6ffa278f52af5",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { window.__lt = []; try { new PerformanceObserver(l => l.getEntr… - installs the long-task observer before any script runs (unsupported browsers: ignored)."
+  },
+  {
+   "key": "7f04625962a170b2e80b7e96b78d6851554b6b63bfe33bc77d56f7bcc1b82d73",
+   "body": "d2dcfba7f44a1c9d2f99e0c852e6ab5eb0165614a76794b9241614076dca67e4",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => { newGame(c); tick(3); tab = \"Office\"; render(); } - starts the measured career through the game's own functions."
+  },
+  {
+   "key": "f31b226bc68246006351a7e0e12d5518d2c86b37c2c339a5108ba1677961a061",
+   "body": "d7c45694086281b3f969040685b2b65bc38e8a9bdf5083e22351bd49971d9c59",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { } - optional dismissal of the first-run notice: its absence is not an error."
+  },
+  {
+   "key": "dc694d3587a7557d0faac5890c7e9f1e2c236b5d067309dbc6b55270bb92e40c",
+   "body": "92649be48cc5471516fb864fc4c365467cd8f2fa62b3dd75a32c4f165f0bdd05",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => { newGame(c); tick(3); render(); } - cold-load run: starts the same career again after a reload."
+  },
+  {
+   "key": "18e1ceef6fd8b4d08592049e085cc00441e3e59ed0c971c4f920177719a8fbd5",
+   "body": "354bb65be37bea93de3989f0cb71d8ae41cd1904c80b712c79e4ab7f0734f70d",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => ({ renderMs: +c.renderMs.toFixed(0), settleMs: +c.settleMs.toFixe… - rounds one cold measurement for the report."
+  },
+  {
+   "key": "4664ba25ca38fe46b069eb32103328f44240fd853261ef43da138f91142f4ce6",
+   "body": "e3f7d60c81dd9da10c52012e85258caac51a4120fdccb0b4af70f11987e2881e",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.minSharp - the sharpness of a screen."
+  },
+  {
+   "key": "e96a5add810a797625e4d74663480edd7d364270eeb6feb08d3e0dcbeece5f7f",
+   "body": "6acaa3cabbee9b6c64ee7c99e4fa8a053736ac4212f1155403ac5214bfd735a7",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.decodedMB - the decoded size of a screen."
+  },
+  {
+   "key": "ea1f5d9bd2ab18dc7e0ec112dda93a19de06d3612b76c6c4ba47758d73bf7771",
+   "body": "60eb7a368ae534722f751294948fe4fbfe0c22415cf37468b940b61da7f478c0",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x != null - drops screens that had no image to measure."
+  },
+  {
+   "key": "84df69c9bb8e6bf673457e7aa6693f1f79d0e82d244308969bf177e138a6141f",
+   "body": "47c979a195adf143aaefbb67169e5a29765de57dfb4241dca89ec8cde4949c11",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const t0 = performance.now(), txt = saveText(), t1 = performan… - page side: saves the career, loads it again and draws the screen; reports size, times, whether the identity (portrait id and name) survived, and the faces drawn."
+  },
+  {
+   "key": "99ca3bba195da1b95845b98b2c8cae43c525779727d580b6085cd53b1272f639",
+   "body": "e7d5c7ddb9cf804c97c15456e0512e10d33c73246f8354aa1db25a5ebff05a46",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => removed.has(f) - failed requests for files this run removed (expected)."
+  },
+  {
+   "key": "caaa6c60cab10579be17681bc8f8cfcefd4f7908d54ad3fb052fa1135cfd3984",
+   "body": "063f5e0c15dfa26798d0112bcf9660a83b2696a233b49a4882d9d1517def5acb",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.fallbackSvgs - drawn fallbacks on a screen."
+  },
+  {
+   "key": "d2dd988821cefc61b13447e7199d65e97319945a1453de81758a4e83edcb3a6a",
+   "body": "ee12bc2cf467168983de9aed4fd3bf39188e8d0730b8aa9ccf125c814b3e22cf",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, r) => a + r.failedLoads - total failed image loads."
+  },
+  {
+   "key": "d6aa5d5babebd90897630af01eef45af9c012321c1888d834be1d83a64f01d4f",
+   "body": "0496409796932b2c4917301f331ac424b817e30944c1420c5c76edcddcf303af",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, r) => a + r.broken.length - total images still broken on screen."
+  },
+  {
+   "key": "fae819b786ffda89ced9272b23bf2ef435da51d7c5a9ef7aa530b18f589b7a7b",
+   "body": "c50961df42a95f448505278d5c7cef9b24edca1b2af46909d5e0cfe610e924ea",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => !removed.has(f) - failed requests for files that were not removed (unexpected, a finding)."
+  },
+  {
+   "key": "6f48dc2f319a4a06ab6a1fe8b47cc769e819cad76a346daa8475dcae0640baaf",
+   "body": "55b44e31e2f3174f0ae79d81689af33b479cd46862fbdef26d8c5869d9b55c43",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.tab === t - the row of one screen."
+  },
+  {
+   "key": "f1d47b11c067987767058e9e3dc30fb07ada7ab8fe59d039bf51437f297c2274",
+   "body": "5ce0e279f7746b738f5b14385d784d52f9967593cc4c4c1730e2fdcb7099ddc1",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function table(rep) { const L = [`Portrait rendering (${rep.kind} libr… - the report table: one row per screen (faces, render, settle, broken, scroll) and the line of cold loads, requests, recoveries, page errors, sharpness, decoded size, save and load, long tasks and heap, then the findings or 'No limit broken'."
+  }
+ ]
+}

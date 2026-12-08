@@ -81,7 +81,7 @@ function eligP(k){const me=G.me;if(plAge()<MINAGE[k])return`you must be ${MINAGE
  if(k=="pres"&&G.off==2&&(me.tm||1)>=2)return"you have served two terms as President";
  if(k=="gov"&&G.off==1&&(me.tm||1)>=govCap(G.home))return govCap(G.home)==1?"Virginia does not let a governor succeed themself":`your state limits governors to ${govLife(G.home)?"two terms":"two consecutive terms"}`;
  if(k=="gov"&&govLife(G.home)&&(me.gn||0)>=2)return"your state limits governors to two terms in a lifetime";
- if(k=="gov"&&G.off!=1&&govGapLeft(me,G.home))return`after two consecutive terms ${kn(k)} must sit out ${govGapLeft(me,G.home)} more year(s) in ${G.home}`;
+ if(k=="gov"&&G.off!=1&&govGapLeft(me,G.home))return`after two consecutive terms ${kn(k)} must sit out ${cnt(govGapLeft(me,G.home),"more year")} in ${G.home}`;
  if(k=="gov"&&G.off==2)return"a sitting President cannot also be governor";return""}
 function hopeScore(m){return m.amb*(1+m.yrs/10)+(m.hi||0)*.4+(m.cash||30)/120-(m.sc?.6:0)}
 function hopefuls(k,p,n,generate=true){const out=[],add=x=>{if(x&&!x.P&&x.p==p&&x.aff!='I'&&!out.includes(x)&&eligible(x,k))out.push(x)};

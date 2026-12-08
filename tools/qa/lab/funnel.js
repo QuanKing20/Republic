@@ -17,7 +17,7 @@ function blocker(r) {
   if (bad.length) return "OTHER_REQUIREMENT"; return r.v < 0.65 ? "VIABILITY" : "NONE";
 }
 /** in-game code that reads the rungs reachable from the current office */
-const READ = `(()=>{const N=${JSON.stringify(NEXT)},o={off:G.off,q:G.n.q,camp:G.camp&&!G.camp.dead?G.camp.k:null,rungs:{}};for(const k of N[G.off]||[]){let a={},l={items:[]},e="",v=0;try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,elig:e,v,items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok}))}}return o})()`;
+const READ = `(()=>{const N=__qaData.N,o={off:G.off,q:G.n.q,camp:G.camp&&!G.camp.dead?G.camp.k:null,rungs:{}};for(const k of N[G.off]||[]){let a={},l={items:[]},e="",v=0;try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,elig:e,v,items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok}))}}return o})()`;
 /** add this quarter to the career's funnel record m.funnel */
 function record(m, o) {
   if (!o) return; m.funnel = m.funnel || {};
@@ -41,4 +41,5 @@ function aggregate(runs) {
 }
 const table = f => { const rows = ["| Office | Careers | Rung-quarters | " + ORDER.join(" | ") + " | Able to declare | Declared |", "|---|---|---|" + ORDER.map(() => "---").join("|") + "|---|---|"];
   for (const [k, g] of Object.entries(f.byRung)) rows.push(`| ${OFFN[k] || k} | ${g.careers} | ${g.quarters} | ` + ORDER.map(b => g.quarters ? Math.round(100 * (g.blockers[b] || 0) / g.quarters) + "%" : "").join(" | ") + ` | ${g.ready} | ${g.declared} |`); return rows.join("\n"); };
-module.exports = { record, aggregate, blocker, READ, table, ORDER, EXPLAIN, NEXT, OFFN };
+const READ_DATA = { N: NEXT }; // bound as __qaData when READ runs, never spliced into the code
+module.exports = { record, aggregate, blocker, READ, READ_DATA, table, ORDER, EXPLAIN, NEXT, OFFN };

@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0055",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "5a9a24ea3c46acb2f332c0d77515f548f39ec69a9f7b4b1cf9e71ff96b71f12c",
+   "body": "c9c8fc3800f30870c3902e70cf79d24ffd8d08259eea9d2bb69b367b0c1cbedc",
+   "contextBlobs": [
+    "1a5d91bafe810d9a543d65ec09c60b95c29f341e",
+    "ac447fb2d0d176e01d05884aac5eeb3262eb633d"
+   ],
+   "disposition": "improvement",
+   "evidence": "`P` in tests/m5.test.js is declared but the file has no call site `P(` (0 matches), so it can never run: (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH).P`). Dead test helper; removing it changes no test.",
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "packet": "claude-qa-0228",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "016",
+ "decisions": [
+  {
+   "key": "a0fbea2def567e6da0f16812d17956a343f735d1cdc06aae93f6b948fecfbe4a",
+   "body": "341cc81bb208be50cbf3068b8b666ed911af090f892a7a96152e480d285d67a5",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, y) => x + y - sum (inside mean)."
+  },
+  {
+   "key": "d1b295b1601a6937cebeb3f511ffb011768c3451611394899f6449ad90023662",
+   "body": "61a16e72f50b9d99ffb7f606561eee7bb8a50f7c2f70a467b42e8a3c93c3d4df",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0 - arithmetic mean, 0 for an empty list."
+  },
+  {
+   "key": "efa5b35e1bd90ccc86b300b5a80f2afe952251951d36596bbd6e2f196975ee49",
+   "body": "a4fbfe1b7f654334de7784975e95493557e2265bacc867dd69debde4d3ea8bc8",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(n, d) => d ? Math.round(100 * n / d) : 0 - whole-number percentage, 0 when the denominator is 0."
+  },
+  {
+   "key": "42c55ff6cf37e4bd93ba14b4c6c113de3dbec69d896d217330d1b7804b2556ab",
+   "body": "eb56e9324fa1978089af68d741953d3078da2584439219a2aa8c569cd9b92c14",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(id, sev, area, title, evidence, why, suggest) => ({ check: \"obs.\" + i… - builds one observation in the finding format (check obs.<id>, severity, area, the expectation and the evidence) and marks it extra.observation, so it is never counted as a defect; `cfg` is null because an observation spans many careers."
+  },
+  {
+   "key": "3f4ccb68c3a0c5ae737fba78d151c43b0704fbf8f2b662c6a716477b1a57a880",
+   "body": "edecfa0502e9271465bf0fa4ffb045b5f49e3a7edd7d95f9c0193d60caa845ff",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "improvement",
+   "evidence": "function aggregate(runs) { const by = {}; for (const r of runs) (by[r.… - groups the careers by strategy and computes per strategy: elections won and rate, bills filed, enacted and rate, decisions and multi-option decisions per game year, mean slot use, share of distinct text, and the offices reached; then applies ten observation rules (doing nothing works as well as playing; an idle player keeps winning; elections nearly never lost or won; no bill becomes law in 12 or more filed, or almost every one does; no natural climber leaves the State House; a ladder rung never legally open in 40 or more samples; repetitive text; few real decisions; unused slots; passivity as good as effort). Thresholds are minimum sample sizes (6 to 40) so a small run says nothing. TESTED this batch: every rule has a firing case and the exemptions are pinned.",
+   "nextAction": "None: tests/qa-diag.test.js now has a firing case for every observation rule, pins the cautious exemption and the minimum sample sizes, and requires a healthy mix to raise nothing.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "a60548afd6b6dfdec17e5c102ee48c9966efcc1a64e1f6a5082989fd1f3eef04",
+   "body": "e2359fa8fa183b67098da3ff88e8f8919694a17861bf4639bb2329ccbaadb62a",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([id, rs]) => { const els = rs.flatMap(r => r.metrics.elections), won… - the per-strategy row: elections, bills, decisions, slot use, text, offices reached (inside aggregate)."
+  },
+  {
+   "key": "9dd5c6598da17561dafc2a4ebc47028fa58a748ea830475f605f4cd1227e8044",
+   "body": "efc1f1351a7a18cb92e1c30081adcbc028bad67a0e3c8d17adbe229da49a9329",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.metrics.elections - the elections of a career and whether each was won (inside aggregate)."
+  },
+  {
+   "key": "ae720af7778a2f96c410e6bc88c402b2eab9e8138ccf6503e8d6e633761b0be3",
+   "body": "a952ad95fcc9e37aa7bb4d436748a875a818cfa2fa9dff2b93a857523338c3ce",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => e.won - the elections of a career and whether each was won (inside aggregate)."
+  },
+  {
+   "key": "1e54ccd32c1745347d8c1f730e3f1331ff7d968e5da168b5f5cf2c0910b9680d",
+   "body": "8c029171acf1e26c0c9c259d44f216c555e55d73d0a3d0c525ecf190b2b45bfe",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, r) => a + (r.metrics.bills.enacted || 0) - sum of a per-career counter over the careers of a strategy (bills filed or enacted, decisions, multi-option decisions, quarters) (inside aggregate); a missing `enacted` counts as 0."
+  },
+  {
+   "key": "8b6b35fabf8d3a6aad7ee7c783b5af967078fc87c7fd83f5443add8107cc25e3",
+   "body": "cb50df83c7cab06c2f39216140fe571b4cc90a6749938572e54073e484786db9",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, r) => a + r.metrics.bills.filed - sum of a per-career counter over the careers of a strategy (bills filed or enacted, decisions, multi-option decisions, quarters) (inside aggregate); a missing `enacted` counts as 0."
+  },
+  {
+   "key": "2ef3648fd16cb46bfcab3f01766589ca7cf5f8143d7bcb503f5099f7466c7c3a",
+   "body": "085a5155362c2c3301d54b3f78296fbfaecf946e00ab5adf215be31a435522d5",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, r) => a + r.metrics.decisions.multi - sum of a per-career counter over the careers of a strategy (bills filed or enacted, decisions, multi-option decisions, quarters) (inside aggregate); a missing `enacted` counts as 0."
+  },
+  {
+   "key": "9153f9261b3824d900a78429a5c0a05a3c561f8571cd4785d85e7461af828614",
+   "body": "65abc43c46091832e5ebd1d41c8e4e53d75f2d5862a441cecd06d8ec399ef968",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, r) => a + r.metrics.quarters - sum of a per-career counter over the careers of a strategy (bills filed or enacted, decisions, multi-option decisions, quarters) (inside aggregate); a missing `enacted` counts as 0."
+  },
+  {
+   "key": "f69ecca84d0ec8762b340937f0660684cf874d6e8a764c59753d15ad68d805e5",
+   "body": "a3615dfa28bdad2493926b1d4a0deaed312106e5af38df74ac596e3206badda2",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, r) => a + r.metrics.decisions.n - sum of a per-career counter over the careers of a strategy (bills filed or enacted, decisions, multi-option decisions, quarters) (inside aggregate); a missing `enacted` counts as 0."
+  },
+  {
+   "key": "2d3c87bc69f8098e3f22d1deb7c973774cb99db250a90d70a017f90166145722",
+   "body": "c5e3f37c26a39056c5133e69bb8bd90c83514b772e5c70663ee9a36a306f0cd8",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.metrics.repeat.ratio - projection for the mean of text variety or slot use (inside aggregate)."
+  },
+  {
+   "key": "42a4d9a03c2b91e84b46f44c489a888c8f44ba3571a1a6ee88dbe4c0ea8e60bb",
+   "body": "5bf427234253261a3a4d3b595e35381f9cc2fcc7dc984471bc2bcb0266326ccd",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.metrics.slotUse - projection for the mean of text variety or slot use (inside aggregate)."
+  },
+  {
+   "key": "414ec8f6564520df66b4445a4cc7b0aca9b4d84b826496abb3ba387f86039b21",
+   "body": "bcbbcddf239c7b3329a739a6fbf7863546cc38dc1f99cecadf5991ea819d3251",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => Object.keys(r.metrics.reach).some(k => [\"3\", \"4\", \"5\", \"1\", \"2\"].… - a career reached a higher office when the office list shows it held after quarter 0 (inside aggregate); the offices 1 to 5 are governor, President, State Senate, U.S. House and U.S. Senate."
+  },
+  {
+   "key": "9f57c692c707883ab3fcd99e77c346524bfd003681b44c01ac68325e737901d2",
+   "body": "bf5be8e59af135d0b10b55c524484fe3061e250f7dac76bc9e55384389f7d593",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o.off === +k && o.q > 0 - the office was entered after the start (inside aggregate)."
+  },
+  {
+   "key": "6c80aad7f0d573a0634d2c3b83585f6755323d73219d51dc7bfcb10423f67b9f",
+   "body": "6537f63dd7dfa72d7918daebf1faec262bc84632f7bbca7a942b013cca6b18c6",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => [t.strategy, t] - index of the table by strategy."
+  },
+  {
+   "key": "189026094b6488ea5deeec8e3d6f9efd28f0ed1762ccd170b9331c52260a017f",
+   "body": "48029602e832ba58846f2753a5e73092a9073725125fd26b49248cd771906e99",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => !t.controlled && t.strategy !== \"idle\" - the natural strategies (controlled ones and the idle baseline are not judged for balance)."
+  },
+  {
+   "key": "958ca0919aa9e00ea29dbf3281723f482ea783c783935b858e48937767352e4e",
+   "body": "93686157031393c6b8ed91d04bc74ab3e33c30de9410c3c59c3709f702be3633",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([t, n]) => `${t} (${n})` - formats one blocker with its count (inside the climber observation)."
+  },
+  {
+   "key": "d76b9ffc1642f602a00bf14b4d43033d2cbe23fb4e0209e5c61d3ebb7ff6b7c4",
+   "body": "2b6d22bcb90aa8654c4edd668c123a191711d18f9bf680d8e9f7daa80126c583",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => [3, 4, 5, 1, 2].includes(x.off) - a held office above the State House (inside the climber observation)."
+  },
+  {
+   "key": "d97a15e4f9cde9968d0cb2ce71b05c64a4b961fe4588453b46acbfb708dc2d08",
+   "body": "d2386119de3b80d90081b04e047fe33c5e477ea45817437e60f65667092ac456",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.name - office names for the evidence (inside the climber observation)."
+  },
+  {
+   "key": "f1e25aace93171711e5640aa91cd0d284570da07ac982285f54fe74870bbaea6",
+   "body": "68235c4bdbf90f1d0b57bd0838c719e3ff38a3f90c9c57b8694c4762e765ed76",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.spec.strategy === \"climber\" - the climber careers (inside aggregate)."
+  },
+  {
+   "key": "f99c9a716da3ee5f652f5545e6592443cb144b6f5b597609a529c4c0b954d327",
+   "body": "4b881f43980ea080c4f4f22d228fff5e899e6c128ff86e36b6b2171b0ed51dfd",
+   "contextBlobs": [
+    "c89cfc6ca5ec655ade6995c1dcd21d739581049c"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => !r.controlled - natural careers only for the ladder observation, so a controlled promotion never hides a closed rung."
+  }
+ ]
+}

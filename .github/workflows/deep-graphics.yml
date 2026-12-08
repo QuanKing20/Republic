@@ -20,7 +20,7 @@ jobs:
           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
-      - run: npm install --no-save --no-audit --no-fund playwright axe-core pngjs pixelmatch && npx playwright install --with-deps chromium
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium
       - run: node tools/qa/deep-graphics.js --self-test
       - name: Capture 60 screen-resolution combinations and nested atlas
         run: node tools/qa/deep-graphics.js
@@ -41,7 +41,7 @@ jobs:
           ref: '${{ github.event.pull_request.head.sha || github.sha }}'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Explore controls, drawers and nested game paths
         run: node tools/qa/qa.js gui --out=qa-report/deep-interactions
       - if: always()

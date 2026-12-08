@@ -1,0 +1,257 @@
+{
+ "packet": "claude-qa-0164",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "009",
+ "decisions": [
+  {
+   "key": "df6d9a09b3fdeb2c80c7b0b78c3c29028b0cd5a4aea4f48ef034d551c6775e67",
+   "body": "4ec7f586228432236078d527643f52ed7907acc95ab35b12f4ccd606da33a188",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const g = P._g; for (const t of g.run(\"TABS.map(t=>t[0])\")) {… - check disp.tokens: no tab shows undefined, NaN, Infinity or [object after scripts, styles and svg are removed. Fires in tests/qa-diag.test.js on: an injected placeholder."
+  },
+  {
+   "key": "7c59c094e05d04afa8a1cacbafef9b608a7e1925d23f64ac1d535ccbd382b2b1",
+   "body": "da2e235d45d6774056decd74c1f00302eb6ae7320c4933695d4023466946d6c8",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P._g && P.G.off >= -1 - applicability guard of disp.seats: the check runs only when the state or live game it reads exists."
+  },
+  {
+   "key": "67e1cc34fb3d29c09ebcc3b938290aea4ab9ab20064c79e2f35d6dd546f81ea9",
+   "body": "3bfac9b0c6313f6de329f5b89fa86a3c2e1dbbc9f5adceb330ff6ebda590288e",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const g = P._g; let h; try { h = g.run(`tab=\"Legislature\";ren… - check disp.seats: the Democrats/Republicans seat split on the Legislature tab matches some chamber. Fires in tests/qa-diag.test.js on: an injected wrong split."
+  },
+  {
+   "key": "23c4ed204d6cdacd721d9a567f099fd555ac5a347386df456ec4e9be444ddb52",
+   "body": "854b4db1a346f74b9e42a444b91cc1763172c0bff8e4df205e2baafec3a31c17",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.p === \"R\" - selector or formatter over members and their party counts (inside disp.seats)."
+  },
+  {
+   "key": "5bf44d88f412c954edbc0c57c833c3ea8367e3c7507f40234aad5a2a0c45fe57",
+   "body": "70203ba4bcf0b8d03c09e32c57ba79a486efd3050a8234d79be81c5c68b9c268",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.p === \"D\" - selector or formatter over members and their party counts (inside disp.seats)."
+  },
+  {
+   "key": "e7f195fbcc0985fb64380cb92c316c3734b49610dfe86a715cb41d61fc299415",
+   "body": "71ba50612dc4f070f20895083f3dbef993e490d66f3a218f1f03170cd65cce73",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "ch => { const M = P.members(ch); return [M.filter(x => x.p === \"D\").le… - selector or formatter over members and their party counts (inside disp.seats)."
+  },
+  {
+   "key": "7bacb30c9d5827a6118c65c5873b784508fdc6df8a12d80e352e57ad28fcf9ea",
+   "body": "7bcdf3f031296f54786394df69c7e9fd425160de556563e99e8fc9f526fe09ac",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([d, r]) => d === +m[1] && r === +m[2] - selector or formatter over members and their party counts (inside disp.seats)."
+  },
+  {
+   "key": "cd58406ec22f15a2ff431ed9b8bd2b982745fc3401f0ca4f17e8020cd557596c",
+   "body": "a35f8e2d0968b27f9e61d19c5692dfef1c67f449d8b2513abd17526b3518d59c",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.join(\"-\") - selector or formatter over members and their party counts (inside disp.seats)."
+  },
+  {
+   "key": "77bc587234f03ed3cc8bc82b595f3ee1d145295d23d8eab99b5d2628a634216c",
+   "body": "09c3eb2200f02cc79b31231e7c0f3180b3691ebedef146c89cbb34a171d2e46b",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.pw - applicability guard of poll.sums: the check runs only when the state or live game it reads exists."
+  },
+  {
+   "key": "a9c88c133485e5d2872034021ae340a667c87b29f48de75022f048426f72722c",
+   "body": "0ae952a9bccbab482acb8a79c5c94cee374635084acbcd19d85c36c61d382efe",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { for (const p of P.G.pw) { for (const k of [\"nid\", \"fav\", \"unf… - check poll.sums: poll fields are percentages; you + opponent + undecided is 100 within 2.5 for a head-to-head; favorable + unfavorable does not exceed recognition by more than 3; the margin of error is in 0..25. Fires in tests/qa-diag.test.js on: a poll whose shares sum to 140."
+  },
+  {
+   "key": "6f6d748f238c70799b672b38c74244b7e8016a318cd9256623bb4399b87f51ce",
+   "body": "0cd4355b8b5b26c5613ba95b229dbb5638b4e3a48a69ffb5ecd09d7508b1f3f3",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P._g && P.saveText - applicability guard shared by several interface checks (first use: save.roundtrip): the check runs only when the state or live game it reads exists."
+  },
+  {
+   "key": "35eddc3a116da6de0e9cda520d672f5610613e35b225a6da7a59c6c30dec2d98",
+   "body": "d22534dfcc3f77063badd81f23b1a77afafe653bc46233e9f2b12d3395a76636",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const txt = P.saveText(); if (txt.length > 4.9e6) R(\"size\", `… - check save.roundtrip: a save is under 4.9 MB, loads again, and saving the loaded game gives identical state (a bounded diff of three keys is reported). Fires in tests/qa-diag.test.js on: a lossy load; an unloadable save (critical)."
+  },
+  {
+   "key": "819ec7a4ee5d297facf29c3dbf8caae0b4501778684a37b905598bc282142070",
+   "body": "7d38b903db10c2cb32c5456678c6518f0b4e7889cb6c6edbca5312762abc6847",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, y, p = \"\", d = 0, out = []) => { if (out.length > 2 || d > 5) retu… - bounded structural diff of two saves (depth 5, at most three differences reported); returns the first differing paths. (inside save.roundtrip)"
+  },
+  {
+   "key": "71e3fe9da5a903174f62731bcf247fa14838a4b9e8594a5286c8e6324dc7adbe",
+   "body": "0140a3fcb5d2bdbd8d6315cb877f7f7a74b2080fe14f92d9ebe210a4c6b385b8",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const txt = P.saveText(), g2 = hooks.load(); g2.run(`loadText… - check save.corrupt: six kinds of damaged text (garbage, truncated, empty, wrong shape, null game, a future version) are refused and leave the running game unchanged. Fires in tests/qa-diag.test.js on: a load that clobbers the game."
+  },
+  {
+   "key": "296e792068ec36bf7b0cb44dd2f2f3a066b7d37fa08ada423d9296a76eb6430e",
+   "body": "b543ff44128654c8ea63b50057cc28dd882461780822b9b37f4b3e3bae547678",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "improvement",
+   "evidence": "(P, R) { const G = P.G, mx = P._g ? P._g.run(\"slotMax()\") : 9; if (!Nu… - Dead clause and a NaN hole in the name-recognition test. check int.player: schedule slots are between 0 and slotMax, cash, budget and staff are finite, staff is not negative, debt is not below -500, name recognition is finite and within 0..100 (favorability is a signed score, deliberately not bounded here), approval is within 0..100. Fires in tests/qa-diag.test.js on: more slots than the maximum; NaN cash; (batch 009) name recognition of 140 and NaN.",
+   "nextAction": "None: repaired in this branch. The name-recognition clause read `nid > 1.0001 && nid > 100` (the first half was dead) and a NaN passed it; it is now finite and within 0..100, and the stated expectation no longer claims favorability is checked (it is a signed score). Tested.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "33bb3291d814134f71e70a2eab1e498cb8409612c498765d12dd074ed2798562",
+   "body": "67f26351e424e39a7ccc59f759dff64fbaeb8459c4366b783319f4d8909bf30b",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "id => P.G.S[id].ec && P.G.S[id].ec.ft - per-state federal-tax base: presence test and the sum of per-capita federal tax times population (inside int.federal-split)."
+  },
+  {
+   "key": "f3c1d4bddee84a7aaa459e3b4af95d5732dad35576f76004b03ba5a3b6b1924d",
+   "body": "82503912931c02d48755bbb12725537fb9010b6dfeb37d5fd3c0286af9cd0c10",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.F && P.G.F.rev && P.ids.every(id => P.G.S[id].ec && P.G.S[id]… - applicability guard of int.federal-split: the check runs only when the state or live game it reads exists."
+  },
+  {
+   "key": "21daabf0cc0a18971ee83c7ed68e90b668b253ebf7ba4795cb172eead95d2c58",
+   "body": "201ceb80535f5c36d2470d1453be93bb61c1a3bc860a185923429f345444b170",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { for (const k of [\"inc\", \"pay\", \"corp\", \"exc\"]) { const want =… - check int.federal-split: federal income, payroll, corporate and excise revenue are within 12% of the states' per-capita federal tax base times population (taxes counted once). Fires in tests/qa-diag.test.js on: a federal revenue line doubled."
+  },
+  {
+   "key": "3cf715e388a735694ec7a9ac08f5d921f57cb0962d3a26245c22b4a6cccfe7a7",
+   "body": "5c23c91f595ec0b3e1f2a7480c73be3e20647e03bd8e170ad80b53b8827887e2",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, id) => a + P.G.S[id].ec.ft[k] * P.G.S[id].pop / 1000 - per-state federal-tax base: presence test and the sum of per-capita federal tax times population (inside int.federal-split)."
+  }
+ ]
+}

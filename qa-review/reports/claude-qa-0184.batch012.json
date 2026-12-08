@@ -1,0 +1,110 @@
+{
+ "packet": "claude-qa-0184",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "012",
+ "decisions": [
+  {
+   "key": "37d714bcbe4bc1dadcfbd61b48055ee689dc5948a21a9d975e63f7345c3c6e51",
+   "body": "a7f29d82b540bf517f92e423955c3b97e90eabc1b640eb15da711b7b2e2058ec",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>!x.loaded - predicate for one finding: the autosave did not round-trip exactly, a quarter did not advance, an autosave failed, a reload failed (inside main); each turns into a finding, none is ignored."
+  },
+  {
+   "key": "14ce4bf1812d100a7b0a3e4a6e634dd12966613a4875cd74d6e3fdb69e41304b",
+   "body": "5103eae26c9c1bb2f4f581edc3aa3f0ecd060e8792c02f620669341623994ede",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3"
+   ],
+   "disposition": "improvement",
+   "evidence": "function table(r) { const L = [`Player-facing profile: ${r.quarters} q… - the text report: header, the per-part medians and shares, the per-40-quarter table, the sample table, the slowest tab, growth, cold loads, storage, warnings, then findings or 'No limit broken.'. Pure. TESTED this batch.",
+   "nextAction": "None: the helper had no test; tests/qa-lab.test.js now pins its behaviour (and pct is exported for it).",
+   "status": "fixed",
+   "severity": "low"
+  },
+  {
+   "key": "505d27b591ff8015009e5264fda6e73faffcb46664c002218b64b0aa45d81127",
+   "body": "a3cad89740635e1a67fbebb2acde07959d86ec66b29c500635a147c37e401f4a",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => `| ${d.from}-${d.to} | ${d.p50} | ${d.tick} | ${d.save} | ${d.ren… - formatter of one report row (inside table); tested through the report."
+  },
+  {
+   "key": "d2ebcfcd074058fe8f07bee3dda6fdc458fdec053a57f76b2cbd4a7601be926c",
+   "body": "5d7fbc2916377ba0f0ee7dff76c4879ff0fc89528cedad4cad85e0b1e4f0ce1c",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => `| ${s.q} | ${s.heapMB} | ${s.kb} | ${s.storedKb} | ${s.saveMs} |… - formatter of one report row (inside table); tested through the report."
+  },
+  {
+   "key": "a6305d160d3d3a8b7747ab51f804276904d6d1c87656037da73b37f55e32f143",
+   "body": "e1f9c77005d736799c32b8913283bf938eb1bc36edbb76fd45d0c992e12c987b",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([k, v]) => `${k} ${v}` - formatter of one report row (inside table); tested through the report."
+  },
+  {
+   "key": "df62917b5377ea7da954f550ffe21e60790fde7b8340d5eefb2eadcf839efbed",
+   "body": "4ee4b81a226d5af25ef19093cf310c0a4c8950360b33843d082502ffc735122b",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.ms + \" ms\" - formatter of one report row (inside table); tested through the report."
+  },
+  {
+   "key": "da36d84368a4dd3bcf87682ac8823d3d25e1ef14c5d9ff7bd7f8e79e598346d2",
+   "body": "f5b3a9d174496604d77adec87c44ab1d3b2fc4658c4fd64891121fa4d75f5d0e",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "909dff976405ac392dc26c7813633b92a8db1bd6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x=>\"WARNING: \"+x - formatter of one report row (inside table); tested through the report."
+  },
+  {
+   "key": "d986b5eb1c4149c492cdfd11f91502531a6672e009c20c90329b0a2e9d08182a",
+   "body": "7d368cd2d123d1757a51b470936a87dc2680e4ae279eada1c2ccb34360aef5b6",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => { const o = args(process.argv.slice(2)); console.log(table(r)); i… - command-line entry: prints the table, writes JSON with --out, and exits 1 when a finding exists (so the QA gate fails)."
+  },
+  {
+   "key": "f96026c7355205334893135524afadc344713fa51fdc3be33d9cf6755e8cf656",
+   "body": "23ae0d8c8155a8f50f5364071fc0930a3c7cc102db3f086158acaf9aa35ff4d8",
+   "contextBlobs": [
+    "798f8a22a0079225e69d279a41c9c05b38e97da3",
+    "903c36a518801b0f833bb5d9f49e3d97ba17dc85",
+    "909dff976405ac392dc26c7813633b92a8db1bd6",
+    "b6d125c849cdf7193280bdda03252ac8353b3512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => { console.error(e); process.exit(3); } - an unexpected exception exits 3, distinct from findings (1)."
+  }
+ ]
+}

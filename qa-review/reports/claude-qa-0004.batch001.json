@@ -1,0 +1,29 @@
+{
+ "packet": "claude-qa-0004",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "3173a03a301c0de91d2b1d02220e3d1c2c92b3c890bc7fee7daa89506a7b6763",
+   "body": "d5a5317c13ee508de3a6a46b69a47d485e01cf41b02e690533d76725cb38e467",
+   "contextBlobs": [
+    "58c5e5d19eef972e73bf740762ba5a2e2fc638c7"
+   ],
+   "disposition": "improvement",
+   "evidence": "`start` in tests/ally.test.js is declared but the file has no call site `start(` (0 matches), so it can never run: (g, id) => g.run(`(()=>{const t=STY.ald.mk(who(${id}));return t.id})()`). Dead test helper; removing it changes no test.",
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
+  },
+  {
+   "key": "2089a30508b45a9c93ecc644f0dc577b493ec46114908ca54a24abeee03f4b04",
+   "body": "090662c2da22cd42f0976d3d72ce6e875aecea8ae6602fdd4c9af16d8238328c",
+   "contextBlobs": [
+    "58c5e5d19eef972e73bf740762ba5a2e2fc638c7"
+   ],
+   "disposition": "improvement",
+   "evidence": "`story` in tests/ally.test.js is declared but the file has no call site `story(` (0 matches), so it can never run: (g) => JSON.parse(g.run(\"JSON.stringify(G.sx.o?G.sx.o.filter(s=>s.k=='ald').map(s=>({id:s.id,st:s.st,d:s.d,t0:s.t0})):[]…. Dead test helper; removing it changes no test.",
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
+  }
+ ]
+}

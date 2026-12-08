@@ -1,0 +1,389 @@
+{
+ "packet": "claude-qa-0207",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "010",
+ "decisions": [
+  {
+   "key": "f2c3b626ba7ebab0dc2b81994bbed9ffacfd98f3c2e4d99edeac5efd9875670c",
+   "body": "b3ef390d3bd8fa5f3dd1ac4f2214193cd108c600f7f1348c5d993b789d80f0ca",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => JSON.stringify(x) - JSON.stringify shorthand for values put into page-side source."
+  },
+  {
+   "key": "ddea7fe539c60016d9972bc788efb2742ace7aeb6502d6b81ad4cef70e85a81f",
+   "body": "b766a32fe10cbc7b27af611e101c5c1229f16a1159bcef5b206ebf4c6daf0bf5",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "ks => `(()=>{const o={q:G.n.q,off:G.off,cap:G.cap,max:slotMax(),cash:G… - one page-side read of everything the agent plans with: quarter, office, slots, money, year and next election year, filing window, approval, favorability, name recognition, enacted laws, the open campaign, own live bills and, for each candidate rung, availability, legality, eligibility, viability and the readiness checklist; every read that can throw is wrapped so a missing function reads as empty, not as a crash. Read-only."
+  },
+  {
+   "key": "14475ef69089b41070609bbb301a347f01067b7a14c99259d3520a38c8939ecf",
+   "body": "f4c4c23426fab6aa64fa0e574fe46d402fffbfd048e46e279cbb886163813c8a",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(goal) => `(()=>{let u=0;const O={\"-1\":0,0:1,3:2,4:3,5:4,1:4.6,2:6};u+… - the utility of a state, used only to compare what-if futures: office rank, viability of the goal, own live bills by stage, favorability, name recognition, log of campaign funds, enacted laws, approval and the poll lead. No randomness; a throwing read contributes nothing."
+  },
+  {
+   "key": "07ba5ad73b4e9458c52aef1c6b44e10b1050d1294804d1adf03520b47bfa2739",
+   "body": "be4571f36c3a8e325377a7061e213332ac27532b9076ddb14d1e4eae96a6a24e",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => +x[1] - year text to number, inside windowWait."
+  },
+  {
+   "key": "27da0328ef7feba12036c6784b653840764262303b54516dadacc9087783f557",
+   "body": "5b33115206c6181cd9d54642743c9b13f07c5b0ca73da38bd356214e8ddee1f3",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "improvement",
+   "evidence": "function windowWait(r, o) { if (r.ok) return o.fo ? 0 : 1; const m = /… - quarters until a filing window opens: 0 when open and filing is open, 1 when open but not filing, else the latest year named in the game's sentence that is not in the past, in quarters; a sentence with no such year (U.S. Senate) falls back to 8. TESTED this batch (tests/qa-lab.test.js). OPEN IMPROVEMENT: read the calendar functions instead of the prose, so the Senate wait is exact.",
+   "nextAction": "Read the game's calendar functions (campaign.js / calendar.js) instead of parsing the sentence, so the U.S. Senate wait is exact instead of a flat 8 quarters. Every branch of the present behaviour is now pinned by tests/qa-lab.test.js.",
+   "status": "open",
+   "severity": "low"
+  },
+  {
+   "key": "6c1965fb3d14a288378bd277fea20d6201207660159d8734a908cd9fd6b8a728",
+   "body": "ec7e57d75bdc404e2332280dfa5c1912a2b037c705035e1c935d91954dc86dd2",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "y => y >= o.yr - drops years in the past, inside windowWait (tested)."
+  },
+  {
+   "key": "594d128dfee39bad3c55caf26a0d4d6f675b23e1a631fd0ae7e7109d7e694438",
+   "body": "7fc1e04352379db3629984c776dd4ee153ead8a284d61972458eb2b8fe3dedd7",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function plan(facts, cost) { const A = [{ n: \"build\", pre: [\"elig\"], e… - GOAP: breadth-first by cheapest cost over the facts elig, window, ballot, viable, declared with five actions (build, gather, wait, declare, campaign); cycle-safe through a best-cost map; returns the ordered steps and the quarter cost, or an infinite cost when no plan exists. Pure; two tests assert its plans."
+  },
+  {
+   "key": "4c15ded89575aa9e5ec8e8c52d393f5a191df5014ac5b911baaef3306c55ba2e",
+   "body": "6585660dd224e735711387a576d09dd56713bb2a1ff7e65cc1afd3eb5f425c6d",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => [...s].sort().join(\",\") - canonical key of a fact set, inside plan()."
+  },
+  {
+   "key": "7123579685e6b743cc7fa9196a049dbff6bd0ba4d1080a5e8b97048413a99c34",
+   "body": "ce17959fffd4adad2bb5748eca23b604d86eb249b574adb9ee886bffc95a598a",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => facts[k] - keeps the facts that hold, inside plan()."
+  },
+  {
+   "key": "74256d12412d2a5f88898c16a89b467121b307a75595a812a5d5886d2bb3798f",
+   "body": "32934b4aa13700f983ad46e77f938a2f9124bd9a40f940cfa9fb0ec4a194e594",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a.g - b.g - cheapest-first ordering of the open plans, inside plan() (a stable sort, so ties keep their order and the plan is deterministic)."
+  },
+  {
+   "key": "f96b9c504fafb7e92f5dcd25377cb2a594d3c93e061d1ab78cb8429686c4bbe7",
+   "body": "dd3964918dd39db3826383e106fcb1bd9da833d70e357cb79e7b17fa8042f5f1",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => x.s.has(p) - an action applies when all its preconditions hold, inside plan()."
+  },
+  {
+   "key": "522a887130be81b76cbb8b80b479f9088e46ffa2339f17a4a7fd5331d4df83e0",
+   "body": "8060967366108d29022ae60d52a25ccdc071fd5f80a4fc697141513fb25ecc9e",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(bot, opts = {}) { this.b = bot; this.goal = null; this.rate = { viab:… - creates the planner for one bot with default learning rates, rollouts on and fresh metrics (goals, steps, trials, decisions, replans, quarters)."
+  },
+  {
+   "key": "ce4daa59d16256d07aab09703bdb8879a3f95b897a363b5094fadbe0e80affc8",
+   "body": "e6c1de1b4c6e39b6bb884f99191188b2f5c3703de89d8c00a03c6dfe6ef1e344",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(ks) { return this.b.call(\"observe\", OBS(ks)) || {}; } - page-side observation through the bot (so a failure is logged); empty object when it returns nothing."
+  },
+  {
+   "key": "813f1f778b9556bde075c481da69755c678d3a6e21eb25ec5701bcfb7c1dcd3e",
+   "body": "4613707b7cec6e522176fe3bb1a7a7645f681492daf24cef23c6745b86fcd16c",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(snap, doIt, goal) { const b = this.b, t0 = Date.now(), m0 = j(b.m), p… - what-if: runs the action, plays one quarter, reads the utility, then ALWAYS restores the snapshot and the bot's counters (finally); an exception anywhere scores -1e9, so a failing option is never preferred. The restore is verified by F.selfTest in quarter()."
+  },
+  {
+   "key": "1ed04123878af0ea460db5e79deb7966b445069f75da3eb9e562672235ced629",
+   "body": "0bddf137c5f13fa50f6cddf75ce24e4b1a4689a39c8095456c5b071e794491bb",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(o) { const ks = NEXT[o.off] || []; let best = null; if (o.camp && ks.… - chooses the next office: keeps a campaign already running; skips rungs blocked by age, term limit, eligibility or residency (effort cannot fix them); scores value over (plan quarters + 3) with a small bonus for the current goal, so switching needs a clearly better target."
+  },
+  {
+   "key": "52ac44ef087b5caf8692404c822609c76bd2f4e69f40e668b9a06d7d08eb8f88",
+   "body": "62ef665eeb847ee6fafd5a5ee2855ada84fc9927e2487fb1cb44c470b2d4c92a",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => /age|resident|citizen/i.test(i.t) - an unmet item that is about age, residency or citizenship cannot be fixed by effort, inside facts()."
+  },
+  {
+   "key": "598b2517876d3d7d609b4f2f57a1637e7a5fefbbd86581d2e70e3cb92ae43900",
+   "body": "eed2fcdd4d1c36c915b030ab4c60c560a0e5010d5515f0cc55f4601e16c70736",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => /signature|fee/i.test(i.t) - an unmet item that is about signatures or the fee blocks ballot access, inside facts()."
+  },
+  {
+   "key": "89b7a77beee3bb9515b45001df2699d26b91421cccf1152880e720735a22157a",
+   "body": "f5af18f828b4d76c01eb98857cac32e5e09b91d2fcf086d476bfbfafac21ff71",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(r, o, k) { const bad = r.items.filter(i => !i.ok); return { elig: !r.… - turns one rung's observed state into the planner's facts; `declared` follows the real campaign (tested), and re-election for the seat already held is not a declaration."
+  },
+  {
+   "key": "afa90108a1ef3a91583de4616931b8e7a9c5be301a0493cca8131463be225b7f",
+   "body": "d03bd6bfc9e13fe191f2f4afc931956895133a36987c75cacf733405321ea8ca",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => !i.ok - the unmet checklist items, inside facts() and cost()."
+  },
+  {
+   "key": "cd430fb1e14e41caad041e6d37874802fe99f0a0d4416c3b8185ff618faf19e7",
+   "body": "420b7a813e77abdf0a08f8642fb9f81c7c20b4dce607cd0123c80738e0b6853a",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(r, o) { const bad = r.items.filter(i => !i.ok), gap = bad.length ? 1… - quarter costs of the plan actions from the rung's gap: build from viability shortfall over the learned rate, gather from the number of unmet items, wait from windowWait."
+  },
+  {
+   "key": "2a3e88b2ab3f749f695625e384dff324d3340acaeab0537411eac7c28ff20b58",
+   "body": "bf02a5a6f3ec9fea0ce4ba3f7f62d879773edf92de45779fca60ec8aa1458d30",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(o, goal) { const b = this.b, c = []; c.push({ n: \"fund\", run: () => b… - the actions a player could take this quarter: fund, outreach, campaign activities (ad, field, debate prep), negotiate, file a bill (federal text in Congress; fewer than three live bills), and gather toward the goal. All real interface calls."
+  },
+  {
+   "key": "ed0388d953c6cc5f4cb3fafc795bf25c2be62163b5873b12a6a67d035f31e044",
+   "body": "7ccb9690f943f3e42c93982e9a3212623c3828065a9d04948311c89d04ca6adb",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.act(\"fund\", \"fund()\") - the action of one candidate: a real interface call through the bot, inside candidates()."
+  },
+  {
+   "key": "c57c37ef7c777b863a0d548902ac6c4aa34f2380e748ee13fb95b798b75b7ab5",
+   "body": "572ae342dec445f3324adac46a58009826833d453b9a0af746da24a93e79e2bf",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.act(\"outreach\", \"outreach()\") - the action of one candidate: a real interface call through the bot, inside candidates()."
+  },
+  {
+   "key": "010da74496d0bc37344a5e8f1beec38ad15ed184ec4e8d435a2c68da03c97d12",
+   "body": "ce8df83e6fc6c62c11a131c12404f8bacc800d1d038f3e97622dc04a6c64d08d",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.act(\"prepDebate\", \"prepDebate()\") - the action of one candidate: a real interface call through the bot, inside candidates()."
+  },
+  {
+   "key": "5da825da9c91c52fdb07269a928219c2ba8b996b66c3f50172d2fb442120d833",
+   "body": "4d9298be4de080b4518647f2bca6bc8566d8bcab4ffc4bf063463d982ff03915",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.act(\"adBuy\", 'adBuy(\"rec\",1)') - the action of one candidate: a real interface call through the bot, inside candidates()."
+  },
+  {
+   "key": "b23b20ce9745578f7d096a5a1e1c77b368544b77621249859148c9aef455fa57",
+   "body": "9272e587bf500de6b79b0d8905a30c72bc84062c19dc7cd7597e150f5adf55e9",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.act(\"fieldBuy\", \"fieldBuy(1)\") - the action of one candidate: a real interface call through the bot, inside candidates()."
+  },
+  {
+   "key": "613d6f6366f89025e0d21493165556d29343338345c1b7576e1e5f034b93caeb",
+   "body": "552961ad8818a2859b4949a23ef61e68958e1132bd94174e5c817b1615116aa4",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.negotiate(1) - the action of one candidate: a real interface call through the bot, inside candidates()."
+  },
+  {
+   "key": "e1481acc0bbe1ae59e9fadaf6b2098dfed29f08dca09e2304b51ae087290f56f",
+   "body": "1e8f640e074d42a59ab7ddb0cb90baaba245b1afa26a0b982480d7112cfa95c5",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const [t, x] = BILLS[((this.m.filed || 0) + b.cfg.sd) % BILLS.… - files the next bill of the shared list (federal text and a [Federal] title in Congress), inside candidates(); the list index is deterministic (filed count plus seed)."
+  },
+  {
+   "key": "02c1ef5041791c3ceaf7eb4c67d6497d64349dd7396906ee4bcbe5dcbb31f69e",
+   "body": "f40697678e858e4a8d1651a45d11bed8952e759e5cc9147bdf1b7b91be27f9c3",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.prepare(goal) - the action of one candidate: a real interface call through the bot, inside candidates()."
+  },
+  {
+   "key": "c61d9d045399df533c0dda8490d528c3c314c73dc243e328614a2d6123d0be85",
+   "body": "99d5665941101cdd70f5eca45bf6619a78667d88d749293028d1459a6bf206cb",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(o, goal) { const b = this.b; let rounds = 0; this.invest(o, goal); wh… - each round: trial every candidate against a do-nothing baseline, do the best if it beats the baseline by more than 0.02, stop when nothing helps, when an action cost no slot (no looping on it), or after two rounds. Snapshots are always dropped (finally)."
+  },
+  {
+   "key": "cfb5168deedbea22addc46cf14e8613f6da402b02ba5b38c1169b3eda5fe17da",
+   "body": "3f1b7cbc1d9a5a54b6fe0f07996d8c30dac03d29135b348587b004582d4a8bcd",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.n !== \"gather\" || goal - drops the gather candidate when there is no goal, inside spend()."
+  },
+  {
+   "key": "5fa3beacc8d8b7e60c93940176c3fc020de453cc75b99b16f9e245b109eff310",
+   "body": "d7c45694086281b3f969040685b2b65bc38e8a9bdf5083e22351bd49971d9c59",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { } - the do-nothing baseline of the trial, inside spend()."
+  },
+  {
+   "key": "098b87ac42691ac2b4131b45f07892fc688d41c8995095dcbdccf06218017216",
+   "body": "e6adcb09697c5aac64a4386f68a71d48cec39595976a2b8382ca5122cf20f7b9",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933",
+    "e4fe61467b47be50d9100cc5315d7c8ccb40f923"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, z) => z.u - a.u - best candidate first, inside spend()."
+  },
+  {
+   "key": "c5eee1e2d581bfbf79ac8fbc3604e2b2e43f9cfa14eae8e7880f350dea172be6",
+   "body": "b7ac88ee7ddd550878b046b0a99362b3ea91299bc3dd6ef76f5058c9344764de",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(o, goal) { const b = this.b, r = goal && o.rungs[goal]; if (!r || o.o… - long-horizon preparation: when the goal's checklist lacks laws, colleagues or leaders, one slot a quarter goes to talking with colleagues about live bills, the action a player takes; nothing is edited."
+  },
+  {
+   "key": "5be5de6001d48bbc17779b6cd7fa905ae014735db49392f9c75ebb79f27eaa65",
+   "body": "a2e6993fa0db2fe1b0b7c60c374a1a5067b202bd4ef8c17f1393ee913e9cd2f2",
+   "contextBlobs": [
+    "835f4d3d9e73ba3ef77b9b979483d0f74119b8e2",
+    "39b6c880c0cb1cb584a948d813bae4daf4922933"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => !i.ok && /laws|colleagues|leaders/i.test(i.t) - the unmet long-horizon items (laws, colleagues, leaders), inside invest()."
+  }
+ ]
+}

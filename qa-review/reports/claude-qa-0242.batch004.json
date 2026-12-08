@@ -1,0 +1,23 @@
+{
+ "packet": "claude-qa-0242",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "56e16daada01702afec643585141aabcfb2597bf90a6fa4143ae40755f38d00f",
+   "body": "6a6f9fdfd18b1d26a0e71b7f790f0d1a8109d5986cda635d09930ecbf0707591",
+   "contextBlobs": [
+    "3926e102fd9f46e31d477501527dfee8106d5a6f",
+    "27ba4a5773b3e57eac3836dffef2ee31fb99b4e8",
+    "4629f0335be4e0358036c96e7f9bcccef9ba6a65",
+    "521da28952deddfc7f8d29a3740a0d98acbe6a35",
+    "5810231899ea5cc32a5fd4f9c6a5a41f21617f40",
+    "bac6be4253b0e9b3ceb4cd15b1211fd3c0e78ae0",
+    "cee85e19df360cd861c3ec32606a4e751d10921d",
+    "e0e3f5c9553ef6af52128302de6b9d555a392512"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => { console.error(\"QA runner failed:\", e && e.stack || e); process.exit(3); }: pure callback (filter, projection, sort comparator or label formatter) inside the QA runner; it reads its argument only. The file changed after the ledger snapshot; the current version was read through its diff. The enclosing statement was read in each context (the task body is identical in all 8); no defect found."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+name: mutation-testing
+# Issue #65 (claude-qa lane): on-demand mutation testing of one small, gate-critical module (see tools/qa/mutation.js and docs/research/qa-techniques.md).
+# Never a merge gate and never scheduled: about 0.3 s per mutant on a hosted runner, free, no secrets, read-only token, Stryker pinned and installed without lifecycle scripts.
+on:
+  workflow_dispatch:
+    inputs:
+      mutate: {description: 'File(s) to mutate, comma separated, repository-relative', required: true, default: 'tools/qa/compare-numeric-reports.js'}
+      tests: {description: 'Test file(s) that must notice a changed behaviour, comma separated', required: true, default: 'tests/qa-compare-reports.test.js'}
+      threshold: {description: 'Fail below this mutation score (percent)', required: false, default: '70'}
+permissions:
+  contents: read
+jobs:
+  mutate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: {node-version: 22}
+      - name: Mutation score
+        shell: bash
+        env:
+          MUTATE: ${{ inputs.mutate }}
+          TESTS: ${{ inputs.tests }}
+          THRESHOLD: ${{ inputs.threshold }}
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node tools/qa/mutation.js "--mutate=$MUTATE" "--tests=$TESTS" "--threshold=$THRESHOLD" --survivors=40 | tee mutation.log
+          { echo '### Mutation score'; echo '```text'; grep -E '^(MUTATION SCORE|  survived|below)' mutation.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

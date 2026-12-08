@@ -1,0 +1,16 @@
+{
+ "packet": "claude-qa-0048",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "b5dc14c527f8d36c3eb7bdf0600a23381da706d77cbfe4038cebbb84f51d7cec",
+   "body": "fe3c0c101bbe5b739ae3e940bd2014668cc7f84fc6a0ce4a6df4f8f125eec27a",
+   "contextBlobs": [
+    "93f0adf70971d9561359dfaa87df7d45bbd884a3"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Credit and price assertions compare a frozen-rate run with a baseline over the same seeds; the current file shortens the price window from 24 to 20 quarters with a written reason (the two worlds diverge through local legislation). The comparison is directional and can fail either way. The file changed after the ledger snapshot; the current version was read through its diff."
+  }
+ ]
+}

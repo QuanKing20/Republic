@@ -1,0 +1,319 @@
+{
+ "packet": "claude-qa-0201",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "011",
+ "decisions": [
+  {
+   "key": "ccd97fb0c94d9a7eb1d1b6aa068dfbb54f1f10e0793734a661a41044c3f370bd",
+   "body": "b3ef390d3bd8fa5f3dd1ac4f2214193cd108c600f7f1348c5d993b789d80f0ca",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => JSON.stringify(x) - JSON.stringify shorthand for values put into page-side source."
+  },
+  {
+   "key": "bfb6f5bb0072b687facaa0a43b1ea3929c73e319da7456afee42594e612f496a",
+   "body": "4c754cda736e06181c74c49b283511cf32a5fffbf5399731e56fe31916a290ac",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, d = 2) => +Number(x).toFixed(d) - rounds to d decimals as a number, for report values."
+  },
+  {
+   "key": "c823ac8e45f34e76a8d8582c9f8c8cb76ebf5e5bffde00ab1ce73142e7a6944a",
+   "body": "764096b4faed46ba3c7c033661bd60e663b61790df1a89d4a6a7a8f059a69614",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function SCAN() { return `(()=>{const ch=pch();if(!ch)return{ch:null,c… - one page-side read of every candidate bill text against the real model: parse (a candidate with a parse error or a rejected provision is skipped, never forced), the committee (chair, members, the engine's own compromise when the committee would fail), the floor (whip, majority-party support, leader), the other chamber, the executive's veto test, salience, platform and district fit, and the belief term. Read-only: it builds a throwaway bill object (id -1) and never files it."
+  },
+  {
+   "key": "196671cf612302abb489dbe63f8499559647947462b12795b2960df44b7ce5f3",
+   "body": "388cc2b8ee85f398f8233b4749a7c9bcd2cd6f294cf011a608e9bc7db43efd22",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function rank(scan, penalty) { const pen = penalty || {}; return (scan… - orders candidates by whether they can become law: passes every gate in both chambers weighs 120, passes the first chamber 40, closeness 30, then chair, committee, schedule, salience, platform, district and belief terms, minus the deficit, the veto and the learned penalty for that exact text. Deterministic: ties break by text. Tested by tests/political-intelligence.test.js."
+  },
+  {
+   "key": "d08d15004793a5b872bdd0825584b14a35b0e533d2bd93be338a3c89bd01b4c5",
+   "body": "c5019902ec34c3ad460569d3caff757cfc09c5a3fc1a74cc70ad906ab278e59c",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => { const floorPass = c.y > c.tot / 2; const committeePass = c.cmF… - the scoring of one candidate (see rank): gates, closeness and weights; pure."
+  },
+  {
+   "key": "09c4290656079df155d24581a67b31eeb8428005ba7a3bd9080f26fac21ce299",
+   "body": "a19af18d8efbf650de240b4f1dd2d24ffa1decacd9d17422e46757fc440231c2",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => b.score - a.score || (a.text < b.text ? -1 : 1) - best score first; ties by text, so the order is deterministic (inside rank)."
+  },
+  {
+   "key": "5e07970b0c1615b5f1f71bec42308a9e300f4175653c230352588c0e3b12096b",
+   "body": "71c49a94534f9040af1c6b66bddfadbfc3ed8b2e8ec3511941c3e266dc31c560",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function BILLS() { return `(()=>{const out=[];for(const b of G.bills){… - page-side read of the player's own live bills: stage, committee, chair, leader, whip count, co-sponsors, witnesses and attention. Read-only."
+  },
+  {
+   "key": "365cd8f0fb3782f9848a8ea3629c3a53054c39662ccffcbfcbbca92567d86034",
+   "body": "936cfc3780f0d719731c519c7305641454f4718c924a8b24c6940550a71f5e5b",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function TARGETS(bid) { return `(()=>{const b=G.bills.find(x=>x.id==${… - page-side read of the members whose vote is genuinely in play on one bill (between -0.92 and 0.4 on the vote model, not met this quarter), with the objection the game would show and the game's own fix offers; at most six, those with an actionable offer first. Read-only."
+  },
+  {
+   "key": "7fec5f0e52caa9f799510e8f823aa1f0733f934a1849615bd7263f08960977cd",
+   "body": "1edd1bc59563fdf4e8f185bf2e129b086481216d193ec12efead674fac12aed7",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "defect",
+   "evidence": "function COSTS() { return `(()=>{const C=G.camp&&!G.camp.dead?G.camp:n… - DEFECT: page-side read of campaign prices: the office, the phase, cash, slots and the price of an advertisement and of a field operation. DEFECT (repaired): the original asked adAmt(race, \"rec\"), but the second argument is the spending tier (0, 1, 2) the same way adBuy and fieldBuy take it; \"rec\" made TIERS[\"rec\"] undefined and the price NaN.",
+   "nextAction": "None: repaired in this branch. COSTS now asks adAmt for tier 0, the tier adBuy and fieldBuy are called with by campaign(). tests/political-intelligence.test.js asserts the quoted price equals the game's own price and fails without the repair (it was NaN, so finance() never raised funds in a campaign and campaign() priced every advertisement at 1).",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "d8492632bed38e3e124b8aecf89d4b6d2cd1ca2fdb9077378d3412fc5261ae9e",
+   "body": "3aa9020bbd1b2c7d8a6059560d6f9641cff91808cd9bdb850d044913e0ea2cda",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(bot) { this.b = bot; this.penalty = {}; this.lessons = []; this.seen… - creates the brain for one bot: learned penalties by bill text, a bounded lessons list, the failed bills already read, the quarter and the meetings already held this quarter."
+  },
+  {
+   "key": "cc7bf777f174c48cc6a50931d136a743dfa54fd613167970aab2e42afef05295",
+   "body": "583340f135fa0e4d8c5e5eeb5fdcb669bf1258d0772542a439a95e187c4878e7",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() { return rank(this.b.call(\"intel.scan\", SCAN()) || { cands: [] }, t… - ranked candidates from a fresh scan and the learned penalties."
+  },
+  {
+   "key": "b9997eb620364045f75718f5d495439e89dd5356c57f90b22269cba0b64db5c3",
+   "body": "76fb32c97503dab1d28cfa2f3c5782edd2433fefbf1f9947594db7df0e8f3e08",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() { return this.b.call(\"intel.bills\", BILLS()) || []; } - the player's live bills from a fresh read."
+  },
+  {
+   "key": "463fe6f5cf1fcda629a975b73b237dc0b0bd860e4c41db6fd0dbd8f732e598ba",
+   "body": "d6e8bb02eb8db5968162702a3f631f7218738863282f27b8b07c54c9e4928db3",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() { const b = this.b, q = b.q; if (q !== this.q) { this.q = q; this.b… - reads each failed own bill once (seen set), names the cause from the game's recorded reason (stall, committee, filibuster, veto, floor, other) and adds a penalty to that exact text (90 for a stall, 40 committee, 25 floor, 15 other) so the same mistake is not filed again; the last eight lessons go to the report. Read-only on the game."
+  },
+  {
+   "key": "e725042c9dde160ce5a5387a93b9583ef506160295cd8bfa7f09b02443807e71",
+   "body": "e817297dd11ac7670b3364d0b7236f5a444197db934a6d3820e2dece722ff7e4",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(max = 4) { const b = this.b, lawmaker = [0, 3, 4, 5].includes(b.state… - answers open inbox questions with an affirmative option that is not a promise the member cannot keep, never a locked option, then story questions through the shared allow-list; at most `max` inbox items. Real interface calls."
+  },
+  {
+   "key": "d6192bcccdc7fcd558ef8c6d3ed3aec8ba165314a048f35f06dbebd14c553d97",
+   "body": "4180876eb44e2edb4b75448d41e7a5e6ce64e91b0eb02a469b6b0d7f9971ab8c",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !(it.lk || []).includes(o) - removes locked options / binding promises (inside decide)."
+  },
+  {
+   "key": "e228a6de026a440dd9b77f16799d57f1afc76a3ddf5559fa9d2c50afd5270948",
+   "body": "8b5a5eafd81f62afbae3d3ccef00f6928398a21626156fe6d8587cfceea6b138",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "improvement",
+   "evidence": "o => (it.k === \"con\" || it.k === \"grp\") && o === \"pledge\" || it.k ===… - predicate: the option is a binding promise (a pledge to a constituent or group, a vote the player does not hold). OPEN IMPROVEMENT: lab/planner.js carries a second copy of the same rule (BL-039), which can drift.",
+   "nextAction": "Export one `binding` rule (for example from lab/intel.js) and use it in lab/planner.js decide(), so the promise discipline of BL-039 cannot diverge between the two decision makers.",
+   "status": "open",
+   "severity": "low"
+  },
+  {
+   "key": "edec007ae8bb7d30f53b7859620a4dbfba72758220db96f767714b5cfdfe8608",
+   "body": "8a033a75c7384a01bb819783226c917b6a76e5961b929a327cfe549ff630793a",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !binding(o) - removes locked options / binding promises (inside decide)."
+  },
+  {
+   "key": "963de883463dd9f3ef0f503c1016dc13ce3afa207a7efe8b6bdc10d94f2e7600",
+   "body": "83ef2947fb593b65aac4c9e2bab91ff3dfff13387c3ede1c39b9958aa2f6b3af",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => list.includes(x) - option selection against the allow-list or the first non-ignore option (inside decide)."
+  },
+  {
+   "key": "11d647891947dbf0ae228c71a80aafcc01620ee3ff101193864cd66843d87728",
+   "body": "eb7caf666839527c70b88ec8d3950ab58478b267729e7bb148077fb23b9d4f6a",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o !== \"ign\" - option selection against the allow-list or the first non-ignore option (inside decide)."
+  },
+  {
+   "key": "507fc096a92234085cffc83f732ad3d67f76f3529d3eb63b7a2ea049ec3b246e",
+   "body": "3d3b267a82863d1cc257877b891a0610ffbfee59cba71867e1b14145fa39d9e6",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => [\"speak\", \"coal\", \"press\", \"walk\", \"vol\", \"party\", \"adv\", \"proj\"… - the story-option allow-list (speak, coalition, press, walk, volunteer, party, adviser, project ... ) with a non-ignore fallback; a choice of action, never a flat bonus (inside decide)."
+  },
+  {
+   "key": "ea03179891fecdcd44c1504bac84b43c43269462045f05f0de42380297636bc0",
+   "body": "09e22ee243d644c563dc159d0b36d6562f583a8fe76fc961ec6adcc13c2c9fd0",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => it.opts.includes(x) - option selection against the allow-list or the first non-ignore option (inside decide)."
+  },
+  {
+   "key": "9fe16281983d5fe7dc37e571ba117629ea0afc2ae13f43433de9e8ead74e2e17",
+   "body": "a3e746c9a22da140dc065430d7a1e1e22c4ea0a2cd49ac69f25ebdedf1f401f9",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(opts = {}) { const b = this.b, s = b.state(); if (s.off < 0 || s.off… - files the most achievable bill: keeps one bill on the member's own ground (platform or district concern) and one that can become law, skips a text that would duplicate a live bill (liveTwin), federal text and title in Congress; counts filings and records the last choice. Never files above the live-bill cap."
+  },
+  {
+   "key": "0c5d091b7cb2a822aa18094cb9a4e75c8d3969b3af1c79f349d5baa73c6dc6d3",
+   "body": "bff0a21128c75e58afab23b93f223dff1a4a5047e9e4e779bcc4876a0ae605cc",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => (x.iss || []).some(k => plat.includes(k) || k === cat) - a live bill is on the member's own ground when one of its issues is a platform promise or the district concern (inside file)."
+  },
+  {
+   "key": "93783acb59cd744760c692b1b882ccda245cfd5ba331f2435246342f55aaa8f1",
+   "body": "7ddfea608b98835db802d6b9226079a03d44868189956de41655648c6b194f1f",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => plat.includes(k) || k === cat - a live bill is on the member's own ground when one of its issues is a platform promise or the district concern (inside file)."
+  },
+  {
+   "key": "4ed6088587ae52b742d9aac90a92c19702a05d6ec4272a021e02d3ef590d9389",
+   "body": "bf9babaef91fc7d5912d0e58d934e195a99b6f71e7ee7c7e4fc5b0450360515c",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.pass - candidate selection by gate in the order: own ground and feasible, passable, feasible (inside file)."
+  },
+  {
+   "key": "ab8f92031dcf77adacf54924ba77b61c81866bf790ef96ab461091756deed210",
+   "body": "5545a0a85114ca1b5b1e85479dcd2e9ab40e05e55b9e5f8ab77f5ba7c22c24d2",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c.feasible && (c.plat > 0 || c.dist > 0) - candidate selection by gate in the order: own ground and feasible, passable, feasible (inside file)."
+  },
+  {
+   "key": "e814c81a2907a1d97a58c428a01114cd93c007a671d31922bf6f643aceda64bb",
+   "body": "603cd1b5c71dc3ba328578dfa0c4452fb7cd62255db1ffba03755cad4ae1e4d0",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(max = 2, budget = true) { const b = this.b; let done = 0; const bills… - the next best action on the player's own bills, in the order a player would take: witnesses before a hearing, the chair's gavel, committee swing votes, floor swing votes, a co-sponsor while there is room, and a rally when attention fades and cash allows. Each action needs a schedule slot and is a real interface call."
+  },
+  {
+   "key": "a77dd04ab8dbd4f8031b3e8468b4fb39a57bc8d8e388e7b2a1b4aa460c5a179c",
+   "body": "c45c969a532767f02a5fd61c4f3e9be379c22d2434852229c18f6159ef8faafd",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, y) => (y.st === \"calendar\" ? 1 : 0) - (x.st === \"calendar\" ? 1 : 0… - bills on the calendar first, then by Yeas (inside work)."
+  },
+  {
+   "key": "6999e579db919a88740eb4b4a15634274d33eb896da8253dd3a622f51d9ab4a2",
+   "body": "7f55dfd857bbfd2a02cf774aa6cd8817b5e8ab30eb76b04636b8a403f7f7aa24",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => b.call(\"cap\", \"G.cap\") || 0 - reads the remaining schedule slots (inside work / campaign)."
+  },
+  {
+   "key": "14ece273d59558f6e3b80ae57d450f9cfc0baa2ff4b18ee1d9eb9d0073f9e7fa",
+   "body": "98b3dde16d9e70388b5c98a7890b4f8ac5d74fd3c7de15ef3096badc63db6461",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.act - selects whip targets: actionable ones, the chair, those with an offer that works, other than the chair (inside work)."
+  },
+  {
+   "key": "9642972b560fe026ef7a6055b21c60fc4fbd1fe850804889fda7e059af95b70a",
+   "body": "61ac4b103f12387bddad5c9584d7266a858771e294d9703e9ea1d84738668727",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id === bill.chairId - selects whip targets: actionable ones, the chair, those with an offer that works, other than the chair (inside work)."
+  },
+  {
+   "key": "39308ecf82aa15b1db77014c746c3702a6a2473f2bfa5a1f39de989a48735efc",
+   "body": "50bdf9624f1ea10b9808513b5bb5b9e16cac85978b556b7c8854468dec967070",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.ok - selects whip targets: actionable ones, the chair, those with an offer that works, other than the chair (inside work)."
+  },
+  {
+   "key": "3b810f0cfe921bf2862823ee32c611d2119654d2b2802b58f3b3f43b893a721b",
+   "body": "4409ad4d6abd321a831fcba73217f600ebc7ecaf02f4072a2a0f7349213d7d5d",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id !== bill.chairId && x.fixes.some(f => f.ok) - selects whip targets: actionable ones, the chair, those with an offer that works, other than the chair (inside work)."
+  },
+  {
+   "key": "ec71d2fd742aa6ce637e2b33cc3a2a455f8e72a8d3fafa9114a65d0ac12ef9b7",
+   "body": "5f61f5a5abb6275ced912e1c2f988169d13a3f56af056b418d2e4318c13d20cf",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.id !== bill.chairId - selects whip targets: actionable ones, the chair, those with an offer that works, other than the chair (inside work)."
+  }
+ ]
+}

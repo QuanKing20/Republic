@@ -1,0 +1,422 @@
+From 127176bbb30c6252b205adcb4e564f8c652c4847 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 23:39:12 +0000
+Subject: [PATCH 1/7] Career progression: age as a public electoral factor,
+ leadership and the readiness checklist count in advancement
+
+Matched natural-career benchmark at 64/120/200 quarters (tools/career-bench.js) on candidate 96603085 showed presidents aged 75-101 (median 75; real median 55),
+a readiness checklist that never reached the election model (a State House member with 5.5 years won the presidency in 6 years) and institutional
+leadership with no effect. Adds the age term, qualifications in party nominations (capped, never a lock) and chair/leader credit in recognition, party
+standing and fundraising. Research note, tests, QA strategist patch (not applied).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XVx4KXjxWopPapTsUoJKsw
+---
+ docs/research/career-progression.md           |  67 ++++++++++
+ .../patches/strategist-climb-guard.patch      |  13 ++
+ src/career.js                                 |  11 +-
+ src/contest.js                                |  18 ++-
+ tests/career-dual-office.test.js              |   4 +-
+ tests/career-progression.test.js              | 117 ++++++++++++++++++
+ tools/career-bench.js                         |  78 ++++++++++++
+ 7 files changed, 300 insertions(+), 8 deletions(-)
+ create mode 100644 docs/research/career-progression.md
+ create mode 100644 qa-review/patches/strategist-climb-guard.patch
+ create mode 100644 tests/career-progression.test.js
+ create mode 100644 tools/career-bench.js
+
+diff --git a/docs/research/career-progression.md b/docs/research/career-progression.md
+new file mode 100644
+index 0000000..8ee9569
+--- /dev/null
++++ b/docs/research/career-progression.md
+@@ -0,0 +1,67 @@
++# Career progression to governor and president
++
++Branch `claude/career-progression`, based on candidate `966030850394` (PR #145 head). Owner of this note: the career-progression lane.
++The owner's matched benchmark improved from 0/6 to 3/6 natural careers holding a higher office in 40 quarters. This note records what a longer
++measurement shows (64, 120 and 200 quarters), which causes were confirmed, what changed and what was measured afterwards.
++
++## Sources
++
++| Source | Finding used here |
++|---|---|
++| Pew Research Center, [Most U.S. presidents have been in their 50s at inauguration](https://www.pewresearch.org/short-reads/2023/10/10/most-us-presidents-have-been-in-their-50s-at-inauguration/) | Median age at first inauguration is 55; the oldest was 78 (2021). The Constitution fixes only the floor (35). |
++| CRS, [Membership of the 119th Congress: A Profile (R48535)](https://www.congress.gov/crs_external_products/R/PDF/R48535/R48535.3.pdf) | Mean age 57.9 (House) and 63.9 (Senate); mean service 8.6 years (House) and 11.2 years (Senate); 20 % of senators and 30.6 % of representatives had two years or less. |
++| OpenSecrets via Ballotpedia, [Annual Congressional Competitiveness Report, 2022](https://ballotpedia.org/Annual_Congressional_Competitiveness_Report,_2022) | House incumbents win about 94 % of races; Senate incumbents about 88 % since 1990. Used as the NPC turnover baseline (see `npc-electoral-calibration.md`). |
++| Cohen, Karol, Noel and Zaller, *The Party Decides* (University of Chicago Press, 2008) | Presidential nominations are shaped by party elites before voters; officeholder stature (governors, senators) predicts who is treated as a serious candidate. **To verify:** page references; the finding is used qualitatively. |
++| U.S. Constitution, Art. I §2-3 and Art. II §1 | Minimum ages 25, 30, 35. Eligibility is the only legal lock; the game keeps it (`eligP`). |
++
++## What the model did (measured, candidate `96603085`)
++
++Matched natural-career matrix: climber, networker, statesman and strategist x 12 states/parties/seeds (`tools/career-bench.js run`, no state edits,
++players start as State House members in competitive seats), sampled at 64/120/200 quarters. Holding each office at least once:
++
++| Horizon (48 careers) | State Sen. | U.S. House | U.S. Sen. | Governor | President |
++|---|---|---|---|---|---|
++| 64 quarters (16 y) | 8 | 21 | 11 | 8 | 5 |
++| 120 quarters (30 y) | 8 | 30 | 17 | 11 | 14 |
++| 200 quarters (50 y) | 8 | 33 | 23 | 16 | 21 |
++
++Confirmed weaknesses:
++
++1. **Age had no effect, and the player never aged out.** Median age at first reaching the presidency was 75 (maximum 101); 12 of 21 presidents
++   were over 70 on arrival, against a real median of 55 and a maximum of 78. Voters had no way to weigh it (NPCs retire and die; the player did not).
++2. **The readiness checklist was cosmetic.** `ready()`/`viab()` feed only the candidacy screen. The screen says an unready run "will be uphill",
++   but nothing in `termsOf`/`pScore` read it. A State House member with 5.5 years, three laws and no higher office (Vermont, seed 161) won the
++   presidential nomination from two generic governors and the presidency 23 quarters (six years) into the career, 4 wins and 0 losses.
++3. **Institutional leadership counted for nothing.** Committee chairs and chamber leaders (`G.cm[..].chair`, `G.ld[..].lead`) changed nothing
++   about recognition, standing with party leaders or fundraising. Real chairs and leaders are marked by exactly those advantages.
++4. **Candidate-selection bots, not the game, explain the rest** (documented so nobody fixes the wrong thing): the QA `strategist` never climbs because
++   `Brain.climb` returns while any campaign exists, and a sitting State House member always has a re-election campaign (11 of 12 careers never left
++   the State House; with the guard corrected they reach the State Senate and U.S. House in 55-63 quarters). Patch: `qa-review/patches/strategist-climb-guard.patch` (not applied here;
++   `tools/qa` belongs to the QA lane). The `statesman` bot breaks after the first ready office, so it rarely tries governor.
++5. **Not defects** (measured): filing fees block 0-12 % of rung-quarters for one or two fundraising slots; election timing (WINDOW) is
++   50-60 % of rung-quarters and follows the real calendars; incumbent legislators win 91 % of re-elections (real: 94 % House); NPC
++   turnover per two years is 15 % (U.S. House) and 4 % (U.S. Senate) in idle worlds, within the calibrated band; losses are accurate polls (CA R
++   climber lost a U.S. House race polling 43.3 %, result 42.8 %), dominated by partisan lean (+6.3 points in won, -1.6 in lost higher-office races).
++
++## What changed
++
++| Change | Where | Why it is explainable |
++|---|---|---|
++| **Age and stamina** election term: 0 up to 72, then 0.12 points of share per year, capped at 3, applied to both nominees by the same rule | `contest.js` `ageDoubt`/`ageGap`, a public term (appears in polls and `why()`) | Age is public information. Biden's 2024 withdrawal and the oldest-inauguration record (78) show it is a live factor. The size is deliberately modest. |
++| **Qualifications** in party primaries: `stdTerm`, from the candidacy checklist, capped at the weakest requirement plus one half, weight 5 for governor/Senate/President, 2.5 for U.S. House/State Senate | `contest.js` `pScore`/`pTerms`/`PTERM` | Makes the "uphill" promise real, without adding a lock: a qualified candidate gains up to +1, an unqualified one loses up to 4 (a missing national profile alone: -1.75 points of primary score). |
++| **Institutional leadership**: chair +3, ranking member +1.5, chamber leader +6 "points"; counted in `fame()`, in standing with party leaders (`standing().par`) and as +2.5 % fundraising per point | `career.js` `instLead` | Chairs and leaders gain recognition, peer respect and donors. Executives hold no chamber post, so it is zero for them. |
++
++No new random draws, no saved fields: save version unchanged (11), seeds that never reach these terms replay identically (verified:
++six 64-quarter careers identical before and after for the age and leadership changes alone).
++
++## Verification
++
++See DEVELOPMENT.md and the ledgers for the before/after tables, replays of successful and unsuccessful careers and the regression tests
++(`tests/career-progression.test.js`).
++
++## Remaining weaknesses (stated, not hidden)
++
++- The player still cannot die or retire by age; only the electoral doubt grows. A health system would need an ending flow and a save migration.
++- Presidential general-election polls report a home-state share, not a national or electoral-college figure.
++- Presidential primaries draw at most two NPC rivals per party (`hopefuls(k,p,3)` including the player): a thin field for a national nomination.
++- NPCs out of office do not age (their age is derived from years served), so idle pools of former hopefuls stay frozen.
+diff --git a/qa-review/patches/strategist-climb-guard.patch b/qa-review/patches/strategist-climb-guard.patch
+new file mode 100644
+index 0000000..e7b788e
+--- /dev/null
++++ b/qa-review/patches/strategist-climb-guard.patch
+@@ -0,0 +1,13 @@
++diff --git a/tools/qa/lab/intel.js b/tools/qa/lab/intel.js
++index 2dfe488..546684c 100644
++--- a/tools/qa/lab/intel.js
+++++ b/tools/qa/lab/intel.js
++@@ -301,7 +301,7 @@ class Brain {
++     const b = this.b, s = b.state();
++     if (s.off < 0 && !s.cit) return null;
++     const NEXT = order || ({ "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"], 4: ["uss", "gov", "pres"], 5: ["pres"], 1: ["uss", "pres"] }[s.off] || []);
++-    if (s.camp) return null;
+++    if (s.camp && !(s.camp === "seat" && s.off >= 0 && s.ph !== "gen")) return null;
++     for (const k of NEXT) {
++       const ok = b.call("cand", "(()=>{const k=__qaData,a=avail(k,NEXTY());let r={ok:false};try{r=ready(k)}catch(e){}return a.ok&&!eligP(k)&&filingOpen()&&r.ok&&viab(k).s>=.6})()",k);
++       if (!ok) continue;
+diff --git a/src/career.js b/src/career.js
+index 821fbad..96c172b 100644
+--- a/src/career.js
++++ b/src/career.js
+@@ -1,9 +1,14 @@
+ "use strict";
+ // The player's campaign: ladder, headquarters, activities, events, election resolution and election night.
+ const HQ=()=>G.hq||(G.hq={mgr:0,pol:0,fld:0,com:0}),NEED={ss:{yrs:1,laws:1,ally:3},ush:{yrs:1.5,laws:1,ally:4},uss:{yrs:5,laws:2,ally:7,par:5,alt:1},gov:{yrs:5,laws:2,ally:7,par:5,alt:1},pres:{yrs:9,laws:3,ally:10,par:10,hi2:1,fame:35}},ORDER_="VT NH ME MA RI CT NY NJ PA DE MD DC VA WV OH NC SC GA FL MI IN KY TN AL MS WI IL MN MO IA LA AR KS OK NE SD ND TX NM CO WY MT AZ UT ID NV OR WA CA AK HI".split(" ");
+-function fame(){const me=G.me;return cl(8+(me.hi||0)*14+G.yrs*1.4+(me.acc||[]).length*3+(appr()-50)*.25+(G.off<0&&G.me.cit&&!G.me.held?Math.min(25,oo().org*.7+((G.me.gr&&G.me.gr.acc)||[]).filter(a=>!a.lost).length*5):0),3,95)}
++// Institutional leadership the member holds right now: committee chair (ranking member in the minority) and chamber leadership. It is real standing: a gavel or a
++// leader's office gives a national platform, the respect of colleagues and a donor list (docs/research/career-progression.md). Governors and presidents hold no chamber post.
++function instLead(){const pl=typeof pch=="function"?pch():null;if(!pl||G.off<0||!G.me)return{chair:0,rank:0,lead:0,pts:0};
++ const cs=(G.cm&&G.cm[pl])||[],chair=cs.some(c=>c.chair==0),rank=!chair&&cs.some(c=>c.rank==0),L=G.ld&&G.ld[pl],lead=!!(L&&(L.lead==0||L.min==0));
++ return{chair:chair?1:0,rank:rank?1:0,lead:lead?1:0,pts:(chair?3:rank?1.5:0)+(lead?6:0)}}
++function fame(){const me=G.me;return cl(8+(me.hi||0)*14+G.yrs*1.4+(me.acc||[]).length*3+instLead().pts+(appr()-50)*.25+(G.off<0&&G.me.cit&&!G.me.held?Math.min(25,oo().org*.7+((G.me.gr&&G.me.gr.acc)||[]).filter(a=>!a.lost).length*5):0),3,95)}
+ function standing(){const me=G.me,all=CHALL.flatMap(c=>members(c)).filter(m=>!m.P),leads=CHALL.map(c=>G.ld[c]).filter(Boolean).map(l=>who(l.maj==me.p?l.lead:l.min)).filter(m=>m&&!m.P);
+- return{laws:(me.acc||[]).length,ally:all.filter(m=>m.p==me.p&&m.rel>=8).length,par:leads.length?leads.reduce((a,m)=>a+m.rel,0)/leads.length:0,fame:fame(),hi:me.hi||0,yrs:G.yrs}}
++ return{laws:(me.acc||[]).length,ally:all.filter(m=>m.p==me.p&&m.rel>=8).length,par:(leads.length?leads.reduce((a,m)=>a+m.rel,0)/leads.length:0)+instLead().pts,fame:fame(),hi:me.hi||0,yrs:G.yrs}}
+ function ready(k){const n=NEED[k];if(!n)return{ok:1,items:[]};const s=standing(),it=[],bar=eligP(k),add=(t,have,need,ok)=>it.push({t,have,need,ok:ok!=null?ok:have>=need});
+  if(bar)it.push({t:"Eligibility",have:"barred",need:bar,ok:false});add("Years in public office",f1(s.yrs),n.yrs,s.yrs>=n.yrs);add("Laws you got enacted",s.laws,n.laws);add("Party colleagues who back you",s.ally,n.ally);if(n.par!=null)add("Standing with your party’s leaders",Math.round(s.par),n.par);
+  if(n.alt){const ok=s.hi>=1||(s.laws>=4&&s.fame>=40);add("Held higher office, or a statewide profile (4 laws, 40 recognition)",ok?"yes":"not yet",0,ok)}
+@@ -101,7 +106,7 @@ function askEnd(id){const C=inC();if(!C)return;const m=who(id),me=G.me,s=cs(C,me
+  const yes=endYes(m);if(yes){s.end=Math.min(3,s.end+t.v);s.el=(s.el||[]).concat(id);remember(m,"help",2,"endorsed your campaign",0);msg=`${m.nm} endorses you (${t.t}).`}
+  else{remember(m,"slight",-.8,"you asked for an endorsement they were unwilling to give",0);msg=`${m.nm} declines to endorse you${m.rel<0?"; the relationship is too strained":"; you have not given them enough reason yet"}.`}render()}
+ function hqHire(r,on){const C=G.camp,q=hqQuote(r,C);if(!q||!C||C.dead||!inRace(C)){msg="Staff changes require an active campaign.";return render()}if(on==null)on=!HQ()[r];if(!!HQ()[r]===!!on)return render();if(!on){HQ()[r]=0;msg=`${HQN[r][0]} released. Quarterly payroll is now ${hqMoney(hqPayroll(C))}.`;return render()}if(G.cash+1e-9<q.hire){msg=`Hiring a ${HQN[r][0].toLowerCase()} costs ${hqMoney(q.hire)} up front and ${hqMoney(q.salary)} each quarter.`;return render()}G.cash=Math.max(0,G.cash-q.hire);HQ()[r]=1;msg=`${HQN[r][0]} hired for ${hqMoney(q.hire)}. Quarterly payroll is now ${hqMoney(hqPayroll(C))}.`;render()}
+-function fundRaise(){const C=G.camp,k=C?C.k:"seat",ally=CHALL.flatMap(members).filter(m=>!m.P&&m.rel>20).length,gs2=GROUPS.reduce((a,g)=>a+Math.max(0,G.grp[g[0]].rel)/25,0),a=Math.round((12+rnd()*18+ally*1.2+gs2)*FS[k]*(G.off<0?.7:1)*(G.n.pp==G.me.p&&k=="pres"?1.1:1));G.cash+=a;if(C&&G.off>=0&&pch())C.abs+=0;return a}
++function fundRaise(){const C=G.camp,k=C?C.k:"seat",ally=CHALL.flatMap(members).filter(m=>!m.P&&m.rel>20).length,gs2=GROUPS.reduce((a,g)=>a+Math.max(0,G.grp[g[0]].rel)/25,0),a=Math.round((12+rnd()*18+ally*1.2+gs2)*FS[k]*(G.off<0?.7:1)*(G.n.pp==G.me.p&&k=="pres"?1.1:1)*(1+instLead().pts*.025));G.cash+=a;if(C&&G.off>=0&&pch())C.abs+=0;return a}
+ // ---- the election itself
+ function npcRun(k,yr){const C=buildContest(k,yr,{npc:1});C.ph="prim";aiAct(C,.15);aiAct(C,.25);primStage(C);for(const c of[C.nom.D,C.nom.R])if(c)cs(C,c).deb=gs()*.5;aiAct(C,.3);blitz(C);resolve(C);return C}
+ // The contest was built when the campaign began; the incumbent it names can have left the seat since (resigned in scandal, been replaced). The seat belongs to whoever sits in it now, so a result retires,
+diff --git a/src/contest.js b/src/contest.js
+index 6521fc0..9378524 100644
+--- a/src/contest.js
++++ b/src/contest.js
+@@ -61,9 +61,14 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
+  [...C.hop.D,...C.hop.R].forEach(x=>cs(C,x));return C}
+ // ---- the vote model (always explainable; hidden terms exist but are not shown)
+ function recT(C,c,k){if(c.P){const L=(G.me.acc||[]).filter(a=>a.iss.includes(k)).length,E=(G.me.eff||{})[k]||0;return Math.min(1,L*.45)+Math.min(.24,E*.06)}return c.cat==k?.3:0}
++// Voters weigh a candidate's age: no penalty up to 72, then a growing doubt about stamina (about 0.12 points of vote share per year, at most 3), applied
++// to both nominees by the same rule. Positive favours the Democrat. Public information, so it is part of polls. (docs/research/career-progression.md)
++const AGE_FROM=72,ageDoubt=c=>{const a=c&&typeof ageOf=="function"?ageOf(c):0;return a>AGE_FROM?cl((a-AGE_FROM)*.12,0,3):0};
++const ageGap=(D,R)=>+(ageDoubt(R)-ageDoubt(D)).toFixed(2);
+ function termsOf(C,o={}){const k=C.k,st=o.st||C.st,S=G.S[st]||h0(),D=cand(C,"D"),R=cand(C,"R"),d=cs(C,D),r=cs(C,R),fq=k=="pres"||k=="uss"||k=="ush",mood=fq?.6*S.mood+.4*G.n.mood:.6*h0().mood+.4*G.n.mood,ps=fq?G.n.pp:G.gov.p,dl=o.dl!=null?o.dl:C.dl,sa=C.sa[st]||{D:0,R:0},bl=blocsOf(st),iss=k=="pres"?issuesOf(st):C.iss,s1=G.me.p=="D"?1:-1;
+  const pb=["u","s","r"].reduce((a,b)=>a+bl[b]*(d.pr[b]-r.pr[b]),0)*2.4,isT=iss.reduce((a,x)=>a+x.sal*(ISSD[x.k]*.9+recT(C,D,x.k)-recT(C,R,x.k))*.9,0);
+  const ex=[["Name recognition",1.8*(d.nid-r.nid)/100],["Favorability",3*(d.fav-r.fav)/100],["Advertising",A_(d.ad+sa.D)-A_(r.ad+sa.R)],["Ground game",1.8*(d.gnd-r.gnd)/100],["Local presence",pb],["Endorsements",cl(d.end-r.end,-3,3)],["Local issues",isT]];
++ {const ag=ageGap(D,R);if(ag)ex.push(["Age and stamina",ag])}
+  if(D&&R){const td=natTide();ex.push(["National tide",+((D.p===td.pp?-1:1)*td.s*(TWS[k]||.45)).toFixed(2)]);
+   const ic=C.seat&&(C.seat===D||C.seat===R)?C.seat:null;
+   if(ic){const sg=ic.p==="D"?1:-1;ex.push(["Incumbent’s record",+(-sg*1.5*cl(mdVuln(ic),-1,1)).toFixed(2)])}}
+@@ -81,11 +86,18 @@ function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.po
+ // What holding the seat is worth inside the party: a clean freshman is a wall; a scandal-hit, long-serving member in a
+ // hostile year is not. mdVuln is +1 when an incumbent looks weak, -1 when strong. Pure.
+ function incHold(c){const v=cl(typeof mdVuln=="function"?mdVuln(c):0,-1,1);return +cl(.5-.45*v,.05,.95).toFixed(2)}
+-function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0)+(c.mo||0)}
++// Party leaders and primary voters read the same checklist the candidacy screen shows (years in office, laws, allies, standing with leaders, a higher office or a national
++// profile); one missing requirement cannot be averaged away (the score is capped at the weakest item plus one half). The screen promises that an unready run "will be uphill"; this is where that is true. Only the player is judged this way (NPC hopefuls carry their office in
++// `hi` and their record in primScore). Statewide and presidential nominations weigh it most. Cached per quarter because the checklist scans every chamber.
++const STDK={gov:5,uss:5,pres:5,ush:2.5,ss:2.5};let STDC=null;
++function stdTerm(C){const k=C&&C.k,w=STDK[k];if(!w||typeof ready!="function"||typeof viab!="function"||!G||!G.me)return 0;
++ const key=G.n.q+"|"+k+"|"+(G.me.acc||[]).length+"|"+G.off+"|"+Math.round(G.yrs*4);if(STDC&&STDC.key==key)return STDC.v;
++ let v=0;try{const b=viab(k),m=Math.min(1,...b.items.map(i=>i.fr==null?1:i.fr));v=cl((Math.min(b.s,m+.5)-.85)*w,-4,1);if((G.me.hi||0)>=2)v=Math.max(v,0)/* a governor, senator or president who has held office is already a recognised figure in the party */}catch(e){v=0}STDC={key,v};return v}
++function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15+stdTerm(C):0)+(c.mo||0)}
+ // The primary, explained: the same factors pScore weighs, without the quarterly noise, so a player can see what to change.
+ // A row's `gain` is a counterfactual on the real model: the player's share if they were level with the leader on that measure today.
+-const PTERM={nid:["Name recognition","Town halls and appearances put your name in front of voters."],fav:["Favorability","Voters who like you turn out for you."],ad:["Advertising","Ads buy exposure, and it fades each quarter."],gnd:["Organization","Field work and volunteer leaders build a ground game."],end:["Endorsements","Officials and groups who back you lend their people."],party:["Party standing","Your votes and your platform decide how the party sees you."],inc:["Holding the seat","An incumbent starts with the party's advantage."],rec:["Record in office","Your approval and enacted laws are your record."],mo:["Momentum","A won round or a good headline carries into the next."]};
+-function pTerms(C,c,p){const s=cs(C,c);return{nid:s.nid/100*1.4,fav:s.fav/50,ad:Math.log10(1+s.ad)*1.2,gnd:s.gnd/100*1.3,end:s.end*.5,party:(primScore(c,p)-hn(c.id,G.n.q)*.7)*.8,inc:C.seat===c?incHold(c):0,rec:c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0,mo:c.mo||0}}
++const PTERM={nid:["Name recognition","Town halls and appearances put your name in front of voters."],fav:["Favorability","Voters who like you turn out for you."],ad:["Advertising","Ads buy exposure, and it fades each quarter."],gnd:["Organization","Field work and volunteer leaders build a ground game."],end:["Endorsements","Officials and groups who back you lend their people."],party:["Party standing","Your votes and your platform decide how the party sees you."],inc:["Holding the seat","An incumbent starts with the party's advantage."],rec:["Record in office","Your approval and enacted laws are your record."],std:["Qualifications","Party leaders weigh the offices you have held, your laws, your allies, your standing with leaders and your national profile: the checklist on the candidacy screen."],mo:["Momentum","A won round or a good headline carries into the next."]};
++function pTerms(C,c,p){const s=cs(C,c);return{nid:s.nid/100*1.4,fav:s.fav/50,ad:Math.log10(1+s.ad)*1.2,gnd:s.gnd/100*1.3,end:s.end*.5,party:(primScore(c,p)-hn(c.id,G.n.q)*.7)*.8,inc:C.seat===c?incHold(c):0,rec:c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0,std:c.P?stdTerm(C):0,mo:c.mo||0}}
+ function primShares(C,L,p){const sc=L.map(c=>[c,pScore(C,c,p)]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0);return Object.fromEntries(sc.map(x=>[x[0].id,100*Math.exp(x[1]/1.5)/T]))}
+ function whyPrimary(C,p){const me=G.me,L=(C.hop[p]||[]).filter(x=>x!==me);if(!L.length)return null;
+  const lead=L.slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0],base=primShares(C,C.hop[p],p)[me.id]||0,mine=pTerms(C,me,p),theirs=pTerms(C,lead,p),rows=[];
+diff --git a/tests/career-dual-office.test.js b/tests/career-dual-office.test.js
+index 6025a86..df2ff9c 100644
+--- a/tests/career-dual-office.test.js
++++ b/tests/career-dual-office.test.js
+@@ -1,7 +1,7 @@
+ "use strict";
+ // Found by the natural-career matrix (networker, NY, Democrat, seed 32, quarter 118): a sitting governor who won a U.S. Senate race was a Senator and the
+ // Governor at once (diag pos.unique, critical). The seat branch of the player's election now vacates the governorship first (the party fields a successor).
+-// A loss leaves the governor in office. Which seed wins depends on the world, so each state tries a few seeds and the test requires that a win occurred.
++// A loss leaves the governor in office. (The fixture governor carries me.hi=2 as a natural one does; the readiness checklist now counts in party nominations.) Which seed wins depends on the world, so each state tries a few seeds and the test requires that a win occurred.
+ const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness.js"), { asGov } = require("./m14b-helpers.js");
+ 
+ function attempt(st, sd) {
+@@ -11,7 +11,7 @@ function attempt(st, sd) {
+   let ok = false;
+   for (let i = 0; i < 60 && !ok; i++) { ok = g.run("avail('uss',NEXTY()).ok&&!govUpC(G.home,NEXTY())&&G.off==1"); if (!ok) g.run("tick(1)"); }
+   if (!ok) return null;
+-  return JSON.parse(g.run(`JSON.stringify((()=>{G.me.nid=100;G.me.fav=60;G.me.yrs=10;G.run='uss';ensureCamp(true);const yr=G.camp.yr;campElection(yr,[],0);
++  return JSON.parse(g.run(`JSON.stringify((()=>{G.me.nid=100;G.me.fav=60;G.me.yrs=10;/* a natural governor has me.hi=2 (the fixture skips the election that sets it) */G.me.hi=2;G.run='uss';ensureCamp(true);const yr=G.camp.yr;campElection(yr,[],0);
+     const held=[members('SH').some(m=>m.P),members('SS').some(m=>m.P),members('USH').some(m=>m.P),members('USS').some(m=>m.P),!!(G.gov&&G.gov.P),!!(G.prs&&G.prs.P)].filter(Boolean).length;
+     return{off:G.off,held,gov:G.gov&&{P:!!G.gov.P,p:G.gov.p},me:G.me.p}})())`));
+ }
+diff --git a/tests/career-progression.test.js b/tests/career-progression.test.js
+new file mode 100644
+index 0000000..3fc3ef1
+--- /dev/null
++++ b/tests/career-progression.test.js
+@@ -0,0 +1,117 @@
++"use strict";
++// Career progression (governor and presidency): age is a public electoral factor for every candidate, institutional leadership counts for advancement,
++// and natural careers (no state edits) reach higher office on a fixed matched matrix. See docs/research/career-progression.md.
++const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness.js");
++
++const game = () => { const g = newGame("OH", "D", 41); g.run("render=function(){}"); return g; };
++
++test("age doubt is zero up to 72, grows by about 0.12 points a year and is capped at 3", () => {
++  const g = game();
++  const d = (age) => g.run(`ageDoubt({P:1,age0:${age - Math.floor(0)},id:0})`);
++  // the player's age is age0 + quarters/4; the game starts at quarter 0
++  assert.equal(d(40), 0);
++  assert.equal(d(72), 0);
++  assert.ok(Math.abs(d(82) - 1.2) < 1e-9, `82 → ${d(82)}`);
++  assert.equal(d(120), 3);
++  assert.ok(d(80) < d(90), "older candidates are doubted more");
++});
++
++test("age gap favours the younger nominee and is symmetric", () => {
++  const g = game();
++  const gap = (a, b) => g.run(`ageGap({P:1,age0:${a},id:0},{P:1,age0:${b},id:0})`);
++  assert.ok(gap(85, 55) < 0, "an 85-year-old Democrat against a 55-year-old Republican loses points");
++  assert.ok(gap(55, 85) > 0, "…and the mirror image gains them");
++  assert.equal(gap(55, 85), -gap(85, 55));
++  assert.equal(gap(80, 80), 0, "two equally old nominees cancel");
++  assert.equal(gap(60, 70), 0, "nobody under 72 is penalised");
++});
++
++test("the age term is a public term of the general election and moves the result", () => {
++  const g = game();
++  g.run(`G.camp=null;G.run="gov";`);
++  const out = JSON.parse(g.run(`(()=>{
++    const C=buildContest("gov",NEXTY()+ (NEXTY()%4?0:0),{npc:1});const D=cand(C,"D"),R=cand(C,"R");
++    const age=(m,a)=>{m.yrs=a};
++    D.P=0;R.P=0;
++    const one=y=>{D.yrs=y;const T=termsOf(C,{poll:1});const t=T.x.P.find(p=>p[0]=="Age and stamina");return {t:t?t[1]:0,sh:shareOf(C,{poll:1}).sh}};
++    const young=one(2),old=one(60);
++    return JSON.stringify({young,old,ageD:ageOf(D)});
++  })()`));
++  assert.equal(out.young.t, 0, "a candidate in the first years of service carries no age term");
++  assert.ok(out.ageD > 72, `the old Democrat is ${out.ageD}`);
++  assert.ok(out.old.t < 0, `the Democrat's age costs points: ${out.old.t}`);
++  assert.ok(out.old.sh < out.young.sh, `Democratic share falls with age: ${out.young.sh} → ${out.old.sh}`);
++});
++
++// ---------- institutional leadership
++const withRole = (role) => {
++  const g = newGame("OH", "D", 77); g.run("render=function(){}");
++  g.run(`(()=>{G.off=0;const pl=pch();G.cap=9;if(${JSON.stringify(role)}=="chair"){const c=G.cm[pl][0];c.chair=0;if(!c.mem.includes(0))c.mem.push(0)}
++    if(${JSON.stringify(role)}=="leader"){G.ld[pl].lead=0}})()`);
++  return g;
++};
++test("a committee chair and a chamber leader hold institutional standing, a backbencher does not", () => {
++  const none = JSON.parse(withRole("none").run("JSON.stringify(instLead())")),
++    chair = JSON.parse(withRole("chair").run("JSON.stringify(instLead())")),
++    lead = JSON.parse(withRole("leader").run("JSON.stringify(instLead())"));
++  assert.equal(none.pts, 0);
++  assert.equal(chair.chair, 1); assert.equal(chair.pts, 3);
++  assert.equal(lead.lead, 1); assert.equal(lead.pts, 6);
++});
++test("leadership raises name recognition, standing with party leaders and fundraising", () => {
++  const f = (role) => { const g = withRole(role); return JSON.parse(g.run("JSON.stringify({fame:fame(),par:standing().par,cash:(()=>{const c=G.cash;const a=fundRaise();return a})()})")); };
++  const base = f("none"), chair = f("chair"), lead = f("leader");
++  assert.ok(chair.fame - base.fame >= 2.9 && chair.fame - base.fame <= 3.1, `chair fame +${chair.fame - base.fame}`);
++  assert.ok(lead.fame - base.fame >= 5.9 && lead.fame - base.fame <= 6.1, `leader fame +${lead.fame - base.fame}`);
++  assert.ok(Math.abs(chair.par - base.par - 3) < 1e-9 && Math.abs(lead.par - base.par - 6) < 1e-9);
++  // same seed, same random draw, so the only difference is the multiplier (1 + 0.025 per point)
++  assert.ok(chair.cash > base.cash, `chair raises more: ${base.cash} → ${chair.cash}`);
++  assert.ok(lead.cash > chair.cash, `a chamber leader raises more than a chair: ${chair.cash} → ${lead.cash}`);
++});
++test("an executive holds no chamber post, so leadership adds nothing there", () => {
++  const g = game(); g.run("G.off=1");
++  assert.equal(g.run("instLead().pts"), 0);
++});
++
++// ---------- qualifications in party nominations
++test("the readiness checklist counts in presidential and statewide primaries, never as a lock", () => {
++  const g = game();
++  const r = JSON.parse(g.run(`(()=>{
++    const out={};G.me.hi=0;G.yrs=3;G.me.acc=[];
++    out.pres=stdTerm({k:"pres"});out.gov=stdTerm({k:"gov"});out.seat=stdTerm({k:"seat"});out.ush=stdTerm({k:"ush"});
++    G.me.hi=2;out.heldPres=stdTerm({k:"pres"});
++    return JSON.stringify(out)})()`));
++  assert.ok(r.pres <= -1.5, `an unready State House member is clearly behind for the presidential nomination: ${r.pres}`);
++  assert.ok(r.gov <= -1.5, `…and for governor: ${r.gov}`);
++  assert.ok(r.pres >= -4 && r.gov >= -4, "the penalty is bounded: it is never a lock");
++  assert.equal(r.seat, 0, "the State House seat has no checklist, so no term");
++  assert.ok(r.ush > r.pres, "a House seat weighs it less than the presidency");
++  assert.ok(r.heldPres >= 0, `a governor, senator or president who has held office is a recognised figure: ${r.heldPres}`);
++});
++test("the player's primary score and the explained primary terms both carry the qualifications term", () => {
++  const g = game();
++  const r = JSON.parse(g.run(`(()=>{
++    G.me.hi=0;G.yrs=3;G.me.acc=[];G.run="pres";const C=buildContest("pres",NEXTY()%4?NEXTY()+(4-NEXTY()%4):NEXTY(),{npc:0});
++    const p=G.me.p,weak=pScore(C,G.me,p),tw=pTerms(C,G.me,p).std;
++    const npc=C.hop[p].find(x=>x!==G.me&&!x.P);
++    G.me.hi=2;G.yrs=14;G.me.acc=[{iss:["edu"],t:"a",q:0},{iss:["hlt"],t:"b",q:0},{iss:["inf"],t:"c",q:0}];
++    const strong=pScore(C,G.me,p),ts=pTerms(C,G.me,p).std;
++    return JSON.stringify({weak,strong,tw,ts,npcStd:npc?pTerms(C,npc,p).std:null,hasLabel:!!PTERM.std})})()`));
++  assert.ok(r.hasLabel, "the term has a plain-language label");
++  assert.ok(r.tw < 0 && r.ts >= 0, `weak ${r.tw}, strong ${r.ts}`);
++  assert.ok(r.strong > r.weak, `the same player scores higher once qualified: ${r.weak} → ${r.strong}`);
++  assert.equal(r.npcStd, 0, "NPC hopefuls carry their stature in hi/primScore, not in this term");
++});
++
++// ---------- natural careers (no state edits) on a fixed matched matrix
++test("natural careers are reproducible and reach higher office without any state edit", { timeout: 280000 }, () => {
++  const { one, MATRIX } = require("../tools/career-bench.js");
++  const jobs = MATRIX.slice(0, 6).map(([st, pt], i) => ({ strategy: "networker", st, pt, sd: 100 + i * 13 + 9, q: 64 }));
++  const a = jobs.map(one);
++  const again = jobs.slice(0, 2).map(one);
++  assert.deepEqual(again.map(r => r.snaps[64].first), a.slice(0, 2).map(r => r.snaps[64].first), "the same seeds replay the same career");
++  assert.ok(a.every(r => !r.crashed && r.snaps[64].errors === 0), "no exceptions while playing");
++  const higher = a.filter(r => r.snaps[64].top >= 2).length;
++  assert.ok(higher >= 4, `at least four of six natural careers hold the State Senate or higher within 16 years: ${JSON.stringify(a.map(r => r.snaps[64].first))}`);
++  assert.ok(a.some(r => r.snaps[64].top >= 5), "at least one natural career reaches the governorship or the presidency within 16 years");
++});
+diff --git a/tools/career-bench.js b/tools/career-bench.js
+new file mode 100644
+index 0000000..3ea8da9
+--- /dev/null
++++ b/tools/career-bench.js
+@@ -0,0 +1,78 @@
++"use strict";
++// Matched natural-career benchmark (career progression ownership). Plays the real game through the scripted players in tools/qa/play (no state edits),
++// samples every career at 64, 120 and 200 quarters and writes one JSON record per career, so two builds can be compared on exactly the same
++// strategy x state x party x seed matrix.
++//   node tools/career-bench.js run --out=bench.json [--strategies=climber,networker,statesman,strategist] [--seeds=12] [--q=200] [--workers=3] [--sd0=100]
++//   node tools/career-bench.js table bench.json [other.json]     (funnel table, or a matched before/after comparison)
++const cp = require("node:child_process"), fs = require("node:fs"), path = require("node:path");
++const HORIZONS = [64, 120, 200];
++const MATRIX = [["OH", "D"], ["TX", "R"], ["NE", "D"], ["CA", "R"], ["VT", "D"], ["FL", "R"], ["NH", "R"], ["WA", "D"], ["KY", "R"], ["NY", "D"], ["PA", "R"], ["MI", "D"]];
++// seniority of an office for "how high did this career get" (State House < State Senate < U.S. House < U.S. Senate < Governor < President)
++const RANK = { "-1": 0, 0: 1, 3: 2, 4: 3, 5: 4, 1: 5, 2: 6 }, RNAME = ["Citizen", "State House", "State Senate", "U.S. House", "U.S. Senate", "Governor", "President"];
++
++function one(job) {
++  const { Bot } = require("./qa/play/bot"), { STRATEGIES } = require("./qa/play/strategies"), S = STRATEGIES[job.strategy];
++  const bot = new Bot({ st: job.st, pt: job.pt, sd: job.sd, start: S.start, se: S.se || "comp", ...(S.age ? { age: S.age } : {}) }, { label: `${job.strategy}/${job.st}/${job.pt}/${job.sd}`, controlled: S.controlled });
++  const snaps = {}, t0 = Date.now(); if (S.setup) S.setup(bot);
++  const snap = q => {
++    const m = bot.m, top = Math.max(0, ...m.office.map(o => RANK[o.off] || 0)), first = {};
++    for (const o of m.office) if (!(o.name in first)) first[o.name] = o.q;
++    const won = m.elections.filter(e => e.won), lost = m.elections.filter(e => !e.won);
++    const st = bot.state() || {};
++    snaps[q] = { top, topName: RNAME[top], now: m.office.length ? m.office[m.office.length - 1].name : "?", first, elections: m.elections.length, won: won.length, lost: lost.length,
++      wonOffices: won.map(e => e.office), lostOffices: lost.map(e => e.office), age: st.age, bills: { ...m.bills }, funnel: JSON.parse(JSON.stringify(m.funnel || {})), ladder: JSON.parse(JSON.stringify(m.ladder || {})), errors: bot.errors.length };
++  };
++  // per-race record: the player's terms in the last quarter before each election, joined with the result (so losses can be explained by term)
++  const races = [], last = {};
++  const watch = () => { const c = bot.call("camp", `(()=>{const C=G.camp;if(!C||C.dead)return null;let T;try{T=termsOf(C,{poll:1})}catch(e){return null}const sh=shareOf(C,{poll:1}),me=G.me;return {k:C.k,yr:C.yr,ph:C.ph,fl:C.fl,cash:Math.round(G.cash),myShare:+(me.p=="D"?sh.sh:100-sh.sh).toFixed(1),terms:T.x.P.map(x=>[x[0],+(+x[1]*(me.p=="D"?1:-1)).toFixed(2)]),age:plAge(),yrs:+G.yrs.toFixed(1)}})()`); if (c) last[c.k + c.yr] = c; };
++  for (let i = 0; i < job.q && !bot.dead && !bot.crashed; i++) {
++    try { S.quarter(bot, i); } catch (e) { bot.exception("strategy " + job.strategy, e); }
++    if (job.races) watch();
++    const nE = bot.m.elections.length; bot.tick(); if (bot.crashed) break;
++    if (job.races && bot.m.elections.length > nE) { const e = bot.m.elections[bot.m.elections.length - 1], w = last[e.office + e.yr]; races.push({ office: e.office, yr: e.yr, won: e.won, q: e.q, pre: w || null }); }
++    if (HORIZONS.includes(i + 1)) snap(i + 1);
++  }
++  bot.finish(); if (!snaps[job.q]) snap(job.q);
++  return { job, ms: Date.now() - t0, crashed: !!bot.crashed, snaps, races, errors: bot.errors.slice(0, 3).map(e => e.actual) };
++}
++
++function run(opt) {
++  const strategies = (opt.strategies || "climber,networker,statesman,strategist").split(","), n = +opt.seeds || 12, q = +opt.q || 200, sd0 = +opt.sd0 || 100, W = +opt.workers || 3, jobs = [];
++  for (const s of strategies) for (let i = 0; i < n; i++) { const [st, pt] = MATRIX[i % MATRIX.length]; jobs.push({ strategy: s, st, pt, sd: sd0 + i * 13 + s.length, q, races: !!opt.races }); }
++  const out = [], queue = jobs.slice(); let active = 0, done = 0;
++  return new Promise(res => {
++    const next = () => {
++      while (active < W && queue.length) { const j = queue.shift(); active++;
++        const c = cp.spawn(process.execPath, [__filename, "--job=" + JSON.stringify(j)], { stdio: ["ignore", "pipe", "inherit"] }); let buf = "";
++        c.stdout.on("data", d => buf += d);
++        c.on("close", code => { active--; done++; try { out.push(JSON.parse(buf.split("\n").filter(Boolean).pop())); } catch (e) { out.push({ job: j, failed: true, code }); }
++          process.stderr.write(`\r${done}/${jobs.length} careers `); next(); }); }
++      if (!active && !queue.length) res(out);
++    }; next();
++  }).then(r => { fs.writeFileSync(opt.out || "bench.json", JSON.stringify({ when: new Date().toISOString(), commit: (() => { try { return cp.execSync("git rev-parse HEAD", { cwd: __dirname }).toString().trim(); } catch (e) { return "?"; } })(), args: opt, results: r }, null, 1)); process.stderr.write("\n"); return r; });
++}
++
++/** summary lines per horizon: share of careers that held each office, plus won/lost counts */
++function summarize(results, hz) {
++  const ok = results.filter(r => r.snaps && r.snaps[hz]), by = {}; const N = ok.length;
++  const held = k => ok.filter(r => r.snaps[hz].first[k] != null).length;
++  for (const s of new Set(ok.map(r => r.job.strategy))) { const sub = ok.filter(r => r.job.strategy === s); by[s] = { n: sub.length, top: RNAME.map((nm, i) => [nm, sub.filter(r => r.snaps[hz].top >= i).length]) }; }
++  return { hz, N, offices: ["State House", "State Senate", "U.S. House", "U.S. Senate", "Governor", "President"].map(k => [k, held(k)]), by,
++    higher: ok.filter(r => r.snaps[hz].top >= 2).length, exec: ok.filter(r => r.snaps[hz].first["Governor"] != null).length, pres: ok.filter(r => r.snaps[hz].first["President"] != null).length,
++    won: ok.reduce((a, r) => a + r.snaps[hz].won, 0), lost: ok.reduce((a, r) => a + r.snaps[hz].lost, 0), medianAge: (() => { const a = ok.map(r => r.snaps[hz].age).filter(Boolean).sort((x, y) => x - y); return a[a.length >> 1]; })() };
++}
++function table(file, file2) {
++  const A = JSON.parse(fs.readFileSync(file, "utf8")), B = file2 && JSON.parse(fs.readFileSync(file2, "utf8")), L = [];
++  for (const hz of HORIZONS) { const a = summarize(A.results, hz), b = B && summarize(B.results, hz);
++    L.push(`\n== ${hz} quarters (${a.N} careers${b ? " vs " + b.N : ""}) ==`);
++    L.push("office held at least once: " + a.offices.map((o, i) => `${o[0]} ${o[1]}${b ? " / " + b.offices[i][1] : ""}`).join(" | "));
++    L.push(`races won/lost: ${a.won}/${a.lost}${b ? " vs " + b.won + "/" + b.lost : ""}; median age ${a.medianAge}${b ? " vs " + b.medianAge : ""}`);
++    for (const [s, v] of Object.entries(a.by)) L.push(`  ${s} (n=${v.n}): ` + v.top.slice(1).map(t => `${t[0]} ${t[1]}`).join(", ")); }
++  return L.join("\n");
++}
++
++const arg = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith("--")).map(a => { const [k, ...v] = a.slice(2).split("="); return [k, v.join("=") || true]; }));
++if (arg.job) { const r = one(JSON.parse(arg.job)); process.stdout.write(JSON.stringify(r) + "\n"); }
++else if (process.argv[2] === "run") run(arg).then(r => console.log(table(arg.out || "bench.json")));
++else if (process.argv[2] === "table") console.log(table(process.argv[3], process.argv[4]));
++module.exports = { one, summarize, MATRIX, RANK, RNAME, HORIZONS };
+-- 
+2.43.0
+

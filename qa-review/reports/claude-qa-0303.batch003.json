@@ -1,0 +1,16 @@
+{
+ "packet": "claude-qa-0303",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "47bd874b36be496f5c36db8f33d93793e21db6fa9329b10d51ce7de27ad60de8",
+   "sha": "55e0ac43bcdd4256f0145ac130175c16f44bbd3e",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 1 commit(s) not patch-equivalent, 0 equivalent. One commit: a cosmetic finish for the portrait-first creator (gilt-framed plates, registration-form identity card, a \"Candidate file\" heading in the preview; src/menu.js one line and 20 lines of src/ui3.css, plus reference PNGs under qa/creator). git apply --check against alpha: the menu.js hunk applies, the ui3.css hunk does NOT (alpha has since appended other rules at that position), so it needs a rebase. Not screenshotted on alpha.",
+   "nextAction": "Rebase the CSS onto alpha's ui3.css and screenshot the creator with the portrait library on; art decision belongs to ChatGPT's artwork lane.",
+   "severity": "low"
+  }
+ ]
+}

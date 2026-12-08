@@ -88,7 +88,7 @@ test("BUG5: executive orders whose provisions have ended are marked expired, not
 });
 
 // ================= Part B: bug 6 and the economic engine
-const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid)})()`);
+const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid)})()`, { txt, title });
 const sh = (g, e) => g.run(e);
 test("BUG6: a shutdown closes services, builds backlogs, idles contractors and costs back pay (not just morale)", () => {
   const A = fresh(41), B = fresh(41);

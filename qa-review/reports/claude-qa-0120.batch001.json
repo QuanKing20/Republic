@@ -1,0 +1,16 @@
+{
+ "packet": "claude-qa-0120",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "401584cdc37b3ec854b1ec81afb5a409c0eb5dba2888d45037702b19384d63fc",
+   "body": "25f284d43254243f9ff4e0d4cb829b14633baadfedb5ac32fb7ecc5205659351",
+   "contextBlobs": [
+    "a130c4f66e53bb4934a6b2ca02b32855538fd305"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Prints the object and sets process.exitCode (does not call exit), so pending output flushes; the caller decides the code. Not executed by tests; read in full."
+  }
+ ]
+}

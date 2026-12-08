@@ -1,0 +1,208 @@
+{
+ "packet": "claude-qa-0021",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "c878e78d8cd0f86ab5fc84855f9f1708c6812ba28b604f718da16d5323ed1c26",
+   "body": "a7bf3f893eca5364a4c17d656da967f80af008c99b1247265d072cb450bfe5bb",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(st = \"OH\", pt = \"D\", seed = 21) => { const g = newGame(st, pt, seed); g.run(\"lbills=function(){};scandal=func…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "25d8e2f03e5686720086f54938274e1e3e028f77057be3acda93d3598b8de225",
+   "body": "e000991e28bf32ff8dec8361eced479e5957d7f22f53177f3119e316a9b61272",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(g, ttl, txt, ch = \"SH\") => g.run(`TTL=${JSON.stringify(ttl)};TTLX=0;TXT=${JSON.stringify(txt)};ICH=${JSON.str…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "473bf4e91732f7164fbd1b5174a7eb95348ba53d8d5898ae80d036d70e26f988",
+   "body": "2cb1c4808e100d4a6e1a921470e2d9a7f11f830e4da7f66fe14ac46ccff1318e",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "g => g.run(\"G.bills[G.bills.length-1]\"): drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d26e227bd4f7195dc3d14c26a6a8fdadb94d27466d2fa861e0fd4c7339161861",
+   "body": "775968d7b89639df1a37bed5e7bf3e1feab7a9b731becafc246fef01f4d1f9b4",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); set(g, \"Classroom Capacity Act\", \"Spend $200 million on education.\"); g.run(\"an()\")…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "f97ceb234f4efe2585d76ad9bb32054b88845512a2d902fdcd28c00815efdd42",
+   "body": "f6e3b4b1e793743587895be9cec0f0c7c709654e83b8f71ef2e1e0d69b5d1e48",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); g.run('TTL=\"\";TTLX=0;TXT=\"Title: Harbor Act\\\\nSpend $100 million on education.\";ICH…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "3dac8d514fd7941f5103b46cb38370497c0339ffbe1cc462c9bcc47c87c5f5d5",
+   "body": "45a55d67078f777f209a35066d39fcb7ac59edfd5250a8000e124b18a2c4efa2",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); set(g, \"Education Act\", \"Spend $200 million on education.\"); g.run(\"an()\"); assert.…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "70fbd153ce055113211e518b9dbb35f1d2a915aac0d692275bb3fd12cfe03b93",
+   "body": "94d20ce8f5571f2c596b3cc0a97f7da75c5bf24fd6d7ab45cbc93aaa1bae6c6e",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => p.t == \"tax\": drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "7517fac83e1985a8cbc2d34ec16891ffd79b5082cd3fe50dd17bf874b4ec9ad2",
+   "body": "c6ecc9321b2bdb357c5fa98e601e0d8326af1e7e3d9c99be7ad9af361c30670a",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(\"OH\", \"D\", 21); g.run(\"G.off=1;syncSeat()\"); set(g, \"A Act\", \"Spend $200 million on ed…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d716961560c7bf2a676464aa9a196d6a49ee02cb1bc4175f2c0794e182c6fc4b",
+   "body": "a1cbc8eda92b2362cf29063b7b2ff537d5ed27117f80c34a6f46d36bad8cd3f2",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); set(g, \"Education Act\", \"Spend $200 million on education.\"); const bid = g.run(\"G.b…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "37c926c71814e91610d51c6c63fcf0653c1b90a952eb83682312b6a4ed3dc549",
+   "body": "eaa4495314425b04283f9e9ee5815f405a2c355656cab15a4cbc8267c9e84cf2",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); set(g, \"Mixed Act\", \"Spend $200 million on education. Colonize the moon.\"); g.run(\"…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "f38a949682f57fb492b77478e00480f62479bf75d7978abeba04fd950b1b027a",
+   "body": "b91d15544d52263899f139ba17c33d9162e5ca9161b3bceef93ed872ee6c5551",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => /moon/i.test(x): drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "9896df4709a723472bf913b3be79c7528fbbe0b2aac174d6c2017ecd37865296",
+   "body": "690ca761d2223c343af237f21f699b73eda0cd3cf6c6e5122a12f250ad3e4418",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(\"OH\", \"D\", 21); g.run(\"G.off=4;syncSeat()\"); set(g, \"National Schools Act\", \"Spend $40…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "1ba930c3c78e4d8fec23edf88e3f464d079bbf3324ed01ccc6ce3da4f920a784",
+   "body": "11d2c8191c840bea2c786453181764ca263da95aa701da7d8066fd412965db3b",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = load(); g.run('newGame({st:\"OH\",pt:\"D\",sd:4,nm:\"Pat\",ix:-40,start:\"citizen\",pri:[\"edu\"],se:\"…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "3c05f949b5291451b2122d2ed534a6c8697188fb1ac74a11ade72dfbe436bd62",
+   "body": "7eaee4c5c241158371c61ecd02f5893d1deab5f5b9d970b46dd30888c4937eba",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); set(g, \"Saved Act\", \"Raise the minimum wage by $1.\"); g.run(\"dfSave()\"); assert.equ…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "4bebd71c3ca85571afcd69d618768dc05c0bbbf04375c7b7b68883cdf5fd80f1",
+   "body": "cbd9bae98daf2ed2a26baa7735bd0b49f18f5687abda3fcf5a658a368a8715e9",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); g.run(`function align(P,party){party=party||'D';const i=bi(P);for(const c of CHALL)…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "be9703dd46f0a7f81924af5555c8155be5880cd92ced3529967c993ac8be07a0",
+   "body": "b0fa9700181a6e4cdc55cc0fb5128a7e4498faed511c7ebe0a908879b337a2ac",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); set(g, \"<img src=x onerror=alert(1)> Act\", \"Spend $100 million on education.\"); g.r…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "bc0c4855b1a7a9957c6e9f9445abd634556d702326f0d5619dd4bff1d16fd672",
+   "body": "39b8bed13fbe8d1dde1b3af421d5f787b41401143142431340e9a573eb9e94f1",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); set(g, \"Old Act\", \"Spend $200 million on education.\"); g.run(\"an()\"); g.run('newGam…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "44d8926cd0a33d51e59931f4ab7b62bfbc2bfbc57e99838d833fb7689c993f7b",
+   "body": "8e7c802b64bf159b57b4dcb39da61f8482e5304b6505cd962f082422d05700cc",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = load(); g.run('newGame({st:\"OH\",pt:\"D\",sd:8,nm:\"A\",ix:-40,start:\"office\",pri:[\"edu\",\"hlt\"],s…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "dec48856986e1c3d5d2bfb4299e5818d17e479e9ad7658e33af1af2644f7eaf2",
+   "body": "4821235826ef8fbf678dfd63120381bc6a312eb2c3af70dca1899badb3229e66",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); g.run('TTL=\"\";TXT=\"Title: Harbor Act\\\\nSpend $100 million on education.\";ICH=\"SH\"')…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "0fb1c85c9e80cb7165563eab03315083eb20d6a917ce969524012f40a07c5e9e",
+   "body": "e7ece21c6dc358e833115cb98f48912578681476fae2b6d77758e81a8747991f",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "improvement",
+   "evidence": "The staleness test ended with `assert.ok(net0 !== undefined)`, which cannot fail (net0 is read from an analysis the test just made). Replaced in this branch with `typeof net0 === \"number\"`. The rest of the test (freshness lost after tick(1), message text, stale bill not filed, refreshed analysis fresh again) is exact.",
+   "nextAction": "No further action: the corrected assertion is in this branch.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "2071e796f5511aff2a0be7755ffbef2a5c2f634d163438310fa38cec57fa9f60",
+   "body": "288962e4d65ccc26adf19ae09f9b8ee8dfdfa9d2bf828b53360ae403ea735c19",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(); g.run(\"G.off=1;syncSeat()\"); set(g, \"Education Act\", \"Spend $200 million on educati…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "9a32285879550b31a0707f7403fe7d7aaf2551b7b9bac2287e2e77db02d9e279",
+   "body": "29611240b4f695fe9afdf6c087f1d4a49479ee4a225975d73c21d2cbcbc1a71d",
+   "contextBlobs": [
+    "f1c8637cf35d3003996cf2b61353f1c9448b6f52"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = fresh(\"OH\", \"D\", 21); set(g, \"Secret Act\", \"Spend $999 million on education.\"); g.run(\"an()\"…: drives the real drafting functions through the harness and asserts exact titles, counts, messages and state resets (no conditional asserts, no >= 0). Where it checks escaping it asserts that raw HTML is absent from both the analysis and the stored title. The file changed after the ledger snapshot; the current version was read through its diff."
+  }
+ ]
+}

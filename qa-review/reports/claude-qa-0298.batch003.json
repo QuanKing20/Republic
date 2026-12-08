@@ -1,0 +1,17 @@
+{
+ "packet": "claude-qa-0298",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "c5da2665e0b61985a8e791e1997585b2741a54576720ae247c7d1427d17990e2",
+   "sha": "0af0fe7b51ec77b052e0aecb0aea4cc3400ae7a9",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 11 commit(s) not patch-equivalent, 0 equivalent. Compared blob by blob: src/save-store.js is an earlier variant (alpha has the later one), src/sim.js and tests/qa-longcareer.test.js are older blobs of alpha's history. Three QA tools in the branch are NOT in alpha and were run unchanged against alpha fa3bf1b: save-store-browser.js (adapter transactions: legacy exact, failed write rejected, previous save preserved; real 160-quarter load: exact) PASSES in 9 s; save-storage-active-stress.js (four active careers of 160-240 quarters, 33 MB written to four IndexedDB slots, every slot exact, identical future after reload, 0 errors) PASSES in 66 s; save-storage-benchmark.js (research: plain localStorage fails with QuotaExceeded at quarter 160, gzip 1.33 MB, IndexedDB exact) runs. The first two fill a real gap (alpha tests idle careers only) and were adopted into this branch with a CI job; the benchmark was left as research (its conclusion, IndexedDB plus packing, is what alpha integrated).",
+   "nextAction": "Merge PR #110 (adopts save-store-browser.js and save-storage-active-stress.js and runs them in cross-browser-storage.yml).",
+   "status": "fixed",
+   "severity": "low"
+  }
+ ]
+}

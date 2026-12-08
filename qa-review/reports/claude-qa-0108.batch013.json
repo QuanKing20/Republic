@@ -1,0 +1,262 @@
+{
+ "packet": "claude-qa-0108",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "013",
+ "decisions": [
+  {
+   "key": "42760d92dfa889f2533aa287d97b19fc050b1858b610075d8a15c58bda94131d",
+   "body": "6e95407da2b9743fedb1e8c2ea66698112b65299ab32c6d47b3c9a700da9a299",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => !a.startsWith(\"--\") - the command word: the first argument that is not an option."
+  },
+  {
+   "key": "0afa8201e044c032e4266a357fb4be95d4696ddab2a123fc9bb421571a8fe2c5",
+   "body": "0fb4370e9db9730e4261f3a140857909194077c8e8b30ea558ed5014eeeb8ba8",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => a.startsWith(\"--\") - the options: every --key or --key=value."
+  },
+  {
+   "key": "4fca8696ea943dd3abe8e52d1ac2e4741d698a5b108b10070f91fc20fa2344f8",
+   "body": "ef5e8cb843277e0b2c96a4e7ce56c3478b75f3dddaa3f19fcceaef833bf080c1",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => { const [k, v] = a.slice(2).split(\"=\"); return [k, v === undefine… - one option as [key, value]; a bare flag is true."
+  },
+  {
+   "key": "53eaa7f8453c00f7dcfddd0c9b3c2ef381e21e9ce40b83ce4ed5ca517f4900f7",
+   "body": "422375db0b671b2b2c7331ac1f2e77bb4ae52983ee3c65067ea72e7a6c97da65",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(dir = TESTS) => fs.readdirSync(dir).filter(f => /\\.test\\.js$/.test(f)… - the test files of a folder: names ending .test.js, sorted, so the list is identical on every machine. A helper file is not a test (tested)."
+  },
+  {
+   "key": "cc8e0c36a030703e8022fdbc996dd0ae81b5c4afedded8d07b1461f68dfdb706",
+   "body": "2ef950956da10f1dc0ec4a5ad3bfa2d193af650b037e6c0e64c0e87ab30e6c61",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => /\\.test\\.js$/.test(f) - a file is a test when its name ends in .test.js."
+  },
+  {
+   "key": "ad2d3b08355bf4c2d36f9dfef8687ee07c40fb8bfd2e753cfa371ea5358c2834",
+   "body": "263a678d2f8bd236966bdf551b059f4073a0ee22c50bdfa5f56036bf54c58dc3",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "defect",
+   "evidence": "(f = TIMES) => { try { return JSON.parse(fs.readFileSync(f, \"utf8\"));… - reads the recorded durations; a missing file is a first run (quiet), an unreadable one returns no times AND now reports it on stderr. DEFECT (repaired): the original swallowed the error silently, so the whole suite fell back to size estimates and the balance was lost without any sign.",
+   "nextAction": "None: repaired in this branch. An unreadable times file is reported on stderr (a missing file stays quiet) and every file is still planned; tests/ci-shard.test.js pins both and fails without the repair.",
+   "status": "fixed",
+   "severity": "low"
+  },
+  {
+   "key": "ae30f306156a87807674a541900719fc33b48b2496ede952949b107712ed424d",
+   "body": "fe8570591bbb1ca025b7f16c75bf4625f4021de019a744af0b531d198ecee70b",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function costs(files, times, dir = TESTS) { const known = [], size = f… - seconds per file: the recorded time when it is positive, else bytes times the median seconds-per-byte of the recorded files (never below 1 second), and the list of estimated files so the plan can name them (tested)."
+  },
+  {
+   "key": "7188ac9dd83a9b223ce640ca1fc38c420624697d8d23561504e1df2b9c670125",
+   "body": "6386d3e09ec4d3fc884273e90f4eccfbfba29aa23675b4422a1669c7388ee15a",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => { try { return fs.statSync(path.join(dir, f)).size; } catch (e) {… - file size in bytes, 1 when it cannot be read."
+  },
+  {
+   "key": "fb6eaa2bb4e7e4802c3e55ec4ea484fd2d403261df6e33f07b508a3e1171515e",
+   "body": "25d7aa65d7f7b3d5a68eb63b347661b65d825eab321a84a4b2ace656cfd61b96",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a - b - ascending order of seconds per byte, for the median (inside costs)."
+  },
+  {
+   "key": "a62a64295f3b1f1d5d754ded2bf331fe715a127be7009f8141fb7bf05ef4addb",
+   "body": "5350e363d1a0513a3c46ce1cb11812a193138b68693197d18a2acfcf4a24c628",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function pack(files, cost, n, par = PAR) { const shards = Array.from({… - longest-processing-time-first packing: files by cost descending (ties by name), each onto the shard with the least wall time (the larger of its biggest file and its work divided by the parallelism), ties by work then by count; the result is sorted by wall time. Deterministic: the same plan on every machine (tested: every file in exactly one shard for 1..12 shards)."
+  },
+  {
+   "key": "3e0b824a0325eee8e3a18a88a8fa0d065ef8b708d0bf9676f2466964071b647b",
+   "body": "986b5063ee621f4cbeddd0699a2b7263541d66839c0ddd7da5b3a1b3ea0d68de",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => Math.max(s.big, s.sec / par) - predicted wall time of a shard: its biggest file or its work over the parallel files, whichever is larger."
+  },
+  {
+   "key": "4a8d87d5910cdeb48fadeda60417ffbd37518b182e881efc44a8358116ffed62",
+   "body": "66a426a462dd24da6d608f147388005f14e35f6d152bfa77dc1d2aec51f91ec4",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ files: [], sec: 0, big: 0 }) - an empty shard (inside pack)."
+  },
+  {
+   "key": "0fa8882f8fa38ea0db945657a581d511a713408f81b1411cb3ef540fc4d7a03c",
+   "body": "99c3bc9f7032269d6e3d7c4f4cee58db216a53eb97088a9d0f5e6b384c03fab2",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => wall(a) - wall(b) || a.sec - b.sec || a.files.length - b.fil… - the least loaded shard first: wall time, then work, then file count (inside pack)."
+  },
+  {
+   "key": "b9701899750c686ee4fd64ab6100cfd45c090252be1aeeade0603249be5bbafb",
+   "body": "017ae234c10a84ba48aeab0cbf69fead060b3cacc078425cf0c5fb1c5a023ab7",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => cost[b] - cost[a] || (a < b ? -1 : 1) - most expensive file first, ties by name (inside pack)."
+  },
+  {
+   "key": "2d00aa8877fc5e000ba1624ff4044cb5fb68fd2df404ae5ebfbd8849c498d466",
+   "body": "164e65f490c15e418b1204e3456dae2173e5e20811ad14b3dc0c7c15bf1823ec",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => ({ ...s, files: s.files.sort(), wall: wall(s) }) - sorts each shard's files by name and records its wall time (inside pack)."
+  },
+  {
+   "key": "c2098f91e653256ffabf1ae6f88e704d18ea663db199b486430b3f4cdbfc2a91",
+   "body": "d28416bc103d3fe3b923f662ae14048c13b7708ae62a146ca17751312256b606",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => b.wall - a.wall - slowest shard first (inside pack)."
+  },
+  {
+   "key": "fa120ed654f95b0c4ce47287d58b73639b40b87eb7dca9ed3f11dfeacd0deaa1",
+   "body": "dc9e2d8c9f89206d050de1c6f6bb839d076bb88dcc75d645ac03e189440d0152",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(s, i) => ({ index: i + 1, ...s }) - numbers the shards from 1 (inside pack); `files --shard=K` finds its shard by this number."
+  },
+  {
+   "key": "76c98d516957a22f0b817fa4e957025fc185610cf378195e35a90ef6ee7f0151",
+   "body": "4f4e8ece7df164574bbfce7afb1b97a7074cd8a68055a5e2a27b9bf5ae0f890c",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function plan(n, { dir = TESTS, timesFile = TIMES } = {}) { const file… - the plan for n shards: files, shards, total recorded work, the critical path, the ideal (total over n over parallelism, never below the biggest file), the biggest file and the estimated files."
+  },
+  {
+   "key": "32e96d7db11177e9d3fd04f67166a02424de9bc3be04d9297c0b9293461fcd78",
+   "body": "42c121030fe6dce598becc217cf6107bff9811bc8d25e00fcbad6ea1d8116045",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, f) => a + cost[f] - total, biggest, critical-path and biggest-file arithmetic over the costs (inside plan)."
+  },
+  {
+   "key": "dfe6477c8c1adafcd6be14663f3aba059735762c6db0d9f1d529b5e09feca734",
+   "body": "892f2b5952554b691e8c4befefb1952acd89c6ea78d7dcd649f2aac17bde9de7",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, f) => Math.max(a, cost[f]) - total, biggest, critical-path and biggest-file arithmetic over the costs (inside plan)."
+  },
+  {
+   "key": "43cd92144c68f2e263cdd6f1baedc38a1f9492ffcc5216a4d54efcc2341d7037",
+   "body": "2d53ba72e3bc0ac915a66766201bc543440169ac019aa85081abe14952b60f2b",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.wall - total, biggest, critical-path and biggest-file arithmetic over the costs (inside plan)."
+  },
+  {
+   "key": "7bbe346d5e3ee588c9af04f42ff6acb6db46ac35278d9ac7ecf566085d9419f8",
+   "body": "99dc0623a5e8bf749fc1c74f0ddc667cee58fdf9dfc34eb8b958b288885e5ead",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => cost[f] === biggest - total, biggest, critical-path and biggest-file arithmetic over the costs (inside plan)."
+  },
+  {
+   "key": "5d9b78334f304c9c6994c56cdf0e7be3a6736c788f1db32bde433272c4f38418",
+   "body": "73660e9d3f5a7396a477a392382615e37141a186779dbb45341d870d11ccdf71",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.toFixed(1).padStart(7) + \" s\" - right-aligned seconds with one decimal for the plan table."
+  },
+  {
+   "key": "8d0310f0085154d6348a959ac4caf636196911151a9da698f7cb5296bd1578b1",
+   "body": "883d43b958adf4320d949ca8b2e908a4c54c806158aeba5d6100357a38f4f9d0",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => \"tests/\" + f - prints the test files of shard K with their folder (the `files` command that the workflow reads)."
+  },
+  {
+   "key": "b7683f2eb63913a701f036efb5e52b10596ff7051f8fd637741a0e96181d3c4b",
+   "body": "640e526319f20f75b98318f474b08c2a5a5a9e179fd4c8b7e3c4adac60b2210b",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.index === k - prints the test files of shard K with their folder (the `files` command that the workflow reads)."
+  },
+  {
+   "key": "e2e7bdef1bb85e8f211250d1d860f96fa8aed720431a78fef5ebbf6b74e38dfd",
+   "body": "12fd3b047f6c216be87616ca975eb7062a677946c22d86d4cc7ab5cad17734a6",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, s) => Math.max(a, s.big) - the biggest single file across shards, for the plan summary."
+  },
+  {
+   "key": "dc2341dd31142bb9ac27684f3cc11bd6ab3cd79dcebb615da7ab03cb813e2497",
+   "body": "cbc43b3c225e8a1218e399da209abfe3921ab1665f69619a294b736de5f73f53",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(err, so) => { const s = (Date.now() - t0) / 1000, m = String(so).matc… - records the seconds, the test count read from the TAP summary and whether the file passed; prints one line per file; starts the next file."
+  },
+  {
+   "key": "f02e69f06447661a1f8d3791b05661affacde34140dfc6eb68f1766e70e62379",
+   "body": "75bbbd7c9bef84b0b6952922649b8ba1d16e39335cbca455f085ee13caeb728f",
+   "contextBlobs": [
+    "3d683a08cf2e81d0e8e706e1b8e1a2334fc0b2f0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => !v.ok - exit code 1 when any measured file failed."
+  }
+ ]
+}

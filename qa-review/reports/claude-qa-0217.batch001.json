@@ -1,0 +1,29 @@
+{
+ "packet": "claude-qa-0217",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "5bcaf45dbe3ed9b0e4162a3724314e5c9e95fa90154cd576e63c36e202aee4e0",
+   "body": "d6a473d780fe3c59142ed9cce3daa3e510e51c392176f4662e4da3284e8ef024",
+   "contextBlobs": [
+    "25057827c0ebca74f8b081f911ae58650291d4df",
+    "c7da71b34f18fc15b40ffaebaad75917b9396983",
+    "f0c741f575a46e05600deebf1b91ed2c483b5cf0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => /graphical|screens/.test(c): formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "5138b4729ca7110bcd2b5b8335111aa19133b6817ab0d8dd756e539b25644dda",
+   "body": "cd47f3b42925219a37c9ce057420f4907c69146b55c013d22031fdaebe4f216a",
+   "contextBlobs": [
+    "25057827c0ebca74f8b081f911ae58650291d4df",
+    "c7da71b34f18fc15b40ffaebaad75917b9396983",
+    "f0c741f575a46e05600deebf1b91ed2c483b5cf0"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "list => [\"| Item | Verdict | Evidence |\", \"|---|---|---|\", ...list.map(v => `| ${v.id} | **${v.verdict}** | ${v.detail}…: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

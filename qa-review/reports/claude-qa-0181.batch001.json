@@ -1,0 +1,68 @@
+{
+ "packet": "claude-qa-0181",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "84374453e054a72653ea39fcad429612c3d3db5b0f3763cfe0f33733f1c4b9c5",
+   "body": "317059686ea63bf831367549bc4e440489105112ca6cede8cf40576c715c8664",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "copies the game into a temp directory skipping node_modules, .git, qa, qa-report, screenshots, legacy, tests, docs, tools, QA, scripts and .github, so the measurement never touches the working tree. Not executed by tests (needs Playwright). Read in full; no defect found."
+  },
+  {
+   "key": "22fbecb7ba4aead046cb514265ab1254b4f47cb4a341db1e61e1ebb09886be2d",
+   "body": "0b451d547519d09eb98d7ad7035dc9d53a2bd5c2570adfc77e818053750a7f26",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "FNV-1a with the standard constants (2166136261, 16777619) and an unsigned result; the same line is present in both contexts. Not executed by tests (needs Playwright). Read in full; no defect found."
+  },
+  {
+   "key": "edc4e340f18e6c613f24f450c876d6e912e1d44a63d0b112c66d503f8cfb28e5",
+   "body": "a3966e8f942035d385cf5fcc6c2f8ba73b27b0c4a5be4943fc21882367298103",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "builds a synthetic portrait library in a browser canvas (seeded generator, no Math.random), writes genuine WebP files and an index into a temp dir only, and closes the page. Not executed by tests (needs Playwright). Read in full; no defect found."
+  },
+  {
+   "key": "722160d45cadd1fe3882cce57f105412fc3ecf3ce8626b2c5e1c7d34e8fa0f04",
+   "body": "53f5222dca193b72500ced33470caccf3f47d51e6f71c43f5339cf90eb9add9f",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "measures each tab after resetting scroll, one page evaluation per tab; no state leaks between tabs. Not executed by tests (needs Playwright). Read in full; no defect found."
+  },
+  {
+   "key": "73700c716537b64cc5a1252f00095139b2379d096ae54aa6a1e25467412a733e",
+   "body": "9485d2028c72687329dc2a8b2e3a9a73a46690ae8b923f0527b3ae1b5b4509f0",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81"
+   ],
+   "disposition": "improvement",
+   "evidence": "copies the game to a temp dir, removes its portrait directory there, optionally deletes files from the temp copy to simulate missing portraits, measures painted and drawn modes, then always closes the browser and deletes the temp directory in finally; findings set exit 1, crashes exit 3. Not executed by tests (needs Playwright). Read in full; no defect found.",
+   "status": "fixed",
+   "nextAction": "None: the verdict rules are now judge() with two new findings (no painted face on any screen; --missing removed files that no screen requested), so a run that measured nothing is no longer \"No limit broken\". tests/qa-lab.test.js drives every rule (batch 021).",
+   "severity": "low"
+  },
+  {
+   "key": "731bf77f38a29aa398fbbb49303cc7b57f26428249d1384e04658185c0341d05",
+   "body": "23ae0d8c8155a8f50f5364071fc0930a3c7cc102db3f086158acaf9aa35ff4d8",
+   "contextBlobs": [
+    "888d4b98c62cd12f5a235b3920e3c257b38daa81",
+    "08b0e8b31c67c8709db34feb9c6dfd90fdfc1804"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "callback in the portrait performance tool: exit-code handling (errors exit 3, findings exit 1). Not executed by tests (needs Playwright). Read in full; no defect found."
+  }
+ ]
+}

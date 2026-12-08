@@ -1,0 +1,79 @@
+{
+ "packet": "claude-qa-0202",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "011",
+ "decisions": [
+  {
+   "key": "8030b6ac8907de2aca0bff5e43f5a476e9964bd9dec8a45c4abe4f9290243508",
+   "body": "bcc5516df564c17ac04c446334008fdcd21d103b3b81b3e9f5192e1938332abd",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(bid) { return this.b.call(\"intel.targets\", TARGETS(bid)) || []; } - the whip targets of one bill from a fresh read."
+  },
+  {
+   "key": "791a232bd1c47f8d715185cf3ad499b7ab61d751f1ffefdda7ff74d58850affd",
+   "body": "25119d26d7e7f845d1f3f85a9a14b949ebc516da2f713c227414ecf4a6c74b1f",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(t, bid) { const b = this.b; if (!t) return 0; if (this.blocked[\"t\" +… - one conversation with a member: takes the game's fix offer first, then ask, trade, thanks, leave; closes the conversation if no option exists; counts meetings and new open deals; never talks to the same member twice in a quarter (blocked map)."
+  },
+  {
+   "key": "84ed4f9700aa692c8d678ca0fdc0278a3bf12b071ab9c06cfde67667849d2d57",
+   "body": "4e4fa6b042343d8ef2547e88b4fceb72ba3faf2ae26931ffff7321a3335e4abe",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o.startsWith(\"fix:\") - the game's own fix offers are taken first (inside meet)."
+  },
+  {
+   "key": "fe6df258dea771f70fa8baa95d0b0c1ee5f7e007ebd3f0ef5dac93b121cf6d37",
+   "body": "2c1d2525a061ed5f126f34952a014b45304ddd2ed82f8955fe00b93eb8920621",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(target) { const b = this.b, s = b.state(), cap = b.call(\"cap\", \"G.cap… - money discipline: raises funds when cash is under a reserve (a campaign's reserve is 1.4 advertisements, never under 20; otherwise 45). Needs a slot."
+  },
+  {
+   "key": "823a3ba5670f32fbbb13946f33c16e0ac1c82632320e91fe54599ff3145a3e31",
+   "body": "fd06a26eab9481c3a6b7edb534228ffd2a8b2f01d0daf59df4ea28c9ada1ca82",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(max = 2) { const b = this.b, s = b.state(); if (!s.camp) return 0; co… - spends a campaign's slots only when it can matter: raises money first (reserve 1.5 advertisements in the election year, else 1.2), buys an advertisement only with 1.2 advertisements in cash, outreach, and a field operation when name recognition is under 45; out of season it prepares for the debate and does outreach."
+  },
+  {
+   "key": "4ce10a51613b87efb9f1c1543a71c5daa29457d89b39a06b7d9b4fbdbd99d24c",
+   "body": "b777c73b71b2a6046a7191f12766be042573b20960aaadb110e58005e51f2ac2",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() { const b = this.b; if ((b.call(\"cap\", \"G.cap\") || 0) < 1) return 0… - when no bill is achievable: a call round (every other quarter), then a mentor, a mentor meeting, a caucus whose leader likes the player; every page-side call is guarded by typeof, and an exception returns nothing."
+  },
+  {
+   "key": "ccc91e6cab88c064dcdbb6d8dc8f6c6a34643e176a7d7077b4f53006df40e3e0",
+   "body": "0b3e667e573a6f9c1f7fd40a22656924a6e4ff0307cc0456c231f85e44b36f23",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(order) { const b = this.b, s = b.state(); if (s.off < 0 && !s.cit) re… - runs for the next office the game's own checklist says is reachable (available, eligible, filing open, ready, viability at least 0.6), ballot access first, then declares through the bot's climb."
+  },
+  {
+   "key": "fc99ac023d7e97bbd319e0e6e4c24ca0f5759c1050b5b0595b6f02cd9e7248c3",
+   "body": "b787b9355b5ea70e451faa1006e5a5de585e4d0975328fdd27daffa3bb50c16b",
+   "contextBlobs": [
+    "786d8e63763b6bc2fd963487789f6446e0ec2606"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function of(bot) { return bot.__brain || (bot.__brain = new Brain(bot)… - the single brain of a bot, created on first use."
+  }
+ ]
+}

@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const fresh = () => { const g = newGame("OH", "D", 11); g.run("lbills=function(){};G.bills=[]"); return g; };
 const parse = (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
-const enact = (g, t, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(t)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:${JSON.stringify(title)}},${JSON.stringify(title)},G.n.q).id})()`);
+const enact = (g, t, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.t,G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:__qaData.title},__qaData.title,G.n.q).id})()`, { t, title });
 const ticks = (g, n) => g.run(`for(let i=0;i<${n};i++)tick(1)`);
 const S = (g, e) => g.run(`G.S.OH.${e}`);
 
@@ -148,7 +148,9 @@ test("laws tab and draft analysis render with all mechanisms", () => {
   const html = g.el("app").innerHTML; assert.ok(html.includes("Rejected")); assert.ok(html.includes("partially supported"));
 });
 test("40-year simulation with laws stays finite and balanced", () => {
-  const g = fresh();   enact(g, "Cap rent increases at 3%. Build 40,000 homes over 4 years. Create a $500 child tax credit. Pay $300 a year to every veteran. Raise income tax by 1 point on incomes over $300,000. Exempt groceries from the sales tax. Grant $100 million to roads over 2 years");
+  const g = fresh();   const id = enact(g, "Cap rent increases at 3%. Build 40,000 homes over 4 years. Create a $500 child tax credit. Pay $300 a year to every veteran. Raise income tax by 1 point on incomes over $300,000. Exempt groceries from the sales tax. Grant $100 million to roads over 2 years");
+  assert.ok(id != null && g.run("G.S.OH.laws.length") >= 1, "the package really became law before the long run (otherwise the run proves nothing about laws)");
   ticks(g, 160);
+  assert.ok(g.run("G.n.q") >= 160, "the simulation really ran forty years");
   assert.equal(g.run("Object.values(G.S).every(s=>['u','w','pop','pov','h','res','inv'].every(k=>isFinite(s[k])))"), true);
 });

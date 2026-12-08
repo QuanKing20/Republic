@@ -1,0 +1,82 @@
+{
+ "packet": "claude-qa-0115",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "282c40f1fa33b3f72625ee3065c7ccd9e0e7d300f7c10807c801fd17d772995a",
+   "body": "e50f1dcd3e80d187390e919d3d4f222737542cdca129715692fc5af0dd8b787a",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Marks that fall inside the run plus the final quarter, sorted numerically, deduplicated by a Set; a snapshot run (base>0) compares its own end. Matches the five assertions in the test. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "76c953c4651471be1508ff99fff3ea50e41c54da438144b1e8ff3247be111f2e",
+   "body": "25d7aa65d7f7b3d5a68eb63b347661b65d825eab321a84a4b2ace656cfd61b96",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a - b: md5 here is a change detector for determinism checkpoints, not a security hash; errText truncates a message to 300 characters; the comparator sorts numbers; the callback reads one row field. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "1c35fd6493215cdfca3a11fcaa0a711aa66143c10cc65d25e29e7ad4990539f5",
+   "body": "35361eb0aadc54e76bdc2857c341b66c5925710d6339b3c92dbe75dfcc0e833a",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => crypto.createHash(\"md5\").update(t).digest(\"hex\"): md5 here is a change detector for determinism checkpoints, not a security hash; errText truncates a message to 300 characters; the comparator sorts numbers; the callback reads one row field. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "d636acf2feae17eb2cf1bbac5f70b96a106d722f1dba7da6fad4be9167be5b13",
+   "body": "10300573c8d96e507b752590bbbe3930ce856fc978efaf349e046d919748e712",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => String((e && e.message) || e).slice(0, 300): md5 here is a change detector for determinism checkpoints, not a security hash; errText truncates a message to 300 characters; the comparator sorts numbers; the callback reads one row field. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "940235564eadff81d4f31a209296ab4c0a8dcf403f77b4193cc6068a6fa2f1ac",
+   "body": "29758349193947ff445d1ea6a688f329af713a0f9726ffa52953da268d9d3844",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Reports unexpected, duplicate, malformed (not 32 hex) and missing checkpoints and the empty case; each branch has an assertion in tests/perf-hash-gate.test.js. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "2f2b49e9fe3b180ee31ce42ee15bcc93f007363f0ccea32e6f22cc5f3e39a32b",
+   "body": "8c026ad96f0e5a3b631837b120d4d9ab4bb3d2e479d10a7f891615a1a247cf54",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.q: md5 here is a change detector for determinism checkpoints, not a security hash; errText truncates a message to 300 characters; the comparator sorts numbers; the callback reads one row field. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "da80d1922b5c9f87c1fdf87876c46bc40b3f44d152f9edb171c7d691e446c4e9",
+   "body": "e3061f3c55c75c25d8bebea8eb861afffb55bddadc53c020e00af0078dc9be0a",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "defect",
+   "evidence": "In the ledger version a tick that returned without advancing (or advanced twice) was counted as a played quarter, so the gate could \"pass\" a stalled or skipping simulation and compare the wrong quarter's hash. The current file reads G.n.q before and after each tick and fails the run if it did not advance by exactly one; tests/perf-hash-gate.test.js \"a no-op or double-advance tick fails the deterministic gate\" covers both. Fixed upstream of this batch (verified: file and test read, test passes).",
+   "nextAction": "No further action; keep tests/perf-hash-gate.test.js in the suite.",
+   "status": "fixed",
+   "severity": "high"
+  },
+  {
+   "key": "2a0fb5bc572ac1fb69e8e1eadc037addb32b829ea6c88937372847a30b3c5a1f",
+   "body": "2e93827c77779ae939e0745f09e09ebe69c8521111666309da7432a4c6473c2e",
+   "contextBlobs": [
+    "270b250bbb249cf2956528ef47099c17ba6b8660"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { return g.run(\"({people:Object.keys(G.pool||{}).length,laws:G.laws.length,bills:G.bills.length,in…: md5 here is a change detector for determinism checkpoints, not a security hash; errText truncates a message to 300 characters; the comparator sorts numbers; the callback reads one row field. The file changed after the ledger snapshot; the current version was read through its diff."
+  }
+ ]
+}

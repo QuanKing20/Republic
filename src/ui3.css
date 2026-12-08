@@ -571,7 +571,7 @@ body:before{background:radial-gradient(1000px 500px at 75% -12%,#3b35281c,transp
 .career-task{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #41515d}
 .career-task b{display:block;font-size:14px;color:#f0e4cc}
 .career-task small{display:block;font-size:12px;color:#cbd4db;line-height:1.45;margin-top:3px}
-.career-task button{flex-shrink:0;min-height:36px;max-width:45%;white-space:normal}
+.career-task{flex-wrap:wrap}.career-task>div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.career-task button{flex:0 1 auto;min-height:36px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
 @media(max-width:760px){.career-tasks{grid-template-columns:1fr}.career-brief-head{padding:13px;gap:10px}.career-brief-head h3{font-size:21px}.career-task{gap:8px}}
 .dossier-motive{padding:12px 0;margin:8px 0;border-top:1px solid #65717a;border-bottom:1px solid #65717a}
 .dossier-motive p{font-size:14px;line-height:1.45;margin:4px 0 10px}
@@ -726,7 +726,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .title-chapters i{width:16px;height:1px;background:#8d8066}
 .mn.mn-title .menu{background:linear-gradient(145deg,#33434eec,#1b2834f5 42%,#14212cf5);border:1px solid #7c7465;border-radius:9px;padding:20px;gap:9px;box-shadow:0 18px 48px #0008,inset 0 1px #e3d8be24}
 .menu-section-title{padding:2px 3px 10px}
-.menu-section-title small{font:600 10px var(--sans);color:#c5a979;text-transform:uppercase;letter-spacing:.16em}
+.menu-section-title small{font:600 11px var(--sans);color:#c5a979;text-transform:uppercase;letter-spacing:.16em}
 .menu-section-title h2{font:600 24px/1.25 var(--serif);color:#ede2cd;margin-top:3px}
 .mn.mn-title .menu .menu-action{display:grid;grid-template-columns:34px minmax(0,1fr) 12px;gap:11px;padding:12px 13px;min-height:58px;border-radius:5px;background:var(--material-gold);color:#21190f;border:1px solid #e6c68d;box-shadow:inset 0 1px #fff5,0 3px 6px #0004;text-shadow:none}
 .mn.mn-title .menu .menu-action.s{background:linear-gradient(145deg,#34444f,#25333d 65%,#202d38);color:#e2e8ec;border:1px solid #52616c;box-shadow:inset 0 1px #ffffff12,0 2px 5px #0003}
@@ -755,7 +755,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .wz .stp-i.on{background:linear-gradient(90deg,#ad8c523b,#b79b6b08);box-shadow:inset 2px 0 #d0ad77}
 .wz .stp-i.on i{background:var(--material-gold);box-shadow:0 2px 5px #0005}
 @media(max-width:900px){.mn.mn-title{padding:35px 20px 42px;align-items:flex-start}.mn.mn-title .box{grid-template-columns:1fr;gap:24px;max-width:590px}.title-frame{inset:8px}.title-identity{padding:0}.mn-title .seal{width:42px;height:42px;margin:0 0 8px}.title-kicker{font-size:10px;margin-bottom:8px}.mn.mn-title .box h1{font-size:clamp(40px,10vw,68px)}.title-rule{margin:10px 0}.mn-title .title-chapters{margin-top:12px}.mn.mn-title .ver{position:static;margin-top:12px}.mn.mn-title{flex-direction:column}.mn.mn-title .menu{padding:14px}.mn .pane.menu-pane{padding:18px;max-height:calc(100vh - 88px);margin-top:45px}.setr .ctl{min-width:0}.setr input[type=range]{width:min(140px,30vw)}}
-@media(max-width:480px){.setr{align-items:flex-start;flex-direction:column;gap:7px}.setr .ctl{justify-content:flex-start;flex-wrap:wrap}.slotc{flex-wrap:wrap}.slotc .t{min-width:110px}.mn.mn-title .menu .menu-action{padding:10px 11px}.title-chapters{font-size:10px;gap:7px}}
+@media(max-width:480px){.setr{align-items:flex-start;flex-direction:column;gap:7px}.setr .ctl{justify-content:flex-start;flex-wrap:wrap}.slotc{flex-wrap:wrap}.slotc .t{min-width:110px}.mn.mn-title .menu .menu-action{padding:10px 11px}.title-chapters{font-size:11px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.mn .menu-action,.sw2:before,.slotc,.wz .stp-i i{transition:none}}
 .rm .mn .menu-action,.rm .sw2:before,.rm .slotc,.rm .wz .stp-i i{transition:none!important}
 
@@ -908,5 +908,30 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .draft-toolbar-caption{font-size:12px;color:#c3d0db}.draft-toolbar .draft-workspace-state{padding:4px 7px}
 @media(max-width:480px){.constituency-record .row.n{grid-template-columns:minmax(0,1fr);gap:3px}}
 
+/* Enlarged text on a phone: a data table wider than its card scrolls inside the card instead of pushing the whole page sideways (found at text 140%, 420px, Energy > Power plants) */
+@media (max-width:640px){.c>table.tb{display:block;max-width:100%;overflow-x:auto}}
+/* A slider is a touch control: on a phone its hit area is at least 32px tall (the track stays 6px; found at 420px in the new-career wizard) */
+@media(max-width:500px){input[type=range]{height:32px}}
 /* Keep the final keyboard-focus guard after every presentation override. */
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible,[tabindex]:focus-visible,summary:focus-visible,.nv:focus-visible,.nv.on:focus-visible,button.lnk:focus-visible,button.s:focus-visible,.row:focus-visible{outline:2px solid #e6c878!important;outline-offset:2px!important}
+
+/* The election-night overlay is not inside .shell, so its masthead folio ("Current edition / Q4 2030 / Domestic affairs") ran together as one line of inline text. Same stack as in the page banners. */
+.night .hero-folio{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:104px;border-left:1px solid #9b845f;padding:5px 0 5px 9px}
+.night .hero-folio small{letter-spacing:.09em;color:#dec79b}
+.night .hero-folio strong{font:600 22px/1 var(--serif);color:#f0e4cf;overflow-wrap:anywhere}
+.night .hero-folio span{font-size:12px;color:#c8d2de}
+
+/* The first-day briefing on the Office tab sits on the dark document. The paper inks used for the same step list (.step.done span #3b3426, .fdd #2a2417, small.m #4a4231) were about 1.5:1 on that background, so the completed step and the "you may add one more issue" line could not be read. Light inks, same layout. */
+.view[data-screen="Office"] .doc .step.done span{color:#aab6c6}
+.view[data-screen="Office"] .doc .step small.m{color:#c3cdd6}
+.view[data-screen="Office"] .doc .fdd{color:#e9e1d2;border-color:#586473;background:rgba(201,162,78,.12)}
+
+/* The banner folio (election cycle, current edition, States in the Union) is light text laid straight on the scene. Over a bright window or a newsroom screen it fell to about 1.2:1. A dark scrim behind it keeps the text readable on any scene. */
+.shell .editorial-hero .hero-folio{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
+.shell .editorial-hero .hero-folio small{color:#ecd9ad}
+.shell .editorial-hero .hero-folio span{color:#dbe3ec}
+
+/* A row of pill buttons wraps instead of widening the page (Energy > The nation has five metric pills, which pushed the page 120px sideways at 390px). */
+.subnav{flex-wrap:wrap}
+.report-hero .report-issue{background:rgba(8,12,19,.78);border-radius:0 6px 6px 0}
+.report-hero .report-issue small{color:#ecd9ad}

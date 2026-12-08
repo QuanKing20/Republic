@@ -132,6 +132,13 @@ define({ id: "pos.eligible", system: "people", sev: "medium", title: "Officehold
   run(P, R) {
     const age = m => (m.age0 != null ? m.age0 : (m.age != null ? m.age : null));
     for (const m of P.G.USS) { const a = age(m); if (a !== null && a < 30 && m.P) R("uss-age", `player is ${a} and sits in the Senate`); }
+    // NPCs carry no age field: the game derives it (art.js ageOf from years served and the person's id), so the question is put to the game, with the minimum age of each office (campaign.js MINAGE).
+    // Before batch 008 this check read m.age0 / m.age, which only the player has, so its claim about presidents, governors and every NPC legislator was never tested.
+    if (P._g) {
+      const young = P._g.run(`(()=>{const o=[],C={SH:"seat",SS:"ss",USH:"ush",USS:"uss"};for(const ch in C)for(const m of members(ch)){if(m.P||m===G.me)continue;const a=ageOf(m);if(a<MINAGE[C[ch]])o.push([ch,m.id,m.nm,a,MINAGE[C[ch]]])}
+        for(const [x,k,w] of [[G.gov,"gov","Governor"],[G.prs,"pres","President"]])if(x&&!x.P&&x!==G.me){const a=ageOf(x);if(a<MINAGE[k])o.push([w,x.id,x.nm,a,MINAGE[k]])}return o.slice(0,20)})()`);
+      for (const [w, id, nm, a, min] of young) R("age-" + w, `${w} ${nm || id} (id ${id}) is ${a}, below the minimum age of ${min}`);
+    }
     if (P.G.prs && P.G.prs.pt > 2) R("pres-terms", `President ${P.G.prs.nm} has been elected ${P.G.prs.pt} times`);
     // NPC governors: `tr` counts terms already returned for (the story engine reuses `tm` for the quarter a term ends; reading it as a term count was this check's own bug in BL-008)
     // the limit is state law and differs by state (campaign.js:govCap, govLife); ask the game, never assume two
@@ -197,11 +204,11 @@ define({ id: "law.ledger-null", heavy: true, system: "legislation", sev: "high",
     if (!LEDGER_NULL.done) LEDGER_NULL.done = true, LEDGER_NULL.res = ledgerNull(); if (LEDGER_NULL.res) R("verdict", LEDGER_NULL.res);
   } });
 const LEDGER_NULL = {};
-function ledgerNull(prep) {
+function ledgerNull(prep, data) {
     // Real snapshot fields (trend slope, other-state averages, baseline values) and 40 yes-voters, as a signed law would carry; 12 quarters of history first so the trend record exists.
     const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6]], tally = {}; let n = 0, mem = 0, vul = 0, weak = 0, ex = [];
     for (const [st, sd] of worlds) {
-      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
+      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) { if (data === undefined) g.run(prep); else g.run(prep, data); } for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
       g.run(`(()=>{const h=h0(),f=n=>typeof n=="function"?n():undefined;G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:members('SH').filter(m=>!m.P).slice(0,40).map(m=>m.id),pt:f(typeof trSlope=="function"&&trSlope),o0:f(typeof othersAvg=="function"&&othersAvg),bv:f(typeof lgVals=="function"&&lgVals)})})()`);
       for (let i = 0; i < 14; i++) g.run("tick(1);G.inbox=[];G.cap=4");
       const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);if(!t)return null;let m=0;for(const c of ["SH","SS"])for(const p of members(c))for(const e of (p.mem||[]))if(/voted for Null Act/.test(e.t))m++;const v1=typeof mdVuln=="function"?mdVuln(G.me):0,keep=G.snap;G.snap=G.snap.filter(x=>x.id!=99999);const v0=typeof mdVuln=="function"?mdVuln(G.me):0;G.snap=keep;return{k:t.v.k,l:t.v.l,g:t.g,b:t.b,m,dv:+(v1-v0).toFixed(3),ev:t.ev?t.ev.n:0}})())`)); if (!r) continue; n++; const lab = r.k === "thin" ? "No visible effect" : r.l; /* an "inconclusive" verdict is not a causal claim */ tally[lab] = (tally[lab] || 0) + 1;

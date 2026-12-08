@@ -12,7 +12,8 @@ const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require(".
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
-const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const [k, v] = a.slice(2).split("="); return [k, v === undefined ? true : v]; }));
+// an option value is everything after the FIRST "=": a JSON replay or a path may contain more of them
+const opt = Object.fromEntries(args.filter(a => a.startsWith("--")).map(a => { const i = a.indexOf("="), k = i < 0 ? a.slice(2) : a.slice(2, i); return [k, i < 0 ? true : a.slice(i + 1)]; }));
 const commit = (() => { try { return cp.execSync("git rev-parse --short HEAD", { cwd: ROOT, encoding: "utf8" }).trim(); } catch (e) { return "unknown"; } })();
 const known = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "known-issues.json"), "utf8")).issues; } catch (e) { return []; } })();
 const MATRIX = [["OH", "D"], ["TX", "R"], ["NE", "D"], ["CA", "R"], ["VT", "D"], ["FL", "R"], ["NH", "R"], ["WA", "D"], ["KY", "R"], ["NY", "D"]];
@@ -60,7 +61,9 @@ async function runMode(mode) {
   const prov = P.capture("qa.js " + args.join(" ")), t0 = Date.now(), timings = {}, col = new D.Collector(), all = [], coverage = [], limits = [];
   const tick = (name, t) => { timings[name] = +((Date.now() - t) / 1000).toFixed(1); };
   // 1. static
-  let t = Date.now(); const st = staticChecks(); col.add(st); tick("static checks", t); say(`static: ${st.length} findings`);
+  // --only-balance: the natural-strategy comparison and its observations only (the reproduction the report prints for every `obs.*` finding); no static, tool, property, performance or graphical stage
+  const onlyBalance = !!opt["only-balance"]; if (onlyBalance && mode === "quick") throw Error("--only-balance compares strategies over many quarters: use it with full or long");
+  let t = Date.now(); const st = onlyBalance ? [] : staticChecks(); col.add(st); tick("static checks", t); say(onlyBalance ? "balance-only run: static checks skipped" : `static: ${st.length} findings`);
   // 2. careers in parallel
   t = Date.now(); const jobs = plan(mode), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
   if (opt["require-resume"] && (!opt.resume || prov.dirty)) throw Error("--require-resume needs --resume and a clean checkout");
@@ -87,19 +90,19 @@ async function runMode(mode) {
   // a finding that only ever appeared in controlled scenarios is labeled so
   for (const e of col.map.values()) if (e.controlled && e.examples.every(x => x.cfg && STRATEGIES[x.cfg.strategy] && STRATEGIES[x.cfg.strategy].controlled)) e.controlled = true; else delete e.controlled;
   // 3. existing tools
-  if (opt.tools || mode !== "quick" && !opt["no-tools"]) { t = Date.now(); for (const f of await existingTools(mode)) col.add([f]); tick("existing tools (fuzz, soak)", t); }
+  if (!onlyBalance && (opt.tools || mode !== "quick" && !opt["no-tools"])) { t = Date.now(); for (const f of await existingTools(mode)) col.add([f]); tick("existing tools (fuzz, soak)", t); }
   // 3a. property-based tests and the saved regression corpus
-  if (!opt["no-props"]) { t = Date.now(); const pr = PR.runAll({ runs: +opt["prop-runs"] || ({ quick: 2, full: 20, long: 60 }[mode] || 6), seed: +opt["prop-seed"] || (Date.now() % 9973), record: !!opt.record }); col.add(pr.findings); coverage.push(`property tests: ${pr.summary.map(x => x.id + " ×" + x.runs).join(", ")}; ${pr.corpus} saved regression case(s) replayed`); tick("property tests", t); }
+  if (!opt["no-props"] && !onlyBalance) { t = Date.now(); const pr = PR.runAll({ runs: +opt["prop-runs"] || ({ quick: 2, full: 20, long: 60 }[mode] || 6), seed: +opt["prop-seed"] || (Date.now() % 9973), record: !!opt.record }); col.add(pr.findings); coverage.push(`property tests: ${pr.summary.map(x => x.id + " ×" + x.runs).join(", ")}; ${pr.corpus} saved regression case(s) replayed`); tick("property tests", t); }
   // 3a'. the laboratory's own instruments: a planner is only trustworthy if rewinding the game is exact
-  if (!opt["no-props"]) { try { const { Bot } = require("./play/bot"), FK = require("./lab/fork"), b = new Bot({ st: "OH", pt: "D", sd: 12, start: "office", se: "comp" }, { label: "selftest" }); for (let i = 0; i < 6; i++) b.tick(); const r = FK.selfTest(b); if (!r.ok) col.add([{ check: "lab.fork-inexact", key: "fork", system: "harness", sev: "high", title: "The rewind used by the planning agent is not exact", expect: "Restoring a snapshot reproduces the game exactly, so what-if trials never leak into the real career.", actual: r.why, src: ["tools/qa/lab/fork.js"], fix: "A new piece of game state (a cache or module-level variable) is not covered by fork.js: add it to the UI/cache variable list.", cfg: null, q: null, label: "lab" }]); coverage.push("planner rewind self-test: " + (r.ok ? "exact" : "FAILED")); } catch (e) { limits.push("planner rewind self-test could not run: " + e.message); } }
+  if (!opt["no-props"] && !onlyBalance) { try { const { Bot } = require("./play/bot"), FK = require("./lab/fork"), b = new Bot({ st: "OH", pt: "D", sd: 12, start: "office", se: "comp" }, { label: "selftest" }); for (let i = 0; i < 6; i++) b.tick(); const r = FK.selfTest(b); if (!r.ok) col.add([{ check: "lab.fork-inexact", key: "fork", system: "harness", sev: "high", title: "The rewind used by the planning agent is not exact", expect: "Restoring a snapshot reproduces the game exactly, so what-if trials never leak into the real career.", actual: r.why, src: ["tools/qa/lab/fork.js"], fix: "A new piece of game state (a cache or module-level variable) is not covered by fork.js: add it to the UI/cache variable list.", cfg: null, q: null, label: "lab" }]); coverage.push("planner rewind self-test: " + (r.ok ? "exact" : "FAILED")); } catch (e) { limits.push("planner rewind self-test could not run: " + e.message); } }
   // 3b. performance (serial and quiet, after the parallel jobs)
-  let perf = null; if (mode !== "quick" && !opt["no-perf"]) { t = Date.now(); const pr = await perfStage(false); perf = pr.perf; col.add(pr.findings); coverage.push(`performance: ${perf.qps} quarters/s (${perf.norm} normalized), 95th-percentile quarter ${perf.p95} ms, heap ${perf.heapMB} MB; ${perf.baselineRuns} earlier runs on this machine`); tick("performance", t); }
+  let perf = null; if (mode !== "quick" && !opt["no-perf"] && !onlyBalance) { t = Date.now(); const pr = await perfStage(false); perf = pr.perf; col.add(pr.findings); coverage.push(`performance: ${perf.qps} quarters/s (${perf.norm} normalized), 95th-percentile quarter ${perf.p95} ms, heap ${perf.heapMB} MB; ${perf.baselineRuns} earlier runs on this machine`); tick("performance", t); }
   // 4. GUI
-  if (opt.gui || (mode !== "quick" && !opt["no-gui"])) { t = Date.now(); const g = await guiStage(mode); for (const f of g.findings) col.add([f]); coverage.push(...g.coverage); limits.push(...g.limits); tick("graphical checks", t); }
-  else limits.push("Graphical checks were not run in this mode (use --gui or run full).");
+  if (!onlyBalance && (opt.gui || (mode !== "quick" && !opt["no-gui"]))) { t = Date.now(); const g = await guiStage(mode); for (const f of g.findings) col.add([f]); coverage.push(...g.coverage); limits.push(...g.limits); tick("graphical checks", t); }
+  else limits.push(onlyBalance ? "Balance-only run (--only-balance): static, tool, property, performance and graphical stages were not run, so this report is not evidence for them." : "Graphical checks were not run in this mode (use --gui or run full).");
   coverage.unshift(`${runs.length} careers, ${quarters} simulated quarters (${(quarters / 4).toFixed(0)} game years) across ${new Set(runs.map(r => r.spec.strategy)).size} strategies and ${new Set(runs.map(r => r.spec.st)).size} states`, `${D.REGISTRY.length} diagnostic checks run on each of ${sweeps} careers, repeatedly (every 4 quarters; render and save checks every ${mode === "full" ? 20 : mode === "long" ? 40 : 12})`, `static checks over ${fs.readdirSync(path.join(ROOT, "src")).length} source files, determinism replays, synthetic save-migration loads`);
   limits.push("Controlled scenarios (governor, president, congress, comeback) edit state once to reach rare situations; their findings are labeled and need natural-play confirmation.", "Careers are scripted by simple strategies, not people: unfun or confusing gameplay is invisible to them.", "Migration tests use synthetic downgrades of current saves; real archived old saves are not available.", "The headless game has no layout engine: visual and layout checks only happen in the graphical stage.");
-  const findings = R.annotate(col.list(), known), rep = { backlog: R.knownStatus(findings, known), mode, when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: n, perf, funnel: funnel.careers ? { careers: funnel.careers, dominant: funnel.dominant, lines: funnel.summary.lines, table: FN.table(funnel), byRung: funnel.byRung } : null, resources: typeof gov === "function" ? { workers: n, why: gov().why } : null, findings, summary: R.summarize(findings), coverage, limits, timings, table: ag.table, fixes: null, metrics: Object.fromEntries(runs.slice(0, 200).map(r => [r.label, r.metrics])) };
+  const findings = R.annotate(col.list(), known), rep = { backlog: R.knownStatus(findings, known), mode, ...(onlyBalance ? { scope: "balance-only" } : {}), when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: n, perf, funnel: funnel.careers ? { careers: funnel.careers, dominant: funnel.dominant, lines: funnel.summary.lines, table: FN.table(funnel), byRung: funnel.byRung } : null, resources: typeof gov === "function" ? { workers: n, why: gov().why } : null, findings, summary: R.summarize(findings), coverage, limits, timings, table: ag.table, fixes: null, metrics: Object.fromEntries(runs.slice(0, 200).map(r => [r.label, r.metrics])) };
   rep.fixes = WT.verdictsFromRuns(rep, known, runs);
   const out = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)); R.write(out, rep); try { H.saveLocal(rep); } catch (e) { say("history not saved: " + e.message); }
   return { rep, out };
@@ -128,9 +131,9 @@ async function existingTools(mode) {
 }
 
 async function guiStage(mode) {
-  let gui; try { gui = require("./gui/gui"); } catch (e) { return { findings: [], coverage: [], limits: ["GUI module unavailable: " + e.message] }; }
+  let gui; try { gui = require("./gui/gui"); } catch (e) { return { findings: [R.guiUnavailable("GUI module unavailable: " + e.message, opt.gui === true)], coverage: [], limits: ["GUI module unavailable: " + e.message] }; }
   try { return await gui.run({ mode, outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), quiet: !!opt.quiet }); }
-  catch (e) { return { findings: [{ check: "gui.runner", key: "runner", system: "harness", sev: "info", title: "Graphical checks could not run", expect: "Playwright and Chromium are installed.", actual: String(e && e.message).slice(0, 300), src: [], fix: "Install Playwright (see docs/QA.md, 'Graphical checks').", cfg: null, q: null, label: "gui", extra: null }], coverage: [], limits: ["Graphical checks could not run: " + String(e && e.message).slice(0, 120)] }; }
+  catch (e) { return { findings: [R.guiUnavailable(e && e.message, opt.gui === true)], coverage: [], limits: ["Graphical checks could not run: " + String(e && e.message).slice(0, 120)] }; }
 }
 
 function printSummary(rep, out) {
@@ -140,8 +143,15 @@ function printSummary(rep, out) {
   say(`Report: ${path.relative(process.cwd(), path.join(out, "REPORT.md"))}  ${path.relative(process.cwd(), path.join(out, "report.html"))}`);
   say("Reminder: passing automated checks does not show the game is fun, fair or polished; keep the human playtest (docs/QA.md).");
 }
-const failOn = () => { const v = opt["fail-on"] || "high"; return v === "never" ? -1 : R.SEV[v]; };
-function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep.findings.some(f => !f.known && !(f.extra && f.extra.observation) && R.SEV[f.sev] <= lim) ? 1 : 0; }
+// An unknown threshold used to give R.SEV[v] === undefined, and `x <= undefined` is false for every finding: a typo such as --fail-on=hgih (or a bare --fail-on)
+// made every run exit 0 whatever it found. It is refused before any stage starts (exit 2). "info" is not a threshold: it would fail on every observation.
+const failOn = () => { const v = opt["fail-on"] === undefined || opt["fail-on"] === "" ? "high" : opt["fail-on"]; if (v === "never") return -1; if (typeof v !== "string" || v === "info" || !Object.prototype.hasOwnProperty.call(R.SEV, v)) throw Error(`--fail-on must be one of critical, high, medium, low or never (got ${JSON.stringify(v)})`); return R.SEV[v]; };
+// Numeric options had the same silent fallback: +"abc" is NaN, and `NaN || default` quietly ran the default size instead of what was asked (a smaller run than requested is a weaker gate).
+for (const k of ["quarters", "seeds", "seed-base", "jobs", "max", "prop-runs", "prop-seed", "last", "runs", "seed", "q", "sd", "more", "every", "width"]) if (opt[k] !== undefined && (typeof opt[k] !== "string" || opt[k] === "" || !Number.isFinite(+opt[k]) || +opt[k] < 0)) { console.error(`--${k} must be a non-negative number (got ${JSON.stringify(opt[k])})`); process.exit(2); }
+try { failOn(); } catch (e) { console.error(e.message); process.exit(2); }
+// One rule for every command (quick/full/long/verify, and the single-stage static, gui and perf): static, gui and perf used to hard-code "high or worse" and ignore --fail-on.
+const failing = fs => { const lim = failOn(); return lim >= 0 && R.failsGate(fs, lim); };
+function exitCode(rep) { return failing(rep.findings) ? 1 : 0; }
 
 // ---------------------------------------------------------------------------------------------------------------- commands
 (async () => {
@@ -157,7 +167,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     say(`  total ${p.qps} quarters/s, normalized ${p.norm}, heap ${p.heapMB} MB, rss ${p.rssMB} MB; compared with ${p.baselineRuns} earlier runs on this machine`); say("  Where the time goes (self time, all scenarios):"); for (const t of p.top.slice(0, opt.profile ? 15 : 6)) say(`    ${String(t.ms).padStart(6)} ms  ${t.fn}`);
     const findings = R.annotate(pr.findings, known), rep = { mode: "perf", when: now(), durationSec: +((Date.now() - t0) / 1000).toFixed(1), commit, provenance: prov, finishedAt: new Date().toISOString(), jobs: 1, findings, summary: R.summarize(findings), coverage: [`${p.scenarios.length} scenarios, ${p.quarters} quarters`], limits: ["Timing depends on what else the PC is doing; the governor does not run while this measures."], timings: {}, backlog: [], table: [], metrics: {}, perf: p };
     R.write(path.resolve(opt.out || path.join(ROOT, "qa-report", "perf")), rep); try { H.saveLocal(rep); } catch (e) { }
-    for (const f of findings) say(`  ${f.sev} ${f.check} ${f.actual}`); process.exit(findings.some(f => R.SEV[f.sev] <= 1 && !f.known) ? 1 : 0);
+    for (const f of findings) say(`  ${f.sev} ${f.check} ${f.actual}`); process.exit(failing(findings) ? 1 : 0);
   }
   else if (cmd === "quick" || cmd === "full" || cmd === "long") { const { rep, out } = await runMode(cmd); printSummary(rep, out); process.exit(exitCode(rep)); }
   else if (cmd === "doctor") { const DR = require("./lab/doctor"), d = DR.diagnose({ network: !!opt.network }); DR.print(d, say); process.exit(d.ok ? 0 : 1); }
@@ -175,7 +185,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     process.exit(0);
   }
   else if (cmd === "props") { // property-based testing: qa.js props [--runs=N] [--seed=N] [--only=id,id] [--record] [--replay='{"prop":..,"value":..}']
-    if (opt.replay) { const c = JSON.parse(opt.replay), p = PR.PROPS.find(x => x.id === c.prop); if (!p) { say("unknown property; available: " + PR.PROPS.map(x => x.id).join(", ")); process.exit(2); } const why = p.test(c.value); say(why ? "FAILS: " + why : "holds (the defect is not reproduced)"); process.exit(why ? 1 : 0); }
+    if (opt.replay || opt["replay-b64"]) { let c; try { c = JSON.parse(opt["replay-b64"] ? Buffer.from(String(opt["replay-b64"]), "base64url").toString("utf8") : opt.replay); } catch (e) { say("the replay is not valid JSON (" + e.message + "). Use --replay-b64=<base64url of the JSON>, which survives any shell quoting."); process.exit(2); } const p = PR.PROPS.find(x => x.id === c.prop); if (!p) { say("unknown property; available: " + PR.PROPS.map(x => x.id).join(", ")); process.exit(2); } const why = p.test(c.value); say(why ? "FAILS: " + why : "holds (the defect is not reproduced)"); process.exit(why ? 1 : 0); }
     const seed = +opt.seed || (Date.now() % 9973); say(`Properties (seed ${seed}; rerun with --seed=${seed} to get the same inputs):`);
     const r = PR.runAll({ runs: +opt.runs || 20, seed, only: opt.only ? opt.only.split(",") : undefined, record: !!opt.record, say }); for (const f of r.findings) say(`\n${f.sev} ${f.check}\n  ${f.actual}\n  repro: ${f.repro}`);
     say(r.findings.length ? `\n${r.findings.length} property failure(s)${opt.record ? " saved to tools/qa/corpus/props.json" : " (add --record to keep them as permanent regression cases)"}.` : `\nall properties hold (${r.corpus} saved cases also replayed).`); process.exit(r.findings.length ? 1 : 0);
@@ -186,7 +196,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     say(ok.length ? `\nVerified fixed: ${ok.join(", ")}. They can be removed from tools/qa/known-issues.json (tell Session 1 or do it in a QA PR).` : "\nNo item could be verified as fixed yet.");
     fs.writeFileSync(path.join(out, "FIXES.md"), "# Gameplay fix verification\n\n" + WT.table(rep.fixes) + "\n"); process.exit(0);
   }
-  else if (cmd === "static") { const f = R.annotate(staticChecks(), known); for (const x of f) say(x.sev, x.check, x.actual); say(f.length ? `${f.length} static findings` : "static checks: clean"); process.exit(f.some(x => !x.known && R.SEV[x.sev] <= 1) ? 1 : 0); }
+  else if (cmd === "static") { const f = R.annotate(staticChecks(), known); for (const x of f) say(x.sev, x.check, x.actual); say(f.length ? `${f.length} static findings` : "static checks: clean"); process.exit(failing(f) ? 1 : 0); }
   else if (cmd === "checks") { for (const c of D.REGISTRY) say(`${c.id.padEnd(22)} ${c.sev.padEnd(8)} ${c.system.padEnd(14)} ${c.heavy ? "heavy " : "      "}${c.title}`); say(`${D.REGISTRY.length} checks`); }
   else if (cmd === "determinism") { const { determinism, migrations } = require("./play/determinism"); const a = determinism({ strategy: opt.strategy || "legislator", st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 3, quarters: +opt.quarters || 12 }), b = migrations({}); const f = [...a.findings, ...b.findings]; for (const x of f) say(x.sev, x.check, x.title, "\n   ", x.actual.slice(0, 500)); say(f.length ? `${f.length} findings` : "determinism and migrations: clean"); process.exit(f.length ? 1 : 0); }
   else if (cmd === "repro") {
@@ -203,7 +213,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const Q = opt.q !== undefined ? +opt.q : 24; for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { bot.exception("strategy", e); } bot.tick(); }
     say(`Played ${Q} quarters (quarter ${bot.q}, office ${bot.lastOff}${S.controlled ? ", CONTROLLED scenario" : ", natural play"}).`); const rep = RL.compare(bot, +opt.more || 16); for (const l of RL.lines(rep)) say(l); process.exit(rep.visible ? 1 : 0);
   }
-  else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
+  else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(failing(f) ? 1 : 0); }
   else if (cmd === "advise") { // what the planner advisor tells a vision model: qa.js advise [--st=OH --pt=D --sd=1 --q=24] (one career, prints the prompt block) or --bench [--q=80]
     if (opt.bench) { const B = require("./lab/advisor-bench"), rep = B.run({ q: opt.q && +opt.q, strategy: opt.strategy }); say(B.table(rep)); process.exit(rep.disagree ? 1 : 0); }
     const { Bot } = require("./play/bot"), A = require("./lab/advisor"), S = STRATEGIES[opt.strategy || "climber"], bot = new Bot({ st: opt.st || "OH", pt: opt.pt || "D", sd: +opt.sd || 1, start: S.start, se: S.se || "comp" }, { label: "advise" });
@@ -225,7 +235,6 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
     const rep = H.load(opt.report), refs = fs.existsSync(refFile) ? JSON.parse(fs.readFileSync(refFile, "utf8")) : null; let gui = null; try { const gp = path.resolve(opt.gui || path.join(ROOT, "qa-report", "gui", "report.json")); if (fs.existsSync(gp)) { const g = JSON.parse(fs.readFileSync(gp, "utf8")); gui = { file: path.relative(ROOT, gp), findings: (g.findings || g.items || []).length }; } } catch (e) { /* none */ }
     const sc = H.score(rep, refs, gui); for (const l of H.lines(sc)) say(l); if (opt.json) say(JSON.stringify(sc, null, 1)); process.exit(0);
   }
-  else if (cmd === "gui") { const gui = require("./gui/gui"); const g = await gui.run({ mode: opt.quick ? "quick" : "full", outDir: path.resolve(opt.out || path.join(ROOT, "qa-report", "gui")), quiet: false, only: opt.tab, width: opt.width && +opt.width, sd: opt.sd && +opt.sd, headed: !!opt.headed }); const f = R.annotate(g.findings.map(x => ({ ...x, count: 1, examples: [] })), known); for (const x of f) say(`${x.sev} ${x.check} ${x.title}: ${String(x.actual).slice(0, 200)}${x.screenshot ? "  [" + x.screenshot + "]" : ""}`); say(f.length + " graphical findings"); process.exit(f.some(x => R.SEV[x.sev] <= 1 && !x.known) ? 1 : 0); }
   else if (cmd === "profile") { // player-facing speed in a real browser: qa.js profile [--q=120] [--st=OH] [--pt=D] [--sd=42] [--game=DIR]
     const pr = require("./gui/profile"), rep = await pr.main({ q: opt.q, st: opt.st, pt: opt.pt, sd: opt.sd, tabs: opt.tabs, game: opt.game }); say(pr.table(rep));
     const out = path.resolve(opt.out || path.join(ROOT, "qa-report", "profile.json")); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify({ ...rep, commit }, null, 1)); process.exit(rep.findings.length ? 1 : 0);

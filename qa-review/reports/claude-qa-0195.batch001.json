@@ -1,0 +1,34 @@
+{
+ "packet": "claude-qa-0195",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "1d6f8bc4e23fb8e45902019de4f5fd37e0d8228c8ad77c7d15a5e810fe558a1b",
+   "body": "777908c25832211a3cc47075b75095d08a1cbc6dcf9566bd31cd42bf4609ea34",
+   "contextBlobs": [
+    "e19b9edd7f66b0b1fdb99195241fc1833502c17b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => b.t - a.t: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "bab16aa80535b659dd2e6872bd5d059c84c33cf38770df2eafef251df732c096",
+   "body": "0363e855e23d37dde53e0ded0e86a3825be1670eddcc0ccbec3cfe17b10870d0",
+   "contextBlobs": [
+    "e19b9edd7f66b0b1fdb99195241fc1833502c17b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => ({ f, t: fs.statSync(f).mtimeMs }): formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  },
+  {
+   "key": "13d41f562047bd9eb5a7c0b095ab6cb6a2d755d8c677dea7c10cdfc8218be6c5",
+   "body": "3726a15d9b23a3137d17fd1f0388c992bcf3fbd67e5d651bd594fb9d58d43f68",
+   "contextBlobs": [
+    "e19b9edd7f66b0b1fdb99195241fc1833502c17b"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(d, say = console.log) => { for (const r of d.rows) say(` ${r.level === \"ok\" ? \"[ ok ]\" : r.level === \"warn\" ? \"[note]\"…: formatting, sorting or filtering helper over report data; no I/O except history.saveLocal, which writes one JSON file into the local history directory with a timestamped, extension-fixed name. It has zero calls in the V8 coverage of the 892-test npm test run; read in full, no defect."
+  }
+ ]
+}

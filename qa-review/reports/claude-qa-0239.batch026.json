@@ -1,0 +1,134 @@
+{
+ "packet": "claude-qa-0239",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "026",
+ "decisions": [
+  {
+   "key": "a52e5781818e29bd83594b1996409ac44bae184875822c63dff41455b8f64ad3",
+   "body": "57eb9092d98417cccf4ce2a4ab495bfea982a23a6d164c79e9235b01b64bf5c8",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(k, d) => { const a = process.argv.find(x => x === \"--\" + k || x.start… - publish.js arg(): --k=value (first = splits) or a bare --k becomes true; absent returns the default. The first occurrence wins."
+  },
+  {
+   "key": "ab5045d9350a80ef5d8505a3c2ad369d3e0c968aa83f8e5e1eebf9fbfb9772c8",
+   "body": "416d2113e5979b392570df77297ff67a5b9ed4e03ce40e3b64ebe4218d5ccdec",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x === \"--\" + k || x.startsWith(\"--\" + k + \"=\") - predicate of arg() (exact flag or flag=value)."
+  },
+  {
+   "key": "004ac07a82234dac61bd54d4a78ff7b3f5a27557397e7eb2e2be2eccf108df7a",
+   "body": "6b49cee71836285e75b834767bcb1d563b9f88f11b6bfa91d7beda0f92fa990b",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "improvement",
+   "evidence": "(args, o = {}) => cp.execFileSync(\"git\", args, { encoding: \"utf8\", std… - git(): execFileSync with an argument array and no shell (no command injection), but the branch and remote names come from the command line and were passed unchecked: --branch=main would have written runs/, history/ and LATEST.md onto a source branch, and a name starting with a dash would be read by git as an option (--upload-pack=...). Both are now refused with exit code 2 before git runs (branch must be qa-results or qa-results/<name>, remote a plain name). tests/qa-publish-safety.test.js (3 tests fail on the previous file).",
+   "severity": "medium",
+   "status": "fixed",
+   "nextAction": "None: repaired in this branch."
+  },
+  {
+   "key": "4d543f3c15c8ea4552e70bdd79cb3dcffabad4a8fd15e20951251147784c3177",
+   "body": "33a1d26709bc7f4bf5d9a747e64395062a62b04fe7d160e988d2b17cd3a863ea",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17"
+   ],
+   "disposition": "improvement",
+   "evidence": "s => { try { fs.mkdirSync(path.dirname(statusFile), { recursive: true… - record(): writes qa-report/publish-status.json with the error text of a failed push; the text could contain a URL credential or token. The whole JSON is now passed through redact() (tools/qa/lab/redact.js, tested). A failure to write the status file is deliberately ignored (the exit code already tells the caller).",
+   "severity": "low",
+   "status": "fixed",
+   "nextAction": "None: repaired in this branch."
+  },
+  {
+   "key": "3b30d51f22f6374b501a4d692849311bc46d5cea64caa44718fd7a75115d3817",
+   "body": "8d74a1352d9d68d526bf06926ff7dcc798433b21743a744c4ca743661f52afcf",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17"
+   ],
+   "disposition": "improvement",
+   "evidence": "(code, m, extra) => { console.error(\"publish: \" + m); record({ ok: fal… - fail(): prints and records the message and exits with the documented code (2 usage, 4 stale, 5 unverified push, 6 push/network). The message is now redacted before it is printed or recorded.",
+   "severity": "low",
+   "status": "fixed",
+   "nextAction": "None: repaired in this branch."
+  },
+  {
+   "key": "40569d3bd784da47bd855beb997ffa2b186532c87a33ce83a07e674a2a75eff0",
+   "body": "a4c7523e375aaf76dc8281d287d4d0202d6f2452b30b2a91b92fdc3de318ab17",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, f) => (a[f.sev] = (a[f.sev] || 0) + 1, a) - reducer that counts findings by severity for the LATEST.md row."
+  },
+  {
+   "key": "98b7b379c415f08a8f966db83b4982818e9b0c90bec0410918d5310992b3fbeb",
+   "body": "1987ab46afdd8f9bd609e5d380296ebf949541ffb736c49592576e8858209078",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([k, v]) => v + \" \" + k - formats one severity count for the LATEST.md row."
+  },
+  {
+   "key": "5e497d8f841ad2717365c571403f07b85ba8e0e887886ddd259b98b65e862837",
+   "body": "ffab9860d8cd585f5d4df9514f0030146354fb23cb0874e3390452b5c126fe11",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { git([\"worktree\", \"remove\", \"--force\", wt], { cwd: repoTo… - cleanup(): removes the temporary worktree and the temporary local branch <branch>-pub (not on a dry run, which keeps the local commit) and the temporary directory; every step is wrapped so cleanup cannot mask the original error."
+  },
+  {
+   "key": "d1946df2c953961147785fcdd3ae645fef77f56665cfa96c55b50404f80f1e7c",
+   "body": "83c8678a8e10f1e5a974dbda9bdba39b7047e5548e712a329bd4e197da9daa2e",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "ms => { try { cp.execFileSync(process.execPath, [\"-e\", `setTimeout(()=… - sleep(): blocks for ms through a child process; used only between push retries with constants (1500 * attempt)."
+  },
+  {
+   "key": "127d750249bd625b381a18523714416a3a9533f26d0eb80355216e24f83e3c28",
+   "body": "c2d7cb72474fc681841bceeb31b690ca7276a20728809bcd7c88e0dc5747f5d1",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => /\\.png$/.test(f) - screenshot filter: only .png files, at most 40, copied from the report's screens folder."
+  },
+  {
+   "key": "edebc7a7859691427ed1033120a631762a039fdb0de38c2f3125abbd75431d57",
+   "body": "779ab3454ec652efb65d8c1395b463f2872f6809ad8ec9aab3e2f7958296ebe0",
+   "contextBlobs": [
+    "b6fd662fe995c7baf2a61129123d2209bb44f782",
+    "c7e950e1601d594fada924cd18bf535319cb0a17",
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => /^\\| \\S/.test(l) && !/^\\| (Mode|---)/.test(l) && !l.startsWith(\"|… - LATEST.md row filter: keeps rows that start with '| ', drops the header and the row of the mode being replaced."
+  }
+ ]
+}

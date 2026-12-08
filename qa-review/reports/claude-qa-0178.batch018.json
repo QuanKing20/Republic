@@ -1,0 +1,580 @@
+{
+ "packet": "claude-qa-0178",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "018",
+ "decisions": [
+  {
+   "key": "7ca0031d4b5cf5b7342f43944fd95cfb4172b2cb3b13e0268d6b0f23867cf215",
+   "body": "235779c6de0f7c1e67088a1044f01ecd04ab1c680e2a8df420a62cef3db76c77",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => { if (r.status() >= 400) errs.push(\"HTTP \" + r.status() + \" \" + r… - closure in run: listener that records the page's own errors for the next flush (a page error is high, the rest medium)."
+  },
+  {
+   "key": "43d4db21dc2e2adb456ef58846c552c54fff6220c020040987b1221748256424",
+   "body": "983221c011cd3c79fcd40f633d535d246654c93641dfc21010c1c29a60c4f4fa",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async (tab, extra) => { while (errs.length) { const m = errs.shift();… - turns the page's collected console and network errors into findings (page errors high, the rest medium)."
+  },
+  {
+   "key": "a68d34b2a542a6cb14928bb7a83418e47c8772fed9e7161197c7d6f3ec7c672c",
+   "body": "820893f3c33dd6edae7a0fe44616b0468624e43e93360291d19da98c68d67878",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => [{ check: \"gui.runner\", sev: \"info\", msg: \"audit failed: \" + e.me… - a failing page audit becomes a gui.runner info finding, never a silent pass."
+  },
+  {
+   "key": "d2214b94f2ad4a6d9f4a22ebb2cc1304084c6a0f00728caa920ec7bb6ff18b4a",
+   "body": "6d37259cb4b7a6a8a7e47903ec180f1af9eb1316fded68f55b08f5a71c04473d",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async (tab, extra) => { for (const d of await auditImages(page)) await… - one audit pass of a screen: images, the page audit (a failure of the audit itself is a gui.runner info finding), the top-bar state audit, then the collected errors."
+  },
+  {
+   "key": "eda64e60d19fff05c1f335104d7f50819a2a839248888c86d0e3883cd83f70d3",
+   "body": "a4a348b6f4e91da9c77bf69cf56383647597fdf2b7a64d71ae214a0261892537",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => [] - closure in run: fallback value when a page-side step fails: it leaves the step unjudged, and what failed is reported by the caller."
+  },
+  {
+   "key": "de31bb5ccf02d347d2137371dbea5fa6b719fc9f8128ee71c3d7853dee4e9613",
+   "body": "89e396a21607aa3e779d73cfd3dac25803f426f59031419325a615628c9c351c",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => audit(t) - the wizard's audit hook: the screen audit on each wizard step."
+  },
+  {
+   "key": "924d7d9d712bc240d1a0fe8a72068167d471af715c1f467525dfcdd7826f25a2",
+   "body": "d2dcfba7f44a1c9d2f99e0c852e6ab5eb0165614a76794b9241614076dca67e4",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => { newGame(c); tick(3); tab = \"Office\"; render(); } - closure in run: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "4026b810f0407a969049dbdfcf83b05fb704e07eff8a83b915998acd20275fd5",
+   "body": "f224afee37503aa9ce41f42efea3ba258e5a995e200dd62086ed1ac966faed23",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => TABS.map(t => [t[0], t[2]]) - closure in run: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "7d81ca64e4f0a5ac8c0dc97ee2cbfef396968e1ccbb4ec40ab32863e1524b0b1",
+   "body": "3f50fb86ffd1b1ef44488cea96450b68b5fccb45d4999463f797a970577bc1f0",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => [t[0], t[2]] - closure in run: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "3745b2a23799c2db09b7463183887607647da04ecce4f9622f1479a3fbd0a94a",
+   "body": "6ba212d9f948ba50f81d6ac77983138676398e159cfe62d347e975b1c0b96c2f",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => { tab = i; PRO = null; HLP = 0; MNU = 0; render(); } - closure in run: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "7523135ab9b877e75504559da694e8b1bec986a4f57b0eff6641df1251758836",
+   "body": "28a21f75dc2cf097876424d53bf5bf062c83312ddcda54b87e88d6efbb3c1529",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => false - closure in run: fallback value when a page-side step fails: it leaves the step unjudged, and what failed is reported by the caller."
+  },
+  {
+   "key": "a23f87707438475f58693a97868ffab9db5c9121132a8aace06b69c29a2b482f",
+   "body": "ae3aa8da6c549c8d0625f65b03c7d14131f5078df731213dbb5f31acad89bdc7",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const e = document.getElementById(\"tip\"); if (!e) return null;… - closure in run: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "c6bf093727d249174190b674ca4b07da72ea288d16f347f4986c2bb9a003b188",
+   "body": "74aafb2a62e773d372189d114c9e1216f2c4a23be2c4db632604163858fc8207",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => page.evaluate(() => { const e = document.getElementById(\"tip\");… - reads the floating tooltip: whether it is shown, its text, its box and what covers it."
+  },
+  {
+   "key": "05f361a9397aeac1e9c89a800e6715a6ae1ec2198dadd8c8d20f504363aae84c",
+   "body": "45850833398e1acd567f504bd85d592523d09dcf04148232f616c71cc0f61fc3",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => { const r = e.getBoundingClientRect(), top = document.elementFrom… - closure in run: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "6fb6d7df1a8c6c0cd1408c4193604c8c2a91c404260e1fde014438e7763cf8fd",
+   "body": "19329e7c3556bda8ae3f87ed5d305e31549bae3dfe44d5de39e8f9d7cfa77622",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ sel: \"[data-t]\", text: \"\", covered: \"\" }) - closure in run: fallback value when a page-side step fails: it leaves the step unjudged, and what failed is reported by the caller."
+  },
+  {
+   "key": "b9d2c2b188f0f66e3f223cc1fce80da596f700546245074b003b6471c89e0e50",
+   "body": "79a02864f4a5adeef645c16de8be57d85ef0fb70eae337b4676bfa331e88f0df",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { tab = \"Office\"; render(); } - closure in run: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "227ebdc16ca57ef416c62054dbdcc9e0254f735d707bbeabde3f8231603ffba4",
+   "body": "72e04431c869cb1850de1873fcf49072fd437f9499db125791b4aa656eda6891",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x !== f.views.values().next().value - the other widths a finding was seen at, besides the first."
+  },
+  {
+   "key": "7757e7743ca0ec87f12ea3948e4c07a32ce6951e20b1e17b45d700aba725bca5",
+   "body": "324632648327a183509df45ee82eac09b7bb1eba2c1d4494b2a9fec41a231179",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => { const v = [...f.views].sort((a, b) => a - b); return { ...f, ac… - final form of a finding: the count and sample texts and the other widths are appended to the message; the internal sets are dropped."
+  },
+  {
+   "key": "848bd887484d8910678e115cfdbd9d48abe913f646092dc9dde3b4f4048aa851",
+   "body": "25d7aa65d7f7b3d5a68eb63b347661b65d825eab321a84a4b2ace656cfd61b96",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a - b - ascending order of the window widths in a finding."
+  },
+  {
+   "key": "104ed8036759e25daf256a157fc61b1a9799bf53ef4fc1e0b1bc6db0b779209c",
+   "body": "1715df1e3b3849e8b3b1de4b7a30a767816a493b9089a4401ea53bdd920d57ea",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "improvement",
+   "evidence": "async function keyboard(page, tab, w, record) { // Tab through the pag… - Tab through the screen with real key presses: every stop must be visible and change appearance when focused, and the page must offer at least min(controls, 6) reachable stops; reports up to three controls without a focus indicator. OPEN IMPROVEMENT: the first page.evaluate dispatches one synthetic Tab and breaks (a dead loop) and computes `sig`, which no caller reads.",
+   "nextAction": "Delete the dead loop (one synthetic Tab keydown, then break) and the unused `sig` and `sigHelp` from keyboard(); the real focus walk below them does the work. No behaviour changes, so a regression test is the existing keyboard-reach audit.",
+   "status": "open",
+   "severity": "medium"
+  },
+  {
+   "key": "6eab1a675230d9be145a0747b25992f41a33831752bf5f4117f15f6d9b8f80d5",
+   "body": "29843f73f58f8f601983461f15ac7c80b0318ff92b5986ad6a5ab19cfea1a919",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const sig = e => { const s = getComputedStyle(e); return… - closure in keyboard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "c1325072a5f0b092083ec5d7a433ea40a3ee4e76e216744985228625dc767e08",
+   "body": "4ecb6f136fcb76b5dace3b971e1bcb2398bfdad365dae9479760ef37d32fcf1b",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "improvement",
+   "evidence": "e => { const s = getComputedStyle(e); return [s.outlineStyle, s.outlin… - style signature of an element (outline, box-shadow, colours, decoration, transform) used to tell whether focus changes how it looks; its result `sigHelp` is returned but never read (part of the open keyboard() improvement).",
+   "nextAction": "Delete the dead loop (one synthetic Tab keydown, then break) and the unused `sig` and `sigHelp` from keyboard(); the real focus walk below them does the work. No behaviour changes, so a regression test is the existing keyboard-reach audit.",
+   "status": "open",
+   "severity": "medium"
+  },
+  {
+   "key": "0c57cdbb6fe27bebeceec96241d6cc1d7ad1a29fe0b9a14e12c556ae309c3203",
+   "body": "210af197f40df782cec2909fbc47d7b0270da5acd34876a35af552862209203a",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); r… - closure in keyboard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "6a4f42935c147d0b84a31c110d5f3b35258f09d38e0b4da64592abff4bb10f1f",
+   "body": "e799444d1f3f94702c021a908829b9ef7acded1c8bc7c6f125ee4b82a8a3e777",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => (e.id ? \"#\" + e.id : e.tagName.toLowerCase() + (typeof e.classNam… - closure in keyboard: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "98560b710b90f963fa17bb63ea489772ee57f24b5d9cd00dd5b23891e7383221",
+   "body": "1c4480d44c14a0e6dddfa82fb47cd582bb9dcc9adbf3599b632a2c4512934c5f",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ want: 0 }) - closure in keyboard: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "021430ba100db924a9ffef4d9506b0600ce85623601218b36ee3e527b3abde0d",
+   "body": "3e6c1e476cf8d9f3dfa1c55ad8025544aa03488e8a853cabbdb2b016999fc351",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { document.activeElement && document.activeElement.blur(); windo… - closure in keyboard: resets focus and scroll before the Tab walk (DOM only)."
+  },
+  {
+   "key": "5753c4786cc4bd909961f2609ff0b113ab4bb1a084ba36e456d144c6c756f087",
+   "body": "e360190997659002045e5e0bb2072cf7560abe48f1c88a514447f53db4329f58",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => null - closure in keyboard: fallback value when a page-side step fails: it leaves the step unjudged, and what failed is reported by the caller."
+  },
+  {
+   "key": "c2a842e910471e9ad2d41b5993f537048ee840a52b6269bfc4cdbb655067a357",
+   "body": "ace652d4aadbcfefadb485435a022b3f30cfd286f206a2f680ba03f9bf1f7cb2",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "el => { const s = getComputedStyle(el); return [s.outlineStyle, s.outl… - closure in keyboard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "c88b8bb724733907774f8de462ca13974be3f994b46eceabad2cc8581e217a5f",
+   "body": "36f19aae508adcc9f1e2dfbb0081450d0fd7ff5d4c8558ea99d2b90b1f3c1ccf",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const e = document.activeElement; if (!e || e === document.bod… - closure in keyboard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "128e93ee12e2d593954ff72f824bc02475c9fb6780722b07038f8802041c3ea6",
+   "body": "9af2cbafde95d5658dcc1b5be8359a44b718c9c945da6fa67276a9d10706f006",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function wizard(page, w, record, flush, cov, audit) { const step… - walks the real new-career wizard by clicking: the first step must not allow proceeding without a name, a portrait click must select the identity, Continue must enable after a name, Back must return to the previous step, the typed name must survive going back, sampled choice groups must show their selection, and finishing must create the career with the typed name; any click that cannot be made is a finding."
+  },
+  {
+   "key": "dfbc217ae3f2c3d16c98ea07142e0ad1a57739c68fc86306278e2529decf286f",
+   "body": "087ce5031b6bec44244c3abaedf2c39712e46f1a8144a07daa4fdd55297adddc",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ h: (document.querySelector(\"#app h2, h2\") || {}).textContent… - closure in wizard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "f09baa77b3ba99bbb7904ef4a1c98d5c9f63ec2982a9cab9829b43ac2360cc0d",
+   "body": "dd3933dc9a68755d236f6ac3922680fbceedcbbf5ffcbb5cfa59cd0aa9cca02c",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => page.evaluate(() => ({ h: (document.querySelector(\"#app h2, h2\")… - reads the wizard: heading, whether Continue exists, is the final step or is disabled, and the typed name."
+  },
+  {
+   "key": "2fe3bc54815216e23dce809f0ec38d4f10f8fcbbc4ee4351e3c473f34c33d44b",
+   "body": "5df3e77da9f2de765b1cf46811ea91696572a4d440b8ac4e40a6a56fcb942b0e",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const b = await page.$(\"button:text-is('← Back')\"); if (… - clicks Back when it exists and reports whether it did."
+  },
+  {
+   "key": "6a486da4e6222577e328843fb2344827e4755f1ff5f0eff78af4d930182cb362",
+   "body": "1fb5dbc049ac1ee497a290bf452aed76a52f49e980ea0f22eb5a75265a22d3b9",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "7580912b0dee052160eb72a23531d67d6136eeb6"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>NG.app.pid - closure in wizard: page-side read of the screen or the game; read-only."
+  },
+  {
+   "key": "07b66a363f2bad039dfe9f445b35394c8ad5a21c3a1f0e2ab9d67b4c0d15215d",
+   "body": "20beeb1c409451c50faa1bd4c77b4c0f21a89232d007f04b492461d7bea9a0bc",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => (document.querySelector(\"#ng-nm\") || {}).value - closure in wizard: page-side read of the screen or the game; read-only."
+  }
+ ]
+}

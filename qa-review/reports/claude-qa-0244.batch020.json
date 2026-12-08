@@ -1,0 +1,29 @@
+{
+ "packet": "claude-qa-0244",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "020",
+ "decisions": [
+  {
+   "key": "dfb40552c2b8499d185459936092caaededc953da41ed14699fb09f2bbce8f63",
+   "body": "9019de604f4d8367547c3f83bd455508b1fdf9ebed828fbe6a6c107a2e284ff7",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => `<li>${esc(x)}</li>` - an escaped list item."
+  },
+  {
+   "key": "f34ca1963d2f6a6ee30545297aae75ad1140d2aabe468fc4a5fffca22a9a00b0",
+   "body": "044e6ab247781c07933af517e107afea9ae02fcd671f947585e48767ac7bdb5c",
+   "contextBlobs": [
+    "b34acb3cffff8893f2520f3c7e5862af5b601b38",
+    "7fb77e10d5e60fbc59f66cbc994daf4ca56e3d07",
+    "864b4f46b8388d6e24a77ff1dba20e1b52e4110d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function write(dir, rep) { fs.mkdirSync(dir, { recursive: true }); fs.… - writes report.json, REPORT.md and report.html into a directory it creates."
+  }
+ ]
+}

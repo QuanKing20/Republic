@@ -84,7 +84,8 @@ test("props: the game's own rules hold for generated input (escaping, parser acc
 });
 
 test("props: the saved regression corpus is replayed and still holds", () => {
-  const PR = L("props"); for (const c of PR.loadCorpus()) assert.ok(PR.PROPS.find(p => p.id === c.prop), "corpus names a property that exists: " + c.prop);
+  const PR = L("props"), cases = PR.loadCorpus(); assert.ok(cases.length >= 1, "the repository keeps at least one saved counterexample (an empty corpus made this test vacuous)");
+  for (const c of cases) assert.ok(PR.PROPS.find(p => p.id === c.prop), "corpus names a property that exists: " + c.prop);
   assert.deepEqual(PR.replayCorpus().map(f => f.why), []);
 });
 
@@ -101,6 +102,18 @@ test("perf: regressions are flagged on the same machine only, with a tolerance",
   assert.equal(PF.regressions(cur(5), hist, "other").length, 0, "another machine's raw speed is not comparable");
   assert.equal(PF.regressions(cur(5), hist.slice(0, 2), "m1").length, 0, "too little history to judge");
   assert.ok(PF.calibrate(1).ms > 0);
+});
+
+test("perf: a strategy that throws during a measured career is counted and reported, not swallowed", { timeout: 60000 }, () => {
+  const PF = L("perf"), { STRATEGIES } = require("../tools/qa/play/strategies");
+  STRATEGIES.__qaThrows = { start: "office", quarter(b, i) { if (i < 2) throw new Error("boom in quarter " + i + "\nsecond line"); } };
+  try {
+    const r = PF.measure({ strategy: "__qaThrows", st: "OH", pt: "D", sd: 7, quarters: 3 });
+    assert.equal(r.quarters, 3, "the three quarters were still played"); assert.equal(r.strategyErrors, 2, "two quarters threw"); assert.equal(r.firstStrategyError, "boom in quarter 0", "first line of the first message");
+    const sum = PF.summarize([r], { ms: 150 }); assert.equal(sum.strategyErrors, 2); assert.equal(sum.scenarios[0].errors, 2);
+    const f = PF.regressions(sum, [], "m1"); assert.equal(f.length, 1); assert.equal(f[0].key, "strategy-error:__qaThrows/OH"); assert.match(f[0].actual, /2 quarter\(s\).*boom in quarter 0/);
+    const clean = PF.measure({ strategy: "__qaClean", st: "OH", pt: "D", sd: 7, quarters: 2 }); assert.equal(clean.strategyErrors, 0); assert.equal(PF.regressions(PF.summarize([clean], { ms: 150 }), [], "m1").length, 0, "a clean career raises nothing");
+  } finally { delete STRATEGIES.__qaThrows; }
 });
 
 test("witness: a fix is VERIFIED only when enough suitable careers ran clean", () => {
@@ -168,6 +181,40 @@ test("planner: the declared fact follows the real campaign (it used to be a cons
   assert.deepEqual(q.steps, ["declare", "campaign"], "a ready, undeclared candidate declares first");
 });
 
+test("player-facing profile: argument parsing, the percentile convention and the report table (the browser run itself is exercised by qa.js profile)", () => {
+  const P = require("../tools/qa/gui/profile");
+  assert.deepEqual(P.args(["--q=60", "--tabs=Office,People", "--game", "plain"]), { q: "60", tabs: "Office,People", game: true }, "key=value, a bare flag, and positional words ignored");
+  assert.deepEqual(P.args(["--out=a=b"]), { out: "a=b" }, "only the first = splits");
+  const hundred = Array.from({ length: 100 }, (_, i) => 100 - i);
+  assert.equal(P.pct([], .5), 0, "no samples: zero, not NaN"); assert.equal(P.pct([5, 1, 3], .5), 3); assert.equal(P.pct(hundred, .95), 96, "the index convention floor(n * p) of the sorted samples");
+  assert.equal(P.pct([1, 2, 3], 1), 3, "p = 1 is clamped to the last sample"); assert.deepEqual(hundred.slice(0, 2), [100, 99], "the input is not sorted in place");
+  assert.equal(P.LIMITS.quarterP95Ms, 1000); assert.ok(P.LIMITS.storageBytes <= 4 * 1024 * 1024, "the storage limit stays under the browser's 5 MB");
+  const rep = ({ findings = [], warnings = [] } = {}) => ({ quarters: 120, cfg: { st: "OH", pt: "D", sd: 42 }, newGameMs: 90, quarter: { p50: 100, p95: 200, worst: 300, tick: 80, save: 10, render: 10, share: { tick: 80, save: 10, render: 10 } },
+    byDecade: [{ from: 1, to: 40, p50: 90, tick: 70, save: 10, render: 10 }], samples: [{ q: 1, heapMB: 20, kb: 100, storedKb: 40, saveMs: 5, loadMs: 20, loadRenderMs: 30, nodes: 900, people: 500, laws: 2, alog: 10, rows: { Office: 12, People: 40 } }],
+    worstRender: 40, growth: { heapMBPer100q: 3, saveKbPer100q: 400 }, cold: [{ ok: true, ms: 120 }], longTasks: { n: 2, worst: 90 }, storage: { maxCodeUnits: 5e5, maxUtf16Bytes: 1e6, packedGrowthKbPer100q: 300, exactRestores: 1 }, warnings, findings });
+  const clean = P.table(rep()); assert.match(clean, /Player-facing profile: 120 quarters, OH D, seed 42/); assert.match(clean, /No limit broken\./); assert.doesNotMatch(clean, /FINDINGS/);
+  assert.match(clean, /\| 1-40 \| 90 \| 70 \| 10 \| 10 \|/, "the per-decade row"); assert.match(clean, /Office 12, People 40/);
+  const bad = P.table(rep({ findings: ["a quarter takes 1200 ms"], warnings: ["Uncompressed JSON grows"] }));
+  assert.match(bad, /FINDINGS:\n- a quarter takes 1200 ms/); assert.match(bad, /WARNING: Uncompressed JSON grows/); assert.doesNotMatch(bad, /No limit broken/);
+});
+
+test("gui explorer: a click that changes nothing is inert, a readable change is not, and an unreadable game state is never called unchanged", () => {
+  const { sameView } = require("../tools/qa/gui/gui"), v = (o = {}) => ({ bad: false, h: 5, len: 100, dom: "400|0", msg: "", tab: "Office", y: 0, ...o });
+  assert.equal(sameView(v(), v()), true, "nothing changed");
+  for (const k of [{ h: 6 }, { len: 101 }, { dom: "401|0" }, { msg: "Saved." }, { tab: "People" }, { y: 300 }]) assert.equal(sameView(v(), v(k)), false, "a change in " + Object.keys(k)[0] + " is a change");
+  assert.equal(sameView(v({ bad: true }), v()), null, "the state before could not be read"); assert.equal(sameView(v(), v({ bad: true })), null, "the state after could not be read");
+});
+
+test("planner: windowWait reads the year from the game's sentence, and says so when the sentence has none", () => {
+  const { windowWait } = require("../tools/qa/lab/planner"), o = { yr: 2027, q: 0, fo: true };
+  assert.equal(windowWait({ ok: 1, why: "" }, o), 0, "open now and filing is open: no wait");
+  assert.equal(windowWait({ ok: 1, why: "" }, { ...o, fo: false }), 1, "open, but filing is not: next quarter");
+  assert.equal(windowWait({ ok: 0, why: "Ohio elects its governor in 2030, not in 2028." }, o), 12, "the latest year the sentence names, in quarters");
+  assert.equal(windowWait({ ok: 0, why: "Ohio elects its governor in 2030, not in 2028." }, { ...o, q: 3 }), 9, "later in the year, fewer quarters remain");
+  assert.equal(windowWait({ ok: 0, why: "Neither of your state\u2019s Senate seats is up this cycle." }, o), 8, "no year in the sentence: the documented default of two years");
+  assert.equal(windowWait({ ok: 0, why: "The last vote was in 2020." }, o), 8, "a year in the past is not a window");
+});
+
 test("portrait performance tool: arguments, limits and the report table", () => {
   const pp = require("../tools/qa/gui/portrait-perf");
   assert.deepEqual(pp.args(["--ids=300", "--missing", "--lib=/x"]), { ids: "300", missing: true, lib: "/x" });
@@ -177,6 +224,30 @@ test("portrait performance tool: arguments, limits and the report table", () => 
   // three kinds of evidence stay apart: failed requests, recoveries (replaced images), and images still broken on screen
   assert.match(t, /requests failed 4 \(4 expected: files this run removed\); recovered by drawn face 4 \(drawn fallbacks on screen: 4\); broken still visible 0; page errors 0/);
   assert.match(t, /identity kept true/);
+});
+
+test("portrait performance judge: a run that measured nothing, or never exercised the missing-file fallback, is not a pass", () => {
+  const pp = require("../tools/qa/gui/portrait-perf");
+  const row = (tab, o = {}) => ({ tab, faces: 10, svgFaces: 10, renderMs: 20, settleMs: 50, broken: [], failedLoads: 0, fallbackSvgs: 0, minSharp: 2, decodedMB: 5, heapMB: 20, scroll: { p95: 16 }, ...o });
+  const base = () => ({ findings: [], tabs: {}, library: { removed: 0 }, requests: { failed: 0, expectedMissing: 0 }, recovery: { failedLoads: 0, fallbackSvgs: 0, connectedBroken: 0 }, save: { sameIdentity: true, faces: 5 }, quality: { minSourcePerDisplayPx: 2 }, longTasks: { worst: 10 } });
+  const J = (rep, o = {}) => (rep.errors = o.errs || [], pp.judge(rep, { on: [row("People")], off: [row("People")], tabs: ["People"], errs: [], unexpected: [], gone: 0, ...o }).findings);
+  assert.deepEqual(J(base()), [], "a healthy run");
+  assert.match(J(base(), { on: [row("People", { faces: 0 })] }).join("|"), /no painted portrait was drawn on any screen/);
+  const r = base(); r.library.removed = 5; assert.match(J(r, { gone: 5 }).join("|"), /5 file\(s\) were removed but none was requested/);
+  const r2 = base(); r2.library.removed = 5; r2.requests.expectedMissing = 2; assert.deepEqual(J(r2, { gone: 5 }), [], "removed files that screens asked for exercise the fallback");
+  assert.match(J(base(), { on: [row("People", { broken: ["a.webp"] })] }).join("|"), /1 broken portrait image/);
+  assert.match(J(base(), { on: [row("People", { renderMs: 900 })] }).join("|"), /render\(\) takes 900 ms/);
+  assert.match(J(base(), { errs: ["boom"] }).join("|"), /page errors/);
+  const r3 = base(); r3.save.sameIdentity = false; assert.match(J(r3).join("|"), /lost its portrait identity/);
+});
+
+test("qa-career tool: it reads the field the game really sets on election night, fails on a missing milestone, and the overlay's folio is styled", () => {
+  const fs = require("node:fs"), tool = fs.readFileSync(require("node:path").join(__dirname, "../tools/qa-career.js"), "utf8"), career = fs.readFileSync(require("node:path").join(__dirname, "../src/career.js"), "utf8"), css = fs.readFileSync(require("node:path").join(__dirname, "../src/ui3.css"), "utf8");
+  assert.match(career, /en\.pl=mine/, "the game marks the player's own election night with en.pl");
+  assert.ok(!/G\.en\.me\b/.test(tool), "the tool must not read G.en.me (it was renamed; the election-night photo was silently never taken)");
+  assert.match(tool, /G\.en\.pl/);
+  assert.match(tool, /process\.exit\(1\)/, "the run fails instead of printing a clean line when a milestone or the win is missing");
+  assert.match(css, /\.night \.hero-folio\{display:flex;flex-direction:column/, "the election-night masthead folio is a stack, not one line of run-together text");
 });
 
 test("history: summaries compare by commit and report what appeared, resolved and changed", () => {

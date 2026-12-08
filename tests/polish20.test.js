@@ -45,6 +45,6 @@ test("a member's goal reads as a goal, not as 'Wants: wants to'", () => {
   const g = load(); g.run("newGame({st:'OH',pt:'D',sd:'12',se:'comp',nm:'T',ix:-40,start:'office',pri:['edu']})"); g.run("render=function(){}");
   g.run("TXT='Title: School Act\\nSpend $300 million on education.';dfSplit();G.cap=4;an();intro()");
   const out = ["wants to chair the Finance Committee", "is determined to pass housing reform", "hopes to move up to higher office"].map(t =>
-    g.run(`(()=>{const b=G.bills[G.bills.length-1],m=members(b.ch).find(x=>!x.P);m.obj={k:'x',t:${JSON.stringify(t)}};G.cv={bid:b.id,mid:m.id,opts:[],lines:[]};return convoH()})()`));
+    g.run(`(()=>{const b=G.bills[G.bills.length-1],m=members(b.ch).find(x=>!x.P);m.obj={k:'x',t:__qaData.t};G.cv={bid:b.id,mid:m.id,opts:[],lines:[]};return convoH()})()`, { t }));
   for (const [i,h] of out.entries()) { const goal=h.match(/<small>Political goal<\/small><span>([^<]+)<\/span>/); assert.ok(goal, "goal field present"); assert.equal(goal[1],["chair the Finance Committee","pass housing reform","move up to higher office"][i]); assert.doesNotMatch(goal[1], /^(wants|is determined|hopes)/); }
 });

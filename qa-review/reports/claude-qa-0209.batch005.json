@@ -1,0 +1,299 @@
+{
+ "packet": "claude-qa-0209",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "005",
+ "decisions": [
+  {
+   "key": "1f29aef1aa5739ceadde0dc7ae5f584ddd97ac6848f1dabaa0a0d27e4e890d08",
+   "body": "32ef777e931f70c71cf02f9d01a18b0bce84180d793228e32db5c1d627e10571",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(seed) { this.s = (seed >>> 0) || 0x9e3779b9; }: xorshift32 on a 32-bit seed (zero seed replaced by a constant so the generator cannot stick at zero), unsigned after every shift, value divided by 2^32 so it stays in [0,1); int is inclusive of both ends and pick on an empty list returns undefined without throwing. No Math.random anywhere in the file (grep: 0 matches), so every failure is reproducible from its seed. Read in full, both contexts."
+  },
+  {
+   "key": "ce79b0ab3c5ad928edfef483cbf43fceedc148b74da8f497f8b3c04b2cad9988",
+   "body": "4ffe55c2f3d729011d82f79de459beae558e8a45263fb515de2ec08803982203",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() { let x = this.s; x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; this.s = x; return x / 4294…: xorshift32 on a 32-bit seed (zero seed replaced by a constant so the generator cannot stick at zero), unsigned after every shift, value divided by 2^32 so it stays in [0,1); int is inclusive of both ends and pick on an empty list returns undefined without throwing. No Math.random anywhere in the file (grep: 0 matches), so every failure is reproducible from its seed. Read in full, both contexts."
+  },
+  {
+   "key": "a99cd20cecaeae892c0edcb5e002beb3396329f19a3ee2db85b4751a8ceccd75",
+   "body": "170a3c19829a00c0d07bab9180ab8d4a3d4da310d796fc6aa7aa70814c1838ab",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) { return a + Math.floor(this.next() * (b - a + 1)); }: xorshift32 on a 32-bit seed (zero seed replaced by a constant so the generator cannot stick at zero), unsigned after every shift, value divided by 2^32 so it stays in [0,1); int is inclusive of both ends and pick on an empty list returns undefined without throwing. No Math.random anywhere in the file (grep: 0 matches), so every failure is reproducible from its seed. Read in full, both contexts."
+  },
+  {
+   "key": "48088d3158f2da96943ae601fefc0a2b3f3484fa522b9e216d3e6ddf550f8b37",
+   "body": "cccdab7f0812260516cb67fccae6d43605749272e1389748811e9e9d7b0b5574",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(l) { return l[Math.floor(this.next() * l.length)]; }: xorshift32 on a 32-bit seed (zero seed replaced by a constant so the generator cannot stick at zero), unsigned after every shift, value divided by 2^32 so it stays in [0,1); int is inclusive of both ends and pick on an empty list returns undefined without throwing. No Math.random anywhere in the file (grep: 0 matches), so every failure is reproducible from its seed. Read in full, both contexts."
+  },
+  {
+   "key": "04654d1e6f150f021d417657b5b8f395f2c71bafe2e234200964eafc561bab32",
+   "body": "aa73644d65c6466714c30929afe8b9208095cbb28a9279dce47493c13cbfbdb1",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(p = 0.5) { return this.next() < p; }: xorshift32 on a 32-bit seed (zero seed replaced by a constant so the generator cannot stick at zero), unsigned after every shift, value divided by 2^32 so it stays in [0,1); int is inclusive of both ends and pick on an empty list returns undefined without throwing. No Math.random anywhere in the file (grep: 0 matches), so every failure is reproducible from its seed. Read in full, both contexts."
+  },
+  {
+   "key": "678ce23acc6560e145e7a19d2f654a5a2b5841076e6d0e314c76fe7d9fd64612",
+   "body": "0077d775a428c92aa62c415981ce6fe34f1bf0d44810b8551b793473a2e631fe",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Read in full: each case is drawn from the seeded generator, a test that throws is a failure (\"exception: ...\"), the time budget only stops drawing new cases, and a failure is shrunk and returned with the first-failing count. A passing run reports how many inputs it really tried (tried.length), not how many were requested. Callers: runAll and tests/qa-lab.test.js."
+  },
+  {
+   "key": "7d63157cf8744b814e5a21c535aaae153dfffe0a0a876ac1238948ea3ed91332",
+   "body": "f65e081ebc2deab29636f77a4e5668db7411870ba8e8e24d63a1d8915b70a40f",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Turns a thrown error into the string \"exception: <first 160 chars>\" so an exception is a failure, never a crash of the engine; returns the test's own message otherwise."
+  },
+  {
+   "key": "6ebcf9be2aca7ad69bd8aef6f3f1fb1d8ef0a4d967051d69fb3c8dacb491c310",
+   "body": "78feebebdcfa69f3946d8fa8966be7a4d3f1f46dcde068db03c996586ec4956a",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "defect",
+   "evidence": "Shrinking compared failures by the leading word of the message only, and every exception message begins \"exception:\", so shrinking could slide from the defect that was found to an unrelated exception thrown by a smaller input and report that as the counterexample (reproduced: a property failing with exception A above 10 and exception B at 1-10 shrank to 1 and reported B). Fixed: exceptions are compared by the first 60 characters of their text with digits ignored; other messages still compare by their leading word, because messages that embed the shrinking input (an unescaped name) change while shrinking.",
+   "nextAction": "Merge tests/qa-props-replay-cmd.test.js with the props.js change.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "98b4258298dbba358fd0990d2743d6c9703e285bfa300bfffa53be6759450a19",
+   "body": "8f5a0f962d48ace9e62314f12c2adbc71535cb8839b1c104d69fa760b0ce22c3",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "defect",
+   "evidence": "The tag function is the comparison that decided \"the same failure\" in shrink (see that task): every exception shared one tag. Fixed with the same change.",
+   "nextAction": "Merge with the props.js change.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "a169230bdf963dc10a5b114a9a5eaabaeb40c06f09b57f96c7886531b8ea6508",
+   "body": "c53303631fd13cb959d4f3b8640a708d3f68bb735c5195bd7ff4f4a65ef81ea0",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(n, to = 0) => n === to ? [] : [to, Math.trunc((n + to) / 2), n > to ? n - 1 : n + 1].filter((x, i, a) => x !=…: returns only candidates different from the input (filters drop the original and duplicates), simplest first, so greedy shrinking always makes progress or stops; shrinkList also offers each of the first 12 single removals; shrinkRec moves one field at a time toward the default. Covered by the shrink tests in tests/qa-lab.test.js; read in full, both contexts."
+  },
+  {
+   "key": "ab78dd7f812c7c473ec41fe12a753a764a10d2879bb48a4e321005501279470e",
+   "body": "bc659948821c55ff43dbc598ed7cdcf52d65460a62dc6980de72926f1e081c0e",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, i, a) => x !== n && a.indexOf(x) === i: filter callback of a shrinker (drops the original and duplicates, or the element at the removed index). Pure."
+  },
+  {
+   "key": "f090f913d8e814d45a78591b948394763b55afaf6767607eb732852f41ddb5da",
+   "body": "af9c7f982da96966ec3540835d50ff115732104a0b6b98e25a7a1b56039abc79",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, i, a) => x !== s && a.indexOf(x) === i: filter callback of a shrinker (drops the original and duplicates, or the element at the removed index). Pure."
+  },
+  {
+   "key": "1b0186a19c5d2f3601a9c0a72b6696f946eaff3c53212f88af2591c99270a98c",
+   "body": "87c6441992f4c11dff30d092292fbdc9d3ccb0225508dd39d4bb285287fb48a8",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(_, j) => j !== i: filter callback of a shrinker (drops the original and duplicates, or the element at the removed index). Pure."
+  },
+  {
+   "key": "825e0e68e34474d623425fbc57c5da2c4f73fe19e366cc544d4a9f10b73750f3",
+   "body": "ece22eb9e99c4f9e0d0cc16a0920feb63b8c83f4dd31219bff32486bd09dd5a2",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => { const o = []; if (l.length) { o.push([]); if (l.length > 1) { o.push(l.slice(0, Math.ceil(l.length / 2)…: returns only candidates different from the input (filters drop the original and duplicates), simplest first, so greedy shrinking always makes progress or stops; shrinkList also offers each of the first 12 single removals; shrinkRec moves one field at a time toward the default. Covered by the shrink tests in tests/qa-lab.test.js; read in full, both contexts."
+  },
+  {
+   "key": "66ac26bde28d58dc9110456c6d08a81265ff3d8b427aa881188347c584a963ec",
+   "body": "d99ea2e4ccfefdc9b27a74940eab3da5f57e470009cea503f2f6d5389acf0fb5",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function shrinkRec(v, def, special = {}) { const out = []; for (const k of Object.keys(def)) { if (JSON.string…: returns only candidates different from the input (filters drop the original and duplicates), simplest first, so greedy shrinking always makes progress or stops; shrinkList also offers each of the first 12 single removals; shrinkRec moves one field at a time toward the default. Covered by the shrink tests in tests/qa-lab.test.js; read in full, both contexts."
+  },
+  {
+   "key": "bcdf44e9ac10fa1081f636cdda63bfebc89e322cd1236f403297bc54643bd2b6",
+   "body": "d4731c59f205e5919d4c1848481db784d69073a0bcda688910cba487949c78a0",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "v => ({ st: v.st, pt: v.pt, aff: v.aff || \"\", sd: v.sd, start: v.start, se: v.se, nm: v.nm, ix: v.ix, pri: [\"e…: builds the bot configuration from the generated record and plays at most 40 harmless interface actions per quarter through the Bot (no direct state edits); a dead game stops early, a crash ends the loop. The campaign action rethrows what it catches so it cannot hide an exception. Read in full, both contexts."
+  },
+  {
+   "key": "0cc4c926c81be09b7ea4da47fa6b08a4283388b6f63aecc86f484423a8c063b7",
+   "body": "2b16fb980d9cec1dd12c5cf35798efdfef7a5898fb26e4f3d29653f9edc54a34",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function play(v) { const b = new Bot(cfgOf(v), { label: \"prop\" }); if (b.dead) return b; for (let i = 0; i < v…: builds the bot configuration from the generated record and plays at most 40 harmless interface actions per quarter through the Bot (no direct state edits); a dead game stops early, a crash ends the loop. The campaign action rethrows what it catches so it cannot hide an exception. Read in full, both contexts."
+  },
+  {
+   "key": "7535cef8c395c4d9d8f1d3fa5407ab6210631b68ec3c8e70dbbd1d3a20cb9b71",
+   "body": "9a23ad9a433030011f2c2eb3e57acf5e64c764079fd1b3d66b748ffd24628196",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => it.opts.find(o => !(it.lk || []).includes(o)) || null: option chooser for the generated career's answers (first option the inbox item does not lock, or the first story option that is not \"ignore\"); deterministic, no randomness."
+  },
+  {
+   "key": "d94486ddf45f926b86a1554b664bd84665f390e33f7597b224a7277845d2cf8a",
+   "body": "4180876eb44e2edb4b75448d41e7a5e6ce64e91b0eb02a469b6b0d7f9971ab8c",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => !(it.lk || []).includes(o): option chooser for the generated career's answers (first option the inbox item does not lock, or the first story option that is not \"ignore\"); deterministic, no randomness."
+  },
+  {
+   "key": "92cc66eb742c43a6d9dae7f16cb678683bf63afdb023fd3804b9ea6f903b13f8",
+   "body": "e1dd0866c243e0238c4006f910b5839d4d62b18a278a5ab953d7bc91b3e1f347",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "it => it.opts.find(o => o !== \"ign\") || it.opts[0]: option chooser for the generated career's answers (first option the inbox item does not lock, or the first story option that is not \"ignore\"); deterministic, no randomness."
+  },
+  {
+   "key": "dfef2b9741f6382284183e500a19afff0fe54253bc6a69d53cccb24dc423a430",
+   "body": "eb7caf666839527c70b88ec8d3950ab58478b267729e7bb148077fb23b9d4f6a",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "o => o !== \"ign\": option chooser for the generated career's answers (first option the inbox item does not lock, or the first story option that is not \"ignore\"); deterministic, no randomness."
+  },
+  {
+   "key": "00fd6bcafee65f39df96c9f123fae24d809da9a64c97b80452afe274854ca9c7",
+   "body": "16cbe6acde26859499c666125ca2a4e4d1915274f25455f3e8224545e4522110",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { return new Set(JSON.parse(require(\"fs\").readFileSync(require(\"path\").join(__dirname, \"..\", \"know…: reads tools/qa/known-issues.json for entries that name a whole check (no key) and drops those checks, and only high-or-worse findings, from property failures. Checked against the diagnostic registry: the 8 whole-check entries are obs.*, gui.* (not produced by the sweep) and mem.premature (medium), so today the filter removes nothing the high-severity sweep can emit; it cannot hide a real property failure."
+  },
+  {
+   "key": "acf5265abe8cf254019715def9271fa3c0ef1ba54f4ef4b18ee787927014d25b",
+   "body": "3475322d88bae5a0b22ac9c4711e0e6b36bac24511d728288c296907133b34f6",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => i.check: reads tools/qa/known-issues.json for entries that name a whole check (no key) and drops those checks, and only high-or-worse findings, from property failures. Checked against the diagnostic registry: the 8 whole-check entries are obs.*, gui.* (not produced by the sweep) and mem.premature (medium), so today the filter removes nothing the high-severity sweep can emit; it cannot hide a real property failure."
+  },
+  {
+   "key": "bc4e547968e12822c0ea6dd4f25db3b1c4779942973ddd59e754b7aa29a3a175",
+   "body": "244424bedc44f672ad62d0f2bb4f6eed1727a447e061c8b909206ca8c110993e",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => !i.key: reads tools/qa/known-issues.json for entries that name a whole check (no key) and drops those checks, and only high-or-worse findings, from property failures. Checked against the diagnostic registry: the 8 whole-check entries are obs.*, gui.* (not produced by the sweep) and mem.premature (medium), so today the filter removes nothing the high-severity sweep can emit; it cannot hide a real property failure."
+  },
+  {
+   "key": "1064446cb7e76fd803c32d42262404f28ac3c9ec92334f970766f871b73e4a8d",
+   "body": "41fb1d17c4db40fb20cdb5144bfed0a8001d7d55da153b807c136dee3840d91f",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "list => list.filter(f => D.SEV[f.sev] <= 1 && !KNOWN_CHECKS.has(f.check)): reads tools/qa/known-issues.json for entries that name a whole check (no key) and drops those checks, and only high-or-worse findings, from property failures. Checked against the diagnostic registry: the 8 whole-check entries are obs.*, gui.* (not produced by the sweep) and mem.premature (medium), so today the filter removes nothing the high-severity sweep can emit; it cannot hide a real property failure."
+  },
+  {
+   "key": "37b00c2508ab923a231ac3641e2110595040bee7b62831399aadfe75ec174f74",
+   "body": "c4afc65b179870af3da73222c066156f04fd399eaf78c349ece738336fe3ac61",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => r.pick(ACTS): generator or shrinker adapter (a seeded pick, a record wrapper, a length comparator for the sentence list). Pure."
+  },
+  {
+   "key": "4f9e830b8aa564ff8dd338e61716ff365e97fde219fda59845ac1da45470c12e",
+   "body": "e1c3c58862f3dce39899cdf4b097f1b2f72ba2cb60b53b02e8114543c07875de",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "Shrinks a generated game seed toward 1 (the DEFAULT record's seed, the same target shrinkRec uses) through shrinkInt. Pure."
+  },
+  {
+   "key": "ced6b63a1727fae51d790b1ae8a47a29d8ad9742149c51737fc743c6ee79fbe2",
+   "body": "7524591aa67a2233f096c72eafdaaf3260ee52e57ecb92ffccebdd69cbd60632",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(v) { const b = play(v); if (b.errors.length) return \"exception: \" + b.errors[0].actual.slice(0, 150); if (b.d…: career-sound test: a generated start must play without an exception, keep the player name escaped and raise no high-severity diagnostic. Fails with a specific message and never passes on an empty input; the generator draws only from the seeded Rng."
+  },
+  {
+   "key": "6e0483958a2f3cb45022b6e9f42a701e6a38053fcb79dc8d4a3b8cad0fd5cb58",
+   "body": "bc8ffa297dddec14265396ff85c5afe10265db113d0c27428bae4d080e28e684",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(v) { const b = play(v); if (b.dead || b.errors.length) return null; // crashes are the other property's busin…: save-roundtrip test: saveText after loadText(saveText) must be byte-identical; a crashed game returns null on purpose (career-sound reports crashes). Fails with a specific message and never passes on an empty input; the generator draws only from the seeded Rng."
+  }
+ ]
+}

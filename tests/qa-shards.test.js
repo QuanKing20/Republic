@@ -25,9 +25,16 @@ test("assembly requires every successful, matching result", () => {
   entries.set(12,{ok:true,job:jobs[12],res:{findings:[{check:"fixture",sev:"high"}]}}); assert.equal(requireComplete(jobs,store),97);
 });
 test("distributed result stamp rejects unversioned trees and changes on source or Node changes", () => {
-  const p={commit:"a".repeat(40),gameHash:"game",qaHash:"qa"};
+  const p={commit:"a".repeat(40),gameHash:"1".repeat(64),qaHash:"2".repeat(64)};
   assert.notEqual(stamp(p,"v22.1.0"),stamp({...p,commit:"b".repeat(40)},"v22.1.0"));
-  assert.notEqual(stamp(p,"v22.1.0"),stamp({...p,qaHash:"other"},"v22.1.0"));
+  assert.notEqual(stamp(p,"v22.1.0"),stamp({...p,qaHash:"3".repeat(64)},"v22.1.0"));
   assert.notEqual(stamp(p,"v22.1.0"),stamp(p,"v22.2.0"));
   assert.throws(()=>stamp({...p,commit:"unknown"},"v22.1.0"));
+});
+
+test("a stamp needs both content hashes and the Node version: an empty hash would let two different trees share one cache", () => {
+  const prov = { commit: "a".repeat(40), gameHash: "b".repeat(64), qaHash: "c".repeat(64) };
+  assert.equal(stamp(prov, "v22.1.0"), [prov.gameHash, prov.qaHash, prov.commit, "v22.1.0"].join("-"));
+  for (const k of ["gameHash", "qaHash"]) { assert.throws(() => stamp({ ...prov, [k]: "" }, "v22.1.0"), new RegExp(k)); assert.throws(() => stamp({ ...prov, [k]: undefined }, "v22.1.0"), new RegExp(k)); assert.throws(() => stamp({ ...prov, [k]: "not hex!" }, "v22.1.0"), new RegExp(k)); }
+  assert.throws(() => stamp(prov, ""), /Node version/); assert.throws(() => stamp(prov, undefined), /Node version/); assert.throws(() => stamp({ ...prov, commit: "abc" }, "v22.1.0"), /git commit/);
 });

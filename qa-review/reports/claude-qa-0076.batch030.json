@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0076",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "030",
+ "decisions": [
+  {
+   "key": "40d323fc2f9bc02c444372494bb2b4104059fa124192c7f9e9713ed211e4eb86",
+   "body": "744f6ff9056c1a8d0f7b04dec9ed347adde3e97373c16ab00d7bad75d3bf1bb3",
+   "contextBlobs": [
+    "ae96e0ade31ff631fc8ab8b3046394149ea56b18"
+   ],
+   "disposition": "improvement",
+   "severity": "low",
+   "status": "fixed",
+   "evidence": "() => { const g = fresh(); enact(g, \"Cap rent increases at 3%. Build 4… - never checked that the laws were enacted or that the run really lasted forty years. Both asserted.",
+   "nextAction": "None: repaired in this branch."
+  }
+ ]
+}

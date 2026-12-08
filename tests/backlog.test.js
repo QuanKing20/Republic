@@ -12,8 +12,12 @@ test("BL-003: a member who resigns amid scandal remains a person (they still res
 });
 test("BL-003: when the player takes a seat, the incumbent is retired into the pool, not deleted", () => {
   const g = newGame("OH", "D", 96); g.run("render=function(){}");
-  const r = g.run(`(()=>{const me=G.me,i=G.leg.indexOf(me);const old=G.leg[i];G.off=1;syncSeat();const nid=G.leg[i]&&G.leg[i].id;G.off=0;const j=G.leg.findIndex(m=>m.P);syncSeat();const lost=G.leg.length;return [G.leg.filter(m=>m.P).length, G.leg.length].join()})()`);
-  assert.ok(/^1,/.test(r), r);
+  const r = JSON.parse(g.run(`(()=>{G.off=1;syncSeat();const before=G.leg.map(m=>m.id);G.off=0;syncSeat();const after=G.leg.map(m=>m.id),gone=before.filter(x=>!after.includes(x)),w=gone.length==1?who(gone[0]):null;
+    return JSON.stringify({gone,players:G.leg.filter(m=>m.P).length,len:G.leg.length,resolves:!!w,how:w&&w.out&&w.out.how,inPool:gone.length==1&&!!pool()[gone[0]]})})()`));
+  assert.equal(r.players, 1, "the player holds exactly one seat");
+  assert.equal(r.gone.length, 1, "exactly one incumbent made room: " + JSON.stringify(r.gone));
+  assert.equal(r.resolves, true, "the displaced incumbent is still a person"); assert.equal(r.how, "retired"); assert.equal(r.inPool, true, "kept in the pool, not deleted");
+  assert.equal(r.len, 99, "the chamber keeps its size");
 });
 test("BL-004: companion bills with identical provisions are set aside when the other chamber's bill arrives", () => {
   const g = newGame("OH", "D", 97); g.run("render=function(){};lbills=function(){};G.bills=[]");

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Visual QA fixture: clean twin</title>
+<style>
+html,body{margin:0;padding:0;width:800px;height:600px;overflow:hidden;font:16px/20px Arial,Helvetica,sans-serif;background:#f4f1ea;color:#1b1b1b}
+.a{position:absolute;box-sizing:border-box}
+#d1{left:20px;top:20px;width:260px;height:30px;padding:5px;background:#fff;color:#1b1b1b}
+#d2{left:20px;top:60px;width:400px;height:30px;padding:5px;background:linear-gradient(90deg,#101010,#2a2a2a);color:#fff}
+#d3{left:20px;top:100px;width:260px;height:30px;padding:5px;background:#d9a520;color:#241a00}
+#d4{left:20px;top:140px;width:260px;height:30px;padding:5px;background:#fff;color:rgba(0,0,0,.92)}
+#d5{left:20px;top:180px;width:260px;height:22px;overflow:hidden;white-space:nowrap;background:#fff}
+#d7{left:20px;top:220px;width:160px;height:34px;border:1px solid #555;background:#fff;font:inherit}
+#d7:focus{outline:3px solid #0b57d0;outline-offset:2px}
+#d12{left:220px;top:220px;width:160px;height:34px;border:1px solid #555;background:#fff;font:inherit;outline:none}
+#d12:focus{outline:3px solid #0b57d0;outline-offset:2px}
+#tabs{left:20px;top:270px;width:360px;height:34px}
+#tabs button{width:110px;height:32px;border:1px solid #888;background:#fff;color:#222;font:inherit}
+#tabs button.on{background:#1b3a6b;color:#fff;font-weight:700}
+#d9{left:20px;top:330px;width:300px;height:60px}
+#d10{left:460px;top:20px;width:300px;height:50px}
+#d11{left:600px;top:420px;width:100px;height:34px;border:1px solid #555;background:#fff;font:inherit}
+#d13{left:220px;top:420px;width:200px;height:40px;border:1px solid #555;background:#fff;font:inherit}
+#d14{left:220px;top:480px;width:200px;height:34px;border:1px solid #555;background:#fff;font:inherit}
+#o13{left:440px;top:448px;width:100px;height:12px;background:#223}
+#o14{left:440px;top:497px;width:40px;height:14px;line-height:14px;font-size:10px;;background:#a00;color:#fff;font-size:11px;text-align:center}
+#d6{left:20px;top:440px;width:160px;height:34px;border:1px solid #555;background:#fff;font:inherit}
+#bar{position:fixed;left:0;right:0;bottom:0;height:80px;background:#223;color:#fff;padding:10px 20px;box-sizing:border-box;z-index:5}
+h2{margin:0;font-size:20px;line-height:24px}
+.ok{left:360px;top:100px;width:400px;height:60px}
+</style></head><body>
+<div id="d1" class="a">Dark grey on white</div>
+<div id="d2" class="a">Text across a gradient strip</div>
+<div id="d3" class="a">State Senate</div>
+<div id="d4" class="a">Strong ink</div>
+<div id="d5" class="a">This sentence fits its box</div>
+<button id="d7" class="a">Visible focus ring</button>
+<button id="d12" class="a">Faint focus</button>
+<div id="tabs" class="a" role="tablist"><button role="tab" aria-selected="false">Overview</button><button role="tab" aria-selected="true" class="on">Budget</button><button role="tab" aria-selected="false">Laws</button></div>
+<section id="d9" class="a"><h2>Gathering signatures</h2><p style="margin:2px 0">110 of 100 valid signatures.</p></section>
+<section id="d10" class="a"><h2>People and Institutions</h2><p style="margin:2px 0">No officials are known yet.</p></section>
+<section class="a ok"><h2>Offices</h2><p style="margin:2px 0">Two seats are open this cycle.</p></section>
+<button id="d11" class="a">Inside the window</button>
+<button id="d6" class="a">Clear of the bar</button>
+<button id="d13" class="a">Sign the petition</button><div id="o13" class="a"></div>
+<button id="d14" class="a">Approve the bill</button><div id="o14" class="a">NEW</div>
+<div id="d15" class="a" style="left:20px;top:508px;width:190px;height:24px;color:#111;background:#fff;line-height:24px">Runs under the bar</div>
+<div id="bar">Quarter bar</div>
+</body></html>

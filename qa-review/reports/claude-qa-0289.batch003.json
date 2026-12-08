@@ -1,0 +1,16 @@
+{
+ "packet": "claude-qa-0289",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "66e2f0dd8573e96fd58be4b8518c938d1b91a09f3e98cb7c6986201c6a7af161",
+   "sha": "2456d9c1a1588a532b320a1b4427dc2fa380254d",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "improvement",
+   "evidence": "Against current alpha fa3bf1b: 3 commit(s) not patch-equivalent, 0 equivalent. Documentation only: docs/AI-EFFICIENCY.md and docs/ROADMAP.md are absent from alpha, and docs/OWNER-DIRECTIVE.md lacks the 2026-12-05 owner clarification (design-first, evidence-per-defect, budget and session policy) that this branch adds. No code or behavior; compared by diffing the files, not by running anything.",
+   "nextAction": "ChatGPT (owner of the directive and roadmap documents) to merge or retire these three documents so the clarification is not lost.",
+   "severity": "low"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "schema": 1,
+ "measured": "2026-12-06",
+ "how": "each script run once with node, in a throwaway git worktree of the branch head, 100 s limit, Playwright Chromium, no arguments",
+ "note": "None of these files is named by a workflow, package.json script or documentation. Nothing is deleted. A stale script cannot verify anything; port it to the wizard flow in tools/qa/lab/cross-browser-career.js or retire it by moving it, with the owner informed.",
+ "counts": {
+  "needs-arguments": 2,
+  "runs": 7,
+  "fixed-here": 9,
+  "stale-ui": 13
+ },
+ "tools": [
+  {
+   "file": "tools/buildmap.js",
+   "exit": 1,
+   "status": "needs-arguments",
+   "why": "requires a file or directory argument (usage line in its header); not a defect"
+  },
+  {
+   "file": "tools/faces.js",
+   "exit": 0,
+   "status": "runs",
+   "why": "exits 0 in a clean worktree within 100 s"
+  },
+  {
+   "file": "tools/perf-browser.js",
+   "exit": 1,
+   "status": "fixed-here",
+   "why": "required the undeclared transitive module playwright-core; now requires playwright (runs)"
+  },
+  {
+   "file": "tools/perf-careers.js",
+   "exit": 0,
+   "status": "runs",
+   "why": "exits 0 in a clean worktree within 100 s"
+  },
+  {
+   "file": "tools/perf-proj.js",
+   "exit": 0,
+   "status": "runs",
+   "why": "exits 0 in a clean worktree within 100 s"
+  },
+  {
+   "file": "tools/playtest-m10.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
+  },
+  {
+   "file": "tools/playtest-m11.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
+  },
+  {
+   "file": "tools/playtest-m6.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "opens through the shared wizard opener now, then times out at the old Elections 'main select' (the candidacy screen was redesigned); its career steps need a port"
+  },
+  {
+   "file": "tools/playtest-m7-exec.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
+  },
+  {
+   "file": "tools/playtest-m8-econ.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
+  },
+  {
+   "file": "tools/playtest-m8-exec.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
+  },
+  {
+   "file": "tools/playtest-m8.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
+  },
+  {
+   "file": "tools/playtest-m9.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "opens through the shared wizard opener (tools/lib/open-career.js) and fails on page errors; ran to the end with a short run (2-3 game years, or its fixed scenario), no page errors; the default long run was not repeated"
+  },
+  {
+   "file": "tools/qa-audit.js",
+   "exit": 0,
+   "status": "runs",
+   "why": "exits 0 in a clean worktree within 100 s"
+  },
+  {
+   "file": "tools/qa-candidacy.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-crew.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-crisis.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-faces2.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-m12.js",
+   "exit": 0,
+   "status": "fixed-here",
+   "why": "ported to the portrait-first wizard and the game's current tab order (key shortcuts now follow TABS); an assertion that could not fail was replaced; a page error now fails the run; passes 25 checks at 1440x900"
+  },
+  {
+   "file": "tools/qa-m13.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-m14.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-m14b.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-odd.js",
+   "exit": 0,
+   "status": "runs",
+   "why": "exits 0 in a clean worktree within 100 s"
+  },
+  {
+   "file": "tools/qa-portraits.js",
+   "exit": 0,
+   "status": "runs",
+   "why": "exits 0 in a clean worktree within 100 s"
+  },
+  {
+   "file": "tools/qa-ui.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/qa-ui2.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/scenes-sheet.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "dereferences G.n before a career exists; the opening no longer creates one automatically"
+  },
+  {
+   "file": "tools/shots-after.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/shots-before.js",
+   "exit": 1,
+   "status": "needs-arguments",
+   "why": "requires a file or directory argument (usage line in its header); not a defect"
+  },
+  {
+   "file": "tools/shots-wizard.js",
+   "exit": 1,
+   "status": "stale-ui",
+   "why": "times out waiting for #ng-nm; the name field now appears only after the portrait step"
+  },
+  {
+   "file": "tools/world-probe.js",
+   "exit": 0,
+   "status": "runs",
+   "why": "exits 0 in a clean worktree within 100 s"
+  }
+ ]
+}

@@ -9,7 +9,14 @@ function load() {
     localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
   });
   for (const f of ORDER) vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "src", f + ".js"), "utf8"), ctx, { filename: f + ".js" });
-  const run = code => vm.runInContext(code, ctx);
+  // QA code is trusted; separately bound JSON data must never become executable source.
+  function run(code,data) {
+    if(arguments.length===1)return vm.runInContext(code,ctx);
+    if(Object.hasOwn(ctx,"__qaData"))throw Error("Nested QA data binding");
+    const json=JSON.stringify(data);if(typeof json!=="string")throw Error("QA binding must be JSON data");
+    ctx.__qaData=JSON.parse(json);
+    try{return vm.runInContext(code,ctx)}finally{delete ctx.__qaData}
+  }
   run('$("st").value="OH"');
   return { ctx, run, els, store, el };
 }

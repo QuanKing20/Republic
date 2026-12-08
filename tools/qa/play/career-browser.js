@@ -21,7 +21,7 @@ const tag = opt.tag || `${CFG.start}-${CFG.st}-${CFG.pt}-${CFG.sd}`;
 const ROOT = path.resolve(__dirname, "../../.."), OUT = path.join(ROOT, "qa/screenshots/intel", tag);
 fs.mkdirSync(OUT, { recursive: true });
 const url = "file://" + path.join(ROOT, "index.html");
-const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled} to reach the office (labelled CONTROLLED)` : null, quarters: [], actions: [], failures: [], errors: [], milestones: {}, final: null, bills: [], deals: [] };
+const report = { refusedEndorsements: [], tag, cfg: CFG, controlled: controlled ? `seated in ${controlled} to reach the office (labelled CONTROLLED)` : null, quarters: [], actions: [], failures: [], errors: [], milestones: {}, final: null, bills: [], deals: [] };
 
 (async () => {
   const browser = await chromium.launch({ headless: true });
@@ -30,7 +30,9 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
   page.on("pageerror", e => report.errors.push(String(e.message).slice(0, 200)));
   page.on("console", m => { if (m.type() === "error") report.errors.push(m.text().slice(0, 200)); });
   const shot = async n => { await page.screenshot({ path: path.join(OUT, n + ".png") }); };
-  const act = async (label, fn) => { try { const r = await fn(); if (r !== false) { report.actions.push(label); return true; } report.failures.push("unavailable: " + label); return false; } catch (e) { report.failures.push(`${label}: ${String(e.message).split("\n")[0].slice(0, 140)}`); return false; } };
+  const act = async (label, fn) => { try { const r = await fn(); if (r !== false) { report.actions.push(label); return true; } report.failures.push("unavailable: " + label); return false; } catch (e) { report.failures.push(`${label}: ${String(e.message).split("\n")[0].slice(0, 140)}`); await diagnose(label); return false; } };
+  // a click that times out is a defect or a script limitation: keep what the page offered at that moment so the two can be told apart (first 6 per report)
+  const diagnose = async label => { try { report.diag = report.diag || []; if (report.diag.length >= 6) return; report.diag.push(await page.evaluate(l => ({ label: l, q: G.n.q, off: G.off, tab: typeof tab !== "undefined" ? tab : null, cards: [...document.querySelectorAll(".bc")].slice(0, 6).map(c => ({ head: (c.textContent || "").trim().slice(0, 70), buttons: [...c.querySelectorAll("button")].map(b => (b.textContent || "").trim().slice(0, 28) + (b.disabled ? " [disabled]" : "") + (b.offsetParent ? "" : " [hidden]")) })), mine: G.bills.filter(b => b.sp && b.sp.id == 0).map(b => ({ id: b.id, t: b.t, ch: b.ch, st: b.st, lvl: b.lvl, sp: b.sp.nm, req: !!b.req })), pch: (() => { try { return pch() } catch (e) { return null } })(), open: [...document.querySelectorAll("details[open] > summary")].map(x => x.textContent.trim().slice(0, 40)) }), label)); } catch (e2) { } };
   const click = (label, sel) => act(label, async () => { const l = page.locator(sel).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const btn = (label, name, root = page) => act(label, async () => { const l = root.getByRole("button", { name, exact: false }).first(); if (!(await l.count()) || !(await l.isVisible()) || !(await l.isEnabled())) return false; await l.click(); return true; });
   const nav = async name => { await overlays(); await click("navigate " + name, `.rail nav button[aria-label="${name}"]`); };
@@ -130,6 +132,38 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
     if (near && spent < 2 && await has('button[onclick^="adBuy("]')) { const ad = panel.locator('button[onclick^="adBuy("]').nth(1); if (await ad.count() && await ad.isEnabled()) { await act("record ad", async () => { await ad.click(); return true; }); spent++; } }
     if (spent < 2 && await has('button[onclick="outreach()"]')) { await btn("town halls", "Hold town halls", panel); spent++; }
     if (spent < 2 && await has('button[onclick="prepDebate()"]')) await btn("debate prep", "Prepare", panel);
+    // endorsements: a player asks the person they are on best terms with, and does not ask again someone who has already said no
+    if (await has('button[onclick^="askEnd("]')) {
+      const pick = await page.evaluate(refused => { try { return endTargets().filter(t => !refused.includes(t.id) && (() => { const b = document.querySelector(`#campaign button[onclick="askEnd(${t.id})"]`), row = b && b.closest(".row"); return !row || !/unlikely to say yes/.test(row.textContent); })()).map(t => ({ id: t.id, rel: who(t.id).rel })).sort((a, b) => b.rel - a.rel || a.id - b.id)[0] || null; } catch (e) { return null; } }, report.refusedEndorsements);
+      if (pick) {
+        const e0 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
+        if (await click("ask for an endorsement", `#campaign button[onclick="askEnd(${pick.id})"]`)) {
+          const e1 = await page.evaluate(() => { try { return (cs(G.camp, G.me).el || []).length } catch (e) { return -1 } });
+          const E = report.milestones.endorsements = report.milestones.endorsements || { asked: 0, granted: 0 }; E.asked++;
+          if (e1 > e0) E.granted++; else report.refusedEndorsements.push(pick.id);
+        }
+      }
+    }
+  }
+  // ---- platform: the three promises a candidate runs on (real chip buttons); the choice must survive a reload (see reloadCheck)
+  async function platform() {
+    const have = await page.evaluate(() => (G.plat || []).length); if (have >= 3 || report.milestones.platformPicked) return;
+    for (const t of ["Office", "Elections"]) {
+      await nav(t); const chips = page.locator('button[onclick^="togglePlat("]'); const n = await chips.count(); if (!n) continue;
+      for (let i = 0; i < n && (await page.evaluate(() => (G.plat || []).length)) < 3; i++) { const c = chips.nth(i); if (await c.isVisible() && await c.isEnabled()) await act("choose a platform promise", async () => { await c.click(); return true; }); }
+      const after = await page.evaluate(() => (G.plat || []).slice());
+      if (after.length > have) { report.milestones.platformPicked = after; return; }
+    }
+  }
+  // ---- save and reload through the browser: what a returning player sees must equal what they left
+  async function reloadCheck(label) {
+    const snap = () => page.evaluate(() => ({ q: G.n.q, off: G.off, cash: Math.round(G.cash), plat: (G.plat || []).slice().sort().join(","), laws: (G.me.acc || []).length, bills: G.bills.filter(b => b.sp && b.sp.id == 0).length, run: G.run, camp: G.camp && !G.camp.dead ? G.camp.k + ":" + G.camp.ph : "", end: (() => { try { return G.camp && !G.camp.dead ? (cs(G.camp, G.me).el || []).join(",") : "" } catch (e) { return "?" } })() }));
+    const a = await snap(); await page.evaluate(() => sv("A", 1)); await page.reload(); await page.waitForTimeout(400);
+    const loaded = await act("load the saved career after a reload", async () => { const l = page.locator('button[onclick="mnLoad(\'A\')"]').first(); if (!(await l.count())) { const m = page.getByText("Load career").first(); if (await m.count()) await m.click(); } const l2 = page.locator('button[onclick="mnLoad(\'A\')"]').first(); if (!(await l2.count()) || !(await l2.isEnabled())) return false; await l2.click(); await page.waitForTimeout(400); return true; });
+    if (!loaded) { report.failures.push("reload check " + label + ": the saved career could not be loaded from the menu"); return; }
+    const b = await snap(); const diff = Object.keys(a).filter(k => a[k] !== b[k]).map(k => k + " " + a[k] + " -> " + b[k]);
+    report.milestones.reloads = report.milestones.reloads || []; report.milestones.reloads.push({ at: label, same: !diff.length, diff });
+    if (diff.length) { report.failures.push("reload check " + label + ": state differs after reload: " + diff.join("; ")); process.exitCode = 1; }
   }
   // ---- drafting: the desk the player uses
   async function draft() {
@@ -212,6 +246,35 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
       }
     }
   }
+  // ---- the ladder: an officeholder seeks the highest office that is on the ballot this year, legal for them and ready by the game's own rules (years, laws, allies,
+  // party standing). The choice is read from the same functions the Elections tab uses; the declaration is made with the same buttons. Nothing is assigned.
+  // ---- working relationships: the Office card's real buttons (mentor, call round, visits). The ladder's "colleagues who back you" can only come from here, from
+  // deals and from co-sponsoring, so a career that never uses them cannot climb (the first 160-quarter run stayed in the State House for 40 years).
+  async function network() {
+    const s = await state(); if (s.off < 0 || s.off === 2 || s.cap < 1) return;
+    await nav("People");
+    const N = report.milestones.network = report.milestones.network || { mentor: 0, meet: 0, round: 0, visit: 0, allies: [] };
+    const card = page.locator(".c").filter({ has: page.locator("h3", { hasText: "Working relationships" }) }).first();
+    if (!(await card.count())) return;
+    const tryBtn = async (label, loc, key) => { if ((await state()).cap < 1) return false; const b = card.locator(loc).first(); if (!(await b.count()) || !(await b.isVisible()) || !(await b.isEnabled())) return false; if (await act(label, async () => { await b.click(); return true; })) { N[key]++; await overlays(); return true; } return false; };
+    await tryBtn("ask a mentor", 'button[onclick^="mtAsk("]', "mentor") || await tryBtn("meet the mentor", 'button[onclick="mtMeet()"]', "meet");
+    await tryBtn("call round", 'button[onclick="wrRound()"]', "round");
+    await tryBtn("visit a colleague", 'button[onclick^="wrReach("]', "visit");
+    const a = await page.evaluate(() => { try { return standing().ally } catch (e) { return null } }); if (a != null && N.allies[N.allies.length - 1] !== a) N.allies.push(a);
+  }
+  async function ladder() {
+    const s = await state(); if (s.off < 0 || s.off === 2) return;
+    if (!(await page.evaluate(() => { try { return filingOpen() } catch (e) { return false } }))) return;
+    const rungs = await page.evaluate(() => { const nx = NEXTY(), out = []; for (const k of ["pres", "gov", "uss", "ush", "ss"]) { try { const a = avail(k, nx), lg = legal(k), v = viab(k), rd = ready(k); out.push({ k, avail: !!a.ok, legal: !!lg.ok, via: +v.s.toFixed(2), ready: !!rd.ok, missing: (rd.items || []).filter(i => !i.ok).map(i => i.t).slice(0, 3), run: G.run, yr: nx }); } catch (e) { } } return out; });
+    const L = report.milestones.ladder = report.milestones.ladder || { looked: 0, sought: [], blocked: {} }; L.looked++;
+    for (const r of rungs) if (r.avail && !(r.legal && r.ready)) { const why = !r.legal ? "not legal" : "not ready: " + r.missing.join("; "); L.blocked[r.k + ": " + why] = (L.blocked[r.k + ": " + why] || 0) + 1; }
+    const pick = rungs.find(r => r.avail && r.legal && r.ready && r.via >= 0.4); if (!pick || pick.run === pick.k) return;
+    await nav("Elections");
+    // a campaign already filed shows only its own card; "Exploring another office" opens the list (the game states what leaving the filed race costs)
+    if (await page.locator('button[onclick="cdOpen()"]').first().count() && !(await page.locator(`button[onclick="cdSel('${pick.k}')"]`).count())) await click("explore other offices", 'button[onclick="cdOpen()"]');
+    if (!(await click("select " + pick.k, `button[onclick="cdSel('${pick.k}')"]`))) { L.blocked["no card for " + pick.k] = (L.blocked["no card for " + pick.k] || 0) + 1; return; }
+    if (await click("declare for " + pick.k, `button[onclick="cdAsk('${pick.k}')"]`) && await click("file for " + pick.k, `button[onclick="cdFile('${pick.k}')"]`)) { L.sought.push({ k: pick.k, yr: pick.yr, q: s.q, via: pick.via }); await shot("04-ladder-" + pick.k + "-" + pick.yr); }
+  }
   try {
     await page.goto(url);
     await page.evaluate(cfg => { newGame(cfg); if (typeof MN !== "undefined") MN.on = 0; render(); }, CFG);
@@ -223,13 +286,19 @@ const report = { tag, cfg: CFG, controlled: controlled ? `seated in ${controlled
       await base();
       await decisions();
       await elections();
+      await network();
+      await ladder();
       await campaign();
+      await platform();
       await legislature();
+      if (i > 0 && i % 12 === 0) await reloadCheck("quarter " + (await state()).q);
       const before = await page.evaluate(() => ({ q: G.n.q, en: G.en && !G.en.seen ? G.en.yr : null }));
       await overlays();
       let advanced = await click("advance a quarter", 'button[onclick="nq(1)"]');
       // a translucent element can cover the command bar; the button itself still works through its own handler
-      if (!advanced) advanced = await act("advance a quarter (dispatch click)", async () => { const n = await page.locator('button[onclick="nq(1)"]').count(); if (!n) return false; await page.locator('button[onclick="nq(1)"]').first().dispatchEvent("click"); return true; });
+      // A dispatched click skips Playwright's actionability checks, so it works even when the control is covered or off screen for a person. It keeps the career going, but it must
+      // not hide the fault: the failure is recorded (batch 007 review; the same class as the "Advance a year" button cut off at 420 px).
+      if (!advanced) { advanced = await act("advance a quarter (dispatch click)", async () => { const n = await page.locator('button[onclick="nq(1)"]').count(); if (!n) return false; await page.locator('button[onclick="nq(1)"]').first().dispatchEvent("click"); return true; }); if (advanced) report.failures.push("advance control was not clickable by a real click at quarter " + before.q + "; a dispatched click was used (a player may be unable to advance here)"); }
       if (!advanced) {
         report.failures.push("advance control unavailable at quarter " + before.q);
         report.blocker = await page.evaluate(() => { const b = document.querySelector('button[onclick="nq(1)"]'); const r = b && b.getBoundingClientRect(); const top = r ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;

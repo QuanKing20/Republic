@@ -1,0 +1,156 @@
+{
+ "packet": "claude-qa-0168",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "1c68e2fd66ed2b3e3f687aebd4f23c066b2748fc426c2c0295ac394d0e176320",
+   "body": "e191771398ca236966c82e0379075bd66c0620a7af24036944e8c4c0135d231e",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(f, re) => re.test(String(f.actual) + \" \" + String(f.key)): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "1bdae9b183aec02c87c96beaeb2f336e456ea994e50b7f5e4ba5dd87db49e879",
+   "body": "ccb8f4c77375affbc4f491a58c5955737d6a914618d618fa43efa5f5bceb4101",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"disp.render-pure\": pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "1c11ab7cb42de773cc3b4cc426e01c17ef3a1aca0ab080a542522ce792752f1b",
+   "body": "d6f52109eec60a8d0f2ec45364d039818ab2d0be1babf920bc2befed5279ea92",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"save.roundtrip\" && /\\.G\\.(gov|prs)\\.(amb|loy|rsk|yrs)/.test(f.actual): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "e536279f5196ab493a8c0f3a2a87518060880d2df2467dcc9587b5ed2b66c76c",
+   "body": "eb2297de076e47a2b7590c55301f98f8d8eedd222c43f0c71187f5cdda927648",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"save.roundtrip\": pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "dee79cf365a631e42414ceeab166073c9d5b957cf7496e28b117664050698c24",
+   "body": "f773a8a04d588655a02b4b1abfbf7604bde5b619fd2c0c3a97e2f691a975144d",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"pos.eligible\" && /gov-terms/.test(f.key || \"\"): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "46f55fc51ea4db15b13677de3d7da683fd273842b91eefe8240dd0c86fec9010",
+   "body": "800b73345a73f81e402f5ddce1ad4efff90273988902215f8e5c607501a33aac",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"mem.entries\" && /text/.test(f.key): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "c38bdb62e49be7fc5279e44237b6b5391a40ff6092e6ff1ee7d63233ec994180",
+   "body": "39db5e212586746db4abeb8bf22b7895c6305ec326a642dcb987b42026ffd258",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"save.roundtrip\" && /dst0/.test(f.actual): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "a8d106a05780bbed8e5767919fb4ddb310fcb15e83b1656c40b849e0fcfaae69",
+   "body": "f78a3288f7b776b99b7cf1d80054b88b5105ebb615f467333a0f1eecb0ccf0c0",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => (f.check === \"pos.unique\" && /multi:S[HS]/.test(f.key)) || (f.check === \"pos.player-seat\") || (f.check === \"leg.com…: pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "3d6e748c76301e749ebc3ec1e8678334b1f856c5ece8a4164d3e2e528ba87a85",
+   "body": "17dd2da2d21c028f564f85b4ceb2fec0b9c6c27de3a65e00da6e81082a55cd18",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"ct.bench\" && /also-exec|also-legislator/.test(f.key || \"\"): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "26d25f0eb6f9a211d0d8b5feaa423643a9826fc5d6dd5a42090ec6e3553fb1b6",
+   "body": "6cd5d45cfa41ede9efad246f6300d3b114a50ba03df65c6d2aa557e5de4a2083",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"ct.cases\" && /ref-law/.test(f.key || \"\"): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "80de1d8744bb465f4229b7492c98ae643cf973c32f77a26f995249e6e7422a3f",
+   "body": "770a9bcb56033de63781e4fe42f44ed16f4e4dfb73d494fbc1633287a78fa818",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"disp.stale\": pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "0d68e89c4532b55ca740a7b825ea50aa59b5c567a30755e1c79907200a045326",
+   "body": "d0b6ca0e8548656f897ee561ee6175c3a40f0f738081202b00160fb9d70ddd61",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"elec.night\" && /share|state-sh/.test(f.key + f.actual): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "7c33f545e09f324d1d4dbfd1a402d723a41b528fbc2015132d9e527a176aed66",
+   "body": "50148e45b4561ef9da7c01803b7e43d395e4dc5a152210eb8c0299562030710d",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"leg.duplicate-bills\": pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "1887dabef56696d55b2d5b6e280532e00fa75b56ba318c858182a7ad44f977c6",
+   "body": "e95a0e5d3e2e016eb683e3ae46fc1d898cc75f67c3dd5617c4cba50178f8e78d",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => f.check === \"gui.focus-ring\": pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  },
+  {
+   "key": "27910cc4cb5f5b8173f06a75bf0bdc5bc21ddb73f81fed17cc63fcaf937f2206",
+   "body": "1fa1123cd2a3bf8a1cf29d61c46f2746fe021b677d87e99883757d4f0c6303c9",
+   "contextBlobs": [
+    "b35d2d2286327548b14cf7a8ab64b9f61e4a21da",
+    "c7c902d8d37752b4f674bf8f45c8610113a936ab"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "f => /^gui\\.(dialog|dialog-focus|no-name)$/.test(f.check): pure predicate over a finding (check id and key/actual text) used to group findings by root cause; no side effects. It has zero calls in the V8 coverage of the 892-test npm test run: root grouping only runs when the corresponding finding exists, and a healthy tree produces none. Regexes read in full; each names an id that exists in the diagnostic registry."
+  }
+ ]
+}

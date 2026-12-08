@@ -63,16 +63,37 @@ test("ineffective repeats are flagged after two unchanged tries and cleared by a
   assert.match(A.render(a), /Raise money \[skip: no effect\]/); h.record("fund", "s1", "s2"); assert.equal(h.stale("fund"), false);
 });
 
-test("agreement with the game: across real careers the advisor never approves a declaration the game itself refuses", () => {
-  let checked = 0, approved = 0, closedSeen = 0;
-  for (const [st, pt, sd] of [["OH", "D", 1], ["TX", "R", 2], ["PA", "D", 3]]) {
-    const b = career(st, pt, sd, 6);
-    for (let q = 0; q < 14; q++) { b.tick(); b.tick(); const a = A.adviseWith(e => b.g.run(e));
-      for (const k of A.OFFICES) { const v = A.vet(a, { kind: "declare", k }), game = b.g.run(`(()=>{try{return !!(avail(${j(k)},NEXTY()).ok&&legal(${j(k)}).ok&&!eligP(${j(k)})&&filingOpen())}catch(e){return false}})()`); checked++;
-        if (v.ok) { approved++; assert.equal(game, true, `${st}${pt}${sd} q${a.q}: advisor approved ${k} but the game refuses it`); }
-        if (a.offices.find(x => x.k === k).state === "closed") { closedSeen++; assert.equal(game, false, `${k} reported closed while the game allows it`); } } }
+/** what the game itself allows right now (candidacy.js and career.js setRun): the advisor is checked against this, never against its own readout */
+const gameAllows = (b, k) => b.g.run(`(()=>{try{return !!(avail(__qaData.k,NEXTY()).ok&&legal(__qaData.k).ok&&!eligP(__qaData.k)&&filingOpen())}catch(e){return false}})()`, { k });
+
+test("agreement with the game, approvals: across guided citizen careers the advisor never approves a declaration the game refuses, and it does approve some", () => {
+  const { AdvisorAgent } = require("../tools/qa/lab/advisor-agent.js"); let checked = 0, approved = 0; const bad = [];
+  for (const [st, pt, sd] of [["OH", "R", 314], ["TX", "R", 2], ["PA", "D", 3]]) {
+    const b = new Bot({ st, pt, sd, start: "citizen", se: "comp" }, { label: "advisor-citizen" }), ag = new AdvisorAgent(b);
+    for (let q = 0; q < 40; q++) { const a = A.adviseWith(e => b.g.run(e));
+      for (const k of A.OFFICES) { const v = A.vet(a, { kind: "declare", k }); checked++; if (v.ok) { approved++; if (!gameAllows(b, k)) bad.push(`${st}${pt}${sd} q${a.q} ${k}`); } }
+      ag.quarter(q); b.tick(); }
   }
-  assert.ok(checked >= 6 * 14 * 3); assert.ok(closedSeen > 0 || approved >= 0, "measured");
+  assert.deepEqual(bad, [], "approved but refused by the game"); assert.equal(checked, 3 * 40 * 6);
+  assert.ok(approved >= 3, "the check is not vacuous: the advisor approved " + approved + " declarations (measured 7)");
+});
+
+test("agreement with the game, closed offices: a 22-year-old's closed offices are refused by the game, and the advisor does report some", () => {
+  const b = new Bot({ st: "OH", pt: "D", sd: 5, start: "office", se: "comp", age: 22 }, { label: "advisor-young" }); for (let i = 0; i < 4; i++) b.tick();
+  let closed = 0; const bad = [];
+  for (let q = 0; q < 10; q++) { b.tick(); const a = A.adviseWith(e => b.g.run(e));
+    for (const k of A.OFFICES) if (a.offices.find(x => x.k === k).state === "closed") { closed++; if (gameAllows(b, k)) bad.push(`q${a.q} ${k}`); } }
+  assert.deepEqual(bad, [], "reported closed while the game allows it"); assert.ok(closed >= 20, "the check is not vacuous: " + closed + " closed offices seen (measured 44)");
+});
+
+test("vet refuses a new race after this year's filing deadline, as the game does; a sitting member's own seat is exempt (found by the batch 027 read of qa-advisor.test.js)", () => {
+  const rungs = { seat: rung(), ss: rung(), ush: rung(), uss: rung(), gov: rung(), pres: rung() };
+  const late = A.advise(raw({ off: 0, fo: false, rungs })), v = A.vet(late, { kind: "declare", k: "ush" });
+  assert.equal(v.ok, false); assert.match(v.why, /filing deadline for this year's election has passed/); assert.equal(v.instead, "advance");
+  assert.equal(A.vet(A.advise(raw({ off: 0, fo: true, rungs })), { kind: "declare", k: "ush" }).ok, true, "open window: approved");
+  assert.equal(A.vet(late, { kind: "declare", k: "seat" }).ok, false, "holding the seat: held, not declarable");
+  const cit = A.advise(raw({ off: -1, cit: true, fo: false, rungs: { seat: rung({ v: 0.5 }) } })); assert.equal(A.vet(cit, { kind: "declare", k: "seat" }).ok, false, "a citizen cannot declare after the deadline either");
+  const citOpen = A.advise(raw({ off: -1, cit: true, fo: true, rungs: { seat: rung({ v: 0.5 }) } })); assert.equal(A.vet(citOpen, { kind: "declare", k: "seat" }).ok, true);
 });
 
 test("render stays short enough for a vision prompt and mentions closed offices and the route", () => {
@@ -129,4 +150,16 @@ test("recommendations map onto the controls a browser observer lists, skipping c
   const a = A.advise(o), ctl = [{ id: 1, tag: "button", name: "Pledge to act on roads" }, { id: 2, tag: "button", name: "Help with the case" }, { id: 3, tag: "button", name: "Raise money" }, { id: 4, tag: "button", name: "Advance a quarter", obstructed: true }, { id: 5, tag: "input", name: "Raise money" }];
   const s = A.suggestControls(a, ctl); assert.deepEqual(s.map(x => x.id).slice(0, 2), [2, 3], JSON.stringify(s)); assert.equal(s[0].kind, "answer"); assert.ok(!s.some(x => x.id === 1 || x.id === 4 || x.id === 5), "never the binding pledge, a covered control or a non-button");
   const h = new A.History(1); h.record("fund", "a", "a"); assert.ok(!A.suggestControls(A.advise(o, { history: h }), ctl).some(x => x.kind === "fund"), "a stale action is not suggested");
+});
+
+test("quarter counts in the prompt use the singular for one quarter (found by the batch 006 read of advisor.js)", () => {
+  const A = require("../tools/qa/lab/advisor.js");
+  const raw = { q: 3, off: 0, cap: 3, cash: 12, yr: 2028, nx: 2030, fo: false, cit: false, run: "none", camp: null, live: 0, rungs: {}, inbox: [] };
+  for (const k of A.OFFICES) raw.rungs[k] = { ok: false, why: "", legal: true, bar: "", items: [], rd: [], vi: [], elig: "", v: 0.5 };
+  raw.rungs.ush = { ok: true, why: "", legal: true, bar: "", items: [], rd: [], vi: [], elig: "", v: 0.7 };
+  const text = A.render(A.advise(raw));
+  assert.match(text, /closed \(about 1 quarter; next election 2030\)/);
+  assert.doesNotMatch(text, /\b1 quarters\b/);
+  raw.q = 0; const t4 = A.render(A.advise(raw));
+  assert.match(t4, /closed \(about 4 quarters; next election/, "plural stays plural");
 });

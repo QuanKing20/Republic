@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0017",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "e4b17e42533b9f8c3007ce87f41189a48ee613e4fbe01178766451a455abc9ab",
+   "body": "69ac80277b1eab0a14859bad32eb398bbecc46084464c81ea01b9dc9e31dbb42",
+   "contextBlobs": [
+    "5f3cca67870b2ec7ca067c57a976506565eada69",
+    "19f87ff160bbf54e8ffe736cc28adce6733ca2d3"
+   ],
+   "disposition": "improvement",
+   "evidence": "`file` in tests/congress.test.js is declared but the file has no call site `file(` (0 matches), so it can never run: (g, t, ch) => { draft(g, t, ch); g.run(\"intro()\"); return g.run(\"G.bills[G.bills.length-1]\"); }. Dead test helper; removing it changes no test.",
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
+  }
+ ]
+}

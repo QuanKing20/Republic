@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0062",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "029",
+ "decisions": [
+  {
+   "key": "45f48b8a0338d543be898c60d380599fc030c17927c5ca74e023543b32f96f9e",
+   "body": "a56ddc5fb8a295ca6167dd54b39040f0209cfc4b0751c8f8667a74d44104a506",
+   "contextBlobs": [
+    "67b34ded656020b1de212db21960830212d46f8e"
+   ],
+   "disposition": "improvement",
+   "severity": "high",
+   "status": "fixed",
+   "evidence": "() => { const mk = friends => { const g = fresh(44); g.run(\"lbills=fun… - the chair-race test could not fail: an early return before the first assertion in every run (found by the assertion census: 0 assertions executed). Rebuilt as described in the batch header; the unreachable assertions ran for the first time and passed once the story was presented, so the game was right and the test was dead.",
+   "nextAction": "None: repaired in this branch."
+  }
+ ]
+}

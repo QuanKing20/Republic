@@ -1,0 +1,31 @@
+{
+ "packet": "claude-qa-0027",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "030",
+ "decisions": [
+  {
+   "key": "694f1fb0c2b93216893a68d9ce29b8dc29554c4d81746489536bf098d0390aa6",
+   "body": "e1d001f4303bf38c1840c6ce1655fa8325d32891b4465bbf41d1e18d4719603b",
+   "contextBlobs": [
+    "e6d4a535352cce402716e7c602d2e6dd228a5f41"
+   ],
+   "disposition": "improvement",
+   "severity": "medium",
+   "status": "fixed",
+   "evidence": "() => { const a = newGame(\"TX\", \"R\", 5), b = newGame(\"TX\", \"R\", 5); fo… - compared one state out of fifty-plus after 20 quarters, so nondeterminism in people, other states or the federal ledger passed. Compares the whole world, checks the quarters ran, and has a different-seed control.",
+   "nextAction": "None: repaired in this branch."
+  },
+  {
+   "key": "9fce56b3e63ebc00c9929c710e28e06f41c9ee58450ee2c7fdab885cc20e59d2",
+   "body": "99179a5e68ac4f79d39ce3ec3c4b3282253230b4972dd4c22a3519482d303bb1",
+   "contextBlobs": [
+    "e6d4a535352cce402716e7c602d2e6dd228a5f41"
+   ],
+   "disposition": "improvement",
+   "severity": "medium",
+   "status": "fixed",
+   "evidence": "() => { const g = newGame(); g.run(\"tick(1);sv('1',1)\"); const q = g.r… - asserted only the quarter counter after load; a load that dropped or altered the states or the player passed. Compares states, player and federal ledger.",
+   "nextAction": "None: repaired in this branch."
+  }
+ ]
+}

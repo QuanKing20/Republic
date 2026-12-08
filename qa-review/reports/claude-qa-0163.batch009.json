@@ -1,0 +1,414 @@
+{
+ "packet": "claude-qa-0163",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "009",
+ "decisions": [
+  {
+   "key": "937b8a115d58b3ba4ae3b237b1fa64fda2cdabe424d541b52921e3c3500a243e",
+   "body": "c7c2048f652583b59de8b42a0be8a1588beb5b6ffd1684f5e3f0aadd567d2271",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c => c === \"USH\" || c === \"USS\" - predicate: the chamber is a U.S. chamber."
+  },
+  {
+   "key": "79af37d98a0f0dcb09e5d7e5df3de3a90ebc9277399e1364382769947d543078",
+   "body": "f7447d5f2d6dba29270afffe1604a1a5b90239419d43a172a4f9879ce2a7427c",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const all = [...P.G.bills.map(b => [b, \"live\"]), ...P.G.done.… - check leg.bill-state: every bill, live or archived, has a known stage, a real chamber, the right shelf (live bills are not law or dead; archived ones are), a sponsor who resolves, a committee that exists with a chair who resolves, a passage in its originating chamber when it became law, provisions, a level of S or F, and an id used once. Fires in tests/qa-diag.test.js on: a bill in stage 'frozen'; a sponsor who vanished; a committee chair who does not exist."
+  },
+  {
+   "key": "557834a612a094661a11e160bb175a7a867968c8b01095904da5e8b6c3977f7f",
+   "body": "928688e34a2525037bb60543408921972e27d7c8520394d312b345a7d002a559",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => [b, \"live\"] - tags a bill with the shelf it was found on (inside leg.bill-state)."
+  },
+  {
+   "key": "8d6bf261ca6bb878d9b523c5155db0d83627cc1ace13aa86a1240eada8e4de76",
+   "body": "523b9755e0dd403ae32465fcd4f0c65768b3587933f41c4691e36d7607039689",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => [b, \"done\"] - tags a bill with the shelf it was found on (inside leg.bill-state)."
+  },
+  {
+   "key": "2bdb483bb910188a08420c329fae4fd6912e547d728f9e725f4b43603c7a3aa2",
+   "body": "b48e9ffac5588e0b4bae989b5f75f6a3624f56dc05881654d1484def83f42516",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "k => [k, q[k]] - key/value pair of one provision field (inside leg.duplicate-bills)."
+  },
+  {
+   "key": "520f834fef56b4ba785330b7caf4629640b0fa5b0766ca50b7eb977148c2e36d",
+   "body": "0d976df7ca1f619ee152bbbbfcdfe26b6c7dd8662e4d92535fe0aba7d43927d8",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => JSON.stringify(((b.ver && b.ver[b.ch]) || b.p || []).map(p => { c… - the provision signature of a bill: the live version in its chamber (committees amend it) or the filed text, bookkeeping fields (o, id) removed, keys and provisions sorted, so equal signatures mean equal effects. (inside leg.duplicate-bills)"
+  },
+  {
+   "key": "5462d02bafec3f0d868a746f1d036449fe99c30cd2b2bf1103393d711cb776eb",
+   "body": "71ed59302e457d6b89a2d3c860fab09cb4c6c151d0d028566eef25e9cfb02fd8",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => { const q = { ...p }; delete q.o; delete q.id; return JSON.string… - normalises one provision: a copy without bookkeeping fields, as a sorted key list (inside leg.duplicate-bills)."
+  },
+  {
+   "key": "1fdcede21c180ede5f927cd296ebcd4466415146a265d515cb5fc6b6fe20ba0c",
+   "body": "16856e63809e6d2b71571543a9ec41b927d69ade667402e9f5024f0fc1b4f552",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const seen = new Map(); for (const b of P.G.bills) { if (b.st… - check leg.duplicate-bills: two live bills in one chamber whose provisions are identical once bookkeeping fields (o, id) are removed and the text a chamber now carries (committee amendments) is used. Fires in tests/qa-diag.test.js on: an injected duplicate; quiet on the unmodified game (BL-004)."
+  },
+  {
+   "key": "4f1b3d4b9e3379e8d0db74d0d85004157c683592f6e40f33a5e579567087a1f1",
+   "body": "22ab82d5e5a3c77b73d7e74e88d64ed5cfa82f9dc6a47cd2c4e485aad632acc3",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const acc = P.G.me.acc || [], laws = P.G.done.filter(b => b.s… - check leg.credit: the player's record matches the enacted laws: every own bill is credited, no executive-requested bill is credited as an own achievement, a phantom entry is reported at low severity, nothing is credited twice in a quarter. Fires in tests/qa-diag.test.js on: an own bill missing from the record; a requested law counted as own."
+  },
+  {
+   "key": "e657dbd5028d53b34927eb5b55ca1a5a3ebcb10fc9a4ef8bfcde72e1108625fd",
+   "body": "ea48bfbc09061bac8ac8e3e5d05a28d233972ac09c7cb9b26e5d04c4167325ec",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.st === \"law\" - selector over bills or the player's record by state, request flag or title (inside leg.credit)."
+  },
+  {
+   "key": "2611d1267c8ac41b3eb18dcd742b0e76c19296d433ed9070930693d471bb61ba",
+   "body": "a1902ce271fecffc7adffce7d1c8c4e08911e6165f6128cf00023e5278b4e30c",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.req - selector over bills or the player's record by state, request flag or title (inside leg.credit)."
+  },
+  {
+   "key": "92c7d2dedf1204f87d79cf29db11bcebab4dad1d2bb41243a2c4bcc232c6519f",
+   "body": "44614942e21d1c8f997022ab8962437b3bdcfa944c7688f409e26518cac21620",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.sp && b.sp.id === 0 && !b.req - selector over bills or the player's record by state, request flag or title (inside leg.credit)."
+  },
+  {
+   "key": "60a5e920de3f08b9feb2ed9c0531eed675d2fbcc2cb16e6f9c6d743ae3182a91",
+   "body": "c092a91d4d2030161154ef287ec4da1d6c3e67b7b5d0eef4f29bc6e409d9bd2b",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => a.t === b.t - selector over bills or the player's record by state, request flag or title (inside leg.credit)."
+  },
+  {
+   "key": "bab99f4eb94f0f3b48eb7fc1f8abccb217f4c1ca0da1fdf9e66f9f96e4fd835c",
+   "body": "3dd6e5a8a8024df3e1ce9a3aca67b93f110053f844559f6b648d38c9e6371071",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.t - selector over bills or the player's record by state, request flag or title (inside leg.credit)."
+  },
+  {
+   "key": "fe0dfbbc71a86d48632c1ce80e7ff4c6c026e5f6898388111813e38ae97c6a01",
+   "body": "4401d77d862008939c14f773b723871eac1e05d3d39937b0a074c25e2488e494",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "improvement",
+   "evidence": "(P, R) { const re = /(shared the stage at the opening|opened your proj… - The exemption `(P.G.me.held ? 99 : 0)` switches the check off for every career that has ever held a seat. check mem.premature: no more 'opening' memories exist across all people than projects the player opened (out-of-office record); anyone who has held office is exempt (+99). OPEN: that exemption means the check cannot fire for a career that ever held a seat. Fires in tests/qa-diag.test.js on: an opening remembered when no project opened.",
+   "nextAction": "Replace the +99 exemption for anyone who has held office with the real count of projects opened in office (the projects module keeps one), so the check can fire in a career that held a seat.",
+   "status": "open",
+   "severity": "medium"
+  },
+  {
+   "key": "5590d5715fef2e41ef90baacc1da67ea5f91c86a6626a22585bae61543005b7d",
+   "body": "6c61919a5b3fc0af662f7d304dc480abc3a1c10df080942fa9b8ade91b1783d7",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "improvement",
+   "evidence": "(P, R) { const all = [...P.G.bills, ...P.G.done], PASSP = { NM: 1, WI:… - A duplicated constant would drift from src/data.js and report false 'passed without votes' findings for a new PASSP state. check leg.rollcall: roll-call counts are non-negative integers and fit the chamber; a recorded passage satisfies the chamber's rule (federal quorum and Yeas over Nays, the Senate tie going to the Vice President; state majority of members elected, or of members present in the PASSP states); vote codes are 0..3. Fires in tests/qa-diag.test.js on: a passed bill whose recorded vote lost; a vote code of 7; (batch 009) a PASSP state.",
+   "nextAction": "None: repaired in this branch. The check kept its own copy of the PASSP table ({NM, WI}); it now asks the game for it, so a state added to src/data.js is judged by the right rule. tests/qa-diag.test.js pins both outcomes and fails without the repair.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "524efe162dd3802bd1ba30a53af74590864f96370033e58a4aa3dc5a51ab51df",
+   "body": "e2d9652ad09b90a6f7dde3f4e1ad3a07c29058dbd82cbc85d454996d394959d4",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => r.ch === ch && (r.kind === \"passage\") - the passage roll calls of one chamber; the last one is judged (inside leg.rollcall)."
+  },
+  {
+   "key": "22177471736de13ae067675a6240ac4d48811840f45af1b5c9a45c854c857a12",
+   "body": "ccd65678b34c026e1fb0732fee9f0846e8bc8b68c7be9d3292e5e3eef46dee64",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P.G.cm - applicability guard of leg.committees: the check runs only when the state or live game it reads exists."
+  },
+  {
+   "key": "e203eea4870eb1b1863e5e5170d9f643ef840d8a2d515b6a1a47f74c6d0be47c",
+   "body": "32a71e48604b0a19554db42e6ee50d1cee7a6893457b70462a1f4f4a42d208b2",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { for (const ch of P.CHALL) { const M = P.members(ch), ids = ne… - check leg.committees: every committee's chair is in the chamber and on the committee; members are in the chamber and listed once. Fires in tests/qa-diag.test.js on: a committee chair outside the chamber."
+  },
+  {
+   "key": "a1b11a16255dea3153fd70cd4fe9d614a51c0d27ce5ab21af37e2b5e28cdf834",
+   "body": "127ef9f5763c50669415539097e5bd6e8c53a20bc47ead30187eca69acb124cf",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m.id - selector or formatter over members and their party counts (inside leg.committees)."
+  },
+  {
+   "key": "1f14bbda4053d7d97b7bf3f50608fe29c4683b930a8561a257fccaf6d6e2de24",
+   "body": "bd97b2a7ab9bf7b0f8f4021762276368d73c00a1f84ea78dd8cc531062af325f",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const seen = new Set(), people = []; for (const ch of P.CHALL… - check mem.entries: each person's stored relationship is finite and within -100..100, memory lists stay at or under 120, each memory has an integer quarter not after now, a finite bounded weight, a kind and text. Fires in tests/qa-diag.test.js on: NaN weight; a future memory; no text; a relationship of 500."
+  },
+  {
+   "key": "840adf65c8abc6a6c47da4d7ce8f0d96c6cb0ad322b768faf871d0c5c32f7ed7",
+   "body": "f55c8b1b5b9abba898a2c46c81e77f4af1013c15bc9fb225a3fa6c98f49918d7",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { let off = 0, n = 0; for (const m of P.members(\"USH\").slice(0,… - check mem.rel-stale: the stored relationship of up to 200 House members with memories is within 3 of relOf over those memories. Fires in tests/qa-diag.test.js on: 60 members given a memory and a wrong stored value."
+  },
+  {
+   "key": "fa4b30baa00d8cd371339c67b58f404a538c9bf3cc313df3934fd7ad08dd193e",
+   "body": "85f9cf9682dd020889f3c929378a32221afa90d892a2c45ef4f278c931e80439",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const ids = new Set(); for (const b of [...P.G.bills, ...P.G.… - check ref.inbox: every open inbox item has actions, a title, a due date not more than a quarter past, references that resolve (member; bill, story items excepted), and no placeholder text. Fires in tests/qa-diag.test.js on: no actions; a missing member; text saying NaN."
+  },
+  {
+   "key": "206c5dec43ffa0dd401e1f28f26bb526fcf71a4ee665421f9087e3a899e50dbe",
+   "body": "f93fa65046194a545f154537e87ecc1333d5bef8fadaa82bbaa4a56565fef89f",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const sx = new Set(); const pr = P.G.sx && P.G.sx.pr; if (pr)… - check ref.people: ids in caucuses (leader, members), members' friends, justices and order signers resolve through who() or the story-person table. Fires in tests/qa-diag.test.js on: a caucus member who does not exist."
+  },
+  {
+   "key": "453d511ba42be25f1b2fee26cbf1473cf3517c12bc0a6ea0a77b0754874c2534",
+   "body": "14e4e7122f1876659192ba4ed2ee9fe4da4d90a713e90e17955d20f0b8789d7b",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "p => p && p.id === id - selector or formatter over members and their party counts (inside ref.people)."
+  },
+  {
+   "key": "c8476c4bab61eaa92204145fc4074f2a6bce49bb9960b66780fc4e347f4596ca",
+   "body": "935c19b6fb712a36eda096663b46aa9b739288096bf3caa71c02d05f5d999e4d",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "id => id === 0 || !!P.who(id) || sx.has(id) || (P.G.sx && P.G.sx.pr &&… - an id resolves when it is the player (0), a member or governor, a story person (the sx.pr table in either shape) or a story cast entry. (inside ref.people)"
+  },
+  {
+   "key": "0f222ed05fe8c9bbf708876304383d348d1ead96b403c04f45f2f8ad767b45f4",
+   "body": "c9878173b2f4dde7e9ebe4866a3a0f5bc7b1a4ebcba95e653406d9bd9a4c8fe8",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P._g - applicability guard shared by several interface checks (first use: disp.header): the check runs only when the state or live game it reads exists."
+  },
+  {
+   "key": "eaa29a951b735cb7c798c6c31f3770cae9e8106c8d16cee64f924dfc35e217a3",
+   "body": "cef48e54b08d71819fbb6d256ffd7b95047c6288d1ced993f028dbde2753df2c",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447"
+   ],
+   "disposition": "improvement",
+   "evidence": "(P, R) { const g = P._g, h = g.run(`(()=>{const a=$(\"app\"),b=$(\"bar\");… - Coverage gap closed: three of four metrics had no failing test. check disp.header: the dossier (top bar) shows the player's real name recognition or approval, schedule slots, office budget, staff and campaign funds; the bottom bar shows the right quarter; no placeholder text on the screen. Fires in tests/qa-diag.test.js on: wrong funds (before batch 009); (batch 009) wrong slots, budget and staff.",
+   "nextAction": "None: tests/qa-diag.test.js now damages the slots, budget and staff metrics one at a time and requires each to be reported under its own key (before, only funds was exercised).",
+   "status": "fixed",
+   "severity": "low"
+  },
+  {
+   "key": "8f6567cdbdc856e3a92b183796dd721c22d41a11ebb6511cb5d350ed3c777ff6",
+   "body": "623fbc7f9296f4aa2561ff24fcfb78c7ac0073b49a4cafd76f20a77098d9575e",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => s.replace(/<[^>]+>/g, \" \").replace(/&amp;/g, \"&\").replace(/\\s+/g,… - strips tags and the common entities to compare the screen's words; read-only. (inside disp.header)"
+  },
+  {
+   "key": "03abef101b2e8220b6d1cf9114596f44e18be5a132a5ceabc78cf59fec55ff8d",
+   "body": "aabb20c4dd0c77817ef25c9d865dd9500881340e7cca2193699b5ccb930a1638",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "P => P._g && P._g.run(\"typeof TABS!='undefined'\") - applicability guard of disp.render-pure: the check runs only when the state or live game it reads exists."
+  },
+  {
+   "key": "548e9c1ba0d3ce949dfbdffd71466c3d721194124308bf8b92a5d995e5cf2c14",
+   "body": "2388dbb108ff796d9e896ee278ce98d78c28e78ed5e94b64995065217408f247",
+   "contextBlobs": [
+    "c4aea08746d4bfb105c0f49ed0b046aa60cd6447",
+    "13681e868ff9ee876c3cdb67947a24ce7e077f45",
+    "1bc6eac3a592661d408e380fbd126c324ded905c",
+    "67dd8733b66af52daee747bc7ce000ea30967712",
+    "fa55560a49c7f96cbd218312e72f4a6e1ba8c244"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(P, R) { const g = P._g, before = g.run(\"JSON.stringify(G)\"), r0 = g.r… - check disp.render-pure: rendering every tab changes neither the saved state nor the random stream (the CLAUDE.md rule). Fires in tests/qa-diag.test.js on: a render that mutates G (key mutate:Office)."
+  }
+ ]
+}

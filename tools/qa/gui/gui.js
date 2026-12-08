@@ -17,6 +17,11 @@ const PAGE_AUDIT = `(() => {
   const txt = e => (e.innerText || e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 60);
   const detail = e => { try { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return { html: e.outerHTML.replace(/\\s+/g, " ").slice(0, 170), box: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], ariaHidden: !!e.closest("[aria-hidden=true]"), inert: !!e.closest("[inert]"), dataT: e.getAttribute("data-t") || "", title: e.getAttribute("title") || "", tab: e.tabIndex, outside: r.right <= 0 || r.bottom <= 0 || r.left >= W, display: cs.display, hasSvg: !!e.querySelector("svg"), inDrawer: !!e.closest(".drawer,.scrim,dialog") } } catch (x) { return null } };
   const add = (check, e, msg, sev) => out.push({ check, sel: sel(e), text: txt(e), msg, sev: sev || "medium", detail: detail(e) });
+  // Playwright actionability: a control below the fold of a pane that scrolls is reached by scrolling the pane (scrollIntoViewIfNeeded), so it is not clipped. True when a scrollable
+  // ancestor between the control and the clipping ancestor p holds the control inside its scrollable area and itself shows (mostly) inside p.
+  const scrollReach = (e, r, p, pr, axis) => { for (let a = e.parentElement; a && a !== p; a = a.parentElement) { const st = getComputedStyle(a); if (!/(auto|scroll)/.test(axis === "y" ? st.overflowY : st.overflowX)) continue; const ar = a.getBoundingClientRect();
+    if (axis === "y") { if (a.scrollHeight <= a.clientHeight + 1) continue; const top = r.top - ar.top + a.scrollTop; if (top >= -1 && top + r.height <= a.scrollHeight + 1 && (Math.min(ar.bottom, pr.bottom) - Math.max(ar.top, pr.top)) >= 0.9 * ar.height) return true }
+    else { if (a.scrollWidth <= a.clientWidth + 1) continue; const left = r.left - ar.left + a.scrollLeft; if (left >= -1 && left + r.width <= a.scrollWidth + 1 && (Math.min(ar.right, pr.right) - Math.max(ar.left, pr.left)) >= 0.9 * ar.width) return true } } return false };
   const inScroller = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/(auto|scroll|hidden|clip)/.test(s.overflowX)) return true } return false };
   // 1. broken images
   document.querySelectorAll("img").forEach(i => { if (vis(i) && i.complete && i.naturalWidth === 0) add("gui.image", i, "image failed to load: " + (i.getAttribute("src") || "").slice(0, 80), "high") });
@@ -36,7 +41,7 @@ const PAGE_AUDIT = `(() => {
       const inW = Math.min(r.right, W) - Math.max(r.left, 0), fracW = inW / r.width;
       if (fracW < 0.98 && (fx || !inScroller(e)) && !(r.left >= W || r.right <= 0 && !fx)) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is cut off by the window edge: " + Math.round(fracW * 100) + "% of its width is inside a " + W + " px window (box " + Math.round(r.left) + " to " + Math.round(r.right) + ")" + (fx ? " and it sits in a " + (getComputedStyle(fx).position) + " bar (" + sel(fx) + "), which cannot be scrolled sideways" : ""), fx ? "high" : "medium"); return }
       // (b) clipped by an ancestor that hides its overflow
-      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (!/(hidden|clip)/.test(ps.overflowX + ps.overflowY)) continue; const pr = p.getBoundingClientRect(), ix = Math.min(r.right, pr.right) - Math.max(r.left, pr.left), iy = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top); const hx = /(hidden|clip)/.test(ps.overflowX), hy = /(hidden|clip)/.test(ps.overflowY); /* an axis that scrolls (auto or scroll) is reached by scrolling it */ if (pr.width > 1 && pr.height > 1 && ((hx && ix / r.width < 0.9) || (hy && iy / r.height < 0.9)) && ix > -1) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is clipped by " + sel(p) + " (" + Math.round(Math.max(0, ix) / r.width * 100) + "% across, " + Math.round(Math.max(0, iy) / r.height * 100) + "% down visible)", "medium"); return } }
+      for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p); if (!/(hidden|clip)/.test(ps.overflowX + ps.overflowY)) continue; const pr = p.getBoundingClientRect(), ix = Math.min(r.right, pr.right) - Math.max(r.left, pr.left), iy = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top); const hx = /(hidden|clip)/.test(ps.overflowX), hy = /(hidden|clip)/.test(ps.overflowY); /* an axis that scrolls (auto or scroll) is reached by scrolling it */ if (pr.width > 1 && pr.height > 1 && ((hx && ix / r.width < 0.9 && !scrollReach(e, r, p, pr, "x")) || (hy && iy / r.height < 0.9 && !scrollReach(e, r, p, pr, "y"))) && ix > -1) { seen.add(e); add("gui.unreachable", e, "\\"" + label(e) + "\\" is clipped by " + sel(p) + " (" + Math.round(Math.max(0, ix) / r.width * 100) + "% across, " + Math.round(Math.max(0, iy) / r.height * 100) + "% down visible)", "medium"); return } }
       // (c) covered: the element on top at five points inside the control is something else (a fixed bar over content, an overlay left open)
       if (r.top < H && r.bottom > 0 && r.left < W && r.right > 0) { const px = [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]].map(([a, b]) => [r.left + r.width * a, r.top + r.height * b]).filter(([x, y]) => x >= 0 && y >= 0 && x < W && y < H);
         // only the part of the control that a person can see right now is judged: inside every scrolling container it sits in (a menu that scrolls is reached by scrolling it)
@@ -84,7 +89,8 @@ const STATE_AUDIT = `(() => { const o = []; if (typeof G === "undefined" || !G |
 const FIXTURE = `<!doctype html><html lang="en"><head><title>fixture</title><style>body{margin:0;font:14px sans-serif}
 #bar{position:fixed;left:0;right:0;bottom:0;height:44px;background:#222;display:flex;gap:8px;padding:4px;box-sizing:border-box;width:100%}#bar button{flex:none;min-width:110px;height:36px}
 .under{height:1200px}#ok{margin:20px}#over{position:fixed;left:10px;top:60px;width:200px;height:60px;background:#c00;z-index:5}#hidden{position:absolute;left:10px;top:70px}
-#clip{width:80px;height:30px;overflow:hidden}#clip button{margin-left:60px;width:90px}</style></head><body><main id="app"><button id="ok">Reachable control</button><div id="clip"><button>Clipped control</button></div><button id="hidden">Covered control</button><div id="over"></div><div class="under">
+#clip{width:80px;height:30px;overflow:hidden}#clip button{margin-left:60px;width:90px}
+#pane{width:300px;height:80px;overflow:hidden}#pane2{height:80px;overflow:auto}#pane2 i{display:block;height:200px}</style></head><body><main id="app"><button id="ok">Reachable control</button><div id="clip"><button>Clipped control</button></div><div id="pane"><div id="pane2"><i></i><button>Scrolled pane control</button></div></div><button id="hidden">Covered control</button><div id="over"></div><div class="under">
 <button id="deep" style="margin-top:700px">Reachable after scrolling</button></div></main><div id="bar"><button>One</button><button>Two</button><button>Three</button><button id="adv">Advance a year</button></div></body></html>`;
 // Force layout-visible lazy images to load in the test browser; preserve a failure even if onerror replaces the image.
 // Bound the wait once per batch, not once per image. Restore loading on surviving nodes.
@@ -114,8 +120,21 @@ async function auditSelfTest(browser) {
   try {
     await page.setContent(FIXTURE); const got = await page.evaluate(PAGE_AUDIT), un = got.filter(d => d.check === "gui.unreachable").map(d => d.text + " :: " + d.msg);
     const need = [["Advance a year", /cut off by the window edge/], ["Covered control", /covered/], ["Clipped control", /clipped by/]], miss = need.filter(([t, re]) => !un.some(u => u.startsWith(t) && re.test(u)));
-    const noisy = un.filter(u => /^(Reachable control|Reachable after scrolling)/.test(u));
+    // the actionability probe agrees with the audit: it must flag the control only a script could scroll to, and pass the one a person can scroll to
+    const seenAct = []; await actionable(page, "fixture", 420, async (pg, check, d) => { seenAct.push(d.text); });
+    if (!seenAct.includes("Clipped control") || seenAct.includes("Scrolled pane control") || seenAct.includes("Reachable after scrolling")) throw new Error("the graphical audit self-test failed: the actionability probe reported [" + (seenAct.join(", ") || "nothing") + "] (expected the clipped control, not the scrollable ones)");
+    const noisy = un.filter(u => /^(Reachable control|Reachable after scrolling|Scrolled pane control)/.test(u));
     if (miss.length || noisy.length) throw new Error("the graphical audit self-test failed: " + (miss.length ? "missed " + miss.map(m => m[0]).join(", ") : "") + (noisy.length ? " flagged reachable controls: " + noisy.join(" | ") : "") + " (found: " + (un.join(" | ") || "nothing") + ")");
+    // controls inside a closed disclosure are not probed: Playwright waits for them to become visible, and so does a person
+    await page.setContent('<!doctype html><html lang="en"><body style="margin:0"><main id="app"><details><summary>Closed section</summary><button>Inside closed section</button></details><details open><summary>Open section</summary><button>Inside open section</button></details></main></body></html>');
+    const dseen = [], probed = await actionable(page, "fixture", 420, async (pg, check, d) => { dseen.push(d.text); });
+    if (dseen.length) throw new Error("the graphical audit self-test failed: the actionability probe reported reachable controls in disclosures: " + dseen.join(", "));
+    if (probed !== 1) throw new Error("the graphical audit self-test failed: the probe should cover the open section's button only and skip the closed section's button (probed " + probed + ")");
+    // the pointer helper reaches a sticky chip on a scrolled page without scrolling it (a scroll would hide a tooltip, which is correct)
+    await page.setContent('<!doctype html><html lang="en"><body style="margin:0;height:3000px"><header style="position:sticky;top:0;background:#eee;height:60px"><div id="chip" style="display:inline-block;margin:10px;padding:8px" data-t="x">Chip</div></header><script>window.__over=0;document.getElementById("chip").addEventListener("mouseover",()=>window.__over++);scrollTo(0,800)</script></body></html>');
+    const y0 = await page.evaluate(() => scrollY); await pointOn(page, await page.$("#chip")); await page.waitForTimeout(120);
+    const over = await page.evaluate(() => ({ over: window.__over, y: scrollY }));
+    if (!over.over || over.y !== y0 || y0 < 700) throw new Error("the graphical audit self-test failed: pointOn must reach a sticky chip on a scrolled page without scrolling (mouseover " + over.over + ", scrollY " + y0 + " -> " + over.y + ")");
     // a control beneath an open modal is inert by design; one covered inside the modal itself is still a fault
     await page.setContent(`<!doctype html><html lang="en"><body style="margin:0"><main id="app"><button>Under the modal</button></main><div role="dialog" style="position:fixed;left:0;top:0;width:100%;height:100%;background:#fff;z-index:9"><button style="position:absolute;left:0;top:0">Inside and reachable</button><button style="position:absolute;left:0;top:60px;width:120px;height:40px">Inside and covered</button><div style="position:absolute;left:0;top:60px;width:120px;height:40px;background:#ccc"></div></div></body></html>`);
     const m = (await page.evaluate(PAGE_AUDIT)).filter(d => d.check === "gui.unreachable").map(d => d.text);
@@ -184,7 +203,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
     try {
       await page.goto(URL); await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" }); await page.waitForTimeout(350); await flush("menu"); await audit("Main menu");
       // the real new-career wizard once per size (what a first-time player does)
-      if (w === views[0][0] || w <= 500) await wizard(page, w, record, flush, cov, t => audit(t));
+      if (w === views[0][0] || w <= 500) await wizard(page, w, record, flush, cov, async t => { await audit(t); await actionable(page, t, w, record); });
       await page.evaluate(c => { newGame(c); tick(3); tab = "Office"; render(); }, cfg); await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { }); await flush("start");
       const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
       for (const [id, label] of tabs) {
@@ -193,7 +212,7 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
         await page.evaluate(i => { tab = i; PRO = null; HLP = 0; MNU = 0; render(); }, id).catch(() => { }); await page.waitForTimeout(120); await audit(label);
         // tooltips: hover the first few elements that carry one
         const tips = await page.$$("[data-t]"); let tn = 0;
-        for (const el of tips) { if (tn >= 3) break; if (!(await el.isVisible().catch(() => false))) continue; tn++; try { await el.scrollIntoViewIfNeeded(); await page.mouse.move(2, 2); await page.waitForTimeout(250); await el.hover({ timeout: 1500 }); await page.waitForTimeout(120); const box = await el.boundingBox(); if (box) { await page.mouse.move(box.x + box.width / 2 + 1, box.y + box.height / 2 + 1); await page.waitForTimeout(100); } const readTip = () => page.evaluate(() => { const e = document.getElementById("tip"); if (!e) return null; const r = e.getBoundingClientRect(); return { on: e.classList.contains("on"), text: e.textContent, l: r.left, t: r.top, r: r.right, b: r.bottom, vw: innerWidth, vh: innerHeight } }); let t = await readTip(); if (!t || !t.on || !t.text) { /* the page may have redrawn under a still pointer: leave and re-enter once before calling it a defect */ await page.mouse.move(2, 2); await page.waitForTimeout(80); await el.hover({ timeout: 1500 }).catch(() => { }); await page.waitForTimeout(160); t = await readTip(); }
+        for (const el of tips) { if (tn >= 3) break; if (!(await el.isVisible().catch(() => false))) continue; tn++; try { await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(120); await page.mouse.move(2, 2); await page.waitForTimeout(250); await pointOn(page, el); await page.waitForTimeout(160); const readTip = () => page.evaluate(() => { const e = document.getElementById("tip"); if (!e) return null; const r = e.getBoundingClientRect(); return { on: e.classList.contains("on"), text: e.textContent, l: r.left, t: r.top, r: r.right, b: r.bottom, vw: innerWidth, vh: innerHeight } }); let t = await readTip(); if (!t || !t.on || !t.text) { /* the page may have redrawn under a still pointer: leave and re-enter once before calling it a defect */ await page.mouse.move(2, 2); await page.waitForTimeout(80); await pointOn(page, el).catch(() => { }); await page.waitForTimeout(160); t = await readTip(); }
           if (!t || !t.on || !t.text) { const why = await el.evaluate(e => { const r = e.getBoundingClientRect(), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), s = e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""); return { sel: s, text: (e.innerText || e.getAttribute("aria-label") || "").trim().slice(0, 40), covered: top && !e.contains(top) && !top.contains(e) ? top.tagName.toLowerCase() + (typeof top.className === "string" && top.className ? "." + top.className.trim().split(/\s+/)[0] : "") : "", y: Math.round(r.top) } }).catch(() => ({ sel: "[data-t]", text: "", covered: "" })); await record(page, "gui.tooltip", { sev: "medium", msg: why.covered ? "the element with a tooltip is covered by " + why.covered + ", so hover shows nothing" : "hovering an element with a tooltip showed nothing", sel: why.sel, text: why.text }, { w, tab: label }); } else if (t.l < -1 || t.t < -1 || t.r > t.vw + 1 || t.b > t.vh + 1) await record(page, "gui.tooltip", { sev: "medium", msg: `tooltip leaves the window (${Math.round(t.l)},${Math.round(t.t)} to ${Math.round(t.r)},${Math.round(t.b)})`, sel: "#tip", text: t.text }, { w, tab: label }); } catch (e) { } }
         if (w === views[0][0] || w <= 500) await keyboard(page, label, w, record);
       }
@@ -205,9 +224,30 @@ async function run({ mode = "quick", outDir, quiet, only, width, sd, headed } = 
     } catch (e) { await record(page, "gui.runner", { sev: "high", msg: "graphical run aborted: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "run" }); }
     await ctx.close(); log(`${w}x${h} done`);
   }
+  // Enlarged text: the Settings screen offers Text size up to 140% and Interface scale up to 150%. A player who needs them must still reach every control, so the same
+  // page audit runs again at the largest text size (and at a larger interface scale on the wide screen). Findings carry the setting in their tab label.
+  if (!only && !width && mode !== "quick") for (const [w, h, sc] of [[1440, 900, 125], [420, 860, 100]]) {
+    const tag = `text 140%${sc > 100 ? `, interface ${sc}%` : ""}`; phase(`${w}x${h}: enlarged text (${tag})`);
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } }), page = await ctx.newPage(); page.setDefaultTimeout(4000); const errs = [];
+    page.on("pageerror", e => errs.push("page error: " + e.message + " @ " + String(e.stack || "").split("\n")[1]));
+    try {
+      await page.goto(URL); await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
+      await page.evaluate(([ts, sc]) => { stSet("ts", ts, 1); stSet("sc", sc, 1); }, [140, sc]); await page.waitForTimeout(250);
+      const applied = await page.evaluate(() => ({ ts: getComputedStyle(document.documentElement).getPropertyValue("--ts").trim(), z: document.body.style.zoom }));
+      if (applied.ts !== "1.4") await record(page, "gui.runner", { sev: "high", msg: `the enlarged-text setting did not apply (--ts is "${applied.ts}")`, sel: "" }, { w, tab: "enlarged text" });
+      const audit = async tab => { for (const d of await auditImages(page)) await record(page, d.check, d, { w, tab }); for (const d of await page.evaluate(PAGE_AUDIT).catch(e => [{ check: "gui.runner", sev: "info", msg: "audit failed: " + e.message, sel: "" }])) await record(page, d.check, d, { w, tab }); };
+      await audit(`Main menu (${tag})`);
+      await page.evaluate(c => { newGame(c); tick(3); tab = "Office"; render(); }, cfg); await page.waitForTimeout(300); await page.click("text=Got it").catch(() => { });
+      const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
+      for (const [id, label] of tabs) { await page.evaluate(i => { tab = i; PRO = null; HLP = 0; MNU = 0; render(); }, id).catch(() => { }); await page.waitForTimeout(120); await audit(`${label} (${tag})`); await actionable(page, `${label} (${tag})`, w, record); }
+      while (errs.length) await record(page, "gui.console", { sev: "high", msg: errs.shift(), text: "" }, { w, tab: `enlarged text (${tag})` });
+      cov.push(`${tabs.length} tabs and the main menu audited at ${w}px with ${tag} (overflow, clipping, names, small targets, controls reachable by scrolling)`);
+    } catch (e) { await record(page, "gui.runner", { sev: "high", msg: "enlarged-text run aborted: " + String(e.message).split("\n")[0], sel: "" }, { w, tab: "enlarged text" }); }
+    await ctx.close();
+  }
   await browser.close();
   const findings = [...F.values()].map(f => { const v = [...f.views].sort((a, b) => a - b); return { ...f, actual: f.actual + (f.count > 1 && f.samples.length ? `  [${f.count} like this, also: ${f.samples.join(" | ")}]` : "") + (v.length > 1 ? `  [also at ${v.filter(x => x !== f.views.values().next().value).join(", ")}px]` : ""), count: f.count, samples: undefined, views: undefined }; });
-  limits.push("Contrast is not measured here (use tools/contrast.js); screenshots are not judged for beauty, only for mechanical faults.", "Only the first 3 tooltips per tab are hovered; keyboard checks run at the first and the narrowest size.");
+  limits.push("Contrast is not measured here (use tools/contrast.js); screenshots are not judged for beauty, only for mechanical faults.", "Only the first 3 tooltips per tab are hovered; keyboard checks run at the first and the narrowest size.", "The reachability probe checks the first 200 controls of each screen and reports at most six per screen.", "The explorer never clicks a control whose label or handler matches new career, delete, erase, reset, load, import, export, download, save, quit, exit, retire, resign or menu: those are not judged for doing nothing.");
   return { findings, coverage: cov, limits };
 }
 
@@ -232,6 +272,35 @@ async function keyboard(page, tab, w, record) {
   }
   for (const r of noRing) await record(page, "gui.focus-ring", { sev: "medium", msg: "keyboard focus lands here but nothing changes visually (no focus indicator)", sel: r.id, text: r.text }, { w, tab });
   if (reached.size < Math.min(res.want, 6)) await record(page, "gui.keyboard", { sev: "high", msg: `only ${reached.size} of ${res.want} controls can be reached with the Tab key`, sel: "#app" }, { w, tab });
+}
+
+/** Actionability of every control of the current screen, the way Playwright decides it (https://playwright.dev/docs/actionability): scroll the control into view
+ *  (scrollIntoViewIfNeeded, then centred if something still covers it) and require that its centre is inside the window and receives the event (hit test).
+ *  A control below the fold of a pane that scrolls passes; one that no scrolling can bring into view, or that stays covered, is a genuine defect. Reads, never clicks. */
+/** Put the pointer on the middle of an element the way a hand does. Playwright's locator.hover() first scrolls the element into its own idea of view, and a scroll
+ *  hides a tooltip by design (and by the player's own scrolling), so a hover() on a sticky top-bar chip of a scrolled page reported "no tooltip" on five tabs while the
+ *  same chip showed its tooltip to a real pointer. Moving the pointer cannot scroll; the hit test keeps an obstructed element a finding. */
+async function pointOn(page, el) {
+  const b = await el.boundingBox(); if (!b) return false;
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 3 }); return true;
+}
+
+async function actionable(page, tab, w, record) {
+  const items = await page.evaluate(() => [...document.querySelectorAll("#app button,#app input,#app select,#app textarea,#app [onclick]")].filter(e => e.offsetParent && !e.disabled && !e.closest("svg") && !(() => { for (let d = e.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) { const sm = e.closest("summary"); if (!d.open && !(sm && sm.parentElement === d)) return true; } return false; })()).slice(0, 200) /* inside a closed disclosure a control has a box but no person (and no Playwright click) can reach it until the summary is opened (a summary that carries its own onclick is still probed) */.map((e, i) => { e.setAttribute("data-act", String(i)); return { i, t: (e.getAttribute("aria-label") || e.textContent || e.value || e.id || e.tagName).trim().replace(/\s+/g, " ").slice(0, 40) }; })).catch(() => []);
+  const hit = i => page.evaluate(i => { const e = document.querySelector(`[data-act="${i}"]`); if (!e) return false; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return false; const h = document.elementFromPoint(x, y); return !!h && (h === e || e.contains(h) || h.contains(e)); }, i);
+  // scripts can scroll a container whose overflow is hidden; a person cannot. Moving one to reach a control does not make the control reachable.
+  const hiddenOffsets = i => page.evaluate(i => { const o = []; for (let p = document.querySelector(`[data-act="${i}"]`).parentElement; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); if (/(hidden|clip)/.test(s.overflowX + s.overflowY)) o.push([p.scrollLeft, p.scrollTop]); } return o; }, i);
+  const restoreHidden = (i, o) => page.evaluate(([i, o]) => { let k = 0; for (let p = document.querySelector(`[data-act="${i}"]`).parentElement; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); if (/(hidden|clip)/.test(s.overflowX + s.overflowY)) { p.scrollLeft = o[k][0]; p.scrollTop = o[k][1]; k++; } } }, [i, o]);
+  let bad = 0;
+  for (const c of items) {
+    const loc = page.locator(`[data-act="${c.i}"]`); let ok = false; const h0 = await hiddenOffsets(c.i).catch(() => []);
+    try { await loc.scrollIntoViewIfNeeded({ timeout: 1500 }); ok = await hit(c.i); if (!ok) { await page.evaluate(i => document.querySelector(`[data-act="${i}"]`).scrollIntoView({ block: "center", inline: "center" }), c.i); ok = await hit(c.i); } } catch (e) { ok = false; }
+    const h1 = await hiddenOffsets(c.i).catch(() => []); if (JSON.stringify(h0) !== JSON.stringify(h1)) { ok = false; await restoreHidden(c.i, h0).catch(() => { }); }
+    if (!ok && bad++ < 6) await record(page, "gui.unreachable", { sev: "high", sel: `[data-act="${c.i}"]`, text: c.t, msg: `no scrolling brings "${c.t}" into a place where it receives clicks (Playwright actionability: scrollIntoViewIfNeeded, then centred, then a hit test at its centre)` }, { w, tab });
+  }
+  await page.evaluate(() => document.querySelectorAll("[data-act]").forEach(e => e.removeAttribute("data-act"))).catch(() => { });
+  await page.evaluate(() => scrollTo(0, 0)).catch(() => { });
+  return items.length;
 }
 
 /** Real-player flows: the new-career wizard step by step, typing in the drafting desk, a negotiation conversation, and an executive screen, followed by a generic
@@ -321,7 +390,7 @@ async function flows(page, w, record, flush, cov, cfg) {
   let dlgs = 0; const onDlg = d => { dlgs++; d.accept().catch(() => { }) }; page.on("dialog", onDlg);
   const explore = async (scn) => {
   const SKIP = /mnGo\(|new career|delete|erase|reset|load|import|export|download|save|quit|exit|retire|resign|menu/i;
-  let clicked = 0, inert = 0, failed = 0, miss = 0, listed = 0, why = {};
+  let clicked = 0, inert = 0, failed = 0, miss = 0, listed = 0, unreadable = 0, why = {};
   const tabs = await page.evaluate(() => TABS.map(t => [t[0], t[2]]));
   for (const [id, label] of tabs) {
     await page.evaluate(i => { tab = i; PRO = null; HLP = 0; MNU = 0; try { closeDw() } catch (e) { } render() }, id).catch(() => { }); await page.waitForTimeout(80);
@@ -329,15 +398,16 @@ async function flows(page, w, record, flush, cov, cfg) {
     listed += list.length;
     for (const c of list) {
       if (SKIP.test(c.t) || SKIP.test(c.k)) continue;
-      const st = () => page.evaluate(() => { let g = ""; try { g = JSON.stringify(G) } catch (e) { g = String(Math.random()) } let h = 0; for (let i = 0; i < g.length; i += 7) h = (h * 31 + g.charCodeAt(i)) | 0; return { h, len: g.length, dom: (document.getElementById("app") || document.body).innerHTML.length + "|" + document.querySelectorAll("aside.drawer").length, msg: String(typeof msg !== "undefined" ? msg : ""), tab }; });
-      await page.evaluate(() => document.querySelectorAll("#app details").forEach(d => { d.open = true })).catch(() => { }); const sel = `#app [onclick="${c.k.replace(/"/g, '\\"')}"]`; let el = await page.$(sel + ":visible"); if (!el) { await page.evaluate(i => { try { closeDw() } catch (e) { } tab = i; PRO = null; HLP = 0; MNU = 0; render(); document.querySelectorAll("#app details").forEach(d => { d.open = true }) }, id).catch(() => { }); el = await page.$(sel + ":visible"); } if (!el || !(await el.isVisible().catch(() => false))) { miss++; if (miss <= 3) why["miss:" + c.k.slice(0, 40)] = 1; continue; }
+      const st = () => page.evaluate(() => { let g = "", bad = false; try { g = JSON.stringify(G) } catch (e) { bad = true } let h = 0; for (let i = 0; i < g.length; i += 7) h = (h * 31 + g.charCodeAt(i)) | 0; return { bad, h, len: g.length, dom: (document.getElementById("app") || document.body).innerHTML.length + "|" + document.querySelectorAll("aside.drawer").length, msg: String(typeof msg !== "undefined" ? msg : ""), tab, y: Math.round(window.scrollY) }; });
+      await page.evaluate(() => document.querySelectorAll("#app details").forEach(d => { d.open = true })).catch(() => { }); const sel = `#app [onclick="${c.k.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"]`; let el = await page.$(sel + ":visible"); if (!el) { await page.evaluate(i => { try { closeDw() } catch (e) { } tab = i; PRO = null; HLP = 0; MNU = 0; render(); document.querySelectorAll("#app details").forEach(d => { d.open = true }) }, id).catch(() => { }); el = await page.$(sel + ":visible"); } if (!el || !(await el.isVisible().catch(() => false))) { miss++; if (miss <= 3) why["miss:" + c.k.slice(0, 40)] = 1; continue; }
       const a = await st(); try { await el.click({ timeout: 1500 }); } catch (e) { failed++; const m = String(e.message).split("\n")[0].slice(0, 60); why[m] = (why[m] || 0) + 1; await page.evaluate(() => { try { closeDw() } catch (x) { } }).catch(() => { }); continue; } await page.waitForTimeout(90); clicked++;
       const b = await st();
-      if (a.h === b.h && a.len === b.len && a.dom === b.dom && a.msg === b.msg && a.tab === b.tab) { inert++; await record(page, "gui.inert-control", { sev: "medium", msg: `clicking this button changes nothing: no game state, no screen change, no message`, sel: c.k.slice(0, 50), text: c.t || c.k.slice(0, 30) }, { w, tab: label }); }
+      const same = sameView(a, b); if (same === null) unreadable++; // a state that cannot be read is never "unchanged": it is counted and said in the coverage line
+      else if (same) { inert++; await record(page, "gui.inert-control", { sev: "medium", msg: `clicking this button changes nothing: no game state, no screen change, no message`, sel: c.k.slice(0, 50), text: c.t || c.k.slice(0, 30) }, { w, tab: label }); }
       await page.evaluate(() => { try { closeDw() } catch (e) { } }).catch(() => { }); await flush(label);
     }
   }
-  cov.push(`generic explorer (${scn}) clicked ${clicked} distinct controls across ${tabs.length} tabs at ${w}px (${inert} did nothing, ${failed} could not be clicked, ${miss} not found again, ${listed} listed${Object.keys(why).length ? ": " + JSON.stringify(why) : ""})`);
+  cov.push(`generic explorer (${scn}) clicked ${clicked} distinct controls across ${tabs.length} tabs at ${w}px (${inert} did nothing, ${failed} could not be clicked, ${miss} not found again, ${unreadable} could not be compared because the game state was unreadable, ${listed} listed${Object.keys(why).length ? ": " + JSON.stringify(why) : ""})`);
   };
   await explore("state representative");
   // 4. executive scenario (controlled: the player is promoted to governor, then every executive control is clicked)
@@ -389,4 +459,6 @@ async function dialogs(page, w, record, flush, cov) {
 const TITLES = { "gui.console": "Browser console error or uncaught exception", "gui.image": "Broken image", "gui.overflow-x": "Page scrolls sideways", "gui.unreachable": "Control cut off, clipped or covered", "gui.clipped": "Text or content is cut off", "gui.truncated": "Text shortened with no way to read it", "gui.no-name": "Control without an accessible name", "gui.mouse-only": "Control that works only with a mouse", "gui.small-target": "Touch target too small", "gui.duplicate-id": "Duplicate element id", "gui.document": "Document basics missing", "gui.placeholder-text": "Placeholder text visible to the player", "gui.tiny-text": "Text too small to read", "gui.misleading": "Interface contradicts the game state", "gui.tooltip": "Tooltip fault", "gui.focus-ring": "Keyboard focus is invisible", "gui.keyboard": "Controls unreachable by keyboard", "gui.dialog": "Dialog fault", "gui.dialog-focus": "Dialog does not manage keyboard focus", "gui.shortcut": "Keyboard shortcut missing", "gui.wizard": "New-career wizard fault", "gui.flow": "A real player flow fails", "gui.inert-control": "Control that does nothing", "gui.runner": "Graphical run problem" };
 const EXPECT = { "gui.inert-control": "Every visible button changes the game, the screen or tells the player why it cannot.", "gui.wizard": "The wizard can be walked forward and back, keeps what was typed, and creates the career.", "gui.flow": "Typing, negotiating and similar everyday actions work by mouse and keyboard.", "gui.console": "No console errors or uncaught exceptions while using the game.", "gui.image": "Every visible image loads.", "gui.overflow-x": "No horizontal scrolling at any supported window width.", "gui.unreachable": "Every visible control lies inside the window, is not clipped by a container and is not covered by another element, at every supported width.", "gui.clipped": "Visible text is fully readable.", "gui.no-name": "Every button, link and field has a name a screen reader can speak.", "gui.mouse-only": "Everything clickable is also reachable and operable by keyboard.", "gui.misleading": "Numbers on screen equal the game state.", "gui.tooltip": "Tooltips appear on hover and focus and stay inside the window.", "gui.focus-ring": "Keyboard focus is always visible.", "gui.dialog": "Dialogs have a role and a name, fit the window, close with Escape, and do not stack.", "gui.dialog-focus": "Focus moves into a dialog when it opens and stays there until it closes.", "gui.placeholder-text": "No undefined, NaN, [object Object] or similar on screen." };
 const FIX = { "gui.unreachable": "Let the bar wrap or shrink its buttons (flex-wrap, min-width:0, smaller padding) at narrow widths; check the box of each control, not just document.scrollWidth.", "gui.console": "Open the browser developer console at the stated step; fix the failing call and add a regression test.", "gui.clipped": "Allow wrapping (min-width:0; overflow-wrap:anywhere) or give the container room; check the narrow layout in src/ui3.css.", "gui.no-name": "Add aria-label to icon-only controls.", "gui.mouse-only": "Use <button> or add tabindex=0, role=button and a keydown handler for Enter and Space.", "gui.focus-ring": "Add a :focus-visible outline in src/ui3.css (the player cannot see where the keyboard is).", "gui.dialog-focus": "On open: focus the dialog's close button or heading; trap Tab inside; on close: return focus to the opener.", "gui.dialog": "Give the drawer role=dialog and aria-modal=true, an aria-label, and close the previous overlay before opening a new one." };
-module.exports = { run, VIEWS, PAGE_AUDIT, auditSelfTest };
+/** Did a click change nothing at all? null when either reading of the game state failed (then nothing can be said). Exported so a test can pin it. */
+function sameView(a, b) { if (a.bad || b.bad) return null; return a.h === b.h && a.len === b.len && a.dom === b.dom && a.msg === b.msg && a.tab === b.tab && a.y === b.y; }
+module.exports = { run, VIEWS, PAGE_AUDIT, auditSelfTest, sameView };

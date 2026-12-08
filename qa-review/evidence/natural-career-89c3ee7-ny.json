@@ -1,0 +1,5371 @@
+{
+  "revision": "89c3ee7edc7aed44a9bfdbc926a845968a0b16e5",
+  "refusedEndorsements": [
+    4,
+    143,
+    1758,
+    1511,
+    1390,
+    1229,
+    41,
+    116
+  ],
+  "tag": "nat-ny",
+  "cfg": {
+    "st": "NY",
+    "pt": "D",
+    "sd": 7,
+    "start": "citizen",
+    "se": "comp",
+    "nm": "Jordan Ellis",
+    "age": 28,
+    "pri": [
+      "edu",
+      "hlt"
+    ],
+    "ix": -32,
+    "bg": "teacher"
+  },
+  "setup": "wizard",
+  "controlled": null,
+  "quarters": [
+    {
+      "q": 1,
+      "off": -1,
+      "cash": 1,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 9,
+      "fav": 1,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [],
+      "camp": null
+    },
+    {
+      "q": 2,
+      "off": -1,
+      "cash": 2,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 12,
+      "fav": 2,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [],
+      "camp": null
+    },
+    {
+      "q": 3,
+      "off": -1,
+      "cash": 3,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 17,
+      "fav": 3,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [],
+      "camp": null
+    },
+    {
+      "q": 4,
+      "off": -1,
+      "cash": 4,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 16,
+      "fav": 3,
+      "appr": null,
+      "cnid": 18,
+      "cfav": 2,
+      "sh": 57,
+      "shErr": null,
+      "car": [],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2028
+      }
+    },
+    {
+      "q": 5,
+      "off": -1,
+      "cash": 16,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 16,
+      "fav": 5,
+      "appr": null,
+      "cnid": 25,
+      "cfav": 2,
+      "sh": 58,
+      "shErr": null,
+      "car": [],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2028
+      }
+    },
+    {
+      "q": 6,
+      "off": -1,
+      "cash": 6,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 16,
+      "fav": 5,
+      "appr": null,
+      "cnid": 29,
+      "cfav": 2,
+      "sh": 54,
+      "shErr": null,
+      "car": [],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2028
+      }
+    },
+    {
+      "q": 7,
+      "off": 0,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 0,
+      "laws": 0,
+      "nid": 33,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 33,
+      "cfav": 0,
+      "sh": 50,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 8,
+      "off": 0,
+      "cash": 8,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 9
+        }
+      ],
+      "deals": 0,
+      "laws": 0,
+      "nid": 30,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 36,
+      "cfav": 1,
+      "sh": 49,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 9,
+      "off": 0,
+      "cash": 16,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 9
+        }
+      ],
+      "deals": 1,
+      "laws": 0,
+      "nid": 28,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 36,
+      "cfav": 1,
+      "sh": 51,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 10,
+      "off": 0,
+      "cash": 21,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 9
+        }
+      ],
+      "deals": 2,
+      "laws": 0,
+      "nid": 25,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 36,
+      "cfav": 1,
+      "sh": 50,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 11,
+      "off": 0,
+      "cash": 42,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 9
+        }
+      ],
+      "deals": 4,
+      "laws": 0,
+      "nid": 24,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 36,
+      "cfav": 1,
+      "sh": 48,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 12,
+      "off": 0,
+      "cash": 62,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SS",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.36,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 4,
+      "laws": 0,
+      "nid": 22,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 36,
+      "cfav": 1,
+      "sh": 54,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 13,
+      "off": 0,
+      "cash": 51,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SS",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.55,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 5,
+      "laws": 0,
+      "nid": 20,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 39,
+      "cfav": 2,
+      "sh": 55,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 14,
+      "off": 0,
+      "cash": 40,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SS",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 6,
+      "laws": 0,
+      "nid": 19,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 42,
+      "cfav": 1,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2030
+      }
+    },
+    {
+      "q": 15,
+      "off": 0,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 58,
+          "ch": "SS",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 0.6,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 6,
+      "laws": 0,
+      "nid": 47,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 47,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 16,
+      "off": 0,
+      "cash": 17,
+      "cap": 4,
+      "live": [],
+      "deals": 6,
+      "laws": 1,
+      "nid": 43,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 47,
+      "cfav": 0,
+      "sh": 52,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 17,
+      "off": 0,
+      "cash": 35.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 110,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 18
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 40,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 43,
+      "cfav": 0,
+      "sh": 48,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 18,
+      "off": 0,
+      "cash": 40.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 110,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.29,
+          "hn": 1,
+          "hd": 18
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 37,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 43,
+      "cfav": 0,
+      "sh": 49,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 19,
+      "off": 0,
+      "cash": 34.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 110,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 18
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 34,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 43,
+      "cfav": 0,
+      "sh": 50,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 20,
+      "off": 0,
+      "cash": 51.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 110,
+          "ch": "SH",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 18
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 32,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 43,
+      "cfav": 0,
+      "sh": 49,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "prim",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 21,
+      "off": 0,
+      "cash": 15.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 110,
+          "ch": "SS",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 0.2,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 30,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 46,
+      "cfav": 1,
+      "sh": 53,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "gen",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 22,
+      "off": 0,
+      "cash": 18.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 110,
+          "ch": "SS",
+          "req": false,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 28,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 46,
+      "cfav": 1,
+      "sh": 60,
+      "shErr": null,
+      "car": [
+        {
+          "q": 15,
+          "t": "Elected: legislative seat, 2030"
+        }
+      ],
+      "camp": {
+        "k": "ush",
+        "ph": "gen",
+        "yr": 2032
+      }
+    },
+    {
+      "q": 23,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 6,
+      "laws": 1,
+      "nid": 45,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 45,
+      "cfav": 0,
+      "sh": 48,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 24,
+      "off": 4,
+      "cash": 10,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 25
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 43,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 45,
+      "cfav": 0,
+      "sh": 45,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 25,
+      "off": 4,
+      "cash": 19,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.2,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 41,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 45,
+      "cfav": 0,
+      "sh": 43,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 26,
+      "off": 4,
+      "cash": 36,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 40,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 45,
+      "cfav": 0,
+      "sh": 47,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 27,
+      "off": 4,
+      "cash": 52,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 39,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 45,
+      "cfav": 0,
+      "sh": 45,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 28,
+      "off": 4,
+      "cash": 41,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 38,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 48,
+      "cfav": 1,
+      "sh": 49,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 29,
+      "off": 4,
+      "cash": 58.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.06,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 38,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 48,
+      "cfav": 1,
+      "sh": 47,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 30,
+      "off": 4,
+      "cash": 47.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.04,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 6,
+      "laws": 1,
+      "nid": 37,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 51,
+      "cfav": 2,
+      "sh": 53,
+      "shErr": null,
+      "car": [
+        {
+          "q": 23,
+          "t": "Elected: U.S. House, 2032"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2034
+      }
+    },
+    {
+      "q": 31,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.02,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 56,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 56,
+      "cfav": 0,
+      "sh": 51,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 32,
+      "off": 4,
+      "cash": 21,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 53,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 56,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 33,
+      "off": 4,
+      "cash": 29,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 51,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 56,
+      "cfav": 0,
+      "sh": 56,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 34,
+      "off": 4,
+      "cash": 49,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 49,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 56,
+      "cfav": 0,
+      "sh": 55,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 35,
+      "off": 4,
+      "cash": 38,
+      "cap": 4,
+      "live": [
+        {
+          "id": 131,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0,
+          "hn": 1,
+          "hd": 25
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 47,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 59,
+      "cfav": 1,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 36,
+      "off": 4,
+      "cash": 56,
+      "cap": 4,
+      "live": [],
+      "deals": 7,
+      "laws": 1,
+      "nid": 46,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 59,
+      "cfav": 1,
+      "sh": 60,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 37,
+      "off": 4,
+      "cash": 43.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 38
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 44,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 62,
+      "cfav": 2,
+      "sh": 54,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 38,
+      "off": 4,
+      "cash": 51.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.2,
+          "hn": 1,
+          "hd": 38
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 43,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 62,
+      "cfav": 2,
+      "sh": 56,
+      "shErr": null,
+      "car": [
+        {
+          "q": 31,
+          "t": "Elected: legislative seat, 2034"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2036
+      }
+    },
+    {
+      "q": 39,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 38
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 66,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 66,
+      "cfav": 0,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 40,
+      "off": 4,
+      "cash": 14,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 38
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 62,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 66,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 41,
+      "off": 4,
+      "cash": 26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 38
+        }
+      ],
+      "deals": 7,
+      "laws": 1,
+      "nid": 59,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 66,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 42,
+      "off": 4,
+      "cash": 42,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USS",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.39,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 8,
+      "laws": 1,
+      "nid": 56,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 66,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 43,
+      "off": 4,
+      "cash": 52,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USS",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 9,
+      "laws": 1,
+      "nid": 54,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 66,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 44,
+      "off": 4,
+      "cash": 41,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USS",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 9,
+      "laws": 1,
+      "nid": 52,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 69,
+      "cfav": 1,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 45,
+      "off": 4,
+      "cash": 60.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USS",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 9,
+      "laws": 1,
+      "nid": 50,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 69,
+      "cfav": 1,
+      "sh": 54,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 46,
+      "off": 4,
+      "cash": 49.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USS",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.39,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 10,
+      "laws": 1,
+      "nid": 49,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 72,
+      "cfav": 2,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 39,
+          "t": "Elected: legislative seat, 2036"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2038
+      }
+    },
+    {
+      "q": 47,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USS",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "conference",
+          "att": 0.24,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 10,
+      "laws": 1,
+      "nid": 73,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 73,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 48,
+      "off": 4,
+      "cash": 21,
+      "cap": 4,
+      "live": [
+        {
+          "id": 199,
+          "ch": "USS",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "exec",
+          "att": 0.14,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 10,
+      "laws": 1,
+      "nid": 69,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 73,
+      "cfav": 0,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 49,
+      "off": 4,
+      "cash": 43,
+      "cap": 4,
+      "live": [],
+      "deals": 10,
+      "laws": 2,
+      "nid": 66,
+      "fav": 0,
+      "appr": 53,
+      "cnid": 73,
+      "cfav": 0,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 50,
+      "off": 4,
+      "cash": 59,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.33,
+          "hn": 0,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 63,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 73,
+      "cfav": 0,
+      "sh": 60,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 51,
+      "off": 4,
+      "cash": 48,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "committee",
+          "att": 0.2,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 61,
+      "fav": 0,
+      "appr": 52,
+      "cnid": 76,
+      "cfav": 1,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 52,
+      "off": 4,
+      "cash": 37,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.3,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 59,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 79,
+      "cfav": 2,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 53,
+      "off": 4,
+      "cash": 49.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.18,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 57,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 79,
+      "cfav": 2,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 54,
+      "off": 4,
+      "cash": 38.26,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.11,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 56,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 82,
+      "cfav": 1,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 47,
+          "t": "Elected: legislative seat, 2038"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "gen",
+        "yr": 2040
+      }
+    },
+    {
+      "q": 55,
+      "off": 4,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.06,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 80,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 80,
+      "cfav": 0,
+      "sh": 52,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 56,
+      "off": 4,
+      "cash": 3,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.04,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 76,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 80,
+      "cfav": 0,
+      "sh": 57,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 57,
+      "off": 4,
+      "cash": 40.260000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.02,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 72,
+      "fav": 0,
+      "appr": 50,
+      "cnid": 76,
+      "cfav": 0,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "uss",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 58,
+      "off": 4,
+      "cash": 41.760000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 69,
+      "fav": 0,
+      "appr": 49,
+      "cnid": 72,
+      "cfav": 0,
+      "sh": 66,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 59,
+      "off": 4,
+      "cash": 58.760000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 66,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 72,
+      "cfav": 0,
+      "sh": 65,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 60,
+      "off": 4,
+      "cash": 8.760000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0.01,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 64,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 75,
+      "cfav": 1,
+      "sh": 67,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "prim",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 61,
+      "off": 4,
+      "cash": 12.760000000000005,
+      "cap": 4,
+      "live": [
+        {
+          "id": 264,
+          "ch": "USH",
+          "req": false,
+          "t": "Transit Renewal Act",
+          "st": "calendar",
+          "att": 0,
+          "hn": 1,
+          "hd": 51
+        }
+      ],
+      "deals": 10,
+      "laws": 2,
+      "nid": 62,
+      "fav": 2,
+      "appr": 48,
+      "cnid": 81,
+      "cfav": 1,
+      "sh": 65,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 62,
+      "off": 4,
+      "cash": 23.760000000000005,
+      "cap": 4,
+      "live": [],
+      "deals": 10,
+      "laws": 2,
+      "nid": 60,
+      "fav": 2,
+      "appr": 49,
+      "cnid": 81,
+      "cfav": 1,
+      "sh": 60,
+      "shErr": null,
+      "car": [
+        {
+          "q": 55,
+          "t": "Elected: legislative seat, 2040"
+        }
+      ],
+      "camp": {
+        "k": "gov",
+        "ph": "gen",
+        "yr": 2042
+      }
+    },
+    {
+      "q": 63,
+      "off": 1,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 11,
+      "laws": 2,
+      "nid": 77,
+      "fav": 0,
+      "appr": 48,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 64,
+      "off": 1,
+      "cash": 31,
+      "cap": 4,
+      "live": [
+        {
+          "id": 299,
+          "ch": "SH",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 2,
+      "nid": 75,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": {
+        "k": "uss",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 65,
+      "off": 1,
+      "cash": 39,
+      "cap": 4,
+      "live": [
+        {
+          "id": 299,
+          "ch": "SS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 1,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 2,
+      "nid": 74,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": {
+        "k": "uss",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 66,
+      "off": 1,
+      "cash": 38,
+      "cap": 4,
+      "live": [
+        {
+          "id": 299,
+          "ch": "SS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 2,
+      "nid": 72,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 64,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": {
+        "k": "uss",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 67,
+      "off": 1,
+      "cash": 43,
+      "cap": 4,
+      "live": [
+        {
+          "id": 299,
+          "ch": "SS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 2,
+      "nid": 71,
+      "fav": 0,
+      "appr": 46,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 69,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": {
+        "k": "uss",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 68,
+      "off": 1,
+      "cash": 66,
+      "cap": 4,
+      "live": [],
+      "deals": 11,
+      "laws": 3,
+      "nid": 71,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 77,
+      "cfav": 0,
+      "sh": 71,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": {
+        "k": "uss",
+        "ph": "prim",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 69,
+      "off": 1,
+      "cash": 66,
+      "cap": 4,
+      "live": [
+        {
+          "id": 315,
+          "ch": "SH",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 3,
+      "nid": 70,
+      "fav": 2,
+      "appr": 51,
+      "cnid": 92,
+      "cfav": 1,
+      "sh": 56,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "gen",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 70,
+      "off": 1,
+      "cash": 66,
+      "cap": 4,
+      "live": [
+        {
+          "id": 315,
+          "ch": "SS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 1,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 3,
+      "nid": 70,
+      "fav": 2,
+      "appr": 51,
+      "cnid": 95,
+      "cfav": 2,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 63,
+          "t": "Elected: Governor, 2042"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "gen",
+        "yr": 2044
+      }
+    },
+    {
+      "q": 71,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 11,
+      "laws": 3,
+      "nid": 94,
+      "fav": 0,
+      "appr": 49,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 72,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USH",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 3,
+      "nid": 92,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 73,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 1,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 92,
+      "fav": 0,
+      "appr": 51,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 74,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 91,
+      "fav": 0,
+      "appr": 49,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 75,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 90,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 76,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 90,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 77,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 89,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 78,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 89,
+      "fav": 0,
+      "appr": 46,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 79,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 88,
+      "fav": 0,
+      "appr": 44,
+      "cnid": 88,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 80,
+      "off": 2,
+      "cash": 286,
+      "cap": 4,
+      "live": [
+        {
+          "id": 319,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 4,
+      "nid": 88,
+      "fav": 0,
+      "appr": 44,
+      "cnid": 88,
+      "cfav": 0,
+      "sh": 58,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 81,
+      "off": 2,
+      "cash": 129,
+      "cap": 4,
+      "live": [],
+      "deals": 11,
+      "laws": 5,
+      "nid": 88,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 91,
+      "cfav": 1,
+      "sh": 59,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 82,
+      "off": 2,
+      "cash": 129,
+      "cap": 4,
+      "live": [
+        {
+          "id": 343,
+          "ch": "USH",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 5,
+      "nid": 89,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 94,
+      "cfav": 2,
+      "sh": 62,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 83,
+      "off": 2,
+      "cash": 129,
+      "cap": 4,
+      "live": [
+        {
+          "id": 343,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 1,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 5,
+      "nid": 89,
+      "fav": 0,
+      "appr": 48,
+      "cnid": 97,
+      "cfav": 3,
+      "sh": 63,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 84,
+      "off": 2,
+      "cash": 129,
+      "cap": 4,
+      "live": [
+        {
+          "id": 343,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 5,
+      "nid": 89,
+      "fav": 0,
+      "appr": 47,
+      "cnid": 100,
+      "cfav": -1,
+      "sh": 60,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "prim",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 85,
+      "off": 2,
+      "cash": 129,
+      "cap": 4,
+      "live": [
+        {
+          "id": 343,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 5,
+      "nid": 89,
+      "fav": 2,
+      "appr": 46,
+      "cnid": 100,
+      "cfav": 0,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "gen",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 86,
+      "off": 2,
+      "cash": 129,
+      "cap": 4,
+      "live": [],
+      "deals": 11,
+      "laws": 6,
+      "nid": 90,
+      "fav": 2,
+      "appr": 50,
+      "cnid": 100,
+      "cfav": 2,
+      "sh": 61,
+      "shErr": null,
+      "car": [
+        {
+          "q": 71,
+          "t": "Elected: President, 2044"
+        }
+      ],
+      "camp": {
+        "k": "pres",
+        "ph": "gen",
+        "yr": 2048
+      }
+    },
+    {
+      "q": 87,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 353,
+          "ch": "USH",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 6,
+      "nid": 98,
+      "fav": 0,
+      "appr": 48,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 88,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 353,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 1,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 6,
+      "nid": 98,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 89,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 353,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 6,
+      "nid": 97,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 90,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 353,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 6,
+      "nid": 97,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 91,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [],
+      "deals": 11,
+      "laws": 7,
+      "nid": 97,
+      "fav": 0,
+      "appr": 49,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 92,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 364,
+          "ch": "USH",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 7,
+      "nid": 97,
+      "fav": 0,
+      "appr": 48,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 93,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 364,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "committee",
+          "att": 1,
+          "hn": 0,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 7,
+      "nid": 96,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 94,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 364,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 7,
+      "nid": 96,
+      "fav": 0,
+      "appr": 47,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 95,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 364,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "calendar",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 7,
+      "nid": 96,
+      "fav": 0,
+      "appr": 46,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    },
+    {
+      "q": 96,
+      "off": 2,
+      "cash": 0,
+      "cap": 4,
+      "live": [
+        {
+          "id": 364,
+          "ch": "USS",
+          "req": true,
+          "t": "Roads and Bridges Act",
+          "st": "exec",
+          "att": 1,
+          "hn": 1,
+          "hd": 0
+        }
+      ],
+      "deals": 11,
+      "laws": 7,
+      "nid": 96,
+      "fav": 0,
+      "appr": 46,
+      "cnid": null,
+      "cfav": null,
+      "sh": null,
+      "shErr": "Cannot read properties of null (reading 'k')",
+      "car": [
+        {
+          "q": 87,
+          "t": "Elected: President, 2048"
+        }
+      ],
+      "camp": null
+    }
+  ],
+  "actions": [
+    "navigate Office",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Start a free tutoring program (1 slot)",
+    "story: Knock doors in your district (1 slot)",
+    "story: Host a house meeting on your top issue (",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Knock doors in your district (1 slot)",
+    "story: Host a house meeting on your top issue (",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "hire a program leader",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "story: Hold a fundraiser for it (1 slot)",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "collect signatures",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Meet Luis Ibarra (1 slot)",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "navigate Elections",
+    "choose a seat",
+    "collect signatures",
+    "declare candidacy",
+    "confirm candidacy",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Hold a kitchen-table fundraiser (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "hire a program leader",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Join an advocacy coalition on your platf",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Office",
+    "navigate Stories",
+    "story: Meet with your crew leaders (1 slot)",
+    "story: Work the county party committees (1 slot",
+    "story: Ask Jerome Gomez, a graduate student who",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "navigate Elections",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Ask Calvin Wozniak to act on it",
+    "navigate Elections",
+    "navigate People",
+    "ask a mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "choose a platform promise",
+    "choose a platform promise",
+    "choose a platform promise",
+    "choose a platform promise",
+    "choose a platform promise",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Wait",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "choose witness",
+    "choose witness",
+    "meet Victor Garcia",
+    "meeting: Accept: Add a education grant for local ",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Stan Underhill",
+    "meeting: Accept: Strike #2",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Promise your vote",
+    "inbox: Promise your vote",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Lee Sutter",
+    "end meeting",
+    "meet Leah Yoder",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "ask a mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Lee Sutter",
+    "meet Leah Yoder",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Jamie Murphy",
+    "meeting: Accept: Add a education grant for local ",
+    "end meeting",
+    "rally",
+    "close campaign",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a bill limiting rate increases",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Andre Sandoval",
+    "meeting: Accept: Strike #2",
+    "end meeting",
+    "meet Yasmin Fitzgerald",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stay out of it",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "meet Chris Pruitt",
+    "end meeting",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Ask the utility to site new firm power n",
+    "navigate Elections",
+    "navigate People",
+    "ask a mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "explore other offices",
+    "select ush",
+    "declare for ush",
+    "file for ush",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "choose witness",
+    "choose witness",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Tell a reporter about the case",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "ask a mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Tell a reporter about the case",
+    "navigate Elections",
+    "navigate People",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Roads and Bridges Act",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Draft a bill limiting rate increases",
+    "navigate Elections",
+    "navigate People",
+    "ask a mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stay out of it",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "choose witness",
+    "choose witness",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Tell a reporter about the case",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Tell a reporter about the case",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Robin Hart",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Robin Hart",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Endorse them",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Noor Garcia",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Ask the utility to site new firm power n",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "choose witness",
+    "choose witness",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Call for the official to step aside",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stand by the official until the facts ar",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Chris Zimmer",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stay out of it",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Chris Zimmer",
+    "meeting: Accept: Add a education grant for local ",
+    "end meeting",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Endorse them",
+    "inbox: Have your office take their case",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Silas Osei",
+    "meet Hugo Jensen",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Dana Shaw",
+    "meet Lee Brooks",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Silas Osei",
+    "meet Dana Shaw",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Dana Shaw",
+    "meeting: Accept: Strike #2",
+    "end meeting",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Lee Brooks",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "inbox: Call for resignation",
+    "navigate Stories",
+    "story: Call the subsidies corporate welfare",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call for the official to step aside",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stand by the official until the facts ar",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "choose witness",
+    "choose witness",
+    "meet Dwight Cole",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Stay out of it",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Beth Alvarez",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Tell a reporter about the case",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "explore other offices",
+    "select uss",
+    "declare for uss",
+    "file for uss",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Beth Alvarez",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publish a briefing that acknowledges the",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "select gov",
+    "declare for gov",
+    "file for gov",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Beth Alvarez",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Ask the utility to site new firm power n",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "meet Beth Alvarez",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Vote Yea",
+    "navigate Stories",
+    "story: Publish a briefing that acknowledges the",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Chamber",
+    "choose bill chamber",
+    "open bill campaign: Transit Renewal Act",
+    "ask a co-sponsor",
+    "rally",
+    "close campaign",
+    "advance a quarter",
+    "navigate Office",
+    "inbox: Endorse them",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "select uss",
+    "declare for uss",
+    "file for uss",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "navigate Office",
+    "review executive bill",
+    "sign administration bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "explore other offices",
+    "select pres",
+    "declare for pres",
+    "file for pres",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Offer a $19 million package",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Go big: $36 million, with job guarantees",
+    "navigate Elections",
+    "navigate People",
+    "meet the mentor",
+    "call round",
+    "visit a colleague",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate Office",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Let the market decide",
+    "navigate Elections",
+    "navigate Office",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "review executive bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate Office",
+    "review executive bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Let the market decide",
+    "navigate Elections",
+    "navigate Office",
+    "review executive bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Publicly back an incentive package",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "fundraise",
+    "field organization",
+    "ask for an endorsement",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Call the subsidies corporate welfare",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "review executive bill",
+    "sign administration bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Office",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Direct the agency to expedite it",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "ask for an endorsement",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Deploy forces and ships",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "review executive bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Continue on your own constitutional auth",
+    "navigate Elections",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "review executive bill",
+    "load the saved career after a reload",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate Elections",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "review executive bill",
+    "sign administration bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Elections",
+    "open campaign",
+    "field organization",
+    "appearance",
+    "navigate Office",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "story: Put your own staff on the file ($10k)",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Direct the agency to expedite it",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "story: Decline",
+    "navigate Elections",
+    "navigate Office",
+    "review executive bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "review executive bill",
+    "sign administration bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "navigate Drafting",
+    "choose introduction chamber",
+    "type title",
+    "type text",
+    "analyze bill",
+    "review for introduction",
+    "file this bill",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "election night",
+    "election night continue",
+    "navigate Office",
+    "navigate Stories",
+    "navigate Elections",
+    "navigate Office",
+    "advance a quarter",
+    "navigate Office",
+    "navigate Chamber",
+    "navigate History",
+    "navigate Laws"
+  ],
+  "failures": [
+    "unavailable: open campaign",
+    "unavailable: open campaign"
+  ],
+  "errors": [],
+  "milestones": {
+    "start": {
+      "q": 0,
+      "off": -1,
+      "office": "Private citizen",
+      "cash": 1,
+      "cap": 4,
+      "run": "none",
+      "camp": null,
+      "inRace": false,
+      "live": [],
+      "inbox": 0,
+      "file": true,
+      "legal": false,
+      "ballot": false,
+      "deals": 0,
+      "laws": 0,
+      "story": [
+        1,
+        2
+      ],
+      "nid": 5,
+      "fav": 0,
+      "appr": null,
+      "cnid": null,
+      "cfav": null,
+      "gnd": null,
+      "end": null,
+      "sh": null,
+      "shErr": "Cannot read properties of undefined (reading 'k')",
+      "car": []
+    },
+    "officeEntry": {
+      "label": "Collect ballot signatures",
+      "top": 486,
+      "bottom": 530
+    },
+    "declared": true,
+    "broadcast": {
+      "q": 7,
+      "off": 0,
+      "office": "State Representative",
+      "cash": 0,
+      "cap": 4,
+      "run": "seat",
+      "camp": {
+        "k": "seat",
+        "ph": "prim",
+        "yr": 2030
+      },
+      "inRace": true,
+      "live": [],
+      "inbox": 0,
+      "file": true,
+      "legal": true,
+      "ballot": true,
+      "deals": 0,
+      "laws": 0,
+      "story": [
+        1,
+        12,
+        14,
+        15
+      ],
+      "nid": 33,
+      "fav": 0,
+      "appr": 51,
+      "cnid": 33,
+      "cfav": 0,
+      "gnd": 11,
+      "end": 0,
+      "sh": 50,
+      "shErr": null,
+      "car": [
+        {
+          "q": 7,
+          "t": "Sworn in for the first time"
+        }
+      ]
+    },
+    "office": {
+      "q": 7,
+      "office": "State Representative"
+    },
+    "network": {
+      "mentor": 5,
+      "meet": 47,
+      "round": 64,
+      "visit": 54,
+      "allies": [
+        2,
+        0,
+        3,
+        5,
+        4,
+        5,
+        10,
+        9,
+        10,
+        11,
+        12,
+        10,
+        11,
+        12,
+        13,
+        14,
+        12,
+        13,
+        14,
+        15,
+        14,
+        15,
+        10,
+        11,
+        10,
+        12,
+        11,
+        12,
+        11,
+        10,
+        11,
+        10,
+        11,
+        12,
+        11,
+        14,
+        13,
+        12,
+        16
+      ]
+    },
+    "ladder": {
+      "looked": 48,
+      "sought": [
+        {
+          "k": "ush",
+          "yr": 2032,
+          "q": 16,
+          "via": 1
+        },
+        {
+          "k": "uss",
+          "yr": 2042,
+          "q": 56,
+          "via": 1
+        },
+        {
+          "k": "gov",
+          "yr": 2042,
+          "q": 57,
+          "via": 1
+        },
+        {
+          "k": "uss",
+          "yr": 2044,
+          "q": 63,
+          "via": 1
+        },
+        {
+          "k": "pres",
+          "yr": 2044,
+          "q": 68,
+          "via": 1
+        }
+      ],
+      "blocked": {
+        "gov: not legal": 5,
+        "uss: not legal": 5,
+        "ush: not legal": 2,
+        "ss: not legal": 12,
+        "gov: not ready: Years in public office; Laws you got enacted; Party colleagues who back you": 5,
+        "uss: not ready: Years in public office; Laws you got enacted; Party colleagues who back you": 5,
+        "ush: not ready: Years in public office; Laws you got enacted; Party colleagues who back you": 4,
+        "ush: not ready: Years in public office; Laws you got enacted": 1,
+        "pres: not legal": 6,
+        "uss: not ready: Years in public office; Laws you got enacted; Standing with your party’s leaders": 5,
+        "gov: not ready: Years in public office; Laws you got enacted": 3,
+        "gov: not ready: Laws you got enacted": 2,
+        "pres: not ready: Years in public office; Laws you got enacted; Standing with your party’s leaders": 6,
+        "uss: not ready: Laws you got enacted; Standing with your party’s leaders": 10,
+        "gov: not ready: Laws you got enacted; Standing with your party’s leaders": 5,
+        "pres: not ready: Laws you got enacted; Standing with your party’s leaders; Governor or U.S. senator, or a national profile": 6,
+        "pres: not ready: Laws you got enacted; Standing with your party’s leaders": 1,
+        "pres: not ready: Laws you got enacted": 4
+      }
+    },
+    "platformPicked": [
+      "inf",
+      "wel",
+      "hou"
+    ],
+    "deskGate": "BEFORE YOU FILE The committee gate (Infrastructure Committee) It goes first to the Infrastructure Committee, chaired by Celeste Barlow (D). The chair would schedule a hearing today. Of its 50 members, 49 lean Yea (26 needed to report it to the floor). This is ",
+    "firstFiled": {
+      "t": "Roads and Bridges Act",
+      "text": "Spend $50 million on roads."
+    },
+    "negotiation": {
+      "member": "Victor Garcia",
+      "objection": "It does not go far enough for the people I represent.",
+      "fixes": [
+        "Add a education grant for local projects",
+        "Add a healthcare grant for local projects"
+      ]
+    },
+    "endorsements": {
+      "asked": 16,
+      "granted": 8
+    },
+    "reloads": [
+      {
+        "at": "quarter 12",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 24",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 36",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 48",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 60",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 72",
+        "same": true,
+        "diff": []
+      },
+      {
+        "at": "quarter 84",
+        "same": true,
+        "diff": []
+      }
+    ],
+    "firstLaw": {
+      "q": 16,
+      "laws": 1
+    },
+    "policyOutcomes": [
+      "Federal law · enacted Q4 2049Roads and Bridges Act1 in force · 5 quarters since enactment✓ 2Q reviewed6Q pending12Q pendingLatest review: 2 quarters after enactment. Inconclusive.Unemployment−0.1 ptsPoverty−0.2 ptsHousing cost / income−0.0×Adjusted comparisons, not proof of a law’s causal effect.What limits the evidence?1 other law took effect in the same period (Federal: Community Schools Act)there is no record of the state’s trend before the lawit is earlyno baseline estimate was recorded for this law, so ordinary swings between states cannot be told from its effectsa nationwide law affects the comparison states too; these comparisons cannot isolate its national effect",
+      "Federal law · enacted Q3 2048Roads and Bridges Act1 in force · 10 quarters since enactment✓ 2Q reviewed✓ 6Q reviewed12Q pendingLatest review: 6 quarters after enactment. Inconclusive.Unemployment+0.1 ptsPoverty+0.3 ptsHousing cost / income−0.0×Adjusted comparisons, not proof of a law’s causal effect.What limits the evidence?4 other laws took effect in the same period (Federal: Child Care Access Act, Taxpayer Relief Act, Federal: Community Schools Act)a national swing of 1.2 points in unemployment hit during this periodthere is no record of the state’s trend before the lawno baseline estimate was recorded for this law, so ordinary swings between states cannot be told from its effectsa nationwide law affects the comparison states too; these comparisons cannot isolate its national effectRecorded voter reaction: +0.0. ",
+      "Federal law · enacted Q2 2047Roads and Bridges Act1 in force · 15 quarters since enactment✓ 2Q reviewed✓ 6Q reviewed✓ 12Q reviewedLatest review: 12 quarters after enactment. Inconclusive.Unemployment+0.1 ptsPoverty+0.1 ptsHousing cost / income−0.1×Adjusted comparisons, not proof of a law’s causal effect.What limits the evidence?4 other laws took effect in the same period (Public Housing Renewal Act, Tighten safety and consumer-protection standards, Federal: Child Care Access Act)a national swing of 1.6 points in unemployment hit during this periodthere is no record of the state’s trend before the lawno baseline estimate was recorded for this law, so ordinary swings between states cannot be told from its effectsa nationwide law affects the comparison states too; these comparisons cannot isolate its national effectRecorded voter reaction: +0.0. ",
+      "State law · enacted Q2 2045Roads and Bridges Act1 in force · 23 quarters since enactment✓ 2Q reviewed✓ 6Q reviewed✓ 12Q reviewedLatest review: 12 quarters after enactment. Limited evidence.Unemployment+0.5 ptsPoverty+0.5 ptsHousing cost / income+0.0×Adjusted comparisons, not proof of a law’s causal effect.What limits the evidence?4 other laws took effect in the same period (Federal: Rent Stabilization Act, Federal: Public Housing Renewal Act, Federal: Roads and Bridges Act)Recorded voter reaction: +0.0. ",
+      "State law · enacted Q1 2044Roads and Bridges Act1 in force · 28 quarters since enactment✓ 2Q reviewed✓ 6Q reviewed✓ 12Q reviewedLatest review: 12 quarters after enactment. Inconclusive.Unemployment+1.3 ptsPoverty+0.8 ptsHousing cost / income+0.0×Adjusted comparisons, not proof of a law’s causal effect.What limits the evidence?3 other laws took effect in the same period (Roads and Bridges Act, Federal: Rent Stabilization Act, Federal: Public Housing Renewal Act)a national swing of 3.4 points in unemployment hit during this periodRecorded voter reaction: +0.1. ",
+      "Federal law · enacted Q2 2039Transit Renewal Act1 in force · 1 ended · 47 quarters since enactment✓ 2Q reviewed✓ 6Q reviewed✓ 12Q reviewedLatest review: 12 quarters after enactment. Inconclusive.Unemployment+0.8 ptsPoverty+0.6 ptsHousing cost / income+0.0×Adjusted comparisons, not proof of a law’s causal effect.What limits the evidence?4 other laws took effect in the same period (Regulatory Relief Act, Federal: Public Housing Renewal Act, Federal: Rural Broadband Act)there is no record of the state’s trend before the lawno baseline estimate was recorded for this law, so ordinary swings between states cannot be told from its effectsa nationwide law affects the comparison states too; these comparisons cannot isolate its national effectRecorded voter reaction: +0.0. "
+    ]
+  },
+  "final": {
+    "q": 96,
+    "office": "President",
+    "cash": 0,
+    "laws": 7,
+    "enacted": [
+      "Roads and Bridges Act",
+      "Transit Renewal Act",
+      "Roads and Bridges Act",
+      "Roads and Bridges Act",
+      "Roads and Bridges Act",
+      "Roads and Bridges Act",
+      "Roads and Bridges Act"
+    ],
+    "elections": [
+      "Elected: legislative seat, 2028",
+      "Elected: legislative seat, 2030",
+      "Elected: U.S. House, 2032",
+      "Elected: legislative seat, 2034",
+      "Elected: legislative seat, 2036",
+      "Elected: legislative seat, 2038",
+      "Elected: legislative seat, 2040",
+      "Elected: Governor, 2042",
+      "Elected: President, 2044",
+      "Elected: President, 2048"
+    ]
+  },
+  "bills": [
+    {
+      "t": "Roads and Bridges Act",
+      "st": "dead",
+      "why": "The bill lost its sponsor when you left that chamber.",
+      "q": "Q3 2042"
+    },
+    {
+      "t": "Transit Renewal Act",
+      "st": "dead",
+      "why": "Never reached the floor: No momentum: the leader sees no urgency because you have not pressed the bill. Lobby the leader or colleagues.",
+      "q": "Q2 2039"
+    },
+    {
+      "t": "Transit Renewal Act",
+      "st": "law",
+      "why": "Became law.",
+      "q": "Q1 2036"
+    },
+    {
+      "t": "Transit Renewal Act",
+      "st": "dead",
+      "why": "Never reached the floor: No momentum: the leader sees no urgency because you have not pressed the bill. Lobby the leader or colleagues.",
+      "q": "Q4 2032"
+    },
+    {
+      "t": "Roads and Bridges Act",
+      "st": "dead",
+      "why": "The bill lost its sponsor when you left that chamber.",
+      "q": "Q1 2031"
+    },
+    {
+      "t": "Roads and Bridges Act",
+      "st": "law",
+      "why": "Became law.",
+      "q": "Q4 2028"
+    }
+  ],
+  "deals": [
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Roads and Bridges Act"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Roads and Bridges Act"
+    },
+    {
+      "k": "trade",
+      "st": "kept",
+      "by": "me",
+      "t": "vote for Family Support Act"
+    },
+    {
+      "k": "trade",
+      "st": "kept",
+      "by": "me",
+      "t": "vote for Rent Stabilization Act"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Roads and Bridges Act"
+    },
+    {
+      "k": "vote",
+      "st": "broken",
+      "by": "them",
+      "t": "Roads and Bridges Act"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Stan Abbott"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Transit Renewal Act"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Robin Larsen"
+    },
+    {
+      "k": "vote",
+      "st": "kept",
+      "by": "them",
+      "t": "Transit Renewal Act"
+    },
+    {
+      "k": "endorse",
+      "st": "open",
+      "by": "me",
+      "t": "endorse Raul Lindqvist"
+    }
+  ]
+}

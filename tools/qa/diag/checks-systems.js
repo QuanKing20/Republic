@@ -1,6 +1,6 @@
 "use strict";
 // Checks: legislative procedure, political memory and relationships, references, state-versus-display contradictions, saves, integration.
-const { define, hooks } = require("./engine");
+const { define, hooks } = require("./engine"), { htmlToText } = require("../html-text");
 const isNum = v => typeof v === "number";
 const STAGES = ["committee", "calendar", "conference", "exec", "law", "dead"];
 const fedCh = c => c === "USH" || c === "USS";
@@ -59,7 +59,8 @@ define({ id: "mem.premature", system: "relationships", sev: "medium", title: "A 
 define({ id: "leg.rollcall", system: "legislature", sev: "high", title: "Recorded roll call does not follow the chamber's rule",
   src: ["src/congress.js:carried", "src/congress.js:chamberVote", "src/congress.js:quorum"], expect: "Federal: quorum (more than half of members voting Yea, Nay or Present) and Yeas > Nays. State: Yeas are a majority of all members elected. A recorded passage that carried must satisfy this; vote codes are Yea=1, Nay=0, Present=2, Not Voting=3.",
   run(P, R) {
-    const all = [...P.G.bills, ...P.G.done], PASSP = { NM: 1, WI: 1 };
+    // the states that pass a bill by a majority of members present (with a quorum) are the game's own table (src/data.js PASSP); a copy kept here would drift from it
+    const all = [...P.G.bills, ...P.G.done], PASSP = P._g ? P._g.run("PASSP") : { NM: 1, WI: 1 };
     for (const b of all) for (const rc of b.rc || []) {
       for (const k of ["y", "n", "p", "nv"]) if (!Number.isInteger(rc[k]) || rc[k] < 0) R("count", `bill ${b.id} roll call has ${k} = ${rc[k]}`);
       const tot = rc.y + rc.n + rc.p + rc.nv; const size = P.members(rc.ch).length;
@@ -132,11 +133,13 @@ define({ id: "ref.people", system: "people", sev: "high", title: "Stored person 
 define({ id: "disp.header", heavy: true, system: "interface", sev: "high", title: "Top bar contradicts the simulation state",
   src: ["src/ui.js:render0", "src/ui.js:chip"], expect: "The top bar shows the player's real campaign funds, office budget, staff and schedule; the bottom bar shows the current quarter.", when: P => P._g,
   run(P, R) {
-    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => htmlToText(s, { drop: [], squash: true });
     const T = txt(h.app), G = P.G;
     const m = re => { const x = T.match(re); return x ? x[1] : null; };
     // Missing metrics are defects too; no silent pass after a visual redesign.
-    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),bud:"$"+Math.round(G.bud||0)+"k",staff:String(G.stf||0),funds:"$"+Math.round(G.cash)+"k"};
+    const job=g.run("pwJob()"),expected={[job?"appr":"nid"]:g.run("pwJob()?appr():Math.round(pwNid())")+"%",slots:G.cap+" / "+g.run("slotMax()"),funds:"$"+Math.round(G.cash)+"k"};
+    // Office budget and staff belong to an office: the ribbon shows them while the player holds one (and would be wrong to hide non-zero amounts); a citizen's ribbon omits them by design.
+    if(job||(G.bud||0)>0||(G.stf||0)>0){expected.bud="$"+Math.round(G.bud||0)+"k";expected.staff=String(G.stf||0)}
     for(const [key,value] of Object.entries(expected)){
       const match=h.app.match(new RegExp('data-metric="'+key+'"[^>]*>[\\s\\S]*?class="dossier-value">([^<]*)<'));
       if(!match||match[1]!==value)R(key==="bud"?"budget":key,"dossier "+key+" shows "+(match?match[1]:"missing")+"; state says "+value);
@@ -163,7 +166,7 @@ define({ id: "disp.tokens", heavy: true, system: "interface", sev: "medium", tit
   run(P, R) {
     const g = P._g;
     for (const t of g.run("TABS.map(t=>t[0])")) { let h; try { h = g.run(`tab=${JSON.stringify(t)};render0();$("app").innerHTML`); } catch (e) { continue; }
-      const T = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+      const T = htmlToText(h, { gone: ["svg"], decode: false, squash: true });
       const m = T.match(/.{0,40}(\bundefined\b|\bNaN\b|\[object |\bInfinity\b).{0,40}/); if (m) R("tok:" + t, `${t}: "${m[0].trim()}"`); }
   } });
 
@@ -171,7 +174,7 @@ define({ id: "disp.seats", heavy: true, system: "interface", sev: "high", title:
   src: ["src/screens.js:vL", "src/art.js:hemi"], expect: "Any 'D n, R n' seat summary shown on the Legislature tab matches the members.", when: P => P._g && P.G.off >= -1,
   run(P, R) {
     const g = P._g; let h; try { h = g.run(`tab="Legislature";render0();$("app").innerHTML`); } catch (e) { return; }
-    const T = h.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const T = htmlToText(h, { drop: [], gone: ["svg"], decode: false, squash: true });
     const m = T.match(/Democrats \((\d+)\)\s+Republicans \((\d+)\)/); if (!m) return;
     const sums = P.CHALL.map(ch => { const M = P.members(ch); return [M.filter(x => x.p === "D").length, M.filter(x => x.p === "R").length]; });
     if (!sums.some(([d, r]) => d === +m[1] && r === +m[2])) R("seats", `Legislature tab says Democrats ${m[1]}, Republicans ${m[2]}; no chamber has that split (${sums.map(x => x.join("-")).join(", ")})`);
@@ -208,13 +211,13 @@ define({ id: "save.corrupt", heavy: true, system: "saves", sev: "high", title: "
 
 // ------------------------------------------------------------------ cross-system integration
 define({ id: "int.player", system: "integration", sev: "high", title: "Player resources are invalid",
-  src: ["src/sim.js:tick"], expect: "Schedule slots are between 0 and the maximum; money, budget and staff are finite and not negative beyond overdraft; name recognition and favorability are percentages.",
+  src: ["src/sim.js:tick"], expect: "Schedule slots are between 0 and the maximum; money, budget and staff are finite and not negative beyond overdraft; name recognition is a percentage (favorability is a signed score in points, not a percentage, and is not bounded here).",
   run(P, R) {
     const G = P.G, mx = P._g ? P._g.run("slotMax()") : 9;
     if (!Number.isFinite(G.cap) || G.cap < 0 || G.cap > mx) R("cap", `schedule slots ${G.cap} (maximum ${mx})`);
     for (const k of ["cash", "bud", "stf"]) if (G[k] !== undefined && !Number.isFinite(G[k])) R(k, `${k} = ${G[k]}`);
     if (G.stf < 0) R("stf", `staff ${G.stf}`); if (G.cash < -500) R("debt", `campaign funds ${G.cash}`);
-    if (G.me.nid !== undefined && (G.me.nid < 0 || G.me.nid > 1.0001 && G.me.nid > 100)) R("nid", `name recognition ${G.me.nid}`);
+    if (G.me.nid !== undefined && (!Number.isFinite(G.me.nid) || G.me.nid < 0 || G.me.nid > 100)) R("nid", `name recognition ${G.me.nid}`);
     if (P.appr) { const a = P.appr(); if (!Number.isFinite(a) || a < 0 || a > 100) R("appr", `approval ${a}`); }
   } });
 

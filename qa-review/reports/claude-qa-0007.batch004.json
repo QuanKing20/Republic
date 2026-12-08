@@ -1,0 +1,35 @@
+{
+ "packet": "claude-qa-0007",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "8fd99d75f0f79129f6587ddc11b9318ba4ca106383b92d1bde489bc6090d63fa",
+   "body": "78f8f0b0b562af281f417756a7333d635389ccc74869e44499f412d7ed84ff12",
+   "contextBlobs": [
+    "e62419ffd9ea225b6bd27ce626690bfcb43b857f"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 5); g.run(\"render=function(){}\"); g.run(\"var SAVES=0;const _sv=sv;sv=func…: counts saves by wrapping sv(), asserts exactly one autosave per four-quarter advance, two after a further tick, the stored slot holds the last quarter, and that an exception in the third tick still saves where it stopped. Assertions are exact equalities that fail if autosave is skipped or doubled. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "c1997506da3d6e3d40c6d489eb56ba178c30d56b2e42cea91fe10e9d529b6991",
+   "body": "88590d0bfd3f98cd4c93c5672e32f5c16a11439f736e3d78025fbb758baa3a3f",
+   "contextBlobs": [
+    "e62419ffd9ea225b6bd27ce626690bfcb43b857f"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const g = newGame(\"OH\", \"D\", 5); g.run(\"render=function(){}\"); g.run(\"var SAVES=0;const _sv=sv;sv=func…: counts saves by wrapping sv(), asserts exactly one autosave per four-quarter advance, two after a further tick, the stored slot holds the last quarter, and that an exception in the third tick still saves where it stopped. Assertions are exact equalities that fail if autosave is skipped or doubled. The file changed after the ledger snapshot; the current version was read through its diff."
+  },
+  {
+   "key": "efe3a02c7089582b6bbea5abc618b572f077c6e08e91eaeaa378d343124e078a",
+   "body": "ec72b5e900c1ab0d35fbb38bc10c553743fa3ca7b878503cc7a68a68f2c85451",
+   "contextBlobs": [
+    "e62419ffd9ea225b6bd27ce626690bfcb43b857f",
+    "d1a8423ea35bce82dbae1c472598bc49613f3566"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => g.run(\"nq(4)\"): counts saves by wrapping sv(), asserts exactly one autosave per four-quarter advance, two after a further tick, the stored slot holds the last quarter, and that an exception in the third tick still saves where it stopped. Assertions are exact equalities that fail if autosave is skipped or doubled. The file changed after the ledger snapshot; the current version was read through its diff."
+  }
+ ]
+}

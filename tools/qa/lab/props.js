@@ -5,7 +5,7 @@
 // breaks it, so a developer reads "state NE, 3 quarters, empty name" instead of a 40-quarter career. Shrunk failures are kept in
 // tools/qa/corpus/props.json and replayed first on every later run, so a fixed defect can never silently return.
 const fs = require("node:fs"), path = require("node:path");
-const CORPUS = path.join(__dirname, "../corpus/props.json");
+const CORPUS = process.env.REPUBLIC_QA_CORPUS || path.join(__dirname, "../corpus/props.json"); // the override lets tests prove the replay path without touching a real corpus
 
 class Rng { // xorshift32, seeded
   constructor(seed) { this.s = (seed >>> 0) || 0x9e3779b9; }
@@ -32,9 +32,11 @@ function check(prop, { runs = 20, seed = 1, budgetMs = 0, onCase } = {}) {
   }
   return { ok: true, runs: tried.length, ms: Date.now() - t0 };
 }
-/** greedy shrinking: keep the first simpler candidate that still fails the SAME way (same leading words), until none does */
+/** greedy shrinking: keep the first simpler candidate that still fails the SAME way, until none does. "Same way" is the leading word of the message,
+ *  except for exceptions, where it is the start of the exception text (digits ignored): every exception used to share the tag "exception", so shrinking could
+ *  slide from the defect that was found to an unrelated one that a smaller input happens to hit, and report that as the counterexample. */
 function shrink(prop, v, why, fails, ms) {
-  const t0 = Date.now(), tag = s => String(s).split(":")[0].slice(0, 40); let steps = 0, improved = true;
+  const t0 = Date.now(), tag = s => /^exception:/.test(s) ? String(s).slice(0, 60).replace(/\d+/g, "#") : String(s).split(":")[0].slice(0, 40); let steps = 0, improved = true;
   while (improved && Date.now() - t0 < ms && steps < 200) {
     improved = false;
     for (const c of prop.shrinks ? prop.shrinks(v) : []) { steps++; if (JSON.stringify(c) === JSON.stringify(v)) continue; const w = fails(c); if (w && tag(w) === tag(why)) { v = c; why = w; improved = true; break; } if (Date.now() - t0 > ms) break; }
@@ -90,7 +92,7 @@ const PROPS = [
     shrinks: v => shrinkRec(v, DEFAULT, { q: shrinkInt, sd: n => shrinkInt(n, 1), ix: shrinkInt, acts: shrinkList }),
     test(v) {
       const b = play(v); if (b.dead || b.errors.length) return null; // crashes are the other property's business
-      const a = b.g.run("saveText()"); b.g.run(`loadText(${JSON.stringify(a)})`); const c = b.g.run("saveText()");
+      const a = b.g.run("saveText()"); b.g.run("loadText(__qaData.a)", { a }); const c = b.g.run("saveText()");
       if (a === c) return null; let i = 0; while (i < a.length && a[i] === c[i]) i++; return `differs at byte ${i}: ${a.slice(Math.max(0, i - 30), i + 30)} | ${c.slice(Math.max(0, i - 30), i + 30)}`;
     } },
   { id: "parser-accounts", system: "bill parser", sev: "high", title: "Every sentence of a bill is either understood or reported as unsupported; none is silently dropped",
@@ -99,27 +101,40 @@ const PROPS = [
       return { s: Array.from({ length: r.int(1, 5) }, () => r.pick(F).replace(/%N/g, String(r.int(0, 900))).replace(/%D/g, (r.int(0, 40) / 10).toFixed(1)).replace(/%W/g, () => r.pick(W))), fed: r.bool(0.2) }; },
     shrinks: v => [...shrinkList(v.s).filter(l => l.length).map(s => ({ ...v, s })), ...(v.fed ? [{ ...v, fed: false }] : [])],
     test(v) {
-      const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(${JSON.stringify(sent)},G.S[G.home],${v.fed});return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
+      const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(__qaData.sent,G.S[G.home],__qaData.fed);return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`, { sent, fed: v.fed }), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
+    } },
+  { id: "parser-decimal-forms", system: "bill parser", sev: "high", title: "A decimal amount means the same thing with or without its leading zero",
+    expect: "\"by 0.2 points\" and \"by .2 points\" (and \"$0.50\" / \"$.50\") parse to identical provisions; the old parser read \".2\" as 2, a tax change ten times too large.",
+    gen: r => ({ tenths: r.int(1, 99), tax: r.pick(["income", "sales", "corporate"]) }),
+    shrinks: v => shrinkInt(v.tenths, 1).map(tenths => ({ ...v, tenths })),
+    test(v) {
+      const g = parserGame(), pts = v.tenths / 10, a = `Raise ${v.tax} tax by ${pts.toFixed(1)} points.`, b = a.replace(/by 0\./, "by ."), sig = sent => g.run("JSON.stringify(parse(__qaData.s,G.S[G.home],false).P||[])", { s: sent });
+      if (b === a) return null; // a whole number of points has no ".d" spelling
+      const x = sig(a), y = sig(b); if (x === "[]") return `the control sentence was not understood: "${a}"`;
+      return x === y ? null : `"${a}" parses as ${x} but "${b}" parses as ${y}`;
     } },
   { id: "esc-safe", system: "interface", sev: "high", title: "Escaping player-typed text leaves no raw markup characters",
     expect: "esc(text) contains no raw < > \" ' and no bare ampersand, for any text, and escaping twice changes nothing more.",
     gen: r => { const A = ["<", ">", "&", "\"", "'", "a", "b", " ", "&amp;", "&lt;", "&#39;", "<script>", "é", "\n", "&", "&x;"]; return { t: Array.from({ length: r.int(0, 14) }, () => r.pick(A)).join("") }; },
     shrinks: v => shrinkStr(v.t).map(t => ({ t })),
-    test(v) { const g = parserGame(), o = g.run(`esc(${JSON.stringify(v.t)})`); if (/[<>"']/.test(o)) return "raw character survived: " + o; if (/&(?!(amp|lt|gt|quot|#39);)/.test(o)) return "bare ampersand: " + o; return g.run(`esc(${JSON.stringify(o)})`) === o ? null : "not idempotent: " + o; } },
+    test(v) { const g = parserGame(), o = g.run("esc(__qaData.t)", { t: v.t }); if (/[<>"']/.test(o)) return "raw character survived: " + o; if (/&(?!(amp|lt|gt|quot|#39);)/.test(o)) return "bare ampersand: " + o; return g.run("esc(__qaData.t)", { t: o }) === o ? null : "not idempotent: " + o; } },
 ];
 let _pg = null; function parserGame() { if (_pg) return _pg; const { load } = require("../../../tests/harness.js"); _pg = load(); _pg.run(`newGame({st:"OH",pt:"D",sd:5,start:"office",se:"comp",nm:"X",ix:0,pri:["edu"]});render=function(){}`); return _pg; }
 
 // ------------------------------------------------------------------------------------------------ corpus and running
 const loadCorpus = () => { try { return JSON.parse(fs.readFileSync(CORPUS, "utf8")).cases || []; } catch (e) { return []; } };
 const saveCorpus = cases => fs.writeFileSync(CORPUS, JSON.stringify({ _note: "Shrunk counterexamples found by tools/qa/lab/props.js. Each is replayed on every run so a fixed defect cannot return unnoticed. Remove an entry only when the rule itself changes.", cases }, null, 1));
+/** the command that reproduces one counterexample. The JSON is base64url encoded: the old form stripped every apostrophe (so a name such as O'Brien replayed as a different input)
+ *  and put raw JSON in single quotes, which cmd.exe and PowerShell do not treat as quotes. Base64url has no quote, space or "=" characters at all. */
+const replayCmd = (prop, value) => "node tools/qa/qa.js props --replay-b64=" + Buffer.from(JSON.stringify({ prop, value }), "utf8").toString("base64url");
 function replayCorpus(only) { // returns failures among saved cases
   const out = []; for (const c of loadCorpus()) { const p = PROPS.find(x => x.id === c.prop); if (!p || (only && !only.includes(p.id))) continue; let why = null; try { why = p.test(c.value); } catch (e) { why = "exception: " + e.message; } if (why) out.push({ prop: p, value: c.value, why, saved: true }); } return out;
 }
 /** run every property (or `only`); returns diagnostic-format findings plus a summary. record:true adds new shrunk failures to the corpus. */
 function runAll({ runs = 12, seed = 1, only, budgetMs = 0, record = false, say = () => { } } = {}) {
   const findings = [], summary = [], mk = (p, value, why, saved) => ({ check: "prop." + p.id, key: p.id + "|" + String(why).split(":")[0].slice(0, 30), system: p.system, sev: p.sev, title: p.title, expect: p.expect,
-    actual: `${why}${saved ? " (a case saved in the corpus)" : ""}; smallest input: ${JSON.stringify(value)}`, src: [], fix: "Replay with `node tools/qa/qa.js props --replay='" + JSON.stringify({ prop: p.id, value }).replace(/'/g, "") + "'`, fix the cause, add a regression test.",
-    repro: "node tools/qa/qa.js props --replay='" + JSON.stringify({ prop: p.id, value }).replace(/'/g, "") + "'", cfg: null, q: null, label: "prop" });
+    actual: `${why}${saved ? " (a case saved in the corpus)" : ""}; smallest input: ${JSON.stringify(value)}`, src: [], fix: "Replay with `" + replayCmd(p.id, value) + "`, fix the cause, add a regression test.",
+    repro: replayCmd(p.id, value), cfg: null, q: null, label: "prop" });
   for (const f of replayCorpus(only)) { findings.push(mk(f.prop, f.value, f.why, true)); }
   const cases = loadCorpus();
   for (const p of PROPS) {
@@ -130,4 +145,4 @@ function runAll({ runs = 12, seed = 1, only, budgetMs = 0, record = false, say =
   }
   return { findings, summary, corpus: loadCorpus().length };
 }
-module.exports = { Rng, check, shrink, shrinkInt, shrinkStr, shrinkList, shrinkRec, PROPS, runAll, replayCorpus, loadCorpus, saveCorpus, play, STATES, DEFAULT };
+module.exports = { replayCmd, Rng, check, shrink, shrinkInt, shrinkStr, shrinkList, shrinkRec, PROPS, runAll, replayCorpus, loadCorpus, saveCorpus, play, STATES, DEFAULT };

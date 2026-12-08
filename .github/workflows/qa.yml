@@ -70,7 +70,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - name: Install browser for graphical checks
-        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+        run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Inspection
         env:
           QA_MODE: ${{ inputs.mode || 'full' }}
@@ -131,7 +131,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - name: Install browser
-        run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+        run: npm ci --ignore-scripts --no-audit --no-fund && npx playwright install --with-deps chromium
       - name: Independent browser inspection
         shell: bash
         run: |

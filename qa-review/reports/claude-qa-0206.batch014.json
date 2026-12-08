@@ -1,0 +1,241 @@
+{
+ "packet": "claude-qa-0206",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "014",
+ "decisions": [
+  {
+   "key": "40516b656e8f8b6bb4eeeb7dccd8c280a48fbf5076e5d2e1473b1961b880a1a8",
+   "body": "80d967071f05e3b8e341ca9e263df511a50edb901b7f589747ba7997588d0ac1",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function calibrate(times = 3) { let best = null; for (let i = 0; i < t… - runs the fixed CPU workload `times` times (3) and keeps the fastest, so a noisy moment does not set the machine's speed; used to normalise throughput across machines and days (tested: calibrate(1).ms > 0)."
+  },
+  {
+   "key": "0790e6a7ac02bd004171ad77f3ef01547052a6bb27016b56cff040937d28abf9",
+   "body": "abcc030c51b013d3029dea4d6cf989d4bbee9858b8cba5289fbc6cae1fb001be",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function once() { const t = process.hrtime.bigint(); let x = 12345, a… - the fixed deterministic workload: 3 million integer steps, a sort of 100 thousand numbers and 40 thousand string appends, timed with the high-resolution clock; returns milliseconds and a checksum length so the work cannot be optimised away."
+  },
+  {
+   "key": "c3cf2d604bbd2cae4f0475bdbffdf61a5d1d24c0dd44f2de3acc4460ce132589",
+   "body": "5d67ac766789e7dafb35b6d701247dcf8fd191d769af3c60bb853611d83aad40",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(p, q) => p - q - numeric ascending order."
+  },
+  {
+   "key": "51afebee8155c389ab0115944026024d4537af695b294896b49cb9a1be9d3778",
+   "body": "25d7aa65d7f7b3d5a68eb63b347661b65d825eab321a84a4b2ace656cfd61b96",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a - b - numeric ascending order."
+  },
+  {
+   "key": "282c006ed7ca0bd790b85c7d5708ab6876a50658822a3dfe7291d286bf9efc77",
+   "body": "4e3e2469ef887c0748bc1fe38b408d3fe76b69c174257e3f6ec25d3cfa764f82",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(e, r) => { prof = r && r.profile; } - callback that receives the profile from the inspector (synchronous for a session in the same thread)."
+  },
+  {
+   "key": "1ffb5510a2f8c22d8877347ec1785a0374921c4dd1c6266c9ae5682b3c0412dc",
+   "body": "2e7ef6e4b6ba389ec70d4b5ee94f88f8ee81f1551101024c4b0648383144ede4",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "n => [n.id, n] - index of the profile nodes by id (inside stopProfile)."
+  },
+  {
+   "key": "21c4f4a47a0548a85dd400ab879a82dc761f1127364f0b82925da7900532882f",
+   "body": "1ab32f21eb423855d0e9383b22697b00fa763b11667c38f9f845153db90afc9b",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([f, ms]) => ({ fn: f, ms: +ms.toFixed(0), pct: +(100 * ms / tot).toFi… - one row of the profile: function, milliseconds, share of the sampled total (inside stopProfile)."
+  },
+  {
+   "key": "36082e7703b05371a005f4a2db14e2ca233fef3c4b254ebf07b121c72a80f9c0",
+   "body": "a43c015cbac87040c8a2fcedcfbc22c8f62fd7970bb5db8e48cfd2cc17abe077",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([f]) => !/^\\(idle\\)|^\\(program\\)|^\\(garbage/.test(f) - drops idle, program and garbage-collector frames (inside stopProfile)."
+  },
+  {
+   "key": "53e8a8573cf3c20df463806d2b18ef50ea10658c138a339a1980dee926cba862",
+   "body": "3165c34767665cf6c56c42ace9234983ee6d531d2162d5644b954b25d1050d48",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => b[1] - a[1] - largest self time first (inside stopProfile)."
+  },
+  {
+   "key": "861afbaa3c3193dc1c57c6a2fa1607a1a97a52edb7e9b2e6dda07936ca925470",
+   "body": "205ff71cf24137c5d66dbef8112c39124cffd338cfbc058de4014086892d336d",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => a + b - sum (inside stopProfile and the tick medians)."
+  },
+  {
+   "key": "c36aae4e61dd28ea07bed42ee474e45eeb778a20ff7f6ef60becacd7d0ff1472",
+   "body": "47645074d58d1b5017c0ce2a09fc18fdc5d99a4d8223c26716de1aa23aab7966",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() { } - the no-op strategy used when the named strategy does not exist (an idle world)."
+  },
+  {
+   "key": "4a926b6c57d5358c8bd770886b895cb1fa50cd1eb9a36e98586aede524e99ead",
+   "body": "25314348dffad3fe61e74e1877a61bbf89dbd542c01c393f21a63881d08e0091",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => !x.crashed && x.quarters - keeps the careers that did not crash and played at least a quarter (inside summarize); a crashed career is reported elsewhere (bot.crashed), not averaged in."
+  },
+  {
+   "key": "6a5b7f648fe8e1ab463cd85a6ef2d634bda44651da4bb64533099e2c5e9603a2",
+   "body": "c7404b891c15311dec984e4f644b7b46c82e140a6e30550c2376cc4f1c7df991",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => a + x.quarters - sum or maximum over careers (inside summarize)."
+  },
+  {
+   "key": "8c55b4acf27e0ca0e7b5243487e4f40668bd405f5f7ed9e7937b7f83024d03fe",
+   "body": "942dd818d4c76e3d4315bc7f2d89dd99062879fff37275e9f0b83b1757bc0d64",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => a + x.wallMs - sum or maximum over careers (inside summarize)."
+  },
+  {
+   "key": "a22c29a6862c182d2b896c4cfcb79c8a5a48a4c47dbde90ea9e27bc6869bc8f1",
+   "body": "72311c20f34669730b3fb2c2877f0d1f31f799fbfaf73ff404d37123d33c1f8c",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => Math.max(a, x.tickMs.p95) - sum or maximum over careers (inside summarize)."
+  },
+  {
+   "key": "dec7ab8b53ab0072e3a542b8c6ca9411cbabb5c9c8f0ed643c5bc8cc272218f9",
+   "body": "914a02522d69aaf022e969db22abc72f944ffc217b4dad11d61e1596877db224",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => Math.max(a, x.heapMB) - sum or maximum over careers (inside summarize)."
+  },
+  {
+   "key": "6e6d4d91e5500858a7c7948957f575952528f3c9b61158c561ec86be54055fb4",
+   "body": "366b37a143987db45269af18c5d4e2383ab026600f83ed4738999871d1904eb2",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => ({ s: `${x.spec.strategy}/${x.spec.st}`, qps: x.qps, p95: x.tickM… - one scenario row: name, throughput, p95, state size, the slowdown with age (last 10 ticks over first 10) and, since this batch, the strategy errors (inside summarize)."
+  },
+  {
+   "key": "dd132737b0ee46479ef2aa212d2f551786d1940af9e14efb83d6dfc74ab5e771",
+   "body": "7aecd297f868555087cc246a273d2777e11a108a46ee47f6d132108a61b69dd8",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, x) => Math.max(a, x.rssMB) - sum or maximum over careers (inside summarize)."
+  },
+  {
+   "key": "9aba978a7b090b5527adb582f25a921a73558d385cc4b0abd7d7ba1c705af339",
+   "body": "1fc012ca741d27144e698097ccb00cdc96d35c10fc220f750f6500f5a773a818",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function regressions(cur, hist, machineId, opt = {}) { const out = [],… - the regression judge: with at least three earlier runs of the SAME machine it compares normalised throughput (20% below the median) and p95 tick time (more than 40% and above 40 ms) against the history; per scenario it flags a career that gets more than three times slower with age, and since this batch a career whose strategy threw. Another machine's raw speed is never compared (tested)."
+  },
+  {
+   "key": "f301be29c430b4b826da6f98288fd5b38cb3d2d18599a42bea34f66cf5dc6a72",
+   "body": "715c55fcf6434ddfcbe01a22b8b1fbfe7ab7b84709a009e61af9b38c39d9b596",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "h => h.perf && h.prov && h.prov.machine && h.prov.machine.id === machi… - earlier runs of the same machine that recorded throughput (inside regressions); the last six only."
+  },
+  {
+   "key": "a8fa8934bcb4b8acb0a4414bff1e6f679e7906282dfe4bdfd755b7fc81be8ce7",
+   "body": "c39952d6229ebaace1ab953898fc1f83d190935027c90fd47f3201c7e09f281b",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(key, sev, title, actual) => ({ check: \"perf.regression\", key, system:… - builds one finding in the diagnostic format (check perf.regression, system performance, the expectation, the actual text and the fix)."
+  },
+  {
+   "key": "11101f6a071623a2fb7b977483afc33b1641b03990d0180b0d6ea7ac07286c51",
+   "body": "2722154e32ddb8f44d277658d6bca7c705cd7177a2209d999e196153ae72d089",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "h => h.perf.qps - projection of the history for the median (inside regressions)."
+  },
+  {
+   "key": "3d86a1e8cbb16da11a9b5aea780cb860e68bb960f727622b14825bbaeff50303",
+   "body": "8b52edb2ce909bb96d138bb1f16c9dc1334dac3864f4ff2cb27145d137a1a062",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "h => h.perf.norm || h.perf.qps - projection of the history for the median (inside regressions)."
+  },
+  {
+   "key": "bdc41697a93f8d44fa7e242ab054e4b2f1aa3c57b8f2d18f2562578d078aac6f",
+   "body": "db93294f01a56841777199ff4e34d32a7bd0febda0b5561f184af6edcc2f4d53",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "h => h.perf.p95 - projection of the history for the median (inside regressions)."
+  },
+  {
+   "key": "c0dae523a628720093d6b4f8d9a6c7d755e89a3645b9a7c9773843519c56120c",
+   "body": "996f5387a4d119d43ffe6593066899c5c0a593ec5221b87aaa717679ceefd27e",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(x, y) => x - y - numeric ascending order."
+  },
+  {
+   "key": "f2565867b65eda99ffbe63bfd73591c477310f7e97528b7c54b696455b213647",
+   "body": "8627956e107564140f44a93d2c47c5d7fb88a723d2b31d9123995a899c5083e4",
+   "contextBlobs": [
+    "41d7d4daf700083c3725d472ca6d04ed6f44fb83"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.l… - median by sorted index floor(n / 2) (the upper median for an even count)."
+  }
+ ]
+}

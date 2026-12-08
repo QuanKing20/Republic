@@ -1,0 +1,15 @@
+{
+ "packet": "claude-qa-0286",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "003",
+ "decisions": [
+  {
+   "key": "44b3235474e03704a765f0ce145c2ef77ddc197a385d45af84ae2298a2114d7e",
+   "sha": "e2bca2abde0e7703bf4a70d9fe0846e0a3097192",
+   "base": "42ddaad7bdbaee841804400c27cad975c7f0bdb7",
+   "disposition": "historical-hold",
+   "evidence": "Against current alpha fa3bf1b: 32 commit(s) not patch-equivalent, 0 equivalent. Unrelated history (no merge base with alpha): generated portrait review sets (review-v2 to review-v6, up to 25 batches of 60 portraits) kept as evidence of the local GPU art runs; almost no code (art-tools/local-gpu has two scripts, art-review/local-gpu none). Nothing here can be run or checked without the owner's GPU pipeline, and portraits were not visually reviewed in this pass, so nothing is called verified.",
+   "nextAction": "Keep as provenance. The portraits need a visual review (human or the local vision model) before any are promoted into the library; ChatGPT's artwork lane owns that."
+  }
+ ]
+}

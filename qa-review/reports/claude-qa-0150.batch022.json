@@ -1,0 +1,283 @@
+{
+ "packet": "claude-qa-0150",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "022",
+ "decisions": [
+  {
+   "key": "78b585e081d98077faae546ef2732428294058e008310d04df0f58daf2785609",
+   "body": "f8fbd22cae48764e10548e31eb10d3eec44e5bd084405d8ae6ee41a69b459be3",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(c, m) => { console.log((c ? \"PASS \" : \"FAIL \") + m); if (!c) bad++; } - prints PASS or FAIL for each check and counts failures (the exit code follows)."
+  },
+  {
+   "key": "aaace299ec75418469575b8110556026058edd87f3d3a1e6fb312db4bf903f21",
+   "body": "a6eea0e7067fc5a6da4f49f16c499f0d1ce37558d06e649920f27e1e7a3fbdef",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "improvement",
+   "evidence": "async () => { const b = await chromium.launch(), p = await b.newPage({… - the whole interaction run: wizard focus, preview, portrait choice, beliefs, state, scroll preservation, shortcuts, save/load/aging, export/import, search focus, settings; now fails on a page error.",
+   "nextAction": "None: the wizard section was ported to the portrait-first steps and the current tab order (the tool timed out on #ng-nm before), the Randomize/Reset assertion that could not fail was replaced, and a page error now fails the run. 25 checks pass at 1440x900; the census row is updated.",
+   "status": "fixed",
+   "severity": "low"
+  },
+  {
+   "key": "7d0be4ec13de96adf2d9d3b181a9ff2a3edf8116b88811f1ea732cf8d0b2ee6e",
+   "body": "23b6baf5a5b7fc961c289e95be185e272d02a39b3165140af63bad5987de5ec4",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => errs.push(e.message) - collects uncaught page errors; a non-empty list now counts as a failure."
+  },
+  {
+   "key": "53207129cd5e8ac2fb0d7cce4f8e6cc53b7152b5dcc94b4ca219e20908bba516",
+   "body": "7927d10419cae7dd20a22fddb3d6f7d65b4860e481844b638ddb8dd0cba669a7",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => document.activeElement.id - page-side read or driver for one check (() => document.activeElement.id): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "1e45dd9ad72401c419f27556dbaeb51f79b9545af30061fde6be4e5d9589edfc",
+   "body": "d7c45694086281b3f969040685b2b65bc38e8a9bdf5083e22351bd49971d9c59",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { } - optional dismissal of the first-run notice: its absence is not a failure."
+  },
+  {
+   "key": "a67982313db3b1b361275b94776ff852e3785a53ad6b546b31acee7561300172",
+   "body": "5918528a463ce9b9f237a07fb8cdb73126f03df710b9da415cad4539b4baaa6e",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "improvement",
+   "evidence": "() => NG.app.face - read of the old look editor's face value; no longer exists in the wizard.",
+   "nextAction": "None: the keyboard-Enter check on the look editor was removed with the editor (the painted-portrait wizard has none); portrait choice is checked instead.",
+   "status": "fixed",
+   "severity": "low"
+  },
+  {
+   "key": "11f5ee2563b5b4b02c80387fb807bdaab8623541da3640511ffe25aa34ac43ab",
+   "body": "72cab98df427ae7eff45dd4bb0e6852cec79aa3e2f8dc28c0a0771dd2af43575",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => NG.st - page-side read or driver for one check (() => NG.st): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "9edc243ba2a8edd4408fbda8d0885e60b75eec1d7158599db5e4fe27b8b6baf8",
+   "body": "bd955d9d3b3e560980107e969250c06e168318b1c134e0f3306637928cc8505c",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => JSON.stringify(G.me.app) - page-side read or driver for one check (() => JSON.stringify(G.me.app)): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "4d8c30f3ff0cc7d5d75570c030e022931bfeb41e21834c49616749f2cbce3a8c",
+   "body": "fcc9a886a3c9ddc65bc29d025b906f03caf780582faaeb15ba155949e132d396",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => G.home - page-side read or driver for one check (() => G.home): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "8be5ebf4c3bf6268caa0fcbd5a79a456a80242384d40b817d432f7500b50ec4d",
+   "body": "400292ab383b8ca418b23273cdf6011cf287029a82487768e17c7cab6e315602",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => G.me.p - page-side read or driver for one check (() => G.me.p): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "7d05ef284d3e5d698d0673169735da304c1d23592993ef796a8445e051f9b8d5",
+   "body": "564f6300e340920b43cd08fde515091f174962e79b9da9b52d844de393682ff0",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => window.scrollTo(0, 400) - scroll helper: sets or reads the page's vertical position for the scroll-preservation check."
+  },
+  {
+   "key": "a3ba5fc533f15f17a9daae97e7a64c7a15862748fcefe2ac5091eba56b909f33",
+   "body": "87ae10b883d89f3c4cabcabe981cf42a4f42bef5bc70e8b265daeb6f1867f80b",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => window.scrollY - scroll helper: sets or reads the page's vertical position for the scroll-preservation check."
+  },
+  {
+   "key": "d4a5ce9332100aef93315d022f8c0cd14701f028c3539a58fc7bd9c084951a78",
+   "body": "44e547f35d91cd8c33d3d5953a75f5bdac0629be1f6d48fa65691662df1f5ba6",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => render() - page-side read or driver for one check (() => render()): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "6325f36fb4c03a3c86a56ba04992d892e75779630bcde12148f3b3e374c652e0",
+   "body": "2068a6c5c1c76ecf84b2e28d5dd124fb48aa0b529b9cba340318d11a1b8cb6e6",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => tab - page-side read or driver for one check (() => tab): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "d4552c1aa7f5a375407d43dffe6f1fa3b17513ebd68f1ae30f0edc9bb9b7726b",
+   "body": "9a491fbdfed5868ff3d188f590be2fa9ff97788001538109e709502ec4e3d0fc",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => window.scrollTo(0, 0) - scroll helper: sets or reads the page's vertical position for the scroll-preservation check."
+  },
+  {
+   "key": "a4faa04e7419983cdefddd15ccfa2876f49e812e3530427cbc3060b8b9fd632b",
+   "body": "eabfb390c9dcf12810b5fb75d3293916863806157e2bed518fb7455423d671e3",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => G.n.q - page-side read or driver for one check (() => G.n.q): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "2b2a9ef2a13c3db8935ce280c35bd4f0521f2ba92209ffa9666d96c47aa223df",
+   "body": "8aaa26caa1589f221a4ee5f9f54b5a702ae863aab152e5b7d576ef617dda543c",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => sv(\"1\", 1) - page-side read or driver for one check (() => sv(\"1\", 1)): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "73cc1125d2c836a732dfa962db67178e0e74093ab2f878df662f582600430f1a",
+   "body": "6f9ac6ecc27fc52d9109e4fa1f0ceac3f64d6b761a14a0790276735d8cb5f11b",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ageFor(G.me) - page-side read or driver for one check (() => ageFor(G.me)): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "01103057cf5b0e0bf98eafdeebeeb8c1b5743992517bbd5c7e488a4f0a3e29b1",
+   "body": "84af56606432619d3f45e74276fe3502aa80b89a558c570a199abdd3e031bd1c",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { G.n.q += 8; render() } - page-side read or driver for one check (() => { G.n.q += 8; render() }): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "ae8acebd1a988ce7189aacebc14c51615f0c9208de7f3b99f2c7e848b6966b25",
+   "body": "772db02949a4e6d1e3bd44d12d27cb0ac2427675803e3a0dbe054938af9cf6d2",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => { G = null; loadText(t); render() } - page-side read or driver for one check (t => { G = null; loadText(t); render() }): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "eee9f0b5a8b16ea08b8603ef0ef104cf146b327fd5b0935192576e736ede90cf",
+   "body": "ca363290fbc22f8d7e8ccc176ed1cb13b6eacb0250915fedbca65a256916f8ed",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => saveText() - page-side read or driver for one check (() => saveText()): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "85f8744782fe88292e480136fb48e50477afa75aa248f79a8d909e8743dfdb3d",
+   "body": "0697ddc386a03c59f20f5dbc2cd7bf7056a24d9e661e87926f7994fbafccd8b6",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { tab = \"People\"; MN.on = 0; render() } - page-side read or driver for one check (() => { tab = \"People\"; MN.on = 0; render() }): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "d929992523ef9cd619924c1313b1245694db36d1b68f962971ba2a9a664681ca",
+   "body": "573f7b3ea7d176d47dd6fbad1028c8f60506c7724ab93d43b2031d0dbb33d66b",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => document.activeElement.placeholder - page-side read or driver for one check (() => document.activeElement.placeholder): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "0e4519809c18dfd64724675abe10f65bec6e8edf4ec30300605003ec64002df4",
+   "body": "baf821ddf3e9c529ed2bf068118fa429565a8ec819d8508ed579c45c14858b36",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => document.activeElement.blur() - page-side read or driver for one check (() => document.activeElement.blur()): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "02a840881ebbae91a15c973f753f5227acf9de5711fcecbb727ef305a5dd9bab",
+   "body": "4fc52d0f86adfb316d3096b32cee0f46d785c714c859ddfc1aef3c6569ff532c",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { stSet(\"sc\", 125, 1); stSet(\"ts\", 120, 1) } - page-side read or driver for one check (() => { stSet(\"sc\", 125, 1); stSet(\"ts\", 120, 1) }): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "f02252f8996a5dc0962a29b54fa750a161afea8630db9bdc40fb82cc2f553217",
+   "body": "dd673321e12664460b0ba64485830096a8d7951ca30ac2d2e806485690ce7435",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => document.body.style.zoom - page-side read or driver for one check (() => document.body.style.zoom): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "1fe6dedc9f370e3ea98dc4fd7d1f877adf3617b11c87c2a4e9af3fb3dcbaba8b",
+   "body": "3db966eb830be414e9c7ea9ba0ab737f19ea055de9a5ef06b0603a53d9464d1f",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { stSet(\"sc\", 100, 1); stSet(\"ts\", 100, 1); stSet(\"rm\", 1, 1) } - page-side read or driver for one check (() => { stSet(\"sc\", 100, 1); stSet(\"ts\", 100, 1);…): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "589487f406ba4465f6a56091048b8965dd6437c1413f5d417f308c7f21538fc3",
+   "body": "4f90e6360a3fef56aa9efeca5c3ccec85926179b00fbe3ed4b96f896b824f330",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => document.body.classList.contains(\"rm\") - page-side read or driver for one check (() => document.body.classList.contains(\"rm\")): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "3fc701fd6846111338a794a02fbb750496bcc371d471a887291dbf0a61461b55",
+   "body": "558a486571ba4d2d2ca9477c87b6f4d67e39314d66d3c74e47c55e8d31d3658f",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => MN.on - page-side read or driver for one check (() => MN.on): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  },
+  {
+   "key": "1ef7f9c25db0eeef921f7ee0600c7a7ce074c0310034209935de75021861e00e",
+   "body": "7d1031f7dafd819134fea292e6a40a2fda5f6e5c41f942b064dfd62283ad70db",
+   "contextBlobs": [
+    "2c5351db7959e59e82c1abdd8b7d2488dd9702bb"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { stSet(\"rm\", 0, 1); tab = \"Office\"; MN.on = 0; render() } - page-side read or driver for one check (() => { stSet(\"rm\", 0, 1); tab = \"Office\"; MN.on =…): reads game state, or drives it through the game's own function, never edits stored fields except G.n.q += 8 to age the character two years (the check's purpose)."
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+From a8178eab2018854f5b0a49ec182080d917254d4b Mon Sep 17 00:00:00 2001
+From: Claude-2-claude-qa <qa@example.invalid>
+Date: Mon, 7 Dec 2026 16:53:27 +0000
+Subject: [PATCH 2/5] QA: decimal-forms property and a seeded regression corpus
+ for the bill parser
+
+The saved props corpus did not exist, so its replay test iterated zero cases and could not fail. Seed it with the leading-zero decimal counterexample (.5 points read as 5), require a non-empty corpus, add the REPUBLIC_QA_CORPUS override and a test of the replay path itself. Mutation-checked: removing the parser fix fails the property replay and the dupbill test.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XVx4KXjxWopPapTsUoJKsw
+---
+ tests/qa-lab.test.js          |  3 ++-
+ tests/qa-props-replay.test.js | 21 +++++++++++++++++++++
+ tools/qa/corpus/props.json    |  6 ++++++
+ tools/qa/lab/props.js         | 12 +++++++++++-
+ 4 files changed, 40 insertions(+), 2 deletions(-)
+ create mode 100644 tests/qa-props-replay.test.js
+ create mode 100644 tools/qa/corpus/props.json
+
+diff --git a/tests/qa-lab.test.js b/tests/qa-lab.test.js
+index 5c0870b..cd349e9 100644
+--- a/tests/qa-lab.test.js
++++ b/tests/qa-lab.test.js
+@@ -86,7 +86,8 @@ test("props: the game's own rules hold for generated input (escaping, parser acc
+ });
+ 
+ test("props: the saved regression corpus is replayed and still holds", () => {
+-  const PR = L("props"); for (const c of PR.loadCorpus()) assert.ok(PR.PROPS.find(p => p.id === c.prop), "corpus names a property that exists: " + c.prop);
++  const PR = L("props"), cases = PR.loadCorpus(); assert.ok(cases.length >= 1, "the repository keeps at least one saved counterexample (an empty corpus made this test vacuous)");
++  for (const c of cases) assert.ok(PR.PROPS.find(p => p.id === c.prop), "corpus names a property that exists: " + c.prop);
+   assert.deepEqual(PR.replayCorpus().map(f => f.why), []);
+ });
+ 
+diff --git a/tests/qa-props-replay.test.js b/tests/qa-props-replay.test.js
+new file mode 100644
+index 0000000..748e88d
+--- /dev/null
++++ b/tests/qa-props-replay.test.js
+@@ -0,0 +1,21 @@
++// Claude 2 QA lane (issue #65): tests/qa-lab.test.js "the saved regression corpus is replayed and still holds" iterated an EMPTY corpus
++// (tools/qa/corpus/props.json is not in the repository), so its loop body and its assertion never ran: the test could not fail.
++// This test proves the replay path itself: a saved counterexample that still breaks its property is reported, and a fixed one is not.
++const test = require("node:test"), assert = require("node:assert/strict"), fs = require("node:fs"), os = require("node:os"), path = require("node:path"), cp = require("node:child_process");
++const code = `
++const P = require(${JSON.stringify(path.join(__dirname, "../tools/qa/lab/props.js"))});
++P.PROPS.push({ id: "zz-always-fails", system: "t", sev: 2, title: "t", expect: "t", test: v => v.bad ? "boom: " + v.bad : null });
++const out = { loaded: P.loadCorpus().length, failures: P.replayCorpus().map(f => ({ prop: f.prop.id, why: f.why })), only: P.replayCorpus(["esc-safe"]).length };
++console.log(JSON.stringify(out));`;
++test("a saved counterexample is replayed: still failing is reported, fixed or unknown is not", () => {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "props-corpus-")), file = path.join(dir, "props.json");
++  fs.writeFileSync(file, JSON.stringify({ cases: [{ prop: "zz-always-fails", value: { bad: "x" } }, { prop: "zz-always-fails", value: {} }, { prop: "esc-safe", value: { t: "<b>&\"'" } }, { prop: "removed-prop", value: {} }] }));
++  const out = JSON.parse(cp.execFileSync(process.execPath, ["-e", code], { env: { ...process.env, REPUBLIC_QA_CORPUS: file }, encoding: "utf8" }));
++  assert.equal(out.loaded, 4, "the corpus file is the one that was read");
++  assert.deepEqual(out.failures, [{ prop: "zz-always-fails", why: "boom: x" }], "only the case that still breaks its property is reported");
++  assert.equal(out.only, 0, "`only` filters the replay to the named properties");
++});
++test("with no corpus file the replay finds nothing, and the repository says so (the old test passed vacuously)", () => {
++  const out = JSON.parse(cp.execFileSync(process.execPath, ["-e", code], { env: { ...process.env, REPUBLIC_QA_CORPUS: path.join(os.tmpdir(), "no-such-corpus-" + process.pid + ".json") }, encoding: "utf8" }));
++  assert.equal(out.loaded, 0); assert.deepEqual(out.failures, []);
++});
+diff --git a/tools/qa/corpus/props.json b/tools/qa/corpus/props.json
+new file mode 100644
+index 0000000..a73a580
+--- /dev/null
++++ b/tools/qa/corpus/props.json
+@@ -0,0 +1,6 @@
++{
++ "_note": "Shrunk counterexamples found by tools/qa/lab/props.js. Each is replayed on every run so a fixed defect cannot return unnoticed. Remove an entry only when the rule itself changes.",
++ "cases": [
++  { "prop": "parser-decimal-forms", "value": { "tenths": 5, "tax": "income" }, "why": "\"by .5 points\" parsed as 5 points, ten times the stated tax change (fixed in 7af2122)", "found": "2026-12-07" }
++ ]
++}
+diff --git a/tools/qa/lab/props.js b/tools/qa/lab/props.js
+index acf29c8..15a8481 100644
+--- a/tools/qa/lab/props.js
++++ b/tools/qa/lab/props.js
+@@ -5,7 +5,7 @@
+ // breaks it, so a developer reads "state NE, 3 quarters, empty name" instead of a 40-quarter career. Shrunk failures are kept in
+ // tools/qa/corpus/props.json and replayed first on every later run, so a fixed defect can never silently return.
+ const fs = require("node:fs"), path = require("node:path");
+-const CORPUS = path.join(__dirname, "../corpus/props.json");
++const CORPUS = process.env.REPUBLIC_QA_CORPUS || path.join(__dirname, "../corpus/props.json"); // the override lets tests prove the replay path without touching a real corpus
+ 
+ class Rng { // xorshift32, seeded
+   constructor(seed) { this.s = (seed >>> 0) || 0x9e3779b9; }
+@@ -101,6 +101,16 @@ const PROPS = [
+     test(v) {
+       const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(__qaData.sent,G.S[G.home],__qaData.fed);return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`, { sent, fed: v.fed }), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
+     } },
++  { id: "parser-decimal-forms", system: "bill parser", sev: "high", title: "A decimal amount means the same thing with or without its leading zero",
++    expect: "\"by 0.2 points\" and \"by .2 points\" (and \"$0.50\" / \"$.50\") parse to identical provisions; the old parser read \".2\" as 2, a tax change ten times too large.",
++    gen: r => ({ tenths: r.int(1, 99), tax: r.pick(["income", "sales", "corporate"]) }),
++    shrinks: v => shrinkInt(v.tenths, 1).map(tenths => ({ ...v, tenths })),
++    test(v) {
++      const g = parserGame(), pts = v.tenths / 10, a = `Raise ${v.tax} tax by ${pts.toFixed(1)} points.`, b = a.replace(/by 0\./, "by ."), sig = sent => g.run("JSON.stringify(parse(__qaData.s,G.S[G.home],false).P||[])", { s: sent });
++      if (b === a) return null; // a whole number of points has no ".d" spelling
++      const x = sig(a), y = sig(b); if (x === "[]") return `the control sentence was not understood: "${a}"`;
++      return x === y ? null : `"${a}" parses as ${x} but "${b}" parses as ${y}`;
++    } },
+   { id: "esc-safe", system: "interface", sev: "high", title: "Escaping player-typed text leaves no raw markup characters",
+     expect: "esc(text) contains no raw < > \" ' and no bare ampersand, for any text, and escaping twice changes nothing more.",
+     gen: r => { const A = ["<", ">", "&", "\"", "'", "a", "b", " ", "&amp;", "&lt;", "&#39;", "<script>", "é", "\n", "&", "&x;"]; return { t: Array.from({ length: r.int(0, 14) }, () => r.pick(A)).join("") }; },
+-- 
+2.43.0
+

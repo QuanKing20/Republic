@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0060",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "001",
+ "decisions": [
+  {
+   "key": "498aa746ad043a1dc4ea68d0efbafbcf763a433b1b5561f21bfc5a4acdb781a5",
+   "body": "d2bcbab5fd9d055ae2d40d1dbc3d4d5bd8e7bcc0636a3c74ac7155f8d15be664",
+   "contextBlobs": [
+    "383aeb021565b8f4406dbff64c38c22083a0a463",
+    "e16f536affb39666957a13cdc8f974fc1553dd75"
+   ],
+   "disposition": "improvement",
+   "evidence": "`sh` in tests/m8.test.js is declared but the file has no call site `sh(` (0 matches), so it can never run: (g, e) => g.run(e). Dead test helper; removing it changes no test.",
+   "nextAction": "Remove the unused helper, or use it in the test it was written for.",
+   "severity": "low"
+  }
+ ]
+}

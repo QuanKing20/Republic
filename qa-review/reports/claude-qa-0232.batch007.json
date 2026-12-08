@@ -1,0 +1,120 @@
+{
+ "packet": "claude-qa-0232",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "007",
+ "decisions": [
+  {
+   "key": "1f21fe2b737cbab40377008fdc4c9352f02ca4c404edb6ce7ab44f8a869f0d4d",
+   "body": "12a53986e0e7c88a9a255f0069fa4cf4949b3a9c8c3bf6ca9ff1ca447622e4d2",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ q: G.n.q, en: G.en && !G.en.seen ? G.en.yr : null }) - page-side read of timing/end state; read-only. (inside the main driver)"
+  },
+  {
+   "key": "e45efddb14b2663f6373b4077d6d3651ed971e4ec5e94e22189286a2045c8e24",
+   "body": "eed9a91ee573b0daf7f24dcc19e4aec4e54f08fd9662d01bd30e289651065c8a",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "defect",
+   "evidence": "async () => { const n = await page.locator('button[onclick=\"nq(1)\"]').… - The fallback dispatchEvent('click') bypassed actionability, so a covered or off-screen Advance button (the class of defect run 47672094592 was about) would still advance the career and leave no trace in the failures list. FALLBACK click that skips actionability (see the fix: the failure is now recorded when it is needed). (inside the main driver)",
+   "nextAction": "None: repaired in this branch. The fallback click now writes 'advance control was not clickable by a real click' into report.failures. No automated test: the driver needs a browser and is not run by npm test.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "7283e77619d3b1452068395ca881686cde510788af6791227a511ffe42563580",
+   "body": "6cd2bfda8bb2d9ab6bbc70085783e3bf115d816ccd7e2a6cb206270345e68e28",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { const b = document.querySelector('button[onclick=\"nq(1)\"]'); c… - diagnostics for a blocked Advance button: its box and the element on top of its centre, plus the open overlays; read-only. (inside the main driver)"
+  },
+  {
+   "key": "7e932e57117d2cd1c8940d87551133c012fc910a82f1eaf6b5fd1708575c9d92",
+   "body": "998591394f0dc6c246324459c1de090865630af9d10c3f063cee672a8659cded",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => (e.className || \"\").toString().slice(0, 80) - projection of fields (pure, read-only) (inside the main driver)"
+  },
+  {
+   "key": "305595c80b37fc58616c1595d40fa982c3eca3b516b645d7725aa777343506cc",
+   "body": "05613389a3d29234fbe8fee800eeb87c344adc3d357120245ba6bfb8f35ed0cc",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => ({ q: G.n.q, off: G.off, office: OFFN(), cash: G.cash, laws: (G.… - predicate or selector on one value (inside the main driver)"
+  },
+  {
+   "key": "021b5220afa7b9433d9e1b8a42ba38d37ccf0fa6c5cebbe840d19dc29b3ab949",
+   "body": "2d26dd04d49ea1e0ee0335f3796dce159799fbd23cb8f29501e5030694503069",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => /Elected|Lost/.test(t) - predicate or selector on one value (inside the main driver)"
+  },
+  {
+   "key": "3a16b95c855f541f81afbe58680dd1c049e324718b248838e06cfae6cb95d7f1",
+   "body": "9596ed7b35a0eaac585f6b61c37ea5582fece7418c9ba08324472cb2fdeaa91b",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => ({ k: d.k, st: d.st, by: d.by, t: d.t }) - projection of fields (read-only) (inside the main driver)"
+  },
+  {
+   "key": "a5217c93b8b2b92c2f150dcdf6955b1e77f7328401d75a6953446aae419c5664",
+   "body": "b55bb4546a177fb123bf2ac1fc7afb8bb742b65a6912cdcbffee916115e6e386",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "x => x.t - predicate or selector on one value (inside the main driver)"
+  },
+  {
+   "key": "47b91f9d7e5e77dc2513c7b26baa3c3c898790ef215ec8461a18cd84620ad478",
+   "body": "e6be524c9508bcb1bb279930126d2fd706ce5fd466f6dc63786ac1e21b5d9ece",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => b.sp && b.sp.id == 0 && !b.req - projection of fields (read-only) (inside the main driver)"
+  },
+  {
+   "key": "5d504f12c6c65bab93cb9e06d35efc1936b1171458a3f1bb411f895bdf3fe2dc",
+   "body": "01673510dc209c4d7f6bee3bcd4c3919f37b00ce403874e9e6436a52148a6ced",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "b => ({ t: b.t, st: b.st, why: b.why || \"\", q: b.q0 || \"\" }) - projection of fields (read-only) (inside the main driver)"
+  },
+  {
+   "key": "0dafc16e01fcdbbb3e30ec5817d20dea5ceb09b1565ed3dee349ca6b938112e1",
+   "body": "45ae1c640a53ea4188424671ffda6549c966b9998df921cbf863e6ae4d9a7f63",
+   "contextBlobs": [
+    "15cfd7b2277c77a18e95a60f06303e57785554f0",
+    "cc38acb74586d29c49131f0b8d229aa196cb669d"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "a => a.t - predicate or selector on one value (inside the main driver)"
+  }
+ ]
+}

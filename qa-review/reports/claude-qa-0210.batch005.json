@@ -1,0 +1,160 @@
+{
+ "packet": "claude-qa-0210",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "005",
+ "decisions": [
+  {
+   "key": "df88f96bf66066d1605504d08d011f11b5b52d7bf482b1d1c5afe83670df4704",
+   "body": "8e30a31fcb0b2b1470b059e4c69e181282ef6acb6c846cf337224b4499df9d58",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => { const F = [\"Spend $%N million on schools.\", \"Cut sales tax by %D points.\", \"Raise income tax by %D poin…: parser-accounts generator: one to five sentences from eleven templates including deliberately unsupported verbs (Frobnicate, Abolish) and federal or state context. Fails with a specific message and never passes on an empty input; the generator draws only from the seeded Rng."
+  },
+  {
+   "key": "4d50635d81bb0f5d4fe9b3877505de6bb52fdc752040c67436f78e5c2b7b30ab",
+   "body": "1d4958eb427b1b69748740574b60c73b468457a2b397f757e881832697a76caf",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => r.pick(W): generator or shrinker adapter (a seeded pick, a record wrapper, a length comparator for the sentence list). Pure."
+  },
+  {
+   "key": "ee5f3f0436f9b023467feac2830295378d0591d9f531913c25a5183775de0e2e",
+   "body": "0f2f824aa0582e0998b0bb25c8494eb9b49dd55adfca8d63a843e03005878a50",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => r.pick(F).replace(/%N/g, String(r.int(0, 900))).replace(/%D/g, (r.int(0, 40) / 10).toFixed(1)).replace(/…: generator or shrinker adapter (a seeded pick, a record wrapper, a length comparator for the sentence list). Pure."
+  },
+  {
+   "key": "4df4db5187795e13ec652afae9700ae405cd701389ba274d421f974999475196",
+   "body": "26e7241338640a2cb6532d4b436fd589c97b203d5d743d4064277720d60eddd8",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "l => l.length: generator or shrinker adapter (a seeded pick, a record wrapper, a length comparator for the sentence list). Pure."
+  },
+  {
+   "key": "6b15ae93148294118eace5e5fda2275b657d1d9ffdbd2f8d2922257f1c4fbfb0",
+   "body": "9c6d68256f3f05d5f5a68bae48a5dba71bb6613458ed672aedd26c8296e6c2f3",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "s => ({ ...v, s }): generator or shrinker adapter (a seeded pick, a record wrapper, a length comparator for the sentence list). Pure."
+  },
+  {
+   "key": "ae7f5d7f4a03a59ab98993112591eeb1501bcfaef0eb11e176de482c9548dc6a",
+   "body": "906069c7500bc8b3a50af488b26ad164dabb477603fa60bea63be7726ae3452d",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(v) { const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(${JSON.stringify(…: parser-accounts test: every generated sentence must produce a provision or a reported unsupported part (`!o.p && !o.b` is the failure). Fails with a specific message and never passes on an empty input; the generator draws only from the seeded Rng."
+  },
+  {
+   "key": "1393271f7b31e267d6ca94777f1383dad3d5df602b8a5af8406b93ea365fe8c9",
+   "body": "eee3b6aab2b34c61801bf49d0cc205738b04f1d40b0b1ffecdc07ec60076b058",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => { const A = [\"<\", \">\", \"&\", \"\\\"\", \"'\", \"a\", \"b\", \" \", \"&amp;\", \"&lt;\", \"&#39;\", \"<script>\", \"é\", \"\\n\", \"&…: esc-safe generator: up to 14 pieces from markup characters, entities and a bare ampersand. Fails with a specific message and never passes on an empty input; the generator draws only from the seeded Rng."
+  },
+  {
+   "key": "6f9698def69dea60f371d414e8680cb5074dcda2a8df08d36bb697d58806ed73",
+   "body": "d9d3fa5af544e3afd073b29d3a3fb211ff4d1fb8a3145e63132539efc74d1eb2",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => r.pick(A): generator or shrinker adapter (a seeded pick, a record wrapper, a length comparator for the sentence list). Pure."
+  },
+  {
+   "key": "5fa8abc2ee0433d5086a81e017b4e076b219d1543b74caef63c8f9666118b501",
+   "body": "14f6289fb0b181fed8ec97b9cdb784d92a40ca1314e82372f34d5c0e1c50a0c1",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => ({ t }): generator or shrinker adapter (a seeded pick, a record wrapper, a length comparator for the sentence list). Pure."
+  },
+  {
+   "key": "2e768876d2ec13a979c636cecf1ee9bb90549d0d0b673e60b3ae3b22d388207d",
+   "body": "85d4fdab2df202255ae3d653d4448156eb99325871fb08fb9b6919cd7c261128",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(v) { const g = parserGame(), o = g.run(`esc(${JSON.stringify(v.t)})`); if (/[<>\"']/.test(o)) return \"raw char…: esc-safe test: no raw < > \" ' and no bare ampersand in esc() output, and escaping twice changes nothing more. Fails with a specific message and never passes on an empty input; the generator draws only from the seeded Rng."
+  },
+  {
+   "key": "be8c8745fa42dfda1c6e80e6722f5d6a9411e34957f4675c35a78ff0aa22f655",
+   "body": "6b4ced5531acb33522417c58c598e7131ce1b20dc63f243c1f8567b8d07121f5",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function parserGame() { if (_pg) return _pg; const { load } = require(\"../../../tests/harness.js\"); _pg = load…: one shared harness game for the parser and esc properties, created lazily with a fixed seed. Read in full, both contexts."
+  },
+  {
+   "key": "3b0be6a3ad9df337bc95002a97bdfa2a2ebba1fc8b343ffbaaa288f3992b6d34",
+   "body": "1cfc0e0f812c964d3f613cd8f5c0bdbf960f9083306c570d7968d555039ea75b",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { try { return JSON.parse(fs.readFileSync(CORPUS, \"utf8\")).cases || []; } catch (e) { return []; } }: reads the corpus from REPUBLIC_QA_CORPUS or tools/qa/corpus/props.json and returns [] only when the file is missing or unreadable (tests/qa-props-replay.test.js proves the replay path with a temporary corpus). Read in full, both contexts."
+  },
+  {
+   "key": "d39b2f147346fba1a50063f9c267ae3ad91a18b20f9c1ef5e4306cee3a9cdc49",
+   "body": "498a2887ed2cbf6b87be67ce40b1a73c233793dcff7a8c876161068e1fac7517",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function replayCorpus(only) { // returns failures among saved cases const out = []; for (const c of loadCorpus…: replays each saved counterexample against its property first; a saved case whose property no longer exists is skipped, a case that throws is a failure. Read in full, both contexts."
+  },
+  {
+   "key": "0c8618d493e0c1c5fad49446cfe8627ec2201465fe01ac08171ddf8f9d67cdf9",
+   "body": "d7c45694086281b3f969040685b2b65bc38e8a9bdf5083e22351bd49971d9c59",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { }: default no-op callback (the say parameter of runAll). Reads nothing."
+  },
+  {
+   "key": "c98b2b664c69c726cd986649aa3c4db4f753e8e7f6c586242d8b8a9e4d308545",
+   "body": "f33b558f3d3598d83720e165a9d2115bd9603d949ca2e9d27907f7d3456f3f52",
+   "contextBlobs": [
+    "24ce3c25a81a3adbc89406b74be59228907fd0da",
+    "f8693b420670d49f99a9b9de091c3511154195ed"
+   ],
+   "disposition": "defect",
+   "evidence": "The finding's repro/fix text was `--replay='<json with every apostrophe removed>'`: a counterexample containing an apostrophe (the generator's own names \"O'Brien-Smith III\" and \"\\\"quoted\\\" & 'single'\") replayed as a different input, JSON in single quotes is not quoting in cmd.exe or PowerShell, and qa.js split every option on every \"=\" so the generator's name \"<img src=x onerror=alert(1)>\" crashed the replay with a JSON parse stack (reproduced). Fixed: replayCmd() encodes the counterexample as base64url (--replay-b64=), qa.js splits an option at the first \"=\" only, and a replay that is not JSON exits 2 with a message. The rest of runAll (replay of the saved corpus first, one finding per failed property, record adds each shrunk failure once) was read in full and is correct.",
+   "nextAction": "Merge tests/qa-props-replay-cmd.test.js with the props.js and qa.js changes.",
+   "status": "fixed",
+   "severity": "medium"
+  }
+ ]
+}

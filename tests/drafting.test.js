@@ -95,7 +95,7 @@ test("an analysis expires when time passes, even though the draft is unchanged",
   assert.equal(g.run("dfReady()"), false); assert.match(g.run("dfStatus()[1]"), /Time has passed/); assert.match(g.run("rD()"), /out of date/);
   const n = g.run("G.bills.length"); g.run("intro()"); assert.equal(g.run("G.bills.length"), n, "the stale bill is not filed");
   assert.match(g.run("msg"), /Time has passed/);
-  g.run("an()"); assert.equal(g.run("dfFresh()"), true); assert.equal(typeof g.run("DR.net"), "number"); assert.ok(net0 !== undefined);
+  g.run("an()"); assert.equal(g.run("dfFresh()"), true); assert.equal(typeof g.run("DR.net"), "number"); assert.equal(typeof net0, "number", "the first analysis priced the bill");
 });
 test("an analysis also expires when the bill numbering or the laws in force change", () => {
   const g = fresh(); g.run("G.off=1;syncSeat()"); set(g, "Education Act", "Spend $200 million on education."); g.run("an()");

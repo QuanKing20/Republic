@@ -1,0 +1,757 @@
+From 4da221147883228e85a131f1532e45fc196fd332 Mon Sep 17 00:00:00 2001
+From: claude-qa <qa@example.invalid>
+Date: Mon, 7 Dec 2026 08:18:28 +0000
+Subject: [PATCH] Security: bind QA data, scan HTML text once, SHA-256 host
+ label (CodeQL 55 findings on 89c3ee7)
+
+---
+ node_modules                     |  1 +
+ tests/lawreact.test.js           |  2 +-
+ tests/m10.test.js                |  2 +-
+ tests/m14.test.js                |  4 ++--
+ tests/m14b-helpers.js            |  2 +-
+ tests/m14b.test.js               |  6 ++---
+ tests/m17.test.js                |  2 +-
+ tests/m7.test.js                 |  2 +-
+ tests/m8.test.js                 |  2 +-
+ tests/m9.test.js                 |  4 ++--
+ tests/office.test.js             |  4 +++-
+ tests/packhard.test.js           |  2 +-
+ tests/perf-cache.test.js         |  2 +-
+ tests/policy.test.js             |  2 +-
+ tests/polish20.test.js           |  2 +-
+ tests/qa-advisor.test.js         |  2 +-
+ tests/qa-diag.test.js            |  6 ++---
+ tests/qa-html-text.test.js       | 32 +++++++++++++++++++++++++++
+ tests/qa-secret-scan.test.js     |  9 ++++++++
+ tests/regress3.test.js           |  4 ++--
+ tests/ui18.test.js               |  4 ++--
+ tools/qa/diag/checks-coverage.js |  4 ++--
+ tools/qa/diag/checks-systems.js  |  8 +++----
+ tools/qa/diag/checks-world.js    |  4 ++--
+ tools/qa/gui/profile.js          |  6 ++---
+ tools/qa/html-text.js            | 38 ++++++++++++++++++++++++++++++++
+ tools/qa/lab/funnel.js           |  5 +++--
+ tools/qa/lab/planner.js          | 10 ++++-----
+ tools/qa/lab/props.js            |  6 ++---
+ tools/qa/lab/provenance.js       |  2 +-
+ tools/qa/play/bot.js             |  2 +-
+ tools/qa/play/strategies.js      |  4 ++--
+ tools/sim-achievable.js          |  4 ++--
+ tools/sim-profile.js             |  5 ++---
+ tools/sim-verify.js              |  4 ++--
+ tools/soak.js                    |  6 ++---
+ 36 files changed, 143 insertions(+), 61 deletions(-)
+ create mode 120000 node_modules
+ create mode 100644 tests/qa-html-text.test.js
+ create mode 100644 tools/qa/html-text.js
+
+diff --git a/node_modules b/node_modules
+new file mode 120000
+index 0000000..320bfd0
+--- /dev/null
++++ b/node_modules
+@@ -0,0 +1 @@
++/home/user/Republic/node_modules
+\ No newline at end of file
+diff --git a/tests/lawreact.test.js b/tests/lawreact.test.js
+index ffcf10f..04c7dfc 100644
+--- a/tests/lawreact.test.js
++++ b/tests/lawreact.test.js
+@@ -106,7 +106,7 @@ test("placebo: a law that does nothing is rarely judged to work or backfire, and
+   assert.equal(power.k, "bad", "a three-point rise in unemployment with higher poverty is detected as backfiring"); assert.ok(power.b >= 2);
+ });
+ test("evidence strength drops when a law is only partly in force, shares its period with other laws, or meets a national swing", () => {
+-  const g = newGame("PA", "D", 21), lv = c => JSON.parse(g.run(`JSON.stringify((()=>{const h=h0(),s={q:0,t:'T',nu:G.n.u,u:h.u,pov:h.pov,h:h.h};const orig=lgContext;lgContext=()=>(${JSON.stringify(c)});const e=lawLedger(s,12);lgContext=orig;return e.ev})())`));
++  const g = newGame("PA", "D", 21), lv = c => JSON.parse(g.run(`JSON.stringify((()=>{const h=h0(),s={q:0,t:'T',nu:G.n.u,u:h.u,pov:h.pov,h:h.h};const orig=lgContext;lgContext=()=>(__qaData.c);const e=lawLedger(s,12);lgContext=orig;return e.ev})())`, { c }));
+   const base = lv({ impl: 1, court: 0, ov: [], shock: null }), part = lv({ impl: .5, court: 0, ov: [], shock: null }), ov = lv({ impl: 1, court: 0, ov: ["A", "B", "C"], shock: null }), sh = lv({ impl: 1, court: 1, ov: [], shock: 2 });
+   assert.ok(part.n < base.n && /50% of its provisions/.test(part.why.join(" "))); assert.ok(ov.n < base.n && /3 other laws/.test(ov.why.join(" "))); assert.ok(sh.n < base.n && /court/.test(sh.why.join(" ")) && /national swing/.test(sh.why.join(" ")));
+ });
+diff --git a/tests/m10.test.js b/tests/m10.test.js
+index 0a4939c..5225aa4 100644
+--- a/tests/m10.test.js
++++ b/tests/m10.test.js
+@@ -26,7 +26,7 @@ test("M10 audit: no story decision can be repeated within a stage, in any office
+       for (const [id, k] of g.run("G.sx.st.filter(s=>s.open&&s.pend).map(s=>[s.id,s.k])")) {
+         const opts = g.run(`(()=>{const s=G.sx.st.find(x=>x.id==${id});const a=sxAskOf(s);return a?a.opts.filter(o=>!o.lock).map(o=>o.id):[]})()`);
+         for (const o of opts) { if (REP.includes(o)) continue;
+-          const r = g.run(`(()=>{G.cap=9;G.bud=80;const s=G.sx.st.find(x=>x.id==${id});if(!s||!s.open||!s.pend)return null;const stg=s.stg,a0=s.act.length;sxDo(${id},${JSON.stringify(o)});const a1=s.act.length;if(s.stg!=stg||!s.open||!s.pend)return[a1-a0,0];sxDo(${id},${JSON.stringify(o)});return[a1-a0,s.act.length-a1]})()`);
++          const r = g.run(`(()=>{G.cap=9;G.bud=80;const s=G.sx.st.find(x=>x.id==${id});if(!s||!s.open||!s.pend)return null;const stg=s.stg,a0=s.act.length;sxDo(${id},__qaData.o);const a1=s.act.length;if(s.stg!=stg||!s.open||!s.pend)return[a1-a0,0];sxDo(${id},__qaData.o);return[a1-a0,s.act.length-a1]})()`, { o });
+           if (r && r[0] == 1) { tested++; if (r[1] > 0) bad.push(`${seed}/${off} ${k}:${o}`); } } } }
+   }
+   assert.ok(tested >= 20, "the audit actually exercised decisions: " + tested); assert.deepEqual(bad, []);
+diff --git a/tests/m14.test.js b/tests/m14.test.js
+index c055d09..fa4e255 100644
+--- a/tests/m14.test.js
++++ b/tests/m14.test.js
+@@ -102,7 +102,7 @@ test("M14 justice counterfactuals: police, prevention, sentencing, beds and decr
+ 
+ test("M14 justice jurisdiction and honesty: federal justice bills and unmodelled drug markets are rejected with reasons", () => {
+   const g = newGame("OH", "D", 3);
+-  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`));
++  const r = (t, fed) => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,${fed ? "natView(G.S.OH)" : "G.S.OH"});return{p:r.P.length,bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
+   const a = r("Legalize marijuana and tax its sale."); assert.equal(a.p, 0); assert.ok(a.bad.length && /not modeled/.test(a.bad.join()), "legal sale is not silently dropped: " + a.bad);
+   const b = r("Hire 1,000 police officers.", true); assert.equal(b.p, 0, "a federal bill cannot staff state police: " + JSON.stringify(b));
+   const c = r("Hire 1,000 police officers."); assert.equal(c.p, 1);
+@@ -141,7 +141,7 @@ test("M14 phase 2 justice accounting: prison admissions come from processed case
+ 
+ test("M14 phase 2 justice scope: substances, categories, places and zero units are honoured or refused", () => {
+   const g = newGame("AL", "D", 3);
+-  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(${JSON.stringify("Title: X\n" + t)},G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`));
++  const P = t => JSON.parse(g.run(`JSON.stringify((()=>{const r=parse(__qaData.v0,G.S.AL);return{p:r.P.map(p=>({t:p.t,cat:p.cat,sub:p.sub,cats:p.cats,rm:p.rm,m:p.m})),bad:r.bad.map(b=>b.why)}})())`, { v0: "Title: X\n" + t }));
+   assert.deepEqual(P("Decriminalize possession of marijuana.").p.map(p => p.sub), ["m"]);
+   assert.deepEqual(P("Decriminalize possession of hard drugs.").p.map(p => p.sub), ["h"]);
+   assert.deepEqual(P("Decriminalize possession of drugs.").p.map(p => p.sub), ["all"]);
+diff --git a/tests/m14b-helpers.js b/tests/m14b-helpers.js
+index 17db2ab..4dd3ec6 100644
+--- a/tests/m14b-helpers.js
++++ b/tests/m14b-helpers.js
+@@ -2,7 +2,7 @@
+ // Shared helpers of the M14b energy tests (split from m14b.test.js so the slow simulations run as separate files, in parallel).
+ const { newGame } = require("./harness.js");
+ const idle = (g, q) => { for (let i = 0; i < q; i++) g.run("tick(1);G.inbox=[];G.cap=4"); };
+-const J = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
++const J = (g, code, ...data) => JSON.parse(g.run(`JSON.stringify(${code})`, ...data)); // an optional third argument is bound as JSON data (see harness run)
+ const asGov = g => g.run(`(()=>{const w={nm:G.me.nm,p:G.me.p,ideo:G.me.ideo,int:G.me.int,id:0,P:1};setExec('gov',w,"defeated");G.off=1})()`);
+ const SH = `(g=>{const T=Object.values(g).reduce((a,b)=>a+b,0);return{coal:g.coal/T,gas:g.gas/T,nuc:g.nuc/T,clean:(g.win+g.sol+g.hyd+g.nuc)/T,ren:(g.win+g.sol)/T,T}})`;
+ const snap = g => J(g, `(()=>{const s=G.S.OH,E=s.en,sh=${SH}(E.g);return{p:E.p,rm:E.rm,co2:E.co2,H:E.H,coal:sh.coal,gas:sh.gas,nuc:sh.nuc,clean:sh.clean,ren:sh.ren,cr:E.cr,cn:E.c.nuc,cap:Object.values(E.c).reduce((a,b)=>a+b,0),pj:E.pj.length,u:s.u}})()`);
+diff --git a/tests/m14b.test.js b/tests/m14b.test.js
+index 71dbc1b..c54ac1f 100644
+--- a/tests/m14b.test.js
++++ b/tests/m14b.test.js
+@@ -17,7 +17,7 @@ test("M14b energy tab renders, drafts parse, the nation map and policy pages wor
+ test("M14b every state starts from a believable grid: real mix, price, spare capacity", () => {
+   const g = newGame("OH", "D", 5); idle(g, 1); const ids = ["OH", "WV", "WA", "TX", "CA", "VT", "WY", "FL"], rms = {}; ids.forEach(id => rms[id] = []);
+   for (let i = 0; i < 8; i++) { idle(g, 1); for (const id of ids) rms[id].push(g.run(`G.S.${id}.en.rm`)); }
+-  const r = J(g, `(()=>{const o={};for(const id of${JSON.stringify(ids)}){const s=G.S[id],sh=${SH}(s.en.g);o[id]={coal:sh.coal,gas:sh.gas,hyd:s.en.g.hyd/sh.T,nuc:sh.nuc,p:s.en.p,H:s.en.H}}return o})()`);
++  const r = J(g, `(()=>{const o={};for(const id of __qaData.ids){const s=G.S[id],sh=${SH}(s.en.g);o[id]={coal:sh.coal,gas:sh.gas,hyd:s.en.g.hyd/sh.T,nuc:sh.nuc,p:s.en.p,H:s.en.H}}return o})()`, { ids });
+   assert.ok(r.WV.coal > .6, "West Virginia runs on coal: " + r.WV.coal);
+   assert.ok(r.WA.hyd > .5, "Washington runs on rivers: " + r.WA.hyd);
+   assert.ok(r.FL.gas > .6 && r.WY.coal > .6 && r.OH.coal > .2 && r.OH.coal < .5, JSON.stringify([r.FL.gas, r.WY.coal, r.OH.coal]));
+@@ -38,7 +38,7 @@ test("M14b physical accounting: capacity is conserved, output meets demand, no p
+ 
+ test("M14b jurisdiction: Congress can tax and subsidize, only states authorize plants, set rates and permit", () => {
+   const g = newGame("OH", "D", 6); idle(g, 4);
+-  const bad = (t, fed) => J(g, `(()=>{const r=parse(${JSON.stringify("Title: T\n" + t)},G.S.OH,${fed ? 1 : 0});return{p:r.P.length,why:r.bad.map(b=>b.why).join("|")}})()`);
++  const bad = (t, fed) => J(g, `(()=>{const r=parse(__qaData.v0,G.S.OH,${fed ? 1 : 0});return{p:r.P.length,why:r.bad.map(b=>b.why).join("|")}})()`, { v0: "Title: T\n" + t });
+   assert.ok(/cannot authorize|siting|sited/.test(bad("Authorize a 1 gigawatt nuclear plant.", 1).why) && bad("Authorize a 1 gigawatt nuclear plant.", 1).p == 0, "no federal plant orders");
+   assert.ok(/state utility commissions/.test(bad("Limit increases in electricity rates to 3 percent a year.", 1).why), "no federal rate caps");
+   assert.equal(bad("Impose a carbon tax of $30 per ton on power plants.", 1).p, 1, "a federal carbon price is a federal power");
+@@ -54,7 +54,7 @@ test("M14b jurisdiction: Congress can tax and subsidize, only states authorize p
+ 
+ test("M14b unsupported or unsafe energy text is never silently dropped or widened", () => {
+   const g = newGame("OH", "D", 6); idle(g, 2);
+-  const P = t => J(g, `(()=>{const r=parse(${JSON.stringify("Title: T\n" + t)},G.S.OH,0);return{p:r.P.map(p=>p.t),bad:r.bad.map(b=>b.why)}})()`);
++  const P = t => J(g, `(()=>{const r=parse(__qaData.v0,G.S.OH,0);return{p:r.P.map(p=>p.t),bad:r.bad.map(b=>b.why)}})()`, { v0: "Title: T\n" + t });
+   assert.ok(P("Provide a tax credit for solar power.").bad.some(w => /per megawatt/.test(w)), "a credit with no amount is rejected with a reason");
+   assert.ok(P("Authorize a 9 gigawatt gas plant.").bad.some(w => /between 50 megawatts and 5 gigawatts/.test(w)), "oversized plants are rejected");
+   assert.ok(P("Authorize a 1 gigawatt hydro plant.").bad.some(w => /hydro/.test(w)), "new large hydro is not modeled and says so");
+diff --git a/tests/m17.test.js b/tests/m17.test.js
+index 83b9fa3..cc5f64d 100644
+--- a/tests/m17.test.js
++++ b/tests/m17.test.js
+@@ -2,7 +2,7 @@
+ const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness");
+ const fresh = (seed = 41, st = "OH", pt = "D") => { const g = newGame(st, pt, seed); g.run("lbills=function(){};scandal=function(){};G.bills=[];render=function(){}"); return g; };
+ const tickN = (g, n) => { for (let i = 0; i < n; i++) g.run("tick(1)"); };
+-const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid)})()`);
++const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid)})()`, { txt, title });
+ 
+ test("M17 immigration text parses into a federal provision with a size, and refuses to guess without one", () => {
+   const g = fresh();
+diff --git a/tests/m7.test.js b/tests/m7.test.js
+index 31dd457..c1802da 100644
+--- a/tests/m7.test.js
++++ b/tests/m7.test.js
+@@ -187,7 +187,7 @@ test("legal arguments matter: the same case scores differently when the argument
+ test("an order struck down as exceeding authority has consequences for the agency, the official and the record", () => {
+   const g = fresh2(20); quiet(g); asExec(g, "gov"); g.run("tick(1);xNomAll('S');G.cap=4;xOrder('permit',null)");
+   const o = g.run("G.ex.ord[G.ex.ord.length-1]"), a0 = g.run("agOf('S','com').ov"), er0 = g.run("agOf('S','com').err"), ap0 = g.run("appr()");
+-  g.run(`(()=>{const k=ctOpen({lv:'S',src:'order',ord:${o.id},t:${JSON.stringify(o.nm)},P:[{t:'reg',d:-1,len:12}],doc:'ultra',au:.1,par:'D',pl:'state'},G.ex.ord.find(x=>x.id==${o.id}));k.provs.forEach(p=>{p.m=.99;p.ln=0});k.sal=.2;k.arg='text';k.jus=0})()`);
++  g.run(`(()=>{const k=ctOpen({lv:'S',src:'order',ord:${o.id},t:__qaData.v0,P:[{t:'reg',d:-1,len:12}],doc:'ultra',au:.1,par:'D',pl:'state'},G.ex.ord.find(x=>x.id==${o.id}));k.provs.forEach(p=>{p.m=.99;p.ln=0});k.sal=.2;k.arg='text';k.jus=0})()`, { v0: o.nm });
+   for (let i = 0; i < 14 && g.run("G.ct.cs.some(c=>c.st!='closed')"); i++) g.run("tick(1)");
+   assert.ok(["struck", "limited"].includes(g.run(`G.ex.ord.find(x=>x.id==${o.id}).st`)), "the order was struck"); assert.ok(g.run("agOf('S','com').ov") > a0, "the agency carries the legal setback");
+   assert.ok(g.run("agOf('S','com').err") >= er0, "oversight risk rises"); assert.ok(g.run("G.pub.some(e=>e.k=='court'&&e.w<0)"), "the public notices an overreaching executive");
+diff --git a/tests/m8.test.js b/tests/m8.test.js
+index f0b32f8..4e7961f 100644
+--- a/tests/m8.test.js
++++ b/tests/m8.test.js
+@@ -88,7 +88,7 @@ test("BUG5: executive orders whose provisions have ended are marked expired, not
+ });
+ 
+ // ================= Part B: bug 6 and the economic engine
+-const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid)})()`);
++const lawFed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid)})()`, { txt, title });
+ const sh = (g, e) => g.run(e);
+ test("BUG6: a shutdown closes services, builds backlogs, idles contractors and costs back pay (not just morale)", () => {
+   const A = fresh(41), B = fresh(41);
+diff --git a/tests/m9.test.js b/tests/m9.test.js
+index 4052700..e2a7528 100644
+--- a/tests/m9.test.js
++++ b/tests/m9.test.js
+@@ -2,8 +2,8 @@ const test = require("node:test"), assert = require("node:assert");
+ const { newGame } = require("./harness.js");
+ const fresh = (seed = 21, st = "OH", pt = "D") => { const g = newGame(st, pt, seed); g.run("lbills=function(){};scandal=function(){};G.bills=[]"); return g; };
+ const tickN = (g, n) => { for (let i = 0; i < n; i++) g.run("tick(1)"); };
+-const fed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid);return r})()`);
+-const st = (g, txt, title = "State Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));enact(G.S.OH,{p:r.P,t:${JSON.stringify(title)}},${JSON.stringify(title)},G.n.q);return r})()`);
++const fed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid);return r})()`, { txt, title });
++const st = (g, txt, title = "State Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));enact(G.S.OH,{p:r.P,t:__qaData.title},__qaData.title,G.n.q);return r})()`, { txt, title });
+ 
+ test("BUG1: a $400 million federal education bill adds about $0.4 billion in grants, not $13 billion", () => {
+   const g = fresh(5), A = fresh(5), r = g.run("parse('Spend $400 million on education',G.S.OH,true)");
+diff --git a/tests/office.test.js b/tests/office.test.js
+index 980d2a3..3d40018 100644
+--- a/tests/office.test.js
++++ b/tests/office.test.js
+@@ -153,7 +153,9 @@ test("player-written text is escaped in the Office screens", () => {
+   g.run("G.bills[0].t='<script>alert(1)</script>'");
+   g.run("post('ask',{t:'<script>x</script>',body:'<b>',dl:2,opts:[]})");
+   const html = g.run("(()=>{tab='Office';return vOf()})()");
+-  assert.ok(!/<script>/.test(html), "no raw script tag");
++  assert.ok(!/<\s*\/?\s*script/i.test(html), "no raw script tag, however it is spelled or opened");
++  assert.ok(!/<img[^>]*onerror/i.test(html), "no raw image tag with a handler");
++  assert.match(html, /&lt;script&gt;/, "the player's text is shown, escaped (a page that drops it would pass the checks above for the wrong reason)");
+   assert.ok(b.id >= 0);
+ });
+ test("saves round-trip and old (v4) saves migrate string memories to records", () => {
+diff --git a/tests/packhard.test.js b/tests/packhard.test.js
+index ac4b98d..95ac558 100644
+--- a/tests/packhard.test.js
++++ b/tests/packhard.test.js
+@@ -75,7 +75,7 @@ test("a valid save with data appended is refused, not silently accepted", () =>
+   };
+   for (const [what, bad] of Object.entries(cases)) assert.equal(unpack(g, bad), null, `${what} appended is refused`);
+   // Appending bytes *inside* the payload then re-encoding it must also be refused (the reviewer's second case).
+-  const bytes = g.run(`(()=>{const p=pkUn15(${JSON.stringify(packed.slice(5))});const b=new Uint8Array(p.length+8);b.set(p);b.set([9,9,9,9,9,9,9,9],p.length);return Array.from(b)})()`);
++  const bytes = g.run(`(()=>{const p=pkUn15(__qaData.v0);const b=new Uint8Array(p.length+8);b.set(p);b.set([9,9,9,9,9,9,9,9],p.length);return Array.from(b)})()`, { v0: packed.slice(5) });
+   const reencoded = g.run(`(b)=>PK_PREFIX+pk15(Uint8Array.from(b))`)(bytes);
+   assert.match(reencoded, /^RPP1:/);
+   assert.equal(unpack(g, reencoded), null, "extra bytes inside the payload are refused");
+diff --git a/tests/perf-cache.test.js b/tests/perf-cache.test.js
+index 8be9a6d..dea5a13 100644
+--- a/tests/perf-cache.test.js
++++ b/tests/perf-cache.test.js
+@@ -4,7 +4,7 @@ const test = require("node:test"), assert = require("node:assert");
+ const { newGame } = require("./harness.js");
+ 
+ // a former state legislator of the home state who lost the seat well before this quarter
+-const oldDefeated = (g, prop = {}) => g.run(`(()=>{const m=nmem(20,'D');m.amb=.9;m.hi=1;m.out={q:G.n.q-8,how:'defeated'};m.lv='SH';m.st=G.home;Object.assign(m,${JSON.stringify(prop)});pool()[m.id]=m;return m.id})()`);
++const oldDefeated = (g, prop = {}) => g.run(`(()=>{const m=nmem(20,'D');m.amb=.9;m.hi=1;m.out={q:G.n.q-8,how:'defeated'};m.lv='SH';m.st=G.home;Object.assign(m,__qaData.prop);pool()[m.id]=m;return m.id})()`, { prop });
+ 
+ test("the comeback index holds a quarter's list while the pool grows, and drops anyone seated again", () => {
+   const g = newGame("OH", "D", 21);
+diff --git a/tests/policy.test.js b/tests/policy.test.js
+index ae96e0a..b016276 100644
+--- a/tests/policy.test.js
++++ b/tests/policy.test.js
+@@ -2,7 +2,7 @@ const test = require("node:test"), assert = require("node:assert");
+ const { newGame } = require("./harness.js");
+ const fresh = () => { const g = newGame("OH", "D", 11); g.run("lbills=function(){};G.bills=[]"); return g; };
+ const parse = (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
+-const enact = (g, t, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(t)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:${JSON.stringify(title)}},${JSON.stringify(title)},G.n.q).id})()`);
++const enact = (g, t, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.t,G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:__qaData.title},__qaData.title,G.n.q).id})()`, { t, title });
+ const ticks = (g, n) => g.run(`for(let i=0;i<${n};i++)tick(1)`);
+ const S = (g, e) => g.run(`G.S.OH.${e}`);
+ 
+diff --git a/tests/polish20.test.js b/tests/polish20.test.js
+index d6393b3..df32b29 100644
+--- a/tests/polish20.test.js
++++ b/tests/polish20.test.js
+@@ -45,6 +45,6 @@ test("a member's goal reads as a goal, not as 'Wants: wants to'", () => {
+   const g = load(); g.run("newGame({st:'OH',pt:'D',sd:'12',se:'comp',nm:'T',ix:-40,start:'office',pri:['edu']})"); g.run("render=function(){}");
+   g.run("TXT='Title: School Act\\nSpend $300 million on education.';dfSplit();G.cap=4;an();intro()");
+   const out = ["wants to chair the Finance Committee", "is determined to pass housing reform", "hopes to move up to higher office"].map(t =>
+-    g.run(`(()=>{const b=G.bills[G.bills.length-1],m=members(b.ch).find(x=>!x.P);m.obj={k:'x',t:${JSON.stringify(t)}};G.cv={bid:b.id,mid:m.id,opts:[],lines:[]};return convoH()})()`));
++    g.run(`(()=>{const b=G.bills[G.bills.length-1],m=members(b.ch).find(x=>!x.P);m.obj={k:'x',t:__qaData.t};G.cv={bid:b.id,mid:m.id,opts:[],lines:[]};return convoH()})()`, { t }));
+   for (const [i,h] of out.entries()) { const goal=h.match(/<small>Political goal<\/small><span>([^<]+)<\/span>/); assert.ok(goal, "goal field present"); assert.equal(goal[1],["chair the Finance Committee","pass housing reform","move up to higher office"][i]); assert.doesNotMatch(goal[1], /^(wants|is determined|hopes)/); }
+ });
+diff --git a/tests/qa-advisor.test.js b/tests/qa-advisor.test.js
+index 6b529f4..45ec4ca 100644
+--- a/tests/qa-advisor.test.js
++++ b/tests/qa-advisor.test.js
+@@ -68,7 +68,7 @@ test("agreement with the game: across real careers the advisor never approves a
+   for (const [st, pt, sd] of [["OH", "D", 1], ["TX", "R", 2], ["PA", "D", 3]]) {
+     const b = career(st, pt, sd, 6);
+     for (let q = 0; q < 14; q++) { b.tick(); b.tick(); const a = A.adviseWith(e => b.g.run(e));
+-      for (const k of A.OFFICES) { const v = A.vet(a, { kind: "declare", k }), game = b.g.run(`(()=>{try{return !!(avail(${j(k)},NEXTY()).ok&&legal(${j(k)}).ok&&!eligP(${j(k)})&&filingOpen())}catch(e){return false}})()`); checked++;
++      for (const k of A.OFFICES) { const v = A.vet(a, { kind: "declare", k }), game = b.g.run(`(()=>{try{return !!(avail(__qaData.k,NEXTY()).ok&&legal(__qaData.k).ok&&!eligP(__qaData.k)&&filingOpen())}catch(e){return false}})()`, { k }); checked++;
+         if (v.ok) { approved++; assert.equal(game, true, `${st}${pt}${sd} q${a.q}: advisor approved ${k} but the game refuses it`); }
+         if (a.offices.find(x => x.k === k).state === "closed") { closedSeen++; assert.equal(game, false, `${k} reported closed while the game allows it`); } } }
+   }
+diff --git a/tests/qa-diag.test.js b/tests/qa-diag.test.js
+index 7bcd160..4e29ee6 100644
+--- a/tests/qa-diag.test.js
++++ b/tests/qa-diag.test.js
+@@ -284,8 +284,8 @@ test("publish.js writes a report to a results branch of a remote without touchin
+ 
+ test("diagnostic law.ledger-null: fires when an empty law is judged to have worked, stays quiet when the verdict is 'no visible effect'", () => {
+   const { ledgerNull } = require("../tools/qa/diag/checks-world.js");
+-  const stub = v => `typeof hhNow=="undefined"&&(hhNow=()=>({h:[],o:[]}));lgStory=()=>({v:${JSON.stringify(v)},g:["households gained"],b:[]})`;
+-  assert.match(ledgerNull(stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 20 in 20 worlds/);
+-  assert.equal(ledgerNull(stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
++  const stub = v => ["typeof hhNow==\"undefined\"&&(hhNow=()=>({h:[],o:[]}));{const v=__qaData.v;lgStory=()=>({v,g:[\"households gained\"],b:[]})}", { v }]; // [code, data]: the verdict is bound (and captured here, because the binding is gone once the code has run), never spliced into the code
++  assert.match(ledgerNull(...stub({ k: "good", l: "Working" })) || "", /a law with no provisions was judged Working 20 in 20 worlds/);
++  assert.equal(ledgerNull(...stub({ k: "flat", l: "No visible effect" })), null, "a verdict that claims nothing passes");
+   assert.equal(D.REGISTRY.filter(c => c.id === "law.ledger-null").length, 1, "the check is registered once");
+ });
+diff --git a/tests/qa-html-text.test.js b/tests/qa-html-text.test.js
+new file mode 100644
+index 0000000..5324f9d
+--- /dev/null
++++ b/tests/qa-html-text.test.js
+@@ -0,0 +1,32 @@
++// htmlToText replaces regex chains that left tags behind after one pass and decoded entities twice (CodeQL js/incomplete-multi-character-sanitization, js/double-escaping).
++const test = require("node:test"), assert = require("node:assert/strict");
++const { htmlToText } = require("../tools/qa/html-text.js");
++test("tags become separators and text is kept; script and style vanish with their content", () => {
++  assert.equal(htmlToText("<p>one</p><b>two</b>", { sep: "|" }), "|one||two|");
++  assert.equal(htmlToText("a<script>var x='<b>';</script>b<style>p{}</style>c", { sep: "" }), "abc");
++  assert.equal(htmlToText("a<SCRIPT type=x>1</SCRIPT >b", { sep: "" }), "ab", "case and attributes do not hide an element");
++});
++test("nested or split tags are scanned once, character by character: every tag the scanner sees is removed whole", () => {
++  const t = (x, o = { sep: "" }) => htmlToText(x, o);
++  assert.equal(t("<scr<script>ipt>alert(1)</scr</script>ipt>"), "ipt>alert(1)ipt>", "the first tag runs from the first < to the first >; a regex chain would have rebuilt <script> here");
++  assert.equal(t("<<b>b>x"), "<b>x", "the output is text: a leftover < is kept as a character (this helper is for lint, never for making markup safe)");
++  assert.equal(t("<img src=x onerror=alert(1)//"), "<img src=x onerror=alert(1)//", "an unterminated tag is text, not a tag");
++  assert.equal(t("1 < 2 and 3 > 2"), "1 < 2 and 3 > 2", "a lone < is text");
++});
++test("entities are decoded once: &amp;quot; is the text &quot;, never a quote mark", () => {
++  assert.equal(htmlToText("&amp;quot;", { sep: "" }), "&quot;");
++  assert.equal(htmlToText("Fish &amp; Chips &#39;n&#39; &quot;peas&quot;", { sep: "" }), "Fish & Chips 'n' \"peas\"");
++  assert.equal(htmlToText("&amp;amp;", { sep: "" }), "&amp;");
++});
++test("elements named in gone are replaced by a gap; squash collapses white space", () => {
++  assert.equal(htmlToText("a<svg><g>x</g></svg>b", { gone: ["svg"], gap: " ", squash: true }), "a b");
++  assert.equal(htmlToText("<p>a</p>\n\n<p>b</p>", { squash: true }), "a b");
++});
++test("keepTags leaves other markup exactly as written while still dropping script", () => {
++  assert.equal(htmlToText('<p title="undefined">a</p><script>NaN</script>', { keepTags: true, decode: false }), '<p title="undefined">a</p>');
++});
++test("unterminated tags and empty input do not hang or throw", () => {
++  assert.equal(htmlToText(""), "");
++  assert.equal(htmlToText("abc <div", { sep: "" }), "abc <div");
++  assert.equal(htmlToText("<script>never closed", { sep: "" }), "");
++});
+diff --git a/tests/qa-secret-scan.test.js b/tests/qa-secret-scan.test.js
+index 1d12d0d..abac7da 100644
+--- a/tests/qa-secret-scan.test.js
++++ b/tests/qa-secret-scan.test.js
+@@ -46,6 +46,15 @@ test("a malformed history exception is an error, never a silent pass: short hash
+   const { d, full } = histRepo("let a = 1;\n");
+   for (const bad of [{ commit: full.slice(0, 10) }, { rule: "no-such-rule" }, { file: "" }, { why: " " }, null]) assert.throws(() => S.scanHistory(d, [bad === null ? null : { commit: full, file: "t/f.js", rule: "github-token", why: "x", ...bad }]), /allow list/, JSON.stringify(bad));
+ });
++test("the repository's real exceptions excuse nothing in any other history: the same file path and rule in a different commit is still a finding", () => {
++  const allow = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/data/secret-scan-allow.json"), "utf8")).history;
++  assert.ok(allow.length >= 2);
++  for (const e of allow) {
++    const { d } = repo({ [e.file]: "const x = '" + (e.rule === "github-token" ? fake.github : fake.anthropic) + "';\n" }); // a new commit that uses the excused path and the excused rule
++    const r = S.scanHistory(d, allow);
++    assert.ok(r.some(x => x.file === e.file && x.rule === (e.rule === "github-token" ? "github-token" : "anthropic-key")), `${e.file} / ${e.rule} in an unrelated commit is still reported with the real allow list in force: ` + JSON.stringify(r));
++  }
++});
+ test("the repository's own exceptions are valid and each one still matches a real finding or is harmlessly stale", () => {
+   const allow = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/data/secret-scan-allow.json"), "utf8")).history;
+   assert.ok(allow.length >= 2 && allow.every(e => /^[0-9a-f]{40}$/.test(e.commit) && String(e.why).length > 40), "entries are full-hash, each with a reason");
+diff --git a/tests/regress3.test.js b/tests/regress3.test.js
+index 92351d8..6f4853b 100644
+--- a/tests/regress3.test.js
++++ b/tests/regress3.test.js
+@@ -1,8 +1,8 @@
+ const test = require("node:test"), assert = require("node:assert");
+ const { newGame } = require("./harness.js");
+ const fresh = () => { const g = newGame("OH", "D", 11); g.run("lbills=function(){};G.bills=[]"); return g; };
+-const parse = (g, t) => g.run(`parse(${JSON.stringify(t)},G.S.OH)`);
+-const enact = (g, t, title = "T") => g.run(`(()=>{const r=parse(${JSON.stringify(t)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:"${title}"},"${title}",G.n.q).id})()`);
++const parse = (g, t) => g.run("parse(__qaData.t,G.S.OH)", { t });
++const enact = (g, t, title = "T") => g.run(`(()=>{const r=parse(__qaData.t,G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));return enact(G.S.OH,{p:r.P,dl:r.dl,t:__qaData.title},__qaData.title,G.n.q).id})()`, { t, title });
+ const rejected = (g, t) => { const r = parse(g, t); assert.equal(r.P.length, 0, t); assert.equal(r.bad.length, 1, t); };
+ 
+ test("regression: prohibitions and negations are rejected, never executed", () => {
+diff --git a/tests/ui18.test.js b/tests/ui18.test.js
+index b5060e2..d07f4a4 100644
+--- a/tests/ui18.test.js
++++ b/tests/ui18.test.js
+@@ -1,5 +1,5 @@
+ // UI completion pass: citizen start, Poll Watch, tooltips, first-day checklist, help (contrast of key styles).
+-const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), { load } = require("./harness");
++const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), { load } = require("./harness"), { htmlToText } = require("../tools/qa/html-text.js");
+ const cfg = (start, extra = "") => `({st:"OH",pt:"D",sd:"21",se:"comp",nm:"Cass <i>Rowe</i>",ix:-40,start:"${start}",pri:["edu","hlt"]${extra}})`;
+ function begin(start) { const g = load(); g.run(`newGame(${cfg(start)})`); g.run("render=function(){}"); return g; }
+ 
+@@ -81,7 +81,7 @@ test("the guide: every topic is reachable, searchable, well formed and covers ev
+   const ids = g.run("GT.map(t=>t.id)"), cats = g.run("GCAT.map(c=>c[0])");
+   assert.equal(new Set(ids).size, ids.length, "topic ids are unique");
+   assert.ok(ids.length >= 30, "a real guide, not a stub: " + ids.length);
+-  for (const t of g.run("GT")) { assert.ok(cats.includes(t.c), t.id + " has a category"); assert.ok(t.h.replace(/<[^>]+>/g, "").length > 40, t.id + " has content"); assert.ok(!/\b[Cc]entre\b|\bfavour|\bcolour/.test(t.h), t.id + " uses American English"); }
++  for (const t of g.run("GT")) { assert.ok(cats.includes(t.c), t.id + " has a category"); assert.ok(htmlToText(t.h, { drop: [], sep: "", decode: false }).length > 40, t.id + " has content"); assert.ok(!/\b[Cc]entre\b|\bfavour|\bcolour/.test(t.h), t.id + " uses American English"); }
+   for (const [tab, id] of Object.entries(g.run("GTAB"))) { assert.ok(ids.includes(id), tab + " maps to a topic"); assert.ok(g.run("TABS.some(t=>t[0]==" + JSON.stringify(tab) + ")"), tab + " is a real tab"); }
+   for (const t of g.run("TABS.map(t=>t[0])")) assert.ok(g.run(`GTAB[${JSON.stringify(t)}]`), t + " has a screen guide");
+   g.run('GQ="quorum"'); assert.match(g.run("gListH()"), /Glossary/); g.run('GQ="zzzzqq"'); assert.match(g.run("gListH()"), /No topic matches/);
+diff --git a/tools/qa/diag/checks-coverage.js b/tools/qa/diag/checks-coverage.js
+index b1a42f4..9de31f2 100644
+--- a/tools/qa/diag/checks-coverage.js
++++ b/tools/qa/diag/checks-coverage.js
+@@ -1,6 +1,6 @@
+ "use strict";
+ // Checks added to close the coverage gaps in docs/BACKLOG.md (BL-101 courts, BL-102 energy/justice/foreign, BL-104 stale labels).
+-const { define } = require("./engine");
++const { define } = require("./engine"), { htmlToText } = require("../html-text");
+ const fin = v => typeof v === "number" && Number.isFinite(v);
+ 
+ // ------------------------------------------------------------------ courts (BL-101)
+@@ -66,7 +66,7 @@ define({ id: "disp.stale", heavy: true, system: "interface", sev: "medium", titl
+   run(P, R) {
+     const g = P._g, y0 = g.run("Y0()");
+     for (const t of g.run("TABS.map(t=>t[0])")) { let h; try { h = g.run(`tab=${JSON.stringify(t)};render0();$("app").innerHTML`); } catch (e) { continue; }
+-      const T = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
++      const T = htmlToText(h, { gone: ["svg"], squash: true });
+       const re = /\b(next (?:general |regular |special )?election|upcoming election|term (?:ends|expires)|elected again in|up for election in|on the ballot in)\b[^.]{0,40}?\b(20\d\d)\b/gi; let m;
+       while ((m = re.exec(T))) if (+m[2] < y0) R("past:" + t, `${t}: "${T.slice(Math.max(0, m.index - 20), m.index + m[0].length + 20).trim()}" but it is ${y0}`);
+     }
+diff --git a/tools/qa/diag/checks-systems.js b/tools/qa/diag/checks-systems.js
+index 4a65642..a6acc50 100644
+--- a/tools/qa/diag/checks-systems.js
++++ b/tools/qa/diag/checks-systems.js
+@@ -1,6 +1,6 @@
+ "use strict";
+ // Checks: legislative procedure, political memory and relationships, references, state-versus-display contradictions, saves, integration.
+-const { define, hooks } = require("./engine");
++const { define, hooks } = require("./engine"), { htmlToText } = require("../html-text");
+ const isNum = v => typeof v === "number";
+ const STAGES = ["committee", "calendar", "conference", "exec", "law", "dead"];
+ const fedCh = c => c === "USH" || c === "USS";
+@@ -139,7 +139,7 @@ define({ id: "ref.people", system: "people", sev: "high", title: "Stored person
+ define({ id: "disp.header", heavy: true, system: "interface", sev: "high", title: "Top bar contradicts the simulation state",
+   src: ["src/ui.js:render0", "src/ui.js:chip"], expect: "The top bar shows the player's real campaign funds, office budget, staff and schedule; the bottom bar shows the current quarter.", when: P => P._g,
+   run(P, R) {
+-    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
++    const g = P._g, h = g.run(`(()=>{const a=$("app"),b=$("bar");render0();return{app:a.innerHTML,bar:b.innerHTML}})()`), txt = s => htmlToText(s, { drop: [], squash: true });
+     const T = txt(h.app), G = P.G;
+     const m = re => { const x = T.match(re); return x ? x[1] : null; };
+     // Missing metrics are defects too; no silent pass after a visual redesign.
+@@ -172,7 +172,7 @@ define({ id: "disp.tokens", heavy: true, system: "interface", sev: "medium", tit
+   run(P, R) {
+     const g = P._g;
+     for (const t of g.run("TABS.map(t=>t[0])")) { let h; try { h = g.run(`tab=${JSON.stringify(t)};render0();$("app").innerHTML`); } catch (e) { continue; }
+-      const T = h.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
++      const T = htmlToText(h, { gone: ["svg"], decode: false, squash: true });
+       const m = T.match(/.{0,40}(\bundefined\b|\bNaN\b|\[object |\bInfinity\b).{0,40}/); if (m) R("tok:" + t, `${t}: "${m[0].trim()}"`); }
+   } });
+ 
+@@ -180,7 +180,7 @@ define({ id: "disp.seats", heavy: true, system: "interface", sev: "high", title:
+   src: ["src/screens.js:vL", "src/art.js:hemi"], expect: "Any 'D n, R n' seat summary shown on the Legislature tab matches the members.", when: P => P._g && P.G.off >= -1,
+   run(P, R) {
+     const g = P._g; let h; try { h = g.run(`tab="Legislature";render0();$("app").innerHTML`); } catch (e) { return; }
+-    const T = h.replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
++    const T = htmlToText(h, { drop: [], gone: ["svg"], decode: false, squash: true });
+     const m = T.match(/Democrats \((\d+)\)\s+Republicans \((\d+)\)/); if (!m) return;
+     const sums = P.CHALL.map(ch => { const M = P.members(ch); return [M.filter(x => x.p === "D").length, M.filter(x => x.p === "R").length]; });
+     if (!sums.some(([d, r]) => d === +m[1] && r === +m[2])) R("seats", `Legislature tab says Democrats ${m[1]}, Republicans ${m[2]}; no chamber has that split (${sums.map(x => x.join("-")).join(", ")})`);
+diff --git a/tools/qa/diag/checks-world.js b/tools/qa/diag/checks-world.js
+index e460ca0..c63a1b1 100644
+--- a/tools/qa/diag/checks-world.js
++++ b/tools/qa/diag/checks-world.js
+@@ -197,11 +197,11 @@ define({ id: "law.ledger-null", heavy: true, system: "legislation", sev: "high",
+     if (!LEDGER_NULL.done) LEDGER_NULL.done = true, LEDGER_NULL.res = ledgerNull(); if (LEDGER_NULL.res) R("verdict", LEDGER_NULL.res);
+   } });
+ const LEDGER_NULL = {};
+-function ledgerNull(prep) {
++function ledgerNull(prep, data) {
+     // Real snapshot fields (trend slope, other-state averages, baseline values) and 40 yes-voters, as a signed law would carry; 12 quarters of history first so the trend record exists.
+     const { newGame } = require("../../../tests/harness.js"), worlds = [["PA", 1], ["TX", 2], ["OH", 3], ["CA", 4], ["NY", 5], ["FL", 6], ...Array.from({ length: 14 }, (_, k) => [["MI", "GA", "WA", "PA", "TX", "OH", "CA"][k % 7], 7 + k])], tally = {}; let n = 0, mem = 0, vul = 0, weak = 0, ex = [];
+     for (const [st, sd] of worlds) {
+-      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) g.run(prep); for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
++      const g = newGame(st, "D", sd); g.run("render=function(){}"); if (prep) { if (data === undefined) g.run(prep); else g.run(prep, data); } for (let i = 0; i < 12; i++) g.run("tick(1);G.inbox=[]");
+       g.run(`(()=>{const h=h0(),f=n=>typeof n=="function"?n():undefined;G.snap.push({q:G.n.q,t:"Null Act",iss:[],u:h.u,pov:h.pov,h:h.h,nu:G.n.u,id:99999,gs:{},ie:indNow(),fi:fiNow(),hq:hhNow(),vy:members('SH').filter(m=>!m.P).slice(0,40).map(m=>m.id),pt:f(typeof trSlope=="function"&&trSlope),o0:f(typeof othersAvg=="function"&&othersAvg),bv:f(typeof lgVals=="function"&&lgVals)})})()`);
+       for (let i = 0; i < 14; i++) g.run("tick(1);G.inbox=[];G.cap=4");
+       const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.id==99999),t=s&&lgStory(s);if(!t)return null;let m=0;for(const c of ["SH","SS"])for(const p of members(c))for(const e of (p.mem||[]))if(/voted for Null Act/.test(e.t))m++;const v1=typeof mdVuln=="function"?mdVuln(G.me):0,keep=G.snap;G.snap=G.snap.filter(x=>x.id!=99999);const v0=typeof mdVuln=="function"?mdVuln(G.me):0;G.snap=keep;return{k:t.v.k,l:t.v.l,g:t.g,b:t.b,m,dv:+(v1-v0).toFixed(3),ev:t.ev?t.ev.n:0}})())`)); if (!r) continue; n++; const lab = r.k === "thin" ? "No visible effect" : r.l; /* an "inconclusive" verdict is not a causal claim */ tally[lab] = (tally[lab] || 0) + 1;
+diff --git a/tools/qa/gui/profile.js b/tools/qa/gui/profile.js
+index 798f8a2..2d67f6f 100644
+--- a/tools/qa/gui/profile.js
++++ b/tools/qa/gui/profile.js
+@@ -33,9 +33,9 @@ async function main(o = args(process.argv.slice(2))) {
+     const s = await page.evaluate(STEP); q.push(s);
+     // paint latency: the time from the click's work finishing to the next frame actually being produced
+     if (i % 20 === 0 || i === 1 || i === Q) {
+-      await gc(); const m = await page.evaluate(`(async()=>{const rows={};for(const t of ${JSON.stringify(tabs)}){const ms=[];for(let k=0;k<3;k++){tab=t;const a=performance.now();render();ms.push(performance.now()-a)}ms.sort((x,y)=>x-y);rows[t]=+ms[1].toFixed(1)}tab="Office";render();
++      await gc(); const m = await page.evaluate(async (tabs)=>{const rows={};for(const t of tabs){const ms=[];for(let k=0;k<3;k++){tab=t;const a=performance.now();render();ms.push(performance.now()-a)}ms.sort((x,y)=>x-y);rows[t]=+ms[1].toFixed(1)}tab="Office";render();
+         const a=performance.now(),txt=saveText(),b=performance.now(),slot=slotText("A"),stored=slotRaw("A");const slotQuarter=slot?JSON.parse(slot).G.n.q:null;const slotRestored=slot?loadText(slot):false;const slotExact=slotRestored&&saveText()===slot;const l0=performance.now();const loaded=loadText(txt);const c=performance.now();render();const d=performance.now();
+-        const s=JSON.parse(txt),sizes=Object.entries(s.G).map(([k,v])=>[k,JSON.stringify(v)?.length||0]).sort((a,b)=>b[1]-a[1]).slice(0,8);return{sizes,rows,loaded:!!loaded,slotRestored:!!slotRestored,slotExact,slotQuarter,packed:isPacked(stored),storedKb:Math.round((stored?.length||0)/1024),kb:Math.round(txt.length/1024),saveMs:+(b-a).toFixed(1),slotCheckMs:+(l0-b).toFixed(1),loadMs:+(c-l0).toFixed(1),loadRenderMs:+(d-c).toFixed(1),nodes:document.getElementsByTagName("*").length,heapMB:performance.memory.usedJSHeapSize/1048576,quarter:G.n.q,people:Object.keys(G.pool||{}).length,laws:(G.laws||[]).length,news:(G.news||[]).length,inbox:(G.inbox||[]).length,alog:((G.al||{}).log||[]).length}})()`);
++        const s=JSON.parse(txt),sizes=Object.entries(s.G).map(([k,v])=>[k,JSON.stringify(v)?.length||0]).sort((a,b)=>b[1]-a[1]).slice(0,8);return{sizes,rows,loaded:!!loaded,slotRestored:!!slotRestored,slotExact,slotQuarter,packed:isPacked(stored),storedKb:Math.round((stored?.length||0)/1024),kb:Math.round(txt.length/1024),saveMs:+(b-a).toFixed(1),slotCheckMs:+(l0-b).toFixed(1),loadMs:+(c-l0).toFixed(1),loadRenderMs:+(d-c).toFixed(1),nodes:document.getElementsByTagName("*").length,heapMB:performance.memory.usedJSHeapSize/1048576,quarter:G.n.q,people:Object.keys(G.pool||{}).length,laws:(G.laws||[]).length,news:(G.news||[]).length,inbox:(G.inbox||[]).length,alog:((G.al||{}).log||[]).length}}, tabs); // the tab list is passed as an argument, not spliced into the code
+       // Measure retained heap after the temporary save strings, parsed object copies and old DOM are out of scope.
+       // Keep transient allocation evidence separately; do not weaken the retained-heap limit.
+       await gc();const retained=await page.evaluate(()=>performance.memory.usedJSHeapSize/1048576);
+@@ -44,7 +44,7 @@ async function main(o = args(process.argv.slice(2))) {
+   }
+   const lt = await page.evaluate("window.__lt");
+   // first paint after load of a big save: the cold start a returning player sees
+-  const bigSave = await page.evaluate("saveText()"), cold = []; for (let k = 0; k < 3; k++) { await page.reload(); cold.push(await page.evaluate(`(()=>{const a=performance.now();const ok=loadText(${JSON.stringify(bigSave)});render();return{ok,ms:performance.now()-a}})()`)); }
++  const bigSave = await page.evaluate("saveText()"), cold = []; for (let k = 0; k < 3; k++) { await page.reload(); cold.push(await page.evaluate((bigSave)=>{const a=performance.now();const ok=loadText(bigSave);render();return{ok,ms:performance.now()-a}}, bigSave)); }
+   const T = q.map(x => x.tick + x.save + x.render), first = samples[0], last = samples[samples.length - 1];
+   const rep = { when: new Date().toISOString(), cfg, quarters: Q, newGameMs, quarter: { p50: +pct(T, .5).toFixed(1), p95: +pct(T, .95).toFixed(1), worst: +Math.max(...T).toFixed(1), tick: +pct(q.map(x => x.tick), .5).toFixed(1), tickP95: +pct(q.map(x => x.tick), .95).toFixed(1), save: +pct(q.map(x => x.save), .5).toFixed(1), render: +pct(q.map(x => x.render), .5).toFixed(1), share: { tick: +(100 * q.reduce((a, x) => a + x.tick, 0) / T.reduce((a, b) => a + b, 0)).toFixed(0), save: +(100 * q.reduce((a, x) => a + x.save, 0) / T.reduce((a, b) => a + b, 0)).toFixed(0), render: +(100 * q.reduce((a, x) => a + x.render, 0) / T.reduce((a, b) => a + b, 0)).toFixed(0) } },
+     byDecade: Array.from({length:Math.ceil(Q/40)},(_,i)=>i*40).map(s => { const a = q.slice(s, s + 40), t = a.map(x => x.tick + x.save + x.render); return { from: s + 1, to: s + a.length, p50: +pct(t, .5).toFixed(1), tick: +pct(a.map(x => x.tick), .5).toFixed(1), save: +pct(a.map(x => x.save), .5).toFixed(1), render: +pct(a.map(x => x.render), .5).toFixed(1) }; }),
+diff --git a/tools/qa/html-text.js b/tools/qa/html-text.js
+new file mode 100644
+index 0000000..5004aa5
+--- /dev/null
++++ b/tools/qa/html-text.js
+@@ -0,0 +1,38 @@
++"use strict";
++// The visible text of a piece of the game's HTML, for lint and diagnostics (never used to make anything safe to display).
++// A small scanner instead of chained regular expressions: a regex that deletes `<script>…</script>` or `<…>` in one pass leaves
++// `<scr<script>ipt>` behind as a new tag once the inner one is gone (CodeQL js/incomplete-multi-character-sanitization), and
++// decoding `&amp;` before `&quot;` turns `&amp;quot;` into a quote (js/double-escaping). Here every character is looked at once.
++const NAME = /^[a-zA-Z][a-zA-Z0-9-]*/;
++const ENT = { "&amp;": "&", "&#39;": "'", "&quot;": '"' };
++
++/**
++ * opts.drop: element names whose whole content is removed (default script and style)
++ * opts.keep: element names replaced by `opts.gap` and removed with their content (e.g. svg)
++ * opts.sep: what each remaining tag becomes (default a space); opts.gap: what a kept-out element becomes (default sep)
++ * opts.keepTags: leave every other tag in the output as written (only the dropped elements go)
++ * opts.decode: decode &amp; &#39; &quot; in one pass (default true); opts.squash: collapse whitespace (default false)
++ */
++function htmlToText(html, opts = {}) {
++  const s = String(html), drop = new Set(opts.drop || ["script", "style"]), gone = new Set(opts.gone || []);
++  const sep = opts.sep === undefined ? " " : opts.sep, gap = opts.gap === undefined ? sep : opts.gap;
++  let out = "", i = 0;
++  while (i < s.length) {
++    const lt = s.indexOf("<", i);
++    if (lt < 0) { out += s.slice(i); break; }
++    out += s.slice(i, lt);
++    const nx = s[lt + 1], m = nx === "/" ? NAME.exec(s.slice(lt + 2, lt + 40)) : NAME.exec(s.slice(lt + 1, lt + 40));
++    if (!(m || nx === "!" || nx === "/")) { out += "<"; i = lt + 1; continue; } // a lone "<" is text
++    const gt = s.indexOf(">", lt + 1);
++    if (gt < 0) { out += s.slice(lt); break; } // an unterminated tag: nothing after it is a tag
++    const name = m ? m[0].toLowerCase() : "", closing = nx === "/";
++    if (!closing && m && (drop.has(name) || gone.has(name)) && s[gt - 1] !== "/") {
++      const lower = s.toLowerCase(), end = lower.indexOf("</" + name, gt + 1), close = end < 0 ? -1 : s.indexOf(">", end);
++      out += drop.has(name) ? "" : gap; i = close < 0 ? s.length : close + 1; continue;
++    }
++    out += opts.keepTags ? s.slice(lt, gt + 1) : sep; i = gt + 1;
++  }
++  if (opts.decode !== false) out = out.replace(/&(?:amp|#39|quot);/g, e => ENT[e]);
++  return opts.squash ? out.replace(/\s+/g, " ").trim() : out;
++}
++module.exports = { htmlToText };
+diff --git a/tools/qa/lab/funnel.js b/tools/qa/lab/funnel.js
+index 93c6abf..fc99431 100644
+--- a/tools/qa/lab/funnel.js
++++ b/tools/qa/lab/funnel.js
+@@ -17,7 +17,7 @@ function blocker(r) {
+   if (bad.length) return "OTHER_REQUIREMENT"; return r.v < 0.65 ? "VIABILITY" : "NONE";
+ }
+ /** in-game code that reads the rungs reachable from the current office */
+-const READ = `(()=>{const N=${JSON.stringify(NEXT)},o={off:G.off,q:G.n.q,camp:G.camp&&!G.camp.dead?G.camp.k:null,rungs:{}};for(const k of N[G.off]||[]){let a={},l={items:[]},e="",v=0;try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,elig:e,v,items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok}))}}return o})()`;
++const READ = `(()=>{const N=__qaData.N,o={off:G.off,q:G.n.q,camp:G.camp&&!G.camp.dead?G.camp.k:null,rungs:{}};for(const k of N[G.off]||[]){let a={},l={items:[]},e="",v=0;try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,elig:e,v,items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok}))}}return o})()`;
+ /** add this quarter to the career's funnel record m.funnel */
+ function record(m, o) {
+   if (!o) return; m.funnel = m.funnel || {};
+@@ -41,4 +41,5 @@ function aggregate(runs) {
+ }
+ const table = f => { const rows = ["| Office | Careers | Rung-quarters | " + ORDER.join(" | ") + " | Able to declare | Declared |", "|---|---|---|" + ORDER.map(() => "---").join("|") + "|---|---|"];
+   for (const [k, g] of Object.entries(f.byRung)) rows.push(`| ${OFFN[k] || k} | ${g.careers} | ${g.quarters} | ` + ORDER.map(b => g.quarters ? Math.round(100 * (g.blockers[b] || 0) / g.quarters) + "%" : "").join(" | ") + ` | ${g.ready} | ${g.declared} |`); return rows.join("\n"); };
+-module.exports = { record, aggregate, blocker, READ, table, ORDER, EXPLAIN, NEXT, OFFN };
++const READ_DATA = { N: NEXT }; // bound as __qaData when READ runs, never spliced into the code
++module.exports = { record, aggregate, blocker, READ, READ_DATA, table, ORDER, EXPLAIN, NEXT, OFFN };
+diff --git a/tools/qa/lab/planner.js b/tools/qa/lab/planner.js
+index 26812ae..9484e14 100644
+--- a/tools/qa/lab/planner.js
++++ b/tools/qa/lab/planner.js
+@@ -12,11 +12,11 @@ const NEXT = { "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"]
+ const j = x => JSON.stringify(x);
+ 
+ /** one in-game read of everything the agent plans with */
+-const OBS = ks => `(()=>{const o={q:G.n.q,off:G.off,cap:G.cap,max:slotMax(),cash:G.cash,yr:Y0(),nx:NEXTY(),fo:filingOpen(),appr:appr(),fav:G.me.fav||0,nid:G.me.nid||0,enacted:(G.me.acc||[]).length,
++const OBS = `(()=>{const o={q:G.n.q,off:G.off,cap:G.cap,max:slotMax(),cash:G.cash,yr:Y0(),nx:NEXTY(),fo:filingOpen(),appr:appr(),fav:G.me.fav||0,nid:G.me.nid||0,enacted:(G.me.acc||[]).length,
+  camp:G.camp&&!G.camp.dead?{k:G.camp.k,ph:G.camp.ph}:null,live:G.bills.filter(x=>x.sp.id==0&&!x.req&&x.st!='dead'&&x.st!='law').length,rungs:{}};
+- for(const k of ${j(ks)}){let a={},l={items:[]},e="",v=0,rd=[];try{rd=ready(k).items.map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need}))}catch(x){}try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,why:a.why||"",legal:!!l.ok,bar:l.bar||"",items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need})),rd,elig:e,v}}
++ for(const k of __qaData.ks){let a={},l={items:[]},e="",v=0,rd=[];try{rd=ready(k).items.map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need}))}catch(x){}try{a=avail(k,NEXTY())}catch(x){}try{l=legal(k)}catch(x){}try{e=eligP(k)||""}catch(x){}try{v=viab(k).s}catch(x){}o.rungs[k]={ok:!!a.ok,why:a.why||"",legal:!!l.ok,bar:l.bar||"",items:(l.items||[]).map(i=>({t:i.t,ok:!!i.ok,have:i.have,need:i.need})),rd,elig:e,v}}
+  try{const b=pwBallot();o.poll=b&&b.you!=null?(b.opp>0?b.two:b.you):null}catch(x){}return o})()`;
+-const UTIL = (goal) => `(()=>{let u=0;const O={"-1":0,0:1,3:2,4:3,5:4,1:4.6,2:6};u+=10*(O[G.off]||0);try{u+=${goal ? `20*viab(${j(goal)}).s` : "0"}}catch(e){}
++const UTIL = `(()=>{let u=0;const O={"-1":0,0:1,3:2,4:3,5:4,1:4.6,2:6};u+=10*(O[G.off]||0);try{u+=__qaData.goal?20*viab(__qaData.goal).s:0}catch(e){}
+  {const W={committee:.35,floor:.8,exec:1.6};for(const b of G.bills)if(b.sp&&b.sp.id==0&&!b.req&&b.st!='dead'&&b.st!='law')u+=(W[b.st]||.6)}
+  u+=.12*(G.me.fav||0)+.08*(G.me.nid||0)+2.5*Math.log10(1+Math.max(0,G.cash)/1000)+1.2*(G.me.acc||[]).length+.06*appr();
+  try{if(G.camp&&!G.camp.dead){const b=pwBallot();const s=b&&b.you!=null?(b.opp>0?b.two:b.you):50;u+=.35*(s-50)}}catch(e){}return u})()`;
+@@ -37,11 +37,11 @@ function plan(facts, cost) {
+ 
+ class Planner {
+   constructor(bot, opts = {}) { this.b = bot; this.goal = null; this.rate = { viab: 0.04, cash: 1.5, sig: 20 }; this.opts = { rollouts: true, ...opts }; this.m = bot.m.plan = { goals: {}, steps: {}, trials: 0, trialMs: 0, decisions: 0, replans: 0, quarters: 0, lastPlan: "" }; this.exact = null; }
+-  obs(ks) { return this.b.call("observe", OBS(ks)) || {}; }
++  obs(ks) { return this.b.call("observe", OBS, { ks }) || {}; }
+   /** score a what-if: do `doIt`, play one quarter, read the utility, rewind. Returns the utility. */
+   trial(snap, doIt, goal) {
+     const b = this.b, t0 = Date.now(), m0 = j(b.m), prev = b.quiet; b.quiet = true; this.m.trials++;
+-    try { doIt(); try { b.g.run("tick(1)"); } catch (e) { return -1e9; } const u = b.g.run(UTIL(goal)); return Number.isFinite(u) ? u : -1e9; }
++    try { doIt(); try { b.g.run("tick(1)"); } catch (e) { return -1e9; } const u = b.g.run(UTIL, { goal }); return Number.isFinite(u) ? u : -1e9; }
+     catch (e) { return -1e9; } finally { F.restore(b, snap); b.m = JSON.parse(m0); b.m.plan = this.m; b.quiet = prev; this.m.trialMs += Date.now() - t0; }
+   }
+   // ---------------------------------------------------------------- layer 1: strategy
+diff --git a/tools/qa/lab/props.js b/tools/qa/lab/props.js
+index 24ce3c2..acf29c8 100644
+--- a/tools/qa/lab/props.js
++++ b/tools/qa/lab/props.js
+@@ -90,7 +90,7 @@ const PROPS = [
+     shrinks: v => shrinkRec(v, DEFAULT, { q: shrinkInt, sd: n => shrinkInt(n, 1), ix: shrinkInt, acts: shrinkList }),
+     test(v) {
+       const b = play(v); if (b.dead || b.errors.length) return null; // crashes are the other property's business
+-      const a = b.g.run("saveText()"); b.g.run(`loadText(${JSON.stringify(a)})`); const c = b.g.run("saveText()");
++      const a = b.g.run("saveText()"); b.g.run("loadText(__qaData.a)", { a }); const c = b.g.run("saveText()");
+       if (a === c) return null; let i = 0; while (i < a.length && a[i] === c[i]) i++; return `differs at byte ${i}: ${a.slice(Math.max(0, i - 30), i + 30)} | ${c.slice(Math.max(0, i - 30), i + 30)}`;
+     } },
+   { id: "parser-accounts", system: "bill parser", sev: "high", title: "Every sentence of a bill is either understood or reported as unsupported; none is silently dropped",
+@@ -99,13 +99,13 @@ const PROPS = [
+       return { s: Array.from({ length: r.int(1, 5) }, () => r.pick(F).replace(/%N/g, String(r.int(0, 900))).replace(/%D/g, (r.int(0, 40) / 10).toFixed(1)).replace(/%W/g, () => r.pick(W))), fed: r.bool(0.2) }; },
+     shrinks: v => [...shrinkList(v.s).filter(l => l.length).map(s => ({ ...v, s })), ...(v.fed ? [{ ...v, fed: false }] : [])],
+     test(v) {
+-      const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(${JSON.stringify(sent)},G.S[G.home],${v.fed});return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
++      const g = parserGame(); for (const sent of v.s) { const r = g.run(`(()=>{const x=parse(__qaData.sent,G.S[G.home],__qaData.fed);return JSON.stringify({p:(x.P||[]).length,b:(x.bad||[]).length,w:(x.warn||[]).length})})()`, { sent, fed: v.fed }), o = JSON.parse(r); if (!o.p && !o.b) return `silently dropped: "${sent}"`; } return null;
+     } },
+   { id: "esc-safe", system: "interface", sev: "high", title: "Escaping player-typed text leaves no raw markup characters",
+     expect: "esc(text) contains no raw < > \" ' and no bare ampersand, for any text, and escaping twice changes nothing more.",
+     gen: r => { const A = ["<", ">", "&", "\"", "'", "a", "b", " ", "&amp;", "&lt;", "&#39;", "<script>", "é", "\n", "&", "&x;"]; return { t: Array.from({ length: r.int(0, 14) }, () => r.pick(A)).join("") }; },
+     shrinks: v => shrinkStr(v.t).map(t => ({ t })),
+-    test(v) { const g = parserGame(), o = g.run(`esc(${JSON.stringify(v.t)})`); if (/[<>"']/.test(o)) return "raw character survived: " + o; if (/&(?!(amp|lt|gt|quot|#39);)/.test(o)) return "bare ampersand: " + o; return g.run(`esc(${JSON.stringify(o)})`) === o ? null : "not idempotent: " + o; } },
++    test(v) { const g = parserGame(), o = g.run("esc(__qaData.t)", { t: v.t }); if (/[<>"']/.test(o)) return "raw character survived: " + o; if (/&(?!(amp|lt|gt|quot|#39);)/.test(o)) return "bare ampersand: " + o; return g.run("esc(__qaData.t)", { t: o }) === o ? null : "not idempotent: " + o; } },
+ ];
+ let _pg = null; function parserGame() { if (_pg) return _pg; const { load } = require("../../../tests/harness.js"); _pg = load(); _pg.run(`newGame({st:"OH",pt:"D",sd:5,start:"office",se:"comp",nm:"X",ix:0,pri:["edu"]});render=function(){}`); return _pg; }
+ 
+diff --git a/tools/qa/lab/provenance.js b/tools/qa/lab/provenance.js
+index 1efacfe..ed9bf64 100644
+--- a/tools/qa/lab/provenance.js
++++ b/tools/qa/lab/provenance.js
+@@ -29,7 +29,7 @@ const gameHash = () => hashOf(GAME, SKIP), qaHash = () => hashOf(QA, SKIP);
+ 
+ function git(args) { try { return cp.execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch (e) { return ""; } }
+ function machine() {
+-  const host = crypto.createHash("sha1").update(os.hostname() + "|" + os.userInfo().username).digest("hex").slice(0, 8), c = os.cpus();
++  const host = crypto.createHash("sha256").update(os.hostname() + "|" + os.userInfo().username).digest("hex").slice(0, 8), c = os.cpus();
+   return { id: host, os: os.platform() + " " + os.release(), arch: os.arch(), cpu: (c[0] && c[0].model || "?").replace(/\s+/g, " ").trim(), cores: c.length, ramGB: +(os.totalmem() / 2 ** 30).toFixed(1), node: process.version };
+ }
+ /** snapshot of the tested tree; call once at the START of a run so a later edit cannot be mistaken for what was tested */
+diff --git a/tools/qa/play/bot.js b/tools/qa/play/bot.js
+index 834c312..6c55be3 100644
+--- a/tools/qa/play/bot.js
++++ b/tools/qa/play/bot.js
+@@ -112,7 +112,7 @@ class Bot {
+     const lad = this.call("ladder", `(()=>{const o={};for(const k of ["seat","ss","ush","uss","gov","pres"]){let a,l;try{a=avail(k,NEXTY());l=legal(k)}catch(e){continue}let v=null;try{v=viab(k).s}catch(e){}o[k]={ok:!!a.ok,legal:!!l.ok,v,why:a.ok?(l.ok?"":l.bar||""):a.why||""}}return o})()`) || {};
+     for (const [k, v] of Object.entries(lad)) { const L = this.m.ladder[k] || (this.m.ladder[k] = { open: 0, legal: 0, seen: 0, why: {} }); L.seen++; if (v.ok) L.open++; if (v.ok && v.legal) L.legal++; if (v.v != null) { L.vmax = Math.max(L.vmax || 0, v.v); if (v.v >= 0.65 && L.ready === undefined) L.ready = s.q; }
+       if (!v.ok || !v.legal) { const w = norm(v.why || "n/a").slice(0, 70); L.why[w] = (L.why[w] || 0) + 1; } }
+-    FN.record(this.m, this.quiet ? null : this.call("funnel", FN.READ)); // where is this career stuck? (lab/funnel.js)
++    FN.record(this.m, this.quiet ? null : this.call("funnel", FN.READ, FN.READ_DATA)); // where is this career stuck? (lab/funnel.js)
+     // texts for the repetition measure
+     const t = this.call("texts", `(()=>{const o=[];for(const i of G.inbox.filter(x=>x.q==G.n.q))o.push('inbox:'+i.k+':'+i.t,'inbox-body:'+i.k+':'+i.body);for(const n of G.news.slice(0,8))if(n.q==dt())o.push('news:'+n.h);return o})()`) || [];
+     for (const x of t) this.m.texts.push(norm(x));
+diff --git a/tools/qa/play/strategies.js b/tools/qa/play/strategies.js
+index 157afe3..c09f77c 100644
+--- a/tools/qa/play/strategies.js
++++ b/tools/qa/play/strategies.js
+@@ -84,7 +84,7 @@ const STRATEGIES = {
+       // 3. higher office only when the game rates it Competitive or better and ballot access is in hand
+       const NEXT = { "-1": ["seat"], 0: ["ss", "ush", "gov"], 3: ["uss", "ush", "gov"], 4: ["uss", "gov", "pres"], 5: ["pres"], 1: ["uss", "pres"] }[s.off] || [];
+       if (!s.camp || s.camp === "seat" && s.off >= 0) for (const k of NEXT) {
+-        const ok = b.call("cand", `(()=>{const a=avail(${JSON.stringify(k)},NEXTY());return a.ok&&!eligP(${JSON.stringify(k)})&&filingOpen()&&viab(${JSON.stringify(k)}).s>=.65})()`); if (!ok) continue;
++        const ok = b.call("cand", `(()=>{const a=avail(__qaData.k,NEXTY());return a.ok&&!eligP(__qaData.k)&&filingOpen()&&viab(__qaData.k).s>=.65})()`, { k }); if (!ok) continue;
+         const r = b.prepare(k) || {}; if (r.ready) b.climb([k]); break; }
+       if (s.camp) b.call("campaign", CAMPAIGN);
+       if (b.call("cap", "G.cap") > 0) b.act("fund", "fund()");
+@@ -121,7 +121,7 @@ const STRATEGIES = {
+   // ---- controlled scenarios: state is edited once, then the strategy plays as a normal player
+   governor: { label: "[controlled] Governor from the first quarter: executive decisions, agencies, budgets, state-federal disputes", controlled: true, start: "office",
+     setup(b) { b.call("promote", "G.off=1;setExec('gov',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },
+-    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); if (i % 3 === 0) b.call("order", `(()=>{if(exLv())xOrder(${JSON.stringify(i % 2 ? "permit" : "surge")},${i % 2 ? "null" : JSON.stringify(["edu", "hlt", "inf"][i % 3])})})()`); } },
++    quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); if (i % 3 === 0) b.call("order", "(()=>{if(exLv())xOrder(__qaData.kind,__qaData.target)})()", { kind: i % 2 ? "permit" : "surge", target: i % 2 ? null : ["edu", "hlt", "inf"][i % 3] }); } },
+   president: { label: "[controlled] President from the first quarter: cabinet, orders, crises, courts, federal budget", controlled: true, start: "office",
+     setup(b) { b.call("promote", "G.off=2;setExec('pres',G.me);G.me.P=1;syncSeat();refreshDist();CHALL.forEach(organize);G.cap=slotMax()"); },
+     quarter(b, i) { b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI)); } },
+diff --git a/tools/sim-achievable.js b/tools/sim-achievable.js
+index 5f565f0..35dae52 100644
+--- a/tools/sim-achievable.js
++++ b/tools/sim-achievable.js
+@@ -17,7 +17,7 @@ POOL.push(["Rent cap", "Cap rent increases at 3%."], ["Child credit", "Create a
+ for (const [t, x] of BILLS) POOL.push([t, x]);
+ 
+ // one scan: for each pool bill and each chamber the player can introduce in, the gates a player can read before filing
+-const SCAN = `(()=>{const h=G.S[G.home],out={q:G.n.q,off:G.off,me:G.me.p,rows:[]},seen=new Set(),chs0=introOpts(),pool=${JSON.stringify(POOL)};
++const SCAN = `(()=>{const h=G.S[G.home],out={q:G.n.q,off:G.off,me:G.me.p,rows:[]},seen=new Set(),chs0=introOpts(),pool=__qaData.pool;
+  for(const [title,text] of pool){for(const ch of chs0){const fed=FEDQ(ch);let r;try{r=parse(text,h,fed)}catch(e){continue}if(!r.P.length||r.bad.length)continue;
+   const sig=ch+"|"+provSig(r.P);if(seen.has(sig))continue;seen.add(sig);
+   const b=mkB(title,r.P,{id:0,p:G.me.p},h,-1);b.lvl=fed?"F":"S";b.ch=ch;b.org=ch;b.ver={};
+@@ -27,7 +27,7 @@ const SCAN = `(()=>{const h=G.S[G.home],out={q:G.n.q,off:G.off,me:G.me.p,rows:[]
+  return out})()`;
+ 
+ function scan(bot) {
+-  const before = bot.g.run("saveText()"), r0 = bot.g.run("R"), o = bot.g.run("JSON.stringify(" + SCAN + ")");
++  const before = bot.g.run("saveText()"), r0 = bot.g.run("R"), o = bot.g.run("JSON.stringify(" + SCAN + ")", { pool: POOL });
+   const after = bot.g.run("saveText()"), r1 = bot.g.run("R");
+   if (before !== after || r0 !== r1) throw new Error("the achievable-legislation scan changed the game (state or rnd)");
+   return JSON.parse(o);
+diff --git a/tools/sim-profile.js b/tools/sim-profile.js
+index e17b3d7..3b5e61b 100644
+--- a/tools/sim-profile.js
++++ b/tools/sim-profile.js
+@@ -11,9 +11,8 @@ const PHASES = [...PLAYER, "svTick", "wrTick", "natStep", "stepS", "agg", "fedPo
+ function play(wrap) {
+   const S = STRATEGIES[strategy], bot = new Bot({ st, pt, sd, start: S.start, se: S.se || "comp", ...(S.age ? { age: S.age } : {}) }, { label: "prof", controlled: S.controlled }); if (S.setup) S.setup(bot);
+   if (wrap) bot.g.ctx.__now = () => performance.now();
+-  if (wrap) bot.g.run(`(()=>{globalThis.__T={};globalThis.__TN={};for(const n of ${JSON.stringify(PHASES)}){let f;try{f=eval(n)}catch(e){continue}if(typeof f!="function")continue;
+-    const w=function(...x){const t=__now();try{return f.apply(this,x)}finally{__T[n]=(__T[n]||0)+(__now()-t);__TN[n]=(__TN[n]||0)+1}};try{globalThis.__W=globalThis.__W||{};globalThis.__W[n]=w;(0,eval)(n+"=globalThis.__W['"+n+"']")}catch(e){}}})()`);
+-  let tickMs = 0;
++  if (wrap) bot.g.run(`(()=>{globalThis.__T={};globalThis.__TN={};for(const n of __qaData.phases){let f;try{f=eval(n)}catch(e){continue}if(typeof f!="function")continue;
++    const w=function(...x){const t=__now();try{return f.apply(this,x)}finally{__T[n]=(__T[n]||0)+(__now()-t);__TN[n]=(__TN[n]||0)+1}};try{globalThis.__W=globalThis.__W||{};globalThis.__W[n]=w;(0,eval)(n+"=globalThis.__W['"+n+"']")}catch(e){}}})()`, { phases: PHASES });  let tickMs = 0;
+   for (let i = 0; i < Q && !bot.crashed; i++) { try { S.quarter(bot, i); } catch (e) { } const t = process.hrtime.bigint(); bot.tick(); tickMs += Number(process.hrtime.bigint() - t) / 1e6; }
+   return { bot, tickMs };
+ }
+diff --git a/tools/sim-verify.js b/tools/sim-verify.js
+index 6620771..74be380 100644
+--- a/tools/sim-verify.js
++++ b/tools/sim-verify.js
+@@ -75,12 +75,12 @@ function seats() {
+ function filing() {
+   for (const [st, pt, sd, k] of [["OH", "D", 9, "gov"], ["GA", "R", 19, "gov"], ["NY", "D", 7, "pres"], ["TX", "R", 12, "uss"]]) {
+     const g = newGame(st, pt, sd); g.run("render=function(){}"); g.run("G.yrs=12;G.me.hi=2;G.me.nid=60;G.cash=900");
+-    const r = JSON.parse(g.run(`(()=>{const out={k:${JSON.stringify(k)},issues:[]};for(let i=0;i<48;i++){tick(1);G.inbox=[];if(G.en)G.en.seen=1;const nx=NEXTY();const a=avail(out.k,nx);if(a.ok&&filingOpen()&&!eligP(out.k)){G.cash=Math.max(G.cash,900);try{out.viab=viab(out.k).lbl}catch(e){}try{setRun(out.k)}catch(e){}}if(G.camp&&G.camp.k==out.k)break}
++    const r = JSON.parse(g.run(`(()=>{const out={k:__qaData.k,issues:[]};for(let i=0;i<48;i++){tick(1);G.inbox=[];if(G.en)G.en.seen=1;const nx=NEXTY();const a=avail(out.k,nx);if(a.ok&&filingOpen()&&!eligP(out.k)){G.cash=Math.max(G.cash,900);try{out.viab=viab(out.k).lbl}catch(e){}try{setRun(out.k)}catch(e){}}if(G.camp&&G.camp.k==out.k)break}
+       const C=G.camp;if(!C||C.k!=out.k){out.camp=null;return JSON.stringify(out)}out.camp=1;
+       for(let i=0;i<8&&C.ph!="gen"&&!C.dead;i++){tick(1);G.inbox=[];if(G.en)G.en.seen=1}
+       for(const p of["D","R"]){const L=C.hop[p]||[];if(!L.length&&!C.nom[p])out.issues.push("no "+p+" candidate on a statewide ballot");for(const c of L)if(!c.P&&!eligible(c,C.k))out.issues.push(p+" hopeful "+c.nm+" is not eligible")}
+       if(C.nom.D&&C.nom.R){const o=C.k=="pres"?{st:G.home,dl:G.S[G.home].lean}:{},s=pollOf(C,o),r=shareOf(C,{...o,poll:1});/* same jurisdiction on both sides */if(Math.abs(s.sh-100*r.V.D)>12)out.issues.push("poll "+s.sh.toFixed(1)+" vs model "+(100*r.V.D).toFixed(1));out.poll=+s.sh.toFixed(1);out.margin=s.moe||s.margin||null}
+-      out.q=G.n.q;return JSON.stringify(out)})()`));
++      out.q=G.n.q;return JSON.stringify(out)})()`, { k }));
+     rec("filing", r.camp === null ? true : r.issues.length === 0, { case: `${k} ${st} ${pt} seed ${sd}`, ...r, note: r.camp === null ? "the player did not reach a legal statewide filing window in 48 quarters (reported, not a failure)" : undefined }); }
+ }
+ 
+diff --git a/tools/soak.js b/tools/soak.js
+index 95caa23..67a874e 100644
+--- a/tools/soak.js
++++ b/tools/soak.js
+@@ -1,6 +1,6 @@
+ // Soak test: many careers (state x party x seed) played for years with a simple player that answers mail, drafts bills, runs for higher office and renders every tab.
+ // It reports exceptions and broken invariants. Run: node tools/soak.js [quarters=48] [firstSeed=1] [count=6]
+-const { newGame } = require("../tests/harness");
++const { newGame } = require("../tests/harness"), { htmlToText } = require("./qa/html-text");
+ const Q = +process.argv[2] || 48, S0 = +process.argv[3] || 1, N = +process.argv[4] || 6;
+ const STATES = (process.env.SOAK_STATES ? process.env.SOAK_STATES.split(",") : ["OH", "TX", "CA", "NE", "VT", "AL", "FL", "NY", "WY", "MI"]), PARTIES = ["D", "R"], TABS = ["Office", "Stories", "Legislature", "People", "Draft", "State", "Economy", "Justice", "Energy", "Laws", "Elections", "News", "Executive", "Courts", "History"];
+ const problems = new Map();
+@@ -8,7 +8,7 @@ const problems = new Map();
+ const LINT = [[/\b(\w{3,}) \1\b/i, "repeated word"], [/\s[,.;:!?](\s|$)/, "space before punctuation"], [/[a-z][.,;:][A-Z][a-z]/, "missing space after punctuation"], [/\$-\d|\+-\d|\+\+/, "malformed sign"],
+   [/\b1 (quarters|years|bills|laws|members|promises|votes)\b/, "plural after 1"], [/\b[02-9]\d* (quarter|year|bill|law|member)\b(?!s)/, "singular after a count"],
+   [/\b(Yes|No) votes?\b|\bvoted (yes|no)\b/, "yes/no in an official count"], [/\b(colour|favour|neighbour|labour|organis\w+|defence|offence|programme|licence|analyse)\b/i, "British spelling"], [/ {2,}/, "double space"], [/\.\.(?!\.)/, "double period"]];
+-const lint = (tag, q, t, html) => { const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, "\n").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'); for (const line of text.split("\n")) if (line.trim()) for (const [re, why] of LINT) { const m = line.match(re); if (m) note(tag, q, "[" + why + "] " + t, line.trim().slice(Math.max(0, (m.index || 0) - 30), (m.index || 0) + 60)); } };
++const lint = (tag, q, t, html) => { const text = htmlToText(html, { sep: "\n" }); for (const line of text.split("\n")) if (line.trim()) for (const [re, why] of LINT) { const m = line.match(re); if (m) note(tag, q, "[" + why + "] " + t, line.trim().slice(Math.max(0, (m.index || 0) - 30), (m.index || 0) + 60)); } };
+ const note = (cfg, q, what, e) => { const k = what + ": " + (e && e.message || e); if (!problems.has(k)) problems.set(k, { cfg, q, stack: e && e.stack ? e.stack.split("\n").slice(0, 4).join(" | ") : "" }); };
+ for (let i = 0; i < N; i++) {
+   const one = process.env.CFG && process.env.CFG.split(","), cfg = one ? { st: one[0], pt: one[1], sd: +one[2] } : { st: STATES[(S0 + i) % STATES.length], pt: PARTIES[(S0 + i) % 2], sd: S0 + i * 7 }, g = newGame(cfg.st, cfg.pt, cfg.sd);
+@@ -21,7 +21,7 @@ for (let i = 0; i < N; i++) {
+       // sometimes declare for the next office up
+       if (q % 8 == 3) try { g.run("G.me.age0=Math.max(G.me.age0||0,36);(()=>{const nx=NEXTY();for(const k of ['pres','gov','uss','ush','ss']){if(avail(k,nx).ok&&!eligP(k)&&filingOpen()){setRun(k);break}}})()"); } catch (e) { note(tag, q, "declare", e); }
+       if (q % 6 == 1) try { g.run("for(const k of ['fund','outreach'])try{G.cap=Math.max(G.cap,1);globalThis[k]&&globalThis[k]()}catch(e){throw e}"); } catch (e) { note(tag, q, "campaign action", e); }
+-      if (q % 5 == 2) for (const t of TABS) try { g.run(`tab='${t}';render0()`); const h = g.el("app").innerHTML; lint(tag, q, t, h); if (/undefined|NaN|\[object/.test(h.replace(/<script[\s\S]*?<\/script>/g, ""))) note(tag, q, "bad text on " + t, h.match(/.{30}(undefined|NaN|\[object).{30}/) && h.match(/.{30}(undefined|NaN|\[object).{30}/)[0]); } catch (e) { note(tag, q, "render " + t, e); }
++      if (q % 5 == 2) for (const t of TABS) try { g.run(`tab='${t}';render0()`); const h = g.el("app").innerHTML; lint(tag, q, t, h); if (/undefined|NaN|\[object/.test(htmlToText(h, { drop: ["script"], keepTags: true, decode: false }))) note(tag, q, "bad text on " + t, h.match(/.{30}(undefined|NaN|\[object).{30}/) && h.match(/.{30}(undefined|NaN|\[object).{30}/)[0]); } catch (e) { note(tag, q, "render " + t, e); }
+       try { g.run("tick(1);if(G.en)G.en.seen=1"); } catch (e) { note(tag, q, "tick", e); break; }
+       // invariants
+       try {
+-- 
+2.43.0
+

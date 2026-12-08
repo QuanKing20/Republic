@@ -1,0 +1,64 @@
+{
+ "packet": "claude-qa-0216",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "026",
+ "decisions": [
+  {
+   "key": "ba4aa241335449c0a3ef34fb52e377f77fa07cabea550cb604a48368e6a2ebe4",
+   "body": "8bff8ad6586428c6f185a9a934b82be5cec0fcbf2f60c7c232f81fee294a6225",
+   "contextBlobs": [
+    "6e99d25fab02a8dd26c165fb35f87fa18d8dc1a4"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function partition(jobs, spec) { const m = /^([1-9]\\d*)\\/([1-9]\\d*)$/.… - partition: accepts only N/M with positive integers and M <= 16, rejects a plan with duplicate jobs (compared as JSON text; the planner builds every job with the same key order, so two jobs that differ only in key order cannot occur), and selects job i for shard (i mod M) + 1. tests/qa-shards.test.js proves 97 jobs land exactly once across four shards and that bad specs fail closed."
+  },
+  {
+   "key": "7af6e3c14b299347056e57e9266f83f1a2d0cf02ccf6dce3f44fa93cde59549f",
+   "body": "eea2db859d64cf28d311f6bc24efbf02dc19fffc79ba1c80fb06a3fe23644812",
+   "contextBlobs": [
+    "6e99d25fab02a8dd26c165fb35f87fa18d8dc1a4"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "j => JSON.stringify(j) - duplicate check key (JSON text of a job)."
+  },
+  {
+   "key": "e62ae84d4f85db6764e8983993c441327e773f27227bcc949113f5109ae74760",
+   "body": "1095ede8a0d287de8e2881f34efc9b1d6e18b3c4dc435b6acb3a7a2980632879",
+   "contextBlobs": [
+    "6e99d25fab02a8dd26c165fb35f87fa18d8dc1a4"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(_, i) => i % total === index - 1 - round-robin selector i % total === index - 1: every job belongs to exactly one shard."
+  },
+  {
+   "key": "f16615c8985950ecb4ea4df933622a84753f6f8c8c9f8837ec3b6844f3ed8e32",
+   "body": "e72ab451355bd75c4928f707e8834f5e400d17319baa7c9ad6d3f5af0c4714d0",
+   "contextBlobs": [
+    "6e99d25fab02a8dd26c165fb35f87fa18d8dc1a4"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function requireComplete(jobs, store) { const missing = jobs.filter(jo… - requireComplete: every planned job must have a stored result that is ok === true, for the same job spec and with a findings array; the error names the count and the first missing job. A missing or half-written result fails the assembly instead of being skipped."
+  },
+  {
+   "key": "bba988b87cb0ebb5281cff2317e5eef24191bd2f64a9ed402e17cd9e8222fce0",
+   "body": "a9e5705adde381e2610473f3ad27b8e33dcaf382c5844dd2747c541d16dcad2d",
+   "contextBlobs": [
+    "6e99d25fab02a8dd26c165fb35f87fa18d8dc1a4"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "job => { const hit = store.get(job); return !hit || hit.ok !== true ||… - predicate used by requireComplete (missing, not ok, different spec, no result object, no findings array)."
+  },
+  {
+   "key": "589d266b469028e393803eee1fb0a13f2dbac79c32d256a707f17c338315337f",
+   "body": "289216f8b2a11a6df8f86faa44bc9bdef3c6d0bfe04c3e1ab68b5be0800ad478",
+   "contextBlobs": [
+    "6e99d25fab02a8dd26c165fb35f87fa18d8dc1a4"
+   ],
+   "disposition": "improvement",
+   "evidence": "function stamp(prov, nodeVersion) { if (!/^[a-f0-9]{40}$/.test(prov.co… - stamp joined [gameHash, qaHash, commit, node] with '-': an undefined hash joined as an empty string, so two different working trees without provenance would share one stamp and therefore one result cache (a distributed run could assemble results made by other code). It now requires both content hashes (hex) and the Node version, as it already required a 40-hex commit. Fixed in this branch; tests/qa-shards.test.js fails on the previous function.",
+   "severity": "medium",
+   "status": "fixed",
+   "nextAction": "None: repaired in this branch."
+  }
+ ]
+}

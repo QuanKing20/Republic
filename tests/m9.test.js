@@ -2,8 +2,8 @@ const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 const fresh = (seed = 21, st = "OH", pt = "D") => { const g = newGame(st, pt, seed); g.run("lbills=function(){};scandal=function(){};G.bills=[]"); return g; };
 const tickN = (g, n) => { for (let i = 0; i < n; i++) g.run("tick(1)"); };
-const fed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:${JSON.stringify(title)}},"[Federal] "+${JSON.stringify(title)},G.n.q,fid);return r})()`);
-const st = (g, txt, title = "State Act") => g.run(`(()=>{const r=parse(${JSON.stringify(txt)},G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));enact(G.S.OH,{p:r.P,t:${JSON.stringify(title)}},${JSON.stringify(title)},G.n.q);return r})()`);
+const fed = (g, txt, title = "Test Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH,true);if(r.bad.length)throw new Error(JSON.stringify(r.bad));const fid=G.lid;for(const id in G.S)enact(G.S[id],{p:r.P,t:__qaData.title},"[Federal] "+__qaData.title,G.n.q,fid);return r})()`, { txt, title });
+const st = (g, txt, title = "State Act") => g.run(`(()=>{const r=parse(__qaData.txt,G.S.OH);if(r.bad.length)throw new Error(JSON.stringify(r.bad));enact(G.S.OH,{p:r.P,t:__qaData.title},__qaData.title,G.n.q);return r})()`, { txt, title });
 
 test("BUG1: a $400 million federal education bill adds about $0.4 billion in grants, not $13 billion", () => {
   const g = fresh(5), A = fresh(5), r = g.run("parse('Spend $400 million on education',G.S.OH,true)");
@@ -201,13 +201,23 @@ test("M9 press: interviews depend on your record, reporters keep their own memor
 });
 
 test("M9 committee chairs are won through relationships, not given: friends deliver, strangers do not", () => {
-  const mk = friends => { const g = fresh(44); g.run("lbills=function(){}"); tickN(g, 2); const ch = g.run("pch()"); g.run("G.me.yrs=3"); const C = g.run("G.cm[pch()].find(c=>c.mem.includes(0))") || g.run("G.cm[pch()][0]"); return { g, ch, C }; };
+  const mk = friends => { const g = fresh(44, "OH", "R"); g.run("lbills=function(){}"); tickN(g, 2); const ch = g.run("pch()"); g.run("G.me.yrs=3"); const C = g.run("G.cm[pch()].find(c=>c.mem.includes(0))") || g.run("G.cm[pch()][0]"); return { g, ch, C }; };
   const { g, ch, C } = mk(); const me = g.run("G.me.p"), maj = g.run(`G.ld.${ch}.maj`);
-  if (me != maj) { return; }
+  assert.equal(me, maj, "the scenario needs the player's party to hold the chamber (an early return here once skipped every assertion)");
   g.run(`G.cm.${ch}.find(c=>c.id=='${C.id}').mem.includes(0)||G.cm.${ch}.find(c=>c.id=='${C.id}').mem.push(0);G.sx.seen.cm={};G.sx.seen.cm['${ch}${C.id}']=-5;`); g.run("chrTick()");
-  const sid = g.run("(G.sx.st.find(s=>s.k=='chr')||{}).id"); assert.ok(sid, "the vacancy opens a chair race"); assert.ok(g.run(`G.sx.st.find(s=>s.id==${sid}).d.cand.includes(0)`));
+  const sid = g.run("(G.sx.st.find(s=>s.k=='chr')||{}).id"); assert.ok(sid, "the vacancy opens a chair race"); g.run(`sxAsk(G.sx.st.find(s=>s.id==${sid}),0)`); assert.equal(g.run(`G.sx.st.find(s=>s.id==${sid}).pend`) ? 1 : 0, 1, "the race is put to the player as a decision"); assert.ok(g.run(`G.sx.st.find(s=>s.id==${sid}).d.cand.includes(0)`));
   g.run("G.cap=4"); g.run(`sxDo(${sid},'work')`); assert.ok(g.run(`G.sx.st.find(s=>s.id==${sid}).d.sup[0]`) > 0); tickN(g, 4); assert.ok(g.run(`G.sx.hist.some(h=>h.id==${sid})`), "the vote is held");
   assert.ok(g.run(`G.cm.${ch}.find(c=>c.id=='${C.id}').chair`) != null && g.run("G.cmo&&Object.keys(G.cmo).length") >= 1, "the result is recorded and survives re-organization");
+});
+
+test("M9 chair race: members who know the player back them, strangers give only the basic effort of asking", () => {
+  const support = rel => { const g = fresh(44, "OH", "R"); tickN(g, 2); const ch = g.run("pch()"); g.run("G.me.yrs=3"); const C = g.run("G.cm[pch()].find(c=>c.mem.includes(0))") || g.run("G.cm[pch()][0]");
+    g.run(`G.cm.${ch}.find(c=>c.id=='${C.id}').mem.includes(0)||G.cm.${ch}.find(c=>c.id=='${C.id}').mem.push(0);G.sx.seen.cm={};G.sx.seen.cm['${ch}${C.id}']=-5;`); g.run("chrTick()");
+    const sid = g.run("(G.sx.st.find(s=>s.k=='chr')||{}).id"); assert.ok(sid, "the vacancy opens a chair race"); g.run(`sxAsk(G.sx.st.find(s=>s.id==${sid}),0)`);
+    const n = g.run(`(()=>{const C=G.cm.${ch}.find(c=>c.id=='${C.id}');let n=0;for(const id of C.mem){const x=who(id);if(x&&x.p==G.me.p&&!x.P){x.rel=${rel};n++}}return n})()`); assert.ok(n >= 3, "the committee has majority members to ask: " + n);
+    g.run("G.cap=4"); g.run(`sxDo(${sid},'work')`); return g.run(`G.sx.st.find(s=>s.id==${sid}).d.sup[0]`); };
+  const friends = support(9), strangers = support(0);
+  assert.ok(strangers > 0 && strangers < 0.2, "asking strangers still counts for something small: " + strangers); assert.ok(friends > strangers + 0.2, `friends deliver (${friends}) and strangers do not (${strangers})`);
 });
 
 test("M9 events interrupt time: an urgent story stops a multi-quarter advance", () => {

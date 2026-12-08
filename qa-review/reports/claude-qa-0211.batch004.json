@@ -1,0 +1,105 @@
+{
+ "packet": "claude-qa-0211",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "004",
+ "decisions": [
+  {
+   "key": "effe33a59a188d007fd9e2942c905b3a43664c611b0eb818b17762830fd6ab3e",
+   "body": "655767fbf6294e331b4d692eac94fd08b95a729379676099651da821eef57f20",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "defect",
+   "evidence": "Ledger version: hashOf decoded every file as UTF-8 (two different images could hash the same), skipped a missing path silently, followed symbolic links and ignored unreadable directories, so a shrinking scope kept its hash. Fixed earlier in this branch (binary-safe, length-prefixed, problems recorded; TOOL_VERSION 4); tests/qa-provenance-scope.test.js.",
+   "nextAction": "No further action; keep the regression tests in the suite.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "e8535b3a4f34e85cc89f17bdc1d13ef21f938b2506bd00d4ea5ae0d574753853",
+   "body": "a0111e67e15f6492f33f1eabe5e8321773173538428624922e1250448a3b5b9f",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(a, b) => (a.name < b.name ? -1 : 1): name comparator for deterministic directory order (names in one directory are never equal). Read in full; both contexts."
+  },
+  {
+   "key": "6a7be070cf2147eb93ca1a0fcdeb0c8893145d5a8160e6760ef31fa83511897e",
+   "body": "fc538ec7fb79d01c8696b2a0e8c12155f7b982557038e07dd185504fc5d9ff00",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183"
+   ],
+   "disposition": "defect",
+   "evidence": "Ledger version: hashOf decoded every file as UTF-8 (two different images could hash the same), skipped a missing path silently, followed symbolic links and ignored unreadable directories, so a shrinking scope kept its hash. Fixed earlier in this branch (binary-safe, length-prefixed, problems recorded; TOOL_VERSION 4); tests/qa-provenance-scope.test.js.",
+   "nextAction": "No further action; keep the regression tests in the suite.",
+   "status": "fixed",
+   "severity": "medium"
+  },
+  {
+   "key": "361de01af9a360f2c7481066eeff4a1e3406878de5ed9cf7a2adcfb5f0934f9b",
+   "body": "e2e36e53ea59e05a4e1f713f3e3e22d1145fe3d7bd36a8001199878ca8eb9d4a",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => hashOf(QA, SKIP): hash of the QA scope. Read in full; both contexts."
+  },
+  {
+   "key": "f4aea5c9644292a36e90ac19bda32c9eec5d5074d9eafc8b171446e97fc006dd",
+   "body": "1acf31153fad790422aef2c416637ee63a87d88e735a6fbec93c15d719bb71cf",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => hashOf(GAME, SKIP): hash of the game scope. Read in full; both contexts."
+  },
+  {
+   "key": "0c2759fd0447178cd9adf953b5d90a7e515e21fafa1775571a18eafbff110f53",
+   "body": "26156152c0e92de93073bef9558f438fc6bffae362bed6169def7a76f5bf428d",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function git(args) { try { return cp.execFileSync(\"git\", args, { cwd: ROOT, encoding: \"utf8\", stdio: [\"ignore\"…: runs git with an argument array and no shell, stderr ignored; returns \"\" on failure (the caller now treats that as dirty). Read in full; both contexts."
+  },
+  {
+   "key": "c8d9d7c881f927daa8aea4ddfc5e728dd11223d5b5cc82dfd0c71dcad4587aa1",
+   "body": "3e0c457786f1bce104b19c986cd17eeedae2649b9b94a84433bda5c4a52b9b53",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function machine() { const host = crypto.createHash(\"sha1\").update(os.hostname() + \"|\" + os.userInfo().usernam…: host name and user are hashed to 8 hex characters, so no name leaves the machine; CPU, cores, RAM and Node recorded. Read in full; both contexts."
+  },
+  {
+   "key": "23aeaf8b686be26046a3ed1175b111c6d98050192881c75b075e69d484199496",
+   "body": "3767ca3f5a2b3f2cf8c4d5e46e9743bc09a876b39ee74d267fdccb23970c8bbd",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "defect",
+   "evidence": "`git()` answers \"\" when git fails or is missing, and capture() read that as no uncommitted changes: with no source control it returned commit \"unknown\" and dirty 0, i.e. a clean checkout (which lets prepareCareerShard and --require-resume proceed). Reproduced with PATH empty. Fixed: no commit means dirty 1 and gitUnavailable true; the new test fails on the old file.",
+   "nextAction": "Merge with the provenance.js change.",
+   "status": "fixed",
+   "severity": "high"
+  },
+  {
+   "key": "24f2cb4dace6d180f590f8dea12f8915eb78620f6591076fca872419bb0f6f0c",
+   "body": "cea5dc223578fbca579cccc5f579a2cf3692f9c1c8ab29fb9a25badc8ddaf71f",
+   "contextBlobs": [
+    "1efacfeeeba067524eafd838d580c812c839b183",
+    "2aa71ce8bb8810e1b3e7dfab37d42ba34ffbe139"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "function staleness(prov, now) { if (!prov || !prov.gameHash) return { stale: true, why: \"the report carries no…: compares the stored game/QA hashes with the current ones and flags reports older than 24 h. Read in full; both contexts."
+  }
+ ]
+}

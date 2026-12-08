@@ -1,0 +1,457 @@
+{
+ "packet": "claude-qa-0177",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "018",
+ "decisions": [
+  {
+   "key": "fb13a8903e0ba7bf271fc6d98022b2c0e9884760814b85adf9eeea3d86f4c060",
+   "body": "220483af300fdea7becfdcfb196407043e6087b13a7f5b3185c8de5656a7f82e",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function auditImages(page) { return page.evaluate(async () => {… - forces the lazy images that have layout to load (eager), waits for each to decode with one five-second bound for the whole batch (the timers run in parallel), and returns a high finding for every image that cannot decode or has no pixels, with its source; restores the loading attribute on surviving nodes. Images that are hidden or have no box are not judged (documented in the code). Self-tested with a valid lazy image and a corrupt one."
+  },
+  {
+   "key": "f2f7bb9a5f61af361eb45033318fa8c8f53be22a1879bab01b6c4db196af74f8",
+   "body": "ab5f00f6b6f37dd10412fe48e79c8c9bc7db8fd810a94610e3550145737d4ae7",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async () => { const imgs = [...document.images].filter(i => { const r=… - page-side body of auditImages: collects the visible images, forces the unloaded ones to decode and returns the failures."
+  },
+  {
+   "key": "00b41353feaceecd7776ab49978f89d0aa89c0f8dd45a7aefc93e0b355f31d09",
+   "body": "23e271048a83258a9c4190b1bd1c594ddfa243eac9da1a08e8d6464289319e64",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i => { const r=i.getBoundingClientRect(), s=getComputedStyle(i); retur… - an image is judged only when it has a box over 1x1 pixel and is neither display:none nor hidden (inside auditImages)."
+  },
+  {
+   "key": "fec80273cd3c7a2713bf73facbfbdbdb9491443546862758111f71fe43b24783",
+   "body": "5037dd5c584ce7c6f7f7e088aea70bedf4efa496958281b521f588ab310282e4",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "i=>!i.complete||!i.naturalWidth - the images that have not loaded or decoded to pixels (inside auditImages)."
+  },
+  {
+   "key": "cfd095b4a7d06671763ff6509c15f1fa7bdb9a8123e077b9193fb5d6bd05fce7",
+   "body": "afab0003359181b8bcb3523282597eaba566234c06020d7c5438e8f415b9b6ac",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async i=>{ const src=i.getAttribute(\"src\")||\"\", label=i.alt||\"\", loadi… - one image: switch to eager loading, race decode() against the shared five-second timer, require decoded pixels; return a high gui.image finding with the source on failure; always clear the timer and restore the loading attribute on a connected node (inside auditImages)."
+  },
+  {
+   "key": "002310c9dd1f9688371511e865517a5bc5ee864d6ab9bafbb975331255933e76",
+   "body": "e158d45dfb92934baa5801c6e57e3379acd45a427dda234667c1932b079e2fe7",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "()=>reject(Error(\"decode timeout\")) - the five-second decode bound: rejects with 'decode timeout', so a stuck image is a finding, not a hang (inside auditImages)."
+  },
+  {
+   "key": "fe3a47bd0532e74e7366bd1a388616b9984f487d67742ad3c5bd63b9d25d35b0",
+   "body": "dc6b2e77926fee41eab267251c369e247226e044e152dc8c4932c5b05a944536",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(_,reject)=>{timer=setTimeout(()=>reject(Error(\"decode timeout\")),5000… - the five-second decode bound: rejects with 'decode timeout', so a stuck image is a finding, not a hang (inside auditImages)."
+  },
+  {
+   "key": "b5e50e93909973fe2c63d89bb5038e61eb033c11bde01833319ca3a3d9cd669a",
+   "body": "f224d4b8d2a2b1b887f2bec4f03d2afabbb76db336a9d53d06efb0d7c717172d",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function auditSelfTest(browser) { const page = await browser.new… - the diagnostic self-test: a fixture page that must produce exactly the expected faults (an advance control cut off by the window edge, a covered control, a clipped control) and no false alarm on reachable, scrollable-pane or below-the-fold controls; a control beneath an open modal is inert by design while one covered inside the modal is a fault; identical shared SVG ids are low, different definitions medium; the actionability probe agrees with the audit; lazy and corrupt images. A failed expectation throws and stops the audit: a broken instrument never reports a clean game."
+  },
+  {
+   "key": "4e51c115e66c10de91c71941d09e1ed8a2e4fbc432f4d80c4b34699a2287c9ae",
+   "body": "7a4316c2ed0965f3c55d87f9cdb13032e5363c5d36fa529551ff1083d903de09",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => d.text + \" :: \" + d.msg - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "51233036221cc18732c2ed83468d5da3d66cd88b5ede82a3924b053c42601b45",
+   "body": "f79185f14ac6a2aa45f374c3a3e3145d43a269c4192e2d2518d89025be59b7f0",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => d.check === \"gui.unreachable\" - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "4fc3718010e91aa9088474016fdccafdafdc7353ad077ae75a159f2ad6b88382",
+   "body": "24e42d481fb6861b5aaabbc0b9751d0f54579b12c50687b035d0714f61897b67",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "u => u.startsWith(t) && re.test(u) - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "c8121647c3fc1c385dc2fe603f6a453b9bfd90a2ce90fec8f7e53ad67c145de8",
+   "body": "f65eb2801113dc19d83f9198e3c78e0c72c51f76ae78c3ded7d007d62ff0396c",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([t, re]) => !un.some(u => u.startsWith(t) && re.test(u)) - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "30dcee885eb350b12fade596f40986a6872ddf91cd8d3c6d2818f9c0a2d4803d",
+   "body": "2c1a02184264bc4546da9af1c5d545ff7625f9e4bb418c786e023a873e2ec00e",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "u => /^(Reachable control|Reachable after scrolling)/.test(u) - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "02591a0766cf320ff656cb8c85bb37182157278edca67361152d8e0d568396e3",
+   "body": "b26fad2247e48104587e26a4a831f4b3cf0c8de2decdb2acb5b3ccacd18ac0ff",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => m[0] - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "815ea6e4612bc4a8c22ae37da2c3296dedacdf043ff0f368bd5451caabe89c3c",
+   "body": "381a7ff33fb1a67d9f98554a8adcbb028e125ea1d7664327b5f9b94dde41492a",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => d.text - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "5dbbd3f576de618dc0928c2b565b9459e6e4bcc2dd2ef128541923e4d32cbae7",
+   "body": "6e3678910e6a09e4b936d51b80ec65f5d65073ba749404c13e206ed03aadd7fb",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => t.startsWith(\"Under the modal\") - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "0a73e42aed3553a9437975a0816f228164747d7ca8261cbc459702871a70cffb",
+   "body": "eea9451b66d4b0df82ffb81ac398c589712b7502c4e218d352eb4880868aba59",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "t => t.startsWith(\"Inside and covered\") - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "23b9fdcbf803cbde77d490ebd4772c4c1b14968bafbe2c9c5ddb152897deb658",
+   "body": "5891d7eaa8e7d77bc4e610665d0ffac6423c2f6f2158ddef12bf9c5e750fcdc7",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(c, t) => `<svg width=\"20\" height=\"20\"><defs><linearGradient id=\"g1\"><… - builds a small SVG with a shared gradient id and a colour, to test the duplicate-id rule."
+  },
+  {
+   "key": "84d736c197102840154cb047fecb0a5a9e26e3d8e1fb6d6ce198dd4da6bd2a1a",
+   "body": "304ca53844c0cf989f7e9c4af79dafd44354eb6722dcb3d71900f3c36b2657aa",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => d.check === \"gui.duplicate-id\" - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "994857c8ff28eb2f84640534116fe9b1c9c9a61c48bba29fb763f0a1ec69ce32",
+   "body": "d65a27c46c2c430a9be2169628e93735a9e1a2eb1f344321bf2efbd8a9f72922",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => d.sev || d.severity - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "d8d0fe7e94296974a3070c0a1f32f5febe7d88762a8f468bed3a66978aa28c0b",
+   "body": "786e04ca44b2efccf8b5e0df44e14af69f51f8de8f9dc4dde7111fe58f9cc649",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => d.sev === \"medium\" || d.severity === \"medium\" - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "88d1cc8abb069cc7c946958189b825b9eb8c7d9d192b7a42b57e58b746d6d74b",
+   "body": "639a91acbb0d35a2558336ed5245817c84cceabb6c7f10a0bb405e1e82a08fa8",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "d => /DIFFERENT definitions/.test(d.msg || d.text || JSON.stringify(d)… - closure in auditSelfTest: predicate, projection or formatter on one value."
+  },
+  {
+   "key": "0ae27f92f2db340b354d6d308eaffa576495231e5e4b8a425e4daf133b24c4af",
+   "body": "9578935d88eb7e45b50edb9e3aace1fad53e25ced5e732be52723b9787be1c86",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function commandBarSelfTest(browser) { const page=await browser.… - opens the real game at five phone-to-desktop widths and requires the two advance actions to be inside the window, each passing Playwright's trial click (actionability without acting)."
+  },
+  {
+   "key": "2b8f18832bbf322879d08a36e5356c994e080daf002cd95d5fa1bba0a0617e49",
+   "body": "6a9c83ec0b12ce4db64932dcff02fd317442c47f713958c3b4a7bc3d605e89c1",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "c=>{newGame(c);G.intro=0;tab=\"Office\";render()} - closure in commandBarSelfTest: page-side setup through the game's own functions (tab, render, newGame, close, tick); it invents no state."
+  },
+  {
+   "key": "f7e0a701cb11d89183cba700b19411e7b9b092d8b7e230e68eed8158cdd1207d",
+   "body": "37e8fb4edca58ff20320229ceb8795fdcfdf54b9256d31ea174db206f604df8a",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function run({ mode = \"quick\", outDir, quiet, only, width, sd, h… - the graphical audit: fixture self-tests first, then per window size the main menu, the real new-career wizard (first and narrow sizes), every tab (images, the page audit, the top-bar-versus-state audit, three tooltips, keyboard reach), dialogs, real-player flows and the explorer; each finding is recorded once per check, selector and view with a screenshot (60 at most) and a reproduction line; console errors, failed requests and HTTP errors become findings; an exception aborts the run with a finding, never silently. Returns findings, coverage lines and the limits (extended this batch)."
+  },
+  {
+   "key": "32e5f47cb28107b65260df8ace8e91363df6ca6ec4529edebb2f3e1bab78252e",
+   "body": "50282aa0e79a84c1bd02cffd70f49f1fd2c9542a6afbebcbf2374adc07a61b59",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(...a) => { if (!quiet) console.log(\" gui:\", ...a); } - console line unless quiet."
+  },
+  {
+   "key": "95276344c751ec67965c5e6ca5ab1918629bc90d0783141d8bbcee72c7dd3b04",
+   "body": "284db5894649a7e47f954cc42f22625bd8ea4ba6609f43864026cbb9f4e009be",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(s)=>log(`[${Math.round((Date.now()-began)/1000)}s] ${s}`) - elapsed-time log line for each phase."
+  },
+  {
+   "key": "ee96249910659559913d8b046f1e40d0e4486209e520bdf5d32c38e5e3f44229",
+   "body": "24013559275c4252178e05a5822c40350fc5a299cc5617693c530564c5bc04ef",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(tab, w, extra) => `Open index.html at ${w}px wide. Start a career (St… - the reproduction sentence of a finding: window width, the start-of-career shortcut with the seed, the tab and the command that re-runs only that tab and width."
+  },
+  {
+   "key": "08dc5ecfba25d642dae06aa419625c7d045eb0eddc84b230d50f3d8e42c8c9fc",
+   "body": "366b7cc0212cdf30ce252a8532fb2eb57ad8fb61f6af16fa64fd54f49bf2b7fd",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "async function record(page, check, d, ctx) { const GLOBAL = /^gui\\.(no… - records one finding: the key is the check, the selector and (for global checks) the first 30 characters of the text or (otherwise) the tab, so the same fault on many screens is one finding with a count, samples and the other widths; a screenshot with the element outlined for the first 60."
+  },
+  {
+   "key": "2403ac1653526b583e367cbed96298faa31952cf94e4a306110ff48fea2f197d",
+   "body": "d4aff12b0c1838312bf49480004d0b0c2919227828140857e03ffe1ac771f3b4",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "([s]) => { try { const e = document.querySelector(s.includes(\" > \") ?… - outlines the offending element and scrolls it to the centre before its screenshot (page-side, cosmetic, errors swallowed because the screenshot is evidence, not a verdict)."
+  },
+  {
+   "key": "d4b3b9ea570af752349905f5bf81cb284af045709647a880502d59c4b2f56a05",
+   "body": "d7c45694086281b3f969040685b2b65bc38e8a9bdf5083e22351bd49971d9c59",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "() => { } - closure in run: empty handler on a best-effort step: its failure is deliberately not an error (the step is optional, and the real failures of the same flow are recorded elsewhere)."
+  },
+  {
+   "key": "c040388ac116413f7ae2ee0ecb1dce42ef4b2849c410c46f65138b4e3df36965",
+   "body": "939251a7cbb93f8a69efd441a21a3ae5c8e9b4f56d9c9f145eb853a02ba5aba0",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "(check, sev, msg, ctx, sel) => ({ check, d: { sev, msg, sel }, ctx }) - builds a simple finding record (check, severity, message, selector)."
+  },
+  {
+   "key": "b754fb35f4099e29a5067dff8b8600cc781f21f49dad38dda3bb243e0a5214b6",
+   "body": "af3e79f4ca524616a4b4e97fd5aaa037a833083fa4073d579fcbd25aefeaa0e6",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "e => errs.push(\"page error: \" + e.message + \" @ \" + String(e.stack ||… - closure in run: listener that records the page's own errors for the next flush (a page error is high, the rest medium)."
+  },
+  {
+   "key": "4439ebfe7af119f25c269a6530bab37b488a8a945accbb6c83f231e3e2e00c3f",
+   "body": "8f9aace4111410b5fd729d69b8fcf76712000b224e187e12d3de6d8edc58e4bc",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "m => { if (m.type() === \"error\") errs.push(\"console error: \" + m.text(… - closure in run: listener that records the page's own errors for the next flush (a page error is high, the rest medium)."
+  },
+  {
+   "key": "dcf7dbd439eb4be8f5da73ed86821a3a9774a63e9142bcb97ad59b4a70e1cba4",
+   "body": "d30cd72ab388e48751af897df28b85451b88e46d04b2b5a9cc04b78f0751601d",
+   "contextBlobs": [
+    "80d973c17cf9dcca8108086264966291f2f8fd36",
+    "0f3fd77ae7b03fef99c343db3c47f0d244a7e86f",
+    "12f1491bc561acfb2aad9e888b08be803c482520",
+    "51f6a48788bc9fd280bf61a04c1e0b9a736e65e5",
+    "60475b27a0196a2c27791e6d3745ca1fa300b512",
+    "7580912b0dee052160eb72a23531d67d6136eeb6",
+    "b1b00b3e9602c0b79a88170ccba76dc31e534509",
+    "c10ea701dd867d94fa37bad054cf7eda12ed620a",
+    "c17abd5a1ad7777692c411f13d79710e37df89dc"
+   ],
+   "disposition": "reviewed-no-finding",
+   "evidence": "r => { const u = r.url(); if (!/^data:/.test(u)) errs.push(\"request fa… - closure in run: listener that records the page's own errors for the next flush (a page error is high, the rest medium)."
+  }
+ ]
+}

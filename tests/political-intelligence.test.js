@@ -206,7 +206,7 @@ test("the committee gate shown on the desk matches the game's own chair test", (
     const ch=pch();const gate=dfGate(b,ch);const C=cmte(ch,commOf(b)),chair=who(C.chair);
     return {shown:gate.ok,real:!!chairOK(chair,b,0),y:gate.y,tot:gate.tot}})()`);
   assert.equal(x.shown, x.real, "the desk's answer is the engine's answer");
-  assert.ok(x.tot > 0 && x.y >= 0, "the committee count is real");
+  assert.ok(x.tot > 0 && Number.isInteger(x.y) && x.y <= x.tot, "the committee count is real");
 });
 
 test("congress: when the standing titles are all in force, the wider reservoir keeps filing lawful, varied business", () => {
@@ -376,4 +376,11 @@ test("congress: a chair's obstruction record counts when the caucus next picks i
   assert.equal(r.dirtySc, r.cleanSc - 6, "the score falls by exactly the record");
   assert.notEqual(r.L0, 0, "the leader under test is an NPC, so the comparison is about the record");
   assert.notEqual(r.lead, r.L0, "a leader with twenty bottled bills is replaced by the caucus");
+});
+
+test("intel: the campaign price list is a real, finite price (it was NaN, so the money reserve never applied)", () => {
+  const b = mk("OH", "D", 3), c = b.call("intel.costs", I.COSTS()), real = b.call("price", "adAmt({k:'seat',st:G.home},0)");
+  assert.ok(Number.isFinite(real) && real > 0, "the game's own price is a positive number");
+  assert.equal(c.ad, real, "an advertisement for the seat is quoted at what adBuy charges at tier 0");
+  assert.equal(c.field, real, "a field operation at tier 0 is quoted at the same price (fieldBuy uses adAmt)");
 });

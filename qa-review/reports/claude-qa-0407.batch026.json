@@ -1,0 +1,19 @@
+{
+ "packet": "claude-qa-0407",
+ "reviewer": "Claude 2 (claude-qa)",
+ "batch": "026",
+ "decisions": [
+  {
+   "key": "b85b6d6409eca112feb6b957ad007cc6e33026be9e9864f52ea8189eda1788c1",
+   "body": "ebe36f10030e6733b9c4c4062ed48f528ff0ae4cb5716beab4be011184af460a",
+   "contextBlobs": [
+    "cede50f7a848405756a99def7c3032daf2602d1e"
+   ],
+   "disposition": "improvement",
+   "evidence": "m => { console.error(\"publish: \" + m); process.exit(2) } - second occurrence of fail() in the ledger (same function); see the decision for 3b30d51f.",
+   "severity": "low",
+   "status": "fixed",
+   "nextAction": "None: repaired in this branch."
+  }
+ ]
+}

@@ -14,11 +14,17 @@ const fs = require("fs"), path = require("path"), os = require("os"), cp = requi
 const PV = require("./lab/provenance"), H = require("./lab/history");
 const arg = (k, d) => { const a = process.argv.find(x => x === "--" + k || x.startsWith("--" + k + "=")); return a === undefined ? d : a.includes("=") ? a.slice(a.indexOf("=") + 1) : true };
 const dir = path.resolve(arg("dir", "qa-report/quick")), name = String(arg("name", path.basename(dir))).replace(/[^\w.-]/g, "_"), branch = arg("branch", "qa-results"), remote = arg("remote", "origin"), dry = !!arg("dry-run", false), screens = !arg("no-screens", false), allowStale = !!arg("allow-stale", false);
+// a remote URL may carry a token (https://user:token@host/...): git quotes it in its error text, so nothing printed or recorded may contain one
+const { redact } = require("./lab/redact");
 const git = (args, o = {}) => cp.execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...o }).trim();
 let statusFile = path.join(process.cwd(), "qa-report", "publish-status.json");
-const record = s => { try { fs.mkdirSync(path.dirname(statusFile), { recursive: true }); fs.writeFileSync(statusFile, JSON.stringify({ at: new Date().toISOString(), name, branch, remote, ...s }, null, 1)); } catch (e) { } };
-const fail = (code, m, extra) => { console.error("publish: " + m); record({ ok: false, code, error: m, ...(extra || {}) }); process.exit(code); };
+const record = s => { try { fs.mkdirSync(path.dirname(statusFile), { recursive: true }); fs.writeFileSync(statusFile, redact(JSON.stringify({ at: new Date().toISOString(), name, branch, remote, ...s }, null, 1))); } catch (e) { } };
+const fail = (code, m, extra) => { m = redact(m); console.error("publish: " + m); record({ ok: false, code, error: m, ...(extra || {}) }); process.exit(code); };
 
+// The results branch only ever holds QA output (runs/, history/, LATEST.md). A branch that is not named like one (main, a feature branch) would receive those files on top of game source,
+// and a remote or branch that starts with "-" would be read by git as an option. Both are refused before git is run.
+if (!/^qa-results[A-Za-z0-9._\/-]*$/.test(String(branch)) || /\.\.|\/\/|\.lock$|\/$/.test(String(branch))) fail(2, `the results branch must be named qa-results or qa-results/<name> (got "${branch}"); QA output is never pushed to a source branch.`);
+if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(String(remote))) fail(2, `the remote must be a configured remote name (got "${remote}").`);
 if (!fs.existsSync(path.join(dir, "report.json"))) fail(2, `no report in ${dir}. Run a QA pass first (for example: node tools/qa/qa.js quick).`);
 const ALLOWED = /^(REPORT\.md|report\.json|report\.html|screens|screens-.*|[\w.-]+\.(json|md|html|png|txt))$/;
 for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
