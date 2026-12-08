@@ -31,8 +31,8 @@ async function auditView(page, ctx, o = {}) {
   const buf0 = await page.screenshot({ type: "png" }), img0 = PNG.decode(buf0);
   await page.evaluate(COL.hideText); const img1 = PNG.decode(await page.screenshot({ type: "png" })); await page.evaluate(COL.showText);
   // can a person bring a covered control into the clear? (below the fold is not a defect; trapped is)
-  for (const c of facts.controls) if ((c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3) || (c.vis < 0.98 && c.vis > 0.05)) c.reach = await page.evaluate(COL.reach, c.sel);
-  const k = judgeAll(facts, img1, ctx, img0);
+  if (!o.noControls) for (const c of facts.controls) if ((c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3) || (c.vis < 0.98 && c.vis > 0.05)) c.reach = await page.evaluate(COL.reach, c.sel);
+  const k = judgeAll(facts, img1, ctx, img0, o);
   // a real click, as Playwright would perform it: only for controls the hit test doubts, plus a stable sample
   const doubt = facts.controls.filter(c => c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3).slice(0, 12);
   if (!o.noTrial) for (const c of doubt) {
@@ -45,9 +45,11 @@ async function auditView(page, ctx, o = {}) {
   k.findings.push(...trialFindings);
   return { ...k, facts, img0, buf0, ctx };
 }
-function judgeAll(facts, imgHidden, ctx, imgText) {
+function judgeAll(facts, imgHidden, ctx, imgText, o = {}) {
   const t = C.judgeContrast(facts.texts, imgHidden, ctx, imgText), f = [...t.findings];
-  f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
+  // the scrolled-pane pass measures text, clipping, state and headings inside one pane; controls keep being judged by the
+  // whole-page views, whose reach test can tell "below the fold" from "trapped".
+  if (!o.noControls) f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
   f.push(...C.judgeClips(facts.clips, ctx), ...C.judgeStates(facts.groups, ctx), ...C.judgeHeadings(facts.headings, ctx));
   if (facts.overflowX > 2) f.push(C.finding({ scenario: ctx.scenario, state: ctx.state, check: "clip.page-overflow", severity: "medium", selector: "html", measurement: { metric: "horizontal-overflow", value: facts.overflowX, unit: "px" }, threshold: { op: "<=", value: 2 }, standard: "WCAG 2.2 1.4.10 reflow", message: `the page is ${facts.overflowX}px wider than the window`, rect: { x: 0, y: 0, w: facts.viewport[0], h: 40 } }));
   return { findings: f, review: t.review, hidden: t.hidden };
@@ -117,10 +119,55 @@ function perCheck(labels, preds) { const out = {}; for (const l of labels) (out[
 const VIEWS = [{ label: "initial", w: 1440, h: 900 }, { label: "end-of-page", w: 1440, h: 900, end: true }, { label: "zoom200", w: 720, h: 450, zoom: 2 }, { label: "text200", w: 1440, h: 900, text: 2 }];
 // --views=desktop adds the three review resolutions and the two common text scales; the default set above stays the
 // CI baseline, so nothing about the gate changes when this option is absent.
-const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w: 1920, h: 1080 }, { label: "w2560", w: 2560, h: 1440 }, { label: "text125", w: 1440, h: 900, text: 1.25 }, { label: "text150", w: 1440, h: 900, text: 1.5 }];
-const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : VIEWS; };
+const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w: 1920, h: 1080 }, { label: "w2560", w: 2560, h: 1440 }, { label: "text125", w: 1440, h: 900, text: 1.25 }, { label: "text150", w: 1440, h: 900, text: 1.5 }, { label: "panes", w: 1440, h: 900, panes: true }];
+
+/** Scrolled-pane pass. A pane shows only its top at first sight, and collect() deliberately does not measure text parked
+ *  outside a scrollable box (measuring it against the window edge read as a fake clip). So the content further down a pane
+ *  has never been judged. Here each pane a person can scroll is walked to its top, middle and bottom and measured where it
+ *  is actually visible; controls are left to the whole-page views, which own the reach test.
+ *  Returns the findings merged with the pane walk; `panes` lists what was walked, so a view with nothing scrollable is
+ *  visibly empty rather than silently skipped. */
+async function panePass(page, s, v, base, dir) {
+  const list = await page.evaluate(COL.panes, 4), findings = [], review = [];
+  let texts = 0, controls = 0, first = null, scrolls = 0;
+  // the document first: the desktop views only ever judged the first screenful, so everything below it went unmeasured
+  const room = await page.evaluate(COL.pageRoom);
+  if (room > 20) for (const frac of [0.5, 1]) {
+    await page.evaluate(y => scrollTo(0, y), Math.round(room * frac));
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const ctx = { ...base, state: { ...base.state, label: "scrolled", at: frac } };
+    const view = await auditView(page, ctx, { noTrial: true, noControls: true });
+    texts += view.facts.texts.length; controls += view.facts.controls.length; scrolls++;
+    const all = [...view.findings, ...view.review];
+    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
+    findings.push(...view.findings); review.push(...view.review);
+    if (!first) first = view.buf0;
+  }
+  await page.evaluate(() => scrollTo(0, 0));
+  for (const p of list) for (const frac of [0, 0.5, 1]) {
+    scrolls++;
+    if ((await page.evaluate(COL.paneTo, { sel: p.sel, frac })) === null) continue;
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const ctx = { ...base, state: { ...base.state, label: "panes", pane: p.sel, at: frac } };
+    const view = await auditView(page, ctx, { scope: p.sel, noTrial: true, noControls: true });
+    texts += view.facts.texts.length; controls += view.facts.controls.length;
+    const all = [...view.findings, ...view.review];
+    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
+    findings.push(...view.findings); review.push(...view.review);
+    if (!first) first = view.buf0;
+  }
+  await page.evaluate(COL.paneReset);
+  const shotName = `screens/${s.id}-panes.png`;
+  if (first) { fs.mkdirSync(path.join(dir, "screens"), { recursive: true }); fs.writeFileSync(path.join(dir, shotName), first); }
+  return { findings, review, texts, controls, scrolls, pageRoom: room, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
+}
+const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : v === "panes" ? DESKTOP_VIEWS.filter(x => x.panes) : VIEWS; };
 async function game() {
   const { SCENARIOS } = require("./visual/scenarios"), only = (arg("scenarios") || "").split(",").filter(Boolean), list = SCENARIOS.filter(s => !only.length || only.includes(s.id));
+  // a typo in --scenarios used to produce an empty document that still claimed complete coverage
+  if (only.length && !list.length) { console.error(`no scenario matched ${only.join(",")}: known ids are ${SCENARIOS.map(s => s.id).join(",")}`); process.exit(2); }
   const rev = head(), want = arg("revision"); if (want && want !== true && rev !== want) { console.error(`revision mismatch: expected ${want}, checkout is ${rev}`); process.exit(2); }
   const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [], VIEWS = viewsOf();
   const url = "file://" + path.join(GAME, "index.html");
@@ -135,6 +182,12 @@ async function game() {
       if (v.end) await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       const ctx = { scenario: s.id, state: { label: v.label, viewport: [v.w, v.h], scale: v.zoom || v.text || 1, scaleKind: v.zoom ? "zoom" : v.text ? "text" : null } };
+      if (v.panes) {
+        const pv = await panePass(page, s, v, ctx, OUT);
+        findings.push(...pv.findings); review.push(...pv.review);
+        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, panes: pv.panes });
+        await page.close(); continue;
+      }
       const view = await auditView(page, ctx, { critical: s.critical || null }); const extra = v.label === "initial" ? await focusPass(page, view.ctx, 40) : [];
       const all = [...view.findings, ...extra, ...view.review]; const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
       attachEvidence(all, view, OUT, shotName);
