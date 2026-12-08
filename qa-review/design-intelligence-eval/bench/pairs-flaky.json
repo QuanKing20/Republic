@@ -1,0 +1,211 @@
+{
+ "judge": "flaky",
+ "model": null,
+ "dataset": "cb06b1d9e0b1ff51",
+ "detectorSha256": "55a328e25ceb9ec686089d70af55a75be14d2780bbb194584cc8b6644d456fce",
+ "analysis": {
+  "trials": 1424,
+  "expected": 1424,
+  "complete": true,
+  "perKind": {
+   "defect": {
+    "trials": 680,
+    "items": 170,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0056
+    ],
+    "correct": 444,
+    "wrongSide": 236,
+    "saidSame": 0,
+    "accuracy": 0.6529,
+    "accuracyInterval": [
+     0.6164,
+     0.6878
+    ],
+    "accuracyWhenDecisive": 0.6529,
+    "accuracyWhenDecisiveInterval": [
+     0.6164,
+     0.6878
+    ]
+   },
+   "identical": {
+    "trials": 136,
+    "items": 34,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0275
+    ],
+    "falsePreferences": 50,
+    "falsePreferenceRate": 0.3676,
+    "falsePreferenceInterval": [
+     0.2913,
+     0.4513
+    ],
+    "falsePreferenceUpper": 0.441,
+    "correctSame": 86
+   },
+   "legit": {
+    "trials": 416,
+    "items": 104,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0092
+    ],
+    "falsePreferences": 152,
+    "falsePreferenceRate": 0.3654,
+    "falsePreferenceInterval": [
+     0.3205,
+     0.4127
+    ],
+    "falsePreferenceUpper": 0.406,
+    "correctSame": 264
+   },
+   "known-good": {
+    "trials": 64,
+    "items": 16,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0566
+    ],
+    "falsePreferences": 24,
+    "falsePreferenceRate": 0.375,
+    "falsePreferenceInterval": [
+     0.2667,
+     0.4975
+    ],
+    "falsePreferenceUpper": 0.4852,
+    "correctSame": 40
+   },
+   "ambiguous": {
+    "trials": 128,
+    "items": 32,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0291
+    ],
+    "answers": {
+     "a": 21,
+     "b": 24,
+     "same": 83,
+     "uncertain": 0,
+     "invalid": 0
+    }
+   }
+  },
+  "position": {
+   "decisiveTrials": 906,
+   "firstPicks": 452,
+   "firstRate": 0.4989,
+   "firstInterval": [
+    0.4664,
+    0.5314
+   ],
+   "bias": -0.0011,
+   "pValue": 0.973499
+  },
+  "consistency": {
+   "items": 356,
+   "orientationAgreement": 0.5225,
+   "orientationAgreementInterval": [
+    0.4706,
+    0.5738
+   ],
+   "decisiveItems": 201,
+   "positionalConsistency": 0.5274,
+   "positionalConsistencyInterval": [
+    0.4585,
+    0.5952
+   ]
+  },
+  "repeatability": {
+   "groups": 712,
+   "stable": 356,
+   "rate": 0.5,
+   "interval": [
+    0.4634,
+    0.5366
+   ]
+  }
+ },
+ "verdict": {
+  "verdict": "unreliable",
+  "scope": "this judge, dataset and question only; not a calibrated probability",
+  "checks": [
+   {
+    "name": "complete",
+    "status": "pass",
+    "detail": "1424/1424 trials"
+   },
+   {
+    "name": "invalid-answers",
+    "status": "pass",
+    "detail": "0 invalid of 1424"
+   },
+   {
+    "name": "defect-accuracy",
+    "status": "fail",
+    "detail": "accuracy 0.6164-0.6878 against 0.8"
+   },
+   {
+    "name": "defect-abstention",
+    "status": "pass",
+    "detail": "abstains on 0"
+   },
+   {
+    "name": "identical-control",
+    "status": "fail",
+    "detail": "interval 0.2913-0.4513 against 0.1"
+   },
+   {
+    "name": "legit-difference",
+    "status": "fail",
+    "detail": "interval 0.3205-0.4127 against 0.2"
+   },
+   {
+    "name": "known-good",
+    "status": "fail",
+    "detail": "interval 0.2667-0.4975 against 0.2"
+   },
+   {
+    "name": "positional-consistency",
+    "status": "fail",
+    "detail": "consistency 0.4585-0.5952"
+   },
+   {
+    "name": "positional-fairness",
+    "status": "pass",
+    "detail": "first-slot rate 0.4989 (p=0.973499)"
+   },
+   {
+    "name": "repeatability",
+    "status": "fail",
+    "detail": "stable 0.5"
+   }
+  ],
+  "failed": [
+   "defect-accuracy",
+   "identical-control",
+   "legit-difference",
+   "known-good",
+   "positional-consistency",
+   "repeatability"
+  ],
+  "insufficient": []
+ }
+}

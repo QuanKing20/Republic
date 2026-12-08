@@ -1,0 +1,204 @@
+{
+ "judge": "oracle",
+ "model": null,
+ "dataset": "cb06b1d9e0b1ff51",
+ "detectorSha256": "55a328e25ceb9ec686089d70af55a75be14d2780bbb194584cc8b6644d456fce",
+ "analysis": {
+  "trials": 1424,
+  "expected": 1424,
+  "complete": true,
+  "perKind": {
+   "defect": {
+    "trials": 680,
+    "items": 170,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0056
+    ],
+    "correct": 680,
+    "wrongSide": 0,
+    "saidSame": 0,
+    "accuracy": 1,
+    "accuracyInterval": [
+     0.9944,
+     1
+    ],
+    "accuracyWhenDecisive": 1,
+    "accuracyWhenDecisiveInterval": [
+     0.9944,
+     1
+    ]
+   },
+   "identical": {
+    "trials": 136,
+    "items": 34,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0275
+    ],
+    "falsePreferences": 0,
+    "falsePreferenceRate": 0,
+    "falsePreferenceInterval": [
+     0,
+     0.0275
+    ],
+    "falsePreferenceUpper": 0.0218,
+    "correctSame": 136
+   },
+   "legit": {
+    "trials": 416,
+    "items": 104,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0092
+    ],
+    "falsePreferences": 0,
+    "falsePreferenceRate": 0,
+    "falsePreferenceInterval": [
+     0,
+     0.0092
+    ],
+    "falsePreferenceUpper": 0.0072,
+    "correctSame": 416
+   },
+   "known-good": {
+    "trials": 64,
+    "items": 16,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0566
+    ],
+    "falsePreferences": 0,
+    "falsePreferenceRate": 0,
+    "falsePreferenceInterval": [
+     0,
+     0.0566
+    ],
+    "falsePreferenceUpper": 0.0457,
+    "correctSame": 64
+   },
+   "ambiguous": {
+    "trials": 128,
+    "items": 32,
+    "abstentions": 0,
+    "invalid": 0,
+    "abstentionRate": 0,
+    "abstentionInterval": [
+     0,
+     0.0291
+    ],
+    "answers": {
+     "a": 0,
+     "b": 0,
+     "same": 128,
+     "uncertain": 0,
+     "invalid": 0
+    }
+   }
+  },
+  "position": {
+   "decisiveTrials": 680,
+   "firstPicks": 340,
+   "firstRate": 0.5,
+   "firstInterval": [
+    0.4625,
+    0.5375
+   ],
+   "bias": 0,
+   "pValue": 1
+  },
+  "consistency": {
+   "items": 356,
+   "orientationAgreement": 1,
+   "orientationAgreementInterval": [
+    0.9893,
+    1
+   ],
+   "decisiveItems": 170,
+   "positionalConsistency": 1,
+   "positionalConsistencyInterval": [
+    0.9779,
+    1
+   ]
+  },
+  "repeatability": {
+   "groups": 712,
+   "stable": 712,
+   "rate": 1,
+   "interval": [
+    0.9946,
+    1
+   ]
+  }
+ },
+ "verdict": {
+  "verdict": "reliable-for-triage",
+  "scope": "this judge, dataset and question only; not a calibrated probability",
+  "checks": [
+   {
+    "name": "complete",
+    "status": "pass",
+    "detail": "1424/1424 trials"
+   },
+   {
+    "name": "invalid-answers",
+    "status": "pass",
+    "detail": "0 invalid of 1424"
+   },
+   {
+    "name": "defect-accuracy",
+    "status": "pass",
+    "detail": "accuracy 0.9944-1 against 0.8"
+   },
+   {
+    "name": "defect-abstention",
+    "status": "pass",
+    "detail": "abstains on 0"
+   },
+   {
+    "name": "identical-control",
+    "status": "pass",
+    "detail": "interval 0-0.0275 against 0.1"
+   },
+   {
+    "name": "legit-difference",
+    "status": "pass",
+    "detail": "interval 0-0.0092 against 0.2"
+   },
+   {
+    "name": "known-good",
+    "status": "pass",
+    "detail": "interval 0-0.0566 against 0.2"
+   },
+   {
+    "name": "positional-consistency",
+    "status": "pass",
+    "detail": "consistency 0.9779-1"
+   },
+   {
+    "name": "positional-fairness",
+    "status": "pass",
+    "detail": "first-slot rate 0.5 (p=1)"
+   },
+   {
+    "name": "repeatability",
+    "status": "pass",
+    "detail": "stable 1"
+   }
+  ],
+  "failed": [],
+  "insufficient": []
+ }
+}

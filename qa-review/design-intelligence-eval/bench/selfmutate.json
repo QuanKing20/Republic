@@ -1,0 +1,170 @@
+{
+ "mutants": 27,
+ "killed": 27,
+ "survived": 0,
+ "invalid": 0,
+ "results": [
+  {
+   "file": "protocol.js",
+   "id": "orientation-never-reversed",
+   "status": "killed",
+   "detail": "not ok 6 - every item is shown in both orders, shuffled reproducibly, with optional repeats | not ok 7 - a judge sees two images and a question, nothing that names the kind, the item or the answer"
+  },
+  {
+   "file": "protocol.js",
+   "id": "reverse-not-mapped-back",
+   "status": "killed",
+   "detail": "not ok 9 - answers are mapped back to the item whatever the order | not ok 10 - a judge that reads the pixels correctly earns 'reliable-for-triage' with the scope stated"
+  },
+  {
+   "file": "protocol.js",
+   "id": "second-not-mapped-back",
+   "status": "killed",
+   "detail": "not ok 9 - answers are mapped back to the item whatever the order | not ok 10 - a judge that reads the pixels correctly earns 'reliable-for-triage' with the scope stated"
+  },
+  {
+   "file": "protocol.js",
+   "id": "blind-file-names-keep-source",
+   "status": "killed",
+   "detail": "not ok 7 - a judge sees two images and a question, nothing that names the kind, the item or the answer"
+  },
+  {
+   "file": "protocol.js",
+   "id": "repeats-ignored",
+   "status": "killed",
+   "detail": "not ok 6 - every item is shown in both orders, shuffled reproducibly, with optional repeats | not ok 10 - a judge that reads the pixels correctly earns 'reliable-for-triage' with the scope stated"
+  },
+  {
+   "file": "protocol.js",
+   "id": "invalid-answer-accepted",
+   "status": "killed",
+   "detail": "not ok 8 - exceptions and malformed output become invalid trials, never passes"
+  },
+  {
+   "file": "protocol.js",
+   "id": "judge-exception-counts-as-same",
+   "status": "killed",
+   "detail": "not ok 8 - exceptions and malformed output become invalid trials, never passes | not ok 31 - a model that answers in prose is graded invalid by the protocol, not parsed leniently"
+  },
+  {
+   "file": "protocol.js",
+   "id": "bias-hidden",
+   "status": "killed",
+   "detail": "not ok 22 - a forced-choice judge with 100 % defect accuracy fails because identical controls and position fairness expose it"
+  },
+  {
+   "file": "protocol.js",
+   "id": "identical-ceiling-removed",
+   "status": "killed",
+   "detail": "not ok 22 - a forced-choice judge with 100 % defect accuracy fails because identical controls and position fairness expose it"
+  },
+  {
+   "file": "protocol.js",
+   "id": "accuracy-floor-removed",
+   "status": "killed",
+   "detail": "not ok 13 - evaluator rejects the simulated judge 'alwaysSame' | not ok 15 - evaluator rejects the simulated judge 'fluentLiar'"
+  },
+  {
+   "file": "protocol.js",
+   "id": "small-control-sets-pass",
+   "status": "killed",
+   "detail": "not ok 25 - a perfect judge is still not trusted on fewer than ten distinct identical controls, however often each is asked"
+  },
+  {
+   "file": "protocol.js",
+   "id": "abstention-ignored",
+   "status": "killed",
+   "detail": "not ok 24 - a judge that abstains on everything is reported as useless, and one that is repeatable but wrong is not rescued by repeatability"
+  },
+  {
+   "file": "protocol.js",
+   "id": "invalid-answers-tolerated",
+   "status": "killed",
+   "detail": "not ok 8 - exceptions and malformed output become invalid trials, never passes"
+  },
+  {
+   "file": "protocol.js",
+   "id": "consistency-floor-removed",
+   "status": "killed",
+   "detail": "not ok 26 - an accurate but order-sensitive judge does not pass the positional-consistency check"
+  },
+  {
+   "file": "dataset.js",
+   "id": "disjointness-disabled",
+   "status": "killed",
+   "detail": "not ok 34 - held-out data may not share ids, rendered content or near-duplicate text with development data"
+  },
+  {
+   "file": "stats.js",
+   "id": "wilson-interval-too-narrow",
+   "status": "killed",
+   "detail": "not ok 1 - Wilson interval agrees with the interval the design calibration publishes, and refuses impossible counts | not ok 2 - a perfect score on 40 cases still leaves real uncertainty (rule of three)"
+  },
+  {
+   "file": "stats.js",
+   "id": "rule-of-three-wrong",
+   "status": "killed",
+   "detail": "not ok 2 - a perfect score on 40 cases still leaves real uncertainty (rule of three)"
+  },
+  {
+   "file": "stats.js",
+   "id": "binomial-test-one-sided",
+   "status": "killed",
+   "detail": "not ok 3 - exact binomial test, kappa and the seeded generators behave"
+  },
+  {
+   "file": "dataset.js",
+   "id": "burn-ledger-ignored",
+   "status": "killed",
+   "detail": "not ok 35 - a held-out set scores one detector revision; a different revision is refused as burned"
+  },
+  {
+   "file": "dataset.js",
+   "id": "dev-split-admitted",
+   "status": "killed",
+   "detail": "not ok 35 - a held-out set scores one detector revision; a different revision is refused as burned"
+  },
+  {
+   "file": "dataset.js",
+   "id": "near-duplicates-allowed",
+   "status": "killed",
+   "detail": "not ok 34 - held-out data may not share ids, rendered content or near-duplicate text with development data"
+  },
+  {
+   "file": "evidence-gate.js",
+   "id": "revision-not-compared",
+   "status": "killed",
+   "detail": "not ok 40 - evidence gate refuses: report from another revision"
+  },
+  {
+   "file": "evidence-gate.js",
+   "id": "hash-not-compared",
+   "status": "killed",
+   "detail": "not ok 53 - evidence gate refuses: a screenshot altered by one byte | not ok 59 - evidence gate refuses: an evidence file replaced"
+  },
+  {
+   "file": "evidence-gate.js",
+   "id": "incomplete-coverage-accepted",
+   "status": "killed",
+   "detail": "not ok 42 - evidence gate refuses: coverage flagged incomplete"
+  },
+  {
+   "file": "evidence-gate.js",
+   "id": "stale-evidence-accepted",
+   "status": "killed",
+   "detail": "not ok 48 - evidence gate refuses: run is older than the window | not ok 73 - the freshness window is enforced against the supplied clock"
+  },
+  {
+   "file": "evidence-gate.js",
+   "id": "package-hash-not-compared",
+   "status": "killed",
+   "detail": "not ok 62 - evidence gate refuses: a packaged file edited"
+  },
+  {
+   "file": "evidence-gate.js",
+   "id": "png-not-validated",
+   "status": "killed",
+   "detail": "not ok 36 - a complete, fresh, consistent evidence directory passes | not ok 54 - evidence gate refuses: a screenshot truncated AND its hash rewritten"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "trials": 1350,
+ "defects": {
+  "contrast": {
+   "applied": 90,
+   "valid": 90,
+   "invalid": 0,
+   "detected": 86,
+   "familyOnly": 86,
+   "misplaced": 0,
+   "recall": 0.9556,
+   "recallInterval": [
+    0.8912,
+    0.9826
+   ],
+   "bySelector": 86,
+   "byBox": 86,
+   "collateralScreens": 0
+  },
+  "clip": {
+   "applied": 90,
+   "valid": 90,
+   "invalid": 0,
+   "detected": 85,
+   "familyOnly": 85,
+   "misplaced": 0,
+   "recall": 0.9444,
+   "recallInterval": [
+    0.8765,
+    0.976
+   ],
+   "bySelector": 85,
+   "byBox": 85,
+   "collateralScreens": 0
+  },
+  "tiny": {
+   "applied": 90,
+   "valid": 90,
+   "invalid": 0,
+   "detected": 0,
+   "familyOnly": 0,
+   "misplaced": 0,
+   "recall": 0,
+   "recallInterval": [
+    0,
+    0.0409
+   ],
+   "bySelector": 0,
+   "byBox": 0,
+   "collateralScreens": 3
+  },
+  "overflow": {
+   "applied": 90,
+   "valid": 0,
+   "invalid": 90,
+   "detected": 0,
+   "familyOnly": 0,
+   "misplaced": 0,
+   "recall": null,
+   "recallInterval": null,
+   "bySelector": 0,
+   "byBox": 0,
+   "collateralScreens": 0
+  },
+  "duplicateHeading": {
+   "applied": 90,
+   "valid": 90,
+   "invalid": 0,
+   "detected": 88,
+   "familyOnly": 88,
+   "misplaced": 0,
+   "recall": 0.9778,
+   "recallInterval": [
+    0.9226,
+    0.9939
+   ],
+   "bySelector": 88,
+   "byBox": 88,
+   "collateralScreens": 1
+  },
+  "emptySection": {
+   "applied": 90,
+   "valid": 22,
+   "invalid": 68,
+   "detected": 22,
+   "familyOnly": 22,
+   "misplaced": 0,
+   "recall": 1,
+   "recallInterval": [
+    0.8513,
+    1
+   ],
+   "bySelector": 22,
+   "byBox": 22,
+   "collateralScreens": 1
+  },
+  "occlude": {
+   "applied": 90,
+   "valid": 90,
+   "invalid": 0,
+   "detected": 87,
+   "familyOnly": 87,
+   "misplaced": 0,
+   "recall": 0.9667,
+   "recallInterval": [
+    0.9065,
+    0.9886
+   ],
+   "bySelector": 87,
+   "byBox": 87,
+   "collateralScreens": 0
+  },
+  "smallTarget": {
+   "applied": 90,
+   "valid": 90,
+   "invalid": 0,
+   "detected": 89,
+   "familyOnly": 89,
+   "misplaced": 0,
+   "recall": 0.9889,
+   "recallInterval": [
+    0.9397,
+    0.998
+   ],
+   "bySelector": 89,
+   "byBox": 89,
+   "collateralScreens": 87
+  }
+ },
+ "legit": {
+  "typeScale": {
+   "applied": 90,
+   "valid": 90,
+   "flagged": 0,
+   "falsePositiveRate": 0,
+   "interval": [
+    0,
+    0.0409
+   ],
+   "upper": 0.0327
+  },
+  "spacing": {
+   "applied": 90,
+   "valid": 90,
+   "flagged": 0,
+   "falsePositiveRate": 0,
+   "interval": [
+    0,
+    0.0409
+   ],
+   "upper": 0.0327
+  },
+  "ink": {
+   "applied": 90,
+   "valid": 90,
+   "flagged": 0,
+   "falsePositiveRate": 0,
+   "interval": [
+    0,
+    0.0409
+   ],
+   "upper": 0.0327
+  },
+  "weight": {
+   "applied": 90,
+   "valid": 90,
+   "flagged": 0,
+   "falsePositiveRate": 0,
+   "interval": [
+    0,
+    0.0409
+   ],
+   "upper": 0.0327
+  },
+  "tint": {
+   "applied": 90,
+   "valid": 22,
+   "flagged": 0,
+   "falsePositiveRate": 0,
+   "interval": [
+    0,
+    0.1487
+   ],
+   "upper": 0.1273
+  },
+  "reorder": {
+   "applied": 90,
+   "valid": 16,
+   "flagged": 1,
+   "falsePositiveRate": 0.0625,
+   "interval": [
+    0.0111,
+    0.2833
+   ],
+   "upper": 0.264
+  },
+  "noop": {
+   "applied": 90,
+   "valid": 90,
+   "flagged": 0,
+   "falsePositiveRate": 0,
+   "interval": [
+    0,
+    0.0409
+   ],
+   "upper": 0.0327
+  }
+ },
+ "totalDefects": {
+  "valid": 562,
+  "detected": 457,
+  "recall": 0.8132,
+  "interval": [
+   0.7789,
+   0.8432
+  ]
+ },
+ "totalLegit": {
+  "valid": 488,
+  "flagged": 1,
+  "rate": 0.002,
+  "interval": [
+   0.0004,
+   0.0115
+  ],
+  "upper": 0.0097
+ }
+}

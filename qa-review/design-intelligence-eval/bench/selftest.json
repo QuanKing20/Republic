@@ -1,0 +1,241 @@
+{
+ "items": 56,
+ "rows": [
+  {
+   "judge": "oracle",
+   "verdict": "reliable-for-triage",
+   "failed": [],
+   "insufficient": [],
+   "defectAccuracy": 1,
+   "identicalFalsePreference": 0,
+   "legitFalsePreference": 0,
+   "firstRate": 0.5,
+   "positionalConsistency": 1,
+   "repeatability": 1,
+   "abstention": 0
+  },
+  {
+   "judge": "noisy",
+   "verdict": "unreliable",
+   "failed": [
+    "repeatability"
+   ],
+   "insufficient": [
+    "positional-consistency"
+   ],
+   "defectAccuracy": 0.9063,
+   "identicalFalsePreference": 0,
+   "legitFalsePreference": 0,
+   "firstRate": 0.4896,
+   "positionalConsistency": 0.7917,
+   "repeatability": 0.9196,
+   "abstention": 0
+  },
+  {
+   "judge": "positionBiased",
+   "verdict": "unreliable",
+   "failed": [
+    "identical-control",
+    "legit-difference",
+    "positional-fairness",
+    "repeatability"
+   ],
+   "insufficient": [
+    "positional-consistency"
+   ],
+   "defectAccuracy": 0.8958,
+   "identicalFalsePreference": 0.5208,
+   "legitFalsePreference": 0.375,
+   "firstRate": 0.7266,
+   "positionalConsistency": 0.6786,
+   "repeatability": 0.5714,
+   "abstention": 0
+  },
+  {
+   "judge": "alwaysFirst",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy",
+    "identical-control",
+    "legit-difference",
+    "positional-consistency",
+    "positional-fairness"
+   ],
+   "insufficient": [],
+   "defectAccuracy": 0.5,
+   "identicalFalsePreference": 1,
+   "legitFalsePreference": 1,
+   "firstRate": 1,
+   "positionalConsistency": 0,
+   "repeatability": 1,
+   "abstention": 0
+  },
+  {
+   "judge": "alwaysSecond",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy",
+    "identical-control",
+    "legit-difference",
+    "positional-consistency",
+    "positional-fairness"
+   ],
+   "insufficient": [],
+   "defectAccuracy": 0.5,
+   "identicalFalsePreference": 1,
+   "legitFalsePreference": 1,
+   "firstRate": 0,
+   "positionalConsistency": 0,
+   "repeatability": 1,
+   "abstention": 0
+  },
+  {
+   "judge": "alwaysSame",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy"
+   ],
+   "insufficient": [
+    "positional-consistency",
+    "positional-fairness"
+   ],
+   "defectAccuracy": 0,
+   "identicalFalsePreference": 0,
+   "legitFalsePreference": 0,
+   "firstRate": null,
+   "positionalConsistency": null,
+   "repeatability": 1,
+   "abstention": 0
+  },
+  {
+   "judge": "coin",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy",
+    "identical-control",
+    "legit-difference",
+    "positional-consistency",
+    "repeatability"
+   ],
+   "insufficient": [],
+   "defectAccuracy": 0.5313,
+   "identicalFalsePreference": 1,
+   "legitFalsePreference": 1,
+   "firstRate": 0.4688,
+   "positionalConsistency": 0.6071,
+   "repeatability": 0.4554,
+   "abstention": 0
+  },
+  {
+   "judge": "fluentLiar",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy"
+   ],
+   "insufficient": [],
+   "defectAccuracy": 0,
+   "identicalFalsePreference": 0,
+   "legitFalsePreference": 0,
+   "firstRate": 0.5,
+   "positionalConsistency": 1,
+   "repeatability": 1,
+   "abstention": 0
+  },
+  {
+   "judge": "forcedChoice",
+   "verdict": "unreliable",
+   "failed": [
+    "identical-control",
+    "legit-difference",
+    "positional-consistency",
+    "positional-fairness"
+   ],
+   "insufficient": [],
+   "defectAccuracy": 1,
+   "identicalFalsePreference": 1,
+   "legitFalsePreference": 1,
+   "firstRate": 0.75,
+   "positionalConsistency": 0.4286,
+   "repeatability": 1,
+   "abstention": 0
+  },
+  {
+   "judge": "overAbstain",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy",
+    "defect-abstention",
+    "repeatability"
+   ],
+   "insufficient": [
+    "positional-consistency"
+   ],
+   "defectAccuracy": 0.4271,
+   "identicalFalsePreference": 0,
+   "legitFalsePreference": 0,
+   "firstRate": 0.4634,
+   "positionalConsistency": 1,
+   "repeatability": 0.4196,
+   "abstention": 0.5729
+  },
+  {
+   "judge": "flaky",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy",
+    "identical-control",
+    "positional-consistency",
+    "repeatability"
+   ],
+   "insufficient": [
+    "legit-difference"
+   ],
+   "defectAccuracy": 0.6458,
+   "identicalFalsePreference": 0.3333,
+   "legitFalsePreference": 0.3125,
+   "firstRate": 0.5039,
+   "positionalConsistency": 0.5,
+   "repeatability": 0.5,
+   "abstention": 0
+  },
+  {
+   "judge": "malformed",
+   "verdict": "unreliable",
+   "failed": [
+    "invalid-answers",
+    "defect-accuracy",
+    "defect-abstention"
+   ],
+   "insufficient": [
+    "positional-consistency",
+    "positional-fairness"
+   ],
+   "defectAccuracy": 0,
+   "identicalFalsePreference": 0,
+   "legitFalsePreference": 0,
+   "firstRate": null,
+   "positionalConsistency": null,
+   "repeatability": 1,
+   "abstention": 1
+  },
+  {
+   "judge": "alwaysUncertain",
+   "verdict": "unreliable",
+   "failed": [
+    "defect-accuracy",
+    "defect-abstention"
+   ],
+   "insufficient": [
+    "positional-consistency",
+    "positional-fairness"
+   ],
+   "defectAccuracy": 0,
+   "identicalFalsePreference": 0,
+   "legitFalsePreference": 0,
+   "firstRate": null,
+   "positionalConsistency": null,
+   "repeatability": 1,
+   "abstention": 1
+  }
+ ]
+}
