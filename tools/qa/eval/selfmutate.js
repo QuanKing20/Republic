@@ -33,6 +33,8 @@ const M = [
   ["evidence-gate.js", "package-hash-not-compared", `if (r.runtimeSha256 !== d.package.r`, `if (false && r.runtimeSha256 !== d.package.r`],
   ["evidence-gate.js", "png-not-validated", `try { const info = pngInfo(buf);`, `try { const info = { w: 1440, h: 900 };`],
 ];
+// crash safety: the original of a file being mutated is kept beside it; a killed run is repaired the next time this starts
+for (const f of fs.readdirSync(DIR).filter(f => f.endsWith(".selfmutate-orig"))) { fs.copyFileSync(path.join(DIR, f), path.join(DIR, f.replace(".selfmutate-orig", ""))); fs.unlinkSync(path.join(DIR, f)); console.error("repaired " + f.replace(".selfmutate-orig", "") + " from an interrupted run"); }
 const only = (process.argv.find(a => a.startsWith("--only=")) || "").slice(7);
 const run = () => { const r = cp.spawnSync(process.execPath, ["--test", path.join(TESTS, "qa-eval.test.js")], { encoding: "utf8", timeout: 180000 }); return { failed: r.status !== 0, tail: (r.stdout || "").split("\n").filter(l => /^# (pass|fail)|^not ok/.test(l)).slice(0, 4) }; };
 const results = [];
@@ -41,8 +43,8 @@ for (const [file, id, from, to] of M) {
   if (only && id !== only) continue;
   const p = path.join(DIR, file), src = fs.readFileSync(p, "utf8"), n = src.split(from).length - 1;
   if (n !== 1) { results.push({ file, id, status: "MUTANT-INVALID", detail: from.slice(0, 50) + " occurs " + n + " times" }); continue; }
-  try { fs.writeFileSync(p, src.replace(from, () => to)); const r = run(); results.push({ file, id, status: r.failed ? "killed" : "SURVIVED", detail: r.tail.filter(l => l.startsWith("not ok")).slice(0, 2).join(" | ") }); }
-  finally { fs.writeFileSync(p, src); }
+  try { fs.writeFileSync(p + ".selfmutate-orig", src); fs.writeFileSync(p, src.replace(from, () => to)); const r = run(); results.push({ file, id, status: r.failed ? "killed" : "SURVIVED", detail: r.tail.filter(l => l.startsWith("not ok")).slice(0, 2).join(" | ") }); }
+  finally { fs.writeFileSync(p, src); fs.rmSync(p + ".selfmutate-orig", { force: true }); }
 }
 const bad = results.filter(r => r.status !== "killed");
 console.log(JSON.stringify({ mutants: results.length, killed: results.length - bad.length, survived: bad.filter(r => r.status === "SURVIVED").length, invalid: bad.filter(r => r.status === "MUTANT-INVALID").length, results }, null, 1));
