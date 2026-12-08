@@ -252,6 +252,7 @@ async function game() {
   const requested = design ? design.scenarios() : require("./visual/scenarios").SCENARIOS;
   const only = (arg("scenarios") || "").split(",").filter(Boolean);
   const list = requested.filter(s => !only.length || only.includes(s.id));
+  if (only.length && !list.length) { console.error(`no scenario matched ${only.join(",")}: known ids are ${requested.map(s => s.id).join(",")}`); process.exit(2); }
   const unknown = only.filter(id => !requested.some(s => s.id === id));
   if (unknown.length) throw Error("Unknown scenarios: " + unknown.join(", "));
   const rev = head(), want = arg("revision");
