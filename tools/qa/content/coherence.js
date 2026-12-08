@@ -243,4 +243,26 @@ function stateContainment(a, b) {
   return { shared: same, of: A.size, share: +(same / A.size).toFixed(3) };
 }
 
-module.exports = { RULES, EMPTY_RULE, careerOf, checkScreen, findingKey, screenMetrics, duplicateSentences, repeatAcrossRecords, stateContainment, rank, norm, clip, isLabel, MIN_SCREEN, MIN_DUP };
+/**
+ * Inline fragments (small, span, b, em, time, label) carried most of the numbers, captions and
+ * labels the prose rules never read. They are short and frequently assembled from values, so they
+ * are where an unread value or a stray entity actually reaches the player.
+ */
+const LEFTOVER = /\b(undefined|NaN|Infinity|\[object Object\])\b|\{\{|\$\{|%[sd]\b|&(?:amp|lt|gt|quot|nbsp);/;
+function inlineHygiene(items, sc) {
+  const s = sc || {}, out = [];
+  for (const it of items || []) {
+    const t = norm(it.text);
+    const m = t && t.match(LEFTOVER);
+    if (!m) continue;
+    out.push({
+      check: "inline.leftover", severity: "medium", screen: s.screen, state: s.state,
+      text: clip(t, 90) + " <" + it.tag + (it.cls ? " " + it.cls : "") + ">",
+      why: "A value that was never read into words, or markup that was never decoded, reaches the player as content: \u201c" + m[0] + "\u201d.",
+      expect: "A missing value needs a sentence, not a placeholder; entities are decoded by the browser, so seeing one means it was escaped twice.",
+      control: "none", facts: { off: (s.facts || {}).off, cit: (s.facts || {}).cit || 0, held: !!((s.facts || {}).held) },
+    });
+  }
+  return out;
+}
+module.exports = { RULES, EMPTY_RULE, careerOf, checkScreen, findingKey, screenMetrics, duplicateSentences, repeatAcrossRecords, stateContainment, inlineHygiene, LEFTOVER, rank, norm, clip, isLabel, MIN_SCREEN, MIN_DUP };

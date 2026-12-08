@@ -413,7 +413,7 @@ function officeStandingH(ap,w){
  const nid=pwNid();
  return`<section class="c office-standing"><h3>Political standing</h3>
   <div class="office-standing-grid">
-   <div><small>Name recognition</small><b>${Math.round(nid)}%</b><span class="office-meter" aria-hidden="true"><i style="width:${cl(nid,0,100)}%"></i></span></div>
+   <div><small>Name recognition</small><b>${Math.round(nid)}%</b><span class="office-meter" aria-hidden="true"><i style="width:${cl(nid,0,100)}%"></i></span><span class="m">${(()=>{const ch=pwChange("nid");return ch?`${ch.d>0?"+":""}${ch.d} points since ${qlab(ch.from)}`:`among ${pwUniverse()}`})()}</span></div>
    <div><small>Your word</small><b>${G.rep.k+G.rep.b?Math.round(w*100)+"%":"—"}</b><span>${G.rep.k+G.rep.b?`${G.rep.k} kept · ${G.rep.b} broken`:"no promises made yet"}</span></div>
    <div><small>Track record</small><b>${sg(G.trk||0)}</b><span>${(G.trk||0)>1?"seen as effective":(G.trk||0)<-1?"failures noticed":"not yet established"}</span></div>
   </div>

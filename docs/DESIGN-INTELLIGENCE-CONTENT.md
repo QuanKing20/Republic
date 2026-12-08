@@ -199,8 +199,53 @@ be re-read without re-running the browser.
 1. **D1/D2** — build the held-out corpus (injected defects and good controls, stratified) and a blind
    pairwise harness with order reversal; report precision/recall with intervals. Until then no accuracy
    claim is made anywhere.
-2. **D12** — widen the content extractor to inline text, and calibrate against the noise it creates.
+2. ~~**D12** — widen the content extractor to inline text, and calibrate against the noise it creates.~~ Done (section 11).
 3. **D5** — measure design-token drift per semantic role across all screens.
-4. **D7** — extend repetition measurement over a career, not one screen.
+4. **D7** — extend repetition measurement over a career, not one screen (still one screen at a time).
 5. **D8** — publish an inventory of reachable states and the tested/deferred denominators.
 6. **D6** — hand the containment matrix to the rubric lane for which screens *must* differ.
+
+## 10. Desktop design sweep: triage of 68 findings and 49 review items (2026-12-08)
+
+Reproduced exactly on `3f910725` (259 views = 37 scenarios × 7 design states, four parallel batches):
+68 findings, 49 review items, 0 page errors. Each class was re-measured independently rather
+than taken from the report.
+
+| Class | n | Verdict | Evidence |
+|---|---|---|---|
+| `contrast.comfort` | 40 | advisory, no action | every one is between the 4.5:1 floor and the 7:1 comfort line; families: `.office-head` lines ×5, press mast, energy table headers, menu eyebrows |
+| `focus.obscured` | 23 | detector false positive | the focus ring is plainly visible (screenshot of a focused state); the probe puts the bbox centre outside non-convex shapes — Florida's centre lands on `rect.atlas-water`, not on the path |
+| `target.small` | 3 | 2 advisory, 1 real | two are 9 px meter ticks (decorative); `.office-path-steps > summary` measures 19.5 px, under the 24 px pointer target |
+| `contrast.text` | 1 | real, fixed upstream by #172 | `span.nb` badge "8" at 1.07:1 (`#1b1608` on `#0c0e12`), 720×450 — the badge #172 also reports and corrects |
+| `clip.text` | 1 | detector false positive | `#stp > h2` sits 38.5 px above the visible area of a wizard pane scrolled to a later step; scrolling back shows it |
+| `contrast.unresolved` (review) | 49 | one class reproduced | the "Load" button is *disabled*: computed `filter: grayscale(0.5)` from `button:disabled`. WCAG 1.4.3 exempts inactive components; the detector queues review instead of exempting |
+
+Corrections proposed to #171 (not applied here, that lane owns the visual audit): the focus probe
+should sample points inside the shape and accept a hit on the element or a descendant, not a single
+bbox centre; `clip.text` should not count text scrolled out of a scrollable pane; disabled controls
+should be exempted, and counted, rather than reviewed.
+
+**Defect found outside the sweep.** `tools/package.js` on Windows ran `tar.exe -a -cf Republic.zip`,
+which writes a *tar* archive with a .zip name: `Expand-Archive`, Explorer's zip handler and
+`tools/qa/package-acceptance.js` all reject it ("no end-of-central-directory record"), so the design
+sweep could not start from a fresh build. Fixed here: `tools/zip-write.js` writes the archive itself
+(deflate where it helps, store where it does not, UTF-8 names, no zip64), `package.js` reads its own
+archive back and fails loudly if it is not a ZIP of the build, and `tests/package-zip.test.js` checks
+the signature, the inventory and the refusal of unsafe names on every platform.
+
+## 11. Inline coverage (D12) and PT-004 depth
+
+The extractor now reads inline fragments too — `small, span, b, strong, em, time, label, abbr`
+leaves, 3,804 of them across the 90 screens, which is where the numbers, captions and labels the
+prose rules never saw actually live. `inline.leftover` flags a value that was never read into words
+(`undefined`, `NaN`, `Infinity`, `[object Object]`), template syntax (`{{`, `${`, `%s`) and a
+double-escaped entity (`&amp;`). It reports 0 findings against the current game; that is calibration,
+not a pass, and the rule is exercised by a labelled fixture so it cannot be dead weight.
+
+PT-004 was more than a label. `pwUniverse()` (polling.js) names the electorate every recognition or
+approval figure describes — the district, the state or the country — and `pwChange(field)` reports the
+measured change over the last four quarters **of the same race**, so a rise is attributed to a period
+instead of asserted. The dossier ribbon, the Press poll line, the Elections record and the standing
+panel now read: "Name recognition: 9.0% of voters in Maple Heights (+4 points since Q3 2027). No job
+approval is measured while out of office." The ribbon's tooltip adds "Measured among voters in Maple
+Heights". No figure is averaged across races, and no change is shown without two comparable records.
