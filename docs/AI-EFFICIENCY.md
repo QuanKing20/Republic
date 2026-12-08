@@ -115,6 +115,8 @@ The checkout pins are [startup pilot](https://github.com/QuanKing20/Republic/com
 
 Lexical and symbol lookup are the default. Use the verified existing embedding cache via `semantic` only after a holdout demonstrates a useful recall gain on your scoped corpus. Changes to embedding model, corpus or query policy invalidate matching cached entries in the existing adapter. [Claude code intelligence](https://code.claude.com/docs/en/plugins/code-intelligence) · [ComfyUI queue and history API](https://docs.comfy.org/development/comfyui-server/comms_routes) · [Republic Kaggle pilot](https://github.com/QuanKing20/Republic/pull/120) · [Kaggle CLI](https://github.com/Kaggle/kaggle-api)
 
+On the Windows code-inclusive eight-question holdout (2,017 committed passages), lexical retrieval hit 3/8 at rank six (MRR 0.192). The full-corpus EmbeddingGemma run returned HTTP 400, and the larger installed EmbeddingGemma variant returned HTTP 413. Neither produced a complete ranking. The scoped command keeps lexical retrieval as its default and returns it with an explicit error if an optional semantic supplement cannot run. The tiny three-for-three retrieval probe below does not establish a full-repository gain.
+
 ## Repeatable Ollama comparison
 
 Use an idle GPU and the existing model tags. The script queries `/api/tags`, uses loopback only, and exits early if an Ollama model is loaded. It never pulls a model. Run one benchmark at a time. A 4,096-token context and fixed seed are used for short structured fixtures. Reasoning settings for production remain workload-specific.

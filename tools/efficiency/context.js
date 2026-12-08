@@ -45,8 +45,15 @@ function brief([lane,scope,coord,knowledge,db,mode]) {
       if (!fs.statSync(db).isFile()) throw Error("Expected an indexed database");
       const args = [path.join(repo,"tools/qa/republic-knowledge.py"),"--repo",path.resolve(__dirname,"../.."),"--db",path.resolve(db),
         "brief",spec.topic,"--limit","4","--max-chars","3500"];
-      if (mode==="semantic") args.push("--supplement","--model","embeddinggemma:latest");
-      output.knowledge = {revision:KNOWLEDGE,mode:mode ?? "lexical",brief:cappedExec("python",args,{cwd:repo,env})};
+      const query = extra => cappedExec("python",[...args,...extra],{cwd:repo,env});
+      if (mode==="semantic") {
+        try {
+          output.knowledge = {revision:KNOWLEDGE,mode,brief:query(["--supplement","--model","embeddinggemma:latest"])};
+        } catch {
+          output.knowledgeStatus = "semantic supplement failed or Ollama is occupied; lexical results follow";
+        }
+      }
+      output.knowledge ??= {revision:KNOWLEDGE,mode:"lexical",brief:query([])};
     } catch { output.knowledgeStatus = "unavailable; use the scoped repository files above"; }
   }
   console.log(JSON.stringify(output,null,2));
