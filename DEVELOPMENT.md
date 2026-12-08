@@ -17,6 +17,7 @@ Second pass on the desktop visual lane, on top of PR #147 rather than beside it.
 - **Root causes fixed.** Party-badge fills (`#35629f`/`#a8403a` -> `#2f5891`/`#963630`, 24 readings); the 2026 clarity rule
   that painted candidacy cards with a neutral `#39434e` plate (5.19:1) now scopes itself away from `.cdc`; the muted
   secondary ink ramp; the hero scrim under scene art; the Yea/Nay inks in voting records; the "You" link's missing 0.2 px.
+- **Collector rule after reconciliation.** #149 was written against the older `parked` rule (text not fully inside a scroll pane is neither clipped nor sampled). #148 had already replaced it: contrast is sampled only on lines fully inside the scroll pane, while clipping is still checked on every intersecting line. This tree keeps #148's rule (the stricter one: nothing that was clipped is lost) and #149's pane walk on top of it; the source test was retargeted accordingly and the browser calibration (`visual-audit.js --calibrate`, including its four scroll controls) passes.
 - **Scanner: not part of this reconciliation.** Commit `6c55c61d` (a blanket history exception for the `2e781a1342` coordination fixture)
   is deliberately not imported: the integrated candidate (#145) already carries the stricter exception pinned to the exact added line
   (`lineSha256`) with the verified-fixture report, and `tools/qa/data/secret-scan-allow.json` and `tools/qa/secret-scan.js` are unchanged here.

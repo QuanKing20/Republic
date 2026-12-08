@@ -121,12 +121,15 @@ test("the \"You\" name link reaches the 24 px target size", () => {
   assert.match(ui4, /\.shell \.view span\.pf button\.lnk\{padding:3px 2px;min-width:24px\}/);
 });
 
-test("the collector does not measure text parked outside a scroll pane", () => {
-  // A single rule, tested at the collector: text not fully inside a scrollable ancestor is neither clipped text nor a
-  // contrast sample; genuine clipping by a non-scrollable fixed box is still reported.
+test("the collector samples contrast only on lines fully inside the scroll pane, and still checks clipping of every intersecting line", () => {
+  // One rule (the reconciled one, #148): a line partly under the pane edge is never a contrast sample (its background would be the
+  // edge or border), but it stays in the clip check; genuine clipping by a non-scrollable fixed box is still reported. The browser
+  // controls for this are `visual-audit.js --calibrate` (scrollChecks: visible line measured, edge does not clip, nested permanent
+  // clip detected, lower text measured after scrolling).
   const collect = fs.readFileSync(path.join(root, "tools/qa/visual/collect.js"), "utf8");
-  assert.match(collect, /let parked = false;/);
-  assert.match(collect, /if \(!\/\(auto\|scroll\)\/\.test\(as\.overflowY\) \|\| a\.scrollHeight <= a\.clientHeight \+ 1\) continue;/);
-  assert.match(collect, /if \(er\.top < ar\.top \+ 1 \|\| er\.bottom > ar\.bottom - 1\) \{ parked = true; break; \}/);
-  assert.match(collect, /if \(parked\) continue;/);
+  assert.match(collect, /inside: r\.top >= top && r\.bottom <= bottom/);
+  assert.match(collect, /clipTexts\.push\(\{ el, sel, text \}\)/);
+  assert.match(collect, /const on = intersecting\.filter\(r => r\.inside\)/);
+  assert.match(collect, /for \(const t of clipTexts\)/);
+  assert.ok(!/let parked = false;/.test(collect), "the older skip-everything-parked rule is gone, not kept beside the new one");
 });
