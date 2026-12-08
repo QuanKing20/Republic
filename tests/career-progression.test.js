@@ -48,8 +48,8 @@ test("the age term is a public term of the general election and moves the result
 // ---------- institutional leadership
 const withRole = (role) => {
   const g = newGame("OH", "D", 77); g.run("render=function(){}");
-  g.run(`(()=>{G.off=0;const pl=pch();G.cap=9;if(${JSON.stringify(role)}=="chair"){const c=G.cm[pl][0];c.chair=0;if(!c.mem.includes(0))c.mem.push(0)}
-    if(${JSON.stringify(role)}=="leader"){G.ld[pl].lead=0}})()`);
+  g.run(`(()=>{G.off=0;const pl=pch();G.cap=9;if(__qaData=="chair"){const c=G.cm[pl][0];c.chair=0;if(!c.mem.includes(0))c.mem.push(0)}
+    if(__qaData=="leader"){G.ld[pl].lead=0}})()`,role);
   return g;
 };
 test("a committee chair and a chamber leader hold institutional standing, a backbencher does not", () => {
