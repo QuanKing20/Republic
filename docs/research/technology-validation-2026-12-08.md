@@ -61,10 +61,11 @@ Group by catalog identity before tuning. The deterministic dataset uses 12 calib
 | ImageHash pHash | 72 | 1 | 24 | 1 | 98.6% | 75% | 9.87 s | 420 MiB |
 | OpenCV ORB | 96 | 0 | 0 | 0 | 100% | 100% | 6.13 s | 556 MiB |
 | DINOv2 CPU | 92 | 4 | 0 | 30 | 95.8% | 95.8% | 125.14 s | 916 MiB |
+| DINOv2 CUDA | 92 | 4 | 0 | 30 | 95.8% | 95.8% | 25.96 s | 1,469 MiB |
 
 These are single runs under observed desktop load with separate processes. The pHash environment occupied about 166 MiB before optional RSS instrumentation. ORB and dHash use installed components. No additional model storage applies to either.
 
-All CPU methods passed 24/24 same-image controls and agreed in 192/192 reversed comparisons. Weight SHA-256 for DINOv2 is `ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1`. SHA-256 and dHash require Pillow only. pHash additionally imports ImageHash and its scientific dependencies. ORB requires OpenCV and NumPy. Default execution is offline and CPU-only. Peak RSS is an OS process high-water mark when available. CUDA measurements use Torch reserved allocator bytes, a different scope from whole-GPU polling. No promotion thresholds are applied by the benchmark.
+All methods passed 24/24 same-image controls and agreed in 192/192 reversed comparisons. DINOv2 CUDA used the same code and fixture digests and reproduced every CPU holdout decision. Its observed wall time was 4.82× faster at higher host RSS and a 278 MiB Torch reserved-allocator peak. This supports optional CUDA when idle, with CPU remaining the default. Weight SHA-256 for DINOv2 is `ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1`. SHA-256 and dHash require Pillow only. pHash additionally imports ImageHash and its scientific dependencies. ORB requires OpenCV and NumPy. Peak RSS is an OS process high-water mark when available. CUDA allocator bytes exclude other GPU consumers. No promotion thresholds are applied by the benchmark.
 
 ```powershell
 $py = 'D:/Documents/Republic/ComfyUI_windows_portable_nvidia/ComfyUI_windows_portable/python_embeded/python.exe'
@@ -76,6 +77,7 @@ foreach ($method in 'sha256','dhash','orb','dinov2') {
 uv venv --python 3.12 qa-report/duplicate-replay/phash-env
 uv pip install --python qa-report/duplicate-replay/phash-env/Scripts/python.exe Pillow==13.0.0 ImageHash==4.3.2 numpy==2.5.5 scipy==1.18.1 PyWavelets==1.10.0 psutil==7.2.2
 & qa-report/duplicate-replay/phash-env/Scripts/python.exe -B tools/qa/art-duplicate-benchmark.py --method phash --out qa-report/duplicate-replay/phash.json
+& $py -B tools/qa/art-duplicate-benchmark.py --method dinov2 --device cuda --out qa-report/duplicate-replay/dinov2-cuda.json
 ```
 
 Once an authorized Hugging Face account has accepted Meta's terms and received access, use the same interpreter and cache for both DINO models. Cache the pinned repository with Safetensors and configuration files only. Run CPU first, then repeat the same methods with `--device cuda` and fresh filenames when Ollama and ComfyUI are idle.
@@ -96,6 +98,8 @@ The 4B and 8B tags were pinned to manifests beginning `84f7ed8042fa` and `70e58e
 
 Three of the 4B omissions were malformed responses and one was a local Ollama HTTP 500. It exited 1. The 8B first checkpoint contains only the contrast family. The repeat stalled on subsequent families and left about 399 MiB available host RAM during the run. The sprint stopped its benchmark process and preserved the completed checkpoint. Its partial results cannot be compared to the complete 4B sample.
 
+The earlier two-variant replay at `8f7ee16b70c7705f27afadb8a20303f1bfbf5fc0` used the same manifest for both models and is corroborating historical evidence. Both-order correctness was 6/8 for 4B and 7/8 for 8B. Same-image control accuracy was 2/10 and 8/10 respectively. The later three-variant replay needs complete evidence before making a model selection. [Original #63 checkpoint](https://github.com/QuanKing20/Republic/issues/63#issuecomment-7533061763)
+
 The model stage ran sequentially. Each trial used the supplied image hashes, the same prompt and existing context/seed settings. Resource values are sampled peaks, with whole-GPU and whole-system memory including concurrent services and background programs. Recheck queue idleness and allow the first model to expire before the second.
 
 ```powershell
@@ -108,13 +112,22 @@ node tools/qa/visual-audit.js --design-pairs=qa-report/tech-replay-8b --model=qw
 
 ### Generation, retrieval and simulation
 
-The ComfyUI queue and FLUX graph were checked locally. The existing reference-edit and artwork-autopilot self-tests passed. The attempted 4/6-step comparison timed out polling Ollama readiness during the 8B run, before submitting any ComfyUI generation. No matched output quality, execution timing or memory measurements are available. The independently loaded historical Kaggle report is a different experiment.
+The existing reference-edit and artwork-autopilot self-tests passed. The first live attempt timed out before submission while Ollama was active. A later idle-queue retry generated all four previews through the existing graph using ComfyUI 0.47.0 / Torch 2.14.1+cu130. Each pair used the same checked repository reference, graph, dimensions (1024×576), Euler sampler and seed, changing only the scheduler's step count. The two seeds reversed which configuration ran first. The four outputs decoded, had distinct SHA-256 values, and occupied 4.74 MiB. The reference hash is `fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22`.
+
+| Seed | Steps | Cache state | Elapsed | Sampled whole GPU | Sampled whole host RAM |
+| ---: | ---: | --- | ---: | ---: | ---: |
+| 169012 | 4 | First generation in the session | 35.19 s | 7,287 MiB | 15,393 MiB |
+| 169012 | 6 | Subsequent | 12.16 s | 7,431 MiB | 13,750 MiB |
+| 169013 | 6 | Subsequent | 12.07 s | 7,403 MiB | 13,749 MiB |
+| 169013 | 4 | Subsequent | 7.74 s | 7,481 MiB | 13,723 MiB |
+
+The single warm-seed comparison shows a runtime cost for six steps. It does not establish an artistic gain or support changing the existing four-step default. Whole-device peaks include other background consumers. Each job's elapsed time is sampled through history polling. The older Kaggle experiment used a different model and workflow.
 
 To reproduce the local comparison, start with an idle ComfyUI queue and unloaded Ollama. The following uses the existing reference graph and saves previews only. Run once as written with an output directory that does not exist. Inspect the paired output offline with captions stripped and both orders presented. Use repeats with new matched seeds before a quality claim.
 
 ```powershell
 $probe = @'
-const fs=require("node:fs"),crypto=require("node:crypto"),{spawnSync}=require("node:child_process");
+const fs=require("node:fs"),os=require("node:os"),crypto=require("node:crypto"),{spawnSync}=require("node:child_process");
 const {graph}=require("./tools/qa/local-reference-edit");
 const out="qa-report/tech-comfy-replay";
 const base="http://127.0.0.1:8188";
@@ -149,13 +162,14 @@ async function idle(){
   prompt["7"].inputs.noise_seed=seed;
   prompt["10"].inputs.steps=steps;
   prompt["13"]={class_type:"PreviewImage",inputs:{images:["12",0]}};
-  const timer=performance.now(), samples=[];
+  const timer=performance.now(), samples=[], ramSamples=[];
   const {prompt_id:id}=await(await request("/prompt",{prompt})).json();
   if(!id)throw Error("ComfyUI response missing prompt ID");
   let history;
   while(performance.now()-timer<180000){
    const sample=spawnSync("nvidia-smi",["--query-gpu=memory.used","--format=csv,noheader,nounits"],{encoding:"utf8",windowsHide:true});
    if(sample.status===0&&sample.stdout.trim())samples.push(+sample.stdout.trim());
+   ramSamples.push(Math.round((os.totalmem()-os.freemem())/1048576));
    history=(await(await request("/history/"+id)).json())[id];
    if(history)break;
    await pause(1000);
@@ -165,7 +179,7 @@ async function idle(){
   const image=history.outputs["13"].images[0];
   const data=Buffer.from(await(await request("/view?"+new URLSearchParams(image))).arrayBuffer());
   fs.writeFileSync(out+"/"+seed+"-"+steps+".png",data,{flag:"wx"});
-  rows.push({seed,steps,ms,sha256:hash(data),bytes:data.length,gpuSamples:samples.length,peakWholeGpuMiB:samples.length?Math.max(...samples):null});
+  rows.push({seed,steps,ms,sha256:hash(data),bytes:data.length,gpuSamples:samples.length,peakWholeGpuMiB:samples.length?Math.max(...samples):null,peakWholeSystemMiB:ramSamples.length?Math.max(...ramSamples):null});
   fs.writeFileSync(out+"/completed.json",JSON.stringify({sourceSha256:hash(bytes),comfy:stats.comfyui_version,torch:stats.pytorch_version,rows},null,2));
   console.log(JSON.stringify(rows.at(-1)));
  }
@@ -174,7 +188,7 @@ async function idle(){
 node -e $probe
 ```
 
-Kaggle account quota remains unmeasured. Recheck the existing pilot through the authenticated CLI and use the pre-existing private pilot instructions for a new free-only comparison. Run the same SDXL checkpoint revision and SHA-256, scheduler, dimensions, seed list, steps, CFG and pipeline locally and on Kaggle. Verify the checkpoint file bytes and record elapsed time, per-job charge/accelerator time, peak allocated and reserved VRAM and host RAM. Do not interpret the previous cloud timing as a local comparison.
+Kaggle account quota remains unmeasured. The existing archive passed ZIP integrity checking. Both workers reported complete on Tesla T4s, each with 14,912 MiB of capacity. Recheck the existing pilot through the authenticated CLI and use the pre-existing private pilot instructions for a new free-only comparison. Run the same SDXL checkpoint revision and SHA-256, scheduler, dimensions, seed list, steps, CFG and pipeline locally and on Kaggle. Verify the checkpoint file bytes and record elapsed time, per-job charge/accelerator time, peak allocated and reserved VRAM and host RAM. [Pinned pilot setup](https://github.com/QuanKing20/Republic/blob/f3bf20e96587f203609a4856b7e2aa25bb3ef4e0/docs/research/kaggle-gpu-offload.md)
 
 ```powershell
 kaggle kernels status dquannking/republic-office-art-pilot
@@ -183,7 +197,7 @@ kaggle kernels output dquannking/republic-office-art-pilot -p qa-report/tech-kag
 py -3.12 tools/cloud/kaggle_sdxl.py --self-test
 ```
 
-The reference experiment's exact code comparison is for the #109 revision, independent of #171's art manifest. The isolated SQLite file has 261 committed sources and 1,529 passages. FTS search did not use live issues or upload evidence. The matched embedding candidate was deferred while the GPU-backed Ollama workload was active. It remains separate from art retrieval.
+The reference experiment's exact code comparison is for the #109 revision, independent of #171's art manifest. The isolated SQLite file has 261 committed sources and 1,529 passages (6.75 MiB). FTS search did not use live issues or upload evidence. The adapter's own lexical, progress and embedding cache self-tests passed. On the matched corpus, the installed 2,048-context EmbeddingGemma returned HTTP 400 after processing part of the input. The existing adapter leaves truncation disabled. There is no ranking or warm-cache result for that run. This comparison does not estimate art relevance.
 
 ```powershell
 # In an isolated checkout of aacbe22b2f486ccc8e5e261b79f2e050aec569ca
@@ -203,3 +217,5 @@ node -e 'const {playthrough}=require("./tools/qa/play/run"); for(const strategy 
 ## Promotion
 
 The isolated benchmark supplies no authorization for existing PR promotion. Independent technical review of the exact combined candidate, applicable fresh acceptance and security checks, branch protections and review are still required. Keep dataset expansion, independent reference judgments, review calibration and gameplay fixes in their assigned lanes. This sprint's benchmark can be reviewed independently of release acceptance.
+
+Verification covered three Python benchmark tests, seven existing design-intelligence and portrait tests, the two browser stacks, the existing reference graph and artwork-autopilot self-tests, and the seeded simulation and property runs above. The additional broad QA diagnostics run was stopped while the host was under memory pressure. Its result remains unverified.
