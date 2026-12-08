@@ -47,7 +47,10 @@ async function auditView(page, ctx, o = {}) {
   return { ...k, facts, img0, buf0, ctx };
 }
 function judgeAll(facts, imgHidden, ctx, imgText, o = {}) {
-  const t = C.judgeContrast(facts.texts, imgHidden, ctx, imgText), f = [...t.findings];
+  const readings = arg("design") ? [] : null;
+  const t = C.judgeContrast(facts.texts, imgHidden, ctx, imgText, readings ? reading => readings.push(reading) : undefined);
+  if (readings) facts.contrastReadings = readings;
+  const f = [...t.findings];
   // the scrolled-pane pass measures text, clipping, state and headings inside one pane; controls keep being judged by the
   // whole-page views, whose reach test can tell "below the fold" from "trapped".
   if (!o.noControls) f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
@@ -362,6 +365,13 @@ async function recheck() {
       console.log(JSON.stringify({ total: result.total, abstentions: result.abstentions, targetsMet: result.targetsMet }));
       process.exitCode = result.targetsMet ? 0 : 1;
     } finally { await b.close(); }
+  } else if (arg("design-inspect")) {
+    const dir = path.resolve(arg("design-inspect")), findingId = arg("finding");
+    if (!findingId || !/^[a-z0-9.:-]+$/i.test(findingId)) throw Error("Supply an exact --finding id");
+    const output = path.join(dir, "inspection-" + findingId.replaceAll(":", "_") + ".json");
+    const result = await require("./visual/design-review").inspect({ dir, model: arg("model") || "qwen3-vl:4b-instruct", output, findingId });
+    console.log(JSON.stringify({ revision: result.revision, status: result.answer.status, remainsOpen: result.reconciliation.entries.some(f => f.open) }));
+    process.exitCode = result.answer.ok ? 0 : 1;
   } else if (arg("design-pairs")) {
     const dir = path.resolve(arg("design-pairs"));
     const result = await require("./visual/design-review").compare({ dir, model: arg("model") || "qwen3-vl:4b-instruct",
