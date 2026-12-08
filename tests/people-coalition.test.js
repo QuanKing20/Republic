@@ -36,6 +36,16 @@ test("the coalition block names the members at each end of the trust distributio
   assert.match(h, /you carried their amendment/, "a favor is remembered on the page");
 });
 
+test("a People card exposes trust through its button instead of a nested tab stop", () => {
+  const g = game();
+  const card = g.run("personCardH({...members('SH').find(m=>!m.P),rel:20},'Representative')");
+  assert.match(card, /aria-description="Trust \+20 on a scale from −100 to \+100"/);
+  assert.match(card, /data-t="Trust \+20 on a scale/);
+  assert.match(card, /<span class="rb2" aria-hidden="true">/);
+  assert.doesNotMatch(card, /tabindex/);
+  assert.match(g.run("rbar(20)"), /tabindex="0" role="img" aria-label="Trust \+20/);
+});
+
 test("a finished race keeps its result after the campaign object is gone", () => {
   const g = game();
   g.run("render=function(){}");

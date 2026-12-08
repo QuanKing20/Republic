@@ -569,3 +569,69 @@
  .view[data-screen="Stories"] .sxh{margin-bottom:2px}
  .view[data-screen="Stories"] .case-stakes{margin-top:4px}
 }
+
+/* 24 px pointer target for inline name links (ui4 loads after ui3, so the base rule lives here). */
+.view button.lnk{padding:3px 0;line-height:1.4}
+
+/* Secondary ink and badge contrast (M19). Every value below was set from the measurement in the audit, not by eye:
+   `node tools/qa/probe-visual-sprint.js` measured 63 readings under the project's own 7:1 comfort target (worst 5.14:1)
+   at 100 views. The party badges were the largest cluster (24 readings, 6.07-6.18:1 white on #a8403a / #35629f), then the
+   muted secondary inks at 6.04-6.78:1 and the candidacy cards, whose reason line read 5.19:1. Hierarchy is kept: primary
+   ink (#f0e4cd, #f2e7d2) is untouched, and the secondary ramp still sits well below it. */
+.pb.pD{background:#2f5891}
+.pb.pR{background:#963630}
+.view .vr b.y{color:#86c39a}
+.view .vr b.nn{color:#f29a91}
+.view .career-timeline time,.view .vrtiles small{color:#a9b7c8}
+.shell .view[data-screen="Office"] .office-desk .it .m,
+.shell .view[data-screen="Office"] .office-desk .it .why,
+.shell .view[data-screen="Office"] .office-work-foot,
+.shell .view[data-screen="Office"] .office-exec-grid small,
+.shell .view[data-screen="Office"] .office-standing-grid small,
+.shell .view[data-screen="Office"] .office-desk-note{color:#a9b7c8}
+.title-kicker,.pane-eyebrow{color:#e3cb9d}
+/* The candidacy card carries four ink levels, and the plate was the fault, not the inks: the neutral-secondary-button
+   rule in ui3 painted every secondary button (cards included) at #39434e, where the card's muted inks read 5.19-6.15:1.
+   That rule now scopes itself away from .cdc, so the card keeps its own #19242e and every ink clears 7:1. */
+/* the hero caption reads over scene art; the scrim under it was too thin for the pale fills it can cross */
+.xhero:after{height:86px;background:linear-gradient(transparent,rgba(8,12,18,.93))}
+.xhero .ht .m{color:#e4dcc5}
+.view[data-screen="Draft"] .doc .ch{color:#efd7a6}
+/* the "You" name link measured 23.8 x 26 px: the height was already 24, the width was 0.2 short */
+.shell .view span.pf button.lnk{padding:3px 2px;min-width:24px}
+
+/* Second reading of the same audit after the block above (120 views): 43 of 137 comfort readings remained, so these are the
+   ones the first pass did not move far enough or did not reach. Same rule: the value comes from the measurement
+   (selector, ink and worst background are printed in the findings), not from taste. */
+.view .vr b.nn{color:#f6a59d}
+.view .command-kicker{color:#dda87e}
+.view .c h3.ch{color:#ead2ae}
+.setr small{color:#c6d1da}
+.shell .view[data-screen="Office"] .office-standing-grid span,
+.shell .view[data-screen="Office"] .office-standing-grid small,
+.shell .view[data-screen="Office"] .office-drivers,
+.shell .view[data-screen="Office"] .office-drivers small{color:#b6c3d1;opacity:1}
+/* The two prose inks on the candidacy card carry the sentences that explain eligibility, so they get the last of the
+   lightness: measured 6.27-6.83:1 for the reason lines and the term lines. The uppercase status tags stay at 6.07-6.92:1
+   (they clear AA at 4.5:1 and their colour is what tells the paths apart). */
+.candidacy-grid .cdc .candidacy-reason{color:#dbd3c6}
+.candidacy-grid .cdc .m{color:#d2dbe6}
+
+/* ---------- 12. Measured reading pass, scrolled panels and the case-file controls -----------
+   Each of these was a low-reading sample the audit took on the real screens, not a colour
+   chosen by taste: the ink is raised to clear the 7:1 reading target against the worst
+   antialiased background the collector sampled for that exact text.
+   Press mast labels read 5.46-6.05:1, the case-file kind label (.tab) 5.06-5.19:1, and the
+   slot price on an available decision 6.57:1. The kind label keeps its per-case hue: the
+   colour is mixed towards white, so a red file stays red and a green file stays green. */
+.paper.press-edition{--press-accent:#ecd39c}
+.paper.press-edition[data-outlet="her"]{--press-accent:#b3d6c4}
+.paper.press-edition[data-outlet="dis"]{--press-accent:#e8c2ab}
+.view[data-screen="Stories"] .case .story-case-meta .tab{color:color-mix(in srgb,var(--k,#c9a24e) 52%,#fff)}
+.view[data-screen="Stories"] .opt-cost{color:#f4dfae}
+.view[data-screen="Stories"] .case .dec .opts button.lk .opt-cost{color:#e6d4b0}
+/* The record summary is a disclosure control 11 px tall: a click target that meets the 24 px
+   minimum without losing the marker or the spaced capitals. */
+.case .case-record>summary,.side-files>summary{min-block-size:24px;padding-block:7px}
+/* A negative figure in a difference column read 6.39:1 on the darkest panel and 5.87:1 on a ledger row (#24272d). */
+.view small.dn,.view span.dn{color:#ff9a92}

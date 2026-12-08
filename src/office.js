@@ -175,7 +175,7 @@ function talk(mid,bid){const b=G.bills.find(x=>x.id==bid),m=who(mid);if(!b||!m||
    const tr=tradeFor(m);cv.tr=tr?{b:tr.id,t:tr.t}:null;
    cv.opts.push(...(best.ok?[{id:"fix:"+best.a.id,l:`Accept: ${best.a.l}`}]:[]),{id:"counter",l:"Counteroffer…"},...(tr?[{id:"trade",l:exLv()?`Promise to sign their “${tr.t}” if they back yours`:`Trade: back their “${tr.t}” if they back yours`}]:[]),{id:"leave",l:"Leave it there"})}}
  {const cx=ctxLines(m,b,bb);if(cx.length)cv.lines.splice(1,0,`${m.nm}: “${cx.join(" ")}”`)}
- G.cv=cv;render();if(typeof scrollTo=="function")scrollTo(0,0)}
+ G.cv=cv;render();const am=typeof appMain=="function"?appMain():null;if(am)am.scrollTop=0;else if(typeof scrollTo=="function")scrollTo(0,0)}
 function tradeFor(m){return G.bills.find(x=>x.sp.id==m.id&&x.st!="dead"&&x.st!="law")}
 function amend(b,aid,by,mid){const ch=b.ch,P=b.ver[ch]||b.p,a=amendOpts(b,P).find(x=>x.id==aid);if(!a)return null;const Q=a.fn(P);b.ver[ch]=Q;b.am=(b.am||0)+1;
  for(const k of Object.keys(b.cmt||{}))if(b.cmt[k]>0&&k!=mid&&dist(b,P,Q)>.25)delete b.cmt[k];

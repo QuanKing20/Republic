@@ -31,8 +31,8 @@ async function auditView(page, ctx, o = {}) {
   const buf0 = await page.screenshot({ type: "png" }), img0 = PNG.decode(buf0);
   await page.evaluate(COL.hideText); const img1 = PNG.decode(await page.screenshot({ type: "png" })); await page.evaluate(COL.showText);
   // can a person bring a covered control into the clear? (below the fold is not a defect; trapped is)
-  for (const c of facts.controls) if ((c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3) || (c.vis < 0.98 && c.vis > 0.05)) c.reach = await page.evaluate(COL.reach, c.sel);
-  const k = judgeAll(facts, img1, ctx, img0);
+  if (!o.noControls) for (const c of facts.controls) if ((c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3) || (c.vis < 0.98 && c.vis > 0.05)) c.reach = await page.evaluate(COL.reach, c.sel);
+  const k = judgeAll(facts, img1, ctx, img0, o);
   // a real click, as Playwright would perform it: only for controls the hit test doubts, plus a stable sample
   const doubt = facts.controls.filter(c => c.hits.length && c.hits.filter(h => h.hit === "self").length / c.hits.length < 1 && c.vis > 0.3).slice(0, 12);
   if (!o.noTrial) for (const c of doubt) {
@@ -45,17 +45,19 @@ async function auditView(page, ctx, o = {}) {
   k.findings.push(...trialFindings);
   return { ...k, facts, img0, buf0, ctx };
 }
-function judgeAll(facts, imgHidden, ctx, imgText) {
+function judgeAll(facts, imgHidden, ctx, imgText, o = {}) {
   const t = C.judgeContrast(facts.texts, imgHidden, ctx, imgText), f = [...t.findings];
-  f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
+  // the scrolled-pane pass measures text, clipping, state and headings inside one pane; controls keep being judged by the
+  // whole-page views, whose reach test can tell "below the fold" from "trapped".
+  if (!o.noControls) f.push(...C.judgeControls(facts.controls, ctx).filter(x => x.check !== "occlusion.click"));
   f.push(...C.judgeClips(facts.clips, ctx), ...C.judgeStates(facts.groups, ctx), ...C.judgeHeadings(facts.headings, ctx));
   if (facts.overflowX > 2) f.push(C.finding({ scenario: ctx.scenario, state: ctx.state, check: "clip.page-overflow", severity: "medium", selector: "html", measurement: { metric: "horizontal-overflow", value: facts.overflowX, unit: "px" }, threshold: { op: "<=", value: 2 }, standard: "WCAG 2.2 1.4.10 reflow", message: `the page is ${facts.overflowX}px wider than the window`, rect: { x: 0, y: 0, w: facts.viewport[0], h: 40 } }));
-  return { findings: f, review: t.review, hidden: t.hidden };
+  return { findings: f, review: t.review, hidden: t.hidden, measured: t.measured };
 }
 
 /** Walk the Tab order: for each stop, the focused and unfocused pixels of the control and its surroundings are compared. */
 async function focusPass(page, ctx, max = 40) {
-  const stops = [], seen = new Set(); await page.evaluate(() => { document.activeElement && document.activeElement.blur(); scrollTo(0, 0); });
+  const stops = [], seen = new Set(); await page.evaluate(() => { document.activeElement && document.activeElement.blur(); const m = document.querySelector(".shell > .main"); if (m) m.scrollTop = 0; else scrollTo(0, 0); });
   for (let i = 0; i < max; i++) {
     await page.keyboard.press("Tab"); const f = await page.evaluate(COL.focusFacts); if (!f) continue; const key = f.tag + "|" + f.name + "|" + Math.round(f.rect.x) + "," + Math.round(f.rect.y);
     if (seen.has(key)) break; seen.add(key);
@@ -84,6 +86,67 @@ function attachEvidence(fs_, view, dir, base) {
 const REPLAY = ctx => ({ scenario: ctx.scenario, fixture: ctx.fixture || null, state: ctx.state.label });
 
 // ---------------------------------------------------------------------------------------------------------------- calibration
+async function scrollCalibration(browser) {
+  const page = await browser.newPage({ viewport: { width: 500, height: 300 } });
+  await page.setContent(`<style>
+    body { font: 16px/20px sans-serif }
+    #pane { position: relative; height: 100px; width: 360px; overflow-y: auto; border: 8px solid gold }
+    #lines, #fixed, #later { position: absolute; margin: 0 }
+    #lines { top: 64px }
+    #fixed { top: 87px; left: 150px; height: 6px; overflow: hidden }
+    #later { top: 150px }
+    #spacer { height: 240px }
+  </style><div id="pane"><p id="lines">Visible line<br>Edge line</p>
+  <p id="fixed">Permanently clipped</p><p id="later">Below the fold</p><div id="spacer"></div></div>`);
+  const initial = await page.evaluate(COL.collect);
+  await page.locator("#pane").evaluate(pane => { pane.scrollTop = 100; });
+  const scrolled = await page.evaluate(COL.collect);
+  await page.close();
+  const sampled = (facts, selector) => facts.texts.find(t => t.sel === selector);
+  return {
+    visibleLineMeasured: sampled(initial, "#lines")?.rects.length === 1,
+    scrollEdgeDoesNotClip: !initial.clips.some(c => c.sel === "#lines"),
+    nestedPermanentClipDetected: initial.clips.some(c => c.sel === "#fixed" && c.overY > 8),
+    lowerTextMeasuredAfterScroll: !sampled(initial, "#later") && !!sampled(scrolled, "#later"),
+  };
+}
+/** A collapsed card is not on the screen: the summary inside it keeps its layout box (a closed details hides its content with
+ *  content-visibility, not display:none), so the nearest-closed-details test alone still collected it. The same summary inside an
+ *  open card must stay collected: this is a false-negative guard, not an exclusion. */
+async function closedCalibration(browser) {
+  const page = await browser.newPage({ viewport: { width: 500, height: 300 } });
+  await page.setContent(`<style>body{margin:0;background:#fff;color:#111;font:14px/20px sans-serif}</style>
+    <details id="card"><summary>Bill record</summary><div style="background:#2b2b2b;padding:6px"><details><summary id="inner-history">History (3 events)</summary><p>Three events.</p></details></div></details>
+    <details id="shown-card" open><summary>Open card</summary><div><details><summary id="shown-history">History (4 events)</summary><p>Four events.</p></details></div></details>`);
+  const facts = await page.evaluate(COL.collect); await page.close();
+  const has = id => facts.texts.some(t => t.sel === "#" + id);
+  return { collapsedCardSummaryNotCollected: !has("inner-history"), openCardSummaryStillCollected: has("shown-history") };
+}
+async function svgPaintCalibration(browser) {
+  const page = await browser.newPage({ viewport: { width: 680, height: 330 } });
+  await page.setContent(`<svg width="640" height="300" viewBox="0 0 320 300">
+    <defs><linearGradient id="ink"><stop stop-color="#555"/><stop offset="1" stop-color="#ccc"/></linearGradient></defs>
+    <g style="font:24px Arial;fill:black;stroke:white;stroke-width:3;paint-order:stroke">
+      <text id="opaque" x="10" y="30">Opaque halo</text>
+      <text id="foreground" x="10" y="70" style="paint-order:fill stroke">Foreground stroke</text>
+      <text id="gradient" x="10" y="110" style="fill:url(#ink)">Gradient ink</text>
+      <g opacity=".5"><text id="translucent" x="10" y="150">Translucent group</text></g>
+      <text id="stroke-only" x="10" y="190" style="fill:none">Stroke only</text>
+      <text id="scaled" x="10" y="460" transform="scale(.5)" style="stroke:none">Small transformed label</text>
+    </g>
+  </svg>`);
+  const { texts } = await page.evaluate(COL.collect);
+  await page.close();
+  const fact = id => texts.find(t => t.sel === "#" + id);
+  return {
+    solidOpaqueHaloMeasuredAtPaintedSize: Array.isArray(fact("opaque")?.halo) && fact("opaque").size === 24,
+    foregroundStrokeIsNotHalo: fact("foreground")?.halo === null,
+    gradientFillRemainsForReview: fact("gradient")?.svg === true && fact("gradient").halo === null,
+    translucentStrokeIsNotOpaqueHalo: fact("translucent")?.alpha === 0.5 && fact("translucent").halo === null,
+    strokeOnlyCannotBeItsOwnHalo: fact("stroke-only")?.halo === null && fact("stroke-only").color[0] === 255,
+    localTransformDeterminesTextSize: fact("scaled")?.size === 12,
+  };
+}
 async function calibrate() {
   const dir = path.join(ROOT, "tools/qa/visual/fixtures"), L = JSON.parse(fs.readFileSync(path.join(dir, "labels.json"), "utf8"));
   const b = await launch(), preds = [], docs = {}; const all = [];
@@ -97,16 +160,19 @@ async function calibrate() {
     docs[name] = { findings: fs_, review: v.review }; all.push(...fs_);
     await page.close();
   }
+  const scrollChecks = await scrollCalibration(b), closedChecks = await closedCalibration(b), svgChecks = await svgPaintCalibration(b);
   await b.close();
   const sc = VIS.score(L.labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"], cleanFixtures: L.clean });
-  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of;
-  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
+  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && Object.values(scrollChecks).every(Boolean) && Object.values(closedChecks).every(Boolean) && Object.values(svgChecks).every(Boolean);
+  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, closedChecks, svgChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "calibration.json"), JSON.stringify(res, null, 1) + "\n");
   if (arg("json")) console.log(JSON.stringify(res, null, 1)); else {
     console.log(`calibration on ${L.labels.length} labelled defects and ${L.clean.length} clean fixture(s)`);
     console.log(`  precision ${sc.precision}  recall ${sc.recall}  false positives ${sc.falsePositives} (on clean: ${sc.falsePositiveOnClean})  located ${sc.localisation.located}/${sc.localisation.of}  mean IoU ${sc.localisation.meanIoU}`);
     for (const r of res.perCheck) console.log(`  ${r.check.padEnd(22)} labelled ${r.labelled}  found ${r.found}${r.missed.length ? "  MISSED " + r.missed.join(",") : ""}`);
     if (sc.falsePositiveList.length) console.log("  false positives: " + sc.falsePositiveList.join("; "));
+    for (const [check, ok] of Object.entries(scrollChecks)) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
+    for (const [check, ok] of Object.entries({...closedChecks, ...svgChecks})) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
     console.log(pass ? "PASS" : "FAIL");
   }
   process.exit(pass ? 0 : 1);
@@ -115,10 +181,60 @@ function perCheck(labels, preds) { const out = {}; for (const l of labels) (out[
 
 // ---------------------------------------------------------------------------------------------------------------- the real game
 const VIEWS = [{ label: "initial", w: 1440, h: 900 }, { label: "end-of-page", w: 1440, h: 900, end: true }, { label: "zoom200", w: 720, h: 450, zoom: 2 }, { label: "text200", w: 1440, h: 900, text: 2 }];
+// --views=desktop adds the three review resolutions and the two common text scales; the default set above stays the
+// CI baseline, so nothing about the gate changes when this option is absent.
+const DESKTOP_VIEWS = [{ label: "w1440", w: 1440, h: 900 }, { label: "w1920", w: 1920, h: 1080 }, { label: "w2560", w: 2560, h: 1440 }, { label: "text125", w: 1440, h: 900, text: 1.25 }, { label: "text150", w: 1440, h: 900, text: 1.5 }, { label: "panes", w: 1440, h: 900, panes: true }];
+
+/** Scrolled-pane pass. A pane shows only its top at first sight, and collect() deliberately does not measure text parked
+ *  outside a scrollable box (measuring it against the window edge read as a fake clip). So the content further down a pane
+ *  has never been judged. Here each pane a person can scroll is walked to its top, middle and bottom and measured where it
+ *  is actually visible; controls are left to the whole-page views, which own the reach test.
+ *  Returns the findings merged with the pane walk; `panes` lists what was walked, so a view with nothing scrollable is
+ *  visibly empty rather than silently skipped. */
+async function panePass(page, s, v, base, dir) {
+  const list = await page.evaluate(COL.panes, 4), findings = [], review = [], bases = { halo: 0, glyph: 0, box: 0 };
+  let texts = 0, controls = 0, first = null, scrolls = 0;
+  const countBasis = m => { if (m) for (const k of ["halo", "glyph", "box"]) bases[k] += m[k] || 0; };
+  // the document first: the desktop views only ever judged the first screenful, so everything below it went unmeasured
+  const room = await page.evaluate(COL.pageRoom);
+  if (room > 20) for (const frac of [0.5, 1]) {
+    await page.evaluate(([y, to]) => { const m = document.querySelector(".shell > .main"), e = m && m.scrollHeight > m.clientHeight + 1 ? m : (document.scrollingElement || document.documentElement); e.scrollTop = y; return Math.round(e.scrollTop); }, [Math.round(room * frac), null]);
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const ctx = { ...base, state: { ...base.state, label: "scrolled", at: frac } };
+    const view = await auditView(page, ctx, { noTrial: true, noControls: true });
+    texts += view.facts.texts.length; controls += view.facts.controls.length; scrolls++; countBasis(view.measured);
+    const all = [...view.findings, ...view.review];
+    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
+    findings.push(...view.findings); review.push(...view.review);
+    if (!first) first = view.buf0;
+  }
+  await page.evaluate(() => { const m = document.querySelector(".shell > .main"); if (m) m.scrollTop = 0; else scrollTo(0, 0); });
+  for (const p of list) for (const frac of [0, 0.5, 1]) {
+    scrolls++;
+    if ((await page.evaluate(COL.paneTo, { sel: p.sel, frac })) === null) continue;
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const ctx = { ...base, state: { ...base.state, label: "panes", pane: p.sel, at: frac } };
+    const view = await auditView(page, ctx, { scope: p.sel, noTrial: true, noControls: true });
+    texts += view.facts.texts.length; controls += view.facts.controls.length; countBasis(view.measured);
+    const all = [...view.findings, ...view.review];
+    attachEvidence(all, view, dir, `screens/${s.id}-panes.png`);
+    for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
+    findings.push(...view.findings); review.push(...view.review);
+    if (!first) first = view.buf0;
+  }
+  await page.evaluate(COL.paneReset);
+  const shotName = `screens/${s.id}-panes.png`;
+  if (first) { fs.mkdirSync(path.join(dir, "screens"), { recursive: true }); fs.writeFileSync(path.join(dir, shotName), first); }
+  return { findings, review, texts, controls, scrolls, pageRoom: room, contrastBasis: bases, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
+}
+const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : v === "panes" ? DESKTOP_VIEWS.filter(x => x.panes) : VIEWS; };
 async function game() {
   const { SCENARIOS } = require("./visual/scenarios"), only = (arg("scenarios") || "").split(",").filter(Boolean), list = SCENARIOS.filter(s => !only.length || only.includes(s.id));
+  // a typo in --scenarios used to produce an empty document that still claimed complete coverage
+  if (only.length && !list.length) { console.error(`no scenario matched ${only.join(",")}: known ids are ${SCENARIOS.map(s => s.id).join(",")}`); process.exit(2); }
   const rev = head(), want = arg("revision"); if (want && want !== true && rev !== want) { console.error(`revision mismatch: expected ${want}, checkout is ${rev}`); process.exit(2); }
-  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [];
+  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [], VIEWS = viewsOf();
   const url = "file://" + path.join(GAME, "index.html");
   fs.mkdirSync(path.join(OUT, "screens"), { recursive: true });
   for (const s of list) for (const v of VIEWS) {
@@ -128,14 +244,24 @@ async function game() {
       await page.evaluate(() => { window.__render0 = render; }); await page.evaluate(s.boot); await page.evaluate(s.setup, s.arg);
       if (v.text) await page.evaluate(k => { const st = document.createElement("style"); st.id = "__qa_text"; st.textContent = `html{font-size:${100 * k}% !important}`; document.head.appendChild(st); }, v.text);
       await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
-      if (v.end) await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      if (v.end) await page.evaluate(COL.pageEnd);
+      const paneScroll = s.scrollPane ? await page.locator(s.scrollPane).evaluate(pane => {
+        pane.scrollTop = pane.scrollHeight;
+        return pane.scrollTop;
+      }) : null;
       await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
       const ctx = { scenario: s.id, state: { label: v.label, viewport: [v.w, v.h], scale: v.zoom || v.text || 1, scaleKind: v.zoom ? "zoom" : v.text ? "text" : null } };
+      if (v.panes) {
+        const pv = await panePass(page, s, v, ctx, OUT);
+        findings.push(...pv.findings); review.push(...pv.review);
+        viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, contrastBasis: pv.contrastBasis, panes: pv.panes });
+        await page.close(); continue;
+      }
       const view = await auditView(page, ctx, { critical: s.critical || null }); const extra = v.label === "initial" ? await focusPass(page, view.ctx, 40) : [];
       const all = [...view.findings, ...extra, ...view.review]; const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
       attachEvidence(all, view, OUT, shotName);
       for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
-      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden });
+      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden, contrastBasis: view.measured, ...(paneScroll === null ? {} : { paneScroll }) });
     } catch (e) { errors.push(`${s.id}/${v.label}: ${String(e.message).split("\n")[0]}`); }
     await page.close();
   }

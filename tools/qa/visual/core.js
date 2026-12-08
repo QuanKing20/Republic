@@ -104,7 +104,7 @@ function glyphPixels(img, imgText, rects, cap = 900) {
   return pts;
 }
 function judgeContrast(items, img, ctx, imgText) {
-  const out = [], review = []; let hidden = 0;
+  const out = [], review = [], measured = { halo: 0, glyph: 0, box: 0 }; let hidden = 0;
   for (let t of items) {
     const base = { scenario: ctx.scenario, state: ctx.state, selector: t.sel, text: t.text, rect: t.rects[0] };
     const painted = imgText ? paintedShare(imgText, img, t.rects.filter(r => r.w > 0 && r.h > 0)) : 1;
@@ -115,17 +115,24 @@ function judgeContrast(items, img, ctx, imgText) {
     if (t.nearBar && ctx.state && (ctx.state.label === "end-of-page" || (ctx.state.scroll && ctx.state.scroll[1] > 0))) { hidden++; continue; }
     if (t.clearRects && t.clearRects.length) t = { ...t, rects: t.clearRects };
     if (painted < 0.01 && t.size < 9) { out.push(finding({ ...base, check: "text.tiny", severity: "low", key: "tiny", measurement: { metric: "font-size", value: round(t.size, 1), unit: "px" }, threshold: { op: ">=", value: 9 }, standard: "legibility (advisory)", message: `"${t.text}" is set at ${round(t.size, 1)} px and barely paints` })); continue; }
-    const why = painted < 0.01 ? "not painted in this view (covered by painted content, clipped, or fully transparent)" : t.effects.length ? "text uses " + t.effects.join(", ") : t.svg ? "text inside SVG" : null;
+    // `t.svg` now means only the SVG text whose paint is not a solid colour (a gradient or pattern fill): text drawn with one
+    // solid fill is measured from its pixels like any other text, against the halo that sits behind the glyphs
+    const why = painted < 0.01 ? "not painted in this view (covered by painted content, clipped, or fully transparent)" : t.effects.length ? "text uses " + t.effects.join(", ") : t.svg ? "SVG text painted with a fill or stroke that is not a solid colour" : null;
     if (why) { review.push(finding({ ...base, check: "contrast.unresolved", severity: "review", measurement: { metric: "contrast", value: null, reason: why }, threshold: { op: ">=", value: null }, message: `contrast of "${t.text}" cannot be computed from pixels: ${why}; needs review` })); continue; }
     const rects = t.rects.filter(r => r.w > 0 && r.h > 0); if (!rects.length || t.alpha <= 0) continue;
-    const gp = glyphPixels(img, imgText, rects), bgs = gp || samplePixels(img, rects); const m = worstContrast(t.color, t.alpha, bgs); if (!m) continue;
+    // Haloed lettering (an opaque stroke painted under the glyphs) is judged against that stroke: it is the colour every glyph is
+    // drawn inside, and it is what keeps the label legible where a state fill meets a border or the sea. Everything else is judged
+    // on the pixels behind the text.
+    const halo = Array.isArray(t.halo) && t.halo.length === 3 ? t.halo : null;
+    const gp = glyphPixels(img, imgText, rects), bgs = gp || samplePixels(img, rects); const m = worstContrast(t.color, t.alpha, halo ? [halo] : bgs); if (!m) continue;
     const large = isLarge(t.size, t.bold), need = large ? THRESHOLDS.largeTextContrast : THRESHOLDS.textContrast;
-    const measurement = { metric: "contrast", value: round(m.p05), worst: round(m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: m.worstBg, samples: m.n, basis: gp ? "glyph-pixels" : "line-box", sizePx: round(t.size, 1), large };
+    measured[halo ? "halo" : gp ? "glyph" : "box"]++;
+    const measurement = { metric: "contrast", value: round(m.p05), worst: round(m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: m.worstBg, samples: m.n, basis: halo ? "halo" : gp ? "glyph-pixels" : "line-box", ...(halo ? { halo: hex(halo) } : {}), sizePx: round(t.size, 1), large };
     if (t.disabled) continue; // WCAG exempts inactive components
     if (m.p05 < need) out.push(finding({ ...base, check: "contrast.text", severity: m.p05 < 3 ? "high" : "medium", measurement, threshold: { op: ">=", value: need }, standard: "WCAG 2.2 1.4.3", message: `"${t.text}" has ${round(m.p05)}:1 contrast, below ${need}:1` }));
     else if (!large && t.core && m.p05 < THRESHOLDS.comfortContrast) out.push(finding({ ...base, check: "contrast.comfort", severity: "low", measurement, threshold: { op: ">=", value: THRESHOLDS.comfortContrast }, standard: "Republic reading-comfort target", message: `"${t.text}" meets AA but is below the ${THRESHOLDS.comfortContrast}:1 comfort target (${round(m.p05)}:1)` }));
   }
-  return { findings: out, review, hidden };
+  return { findings: out, review, hidden, measured };
 }
 
 /** controls: [{sel,name,rect,vis:{frac},hits:[{hit:'self'|'other'|'none',by}],fixedCover,disabled,w,h}] */

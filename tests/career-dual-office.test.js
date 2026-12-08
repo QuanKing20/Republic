@@ -1,7 +1,7 @@
 "use strict";
 // Found by the natural-career matrix (networker, NY, Democrat, seed 32, quarter 118): a sitting governor who won a U.S. Senate race was a Senator and the
 // Governor at once (diag pos.unique, critical). The seat branch of the player's election now vacates the governorship first (the party fields a successor).
-// A loss leaves the governor in office. Which seed wins depends on the world, so each state tries a few seeds and the test requires that a win occurred.
+// A loss leaves the governor in office. (The fixture governor carries me.hi=2 as a natural one does; the readiness checklist now counts in party nominations.) Which seed wins depends on the world, so each state tries a few seeds and the test requires that a win occurred.
 const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness.js"), { asGov } = require("./m14b-helpers.js");
 
 function attempt(st, sd) {
@@ -11,7 +11,7 @@ function attempt(st, sd) {
   let ok = false;
   for (let i = 0; i < 60 && !ok; i++) { ok = g.run("avail('uss',NEXTY()).ok&&!govUpC(G.home,NEXTY())&&G.off==1"); if (!ok) g.run("tick(1)"); }
   if (!ok) return null;
-  return JSON.parse(g.run(`JSON.stringify((()=>{G.me.nid=100;G.me.fav=60;G.me.yrs=10;G.run='uss';ensureCamp(true);const yr=G.camp.yr;campElection(yr,[],0);
+  return JSON.parse(g.run(`JSON.stringify((()=>{G.me.nid=100;G.me.fav=60;G.me.yrs=10;/* a natural governor has me.hi=2 (the fixture skips the election that sets it) */G.me.hi=2;G.run='uss';ensureCamp(true);const yr=G.camp.yr;campElection(yr,[],0);
     const held=[members('SH').some(m=>m.P),members('SS').some(m=>m.P),members('USH').some(m=>m.P),members('USS').some(m=>m.P),!!(G.gov&&G.gov.P),!!(G.prs&&G.prs.P)].filter(Boolean).length;
     return{off:G.off,held,gov:G.gov&&{P:!!G.gov.P,p:G.gov.p},me:G.me.p}})())`));
 }

@@ -2,7 +2,14 @@
 // Screens for the office layer: Office (inbox, calendar, commitments), Legislature (bill campaigns), People.
 const STG={committee:"in committee",calendar:"on the calendar",conference:"in conference",exec:"awaiting signature",dead:"failed",law:"became law"},LEADN={SH:"Speaker",USH:"Speaker",SS:"Majority Leader",USS:"Majority Leader"};
 const KIND={hear:"Hearing",obj:"Objections",floor:"Floor vote",ask:"Request",con:"Constituent",grp:"Interest group",vote:"Your vote",sto:"Developing story",fail:"Setback",run:"Comeback",exec:"Executive",camp:"Campaign",sx:"Developing story"};
-const PB=p=>`<span class="pb p${p}">${p}</span>`,rbar=r=>`<span class="rb2" tabindex="0" role="img" aria-label="Trust ${r>0?"+":""}${Math.round(r)} on a scale from −100 to +100" data-t="Trust ${r>0?"+":""}${Math.round(r)} on a scale from −100 (hostile) to +100 (close ally). A bar to the right of the center mark means they trust you; to the left means they do not."><u></u><i style="${r>=0?`left:50%;width:${r/2}%`:`right:50%;width:${-r/2}%`};background:${r>=15?"var(--ok)":r<=-15?"var(--no)":"#7b8ca6"}"></i></span>`;
+const PB=p=>`<span class="pb p${p}">${p}</span>`;
+const trustValue=r=>`Trust ${r>0?"+":""}${Math.round(r)}`;
+const trustLabel=r=>`${trustValue(r)} on a scale from −100 to +100`;
+const trustTip=r=>`${trustValue(r)} on a scale from −100 (hostile) to +100 (close ally). A bar to the right of the center mark means they trust you; to the left means they do not.`;
+function rbar(r, standalone=true){
+ const access=standalone?`tabindex="0" role="img" aria-label="${trustLabel(r)}" data-t="${trustTip(r)}"`:'aria-hidden="true"';
+ return `<span class="rb2" ${access}><u></u><i style="${r>=0?`left:50%;width:${r/2}%`:`right:50%;width:${-r/2}%`};background:${r>=15?"var(--ok)":r<=-15?"var(--no)":"#7b8ca6"}"></i></span>`;
+}
 const lines=a=>a.map(x=>`<div class="n"><small>${x.q}</small> ${esc(x.t)}</div>`).join("");
 const setAct=(k,v)=>{G.act[k]=v;msg="Recorded.";render()};
 function discharge(id){const b=G.bills.find(x=>x.id==id),ld=who(G.ld[b?b.ch:"SH"].lead);if(ld&&!ld.P)remember(ld,"slight",-6,"you went around them with a discharge petition",id);G.act["d"+id]=1;msg="You circulated a discharge petition; it succeeds only if a majority would vote yes.";render()}
@@ -359,7 +366,7 @@ function officeExecDeskH(){
  const orders=(l==="F"?["tariff","permit","stand","wage","opentrade"]:["permit","stand","wage"]).map(k=>({k,O:ORD[k]})).map(x=>Object.assign({},x,{au:ordAuth(l,x.O.key(null),x.O.proc,x.O.doc)})).sort((a,b)=>b.au.v-a.au.v).slice(0,2);
  if(!orders.length)return"";
  const row=({k,O,au})=>{const pc=Math.round(au.v*100),eff=O.P(s,null).map(p=>D(p,s)).join("; "),g=(O.g(null)||[]).map(([id,w])=>`${GNAME(id)} ${w>0?"+":""}${w}`).join(" · ");
-  return`<div class="office-row office-order"><div><small class="tag">Order · ${pc}% legal authority</small><b>${esc(O.nm(null))}</b><p>${esc(eff)}${g?` · ${esc(g)}`:''}</p><p class="office-order-basis">${esc(au.t)}${O.proc?"; issued through notice and comment":""}</p></div><button class="s" onclick="xOrder('${k}',null)" ${G.cap<1?"disabled":""} title="${G.cap<1?"Your schedule is full this quarter.":"Costs one schedule slot."}">Sign<span class="sr-only"> ${esc(O.nm(null))}</span></button></div>`};
+  return`<div class="office-row office-order"><div><small class="tag">Order · ${pc}% legal authority</small><b>${esc(O.nm(null))}</b><p>${esc(eff)}${g?` · ${esc(g)}`:''}</p><p class="office-order-basis">${esc(au.t)}${O.proc?"; issued through notice and comment":""}</p></div><button class="s" onclick="xOrder('${k}',null)" ${G.cap<1?"disabled":""} title="${G.cap<1?"Your schedule is full this quarter.":"Costs one schedule slot."}" aria-label="Sign: ${esc(O.nm(null))}">Sign</button></div>`};
  return`<section class="c office-desk office-decide" aria-label="Orders awaiting your signature"><header class="office-sec-head"><div><small class="command-kicker">Your desk</small><h2>What only you can sign</h2><p class="office-desk-note">An order is only as strong as the law behind it. The authority figure is what a court would weigh.</p></div><span class="office-count" aria-label="${orders.length} decisions waiting">${orders.length}</span></header>${orders.map(row).join("")}<p class="m office-work-foot">Each order costs a schedule slot and binds the agencies that carry it out. The Executive tab has the full list and the litigation that follows.</p></section>`
 }
 function officeReturnH(){
@@ -490,7 +497,7 @@ function vOf(){
 // ---- People and dossiers
 let PCH="",PPF="all",PRF="all",PSORT="role";
 const personTrust=m=>(m.rel||0)>=15?"friendly":(m.rel||0)<=-15?"wary":"neutral";
-function personCardH(m,title,former=false,priority=false){const tr=personTrust(m);return `<button type="button" class="k s person-card" data-person="${m.id}" data-party="${m.aff==="I"?"I":m.p}" data-trust="${tr}" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}"><span class="person-art">${portrait(m,110,priority?"priority":"")}</span><span class="person-info"><span class="person-name">${PB(m.p)} ${esc(m.nm)}</span><small class="person-role">${esc(title)}${!former&&m.st?" · "+esc(m.st):""}</small><small class="person-background">${esc(m.job||"Public life")}</small><span class="person-relationship">${rbar(m.rel||0)}<small>${esc(relLbl(m))}${m.rv?" · rival":""}</small></span></span></button>`}
+function personCardH(m,title,former=false,priority=false){const tr=personTrust(m),relationship=m.rel||0;return `<button type="button" class="k s person-card" data-person="${m.id}" data-party="${m.aff==="I"?"I":m.p}" data-trust="${tr}" onclick="openPro(${m.id})" aria-label="Open dossier for ${esc(m.nm)}" aria-description="${trustLabel(relationship)}" data-t="${trustTip(relationship)}"><span class="person-art">${portrait(m,110,priority?"priority":"")}</span><span class="person-info"><span class="person-name">${PB(m.p)} ${esc(m.nm)}</span><small class="person-role">${esc(title)}${!former&&m.st?" · "+esc(m.st):""}</small><small class="person-background">${esc(m.job||"Public life")}</small><span class="person-relationship">${rbar(relationship,false)}<small>${esc(relLbl(m))}${m.rv?" · rival":""}</small></span></span></button>`}
 // Who actually stands with you, who stands against you, and what is on the record. Every
 // line reads a relationship the game already keeps: a distribution of trust, the members at
 // each end of it, the alliances on the books, the rivalries, and the dated memories that

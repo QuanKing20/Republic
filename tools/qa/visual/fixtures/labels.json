@@ -195,6 +195,18 @@
     "occlusion.click",
     "focus.obscured"
    ]
+  },
+  {
+   "id": "L15",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "region": {
+    "x": 460,
+    "y": 180,
+    "w": 300,
+    "h": 70
+   },
+   "why": "SVG labels are text: '#55606b' painted on '#3f4a55' is about 1.1:1 in the seating plan. Before the fill-aware text masking this sample could only be reported as a review item, so the detector never had to prove it could fail here; the clean twin carries the same label in legible ink and must stay silent"
   }
  ]
 }
