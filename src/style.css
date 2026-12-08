@@ -111,6 +111,11 @@ b.big,span.big{font:600 28px/1 var(--serif);display:block;margin:3px 0}.mo.hi{co
 .fld{display:block;margin:12px 0 4px;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--br)}
 .seg{display:flex;gap:6px}.seg label{flex:1;text-align:center;border:1px solid var(--ln);border-radius:7px;padding:8px;cursor:pointer;background:var(--pan)}.seg label.on{border-color:var(--br);background:rgba(201,162,78,.12)}.seg input{display:none}
 @media(max-width:1000px){:root{--rw:64px}.brand div,.nv span:not(.nb),.rail .foot span{display:none}.brand{justify-content:center;padding:0 0 12px}.nv{justify-content:center;padding:10px 0}.cols,.two,.cols3,.setup{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:1fr 1fr}.top .sub{display:none}}
+@media(max-width:1000px){
+  /* Leave room for the notification count inside the compact desktop rail. */
+  .shell .rail nav .nv:has(.nb){padding-inline:0;gap:2px}
+  .shell .rail nav .nv .nb{margin-inline-start:0;padding-inline:2px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* campaign headquarters and election night */
 .phase{display:flex;gap:0;margin:4px 0 10px;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.phase span{flex:1;padding:6px 10px;font-size:12px;background:var(--pan2);color:var(--mut);display:flex;flex-direction:column;border-right:1px solid var(--ln)}.phase span:last-child{border:0}.phase small{font-size:10px;opacity:.8}.phase .on{background:rgba(201,162,78,.16);color:var(--br2);font-weight:600}.phase .dn{color:var(--ok)}
