@@ -56,3 +56,16 @@ Exit code 0 = `READY-FOR-DECISION` (every machine-checkable item present and exa
 * `strictProtection` needs `required_pull_request_reviews`; branch `chatgpt/integrated-alpha` currently has no branch protection (HTTP 404), so every merge command blocks until the owner configures it.
 * The controller's lock directory lives in the OS temp folder and can go stale after a crash (fail-closed: it must be removed by a person).
 * The proof artifact does not yet contain the combined *tree* (the evidence report reads it from the commit API).
+
+## Career-progression verification protocol (baseline recorded before Claude 1's change is published)
+
+`node tools/qa/lab/career-matrix.js --root=CHECKOUT --out=FILE` plays the same natural careers on any checkout (its own bot, strategies and `src`): states OH PA TX CA x parties D R x seeds 1-3, 64 quarters, strategies `climber` and `networker`; no controlled scenario. Run it on the base and on a candidate with the same flags and compare the peak-rung histograms, governors, presidents and first-governor quarter. Single careers move both ways after any change (every later random draw shifts), so only the distribution counts.
+
+**Baseline, integrated candidate #145 `966030850394` (24 careers per strategy, 0 errors, 0 findings):**
+
+| Strategy | Peak histogram (State House / State Senate / U.S. House / U.S. Senate / Governor / President) | Mean peak | Governors (ever) | Presidents | Median first governor |
+|---|---|---|---|---|---|
+| climber | 10 / 1 / 5 / 6 / 1 / 1 | 1.58 | 2 | 1 | q63 |
+| networker | 5 / 0 / 12 / 0 / 5 / 2 | 2.25 | 6 | 2 | q63 |
+
+Raw per-career results: `qa-report/career-base-9660308.json` (kept out of the repository). This is the reference against which Claude 1's career-progression revision must be compared; until a revision is named there is nothing to accept or reject.
