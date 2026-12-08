@@ -63,3 +63,70 @@ test("the settings pane says it scrolls and fits its rows at 1440x900", () => {
   assert.match(ui3, /\.mn \.pane\.menu-pane\{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8d7c5c #0f1720/);
   assert.match(ui3, /\.setr\{padding:9px 0\}/);
 });
+
+test("the scrolled-pane pass measures content below the first viewport", () => {
+  // Measured before this pass existed: the desktop views judged only the first screenful, and collect() deliberately skips
+  // text parked outside a scrollable box, so nothing under either fold was ever read. 120 views now cover 39 scroll positions.
+  const audit = fs.readFileSync(path.join(root, "tools/qa/visual-audit.js"), "utf8");
+  assert.match(audit, /\{ label: "panes", w: 1440, h: 900, panes: true \}/, "the desktop set walks the panes");
+  assert.match(audit, /async function panePass/, "the pane pass exists");
+  assert.match(audit, /const room = await page\.evaluate\(COL\.pageRoom\);/, "the whole document is walked, not only its panes");
+  assert.match(audit, /for \(const frac of \[0, 0\.5, 1\]\)/, "each pane is read at three scroll positions");
+  assert.match(audit, /const view = await auditView\(page, ctx, \{ scope: p\.sel, noTrial: true, noControls: true \}\)/, "pane content is measured scoped to the pane");
+  assert.match(audit, /v === "panes" \? DESKTOP_VIEWS\.filter\(x => x\.panes\)/, "--views=panes runs only the scroll pass");
+});
+
+test("a misspelled scenario is an error, not an empty document that claims complete coverage", () => {
+  const audit = fs.readFileSync(path.join(root, "tools/qa/visual-audit.js"), "utf8");
+  assert.match(audit, /if \(only\.length && !list\.length\) \{ console\.error\(`no scenario matched/);
+  assert.ok(/process\.exit\(2\)/.test(audit));
+});
+
+test("the pane walker survives being serialised into the page", () => {
+  // Playwright sends the function's own source, so a call to a module-level helper arrives undefined and throws only on the
+  // pages that have a scrollable pane (it threw on the settings overlay and nowhere else).
+  const collect = fs.readFileSync(path.join(root, "tools/qa/visual/collect.js"), "utf8");
+  const body = collect.slice(collect.indexOf("function panes("), collect.indexOf("/** Scroll one pane to"));
+  assert.match(body, /const pth = e => \{/, "the selector builder is inlined in the page function");
+  assert.ok(!/pathOf\(e\)/.test(body), "the page function does not call a module-level helper");
+  assert.match(collect, /function paneTo\(\{ sel, frac \}\)/, "paneTo takes one argument object, as page.evaluate requires");
+  assert.match(collect, /function pageRoom\(\)/);
+});
+
+test("secondary inks and party badges meet the 7:1 reading target", () => {
+  // Measured at 100 views: 63 readings below the project's comfort target, worst 5.14:1. The badges were 24 of them
+  // (white on #35629f / #a8403a, 6.07-6.18:1); the candidacy reason line read 5.19:1 on its card.
+  for (const rule of [
+    /\.pb\.pD\{background:#2f5891\}/, /\.pb\.pR\{background:#963630\}/,
+    /\.view \.vr b\.nn\{color:#f29a91\}/, /\.view \.vr b\.y\{color:#86c39a\}/,
+    /\.view \.career-timeline time,\.view \.vrtiles small\{color:#a9b7c8\}/,
+    /\.title-kicker,\.pane-eyebrow\{color:#e3cb9d\}/,
+    /\.xhero:after\{height:86px;background:linear-gradient\(transparent,rgba\(8,12,18,\.93\)\)\}/,
+    /\.xhero \.ht \.m\{color:#e4dcc5\}/, /\.view\[data-screen="Draft"\] \.doc \.ch\{color:#efd7a6\}/,
+  ]) assert.match(ui4, rule, "missing readability rule " + rule);
+  // hierarchy is kept: the primary Office ink is unchanged
+  assert.ok(!/office-desk \.it b\{color:#a9b7c8/.test(ui4), "the primary ink stays above the secondary ramp");
+});
+
+test("the neutral secondary-button plate no longer paints the candidacy cards", () => {
+  // The card carries four ink levels; the clarity rule in ui3 painted every secondary button at #39434e, where the card's
+  // muted inks measured 5.19-6.15:1. Scoping the rule away from .cdc restores the card's own #19242e plate.
+  assert.match(ui3, /\.shell \.view button\.s:not\(:disabled\):not\(\.on\):not\(\.active\):not\(\.lnk\):not\(\.nv\):not\(\.cdc\)/);
+  assert.match(ui3, /\.candidacy-grid \.cdc\{[^}]*background:#19242e/);
+  assert.ok(!/\.candidacy-grid \.cdc\{background:#141d26\}/.test(ui4), "the card is not darkened to escape the plate");
+});
+
+test("the \"You\" name link reaches the 24 px target size", () => {
+  // Measured 23.8 x 26 px on the governor's legislature: the height was already 24, the width was 0.2 short.
+  assert.match(ui4, /\.shell \.view span\.pf button\.lnk\{padding:3px 2px;min-width:24px\}/);
+});
+
+test("the collector does not measure text parked outside a scroll pane", () => {
+  // A single rule, tested at the collector: text not fully inside a scrollable ancestor is neither clipped text nor a
+  // contrast sample; genuine clipping by a non-scrollable fixed box is still reported.
+  const collect = fs.readFileSync(path.join(root, "tools/qa/visual/collect.js"), "utf8");
+  assert.match(collect, /let parked = false;/);
+  assert.match(collect, /if \(!\/\(auto\|scroll\)\/\.test\(as\.overflowY\) \|\| a\.scrollHeight <= a\.clientHeight \+ 1\) continue;/);
+  assert.match(collect, /if \(er\.top < ar\.top \+ 1 \|\| er\.bottom > ar\.bottom - 1\) \{ parked = true; break; \}/);
+  assert.match(collect, /if \(parked\) continue;/);
+});
