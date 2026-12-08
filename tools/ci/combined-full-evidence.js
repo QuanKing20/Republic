@@ -131,7 +131,12 @@ function assemble(dir, guiDir, shards) {
   report.limits.push(...gui.result.limits);
   report.timings["graphical checks"] = gui.seconds;
   report.fixes = qa("lab/witness").verdictsFromRuns(report, known, careers);
-  report.combined = { ...source, workflowCommit: process.env.GITHUB_SHA, cases: proof.cases,
+  const finishedAt = new Date();
+  report.when = finishedAt.toISOString().replace("T", " ").slice(0, 19);
+  report.finishedAt = finishedAt.toISOString();
+  report.durationSec = (finishedAt.getTime() - Date.parse(prov.startedAt)) / 1000;
+  report.combined = { ...source, workflowCommit: process.env.GITHUB_SHA, cases: proof.cases, shards: proof.count,
+    assembly: { startedAt: prov.startedAt, finishedAt: report.finishedAt, seconds: report.durationSec },
     simulationReportSha256: originalReportDigest, simulationProofSha256: digest(proofFile),
     graphicalEvidenceSha256: digest(guiFile), graphicalProvenance: gui.provenance };
   fs.copyFileSync(reportFile, path.join(dir, "simulation-report.json"), fs.constants.COPYFILE_EXCL);
