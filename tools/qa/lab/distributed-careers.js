@@ -4,8 +4,10 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
+const { isDeepStrictEqual } = require("node:util");
 const { JobStore } = require("./jobstore");
 const { requireComplete } = require("./shards");
+const { careerLabel } = require("../play/run");
 
 const SEED = 20261204;
 const sha = x => createHash("sha256").update(x).digest("hex");
@@ -15,10 +17,27 @@ const names = xs => [...xs].sort().join("\n");
 const median = xs => xs.slice().sort((a,b)=>a-b)[Math.floor(xs.length/2)];
 const family = job => job.spec.strategy?.startsWith("planner") ? "planner" : job.type;
 
+function careerLabels(jobs) {
+  const labels = jobs.filter(job => job.type === "play").map(job => careerLabel(job.spec));
+  if (new Set(labels).size !== labels.length) throw Error("Duplicate planned career outcome identity");
+  return labels;
+}
+
+function careerRecords(jobs, runs) {
+  const expected = careerLabels(jobs);
+  const metrics = Object.fromEntries(runs.map(run => [run.label, run.metrics]));
+  const actual = Object.keys(metrics);
+  if (actual.length !== runs.length || !isDeepStrictEqual(actual.sort(), expected.sort())) {
+    throw Error("Expected exactly one report record per planned career");
+  }
+  return metrics;
+}
+
 function balance(jobs, count, durations = {}) {
   if (!Number.isSafeInteger(count) || count < 1 || count > 16 || jobs.length < count) throw Error("Invalid distributed shard count");
   const ids = jobs.map(key);
   if (new Set(ids).size !== jobs.length) throw Error("Duplicate case identifier");
+  careerLabels(jobs);
   const byFamily = new Map();
   for (const job of jobs) {
     const value = durations[key(job)];
@@ -96,8 +115,9 @@ function assemble(ctx,src,dest) {
       if (sha(bytes) !== digests.get(name)) throw Error("Case digest mismatch in shard "+shard.index);
       const r = JSON.parse(bytes);
       if (r.stamp !== ctx.stamp || r.ok !== true || json(r.job)!==json(job) || !Array.isArray(r.res?.findings) ||
-          !Number.isSafeInteger(r.wall) || r.wall < 1 || (job.type==="play" && (!r.res.metrics || r.res.metrics.quarters!==job.spec.quarters ||
-            typeof r.res.label !== "string"))) throw Error("Malformed or incomplete case result in shard "+shard.index);
+          !Number.isSafeInteger(r.wall) || r.wall < 1) throw Error("Malformed or incomplete case result in shard "+shard.index);
+      if (job.type === "play" && (!isDeepStrictEqual(r.res.spec, job.spec) || r.res.label !== careerLabel(job.spec) ||
+          r.res.metrics?.quarters !== job.spec.quarters)) throw Error("Career outcome does not match the planned case in shard "+shard.index);
       results.push({name,bytes,wall:r.wall});
     }
   }
@@ -110,4 +130,4 @@ function assemble(ctx,src,dest) {
   return evidence;
 }
 
-module.exports = {SEED,balance,contract,fresh,writeProof,assemble};
+module.exports = {SEED,balance,contract,fresh,writeProof,assemble,careerRecords};
