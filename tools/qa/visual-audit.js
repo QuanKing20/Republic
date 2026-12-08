@@ -8,6 +8,7 @@
 //   node tools/qa/visual-audit.js --validate-answer=pack.json,answer.json   hold a model answer to the pack (omissions, unknown ids, empty answers)
 // Options: --root=DIR (audit another checkout of the game, e.g. a worktree at an exact revision) --out=DIR (default qa-report/visual) --revision=SHA (refuse to run on another checkout) --browser=chromium|msedge|chrome --channel=NAME --json
 const fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process");
+const { pathToFileURL } = require("node:url");
 const ROOT = path.resolve(__dirname, "../..");
 const C = require("./visual/core"), PNG = require("./visual/png"), COL = require("./visual/collect"), LOC = require("./visual/locate"), VIS = require("./visual/vision");
 const arg = n => { const a = process.argv.find(x => x === "--" + n || x.startsWith("--" + n + "=")); return a === undefined ? null : a.includes("=") ? a.slice(n.length + 3) : true; };
@@ -228,20 +229,38 @@ async function panePass(page, s, v, base, dir) {
   if (first) { fs.mkdirSync(path.join(dir, "screens"), { recursive: true }); fs.writeFileSync(path.join(dir, shotName), first); }
   return { findings, review, texts, controls, scrolls, pageRoom: room, contrastBasis: bases, panes: list.map(p => ({ sel: p.sel, hiddenPx: p.hiddenPx })), screenshot: first ? shotName : null };
 }
-const viewsOf = () => { const v = arg("views"); return v === "desktop" ? DESKTOP_VIEWS : v === "panes" ? DESKTOP_VIEWS.filter(x => x.panes) : VIEWS; };
+const DESIGN_VIEWS = [...DESKTOP_VIEWS.filter(v => !v.text), { label: "windowed", w: 1200, h: 760 },
+  ...VIEWS.filter(v => v.zoom || v.text)];
+const viewsOf = () => { const v = arg("views"); return v === "design" ? DESIGN_VIEWS : v === "desktop" ? DESKTOP_VIEWS : v === "panes" ? DESKTOP_VIEWS.filter(x => x.panes) : VIEWS; };
 async function game() {
-  const { SCENARIOS } = require("./visual/scenarios"), only = (arg("scenarios") || "").split(",").filter(Boolean), list = SCENARIOS.filter(s => !only.length || only.includes(s.id));
-  // a typo in --scenarios used to produce an empty document that still claimed complete coverage
-  if (only.length && !list.length) { console.error(`no scenario matched ${only.join(",")}: known ids are ${SCENARIOS.map(s => s.id).join(",")}`); process.exit(2); }
-  const rev = head(), want = arg("revision"); if (want && want !== true && rev !== want) { console.error(`revision mismatch: expected ${want}, checkout is ${rev}`); process.exit(2); }
-  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [], VIEWS = viewsOf();
-  const url = "file://" + path.join(GAME, "index.html");
+  const design = arg("design") ? require("./visual/design-evidence") : null;
+  const requested = design ? design.scenarios() : require("./visual/scenarios").SCENARIOS;
+  const only = (arg("scenarios") || "").split(",").filter(Boolean);
+  const list = requested.filter(s => !only.length || only.includes(s.id));
+  const unknown = only.filter(id => !requested.some(s => s.id === id));
+  if (unknown.length) throw Error("Unknown scenarios: " + unknown.join(", "));
+  const rev = head(), want = arg("revision");
+  if (want && rev !== want) throw Error("Revision mismatch: expected " + want + ", checkout is " + rev);
+  if (design && (!want || !arg("out") || fs.existsSync(OUT))) {
+    throw Error("Design evidence requires --revision and a fresh --out directory");
+  }
+  const runStarted = Date.now();
+  const pkg = design ? design.verifiedPackage(GAME, path.join(OUT, "package")) : null;
+  const root = design ? path.join(OUT, "package") : GAME;
+  const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [];
+  const VIEWS = arg("views") ? viewsOf() : design ? DESIGN_VIEWS : viewsOf();
+  const url = pathToFileURL(path.join(root, "index.html")).href;
+  try {
   fs.mkdirSync(path.join(OUT, "screens"), { recursive: true });
   for (const s of list) for (const v of VIEWS) {
-    const page = await b.newPage({ viewport: { width: v.w, height: v.h }, deviceScaleFactor: 1 }); page.on("pageerror", e => errors.push(`${s.id}/${v.label}: ${e.message}`));
+    const page = await b.newPage({ viewport: { width: v.w, height: v.h }, deviceScaleFactor: 1, ...(design ? { offline: true, locale: "en-US", timezoneId: "UTC" } : {}) }); page.on("pageerror", e => errors.push(`${s.id}/${v.label}: ${e.message}`));
     try {
       await page.goto(url); await page.waitForFunction(() => typeof newGame === "function" && typeof render === "function", null, { timeout: 15000 });
-      await page.evaluate(() => { window.__render0 = render; }); await page.evaluate(s.boot); await page.evaluate(s.setup, s.arg);
+      const trace = [{ action: "boot-package" }];
+      if (s.boot) { await page.evaluate(s.boot); trace.push({ action: "seed-engine", scenario: s.id }); }
+      if (s.setup) { await page.evaluate(s.setup, s.arg); trace.push({ action: "setup-fixture", scenario: s.id }); }
+      if (s.action) { await s.action(page, s.arg); trace.push({ action: "browser-interaction", scenario: s.id, argument: s.arg }); }
+      if (design) await design.settle(page);
       if (v.text) await page.evaluate(k => { const st = document.createElement("style"); st.id = "__qa_text"; st.textContent = `html{font-size:${100 * k}% !important}`; document.head.appendChild(st); }, v.text);
       await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
       if (v.end) await page.evaluate(COL.pageEnd);
@@ -257,17 +276,27 @@ async function game() {
         viewsRun.push({ scenario: s.id, view: v.label, screenshot: pv.screenshot, texts: pv.texts, controls: pv.controls, scrolls: pv.scrolls, pageRoom: pv.pageRoom, contrastBasis: pv.contrastBasis, panes: pv.panes });
         await page.close(); continue;
       }
-      const view = await auditView(page, ctx, { critical: s.critical || null }); const extra = v.label === "initial" ? await focusPass(page, view.ctx, 40) : [];
-      const all = [...view.findings, ...extra, ...view.review]; const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
+      const view = await auditView(page, ctx, { critical: s.critical || null, noTrial: !!design });
+      const shotName = `screens/${s.id}-${v.label}.png`; fs.writeFileSync(path.join(OUT, shotName), view.buf0);
+      const evidence = design ? await design.capture(page, view.facts, s, OUT, s.id + "-" + v.label, trace, shotName) : null;
+      const extra = v.label === "initial" || (design && v.label === "windowed") ? await focusPass(page, view.ctx, 40) : [];
+      const all = [...view.findings, ...extra, ...view.review];
       attachEvidence(all, view, OUT, shotName);
       for (const f of all) f.source = LOC.locate(GAME, f.check, f.selector);
-      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden, contrastBasis: view.measured, ...(paneScroll === null ? {} : { paneScroll }) });
+      findings.push(...view.findings, ...extra); review.push(...view.review); viewsRun.push({ scenario: s.id, view: v.label, screenshot: shotName, texts: view.facts.texts.length, controls: view.facts.controls.length, textBehindOtherContent: view.hidden, contrastBasis: view.measured, ...(evidence ? { evidence } : {}), ...(paneScroll === null ? {} : { paneScroll }) });
     } catch (e) { errors.push(`${s.id}/${v.label}: ${String(e.message).split("\n")[0]}`); }
     await page.close();
   }
-  await b.close();
+  } finally { await b.close(); }
   // text and zoom views only add what scaling itself breaks, so the same defect is not counted four times
   const doc = finish(findings, review, scen, viewsRun, errors, list.length * VIEWS.length);
+  if (design) doc.design = {
+    package: pkg, runStarted: new Date(runStarted).toISOString(), elapsedMs: Date.now() - runStarted,
+    browserVersion: b.version(), playwrightVersion: require("playwright/package.json").version,
+    osRelease: require("node:os").release(), scenarioInventory: requested.map(x => ({ id: x.id, source: x.source })),
+    deferred: requested.filter(s => !list.includes(s)).map(s => s.id),
+    performed: list.map(s => s.id), views: VIEWS.map(v => v.label), scope: only.length ? "targeted" : "periodic",
+  };
   write(doc);
 }
 function finish(findings, review, scen, viewsRun, errors, expectedViews) {
