@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { compareInputs, proofFor } = require("../tools/ci/staging-acceptance-reuse");
+const { compareInputs, proofFor, environmentMatch } = require("../tools/ci/staging-acceptance-reuse");
 const { makeZip } = require("./helpers/make-zip");
 
 function fixture(t) {
@@ -36,25 +36,36 @@ function fixture(t) {
   return { root, source, sourceTree, target, file, write, commit, git };
 }
 
-function remote(source, tree, change = () => {}) {
+function remote(source, tree, change = () => {}, id = 42) {
   const repository = { full_name: "QuanKing20/Republic", id: 5 };
-  const run = { id: 42, repository, head_repository: repository, event: "push",
+  const run = { id, workflow_id: 443656252, repository, head_repository: repository, event: "push",
     path: ".github/workflows/next-acceptance-validation.yml", head_branch: "chatgpt/next-acceptance-validation",
     head_sha: source, run_attempt: 2, status: "completed", conclusion: "success" };
   const jobs = ["combined-full", "combined-gui",
     ...Array.from({ length: 8 }, (_, index) => "combined-cases (" + (index + 1) + ")")]
     .map(name => ({ name, run_id: run.id, run_attempt: run.run_attempt, head_sha: source,
       status: "completed", conclusion: "success" }));
-  const identity = { commit: source, tree, run: "42", attempt: "2", node: "v22.23.5" };
+  const identity = { commit: source, tree, run: String(id), attempt: "2", node: "v22.23.5" };
   const hashes = { gameHash: "a".repeat(16), qaHash: "b".repeat(16) };
   const simulation = { mode: "full", provenance: { ...hashes, commit: source, dirty: 0,
     machine: { node: identity.node }, command: "qa.js full --prop-seed=20261204" } };
-  const durations = Object.fromEntries(Array.from({ length: 109 }, (_, n) => [n.toString(16).padStart(16, "0"), 1]));
-  const distributed = { ...identity, seed: 20261204, cases: 109, count: 8, durations,
-    caseDigest: "c".repeat(64), planDigest: "d".repeat(64), timingDigest: "e".repeat(64) };
-  const graphical = { provenance: { ...identity, ...hashes, playwright: "1.65.2", chromium: "159.0.8154.6" }, screenshots: {} };
-  change({ distributed, graphical, simulation });
-  const files = Object.fromEntries(Object.keys(durations).map(id => ["jobs/" + id + ".json", "{}"]));
+  const digestBytes = value => createHash("sha256").update(value).digest("hex");
+  const jobsById = Object.fromEntries(Array.from({ length: 109 }, (_, n) => {
+    const job = { type: "fixture", spec: { n } };
+    const id = createHash("sha1").update(JSON.stringify(job)).digest("hex").slice(0, 16);
+    return [id, job];
+  }));
+  const ids = Object.keys(jobsById);
+  const durations = Object.fromEntries(ids.map(id => [id, 1]));
+  const contract = { schema: 1, ...identity, seed: 20261204, count: 8,
+    caseDigest: digestBytes(ids.slice().sort().join("\n")), planDigest: "d".repeat(64), timingDigest: "e".repeat(64) };
+  const distributed = { ...contract, cases: 109, durations };
+  const graphical = { provenance: { ...identity, ...hashes, playwright: "1.65.2", chromium: "159.0.8154.6" },
+    result: { findings: [] }, screenshots: {} };
+  const files = Object.fromEntries(ids.map(id => ["jobs/" + id + ".json", JSON.stringify({
+    job: jobsById[id], stamp: digestBytes(JSON.stringify(contract)), ok: true, wall: 1, res: { findings: [] },
+  })]));
+  change({ distributed, graphical, simulation, files, identity });
   files["simulation-report.json"] = JSON.stringify(simulation);
   files["distributed-proof.json"] = JSON.stringify(distributed);
   files["gui.json"] = JSON.stringify(graphical);
@@ -63,16 +74,17 @@ function remote(source, tree, change = () => {}) {
     metrics: Object.fromEntries(Array.from({ length: 104 }, (_, index) => [index, {}])),
     combined: { ...identity, ...hashes, workflowCommit: source, cases: 109, shards: 8,
       simulationReportSha256: digest("simulation-report.json"), simulationProofSha256: digest("distributed-proof.json"),
-      graphicalEvidenceSha256: digest("gui.json") },
+      graphicalEvidenceSha256: digest("gui.json"), graphicalProvenance: graphical.provenance },
   });
   const bytes = makeZip(files);
-  const artifact = { id: 24, name: "acceptance-full-evidence", expired: false, expires_at: "2099-01-01T00:00:00Z",
+  const artifact = { id: id - 18, name: "acceptance-full-evidence", expired: false, expires_at: "2099-01-01T00:00:00Z",
     size_in_bytes: bytes.length, digest: "sha256:" + createHash("sha256").update(bytes).digest("hex"),
     workflow_run: { id: run.id, head_sha: source, head_branch: run.head_branch, repository_id: 5, head_repository_id: 5 } };
-  const responses = { "actions/runs/42": run, "actions/runs/42/attempts/2/jobs?per_page=100": { jobs },
-    "actions/runs/42/artifacts?per_page=100": { artifacts: [artifact] } };
+  const runPath = "actions/runs/" + id;
+  const responses = { [runPath]: run, [runPath + "/attempts/2/jobs?per_page=100"]: { jobs },
+    [runPath + "/artifacts?per_page=100"]: { artifacts: [artifact] } };
   function request(endpoint) {
-    if (endpoint === "actions/artifacts/24/zip") return bytes;
+    if (endpoint === "actions/artifacts/" + artifact.id + "/zip") return bytes;
     assert(Object.hasOwn(responses, endpoint), endpoint);
     return Buffer.from(JSON.stringify(responses[endpoint]));
   }
@@ -84,7 +96,8 @@ test("separates the standalone visual checks from an otherwise identical combine
   const { request, artifact } = remote(source, sourceTree);
   const verify = target => proofFor(root, source, target, "42", request, Date.now(), source);
   const proof = verify(target);
-  assert.equal(proof.status, "reusable");
+  assert.equal(proof.status, "fresh-required");
+  assert.equal(proof.environment, "unverified");
   assert.equal(proof.inputs.source, source);
   assert.equal(proof.inputs.target, target);
   assert.notEqual(proof.inputs.sourceTree, proof.inputs.targetTree);
@@ -141,9 +154,62 @@ test("rejects foreign runs, missing or mixed job attempts, expired artifacts, an
       if (endpoint === "actions/runs/42" && ++reads === 2) replaced.run.run_attempt = 3;
       return original(endpoint);
     },
-  }), /source run attempt changed/);
+  }), /hosted run attempt changed/);
   const archivedAttempt = service(({ distributed }) => { distributed.attempt = "1"; });
   assert.throws(() => verify(archivedAttempt), /Archive contents do not match/);
   const chromium = service(({ graphical }) => { graphical.provenance.chromium = "old"; });
   assert.throws(() => verify(chromium), /Archive contents do not match/);
+});
+
+test("recomputes the case inventory and validates archived case provenance", t => {
+  const { root, source, sourceTree, target } = fixture(t);
+  const verify = change => proofFor(root, source, target, "42", remote(source, sourceTree, change).request, Date.now(), source);
+  assert.throws(() => verify(({ distributed }) => { distributed.caseDigest = "0".repeat(64); }), /case inventory digest/);
+  assert.throws(() => verify(({ files }) => { files[Object.keys(files)[0]] = "{}"; }), /Invalid archived case result/);
+  assert.throws(() => verify(({ graphical }) => {
+    graphical.result.findings = [{ screenshot: "screens/missing.png" }];
+  }), /Missing or oversized acceptance entry/);
+});
+
+function environments(identity) {
+  const base = { os: "Linux", arch: "X64", imageOS: "ubuntu24", imageVersion: "20261201.1.0",
+    kernel: "7.0.0-azure", nodeDigest: "a".repeat(64), systemDigest: "b".repeat(64) };
+  const browser = { ...base, browserDigest: "c".repeat(64), playwrightDigest: "d".repeat(64) };
+  return { schema: 1, ...identity, jobs: {
+    "combined-gui": { ...browser }, "combined-full": { ...base },
+    ...Object.fromEntries(Array.from({ length: 8 }, (_, index) => ["combined-cases (" + (index + 1) + ")", { ...base }])),
+  } };
+}
+
+test("environment proof binds every job to exact hosted identities and compares resolved dependencies", () => {
+  const source = { commit: "a".repeat(40), tree: "b".repeat(40), run: "42", attempt: "2" };
+  const target = { commit: "c".repeat(40), tree: "d".repeat(40), run: "43", attempt: "1" };
+  const donor = environments(source);
+  const receiver = environments(target);
+  assert.doesNotThrow(() => environmentMatch(donor, receiver, source, target));
+  assert.throws(() => environmentMatch(donor, null, source, target), /Missing exact hosted environment/);
+  assert.throws(() => environmentMatch(donor, { ...receiver, attempt: "2" }, source, target), /Missing exact hosted environment/);
+  receiver.jobs["combined-gui"].systemDigest = "e".repeat(64);
+  assert.throws(() => environmentMatch(donor, receiver, source, target), /Hosted environments differ/);
+  delete receiver.jobs["combined-gui"].playwrightDigest;
+  assert.throws(() => environmentMatch(donor, receiver, source, target), /Incomplete runner or resolved dependency/);
+  delete receiver.jobs["combined-cases (8)"];
+  assert.throws(() => environmentMatch(donor, receiver, source, target), /Missing exact hosted environment/);
+});
+
+test("two matching authenticated evidence bundles cannot activate reuse policy", t => {
+  const { root, source, sourceTree, target, git } = fixture(t);
+  const addEnvironment = ({ files, identity }) => {
+    files["environment.json"] = JSON.stringify(environments(identity));
+  };
+  const donor = remote(source, sourceTree, addEnvironment);
+  const receiver = remote(target, git("rev-parse", target + "^{tree}"), addEnvironment, 43);
+  const request = endpoint => endpoint.startsWith("actions/runs/43") || endpoint === "actions/artifacts/25/zip"
+    ? receiver.request(endpoint) : donor.request(endpoint);
+  const receipt = proofFor(root, source, target, "42", request, Date.now(), source, "43");
+  assert.equal(receipt.environment.status, "equivalent");
+  assert.equal(receipt.evidence.run, 42);
+  assert.equal(receipt.environment.comparedWith.run, 43);
+  assert.equal(receipt.status, "fresh-required");
+  assert.match(receipt.reason, /No reviewed adoption policy/);
 });
