@@ -42,17 +42,32 @@ test("a history exception excuses exactly one commit, file and rule, and nothing
   assert.equal(S.scanHistory(d, [e("anthropic-key", { file: "t/other.js" })]).length, 2, "another file is not excused");
   assert.equal(S.scanHistory(d, [e("anthropic-key", { commit: sha40 })]).length, 2, "another commit is not excused");
 });
+test("a fingerprinted exception leaves a second credential URL in the same commit and file visible", () => {
+  const fixture = "const fixture = '" + fake.url + "';";
+  const other = "const other = '" + fake.url.replace("/x", "/y") + "';";
+  const lineSha256 = require("node:crypto").createHash("sha256").update(fixture).digest("hex");
+  const check = (lines, expected) => {
+    const { d, full } = histRepo(lines.join("\n") + "\n");
+    const entry = { commit: full, file: "t/f.js", rule: "credential-url", lineSha256, why: "synthetic fixture" };
+    assert.equal(S.scanHistory(d, [entry]).length, expected);
+  };
+  check([fixture], 0);
+  check([fixture, other], 1);
+  check([other, fixture], 1);
+  check([other], 1);
+});
 test("a malformed history exception is an error, never a silent pass: short hash, unknown rule, missing file or reason", () => {
   const { d, full } = histRepo("let a = 1;\n");
-  for (const bad of [{ commit: full.slice(0, 10) }, { rule: "no-such-rule" }, { file: "" }, { why: " " }, null]) assert.throws(() => S.scanHistory(d, [bad === null ? null : { commit: full, file: "t/f.js", rule: "github-token", why: "x", ...bad }]), /allow list/, JSON.stringify(bad));
+  for (const bad of [{ commit: full.slice(0, 10) }, { rule: "no-such-rule" }, { file: "" }, { why: " " }, { lineSha256: "" }, { lineSha256: null }, null]) assert.throws(() => S.scanHistory(d, [bad === null ? null : { commit: full, file: "t/f.js", rule: "github-token", why: "x", ...bad }]), /allow list/, JSON.stringify(bad));
 });
 test("the repository's real exceptions excuse nothing in any other history: the same file path and rule in a different commit is still a finding", () => {
   const allow = JSON.parse(fs.readFileSync(path.join(__dirname, "../tools/qa/data/secret-scan-allow.json"), "utf8")).history;
   assert.ok(allow.length >= 2);
   for (const e of allow) {
-    const { d } = repo({ [e.file]: "const x = '" + (e.rule === "github-token" ? fake.github : fake.anthropic) + "';\n" }); // a new commit that uses the excused path and the excused rule
+    const fixture = e.rule === "github-token" ? fake.github : fake.url;
+    const { d } = repo({ [e.file]: "const x = '" + fixture + "';\n" });
     const r = S.scanHistory(d, allow);
-    assert.ok(r.some(x => x.file === e.file && x.rule === (e.rule === "github-token" ? "github-token" : "anthropic-key")), `${e.file} / ${e.rule} in an unrelated commit is still reported with the real allow list in force: ` + JSON.stringify(r));
+    assert.ok(r.some(x => x.file === e.file && x.rule === e.rule), `${e.file} / ${e.rule} in an unrelated commit is still reported with the real allow list in force: ` + JSON.stringify(r));
   }
 });
 test("the repository's own exceptions are valid and each one still matches a real finding or is harmlessly stale", () => {

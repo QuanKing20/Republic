@@ -13,6 +13,8 @@ const AFFIRM = ["yes", "y", "go", "accept", "mend", "reach", "call", "ok", "swap
 const SXPRI = ["speak", "pet", "coal", "press", "walk", "vol", "cap", "pledge", "story", "plan", "disc", "expl", "g1", "g2", "ed", "door", "meet", "fund", "party", "adv", "paper", "proj", "inc", "end", "hit", "pos"];
 const storyPick = pref => it => { for (const p of pref) if (it.opts.includes(p)) return p; return it.opts.find(o => o !== "ign") || it.opts[0]; };
 
+const { NEXT } = require("../lab/funnel");
+
 const STRATEGIES = {
   idle: { label: "Idle: only advances time (baseline for world stability and the cost of doing nothing)", controlled: false, start: "office",
     quarter(b) { } },
@@ -22,13 +24,20 @@ const STRATEGIES = {
       const s = b.state(); if (s.off >= 0 && i % 2 === 0) { const [t, x] = BILLS[(i / 2 + b.cfg.sd) % BILLS.length | 0]; b.file(x, t); }
       if (s.cap > 0 && s.off >= 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
     } },
-  climber: { label: "Climber: legislator who runs for the highest office legally open every cycle", controlled: false, start: "office",
+  climber: { label: "Climber: checks the filing window each quarter and runs for the most competitive reachable office", controlled: false, start: "office",
     quarter(b, i) {
       b.answerInbox(it => pickOpt(it, AFFIRM)); b.answerStories(storyPick(SXPRI));
-      const s = b.state(); if (s.off >= 0 && i % 3 === 0) { const [t, x] = BILLS[(i + b.cfg.sd) % BILLS.length]; b.file(x, t); }
-      if (s.cap > 0) b.act("fund", "(()=>{try{fund()}catch(e){throw e}})()");
-      if (s.camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])try{if(G.cap>=1)f()}catch(e){throw e}})()`);
-      if (!s.camp && i % 4 === 1) b.climb();
+      const s = b.state();
+      if (s.cap > 0) b.act("fund", "fund()");
+      // Explore another office during an automatic re-election campaign, before the nomination locks the race.
+      if (!s.camp || s.camp === "seat" && s.off >= 0 && s.ph !== "gen") {
+        const k = b.call("open higher races", `filingOpen() ? __qaData
+          .filter(k => avail(k,NEXTY()).ok && legal(k).ok)
+          .sort((a,b) => viab(b).s - viab(a).s)[0] : null`, NEXT[s.off] || []);
+        if (k) b.climb([k]);
+      }
+      if (s.off >= 0 && i % 3 === 0) { const [t, x] = BILLS[(i + b.cfg.sd) % BILLS.length]; b.file(x, t); }
+      if (b.state().camp) b.call("campaign", `(()=>{for(const f of [()=>adBuy("rec",1),()=>fieldBuy(1),()=>outreach(),()=>prepDebate()])if(G.cap>=1)f()})()`);
     } },
   networker: { label: "Networker: the climber who also works relationships — asks supportive colleagues (and one from the other party) to co-sponsor, joins a colleague's bill, finds a mentor, meets the mentor each quarter (BL-100)", controlled: false, start: "office",
     quarter(b, i) {

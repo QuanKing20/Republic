@@ -18,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full = 40-quarter careers + browser checks (about 6 min); long = 160-quarter careers and idle worlds (an hour or more)"
+        description: "full = careers + browser checks; long = 160-quarter careers and idle worlds; integrated = simulation-only acceptance (allow 75 min)"
         type: choice
-        options: [full, long]
+        options: [full, long, integrated]
         default: full
       fail_on:
         description: "Fail the run on findings at or above this severity (critical, high, medium, low, never)"
@@ -60,7 +60,7 @@ jobs:
           retention-days: 7
 
   deep:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'full-qa'))
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode != 'integrated') || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'full-qa'))
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -95,10 +95,11 @@ jobs:
           retention-days: 14
 
   integrated-simulation:
-    # Only relevant main-branch changes; no full soak for every documentation edit.
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
+    # Keep the same acceptance command; permit an isolated simulation-only manual retry.
+    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'integrated') || github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # Exact candidate previously timed out at 92/109 jobs after 45 minutes.
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

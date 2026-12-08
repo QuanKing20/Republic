@@ -75,8 +75,19 @@ test("a first-time candidate short of signatures is told what is missing, not th
   assert.match(h, /Signatures needed/, "the card names the missing step");
   assert.doesNotMatch(h, /Barred by law/, "petition signatures are not a legal bar");
   assert.match(h, /0 of 100 signatures/, "and says what is missing in numbers");
-  const barred = g.run("(()=>{const o=legal;legal=()=>({ok:false,items:[{t:'Minimum age',have:'18',need:'21',ok:false}],bar:'you must be 21'});const h=candCard('seat',NEXTY());legal=o;return h})()");
+  const barred = g.run("G.me.age0=18;candCard('seat',NEXTY())");
+  assert.match(barred, /you must be 21/);
   assert.match(barred, /Barred by law/, "a genuine legal bar is still named as one");
+});
+
+test("a fee-only race identifies the missing filing fee and exposes fundraising", () => {
+  const g = begin();
+  g.run("G.cash=0; G.cap=2");
+  assert.match(g.run("candCard('ush',NEXTY())"), /Filing fee needed/);
+  assert.match(g.run("detailH('ush',NEXTY())"), /onclick="fund\(\)">Raise money/);
+  g.run("fund()");
+  assert.equal(g.run("legal('ush').ok"), true);
+  assert.match(g.run("detailH('ush',NEXTY())"), /Declare candidacy/);
 });
 
 test("a private citizen is not shown an empty job-approval chart", () => {

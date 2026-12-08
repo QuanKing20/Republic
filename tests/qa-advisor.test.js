@@ -41,6 +41,15 @@ test("vet refuses every blocked office with the game's own reason and names what
   assert.match(A.vet(a, { kind: "declare", k: "uss" }).why, /closed to you: you must be 30/); assert.equal(A.vet(a, { kind: "declare", k: "nowhere" }).ok, false);
   const camp = A.advise({ ...o, camp: { k: "gov", ph: 1 } }); assert.match(A.vet(camp, { kind: "declare", k: "gov" }).why, /already running/);
 });
+test("the advisor offers an eligible switch from automatic reelection before nomination only", () => {
+  const rungs = { ush: rung({ v: 0.5 }) };
+  const primary = A.advise(raw({ rungs, camp: { k: "seat", ph: "prim" } }));
+  assert.ok(primary.actions.some(a => a.kind === "declare" && a.k === "ush"));
+  assert.equal(A.vet(primary, { kind: "declare", k: "ush" }).ok, true);
+  const nominated = A.advise(raw({ rungs: { ush: rung() }, camp: { k: "seat", ph: "gen" } }));
+  assert.equal(nominated.actions.some(a => a.kind === "declare"), false);
+  assert.match(A.vet(nominated, { kind: "declare", k: "ush" }).why, /already running/);
+});
 const j = x => JSON.stringify(x);
 
 test("promise discipline: pledges to constituents and groups and unkeepable vote promises are named and avoided; locked options never recommended", () => {

@@ -16,7 +16,7 @@ b{font-weight:600}small{font-size:12px}.m{color:var(--mut)}p{margin:6px 0}a{colo
 .rail nav{display:flex;flex-direction:column;gap:2px;flex:1}
 .nv{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:7px;color:var(--mut);background:none;border:0;border-left:3px solid transparent;cursor:pointer;text-align:left;transition:background .15s,color .15s}
 .nv:hover{background:var(--pan);color:var(--tx)}.nv.on{background:linear-gradient(90deg,rgba(201,162,78,.16),transparent);color:var(--br2);border-left-color:var(--br)}
-.nv .nb{margin-left:auto;background:var(--br);color:#1b1608;border-radius:10px;padding:0 7px;font-size:11px;font-weight:700}
+.nv .nb{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--br);color:#1b1608;font-size:11px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .rail .foot{border-top:1px solid var(--ln);padding-top:10px;display:flex;flex-direction:column;gap:2px}
 .main{margin-left:var(--rw);flex:1;min-width:0;padding-bottom:84px}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:10px 24px;background:rgba(13,18,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}

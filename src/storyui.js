@@ -18,28 +18,38 @@ function sxPressH(s){const X=G.sx.pr.filter(p=>p.sid==s.id).slice(0,3);return X.
 function storySceneH(s){const key={crt:"judicial-chamber",int:"news-room",chr:"campaign-hq",fed:"national-atlas",site:"economic-office",clo:"economic-office",hou:"economic-office",out:"campaign-hq",spe:"campaign-hq",ele:"campaign-hq",rvl:"legislative-office",ald:"legislative-office",con:"citizen-office",agf:"economic-office",gen:"archives"}[s.k];if(!key)return "";const paint=scenePaintH(key,"story-context-image");return paint?'<figure class="story-context">'+paint+'<figcaption>Illustrative setting · '+esc((SXC[s.k]||SXC.gen)[2])+'</figcaption></figure>':"";}
 // Briefing first, record second. The people involved and what is at stake come before the
 // file's history, because a case file is read to decide something, not to be admired.
-function sxCaseH(s,full){const c=SXC[s.k]||SXC.gen,st=sxStatus(s),a=st.a;
+// Briefings answer four questions in order: what happened, why it matters, what you can do,
+// and where the work is actually done. The history and the press sit behind one record fold so
+// the page reads as one situation instead of a wall of panels.
+const SXHOME={grd:{line:"The signatures, your state's rule and the filing deadline are tracked on Elections. This file reports the situation; the drive itself runs there.",btn:"Open the petition drive",fn:"grOpenDrive()"}};
+function sxHomeH(s){const h=SXHOME[s.k];if(!h||G.off>=0)return"";return `<div class="case-home"><small class="command-kicker">Where this is handled</small><p>${esc(h.line)}</p><button class="s" onclick="${h.fn}">${esc(h.btn)}</button></div>`}
+function sxCaseH(s,full){const c=SXC[s.k]||SXC.gen,st=sxStatus(s),a=st.a,last=s.log[s.log.length-1]||{};
  return`<article class="case ${s.open?"":"closed"}" style="--k:${c[0]}" data-kind="${esc(s.k)}"><div class="story-case-meta"><div class="tab">${ic(c[1],13)} ${c[2]}</div><span class="stamp ${s.open?"":"res"}">${st.stamp}</span></div>
  <h3>${esc(s.t||"")}</h3><small class="m">${esc(s.k==="frc"?"National":s.sc==G.home?"Your state":sn(s.sc))} · opened ${qlab(s.q)}${s.open?"":" · closed "+qlab(s.end)}</small>
- <div class="story-label">People and institutions</div><div class="cast cast-strip">${sxCastH(s)}</div>
- ${a?`<div class="case-stakes"><small class="command-kicker">What is at stake</small><p>${esc(a.why)}</p></div>`:""}
- ${full?sxDecH(s):""}${sxPartH(s)}
- ${full&&s.open?storySceneH(s):""}
+ ${last.t?`<div class="story-now"><small class="command-kicker">What happened</small><p><small class="m">${esc(last.d||qlab(G.n.q))}</small> ${esc(last.t)}</p></div>`:""}
+ ${sxCastH(s)?`<div class="story-cast-row"><span class="story-label">People and institutions</span><div class="cast cast-strip">${sxCastH(s)}</div></div>`:""}
+ ${a?`<div class="case-stakes"><small class="command-kicker">What is at stake</small><p>${esc(a.why)}</p></div>`:s.stakes?`<div class="case-stakes"><small class="command-kicker">Why it matters</small><p>${esc(s.stakes)}</p></div>`:""}
+ ${full?sxDecH(s):""}${full?sxHomeH(s):""}${full&&s.open?storySceneH(s):""}
+ <details class="case-record"${full?"":" open"}><summary>The record</summary>${sxPartH(s)}
  <div class="story-label">How this started</div><p class="cause">${esc(s.why)}</p>
  ${s.prior?`<aside class="case-history"><small class="command-kicker">Earlier case involving the same participants</small><b>${esc(s.prior.t)}</b><small class="m">${esc(qlab(s.prior.end))} · ${esc(s.prior.out)}</small><p class="m">Related history, not necessarily the cause of this new development.</p></aside>`:""}
  <div class="story-label">Developments</div><ol class="tl">${s.log.map(e=>`<li class="${e.y?"you":""}"><small class="m">${esc(e.d)}</small> ${esc(e.t)}</li>`).join("")}</ol>
- ${full?sxPressH(s):""}
+ ${full?sxPressH(s):""}</details>
  ${!full&&s.open?`<button class="s" onclick="SXV=${s.id};tab='Stories';render()">Open the file</button>`:""}${full&&s.open&&s.sc!=G.home&&G.off>=0?(s.oth?`<p class="m"><small>You have weighed in.</small></p>`:`<div class="dec" style="--k:${c[0]}"><b>Not your state, but you can weigh in</b><div class="opts"><button class="s" onclick="sxOther(${s.id},'call')">Call the governor (1 slot)</button> <button class="s" onclick="sxOther(${s.id},'say')">Make a statement</button></div></div>`):""}</article>`}
 
 function vSt(){const X=G.sx,open=sxOpen(),home=open.filter(s=>s.sc==G.home),els=open.filter(s=>s.sc!=G.home),sel=SXV!=null?X.st.find(s=>s.id==SXV):null,closed=X.st.filter(s=>!s.open).slice(-4).reverse();
  const front=["led","her","dis"].map(o=>{const sk={},it=X.pr.filter(p=>p.o==o).sort((a,b)=>(b.sc==G.home)-(a.sc==G.home)).filter(p=>{if(p.sc==G.home)return 1;if(sk[p.k])return 0;return sk[p.k]=1}).slice(0,2);return`<div class="paper press-edition press-compact" data-outlet="${esc(o)}"><div class="mast">${esc(OUT[o].n)}</div><small class="m">${esc(OUT[o].s)} · reaches ${esc(OUTX[o].aud)}</small>${it.length?it.map(p=>`<div class="hd"><b>${esc(p.h)}</b><br><small class="m">${esc(p.d.slice(0,150))}${p.d.length>150?"…":""}</small></div>`).join(""):`<p class="m"><small>Nothing in this paper yet.</small></p>`}</div>`}).join("");
  const rem=[...X.biz.map(b=>({n:b.nm,o:b,t:"company"})),...X.jr.map(j=>({n:j.nm+" ("+OUT[j.out].n+")",o:j,t:"reporter"})),...Object.keys(X.gv).map(k=>({n:"Gov. "+(who(X.gv[k])||{}).nm+" ("+k+")",o:who(X.gv[k]),t:"governor"}))].filter(x=>x.o&&(x.o.mem||[]).length&&Math.abs(relPeek(x.o))>=3).sort((a,b)=>Math.abs(b.o.rel)-Math.abs(a.o.rel)).slice(0,6);
- return`<header class="sxh story-command"><div><small class="command-kicker">Political situation room · ${esc(qlab(G.n.q))}</small><h2>Developing situations</h2><p class="m">Built from what is really happening: margins, rents, backlogs, rulings and the people involved. The world moves without you; step in where you have a reason and the authority.</p></div><div class="story-command-stats"><div><strong>${home.length}</strong><small>Local files</small></div><div><strong>${home.filter(s=>sxStatus(s).k==="decide").length}</strong><small>Need action</small></div><div><strong>${els.length}</strong><small>National files</small></div></div></header>
+ // The situation line is a single row. The banner above already carries the scene and the
+ // title, and at 1440×900 a second introductory paragraph pushed the decision itself under
+ // the fixed quarter bar. The counts stay because they are real state.
+ // The banner above already carries the title, so repeating it here only pushed the files down.
+ return`<header class="sxh story-command"><div><small class="command-kicker">Political situation room · ${esc(qlab(G.n.q))}</small><small class="story-command-sub">Built from what is really happening. The world moves without you; step in where you have authority.</small></div><div class="story-command-stats"><div><strong>${home.length}</strong><small>Local files</small></div><div><strong>${home.filter(s=>sxStatus(s).k==="decide").length}</strong><small>Need action</small></div><div><strong>${els.length}</strong><small>National files</small></div></div></header>
  <div class="cols story-columns"><div>${home.length?home.slice().sort((a,b)=>Number(sxStatus(b).k==="decide")-Number(sxStatus(a).k==="decide")).map(s=>sxCaseH(s,1)).join(""):`<div class="c"><p class="m">No situation in your state is open right now. Advance time: developments arrive as the economy and institutions change.</p></div>`}${sel&&sel.sc!=G.home?sxCaseH(sel,1):""}
  ${closed.length?`<h3 class="sxs">Recently closed</h3>${closed.map(s=>sxCaseH(s,0)).join("")}`:""}</div>
  <div><div class="c"><h3>${ic("news",14)} In the papers</h3><div class="front">${front}</div></div>
- <div class="c"><h3>${ic("map",14)} Around the country</h3>${els.length?els.map(s=>`<div class="n sxl" style="border-left:3px solid ${sxKc(s)}"><small class="tag story-category">${(SXC[s.k]||SXC.gen)[2]} · ${sn(s.sc)}</small><br>${esc(s.t||"")}<br><small class="m">${esc((s.log[s.log.length-1]||{}).t||"")}</small><br><button class="s" onclick="SXV=${s.id};render()">Open the file</button></div>`).join(""):`<p class="m">Quiet elsewhere.</p>`}</div>
- <div class="c"><h3>${ic("people",14)} Who remembers you</h3>${rem.length?rem.map(x=>`<div class="n"><b>${esc(x.n)}</b> <small class="m">${x.t} · ${esc(relLbl(x.o))}</small><br><small class="m">“${esc(x.o.mem.slice(-1)[0].t||x.o.mem.slice(-1)[0].k)}”</small></div>`).join(""):`<p class="m">Companies, reporters and governors keep a record of how you treat them. Take part in a story and it will show here.</p>`}</div></div></div>`}
+ <details class="c side-files"><summary>Elsewhere, and who remembers you</summary><div class="c"><h3>${ic("map",14)} Around the country</h3>${els.length?els.map(s=>`<div class="n sxl" style="border-left:3px solid ${sxKc(s)}"><small class="tag story-category">${(SXC[s.k]||SXC.gen)[2]} · ${sn(s.sc)}</small><br>${esc(s.t||"")}<br><small class="m">${esc((s.log[s.log.length-1]||{}).t||"")}</small><br><button class="s" onclick="SXV=${s.id};render()">Open the file</button></div>`).join(""):`<p class="m">Quiet elsewhere.</p>`}</div>
+ <div class="c"><h3>${ic("people",14)} Who remembers you</h3>${rem.length?rem.map(x=>`<div class="n"><b>${esc(x.n)}</b> <small class="m">${x.t} · ${esc(relLbl(x.o))}</small><br><small class="m">“${esc(x.o.mem.slice(-1)[0].t||x.o.mem.slice(-1)[0].k)}”</small></div>`).join(""):`<p class="m">Companies, reporters and governors keep a record of how you treat them. Take part in a story and it will show here.</p>`}</div></details></div></div>`}
 // ---- the Office desk: breaking item, your open files, today's papers
 function sxOfficeH(){if(!G.sx)return"";const X=G.sx,home=sxOpen().filter(s=>s.sc==G.home),brk=home.find(s=>s.urg&&sxStatus(s).k=="decide")||(X.halt&&sxOpen().find(s=>s.id==X.halt.sid&&sxStatus(s).k=="decide"));
  const seen={},lead=[];for(const p of X.pr){const k=p.sid+"/"+p.q;if(seen[k])seen[k].outs.push(p.o);else lead.push(seen[k]={...p,outs:[p.o]})}lead.length=Math.min(3,lead.length);if(!home.length&&!lead.length)return"";
@@ -51,7 +61,9 @@ function sxOfficeH(){if(!G.sx)return"";const X=G.sx,home=sxOpen().filter(s=>s.sc
 // A schedule slot or a dollar figure is a cost of the decision, so it is printed as a price on the key instead of hidden in the sentence.
 function sxOptsH(s,a){
  const split=l=>{const m=String(l).match(/[(]([^)]*slot[^)]*)[)] *$/i)||String(l).match(/[(]([$][^)]*)[)]/);return m?{t:l.replace(m[0]," ").trim(),c:m[1]}:{t:l,c:""}};
- const btn=(o,i)=>{const q=split(o.l),cost=q.c?`<small class="opt-cost">${esc(q.c)}</small>`:"";return o.lock?`<button class="s lk" disabled title="${esc(o.lock)}">${esc(q.t)}${cost}<small>${esc(o.lock)}</small></button>`:`<button class="${i?"s":""}" onclick="sxDo(${s.id},'${o.id}')">${esc(q.t)}${cost}</button>`};
+ const btn=(o,i)=>{const q=split(o.l),cost=q.c?`<small class="opt-cost">${esc(q.c)}</small>`:"";// No option is primary by position: a bright key marks what the game recommends, and a story
+ // option never is. Every live option reads as available, equally weighted.
+ const rec=o.rec?" rec":"";return o.lock?`<button class="s lk" disabled title="${esc(o.lock)}">${esc(q.t)}${cost}<small>${esc(o.lock)}</small></button>`:`<button class="s av${rec}" onclick="sxDo(${s.id},'${o.id}')">${esc(q.t)}${cost}</button>`};
  if(!a.opts.some(o=>o.g))return`<div class="opts">${a.opts.map(btn).join(" ")}</div>`;
  const gs=[];a.opts.forEach((o,i)=>{const k=o.g||"Other";let g=gs.find(x=>x.k==k);if(!g)gs.push(g={k,o:[]});g.o.push([o,i])});
  return gs.map(g=>`<div class="og"><small class="m decision-group-label">${esc(g.k)}</small><div class="opts">${g.o.map(x=>btn(x[0],x[1])).join(" ")}</div></div>`).join("")}

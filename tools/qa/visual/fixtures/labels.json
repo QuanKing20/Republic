@@ -1,0 +1,200 @@
+{
+ "schema": "republic.visual.labels/1",
+ "note": "Independent ground truth. Written from how the fixtures were built (absolute CSS boxes in defects.html), not from detector output. A defect label names the fixture, the check family that should fire and the region where it is. clean.html has no labelled defects.",
+ "viewport": [
+  800,
+  600
+ ],
+ "fixtures": {
+  "defects": "defects.html",
+  "clean": "clean.html"
+ },
+ "clean": [
+  "clean"
+ ],
+ "labels": [
+  {
+   "id": "L1",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "region": {
+    "x": 20,
+    "y": 20,
+    "w": 260,
+    "h": 30
+   },
+   "why": "#bbb on #fff is 1.9:1"
+  },
+  {
+   "id": "L2",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "region": {
+    "x": 20,
+    "y": 60,
+    "w": 400,
+    "h": 30
+   },
+   "why": "#777 over a #1a1a1a to #f0f0f0 gradient falls to 1.0-1.3:1 in the middle"
+  },
+  {
+   "id": "L3",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "region": {
+    "x": 20,
+    "y": 100,
+    "w": 260,
+    "h": 30
+   },
+   "why": "pale cream on gold, 1.5:1"
+  },
+  {
+   "id": "L4",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "region": {
+    "x": 20,
+    "y": 140,
+    "w": 260,
+    "h": 30
+   },
+   "why": "ink at 20% opacity on white"
+  },
+  {
+   "id": "L5",
+   "fixture": "defects",
+   "check": "clip.text",
+   "region": {
+    "x": 20,
+    "y": 180,
+    "w": 120,
+    "h": 22
+   },
+   "why": "nowrap text 3x wider than its overflow:hidden box"
+  },
+  {
+   "id": "L6",
+   "fixture": "defects",
+   "check": "occlusion.hit-test",
+   "region": {
+    "x": 20,
+    "y": 545,
+    "w": 160,
+    "h": 34
+   },
+   "also": [
+    "occlusion.click",
+    "focus.obscured",
+    "focus.indicator"
+   ],
+   "why": "button lies entirely under the fixed bar (top 520); a click, the focus ring and the focus state are consequences"
+  },
+  {
+   "id": "L7",
+   "fixture": "defects",
+   "check": "focus.indicator",
+   "region": {
+    "x": 20,
+    "y": 220,
+    "w": 160,
+    "h": 34
+   },
+   "why": "outline and shadow removed in :focus"
+  },
+  {
+   "id": "L12",
+   "fixture": "defects",
+   "check": "focus.indicator",
+   "region": {
+    "x": 220,
+    "y": 220,
+    "w": 160,
+    "h": 34
+   },
+   "why": "focus only lightens the background from #fff to #f6f6f6 (1.1:1)"
+  },
+  {
+   "id": "L8",
+   "fixture": "defects",
+   "check": "state.indistinct",
+   "region": {
+    "x": 130,
+    "y": 270,
+    "w": 110,
+    "h": 32
+   },
+   "why": "selected tab has the same styling as the others"
+  },
+  {
+   "id": "L9",
+   "fixture": "defects",
+   "check": "heading.duplicate",
+   "region": {
+    "x": 20,
+    "y": 330,
+    "w": 300,
+    "h": 60
+   },
+   "why": "title repeated directly under the heading"
+  },
+  {
+   "id": "L10",
+   "fixture": "defects",
+   "check": "section.empty",
+   "region": {
+    "x": 460,
+    "y": 20,
+    "w": 300,
+    "h": 50
+   },
+   "why": "heading with no content"
+  },
+  {
+   "id": "L11",
+   "fixture": "defects",
+   "check": "occlusion.cut-off",
+   "region": {
+    "x": 760,
+    "y": 420,
+    "w": 100,
+    "h": 34
+   },
+   "also": [
+    "focus.obscured"
+   ],
+   "why": "60% of the button lies outside the 800 px window; a focused button stays partly outside"
+  },
+  {
+   "id": "L13",
+   "fixture": "defects",
+   "check": "occlusion.edge-strip",
+   "region": {
+    "x": 220,
+    "y": 420,
+    "w": 200,
+    "h": 40
+   },
+   "why": "a dark strip 6 px high covers the bottom edge of the button; 28 of 35 probe points still reach it (0.8), so a coarse hit-test passes it",
+   "also": [
+    "focus.obscured"
+   ]
+  },
+  {
+   "id": "L14",
+   "fixture": "defects",
+   "check": "occlusion.label",
+   "region": {
+    "x": 220,
+    "y": 480,
+    "w": 200,
+    "h": 34
+   },
+   "why": "a red NEW badge covers the middle of the words 'Approve the bill'; the button itself is mostly clear (33 of 35 probe points)",
+   "also": [
+    "occlusion.click",
+    "focus.obscured"
+   ]
+  }
+ ]
+}

@@ -4,6 +4,7 @@
 // so that it stays quiet on ordinary text. It prints the file, line and rule, never the matched value.
 //   node tools/qa/secret-scan.js [--history] [--root=DIR]
 const fs = require("node:fs"), path = require("node:path"), cp = require("node:child_process");
+const { createHash } = require("node:crypto");
 const RULES = [
   ["github-token", /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b/],
   ["anthropic-key", /\bsk-ant-[A-Za-z0-9_-]{32,}\b/],
@@ -39,22 +40,25 @@ function scanTree(root, allow) {
 const PREFILTER = "gh[pousr]_|github_pat_|sk-|AKIA|ASIA|AIza|xox[abprs]-|hf_|PRIVATE KEY|://[^ /]+:[^ /]+@";
 function historyExceptions(entries) {
   if (!Array.isArray(entries)) throw new Error("secret-scan allow list: history must be an array");
-  const keys = new Set();
+  const exceptions = new Map();
   for (const entry of entries) {
     if (!entry || typeof entry.commit !== "string" || !/^[0-9a-f]{40}$/.test(entry.commit) ||
         typeof entry.file !== "string" || !entry.file.trim() || !RULES.some(([rule]) => rule === entry.rule) ||
         typeof entry.why !== "string" || !entry.why.trim()) {
       throw new Error("secret-scan allow list: history entries need a full commit, file, known rule and reason");
     }
+    if (entry.lineSha256 !== undefined && (typeof entry.lineSha256 !== "string" || !/^[0-9a-f]{64}$/.test(entry.lineSha256))) {
+      throw new Error("secret-scan allow list: lineSha256 must be a full lowercase SHA-256 digest");
+    }
     const key = JSON.stringify([entry.commit, entry.file, entry.rule]);
-    if (keys.has(key)) throw new Error("secret-scan allow list: duplicate history entry");
-    keys.add(key);
+    if (exceptions.has(key)) throw new Error("secret-scan allow list: duplicate history entry");
+    exceptions.set(key, entry);
   }
-  return keys;
+  return exceptions;
 }
 function collectHistory(root, entries) {
   const exceptions = historyExceptions(entries), out = [], seen = new Set();
-  let excused = 0;
+  const excused = new Set(), verifiedFixtures = [];
   const txt = cp.execFileSync("git", ["log", "--all", "-p", "--no-color", "--no-ext-diff", "-G", PREFILTER, "--format=@@commit %H"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
   let commit = "", file = "";
   for (const line of txt.split("\n")) {
@@ -64,13 +68,20 @@ function collectHistory(root, entries) {
     for (const [rule, re] of RULES) {
       if (!re.test(line)) continue;
       const key = JSON.stringify([commit, file, rule]);
+      const exception = exceptions.get(key);
+      // Fingerprint the exact added content, excluding only the diff's leading "+" marker.
+      if (exception && (!exception.lineSha256 ||
+          createHash("sha256").update(line.slice(1)).digest("hex") === exception.lineSha256)) {
+        if (exception.lineSha256 && !excused.has(key)) verifiedFixtures.push({ file, commit, rule });
+        excused.add(key);
+        continue;
+      }
       if (seen.has(key)) continue;
       seen.add(key);
-      if (exceptions.has(key)) excused++;
-      else out.push({ file, commit: commit.slice(0, 10), rule });
+      out.push({ file, commit: commit.slice(0, 10), rule });
     }
   }
-  return { findings: out, excused };
+  return { findings: out, excused: excused.size, verifiedFixtures };
 }
 function scanHistory(root, entries = []) { return collectHistory(root, entries).findings; }
 function main() {
@@ -81,6 +92,7 @@ function main() {
   const hist = a.includes("--history") ? collectHistory(root, history) : null;
   console.log(JSON.stringify({ trackedFilesScanned: trackedFiles(root).length, treeFindings: tree.length, historyScanned: !!hist, historyFindings: hist ? hist.findings.length : "not scanned", historyExcused: hist ? hist.excused : 0 }));
   for (const f of tree) console.log(`TREE ${f.file}:${f.line} ${f.rule}`);
+  for (const f of hist?.verifiedFixtures || []) console.log(`HISTORY VERIFIED TEST FIXTURE ${f.commit} ${f.file} ${f.rule}`);
   for (const f of hist?.findings || []) console.log(`HISTORY ${f.commit} ${f.file} ${f.rule}`);
   process.exitCode = tree.length || hist?.findings.length ? 1 : 0;
 }

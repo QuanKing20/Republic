@@ -17,7 +17,7 @@ POOL.push(["Rent cap", "Cap rent increases at 3%."], ["Child credit", "Create a 
 for (const [t, x] of BILLS) POOL.push([t, x]);
 
 // one scan: for each pool bill and each chamber the player can introduce in, the gates a player can read before filing
-const SCAN = `(()=>{const h=G.S[G.home],out={q:G.n.q,off:G.off,me:G.me.p,rows:[]},seen=new Set(),chs0=introOpts(),pool=${JSON.stringify(POOL)};
+const SCAN = `(()=>{const h=G.S[G.home],out={q:G.n.q,off:G.off,me:G.me.p,rows:[]},seen=new Set(),chs0=introOpts(),pool=__qaData.pool;
  for(const [title,text] of pool){for(const ch of chs0){const fed=FEDQ(ch);let r;try{r=parse(text,h,fed)}catch(e){continue}if(!r.P.length||r.bad.length)continue;
   const sig=ch+"|"+provSig(r.P);if(seen.has(sig))continue;seen.add(sig);
   const b=mkB(title,r.P,{id:0,p:G.me.p},h,-1);b.lvl=fed?"F":"S";b.ch=ch;b.org=ch;b.ver={};
@@ -27,7 +27,7 @@ const SCAN = `(()=>{const h=G.S[G.home],out={q:G.n.q,off:G.off,me:G.me.p,rows:[]
  return out})()`;
 
 function scan(bot) {
-  const before = bot.g.run("saveText()"), r0 = bot.g.run("R"), o = bot.g.run("JSON.stringify(" + SCAN + ")");
+  const before = bot.g.run("saveText()"), r0 = bot.g.run("R"), o = bot.g.run("JSON.stringify(" + SCAN + ")", { pool: POOL });
   const after = bot.g.run("saveText()"), r1 = bot.g.run("R");
   if (before !== after || r0 !== r1) throw new Error("the achievable-legislation scan changed the game (state or rnd)");
   return JSON.parse(o);
