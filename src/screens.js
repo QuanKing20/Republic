@@ -263,7 +263,7 @@ function officeHeaderH(former=false){
    <p class="office-head-line">${esc(officeSituation())}</p></div>
  </section>`}
 function officeStoryRow(s){
- const st=sxStatus(s),category=(SXC[s.k]||SXC.gen)[2];
+ const st=sxStatus(s),category=sxCat(s);
  return`<div class="office-row office-story"><div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
