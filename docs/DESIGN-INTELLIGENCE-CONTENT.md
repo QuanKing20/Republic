@@ -244,6 +244,20 @@ prose rules never saw actually live. `inline.leftover` flags a value that was ne
 double-escaped entity (`&amp;`). It reports 0 findings against the current game; that is calibration,
 not a pass, and the rule is exercised by a labelled fixture so it cannot be dead weight.
 
+## 12. Art Director component (same lane, same infra)
+
+`tools/qa/art-director/` is the artistic reviewer: frozen pixel measurements (`features.js`), a Bradley–Terry
+pairwise-difference head with temperature and held-out calibration gates (`preference.js`), a provenance-enforced
+evidence store and CLI (`review.js`, `evidence.json`), and an isolated candidate harness that compares actual
+renders (`candidates.js`). Research, licences and the reason each heavier option was rejected are in
+`docs/research/art-direction-preference.md`.
+
+Two rules make it usable rather than decorative. It may **describe** at any time, but it may only **certify** a
+preference with at least 20 verified comparisons, a held-out Wilson lower bound above chance, accuracy ≥ 0.62
+and ECE ≤ 0.15; otherwise it says `descriptive-only` and names the missing evidence. And it will not launder
+labels: `source: "ai"` is stored, counted, reported and excluded from training. The store ships empty, so today
+the answer is `no-evidence` — which is the truthful answer until the owner records verdicts.
+
 PT-004 was more than a label. `pwUniverse()` (polling.js) names the electorate every recognition or
 approval figure describes — the district, the state or the country — and `pwChange(field)` reports the
 measured change over the last four quarters **of the same race**, so a rise is attributed to a period
