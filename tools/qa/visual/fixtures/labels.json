@@ -195,6 +195,18 @@
     "occlusion.click",
     "focus.obscured"
    ]
+  },
+  {
+   "id": "L15",
+   "fixture": "defects",
+   "check": "focus.obscured",
+   "region": {
+    "x": 470,
+    "y": 200,
+    "w": 120,
+    "h": 100
+   },
+   "why": "an L-shaped SVG control is focusable but a dark panel covers its painted lower part: the fill itself is covered (the clean twin covers only the empty corner of the same bounding box and must not be reported)"
   }
  ]
 }

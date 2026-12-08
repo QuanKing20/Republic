@@ -129,3 +129,11 @@ Re-measuring the seven contrast findings of the first run on `a3e304c` against t
 1. **Centre-only coverage of text.** A line half under the fixed quarter bar borrowed the bar's gold as its background. Coverage is now probed every ~6 px along every line box at three heights; the measured area is cut to the uncovered columns, and a line more than 25 % covered is counted as hidden in that view and measured where it is clear.
 2. **Decorations inside the line box.** A badge ring or rule is the same pixels in the normal and the text-hidden screenshot, so it is not the background the glyphs are read against. Contrast is now taken on the pixels around painted glyphs (difference between the two screenshots, widened by 2 px); the whole line box is only the fallback for tiny or unpainted text. Findings record `basis`.
 3. **Content scrolled under a fixed bar.** A line that touches a fixed or sticky bar in a scrolled view is deferred to the view where it is clear (it is still measured at rest).
+
+## Calibration round 11: `focus.obscured` on irregular SVG controls (atlas states)
+
+False positive reported by the visual lane (five `focus.obscured` on the atlas): the collector sampled nine points of a control's *bounding box*; for an irregular shape the corners lie outside the painted fill (Alaska's box corners are water), so whatever lies behind a corner was reported as covering the control. Verified point by point by Freebuff.
+
+Rule now (`tools/qa/visual/collect.js`, `focusFacts`): for SVG geometry, only points for which `isPointInFill` is true are tested (a denser 15x15 grid if none of the nine is inside; the box points if the fill cannot be tested, e.g. `fill: none`). A control is still reported when a panel covers any painted part.
+
+Calibrated by a pair, not by relaxing a threshold: `d15` is an L-shaped focusable path. In `clean.html` an overlay covers only the empty corner of its bounding box (must not be reported); in `defects.html` (label L15) the overlay covers the painted lower part (must be reported). Before the change the clean twin produced `clean:focus.obscured:#d15` (precision 0.938, FAIL); after: 15 of 15 defects, precision 1, recall 1, 0 false positives, mean IoU 0.721. Nothing was suppressed: no selector, view or severity exception exists.

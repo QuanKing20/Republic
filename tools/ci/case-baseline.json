@@ -1,0 +1,792 @@
+{
+ "schema": 1,
+ "recordedAt": "2026-12-08",
+ "commit": "1f120e3fe18f5f9b8c525dfb26218a6518b6db13",
+ "files": {
+  "a11y.test.js": {
+   "cases": 6,
+   "skipped": 0,
+   "todo": 0
+  },
+  "address.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "alliance.test.js": {
+   "cases": 18,
+   "skipped": 0,
+   "todo": 0
+  },
+  "ally.test.js": {
+   "cases": 6,
+   "skipped": 0,
+   "todo": 0
+  },
+  "artwork-autopilot.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "assemble-shards.test.js": {
+   "cases": 12,
+   "skipped": 0,
+   "todo": 0
+  },
+  "audit4.test.js": {
+   "cases": 19,
+   "skipped": 0,
+   "todo": 0
+  },
+  "autosave.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "backlog.test.js": {
+   "cases": 26,
+   "skipped": 0,
+   "todo": 0
+  },
+  "bill-integrity.test.js": {
+   "cases": 8,
+   "skipped": 0,
+   "todo": 0
+  },
+  "bill-reservoir.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "blocs.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "calendar.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "career-continuity.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "career-dual-office.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "career-experience-sprint.test.js": {
+   "cases": 9,
+   "skipped": 0,
+   "todo": 0
+  },
+  "chamber-follows-office.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "chart-onepoint.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "ci-risk.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "ci-shard.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "citizen-budget.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "cloture-negotiation.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "committee-promotion.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "completion-review.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "congress.test.js": {
+   "cases": 21,
+   "skipped": 0,
+   "todo": 0
+  },
+  "crew.test.js": {
+   "cases": 10,
+   "skipped": 0,
+   "todo": 0
+  },
+  "deskdeal.test.js": {
+   "cases": 9,
+   "skipped": 0,
+   "todo": 0
+  },
+  "desktop-design.test.js": {
+   "cases": 9,
+   "skipped": 0,
+   "todo": 0
+  },
+  "devselect.test.js": {
+   "cases": 10,
+   "skipped": 0,
+   "todo": 0
+  },
+  "devtools.test.js": {
+   "cases": 23,
+   "skipped": 0,
+   "todo": 0
+  },
+  "differential-audit.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "discharge-petition.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "drafting.test.js": {
+   "cases": 18,
+   "skipped": 0,
+   "todo": 0
+  },
+  "dupbill.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "e2e-legislation-slice.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "editorial-visuals.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "electoral-competition.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "electoral-quality.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "encyc.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "endorsement-odds.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "evidence-report.test.js": {
+   "cases": 8,
+   "skipped": 0,
+   "todo": 0
+  },
+  "execagenda.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "execcredit.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "executive-advisor.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "game.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "gameplay-review.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "globals.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "governor-approval-integration.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "govlimits.test.js": {
+   "cases": 8,
+   "skipped": 0,
+   "todo": 0
+  },
+  "govterms.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "grassroots.test.js": {
+   "cases": 19,
+   "skipped": 0,
+   "todo": 0
+  },
+  "import-confirmation.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "integration-controller-evidence.test.js": {
+   "cases": 75,
+   "skipped": 0,
+   "todo": 0
+  },
+  "integration-controller.test.js": {
+   "cases": 8,
+   "skipped": 0,
+   "todo": 0
+  },
+  "integration-plan.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "integration-shards.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "lawreact.test.js": {
+   "cases": 15,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m10.test.js": {
+   "cases": 13,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m11.test.js": {
+   "cases": 17,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m12.test.js": {
+   "cases": 13,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m13.test.js": {
+   "cases": 13,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14.test.js": {
+   "cases": 15,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-fixture.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-plants-nuclear.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-plants-stories.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-policy-contrast.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-policy-courts.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-policy-otherstates.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-rates-bounds.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b-rates-ratecaps.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m14b.test.js": {
+   "cases": 8,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m15.test.js": {
+   "cases": 20,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m16.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m16c.test.js": {
+   "cases": 10,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m17.test.js": {
+   "cases": 15,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m5.test.js": {
+   "cases": 16,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m6.test.js": {
+   "cases": 24,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m7.test.js": {
+   "cases": 29,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m8.test.js": {
+   "cases": 16,
+   "skipped": 0,
+   "todo": 0
+  },
+  "m9.test.js": {
+   "cases": 20,
+   "skipped": 0,
+   "todo": 0
+  },
+  "macro-shocks.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "mentee-office.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "mind.test.js": {
+   "cases": 27,
+   "skipped": 0,
+   "todo": 0
+  },
+  "near-twin.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "nomfail.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "npc-governor-calendar.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "npc-politics.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "npc-turnover.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office-casework-text.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office-command.test.js": {
+   "cases": 27,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office-constituency.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office-decisions.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office-loss-budget.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office-quiet-quarter.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office-relationships.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "office.test.js": {
+   "cases": 20,
+   "skipped": 0,
+   "todo": 0
+  },
+  "old-age.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "orchestrator.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "owner-review.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "pack-native.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "pack.test.js": {
+   "cases": 8,
+   "skipped": 0,
+   "todo": 0
+  },
+  "packhard.test.js": {
+   "cases": 9,
+   "skipped": 0,
+   "todo": 0
+  },
+  "paint.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "parser.test.js": {
+   "cases": 13,
+   "skipped": 0,
+   "todo": 0
+  },
+  "pathh.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "people-coalition.test.js": {
+   "cases": 6,
+   "skipped": 0,
+   "todo": 0
+  },
+  "perf-cache.test.js": {
+   "cases": 6,
+   "skipped": 0,
+   "todo": 0
+  },
+  "perf-hash-gate.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "pface.test.js": {
+   "cases": 10,
+   "skipped": 0,
+   "todo": 0
+  },
+  "policy-followthrough.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "policy.test.js": {
+   "cases": 19,
+   "skipped": 0,
+   "todo": 0
+  },
+  "polish20.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "political-intelligence.test.js": {
+   "cases": 23,
+   "skipped": 0,
+   "todo": 0
+  },
+  "portrait-matching.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "portrait-presentation-contract.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "primary-feedback.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "primary.test.js": {
+   "cases": 10,
+   "skipped": 0,
+   "todo": 0
+  },
+  "productivity-ceiling.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "projectmemory.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "projects.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-advisor.test.js": {
+   "cases": 18,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-data-binding.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-diag.test.js": {
+   "cases": 93,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-html-text.test.js": {
+   "cases": 6,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-lab.test.js": {
+   "cases": 22,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-longcareer.test.js": {
+   "cases": 9,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-migrations.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-natural-play.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-networker-regression.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-package-acceptance.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-props-replay.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-publish-safety.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-release-evidence.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-secret-scan.test.js": {
+   "cases": 11,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-shards.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-static-hygiene.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "qa-visual-core.test.js": {
+   "cases": 21,
+   "skipped": 0,
+   "todo": 0
+  },
+  "reconciliation-vehicle.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "regress3.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "resignation-budget.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "review-crew.test.js": {
+   "cases": 3,
+   "skipped": 0,
+   "todo": 0
+  },
+  "review-interactions.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "review-projects.test.js": {
+   "cases": 4,
+   "skipped": 0,
+   "todo": 0
+  },
+  "review-ui19.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "rivalry.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "seat-integrity.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "sim-lane-fiscal.test.js": {
+   "cases": 40,
+   "skipped": 0,
+   "todo": 0
+  },
+  "sim15d.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "sim15r.test.js": {
+   "cases": 1,
+   "skipped": 0,
+   "todo": 0
+  },
+  "state-calendar-discharge.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "state-surplus.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "story-briefing.test.js": {
+   "cases": 7,
+   "skipped": 0,
+   "todo": 0
+  },
+  "ui18.test.js": {
+   "cases": 14,
+   "skipped": 0,
+   "todo": 0
+  },
+  "vetothreat.test.js": {
+   "cases": 5,
+   "skipped": 0,
+   "todo": 0
+  },
+  "visual-intelligence.test.js": {
+   "cases": 14,
+   "skipped": 0,
+   "todo": 0
+  },
+  "witness-render-purity.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  },
+  "workspace-identity.test.js": {
+   "cases": 2,
+   "skipped": 0,
+   "todo": 0
+  }
+ }
+}

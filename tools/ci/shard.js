@@ -40,6 +40,7 @@ function plan(n, { dir = TESTS, timesFile = TIMES } = {}) {
 }
 const fmt = s => s.toFixed(1).padStart(7) + " s";
 
+if (require.main === module) { // importing the planner (run-shard.js, tests) must not run a command
 if (cmd === "files") {
   const n = +opt.of || 4, k = +opt.shard; if (!(k >= 1 && k <= n)) { console.error("usage: shard.js files --shard=K --of=N"); process.exit(2); }
   const p = plan(n); const mine = p.shards.find(s => s.index === k); console.log(mine.files.map(f => "tests/" + f).join("\n"));
@@ -68,5 +69,13 @@ if (cmd === "files") {
   for (const lf of logs) { const L = fs.readFileSync(lf, "utf8").split("\n").map(l => l.replace(/^[0-9T:.Z-]+Z\s/, "")); for (let i = 0; i < L.length; i++) { const m = L[i].match(/^# Subtest: (.*)$/); if (!m) continue; for (let k = i + 1; k < Math.min(i + 8, L.length); k++) { const d = L[k].match(/^  duration_ms: ([\d.]+)/); if (d) { tot++; const f = names.get(m[1]) || (/^diagnostic /.test(m[1]) ? "qa-diag.test.js" : null) /* generated test names: diagnostic <check> fires on: ... */; if (f) per[f] = (per[f] || 0) + +d[1] / 1000; else un++; break; } if (/^# Subtest/.test(L[k])) break; } } }
   const times = readTimes(); times.files = times.files || {}; for (const [f, s] of Object.entries(per)) times.files[f] = +s.toFixed(1); times._meta = { ...times._meta, measured: new Date().toISOString().slice(0, 10), how: "ingest of GitHub Actions shard logs (hosted runner, summed per-test durations)" };
   fs.writeFileSync(TIMES, JSON.stringify(times, null, 1) + "\n"); console.log(`${tot} top-level tests, ${un} not matched to a file, ${Object.keys(per).length} files recorded`);
-} else { console.error("commands: files | plan | verify | measure | ingest"); process.exit(2); }
+} else if (cmd === "ingest-manifests") {
+  // refit the cost table from shard manifests written by run-shard.js: a file's cost is the wall time it took inside its shard (same meaning as `measure`)
+  const dirs = args.filter(a => !a.startsWith("--")).slice(1), per = {}; let n = 0;
+  for (const d of dirs) for (const f of fs.readdirSync(d).filter(x => /^shard-\d+-of-\d+\.json$/.test(x))) { const m = JSON.parse(fs.readFileSync(path.join(d, f), "utf8")); if (m.kind !== "shard-manifest" || m.dirty) { console.error("skipped " + f + " (not a clean shard manifest)"); continue; } for (const x of m.files) if (!x.crashed && x.cases.length) { (per[x.file] = per[x.file] || []).push(x.wallMs / 1000); n++; } }
+  const times = readTimes(); times.files = times.files || {}; let c = 0; for (const [f, v] of Object.entries(per)) { v.sort((a, b) => a - b); times.files[f] = +v[v.length >> 1].toFixed(1); c++; }
+  times._meta = { ...times._meta, measured: new Date().toISOString().slice(0, 10), how: "node tools/ci/shard.js ingest-manifests (median wall time per file from run-shard manifests)", node: process.version, cores: require("node:os").cpus().length };
+  fs.writeFileSync(TIMES, JSON.stringify(times, null, 1) + "\n"); console.log(`${n} file timings from ${dirs.length} dir(s); ${c} files recorded`);
+} else { console.error("commands: files | plan | verify | measure | ingest | ingest-manifests"); process.exit(2); }
+}
 module.exports = { plan, pack, costs, listFiles };
