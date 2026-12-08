@@ -109,7 +109,10 @@ async function runMode(mode, distributedStamp) {
   if (typeof gov === "function") say(`${mode}: ${jobs.length} jobs; ${RES.describe(gov())}`); else say(`${mode}: ${jobs.length} jobs on ${n} workers (fixed)`);
   if (opt.resume) say(`resuming: ${have} of ${jobs.length} jobs already done by this exact source`);
   store.manifest({ mode, jobs: jobs.length, stamp: store.stamp, started: new Date().toISOString(), prov: prov.short });
-  const res = await runPool(jobs, { jobs: gov, store, resume: !!opt.resume, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onGovern: b => { if (!opt.quiet) say(`\n  [resources] ${b.workers} workers${b.why && b.why.length ? " — " + b.why.join("; ") : ""}`); }, onDone: (r, d, tot) => { if (!opt.quiet) process.stdout.write(`\r  ${d}/${tot} done  `); } });
+  const normalPriority = mode === "quick" && process.platform === "win32" &&
+    process.env.GITHUB_ACTIONS === "true" && process.env.RUNNER_ENVIRONMENT === "github-hosted" &&
+    process.env.REPUBLIC_QA_WINDOWS_NORMAL_PRIORITY === "1";
+  const res = await runPool(jobs, { jobs: gov, lowPriority: !normalPriority, store, resume: !!opt.resume, timeoutMs: (mode === "long" ? 3600 : 600) * 1000, onGovern: b => { if (!opt.quiet) say(`\n  [resources] ${b.workers} workers${b.why && b.why.length ? " — " + b.why.join("; ") : ""}`); }, onDone: (r, d, tot) => { if (!opt.quiet) process.stdout.write(`\r  ${d}/${tot} done  `); } });
   say(""); tick("careers and scenarios", t);
   if (opt["require-resume"] && res.some(r => !r.resumed)) throw Error("Distributed assembly unexpectedly executed a case");
   const slow = res.slice().sort((a,b)=>(b.ms||0)-(a.ms||0)).slice(0,8);

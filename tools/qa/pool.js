@@ -44,7 +44,8 @@ function runPool(jobs, { jobs: n = Math.max(1, Math.min(8, os.cpus().length - 1)
         child.send(job);
       }
     };
-    timer = setInterval(launch, 3000); launch();
+    if (typeof n === "function") timer = setInterval(launch, 3000);
+    launch();
   });
 }
 module.exports = { runPool };

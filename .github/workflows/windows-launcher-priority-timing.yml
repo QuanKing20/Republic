@@ -1,0 +1,42 @@
+name: Windows worker priority timing proof
+on:
+  push:
+    branches: [codex/windows-launcher-priority-proof]
+    paths: ['.github/workflows/windows-launcher-priority-timing.yml', 'tools/qa/pool.js', 'tools/qa/qa.js']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: windows-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - name: Compare both priorities on the same hosted machine
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          node -p "JSON.stringify({node:process.version,cores:require('node:os').availableParallelism(),model:require('node:os').cpus()[0].model})"
+          foreach ($priority in @('below-normal','normal')) {
+              $env:REPUBLIC_QA_WINDOWS_NORMAL_PRIORITY = if ($priority -eq 'normal') { '1' } else { '0' }
+              $clock = [Diagnostics.Stopwatch]::StartNew()
+              & powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/windows/qa-lab.ps1 -Task quick -NoOpen -Jobs 4
+              $rc = $LASTEXITCODE
+              $clock.Stop()
+              Write-Output "WINDOWS_PRIORITY priority=$priority seconds=$($clock.Elapsed.TotalSeconds) exit=$rc"
+              if ($rc -ne 0) { exit $rc }
+              $target = Join-Path 'qa-report/priority-proof' $priority
+              New-Item -ItemType Directory -Force (Join-Path $target 'jobs') | Out-Null
+              Copy-Item -LiteralPath 'qa-report/quick/report.json' -Destination $target
+              Get-ChildItem -LiteralPath 'qa-report/quick/jobs' -File -Filter '*.json' | ForEach-Object {
+                  Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $target 'jobs')
+              }
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-launcher-priority-comparison
+          path: qa-report/priority-proof/
+          if-no-files-found: error
+          retention-days: 7
