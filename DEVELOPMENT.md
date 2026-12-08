@@ -12,6 +12,15 @@ The alpha candidate's strict desktop audit reached 66/66 views with 0 findings b
 - **Evidence.** `QA/screenshots/a160-svg-contrast/` (4 captures + provenance), `docs/VISUAL-CHANGELOG.md` § Dec 8, `tools/qa/visual/fixtures` + labels: new `L15` is an unhaloed SVG label at 1.1:1 the detector must find (recall would drop without the mask fix), the clean twin carries the same label legibly and a collapsed card with dark-on-dark text that must stay silent, and `--calibrate` gains `collapsedCardSummaryNotCollected` / `openCardSummaryStillCollected`.
 - **Gates on the correction.** 66/66 views, 0 findings, 0 review (was 232); `--calibrate` PASS, precision 1, recall 1, 0 false positives, 15/15 located; full regression 1299/1299; `tools/audit-m16.js` no errors, defects or overflow; `tools/qa/probe-desktop-acceptance.js` 126/126 at 1920×1080 and 2560×1440. No game pixel, save, artwork, scanner or workflow file is touched.
 
+## Dec 8 baseline law at world start (`claude/sim169-baseline-law`, from staging `a520b851`; issue #169 PT-008)
+
+Every state used to begin with the same tax rates (4.5 / 5.5 / 6 / 1.1) and a random minimum wage, so the first Laws screen was empty and Texas taxed wages. Now each state begins under its real statutes.
+
+- **What changed.** New `src/baseline.js` (50-row sourced table, pure `blTx/blMW/blRec/blAvg`, Laws-screen card `blCardH`). `mk()` uses it; `rnd()` is still drawn once where the wage draw was, so every later seed is unchanged (pinned by a test). `s.bl` is an optional record, `SAVE_VER` stays 11, old saves load as before and show no card.
+- **Research.** `docs/research/baseline-law.md` and `baseline-law-data.json` (Tax Foundation tax tables; minimum wage from a secondary source, **to verify** against the Department of Labor). Regenerate the table with `node tools/baseline-build.js`.
+- **Evidence.** `tests/baseline-law.test.js` (7 tests). Six seeds x 24 quarters, national unemployment old vs new: 4.29/4.65/5.78 vs 4.45/4.27/5.57 at quarters 4/12/24.
+- **Known simplifications.** Gross-receipts taxes, capital-gains taxes and local taxes are not modeled; the income rate is the average at a $75,000 single filer.
+
 ## Dec 8 save/load seat aliasing (`claude/save-seat-alias-fix`, from #152 head `8712d1d`)
 
 Replays of the career-progression tree found stored-state divergences after save and load (`G.USH.234.car` NE/D/135, `G.USS.33.acc` KY/R/213 family, CA/R/148). One cause for all of them:

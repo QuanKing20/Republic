@@ -1,0 +1,1206 @@
+{
+ "sources": {
+  "income": {
+   "name": "Tax Foundation, 2025 State Income Tax Rates and Brackets (single filer rates, brackets, standard deduction)",
+   "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates/",
+   "retrieved": "2026-12-08"
+  },
+  "corporate": {
+   "name": "Tax Foundation, 2026 State Corporate Income Tax Rates & Brackets (top marginal rate)",
+   "url": "https://taxfoundation.org/data/all/state/state-corporate-income-tax-rates-brackets/",
+   "retrieved": "2026-12-08"
+  },
+  "sales": {
+   "name": "Tax Foundation, 2026 Sales Tax Rates (state rate)",
+   "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+   "retrieved": "2026-12-08"
+  },
+  "property": {
+   "name": "Tax Foundation, Property Taxes by State and County, 2026 (effective rate, 2024 data)",
+   "url": "https://taxfoundation.org/data/all/state/property-taxes-by-state-county/",
+   "retrieved": "2026-12-08"
+  },
+  "minwage": {
+   "name": "Wikipedia, Minimum wage in the United States, state table (2026 values). Secondary source: the primary page, U.S. Department of Labor, State Minimum Wage Laws (https://www.dol.gov/agencies/whd/minimum-wage/state), returned HTTP 403 to the build environment, so every value is TO VERIFY against it",
+   "url": "https://en.wikipedia.org/wiki/Minimum_wage_in_the_United_States",
+   "retrieved": "2026-12-08"
+  },
+  "federalFloor": {
+   "name": "Fair Labor Standards Act, 29 U.S.C. 206(a)(1)(C): $7.25 an hour",
+   "url": "https://www.law.cornell.edu/uscode/text/29/206"
+  }
+ },
+ "states": {
+  "AL": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      4.0,
+      500.0
+     ],
+     [
+      5.0,
+      3000.0
+     ]
+    ],
+    "stdDeduction": 3000.0
+   },
+   "corpTop": 6.5,
+   "salesState": 4.0,
+   "propEffective": 0.37,
+   "minWageState": null
+  },
+  "AK": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 9.4,
+   "salesState": 0.0,
+   "propEffective": 0.94,
+   "minWageState": 14.0
+  },
+  "AZ": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      2.5,
+      0.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 4.9,
+   "salesState": 5.6,
+   "propEffective": 0.48,
+   "minWageState": 15.15
+  },
+  "AR": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      3.9,
+      4500.0
+     ]
+    ],
+    "stdDeduction": 2410.0
+   },
+   "corpTop": 4.3,
+   "salesState": 6.5,
+   "propEffective": 0.56,
+   "minWageState": 11.0
+  },
+  "CA": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      1.0,
+      0.0
+     ],
+     [
+      2.0,
+      10756.0
+     ],
+     [
+      4.0,
+      25499.0
+     ],
+     [
+      6.0,
+      40245.0
+     ],
+     [
+      8.0,
+      55866.0
+     ],
+     [
+      9.3,
+      70606.0
+     ],
+     [
+      10.3,
+      360659.0
+     ],
+     [
+      11.3,
+      432787.0
+     ],
+     [
+      12.3,
+      721314.0
+     ],
+     [
+      13.3,
+      1000000.0
+     ]
+    ],
+    "stdDeduction": 5540.0
+   },
+   "corpTop": 8.84,
+   "salesState": 7.25,
+   "propEffective": 0.7,
+   "minWageState": 16.9
+  },
+  "CO": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      4.4,
+      0.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 4.4,
+   "salesState": 2.9,
+   "propEffective": 0.5,
+   "minWageState": 15.16
+  },
+  "CT": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      4.5,
+      10000.0
+     ],
+     [
+      5.5,
+      50000.0
+     ],
+     [
+      6.0,
+      100000.0
+     ],
+     [
+      6.5,
+      200000.0
+     ],
+     [
+      6.9,
+      250000.0
+     ],
+     [
+      6.99,
+      500000.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 8.25,
+   "salesState": 6.35,
+   "propEffective": 1.54,
+   "minWageState": 16.94
+  },
+  "DE": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.2,
+      2000.0
+     ],
+     [
+      3.9,
+      5000.0
+     ],
+     [
+      4.8,
+      10000.0
+     ],
+     [
+      5.2,
+      20000.0
+     ],
+     [
+      5.55,
+      25000.0
+     ],
+     [
+      6.6,
+      60000.0
+     ]
+    ],
+    "stdDeduction": 3250.0
+   },
+   "corpTop": 8.7,
+   "salesState": 0.0,
+   "propEffective": 0.54,
+   "minWageState": 15.0
+  },
+  "FL": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 5.5,
+   "salesState": 6.0,
+   "propEffective": 0.78,
+   "minWageState": 15.0
+  },
+  "GA": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      5.39,
+      0.0
+     ]
+    ],
+    "stdDeduction": 12000.0
+   },
+   "corpTop": 5.19,
+   "salesState": 4.0,
+   "propEffective": 0.79,
+   "minWageState": 5.15
+  },
+  "HI": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      1.4,
+      0.0
+     ],
+     [
+      3.2,
+      9600.0
+     ],
+     [
+      5.5,
+      14400.0
+     ],
+     [
+      6.4,
+      19200.0
+     ],
+     [
+      6.8,
+      24000.0
+     ],
+     [
+      7.2,
+      36000.0
+     ],
+     [
+      7.6,
+      48000.0
+     ],
+     [
+      7.9,
+      125000.0
+     ],
+     [
+      8.25,
+      175000.0
+     ],
+     [
+      9.0,
+      225000.0
+     ],
+     [
+      10.0,
+      275000.0
+     ],
+     [
+      11.0,
+      325000.0
+     ]
+    ],
+    "stdDeduction": 4400.0
+   },
+   "corpTop": 6.4,
+   "salesState": 4.0,
+   "propEffective": 0.29,
+   "minWageState": 16.0
+  },
+  "ID": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      5.695,
+      4673.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 5.3,
+   "salesState": 6.0,
+   "propEffective": 0.5,
+   "minWageState": 7.25
+  },
+  "IL": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      4.95,
+      0.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 9.5,
+   "salesState": 6.25,
+   "propEffective": 1.88,
+   "minWageState": 15.0
+  },
+  "IN": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 4.9,
+   "salesState": 7.0,
+   "propEffective": 0.76,
+   "minWageState": 7.25
+  },
+  "IA": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      3.8,
+      0.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 7.1,
+   "salesState": 6.0,
+   "propEffective": 1.33,
+   "minWageState": 7.25
+  },
+  "KS": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      5.2,
+      0.0
+     ],
+     [
+      5.58,
+      23000.0
+     ]
+    ],
+    "stdDeduction": 3605.0
+   },
+   "corpTop": 7.0,
+   "salesState": 6.5,
+   "propEffective": 1.21,
+   "minWageState": 7.25
+  },
+  "KY": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      4.0,
+      0.0
+     ]
+    ],
+    "stdDeduction": 3270.0
+   },
+   "corpTop": 5.0,
+   "salesState": 6.0,
+   "propEffective": 0.74,
+   "minWageState": 7.25
+  },
+  "LA": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      3.0,
+      0.0
+     ]
+    ],
+    "stdDeduction": 12500.0
+   },
+   "corpTop": 5.5,
+   "salesState": 5.0,
+   "propEffective": 0.55,
+   "minWageState": null
+  },
+  "ME": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      5.8,
+      0.0
+     ],
+     [
+      6.75,
+      26800.0
+     ],
+     [
+      7.15,
+      63450.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 8.93,
+   "salesState": 5.5,
+   "propEffective": 0.98,
+   "minWageState": 15.1
+  },
+  "MD": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      3.0,
+      1000.0
+     ],
+     [
+      4.0,
+      2000.0
+     ],
+     [
+      4.75,
+      3000.0
+     ],
+     [
+      5.0,
+      100000.0
+     ],
+     [
+      5.25,
+      125000.0
+     ],
+     [
+      5.5,
+      150000.0
+     ],
+     [
+      5.75,
+      250000.0
+     ]
+    ],
+    "stdDeduction": 2700.0
+   },
+   "corpTop": 8.25,
+   "salesState": 6.0,
+   "propEffective": 0.92,
+   "minWageState": 15.0
+  },
+  "MA": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      5.0,
+      0.0
+     ],
+     [
+      9.0,
+      1083150.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 8.0,
+   "salesState": 6.25,
+   "propEffective": 1.0,
+   "minWageState": 15.0
+  },
+  "MI": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      4.25,
+      0.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 6.0,
+   "salesState": 6.0,
+   "propEffective": 1.19,
+   "minWageState": 13.73
+  },
+  "MN": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      5.35,
+      0.0
+     ],
+     [
+      6.8,
+      32570.0
+     ],
+     [
+      7.85,
+      106990.0
+     ],
+     [
+      9.85,
+      198630.0
+     ]
+    ],
+    "stdDeduction": 14950.0
+   },
+   "corpTop": 9.8,
+   "salesState": 6.875,
+   "propEffective": 1.0,
+   "minWageState": 11.41
+  },
+  "MS": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      4.4,
+      10000.0
+     ]
+    ],
+    "stdDeduction": 2300.0
+   },
+   "corpTop": 5.0,
+   "salesState": 7.0,
+   "propEffective": 0.58,
+   "minWageState": null
+  },
+  "MO": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.0,
+      1313.0
+     ],
+     [
+      2.5,
+      2626.0
+     ],
+     [
+      3.0,
+      3939.0
+     ],
+     [
+      3.5,
+      5252.0
+     ],
+     [
+      4.0,
+      6565.0
+     ],
+     [
+      4.5,
+      7878.0
+     ],
+     [
+      4.7,
+      9191.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 4.0,
+   "salesState": 4.225,
+   "propEffective": 0.89,
+   "minWageState": 15.0
+  },
+  "MT": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      4.7,
+      0.0
+     ],
+     [
+      5.9,
+      21100.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 6.75,
+   "salesState": 0.0,
+   "propEffective": 0.61,
+   "minWageState": 10.85
+  },
+  "NE": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.46,
+      0.0
+     ],
+     [
+      3.51,
+      4030.0
+     ],
+     [
+      5.01,
+      24120.0
+     ],
+     [
+      5.2,
+      38870.0
+     ]
+    ],
+    "stdDeduction": 8600.0
+   },
+   "corpTop": 4.55,
+   "salesState": 5.5,
+   "propEffective": 1.44,
+   "minWageState": 15.0
+  },
+  "NV": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 0.0,
+   "salesState": 6.85,
+   "propEffective": 0.5,
+   "minWageState": 12.0
+  },
+  "NH": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 7.5,
+   "salesState": 0.0,
+   "propEffective": 1.5,
+   "minWageState": 7.25
+  },
+  "NJ": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      1.4,
+      0.0
+     ],
+     [
+      1.75,
+      20000.0
+     ],
+     [
+      3.5,
+      35000.0
+     ],
+     [
+      5.525,
+      40000.0
+     ],
+     [
+      6.37,
+      75000.0
+     ],
+     [
+      8.97,
+      500000.0
+     ],
+     [
+      10.75,
+      1000000.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 11.5,
+   "salesState": 6.625,
+   "propEffective": 1.88,
+   "minWageState": 15.92
+  },
+  "NM": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      1.5,
+      0.0
+     ],
+     [
+      3.2,
+      5500.0
+     ],
+     [
+      4.3,
+      16500.0
+     ],
+     [
+      4.7,
+      33500.0
+     ],
+     [
+      4.9,
+      66500.0
+     ],
+     [
+      5.9,
+      210000.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 5.9,
+   "salesState": 4.875,
+   "propEffective": 0.63,
+   "minWageState": 12.0
+  },
+  "NY": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      4.0,
+      0.0
+     ],
+     [
+      4.5,
+      8500.0
+     ],
+     [
+      5.25,
+      11700.0
+     ],
+     [
+      5.5,
+      13900.0
+     ],
+     [
+      6.0,
+      80650.0
+     ],
+     [
+      6.85,
+      215400.0
+     ],
+     [
+      9.65,
+      1077550.0
+     ],
+     [
+      10.3,
+      5000000.0
+     ],
+     [
+      10.9,
+      25000000.0
+     ]
+    ],
+    "stdDeduction": 8000.0
+   },
+   "corpTop": 7.25,
+   "salesState": 4.0,
+   "propEffective": 1.3,
+   "minWageState": 17.0
+  },
+  "NC": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      4.25,
+      0.0
+     ]
+    ],
+    "stdDeduction": 12750.0
+   },
+   "corpTop": 2.0,
+   "salesState": 4.75,
+   "propEffective": 0.66,
+   "minWageState": 7.25
+  },
+  "ND": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      1.95,
+      48475.0
+     ],
+     [
+      2.5,
+      244825.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 4.31,
+   "salesState": 5.0,
+   "propEffective": 0.92,
+   "minWageState": 7.25
+  },
+  "OH": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.75,
+      26050.0
+     ],
+     [
+      3.5,
+      100000.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 0.0,
+   "salesState": 5.75,
+   "propEffective": 1.36,
+   "minWageState": 11.0
+  },
+  "OK": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      0.25,
+      0.0
+     ],
+     [
+      0.75,
+      1000.0
+     ],
+     [
+      1.75,
+      2500.0
+     ],
+     [
+      2.75,
+      3750.0
+     ],
+     [
+      3.75,
+      4900.0
+     ],
+     [
+      4.75,
+      7200.0
+     ]
+    ],
+    "stdDeduction": 6350.0
+   },
+   "corpTop": 4.0,
+   "salesState": 4.5,
+   "propEffective": 0.79,
+   "minWageState": 7.25
+  },
+  "OR": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      4.75,
+      0.0
+     ],
+     [
+      6.75,
+      4400.0
+     ],
+     [
+      8.75,
+      11050.0
+     ],
+     [
+      9.9,
+      125000.0
+     ]
+    ],
+    "stdDeduction": 2800.0
+   },
+   "corpTop": 7.6,
+   "salesState": 0.0,
+   "propEffective": 0.81,
+   "minWageState": 15.55
+  },
+  "PA": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      3.07,
+      0.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 7.49,
+   "salesState": 6.0,
+   "propEffective": 1.26,
+   "minWageState": 7.25
+  },
+  "RI": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      3.75,
+      0.0
+     ],
+     [
+      4.75,
+      79900.0
+     ],
+     [
+      5.99,
+      181650.0
+     ]
+    ],
+    "stdDeduction": 10900.0
+   },
+   "corpTop": 7.0,
+   "salesState": 7.0,
+   "propEffective": 1.12,
+   "minWageState": 16.0
+  },
+  "SC": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.0,
+      3560.0
+     ],
+     [
+      6.2,
+      17830.0
+     ]
+    ],
+    "stdDeduction": 15000.0
+   },
+   "corpTop": 5.0,
+   "salesState": 6.0,
+   "propEffective": 0.49,
+   "minWageState": null
+  },
+  "SD": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 0.0,
+   "salesState": 4.2,
+   "propEffective": 1.0,
+   "minWageState": 11.85
+  },
+  "TN": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 6.5,
+   "salesState": 7.0,
+   "propEffective": 0.52,
+   "minWageState": null
+  },
+  "TX": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 0.0,
+   "salesState": 6.25,
+   "propEffective": 1.4,
+   "minWageState": 7.25
+  },
+  "UT": {
+   "inc": {
+    "kind": "flat",
+    "brackets": [
+     [
+      4.55,
+      0.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 4.5,
+   "salesState": 6.1,
+   "propEffective": 0.48,
+   "minWageState": 7.25
+  },
+  "VT": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      3.35,
+      0.0
+     ],
+     [
+      6.6,
+      47900.0
+     ],
+     [
+      7.6,
+      116000.0
+     ],
+     [
+      8.75,
+      242000.0
+     ]
+    ],
+    "stdDeduction": 7400.0
+   },
+   "corpTop": 8.5,
+   "salesState": 6.0,
+   "propEffective": 1.51,
+   "minWageState": 14.42
+  },
+  "VA": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.0,
+      0.0
+     ],
+     [
+      3.0,
+      3000.0
+     ],
+     [
+      5.0,
+      5000.0
+     ],
+     [
+      5.75,
+      17000.0
+     ]
+    ],
+    "stdDeduction": 8500.0
+   },
+   "corpTop": 6.0,
+   "salesState": 5.3,
+   "propEffective": 0.78,
+   "minWageState": 12.77
+  },
+  "WA": {
+   "inc": {
+    "kind": "capgains",
+    "brackets": [],
+    "stdDeduction": 270000.0
+   },
+   "corpTop": 0.0,
+   "salesState": 6.5,
+   "propEffective": 0.75,
+   "minWageState": 17.13
+  },
+  "WV": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      2.22,
+      0.0
+     ],
+     [
+      2.96,
+      10000.0
+     ],
+     [
+      3.33,
+      25000.0
+     ],
+     [
+      4.44,
+      40000.0
+     ],
+     [
+      4.82,
+      60000.0
+     ]
+    ],
+    "stdDeduction": 0
+   },
+   "corpTop": 6.5,
+   "salesState": 6.0,
+   "propEffective": 0.51,
+   "minWageState": 8.75
+  },
+  "WI": {
+   "inc": {
+    "kind": "graduated",
+    "brackets": [
+     [
+      3.5,
+      0.0
+     ],
+     [
+      4.4,
+      14680.0
+     ],
+     [
+      5.3,
+      29370.0
+     ],
+     [
+      7.65,
+      323290.0
+     ]
+    ],
+    "stdDeduction": 13560.0
+   },
+   "corpTop": 7.9,
+   "salesState": 5.0,
+   "propEffective": 1.32,
+   "minWageState": 7.25
+  },
+  "WY": {
+   "inc": {
+    "kind": "none",
+    "brackets": [],
+    "stdDeduction": 0
+   },
+   "corpTop": 0.0,
+   "salesState": 4.0,
+   "propEffective": 0.53,
+   "minWageState": 5.15
+  }
+ }
+}

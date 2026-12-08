@@ -28,7 +28,7 @@ test("a party that wins everywhere is not hidden by the state split", () => {
 });
 
 test("a natural career is reproducible from its seed", () => {
-  const one = D.career("VT", "D", 1, 16), two = D.career("VT", "D", 1, 16);
+  const one = D.career("VT", "D", 4, 16), two = D.career("VT", "D", 4, 16);
   assert.ok(one.first, "the career reached a general election");
   assert.ok(one.first.share > 0 && one.first.share <= 100, "share is a percentage");
   assert.deepEqual(

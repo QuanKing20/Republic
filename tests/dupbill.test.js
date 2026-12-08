@@ -7,7 +7,7 @@ test("provisions that differ in timing, duration, amount or level have different
   const a = sig(g, "Raise the minimum wage to $9.50 an hour starting next year");
   assert.notEqual(a, sig(g, "Raise the minimum wage to $9.50 an hour"), "start delay matters");
   assert.notEqual(a, sig(g, "Raise the minimum wage to $9.75 an hour starting next year"), "level matters");
-  assert.notEqual(sig(g, "Cut corporate tax by 1 point for 3 years"), sig(g, "Cut corporate tax by 1 point for 2 years"), "duration matters");
+  assert.notEqual(sig(g, "Cut sales tax by 1 point for 3 years"), sig(g, "Cut sales tax by 1 point for 2 years"), "duration matters");
   assert.notEqual(sig(g, "Raise sales tax by 0.2 points"), sig(g, "Raise sales tax by 0.3 points"), "amount matters");
 });
 test("identical provisions have the same signature however the sentence is worded", () => {

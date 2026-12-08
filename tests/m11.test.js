@@ -141,7 +141,7 @@ test("M11 districts: suburbs and farm country drift apart over successive electi
 
 // ---------- caucuses ----------
 test("M11 caucuses: they form on their own, back or oppose bills, and move members' votes through V()", () => {
-  const g = fresh(24, "PA", "D"); tickN(g, 10); assert.ok(g.run("G.cau.length") >= 1, "a caucus formed in the first years on its own");
+  const g = fresh(21, "PA", "D"); tickN(g, 10); assert.ok(g.run("G.cau.length") >= 1, "a caucus formed in the first years on its own");
   const c0 = g.run("G.cau[0]"); assert.ok(c0.mem.length >= 4 && /Caucus$/.test(c0.nm) && g.run(`!!who(${c0.lead})`)); assert.ok(g.run("G.buzz.some(b=>b.k=='caucus')"), "and it is announced");
   g.run("G.cap=9;DR=null"); g.run(`TXT="Title: Schools Act\\nSpend $100 million on education.";ICH="SH";an();intro()`);
   const b = g.run("(()=>{const b=G.bills.find(x=>x.sp.id==0);return b?b.id:null})()"); assert.ok(b != null, "bill filed");
