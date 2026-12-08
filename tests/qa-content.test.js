@@ -125,3 +125,19 @@ test("every rule is exercised by a labelled fixture, so no rule can be dead weig
   ]) for (const id of ids(C.checkScreen(f))) fired.add(id);
   for (const id of [...C.RULES.map(r => r.id), C.EMPTY_RULE.id]) assert.ok(fired.has(id), id + " never fires");
 });
+
+test("legacy first-career story copy renders correctly without altering the saved record", () => {
+  const { load } = require("./harness");
+  const game = load();
+  const result = game.run('(() => { newGame({st:"OH",pt:"D",sd:21,nm:"Audit Tester",start:"citizen"}); ' +
+    'const s=sxOpen().find(x=>x.k==="out")||STY.out.mk(); ' +
+    's.t="Out of office: what now?"; s.why="None of it is automatic and a comeback is never guaranteed."; ' +
+    'const before=saveText(); const rendered=sxCaseH(s,1); const unchanged=saveText()===before; ' +
+    'G.me.held=1; return JSON.stringify({rendered,unchanged,formerTitle:sxDisplayTitle(s),formerCause:sxDisplayCause(s)}); })()');
+  const data = JSON.parse(result);
+  assert.match(data.rendered, /Your first campaign/);
+  assert.doesNotMatch(data.rendered, /a comeback is never guaranteed/);
+  assert.equal(data.unchanged, true);
+  assert.equal(data.formerTitle, "Out of office: what now?");
+  assert.match(data.formerCause, /a comeback is never guaranteed/);
+});

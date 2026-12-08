@@ -45,7 +45,7 @@ Freebuff's content audit checks rendered claims against career state. Run both a
     node tools/qa/content-audit.js --selftest
     node tools/qa/content-audit.js --package --revision=<full-commit> --out=qa-report/content-candidate
 
-Eight rules cover career framing, current office claims, recognition scope, placeholder values, low-content screens and duplicate prose within a record. The suite uses six sampled career states and the live workspace registry. Direct office assignment produces controlled authority fixtures. A former career that cannot be reached through the scripted engine transition is a coverage error. Reports retain coverage errors and abstentions. Cross-state overlap and repetition across separate records are measurements.
+Eight rules cover career framing, current office claims, recognition scope, placeholder values, low-content screens and duplicate prose within a record. The suite uses six sampled career states and the live workspace registry. Direct office assignment produces controlled authority fixtures. The former-office fixture uses the game's resignation action and checks that it vacates the office. Reports retain coverage errors and abstentions. Cross-state overlap and repetition across separate records are measurements.
 
 The authored content calibration includes eight defect fixtures and eight controls. The visual holdout has 40 defect cases and 40 controls. Both are synthetic. The versioned rubric and blind image comparisons support review. The open gaps include broad inline text extraction, longitudinal repetition, token drift across roles, complete reachable-state inventory and owner-labeled preferences.
 

@@ -91,16 +91,10 @@ const SETUP = function (name) {
   if (name === "president") { G.off = 2; syncSeat(); setExec("pres", G.me); }
   let how = "newGame";
   if (name === "former") {
-    how = "engine defeat";
-    const originalRender = render;
-    try {
-      G.me.gr = { sig: 10000 }; G.cash = 20; G.cap = 4; setRun("seat");
-      render = function () { }; campElection(G.camp.yr, [], 0);
-    } finally { render = originalRender; }
-    if (G.en) G.en.seen = 1;
-    if (G.off >= 0) tick(1);
-    if (G.en) G.en.seen = 1;
-    if (G.off >= 0) throw Error("Scripted defeat did not vacate the office");
+    how = "engine resignation";
+    if (G.off < 0) throw Error("Resignation fixture must begin in office");
+    res();
+    if (G.off >= 0) throw Error("Scripted resignation did not vacate the office");
   }
   G.inbox = []; tab = "Office"; render();
   return { how, off: G.off, held: !!G.me.held, cit: G.me.cit || 0, q: G.n.q, nm: G.me.nm };
@@ -127,7 +121,7 @@ const EXTRACT = function (screen) {
     if (!text) continue;
     blocks.push({
       tag: el.tagName.toLowerCase(), text, cls: String(el.className || "").slice(0, 60),
-      box: boxOf(el), quote: !!(el.closest && el.closest("article,.press-columns,.press-poll")),
+      box: boxOf(el), quote: screen === "News" && !!el.closest(".press-edition .lead > p,.press-edition article,.press-edition .ed"),
     });
   }
   const controls = [...main.querySelectorAll("button,a")].filter(el => el.offsetParent).map(el => (el.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean);
