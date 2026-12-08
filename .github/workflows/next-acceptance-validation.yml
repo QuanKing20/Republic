@@ -1,14 +1,13 @@
 name: next-acceptance-validation
 on:
   push:
-    branches: [chatgpt/next-acceptance-validation, codex/bounded-combined-full]
+    branches: [chatgpt/next-acceptance-validation]
 permissions:
   contents: read
 env:
-  SOURCE_SHA: ${{ github.ref_name == 'codex/bounded-combined-full' && 'c6e8716b9b84d6ee1d5af02514d4bbc03d5dcbac' || github.sha }}
+  SOURCE_SHA: ${{ github.sha }}
 jobs:
   focused:
-    if: github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -18,7 +17,6 @@ jobs:
         with: {node-version: '22.23.5'}
       - run: node --test tests/qa-data-binding.test.js tests/qa-natural-play.test.js tests/qa-advisor.test.js tests/qa-diag.test.js tests/executive-advisor.test.js tests/import-confirmation.test.js
   native-storage:
-    if: github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -33,7 +31,6 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps ${{ matrix.browser }}
       - run: node tools/qa/lab/native-storage-benchmark.js --browser=${{ matrix.browser }}
   desktop-office:
-    if: github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -52,7 +49,6 @@ jobs:
           retention-days: 7
 
   release-build:
-    if: github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -96,7 +92,7 @@ jobs:
         env:
           SHARD: ${{ matrix.shard }}
         run: |
-          GITHUB_SHA="$SOURCE_SHA" node tools/qa/qa.js full --distributed=prepare --shards=8 --shard="$SHARD" --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/acceptance-shard
+          node tools/qa/qa.js full --distributed=prepare --shards=8 --shard="$SHARD" --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/acceptance-shard
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: combined-${{ github.run_attempt }}-shard-${{ matrix.shard }}
@@ -162,10 +158,9 @@ jobs:
           for shard in {1..8}; do
             mv "qa-report/acceptance-input/combined-${GITHUB_RUN_ATTEMPT}-shard-$shard" "qa-report/acceptance-input/shard-$shard"
           done
-          GITHUB_SHA="$SOURCE_SHA" node tools/qa/qa.js full --distributed=assemble --shards=8 --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --from=qa-report/acceptance-input --out=qa-report/acceptance
+          node tools/qa/qa.js full --distributed=assemble --shards=8 --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --from=qa-report/acceptance-input --out=qa-report/acceptance
           node ../controller/tools/ci/combined-full-evidence.js assemble qa-report/acceptance qa-report/acceptance-gui 8
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
         with:
           name: acceptance-full-evidence
           path: source/qa-report/acceptance/
@@ -173,7 +168,6 @@ jobs:
           retention-days: 7
 
   independent-visual:
-    if: github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -226,7 +220,6 @@ jobs:
           retention-days: 7
 
   targeted-hiring-and-portraits:
-    if: github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
