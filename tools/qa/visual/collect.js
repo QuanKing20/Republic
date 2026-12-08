@@ -177,7 +177,18 @@ function focusFacts(sel) {
   const el = document.activeElement; if (!el || el === document.body) return null;
   const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight, cs = getComputedStyle(el);
   const fully = r.left >= -1 && r.top >= -1 && r.right <= W + 1 && r.bottom <= H + 1;
-  let cover = null; for (const [a, b] of [[.5, .5], [.1, .5], [.9, .5], [.5, .1], [.5, .9], [.1, .1], [.9, .1], [.1, .9], [.9, .9]]) { const x = Math.min(W - 1, Math.max(0, r.left + r.width * a)), y = Math.min(H - 1, Math.max(0, r.top + r.height * b)); const t = document.elementFromPoint(x, y); if (t && !(t === el || el.contains(t) || t.contains(el))) { cover = t.id ? "#" + t.id : t.tagName.toLowerCase() + (typeof t.className === "string" && t.className ? "." + t.className.trim().split(/\s+/)[0] : ""); break; } }
+  // Sample points over the control. An irregular SVG shape (a state on the atlas) has a bounding box whose corners lie OUTSIDE the shape: whatever is behind those corners is not covering the
+  // control. For SVG geometry only points inside the painted fill count; if the fill cannot be tested the box points are used, so a genuinely covered shape is still reported.
+  const grid = n => { const o = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) o.push([(i + .5) / n, (j + .5) / n]); return o; };
+  let pts = [[.5, .5], [.1, .5], [.9, .5], [.5, .1], [.5, .9], [.1, .1], [.9, .1], [.1, .9], [.9, .9]];
+  if (typeof el.isPointInFill === "function" && typeof el.getScreenCTM === "function") {
+    try {
+      const m = el.getScreenCTM(), inv = m && m.inverse(), inside = ([a, b]) => { const x = r.left + r.width * a, y = r.top + r.height * b, q = new DOMPoint(x, y).matrixTransform(inv); return el.isPointInFill(q); };
+      let hit = pts.filter(inside); if (!hit.length) hit = grid(15).filter(inside).filter((_, i, arr) => i % Math.max(1, Math.floor(arr.length / 9)) === 0).slice(0, 9);
+      if (hit.length) pts = hit;
+    } catch (e) { /* keep the box points */ }
+  }
+  let cover = null; for (const [a, b] of pts) { const x = Math.min(W - 1, Math.max(0, r.left + r.width * a)), y = Math.min(H - 1, Math.max(0, r.top + r.height * b)); const t = document.elementFromPoint(x, y); if (t && !(t === el || el.contains(t) || t.contains(el))) { cover = t.id ? "#" + t.id : t.tagName.toLowerCase() + (typeof t.className === "string" && t.className ? "." + t.className.trim().split(/\s+/)[0] : ""); break; } }
   return { rect: { x: r.left, y: r.top, w: r.width, h: r.height }, fullyVisible: fully, coveredBy: cover, outline: cs.outlineStyle + " " + cs.outlineWidth + " " + cs.outlineColor, shadow: cs.boxShadow, name: (el.getAttribute("aria-label") || el.innerText || el.value || el.tagName).replace(/\s+/g, " ").trim().slice(0, 50), tag: el.tagName.toLowerCase() };
 }
 

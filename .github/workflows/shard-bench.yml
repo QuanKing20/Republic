@@ -1,0 +1,94 @@
+name: shard-bench
+# Manual measurement of 1, 2, 4 and 8 logical shards with fail-closed assembly. Never runs on push or pull_request, so it can not duplicate an acceptance run.
+# Start it only when no acceptance job is active on the hosted runners: `gh workflow run shard-bench.yml -f ref=<sha>`.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Exact commit to measure (40 hex characters)
+        required: true
+      counts:
+        description: Shard counts as JSON (each runs as that many jobs)
+        default: '[2, 4]'
+permissions:
+  contents: read
+concurrency:
+  group: shard-bench
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - name: Build the matrix (one entry per shard of each count)
+        id: m
+        shell: bash
+        env:
+          COUNTS: ${{ inputs.counts }}
+          REF: ${{ inputs.ref }}
+        run: |
+          [[ "$REF" =~ ^[0-9a-f]{40}$ ]] || { echo "ref must be a 40-hex commit"; exit 1; }
+          node -e 'const c=JSON.parse(process.env.COUNTS);if(!Array.isArray(c)||!c.every(n=>Number.isInteger(n)&&n>=1&&n<=8))throw Error("counts must be integers 1..8");console.log("matrix="+JSON.stringify({include:c.flatMap(n=>Array.from({length:n},(_,i)=>({of:n,shard:i+1})))}))' >> "$GITHUB_OUTPUT"
+  shard:
+    needs: plan
+    name: ${{ matrix.shard }}/${{ matrix.of }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - name: Run the shard and write its manifest
+        shell: bash
+        run: node tools/ci/run-shard.js --shard=${{ matrix.shard }} --of=${{ matrix.of }} --out=qa-report/shard-${{ matrix.shard }}-of-${{ matrix.of }}.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: shard-manifest-of${{ matrix.of }}-${{ matrix.shard }}
+          path: qa-report/shard-*.json
+          if-no-files-found: error
+          retention-days: 14
+  assemble:
+    needs: [plan, shard]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: shard-manifest-of*
+          path: manifests
+      - name: Assemble every shard count and require identical coverage
+        shell: bash
+        env:
+          COUNTS: ${{ inputs.counts }}
+          REF: ${{ inputs.ref }}
+        run: |
+          set -e
+          digests=""
+          for n in $(node -e 'console.log(JSON.parse(process.env.COUNTS).join(" "))'); do
+            mkdir -p "assembled/of$n"; cp manifests/shard-manifest-of$n-*/shard-*-of-$n.json "assembled/of$n/" || { echo "no manifests for $n shards"; exit 1; }
+            node tools/ci/assemble-shards.js "assembled/of$n" --of=$n --commit="$REF" --attempt="$GITHUB_RUN_ATTEMPT" --out="assembled/assembly-$n.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            digests="$digests $(node -p "require('./assembled/assembly-$n.json').casesDigest")"
+          done
+          [ "$(echo $digests | tr ' ' '\n' | sort -u | wc -l)" = 1 ] || { echo "cases digests differ between shard counts: $digests"; exit 1; }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: shard-assembly
+          path: assembled/assembly-*.json
