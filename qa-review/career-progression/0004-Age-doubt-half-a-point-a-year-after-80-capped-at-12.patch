@@ -1,0 +1,68 @@
+From 9ac35dfc37ba18c13a59d73969a787c68f8b376b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 00:20:40 +0000
+Subject: [PATCH 4/7] Age doubt: half a point a year after 80, capped at 12
+
+The first-presidency age distribution still reached 100+ (real record: 78).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XVx4KXjxWopPapTsUoJKsw
+---
+ src/contest.js                   | 2 +-
+ src/help.js                      | 2 +-
+ tests/career-progression.test.js | 8 +++++---
+ 3 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/src/contest.js b/src/contest.js
+index 3045096..0fec91a 100644
+--- a/src/contest.js
++++ b/src/contest.js
+@@ -63,7 +63,7 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
+ function recT(C,c,k){if(c.P){const L=(G.me.acc||[]).filter(a=>a.iss.includes(k)).length,E=(G.me.eff||{})[k]||0;return Math.min(1,L*.45)+Math.min(.24,E*.06)}return c.cat==k?.3:0}
+ // Voters weigh a candidate's age: no penalty up to 72, then a growing doubt about stamina (about 0.18 points of vote share per year, at most 5; party leaders weigh it in primaries too, at 0.4 of that), applied
+ // to both nominees by the same rule. Positive favours the Democrat. Public information, so it is part of polls. (docs/research/career-progression.md)
+-const AGE_FROM=72,ageDoubt=c=>{const a=c&&typeof ageOf=="function"?ageOf(c):0;return a>AGE_FROM?cl((a-AGE_FROM)*.18,0,5):0};
++const AGE_FROM=72,ageDoubt=c=>{const a=c&&typeof ageOf=="function"?ageOf(c):0;return a>AGE_FROM?cl(Math.min(a-AGE_FROM,8)*.18+Math.max(a-80,0)*.5,0,12):0};
+ const ageGap=(D,R)=>+(ageDoubt(R)-ageDoubt(D)).toFixed(2);
+ function termsOf(C,o={}){const k=C.k,st=o.st||C.st,S=G.S[st]||h0(),D=cand(C,"D"),R=cand(C,"R"),d=cs(C,D),r=cs(C,R),fq=k=="pres"||k=="uss"||k=="ush",mood=fq?.6*S.mood+.4*G.n.mood:.6*h0().mood+.4*G.n.mood,ps=fq?G.n.pp:G.gov.p,dl=o.dl!=null?o.dl:C.dl,sa=C.sa[st]||{D:0,R:0},bl=blocsOf(st),iss=k=="pres"?issuesOf(st):C.iss,s1=G.me.p=="D"?1:-1;
+  const pb=["u","s","r"].reduce((a,b)=>a+bl[b]*(d.pr[b]-r.pr[b]),0)*2.4,isT=iss.reduce((a,x)=>a+x.sal*(ISSD[x.k]*.9+recT(C,D,x.k)-recT(C,R,x.k))*.9,0);
+diff --git a/src/help.js b/src/help.js
+index 56f747d..204029a 100644
+--- a/src/help.js
++++ b/src/help.js
+@@ -143,7 +143,7 @@ const GT=[
+ 
+ {id:"candidacy",c:"elec",t:"Running for office",k:"elections candidacy declare run eligibility viability filing term limits ballot",h:GU(`
+ <details open><summary>Choosing an office</summary><p>On <b>Elections</b>, every office is shown. The only locks are legal: minimum age, residency, term limits and the filing window. Standing, money and record do not forbid you; they decide how hard the race is.</p><p>Governors’ term limits are state law and bind you and every other politician alike: thirteen states set none, nine allow two terms in a lifetime, Virginia does not let a governor succeed themself, and the rest allow two in a row.</p><p>Rivals decide too. When voters sour on you, experienced legislators from the chamber below start eyeing your seat; a popular incumbent mostly draws unknown challengers.</p></details>
+-<details open><summary>Viability</summary><p>Each office lists what it takes, with the numbers you have and the numbers a credible candidate usually needs. A thin record makes the race uphill; it does not close the door. Party leaders read the same list when they choose a nominee for governor, Senate or President: a missing national profile or higher office counts against you in the primary, and one weak line cannot be averaged away. A governor, senator or president who has held office is already a recognised figure. Chairing a committee or leading your chamber adds to your name recognition, your standing with party leaders and the money you raise. Age counts too: past 72, voters doubt a candidate&rsquo;s stamina by nearly a fifth of a point of vote share per year (and party primary voters weigh it too), whoever the nominee is.</p></details>
++<details open><summary>Viability</summary><p>Each office lists what it takes, with the numbers you have and the numbers a credible candidate usually needs. A thin record makes the race uphill; it does not close the door. Party leaders read the same list when they choose a nominee for governor, Senate or President: a missing national profile or higher office counts against you in the primary, and one weak line cannot be averaged away. A governor, senator or president who has held office is already a recognised figure. Chairing a committee or leading your chamber adds to your name recognition, your standing with party leaders and the money you raise. Age counts too: past 72, voters doubt a candidate&rsquo;s stamina by nearly a fifth of a point of vote share per year until 80 and half a point a year after that (party primary voters weigh it too), whoever the nominee is.</p></details>
+ <details open><summary>Ballot access</summary><p>A first-time candidate may need petition signatures before filing. The <b>petition drive</b> on Elections counts them, states your state's rule and offers three ways to collect: door to door, your volunteers, or a paid firm. About a fifth of what is collected is ruled invalid, so a cushion matters.</p></details>
+ <details open><summary>Declaring</summary><p>Declaring takes two steps. The first states the consequences, such as giving up your seat, and the second files. After you file, the primary, the debates and the general election come in order on the calendar.</p></details>`)},
+ {id:"campaign",c:"elec",t:"Campaigning and election night",k:"campaign primary general rally ads money activities polls election night results",h:GU(`
+diff --git a/tests/career-progression.test.js b/tests/career-progression.test.js
+index c2800d2..e1946a4 100644
+--- a/tests/career-progression.test.js
++++ b/tests/career-progression.test.js
+@@ -5,14 +5,16 @@ const test = require("node:test"), assert = require("node:assert/strict"), { new
+ 
+ const game = () => { const g = newGame("OH", "D", 41); g.run("render=function(){}"); return g; };
+ 
+-test("age doubt is zero up to 72, grows by about 0.18 points a year and is capped at 5", () => {
++test("age doubt is zero up to 72, grows 0.18 points a year to 80, half a point a year after, and is capped at 12", () => {
+   const g = game();
+   const d = (age) => g.run(`ageDoubt({P:1,age0:${age - Math.floor(0)},id:0})`);
+   // the player's age is age0 + quarters/4; the game starts at quarter 0
+   assert.equal(d(40), 0);
+   assert.equal(d(72), 0);
+-  assert.ok(Math.abs(d(82) - 1.8) < 1e-9, `82 → ${d(82)}`);
+-  assert.equal(d(120), 5);
++  assert.ok(Math.abs(d(76) - 0.72) < 1e-9, `76 → ${d(76)}`);
++  assert.ok(Math.abs(d(80) - 1.44) < 1e-9, `80 → ${d(80)}`);
++  assert.ok(Math.abs(d(82) - 2.44) < 1e-9, `82 → ${d(82)}`);
++  assert.equal(d(120), 12);
+   assert.ok(d(80) < d(90), "older candidates are doubted more");
+ });
+ 
+-- 
+2.43.0
+

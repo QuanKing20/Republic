@@ -1,0 +1,88 @@
+From 4ff3810ce3bc8c4ad42dc663693287e59ca04246 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 7 Dec 2026 23:45:45 +0000
+Subject: [PATCH 2/7] Viability label carries the weakest-requirement cap;
+ guide text
+
+The candidacy screen's viability label now equals the standing party leaders act on in nominations (one missing requirement cannot be averaged away),
+so the interface and the election model agree. Guide topic 'Running for office' explains it, leadership and age.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XVx4KXjxWopPapTsUoJKsw
+---
+ src/candidacy.js                 |  3 ++-
+ src/contest.js                   |  4 ++--
+ src/help.js                      |  2 +-
+ tests/career-progression.test.js | 13 +++++++++++++
+ 4 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/src/candidacy.js b/src/candidacy.js
+index 1f75eaf..8bda387 100644
+--- a/src/candidacy.js
++++ b/src/candidacy.js
+@@ -64,7 +64,8 @@ function legal(k){const it=[],key=k=="seat"?({SS:"ss",USH:"ush",USS:"uss"}[pch()
+ function viab(k){if(k=="seat"&&G.off<0&&G.me.cit&&!G.me.held){const o=oo(),al=ooStand().al,nid=Math.round(G.me.nid!=null?G.me.nid:fame()),it=[{t:"Name recognition (% of voters)",have:nid,need:25},{t:"Volunteer organization",have:Math.round(o.org),need:6},{t:"Party colleagues who back you",have:al,need:3},{t:"Campaign funds ($k)",have:Math.round(G.cash),need:10}],fr=it.map(i=>Math.min(1,i.have/i.need)),s=fr.reduce((a,b)=>a+b,0)/fr.length;return{s,lbl:s>=.9?"Strong challenger":s>=.65?"Credible challenger":s>=.4?"Underdog":"Long shot",items:it.map((i,x)=>({...i,fr:fr[x]}))}}
+  if(k=="seat")return{s:G.off>=0?1:.5,lbl:G.off>=0?"Incumbent":"Newcomer",items:[]};
+  const n=NEED[k];if(!n)return{s:1,lbl:"Strong contender",items:[]};const r=ready(k),items=r.items.filter(i=>i.t!="Eligibility");
+- const fr=items.map(i=>i.need>0?Math.min(1,Number(i.have)/i.need):i.ok?1:0),s=fr.length?fr.reduce((a,b)=>a+b,0)/fr.length:1;
++ const fr=items.map(i=>i.need>0?Math.min(1,Number(i.have)/i.need):i.ok?1:0),avg=fr.length?fr.reduce((a,b)=>a+b,0)/fr.length:1,
++  s=fr.length?Math.min(avg,Math.min(...fr)+.5):1;// one missing requirement cannot be averaged away: this is the standing party leaders act on (stdTerm in contest.js reads it)
+  const lbl=s>=.9?"Strong contender":s>=.65?"Competitive":s>=.4?"Underdog":"Long shot";return{s,lbl,items:items.map((i,x)=>({...i,fr:fr[x]}))}}
+ function filingOpen(){return NEXTY()>Y0()||G.n.q%4<1}
+ // The seat this race will actually be run for: buildContest picks it with recruitSeat, so the screen must show the same
+diff --git a/src/contest.js b/src/contest.js
+index 9378524..15ac100 100644
+--- a/src/contest.js
++++ b/src/contest.js
+@@ -87,12 +87,12 @@ function pollOf(C,o={}){const x=shareOf(C,{...o,poll:1}),moe=cl(6-(G.hq&&G.hq.po
+ // hostile year is not. mdVuln is +1 when an incumbent looks weak, -1 when strong. Pure.
+ function incHold(c){const v=cl(typeof mdVuln=="function"?mdVuln(c):0,-1,1);return +cl(.5-.45*v,.05,.95).toFixed(2)}
+ // Party leaders and primary voters read the same checklist the candidacy screen shows (years in office, laws, allies, standing with leaders, a higher office or a national
+-// profile); one missing requirement cannot be averaged away (the score is capped at the weakest item plus one half). The screen promises that an unready run "will be uphill"; this is where that is true. Only the player is judged this way (NPC hopefuls carry their office in
++// profile); viab() already caps the score at the weakest requirement plus one half, so the label the player sees is the standing used here. The screen promises that an unready run "will be uphill"; this is where that is true. Only the player is judged this way (NPC hopefuls carry their office in
+ // `hi` and their record in primScore). Statewide and presidential nominations weigh it most. Cached per quarter because the checklist scans every chamber.
+ const STDK={gov:5,uss:5,pres:5,ush:2.5,ss:2.5};let STDC=null;
+ function stdTerm(C){const k=C&&C.k,w=STDK[k];if(!w||typeof ready!="function"||typeof viab!="function"||!G||!G.me)return 0;
+  const key=G.n.q+"|"+k+"|"+(G.me.acc||[]).length+"|"+G.off+"|"+Math.round(G.yrs*4);if(STDC&&STDC.key==key)return STDC.v;
+- let v=0;try{const b=viab(k),m=Math.min(1,...b.items.map(i=>i.fr==null?1:i.fr));v=cl((Math.min(b.s,m+.5)-.85)*w,-4,1);if((G.me.hi||0)>=2)v=Math.max(v,0)/* a governor, senator or president who has held office is already a recognised figure in the party */}catch(e){v=0}STDC={key,v};return v}
++ let v=0;try{v=cl((viab(k).s-.85)*w,-4,1);if((G.me.hi||0)>=2)v=Math.max(v,0)/* a governor, senator or president who has held office is already a recognised figure in the party */}catch(e){v=0}STDC={key,v};return v}
+ function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15+stdTerm(C):0)+(c.mo||0)}
+ // The primary, explained: the same factors pScore weighs, without the quarterly noise, so a player can see what to change.
+ // A row's `gain` is a counterfactual on the real model: the player's share if they were level with the leader on that measure today.
+diff --git a/src/help.js b/src/help.js
+index 297afeb..e2f9e71 100644
+--- a/src/help.js
++++ b/src/help.js
+@@ -143,7 +143,7 @@ const GT=[
+ 
+ {id:"candidacy",c:"elec",t:"Running for office",k:"elections candidacy declare run eligibility viability filing term limits ballot",h:GU(`
+ <details open><summary>Choosing an office</summary><p>On <b>Elections</b>, every office is shown. The only locks are legal: minimum age, residency, term limits and the filing window. Standing, money and record do not forbid you; they decide how hard the race is.</p><p>Governors’ term limits are state law and bind you and every other politician alike: thirteen states set none, nine allow two terms in a lifetime, Virginia does not let a governor succeed themself, and the rest allow two in a row.</p><p>Rivals decide too. When voters sour on you, experienced legislators from the chamber below start eyeing your seat; a popular incumbent mostly draws unknown challengers.</p></details>
+-<details open><summary>Viability</summary><p>Each office lists what it takes, with the numbers you have and the numbers a credible candidate usually needs. A thin record makes the race uphill; it does not close the door.</p></details>
++<details open><summary>Viability</summary><p>Each office lists what it takes, with the numbers you have and the numbers a credible candidate usually needs. A thin record makes the race uphill; it does not close the door. Party leaders read the same list when they choose a nominee for governor, Senate or President: a missing national profile or higher office counts against you in the primary, and one weak line cannot be averaged away. A governor, senator or president who has held office is already a recognised figure. Chairing a committee or leading your chamber adds to your name recognition, your standing with party leaders and the money you raise. Age counts too: past 72, voters doubt a candidate&rsquo;s stamina by about a tenth of a point of vote share per year, whoever the nominee is.</p></details>
+ <details open><summary>Ballot access</summary><p>A first-time candidate may need petition signatures before filing. The <b>petition drive</b> on Elections counts them, states your state's rule and offers three ways to collect: door to door, your volunteers, or a paid firm. About a fifth of what is collected is ruled invalid, so a cushion matters.</p></details>
+ <details open><summary>Declaring</summary><p>Declaring takes two steps. The first states the consequences, such as giving up your seat, and the second files. After you file, the primary, the debates and the general election come in order on the calendar.</p></details>`)},
+ {id:"campaign",c:"elec",t:"Campaigning and election night",k:"campaign primary general rally ads money activities polls election night results",h:GU(`
+diff --git a/tests/career-progression.test.js b/tests/career-progression.test.js
+index 3fc3ef1..0967773 100644
+--- a/tests/career-progression.test.js
++++ b/tests/career-progression.test.js
+@@ -115,3 +115,16 @@ test("natural careers are reproducible and reach higher office without any state
+   assert.ok(higher >= 4, `at least four of six natural careers hold the State Senate or higher within 16 years: ${JSON.stringify(a.map(r => r.snaps[64].first))}`);
+   assert.ok(a.some(r => r.snaps[64].top >= 5), "at least one natural career reaches the governorship or the presidency within 16 years");
+ });
++
++test("the viability label the player sees is the standing party leaders act on: one missing requirement cannot be averaged away", () => {
++  const g = game();
++  // everything on the presidential checklist is met except the national profile (no higher office held, never a senator or governor)
++  const r = JSON.parse(g.run(`(()=>{standing=()=>({laws:5,ally:20,par:20,fame:60,hi:0,yrs:14});G.me.hi=0;
++    const v=viab("pres"),items=v.items.map(i=>i.fr),avg=items.reduce((a,b)=>a+b,0)/items.length;
++    return JSON.stringify({s:v.s,lbl:v.lbl,avg,min:Math.min(...items),std:stdTerm({k:"pres"})})})()`));
++  assert.ok(r.avg > .8, `five of six lines are fully met, so the plain average is high (${r.avg.toFixed(2)})`);
++  assert.equal(r.min, 0, "the national-profile line is missing");
++  assert.ok(Math.abs(r.s - .5) < 1e-9, `the score is capped at the weakest line plus one half: ${r.s}`);
++  assert.equal(r.lbl, "Underdog", "the label says what the primary will do");
++  assert.ok(Math.abs(r.std - (.5 - .85) * 5) < 1e-9, `the primary term is the label's score: ${r.std}`);
++});
+-- 
+2.43.0
+

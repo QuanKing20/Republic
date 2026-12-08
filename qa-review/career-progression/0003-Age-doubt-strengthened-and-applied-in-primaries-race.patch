@@ -1,0 +1,154 @@
+From 2546aa2f5cc2778ec6a40308754125ecfc8a5e3e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 00:04:54 +0000
+Subject: [PATCH 3/7] Age doubt strengthened and applied in primaries; race
+ outlook on the candidacy screen
+
+Past 72 the doubt now grows by .18 per year (cap 5) in general elections and
+.4x that in party primaries (PTERM.age). The candidacy detail pane gains a
+pure Outlook line (Favorable/Competitive/Uphill) with its three reasons.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01XVx4KXjxWopPapTsUoJKsw
+---
+ src/candidacy.js                 | 10 +++++++++-
+ src/contest.js                   | 10 +++++-----
+ src/help.js                      |  2 +-
+ tests/career-progression.test.js | 33 ++++++++++++++++++++++++++++----
+ 4 files changed, 44 insertions(+), 11 deletions(-)
+
+diff --git a/src/candidacy.js b/src/candidacy.js
+index 8bda387..2dba8af 100644
+--- a/src/candidacy.js
++++ b/src/candidacy.js
+@@ -80,6 +80,14 @@ function distOf(k,nx){const h=G.S[G.home];
+   return own?`${G.me.dst.nm}, ${cdLean(G.me.dl||0)}`:"Your legislative district"}
+  if(k=="ss"||k=="ush"){const s=raceSeat(k,nx);return s?`A district near yours (${cdLean(s.dl)}), in ${sn(G.home)}`:"A district in "+sn(G.home)}
+  if(k=="pres")return"The nation: 538 electoral votes";return`All of ${sn(G.home)} (${cdLean(h.lean)})`}
++// A plain-language read of how the race looks before declaring, from facts the screen already shows: how the electorate leans toward the player's party, who holds the
++// seat and whether they are standing again, and the player's own standing (viab). Pure: it reads state and never creates people or draws random numbers.
++function outlookOf(k,nx){const me=G.me,sg=me.p=="D"?1:-1;let lean=0;
++ try{if(k=="gov"||k=="uss")lean=G.S[G.home].lean;else if(k=="pres")lean=0;else if(k=="seat")lean=((pch()?members(pch()).find(m=>m.P):G.off<0?recruitSeat(me,nx):null)||{}).dl||me.dl||0;else{const t=raceSeat(k,nx);lean=t?t.dl:0}}catch(e){lean=0}
++ const own=lean*sg,inc=incOf(k,nx),rivalInc=!!(inc&&!inc.P&&inc.p!=me.p&&(typeof willRun!="function"||willRun(inc,k,nx,G.home))),openSeat=!inc||inc.P||(inc.p!=me.p&&typeof willRun=="function"&&!willRun(inc,k,nx,G.home)),v=viab(k).s;
++ const sc=own-(rivalInc?4:0)+(v-.65)*10,lbl=sc>=4?"Favorable":sc>-4?"Competitive":"Uphill",
++  why=[k=="pres"?"the nation is closely divided":`the electorate leans ${own>.5?"toward your party":own<-.5?"against your party":"neither way"} (${cdLean(lean)})`,rivalInc?`the seat is held by a ${inc.p=="D"?"Democratic":"Republican"} incumbent who is standing again`:inc&&inc.P?"you hold this seat":openSeat?"no rival incumbent is standing":"your own party holds the seat",`your standing is ${viab(k).lbl.toLowerCase()}`];
++ return{lbl,sc,why,own,rivalInc,openSeat}}
+ function consequences(k){const nx=NEXTY(),o=[],c=pch(),C=G.camp,up=G.off>=0&&seatUp(G.off,nx),r=viab(k);
+  if(C&&!C.dead&&C.k!=k&&k!="none"&&inRace(C))o.push(`Your campaign for ${kn(C.k)} is set aside.${filingOpen()?" You may return to it until the filing deadline.":" After the filing deadline you cannot return to it."}`);
+  if(k=="none"){const sy=G.off>=0?seatYr():nx;if(G.off>=0){o.push(`This applies to the ${sy} election for your ${G.off==1?"governorship":G.off==2?"presidency":"seat"}. It stays in force through every other election until then, and you may reverse it by declaring again before the filing deadline.`);o.push(`Your term ends in January after the ${sy} election and a successor is chosen. You keep your office until then.`)}else{if(C&&!C.dead&&inRace(C))o.push(`You withdraw from the ${kn(C.k)} race. The campaign you filed is set aside, and petition signatures or a filing fee already spent are not returned.`);o.push("You will spend the year building your record and relationships.")}return o}
+@@ -135,7 +143,7 @@ function detailH(k,nx){const o=officeFor(k),a=avail(k,nx),lg=legal(k),v=viab(k),
+  return`<div class="c"><h3>${esc(o.t)} <small class="m">${esc(calTerm(G.home,k)||o.term)}</small></h3><p class="m">${esc(a.why)}</p>
+  <div class="cols"><div><h3 class="ch">What the office does</h3>${o.pw.map(t=>`<div class="n">• ${esc(t)}</div>`).join("")}<h3 class="ch" style="margin-top:12px">Legal eligibility <small class="m">(not a measure of ability)</small></h3>${lg.items.map(ck).join("")}<small class="m">${esc(o.law)}</small></div>
+  <div><h3 class="ch">Political viability: <b>${esc(v.lbl)}</b></h3>${v.items.length?v.items.map(i=>`<div class="n"><small class="${i.fr>=1?"up":"dn"}">${i.fr>=1?"✓":"○"}</small> ${esc(i.t)} <small class="m">${i.need?`${esc(String(i.have))} / ${esc(String(i.need))}`:esc(String(i.have))}</small></div>`).join("")+`<small class="m">Nothing here is required. Experience, recognition, money and endorsements decide how voters see you, and a thin record makes the race uphill.</small>`:`<small class="m">${k=="seat"?"Incumbency and your record carry into the race.":""}</small>`}
+- <h3 class="ch" style="margin-top:12px">The race</h3><div class="n"><b>Constituency:</b> ${esc(distOf(k,nx))}</div><div class="n"><b>Incumbent:</b> ${who2}</div>${inc&&!inc.P&&inc.p==G.me.p&&G.off<0?`<div class="n"><b>First contest:</b> the ${esc(PN(G.me.p))} primary. That seat is held by a member of your own party, so the incumbent is your first opponent; incumbency, name recognition and organization decide it, not a general-election poll.</div>`:""}${fld.length?`<div class="n"><b>${G.camp&&G.camp.k==k&&G.camp.yr==nx&&!G.camp.dead?"Current opponents":"Potential opponents"}:</b> ${fld.map(x=>`${esc(x.nm)} <small class="m">(${esc(x.p)})</small>`).join(", ")}</div>`:`<div class="n"><b>Rivals:</b> <small class="m">${k=="gov"||k=="pres"?"No one has said anything yet.":"No named challengers are known yet."}</small></div>`}
++ <h3 class="ch" style="margin-top:12px">The race</h3><div class="n"><b>Constituency:</b> ${esc(distOf(k,nx))}</div>${a.ok?(()=>{const o=outlookOf(k,nx);return`<div class="n"><b>Outlook:</b> <span class="candidacy-outlook">${esc(o.lbl)}</span> <small class="m">— ${esc(o.why.join("; "))}.</small></div>`})():""}<div class="n"><b>Incumbent:</b> ${who2}</div>${inc&&!inc.P&&inc.p==G.me.p&&G.off<0?`<div class="n"><b>First contest:</b> the ${esc(PN(G.me.p))} primary. That seat is held by a member of your own party, so the incumbent is your first opponent; incumbency, name recognition and organization decide it, not a general-election poll.</div>`:""}${fld.length?`<div class="n"><b>${G.camp&&G.camp.k==k&&G.camp.yr==nx&&!G.camp.dead?"Current opponents":"Potential opponents"}:</b> ${fld.map(x=>`${esc(x.nm)} <small class="m">(${esc(x.p)})</small>`).join(", ")}</div>`:`<div class="n"><b>Rivals:</b> <small class="m">${k=="gov"||k=="pres"?"No one has said anything yet.":"No named challengers are known yet."}</small></div>`}
+  <h3 class="ch" style="margin-top:12px">Calendar</h3>${dates}</div></div>
+  ${X?`<h3 class="ch">What party leaders told you <small class="m">(${esc(qlab(X.q))})</small></h3>${X.rep.map(r=>`<div class="n"><b>${esc(r.nm)}</b> ${esc(r.t)}.</div>`).join("")}`:""}
+  ${act}</div>`}
+diff --git a/src/contest.js b/src/contest.js
+index 15ac100..3045096 100644
+--- a/src/contest.js
++++ b/src/contest.js
+@@ -61,9 +61,9 @@ function buildContest(k,yr,o={}){const me=G.me,h=h0(),C={id:G.cid=(G.cid||0)+1,k
+  [...C.hop.D,...C.hop.R].forEach(x=>cs(C,x));return C}
+ // ---- the vote model (always explainable; hidden terms exist but are not shown)
+ function recT(C,c,k){if(c.P){const L=(G.me.acc||[]).filter(a=>a.iss.includes(k)).length,E=(G.me.eff||{})[k]||0;return Math.min(1,L*.45)+Math.min(.24,E*.06)}return c.cat==k?.3:0}
+-// Voters weigh a candidate's age: no penalty up to 72, then a growing doubt about stamina (about 0.12 points of vote share per year, at most 3), applied
++// Voters weigh a candidate's age: no penalty up to 72, then a growing doubt about stamina (about 0.18 points of vote share per year, at most 5; party leaders weigh it in primaries too, at 0.4 of that), applied
+ // to both nominees by the same rule. Positive favours the Democrat. Public information, so it is part of polls. (docs/research/career-progression.md)
+-const AGE_FROM=72,ageDoubt=c=>{const a=c&&typeof ageOf=="function"?ageOf(c):0;return a>AGE_FROM?cl((a-AGE_FROM)*.12,0,3):0};
++const AGE_FROM=72,ageDoubt=c=>{const a=c&&typeof ageOf=="function"?ageOf(c):0;return a>AGE_FROM?cl((a-AGE_FROM)*.18,0,5):0};
+ const ageGap=(D,R)=>+(ageDoubt(R)-ageDoubt(D)).toFixed(2);
+ function termsOf(C,o={}){const k=C.k,st=o.st||C.st,S=G.S[st]||h0(),D=cand(C,"D"),R=cand(C,"R"),d=cs(C,D),r=cs(C,R),fq=k=="pres"||k=="uss"||k=="ush",mood=fq?.6*S.mood+.4*G.n.mood:.6*h0().mood+.4*G.n.mood,ps=fq?G.n.pp:G.gov.p,dl=o.dl!=null?o.dl:C.dl,sa=C.sa[st]||{D:0,R:0},bl=blocsOf(st),iss=k=="pres"?issuesOf(st):C.iss,s1=G.me.p=="D"?1:-1;
+  const pb=["u","s","r"].reduce((a,b)=>a+bl[b]*(d.pr[b]-r.pr[b]),0)*2.4,isT=iss.reduce((a,x)=>a+x.sal*(ISSD[x.k]*.9+recT(C,D,x.k)-recT(C,R,x.k))*.9,0);
+@@ -93,11 +93,11 @@ const STDK={gov:5,uss:5,pres:5,ush:2.5,ss:2.5};let STDC=null;
+ function stdTerm(C){const k=C&&C.k,w=STDK[k];if(!w||typeof ready!="function"||typeof viab!="function"||!G||!G.me)return 0;
+  const key=G.n.q+"|"+k+"|"+(G.me.acc||[]).length+"|"+G.off+"|"+Math.round(G.yrs*4);if(STDC&&STDC.key==key)return STDC.v;
+  let v=0;try{v=cl((viab(k).s-.85)*w,-4,1);if((G.me.hi||0)>=2)v=Math.max(v,0)/* a governor, senator or president who has held office is already a recognised figure in the party */}catch(e){v=0}STDC={key,v};return v}
+-function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15+stdTerm(C):0)+(c.mo||0)}
++function pScore(C,c,p){const s=cs(C,c);return primScore(c,p)*.8+s.nid/100*1.4+s.fav/50+Math.log10(1+s.ad)*1.2+s.gnd/100*1.3+s.end*.5+(C.seat===c?incHold(c):0)+(c.P?(appr()-50)/40+(G.me.acc||[]).length*.15+stdTerm(C):0)+(c.mo||0)-ageDoubt(c)*.4}
+ // The primary, explained: the same factors pScore weighs, without the quarterly noise, so a player can see what to change.
+ // A row's `gain` is a counterfactual on the real model: the player's share if they were level with the leader on that measure today.
+-const PTERM={nid:["Name recognition","Town halls and appearances put your name in front of voters."],fav:["Favorability","Voters who like you turn out for you."],ad:["Advertising","Ads buy exposure, and it fades each quarter."],gnd:["Organization","Field work and volunteer leaders build a ground game."],end:["Endorsements","Officials and groups who back you lend their people."],party:["Party standing","Your votes and your platform decide how the party sees you."],inc:["Holding the seat","An incumbent starts with the party's advantage."],rec:["Record in office","Your approval and enacted laws are your record."],std:["Qualifications","Party leaders weigh the offices you have held, your laws, your allies, your standing with leaders and your national profile: the checklist on the candidacy screen."],mo:["Momentum","A won round or a good headline carries into the next."]};
+-function pTerms(C,c,p){const s=cs(C,c);return{nid:s.nid/100*1.4,fav:s.fav/50,ad:Math.log10(1+s.ad)*1.2,gnd:s.gnd/100*1.3,end:s.end*.5,party:(primScore(c,p)-hn(c.id,G.n.q)*.7)*.8,inc:C.seat===c?incHold(c):0,rec:c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0,std:c.P?stdTerm(C):0,mo:c.mo||0}}
++const PTERM={nid:["Name recognition","Town halls and appearances put your name in front of voters."],fav:["Favorability","Voters who like you turn out for you."],ad:["Advertising","Ads buy exposure, and it fades each quarter."],gnd:["Organization","Field work and volunteer leaders build a ground game."],end:["Endorsements","Officials and groups who back you lend their people."],party:["Party standing","Your votes and your platform decide how the party sees you."],inc:["Holding the seat","An incumbent starts with the party's advantage."],rec:["Record in office","Your approval and enacted laws are your record."],age:["Age","Past 72, party leaders doubt a nominee's stamina; the doubt grows each year."],std:["Qualifications","Party leaders weigh the offices you have held, your laws, your allies, your standing with leaders and your national profile: the checklist on the candidacy screen."],mo:["Momentum","A won round or a good headline carries into the next."]};
++function pTerms(C,c,p){const s=cs(C,c);return{nid:s.nid/100*1.4,fav:s.fav/50,ad:Math.log10(1+s.ad)*1.2,gnd:s.gnd/100*1.3,end:s.end*.5,party:(primScore(c,p)-hn(c.id,G.n.q)*.7)*.8,inc:C.seat===c?incHold(c):0,rec:c.P?(appr()-50)/40+(G.me.acc||[]).length*.15:0,std:c.P?stdTerm(C):0,age:-ageDoubt(c)*.4,mo:c.mo||0}}
+ function primShares(C,L,p){const sc=L.map(c=>[c,pScore(C,c,p)]),T=sc.reduce((a,x)=>a+Math.exp(x[1]/1.5),0);return Object.fromEntries(sc.map(x=>[x[0].id,100*Math.exp(x[1]/1.5)/T]))}
+ function whyPrimary(C,p){const me=G.me,L=(C.hop[p]||[]).filter(x=>x!==me);if(!L.length)return null;
+  const lead=L.slice().sort((a,b)=>pScore(C,b,p)-pScore(C,a,p))[0],base=primShares(C,C.hop[p],p)[me.id]||0,mine=pTerms(C,me,p),theirs=pTerms(C,lead,p),rows=[];
+diff --git a/src/help.js b/src/help.js
+index e2f9e71..56f747d 100644
+--- a/src/help.js
++++ b/src/help.js
+@@ -143,7 +143,7 @@ const GT=[
+ 
+ {id:"candidacy",c:"elec",t:"Running for office",k:"elections candidacy declare run eligibility viability filing term limits ballot",h:GU(`
+ <details open><summary>Choosing an office</summary><p>On <b>Elections</b>, every office is shown. The only locks are legal: minimum age, residency, term limits and the filing window. Standing, money and record do not forbid you; they decide how hard the race is.</p><p>Governors’ term limits are state law and bind you and every other politician alike: thirteen states set none, nine allow two terms in a lifetime, Virginia does not let a governor succeed themself, and the rest allow two in a row.</p><p>Rivals decide too. When voters sour on you, experienced legislators from the chamber below start eyeing your seat; a popular incumbent mostly draws unknown challengers.</p></details>
+-<details open><summary>Viability</summary><p>Each office lists what it takes, with the numbers you have and the numbers a credible candidate usually needs. A thin record makes the race uphill; it does not close the door. Party leaders read the same list when they choose a nominee for governor, Senate or President: a missing national profile or higher office counts against you in the primary, and one weak line cannot be averaged away. A governor, senator or president who has held office is already a recognised figure. Chairing a committee or leading your chamber adds to your name recognition, your standing with party leaders and the money you raise. Age counts too: past 72, voters doubt a candidate&rsquo;s stamina by about a tenth of a point of vote share per year, whoever the nominee is.</p></details>
++<details open><summary>Viability</summary><p>Each office lists what it takes, with the numbers you have and the numbers a credible candidate usually needs. A thin record makes the race uphill; it does not close the door. Party leaders read the same list when they choose a nominee for governor, Senate or President: a missing national profile or higher office counts against you in the primary, and one weak line cannot be averaged away. A governor, senator or president who has held office is already a recognised figure. Chairing a committee or leading your chamber adds to your name recognition, your standing with party leaders and the money you raise. Age counts too: past 72, voters doubt a candidate&rsquo;s stamina by nearly a fifth of a point of vote share per year (and party primary voters weigh it too), whoever the nominee is.</p></details>
+ <details open><summary>Ballot access</summary><p>A first-time candidate may need petition signatures before filing. The <b>petition drive</b> on Elections counts them, states your state's rule and offers three ways to collect: door to door, your volunteers, or a paid firm. About a fifth of what is collected is ruled invalid, so a cushion matters.</p></details>
+ <details open><summary>Declaring</summary><p>Declaring takes two steps. The first states the consequences, such as giving up your seat, and the second files. After you file, the primary, the debates and the general election come in order on the calendar.</p></details>`)},
+ {id:"campaign",c:"elec",t:"Campaigning and election night",k:"campaign primary general rally ads money activities polls election night results",h:GU(`
+diff --git a/tests/career-progression.test.js b/tests/career-progression.test.js
+index 0967773..c2800d2 100644
+--- a/tests/career-progression.test.js
++++ b/tests/career-progression.test.js
+@@ -5,14 +5,14 @@ const test = require("node:test"), assert = require("node:assert/strict"), { new
+ 
+ const game = () => { const g = newGame("OH", "D", 41); g.run("render=function(){}"); return g; };
+ 
+-test("age doubt is zero up to 72, grows by about 0.12 points a year and is capped at 3", () => {
++test("age doubt is zero up to 72, grows by about 0.18 points a year and is capped at 5", () => {
+   const g = game();
+   const d = (age) => g.run(`ageDoubt({P:1,age0:${age - Math.floor(0)},id:0})`);
+   // the player's age is age0 + quarters/4; the game starts at quarter 0
+   assert.equal(d(40), 0);
+   assert.equal(d(72), 0);
+-  assert.ok(Math.abs(d(82) - 1.2) < 1e-9, `82 → ${d(82)}`);
+-  assert.equal(d(120), 3);
++  assert.ok(Math.abs(d(82) - 1.8) < 1e-9, `82 → ${d(82)}`);
++  assert.equal(d(120), 5);
+   assert.ok(d(80) < d(90), "older candidates are doubted more");
+ });
+ 
+@@ -32,7 +32,7 @@ test("the age term is a public term of the general election and moves the result
+   const out = JSON.parse(g.run(`(()=>{
+     const C=buildContest("gov",NEXTY()+ (NEXTY()%4?0:0),{npc:1});const D=cand(C,"D"),R=cand(C,"R");
+     const age=(m,a)=>{m.yrs=a};
+-    D.P=0;R.P=0;
++    D.P=0;R.P=0;C.nom.D=D;C.nom.R=R;/* the nominees are fixed, as after the primaries */
+     const one=y=>{D.yrs=y;const T=termsOf(C,{poll:1});const t=T.x.P.find(p=>p[0]=="Age and stamina");return {t:t?t[1]:0,sh:shareOf(C,{poll:1}).sh}};
+     const young=one(2),old=one(60);
+     return JSON.stringify({young,old,ageD:ageOf(D)});
+@@ -128,3 +128,28 @@ test("the viability label the player sees is the standing party leaders act on:
+   assert.equal(r.lbl, "Underdog", "the label says what the primary will do");
+   assert.ok(Math.abs(r.std - (.5 - .85) * 5) < 1e-9, `the primary term is the label's score: ${r.std}`);
+ });
++
++test("age also counts in the party's choice of nominee and is explained like every other primary term", () => {
++  const g = game();
++  const r = JSON.parse(g.run(`(()=>{G.run="gov";const C=buildContest("gov",NEXTY(),{npc:1}),p="D",D=C.hop.D.find(x=>!x.P)||cand(C,"D");
++    D.yrs=2;const young=pScore(C,D,p),ty=pTerms(C,D,p).age;D.yrs=60;const old=pScore(C,D,p),to=pTerms(C,D,p).age;
++    return JSON.stringify({young,old,ty,to,age:ageOf(D),label:!!PTERM.age})})()`));
++  assert.ok(r.age > 80 && r.label);
++  assert.equal(r.ty, 0);
++  assert.ok(r.to < 0 && r.old < r.young, `an old nominee scores lower with party leaders: ${r.young} → ${r.old}`);
++});
++
++// ---------- the outlook on the candidacy screen
++test("the race outlook is pure, follows the player's party and says who holds the seat", () => {
++  const g = newGame("OH", "D", 41); g.run("render=function(){}");
++  const before = g.run("JSON.stringify(G)");
++  const d = JSON.parse(g.run(`JSON.stringify(CDO.filter(k=>avail(k,NEXTY()).ok).map(k=>({k,o:outlookOf(k,NEXTY())})))`));
++  assert.equal(g.run("JSON.stringify(G)"), before, "reading the outlook changes nothing in the saved game");
++  assert.ok(d.length >= 3, "several offices are open to read");
++  for (const x of d) { assert.ok(["Favorable", "Competitive", "Uphill"].includes(x.o.lbl)); assert.ok(x.o.why.length === 3 && x.o.why.every(t => t.length > 8)); }
++  // the same electorate reads the other way for the other party
++  const flip = JSON.parse(g.run(`(()=>{const o1=outlookOf("gov",2030),own1=o1.own;G.me.p=G.me.p=="D"?"R":"D";const o2=outlookOf("gov",2030);return JSON.stringify({own1,own2:o2.own})})()`));
++  assert.ok(Math.abs(flip.own1 + flip.own2) < 1e-9, `the lean toward your party changes sign with the party: ${JSON.stringify(flip)}`);
++  const html = g.run("detailH('ush',NEXTY())");
++  assert.match(html, /Outlook:/, "the detail pane shows the outlook");
++});
+-- 
+2.43.0
+
