@@ -24,6 +24,20 @@ Everything here is **read-only with respect to GitHub** and never authorizes a m
 
 `run-shard.js` records commit, tree, dirty flag, Node version, plan digest, times digest, run id/attempt and every case (file, name, nesting, status, duration). `assemble-shards.js` computes a *cases digest* (sorted file/name/occurrence/status) that must be identical for 1, 2, 4 and 8 shards, and refuses: a missing or duplicated shard; a shard planned for another N; another commit, tree, plan, times file, attempt or Node version; a modified checkout; a planned file that did not run; a file in two shards or in none; a crashed file; a file with no cases; a failed, skipped or todo case (unless the baseline records it); wrong totals; a vanished case compared with `tools/ci/case-baseline.json`; and, with `--strict-new`, unannounced new cases.
 
+### Measured (4-core machine, no other load, one shard at a time, 3 files in parallel as on a hosted runner; tree `1f120e3`, 157 files, 1,338 cases, Node 22)
+
+| Logical shards | Per-shard wall time (s) | Critical path | Runner-seconds (sum) | Speed-up | Cases digest |
+|---|---|---|---|---|---|
+| 1 | 541 | 541 s | 541 | 1.0x | `e41e83df72b86940` |
+| 2 | 286, 302 | 302 s | 588 | 1.8x | `e41e83df72b86940` |
+| 4 | 149, 162, 182, 152 | 182 s | 646 | 3.0x | `e41e83df72b86940` |
+| 8 | 76, 88, 106, 107, 108, 108, 115, 115 | 115 s | 824 | 4.7x | `e41e83df72b86940` |
+
+* Identical digest, 1,338 passed, 0 skipped/todo for 1, 2, 4 and 8 shards: the shard count does not change what ran, and `assemble-shards.js` accepted every set.
+* Diminishing returns: the largest single file (`qa-diag.test.js`, about 132 s inside a loaded shard) bounds the plan; 4 -> 8 shards buys 37% wall time for 28% more runner-seconds. The next real gain is splitting or speeding up that file, not more shards.
+* Predictions from `shard.js plan` were 271 / 135 / 132 s for 2 / 4 / 8 shards against measured 302 / 182 / 115 s: the single-run cost table over-weights some files and under-weights contention. `test-times.json` is now the median of all four measured runs (628 file timings); prediction error is a planning aid only, assembly never depends on it.
+* Hosted free-runner capacity was not used for this measurement (no duplicate of an active acceptance job). `.github/workflows/shard-bench.yml` is a manual (`workflow_dispatch`) benchmark with assembly and a cross-count digest check; GitHub only lists dispatchable workflows that exist on the default branch, so it can run only after it is merged.
+
 ## Risk classes and targeted retests
 
 `risk.js` can only *add* to the gate's own classifier (`integration-plan.js`): `full_required` is copied from it. Source, entry-point, workflow, packaging and unknown paths are never "low". Targeted tests (tests that name a changed module) are author feedback; the output says so in every case. Only documentation-only changes skip full acceptance, exactly as the gate already decides.
