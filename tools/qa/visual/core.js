@@ -103,7 +103,7 @@ function glyphPixels(img, imgText, rects, cap = 900) {
   for (let i = 0; i < ks.length; i += step) { const o = ks[i] * 4; pts.push([img.data[o], img.data[o + 1], img.data[o + 2]]); }
   return pts;
 }
-function judgeContrast(items, img, ctx, imgText) {
+function judgeContrast(items, img, ctx, imgText, onReading) {
   const out = [], review = [], measured = { halo: 0, glyph: 0, box: 0 }; let hidden = 0;
   for (let t of items) {
     const base = { scenario: ctx.scenario, state: ctx.state, selector: t.sel, text: t.text, rect: t.rects[0] };
@@ -129,6 +129,7 @@ function judgeContrast(items, img, ctx, imgText) {
     measured[halo ? "halo" : gp ? "glyph" : "box"]++;
     const measurement = { metric: "contrast", value: round(m.p05), worst: round(m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: m.worstBg, samples: m.n, basis: halo ? "halo" : gp ? "glyph-pixels" : "line-box", ...(halo ? { halo: hex(halo) } : {}), sizePx: round(t.size, 1), large };
     if (t.disabled) continue; // WCAG exempts inactive components
+    if (onReading) onReading({ selector: t.sel, text: t.text, value: measurement.value, threshold: need, basis: measurement.basis });
     if (m.p05 < need) out.push(finding({ ...base, check: "contrast.text", severity: m.p05 < 3 ? "high" : "medium", measurement, threshold: { op: ">=", value: need }, standard: "WCAG 2.2 1.4.3", message: `"${t.text}" has ${round(m.p05)}:1 contrast, below ${need}:1` }));
     else if (!large && t.core && m.p05 < THRESHOLDS.comfortContrast) out.push(finding({ ...base, check: "contrast.comfort", severity: "low", measurement, threshold: { op: ">=", value: THRESHOLDS.comfortContrast }, standard: "Republic reading-comfort target", message: `"${t.text}" meets AA but is below the ${THRESHOLDS.comfortContrast}:1 comfort target (${round(m.p05)}:1)` }));
   }

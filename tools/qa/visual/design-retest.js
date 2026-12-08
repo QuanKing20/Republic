@@ -29,11 +29,11 @@ function compare(before, after, id) {
   // Keep this closure condition narrower than the audit's finding families. Other findings
   // require their own observed predicate, especially focus or permanent vs scroll clipping.
   const supported = finding.check === "contrast.text";
-  const reading = rows[1]?.facts.facts.texts.find(t => t.sel === finding.selector && t.rects.length > 0 && !t.covered);
+  const reading = rows[1]?.facts.facts.contrastReadings?.find(t => t.selector === finding.selector && t.text.trim() === finding.text?.trim());
   const uncertain = current.review.some(match) || current.review.some(f => f.scenario === finding.scenario && f.selector === finding.selector);
-  const matchText = reading && finding.text && reading.text.trim() === finding.text.trim();
-  const status = still ? "still-open" : rows.every(Boolean) && supported && matchText && !uncertain ? "remeasured-clear" : "unverified";
-  return { finding: id, scenario: finding.scenario, check: finding.check, status, accepted: false,
+  const passes = reading && Number.isFinite(reading.value) && Number.isFinite(reading.threshold) && reading.value >= reading.threshold;
+  const status = still ? "still-open" : rows.every(Boolean) && supported && passes && !uncertain ? "remeasured-clear" : "unverified";
+  return { finding: id, scenario: finding.scenario, check: finding.check, status, accepted: false, reading: reading ?? null,
     captures: rows.map(row => row && { revision: row.revision, reportSha256: row.reportSha256, screenshot: row.screenshot, sha256: row.evidence.screenshotSha256 }) };
 }
 

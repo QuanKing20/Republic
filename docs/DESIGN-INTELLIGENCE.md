@@ -11,6 +11,7 @@ Build the playable ZIP on a clean worktree, then use a fresh report directory.
     node tools/qa/visual-audit.js --game --design --revision=<full-commit> --scenarios=setup,atlas-news --out=qa-report/design-targeted
     node tools/qa/visual-audit.js --design-holdout --out=qa-report/design-holdout
     node tools/qa/visual-audit.js --design-review=qa-report/design-full --scenarios=atlas-office,atlas-news,setup
+    node tools/qa/visual-audit.js --design-inspect=qa-report/design-full --finding=<finding-id>
     node tools/qa/visual-audit.js --design-pairs=qa-report/design-holdout --variants=2
 
 Existing Playwright Chromium is required. Local vision uses an installed Qwen3-VL model through loopback, with an idle Ollama instance. Optional asset screening uses the existing pinned DINOv2 checkpoint and feature extraction. It requires Python with NumPy, Pillow, PyTorch and Transformers, and runs on CPU. Add --download-weights once to retrieve the public model checkpoint if it is absent locally.
@@ -27,7 +28,7 @@ The rubric records direct owner observations and inferred generalizations by wor
 
 The original 15-defect calibration remains the training set. The holdout records 40 authored mutations and 40 matched clean controls across five objective families. Wilson intervals describe this synthetic test set. Variants within a family are related, so the intervals do not establish production coverage. The model pair test uses order reversal and identical inputs as a negative control. Its visual observations cannot overturn the objective measurements.
 
-Screenshots and model results can guide review. The art output records exact source hashes and scene similarity, which can reflect content as well as style. Portrait exact-duplicate inventory still needs independent age, framing, and pose assessment. Potential repeats, semantic color changes, and outlier candidates require review in context.
+Screenshots and model results can guide review. The art output records exact source hashes and scene similarity, which can reflect content as well as style. Portrait neighbor lists compare shapes and rendering within catalog age groups. Age, framing, and pose still need independent review. Potential repeats, semantic color changes, and outlier candidates require review in context.
 
 For a correction, preserve the original report, apply the change on a separate branch, then rerun the same scenario and viewport on the corrected package. The comparison checks both reports and image hashes, requires matching audit code and browser provenance, and returns unverified for unsupported or missing observations. An independent reviewer still owns visual sign-off and the normal release gates.
 
