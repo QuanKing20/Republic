@@ -37,9 +37,13 @@ function summarize(findings) {
   return s;
 }
 
+function workerLabel(rep) {
+  return rep.combined ? `${rep.combined.shards} shards with ${rep.jobs} workers each` : `${rep.jobs} parallel jobs`;
+}
+
 function md(rep) {
   const L = [], S = rep.summary;
-  L.push(`# Republic QA report`, ``, `Mode **${rep.mode}** · ${rep.when} · ${rep.durationSec}s · commit \`${rep.commit}\` · ${rep.jobs} parallel jobs`, ``);
+  L.push(`# Republic QA report`, ``, `Mode **${rep.mode}** · ${rep.combined ? "assembled " : ""}${rep.when} · ${rep.combined ? "assembly " : ""}${rep.durationSec}s · commit \`${rep.commit}\` · ${workerLabel(rep)}`, ``);
   L.push(`> Automated checks find contradictions, crashes and implausible numbers. They are **not** evidence that the game is enjoyable, balanced, fair or visually polished; those judgements need a human playtest (see docs/QA.md, "What this does not prove").`, ``);
   L.push(`**${S.total} findings**: ${S.new} new, ${S.known} already in the backlog. ` + Object.keys(SEV).filter(k => S.bySeverity[k]).map(k => `${S.bySeverity[k]} ${k}`).join(", "), ``);
   if (rep.coverage) { L.push(`## Coverage`, ``, rep.coverage.map(c => `- ${c}`).join("\n"), ``); }
@@ -68,7 +72,7 @@ function html(rep) {
 <dl><dt>Check</dt><dd><code>${esc(f.check)}</code></dd><dt>Expected</dt><dd>${esc(f.expect)}</dd><dt>Actual</dt><dd>${esc(String(f.actual).slice(0, 800))}</dd>${f.src && f.src.length ? `<dt>Source</dt><dd>${f.src.map(s => `<code>${esc(s)}</code>`).join(" ")}</dd>` : ""}<dt>Reproduce</dt><dd><code>${esc(f.repro)}</code></dd>${f.fix ? `<dt>Remediation</dt><dd>${esc(f.fix)}</dd>` : ""}${f.controlled ? `<dt>Scenario</dt><dd>Controlled: state was edited to reach a rare situation; confirm by natural play.</dd>` : ""}${f.screenshot ? `<dt>Screenshot</dt><dd><a href="${esc(f.screenshot)}"><img src="${esc(f.screenshot)}" style="max-width:420px;border:1px solid #444"></a></dd>` : ""}</dl></details>`;
   const real = rep.findings.filter(f => !f.extra || !f.extra.observation), obs = rep.findings.filter(f => f.extra && f.extra.observation);
   return `<!doctype html><meta charset="utf-8"><title>Republic QA report</title><style>body{font:14px/1.45 system-ui,sans-serif;background:#10131a;color:#dde;margin:0;padding:24px 32px;max-width:1100px}h1,h2{font-weight:600}code{background:#1b2030;padding:1px 5px;border-radius:3px;font-size:12.5px}details.f{background:#171c28;border:1px solid #2a3145;border-radius:6px;margin:8px 0;padding:8px 12px}details.known{opacity:.78}summary{cursor:pointer}.sev{color:#111;border-radius:3px;padding:1px 7px;font-size:12px;font-weight:700;text-transform:uppercase}.sys{color:#9ab;font-size:12px;margin:0 6px}.kn{color:#9c9;font-size:12px}dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:10px 0 2px}dt{color:#89a}dd{margin:0}.warn{background:#2a2410;border:1px solid #6b5a1e;padding:10px 14px;border-radius:6px}table{border-collapse:collapse}td,th{border:1px solid #2a3145;padding:3px 9px;text-align:right}td:first-child,th:first-child{text-align:left}.bar button{margin-right:6px;background:#202637;color:#dde;border:1px solid #39425c;border-radius:4px;padding:3px 10px;cursor:pointer}</style>
-<h1>Republic QA report</h1><p>Mode <b>${esc(rep.mode)}</b> · ${esc(rep.when)} · ${rep.durationSec}s · commit <code>${esc(rep.commit)}</code> · ${rep.jobs} parallel jobs</p>
+<h1>Republic QA report</h1><p>Mode <b>${esc(rep.mode)}</b> · ${rep.combined ? "assembled " : ""}${esc(rep.when)} · ${rep.combined ? "assembly " : ""}${rep.durationSec}s · commit <code>${esc(rep.commit)}</code> · ${esc(workerLabel(rep))}</p>
 <p class="warn">Automated checks find contradictions, crashes and implausible numbers. They are <b>not</b> evidence that the game is enjoyable, balanced, fair or visually polished; that needs a human playtest (docs/QA.md).</p>
 <p><b>${S.total}</b> findings: ${S.new} new, ${S.known} known. ${Object.keys(SEV).filter(k => S.bySeverity[k]).map(k => `${S.bySeverity[k]} ${k}`).join(", ")}</p>
 <div class="bar">Show: <button onclick="f('all')">all</button><button onclick="f('new')">new only</button><button onclick="f('critical')">critical</button><button onclick="f('high')">high</button></div>
