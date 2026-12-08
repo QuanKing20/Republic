@@ -16,6 +16,10 @@ const OUT = path.resolve(arg("out") || path.join(ROOT, "qa-report", "visual"));
 const GAME = path.resolve(arg("root") && arg("root") !== true ? arg("root") : ROOT); // the checkout whose game is audited (defaults to this one)
 const head = () => { try { return cp.execSync("git rev-parse HEAD", { cwd: GAME, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { return null; } };
 const TOOL = { name: "republic-visual-audit", version: 1, thresholds: C.THRESHOLDS };
+const AUDIT_INPUTS = ["visual-audit.js", "visual/design-evidence.js", "visual/core.js", "visual/collect.js",
+  "visual/scenarios.js", "visual/scenarios-career.js", "visual/png.js", "visual/locate.js", "visual/vision.js"];
+const auditDigest = design => design.sha256(AUDIT_INPUTS.map(file => design.hashFile(path.join(__dirname, file))).join(""));
+const trackedChanges = () => cp.execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], { cwd: GAME, encoding: "utf8" }).trim();
 
 const launch = async () => {
   const { chromium } = require("playwright"), ch = arg("channel") || (arg("browser") && arg("browser") !== "chromium" ? arg("browser") : null);
@@ -261,6 +265,7 @@ async function game() {
     throw Error("Design evidence requires --revision and a fresh --out directory");
   }
   const runStarted = Date.now();
+  const auditSha256 = design ? auditDigest(design) : null;
   const pkg = design ? design.verifiedPackage(GAME, path.join(OUT, "package")) : null;
   const root = design ? path.join(OUT, "package") : GAME;
   const b = await launch(), findings = [], review = [], scen = [], errors = [], viewsRun = [];
@@ -305,13 +310,15 @@ async function game() {
   }
   } finally { await b.close(); }
   // text and zoom views only add what scaling itself breaks, so the same defect is not counted four times
-  const doc = finish(findings, review, scen, viewsRun, errors, list.length * VIEWS.length);
+  if (design && (head() !== rev || trackedChanges() || auditDigest(design) !== auditSha256)) {
+    errors.push("Checkout revision, tracked files or audit inputs changed during capture");
+  }
+  const doc = finish(findings, review, scen, viewsRun, errors, list.length * VIEWS.length, rev);
   if (design) doc.design = {
     package: pkg, runStarted: new Date(runStarted).toISOString(), elapsedMs: Date.now() - runStarted,
     browserVersion: b.version(), playwrightVersion: require("playwright/package.json").version,
     osRelease: require("node:os").release(),
-    auditSha256: design.sha256(["visual-audit.js", "visual/design-evidence.js", "visual/core.js", "visual/collect.js", "visual/scenarios.js", "visual/scenarios-career.js"]
-      .map(file => design.hashFile(path.join(__dirname, file))).join("")),
+    auditSha256,
     scenarioInventory: requested.map(x => ({ id: x.id, source: x.source })),
     deferred: requested.filter(s => !list.includes(s)).map(s => s.id),
     performed: list.map(s => s.id), views: VIEWS.map(v => v.label), scope: only.length ? "targeted" : "periodic",
@@ -321,11 +328,11 @@ async function game() {
   };
   write(doc);
 }
-function finish(findings, review, scen, viewsRun, errors, expectedViews) {
+function finish(findings, review, scen, viewsRun, errors, expectedViews, revision = head()) {
   // one defect seen in several views of the same scenario is one finding that lists where it was seen (the first view's id and evidence are kept)
   const merged = new Map(); for (const x of dedupe(findings)) { const k = x.check + "|" + x.scenario + "|" + x.selector; const m = merged.get(k); if (!m) { merged.set(k, { ...x, alsoIn: [] }); continue; } m.alsoIn.push(x.state.label); if (C.SEVERITY.indexOf(x.severity) < C.SEVERITY.indexOf(m.severity)) { m.severity = x.severity; m.measurement = x.measurement; m.message = x.message; } }
   const f = C.sortFindings([...merged.values()]), r = dedupe(review);
-  return { schema: C.SCHEMA, revision: head(), tool: TOOL, environment: { node: process.version, platform: process.platform, browser: "chromium (Playwright)", deviceScaleFactor: 1 }, scenarios: viewsRun, coverage: { views: viewsRun.length, expected: expectedViews, complete: viewsRun.length === expectedViews && !errors.length, errors }, findings: f, review: r, summary: C.summarize(f) };
+  return { schema: C.SCHEMA, revision, tool: TOOL, environment: { node: process.version, platform: process.platform, browser: "chromium (Playwright)", deviceScaleFactor: 1 }, scenarios: viewsRun, coverage: { views: viewsRun.length, expected: expectedViews, complete: viewsRun.length === expectedViews && !errors.length, errors }, findings: f, review: r, summary: C.summarize(f) };
 }
 function write(doc) {
   const probs = C.validateDocument(doc); if (probs.length) { console.error("findings document is invalid:\n  " + probs.slice(0, 10).join("\n  ")); process.exit(3); }

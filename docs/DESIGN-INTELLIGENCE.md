@@ -18,7 +18,7 @@ Existing Playwright Chromium is required. Local vision uses an installed Qwen3-V
 
     python tools/qa/design-art-evidence.py qa-report/design-full
 
-The audit checks the ZIP inventory and runtime bytes against the clean checkout. It runs in offline browser contexts. The report binds the revision and archive digest to browser version, viewport, images, accessibility tree, computed styles, and synthetic career state. A targeted run lists deferred scenarios. The zoom profile tests equivalent CSS viewport reflow. Native browser zoom and OS-level scaling need independent testing.
+The audit checks the ZIP inventory and runtime bytes against the clean checkout. It holds the starting revision and marks coverage incomplete if the checkout or the audit inputs change during capture. It runs in offline browser contexts. The report binds the revision and archive digest to browser version, viewport, images, accessibility tree, computed styles, and synthetic career state. A targeted run lists deferred scenarios. The zoom profile tests equivalent CSS viewport reflow. Native browser zoom and OS-level scaling need independent testing.
 
 The atlas uses the same top-level scope as the gameplay art preview and checks the live route registry. Career scenarios reuse the existing visual audit fixtures. A browser-reachable label means the wizard or menu was driven through visible controls. Engine-seeded cases initialize the game directly before interaction. Controlled fixtures include deliberately arranged political roles and events. The new checks do not import #146’s unmerged explorer or review baselines. They use its explicit action/outcome approach, including real creator controls and a manual save and load in a fresh browser context.
 
