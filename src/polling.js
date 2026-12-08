@@ -41,7 +41,7 @@ function pwBallot(){const me=G.me,t=pwTrue(),R=pwRace(),h=h0(),indep=me.aff=="I"
  const tot=cands.reduce((x,y)=>x+y.sh,0)||1,sc=1-und/100;cands.forEach(c=>c.sh=c.sh/tot*100);
  const mine=cands.find(c=>c.you),others=cands.filter(c=>!c.you).sort((x,y)=>y.sh-x.sh),top=R.C?R.opp:null,main=(top&&others.find(c=>c.id==top.id))||others[0]||null;
  const two=mine?mine.sh:0;cands.forEach(c=>c.sh=c.sh*sc);
- return{you:mine?mine.sh:0,opp:main?main.sh:0,und,two,src,oppP:R.opp||(main&&main.id?who(main.id):null),mainOpp:main,field:cands,k:R.k,yr:R.yr,ph:R.ph,scope:R.scope,rk:R.rk,prim:prim}}
+ return{you:mine?mine.sh:0,opp:main?main.sh:0,und,two,src,oppP:R.opp||(main&&main.id?who(main.id):null),mainOpp:main,field:cands,k:R.k,ko:R.C?knT(R.C):KN[R.k],yr:R.yr,ph:R.ph,scope:R.scope,rk:R.rk,prim:prim}}
 // the sample behind a poll
 function pwSample(){const wide=G.off==2||pwRace().k=="gov"||pwRace().k=="pres"||pwRace().k=="uss",n=wide?800:400;return{n,moe:Math.round(196*Math.sqrt(.25/n)*10)/10}}
 // one published poll for this quarter (kept in G.pw, an optional field)
@@ -49,7 +49,7 @@ function pwRecord(){if(!G||!G.me||!G.home)return;G.pw=G.pw||[];const q=G.n.q;if(
  const t=pwTrue(),b=pwBallot(),sm=pwSample(),pi=(q+pwSeed())%PWF.length,he=PWF[pi][1],nz=(k)=>pwNum(k)*sm.moe*.9,nzn=(k)=>pwNum(k)*sm.moe*.55;
  const nid=cl(Math.round(t.nid+nzn(1)),1,99),fa=cl(t.favA+nzn(2)*1.2,10,90),you=cl(b.two+nz(3)+he,2,98),und=cl(b.und+nzn(4),2,45),sc=1-und/100;
  const oth=b.field.filter(c=>!c.you),ot=oth.reduce((x,y)=>x+y.sh,0)||1,f=b.field.map(c=>c.you?[c.nm,c.p,Math.round(you*sc),1]:[c.nm,c.p,Math.round((100-you)*sc*c.sh/ot)]);
- G.pw.push({q,p:pi,n:sm.n,moe:sm.moe,nid,fav:Math.round(nid*fa/100),unf:Math.round(nid*(100-fa)/100),job:t.job!=null?cl(Math.round(t.job+nzn(5)),5,95):null,you:Math.round(you*sc),opp:Math.round((100-you)*sc*(b.mainOpp?b.mainOpp.sh/ot:1)),und:Math.round(und),k:b.k,rk:b.rk,yr:b.yr,ph:b.ph,sc:b.scope,f});if(G.pw.length>60)G.pw.shift()}
+ G.pw.push({q,p:pi,n:sm.n,moe:sm.moe,nid,fav:Math.round(nid*fa/100),unf:Math.round(nid*(100-fa)/100),job:t.job!=null?cl(Math.round(t.job+nzn(5)),5,95):null,you:Math.round(you*sc),opp:Math.round((100-you)*sc*(b.mainOpp?b.mainOpp.sh/ot:1)),und:Math.round(und),k:b.k,ko:b.ko,rk:b.rk,yr:b.yr,ph:b.ph,sc:b.scope,f});if(G.pw.length>60)G.pw.shift()}
 const pwAvg=(f,n=3)=>{const L=pwHere(pwRace()).slice(-n);return L.length?L.reduce((a,x)=>a+f(x),0)/L.length:null};
 // Cook-style race rating from the polling average: the cut points are a documented simplification
 function pwRating(){const P=pwHere(pwRace()).slice(-3);if(!P.length)return null;const und=P.reduce((a,x)=>a+x.und,0)/P.length,m=P.reduce((a,x)=>a+(x.you-x.opp)/Math.max(1,x.you+x.opp)*100,0)/P.length,a=Math.abs(m);let w=a<3?"Toss-up":a<8?"Lean":a<15?"Likely":"Safe";if(w=="Safe"&&und>=20)w="Likely";return{m,a,lab:w=="Toss-up"?"Toss-up":`${w} ${m>=0?"you":"opponent"}`,w,who:m>=0?"you":"your opponent"}}
