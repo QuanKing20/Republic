@@ -39,6 +39,19 @@ test("text the pixels cannot judge goes to review, never to pass: covered text, 
     const r = C.judgeContrast([text({ color: [250, 250, 250], ...o })], white, ctx); assert.equal(r.findings.length, 0); assert.equal(r.review.length, 1); assert.equal(r.review[0].severity, "review"); assert.match(r.review[0].message, why);
   }
 });
+test("SVG labels are measured: a solid fill is the ink, and a halo is the colour the glyph is read against", () => {
+  const card = PNG.solid(120, 24, [90, 60, 50]);            // the state fill: dark-ish, and a border row at the bottom
+  PNG.fillRect(card, 0, 20, 120, 4, [12, 21, 25]);           // the sea/border inside the line box, which the sampler would otherwise reach
+  const textFact = extra => text({ rects: [R(0, 0, 120, 24)], color: [0, 0, 0], size: 11.3, ...extra });
+  const plain = C.judgeContrast([textFact({ svg: false })], card, ctx, null).findings;
+  assert.equal(plain.length, 1, "black ink over the sampled pixels fails, and the failure is reported");
+  assert.ok(plain[0].measurement.value < 2, "value " + plain[0].measurement.value);
+  const haloed = C.judgeContrast([textFact({ svg: false, halo: [242, 238, 225] })], card, ctx, null).findings;
+  assert.equal(haloed.length, 0, "the same label with an opaque cream halo is read against the halo, not against the border in the corner");
+  const bad = C.judgeContrast([textFact({ svg: false, halo: [20, 20, 20] })], card, ctx, null).findings;
+  assert.equal(bad.length, 1, "a dark halo under dark ink is still a failure: the rule is a background, not an exemption");
+  assert.equal(bad[0].measurement.basis, "halo"); assert.equal(bad[0].measurement.halo, "#141414"); assert.equal(bad[0].measurement.worstBackground, "#141414");
+});
 test("text that is not painted in the view (covered by painted content with no pointer events) goes to review instead of being measured against whatever covers it", () => {
   const bg = PNG.solid(60, 20, [255, 255, 255]), same = PNG.solid(60, 20, [255, 255, 255]), withText = PNG.solid(60, 20, [255, 255, 255]); PNG.fillRect(withText, 5, 5, 30, 8, [0, 0, 0]);
   const t = text({ color: [250, 250, 250], rects: [R(0, 0, 60, 20)] });
