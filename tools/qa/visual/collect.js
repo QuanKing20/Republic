@@ -188,6 +188,61 @@ function collect(opts) {
   return out;
 }
 
+/** A stable selector for an element, used by the scroll-pane pass to name the pane it walked. */
+function pathOf(e) {
+  if (!e || e === document.body) return "body";
+  if (e.id && document.querySelectorAll("#" + CSS.escape(e.id)).length === 1) return "#" + CSS.escape(e.id);
+  const parts = []; let n = e;
+  while (n && n.nodeType === 1 && n !== document.body && parts.length < 6) {
+    let p = n.tagName.toLowerCase();
+    if (n.id && document.querySelectorAll("#" + CSS.escape(n.id)).length === 1) { parts.unshift("#" + CSS.escape(n.id)); break; }
+    const cls = (typeof n.className === "string" ? n.className : "").trim().split(/\s+/).filter(c => c && !/^(on|sel|fx|hov|act|open|new)$/.test(c) && !/\d{3,}/.test(c)).slice(0, 2);
+    if (cls.length) p += "." + cls.map(c => CSS.escape(c)).join(".");
+    const par = n.parentElement; if (par) { const same = [...par.children].filter(c => c.tagName === n.tagName); if (same.length > 1) p += `:nth-of-type(${same.indexOf(n) + 1})`; }
+    parts.unshift(p); n = n.parentElement;
+  }
+  return parts.join(" > ");
+}
+
+/** The panes a person can actually scroll, deepest content first. `collect()` skips text that is not fully inside a scrollable
+ *  ancestor, so this is what the scroll pass needs in order to measure that text at a scroll position where it is visible. */
+function panes(max = 4) {
+  // The selector builder is repeated here on purpose: Playwright sends this function's own source to the page, so a call to a
+  // module-level helper (pathOf) would arrive undefined and throw only on pages that actually have a scrollable pane.
+  const pth = e => {
+    if (e.id && document.querySelectorAll("#" + CSS.escape(e.id)).length === 1) return "#" + CSS.escape(e.id);
+    const parts = []; let n = e;
+    while (n && n.nodeType === 1 && n !== document.body && parts.length < 6) {
+      let p = n.tagName.toLowerCase();
+      if (n.id && document.querySelectorAll("#" + CSS.escape(n.id)).length === 1) { parts.unshift("#" + CSS.escape(n.id)); break; }
+      const cls = (typeof n.className === "string" ? n.className : "").trim().split(/\s+/).filter(c => c && !/^(on|sel|fx|hov|act|open|new)$/.test(c) && !/\d{3,}/.test(c)).slice(0, 2);
+      if (cls.length) p += "." + cls.map(c => CSS.escape(c)).join(".");
+      const par = n.parentElement; if (par) { const same = [...par.children].filter(c => c.tagName === n.tagName); if (same.length > 1) p += `:nth-of-type(${same.indexOf(n) + 1})`; }
+      parts.unshift(p); n = n.parentElement;
+    }
+    return parts.join(" > ");
+  };
+  const out = [];
+  for (const e of document.querySelectorAll("body *")) {
+    const s = getComputedStyle(e);
+    if (!/(auto|scroll)/.test(s.overflowY) || !(e.scrollHeight > e.clientHeight + 4)) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 60 || r.height < 60 || r.bottom < 0 || r.top > innerHeight || s.visibility === "hidden") continue;
+    out.push({ sel: pth(e), hiddenPx: Math.round(e.scrollHeight - e.clientHeight), area: Math.round(r.width * r.height), rect: { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) } });
+  }
+  return out.sort((a, b) => b.hiddenPx - a.hiddenPx || b.area - a.area).slice(0, max);
+}
+/** Scroll one pane to a fraction of its range (0 = top, 1 = bottom). Returns the applied scrollTop, or null if it is gone. */
+function paneTo({ sel, frac }) {
+  const e = document.querySelector(sel); if (!e) return null;
+  e.scrollTop = Math.round((e.scrollHeight - e.clientHeight) * Math.max(0, Math.min(1, frac)));
+  return Math.round(e.scrollTop);
+}
+/** How far the whole document can scroll: 0 on a page that fits one screen. */
+function pageRoom() { return Math.max(0, document.documentElement.scrollHeight - innerHeight); }
+/** Restore every scrolled pane to the top, so later views start where a person would. */
+function paneReset() { for (const e of document.querySelectorAll("body *")) { const s = getComputedStyle(e); if (/(auto|scroll)/.test(s.overflowY)) e.scrollTop = 0; } }
+
 /** After the pass: one focus-ring measurement. Called with the element already focused. */
 function focusFacts(sel) {
   const el = document.activeElement; if (!el || el === document.body) return null;
@@ -214,4 +269,4 @@ async function reach(sel) {
   reset(); await frame();
   return { best: Math.round(best * 100) / 100, clear: best >= 0.99 };
 }
-module.exports = { reach, hideText, showText, freeze, collect, focusFacts };
+module.exports = { reach, hideText, showText, freeze, collect, focusFacts, panes, paneTo, paneReset, pageRoom, pathOf };

@@ -996,15 +996,17 @@ body:before{background:none}
 }
 .shell .view .c .m,.shell .view .c small.m{color:var(--clarity-muted)}
 /* Neutral secondary action buttons, with readable borders even before hover.
-   Scope away from party colors, navigation, inline links and special states. */
-.shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv),
+   Scope away from party colors, navigation, inline links and special states. The candidacy cards (.cdc) are a card
+   component carrying four ink levels on their own plate, not a neutral action: painted here, their muted inks read
+   5.19-6.15:1 on a #39434e ground (measured, 2026-12). */
+.shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):not(.cdc),
 .shell .cmd button.s:not(:disabled):not(.on),
 .shell button.s.dossier-guide:not(:disabled){
   color:#f4f5f7;background:var(--clarity-control);
   border:1px solid var(--clarity-control-edge);
   box-shadow:0 2px 3px #0005;font-weight:650;cursor:pointer
 }
-.shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):hover,
+.shell .view button.s:not(:disabled):not(.on):not(.active):not(.lnk):not(.nv):not(.cdc):hover,
 .shell .cmd button.s:not(:disabled):not(.on):hover,
 .shell button.s.dossier-guide:not(:disabled):hover{
   background:var(--clarity-control-hover);color:#fff;border-color:#e0e6ee;filter:none;box-shadow:0 3px 6px #0007
