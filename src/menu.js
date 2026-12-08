@@ -34,7 +34,7 @@ const hasDom=()=>typeof document!="undefined"&&!!document.querySelectorAll;
 function wzMark(g,v){if(!hasDom())return;document.querySelectorAll('[data-g="'+g+'"]').forEach(b=>{const on=String(b.dataset.v)==String(v);b.classList.toggle("on",on);if(b.getAttribute("role")==="radio"){b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1}else b.setAttribute("aria-pressed",on)})}
 function snap(){if(!hasDom())return null;const d=document,ae=d.activeElement,key=e=>{if(!e||e===d.body)return null;if(e.id)return"#"+e.id;if(e.classList&&e.classList.contains("nv")&&e.getAttribute("aria-label"))return'button.nv[aria-label="'+e.getAttribute("aria-label")+'"]';if(e.dataset&&e.dataset.k)return'[data-k="'+e.dataset.k+'"]';if(e.dataset&&e.dataset.g!=null)return'[data-g="'+e.dataset.g+'"][data-v="'+e.dataset.v+'"]';if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))return"@"+e.tagName+"#"+Array.from(d.querySelectorAll(e.tagName)).indexOf(e);return null};
  const sc={};["main.view","#stp",".pane",".drawer",".wz .pv",".mn .menu"].forEach(s=>{const e=d.querySelector(s);if(e)sc[s]=e.scrollTop});
- return{dw:!!d.querySelector(MODAL),k:key(ae),ss:ae&&ae.selectionStart,se:ae&&ae.selectionEnd,val:ae&&ae.tagName=="TEXTAREA"?ae.value:null,sc,tab,mn:MN.on?MN.v+MN.step:"",win:window.scrollY}}
+ return{dw:!!d.querySelector(MODAL),k:key(ae),ss:ae&&ae.selectionStart,se:ae&&ae.selectionEnd,val:ae&&ae.tagName=="TEXTAREA"?ae.value:null,sc,tab,mn:MN.on?MN.v+MN.step:"",win:appMain()?appMain().scrollTop:window.scrollY}}
 let DWRET=null;
 // Every modal layer: the side drawers (guide, profile, save and load) and the election-night broadcast. Focus moves into it, Tab stays inside it, and focus returns to the opener when it closes.
 const MODAL="aside.drawer,.night[role=dialog]";
@@ -58,7 +58,8 @@ function dwFocus(s){const d=document,dr=d.querySelector(MODAL);
  if(!dr&&s.dw){const k=DWRET;DWRET=null;if(k&&k[0]!='@')try{const e=d.querySelector(k);if(e)e.focus({preventScroll:true})}catch(x){}return true}
  return false}
 function restore(s){if(!s||!hasDom())return;const d=document,dc=!!d.querySelector(MODAL)!=s.dw;for(const k in s.sc){if(k=="main.view"&&s.tab!=tab)continue;if((k==".pane"||k=="#stp")&&s.mn!=(MN.on?MN.v+MN.step:""))continue;const e=d.querySelector(k);if(e)e.scrollTop=s.sc[k]}
- if(s.win!=null&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs(window.scrollY-s.win)>1)window.scrollTo(0,s.win);
+ const am=appMain();
+ if(s.win!=null&&s.tab==tab&&s.mn==(MN.on?MN.v+MN.step:"")&&Math.abs((am?am.scrollTop:window.scrollY)-s.win)>1){if(am)am.scrollTop=s.win;else window.scrollTo(0,s.win)}
  if(s.k&&!dc){try{const e=s.k[0]=='@'?d.querySelectorAll(s.k.slice(1).split('#')[0])[+s.k.split('#')[1]]:d.querySelector(s.k);if(e&&e!==d.activeElement){e.focus({preventScroll:true});if(s.ss!=null&&e.setSelectionRange&&e.type!="range"&&e.type!="checkbox")try{e.setSelectionRange(s.ss,s.se)}catch(x){}if(s.val!=null&&e.tagName=="TEXTAREA"&&e.value!=s.val)e.value=s.val}}catch(x){}};dwFocus(s)}
 const wzKeep=fn=>{const s=snap();fn();restore(s)};
 function stpUp(){const e=$("stp");if(!e)return;wzKeep(()=>{e.innerHTML=stepH()});navUp()}

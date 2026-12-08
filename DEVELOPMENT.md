@@ -9,6 +9,40 @@ Replays of the career-progression tree found stored-state divergences after save
 - **Evidence.** `tests/seat-alias.test.js` (9 tests) and `tests/leadership-reload.test.js` (13: chair, ranking member, chamber leader and minority leader in each chamber, plus the office ladder state house, state senate, U.S. House, U.S. Senate, governor, president and back); mutation-checked, 6 and 8 of them fail on the old code. Full regression 1269/1269 before the leadership file was added, 22/22 for both new files after. Reload comparison (`lab/reload.js`, 10 and 8 quarters ahead, stored state compared field by field): the old build shows 9 divergences in 56 checkpoints (`G.USH.234.car`, `G.USH.169.car`, `G.USH.61.car`, `G.USS.84.acc`); the fixed build shows 0 in those 56 and 0 in 80 more across 16 other careers (every office from state house to president), 30 careers in all. Saves written by the old build (fresh and written after a reload) load with 0 changed fields and the same generator state.
 - **Audited, not changed.** The only other shared objects lost across a load are `G.ex.nom[].cands[]` = the seated nominee in `G.pool`, and `G.leg[].try.p[].cats` = a done bill's provision categories. Both are read-only after the sharing starts, so they cannot diverge.
 
+## Dec 8 U1 and U2: the command bar leaves the content plane, and the last reading samples (`freebuff/visual-u1-u2`, stacked on consolidated #152)
+
+Closes the two findings the independent review left open on the visual lane (coordination ledger #65, comment 7501056132).
+Only presentation, the visual audit and its tests changed: no simulation, storage, scanner, workflow or asset file is touched.
+
+- **U1, the real defect.** The bar was a fixed overlay, so it *painted over* content: on the Stories petition decision at
+  1920×1080 the bar's top sat at y=1009 while the decision block ran from y=724 to y=1494, and the row of outreach buttons
+  at y=959-1052 was 47 % covered at every probe point (42 % of one label at 2560). Bottom padding cannot move content that
+  is drawn over, so the shell is now a frame: `body:has(.shell)` is a 100vh column, `#bar` is `position:relative` with the
+  rail offset, and `.shell > .main` is the scroll region that ends exactly at the bar's top edge (1008.5 px at 1920,
+  1345.72 px at 2560; measured, no sub-pixel overlap). The desktop zoom (`body.style.zoom` 1.333 at 2560) is divided back
+  out of the frame height, or the frame would be 4/3 too tall and push the bar off-screen.
+- **Scroll plumbing.** The window no longer scrolls, so the four places that moved it move the column instead: `appMain()`
+  (`ui.js`, guarded because the test harness has no `querySelector`), the render snapshot/restore in `menu.js`, a finished
+  conversation returning to the top (`office.js`), and the skip link.
+- **The audit follows the same region.** `pageRoom`/`pageTo`/`pageEnd` read the column (inlined, since Playwright serialises
+  the function source), the end-of-page view scrolls it, `reach()` steps the nearest scrollable ancestor, the page's own
+  column is left out of the pane walk (it is measured by the page pass), and horizontal overflow is read from the column's
+  `scrollWidth` so a clipped body cannot hide a reflow defect. Label probes keep the 1 px inset the hit grid already had: the
+  single surviving label finding was a probe 0.07 px above the seam on a control that was 35/35 reachable.
+- **U2, measured inks.** The muted ramp was raised at the token (`--mut` `#c6d1de`→`#dbe2eb`, `--clarity-muted`
+  `#c0c7d0`→`#d5dce5`), and seven individual pairs were fixed where they were read: press mast labels 5.39-6.05→7.1-10:1,
+  the case-file kind label 5.06-5.19→9-10:1 (mixed towards white so each case keeps its hue), the decision slot price
+  6.57→7.7:1, the candidacy status 6.66→8.4:1, negative differences 5.87-6.39→7.3:1 (also `--no`), trail coverage
+  5.67→7.4:1, and the election-cycle labels that inherited `opacity:.8` from `style.css` (6.40-6.53→9.1:1). The record
+  disclosure under a case was an 11 px-tall click target and is now 25 px.
+- **Result, same command both sides** (`node tools/qa/visual-audit.js --game --views=desktop`, 11 scenarios × 6 views,
+  0 page errors, coverage complete): **186 → 9 findings**; high 4 → 0, medium 2 → 0; `occlusion.hit-test` 26 → 0,
+  `occlusion.edge-strip` 9 → 0, `occlusion.label` 3 → 0, `contrast.comfort` 137 → 0, `target.small` 11 → 9. The nine
+  left are one advisory family: the 84 × 8 focusable trust bar (`span.rb2`, `role="img"`) is measured as a small pointer
+  target although it is a focusable indicator, not a button; it stays in the report rather than being filtered.
+- **Tests.** Five new pins in `tests/sprint-visual.test.js` (frame rules, scroll plumbing, audit region, seam tolerance,
+  measured inks). Full suite **1253/1253**.
+
 ## Dec 7 Freebuff desktop sprint reconciliation
 ## Dec 7 scrolled coverage, reading target and scanner reconciliation (`freebuff/visual-sprint-2`, base `freebuff/visual-sprint` @ `5d38e56`)
 

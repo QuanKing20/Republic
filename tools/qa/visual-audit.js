@@ -57,7 +57,7 @@ function judgeAll(facts, imgHidden, ctx, imgText, o = {}) {
 
 /** Walk the Tab order: for each stop, the focused and unfocused pixels of the control and its surroundings are compared. */
 async function focusPass(page, ctx, max = 40) {
-  const stops = [], seen = new Set(); await page.evaluate(() => { document.activeElement && document.activeElement.blur(); scrollTo(0, 0); });
+  const stops = [], seen = new Set(); await page.evaluate(() => { document.activeElement && document.activeElement.blur(); const m = document.querySelector(".shell > .main"); if (m) m.scrollTop = 0; else scrollTo(0, 0); });
   for (let i = 0; i < max; i++) {
     await page.keyboard.press("Tab"); const f = await page.evaluate(COL.focusFacts); if (!f) continue; const key = f.tag + "|" + f.name + "|" + Math.round(f.rect.x) + "," + Math.round(f.rect.y);
     if (seen.has(key)) break; seen.add(key);
@@ -159,7 +159,7 @@ async function panePass(page, s, v, base, dir) {
   // the document first: the desktop views only ever judged the first screenful, so everything below it went unmeasured
   const room = await page.evaluate(COL.pageRoom);
   if (room > 20) for (const frac of [0.5, 1]) {
-    await page.evaluate(y => scrollTo(0, y), Math.round(room * frac));
+    await page.evaluate(([y, to]) => { const m = document.querySelector(".shell > .main"), e = m && m.scrollHeight > m.clientHeight + 1 ? m : (document.scrollingElement || document.documentElement); e.scrollTop = y; return Math.round(e.scrollTop); }, [Math.round(room * frac), null]);
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const ctx = { ...base, state: { ...base.state, label: "scrolled", at: frac } };
     const view = await auditView(page, ctx, { noTrial: true, noControls: true });
@@ -170,7 +170,7 @@ async function panePass(page, s, v, base, dir) {
     findings.push(...view.findings); review.push(...view.review);
     if (!first) first = view.buf0;
   }
-  await page.evaluate(() => scrollTo(0, 0));
+  await page.evaluate(() => { const m = document.querySelector(".shell > .main"); if (m) m.scrollTop = 0; else scrollTo(0, 0); });
   for (const p of list) for (const frac of [0, 0.5, 1]) {
     scrolls++;
     if ((await page.evaluate(COL.paneTo, { sel: p.sel, frac })) === null) continue;
@@ -205,7 +205,7 @@ async function game() {
       await page.evaluate(() => { window.__render0 = render; }); await page.evaluate(s.boot); await page.evaluate(s.setup, s.arg);
       if (v.text) await page.evaluate(k => { const st = document.createElement("style"); st.id = "__qa_text"; st.textContent = `html{font-size:${100 * k}% !important}`; document.head.appendChild(st); }, v.text);
       await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
-      if (v.end) await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      if (v.end) await page.evaluate(COL.pageEnd);
       const paneScroll = s.scrollPane ? await page.locator(s.scrollPane).evaluate(pane => {
         pane.scrollTop = pane.scrollHeight;
         return pane.scrollTop;

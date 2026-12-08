@@ -125,3 +125,86 @@ and 2560×1440, 0 console errors (was 110/110).
 
 **Preservation.** No artwork, portrait, scene, save shape or game value changed; the two CSS edits are ink and scrim values
 plus one rule scope, and `target.small`'s fix is padding on one inline link.
+
+## 2026-12-08 — U1 and U2: the footer leaves the content plane; the last reading samples
+
+**Correction to the section above.** It concluded that the fixed command bar was an approved interaction model and not a
+defect class. The independent review (ledger #65) held the opposite, and it was right on the measurement: the bar was not
+merely covering the bottom strip of mid-scroll content, it was covering a *decision*. The paragraph above is left as
+written; this section supersedes it.
+
+### U1 — the measured geometry
+
+`#bar` was `position:fixed` (72 px tall at 1440/1920, 94 px at 2560). On the Stories petition decision:
+
+| Viewport | Bar top | Decision block | Covered option row | Worst label |
+|---|---|---|---|---|
+| 1920×1080 | y = 1009 | y = 724 → 1494 | three buttons at y 959–1052, **47 %** of every probe point | — |
+| 2560×1440 | y = 1346 | y = 1030 → 2188 | 26 % of a button | **42 %** of "Host a house meeting…" |
+
+Padding cannot fix that: `.main` already reserved 112 px at the end of the page, and the covered rows were in the middle of
+it. So the bar became part of the window frame instead of an overlay:
+
+- `body:has(.shell)` is a 100vh flex column, `#bar` is `position:relative` with `margin-inline-start: var(--rw)` — it keeps
+  its exact look, height and position, it simply owns the space it occupies.
+- `.shell > .main` is the scroll region, `min-block-size: 0`, ending exactly at the bar's top edge. Measured after the
+  change: main bottom 1008.5 = bar top 1008.5 at 1920, and 1345.72 = 1345.72 at 2560. **Zero probe points under the bar.**
+- The desktop zoom is honoured: at 2560 the app sets `body.style.zoom = 1.333` (`menu.js`), so a viewport unit inside the
+  frame is 4/3 too large; the frame height is `calc(100vh / var(--z, 1))`.
+- The scroll plumbing moved with it: `appMain()` in `ui.js`, the render snapshot/restore in `menu.js`, `office.js`'s
+  conversation reset, and the skip link. The collector reads and scrolls the same region (`pageRoom`/`pageTo`/`pageEnd`),
+  `reach()` steps the nearest scrollable ancestor, and horizontal overflow is now read from the column's `scrollWidth`
+  so a clipped body cannot hide a reflow defect.
+
+Correction from an earlier reconciliation, where the two scroll-pane rules differed: contrast is still sampled only on lines
+fully inside the pane, clipping is still checked on every intersecting line, and the page's own column is walked by the page
+pass rather than a second time as a pane.
+
+### U2 — the reading samples that were left over
+
+Each value below is the sample the audit took on the real screen, not a colour chosen by eye; the ink is raised until the
+worst sampled background clears the 7:1 reading target.
+
+| Text | Before | After | Change |
+|---|---|---|---|
+| Press mast labels ("The Capitol Ledger", "The Free Dispatch", "Commonwealth Herald") | 5.39–6.05:1 | 7.1–10.1:1 | the three `--press-accent` values |
+| Case-file kind label ("Developing situation", "Rebuilding", "Constituent") | 5.06–5.19:1 | 9–10:1 | mixed 52 % towards white, hue kept |
+| Decision slot price ("1 slot") | 6.57:1 | 7.7:1 | `.opt-cost` |
+| Candidacy status ("Signatures needed") | 6.66:1 | 8.4:1 | `.st-sig` |
+| Negative difference ("-0.5", "closed — it ended in March 2028") | 5.87–6.39:1 | 7.3:1 | `--no` and `.dn` |
+| Campaign trail coverage ("1%") | 5.67:1 | 7.4:1 | `.trail-coverage` |
+| Election-cycle labels ("Q3 2028", "now") | 6.40–6.53:1 | 9.1:1 | the inherited `opacity:.8` |
+| Workspace muted ramp, person roles and backgrounds on the `#39434e` plate | 6.40–6.51:1 | 7.6–8.7:1 | `--mut`, `--clarity-muted` |
+| Record disclosure under a case | 11 px tall | 25 px | 24 px minimum target |
+
+### Result, same command on both sides
+
+`node tools/qa/visual-audit.js --game --views=desktop` — 11 scenarios × 6 views (1440, 1920, 2560, 125 % text, 150 % text,
+scrolled panes), coverage complete, 0 page errors:
+
+| | Before | After |
+|---|---|---|
+| Findings, total | 186 | **9** |
+| Blocker / high / medium | 0 / 4 / 2 | 0 / 0 / 0 |
+| `occlusion.hit-test` | 26 | 0 |
+| `occlusion.edge-strip` | 9 | 0 |
+| `occlusion.label` | 3 | 0 |
+| `contrast.comfort` | 137 | 0 |
+| `target.small` | 11 | 9 |
+
+The nine remaining are one family: `span.rb2`, the 84 × 8 trust bar, is focusable (`tabindex="0" role="img"`, with the value
+as its label) and is therefore counted as a small pointer target, although it is an indicator rather than a button and is
+never clicked. It is reported, not filtered: shrinking the finding would mean changing the rule or the control, and neither
+is the right correction.
+
+**Matched before/after** (same scenario, same viewport, same command):
+
+- Stories petition decision at 1920 — [before](../QA/screenshots/u1-before/petition-w1920.png) / [after](../QA/screenshots/u1-after/petition-w1920.png)
+- Stories petition decision at 2560 — [before](../QA/screenshots/u1-before/petition-w2560.png) / [after](../QA/screenshots/u1-after/petition-w2560.png)
+- A story decision at 1440 — [before](../QA/screenshots/u1-before/decision-w1440.png) / [after](../QA/screenshots/u1-after/decision-w1440.png)
+- Official result at 1920 (candidacy status, cycle labels, differences) — [before](../QA/screenshots/u1-before/result-w1920.png) / [after](../QA/screenshots/u1-after/result-w1920.png)
+- People at 1440 (muted ramp, person roles) — [before](../QA/screenshots/u1-before/people-w1440.png) / [after](../QA/screenshots/u1-after/people-w1440.png)
+- Citizen Elections at 1920 — [before](../QA/screenshots/u1-before/citizen-elections-w1920.png) / [after](../QA/screenshots/u1-after/citizen-elections-w1920.png)
+
+**Preservation.** Artwork, portraits, scene art, saves, storage, the secret scanner, workflows and every simulation value are
+unchanged; the diff is one layout block, one ink block, scroll plumbing in three files, and the audit that measures them.

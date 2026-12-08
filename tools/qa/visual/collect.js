@@ -39,7 +39,10 @@ function collect(opts) {
   const rel = (a, b) => a === b || a.contains(b) || b.contains(a);
   const name = e => norm(e.getAttribute("aria-label") || e.getAttribute("title") || e.innerText || e.value || e.alt || e.tagName.toLowerCase()).slice(0, 60);
   const scope = opts && opts.scope ? document.querySelector(opts.scope) || document.body : document.body;
-  const out = { viewport: [W, H], scroll: [Math.round(scrollX), Math.round(scrollY)], docHeight: document.documentElement.scrollHeight, overflowX: (() => { const clipped = e => /(hidden|clip)/.test(getComputedStyle(e).overflowX); return clipped(document.documentElement) || clipped(document.body) ? 0 : Math.max(0, document.documentElement.scrollWidth - W); })(), texts: [], controls: [], clips: [], headings: [], groups: [], fixed: [] };
+  // The app keeps its own scroll region (the content column above the command bar), so the page can no longer scroll
+  // and a clipped body must not be read as "no horizontal overflow": the column reports its own content width.
+  const app = document.querySelector(".shell > .main");
+  const out = { viewport: [W, H], scroll: [Math.round(scrollX), Math.round(scrollY)], docHeight: document.documentElement.scrollHeight, overflowX: (() => { const clipped = e => /(hidden|clip)/.test(getComputedStyle(e).overflowX); const fromDoc = clipped(document.documentElement) || clipped(document.body) ? 0 : Math.max(0, document.documentElement.scrollWidth - W); const fromApp = app ? Math.max(0, app.scrollWidth - app.clientWidth) : 0; return Math.max(fromDoc, fromApp); })(), texts: [], controls: [], clips: [], headings: [], groups: [], fixed: [] };
 
   // ---- text facts (line boxes of the real glyph runs, effective colour, effects pixel sampling cannot judge)
   const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "OPTION", "HEAD", "TITLE", "META", "LINK"]);
@@ -120,7 +123,10 @@ function collect(opts) {
       hits.push({ hit: !t ? "none" : rel(el, t) ? "self" : "other", by: t && !rel(el, t) ? cssPath(t) : null, centre: i === 3 && j === 2, edge: i === 0 || i === 6 || j === 0 || j === 4, row: j, col: i });
     }
     const label = { n: 0, covered: 0, by: [] };
-    try { const rg = document.createRange(); rg.selectNodeContents(el); for (const lr of rg.getClientRects()) { if (lr.width < 3 || lr.height < 3) continue; for (const [a, b] of [[.1, .5], [.35, .5], [.65, .5], [.9, .5], [.5, .25], [.5, .75]]) { const x = lr.left + lr.width * a, y = lr.top + lr.height * b; if (x < vx0 || x >= vx1 || y < vy0 || y >= vy1) continue; label.n++; const t = document.elementFromPoint(Math.min(W - 1, x), Math.min(H - 1, y)); if (t && !rel(el, t)) { label.covered++; const by = cssPath(t); if (!label.by.includes(by)) label.by.push(by); } } } } catch (e) { }
+    // Same 1 px inset the hit grid uses (it starts 2 px inside): a point in the last fraction of a pixel before the control's own
+    // clipped edge lands on whatever is painted at that device pixel, which turns a sub-pixel seam into a fake "covered label".
+    const SEAM = 1;
+    try { const rg = document.createRange(); rg.selectNodeContents(el); for (const lr of rg.getClientRects()) { if (lr.width < 3 || lr.height < 3) continue; for (const [a, b] of [[.1, .5], [.35, .5], [.65, .5], [.9, .5], [.5, .25], [.5, .75]]) { const x = lr.left + lr.width * a, y = lr.top + lr.height * b; if (x < vx0 + SEAM || x >= vx1 - SEAM || y < vy0 + SEAM || y >= vy1 - SEAM) continue; label.n++; const t = document.elementFromPoint(Math.min(W - 1, x), Math.min(H - 1, y)); if (t && !rel(el, t)) { label.covered++; const by = cssPath(t); if (!label.by.includes(by)) label.by.push(by); } } } } catch (e) { }
     let fixed = false; for (let a = el; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).position === "fixed") { fixed = true; break; }
     out.controls.push({ critical: !!(opts && opts.critical && el.matches(opts.critical)), sel: cssPath(el), name: name(el), rect: box(r), vis: frac, hits, label, disabled: !!(el.disabled || el.getAttribute("aria-disabled") === "true"), inline: getComputedStyle(el).display === "inline" && el.tagName === "A", scrollReach: scrollReach && frac < 0.98, fixed });
   }
@@ -222,8 +228,10 @@ function panes(max = 4) {
     }
     return parts.join(" > ");
   };
-  const out = [];
+  const out = [], root = document.querySelector(".shell > .main");
   for (const e of document.querySelectorAll("body *")) {
+    // the page's own scroll region is walked by pageRoom/pageTo, so it is not measured twice as a pane
+    if (e === root) continue;
     const s = getComputedStyle(e);
     if (!/(auto|scroll)/.test(s.overflowY) || !(e.scrollHeight > e.clientHeight + 4)) continue;
     const r = e.getBoundingClientRect();
@@ -238,8 +246,15 @@ function paneTo({ sel, frac }) {
   e.scrollTop = Math.round((e.scrollHeight - e.clientHeight) * Math.max(0, Math.min(1, frac)));
   return Math.round(e.scrollTop);
 }
-/** How far the whole document can scroll: 0 on a page that fits one screen. */
-function pageRoom() { return Math.max(0, document.documentElement.scrollHeight - innerHeight); }
+// The three page-scroll readers below repeat the same one-line lookup instead of calling a shared helper: Playwright sends a
+// serialized function's own source to the page, so a module-level call inside it would arrive undefined.
+/** How far the page can scroll: 0 on a page that fits one screen. The app's content column is the page region when the
+ *  shell is up (the command bar takes its own space, so the document itself no longer scrolls). */
+function pageRoom() { const m = document.querySelector(".shell > .main"), e = m && m.scrollHeight > m.clientHeight + 1 ? m : (document.scrollingElement || document.documentElement); return Math.max(0, e.scrollHeight - e.clientHeight); }
+/** Scroll the page region to `y` and return the offset it took. */
+function pageTo(y) { const m = document.querySelector(".shell > .main"), e = m && m.scrollHeight > m.clientHeight + 1 ? m : (document.scrollingElement || document.documentElement); e.scrollTop = y; return Math.round(e.scrollTop); }
+/** Scroll the page region to its end (used by the end-of-page view) and return the offset it took. */
+function pageEnd() { const m = document.querySelector(".shell > .main"), e = m && m.scrollHeight > m.clientHeight + 1 ? m : (document.scrollingElement || document.documentElement); e.scrollTop = e.scrollHeight; return Math.round(e.scrollTop); }
 /** Restore every scrolled pane to the top, so later views start where a person would. */
 function paneReset() { for (const e of document.querySelectorAll("body *")) { const s = getComputedStyle(e); if (/(auto|scroll)/.test(s.overflowY)) e.scrollTop = 0; } }
 
@@ -256,17 +271,20 @@ function focusFacts(sel) {
  *  somewhere is merely below the fold; one that is never clear is trapped (what a person would call "I cannot press it"). */
 async function reach(sel) {
   const el = document.querySelector(sel); if (!el) return { best: 0, clear: false, missing: true };
-  const y0 = scrollY, x0 = scrollX, W = innerWidth, H = innerHeight, rel = (a, b) => a === b || a.contains(b) || b.contains(a), frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  // the region a person actually scrolls: the nearest scrollable ancestor (the app's content column), else the document
+  const sc = (() => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/(auto|scroll)/.test(s.overflowY) && p.scrollHeight > p.clientHeight + 1) return p; } return null; })();
+  const y0 = sc ? sc.scrollTop : scrollY, x0 = sc ? sc.scrollLeft : scrollX, W = innerWidth, H = innerHeight, rel = (a, b) => a === b || a.contains(b) || b.contains(a), frame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const share = () => { const r = el.getBoundingClientRect(), hits = []; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) { const x = r.left + 2 + Math.max(0, r.width - 4) * i / 6, y = r.top + 2 + Math.max(0, r.height - 4) * j / 4; if (x < 0 || y < 0 || x >= W || y >= H) { hits.push(false); continue; } const t = document.elementFromPoint(x, y); hits.push(!!t && rel(el, t)); } return hits.filter(Boolean).length / hits.length; };
   // only scrolling a person can do counts: a container with overflow hidden or clip can be moved by script (scrollIntoView) but not by a hand
   const rootOk = axis => { const ov = e => getComputedStyle(e)[axis === "x" ? "overflowX" : "overflowY"]; return !/(hidden|clip)/.test(ov(document.documentElement)) && !/(hidden|clip)/.test(ov(document.body)) || (ov(document.documentElement) === "visible" && !/(hidden|clip)/.test(ov(document.body))); };
   const chain = []; for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) chain.push([p, p.scrollTop, p.scrollLeft]);
-  const handsOk = () => { if ((scrollY !== y0 && !rootOk("y")) || (scrollX !== x0 && !rootOk("x"))) return false; for (const [p, t, l] of chain) { const st = getComputedStyle(p); if (p.scrollTop !== t && !/(auto|scroll)/.test(st.overflowY)) return false; if (p.scrollLeft !== l && !/(auto|scroll)/.test(st.overflowX)) return false; } return true; };
-  const reset = () => { scrollTo(x0, y0); for (const [p, t, l] of chain) { p.scrollTop = t; p.scrollLeft = l; } };
-  let best = share(); const room = Math.max(0, document.documentElement.scrollHeight - H);
-  const attempts = [() => scrollTo(x0, 0), () => scrollTo(x0, room * .25), () => scrollTo(x0, room * .5), () => scrollTo(x0, room * .75), () => scrollTo(x0, room), ...["center", "start", "end", "nearest"].map(block => () => el.scrollIntoView({ block, inline: "nearest" }))];
+  const handsOk = () => { if (!sc && ((scrollY !== y0 && !rootOk("y")) || (scrollX !== x0 && !rootOk("x")))) return false; for (const [p, t, l] of chain) { const st = getComputedStyle(p); if (p.scrollTop !== t && !/(auto|scroll)/.test(st.overflowY)) return false; if (p.scrollLeft !== l && !/(auto|scroll)/.test(st.overflowX)) return false; } return true; };
+  const reset = () => { if (sc) { sc.scrollTop = y0; sc.scrollLeft = x0; } else scrollTo(x0, y0); for (const [p, t, l] of chain) { p.scrollTop = t; p.scrollLeft = l; } };
+  let best = share(); const room = sc ? Math.max(0, sc.scrollHeight - sc.clientHeight) : Math.max(0, document.documentElement.scrollHeight - H);
+  const to = y => { if (sc) sc.scrollTop = y; else scrollTo(x0, y); };
+  const attempts = [() => to(0), () => to(room * .25), () => to(room * .5), () => to(room * .75), () => to(room), ...["center", "start", "end", "nearest"].map(block => () => el.scrollIntoView({ block, inline: "nearest" }))];
   for (const go of attempts) { reset(); go(); await frame(); if (handsOk()) best = Math.max(best, share()); }
   reset(); await frame();
   return { best: Math.round(best * 100) / 100, clear: best >= 0.99 };
 }
-module.exports = { reach, hideText, showText, freeze, collect, focusFacts, panes, paneTo, paneReset, pageRoom, pathOf };
+module.exports = { reach, hideText, showText, freeze, collect, focusFacts, panes, paneTo, paneReset, pageRoom, pageTo, pageEnd, pathOf };

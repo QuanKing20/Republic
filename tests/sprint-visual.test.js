@@ -133,3 +133,73 @@ test("the collector samples contrast only on lines fully inside the scroll pane,
   assert.match(collect, /for \(const t of clipTexts\)/);
   assert.ok(!/let parked = false;/.test(collect), "the older skip-everything-parked rule is gone, not kept beside the new one");
 });
+
+// ---- U1: the command bar holds its own space (coordination ledger #65, 2026-12-08)
+
+test("the command bar takes layout space instead of painting over the content column", () => {
+  // Measured at 1920x1080 and 2560x1440 on the Stories petition decision: the fixed bar (72/94 px) covered a whole row of
+  // decision buttons (47 % of every probe point) and 42 % of a label. Bottom padding cannot fix content that is painted over,
+  // so the bar is a frame element and the content column ends above it.
+  const iface = fs.readFileSync(path.join(root, "src/interface.css"), "utf8");
+  assert.match(iface, /body:has\(\.shell\) > #bar \{\s*position: relative;\s*inset: auto;/, "the bar is not a fixed overlay");
+  assert.match(iface, /body:has\(\.shell\) > #bar \{[^}]*margin-inline-start: var\(--rw\);/, "the bar starts beside the rail");
+  assert.match(iface, /\.shell > \.main \{[^}]*min-block-size: 0;/, "the column can shrink to the frame");
+  assert.match(iface, /\.shell > \.main \{[^}]*overflow-y: auto;/, "the column is the scroll region");
+  assert.match(iface, /block-size: calc\(100vh \/ var\(--z, 1\)\);/, "the desktop zoom is divided back out of the frame");
+  assert.ok(!/max\(var\(--interface-command-clearance\)/.test(iface), "the clearance padding that only worked for the last screenful is gone");
+});
+
+test("the window no longer scrolls, so the code that moved it moves the content column", () => {
+  const office = read("office.js"), ui = read("ui.js"), audit = fs.readFileSync(path.join(root, "tools/qa/visual-audit.js"), "utf8");
+  // the harness loads the game without a real document (no querySelector), so the lookup must degrade to null
+  assert.match(ui, /function appMain\(\)\{return typeof document!="undefined"&&document\.querySelector\?document\.querySelector\("\.shell > \.main"\):null\}/);
+  assert.match(ui, /if\(a\)a\.scrollTop=0;m\.focus\(\)/, "skip-to-content resets the column");
+  assert.match(menu, /win:appMain\(\)\?appMain\(\)\.scrollTop:window\.scrollY/, "render() remembers the column's scroll, not the window's");
+  assert.match(menu, /if\(am\)am\.scrollTop=s\.win;else window\.scrollTo\(0,s\.win\)/, "and restores it there");
+  assert.match(office, /const am=typeof appMain=="function"\?appMain\(\):null;if\(am\)am\.scrollTop=0;/, "a new career view starts at the top of the column");
+  assert.ok(audit.length > 0);
+});
+
+test("the audit reads and scrolls the same region a person does", () => {
+  const collect = fs.readFileSync(path.join(root, "tools/qa/visual/collect.js"), "utf8");
+  const audit = fs.readFileSync(path.join(root, "tools/qa/visual-audit.js"), "utf8");
+  for (const fn of ["pageRoom", "pageTo", "pageEnd"]) {
+    const body = collect.slice(collect.indexOf("function " + fn + "("), collect.indexOf("function " + fn + "(") + 400);
+    assert.match(body, /document\.querySelector\("\.shell > \.main"\)/, fn + " reads the content column");
+    assert.ok(!/pageScroller\(/.test(body), fn + " inlines the lookup: Playwright serialises the function's own source");
+  }
+  assert.match(collect, /const out = \[\], root = document\.querySelector\("\.shell > \.main"\);/);
+  assert.match(collect, /if \(e === root\) continue;/, "the page region is walked by the page pass, not measured twice as a pane");
+  assert.match(collect, /const sc = \(\(\) => \{ for \(let p = el\.parentElement/, "reach() steps the nearest scrollable ancestor");
+  assert.match(collect, /const fromApp = app \? Math\.max\(0, app\.scrollWidth - app\.clientWidth\) : 0;/, "a clipped body does not hide horizontal overflow");
+  assert.match(audit, /if \(v\.end\) await page\.evaluate\(COL\.pageEnd\);/, "the end-of-page view still scrolls to the end");
+});
+
+test("label probes keep a 1 px tolerance at a clipped edge", () => {
+  // The one surviving label finding was a probe 0.07 px above the seam where the column ends (y 1008.43 of 1008.5): the control
+  // itself was 35/35 reachable. A sub-pixel seam is not covered text; the hit grid already starts 2 px inside.
+  const collect = fs.readFileSync(path.join(root, "tools/qa/visual/collect.js"), "utf8");
+  assert.match(collect, /const SEAM = 1;/);
+  assert.match(collect, /if \(x < vx0 \+ SEAM \|\| x >= vx1 - SEAM \|\| y < vy0 \+ SEAM \|\| y >= vy1 - SEAM\) continue;/);
+});
+
+test("the measured reading pass clears the press, case-file, candidacy and difference inks", () => {
+  // Sampled on the real screens: press mast labels 5.39-6.05:1, the case-file kind label 5.06-5.19:1, the slot price 6.57:1,
+  // the candidacy status 6.66:1, a negative difference 6.39:1, the workspace muted ramp 6.40-6.51:1 on the #39434e plate.
+  for (const rule of [
+    /\.paper\.press-edition\{--press-accent:#ecd39c\}/,
+    /\.paper\.press-edition\[data-outlet="her"\]\{--press-accent:#b3d6c4\}/,
+    /\.paper\.press-edition\[data-outlet="dis"\]\{--press-accent:#e8c2ab\}/,
+    /\.view\[data-screen="Stories"\] \.case \.story-case-meta \.tab\{color:color-mix\(in srgb,var\(--k,#c9a24e\) 52%,#fff\)\}/,
+    /\.view\[data-screen="Stories"\] \.opt-cost\{color:#f4dfae\}/,
+    /\.case \.case-record>summary,\.side-files>summary\{min-block-size:24px;padding-block:7px\}/,
+    /\.view small\.dn,\.view span\.dn\{color:#ff9a92\}/,
+  ]) assert.match(ui4, rule, "missing measured reading rule " + rule);
+  // the muted ramp is raised at the token, so every secondary line moves together instead of one element at a time
+  assert.match(ui3, /:root\{--mut:#dbe2eb;--tx:#eef2f7\}/);
+  assert.match(ui3, /--clarity-muted:#d5dce5/);
+  assert.match(ui3, /\.trail-coverage\{[^}]*color:#d6dfe9/);
+  assert.match(ui3, /\.candidacy-status\.st-off\{color:#d2dbe6\}/);
+  // hierarchy survives: the primary ink is still brighter than the muted ramp
+  assert.ok(!/--mut:#f4f5f7/.test(ui3), "the muted ramp is not promoted to the primary ink");
+});

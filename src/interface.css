@@ -9,12 +9,54 @@
   --interface-scene-border: #766445;
 }
 
-html:has(.shell) {
-  scroll-padding-block-end: max(var(--interface-command-clearance), calc(var(--interface-command-viewport-height, 0px) + var(--s3)));
+/* The app frame. The command bar is part of the window layout instead of an overlay: the content column ends
+   above it and scrolls on its own. A card, a table row or a decision button is therefore never painted halfway
+   under the bar. The measured defect this replaces: the Stories petition decision took a fixed 72 px strip off
+   the bottom of the window, so a whole row of decision buttons was 47 % covered at 1920 and a label 42 % covered
+   at 2560, and no amount of bottom padding could move content that the bar drew over. */
+html:has(.shell), body:has(.shell) {
+  block-size: 100vh;
+  overflow: hidden;
+}
+
+body:has(.shell) {
+  display: flex;
+  flex-direction: column;
+  /* the body carries the desktop zoom (menu.js sets body.style.zoom and --z), so a viewport unit inside it
+     is measured before that zoom: divide it back out or the frame is 4/3 too tall at 2560 */
+  block-size: calc(100vh / var(--z, 1));
+}
+
+body:has(.shell) > #app {
+  display: flex;
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+body:has(.shell) > #app > .shell {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  block-size: 100%;
 }
 
 .shell > .main {
-  padding-block-end: max(var(--interface-command-clearance), calc(var(--interface-command-height, 0px) + var(--s3)));
+  /* the column is a flex item: without min-block-size:0 its own content height would win over the frame */
+  min-block-size: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  /* the sticky screen header and the end of the content keep their clearance inside the column */
+  scroll-padding-block-start: calc(var(--hdr, 70px) + 12px);
+  scroll-padding-block-end: var(--interface-section-gap);
+  padding-block-end: var(--interface-section-gap);
+}
+
+/* The bar keeps its place in the frame, under the content column and beside the rail, with no gap. */
+body:has(.shell) > #bar {
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  margin-inline-start: var(--rw);
 }
 
 .shell main.view {
