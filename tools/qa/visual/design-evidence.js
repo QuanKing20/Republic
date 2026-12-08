@@ -53,10 +53,53 @@ function scenarios() {
   }));
   const title = page => page.locator(".mn-title").waitFor();
   const menu = (page, name) => page.locator(".menu").getByRole("button", { name }).click();
+  async function startCitizen(page) {
+    const traces = [];
+    async function step(action, run) { await run(); traces.push({ action, status: "verified" }); }
+    await title(page);
+    await step("open-new-career", async () => { await menu(page, /^New career/); await page.locator(".wz").waitFor(); });
+    await step("choose-portrait", async () => {
+      const first = page.locator("#pfg .pfo").first();
+      await first.press("Enter");
+      if (await first.getAttribute("aria-pressed") !== "true") throw Error("Selected portrait was not reflected to the player");
+      await page.locator("#wnext").press("Enter");
+    });
+    await step("fill-name", async () => {
+      await page.locator("#ng-nm").fill("Republic QA");
+      await page.locator("#wnext").click();
+    });
+    await page.locator(".stp-i").filter({ hasText: "Constituency" }).click();
+    await page.locator('[data-g="start"][data-v="citizen"]').click();
+    await page.locator("#wnext").click();
+    await page.locator("#ng-sd").fill("169");
+    await step("begin-seeded-career", async () => {
+      await page.getByRole("button", { name: "Begin your career" }).click();
+      await page.locator('main[data-screen="Office"]').waitFor();
+      if (await page.evaluate(() => G.off >= 0 || G.me.nm !== "Republic QA")) throw Error("Starting role or identity disagreed with the creator");
+    });
+    return traces;
+  }
   const natural = [
     { id: "title", action: title },
     { id: "archive-empty", action: async page => { await title(page); await menu(page, /^Load career/); await page.getByRole("heading", { name: "Load career" }).waitFor(); } },
     { id: "settings", action: async page => { await title(page); await menu(page, /^Settings/); await page.locator(".settings-pane").waitFor(); } },
+    { id: "citizen-start", action: startCitizen },
+    { id: "archive-roundtrip", action: async page => {
+      const trace = await startCitizen(page);
+      await page.getByRole("button", { name: "Save and load", exact: true }).press("Enter");
+      const slot = page.locator(".slotc").filter({ hasText: "Slot 1" });
+      const before = sha256(await page.evaluate(() => saveText()));
+      await slot.getByRole("button", { name: "Save here" }).click();
+      const load = slot.getByRole("button", { name: "Load", exact: true });
+      await page.waitForFunction(() => [...document.querySelectorAll(".slotc")].some(row => row.textContent.includes("Slot 1") &&
+        [...row.querySelectorAll("button")].some(button => button.textContent === "Load" && !button.disabled)));
+      await load.click();
+      await page.getByRole("button", { name: "Load that save without saving", exact: true }).click();
+      await page.locator('main[data-screen="Office"]').waitFor();
+      const after = sha256(await page.evaluate(() => saveText()));
+      if (after !== before) throw Error("Manual archive round-trip changed the career");
+      return [...trace, { action: "save-and-load-manual-slot", status: "verified", before, after }];
+    } },
     { id: "setup", action: async page => { await title(page); await menu(page, /^New career/); await page.locator(".wz").waitFor(); } },
     { id: "guide-dialog", boot: BOOT, source: "engine-seeded", action: async page => {
       await page.getByRole("button", { name: "Guide to this screen" }).press("Enter");
@@ -100,14 +143,21 @@ async function capture(page, facts, s, dir, name, trace, screenshot) {
     const elements = Array.from(scope.querySelectorAll("h1,h2,h3,button,a[href],input,select,summary,[role=tab],[role=button],img"))
       .filter(visible).map(e => {
         const c = getComputedStyle(e);
-        return { tag: e.localName, id: e.id || null, role: e.getAttribute("role"), name: e.getAttribute("aria-label") || e.alt || e.innerText,
-          rect: rect(e), style: { color: c.color, background: c.backgroundColor, border: c.borderColor, font: c.fontFamily,
+        return { tag: e.localName, id: e.id || null, role: e.getAttribute("role"), name: e.getAttribute("aria-label") || e.alt || e.innerText || e.textContent || null,
+          rect: rect(e), style: { color: c.color, background: c.backgroundColor, backgroundImage: c.backgroundImage.startsWith("url(") ? "image" : c.backgroundImage, border: c.borderColor, font: c.fontFamily,
             fontSize: c.fontSize, objectFit: c.objectFit, objectPosition: c.objectPosition },
           asset: e instanceof HTMLImageElement ? { src: e.getAttribute("src"), decoded: e.complete && e.naturalWidth > 0, scene: e.dataset.scene || null } : null };
       });
     const game = typeof G === "object" && G ? { quarter: G.n?.q, office: G.off, slots: G.cap, bills: G.bills?.length } : null;
+    const cabinet = document.querySelector("#exec-cabinet > .c");
+    const courts = document.querySelector('main[data-screen="Courts"] .report-hero');
+    const surfaces = [cabinet, courts].filter(Boolean).map(e => {
+      const c = getComputedStyle(e);
+      return { target: cabinet === e ? "cabinet" : "court-hero", color: c.color, background: c.backgroundColor, border: c.borderColor,
+        backgroundImage: c.backgroundImage.startsWith("url(") ? "image" : c.backgroundImage };
+    });
     return { screen: document.querySelector("main[data-screen]")?.dataset.screen || null, game,
-      registered: typeof TABS !== "undefined" ? TABS.map(t => t[0]) : [], elements, scroll: [scrollX, scrollY] };
+      surfaces, registered: typeof TABS !== "undefined" ? TABS.map(t => t[0]) : [], elements, scroll: [scrollX, scrollY] };
   });
   if (s.screen && snapshot.screen !== s.screen) throw Error("Desktop screen did not match the atlas entry");
   if (s.screen && JSON.stringify([...snapshot.registered].sort()) !== JSON.stringify([...SCREENS].sort())) throw Error("Atlas registry changed; reconcile screen coverage");

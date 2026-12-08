@@ -81,7 +81,7 @@ function attachEvidence(fs_, view, dir, base) {
     const w = Math.max(1, Math.min(view.img0.w - c.x, c.w)), h = Math.max(1, Math.min(view.img0.h - c.y, c.h)); if (c.x >= view.img0.w || c.y >= view.img0.h) continue;
     const sub = { w, h, data: Buffer.alloc(w * h * 4) }; for (let y = 0; y < h; y++) view.img0.data.copy(sub.data, y * w * 4, ((c.y + y) * view.img0.w + c.x) * 4, ((c.y + y) * view.img0.w + c.x + w) * 4);
     const name = f.id.replace(/[^a-z0-9.-]/gi, "_") + ".png"; fs.mkdirSync(path.join(dir, "crops"), { recursive: true }); fs.writeFileSync(path.join(dir, "crops", name), PNG.encode(sub));
-    f.evidence = { screenshot: base, crop: c, cropFile: "crops/" + name };
+    f.evidence = { screenshot: base, crop: c, cropFile: "crops/" + name, cropSha256: require("./visual/design-evidence").hashFile(path.join(dir, "crops", name)) };
   }
 }
 const REPLAY = ctx => ({ scenario: ctx.scenario, fixture: ctx.fixture || null, state: ctx.state.label });
@@ -259,7 +259,7 @@ async function game() {
       const trace = [{ action: "boot-package" }];
       if (s.boot) { await page.evaluate(s.boot); trace.push({ action: "seed-engine", scenario: s.id }); }
       if (s.setup) { await page.evaluate(s.setup, s.arg); trace.push({ action: "setup-fixture", scenario: s.id }); }
-      if (s.action) { await s.action(page, s.arg); trace.push({ action: "browser-interaction", scenario: s.id, argument: s.arg }); }
+      if (s.action) { const steps = await s.action(page, s.arg); trace.push({ action: "browser-interaction", scenario: s.id, argument: s.arg }); if (Array.isArray(steps)) trace.push(...steps); }
       if (design) await design.settle(page);
       if (v.text) await page.evaluate(k => { const st = document.createElement("style"); st.id = "__qa_text"; st.textContent = `html{font-size:${100 * k}% !important}`; document.head.appendChild(st); }, v.text);
       await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); });
@@ -338,6 +338,12 @@ async function recheck() {
       console.log(JSON.stringify({ total: result.total, abstentions: result.abstentions, targetsMet: result.targetsMet }));
       process.exitCode = result.targetsMet ? 0 : 1;
     } finally { await b.close(); }
+  } else if (arg("design-pairs")) {
+    const dir = path.resolve(arg("design-pairs"));
+    const result = await require("./visual/design-review").compare({ dir, model: arg("model") || "qwen3-vl:4b-instruct",
+      count: Number(arg("variants") || 1), output: path.join(dir, "pair-review.json") });
+    console.log(JSON.stringify(result.summaries));
+    process.exitCode = result.rows.some(row => row.choice === "unreviewed") ? 1 : 0;
   } else if (arg("design-review")) {
     const dir = path.resolve(arg("design-review"));
     const result = await require("./visual/design-review").review({ dir, model: arg("model") || "qwen3-vl:4b-instruct",

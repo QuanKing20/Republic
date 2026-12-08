@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const rubric = require("./design-rubric.json");
 const { hashFile, sha256 } = require("./design-evidence");
+const { interval } = require("./design-calibration");
 async function api(endpoint, data, timeoutMs = 5000) {
   const response = await fetch("http://127.0.0.1:11434/api/" + endpoint, {
     redirect: "error", signal: AbortSignal.timeout(timeoutMs),
@@ -120,4 +121,66 @@ async function review({ dir, model, screens, root, output }) {
   return report;
 }
 
-module.exports = { review, validate, checkedFile, PERSPECTIVES };
+async function compare({ dir, model, output, count }) {
+  if (!MODELS.includes(model)) throw Error("Select an installed local Qwen3-VL model");
+  if (fs.existsSync(output)) throw Error("Choose a fresh comparison output file");
+  const fixtureFile = path.join(dir, "holdout.json");
+  const holdout = JSON.parse(fs.readFileSync(fixtureFile, "utf8"));
+  if (holdout.schema !== "republic.design.holdout/1") throw Error("Expected held-out image manifest");
+  const { models } = await api("tags");
+  const digest = models.find(row => row.name === model)?.digest;
+  if (!digest || (await api("ps")).models.length) throw Error("An installed model and idle local inference are required");
+  const version = (await api("version")).version;
+  const format = { type: "object", additionalProperties: false, required: ["choice", "region"], properties: {
+    choice: { enum: ["A", "B", "same", "uncertain"] }, region: { type: "string" },
+  } };
+  const questions = {
+    "contrast.text": "Which image has more readable text against its background?",
+    "clip.text": "Which image shows the complete text rather than cutting it off?",
+    "heading.duplicate": "Which image avoids repeating the identical title?",
+    "section.empty": "Which image explains the section instead of leaving a heading with no content?",
+    "clip.page-overflow": "Which image has content that fits the frame? If you cannot see the difference, answer uncertain.",
+  };
+  const groups = Object.values(Object.groupBy(holdout.pairs, p => p.family));
+  if (!Number.isInteger(count) || count < 1 || count > 8) throw Error("Choose 1 to 8 variants per family");
+  const rows = [], summaries = [];
+  const report = { schema: "republic.design.pair-review/1", revision: holdout.revision, model, digest, version,
+    sourceSha256: hashFile(fixtureFile), rows, summaries };
+  for (const group of groups) {
+    const start = rows.length;
+    for (const pair of group.slice(0, count)) {
+      const orders = [[pair.control, pair.defect, "A"], [pair.defect, pair.control, "B"], [pair.control, pair.control, "same"]];
+      // Vary which direction is requested first. No names, labels or prior answers are sent.
+      if (parseInt(pair.control.sha256[0], 16) % 2) [orders[0], orders[1]] = [orders[1], orders[0]];
+      for (const [a, b, expected] of orders) {
+        const files = [a, b].map(ref => checkedFile(dir, ref.file, ref.sha256));
+        const content = questions[pair.family] + " The first image is A and the second is B. Use same if visually identical. Use uncertain if there is insufficient evidence. Specify the visible region you relied on.";
+        const row = { family: pair.family, expected, imageHashes: [a.sha256, b.sha256], choice: "unreviewed" };
+        try {
+          const response = await api("chat", { model, stream: false, think: false, keep_alive: "30s", format,
+            messages: [{ role: "user", content, images: files.map(image) }], options: { temperature: 0, seed: 169, num_ctx: 4096, num_predict: 160 } }, 90000);
+          const choice = JSON.parse(response.message?.content);
+          if (!format.properties.choice.enum.includes(choice.choice) || typeof choice.region !== "string" || !choice.region.trim()) throw Error("Missing grounded comparison");
+          Object.assign(row, choice);
+        } catch (error) {
+          row.reason = error.message;
+        }
+        rows.push(row);
+      }
+    }
+    const groupRows = rows.slice(start), paired = groupRows.filter(row => row.expected !== "same");
+    let stable = 0;
+    for (let i = 0; i < paired.length; i += 2) {
+      if (paired[i].choice === paired[i].expected && paired[i + 1].choice === paired[i + 1].expected) stable++;
+    }
+    const correct = groupRows.filter(row => row.choice === row.expected).length;
+    summaries.push({ family: group[0].family, correct, total: groupRows.length, stable, pairs: paired.length / 2,
+      confidenceInterval: interval(correct, groupRows.length),
+      sameImageCorrect: groupRows.filter(row => row.expected === "same" && row.choice === "same").length,
+      abstentions: groupRows.filter(row => ["unreviewed", "uncertain"].includes(row.choice)).length });
+    fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n");
+  }
+  return report;
+}
+
+module.exports = { review, compare, validate, checkedFile, PERSPECTIVES };
