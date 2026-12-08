@@ -72,7 +72,13 @@ class DiagnosticsTests(unittest.TestCase):
         collector["conclusion"] = "success"
         with patch.object(diagnostics, "read_api", side_effect=[{"workflow_runs": [run]},
                                                                 {"jobs": [sync, collector]}]):
-            self.assertEqual(diagnostics.scheduled_bridge(now)["state"], "success")
+            trigger = diagnostics.scheduled_bridge(now)
+            self.assertEqual(trigger["state"], "success")
+            identity = {"event": "schedule", "runId": 123, "runAttempt": 1, "commitSha": self.sha}
+            self.assertEqual(diagnostics.publication_matches(trigger, identity, "fresh"), "verified")
+            for recovery in ({**identity, "event": "workflow_dispatch"}, {**identity, "runAttempt": 2}):
+                self.assertEqual(diagnostics.publication_matches(trigger, recovery, "fresh"),
+                                 "different-publication")
 
 
     def test_exact_triggered_bridge_attempt(self):
