@@ -7,6 +7,11 @@ const { readZip, entryData } = require("../qa/package-acceptance");
 const REPO = "QuanKing20/Republic";
 const { isDeepStrictEqual } = require("node:util");
 const STAGING = "chatgpt/next-acceptance-validation";
+const SHADOW_BRANCHES = new Set([
+  "codex/staging-acceptance-reuse-proof",
+  "codex/staging-acceptance-reuse-shadow-one",
+  "codex/staging-acceptance-reuse-shadow-two",
+]);
 const WORKFLOW = ".github/workflows/next-acceptance-validation.yml";
 const WORKFLOW_ID = 443656252;
 const REVIEWED_INPUTS = "55e7effd481f6506993b7b33bd24bfc9ed3845bd";
@@ -19,10 +24,16 @@ const CHROMIUM = "159.0.8154.6";
 const CASES = 109;
 const CAREERS = 104;
 const SEED = 20261204;
-const JOBS = ["combined-full", "combined-gui",
-  ...Array.from({ length: 8 }, (_, index) => "combined-cases (" + (index + 1) + ")")];
+const { JOBS } = require("./acceptance-environment");
 const HASH = /^[a-f0-9]{64}$/;
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+
+function outcomeDigest(value) {
+  return sha256(JSON.stringify(value, (_, item) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return item;
+    return Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]]));
+  }));
+}
 
 function git(cwd, ...args) {
   return execFileSync("git", ["--no-replace-objects", ...args], {
@@ -50,10 +61,11 @@ function compareInputs(cwd, source, target) {
   return { source, target, sourceTree, targetTree, changed };
 }
 
-function validateRun(run, id, source) {
+function validateRun(run, id, source, shadow) {
   if (run.id !== id || run.repository?.full_name !== REPO || run.head_repository?.full_name !== REPO ||
       !Number.isSafeInteger(run.repository.id) || run.repository.id < 1 || run.head_repository.id !== run.repository.id ||
-      run.workflow_id !== WORKFLOW_ID || run.event !== "push" || run.path !== WORKFLOW || run.head_branch !== STAGING ||
+      run.workflow_id !== WORKFLOW_ID || run.event !== "push" || run.path !== WORKFLOW ||
+      (shadow ? !SHADOW_BRANCHES.has(run.head_branch) : run.head_branch !== STAGING) ||
       run.head_sha !== source || run.status !== "completed" || run.conclusion !== "success" ||
       !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) {
     throw Error("Expected a successful bounded staging run on the exact source commit");
@@ -69,15 +81,15 @@ function validateJobs(jobs, run) {
   }
 }
 
-function validateArtifact(artifacts, run, now) {
-  const named = artifacts.filter(artifact => artifact.name === "acceptance-full-evidence");
-  if (named.length !== 1) throw Error("Expected one combined acceptance artifact");
+function validateArtifact(artifacts, run, now, name = "acceptance-full-evidence") {
+  const named = artifacts.filter(artifact => artifact.name === name);
+  if (named.length !== 1) throw Error("Expected one authenticated artifact: " + name);
   const [artifact] = named;
   const origin = artifact.workflow_run;
   if (artifact.expired !== false || !(Date.parse(artifact.expires_at) > now) ||
       !Number.isSafeInteger(artifact.id) || artifact.id < 1 ||
       !Number.isSafeInteger(artifact.size_in_bytes) || artifact.size_in_bytes < 1 ||
-      origin?.id !== run.id || origin.head_sha !== run.head_sha || origin.head_branch !== STAGING ||
+      origin?.id !== run.id || origin.head_sha !== run.head_sha || origin.head_branch !== run.head_branch ||
       origin.repository_id !== run.repository.id || origin.head_repository_id !== run.repository.id ||
       !/^sha256:[a-f0-9]{64}$/.test(artifact.digest || "")) {
     throw Error("Combined acceptance artifact is stale or has incomplete provenance");
@@ -134,12 +146,17 @@ function verifyArchive(bytes, run, tree) {
     throw Error("Archive case inventory digest or membership mismatch");
   }
   const stamp = sha256(JSON.stringify(contract));
+  const outcomes = [];
   for (const id of ids) {
     const row = json("jobs/" + id + ".json");
     const caseId = row.job && createHash("sha1").update(JSON.stringify(row.job)).digest("hex").slice(0, 16);
     if (caseId !== id || row.stamp !== stamp || row.ok !== true ||
         !Number.isSafeInteger(row.wall) || row.wall < 1 || row.wall !== durations[id] ||
         !Array.isArray(row.res?.findings)) throw Error("Invalid archived case result: " + id);
+    // Ignore only the two measured fields within the actual case result.
+    delete row.res.ms;
+    if (row.res.metrics?.plan) delete row.res.metrics.plan.trialMs;
+    outcomes.push([id, row.job, row.res]);
   }
   const screenshotNames = [...new Set(graphical.result.findings.map(finding => finding.screenshot).filter(Boolean))].sort();
   if (screenshotNames.some(name => typeof name !== "string" || !/^screens\/[a-zA-Z0-9-]+\.png$/.test(name))) {
@@ -151,15 +168,19 @@ function verifyArchive(bytes, run, tree) {
     throw Error("Graphical screenshot proof mismatch");
   }
   const environment = entries.has("environment.json") ? json("environment.json") : null;
+  const assemblyEnvironment = environment ? json("environment-job.json") : null;
   return { gitTree: tree, gameHash: combined.gameHash, qaHash: combined.qaHash,
     node: NODE, playwright: PLAYWRIGHT, chromium: CHROMIUM, seed: SEED, cases,
-    caseDigest: distributed.caseDigest, planDigest: distributed.planDigest, environment };
+    caseDigest: distributed.caseDigest, planDigest: distributed.planDigest,
+    outcomeDigest: outcomeDigest(outcomes),
+    coverageDigest: sha256(JSON.stringify({ coverage: report.coverage, findings: report.findings?.map(finding => finding.id) })),
+    environment, assemblyEnvironment };
 }
 
 // A matching tool version is insufficient. Require job-scoped observations from
 // the authenticated archives, including the resolved system and tool bytes.
 function validateEnvironment(environment, identity) {
-  if (environment?.schema !== 1 || environment.commit !== identity.commit ||
+  if (environment?.schema !== 2 || environment.commit !== identity.commit ||
       environment.tree !== identity.tree || environment.run !== identity.run ||
       environment.attempt !== identity.attempt ||
       !isDeepStrictEqual(Object.keys(environment.jobs ?? {}).sort(), JOBS.slice().sort())) {
@@ -180,51 +201,105 @@ function validateEnvironment(environment, identity) {
   return environment.jobs;
 }
 
-function environmentMatch(donor, target, donorIdentity, targetIdentity) {
+function environmentDifferences(donor, target, donorIdentity, targetIdentity) {
   const sourceJobs = validateEnvironment(donor, donorIdentity);
   const targetJobs = validateEnvironment(target, targetIdentity);
-  if (!isDeepStrictEqual(sourceJobs, targetJobs)) throw Error("Hosted environments differ");
+  return JOBS.flatMap(name => {
+    const source = sourceJobs[name], current = targetJobs[name];
+    const fields = [...new Set([...Object.keys(source), ...Object.keys(current)])];
+    const changed = fields.filter(key => !isDeepStrictEqual(source[key], current[key]));
+    return changed.length ? [{ job: name, fields: changed }] : [];
+  });
 }
 
-function hostedEvidence(revision, tree, runId, request, now) {
+function requireEquivalent(differences) {
+  if (differences.length) {
+    const detail = differences.map(({ job, fields }) => job + ": " + fields.join(", ")).join(" / ");
+    throw Error("Hosted environments differ for " + detail);
+  }
+}
+
+function environmentMatch(donor, target, donorIdentity, targetIdentity) {
+  requireEquivalent(environmentDifferences(donor, target, donorIdentity, targetIdentity));
+}
+
+function artifactBytes(artifact, request) {
+  const bytes = request("actions/artifacts/" + artifact.id + "/zip");
+  if (bytes.length !== artifact.size_in_bytes || "sha256:" + sha256(bytes) !== artifact.digest) {
+    throw Error("Artifact content does not match the hosted digest and size");
+  }
+  return bytes;
+}
+
+function authenticateEnvironment(environment, assembly, identity, run, artifacts, request, now) {
+  validateEnvironment(environment, identity);
+  for (const name of JOBS) {
+    let record = assembly;
+    if (name !== "combined-full") {
+      const suffix = name === "combined-gui" ? "gui" : "shard-" + name.match(/\((\d)\)$/)[1];
+      const artifact = validateArtifact(artifacts, run, now, "combined-" + identity.attempt + "-" + suffix);
+      const bytes = artifactBytes(artifact, request);
+      const entries = readZip(bytes).filter(entry => entry.name === "environment-job.json");
+      if (entries.length !== 1 || entries[0].size > 1024 * 1024) throw Error("Missing per-job environment file: " + name);
+      record = JSON.parse(entryData(bytes, entries[0]).toString("utf8"));
+    }
+    if (record?.schema !== 1 || record.job !== name ||
+        !Object.entries(identity).every(([key, value]) => record[key] === value) ||
+        !isDeepStrictEqual(record.environment, environment.jobs[name]) ||
+        !Array.isArray(record.system?.packages) || !record.system.packages.length ||
+        !Array.isArray(record.system?.libraries) || !record.system.libraries.length ||
+        sha256(JSON.stringify(record.system)) !== record.environment.systemDigest) {
+      throw Error("Invalid per-job environment provenance: " + name);
+    }
+  }
+}
+
+function hostedEvidence(revision, tree, runId, request, now, shadow = false) {
   if (!/^[1-9]\d*$/.test(runId) || !Number.isSafeInteger(Number(runId))) throw Error("A numeric Actions run ID is required");
   const runPath = "actions/runs/" + runId;
   const json = endpoint => JSON.parse(request(endpoint).toString("utf8"));
   const run = json(runPath);
-  validateRun(run, Number(runId), revision);
+  validateRun(run, Number(runId), revision, shadow);
   validateJobs(json(runPath + "/attempts/" + run.run_attempt + "/jobs?per_page=100").jobs, run);
-  const artifact = validateArtifact(json(runPath + "/artifacts?per_page=100").artifacts, run, now);
-  const bytes = request("actions/artifacts/" + artifact.id + "/zip");
-  const digest = "sha256:" + sha256(bytes);
-  if (bytes.length !== artifact.size_in_bytes || digest !== artifact.digest) throw Error("Artifact content does not match the hosted digest and size");
-  const { environment, ...provenance } = verifyArchive(bytes, run, tree);
+  const artifacts = json(runPath + "/artifacts?per_page=100").artifacts;
+  const artifact = validateArtifact(artifacts, run, now);
+  const { environment, assemblyEnvironment, ...provenance } = verifyArchive(artifactBytes(artifact, request), run, tree);
+  const identity = { commit: revision, tree, run: String(run.id), attempt: String(run.run_attempt) };
+  if (environment) authenticateEnvironment(environment, assemblyEnvironment, identity, run, artifacts, request, now);
   const latest = json(runPath);
-  validateRun(latest, Number(runId), revision);
+  validateRun(latest, Number(runId), revision, shadow);
   if (latest.run_attempt !== run.run_attempt) throw Error("The hosted run attempt changed during verification");
-  return { identity: { commit: revision, tree, run: String(run.id), attempt: String(run.run_attempt) },
-    environment, evidence: { run: run.id, attempt: run.run_attempt, artifact: artifact.id, digest, provenance } };
+  return { identity, environment, evidence: { run: run.id, attempt: run.run_attempt, artifact: artifact.id, digest: artifact.digest, provenance } };
 }
 
-function proofFor(cwd, source, target, runId, request, now = Date.now(), reviewedInputs = REVIEWED_INPUTS, targetRunId) {
+function proofFor(cwd, source, target, runId, request, now = Date.now(), reviewedInputs = REVIEWED_INPUTS, targetRunId, shadow = false) {
   compareInputs(cwd, reviewedInputs, source);
   const inputs = compareInputs(cwd, source, target);
-  const donor = hostedEvidence(source, inputs.sourceTree, runId, request, now);
+  const donor = hostedEvidence(source, inputs.sourceTree, runId, request, now, shadow);
   let environment = "unverified";
   if (targetRunId !== undefined) {
     validateEnvironment(donor.environment, donor.identity);
     if (runId === targetRunId) throw Error("Use a distinct hosted target run");
-    const current = hostedEvidence(target, inputs.targetTree, targetRunId, request, now);
-    environmentMatch(donor.environment, current.environment, donor.identity, current.identity);
-    for (const key of ["caseDigest", "planDigest"]) {
-      if (donor.evidence.provenance[key] !== current.evidence.provenance[key]) throw Error("Hosted case plans differ");
+    const current = hostedEvidence(target, inputs.targetTree, targetRunId, request, now, shadow);
+    const differences = environmentDifferences(donor.environment, current.environment, donor.identity, current.identity);
+    const changedResults = ["caseDigest", "planDigest", "outcomeDigest", "coverageDigest"]
+      .filter(key => donor.evidence.provenance[key] !== current.evidence.provenance[key]);
+    if (!shadow) {
+      requireEquivalent(differences);
+      if (changedResults.length) throw Error("Hosted acceptance results differ: " + changedResults.join(", "));
     }
-    environment = { status: "equivalent", comparedWith: current.evidence };
+    environment = { status: differences.length ? "drift" : "equivalent", comparedWith: current.evidence };
+    if (shadow) Object.assign(environment, { differences, changedResults });
+
   }
   return {
     schema: 2,
     status: "fresh-required",
-    reason: environment === "unverified" ? "Exact hosted environment equivalence is unverified" : "No reviewed adoption policy is active",
-    scope: "staging combined-full",
+    reason: environment === "unverified" ? "Exact hosted environment equivalence is unverified"
+      : environment.status === "drift" ? "Exact hosted environment drift requires fresh QA"
+        : environment.changedResults?.length ? "Hosted acceptance results changed"
+          : "No reviewed adoption policy is active",
+    scope: shadow ? "hosted combined-full shadow comparison" : "staging combined-full",
     requiresCurrentRevisionGates: true,
     reviewedInputs,
     inputs,
@@ -236,8 +311,10 @@ function proofFor(cwd, source, target, runId, request, now = Date.now(), reviewe
 
 if (require.main === module) {
   const args = process.argv.slice(2);
+  const shadow = args[0] === "--shadow";
+  if (shadow) args.shift();
   try {
-    if (args.length < 3 || args.length > 4) throw Error("Usage: node tools/ci/staging-acceptance-reuse.js SOURCE_SHA TARGET_SHA SOURCE_RUN_ID [TARGET_RUN_ID]");
+    if (args.length < 3 || args.length > 4 || (shadow && args.length !== 4)) throw Error("Usage: node tools/ci/staging-acceptance-reuse.js [--shadow] SOURCE_SHA TARGET_SHA SOURCE_RUN_ID [TARGET_RUN_ID]");
     const [source, target, donorRunId, targetRunId] = args;
     const request = endpoint => execFileSync("gh", ["api", "--hostname", "github.com", "--method", "GET", "repos/" + REPO + "/" + endpoint], {
       maxBuffer: 32 * 1024 * 1024,
@@ -245,7 +322,7 @@ if (require.main === module) {
       stdio: ["ignore", "pipe", "ignore"],
     });
     console.log(JSON.stringify(proofFor(process.cwd(), source, target, donorRunId, request,
-      Date.now(), REVIEWED_INPUTS, targetRunId), null, 2));
+      Date.now(), shadow ? source : REVIEWED_INPUTS, targetRunId, shadow), null, 2));
     process.exitCode = 1;
   } catch (error) {
     console.error(JSON.stringify({ status: "fresh-required", reason: error.message }));

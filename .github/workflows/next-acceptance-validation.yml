@@ -1,13 +1,18 @@
 name: next-acceptance-validation
 on:
   push:
-    branches: [chatgpt/next-acceptance-validation]
+    branches:
+      - chatgpt/next-acceptance-validation
+      - codex/staging-acceptance-reuse-proof
+      - codex/staging-acceptance-reuse-shadow-one
+      - codex/staging-acceptance-reuse-shadow-two
 permissions:
   contents: read
 env:
   SOURCE_SHA: ${{ github.sha }}
 jobs:
   focused:
+    if: github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -17,6 +22,7 @@ jobs:
         with: {node-version: '22.23.5'}
       - run: node --test tests/qa-data-binding.test.js tests/qa-natural-play.test.js tests/qa-advisor.test.js tests/qa-diag.test.js tests/executive-advisor.test.js tests/import-confirmation.test.js
   native-storage:
+    if: github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -31,6 +37,7 @@ jobs:
       - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps ${{ matrix.browser }}
       - run: node tools/qa/lab/native-storage-benchmark.js --browser=${{ matrix.browser }}
   desktop-office:
+    if: github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -49,6 +56,7 @@ jobs:
           retention-days: 7
 
   release-build:
+    if: github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -90,11 +98,18 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: {node-version: '22.23.5'}
+      - name: Capture resolved simulation environment
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p qa-report
+          node tools/ci/acceptance-environment.js capture "combined-cases ($SHARD)" qa-report/case-environment.json
       - name: Run exact full-simulation cases
         env:
           SHARD: ${{ matrix.shard }}
         run: |
           node tools/qa/qa.js full --distributed=prepare --shards=8 --shard="$SHARD" --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/acceptance-shard
+          mv qa-report/case-environment.json qa-report/acceptance-shard/environment-job.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: combined-${{ github.run_attempt }}-shard-${{ matrix.shard }}
@@ -117,11 +132,17 @@ jobs:
         with: {node-version: '22.23.5'}
       - working-directory: source
         run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - name: Capture resolved browser environment
+        working-directory: source
+        run: |
+          mkdir -p qa-report
+          node ../controller/tools/ci/acceptance-environment.js capture combined-gui qa-report/gui-environment.json
       - name: Run the original full browser sweep
         working-directory: source
         run: |
           mkdir -p qa-report
           node ../controller/tools/ci/combined-full-evidence.js gui qa-report/acceptance-gui
+          mv qa-report/gui-environment.json qa-report/acceptance-gui/environment-job.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -158,16 +179,24 @@ jobs:
         with:
           name: combined-${{ github.run_attempt }}-gui
           path: source/qa-report/acceptance-gui
+      - name: Capture resolved assembly environment
+        working-directory: source
+        run: node ../controller/tools/ci/acceptance-environment.js capture combined-full qa-report/assembly-environment.json
       - name: Require full combined evidence
         working-directory: source
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p qa-report/environment-jobs
           for shard in {1..8}; do
+            mv "qa-report/acceptance-input/combined-${GITHUB_RUN_ATTEMPT}-shard-$shard/environment-job.json" "qa-report/environment-jobs/shard-$shard.json"
             mv "qa-report/acceptance-input/combined-${GITHUB_RUN_ATTEMPT}-shard-$shard" "qa-report/acceptance-input/shard-$shard"
           done
           node tools/qa/qa.js full --distributed=assemble --shards=8 --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --from=qa-report/acceptance-input --out=qa-report/acceptance
           node ../controller/tools/ci/combined-full-evidence.js assemble qa-report/acceptance qa-report/acceptance-gui 8
+          cp qa-report/assembly-environment.json qa-report/acceptance/environment-job.json
+          node ../controller/tools/ci/acceptance-environment.js assemble qa-report/acceptance/environment.json \
+            qa-report/acceptance/environment-job.json qa-report/acceptance-gui/environment-job.json qa-report/environment-jobs/*.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: acceptance-full-evidence
@@ -176,6 +205,7 @@ jobs:
           retention-days: 7
 
   independent-visual:
+    if: github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -228,6 +258,7 @@ jobs:
           retention-days: 7
 
   targeted-hiring-and-portraits:
+    if: github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
