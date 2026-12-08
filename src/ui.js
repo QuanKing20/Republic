@@ -11,8 +11,11 @@ const OFF=()=>OFFN();
 const STN={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",DC:"District of Columbia"};
 const sn=id=>STN[id]||id;
 // ---- nation: map, state conditions, charts
+// The content column is the app's scroll region: the command bar takes its own space below it (src/interface.css), so the
+// document itself never scrolls while the shell is up. Anything that used to move the window moves this instead.
+function appMain(){return typeof document!="undefined"&&document.querySelector?document.querySelector(".shell > .main"):null}
 // WCAG 2.4.1: the first Tab stop on every screen lets a keyboard user skip the 25 navigation stops and land on the screen content itself
-function skipToMain(){const m=document.getElementById("main-content");if(m){m.focus();m.scrollIntoView({block:"start"})}return false}
+function skipToMain(){const m=document.getElementById("main-content");if(m){const a=appMain();if(a)a.scrollTop=0;m.focus();m.scrollIntoView({block:"start"})}return false}
 function vO(){const h=G.S[G.home],H=h.hist,sid=SSEL&&G.S[SSEL]?SSEL:G.home,s=G.S[sid],mets={lean:"Partisan lean",u:"Unemployment",pov:"Poverty",h:"Housing costs",hd:"Financial hardship",mig:"Net migration",mood:"Voter mood"},
  K=[["u","Unemployment",f1(h.u)+"%",0],["w","Average pay",`$${f1(h.w)}k`,1],["pov","Poverty",f1(h.pov)+"%",3],["h","Housing cost ratio",f2(h.h),4],["pop","Population",f2(h.pop)+"M",2],["b","Rainy-day fund",(h.res<0?`$${Math.abs(Math.round(h.res))} in debt each`:`$${Math.round(h.res)} each`),5]],cg=h.w/h.w0,qs=H.map((_,i)=>qlab(G.n.q-H.length+1+i)),kk=K.find(k=>k[0]==kp)||K[0];
  const rv=Object.keys(TX).map(k=>[TX[k],y(h)*RF[k]*h.tx[k]/100*(k=="corp"?h.inv:1)]),sp=[...Object.keys(CATS).map(k=>[CATS[k],h.sp[k]*cg]),["other",h.oth*cg]],ser=H.map(x=>x[kk[3]]);

@@ -1,5 +1,5 @@
 /* UI/UX completion pass: contrast, navigation, top bar, floating tooltips, section banners, help system. Loaded last. */
-:root{--mut:#a6b2c4;--pm:#554a36;--no:#e4786f;--tx:#e4e8ee}
+:root{--mut:#a6b2c4;--pm:#554a36;--no:#ff9a92;--tx:#e4e8ee}
 /* ---- contrast fixes */
 /* The "?" is its own plate: it used to be 16 px of pale ink over whatever card it sat in (1.07–4.4:1 measured),
    and its 10 px line box reached the corners of the circle, so the plate has to hold the whole glyph box. */
@@ -611,7 +611,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
 .mt i,.hb i,.prr .prb i,.meter i,.nb2 i{border-radius:2px;transition:width .24s ease}
 .whip{height:11px;border-radius:3px;background:#b47773}
 .whip .y{background:#81b49e}.whip .u{background:#8796a3}
-.trail-coverage{font-variant-numeric:tabular-nums;font-size:11px;color:#b7c4d1;margin-left:5px}
+.trail-coverage{font-variant-numeric:tabular-nums;font-size:11px;color:#d6dfe9;margin-left:5px}
 .viz-chart{min-width:0;margin:9px 0 3px}
 .viz-summary{display:flex;gap:10px 24px;flex-wrap:wrap;margin:0 0 12px}
 .viz-current{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
@@ -940,7 +940,7 @@ body:before{background:radial-gradient(ellipse at 75% -10%,#324a6030,transparent
   --clarity-inset:#191b20;
   --clarity-edge:#515963;
   --clarity-text:#f4f5f7;
-  --clarity-muted:#c0c7d0;
+  --clarity-muted:#d5dce5;
   --clarity-control:#39434e;
   --clarity-action:#c8d2df;
   --clarity-action-ink:#1b2634;
@@ -1030,7 +1030,7 @@ body:before{background:none}
 .shell .view .career-brief-stat small{color:#d9d6dc}
 .shell .view .career-task{border-bottom-color:#515963}
 .shell .view .career-task b{color:#f4f5f7}
-.shell .view .career-task small{color:#c0c7d0}
+.shell .view .career-task small{color:#d5dce5}
 .shell .view .career-task button{min-height:40px}
 .shell .view .atlas-map{background:#11181b;border-color:#75838b;box-shadow:none}
 .shell .view .atlas-water{fill:#11181b}
@@ -1133,8 +1133,8 @@ body:before{background:none}
 .shell .view .career-task small{color:#d1d6df}
 .shell .view .career-task{background:#2b3038}
 .shell .view .career-brief-head{background:#302e35}
-.shell .view .c>h3>small{color:#c0c7d0;font-weight:500;text-transform:none;letter-spacing:0}
-.shell .view .phase small{font-size:11px}
+.shell .view .c>h3>small{color:#d5dce5;font-weight:500;text-transform:none;letter-spacing:0}
+.shell .view .phase small{font-size:11px;opacity:1}
 .shell .view .phase span.on small{color:#f4f5f7;opacity:1}
 
 /* Office command centre (interface sprint): one header, one decision desk,
@@ -1344,9 +1344,9 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 /* ---- Readability: measured contrast instead of taste. Owner review found body text,
    metadata, secondary lines and bright panels straining at 1440. Small text now clears
    4.5:1 on the darkest navy and 7:1 on paper; the numbers are in tools/qa/contrast-report.js. */
-:root{--mut:#c6d1de;--tx:#eef2f7}
+:root{--mut:#dbe2eb;--tx:#eef2f7}
 body,.view{color:#eef2f7}
-.m,small.m,.sub,.k small,.case .m,.n small,.row small,.view .n small{color:#c6d1de}
+.m,small.m,.sub,.k small,.case .m,.n small,.row small,.view .n small{color:#dbe2eb}
 .story-command-sub,.story-label,.case .cause{color:#ccd7e3}
 .official-shares small,.official-areas .row.n span{color:#ccd7e2}
 .people-coalition small.m,.people-ledger>.n,.pet-meter small{color:#d0dae4}
@@ -1360,7 +1360,7 @@ small.m,.case .story-case-meta,.chip .cs{font-size:12.5px}
 .view .k{background:#141d28;border-color:#2e3d4d;color:#eef2f7}
 .view .k:hover,.view .k:focus-visible{border-color:#b08d43}
 .view .k b{color:#f4efe4}
-.view .k small{color:#c6d1de}
+.view .k small{color:#dbe2eb}
 .view .k.on,.view .k[aria-pressed="true"]{border-color:var(--br);box-shadow:inset 3px 0 0 var(--br)}
 .view .k.rec{border-color:#8a6a1f;box-shadow:inset 3px 0 0 var(--br);background:#1a2430}
 .view .k.lk,.view .k[aria-disabled="true"]{border-style:dashed;border-color:#44525f;background:#111a24}
@@ -1407,8 +1407,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 /* ---------- Sprint fixes (measured): candidacy status legibility and truthful state, readable empty slots,
    a visible scroll affordance on the settings pane, and 24 px pointer targets for inline help and name links. */
 .candidacy-status.st-run{color:#8fdcaa}
-.candidacy-status.st-off{color:#bcc8d5}
-.candidacy-status.st-sig{color:#e8c684}
+.candidacy-status.st-off{color:#d2dbe6}
+.candidacy-status.st-sig{color:#f4dcaa}
 .candidacy-status.st-bar{color:#ffa79b}
 /* the selected office card is gold, so every status ink on it is a dark proof colour instead of the dark-panel hue */
 .cdc.on .candidacy-status{color:#241d10}

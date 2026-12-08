@@ -616,3 +616,22 @@
    (they clear AA at 4.5:1 and their colour is what tells the paths apart). */
 .candidacy-grid .cdc .candidacy-reason{color:#dbd3c6}
 .candidacy-grid .cdc .m{color:#d2dbe6}
+
+/* ---------- 12. Measured reading pass, scrolled panels and the case-file controls -----------
+   Each of these was a low-reading sample the audit took on the real screens, not a colour
+   chosen by taste: the ink is raised to clear the 7:1 reading target against the worst
+   antialiased background the collector sampled for that exact text.
+   Press mast labels read 5.46-6.05:1, the case-file kind label (.tab) 5.06-5.19:1, and the
+   slot price on an available decision 6.57:1. The kind label keeps its per-case hue: the
+   colour is mixed towards white, so a red file stays red and a green file stays green. */
+.paper.press-edition{--press-accent:#ecd39c}
+.paper.press-edition[data-outlet="her"]{--press-accent:#b3d6c4}
+.paper.press-edition[data-outlet="dis"]{--press-accent:#e8c2ab}
+.view[data-screen="Stories"] .case .story-case-meta .tab{color:color-mix(in srgb,var(--k,#c9a24e) 52%,#fff)}
+.view[data-screen="Stories"] .opt-cost{color:#f4dfae}
+.view[data-screen="Stories"] .case .dec .opts button.lk .opt-cost{color:#e6d4b0}
+/* The record summary is a disclosure control 11 px tall: a click target that meets the 24 px
+   minimum without losing the marker or the spaced capitals. */
+.case .case-record>summary,.side-files>summary{min-block-size:24px;padding-block:7px}
+/* A negative figure in a difference column read 6.39:1 on the darkest panel and 5.87:1 on a ledger row (#24272d). */
+.view small.dn,.view span.dn{color:#ff9a92}
