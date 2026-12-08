@@ -273,3 +273,5 @@ async function verifyBarProbe(browser) {
   if (captures.length !== tabs.length*WIDTHS.length || (FREEBUFF_CONTROL ? !knownWeakOnly : defs.length) ||
       errors.length || goldenDiff || goldenMissing) process.exitCode = 1;
 })();
+
+// Hosted screenshot-only comparison two.
