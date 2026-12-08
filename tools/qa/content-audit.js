@@ -226,19 +226,17 @@ const EXTRACT = function (screen) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "content-findings.json"), JSON.stringify(report, null, 1) + "\n");
   const md = [];
-  md.push("# Content coherence findings", "", `Revision: ${report.revision}`, `Coverage: ${report.screens.length}/${report.coverage.expected} screens, ${report.coverage.errors.length} page errors`, "", "| Check | Severity | State | Screen | Text |", "|---|---|---|---|---|");
-  for (const f of report.findings) md.push(`| ${f.check} | ${f.severity} | ${f.states.join(", ")} | ${f.screen} | ${String(f.text).replace(/\|/g, "\\|")} |`);
-  md.push("", `Abstained (recorded, not dropped): ${report.abstained.length}`, "");
-  for (const a of report.abstained.slice(0, 10)) md.push(`- ${a.check} ${a.state}/${a.screen}: ${a.reason} — \u201c${a.text}\u201d`);
-  md.push("", "## Repetition across separate records (measure, not a finding)", "", "| State | Screen | Repeated sentences | Worst |", "|---|---|---|---|");
-  for (const x of report.metrics.repeatAcrossRecords) md.push(`| ${x.state} | ${x.screen} | ${x.count} | ${String(x.top[0].text).replace(/\|/g, "\\|")} (${x.top[0].records} records) |`);
-  md.push("", "## Cross-state identical text (share of blocks shared)", "", "| Screen | A | B | Shared |", "|---|---|---|---|");
-  for (const c of report.metrics.containment) md.push(`| ${c.screen} | ${c.a} | ${c.b} | ${c.shared}/${c.of} (${c.share}) |`);
+  md.push("# Content coherence findings", "", "Revision " + report.revision,
+    "Coverage " + report.screens.length + "/" + report.coverage.expected + " screens",
+    "Page errors " + report.coverage.errors.length, "Recorded abstentions " + report.abstained.length,
+    "", "## Findings by rule", "", "| Rule | Count |", "| --- | --- |");
+  for (const [rule, count] of Object.entries(report.metrics.byCheck)) md.push("| " + rule + " | " + count + " |");
+  md.push("", "The local JSON report contains the captured text and details.");
   fs.writeFileSync(path.join(OUT, "content-findings.md"), md.join("\n") + "\n");
 
   const blocking = report.findings.filter(f => f.severity === "high" || f.severity === "medium");
   console.log(`content coherence · ${report.screens.length}/${report.coverage.expected} screens · ${report.findings.length} findings (${blocking.length} high/medium) · ${report.coverage.errors.length} page errors`);
-  for (const f of report.findings) console.log(`  [${f.severity}] ${f.check} ${f.states.join("/")} ${f.screen}: ${String(f.text).slice(0, 110)}`);
+  for (const [rule, count] of Object.entries(report.metrics.byCheck)) console.log("  " + rule + " " + count);
   if (report.metrics.containment.length) console.log(`  cross-state identical: ${report.metrics.containment.map(c => `${c.screen} ${c.a}/${c.b} ${c.share}`).join(", ")}`);
   process.exitCode = (!report.coverage.complete || blocking.length) ? 1 : 0;
 })().catch(error => { console.error(error.message); process.exitCode = 1; });
