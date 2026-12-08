@@ -5,6 +5,9 @@ on:
       - chatgpt/next-acceptance-validation
       - codex/staging-acceptance-reuse-shadow-one
       - codex/staging-acceptance-reuse-shadow-two
+  pull_request:
+    branches: [chatgpt/next-acceptance-validation]
+    paths: ['.github/workflows/next-acceptance-validation.yml']
 permissions:
   contents: read
 env:
@@ -54,16 +57,47 @@ jobs:
           path: qa/screenshots/office/next-desktop/
           retention-days: 7
 
-  release-build:
+  release-regression:
     if: github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: '22.23.5'}
+      - name: Run exact release regression shard
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          node tools/ci/shard.js verify --of=4
+          inventory="$(node tools/ci/shard.js files --shard="$SHARD" --of=4)"
+          test -n "$inventory"
+          mapfile -t files <<< "$inventory"
+          node --test "${files[@]}"
+
+  release-build:
+    if: always() && (github.event_name != 'push' || github.ref_name == 'chatgpt/next-acceptance-validation')
+    needs: release-regression
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Require all exact release regression shards
+        env:
+          REGRESSION: ${{ needs.release-regression.result }}
+        run: test "$REGRESSION" = success
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with: {node-version: '22.23.5'}
-      - run: npm test
       - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
       - run: node tools/package.js && node tools/qa/build-check.js
       - name: Identify packaged revision
