@@ -9,6 +9,7 @@ const fs = require("node:fs"), path = require("node:path"), os = require("node:o
 const ROOT = path.resolve(__dirname, "../.."), R = require("./report"), { runPool } = require("./pool");
 const PF = require("./lab/perf"), P = require("./lab/provenance"), H = require("./lab/history"), RES = require("./lab/resources"), { JobStore } = require("./lab/jobstore");
 const FN = require("./lab/funnel"), PR = require("./lab/props"), WT = require("./lab/witness"), SH = require("./lab/shards");
+const DIST = require("./lab/distributed-careers");
 const D = require("./diag"), { staticChecks } = require("./diag/static"), { aggregate } = require("./play/aggregate"), { STRATEGIES } = require("./play/strategies");
 
 const args = process.argv.slice(2), cmd = args.find(a => !a.startsWith("--")) || "quick";
@@ -56,7 +57,45 @@ async function prepareCareerShard(mode) {
   say("Career shard complete: " + jobs.length + " cases, " + ((Date.now() - t0) / 1000).toFixed(1) + "s");
 }
 
-async function runMode(mode) {
+async function distributedFull() {
+  const action = opt.distributed;
+  const flags = ["distributed","shards","out","timings","jobs","no-gui","no-perf","no-gpu-check","prop-seed","fail-on","shard","from"];
+  if (cmd !== "full" || args.filter(a=>!a.startsWith("--")).length!==1 || Object.keys(opt).some(k=>!flags.includes(k)) ||
+      new Set(args.filter(a=>a.startsWith("--")).map(a=>a.split("=")[0])).size!==args.length-1 ||
+      !["prepare","assemble"].includes(action) || typeof opt.out!=="string" || opt["prop-seed"]!==String(DIST.SEED) ||
+      !["no-gui","no-perf","no-gpu-check"].every(k=>opt[k]===true) || opt["fail-on"]!=="high" ||
+      (opt.jobs!==undefined && !/^(?:[1-9]|1[0-6])$/.test(opt.jobs))) throw Error("Distributed full requires the fixed full simulation acceptance contract");
+  const isCI = process.env.GITHUB_ACTIONS === "true";
+  const run = isCI ? process.env.GITHUB_RUN_ID : process.env.REPUBLIC_SIM_RUN;
+  const attempt = isCI ? process.env.GITHUB_RUN_ATTEMPT : process.env.REPUBLIC_SIM_ATTEMPT;
+  const context = () => DIST.contract(ROOT,plan("full"),Number(opt.shards),opt.timings,run,attempt);
+  const ctx = context(), out = path.resolve(opt.out);
+  const matches = next => JSON.stringify(ctx.proof)===JSON.stringify(next.proof);
+  if (action === "prepare") {
+    const shard = ctx.shards.find(s=>s.index===Number(opt.shard));
+    if (!shard || opt.from!==undefined) throw Error("Supply an exact shard index");
+    DIST.fresh(out);
+    const store = new JobStore(path.join(out,"jobs"),ctx.stamp);
+    const workers = opt.jobs ? +opt.jobs : RES.governor({perWorkerMB:700,gpu:false});
+    const results = await runPool(shard.cases,{jobs:workers,store,onDone:(r,n,total)=>say(n+"/"+total,r.job.type,r.ok?"ok":"FAILED",r.wall+"ms")});
+    const failed = results.find(r=>!r.ok);
+    if (failed) throw Error("Distributed case failed: "+JSON.stringify(failed.job)+" "+String(failed.error).slice(0,500));
+    SH.requireComplete(shard.cases,store);
+    if (!matches(context())) throw Error("Checkout or plan changed during shard execution");
+    DIST.writeProof(out,ctx,shard);
+    return;
+  }
+  if (typeof opt.from!=="string" || opt.shard!==undefined) throw Error("Supply the shard artifact directory");
+  const proof = DIST.assemble(ctx,path.resolve(opt.from),out);
+  opt.resume = opt["require-resume"] = true;
+  const result = await runMode("full",ctx.stamp);
+  if (!matches(context())) throw Error("Checkout or plan changed during assembly");
+  if (result.rep.limits.some(x=>/planner rewind self-test could not run/i.test(x))) throw Error("Required simulation stage could not run");
+  say("DISTRIBUTED_EVIDENCE "+JSON.stringify({cases:proof.cases,caseDigest:proof.caseDigest,summary:result.rep.summary,timings:result.rep.timings}));
+  process.exitCode = exitCode(result.rep);
+}
+
+async function runMode(mode, distributedStamp) {
   const prov = P.capture("qa.js " + args.join(" ")), t0 = Date.now(), timings = {}, col = new D.Collector(), all = [], coverage = [], limits = [];
   const tick = (name, t) => { timings[name] = +((Date.now() - t) / 1000).toFixed(1); };
   // 1. static
@@ -64,7 +103,7 @@ async function runMode(mode) {
   // 2. careers in parallel
   t = Date.now(); const jobs = plan(mode), gov = opt.jobs ? +opt.jobs : RES.governor({ perWorkerMB: 700, want: +opt.max || undefined, gpu: !opt["no-gpu-check"] }), n = typeof gov === "function" ? gov(true).workers : gov;
   if (opt["require-resume"] && (!opt.resume || prov.dirty)) throw Error("--require-resume needs --resume and a clean checkout");
-  const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"), opt["require-resume"] ? SH.stamp(prov, process.version) : undefined);
+  const outDir = path.resolve(opt.out || path.join(ROOT, "qa-report", mode)), store = new JobStore(path.join(outDir, "jobs"), distributedStamp || (opt["require-resume"] ? SH.stamp(prov, process.version) : undefined));
   if (opt["require-resume"]) { SH.requireComplete(jobs, store); limits.push("Career cases were executed in separate runners on the same commit and Node version; report duration is assembly time, not end-to-end CI time."); }
   if (!opt.resume) store.clear(); const have = opt.resume ? store.count(jobs) : 0;
   if (typeof gov === "function") say(`${mode}: ${jobs.length} jobs; ${RES.describe(gov())}`); else say(`${mode}: ${jobs.length} jobs on ${n} workers (fixed)`);
@@ -145,6 +184,7 @@ function exitCode(rep) { const lim = failOn(); if (lim < 0) return 0; return rep
 
 // ---------------------------------------------------------------------------------------------------------------- commands
 (async () => {
+  if (opt.distributed) { await distributedFull(); return; }
   if (opt["career-shard"]) { await prepareCareerShard(cmd); process.exit(0); }
   else if (cmd === "verify") { // full matrix + the per-item status of every triaged backlog entry (used to decide which exemptions can be removed)
     opt.gui = opt.gui !== false; const { rep, out } = await runMode("full"); printSummary(rep, out);

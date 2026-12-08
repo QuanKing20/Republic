@@ -1,0 +1,72 @@
+name: distributed-simulation
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  simulation-cases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Run exact full-simulation cases
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          node tools/qa/qa.js full --distributed=prepare --shards=4 --shard="$SHARD" --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --out=qa-report/distributed/shard
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: simulation-${{ github.run_attempt }}-shard-${{ matrix.shard }}
+          path: qa-report/distributed/shard/
+          if-no-files-found: error
+          retention-days: 7
+
+  simulation-assembly:
+    needs: simulation-cases
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: ${{ inputs.node-version }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: simulation-${{ github.run_attempt }}-shard-*
+          path: qa-report/distributed/input
+          merge-multiple: false
+      - name: Assemble and run all remaining full simulation stages
+        shell: bash
+        run: |
+          set -o pipefail
+          for shard in 1 2 3 4; do
+            mv "qa-report/distributed/input/simulation-${GITHUB_RUN_ATTEMPT}-shard-${shard}" "qa-report/distributed/input/shard-${shard}"
+          done
+          node tools/qa/qa.js full --distributed=assemble --shards=4 --jobs=3 --no-gui --no-perf --no-gpu-check --prop-seed=20261204 --fail-on=high --from=qa-report/distributed/input --out=qa-report/distributed/assembled 2>&1 | tee qa-report/distributed/console.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: simulation-assembly-${{ github.run_attempt }}
+          path: |
+            qa-report/distributed/console.log
+            qa-report/distributed/assembled/distributed-proof.json
+            qa-report/distributed/assembled/REPORT.md
+            qa-report/distributed/assembled/report.json
+            qa-report/distributed/assembled/report.html
+          retention-days: 7
