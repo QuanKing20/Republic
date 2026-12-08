@@ -2,7 +2,7 @@
 // Milestone 6: permanent political identities, real elections, campaign management and the career ladder.
 // People keep one id for life. A defeated or retired politician moves to G.pool (still resolvable by who()) and can come back.
 const SCL={seat:1,ss:1.5,ush:2.5,uss:4,gov:4,pres:15},KN={seat:"State legislative seat",ss:"State Senate",ush:"U.S. House",uss:"U.S. Senate",gov:"Governor",pres:"President"},TIER={seat:0,ss:1,ush:1,uss:2,gov:2,pres:3};
-const pool=()=>G.pool||(G.pool={}),Y0=()=>2027+Math.floor(G.n.q/4),sgn=p=>p=="D"?1:-1,kn=k=>k=="seat"?"legislative seat":KN[k],PN=p=>p=="D"?"Democratic":p=="R"?"Republican":"Independent";
+const pool=()=>G.pool||(G.pool={}),Y0=()=>2027+Math.floor(G.n.q/4),sgn=p=>p=="D"?1:-1,SEATN={SH:"legislative seat",SS:"State Senate",USH:"U.S. House",USS:"U.S. Senate"},kn=k=>k&&typeof k=="object"?(k.k=="seat"&&SEATN[k.ch]||(k.k=="seat"?"legislative seat":KN[k.k])):k=="seat"?"legislative seat":KN[k],knT=C=>C.k=="seat"&&C.ch&&C.ch!="SH"?kn(C):KN[C.k],PN=p=>p=="D"?"Democratic":p=="R"?"Republican":"Independent";
 // ---- identities
 function tierOf(m){const c=chOf(m);return m.now=="President"?3:m.now=="Governor"?2:c=="USS"?2:c=="SS"||c=="USH"?1:0}
 function retire(m,how,t,now){if(!m||m.P||!m.id)return;if(typeof mdEvent=="function")mdEvent(m,how,chOf(m));m.hi=Math.max(m.hi||0,tierOf(m),now=="Governor"?2:now=="President"?3:0);m.lv=chOf(m)||m.lv;m.out={q:G.n.q,how};if(now)m.now=now;else delete m.now;pool()[m.id]=m;chron(m,t||how);IX=null}

@@ -38,7 +38,7 @@ function campaignBriefH(C,pwhy){
 // already recorded: the winner, the shares, how each kind of area reported, and how far the
 // last published poll was from the outcome. Nothing here is recomputed or invented.
 function officialH(){const en=G.en;if(!en||en.none||!en.shares||!en.mine)return"";
- const BL={r:"Rural areas",s:"Suburban areas",u:"City precincts"},rk=en.k&&typeof KN!=="undefined"?KN[en.k]:"race",
+ const BL={r:"Rural areas",s:"Suburban areas",u:"City precincts"},rk=en.ko||(en.k&&typeof KN!=="undefined"?KN[en.k]:"race"),
  shares=[["D",en.shares.D],["R",en.shares.R],["I",en.shares.I]].filter(x=>Number.isFinite(x[1])&&x[1]>.0001),
  gap=Number.isFinite(en.myPoll)&&Number.isFinite(en.myShare)?en.myShare-en.myPoll:null,tot=en.bl?en.bl.reduce((a,b)=>a+(b.w||0),0):0;
  return`<section class="c official-result" aria-label="Official result"><header class="office-sec-head"><div><small class="command-kicker">Official result · ${esc(en.yr)} ${esc(rk)}</small><h2>${esc(en.w)} (${esc(en.wp)}) wins</h2><p class="office-desk-note">The count is final${en.fr&&en.fr.length?`, after ${en.fr.length} reporting batches`:""}. This is the result, not a projection.</p></div></header>
