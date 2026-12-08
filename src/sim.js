@@ -56,12 +56,16 @@ function saveOk(g){const A=Array.isArray;return!!(saveCore(g)&&A(g.sen)&&A(g.USH
 // JSON writes the player once per place they appear (chamber seat, candidate list, executive office...). After loading, every copy must be the one live object again,
 // otherwise votes, campaigns and the chamber read a stale player that no longer changes (this was the source of saved games drifting from the same game played straight through).
 function relinkMe(){const me=G.me,seen=new Set(),walk=o=>{if(!o||typeof o!="object"||seen.has(o))return;seen.add(o);for(const k in o){const v=o[k];if(v&&typeof v=="object"){if(v!==me&&v.P&&v.id===0&&v.nm===me.nm&&v.st==null&&v.cls==null&&v.dist==null)o[k]=me;else walk(v)/* a federal or state-senate seat is its own record (it carries st, dist and cls: a state senator has no st but has cls and dist); only plain duplicates of the player are re-linked */}}};walk(G)}
-// A higher-office seat is a distinct district record, but seatPlayer() shallow-copies
-// some career-owned objects. JSON duplicates them, losing alias identity. Restore only
-// the known career fields when both serialized values agree. Never discard unequal
-// old-save histories or overwrite distinct district, class, or constituency records.
+// A higher-office seat is a distinct district record, but seatPlayer() builds it with {...me}, so every object the
+// player owns (chronicle car, accomplishments acc, effort eff, votes vr/vs/vu/sv, ...) is one array or object shared by
+// the player and the seat. JSON writes it twice, and after loading the player's later changes (pchron, a new law) no
+// longer reached the seat: a reloaded career drifted from the one that never quit. Restore the sharing for every
+// player-owned object whose two copies are identical. The one field the seat owns on purpose is mem (a seat carries
+// no memories of its own); keys the seat overrides are not objects. Unequal copies (a save written after an earlier
+// reload had already split them) are two histories and are never merged or discarded.
+const SEAT_OWN=new Set(["mem"]);
 function relinkSeatCareer(){const me=G.me,ch=pch();if(!ch||ch==="SH")return;const seat=members(ch).find(m=>m.P&&m.id===0);if(!seat||seat===me)return;
- for(const k of ["vr","vs","vu","sv","al","oo"]){const a=me[k],b=seat[k];if(a&&b&&typeof a==="object"&&typeof b==="object"&&a!==b&&JSON.stringify(a)===JSON.stringify(b))seat[k]=a}
+ for(const k of Object.keys(me)){if(SEAT_OWN.has(k))continue;const a=me[k],b=seat[k];if(a&&b&&typeof a==="object"&&typeof b==="object"&&a!==b&&JSON.stringify(a)===JSON.stringify(b))seat[k]=a}
 }
 function loadText(t){const oG=G,oR=R,oIX=IX,oDR=DR,back=m=>{G=oG;R=oR;IX=oIX;DR=oDR;msg=m;return false};DR=null;
  try{const x=parseSave(t);if(!x||typeof x!="object")throw 0;const m=migrate(x);if(m.err)return back(m.err);if(!saveCore(m.G))return back("That save is damaged; your current game is untouched.");

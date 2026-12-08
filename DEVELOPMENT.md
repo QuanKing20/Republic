@@ -1,5 +1,14 @@
 # Development log
 
+## Dec 8 save/load seat aliasing (`claude/save-seat-alias-fix`, from #152 head `8712d1d`)
+
+Replays of the career-progression tree found stored-state divergences after save and load (`G.USH.234.car` NE/D/135, `G.USS.33.acc` KY/R/213 family, CA/R/148). One cause for all of them:
+
+- **Cause.** `seatPlayer()` builds the higher-office seat with `{...me}`, so every object the player owns (chronicle `car`, accomplishments `acc`, `eff`, `fld`, `crew`, `dst`, `dst0`, `vr/vs/vu/sv/al/oo`, `app`, `gr`, ...) is the same array or object in the player and the seat. JSON writes that twice. `relinkSeatCareer()` restored the sharing for only six fields, so after a load `pchron()` and new laws reached `G.me` but not the seat, and the two stored copies drifted apart (visible in the next save, first seen 1 to 7 quarters after a load). Nothing a player can see was found to differ; the seat copy is read by member-keyed code.
+- **Fix.** `relinkSeatCareer()` now shares every player-owned object whose seat copy is identical, except `mem` (the seat's memory list is deliberately its own). Load-time only: no new state, `SAVE_VER` stays 11, no `rnd()`, no person created. Unequal copies in an older save are two histories and are kept untouched.
+- **Evidence.** `tests/seat-alias.test.js` (9 tests) and `tests/leadership-reload.test.js` (13: chair, ranking member, chamber leader and minority leader in each chamber, plus the office ladder state house, state senate, U.S. House, U.S. Senate, governor, president and back); mutation-checked, 6 and 8 of them fail on the old code. Full regression 1269/1269 before the leadership file was added, 22/22 for both new files after. Reload comparison (`lab/reload.js`, 10 and 8 quarters ahead, stored state compared field by field): the old build shows 9 divergences in 56 checkpoints (`G.USH.234.car`, `G.USH.169.car`, `G.USH.61.car`, `G.USS.84.acc`); the fixed build shows 0 in those 56 and 0 in 80 more across 16 other careers (every office from state house to president), 30 careers in all. Saves written by the old build (fresh and written after a reload) load with 0 changed fields and the same generator state.
+- **Audited, not changed.** The only other shared objects lost across a load are `G.ex.nom[].cands[]` = the seated nominee in `G.pool`, and `G.leg[].try.p[].cats` = a done bill's provision categories. Both are read-only after the sharing starts, so they cannot diverge.
+
 ## Dec 7 Freebuff desktop sprint reconciliation
 ## Dec 7 scrolled coverage, reading target and scanner reconciliation (`freebuff/visual-sprint-2`, base `freebuff/visual-sprint` @ `5d38e56`)
 
