@@ -10,10 +10,10 @@ it at the end.
 | Owner | Sets priorities, plays builds, merges or closes pull requests, approves anything outward-facing | Is never asked to edit code |
 | Claude Code, Session 1 (gameplay and product) | Core gameplay, systems, content, UI refinement, art integration, graphical playtests, research notes | Merges or approves pull requests; rewrites QA tooling owned by Session 2 |
 | Claude Code, Session 2 (QA and infrastructure) | QA infrastructure, diagnostics, testing frameworks, reproducible reports and validation tools | Rewrites gameplay code owned by Session 1; merges pull requests |
-| ChatGPT | Independent review and QA, reproduced defects with regression tests, gameplay refinements, source corrections | Edits `main` directly; rewrites other branches |
+| ChatGPT | Independent review and QA, reproduced defects with regression tests, gameplay refinements, source corrections, eligible merges within the owner-authorized scope | Edits `main` directly; rewrites other branches |
 
 ## Branches and pull requests
-- Claude Code works on its assigned `claude/...` branch. ChatGPT works on `chatgpt/<topic>-<date>` branches. `main` changes only by pull request merged by the owner.
+- Claude Code works on its assigned `claude/...` branch. ChatGPT works on `chatgpt/<topic>-<date>` branches. `main` changes through pull requests. The owner retains release control. ChatGPT can merge eligible pull requests within the owner-authorized scope under the gate below.
 - Before starting, fetch `origin/main` and merge it into your branch. After a pull request merges, sync again: other contributors build on it.
 - When two branches touch the same file, the later one merges the earlier one first, runs the full suite, and keeps both sets of improvements. Never resolve a conflict by discarding the other side's behavior; add a test instead.
 - A pull request description says what changed, what was tested (the exact counts from `npm test`), and what was not verified.
@@ -25,6 +25,12 @@ it at the end.
 3. For user-visible changes, a real browser playthrough (`tools/playtest*.js` or a purpose-written Playwright script) with the screenshots looked at.
 4. `node tools/fuzz.js` shows no exceptions after changes to state, inbox, stories or the executive.
 5. Documents are updated: `DEVELOPMENT.md` (what changed and known issues), `docs/COMPLETION.md` (system status), `docs/FEATURES.md` (feature list).
+
+### Independent review and integration
+
+Quan authorizes ChatGPT to accept a documented independent technical review of the exact candidate when GitHub prevents formal self-approval. This satisfies Republic’s internal review gate for existing and future pull requests. GitHub-enforced reviews, checks, rulesets and other protections remain mandatory.
+
+ChatGPT may automatically merge an eligible pull request within the authorized integration scope after verifying the live head and base, the exact combined tree, and all applicable testing, security and integration gates. Record the independent review, revisions and results in [engineering ledger #63](https://github.com/QuanKing20/Republic/issues/63#issuecomment-7506596366) and [coordination ledger #65](https://github.com/QuanKing20/Republic/issues/65#issuecomment-7506596110). Merge one candidate at a time and verify the actual merge commit and post-merge checks. Hold when a gate is unresolved.
 
 ## Who owns what right now
 Update this table when you start or finish a stream of work. A stream is claimed until you remove it.
