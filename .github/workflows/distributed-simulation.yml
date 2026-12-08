@@ -5,6 +5,9 @@ on:
       node-version:
         type: string
         required: true
+      integrated-report:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -69,4 +72,14 @@ jobs:
             qa-report/distributed/assembled/REPORT.md
             qa-report/distributed/assembled/report.json
             qa-report/distributed/assembled/report.html
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.integrated-report && (success() || failure())
+        with:
+          name: integrated-simulation
+          path: |
+            qa-report/distributed/assembled/REPORT.md
+            qa-report/distributed/assembled/report.json
+            qa-report/distributed/assembled/report.html
+          if-no-files-found: error
           retention-days: 7

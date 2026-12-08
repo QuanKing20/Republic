@@ -15,10 +15,11 @@ on:
       - 'tools/soak.js'
       - 'tests/harness.js'
       - '.github/workflows/qa.yml'
+      - '.github/workflows/distributed-simulation.yml'
   workflow_dispatch:
     inputs:
       mode:
-        description: "full = careers + browser checks; long = 160-quarter careers and idle worlds; integrated = simulation-only acceptance; distributed = opt-in simulation benchmark"
+        description: "full = careers + browser checks; long = 160-quarter careers and idle worlds; integrated = sequential simulation fallback; distributed = standalone parallel benchmark"
         type: choice
         options: [full, long, integrated, distributed]
         default: full
@@ -94,9 +95,12 @@ jobs:
             qa-report/screens/*.png
           retention-days: 14
 
-  integrated-simulation:
-    # Keep the same acceptance command; permit an isolated simulation-only manual retry.
-    if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'integrated') || github.event_name == 'push' || (github.event_name == 'pull_request' && (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))
+  integrated-sequential:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'integrated') ||
+      (vars.REPUBLIC_SEQUENTIAL_QA == 'true' &&
+      (github.event_name == 'push' || (github.event_name == 'pull_request' &&
+      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))))
     runs-on: ubuntu-latest
     # Exact candidate previously timed out at 92/109 jobs after 45 minutes.
     timeout-minutes: 75
@@ -121,8 +125,41 @@ jobs:
             qa-report/report.json
             qa-report/report.html
           retention-days: 7
+  integrated-parallel:
+    if: >-
+      vars.REPUBLIC_SEQUENTIAL_QA != 'true' &&
+      (github.event_name == 'push' || (github.event_name == 'pull_request' &&
+      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure')))
+    uses: ./.github/workflows/distributed-simulation.yml
+    with:
+      node-version: '22.23.5'
+      integrated-report: true
+
+  integrated-simulation:
+    # Keep the existing check name and require success from the selected route.
+    if: >-
+      ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.mode == 'integrated') ||
+      github.event_name == 'push' || (github.event_name == 'pull_request' &&
+      (contains(github.event.pull_request.labels.*.name, 'integrated-qa') || github.head_ref == 'chatgpt/next-sprint-infrastructure'))) }}
+    needs: [integrated-parallel, integrated-sequential]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require the selected simulation path to pass
+        env:
+          SEQUENTIAL_SELECTED: ${{ github.event_name == 'workflow_dispatch' || vars.REPUBLIC_SEQUENTIAL_QA == 'true' }}
+          SEQUENTIAL_RESULT: ${{ needs.integrated-sequential.result }}
+          PARALLEL_RESULT: ${{ needs.integrated-parallel.result }}
+        shell: bash
+        run: |
+          if [[ "$SEQUENTIAL_SELECTED" == true ]]; then
+            test "$SEQUENTIAL_RESULT/$PARALLEL_RESULT" = success/skipped
+          else
+            test "$PARALLEL_RESULT/$SEQUENTIAL_RESULT" = success/skipped
+          fi
+
   distributed-benchmark:
-    # Pilot only. Existing acceptance jobs keep their original triggers and checks.
+    # An isolated timing run does not satisfy the integrated acceptance check.
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'distributed'
     concurrency:
       group: distributed-simulation-${{ github.sha }}
