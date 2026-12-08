@@ -5,14 +5,16 @@ const test = require("node:test"), assert = require("node:assert/strict"), { new
 
 const game = () => { const g = newGame("OH", "D", 41); g.run("render=function(){}"); return g; };
 
-test("age doubt is zero up to 72, grows by about 0.12 points a year and is capped at 3", () => {
+test("age doubt is zero up to 72, grows 0.18 points a year to 80, half a point a year after, and is capped at 12", () => {
   const g = game();
   const d = (age) => g.run(`ageDoubt({P:1,age0:${age - Math.floor(0)},id:0})`);
   // the player's age is age0 + quarters/4; the game starts at quarter 0
   assert.equal(d(40), 0);
   assert.equal(d(72), 0);
-  assert.ok(Math.abs(d(82) - 1.2) < 1e-9, `82 → ${d(82)}`);
-  assert.equal(d(120), 3);
+  assert.ok(Math.abs(d(76) - 0.72) < 1e-9, `76 → ${d(76)}`);
+  assert.ok(Math.abs(d(80) - 1.44) < 1e-9, `80 → ${d(80)}`);
+  assert.ok(Math.abs(d(82) - 2.44) < 1e-9, `82 → ${d(82)}`);
+  assert.equal(d(120), 12);
   assert.ok(d(80) < d(90), "older candidates are doubted more");
 });
 
@@ -32,7 +34,7 @@ test("the age term is a public term of the general election and moves the result
   const out = JSON.parse(g.run(`(()=>{
     const C=buildContest("gov",NEXTY()+ (NEXTY()%4?0:0),{npc:1});const D=cand(C,"D"),R=cand(C,"R");
     const age=(m,a)=>{m.yrs=a};
-    D.P=0;R.P=0;
+    D.P=0;R.P=0;C.nom.D=D;C.nom.R=R;/* the nominees are fixed, as after the primaries */
     const one=y=>{D.yrs=y;const T=termsOf(C,{poll:1});const t=T.x.P.find(p=>p[0]=="Age and stamina");return {t:t?t[1]:0,sh:shareOf(C,{poll:1}).sh}};
     const young=one(2),old=one(60);
     return JSON.stringify({young,old,ageD:ageOf(D)});
@@ -114,4 +116,42 @@ test("natural careers are reproducible and reach higher office without any state
   const higher = a.filter(r => r.snaps[64].top >= 2).length;
   assert.ok(higher >= 4, `at least four of six natural careers hold the State Senate or higher within 16 years: ${JSON.stringify(a.map(r => r.snaps[64].first))}`);
   assert.ok(a.some(r => r.snaps[64].top >= 5), "at least one natural career reaches the governorship or the presidency within 16 years");
+});
+
+test("the viability label the player sees is the standing party leaders act on: one missing requirement cannot be averaged away", () => {
+  const g = game();
+  // everything on the presidential checklist is met except the national profile (no higher office held, never a senator or governor)
+  const r = JSON.parse(g.run(`(()=>{standing=()=>({laws:5,ally:20,par:20,fame:60,hi:0,yrs:14});G.me.hi=0;
+    const v=viab("pres"),items=v.items.map(i=>i.fr),avg=items.reduce((a,b)=>a+b,0)/items.length;
+    return JSON.stringify({s:v.s,lbl:v.lbl,avg,min:Math.min(...items),std:stdTerm({k:"pres"})})})()`));
+  assert.ok(r.avg > .8, `five of six lines are fully met, so the plain average is high (${r.avg.toFixed(2)})`);
+  assert.equal(r.min, 0, "the national-profile line is missing");
+  assert.ok(Math.abs(r.s - .5) < 1e-9, `the score is capped at the weakest line plus one half: ${r.s}`);
+  assert.equal(r.lbl, "Underdog", "the label says what the primary will do");
+  assert.ok(Math.abs(r.std - (.5 - .85) * 5) < 1e-9, `the primary term is the label's score: ${r.std}`);
+});
+
+test("age also counts in the party's choice of nominee and is explained like every other primary term", () => {
+  const g = game();
+  const r = JSON.parse(g.run(`(()=>{G.run="gov";const C=buildContest("gov",NEXTY(),{npc:1}),p="D",D=C.hop.D.find(x=>!x.P)||cand(C,"D");
+    D.yrs=2;const young=pScore(C,D,p),ty=pTerms(C,D,p).age;D.yrs=60;const old=pScore(C,D,p),to=pTerms(C,D,p).age;
+    return JSON.stringify({young,old,ty,to,age:ageOf(D),label:!!PTERM.age})})()`));
+  assert.ok(r.age > 80 && r.label);
+  assert.equal(r.ty, 0);
+  assert.ok(r.to < 0 && r.old < r.young, `an old nominee scores lower with party leaders: ${r.young} → ${r.old}`);
+});
+
+// ---------- the outlook on the candidacy screen
+test("the race outlook is pure, follows the player's party and says who holds the seat", () => {
+  const g = newGame("OH", "D", 41); g.run("render=function(){}");
+  const before = g.run("JSON.stringify(G)");
+  const d = JSON.parse(g.run(`JSON.stringify(CDO.filter(k=>avail(k,NEXTY()).ok).map(k=>({k,o:outlookOf(k,NEXTY())})))`));
+  assert.equal(g.run("JSON.stringify(G)"), before, "reading the outlook changes nothing in the saved game");
+  assert.ok(d.length >= 3, "several offices are open to read");
+  for (const x of d) { assert.ok(["Favorable", "Competitive", "Uphill"].includes(x.o.lbl)); assert.ok(x.o.why.length === 3 && x.o.why.every(t => t.length > 8)); }
+  // the same electorate reads the other way for the other party
+  const flip = JSON.parse(g.run(`(()=>{const o1=outlookOf("gov",2030),own1=o1.own;G.me.p=G.me.p=="D"?"R":"D";const o2=outlookOf("gov",2030);return JSON.stringify({own1,own2:o2.own})})()`));
+  assert.ok(Math.abs(flip.own1 + flip.own2) < 1e-9, `the lean toward your party changes sign with the party: ${JSON.stringify(flip)}`);
+  const html = g.run("detailH('ush',NEXTY())");
+  assert.match(html, /Outlook:/, "the detail pane shows the outlook");
 });
