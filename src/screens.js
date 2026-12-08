@@ -263,7 +263,7 @@ function officeHeaderH(former=false){
    <p class="office-head-line">${esc(officeSituation())}</p></div>
  </section>`}
 function officeStoryRow(s){
- const st=sxStatus(s),category=(SXC[s.k]||SXC.gen)[2];
+ const st=sxStatus(s),category=sxCat(s);
  return`<div class="office-row office-story"><div><small class="tag">${esc(category)}</small><b>${esc(s.t||category)}</b><p>${esc((s.log[s.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${s.id};tab='Stories';render()">${esc(st.lbl)}</button></div>`}
 function officeSignatureRow(b){
  let line="";try{line=b.p&&b.p.length?D(b.p[0],h0(),b.lvl=="F"):""}catch(e){}
@@ -299,7 +299,7 @@ function officeDeskH(W){
  const exec=(G.off===1||G.off===2)?officeExecDeskH():"";
  const cab=exec?W.inbox.filter(i=>i.sub==="cab"):[];
  const rows=[],read=[];
- if(W.brk)rows.push(`<div class="office-urgent" style="--k:${sxKc(W.brk)}"><span class="pulse"></span><div><small class="tag">Breaking</small><b>${esc(W.brk.t)}</b><p>${esc((W.brk.log[W.brk.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${W.brk.id};tab='Stories';render()">${esc(sxStatus(W.brk).lbl)}</button></div>`);
+ if(W.brk)rows.push(`<div class="office-urgent" style="--k:${sxKc(W.brk)}"><span class="pulse"></span><div><small class="tag">Breaking</small><b>${esc(sxDisplayTitle(W.brk))}</b><p>${esc((W.brk.log[W.brk.log.length-1]||{}).t||"")}</p></div><button onclick="SXV=${W.brk.id};tab='Stories';render()">${esc(sxStatus(W.brk).lbl)}</button></div>`);
  for(const it of W.inbox)if(!cab.includes(it))rows.push(itemH(it));
  for(const s of W.dec)if(s!==W.brk)rows.push(officeStoryRow(s));
  for(const b of W.sig)rows.push(officeSignatureRow(b));

@@ -42,6 +42,7 @@ Update this table when you start or finish a stream of work. A stream is claimed
 | QA infrastructure, diagnostics, test frameworks, reproducible reports | Claude Code, Session 2 | Ongoing |
 | Community projects, crew, grassroots corrections | ChatGPT (reviewed by Claude Code) | Merged in #28 |
 | Independent QA of interactions | ChatGPT | Ongoing |
+| Design intelligence: content coherence (claims vs state, mislabels, measure scope, repetition) | Freebuff (`freebuff/design-intel-content`) | Ongoing. The visual atlas, the design rubric and the visual-audit calibration belong to `codex/design-intelligence-169` (#169); this lane does not edit them. Inventory and deficiency register: `docs/DESIGN-INTELLIGENCE.md` |
 
 ## Rule for problems found in the other session's area
 Each session uses its own branch and pull requests and never overwrites the other's work. A problem found in the other's area is either fixed only when it is tightly coupled to the current work, or written down as a precise issue (what, where, how to reproduce) in `DEVELOPMENT.md` under "Open issues for Session 1/2" for the owner of that area.

@@ -1,5 +1,41 @@
 # Development log
 
+## Dec 8 content coherence: three PT-005 defects still on staging, and the audit that found them (`freebuff/design-intel-content`, from staging `a520b851`)
+
+The design-intelligence assignment (#169) asks for problems found before the owner finds them. The
+visual audit measures pixels and boxes; nothing measured what a screen *claims*. This adds that
+measurement, and it immediately found the owner's fifth observation still live on staging.
+
+- **The audit.** `tools/qa/content-audit.js` builds six career states through the game's own entry
+  points (citizen, organizer, legislator, governor, president, former official after a real defeat),
+  renders all fifteen workspaces in each (90 screens), and checks the visible text against the state
+  it was rendered from. Rules: career-state claims, out-of-office labels, unscoped recognition
+  figures, placeholders, screens that render almost nothing, and the same sentence twice in one
+  record. `--selftest` holds 8 defect fixtures and 8 controls; `tests/qa-content.test.js` fails if a
+  rule is added without a fixture it can actually fire on.
+- **Found on `a520b851`** (9 findings, 6 high/medium): a first-time candidate's out-of-office file was
+  titled **"Out of office: what now?"** with the chip **"Illustrative setting · Rebuilding"** and the
+  promise that "a comeback is never guaranteed" (PT-005, unchanged by the earlier copy work), and the
+  Press poll line gave **"Name recognition: 9.2%"** with no universe (PT-004).
+- **Corrected** in five copy-only files: the file's title and closing sentence vary for a first-time
+  candidate; `sxCat()` names the player's own out-of-office label "Your base" when they have never
+  held office (other states' files and former officials keep "Rebuilding"); the Press line reads "of
+  voters in Maple Heights". No state shape changed, `SAVE_VER` stays 11, no `rnd()` consumed.
+- **Precision work, recorded rather than hidden.** Measuring honestly first produced 27 findings. Two
+  classes were detector defects and were fixed, not excused: a newspaper article quoting "you hold a
+  seat" is quoted coverage (now an *abstention*, printed with its text and count), and two separate
+  records that each state the same fact (two orders with the same legal basis, a summary paragraph and
+  the history entry it summarises) are data, not a template. Duplication is now judged inside one
+  record; repetition between records is measured and published.
+- **Gates.** Content audit 90/90 screens, 0 findings, 0 page errors; calibration 16/16; full
+  regression **1312/1312** (13 new); visual audit **66/66 views, 0 findings, 0 review** on the
+  corrected tree with its own corrected detector; `tools/audit-m16.js` no errors, defects or overflow.
+  Captures in `QA/screenshots/di-169/`.
+- **Also written down**: `docs/DESIGN-INTELLIGENCE.md` — the capability inventory, a twelve-item
+  deficiency register (no held-out reviewer benchmark, no blind pairwise test, no token-drift
+  measure, no reachable-vs-tested denominator, an unused vision contract, and the extractor's own
+  `<small>` coverage hole), the research basis with verified sources, and the ranked next steps.
+
 ## Dec 8 the 232 contrast review samples: SVG text and a collapsed card (`freebuff/svg-contrast-160`, from #160 head `5e23e13f`)
 
 The alpha candidate's strict desktop audit reached 66/66 views with 0 findings but 232 review items, which the acceptance procedure holds as a promotion block because a person has to dispose of them. They were two detector defects, and measuring honestly showed they were standing over a third:

@@ -37,3 +37,18 @@ For a correction, preserve the original report, apply the change on a separate b
 ## Research
 
 The rubric uses feedback visibility and domain-language guidance from [Nielsen Norman Group](https://www.nngroup.com/articles/usability-heuristics-complex-applications/). Automated browser checks cover a subset of accessibility issues described in [Playwright’s accessibility testing guide](https://playwright.dev/docs/accessibility-testing). The [Design Crit benchmark](https://contralabs.com/research/design-crit) motivates pairing and abstention instead of assuming a general-purpose vision model matches a human designer's preferences.
+
+## Content coherence
+
+Freebuff's content audit checks rendered claims against career state. Run both audits from the candidate checkout.
+
+    node tools/qa/content-audit.js --selftest
+    node tools/qa/content-audit.js --package --revision=<full-commit> --out=qa-report/content-candidate
+
+Eight rules cover career framing, current office claims, recognition scope, placeholder values, low-content screens and duplicate prose within a record. The suite uses six sampled career states and the live workspace registry. Direct office assignment produces controlled authority fixtures. A former career that cannot be reached through the scripted engine transition is a coverage error. Reports retain coverage errors and abstentions. Cross-state overlap and repetition across separate records are measurements.
+
+The authored content calibration includes eight defect fixtures and eight controls. The visual holdout has 40 defect cases and 40 controls. Both are synthetic. The versioned rubric and blind image comparisons support review. The open gaps include broad inline text extraction, longitudinal repetition, token drift across roles, complete reachable-state inventory and owner-labeled preferences.
+
+The combined candidate preserves artwork and save schema 11. Legacy first-career records use corrected copy at display time. Stored story facts, random state and previous records retain their original values.
+
+Keep raw game captures local. Share coverage, counts and exact revision evidence in #63, and coordinate with the existing content, visual and simulation lanes in #65.
