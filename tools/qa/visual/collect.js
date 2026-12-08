@@ -93,8 +93,11 @@ function collect(opts) {
     // that is not a solid colour (a gradient or pattern reference) leaves no single ink to judge: that text goes to review.
     const ink = (v, o) => { const c = rgba(v); if (!c || c[3] < 0.01) return null; const op = parseFloat(o); return [c[0], c[1], c[2], c[3] * (isFinite(op) ? Math.max(0, Math.min(1, op)) : 1)]; };
     const inSvg = !!el.closest("svg");
-    let fg = inSvg ? ink(cs.fill, cs.fillOpacity) || ink(cs.stroke, cs.strokeOpacity) : rgba(cs.color);
-    const svgOpen = inSvg && !fg;
+    const fill = inSvg ? ink(cs.fill, cs.fillOpacity) : null;
+    const stroke = inSvg ? ink(cs.stroke, cs.strokeOpacity) : null;
+    const hasComplexPaint = (value, opacity) => value !== "none" && parseFloat(opacity) !== 0 && !rgba(value);
+    let fg = inSvg ? fill || stroke : rgba(cs.color);
+    const svgOpen = inSvg && (!fg || hasComplexPaint(cs.fill, cs.fillOpacity) || hasComplexPaint(cs.stroke, cs.strokeOpacity));
     if (!fg) { if (!inSvg) continue; fg = [0, 0, 0, 1]; }
     for (let a = el; a && a.nodeType === 1; a = a.parentElement) {
       const s = getComputedStyle(a); alpha *= +s.opacity;
@@ -117,17 +120,16 @@ function collect(opts) {
       if (run) clearRects.push(run);
     }
     const coveredShare = colsAll ? colsCov / colsAll : 0;
-    // an SVG label is drawn at its viewBox scale: a 12.5-unit label in a 975-unit map painted 410 px wide is 5 px of type, and
-    // the large-text rule has to see the size a person reads, not the number in the stylesheet
-    let px = parseFloat(cs.fontSize), scale = 1;
-    if (inSvg) { const svg = el.closest("svg"), vb = svg.viewBox && svg.viewBox.baseVal, sr = svg.getBoundingClientRect(); if (vb && vb.width > 0 && sr && sr.width > 0) { scale = sr.width / vb.width; px *= scale; } }
-    // A halo (opaque stroke painted under the glyphs, paint-order:stroke) is the colour each letter is literally drawn inside.
-    // That, not whatever lies at the corner of the line box (a state border, the sea), is what a person reads the label against.
-    let halo = null;
-    if (inSvg && !svgOpen && /\bstroke\b/.test(cs.paintOrder || "")) {
-      const st = ink(cs.stroke, cs.strokeOpacity);
-      if (st && st[3] >= 0.99 && parseFloat(cs.strokeWidth) * scale >= 1) halo = st.slice(0, 3);
-    }
+    // The element transform includes viewBox fitting and local transforms. Use the painted vertical length for text size.
+    const matrix = inSvg && typeof el.getScreenCTM === "function" ? el.getScreenCTM() : null;
+    const sx = matrix ? Math.hypot(matrix.a, matrix.b) : 1;
+    const sy = matrix ? Math.hypot(matrix.c, matrix.d) : 1;
+    const px = parseFloat(cs.fontSize) * sy;
+    // Only a solid, opaque stroke under a real fill can be used as a halo. Translucent groups still depend on the page below.
+    const firstPaint = inSvg && cs.paintOrder.split(/\s+/).find(part => part === "stroke" || part === "fill");
+    const strokeScale = cs.vectorEffect === "non-scaling-stroke" ? 1 : Math.min(sx, sy);
+    const halo = matrix && !svgOpen && fill && stroke && alpha === 1 && stroke[3] === 1
+      && firstPaint === "stroke" && parseFloat(cs.strokeWidth) * strokeScale >= 1 ? stroke.slice(0, 3) : null;
     const disabled = !!(el.disabled || el.closest("[disabled],[aria-disabled=true]"));
     out.texts.push({ sel: cssPath(el), text: own.slice(0, 60), rects: on.map(r => ({ x: Math.round(r.x * 10) / 10, y: Math.round(r.y * 10) / 10, w: Math.round(r.w * 10) / 10, h: Math.round(r.h * 10) / 10 })), color: fg.slice(0, 3), alpha: Math.max(0, Math.min(1, fg[3] * alpha)), size: px, bold: +cs.fontWeight >= 700, disabled, core: !!el.closest("main,#app,.view") && !el.closest("nav,header,footer,.rail,.top"), svg: svgOpen, halo, effects, bgImage: bgImg, nearBar: nearBar(on), covered, coveredShare: Math.round(coveredShare * 100) / 100, clearRects: coveredShare > 0 ? clearRects.filter(c => c.w >= 6).map(c => ({ x: Math.round(c.x * 10) / 10, y: Math.round(c.y * 10) / 10, w: Math.round(c.w * 10) / 10, h: Math.round(c.h * 10) / 10 })) : null });
   }

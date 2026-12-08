@@ -122,6 +122,31 @@ async function closedCalibration(browser) {
   const has = id => facts.texts.some(t => t.sel === "#" + id);
   return { collapsedCardSummaryNotCollected: !has("inner-history"), openCardSummaryStillCollected: has("shown-history") };
 }
+async function svgPaintCalibration(browser) {
+  const page = await browser.newPage({ viewport: { width: 680, height: 330 } });
+  await page.setContent(`<svg width="640" height="300" viewBox="0 0 320 300">
+    <defs><linearGradient id="ink"><stop stop-color="#555"/><stop offset="1" stop-color="#ccc"/></linearGradient></defs>
+    <g style="font:24px Arial;fill:black;stroke:white;stroke-width:3;paint-order:stroke">
+      <text id="opaque" x="10" y="30">Opaque halo</text>
+      <text id="foreground" x="10" y="70" style="paint-order:fill stroke">Foreground stroke</text>
+      <text id="gradient" x="10" y="110" style="fill:url(#ink)">Gradient ink</text>
+      <g opacity=".5"><text id="translucent" x="10" y="150">Translucent group</text></g>
+      <text id="stroke-only" x="10" y="190" style="fill:none">Stroke only</text>
+      <text id="scaled" x="10" y="460" transform="scale(.5)" style="stroke:none">Small transformed label</text>
+    </g>
+  </svg>`);
+  const { texts } = await page.evaluate(COL.collect);
+  await page.close();
+  const fact = id => texts.find(t => t.sel === "#" + id);
+  return {
+    solidOpaqueHaloMeasuredAtPaintedSize: Array.isArray(fact("opaque")?.halo) && fact("opaque").size === 24,
+    foregroundStrokeIsNotHalo: fact("foreground")?.halo === null,
+    gradientFillRemainsForReview: fact("gradient")?.svg === true && fact("gradient").halo === null,
+    translucentStrokeIsNotOpaqueHalo: fact("translucent")?.alpha === 0.5 && fact("translucent").halo === null,
+    strokeOnlyCannotBeItsOwnHalo: fact("stroke-only")?.halo === null && fact("stroke-only").color[0] === 255,
+    localTransformDeterminesTextSize: fact("scaled")?.size === 12,
+  };
+}
 async function calibrate() {
   const dir = path.join(ROOT, "tools/qa/visual/fixtures"), L = JSON.parse(fs.readFileSync(path.join(dir, "labels.json"), "utf8"));
   const b = await launch(), preds = [], docs = {}; const all = [];
@@ -135,11 +160,11 @@ async function calibrate() {
     docs[name] = { findings: fs_, review: v.review }; all.push(...fs_);
     await page.close();
   }
-  const scrollChecks = await scrollCalibration(b), closedChecks = await closedCalibration(b);
+  const scrollChecks = await scrollCalibration(b), closedChecks = await closedCalibration(b), svgChecks = await svgPaintCalibration(b);
   await b.close();
   const sc = VIS.score(L.labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"], cleanFixtures: L.clean });
-  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && Object.values(scrollChecks).every(Boolean) && Object.values(closedChecks).every(Boolean);
-  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, closedChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
+  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && Object.values(scrollChecks).every(Boolean) && Object.values(closedChecks).every(Boolean) && Object.values(svgChecks).every(Boolean);
+  const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, closedChecks, svgChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "calibration.json"), JSON.stringify(res, null, 1) + "\n");
   if (arg("json")) console.log(JSON.stringify(res, null, 1)); else {
     console.log(`calibration on ${L.labels.length} labelled defects and ${L.clean.length} clean fixture(s)`);
@@ -147,7 +172,7 @@ async function calibrate() {
     for (const r of res.perCheck) console.log(`  ${r.check.padEnd(22)} labelled ${r.labelled}  found ${r.found}${r.missed.length ? "  MISSED " + r.missed.join(",") : ""}`);
     if (sc.falsePositiveList.length) console.log("  false positives: " + sc.falsePositiveList.join("; "));
     for (const [check, ok] of Object.entries(scrollChecks)) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
-    for (const [check, ok] of Object.entries(closedChecks)) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
+    for (const [check, ok] of Object.entries({...closedChecks, ...svgChecks})) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
     console.log(pass ? "PASS" : "FAIL");
   }
   process.exit(pass ? 0 : 1);
