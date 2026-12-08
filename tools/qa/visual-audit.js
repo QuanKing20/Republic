@@ -330,6 +330,21 @@ async function recheck() {
   const rows = old.findings.map(f => ({ id: f.id, check: f.check, selector: f.selector, holds: !still.has(f.id) })); console.log(JSON.stringify({ revisionBefore: old.revision, revisionNow: head(), root: GAME, fixed: rows.filter(r => r.holds).length, stillOpen: rows.filter(r => !r.holds).length, rows: rows.slice(0, 50) }, null, 1)); void prev;
 }
 (async () => {
-  if (arg("calibrate")) await calibrate(); else if (arg("recheck")) await recheck(); else if (arg("pack")) pack(); else if (arg("validate-answer")) validateAnswer(); else if (arg("game")) await game();
+  if (arg("design-holdout")) {
+    if (!arg("out")) throw Error("Supply --out for held-out evidence");
+    const b = await launch();
+    try {
+      const result = await require("./visual/design-calibration").calibrate(b, auditView, OUT, head());
+      console.log(JSON.stringify({ total: result.total, abstentions: result.abstentions, targetsMet: result.targetsMet }));
+      process.exitCode = result.targetsMet ? 0 : 1;
+    } finally { await b.close(); }
+  } else if (arg("design-review")) {
+    const dir = path.resolve(arg("design-review"));
+    const result = await require("./visual/design-review").review({ dir, model: arg("model") || "qwen3-vl:4b-instruct",
+      screens: (arg("scenarios") || "").split(",").filter(Boolean), root: ROOT, output: path.join(dir, "design-review.json") });
+    console.log(JSON.stringify({ revision: result.revision, expected: result.expected,
+      reviewed: result.rows.filter(row => row.status !== "unreviewed").length, candidates: result.triage.length }));
+    process.exitCode = result.rows.some(row => row.status === "unreviewed") ? 1 : 0;
+  } else if (arg("calibrate")) await calibrate(); else if (arg("recheck")) await recheck(); else if (arg("pack")) pack(); else if (arg("validate-answer")) validateAnswer(); else if (arg("game")) await game();
   else { console.log("usage: node tools/qa/visual-audit.js --calibrate | --game [--scenarios=a,b] | --recheck=file | --pack=file | --validate-answer=pack,answer   (see docs/VISUAL-QA.md)"); process.exit(2); }
 })().catch(e => { console.error(e && e.stack || e); process.exit(1); });
