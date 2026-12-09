@@ -41,6 +41,7 @@ test("every instrument reads the state's own count", () => {
 // The signature desk is the workspace's main decision: it has to say what the law would do, not only that a
 // bill is waiting. These read the bill's own provision objects and the real desk facts.
 const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 test("each bill awaiting signature states its own provisions, not the other bill's", () => {
   const g = pres(77);
   const mk = (title, p) => g.run(`(function(){const m=who(members('USH').find(x=>!x.P).id);const b=mkB(${JSON.stringify(title)},[${JSON.stringify(p)}],{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'USH',false);b.st='exec';b.fin=b.p;b.ver.USH=b.p;return b.id})()`);
@@ -48,10 +49,10 @@ test("each bill awaiting signature states its own provisions, not the other bill
   const da = g.run(`D(G.bills.find(x=>x.id==${a}).p[0],h0(),true)`), db = g.run(`D(G.bills.find(x=>x.id==${b}).p[0],h0(),true)`);
   assert.ok(da && db && da !== db, "two different provisions read differently: " + da + " / " + db);
   const h = g.run("vX()");
-  assert.match(h, new RegExp('<p class="sig-provisions">' + rx(da) + '.</p>'), "the first bill's own provision is in its signature block");
-  assert.match(h, new RegExp('<p class="sig-provisions">' + rx(db) + '.</p>'), "the second bill's own provision too");
-  assert.equal((h.match(new RegExp(rx(da), "g")) || []).length, 1, "it is stated once, not copied onto the other row");
-  assert.equal((h.match(new RegExp(rx(db), "g")) || []).length, 1, "and so is the second");
+  assert.match(h, new RegExp('<p class="sig-provisions">' + rx(cap(da)) + '.</p>'), "the first bill's own provision is in its signature block");
+  assert.match(h, new RegExp('<p class="sig-provisions">' + rx(cap(db)) + '.</p>'), "the second bill's own provision too");
+  assert.equal((h.match(new RegExp(rx(cap(da)), "g")) || []).length, 1, "it is stated once, not copied onto the other row");
+  assert.equal((h.match(new RegExp(rx(cap(db)), "g")) || []).length, 1, "and so is the second");
   assert.match(h, new RegExp('data-bill="' + a + '"[\\s\\S]*?setAct\\(' + "'x" + a + "',1\\)"), "the real sign handler stays beside the text");
 });
 

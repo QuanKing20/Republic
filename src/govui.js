@@ -85,7 +85,7 @@ function execQuietH(l){const acting=ags(l).filter(a=>!headOf(a)).length,orders=G
 // reached the desk and what the choice costs, then the real sign and veto handlers. The title, its provisions
 // and the controls are one block; the record and consequences sit beside them on a wide screen. The long bill
 // card belongs on the chamber page. Pure: reads the bill's own state, creates nothing.
-function sigRowH(b){const f=b.lvl==="F",prov=(b.p||[]).map(p=>D(p,h0(),f)).join("; "),desk=deskH(b);
+function sigRowH(b){const f=b.lvl==="F",raw=(b.p||[]).map(p=>D(p,h0(),f)).join("; "),prov=raw?raw.charAt(0).toUpperCase()+raw.slice(1):"",desk=deskH(b);
  return `<div class="sig-row" data-bill="${b.id}"><div class="sig-main"><div class="sig-title"><b>${esc(b.t)}</b> <small class="m">${f?"Federal":"State"}</small></div>${prov?`<p class="sig-provisions">${esc(prov)}.</p>`:""}<div class="sig-actions"><button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button></div></div>${desk?`<div class="sig-side">${desk}</div>`:""}</div>`}
 // The Executive workspace is a desk, not a dashboard: a masthead plate, five engraved instruments, the
 // decisions in a ruled ledger, the cabinet as a portrait wall, and the legal and financial documents below.
