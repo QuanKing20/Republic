@@ -1,5 +1,12 @@
 # Development log
 
+## Dec 9 a governor promoted to higher office leaves the state house (`claude/sim169-succession`, from staging `a520b851`; issue #169)
+
+A governor who won the Presidency stayed listed as the governor of their state until that state's next election date: on `a520b851`, 14 of 14 seeds showed a sitting President who was also another state's governor, for up to 8 quarters in a row. `govTick` now hands the seat to a same-party successor within a quarter; the successor keeps the scheduled election quarter and term counter (succession, not election), and the promoted person keeps the higher office.
+
+- **Research.** `docs/research/governor-succession.md` (NGA / Book of the States succession rules, **to verify**).
+- **Evidence.** `tests/sim169-succession.test.js` (2 tests; fail on `a520b851`, pass here). Found by the full-suite trial of all four sim169 branches, where `BL-008` hit the same defect.
+- **Known simplifications.** Successor is a generated person, not a modelled lieutenant governor; one quarter of lag.
 ## Dec 9 age coherence: people age with the calendar, die, and leave posts (`claude/sim169-ages`, from staging `a520b851`; issue #169 finding 6)
 
 Ages used to be a tenure proxy (34 + 1.6 x years in office + a fixed offset): office-holders aged 1.6 years per calendar year, people out of office never aged, and only sitting legislators could die, so agency heads and party leaders were immortal (one agency head held a post for 98 years).
