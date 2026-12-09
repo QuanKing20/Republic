@@ -151,7 +151,8 @@ async function measure(page) {
     const bigHeads = [...view.querySelectorAll("h1,h2,h3")].filter(e => visible(e) && inView(e) && parseFloat(getComputedStyle(e).fontSize) >= 26);
     const loud = new Set(bigHeads.map(e => e.closest(".c,section,article") || e));
 
-    const cardSizes = cards.map(c => ({ tag: c.tagName, w: c.getBoundingClientRect().width, h: c.getBoundingClientRect().height }));
+    const cardSizes = cards.map(c => ({ tag: c.tagName, className: typeof c.className === "string" ? c.className : "",
+      w: c.getBoundingClientRect().width, h: c.getBoundingClientRect().height }));
     const longParas = [...view.querySelectorAll("p")].filter(p => visible(p) && text(p).length >= 180).length;
     const portraits = [...view.querySelectorAll("img")].filter(e => visible(e) && e.getBoundingClientRect().width >= 24).length;
     const kinds = new Set();
@@ -228,7 +229,7 @@ async function measure(page) {
   delete e.cardSizes;
   e.typeScale = typeScale(e.typeSizes, e.bodySize);
   const decisions = auditDecisions({ applicable: e.applicability.actions, expected: e.decisionModel.rows,
-    buttons: e.actionButtons, text: e.viewText, scopes: e.actionScopes });
+    buttons: e.actionButtons, text: e.viewText, scopes: e.actionScopes, requireScopes: true });
   e.applicability.actions = decisions.applicable;
   e.actions = decisions.rows;
   e.expectedActions = decisions.expected;

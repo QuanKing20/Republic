@@ -49,8 +49,9 @@ result is an owner preference. The old `acceptance` object now reports functiona
 - `heldout-office.js` - the held-out Office capture and blind findings.
 - `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
 - `tests/art-critic.test.js` - rubric, gate statuses, acceptance/screening split, measured type scale, decision truth,
-  abstention and reversal logic (32 tests). `tests/decision-audit.test.js` adds 11 omitted/stale/label/context/reach
-  tests; `tests/layout-audit.test.js` adds 5 editorial/dashboard tests. The separate
+  abstention and reversal logic (32 tests). `tests/decision-audit.test.js` adds 13 omitted/stale/label/context/reach
+  and scope-required tests; `tests/layout-audit.test.js` adds 7 editorial/dashboard and repeated-article-grid tests.
+  The separate
   `tests/art-director-criteria.test.js` has 8 tests, including the repaired 11-step typography regression fixture
   from PR #186; run it in a full checkout because the sparse Art Critic worktree omits `tools/qa/visual/png.js`.
 
@@ -170,7 +171,7 @@ Lane 1 published L at `19174101`. I captured the real game at 1440x900 and 1920x
 
 All three expected decisions and six options carry exact model labels, body and reasons. The 20 visible controls in
 state A (16 in B) are reachable with 0 obscured. Focusing an option and pressing Enter resolved one decision. All
-three queue links point at real memos and the first jump lands at 114px. The workspace scrolls to its true maximum;
+three queue links point at real memos and the first jump lands at 113px. The workspace scrolls to its true maximum;
 at maximum scroll the fixed footer is at 829px and no option sits below it. A budget adjust step changes the request.
 The measured body is 14px and the heading 40px; the raw sample has **7 visual type steps**, not the producer's 3, which
 is still inside the frozen 3-9 limit. The dark board measures 0.005 luminance and the three paper memos 0.798, with
@@ -205,7 +206,10 @@ incorporated.
   its 36px heading and four type steps.
 - **Reach false pass:** an ancestor hit no longer counts. The true centre is used, and `summary` is inventoried.
 - **Decision text false pass:** the audit now checks the full title, body and why inside the decision row, not a
-  60-character prefix against the whole page.
+  60-character prefix against the whole page. The capture now passes `requireScopes: true`, so a missing scope cannot
+  fall back to the whole page. Any non-empty title, body or why is required; short strings no longer bypass the check.
+- **Article-grid blind spot:** an editorial `<article>` tag is still excluded, but a repeated article card class on a
+  non-narrative page counts as a dashboard grid. A narrative page with repeated story classes stays editorial.
 - **Separation:** functional eligibility and aesthetic preference are separate results; see above.
 
 Full receipt, including negative controls and genuine visual criticism of News, Courts and K:

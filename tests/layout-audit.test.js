@@ -37,3 +37,19 @@ test("a section or article is not counted as a dashboard card", () => {
   const f = genericFingerprint({ cards: [{ tag: "SECTION", w: 400, h: 200 }, { tag: "ARTICLE", w: 400, h: 200 }] });
   assert.equal(f.gridCards, 0);
 });
+
+test("a repeated article card class on a non-narrative page is still a dashboard grid", () => {
+  const cards = Array.from({ length: 9 }, () => ({ tag: "ARTICLE", className: "card", w: 300, h: 160 }));
+  const f = genericFingerprint({ cards, semanticKinds: 1, articleCount: 9, headingCount: 1 });
+  assert.equal(f.gridCards, 9);
+  assert.equal(f.gridScore, 1);
+  assert.equal(f.narrative, false);
+  assert.equal(f.genericScore, 1);
+});
+
+test("a repeated article class on a narrative page stays editorial", () => {
+  const cards = Array.from({ length: 8 }, () => ({ tag: "ARTICLE", className: "story", w: 397, h: 125 }));
+  const f = genericFingerprint({ cards, semanticKinds: 2, articleCount: 8, headingCount: 3 });
+  assert.equal(f.gridCards, 0);
+  assert.equal(f.genericScore, 0);
+});

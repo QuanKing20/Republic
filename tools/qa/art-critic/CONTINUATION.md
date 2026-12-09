@@ -35,17 +35,20 @@ Compact state for the next session. Read this before opening a new branch.
 8. **Held-out/comparison captures.** Office 1440/1920: **accept**, 7 decisions, 32 controls, 0 obscured, all scoped
    text passes. K 1440/1920/state B: **accept**, 17/17/16 controls, 0 obscured, all scoped text passes.
 9. **Tests.** `node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js` ->
-   **48/48 pass**. `tests/art-director-criteria.test.js` -> **8/8** in a full checkout after PR #186; its exact-head CI
+   **52/52 pass**. `tests/art-director-criteria.test.js` -> **8/8** in a full checkout after PR #186; its exact-head CI
    passed (Regression shards 1-4, quick, inventory, test). The sparse Art Critic worktree omits
    `tools/qa/visual/png.js`, so that test is run in the full checkout.
 10. **Direction L independently captured and reviewed.** L `19174101`: 3/3 cases **accept**, 20/20/16 controls,
-    0 obscured; 6/6 handlers valid; Enter resolves one decision; first queue jump lands at 114px; maximum scroll
+    0 obscured; 6/6 handlers valid; Enter resolves one decision; first queue jump lands at 113px; maximum scroll
     reached; budget step changes the request. The raw type sample has 7 visual steps (producer claimed 3; still
     within the frozen 3-9 limit). Material/hierarchy judgment and the 1440 rail caveats are in
     `evidence/L-REVIEW-DEC9.md`.
 11. **Decision scope bug exposed by L and fixed.** L puts the title in the memo header and the reason in a margin
     aside. The capture's OR test stopped at the body column and falsely hid both. The scope now walks up until it
-    contains every non-empty title, body and reason. This is a capture correction, not a threshold change.
+    contains every non-empty title, body and reason. `requireScopes: true` prevents a missing scope from falling back
+    to the page, and short fields no longer bypass the check. This is a capture correction, not a threshold change.
+12. **Article-grid blind spot tested.** A repeated article card class on a non-narrative page now counts as a grid;
+    a narrative page with repeated story classes remains editorial. Negative tests added; no thresholds moved.
 
 ## Visual criticism
 
@@ -74,12 +77,12 @@ preference from this review and do not merge the prototype.
 
 ## Verification
 
-- `node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js` -> 48/48.
+- `node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js` -> 52/52.
 - `node tools/qa/art-critic/dom-evidence.js` -> 26 cases, 0 errors; `calibrate.js` -> 0/10, 6/6, 10/10.
 - `node tools/qa/art-critic/heldout-office.js` -> 2 cases, 0 errors, both accept, 32 controls.
 - `node tools/qa/art-critic/candidate-k-evidence.js --game=<K worktree> --publish` -> 3 cases, 0 errors, all accept.
 - `node tools/qa/art-critic/candidate-l-evidence.js --game=<L worktree> --publish` -> 3 cases, 0 errors, all accept;
-  6/6 handlers, Enter resolves, first jump 114px, maximum scroll reached, 0 obscured.
+  6/6 handlers, Enter resolves, first jump 113px, maximum scroll reached, 0 obscured.
 - `node --test tests/art-director-criteria.test.js` in a full checkout -> 8/8; PR #186 exact-head CI passed.
 - `node tools/qa/art-critic/validity-controls.js` -> clean News accept; News + generic grid reject.
 - Evidence: `evidence/validity-dec9.md`, `evidence/validity-controls.json`, `evidence/benchmark.*`,

@@ -33,7 +33,7 @@ Captured from head `19174101fe83857dac30255a86d7ffe95a994fb4` with the critic's 
 
 - Queue before: 3; all option handlers valid: true
 - Keyboard focus: xp-L-opt; decisions after Enter: 2
-- Queue jump top: 114; maximum scroll reached: true; controls below bar: 0
+- Queue jump top: 113; maximum scroll reached: true; controls below bar: 0
 - Budget request changed: true
 
 ## Evidence

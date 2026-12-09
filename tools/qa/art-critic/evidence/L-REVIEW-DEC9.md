@@ -28,7 +28,7 @@ abstentions into passes.
 
 - Six option handlers are exactly `inboxAct(id,'...')`; every label matches the model.
 - Focusing the first option and pressing **Enter** resolved one decision: 3 -> 2, no page error.
-- All three queue links point at existing memos; the first jump put its memo at **114px** from the top.
+- All three queue links point at existing memos; the first jump put its memo at **113px** from the top.
 - The main column scrolls to its true maximum. At maximum scroll the fixed footer is at 829px and no option button is
   below it. The critic's reach pass independently found 0 obscured controls at each viewport and state.
 - One budget adjust step changed the request (`edu: 0 -> -1`). The controls are wired, not decorative.

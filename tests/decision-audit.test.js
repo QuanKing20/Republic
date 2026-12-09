@@ -75,6 +75,24 @@ test("a hidden title also fails the scoped row", () => {
   assert.equal(a.ok, false);
 });
 
+test("a missing scope cannot silently fall back to the whole page", () => {
+  const a = auditDecisions({ applicable: true, expected, buttons, text, requireScopes: true });
+  assert.equal(a.rows[0].scopeMissing, true);
+  assert.equal(a.rows[0].scopeChars, 0);
+  assert.equal(a.ok, false);
+});
+
+test("short title, body and why are still required", () => {
+  const short = [{ id: 7, title: "Budget", body: "Short.", why: "Brief.", opts: [{ id: "a", l: "Approve" }] }];
+  const a = auditDecisions({ applicable: true, expected: short,
+    buttons: [{ id: 7, opt: "a", label: "Approve" }],
+    scopes: { 7: "Budget Approve" }, requireScopes: true });
+  assert.equal(a.rows[0].titleHidden, false);
+  assert.equal(a.rows[0].bodyHidden, true);
+  assert.equal(a.rows[0].whyHidden, true);
+  assert.equal(a.ok, false);
+});
+
 test("a rendered row that is not in the model is stale", () => {
   const a = auditDecisions({ applicable: true, expected, buttons: [...buttons, { id: 99, opt: "a", label: "Other" }], text });
   assert.equal(a.staleRows.length, 1);
