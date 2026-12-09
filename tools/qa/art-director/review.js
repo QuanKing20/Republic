@@ -155,7 +155,8 @@ function pairDecision(model, fa, fb, seed = 7) {
 function pairReview(fileA, fileB, opts = {}) {
   const fa = features(fs.readFileSync(fileA)), fb = features(fs.readFileSync(fileB));
   const model = readJson(path.join(STORE, "model.json"), null);
-  return pairDecision(model ? (model.model || model) : null, fa.vector, fb.vector, opts.seed ?? 7);
+  const reading = pairDecision(model ? (model.model || model) : null, fa.vector, fb.vector, opts.seed ?? 7);
+  return model ? { ...reading, verdict: "descriptive-only" } : reading;
 }
 
 function main() {

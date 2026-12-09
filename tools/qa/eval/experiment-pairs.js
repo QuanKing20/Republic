@@ -6,13 +6,15 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const { chromium } = require("playwright");
 const S = require("./stats"), D = require("./detector"), M = require("./mutate"), ST = require("./states"), J = require("./judges"), DS = require("./dataset");
 
 const QUESTION = "Which screenshot has fewer visual defects (text that is unreadable, cut off, overlapped, repeated, or a heading with nothing under it)? Both may be fine: answer same if neither has more defects. Different layouts are not defects.";
 const revisionOf = root => execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-const sealRows = (items, revision, detectorSha256) => items.map(i => ({
-  id: i.id, contentSha256: DS.sha256(DS.canonical([i.a.sha256, i.b.sha256, i.question, revision, detectorSha256])),
+const sealRows = ({ items, revision, detectorSha256, quality, counts }) => items.map(i => ({
+  id: i.id, contentSha256: DS.sha256(DS.canonical([
+    i.id, i.question, revision, detectorSha256,
+    ...[i.a, i.b].map(side => [side.sha256, quality[side.sha256], counts[side.sha256]]),
+  ])),
   label: i.truth + ":" + i.kind,
 }));
 
@@ -20,7 +22,7 @@ function loadPairs(dir, revision) {
   const data = JSON.parse(fs.readFileSync(path.join(dir, "items.json"), "utf8"));
   if (data.schema !== "republic.eval.pairs/2" || data.revision !== revision || !Array.isArray(data.items) || !data.items.length)
     throw Error("Build a fresh pair set on this revision");
-  const problems = DS.verifySeal(data.manifest, sealRows(data.items, revision, data.detectorSha256));
+  const problems = DS.verifySeal(data.manifest, sealRows(data));
   if (problems.length || data.manifest.split !== "heldout") throw Error("Pair manifest rejected: " + problems.join("; "));
   const root = fs.realpathSync(dir);
   const verified = new Map();
@@ -40,6 +42,7 @@ const AMBIGUOUS = { borderlineContrast: { spec: "ink ratio about 4.4:1, a hair u
   e.style.setProperty("color", "rgb(" + fg.join(",") + ")", "important"); E.mark(e); const r = E.ratio(E.parse(getComputedStyle(e).color), bg); return { valid: r > 4.0 && r < 4.7, why: "ratio " + r.toFixed(2), rect: E.R(e) }; } } };
 
 async function build({ root, out, states = ["wa-r-517", "ga-d-733", "tx-r-2101"], tabs = ["Office", "Stories", "Economy", "News"], defects = ["contrast", "clip", "duplicateHeading", "emptySection", "occlude", "smallTarget"], legit = ["ink", "spacing", "typeScale", "tint"], salt = "pairs-v1" }) {
+  const { chromium } = require("playwright");
   const revision = revisionOf(root);
   fs.mkdirSync(path.join(out, "png"), { recursive: true });
   const det = D.load(root), browser = await chromium.launch({ args: ["--allow-file-access-from-files", "--force-color-profile=srgb", "--font-render-hinting=none"] });
@@ -91,8 +94,9 @@ async function build({ root, out, states = ["wa-r-517", "ga-d-733", "tx-r-2101"]
     }
   } finally { await browser.close(); }
   if (revisionOf(root) !== revision || !items.length) throw Error("Pair build needs a stable revision and at least one usable screen");
-  const sealed = DS.seal(sealRows(items, revision, det.sha256), { split: "heldout", generator: "tools/qa/eval/experiment-pairs.js", generatorSha256: DS.sha256(fs.readFileSync(__filename, "utf8")) });
-  fs.writeFileSync(path.join(out, "items.json"), JSON.stringify({ schema: "republic.eval.pairs/2", revision, manifest: sealed, detectorSha256: det.sha256, quality, counts, notes, items }, null, 1) + "\n", { flag: "wx" });
+  const data = { schema: "republic.eval.pairs/2", revision, detectorSha256: det.sha256, quality, counts, notes, items };
+  data.manifest = DS.seal(sealRows(data), { split: "heldout", generator: "tools/qa/eval/experiment-pairs.js", generatorSha256: DS.sha256(fs.readFileSync(__filename, "utf8")) });
+  fs.writeFileSync(path.join(out, "items.json"), JSON.stringify(data, null, 1) + "\n", { flag: "wx" });
   return { items: items.length, byKind: Object.fromEntries(["defect", "identical", "legit", "known-good", "ambiguous"].map(k => [k, items.filter(i => i.kind === k).length])), notes };
 }
 

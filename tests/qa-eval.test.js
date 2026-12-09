@@ -13,6 +13,7 @@ const SV = require("../tools/qa/eval/selfvalidate");
 const DS = require("../tools/qa/eval/dataset");
 const G = require("../tools/qa/eval/evidence-gate");
 const F = require("../tools/qa/eval/evidence-fixture");
+const { sealRows, loadPairs } = require("../tools/qa/eval/experiment-pairs");
 const { interval } = require("../tools/qa/visual/design-calibration");
 const tmp = name => fs.mkdtempSync(path.join(os.tmpdir(), "republic-eval-" + name + "-"));
 
@@ -285,4 +286,31 @@ test("LIMIT (documented): a same-size replacement screenshot with a rewritten ha
   const dir = fresh(), f = path.join(dir, "screens/alpha-w1440.png"), b = F.png(1440, 900, 120); fs.writeFileSync(f, b);
   const d = F.read(dir); d.scenarios[0].evidence.screenshotSha256 = G.sha256(b); F.write(dir, d);
   assert.equal(ok(dir).ok, true, "needs an externally anchored report hash (e.g. recorded in CI before the artifact is uploaded); see docs/research/design-intelligence-evaluation.md");
+});
+
+test("local pair intake rejects stale revisions, swapped cases, altered scoring and changed image bytes", () => {
+  const dir = tmp("sealed-pairs");
+  fs.mkdirSync(path.join(dir, "png"));
+  const images = [1, 2, 3].map(n => {
+    const png = F.png(60, 60, n), sha256 = DS.sha256(png), file = "png/" + sha256.slice(0, 16) + ".png";
+    fs.writeFileSync(path.join(dir, file), png);
+    return { file, sha256 };
+  });
+  const [a, b, c] = images;
+  const data = { schema: "republic.eval.pairs/2", revision: REV, detectorSha256: "c".repeat(64),
+    quality: { [a.sha256]: 1 }, counts: { [b.sha256]: 1 },
+    items: [{ id: "one", a, b, truth: "a", kind: "defect", question: "Which?" },
+      { id: "two", a, b: c, truth: "b", kind: "defect", question: "Which?" }] };
+  data.manifest = DS.seal(sealRows(data), { split: "heldout", generator: "test", generatorSha256: "a".repeat(64) });
+  const write = body => fs.writeFileSync(path.join(dir, "items.json"), JSON.stringify(body));
+  write(data);
+  assert.equal(loadPairs(dir, REV).items.length, 2);
+  assert.throws(() => loadPairs(dir, "f".repeat(40)), /fresh pair set/);
+  write({ ...data, items: [{ ...data.items[0], b: c }, { ...data.items[1], b }] });
+  assert.throws(() => loadPairs(dir, REV), /Pair manifest rejected/);
+  write({ ...data, counts: { [b.sha256]: 0 } });
+  assert.throws(() => loadPairs(dir, REV), /Pair manifest rejected/);
+  write(data);
+  fs.writeFileSync(path.join(dir, b.file), F.png(60, 60, 8));
+  assert.throws(() => loadPairs(dir, REV), /hash mismatch/);
 });
