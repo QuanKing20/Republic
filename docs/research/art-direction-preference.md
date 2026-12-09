@@ -87,6 +87,23 @@ a preference.
 - Colour identity is measured as distance to declared brand tokens, not as a rule that forbids other colours.
 - The comparison harness renders isolated CSS overlays; it never edits a stylesheet, an asset or the game.
 
+## Collecting the owner's verdicts (the studio)
+
+- The bottleneck is the owner's attention, not the model. `studio.js --build` publishes one offline page with every open comparison; answers use two keys and one click; a single **Save my verdicts** file is imported with `review.js --import`. Nothing needs a terminal command per comparison.
+- The page is blind by construction and by test: variant names, measured values and which side is the shipped build are absent from the published HTML, and the A/B side is drawn from a seeded generator — seeded so a session can be replayed, warmed up so the draw is actually random. The first version was not: xorshift32 returns ~0 on its first draw for small seeds, which silently pinned one candidate to the left every time.
+- `importVerdicts` re-reads every image and compares its sha256. A file that changed after the comparison is an error and the whole decision is dropped; so is a missing file. A preference is never attributed to an image the owner did not see, and ties/rejections are counted rather than discarded.
+
+## The whole catalog, not a sample
+
+- 532 assets (500 portraits, 18 work-in-progress, 14 scenes). Chromium normalises each WebP to a 320 px PNG; the reviewer's own `features()` then measures all 532 with one code path.
+- Reported per kind: centroid, distance mean/sd/max, the furthest assets, and pairs closer than `0.004` on every component. A distance is a measurement; the report says nothing about whether a picture is good.
+- Measured inconsistencies: 5 portraits at 575–598 × 719–748 against 495 at 640 × 800, and 4 scenes at 830 × 464/465 against 10 at 1024 × 576 — the former will be visibly softer wherever a portrait is drawn large, the latter is a 0.6% aspect mismatch against the rest of the set.
+- `--manifest` writes the digest manifest a later run compares against (532 compared, 0 changed, 0 removed, 0 added), which is how a design pass proves it did not touch approved artwork.
+
+## DINOv2: licensed, adopted by the repository, not benchmarked here
+
+`tools/qa/style-neural-gate.py` already screens scene art against a pinned reference set with DINOv2-small on CPU (Apache-2.0, ~90 MB weights, ~1–2 GB RAM). Its own report states its limits: a general visual encoder is not an aesthetic expert, and four environments is a narrow benchmark. This lane adds no DINOv2 number, because **this machine has no torch, no timm and no GPU**, so any figure would be invented. The Art Director's 18 measurements stay the frozen feature side until an encoder can be run and compared on the same held-out pairs; `catalog.js` is the harness that comparison needs, because it already produces one normalised, digest-addressed corpus for every asset.
+
 ## Sources
 
 - UIClip — https://uimodeling.github.io/uiclip/ ; paper https://dl.acm.org/doi/10.1145/3654777.3676408

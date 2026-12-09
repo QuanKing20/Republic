@@ -1,0 +1,285 @@
+"use strict";
+// The owner's comparison studio: one HTML file, no per-comparison commands.
+//
+// The Art Director only learns from verified human verdicts, and the expensive resource is the owner's
+// attention. Asking for a terminal command per pair wastes it. `--build` writes a single self-contained
+// page (the rendered candidates are copied next to it) that walks the owner through every open comparison
+// with two keys and a click, then emits one `verdicts.json` for `review.js --import`.
+//
+// Three rules make the output usable as evidence:
+//   * Blind. The page shows "A" and "B", never the variant name, model measurement or which candidate is
+//     the current build. Nothing that would tell the owner which answer a model expects is rendered before
+//     the choice; the labels are revealed on the summary screen afterwards.
+//   * Spoiler-free. No simulation state, story text or outcome from later in the game is shown. Only the
+//     two renders and the screen they come from.
+//   * Honest. "Too close to call" and "Neither" are first-class answers, and the summary states how many
+//     verdicts were usable so nothing is silently dropped.
+const fs = require("fs"), path = require("path"), crypto = require("crypto");
+const ROOT = path.join(__dirname, "..", "..", "..");
+const sha = buf => crypto.createHash("sha256").update(buf).digest("hex");
+const arg = n => { const a = process.argv.find(x => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : null; };
+const rel = p => path.relative(ROOT, p).split(path.sep).join("/");
+
+/** Deterministic shuffle so the A/B assignment is reproducible from the seed, not from the file order. */
+function rng(seed) {
+  // A bare xorshift32 returns ~0 on its first draw for every small seed, which silently pinned every
+  // candidate to the same side. Sixteen discarded draws warm the state up; the generator is still fully
+  // reproducible from the seed, which is what the blinding needs.
+  let s = seed >>> 0 || 1;
+  const next = () => (s ^= s << 13, s >>>= 0, s ^= s >> 17, s ^= s << 5, s >>>= 0, s / 4294967296);
+  for (let i = 0; i < 16; i++) next();
+  return next;
+}
+
+/**
+ * Build decisions from a manifest or from a candidates report.
+ * Manifest: {title?, screen?, comparisons:[{a, b, screen?, note?}]}
+ * Report:   the JSON written by candidates.js (candidates[].digest only; renders are read from `rendered`)
+ */
+function decisionsFrom(input, seed = 7) {
+  const items = [];
+  if (Array.isArray(input.comparisons)) {
+    for (const [i, c] of input.comparisons.entries()) {
+      if (!c || !c.a || !c.b) throw new Error("comparison " + i + " needs both a and b image paths");
+      items.push({ screen: c.screen || input.screen || "screen", a: c.a, b: c.b, note: c.note || null });
+    }
+  } else if (Array.isArray(input.rendered)) {
+    // every candidate against the shipped build, which is the comparison the owner actually needs to make
+    const base = input.rendered.find(r => r.variant === "base") || input.rendered[0];
+    for (const r of input.rendered) {
+      if (r === base) continue;
+      items.push({ screen: (input.state || {}).tab || "screen", a: base.file, b: r.file, note: null });
+    }
+  } else {
+    throw new Error("nothing to compare: give a manifest with comparisons[] or a candidates report with rendered[]");
+  }
+  const r = rng(seed);
+  return items.map((it, i) => {
+    // the digests travel with the decision so the importer can prove the image it read is the image shown
+    const ba = fs.readFileSync(path.resolve(ROOT, it.a)), bb = fs.readFileSync(path.resolve(ROOT, it.b));
+    const swap = r() < 0.5;
+    return {
+      id: "p" + String(i + 1).padStart(3, "0"), screen: it.screen, note: it.note,
+      left: swap ? it.b : it.a, right: swap ? it.a : it.b,
+      leftSha: swap ? sha(bb) : sha(ba), rightSha: swap ? sha(ba) : sha(bb),
+    };
+  });
+}
+
+/** Copy the renders into the studio so the page works by double-clicking, and hide their names while doing it. */
+function materialise(decisions, out) {
+  const dir = path.join(out, "assets");
+  fs.mkdirSync(dir, { recursive: true });
+  const used = new Map();
+  return decisions.map(d => {
+    const copy = (src, side) => {
+      const file = d.id + "-" + side + ".png";
+      fs.copyFileSync(path.resolve(ROOT, src), path.join(dir, file));
+      return "assets/" + file;
+    };
+    return { ...d, leftFile: copy(d.left, "a"), rightFile: copy(d.right, "b"), leftPath: d.left, rightPath: d.right };
+  });
+}
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function page(title, decisions) {
+  // Only what the page needs to draw and to prove which image it showed. The variant names and the
+  // original paths stay in studio.json, off the page: the page must not contain the answer key.
+  const data = JSON.stringify({ schema: "republic.art.studio/1", title, decisions: decisions.map(d => ({ id: d.id, screen: d.screen, note: d.note, leftFile: d.leftFile, rightFile: d.rightFile, leftSha: d.leftSha, rightSha: d.rightSha })) });
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<style>
+:root{--slate:#0d121a;--ink:#151d28;--brass:#c9a24e;--paper:#f0e8d6;--dim:#8c8778;--line:#2a3442}
+*{box-sizing:border-box}
+body{margin:0;background:var(--slate);color:var(--paper);font:15px/1.5 "Iowan Old Style","Palatino Linotype",Georgia,serif}
+header{padding:18px 26px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{font-size:19px;margin:0;letter-spacing:.02em}
+.sub{color:var(--dim);font-size:13px}
+.bar{margin-left:auto;min-width:180px;height:6px;background:#1d2531;border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--brass);transition:width .25s ease}
+main{padding:22px 26px 40px;max-width:1500px;margin:0 auto}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;background:var(--ink);border:1px solid var(--line);border-radius:6px;overflow:hidden;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+figure:hover{border-color:#4a5768}
+figure.sel{border-color:var(--brass);box-shadow:0 0 0 2px rgba(201,162,78,.28)}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:9px 12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between}
+figcaption b{color:var(--paper);letter-spacing:.2em}
+.ask{margin:22px 0 14px;font-size:17px}
+.ask span{color:var(--dim);font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:15px;padding:11px 20px;border-radius:5px;border:1px solid var(--line);background:#1b2330;color:var(--paper);cursor:pointer;min-height:46px}
+button:hover{background:#232d3d}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button.primary{background:var(--brass);color:#1a1509;border-color:var(--brass);font-weight:600}
+button.quiet{background:transparent;color:var(--dim)}
+kbd{font:12px/1 ui-monospace,Menlo,monospace;background:#0a0e14;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--paper)}
+.hint{color:var(--dim);font-size:13px;margin-top:16px}
+.done{display:none}
+.done h2{font-size:22px;margin:0 0 6px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:400;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+td.win{color:var(--brass)}
+td.tie{color:var(--dim)}
+.note{background:#141b25;border-left:3px solid var(--brass);padding:12px 14px;font-size:13.5px;color:#cfc8b6;margin:16px 0;border-radius:0 4px 4px 0}
+a.dl{display:inline-block;text-decoration:none}
+</style></head><body>
+<header><h1>${esc(title)}</h1><span class="sub" id="step">Comparison 1</span><div class="bar"><i id="progress"></i></div></header>
+<main>
+  <section id="review">
+    <div class="board">
+      <figure id="fA" tabindex="0" role="button" aria-label="Choose candidate A"><img id="imgA" alt="Candidate A render"><figcaption><b>A</b><span id="shotA"></span></figcaption></figure>
+      <figure id="fB" tabindex="0" role="button" aria-label="Choose candidate B"><img id="imgB" alt="Candidate B render"><figcaption><b>B</b><span id="shotB"></span></figcaption></figure>
+    </div>
+    <p class="ask">Which of these two looks like the Republic you want? <span id="prompt"></span></p>
+    <div class="row">
+      <button id="pickA" class="primary">A is better <kbd>1</kbd></button>
+      <button id="pickB" class="primary">B is better <kbd>2</kbd></button>
+      <button id="pickTie">Too close to call <kbd>3</kbd></button>
+      <button id="pickNone" class="quiet">Neither works <kbd>0</kbd></button>
+    </div>
+    <p class="hint">Both images are the same game state at 1440&nbsp;&times;&nbsp;900. You are not being told which is the current build. <kbd>←</kbd> goes back one comparison.</p>
+  </section>
+  <section id="done" class="done">
+    <h2>All comparisons answered</h2>
+    <p class="sub" id="tally"></p>
+    <div class="note" id="reveal"></div>
+    <table id="summary"><thead><tr><th>Comparison</th><th>Screen</th><th>Pair</th><th>Your answer</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button id="save" class="primary">Save my verdicts</button><button id="again" class="quiet">Review again</button></div>
+    <p class="hint" id="savedHint"></p>
+  </section>
+</main>
+<script>
+const STUDIO = ${data};
+const KEY = "republic.art.studio/" + STUDIO.decisions.length + "/" + STUDIO.decisions.map(d => d.id).join(",");
+let at = 0, answers = {};
+try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); answers = s.answers || {}; at = Math.min(s.at || 0, STUDIO.decisions.length); } } catch (e) {}
+const $ = id => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ answers, at })); } catch (e) {} };
+function paint() {
+  if (at >= STUDIO.decisions.length) return finish();
+  const d = STUDIO.decisions[at], prev = answers[d.id];
+  $("review").style.display = "block"; $("done").style.display = "none";
+  $("imgA").src = d.leftFile; $("imgB").src = d.rightFile;
+  $("shotA").textContent = d.screen; $("shotB").textContent = d.screen;
+  $("prompt").textContent = "This is " + d.screen.replace(/^./, c => c.toUpperCase()) + ".";
+  $("step").textContent = "Comparison " + (at + 1) + " of " + STUDIO.decisions.length;
+  $("progress").style.width = (100 * at / STUDIO.decisions.length) + "%";
+  $("fA").className = prev === "a" ? "sel" : ""; $("fB").className = prev === "b" ? "sel" : "";
+  save();
+}
+function answer(v) {
+  const d = STUDIO.decisions[at];
+  answers[d.id] = v; at++;
+  if (at >= STUDIO.decisions.length) finish(); else paint();
+  save();
+}
+function finish() {
+  $("review").style.display = "none"; $("done").style.display = "block";
+  $("progress").style.width = "100%";
+  $("step").textContent = "Complete";
+  const decided = STUDIO.decisions.filter(d => answers[d.id] === "a" || answers[d.id] === "b");
+  $("tally").textContent = decided.length + " of " + STUDIO.decisions.length + " comparisons recorded a preference; "
+    + STUDIO.decisions.filter(d => answers[d.id] === "tie").length + " were too close to call and "
+    + STUDIO.decisions.filter(d => answers[d.id] === "none").length + " found neither candidate acceptable.";
+  $("reveal").textContent = "A and B were two rendered candidates for each screen in a random order, and which side a candidate appeared on is recorded with your answer. The page never showed which was the current build.";
+  const rows = STUDIO.decisions.map(d => {
+    const v = answers[d.id] || "unanswered";
+    const which = v === "a" ? "A" : v === "b" ? "B" : v === "tie" ? "tie" : v === "none" ? "neither" : "\\u2014";
+    const cls = v === "a" || v === "b" ? "win" : "tie";
+    return "<tr><td>" + d.id + "</td><td>" + d.screen + "</td><td class=\\"" + cls + "\\">" + which + "</td></tr>";
+  }).join("");
+  $("summary").querySelector("tbody").innerHTML = rows;
+  $("save").dataset.ready = "1";
+}
+function verdicts() {
+  return {
+    schema: "republic.art.studio/1", title: STUDIO.title, created: new Date().toISOString(),
+    note: "Recorded in the comparison studio. Each answer names the image shown on that side and its sha256, so the importer can prove it read the image the owner saw.",
+    decisions: STUDIO.decisions.map(d => {
+      const v = answers[d.id] || null;
+      return { id: d.id, screen: d.screen, choice: v === "a" ? "left" : v === "b" ? "right" : v === "tie" ? "tie" : v === "none" ? "neither" : "unanswered",
+        left: { path: d.leftFile, sha256: d.leftSha }, right: { path: d.rightFile, sha256: d.rightSha } };
+    })
+  };
+}
+$("pickA").onclick = () => answer("a");
+$("pickB").onclick = () => answer("b");
+$("pickTie").onclick = () => answer("tie");
+$("pickNone").onclick = () => answer("none");
+$("fA").onclick = () => answer("a"); $("fB").onclick = () => answer("b");
+$("again").onclick = () => { at = 0; paint(); };
+$("save").onclick = () => {
+  const blob = new Blob([JSON.stringify(verdicts(), null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "verdicts.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $("savedHint").textContent = "Saved as verdicts.json. Hand that single file back and it becomes preference evidence \\u2014 no further commands are needed for individual comparisons.";
+};
+addEventListener("keydown", e => {
+  if (e.key === "1") answer("a"); else if (e.key === "2") answer("b");
+  else if (e.key === "3") answer("tie"); else if (e.key === "0") answer("none");
+  else if (e.key === "ArrowLeft" && at > 0) { at--; paint(); }
+  else if (e.key === "Enter" && at >= STUDIO.decisions.length) $("save").click();
+});
+paint();
+</script>
+</body></html>`;
+}
+
+/** Read a studio verdict file into evidence pairs. Ties and rejections are counted, never trained on. */
+function importVerdicts(doc, now = new Date()) {
+  if (!doc || doc.schema !== "republic.art.studio/1" || !Array.isArray(doc.decisions)) throw new Error("not a studio verdict file (schema republic.art.studio/1)");
+  const at = now.toISOString().slice(0, 10);
+  const pairs = [], voided = [], errors = [];
+  for (const [i, d] of doc.decisions.entries()) {
+    const where = "decision " + (d.id || i);
+    if (!d.left || !d.right || !/^[a-f0-9]{64}$/.test(d.left.sha256 || "") || !/^[a-f0-9]{64}$/.test(d.right.sha256 || "")) { errors.push(where + ": both sides need a sha256 digest"); continue; }
+    if (!d.left.path || !d.right.path) { errors.push(where + ": both sides need a repository path"); continue; }
+    // the importer re-reads the file: an edited or regenerated image is a different image, and the
+    // verdict would be attributed to something the owner never saw. A side that fails stops the whole
+    // decision, so a half-verified pair can never be recorded.
+    let broken = false;
+    for (const side of ["left", "right"]) {
+      const abs = path.resolve(ROOT, d[side].path);
+      if (!fs.existsSync(abs)) { errors.push(where + ": " + d[side].path + " is missing"); broken = true; continue; }
+      if (sha(fs.readFileSync(abs)) !== d[side].sha256) { errors.push(where + ": " + d[side].path + " changed since the comparison"); broken = true; }
+    }
+    if (broken) continue;
+    if (d.choice === "tie" || d.choice === "neither" || d.choice === "unanswered" || !d.choice) {
+      voided.push({ id: d.id, screen: d.screen, choice: d.choice || "unanswered", reason: d.choice === "neither" ? "the owner rejected both candidates" : "no preference recorded" });
+      continue;
+    }
+    if (d.choice !== "left" && d.choice !== "right") { errors.push(where + ': choice must be left, right, tie, neither or unanswered'); continue; }
+    const win = d.choice === "left" ? d.left : d.right, lose = d.choice === "left" ? d.right : d.left;
+    pairs.push({ a: win.sha256, b: lose.sha256, patha: win.path, pathb: lose.path, winner: "a", source: "owner", at, screen: d.screen || null, why: "recorded in the blinded comparison studio (" + (d.id || "?") + ")" });
+  }
+  return { pairs, voided, errors, at };
+}
+
+function build(from, out, opts = {}) {
+  const input = JSON.parse(fs.readFileSync(path.resolve(ROOT, from), "utf8"));
+  const decisions = decisionsFrom(input, opts.seed ?? 7);
+  if (!decisions.length) throw new Error("no comparisons to show: every candidate is identical to the build");
+  fs.mkdirSync(out, { recursive: true });
+  const withFiles = materialise(decisions, out);
+  const title = opts.title || input.title || "Republic — visual comparison";
+  fs.writeFileSync(path.join(out, "index.html"), page(title, withFiles));
+  fs.writeFileSync(path.join(out, "studio.json"), JSON.stringify({ schema: "republic.art.studio.manifest/1", title, seed: opts.seed ?? 7, decisions: withFiles }, null, 1) + "\n");
+  return { file: rel(path.join(out, "index.html")), comparisons: withFiles.length, screens: [...new Set(withFiles.map(d => d.screen))], seed: opts.seed ?? 7 };
+}
+
+function main() {
+  const from = arg("from"), out = path.resolve(ROOT, arg("out") || path.join("qa-report", "art-director", "studio"));
+  if (!from) {
+    console.log("Republic comparison studio\n  --from=<manifest.json|candidates report.json>  --out=<dir>  [--title=] [--seed=7]\n\n  Then open index.html by double-clicking it, answer with 1/2/3/0, and press Save.\n  Record the downloaded file with: node tools/qa/art-director/review.js --import=<verdicts.json>");
+    return;
+  }
+  console.log(JSON.stringify(build(from, out, { seed: Number(arg("seed") || 7), title: arg("title") }), null, 1));
+}
+
+module.exports = { build, decisionsFrom, importVerdicts, page, materialise };
+if (require.main === module) { try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; } }

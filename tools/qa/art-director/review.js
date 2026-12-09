@@ -26,7 +26,13 @@ const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true })
 const arg = n => { const a = process.argv.find(x => x.startsWith("--" + n + "=")), f = process.argv.find(x => x === "--" + n); if (a) return a.slice(n.length + 3); return f ? true : null; };
 const flag = n => process.argv.includes("--" + n);
 // deterministic PRNG so a blinded comparison is reproducible from its seed
-function rng(seed) { let s = seed >>> 0 || 1; return () => (s ^= s << 13, s >>>= 0, s ^= s >> 17, s ^= s << 5, s >>>= 0, s / 4294967296); }
+function rng(seed) {
+  // xorshift32 returns ~0 on its first draw for small seeds; warm it up before anyone calls it blind
+  let s = seed >>> 0 || 1;
+  const next = () => (s ^= s << 13, s >>>= 0, s ^= s >> 17, s ^= s << 5, s >>>= 0, s / 4294967296);
+  for (let i = 0; i < 16; i++) next();
+  return next;
+}
 
 const SOURCES = ["owner", "curated", "ai"];
 
@@ -170,6 +176,21 @@ function main() {
     writeJson(EVIDENCE, ev);
     return say({ recorded: check.pairs, verified: check.verified, excluded_ai: check.excluded, file: path.relative(ROOT, EVIDENCE) });
   }
+  if (arg("import")) {
+    // a whole session of owner verdicts from the comparison studio, in one file
+    const { importVerdicts } = require("./studio");
+    const doc = JSON.parse(fs.readFileSync(path.resolve(arg("import")), "utf8"));
+    const got = importVerdicts(doc);
+    if (got.errors.length) { say({ errors: got.errors, note: "nothing was recorded; fix the files and import again" }); process.exitCode = 1; return; }
+    const ev = readJson(EVIDENCE, { schema: 1, pairs: [] });
+    const known = new Set(ev.pairs.map(p => [p.a, p.b, p.winner].join("|")));
+    let added = 0;
+    for (const p of got.pairs) { const k = [p.a, p.b, p.winner].join("|"); if (known.has(k)) continue; known.add(k); ev.pairs.push(p); added++; }
+    const check = validateEvidence(ev);
+    if (!check.ok) { say(check); process.exitCode = 1; return; }
+    writeJson(EVIDENCE, ev);
+    return say({ imported: got.pairs.length, added, duplicates: got.pairs.length - added, voided: got.voided.length, pairs: check.pairs, verified: check.verified, excluded_ai: check.excluded, voided_detail: got.voided });
+  }
   if (arg("index")) {
     const dir = path.resolve(arg("index")), kind = arg("kind") || "screen", label = arg("label") || path.basename(dir);
     const refs = readJson(path.join(STORE, "references.json"), { schema: 1, images: [] });
@@ -200,7 +221,7 @@ function main() {
     const acc = P.accuracy(held), chance = P.accuracy(held.map(r => ({ p: 0.5, y: r.y })));
     return say({ ok: acc.acc > 0.9 && acc.n === held.length, learned: acc, chance: chance.acc, verdict: P.verdictOf(model, held).verdict, note: "synthetic truth, no browser, no files" });
   }
-  console.log("Republic Art Director\n  --audit=<png> [--kind=office]      descriptive review of one render\n  --pair --a=<png> --b=<png> [--seed=7] blinded comparison in both orders\n  --add --a --b --winner=a|b --source=owner|curated|ai [--why= --screen=]\n  --train                             learn from verified verdicts, report held-out accuracy and calibration\n  --index=<dir> [--kind=] [--label=]  add approved references for retrieval\n  --next=3                            the comparisons most worth asking the owner for\n");
+  console.log("Republic Art Director\n  --audit=<png> [--kind=office]      descriptive review of one render\n  --pair --a=<png> --b=<png> [--seed=7] blinded comparison in both orders\n  --add --a --b --winner=a|b --source=owner|curated|ai [--why= --screen=]\n  --train                             learn from verified verdicts, report held-out accuracy and calibration\n  --index=<dir> [--kind=] [--label=]  add approved references for retrieval\n  --next=3                            the comparisons most worth asking the owner for\n  --import=<verdicts.json>            record a whole studio session at once\n\nStudio (no per-comparison commands):\n  node tools/qa/art-director/studio.js --from=<manifest|candidates report.json>\n  open qa-report/art-director/studio/index.html, answer with 1/2/3/0, Save, then --import the download\n");
 }
 
 module.exports = { validateEvidence, splitHoldout, trainFromEvidence, audit, pairReview, pairDecision, featureOf, cosine };
