@@ -17,3 +17,5 @@ node tools/qa/courts-justice/publish.js --index
 ```
 
 `manifest.json` in each directory lists every image with its SHA-256, dimensions, scroll height and the state hash.
+Semantic check: the shared projection of the after state equals the before full state 455c9f7721b5924b. Full hashes: after f746c7546a09, before 455c9f7721b5. The difference is the filed conviction rate recorded in the after history rows; this is one seeded setup, not byte-identical serialization.
+

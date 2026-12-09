@@ -210,6 +210,10 @@ function index() {
   const before = read("before"), after = read("after");
   if (!after) throw Error("no after manifest");
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const eqPath = path.join(OUT, "state-equivalence.json");
+  const eq = fs.existsSync(eqPath) ? JSON.parse(fs.readFileSync(eqPath, "utf8")) : null;
+  const eqNote = eq ? '<p class="note">Semantic check: the shared projection of the after state equals the before full state <code>' + esc((eq.b.shared || "").slice(0, 16)) + '</code>. Full hashes: after <code>' + esc(eq.a.full.slice(0, 12)) + '</code>, before <code>' + esc(eq.b.full.slice(0, 12)) + '</code>. The difference is the filed conviction rate (<code>cf</code>) recorded in the after history rows; this is one seeded setup, not byte-identical serialization.</p>' : "";
+  const eqMd = eq ? "\nSemantic check: the shared projection of the after state equals the before full state " + (eq.b.shared || "").slice(0, 16) + ". Full hashes: after " + eq.a.full.slice(0, 12) + ", before " + eq.b.full.slice(0, 12) + ". The difference is the filed conviction rate recorded in the after history rows; this is one seeded setup, not byte-identical serialization.\n" : "";
   const byKey = (m, k, w) => m && m.shots.find(s => s.view === k && s.width === w);
   const rows = [];
   for (const w of after.widths) for (const view of VIEWS) {
@@ -253,11 +257,11 @@ h3{font:600 15px Georgia,serif;margin:26px 0 6px}
 @media(max-width:1000px){.pair{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>Courts and Justice: before and after</h1>
-<p>Two production screens from the game itself, captured from the same seeded state at two revisions and two desktop widths. Before is the base revision this branch was built on; after is the branch head. Every image is committed beside this page, and the manifest records its SHA-256.</p></header>
+<p>Two production screens from the game itself, captured under the same seeded setup at two revisions and two desktop widths. Before is the base revision this branch was built on; after is the branch head. Every image is committed beside this page, and the manifest records its SHA-256.</p></header>
 <main>
 <h3>Provenance</h3>
 <table><tr><th></th><th>Commit</th><th>Branch</th><th>Captured (UTC)</th><th>State hash</th><th>Command</th></tr>${prov(before, "Before")}${prov(after, "After")}</table>
-<p class="note">State hash is the SHA-256 of the case docket, the bench, the vacancy and the state's justice figures at capture time, so two images with the same hash show the same game.</p>
+<p class="note">State hash is the SHA-256 of the case docket, the bench, the vacancy and the state's justice figures at capture time, so two images with the same hash show the same game.</p>${eqNote}
 ${rows.join("")}
 <h3>Functional evidence (after, ${after.widths.join(" and ")} px)</h3>
 <p class="note">Each step ran on its own fresh page after the captures, through the game's own handlers, and reports what the model said afterwards.</p>
@@ -284,7 +288,7 @@ node tools/qa/courts-justice/publish.js --label=before --root=.review/base --sha
 node tools/qa/courts-justice/publish.js --index
 \`\`\`
 
-\`manifest.json\` in each directory lists every image with its SHA-256, dimensions, scroll height and the state hash.
+\`manifest.json\` in each directory lists every image with its SHA-256, dimensions, scroll height and the state hash.${eqMd}
 `;
   fs.writeFileSync(path.join(OUT, "README.md"), md);
   console.log(JSON.stringify({ index: path.relative(REPO, path.join(OUT, "index.html")), before: !!before, after: true }));

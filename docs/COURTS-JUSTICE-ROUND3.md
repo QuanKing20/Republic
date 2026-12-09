@@ -90,7 +90,7 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - `manifest.json` in each directory — the commit, branch, capture time, the state hash and the SHA-256 of every image.
 
 Both revisions were captured from the **same seeded state and setup**, so a pair differs only by the
-revision. The recorded state hashes differ because the after revision adds the conviction rate to each history row; the screens still show the same game, laws, cases and bench. Reproduce with `node tools/qa/courts-justice/publish.js --label=after`, the same command with
+revision. The recorded full state hashes differ (455c9f77… before, f746c754… after) because the after revision adds the conviction rate to each history row. A controlled check, `node tools/qa/courts-justice/verify-state.js --a=. --b=<base root>`, shows the shared projection of the after state is exactly the before full hash (455c9f77…): one seeded game, with the added field as the only serialized difference. `QA/screenshots/courts-justice/state-equivalence.json` records both roots and hashes. Reproduce with `node tools/qa/courts-justice/publish.js --label=after`, the same command with
 `--label=before --root=.review/base --sha=76c15a6b`, then `--index`.
 
 ## Retired
