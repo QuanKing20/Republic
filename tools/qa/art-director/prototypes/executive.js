@@ -223,6 +223,254 @@
     </div>`;
   };
 
+  // =====================================================================================
+  // Shared pieces for the second set of directions (D–I). Each composes the same real data
+  // in a different institution: a newspaper, a cabinet table, a building, a ledger, a
+  // calendar and the desk itself. None of them invents a number or a control.
+  // =====================================================================================
+  const budgetOpen = d => !!(d.B && d.B.st !== "done");
+  const budgetStrip = d => {
+    if (!d.B) return `<p class="xq-note">No budget is open this quarter.</p>`;
+    return `<div class="xq-budget">${BAREA.map(k => `<div class="xq-budget-row">
+      <span>${esc(CATS[k])}</span>
+      <b>${d.B.req[k] > 0 ? "+" : ""}${d.B.req[k] * 4}%</b>
+      ${budgetOpen(d) ? `<span class="xq-budget-set"><button class="s" onclick="bSet('${k}',-1)" aria-label="Cut ${esc(CATS[k])} by four percent">−</button><button class="s" onclick="bSet('${k}',1)" aria-label="Raise ${esc(CATS[k])} by four percent">+</button></span>` : ""}
+    </div>`).join("")}</div>
+    <p class="xq-note">${budgetOpen(d) ? "Each step moves the area by 4%. " + (bTally().ok ? "The chamber would pass these numbers." : "The chamber would reject these numbers.") : "FY" + d.B.fy + " is settled."}</p>`;
+  };
+  const decisionList = (d, cls) => d.decisions.length
+    ? d.decisions.map(it => `<article class="${cls}"><header><h4>${esc(it.t)}</h4><small>${it.due - G.n.q <= 0 ? "due this quarter" : "due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")}</small></header>
+        <p>${esc(it.body)}</p>${it.why ? `<p class="xq-why">${esc(it.why)}</p>` : ""}
+        <div class="xq-acts">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></article>`).join("")
+    : `<p class="xq-note">Nothing is waiting for a decision.</p>`;
+
+  // =====================================================================================
+  // D — Front page
+  // The administration as a newspaper: one lead story (the decision that matters most),
+  // then the standing record in columns. Reading order is editorial, not administrative.
+  // =====================================================================================
+  X.D = function () {
+    const d = data(), lead = d.decisions[0], rest = d.decisions.slice(1);
+    const story = lead
+      ? `<article class="xp-D-lead"><p class="xp-D-kicker">From the president’s desk</p><h3>${esc(lead.t)}</h3>
+          <p class="xp-D-deck">${esc(lead.body)}</p>${lead.why ? `<p class="xp-D-why">${esc(lead.why)}</p>` : ""}
+          <p class="xp-D-deadline">${lead.due - G.n.q <= 0 ? "The decision falls this quarter" : "The decision falls in " + (lead.due - G.n.q) + " quarter" + (lead.due - G.n.q === 1 ? "" : "s")}</p>
+          <div class="xp-D-choices">${lead.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${lead.id},'${o.id}')">${esc(o.l)}</button>`).join(" ")}</div></article>`
+      : `<article class="xp-D-lead"><p class="xp-D-kicker">From the president’s desk</p><h3>A quiet desk, a government still moving</h3>
+          <p class="xp-D-deck">No department has brought the president a matter that needs a decision this quarter. What is in force below is doing the work.</p></article>`;
+    const also = rest.length ? `<section class="xp-D-also"><h4>Also on the desk</h4>${rest.map(it => `<div><b>${esc(it.t)}</b><small>${it.due - G.n.q <= 0 ? "due now" : "due in " + (it.due - G.n.q) + "q"}</small></div>`).join("")}</section>` : "";
+    const cab = d.A.map(a => { const r = agencyRow(a); return `<tr><td>${r.h ? portrait(r.h, 26) : initials(r.nm)}</td><td><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting"}</small></td><td class="n">${Math.round(a.perf)}</td></tr>`; }).join("");
+    const orders = d.orders.length ? d.orders.slice(0, 5).map(o => `<li><b>${esc(o.nm)}</b><small>signed ${esc(qlab(o.q))}${G.ct.cs.some(x => x.ord === o.id && x.st !== "closed") ? " · contested" : ""}</small></li>`).join("") : `<li class="xq-note">No order in force.</li>`;
+    const cases = d.docket.length ? d.docket.slice(0, 4).map(c => `<li><b>${esc(c.nm)}</b><small>${esc(CLAIM[c.claim][0])} · ${esc(qlab(c.q))}</small></li>`).join("") : `<li class="xq-note">No case against this administration.</li>`;
+    return `<div class="xp xp-D">
+      <header class="xp-D-mast">
+        <div class="xp-D-top"><span>Vol. ${G.n.y || "—"} · No. ${G.n.q + 1}</span><span>Washington · Federal edition</span><span>${esc(dt())}</span></div>
+        <h2 class="xp-D-name">The Republic</h2>
+        <div class="xp-D-sub"><span>${esc(qlab(G.n.q))}</span><span>${esc(d.me ? d.me.nm : "The administration")} holds the office</span><span>${d.A.length - d.acting} of ${d.A.length} departments confirmed</span></div>
+      </header>
+      <div class="xp-D-body">
+        <div class="xp-D-main">${story}${also}
+          <section class="xp-D-facts"><h4>The quarter in numbers</h4>
+            <div><small>Government performance</small><b>${Math.round(d.perf)}</b><span>${perfWord(d.perf)}</span></div>
+            <div><small>Budget position</small><b>${d.B ? (bTally().ok ? "passes" : "short") : "settled"}</b><span>${d.B ? "FY" + d.B.fy + " request" : "no request open"}</span></div>
+            <div><small>Schedule</small><b>${G.cap}<span>/${slotMax()}</span></b><span>slots this quarter</span></div>
+            <div><small>Departments confirmed</small><b>${d.A.length - d.acting}<span>/${d.A.length}</span></b><span>${d.acting ? d.acting + " acting" : "all confirmed"}</span></div>
+          </section>
+        </div>
+        <div class="xp-D-side">
+          <section class="xp-D-box"><h4>The cabinet, standing by</h4><table class="xp-D-cab"><tbody>${cab}</tbody></table></section>
+          <section class="xp-D-box"><h4>Orders signed</h4><ul class="xp-D-list">${orders}</ul></section>
+          <section class="xp-D-box"><h4>Before the court</h4><ul class="xp-D-list">${cases}</ul></section>
+        </div>
+      </div>
+      <div class="xp-D-bottom">
+        <section class="xp-D-box"><h4>The money desk <small>${d.B ? "FY" + d.B.fy : "closed"}</small></h4>${budgetStrip(d)}</section>
+        <section class="xp-D-box"><h4>Awaiting signature <small>${d.bills.length}</small></h4>${d.bills.length ? `<ul class="xp-D-list">${d.bills.slice(0, 4).map(b => `<li><b>${esc(b.nm)}</b><small>${esc(b.ch || "")}</small></li>`).join("")}</ul>` : `<p class="xq-note">Nothing on the president’s desk from the chamber.</p>`}</section>
+      </div>
+    </div>`;
+  };
+
+  // =====================================================================================
+  // E — Cabinet table
+  // A room, not a list: the departments sit around one table, the selected department opens
+  // in the middle, and the papers waiting for the president lie at the side.
+  // =====================================================================================
+  X.E = function () {
+    const d = data(), n = Math.max(d.A.length, 1);
+    const selId = (window.XPSEL && window.XPSEL.E) || (d.A[0] && d.A[0].id);
+    const sel = d.A.find(a => a.id === selId) || d.A[0];
+    const seats = d.A.map((a, i) => {
+      const ang = (-90 + (360 / n) * i) * Math.PI / 180, x = 50 + 43 * Math.cos(ang), y = 50 + 41 * Math.sin(ang);
+      const h = headOf(a), on = sel && a.id === sel.id;
+      return `<button class="xp-E-seat${on ? " on" : ""}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" onclick="EXPROTO.select('E','${a.id}')" aria-pressed="${on}" aria-label="${esc(AGD.find(x => x[0] === a.id)[1])} — performance ${Math.round(a.perf)}">
+        <span class="xp-E-face">${h ? portrait(h, 44) : `<span class="xp-vac" aria-hidden="true">?</span>`}</span>
+        <b>${esc(AGD.find(x => x[0] === a.id)[1])}</b><small>${Math.round(a.perf)}</small></button>`;
+    }).join("");
+    const h = sel && headOf(sel), job = sel ? AGT.F[sel.id] : "";
+    const middle = sel ? `<div class="xp-E-card ${perfClass(sel.perf)}">
+        <div class="xp-E-card-h">${h ? `<button class="lnk" onclick="openPro(${h.id})" aria-label="Open the secretary’s profile">${portrait(h, 76)}</button>` : `<span class="xp-vac big" aria-hidden="true">?</span>`}
+          <div><small>${esc(agNm("F", sel.id))}</small><h3>${h ? esc(h.nm) : "No confirmed secretary"}</h3><p>${h ? esc(job) : "The department is run by an acting head."}</p></div></div>
+        <div class="xp-E-stats">
+          <div><small>Performance</small><b>${Math.round(sel.perf)}</b><i><u style="width:${cl(sel.perf, 0, 100)}%"></u></i></div>
+          <div><small>Staffing</small><b>${pct(sel.stf)}</b></div><div><small>Morale</small><b>${pct(sel.mor)}</b></div><div><small>Money</small><b>${sel.bud >= 1 ? "+" : ""}${Math.round((sel.bud - 1) * 100)}%</b></div>
+        </div>
+        <div class="xp-E-card-f">${BAREA.includes(sel.id) && budgetOpen(d) ? `<span class="xp-E-ask">Ask for ${d.B.req[sel.id] > 0 ? "+" : ""}${d.B.req[sel.id] * 4}%</span><button class="s" onclick="bSet('${sel.id}',-1)">− 4%</button><button class="s" onclick="bSet('${sel.id}',1)">+ 4%</button>` : ""}
+          ${h ? `<button class="s" onclick="xFire('F','${sel.id}')">Replace the secretary</button>` : `<button class="s" onclick="revealWorkspaceSection('exec-cabinet')">Fill the vacancy</button>`}</div></div>`
+      : `<p class="xq-note">No department is staffed yet.</p>`;
+    return `<div class="xp xp-E">
+      <header class="xp-E-head"><small>THE CABINET ROOM</small><h2>${esc(d.me ? d.me.nm : "The administration")}</h2><span>${esc(qlab(G.n.q))} · ${d.acting} acting ${d.acting === 1 ? "head" : "heads"}</span></header>
+      <div class="xp-E-wrap">
+        <div class="xp-E-table"><div class="xp-E-felt"></div>${seats}<div class="xp-E-middle">${middle}</div></div>
+        <aside class="xp-E-side">
+          <section class="xp-E-side-box"><h4>Papers on the table <small>${d.decisions.length}</small></h4>${decisionList(d, "xq-paper")}</section>
+          <section class="xp-E-side-box"><h4>In force <small>${d.orders.length}</small></h4>${d.orders.length ? d.orders.slice(0, 5).map(orderLine).join("") : `<p class="xq-note">No order in force.</p>`}${dark(ordCatH("F"))}</section>
+          <section class="xp-E-side-box"><h4>The budget <small>${d.B ? "FY" + d.B.fy : "closed"}</small></h4>${budgetStrip(d)}</section>
+        </aside>
+      </div>
+    </div>`;
+  };
+
+  // =====================================================================================
+  // F — The building
+  // A floor plan: rooms instead of sections, each room holding the work that belongs to it,
+  // under the painted view from the office window.
+  // =====================================================================================
+  X.F = function () {
+    const d = data();
+    const room = (id, kicker, name, body, sub) => `<section class="xp-F-room" id="xp-F-${id}"><div class="xp-F-plan" aria-hidden="true"><svg viewBox="0 0 48 34"><path d="M2 2h44v30H2z"/><path d="M2 20h18V2M26 2v12h20M26 22h20v10"/></svg><span>${esc(kicker)}</span></div>
+      <div class="xp-F-roombody"><h3>${esc(name)}${sub ? `<small>${esc(sub)}</small>` : ""}</h3>${body}</div></section>`;
+    const cab = d.A.map(a => { const r = agencyRow(a); return `<div class="xp-F-ag ${perfClass(a.perf)}"><span class="xp-F-agface">${r.h ? portrait(r.h, 34) : `<span class="xp-vac" aria-hidden="true">?</span>`}</span><div><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting"}</small></div><span class="xp-F-agperf">${Math.round(a.perf)}</span>${r.h ? `<button class="s" onclick="xFire('F','${a.id}')">Replace</button>` : ""}</div>`; }).join("");
+    return `<div class="xp xp-F">
+      <header class="xp-F-hero">${scenePaintH("president-office")}
+        <div class="xp-F-hero-t"><small>THE WHITE HOUSE · ${esc(qlab(G.n.q))}</small><h2>${esc(d.me ? d.me.nm : "The administration")}</h2><p>${d.decisions.length} decision${d.decisions.length === 1 ? "" : "s"} waiting · ${d.orders.length} order${d.orders.length === 1 ? "" : "s"} in force · ${d.docket.length} case${d.docket.length === 1 ? "" : "s"} before the court</p></div>
+      </header>
+      <div class="xp-F-wrap">
+        <nav class="xp-F-nav" aria-label="Rooms"><h4>Floor plan</h4>
+          <a href="#xp-F-oval"><b>The Oval Office</b><small>${d.decisions.length} waiting</small></a>
+          <a href="#xp-F-cabinet"><b>The Cabinet Room</b><small>${d.A.length - d.acting} of ${d.A.length}</small></a>
+          <a href="#xp-F-budget"><b>The Budget Office</b><small>${d.B ? "FY" + d.B.fy : "closed"}</small></a>
+          <a href="#xp-F-counsel"><b>The Counsel’s Office</b><small>${d.orders.length + d.docket.length} matters</small></a>
+          <a href="#xp-F-roosevelt"><b>The Roosevelt Room</b><small>${d.bills.length} signature${d.bills.length === 1 ? "" : "s"}</small></a>
+        </nav>
+        <div class="xp-F-rooms">
+          ${room("oval", "Oval Office", "What the president decides", decisionList(d, "xq-paper"), d.decisions.length + " waiting")}
+          ${room("cabinet", "Cabinet Room", "Who runs the departments", cab, d.A.length + " departments")}
+          ${room("budget", "Budget Office", "What the government asks for", budgetStrip(d), d.B ? "FY" + d.B.fy : "closed")}
+          ${room("counsel", "Counsel’s Office", "Orders signed and cases pending", (d.orders.length ? `<ul class="xp-F-orders">${d.orders.slice(0, 6).map(o => `<li><b>${esc(o.nm)}</b><small>${esc(qlab(o.q))}${G.ct.cs.some(x => x.ord === o.id && x.st !== "closed") ? " · in court" : ""}</small></li>`).join("")}</ul>` : `<p class="xq-note">No order in force.</p>`) + (d.docket.length ? `<ul class="xp-F-orders">${d.docket.map(c => `<li><b>${esc(c.nm)}</b><small>${esc(CLAIM[c.claim][0])} · filed ${esc(qlab(c.q))}</small></li>`).join("")}</ul>` : ""), d.orders.length + d.docket.length + " matters")}
+          ${room("roosevelt", "Roosevelt Room", "Your legislative program", `${dark(progH("F"))}${d.bills.length ? `<p class="xq-note">${d.bills.length} bill${d.bills.length === 1 ? "" : "s"} from the chamber await a signature.</p>` : ""}`, d.bills.length + " signatures")}
+        </div>
+      </div>
+    </div>`;
+  };
+
+  // =====================================================================================
+  // G — The ledger
+  // A two-page spread in the institutional book: the record on the left, the administration
+  // on the right, with running heads, ruled paper and stamps. Reading is page by page.
+  // =====================================================================================
+  X.G = function () {
+    const d = data();
+    const stamp = t => `<span class="xp-G-stamp">${esc(t)}</span>`;
+    const ledger = (rows) => `<table class="xp-G-ledger"><tbody>${rows}</tbody></table>`;
+    const orderRows = d.orders.length ? d.orders.map(o => { const c = G.ct.cs.find(x => x.ord === o.id && x.st !== "closed"); return `<tr><td class="xp-G-d">${esc(qlab(o.q))}</td><td><b>${esc(o.nm)}</b><small>${esc(qlab(o.q))}${o.end ? " – " + esc(qlab(o.end)) : ""}</small></td><td class="r">${stamp(c ? "Before the court" : "In force")}</td></tr>`; }).join("") : `<tr><td colspan="3" class="xq-note">No order in force.</td></tr>`;
+    const caseRows = d.docket.length ? d.docket.map(c => `<tr><td class="xp-G-d">${esc(qlab(c.q))}</td><td><b>${esc(c.nm)}</b><small>${esc(CLAIM[c.claim][0])}</small></td><td class="r">${stamp("Pending")}</td></tr>`).join("") : `<tr><td colspan="3" class="xq-note">No case pending.</td></tr>`;
+    const sigRows = d.bills.length ? d.bills.map(b => `<tr><td class="xp-G-d">${esc(b.ch || "—")}</td><td><b>${esc(b.nm)}</b></td><td class="r">${stamp("For signature")}</td></tr>`).join("") : `<tr><td colspan="3" class="xq-note">Nothing from the chamber.</td></tr>`;
+    const cabRows = d.A.map(a => { const r = agencyRow(a); return `<tr><td class="xp-G-face">${r.h ? portrait(r.h, 30) : `<span class="xp-vac" aria-hidden="true">?</span>`}</td><td><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting head"}</small></td><td class="n">${Math.round(a.perf)}</td><td class="n">${pct(a.stf)}</td><td class="n">${pct(a.mor)}</td></tr>`; }).join("");
+    return `<div class="xp xp-G">
+      <div class="xp-G-spread">
+        <section class="xp-G-page xp-G-left">
+          <header class="xp-G-run"><span>The Record</span><span>${esc(qlab(G.n.q))}</span></header>
+          <h3 class="xp-G-h">What this administration has signed</h3>
+          ${ledger(orderRows)}
+          <h3 class="xp-G-h">Before the court</h3>
+          ${ledger(caseRows)}
+          <h3 class="xp-G-h">From the chamber</h3>
+          ${ledger(sigRows)}
+          <h3 class="xp-G-h">Standing facts</h3>
+          <table class="xp-G-ledger"><tbody>
+            <tr><td class="xp-G-d">Q${G.n.q % 4 + 1}</td><td><b>Schedule</b><small>${G.cap} of ${slotMax()} slots left this quarter</small></td><td class="r"><b>${G.cap}/${slotMax()}</b></td></tr>
+            <tr><td class="xp-G-d">ADM</td><td><b>Government performance</b><small>${perfWord(d.perf)}</small></td><td class="r"><b>${Math.round(d.perf)}</b></td></tr>
+            <tr><td class="xp-G-d">CAB</td><td><b>Departments confirmed</b><small>${d.acting ? d.acting + " run by acting heads" : "every head confirmed"}</small></td><td class="r"><b>${d.A.length - d.acting}/${d.A.length}</b></td></tr>
+            <tr><td class="xp-G-d">FY</td><td><b>Appropriations</b><small>${d.B ? (bTally().ok ? "the chamber would pass these numbers" : "the chamber would reject these numbers") : "settled for the year"}</small></td><td class="r"><b>${d.B ? "open" : "done"}</b></td></tr>
+          </tbody></table>
+          <p class="xp-G-note">The record is kept by the clerk of the administration. An order entered here is law until a court says otherwise.</p>
+          <footer class="xp-G-foot"><span>1</span></footer>
+        </section>
+        <div class="xp-G-gutter" aria-hidden="true"></div>
+        <section class="xp-G-page xp-G-right">
+          <header class="xp-G-run"><span>The Administration</span><span>${esc(dt())}</span></header>
+          <h3 class="xp-G-h">Decisions entered</h3>
+          ${decisionList(d, "xq-memo")}
+          <h3 class="xp-G-h">Cabinet ledger</h3>
+          ${ledger(cabRows)}
+          <h3 class="xp-G-h">Appropriations, FY${d.B ? d.B.fy : "—"}</h3>
+          ${budgetStrip(d)}
+          <footer class="xp-G-foot"><span>2</span></footer>
+        </section>
+      </div>
+    </div>`;
+  };
+
+  // =====================================================================================
+  // H — The calendar
+  // The term as time: a quarter axis with decisions due, orders running and cases filed,
+  // and the standing detail underneath. Answers "when does this administration act".
+  // =====================================================================================
+  X.H = function () {
+    const d = data(), now = G.n.q, from = now - 3, to = now + 5, span = to - from;
+    const at = q => cl(((q - from) / span) * 100, 0, 100);
+    const ticks = [];
+    const at2 = q => cl(at(q), 4, 96);
+    for (let q = from; q <= to; q++) ticks.push(`<div class="xp-H-tick${q === now ? " now" : ""}" style="left:${at(q)}%"><span>Q${q % 4 + 1}</span><small>${2027 + Math.floor(q / 4)}</small></div>`);
+    const pins = d.decisions.map((it, i) => `<button class="xp-H-pin dec" style="left:${at2(it.due)}%;top:${(i % 3) * 62}px" onclick="inboxAct(${it.id},'${it.opts[0].id}')" aria-label="${esc(it.t)} — ${esc(it.opts[0].l)}"><b>${esc(it.t.slice(0, 26))}${it.t.length > 26 ? "…" : ""}</b><small>${esc(it.opts[0].l)}</small></button>`).join("");
+    const bars = d.orders.map((o, i) => { const a = at2(o.q), b = at2(o.end || to); return `<div class="xp-H-bar" style="left:${a}%;width:${Math.max(b - a, 2)}%;top:${14 + (i % 5) * 26}px" title="${esc(o.nm)}"><b>${esc(o.nm)}</b></div>`; }).join("");
+    const dots = d.docket.map(c => `<div class="xp-H-dot" style="left:${at2(c.q)}%" title="${esc(c.nm)}"><i></i></div>`).join("");
+    return `<div class="xp xp-H">
+      <header class="xp-H-head"><div><small>THE PRESIDENT’S CALENDAR</small><h2>${esc(d.me ? d.me.nm : "The administration")}</h2></div><div class="xp-H-stats"><span><b>${d.decisions.length}</b> to decide</span><span><b>${d.orders.length}</b> in force</span><span><b>${d.docket.length}</b> in court</span><span><b>${G.cap}</b>/${slotMax()} slots</span></div></header>
+      <div class="xp-H-band">
+        <div class="xp-H-axis">${ticks.join("")}<div class="xp-H-now" style="left:${at2(now)}%" aria-hidden="true"></div></div>
+        <div class="xp-H-lane xp-H-decisions"><h4>Decisions</h4><div class="xp-H-track pins">${pins}</div></div>
+        <div class="xp-H-lane"><h4>Orders in force</h4><div class="xp-H-track tall">${bars || `<span class="xq-note">No order in force.</span>`}</div></div>
+        <div class="xp-H-lane"><h4>Cases</h4><div class="xp-H-track short">${dots || `<span class="xq-note">No case pending.</span>`}</div></div>
+        <div class="xp-H-legend"><span class="k dec">decision due</span><span class="k ord">order in force</span><span class="k cas">case filed</span></div>
+      </div>
+      <div class="xp-H-cols">
+        <section><h3>On the desk</h3>${decisionList(d, "xq-paper")}</section>
+        <section><h3>The cabinet</h3><div class="xp-H-cab">${d.A.map(a => { const r = agencyRow(a); return `<div><span>${r.h ? portrait(r.h, 30) : `<span class="xp-vac" aria-hidden="true">?</span>`}</span><b>${esc(r.nm)}</b><em class="${perfClass(a.perf)}">${Math.round(a.perf)}</em></div>`; }).join("")}</div>${dark(progH("F"))}</section>
+        <section><h3>The money</h3>${budgetStrip(d)}${dark(ordCatH("F"))}</section>
+      </div>
+    </div>`;
+  };
+
+  // =====================================================================================
+  // I — The desk
+  // The screen is the office: the painted room, and on the desk four objects that open the
+  // administration. The institution is entered through its things, not through a menu.
+  // =====================================================================================
+  X.I = function () {
+    const d = data(), open = (window.XPSEL && window.XPSEL.I) || "phone";
+    const obj = (id, name, count) => `<button class="xp-I-obj ${id}${open === id ? " on" : ""}" onclick="EXPROTO.select('I','${id}')" aria-pressed="${open === id}"><span class="xp-I-shape" aria-hidden="true"></span><b>${esc(name)}</b><small>${esc(count)}</small></button>`;
+    const panel = {
+      phone: `<h3>The telephone <small>${d.decisions.length}</small></h3>${decisionList(d, "xq-paper")}`,
+      folder: `<h3>The cabinet folder <small>${d.A.length - d.acting}/${d.A.length}</small></h3><div class="xp-I-cab">${d.A.map(a => { const r = agencyRow(a); return `<div class="xp-I-row"><span>${r.h ? portrait(r.h, 34) : `<span class="xp-vac" aria-hidden="true">?</span>`}</span><div><b>${esc(r.nm)}</b><small>${r.h ? esc(r.h.nm) : "acting"}</small></div><em class="${perfClass(a.perf)}">${Math.round(a.perf)}</em>${r.h ? `<button class="s" onclick="xFire('F','${a.id}')">Replace</button>` : ""}</div>`; }).join("")}</div>`,
+      pen: `<h3>The pen <small>${d.orders.length}</small></h3><p class="xq-note">Orders this administration has signed remain law until a court rules otherwise.</p>${d.orders.length ? `<ul class="xp-F-orders">${d.orders.map(o => `<li><b>${esc(o.nm)}</b><small>${esc(qlab(o.q))}${o.end ? " – ends " + esc(qlab(o.end)) : ""}</small></li>`).join("")}</ul>` : ""}${dark(ordCatH("F"))}`,
+      clock: `<h3>The clock <small>${G.cap}/${slotMax()}</small></h3><p class="xq-note">Each quarter gives a fixed number of schedule slots; the budget and the chamber decide the rest.</p>${budgetStrip(d)}${d.bills.length ? `<p class="xq-note">${d.bills.length} bill${d.bills.length === 1 ? "" : "s"} await signature.</p>` : ""}`,
+    }[open] || "";
+    return `<div class="xp xp-I">
+      <div class="xp-I-room">${scenePaintH("president-office")}<div class="xp-I-vig" aria-hidden="true"></div>
+        <header class="xp-I-head"><small>THE OVAL OFFICE</small><h2>${esc(d.me ? d.me.nm : "The President")}</h2><p>${esc(qlab(G.n.q))} · ${esc(dt())}</p></header>
+        <div class="xp-I-desk">
+          ${obj("phone", "Telephone", d.decisions.length + " waiting")}
+          ${obj("folder", "Cabinet folder", (d.A.length - d.acting) + " of " + d.A.length)}
+          ${obj("pen", "Signing pen", d.orders.length + " in force")}
+          ${obj("clock", "Clock", G.cap + " of " + slotMax() + " slots")}
+        </div>
+      </div>
+      <section class="xp-I-panel">${panel}</section>
+      <section class="xp-I-money" aria-label="Appropriations"><h4>Appropriations, FY${d.B ? d.B.fy : "—"}</h4>${budgetStrip(d)}</section>
+    </div>`;
+  };
+
   window.EXPROTO = {
     render(dir) {
       const view = document.querySelector("main.view");
@@ -231,6 +479,10 @@
       view.setAttribute("data-xproto", dir);
       document.body.setAttribute("data-exp", dir);
       return true;
+    },
+    select(dir, id) {
+      window.XPSEL = Object.assign({}, window.XPSEL, { [dir]: id });
+      return this.render(dir);
     },
     dirs: Object.keys(X),
   };

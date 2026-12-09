@@ -42,3 +42,29 @@ Deliberate simplifications and limits, to verify before shipping a winner: A's r
 also states; B prints operational controls in a document, which is unusual but keeps the screen actionable; C's rings
 encode performance only, not independence or morale. All three are prototypes: only measurements and screenshots are
 published, and the owner's verdict decides which one is integrated into `src/govui.js`.
+
+## Gallery round: six more directions and why each exists (2026-12-09)
+
+The owner's second note asked for exploration rather than more comparisons, so each new direction answers a different
+question a president's screen could ask, and each borrows a different professional device:
+
+- **D Front page** — the administration as a newspaper. Device: editorial hierarchy, a masthead, one lead story, deck,
+  drop cap and columns, so the most consequential decision is also the most prominent thing on the page. Reference: the
+  front-page convention described in editorial design practice ([NN/g visual hierarchy](https://www.nngroup.com/articles/visual-hierarchy/)).
+- **E Cabinet table** — the cabinet as a room. Device: spatial selection, one department open at a time instead of a list
+  of twelve rows. Reference: strategy games that seat advisors around a table and open detail in the centre, e.g.
+  Crusader Kings III's council view ([CK3 dev diaries](https://www.paradoxinteractive.com/games/crusader-kings-iii/news)).
+- **F The building** — a floor plan as navigation. Device: rooms as information architecture, with the painted office as
+  the establishing shot; a room list that states what is waiting inside. Reference: diegetic navigation in games and
+  place-based wayfinding.
+- **G The ledger** — a two-page institutional spread. Device: the record on the left, the administration on the right,
+  running heads, ruled paper, stamps for status. Reference: institutional ledgers and annual reports rather than screens.
+- **H The calendar** — the term as time. Device: a quarter axis with decisions due, orders running and cases filed, so
+  "when does this administration act" is answerable at a glance. Reference: Victoria 3's timeline and alert model.
+- **I The desk** — the office itself. Device: four objects (telephone, cabinet folder, signing pen, clock) open the four
+  things a president does; the painted room is the interface. Reference: diegetic interfaces where the world is the menu.
+
+Deliberate limits, to keep honest: the newspaper lead trusts one story to be the most important; the table shows one
+department at a time; the floor plan asks the player to scroll a building; the ledger is quieter than it is fast; the
+calendar says nothing about whether a due decision is easy; the desk hides counts behind objects until they are opened.
+These are design trade-offs for the owner's shortlist to weigh, not defects to fix blindly.

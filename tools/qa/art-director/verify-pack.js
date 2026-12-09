@@ -4,7 +4,7 @@ const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const { chromium } = require("playwright");
 
 const ROOT = process.cwd();
-const PACK = process.argv.find(a => a.startsWith("--pack="))?.slice(7) || "qa-report/art-director/pack-executive";
+const PACK = process.argv.find(a => a.startsWith("--pack="))?.slice(7) || "qa-report/art-director/packs/executive/v1";
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
 
 (async () => {

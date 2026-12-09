@@ -801,3 +801,42 @@ altered copies, 0 external network requests, 0 page errors.
 Run it: `scripts/windows/art-director.cmd -Action prototypes` (the launcher runs both checks and refuses to hand over a
 pack that fails them). Pack: `qa-report/art-director/pack-executive/index.html`. Nothing in `src/` changed; the shipped
 Executive screen, saves and artwork are untouched.
+## Executive gallery: nine directions, chosen instead of judged (Freebuff, 2026-12-09)
+
+The owner's second verdict was that structural prototypes were right but that four images across six comparisons was not
+enough exploration. The studio is gallery-first now: nine working directions are shown at once, at full size, in two
+desktop resolutions, and the owner shortlists as many as they want instead of answering pair after pair.
+
+**The six new directions** (A–C from the previous round stay in the gallery as earlier finalists):
+
+| | Institution | Reading order | Structure (nodes / blocks / columns) |
+|---|---|---|---|
+| D | A front page — masthead, one lead story, cabinet standings, the quarter in numbers | editorial, most important first | 146 / 10 / 3 |
+| E | The cabinet table — departments seated around the table, the selected one open in the middle | spatial, one department at a time | 203 / 10 / 2 |
+| F | The building — a floor plan of rooms (Oval Office, Cabinet Room, Budget Office, Counsel, Roosevelt Room) | navigational, room by room | 193 / 10 / 3 |
+| G | The ledger — a two-page institutional spread, the record on the left, the administration on the right | documentary, page by page | 189 / 13 / 4 |
+| H | The calendar — a quarter axis with decisions due, orders running and cases filed, detail underneath | temporal | 244 / 8 / 3 |
+| I | The desk — the painted Oval Office and four objects on the desk that open the administration | diegetic, object by object | 89 / 6 / 2 |
+| | The build as it ships (for reference) | | 540 / 2 / 1 |
+
+**Measured, not asserted.** Every direction is rendered from the same presidency (OH/D/21, six quarters, same approved
+portraits and scenes) at 1440×900 and 1920×900, full page. A repeated capture of the shipped screen sets the noise floor
+(0.5%); the directions differ from it by 66.7–73.4% of pixels at 1440 and 69.8–77.4% at 1920, and from each other by at
+least 28.7%. All nine: no control without an accessible name, no image without alt text, no undefined handler, no text
+below WCAG AA, no sideways scroll, at least twelve keyboard-reachable controls — and each design's own budget control was
+clicked in a real page and moved the real model (`G.ex.bud.req.edu` 0 → 1 in every direction).
+
+**Gallery behaviour, verified as the owner would use it.** `verify-gallery.js` stars two designs, opens one full size,
+switches to its 1920 render, records a component note, compares the finalists, finishes and exports. The page shows nine
+designs, leaks no direction or build identity, loads every copied image, makes no external request and raises no page
+error; the exported file is then read back through the importer: two favourites recorded as an unranked set, one explicit
+finalist choice recorded as one hash-bound pair, no invented pairs, no errors.
+
+**Immutable versions.** `gallery.js` writes `qa-report/art-director/packs/executive/vN` and refuses to reuse a version;
+the previous pair pack is preserved at `v1` with its screenshots, manifests and page. `prototype-pack.js` was retired
+because it deleted its output directory before rebuilding.
+
+**Launcher.** `scripts/windows/art-director.cmd -Action gallery` builds a new version and runs both checks before handing
+it over; `-Action open -Pack executive` opens the newest version, `-Pack executive-v1` the preserved pair pack, and
+`-Action import -Verdicts "<file>"` records `gallery-verdicts.json`. Courts and Justice directions can be photographed by
+the same builder without editing it: `--screen=Courts --tab=Courts --proto=<file> --css=<file>`.

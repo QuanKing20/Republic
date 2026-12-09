@@ -7,12 +7,12 @@
 .NOTES  ASCII only on purpose (Windows PowerShell 5.1 reads files without a byte-order mark as ANSI). No ternary, no ?? and no && (PowerShell 7 only). Nothing here edits the game or uploads an image.
 #>
 param(
-  [ValidateSet("check", "session", "prototypes", "open", "import", "review")]
+  [ValidateSet("check", "session", "gallery", "prototypes", "open", "import", "review")]
   [string]$Action = "session",
   [int]$Quarters = 6,
   [string]$Only = "",
   [string]$Verdicts = "",
-  [ValidateSet("session", "executive")]
+  [ValidateSet("session", "executive", "executive-v1")]
   [string]$Pack = "session",
   [switch]$Open
 )
@@ -20,7 +20,15 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 Set-Location $root
 # Two packs share one studio engine: the seven-workspace stylesheet session, and the Executive structural pack.
-$packDir = if ($Pack -eq "executive") { "pack-executive" } else { "session" }
+$packsRoot = Join-Path $root "qa-report/art-director/packs/executive"
+$latestPack = $null
+if (Test-Path $packsRoot) {
+  $latestPack = Get-ChildItem $packsRoot -Directory | Where-Object { $_.Name -match "^v[0-9]+$" } |
+    Sort-Object { [int]($_.Name.Substring(1)) } | Select-Object -Last 1
+}
+$packDir = "session"
+if ($Pack -eq "executive-v1") { $packDir = "packs/executive/v1" }
+elseif ($Pack -eq "executive") { if ($latestPack) { $packDir = "packs/executive/" + $latestPack.Name } else { $packDir = "pack-executive" } }
 $studio = Join-Path $root ("qa-report/art-director/" + $packDir + "/index.html")
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
@@ -66,23 +74,23 @@ if ($Action -eq "session") {
   Write-Host "The comparison studio is ready:" -ForegroundColor Green
   Write-Host "  $studio"
   Write-Host "Answer with 1 / 2 / 3 / 0, then Save. The downloaded verdicts.json comes back here:"
-  Write-Host ("  " + (Join-Path $PSScriptRoot "art-director.cmd") + " -Action import -Verdicts " + [char]34 + "<path to verdicts.json>" + [char]34)
+  Write-Host ("  " + (Join-Path $PSScriptRoot "art-director.cmd") + " -Action import -Verdicts " + [char]34 + "<path to gallery-verdicts.json>" + [char]34)
   if ($Open) { Start-Process $studio }
   exit 0
 }
 
-if ($Action -eq "prototypes") {
-  Write-Host "Rendering the three Executive directions from the same state and the same artwork. Nothing in the game changes." -ForegroundColor Yellow
-  & node tools/qa/art-director/prototype-pack.js
+if ($Action -eq "gallery" -or $Action -eq "prototypes") {
+  Write-Host "Rendering every Executive direction from the same state, at two desktop widths, into a new immutable gallery version. Nothing in the game changes." -ForegroundColor Yellow
+  & node tools/qa/art-director/gallery.js
   if ($LASTEXITCODE -ne 0) { Write-Host "The prototype pack was rejected by its own checks (near-duplicate, inaccessible or broken control). Do not answer it; report the output." -ForegroundColor Red; exit 17 }
-  & node tools/qa/art-director/verify-pack.js --pack=qa-report/art-director/pack-executive
+  & node tools/qa/art-director/verify-gallery.js
   if ($LASTEXITCODE -ne 0) { Write-Host "The pack failed its page/functional check (blindness, copies, or a control that does not move the model)." -ForegroundColor Red; exit 18 }
   Write-Host ""
-  Write-Host "The Executive comparison pack is ready:" -ForegroundColor Green
-  Write-Host ("  " + (Join-Path $root "qa-report/art-director/pack-executive/index.html"))
-  Write-Host "Answer with 1 / 2 / 3 / 0, then Save, then hand the file back:"
-  Write-Host ("  " + (Join-Path $PSScriptRoot "art-director.cmd") + " -Action import -Verdicts " + [char]34 + "<path to verdicts.json>" + [char]34)
-  if ($Open) { Start-Process (Join-Path $root "qa-report/art-director/pack-executive/index.html") }
+  Write-Host "The Executive design gallery is ready:" -ForegroundColor Green
+  Write-Host ("  " + $studio)
+  Write-Host "Shortlist as many designs as you like, add notes if you want, then Save and hand the file back:"
+  Write-Host ("  " + (Join-Path $PSScriptRoot "art-director.cmd") + " -Action import -Verdicts " + [char]34 + "<path to gallery-verdicts.json>" + [char]34)
+  if ($Open) { Start-Process $studio }
   exit 0
 }
 
