@@ -27,7 +27,7 @@ const cmd = process.argv.slice(2).find(a => !a.startsWith("--"));
     const r = await require("./experiment-pairs").build({ root: ROOT, out: path.resolve(arg("out")), states: arg("states") ? String(arg("states")).split(",") : undefined, tabs: arg("tabs") ? String(arg("tabs")).split(",") : undefined, salt: arg("salt") || undefined });
     console.log(JSON.stringify(r, null, 1));
   } else if (cmd === "pairs") {
-    const r = await require("./experiment-pairs").evaluate({ dir: path.resolve(arg("dir")), judgeName: arg("judge"), seed: +arg("seed") || 11, repeats: +arg("repeats") || 2 });
+    const r = await require("./experiment-pairs").evaluate({ root: ROOT, dir: path.resolve(arg("dir")), judgeName: arg("judge"), seed: +arg("seed") || 11, repeats: +arg("repeats") || 2 });
     console.log(JSON.stringify(r, null, 1));
   } else if (cmd === "consistency") {
     await require("./experiment-consistency").run({ root: ROOT, out: path.resolve(arg("out")), stateId: arg("state") }); console.log("done", arg("state"));

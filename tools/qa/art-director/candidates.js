@@ -7,6 +7,7 @@
 // orders are evaluated) and advisory: without a certified preference model it reports measurements and refuses to
 // rank by taste. This is the "compare rendered implementations, not intentions" requirement of #169.
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
+const { pathToFileURL } = require("node:url");
 const { features } = require("./features");
 const P = require("./preference");
 
@@ -27,10 +28,10 @@ async function render(state, out, variants) {
   const browser = await chromium.launch({ args: ["--allow-file-access-from-files"] });
   const shots = [];
   for (const v of [{ name: "base", css: "" }, ...variants]) {
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, offline: true });
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    await page.goto("file://" + path.join(ROOT, "index.html"));
+    await page.goto(pathToFileURL(path.join(ROOT, "index.html")).href);
     await page.waitForFunction(() => typeof newGame === "function", null, { timeout: 20000 });
     await page.evaluate(st => {
       newGame({ st: st.state || "OH", pt: st.pt || "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: st.start || "office" });
@@ -53,14 +54,13 @@ async function render(state, out, variants) {
 function compare(shots) {
   const model = (() => { try { return require(path.join(ROOT, "qa-report", "art-director", "model.json")); } catch (e) { return null; } })();
   const head = model ? (model.model || model) : null;
-  const certified = !!(model && model.verdict && model.verdict.verdict === "certified");
   const items = shots.map(s => {
     const buf = fs.readFileSync(path.join(ROOT, s.file)), f = features(buf), digest = sha(buf);
     return { id: digest.slice(0, 8), variant: s.variant, vector: f.vector, measured: f.measured, digest };
   });
   // A variant that changed nothing must measure as nothing: identical renders are reported, never "preferred".
   const base = items.find(i => i.variant === "base");
-  const identical = new Map(items.map(i => [i.variant, !!base && i.vector.every((v, k) => Math.abs(v - base.vector[k]) < 1e-9)]));
+  const identical = new Map(items.map(i => [i.variant, !!base && i.digest === base.digest]));
   const pairs = [];
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
     const a = items[i], b = items[j];
@@ -69,14 +69,14 @@ function compare(shots) {
       a: a.id, b: b.id, variants: [a.variant, b.variant],
       probability_a_wins: forward == null ? null : Math.round(forward * 1e4) / 1e4,
       order_symmetric: forward == null ? null : (forward >= 0.5) !== (reverse >= 0.5) ? false : true,
-      verdict: forward == null ? "no-evidence" : !certified ? "descriptive-only" : Math.max(forward, 1 - forward) >= 0.8 ? "clear preference" : "indistinguishable",
+      verdict: forward == null ? "no-evidence" : "descriptive-only",
     });
   }
   return {
     schema: "republic.art.candidates/1", advisory: true,
     note: "Candidates are compared as rendered. A taste ranking is reported only when the preference head is certified; measurements are always reported.",
     candidates: items.map(i => ({ variant: i.variant, digest: i.digest.slice(0, 12), identical_to_base: identical.get(i.variant), measured: i.measured })),
-    pairs, taste_certified: certified,
+    pairs, taste_certified: false,
   };
 }
 

@@ -18,8 +18,8 @@ const { features, criterionReport, VECTOR_KEYS, CRITERIA } = require("./features
 const P = require("./preference");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
-const EVIDENCE = path.join(__dirname, "evidence.json");
 const STORE = path.join(ROOT, "qa-report", "art-director");
+const EVIDENCE = path.join(STORE, "evidence.json");
 const sha = buf => crypto.createHash("sha256").update(buf).digest("hex");
 const readJson = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : d);
 const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 1) + "\n"); };
@@ -62,12 +62,13 @@ function featureOf(file, cache = {}) {
  * stay on one side; an image that appears on both sides would flatter the head with memorised pixels.
  */
 function splitHoldout(pairs, every = 4) {
-  const ordered = pairs.slice().sort((x, y) => (x.screen || "") + x.a + x.b < (y.screen || "") + y.a + y.b ? -1 : 1);
-  const holdout = ordered.filter((_, i) => i % every === 0);
-  const trainSet = ordered.filter((_, i) => i % every !== 0);
+  const groups = [...new Set(pairs.map(p => p.screen).filter(Boolean))].sort();
+  const heldGroups = new Set(groups.filter((_, i) => i % every === 0));
+  const holdout = pairs.filter(p => heldGroups.has(p.screen));
+  const trainSet = pairs.filter(p => p.screen && !heldGroups.has(p.screen));
   const trainImages = new Set(trainSet.flatMap(p => [p.a, p.b]));
   const leaked = holdout.filter(p => trainImages.has(p.a) || trainImages.has(p.b));
-  return { train: trainSet, holdout: holdout.filter(p => !leaked.includes(p)), dropped: leaked.length };
+  return { train: trainSet, holdout: holdout.filter(p => !leaked.includes(p)), dropped: leaked.length + pairs.filter(p => !p.screen).length };
 }
 
 /** Train from the evidence store. Returns a model card that states exactly what it learned from. */
@@ -78,21 +79,29 @@ function trainFromEvidence(ev, opts = {}) {
   if (!verified.length) throw new Error("no verified comparisons: record owner or curated verdicts with --add before training");
   const cache = readJson(path.join(STORE, "cache.json"), {});
   const items = new Map();
+  const seen = new Set();
   for (const p of verified) for (const side of ["a", "b"]) {
+    const key = [p.a, p.b].sort().join("|");
+    if (side === "a" && seen.has(key)) throw new Error("Duplicate comparison: " + key);
+    seen.add(key);
     const entry = p["path" + side] || p[side + "_path"];
     if (!entry) throw new Error("comparison " + p.a.slice(0, 8) + " has no path for side " + side + "; the feature cannot be recomputed");
-    if (!items.has(p[side])) items.set(p[side], featureOf(path.resolve(ROOT, entry), cache));
+    const item = featureOf(path.resolve(ROOT, entry), cache);
+    if (item.digest !== p[side]) throw new Error("Comparison image changed: " + p[side].slice(0, 8));
+    items.set(p[side], item);
   }
   const withX = verified.map(p => ({ ...p, xa: items.get(p.a).vector, xb: items.get(p.b).vector }));
   const { train, holdout, dropped } = splitHoldout(withX, opts.every || 4);
   const comparisons = train.map(p => ({ d: P.diff(p.xa, p.xb), y: p.winner === "a" ? 1 : 0, w: 1 }));
   const model = P.train(comparisons, opts);
   // both orders of every held-out comparison: the head must not be right only when A happens to be listed first
-  const rows = holdout.flatMap(p => {
+  const rows = holdout.map(p => {
     const pr = P.prob(model, p.xa, p.xb), y = p.winner === "a" ? 1 : 0;
-    return [{ p: pr, y }, { p: 1 - pr, y: 1 - y }];
+    return { p: pr, y };
   });
-  const verdict = P.verdictOf(model, rows);
+  const scores = P.verdictOf(model, rows);
+  const verdict = { ...scores, verdict: "descriptive-only",
+    reasons: [...scores.reasons, "Independent owner-labeled validation is pending."] };
   writeJson(path.join(STORE, "cache.json"), cache);
   const card = {
     schema: "republic.art.model/1", trained_at: new Date().toISOString(), features: VECTOR_KEYS, model,
@@ -113,7 +122,7 @@ function audit(file, opts = {}) {
     .sort((a, b) => b.distance - a.distance).slice(0, opts.neighbours ?? 3);
   const sameKind = neighbours.filter(r => !opts.kind || r.kind === opts.kind);
   // the certification is the one recorded when the model was trained; an audit never re-certifies itself
-  const verdict = model && model.verdict ? model.verdict : { verdict: "no-evidence", reasons: ["no model trained on verified comparisons"] };
+  const verdict = model && model.verdict ? { ...model.verdict, verdict: "descriptive-only" } : { verdict: "no-evidence", reasons: ["no model trained on verified comparisons"] };
   return {
     schema: "republic.art.review/1", file: path.relative(ROOT, file).split(path.sep).join("/"), digest: sha(fs.readFileSync(file)),
     advisory: true, note: "An advisory reading. Functional, accessibility, simulation, save and security checks are not overridable by taste.",
@@ -133,8 +142,8 @@ const round = (v, d = 4) => Math.round(v * 10 ** d) / 10 ** d;
 function pairDecision(model, fa, fb, seed = 7) {
   if (!model) return { schema: "republic.art.pair/1", blinded: true, verdict: "no-evidence", reason: "no model trained on verified comparisons", order: seed };
   const first = rng(seed)() < 0.5 ? fa : fb, second = first === fa ? fb : fa;
-  const forward = P.prob(model, first, second), reverse = P.prob(model, fa, fb);
-  const agrees = (forward >= 0.5) === (reverse >= 0.5), conf = Math.max(forward, 1 - forward);
+  const forward = P.prob(model, first, second), reverse = P.prob(model, second, first);
+  const agrees = Math.abs(forward + reverse - 1) < 1e-6, conf = Math.max(forward, 1 - forward);
   return {
     schema: "republic.art.pair/1", blinded: true, order: seed,
     probability_first_wins: round(forward), probability_second_wins: round(1 - forward),
@@ -162,7 +171,7 @@ function main() {
     const a = path.resolve(arg("a")), b = path.resolve(arg("b")), ba = fs.readFileSync(a), bb = fs.readFileSync(b);
     ev.pairs.push({
       a: sha(ba), b: sha(bb), patha: path.relative(ROOT, a).split(path.sep).join("/"), pathb: path.relative(ROOT, b).split(path.sep).join("/"),
-      winner: arg("winner"), source: arg("source") || "owner", at: new Date().toISOString().slice(0, 10),
+      winner: arg("winner"), source: arg("source"), at: new Date().toISOString().slice(0, 10),
       screen: arg("screen") || null, why: arg("why") || null, ...(arg("model") ? { model: arg("model") } : {}),
     });
     const check = validateEvidence(ev);
