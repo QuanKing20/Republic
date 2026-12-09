@@ -27,6 +27,24 @@ test("the Executive tab opens with its own masthead plate over the painted offic
   assert.equal(g.run("banner(0)"), "", "the Executive tab owns its masthead, so the global banner stays away");
 });
 
+// The first-view budget at 1440x900: the desk and the cabinet are the subject, so the letterhead stopped
+// restating the quarter and the party that the issue panel and the dossier ribbon already state. Measured
+// separately in the browser (the cabinet portrait band now starts 95px above the fold); this pins the text.
+test("the Executive letterhead states the administration once and leaves the cabinet room", () => {
+  const g = pres(79);
+  const h = g.run("vX()");
+  const mast = h.slice(0, h.indexOf("</header>") + 9);
+  assert.doesNotMatch(mast, /rp-mast-foot/, "the foot line that repeated the quarter and the party is gone");
+  assert.doesNotMatch(mast, /schedule slots/, "the subtitle no longer repeats the ribbon's schedule");
+  assert.match(g.run("dossierRibbonH(0)"), /Quarter schedule/, "the schedule is still stated, in the dossier ribbon above the tab");
+  assert.match(mast, /class="rp-mast[^"]*bare/, "the plate is marked as the variant without a foot");
+  assert.match(mast, /The desk is yours/, "the issue panel still carries the quarter");
+  const obs = g.run("G.off=0;syncSeat();vX()");
+  assert.match(obs, /Who runs the/, "out of office the masthead still says what the page is for");
+  assert.match(obs, /<p>Who runs the[\s\S]*?<\/p>/, "the explanatory line is a real subtitle, not a stray paragraph");
+  assert.doesNotMatch(obs, /rp-mast-foot/, "the observing letterhead does not redecorate with a foot line either");
+});
+
 test("every instrument reads the state's own count", () => {
   const g = pres(62);
   const h = g.run("vX()");

@@ -20,12 +20,15 @@ function rpMastH(o){
   o=o||{};
   const art=o.scene?scenePaintH(o.scene,"rp-mast-art"):"",
    aside=o.aside||`<div class="rp-issue"><small>Reporting period</small><time>${esc(dt())}</time><span>${esc(qlab(G.n.q))}</span></div>`;
-  return `<header class="rp-mast${o.compact?" compact":""}${o.wide?" wide":""}"${o.kind?` data-institution="${esc(o.kind)}"`:""}>
+  // A mast may drop its foot line: when the issue date and the administration are already stated beside the
+  // title, repeating them at the bottom costs a band of height on a working screen and says nothing new.
+  const noFoot=o.foot===false;
+  return `<header class="rp-mast${o.compact?" compact":""}${noFoot?" bare":""}${o.wide?" wide":""}"${o.kind?` data-institution="${esc(o.kind)}"`:""}>
  ${art}<span class="rp-mast-wash" aria-hidden="true"></span>
  <div class="rp-mast-main"><div class="rp-crest" aria-hidden="true">${ic(o.icon||"flag",26)}</div>
   <div class="rp-mast-copy"><small class="rp-kicker">${esc(o.kicker||"")}</small><h2>${o.title||""}</h2>${o.sub?`<p>${esc(o.sub)}</p>`:""}</div></div>
  <div class="rp-mast-side">${aside}</div>
- <div class="rp-mast-foot"><span>${esc(o.foot||"Republic · Public record")}</span><span class="rp-mast-seal">${esc(o.seal||"REPUBLIC")}</span></div>
+ ${noFoot?"":`<div class="rp-mast-foot"><span>${esc(o.foot||"Republic · Public record")}</span><span class="rp-mast-seal">${esc(o.seal||"REPUBLIC")}</span></div>`}
 </header>`;
 }
 // A row of engraved instruments. Each item: {label, value, sub, tone:"ok|bad|warn|"}.

@@ -730,6 +730,19 @@
   letter-spacing:0;text-transform:none;color:#f3e7d0}
 .view[data-screen="Executive"] .exec-head .exec-count{font:600 40px/1 var(--serif);font-variant-numeric:tabular-nums;color:#dcc08a}
 .view[data-screen="Executive"] .exec-head .exec-meta{font-size:12px;color:#a9b6c5;text-align:right;white-space:nowrap}
+/* First-view budget at 1440x900: the desk and the cabinet are the subject. The letterhead drops its duplicate
+   foot line, and the instrument rail and card rules tighten, so the portrait band (74px) clears the fold
+   instead of starting 7px under it. Measured against the real layout, not estimated. */
+.view[data-screen="Executive"]{padding-top:18px}
+.view[data-screen="Executive"] .rp-mast{margin-bottom:12px}
+.view[data-screen="Executive"] .rp-mast.bare{min-height:0}
+.view[data-screen="Executive"] .rp-mast.bare .rp-mast-main{padding-bottom:24px}
+.view[data-screen="Executive"] .rp-mast.bare .rp-mast-side{padding-bottom:24px}
+.view[data-screen="Executive"] .rp-stats{margin-bottom:12px}
+.view[data-screen="Executive"] .rp-stat{padding:10px 16px 11px}
+.view[data-screen="Executive"] .rp-stat b{font-size:28px;line-height:1.05}
+.view[data-screen="Executive"] .exec-head .exec-count{font-size:30px}
+.view[data-screen="Executive"] .sig-desk:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
 .view[data-screen="Executive"] .exec-ledger>.it{padding:12px 0;border-top:1px solid #223042}
 .view[data-screen="Executive"] .exec-ledger>.it:first-of-type{border-top:0;padding-top:2px}
 .view[data-screen="Executive"] .exec-ledger .it>b{font:600 18px/1.28 var(--serif);color:#f5ead4}
@@ -931,7 +944,7 @@
    and the cost of the choice sit beside them. A wide desk uses both columns instead of leaving half empty. */
 .view[data-screen="Executive"] .sig-row{display:grid;gap:5px 28px;padding:12px 0 13px;border-top:1px solid #1e2b39}
 .view[data-screen="Executive"] .sig-row:first-of-type{border-top:0;padding-top:2px}
-@media(min-width:1050px){.view[data-screen="Executive"] .sig-row{grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);align-items:start}
+@media(min-width:1050px){.view[data-screen="Executive"] .sig-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
  .view[data-screen="Executive"] .sig-side{padding-left:20px;border-left:1px solid #223042}}
 @media(max-width:1049px){.view[data-screen="Executive"] .sig-side{padding-top:8px;border-top:1px solid #223042}}
 .view[data-screen="Executive"] .sig-provisions{margin:4px 1px 7px;font-size:13px;line-height:1.5;color:#c9d4e0;max-width:68ch}

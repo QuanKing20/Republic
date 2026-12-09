@@ -96,8 +96,15 @@ function vX(){const l=exLv(),show=l||"S",E=G.ex,c=chief(show),I=openI().filter(i
  orders=E.ord.filter(o=>o.l===show&&o.st==="active").length,
  cases=G.ct.cs.filter(x=>x.lv===show&&x.st!=="closed").length;
  const mast=rpMastH({kind:"executive",compact:true,kicker:show==="F"?"The White House · executive branch":`${sn(G.home)} · the state executive`,
-  title:`${chN(show)} ${esc(c.nm)}`,sub:l?`${lvName(show)} · ${G.cap} of ${slotMax()} schedule slots remain this quarter`:`Who runs the ${lvN(show)} agencies, and how well`,
-  scene:show==="F"?"president-office":"governor-office",icon:"flag",foot:`${esc(qlab(G.n.q))} · ${l?"your administration":"not your branch"} · ${c.p==="D"?"Democratic":"Republican"} administration`,
+  title:`${chN(show)} ${esc(c.nm)}`,
+  // In office the schedule is already in the dossier ribbon ("Quarter schedule 4/4"), so the subtitle
+  // repeated it; without it the cabinet portraits clear the 1440x900 fold. Out of office the line stays,
+  // because there the masthead has to say what the page is for.
+  sub:l?null:`Who runs the ${lvN(show)} agencies, and how well`,
+  scene:show==="F"?"president-office":"governor-office",icon:"flag",
+  // The issue date and the administration are already in the panel beside the title and in the dossier
+  // ribbon, so the foot line is dropped: it cost a band of height and repeated both.
+  foot:false,
   aside:`<div class="rp-issue"><small>${l?"In office":"Observing"}</small><time>${esc(qlab(G.n.q))}</time><span>${esc(l?"The desk is yours":"Executive branch")}</span></div>`});
  const strip=rpStatsH([
   {label:"Decisions waiting",value:String(decisions),sub:decisions?"on your desk":"desk clear",tone:decisions?"warn":""},
