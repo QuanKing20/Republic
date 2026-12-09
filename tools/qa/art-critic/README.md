@@ -159,8 +159,9 @@ the same root, branch and HEAD. The tool stores metadata only and has no lifecyc
 - The "strong" label means an existing catalog screen, not an owner approval. There is no owner preference in this
   pilot and no AI answer is stored as an owner label.
 - The defects are controlled mutations, not real rejected submissions. The benchmark is small.
-- The generic heuristic was corrected after inspecting the Courts screen; Energy and News are the only clean
-  held-out screens. Do not claim generalisation to unseen families.
+- The generic heuristic was corrected after inspecting the Courts screen. Energy and News were captured after the
+  thresholds were frozen; News is now a recorded false rejection for `generic` and `variety`. Do not claim
+  generalisation to unseen families.
 - Qwen3-VL 4B is advisory. It is not used in the hard gates and its flip is evidence that order matters.
 - Candidate J was captured on the local 2026-12-08 alpha package; the exact game files and prototype bytes are
   hashed in `evidence/candidate-j.json`. It is not a production integration and no owner verdict exists.

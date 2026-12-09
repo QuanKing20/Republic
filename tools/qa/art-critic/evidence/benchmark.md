@@ -1,6 +1,6 @@
 # Independent art-critic benchmark
 
-Generated 2026-12-09T21:46:46.983Z from 27 captured cases at 1440x900.
+Generated 2026-12-09T21:50:45.259Z from 27 captured cases at 1440x900.
 Hard gates are objective and blocking. Artistic criteria are advisory. AI opinions are never owner labels.
 
 ## Screening
@@ -63,7 +63,7 @@ The abstention control (no DOM evidence) returned **abstain**: Missing mandatory
 - The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.
 - Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.
 - DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.
-- The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen and are the only clean held-out screens.
+- The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. News is now a recorded false rejection for generic/variety because the inventory misses newspaper structure; that criterion was not changed.
 
 ## Reproduce
 

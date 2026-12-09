@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.critic.benchmark/1",
- "at": "2026-12-09T21:46:46.983Z",
+ "at": "2026-12-09T21:50:45.259Z",
  "corpus": {
   "screens": [
    "Justice",
@@ -41,7 +41,7 @@
     "acceptRate": 0,
     "functionalFail": 2,
     "artisticFail": 8,
-    "decideMs": 0.28
+    "decideMs": 0.3
    },
    "strong": {
     "n": 6,
@@ -54,7 +54,7 @@
     "acceptRate": 83.3,
     "functionalFail": 0,
     "artisticFail": 1,
-    "decideMs": 0.72
+    "decideMs": 0.66
    },
    "repairs": {
     "n": 10,
@@ -67,7 +67,7 @@
     "acceptRate": 90,
     "functionalFail": 0,
     "artisticFail": 1,
-    "decideMs": 0.21
+    "decideMs": 0.22
    }
   },
   "calibration": {
@@ -82,7 +82,7 @@
     "acceptRate": 0,
     "functionalFail": 1,
     "artisticFail": 4,
-    "decideMs": 0.21
+    "decideMs": 0.22
    },
    "strong": {
     "n": 2,
@@ -95,7 +95,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.67
+    "decideMs": 0.61
    },
    "repairs": {
     "n": 5,
@@ -123,7 +123,7 @@
     "acceptRate": 0,
     "functionalFail": 1,
     "artisticFail": 4,
-    "decideMs": 0.07
+    "decideMs": 0.08
    },
    "strong": {
     "n": 2,
@@ -149,7 +149,7 @@
     "acceptRate": 80,
     "functionalFail": 0,
     "artisticFail": 1,
-    "decideMs": 0.07
+    "decideMs": 0.08
    }
   },
   "extra": {
@@ -484,7 +484,7 @@
   "The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.",
   "Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.",
   "DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.",
-  "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen and are the only clean held-out screens."
+  "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. News is now a recorded false rejection for generic/variety because the inventory misses newspaper structure; that criterion was not changed."
  ],
  "rows": [
   {
@@ -498,7 +498,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.66
+   "ms": 0.6
   },
   {
    "id": "justice-clip",
@@ -541,7 +541,7 @@
    "fails": [
     "repetition"
    ],
-   "ms": 0.04
+   "ms": 0.05
   },
   {
    "id": "justice-repeat-repaired",
@@ -554,7 +554,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.03
+   "ms": 0.04
   },
   {
    "id": "justice-focal",
@@ -569,7 +569,7 @@
    "fails": [
     "focal"
    ],
-   "ms": 0.04
+   "ms": 0.03
   },
   {
    "id": "justice-focal-repaired",
@@ -582,7 +582,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.03
+   "ms": 0.02
   },
   {
    "id": "justice-flat",
@@ -597,7 +597,7 @@
    "fails": [
     "hierarchy"
    ],
-   "ms": 0.03
+   "ms": 0.04
   },
   {
    "id": "justice-flat-repaired",
@@ -681,7 +681,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "courts-repeat",
@@ -696,7 +696,7 @@
    "fails": [
     "repetition"
    ],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "courts-repeat-repaired",
@@ -739,7 +739,7 @@
    "fails": [
     "hierarchy"
    ],
-   "ms": 0.03
+   "ms": 0.02
   },
   {
    "id": "courts-flat",
@@ -797,7 +797,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "executive-clean",
