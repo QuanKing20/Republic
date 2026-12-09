@@ -1,3 +1,47 @@
+## Dec 9 U5: one Executive room, one visual language, and the gallery checks that were too weak (`freebuff/u1-u2-152`)
+
+The owner's second review asked for a production Executive interface synthesised from the shortlist instead of a sixth
+gallery, a shared premium language across the five workspaces, real UI research, and a narrow fix of the gallery
+verification defects in #63. This pass changes presentation only; simulation, saves and approved artwork are untouched.
+
+- **The Executive room is now the President's desk.** A masthead plate sits over the painted office, with five engraved
+  instruments (approval, coalition, economy, standing, next test) read as a single row of dials. Decisions are a ruled
+  ledger, not a stack of cards. The cabinet is a portrait wall with performance rings and one line of standing business;
+  the budget and the orders register are documents below the fold. Nothing on the page is a bare number: every
+  instrument names its source, every ring its measure. `cabH`/`adminStripH` were replaced by `cabWallH`/`execRailH`/
+  `execQuietH`; `vX` builds its main column lazily so the same code renders for a legislator (verified in the harness for
+  all five tabs).
+- **A shared kit, not five restyles.** `src/institution.js` is the visual grammar: `rpMastH` (plate + kicker + rule),
+  `rpStatsH` (engraved instrument row), `rpFigureH` (numbered chart plate with caption and source), `rpRingH`,
+  `rpBarH`, `rpLedgerRowH`. Nation gets an atlas masthead with map-and-trend figures; Economy and Energy their numbered
+  plates (Energy also a capacity-mix bar); Press becomes a newspaper artefact with its edition above the wire. The
+  global banner is suppressed for Executive, State and News because each now owns its masthead.
+- **Research.** `docs/research/executive-command-center.md` records what CK3, Victoria 3, Suzerain, Football Manager and
+  RimWorld actually do with a national dashboard, what Republic was missing against each, and the one rule taken from each.
+- **Gallery verification, fixed at the cause (#63).** Six narrow defects, all in the existing tools:
+  1. Every candidate is photographed from one validated `saveText()`/`loadText()` snapshot, restored before each
+     capture at each width — the "identical state" claim is now proved, not assumed (a click could previously move the
+     state for the next candidate).
+  2. The functional check is a per-screen contract (`selector`/`reset`/`read`), so Courts and Justice can prove their
+     own real control and the Executive budget step is measured from zero for every direction (C and D previously read
+     as "did not move" because A had already filled the request).
+  3. The action check runs after the last capture and restores again, so no screenshot ever shows a clicked state.
+  4. Accessibility is measured at each width, and rejection is evaluated per width: a design can pass at 1440 and clip
+     or lose a name at 1920.
+  5. The studio export verifies the hash of **every** rendered width, not only the first, before crediting a verdict.
+  6. `restore` passes one argument to Playwright (the two-argument call fails the whole build) and progress is printed
+     per capture.
+- **Evidence.** `node tools/qa/art-director/gallery.js --into=8`: 9 directions, 21 renders, **0 rejects**, all nine
+  click reports `changed: true` from a zeroed request, noise floor 0.5 %, minimum pairwise difference 28.74 %; the pack
+  records `accessibilityByWidth` (0 unnamed controls, 0 AA failures, 0 px overflow at both widths).
+  `node tools/qa/art-director/verify-gallery.js --screen=executive --version=8`: hash-bound export with both widths,
+  0 errors, 0 external requests. `node tools/qa/visual/workspaces.js`: 5 screens × 2 widths, 0 page errors, 0 external
+  requests, 0 missing art, no overflow; output in `qa-report/visual-preview/` (`preview.json`, `index.html`, `shots/`).
+- **Tests.** 3 new pins in `tests/art-director-gallery.test.js` (wide-render tamper refused, contract-driven action,
+  restore-before-capture order and per-width accessibility), 10/10; `art-director-studio`, `art-director`,
+  `executive-prototypes` green.
+- **Open.** Courts/Justice previews belong to Freebuff 2; the owner's verdict still decides which synthesised room ships.
+
 # Development log
 
 ## Dec 8 U1 and U2: the command bar leaves the content plane, and the last reading samples (`freebuff/visual-u1-u2`, stacked on consolidated #152)
