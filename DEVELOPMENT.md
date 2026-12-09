@@ -1,3 +1,30 @@
+## Dec 9 Lane 1 review 7561844893: ancestry is proved from the candidate's history, and paths cannot leave the root (`freebuff/u1-u2-152`)
+
+The independent review accepted the Press interface work and held provenance: `assertReachable()` treated a successful
+by-SHA fetch in a shallow clone as proof that the commit is an ancestor of HEAD. It is not. A host serves any commit
+reachable from any ref, so a sibling branch's tip is served and resolves locally while lying outside the candidate's
+history. Independently reproduced in a disposable repository (main plus an unrelated sibling branch, depth-one clone of
+main): `fetch --depth=1 origin <sibling>` succeeded, `cat-file -e` succeeded, `merge-base --is-ancestor` correctly failed.
+
+- **Ancestry is walked, not inferred.** `requireAncestor()` asks `merge-base --is-ancestor` first; in a shallow checkout
+  it deepens the candidate's own history in bounded steps (128, 512, 2048 commits) and, if the boundary still hides the
+  commit, unshallows once — all with `--filter=blob:none`, so no image blob is fetched. Every answer comes from the local
+  graph; if the relation cannot be proved the test fails closed. A commit origin serves is used to obtain objects, never
+  to establish ancestry.
+- **Cost of the honest check, measured against GitHub** from a CI-shaped depth-one clone of `10a0f25c`:
+  `fetch --deepen=128 --filter=blob:none` took **1.8 s and added 2 MB for 358 commits** (the checkout already carries
+  370 MB of working-tree blobs), after which `513d45ba` was a proved ancestor. The blobless by-SHA fetch for the tree and
+  hash checks is unchanged.
+- **Path validation restored.** `!s.file.includes("\\\\")` matched two backslashes, not one, so a single `\` passed; a
+  `..` segment that resolved outside the evidence root also passed. `evidenceFile()` now rejects absolute paths, drive
+  letters, any backslash, parent-directory segments, and any resolution outside the repository root, and it is the only
+  way the image tests reach a file.
+- **Negative fixtures, so the rules can fail.** One new test builds the sibling-branch repository in a temp directory,
+  clones it depth-one and full, proves that the by-SHA fetch and cat-file accept the sibling, then requires the shallow
+  checkout to deepen for a real ancestor, requires both checkouts to reject the sibling, and requires the full checkout
+  to need no fetch. A second test feeds the path validator single-backslash, double-backslash, UNC, `..`, absolute and
+  drive-letter fixtures plus a real path that must resolve. Provenance suite 6 → 8 tests.
+
 ## Dec 9 Lane 1 CI repair: the atlas follows the Press interface, and evidence survives a shallow checkout (`freebuff/u1-u2-152`)
 
 Two hosted jobs failed on PR #181 for defects in the checks, not in the game. Both were reproduced locally before
@@ -16,10 +43,10 @@ being corrected, and neither correction relaxes what is asserted.
   not contain the commits the manifest names, so `git cat-file` and `rev-parse <rev>:src` failed on jobs 148533510750.
   The suite now fetches exactly the named commits — full-SHA arguments through `execFileSync`, never a shell — with
   `--depth=1 --filter=blob:none`, because every check reads source trees, not the repository's image blobs. When the
-  clone is shallow it also asks origin for the commit by SHA: a host answers that only for commits reachable from a
-  ref, which is the same guarantee the local ancestry walk gives on a full clone. A server without partial-clone
-  support falls back to a plain depth-one fetch; no assertion is skipped. Measured on commit `513d45ba`: tree-only
-  **61.5 KiB in 0.77 s**, the same commit's full snapshot **369 MiB in 8.8 s**.
+  clone is shallow it also asked origin for the commit by SHA. **That was not an ancestry proof** — a host serves any
+  commit reachable from any ref, including a sibling branch's tip — and it has since been replaced by the chain walk
+  recorded above. A server without partial-clone support falls back to a plain depth-one fetch; no assertion is skipped.
+  Measured on commit `513d45ba`: tree-only **61.5 KiB in 0.77 s**, the same commit's full snapshot **369 MiB in 8.8 s**.
 - **Historical integrity and candidate freshness were the same assertion, which is why later work broke it.** The old
   test demanded `git diff <capture> HEAD -- src index.html` be empty, so any legitimate integration after the capture
   invalidated published evidence. Integrity stays timeless (the capture names a real, reachable commit whose `src`
