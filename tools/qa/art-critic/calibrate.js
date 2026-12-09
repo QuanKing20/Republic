@@ -107,7 +107,7 @@ function main() {
       "The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.",
       "Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.",
       "DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.",
-      "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. News is now a recorded false rejection for generic/variety because the inventory misses newspaper structure; that criterion was not changed.",
+      "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. The News generic/variety failure was an evidence-capture error: bare <article> columns were counted as dashboard cards. The layout fingerprint now counts newspaper semantics; no threshold moved. The Courts repair hierarchy failure was a scroll-position capture error, fixed by resetting the page before every sample.",
     ],
     rows: rows.map(({ findings, ...r }) => ({ id: r.id, screen: r.screen, split: r.split, label: r.label, variant: r.variant,
       decision: r.decision, functional: r.functional, artistic: r.artistic, score: r.score, fails: r.fails, ms: r.ms })),

@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.critic.benchmark/1",
- "at": "2026-12-09T21:50:45.259Z",
+ "at": "2026-12-09T22:07:05.198Z",
  "corpus": {
   "screens": [
    "Justice",
@@ -41,33 +41,33 @@
     "acceptRate": 0,
     "functionalFail": 2,
     "artisticFail": 8,
-    "decideMs": 0.3
+    "decideMs": 0.31
    },
    "strong": {
     "n": 6,
-    "accept": 5,
+    "accept": 6,
     "revise": 0,
-    "reject": 1,
+    "reject": 0,
     "abstain": 0,
     "falseApprovalRate": null,
-    "falseRejectionRate": 16.7,
-    "acceptRate": 83.3,
+    "falseRejectionRate": 0,
+    "acceptRate": 100,
     "functionalFail": 0,
-    "artisticFail": 1,
-    "decideMs": 0.66
+    "artisticFail": 0,
+    "decideMs": 1
    },
    "repairs": {
     "n": 10,
-    "accept": 9,
-    "revise": 1,
+    "accept": 10,
+    "revise": 0,
     "reject": 0,
     "abstain": 0,
     "falseApprovalRate": null,
     "falseRejectionRate": null,
-    "acceptRate": 90,
+    "acceptRate": 100,
     "functionalFail": 0,
-    "artisticFail": 1,
-    "decideMs": 0.22
+    "artisticFail": 0,
+    "decideMs": 0.23
    }
   },
   "calibration": {
@@ -82,7 +82,7 @@
     "acceptRate": 0,
     "functionalFail": 1,
     "artisticFail": 4,
-    "decideMs": 0.22
+    "decideMs": 0.23
    },
    "strong": {
     "n": 2,
@@ -95,7 +95,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.61
+    "decideMs": 0.93
    },
    "repairs": {
     "n": 5,
@@ -108,7 +108,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.14
+    "decideMs": 0.16
    }
   },
   "heldout": {
@@ -136,20 +136,20 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.02
+    "decideMs": 0.03
    },
    "repairs": {
     "n": 5,
-    "accept": 4,
-    "revise": 1,
+    "accept": 5,
+    "revise": 0,
     "reject": 0,
     "abstain": 0,
     "falseApprovalRate": null,
     "falseRejectionRate": null,
-    "acceptRate": 80,
+    "acceptRate": 100,
     "functionalFail": 0,
-    "artisticFail": 1,
-    "decideMs": 0.08
+    "artisticFail": 0,
+    "decideMs": 0.07
    }
   },
   "extra": {
@@ -168,16 +168,16 @@
    },
    "strong": {
     "n": 2,
-    "accept": 1,
+    "accept": 2,
     "revise": 0,
-    "reject": 1,
+    "reject": 0,
     "abstain": 0,
     "falseApprovalRate": null,
-    "falseRejectionRate": 50,
-    "acceptRate": 50,
+    "falseRejectionRate": 0,
+    "acceptRate": 100,
     "functionalFail": 0,
-    "artisticFail": 1,
-    "decideMs": 0.03
+    "artisticFail": 0,
+    "decideMs": 0.04
    },
    "repairs": {
     "n": 0,
@@ -236,7 +236,7 @@
    "flagged": 2,
    "accepted": 0,
    "repairs": 2,
-   "repairsAccepted": 1,
+   "repairsAccepted": 2,
    "criterion": [
     "focal"
    ],
@@ -246,7 +246,7 @@
    ],
    "scoreAfter": [
     1,
-    0.833
+    1
    ]
   },
   "flat": {
@@ -356,10 +356,10 @@
    "screen": "Courts",
    "variant": "focal",
    "before": "revise",
-   "after": "revise",
+   "after": "accept",
    "scoreBefore": 0.833,
-   "scoreAfter": 0.833,
-   "improved": false
+   "scoreAfter": 1,
+   "improved": true
   },
   {
    "screen": "Courts",
@@ -484,7 +484,7 @@
   "The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.",
   "Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.",
   "DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.",
-  "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. News is now a recorded false rejection for generic/variety because the inventory misses newspaper structure; that criterion was not changed."
+  "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. The News generic/variety failure was an evidence-capture error: bare <article> columns were counted as dashboard cards. The layout fingerprint now counts newspaper semantics; no threshold moved. The Courts repair hierarchy failure was a scroll-position capture error, fixed by resetting the page before every sample."
  ],
  "rows": [
   {
@@ -498,7 +498,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.6
+   "ms": 0.92
   },
   {
    "id": "justice-clip",
@@ -513,7 +513,7 @@
    "fails": [
     "clip"
    ],
-   "ms": 0.06
+   "ms": 0.07
   },
   {
    "id": "justice-clip-repaired",
@@ -526,7 +526,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.04
+   "ms": 0.05
   },
   {
    "id": "justice-repeat",
@@ -541,7 +541,7 @@
    "fails": [
     "repetition"
    ],
-   "ms": 0.05
+   "ms": 0.06
   },
   {
    "id": "justice-repeat-repaired",
@@ -582,7 +582,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.03
   },
   {
    "id": "justice-flat",
@@ -597,7 +597,7 @@
    "fails": [
     "hierarchy"
    ],
-   "ms": 0.04
+   "ms": 0.03
   },
   {
    "id": "justice-flat-repaired",
@@ -653,7 +653,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "courts-clip",
@@ -668,7 +668,7 @@
    "fails": [
     "clip"
    ],
-   "ms": 0.02
+   "ms": 0.04
   },
   {
    "id": "courts-clip-repaired",
@@ -681,7 +681,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.01
   },
   {
    "id": "courts-repeat",
@@ -696,7 +696,7 @@
    "fails": [
     "repetition"
    ],
-   "ms": 0.02
+   "ms": 0.01
   },
   {
    "id": "courts-repeat-repaired",
@@ -709,7 +709,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "courts-focal",
@@ -732,14 +732,12 @@
    "split": "heldout",
    "label": "repair",
    "variant": "focal-repaired",
-   "decision": "revise",
+   "decision": "accept",
    "functional": "pass",
-   "artistic": "fail",
-   "score": 0.833,
-   "fails": [
-    "hierarchy"
-   ],
-   "ms": 0.02
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
   },
   {
    "id": "courts-flat",
@@ -767,7 +765,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "courts-generic",
@@ -784,7 +782,7 @@
     "density",
     "variety"
    ],
-   "ms": 0.02
+   "ms": 0.01
   },
   {
    "id": "courts-generic-repaired",
@@ -797,7 +795,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.01
   },
   {
    "id": "executive-clean",
@@ -836,7 +834,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.03
   },
   {
    "id": "news-clean",
@@ -844,14 +842,11 @@
    "split": "extra",
    "label": "strong",
    "variant": "clean",
-   "decision": "reject",
+   "decision": "accept",
    "functional": "pass",
-   "artistic": "fail",
-   "score": 0.667,
-   "fails": [
-    "generic",
-    "variety"
-   ],
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
    "ms": 0.01
   },
   {

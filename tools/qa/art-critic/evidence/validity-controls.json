@@ -1,0 +1,37 @@
+{
+ "schema": "republic.art.critic.validity-controls/1",
+ "at": "2026-12-09T22:08:33.010Z",
+ "errors": [],
+ "cases": [
+  {
+   "id": "news-clean-control",
+   "variant": "clean",
+   "decision": "accept",
+   "acceptance": "eligible",
+   "aesthetic": "pass",
+   "fails": [],
+   "genericScore": 0,
+   "gridCards": 0,
+   "narrative": true,
+   "components": 4,
+   "articleCount": 11
+  },
+  {
+   "id": "news-generic-negative-control",
+   "variant": "generic",
+   "decision": "reject",
+   "acceptance": "blocked",
+   "aesthetic": "fail",
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "genericScore": 1,
+   "gridCards": 9,
+   "narrative": false,
+   "components": 2,
+   "articleCount": 0
+  }
+ ]
+}

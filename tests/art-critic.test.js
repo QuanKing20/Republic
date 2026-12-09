@@ -21,6 +21,8 @@ test("a clean screen is accepted and reports no failed criterion", () => {
   const r = evaluate(clean);
   assert.equal(r.decision, "accept");
   assert.equal(r.functional, "pass");
+  assert.equal(r.functionalEligibility.status, "eligible");
+  assert.equal(r.aestheticReview.status, "pass");
   assert.equal(r.findings.filter(f => f.status === "fail").length, 0);
 });
 
@@ -45,6 +47,16 @@ test("a generic dashboard and repeated blocks are rejected even when nothing is 
   assert.equal(r.functional, "pass");
   const ids = r.findings.filter(f => f.status === "fail").map(f => f.id);
   for (const id of ["generic", "repetition", "density", "variety"]) assert.ok(ids.includes(id), "missing " + id);
+});
+
+test("functional eligibility is separate from aesthetic preference", () => {
+  const r = evaluate({ ...clean, genericScore: 0.95, maxRepeat: 4, density: 0.2, components: 2, loud: 4 });
+  assert.equal(r.decision, "reject");
+  assert.equal(r.functionalEligibility.status, "eligible");
+  assert.equal(r.acceptance.status, "eligible");
+  assert.equal(r.aestheticReview.status, "fail");
+  assert.equal(r.aestheticReview.ownerPreference, false);
+  assert.deepEqual(r.acceptance.confirmedDefects, []);
 });
 
 test("missing evidence abstains instead of inventing a score", () => {
@@ -232,7 +244,8 @@ test("confirmed artistic defects are reported even when mandatory evidence is mi
   const r = evaluate(without("actions", { ...clean, genericScore: 0.95, maxRepeat: 4, density: 0.2, components: 2, loud: 4 }));
   assert.equal(r.decision, "reject");
   // Confirmed defects reject; the missing channel is still recorded and block-notes the reason.
-  assert.equal(r.acceptance.status, "rejected");
+  assert.equal(r.acceptance.status, "blocked");
+  assert.equal(r.aestheticReview.status, "fail");
   assert.ok(r.acceptance.missing.includes("actions"));
   for (const id of ["generic", "repetition", "density", "variety"]) assert.ok(r.confirmedDefects.includes(id), "missing " + id);
   assert.equal(r.screening.verdict, "fail");

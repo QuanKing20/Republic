@@ -1,6 +1,6 @@
 # Independent art-critic benchmark
 
-Generated 2026-12-09T21:50:45.259Z from 27 captured cases at 1440x900.
+Generated 2026-12-09T22:07:05.198Z from 27 captured cases at 1440x900.
 Hard gates are objective and blocking. Artistic criteria are advisory. AI opinions are never owner labels.
 
 ## Screening
@@ -8,14 +8,14 @@ Hard gates are objective and blocking. Artistic criteria are advisory. AI opinio
 | set | n | accept | revise | reject | abstain | false approval | false rejection | functional fail | artistic fail |
 |---|---|---|---|---|---|---|---|---|---|
 | defects | 10 | 0 | 6 | 4 | 0 | 0% | - | 2 | 8 |
-| strong | 6 | 5 | 0 | 1 | 0 | - | 16.7% | 0 | 1 |
-| repairs | 10 | 9 | 1 | 0 | 0 | - | - | 0 | 1 |
+| strong | 6 | 6 | 0 | 0 | 0 | - | 0% | 0 | 0 |
+| repairs | 10 | 10 | 0 | 0 | 0 | - | - | 0 | 0 |
 
 | split | defects flagged | strong accepted | repairs accepted |
 |---|---|---|---|
 | calibration | 5/5 | 2/2 | 5/5 |
-| heldout | 5/5 | 2/2 | 4/5 |
-| extra | - | 1/2 | 0/0 |
+| heldout | 5/5 | 2/2 | 5/5 |
+| extra | - | 2/2 | 0/0 |
 
 The abstention control (no DOM evidence) returned **abstain**: Missing mandatory functional evidence: overflow, clip, images, contrast, content, actions, reach. No confirmed defect was measured.
 
@@ -25,7 +25,7 @@ The abstention control (no DOM evidence) returned **abstain**: Missing mandatory
 |---|---|---|---|---|
 | clip | clip | flagged | 2/2 | 1 -> 1 |
 | repeat | repetition | flagged | 2/2 | 0.833 -> 1 |
-| focal | focal | flagged | 1/2 | 0.833 -> 1 |
+| focal | focal | flagged | 2/2 | 0.833 -> 1 |
 | flat | hierarchy | flagged | 2/2 | 0.833 -> 1 |
 | generic | generic, density, variety | flagged | 2/2 | 0.4 -> 1 |
 
@@ -63,7 +63,7 @@ The abstention control (no DOM evidence) returned **abstain**: Missing mandatory
 - The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.
 - Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.
 - DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.
-- The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. News is now a recorded false rejection for generic/variety because the inventory misses newspaper structure; that criterion was not changed.
+- The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen. The News generic/variety failure was an evidence-capture error: bare <article> columns were counted as dashboard cards. The layout fingerprint now counts newspaper semantics; no threshold moved. The Courts repair hierarchy failure was a scroll-position capture error, fixed by resetting the page before every sample.
 
 ## Reproduce
 
@@ -71,4 +71,4 @@ The abstention control (no DOM evidence) returned **abstain**: Missing mandatory
 2. `python tools/qa/art-critic/dino_embed.py` (local interpreter with torch and transformers).
 3. `node tools/qa/art-critic/qwen_vision.js` (Ollama qwen3-vl:4b-instruct, sequential).
 4. `node tools/qa/art-critic/calibrate.js` then `node tools/qa/art-critic/report.js`.
-5. `node --test tests/art-critic.test.js`.
+5. `node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js`.

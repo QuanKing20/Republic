@@ -2,12 +2,20 @@
 // Pure audits shared by the browser capture and the rubric tests. The expected rows come from the workspace model,
 // never from the buttons that happen to be rendered, so a wholly omitted decision cannot become N/A.
 const norm = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+const CONTROL_SELECTOR = "button, a[href], [role='button'], summary";
 
-function auditDecisions({ applicable, expected, buttons, text } = {}) {
+// A hit on the element or a descendant is a click on the control. A hit on an ancestor is not: an overlay, wrapper or
+// page container can contain the control and still cover its centre. This was the ancestor false pass.
+function isHitClear(hit, el) {
+  return !!hit && !!el && (hit === el || el.contains(hit));
+}
+
+function auditDecisions({ applicable, expected, buttons, text, scopes } = {}) {
   const exp = Array.isArray(expected) ? expected : [];
   const bs = Array.isArray(buttons) ? buttons : [];
   if (applicable !== true) return { applicable: false, expected: 0, rows: [], missingRows: [], staleRows: [], ok: true };
-  const body = norm(text);
+  const pageText = norm(text);
+  const mapping = scopes && typeof scopes === "object" ? scopes : null;
   const expectedIds = new Set(exp.map(it => it.id));
   const rows = exp.map(it => {
     const mine = bs.filter(b => b.id === it.id);
@@ -19,21 +27,25 @@ function auditDecisions({ applicable, expected, buttons, text } = {}) {
       const o = opts.find(x => x.id === b.opt);
       return o && norm(b.label) !== norm(o.l);
     }).map(b => ({ option: b.opt, expected: (opts.find(o => o.id === b.opt) || {}).l, found: b.label }));
-    const bodyHead = norm(it.body).slice(0, 60);
-    const whyHead = norm(it.why).slice(0, 60);
+    const scoped = mapping && Object.prototype.hasOwnProperty.call(mapping, it.id);
+    const source = scoped ? norm(mapping[it.id]) : pageText;
+    const title = norm(it.title), body = norm(it.body), why = norm(it.why);
     return {
       id: it.id, title: it.title || "", options: opts.length, rendered: renderedIds.length,
       missingOptions: missing.length > 0, missing: missing.map(o => o.l),
       staleOptions: stale.length > 0, stale,
       labelMismatch: labels.length > 0, labels,
       titleOnly: mine.length === 0,
-      bodyHidden: bodyHead.length >= 20 && !body.includes(bodyHead),
-      whyHidden: whyHead.length >= 20 && !body.includes(whyHead),
+      scoped: !!scoped,
+      scopeChars: source.length,
+      titleHidden: title.length >= 8 && !source.includes(title),
+      bodyHidden: body.length >= 20 && !source.includes(body),
+      whyHidden: why.length >= 20 && !source.includes(why),
     };
   });
   const missingRows = exp.filter(it => !bs.some(b => b.id === it.id)).map(it => ({ id: it.id, title: it.title || "" }));
   const staleRows = bs.filter(b => b.id != null && !expectedIds.has(b.id)).map(b => ({ id: b.id, label: b.label }));
-  const failed = r => r.titleOnly || r.missingOptions || r.staleOptions || r.labelMismatch || r.bodyHidden || r.whyHidden;
+  const failed = r => r.titleOnly || r.missingOptions || r.staleOptions || r.labelMismatch || r.titleHidden || r.bodyHidden || r.whyHidden;
   return {
     applicable: true, expected: exp.length, rows, missingRows, staleRows,
     ok: !missingRows.length && !staleRows.length && !rows.some(failed),
@@ -46,4 +58,4 @@ function auditReach(probes) {
   return { controls: list.length, obscured: blocked.length, blocked };
 }
 
-module.exports = { auditDecisions, auditReach, norm };
+module.exports = { auditDecisions, auditReach, isHitClear, norm, CONTROL_SELECTOR };

@@ -22,10 +22,11 @@ hard or artistic failure is still reported and keeps its priority. There is no s
 result; the negative tests cover missing actions, missing reach, both missing, zero, invalid and malformed rows,
 and an explicitly non-decision workspace.
 
-`screening` and `acceptance` are separate. `screen()` gives an early `fail` / `review` / `clear` opinion and never
-approves a design. `evaluate()` returns a decision (`accept` / `revise` / `reject` / `abstain`) plus
-`acceptance.status` (`eligible` / `rejected` / `blocked`) with the missing, invalid and not-applicable gate lists.
-A screen that is accepted has passed both lists. A screen that is revised or rejected never reaches the owner as-is.
+`screening` and acceptance are separate. `screen()` gives an early `fail` / `review` / `clear` opinion and never
+approves a design. `evaluate()` returns a combined screening decision (`accept` / `revise` / `reject` / `abstain`),
+plus a separate `functionalEligibility` (`eligible` / `rejected` / `blocked`) and `aestheticReview` (`pass` / `fail` /
+`unmeasured`). A functional screen can be aesthetically rejected without becoming functionally ineligible. Neither
+result is an owner preference. The old `acceptance` object now reports functional eligibility only.
 
 ## Files
 
@@ -41,10 +42,13 @@ A screen that is accepted has passed both lists. A screen that is revised or rej
   then records its decision structure, type scale, materials, columns and duplicated art.
 - `candidate-k-evidence.js` - independent capture of direction K (`baf7cad`), including the post-decision state.
 - `decision-audit.js` - pure model-versus-rendered decision audit and per-control reach summary.
+- `layout-audit.js` - pure editorial/dashboard fingerprint; a newspaper article is not a dashboard card.
+- `validity-controls.js` - negative control: the News shell with a generic card grid must still be rejected.
 - `heldout-office.js` - the held-out Office capture and blind findings.
 - `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
 - `tests/art-critic.test.js` - rubric, gate statuses, acceptance/screening split, measured type scale, decision truth,
-  abstention and reversal logic (31 tests). `tests/decision-audit.test.js` adds 7 omitted/stale/label/context/reach tests.
+  abstention and reversal logic (32 tests). `tests/decision-audit.test.js` adds 11 omitted/stale/label/context/reach
+  tests; `tests/layout-audit.test.js` adds 5 editorial/dashboard tests.
 
 ## Run
 
@@ -57,7 +61,8 @@ node tools/qa/art-critic/report.js
 node tools/qa/art-critic/candidate-j-evidence.js --game=<game root> --publish
 node tools/qa/art-critic/candidate-k-evidence.js --game=<K worktree> --publish
 NODE_PATH=<playwright node_modules> node tools/qa/art-critic/heldout-office.js
-node --test tests/art-critic.test.js tests/decision-audit.test.js
+NODE_PATH=<playwright node_modules> node tools/qa/art-critic/validity-controls.js
+node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js
 ```
 
 Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd1689m` (HF cache, CUDA),
@@ -69,14 +74,11 @@ Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd
 - The first capture used `"Press"` as a tab key. The real key is `"News"`; `render()` silently fell back to Office, so
   the old "Press" clean case was a second Office shot. Corrected; the numbers below are recalibrated, not tuned.
 - Defects accepted: **0/10** (false approval 0%). 4 rejected, 6 sent back for revision.
-- Strong existing screens accepted: **5/6** (false rejection 16.7%). News is rejected for `generic` and `variety`:
-  the component inventory does not count the newspaper's `<section>`, `<article>` and `<aside>` structure. This is a
-  recorded false rejection, not a threshold change.
-- Repairs accepted: **9/10**. `courts-focal-repaired` is rejected for `hierarchy` because removing the injected focal
-  blocks leaves only two measured type sizes in the viewport. This is a recorded false rejection; the criterion is
-  unchanged.
-- The 27-case run was made after the model-based decision and per-control reach corrections. The old 6/6 and 10/10
-  figures are superseded by these results.
+- Strong existing screens accepted: **6/6** (false rejection 0%). News is accepted after the newspaper semantics fix.
+- Repairs accepted: **10/10**. The Courts focal repair is accepted after the scroll-position fix.
+- Both changes are evidence corrections, not threshold changes. The News negative control (same shell, generic grid)
+  is still **reject** with `generic`, `density` and `variety`. Details: `evidence/validity-dec9.md`.
+- The 27-case run was made after the model-based decision, per-control reach and scoped full-text corrections.
 - Abstention control with no DOM evidence: **abstain**.
 - Qwen: 12/12 answered, 5/6 pairs consistent when the order reversed; the focal pair flipped (one run chose the
   defective screen). Identical controls tied 2/2. DOM-only defects were tied or called clean, as expected for a
@@ -121,9 +123,10 @@ captured, and the findings below were committed before any reviewer note for tha
 | Office, 1440x900 | **accept** | eligible | clear | 6/6 pass; 4 not measured |
 | Office, 1920x1080 | **accept** | eligible | clear | 6/6 pass; 4 not measured |
 
-The seven decisions on the desk expose every option with its own label; 31 visible controls are reachable through the
-scrolling shell (the five platform chips sit inside a closed `<details>` and are not visible controls); body contrast
-is 7.72:1 / 7.34:1; the type scale is 5 / 6 steps from a 13px measured body. The
+The seven decisions on the desk expose every option with its own label; 32 visible controls are reachable through the
+scrolling shell (the five platform chips sit inside a closed `<details>` and are not visible controls, while the
+summary is a visible control); all seven bodies, whys and titles pass the scoped full-text check; body contrast is
+7.72:1 / 7.34:1; the type scale is 5 / 6 steps from a 13px measured body. The
 surface, column-balance, duplicate-art and reading-floor criteria abstain because this screen supplies no such
 evidence. That is recorded, not converted to N/A; acceptance only needs every applicable **hard** gate measured and
 passing, plus at least three measured artistic criteria. Files: `evidence/heldout-office.json`, `.md` and two
@@ -141,11 +144,28 @@ post-decision state at 1440x900. The producer's report is not used as evidence.
 | K, 1440x900, state B | **accept** | eligible | clear | none |
 
 All 3 expected decisions and 6 options render with exact model labels, body and reasons; no row is missing or stale.
-The reach pass covers 17 controls in state A and 16 in state B, with 0 covered at maximum scroll. The measured body is
+The scoped full-text check passes for every title, body and why. The reach pass covers 17 controls in state A and 16
+in state B, with 0 covered at maximum scroll. The measured body is
 14px with 5 type steps; the sheet is framed (0.87 luminance jump but a visible edge); the document carries one
 portrait; the empty-decision state has a populated budget ledger and department review. At 1440 the third matter
 begins under the footer, but the shell scrolls and every control is reachable, so it is not a gate failure. This is a
 prototype review, not an owner verdict and not production integration. Details: `evidence/candidate-k*.json/.md/.png`.
+
+## Validity corrections (ART-CRITIC-VALIDITY-DEC9)
+
+- **News false rejection:** bare `<article>` columns were counted as dashboard cards and the component inventory
+  ignored the paper's `article`/`aside` structure. `layout-audit.js` now excludes editorial tags from the grid test
+  and counts content components. News: generic 1.00 -> 0.00, components 2 -> 4. No threshold moved.
+- **Courts repair false rejection:** the repair screenshot and type sample were taken after a reach probe left the
+  shell at maximum scroll. `resetScroll()` now runs before every screenshot and measure. The repaired page now shows
+  its 36px heading and four type steps.
+- **Reach false pass:** an ancestor hit no longer counts. The true centre is used, and `summary` is inventoried.
+- **Decision text false pass:** the audit now checks the full title, body and why inside the decision row, not a
+  60-character prefix against the whole page.
+- **Separation:** functional eligibility and aesthetic preference are separate results; see above.
+
+Full receipt, including negative controls and genuine visual criticism of News, Courts and K:
+`evidence/validity-dec9.md`.
 
 ## Context-recovery companion
 
@@ -159,16 +179,15 @@ the same root, branch and HEAD. The tool stores metadata only and has no lifecyc
 - The "strong" label means an existing catalog screen, not an owner approval. There is no owner preference in this
   pilot and no AI answer is stored as an owner label.
 - The defects are controlled mutations, not real rejected submissions. The benchmark is small.
-- The generic heuristic was corrected after inspecting the Courts screen. Energy and News were captured after the
-  thresholds were frozen; News is now a recorded false rejection for `generic` and `variety`. Do not claim
-  generalisation to unseen families.
-- Qwen3-VL 4B is advisory. It is not used in the hard gates and its flip is evidence that order matters.
+- The generic heuristic was corrected after inspecting the Courts screen. News and the Courts repair are now
+  investigated, so they are no longer held-out cases. Office and K are the independent comparison captures. Do not
+  claim generalisation to unseen families.
+- Qwen3-VL 4B is advisory. It is not used in the hard gates and its flip is evidence that order matters. Qwen and
+  DINO were not rerun after the validity capture corrections; their summaries are preserved from the prior run.
 - Candidate J was captured on the local 2026-12-08 alpha package; the exact game files and prototype bytes are
   hashed in `evidence/candidate-j.json`. It is not a production integration and no owner verdict exists.
 - The Office acceptance is the critic's own screening result on one real screen, not an owner approval and not a
   claim of generalisation to every family. Four artistic channels were not measured on it.
-- The News and `courts-focal-repaired` rejections are false rejections from the existing artistic heuristics. They
-  are reported, not tuned away; an independent review of the newspaper structure and the type sampling is needed.
 - Direction K is a prototype, not a production integration. The critic did not repeat the producer's click-dispatch
   or production-parity checks.
 - The repair is a controlled mutation for calibration. It is not a proposed design and has no owner approval.

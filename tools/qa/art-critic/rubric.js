@@ -316,6 +316,17 @@ function evaluate(e) {
   const artistic = c.artFail.length ? "fail" : c.artMeasured.length < 3 ? "unmeasured" : "pass";
   const measured = c.artMeasured.length ? c.artMeasured.reduce((a, f) => a + (f.status === "pass" ? 1 : 0), 0) / c.artMeasured.length : null;
   const scr = screenFrom(c);
+  // Functional eligibility answers one question: may this build ship its interaction? Aesthetic preference is a
+  // separate review and never an owner label. A beautiful screen with a broken action gate is ineligible; an ugly but
+  // functional screen is eligible while its aesthetic review fails. The combined decision below is screening only.
+  const eligibilityStatus = c.hardFail.length ? "rejected" : c.hardInvalid.length || c.hardMissing.length ? "blocked" : "eligible";
+  const eligibilityReason = c.hardFail.length ? "Functional gate failed: " + c.hardFail.map(f => f.id).join(", ") + "."
+    : c.hardInvalid.length ? "Mandatory gate evidence is invalid: " + invalid.join(", ") + "."
+    : c.hardMissing.length ? "Missing mandatory functional evidence: " + missing.join(", ") + "."
+    : "Every applicable functional gate is measured and passes.";
+  const aestheticStatus = c.artFail.length ? "fail" : c.artMeasured.length < 3 ? "unmeasured" : "pass";
+  const aestheticReason = c.artFail.length ? (c.artFail.length === 1 ? "One aesthetic criterion failed: " + c.artFail[0].id + "." : "Aesthetic criteria failed: " + c.artFail.map(f => f.id).join(", ") + ".")
+    : c.artMeasured.length < 3 ? "Fewer than three aesthetic criteria were measurable." : "Measurable aesthetic criteria are inside their limits.";
   return {
     schema: "republic.art.critic/2",
     decision,
@@ -323,9 +334,12 @@ function evaluate(e) {
     artistic,
     artisticScore: measured == null ? null : Math.round(measured * 1000) / 1000,
     why,
+    functionalEligibility: { status: eligibilityStatus, reason: eligibilityReason, missing, invalid, notApplicable: na },
+    aestheticReview: { status: aestheticStatus, reason: aestheticReason, score: measured == null ? null : Math.round(measured * 1000) / 1000,
+      findings: c.art, confirmed: c.artFail.map(f => f.id), ownerPreference: false },
     acceptance: {
-      status: decision === "accept" ? "eligible" : decision === "reject" ? "rejected" : "blocked",
-      reason: why, missing, invalid, notApplicable: na, confirmedDefects: confirmed,
+      status: eligibilityStatus,
+      reason: eligibilityReason, missing, invalid, notApplicable: na, confirmedDefects: c.hardFail.map(f => f.id),
     },
     screening: { verdict: scr.verdict, hard: scr.hard, artistic: scr.artistic },
     confirmedDefects: confirmed,

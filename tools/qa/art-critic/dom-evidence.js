@@ -4,13 +4,27 @@
 // action to the same page, so "improvement" is measured on the defect, not by reverting to the original.
 const fs = require("node:fs"), path = require("node:path");
 const { typeScale } = require("./rubric");
-const { auditDecisions, auditReach } = require("./decision-audit");
+const { auditDecisions, auditReach, CONTROL_SELECTOR } = require("./decision-audit");
+const { genericFingerprint } = require("./layout-audit");
 const ROOT = path.join(__dirname, "..", "..", "..");
 const OUT = path.join(ROOT, "qa-report", "art-critic");
 // Internal tab keys. The rail label is "Press"; the tab is "News". Using "Press" made render() fall back to Office.
 const SCRIPTS = ["Justice", "Courts", "Executive", "Economy", "Energy", "News"];
 
 const STATE = { st: "OH", pt: "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office", quarters: 6 };
+
+// Every capture starts at the top. A previous reach probe scrolls the shell to its maximum; without this reset the
+// repaired Courts screenshot and type sample were taken from the middle of the page, causing a false hierarchy failure.
+async function resetScroll(page) {
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const n of document.querySelectorAll("*")) {
+      const s = getComputedStyle(n);
+      if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) n.scrollTop = 0;
+    }
+  });
+  await page.waitForTimeout(60);
+}
 
 async function fresh(page, tab) {
   await page.goto("file://" + path.join(ROOT, "index.html"));
@@ -94,6 +108,7 @@ async function applyRepair(page, variant) {
 }
 
 async function measure(page) {
+  await resetScroll(page);
   const e = await page.evaluate(() => {
     const view = document.querySelector("main.view") || document.querySelector(".view");
     const rgb = s => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
@@ -103,6 +118,7 @@ async function measure(page) {
     const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none"; };
     const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
     const text = el => (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+    const norm = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
     const mainRect = view ? view.getBoundingClientRect() : { width: innerWidth, height: innerHeight };
 
     const textEls = [...view.querySelectorAll("p,span.b,small,b,h1,h2,h3,h4,li,td,button")].filter(e => visible(e) && inView(e) && text(e).length >= 8);
@@ -127,19 +143,23 @@ async function measure(page) {
     const cards = [...view.querySelectorAll(".c, article, section")].filter(e => visible(e) && text(e).length > 15);
     const sig = e => (typeof e.className === "string" ? e.className.trim().split(/\s+/).slice(0, 2).join(".") : "") + "|" + text(e).slice(0, 120);
     const counts = new Map(); for (const c of cards) counts.set(sig(c), (counts.get(sig(c)) || 0) + 1);
+    const articleCount = [...view.querySelectorAll("article")].filter(e => visible(e) && text(e).length > 15).length;
+    const headingCount = [...view.querySelectorAll("h1,h2,h3")].filter(e => visible(e) && text(e).length > 0).length;
+    const semanticKinds = new Set([...view.querySelectorAll("article,aside,figure,blockquote,form,details,table,ul,ol,dl")]
+      .filter(visible).map(e => e.tagName)).size;
 
     const bigHeads = [...view.querySelectorAll("h1,h2,h3")].filter(e => visible(e) && inView(e) && parseFloat(getComputedStyle(e).fontSize) >= 26);
     const loud = new Set(bigHeads.map(e => e.closest(".c,section,article") || e));
 
-    const sizes = cards.map(c => ({ w: c.getBoundingClientRect().width, h: c.getBoundingClientRect().height }));
-    const equal = sizes.filter(x => x.w > 180 && x.h > 60);
-    const gridScore = equal.length >= 8 ? 1 : equal.length >= 6 ? .6 : 0;
+    const cardSizes = cards.map(c => ({ tag: c.tagName, w: c.getBoundingClientRect().width, h: c.getBoundingClientRect().height }));
     const longParas = [...view.querySelectorAll("p")].filter(p => visible(p) && text(p).length >= 180).length;
     const portraits = [...view.querySelectorAll("img")].filter(e => visible(e) && e.getBoundingClientRect().width >= 24).length;
     const kinds = new Set();
-    for (const e of view.querySelectorAll(".c, table, ul, ol, img, svg, details, p")) { if (visible(e)) kinds.add(e.tagName + ":" + (e.className || "").toString().slice(0, 12)); }
-    const story = longParas > 0 || portraits > 0;
-    const genericScore = gridScore * (story ? .35 : 1) * (kinds.size <= 3 ? 1 : .6);
+    // Content components, not page chrome. A newspaper's article/aside are real component types; a generic grid has
+    // only repeated cards and paragraphs. Header/nav/section are the shell around both and are not counted here.
+    for (const e of view.querySelectorAll(".c, table, ul, ol, img, svg, details, p, article, aside, figure, blockquote, form")) {
+      if (visible(e)) kinds.add(e.tagName + ":" + (e.className || "").toString().slice(0, 12));
+    }
 
     // Decision truth: build the expected rows from the workspace model, not from the buttons on screen. A
     // wholly omitted decision must still be expected, so it cannot become N/A. Office and Executive are the
@@ -158,28 +178,55 @@ async function measure(page) {
     })();
     const actionButtons = [...view.querySelectorAll("button")].filter(visible).map(b => {
       const m = (b.getAttribute("onclick") || "").match(/inboxAct\(\s*(\d+)\s*,\s*'([^']+)'\s*\)/);
-      return { id: m ? Number(m[1]) : null, opt: m ? m[2] : null, label: text(b) };
+      return { id: m ? Number(m[1]) : null, opt: m ? m[2] : null, label: text(b), el: b };
     });
+    // Scope the decision text to the row that contains this decision's buttons. Checking the full body/why against
+    // the whole page let duplicated text elsewhere hide a row that never rendered its own context.
+    const actionScopes = {};
+    for (const id of new Set(actionButtons.map(b => b.id).filter(x => x != null))) {
+      const els = actionButtons.filter(b => b.id === id).map(b => b.el);
+      let common = els[0];
+      for (let n = els[0]; n && n !== view; n = n.parentElement) {
+        if (els.every(b => n.contains(b))) { common = n; break; }
+      }
+      const row = expected.rows.find(r => r.id === id);
+      let n = common, found = false;
+      for (let depth = 0; n && n !== view && depth < 4; depth++, n = n.parentElement) {
+        const t = text(n);
+        if ((row && norm(row.body).length >= 20 && t.includes(norm(row.body))) ||
+            (row && norm(row.why).length >= 20 && t.includes(norm(row.why)))) { found = true; break; }
+      }
+      actionScopes[id] = text(found ? n : common);
+    }
 
     return {
       applicability: { actions: expected.applicable, reach: false },
       decisionModel: expected,
-      actionButtons,
+      actionButtons: actionButtons.map(({ el, ...b }) => b),
+      actionScopes,
       viewText: text(view),
       viewport: { width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, innerWidth },
       textChars: text(view).length,
       bodySize, bodySource: body.length ? "median of " + body.length + " visible text runs >= 40 chars" : null,
       headingSize, typeSizes, contrast: { bodyMin },
       clipped, images: { visible: visibleImgs.length, broken: visibleImgs.filter(i => !i.complete || i.naturalWidth === 0).length },
-      loud: loud.size, maxRepeat: Math.max(1, ...counts.values()), genericScore,
+      loud: loud.size, maxRepeat: Math.max(1, ...counts.values()),
       components: kinds.size, density: mainRect.width * mainRect.height ? text(view).length / (mainRect.width * mainRect.height / 1000) : null,
-      blocks: cards.length, longParas,
+      blocks: cards.length, longParas, portraits, articleCount, headingCount, semanticKinds, cardSizes,
     };
   });
-  // Built in Node: the browser page cannot see this module's helpers.
+  // Built in Node: the browser page cannot see this module's helpers. The editorial/dashboard split is pure and
+  // tested separately; a newspaper column is not a dashboard card.
+  const fingerprint = genericFingerprint({ cards: e.cardSizes, semanticKinds: e.semanticKinds,
+    articleCount: e.articleCount, headingCount: e.headingCount, longParas: e.longParas, portraits: e.portraits });
+  e.genericScore = fingerprint.genericScore;
+  e.gridCards = fingerprint.gridCards;
+  e.gridScore = fingerprint.gridScore;
+  e.narrative = fingerprint.narrative;
+  delete e.cardSizes;
   e.typeScale = typeScale(e.typeSizes, e.bodySize);
   const decisions = auditDecisions({ applicable: e.applicability.actions, expected: e.decisionModel.rows,
-    buttons: e.actionButtons, text: e.viewText });
+    buttons: e.actionButtons, text: e.viewText, scopes: e.actionScopes });
   e.applicability.actions = decisions.applicable;
   e.actions = decisions.rows;
   e.expectedActions = decisions.expected;
@@ -187,16 +234,19 @@ async function measure(page) {
   e.staleActionRows = decisions.staleRows;
   delete e.decisionModel;
   delete e.actionButtons;
+  delete e.actionScopes;
   delete e.viewText;
 
   // Reachability is per control: scroll it to the centre, hit-test the centre, then test at maximum scroll before
   // declaring it covered. Links and role buttons count, not only buttons.
-  const reach = await page.evaluate(async () => {
+  const reach = await page.evaluate(async selector => {
     const view = document.querySelector("main.view") || document.querySelector(".view");
-    const closedDetails = el => { for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DETAILS" && !n.open) return true; return false; };
+    // A summary is the visible control of its own details. Only content inside a closed details is hidden; a nested
+    // summary inside an outer closed details is still hidden.
+    const closedDetails = el => { for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DETAILS" && !n.open && n.querySelector(":scope > summary") !== el) return true; return false; };
     const clipped = el => { const r = el.getBoundingClientRect(); for (let n = el.parentElement; n && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n), a = n.getBoundingClientRect(); if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) break; if (/(hidden|clip)/.test(s.overflowY) && (r.bottom <= a.top + 1 || r.top >= a.bottom - 1)) return true; if (/(hidden|clip)/.test(s.overflowX) && (r.right <= a.left + 1 || r.left >= a.right - 1)) return true; } return false; };
     const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none" && s.pointerEvents !== "none" && !closedDetails(el) && !clipped(el); };
-    const controls = [...new Set([...view.querySelectorAll("button, a[href], [role='button']")])]
+    const controls = [...new Set([...view.querySelectorAll(selector)])]
       .filter(visible).filter(el => !el.disabled && el.getAttribute("aria-disabled") !== "true");
     const raf = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const scrollers = new Set();
@@ -211,30 +261,35 @@ async function measure(page) {
     };
     const clear = el => {
       const r = el.getBoundingClientRect();
-      const x = Math.max(0, Math.min(innerWidth - 1, r.left + r.width / 2));
-      const y = Math.max(0, Math.min(innerHeight - 1, r.top + r.height / 2));
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return { ok: false, hit: null };
       const hit = document.elementFromPoint(x, y);
-      return !!hit && (hit === el || el.contains(hit) || hit.contains(el));
+      // A hit on an ancestor is an overlay or wrapper covering the control, not a click on the control. The old
+      // hit.contains(el) test made an ancestor hit pass.
+      return { ok: !!hit && (hit === el || el.contains(hit)), hit: hit ? hit.tagName + (typeof hit.className === "string" && hit.className ? "." + hit.className.trim().split(/\s+/)[0] : "") : null };
     };
     const probes = [];
     for (const el of controls) {
       el.scrollIntoView({ block: "center", inline: "center" });
       await raf();
-      const clearAtCenter = clear(el);
-      let clearAtMax = clearAtCenter, atMax = false;
+      const center = clear(el);
+      const clearAtCenter = center.ok;
+      let clearAtMax = clearAtCenter, atMax = false, hitAtMax = null;
       if (!clearAtCenter) {
         const sc = scrollerOf(el);
         sc.scrollTop = sc.scrollHeight;
         atMax = Math.abs(sc.scrollTop - (sc.scrollHeight - sc.clientHeight)) <= 2;
         await raf();
-        clearAtMax = clear(el);
+        const max = clear(el);
+        clearAtMax = max.ok;
+        hitAtMax = max.hit;
       }
-      probes.push({ tag: el.tagName.toLowerCase(), label: (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), clearAtCenter, clearAtMax, atMax });
+      probes.push({ tag: el.tagName.toLowerCase(), label: (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), clearAtCenter, clearAtMax, atMax, hit: center.hit, hitAtMax });
     }
     for (const sc of scrollers) sc.scrollTop = 0;
     window.scrollTo(0, 0);
     return probes;
-  });
+  }, CONTROL_SELECTOR);
   const reachAudit = auditReach(reach);
   e.controls = reachAudit.controls;
   e.obscuredControls = reachAudit.obscured;
@@ -255,6 +310,7 @@ async function run() {
     await fresh(page, screen);
     const fam = screen === "Justice" || screen === "Courts" ? "institutions" : screen.toLowerCase();
     const shot = name => path.join(OUT, name + ".png");
+    await resetScroll(page);
     await page.screenshot({ path: shot(screen.toLowerCase() + "-clean") });
     const clean = await measure(page);
     cases.push({ id: screen.toLowerCase() + "-clean", screen, family: fam, variant: "clean", label: "strong", image: path.relative(ROOT, shot(screen.toLowerCase() + "-clean")).split(path.sep).join("/"), evidence: clean });
@@ -264,11 +320,13 @@ async function run() {
         await fresh(page, screen);
         await applyVariant(page, v);
         const base = screen.toLowerCase() + "-" + v;
+        await resetScroll(page);
         await page.screenshot({ path: shot(base) });
         const ev = await measure(page);
         cases.push({ id: base, screen, family: fam, variant: v, label: "defect", image: path.relative(ROOT, shot(base)).split(path.sep).join("/"), evidence: ev });
         await applyRepair(page, v);
         const rep = base + "-repaired";
+        await resetScroll(page);
         await page.screenshot({ path: shot(rep) });
         cases.push({ id: rep, screen, family: fam, variant: v + "-repaired", label: "repair", image: path.relative(ROOT, shot(rep)).split(path.sep).join("/"), evidence: await measure(page) });
       }

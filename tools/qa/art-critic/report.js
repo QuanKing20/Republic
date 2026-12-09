@@ -48,7 +48,7 @@ L.push("1. `node tools/qa/art-critic/dom-evidence.js` (Playwright).");
 L.push("2. `python tools/qa/art-critic/dino_embed.py` (local interpreter with torch and transformers).");
 L.push("3. `node tools/qa/art-critic/qwen_vision.js` (Ollama qwen3-vl:4b-instruct, sequential).");
 L.push("4. `node tools/qa/art-critic/calibrate.js` then `node tools/qa/art-critic/report.js`.");
-L.push("5. `node --test tests/art-critic.test.js`.");
+L.push("5. `node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js`.");
 L.push("");
 fs.writeFileSync(path.join(OUT, "benchmark.md"), L.join("\n"));
 console.log(JSON.stringify({ md: "qa-report/art-critic/benchmark.md", defects: m.all.defects, strong: m.all.strong, repairs: m.all.repairs, extra: m.extra.strong, qwen: q ? { abstained: q.abstained, visible: q.visible, domOnly: q.domOnly, controls: q.controls } : null }));
