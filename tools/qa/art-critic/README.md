@@ -41,6 +41,8 @@ result is an owner preference. The old `acceptance` object now reports functiona
 - `candidate-j-evidence.js` - captures the real Executive Candidate J (ART-EVOLVE-DEC9) and one calibrated repair,
   then records its decision structure, type scale, materials, columns and duplicated art.
 - `candidate-k-evidence.js` - independent capture of direction K (`baf7cad`), including the post-decision state.
+- `candidate-l-evidence.js` - independent capture of Lane 1 direction L (`19174101`), with queue, keyboard, jump,
+  scroll, handler and budget checks in addition to the frozen-rubric measures.
 - `decision-audit.js` - pure model-versus-rendered decision audit and per-control reach summary.
 - `layout-audit.js` - pure editorial/dashboard fingerprint; a newspaper article is not a dashboard card.
 - `validity-controls.js` - negative control: the News shell with a generic card grid must still be rejected.
@@ -48,7 +50,9 @@ result is an owner preference. The old `acceptance` object now reports functiona
 - `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
 - `tests/art-critic.test.js` - rubric, gate statuses, acceptance/screening split, measured type scale, decision truth,
   abstention and reversal logic (32 tests). `tests/decision-audit.test.js` adds 11 omitted/stale/label/context/reach
-  tests; `tests/layout-audit.test.js` adds 5 editorial/dashboard tests.
+  tests; `tests/layout-audit.test.js` adds 5 editorial/dashboard tests. The separate
+  `tests/art-director-criteria.test.js` has 8 tests, including the repaired 11-step typography regression fixture
+  from PR #186; run it in a full checkout because the sparse Art Critic worktree omits `tools/qa/visual/png.js`.
 
 ## Run
 
@@ -60,6 +64,8 @@ node tools/qa/art-critic/calibrate.js
 node tools/qa/art-critic/report.js
 node tools/qa/art-critic/candidate-j-evidence.js --game=<game root> --publish
 node tools/qa/art-critic/candidate-k-evidence.js --game=<K worktree> --publish
+node tools/qa/art-critic/candidate-l-evidence.js --game=<L worktree> --publish
+node --test tests/art-director-criteria.test.js   # full checkout only
 NODE_PATH=<playwright node_modules> node tools/qa/art-critic/heldout-office.js
 NODE_PATH=<playwright node_modules> node tools/qa/art-critic/validity-controls.js
 node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js
@@ -150,6 +156,44 @@ in state B, with 0 covered at maximum scroll. The measured body is
 portrait; the empty-decision state has a populated budget ledger and department review. At 1440 the third matter
 begins under the footer, but the shell scrolls and every control is reachable, so it is not a gate failure. This is a
 prototype review, not an owner verdict and not production integration. Details: `evidence/candidate-k*.json/.md/.png`.
+
+## Direction L (ART-MATERIAL-REVIEW-DEC9)
+
+Lane 1 published L at `19174101`. I captured the real game at 1440x900 and 1920x1080 and the post-decision state at
+1440x900 with `candidate-l-evidence.js`; the producer's report and screenshots were not used as evidence.
+
+| case | decision | acceptance | screening | failed criteria |
+| --- | --- | --- | --- | --- |
+| L, 1440x900, state A | **accept** | eligible | clear | none |
+| L, 1920x1080, state A | **accept** | eligible | clear | none |
+| L, 1440x900, state B | **accept** | eligible | clear | none |
+
+All three expected decisions and six options carry exact model labels, body and reasons. The 20 visible controls in
+state A (16 in B) are reachable with 0 obscured. Focusing an option and pressing Enter resolved one decision. All
+three queue links point at real memos and the first jump lands at 114px. The workspace scrolls to its true maximum;
+at maximum scroll the fixed footer is at 829px and no option sits below it. A budget adjust step changes the request.
+The measured body is 14px and the heading 40px; the raw sample has **7 visual type steps**, not the producer's 3, which
+is still inside the frozen 3-9 limit. The dark board measures 0.005 luminance and the three paper memos 0.798, with
+paper covering 23.4% of the 1440 viewport. `surface` and `column-balance` abstain on L because a full-page sheet and a
+desk-ending rail are not its evidence model; the abstentions are recorded, not converted to passes.
+
+The genuine visual result: L's material separation is stronger than K's. Reserving light paper for the decision
+memos makes the decision the object on the desk, while K's all-cream sheet makes every region equally paper. The
+**PRIORITY** stamp makes the first-due matter legible without implying an outcome. At 1440, however, the sticky rail
+is a second internal scroll column (712px against a 1687px desk) and the cabinet is cut mid-list; the second queue
+title also truncates. At 1920 the rail is 831px and does not scroll. The first viewport still cuts the second memo,
+but the shell scrolls and every control is reachable. L is a credible alternative for a blind owner comparison, not
+an automatic replacement for K; do not merge the prototype. Full criticism: `evidence/L-REVIEW-DEC9.md` and
+`evidence/candidate-l.*`.
+
+## Typography regression repair (PR #186)
+
+PR #186 at `8ad42dc5` changes only `tests/art-director-criteria.test.js`: the old bad fixture counted eleven adjacent
+raw sizes that the eye groups into one scale, so it did not test the failure it claimed. The repaired fixture uses
+eleven genuinely separated steps `[8,10,12,15,18,22,27,33,40,49,60]`, asserts the measured `typeSteps` value is 11,
+and keeps the near-size control non-failing. No production or scoring code changed. The focused test passes **8/8** in
+a full checkout, and the exact-head CI (Regression shards 1-4, quick, inventory, test) passed before this fix was
+incorporated.
 
 ## Validity corrections (ART-CRITIC-VALIDITY-DEC9)
 

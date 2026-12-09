@@ -1,4 +1,4 @@
-# ART-CRITIC-VALIDITY-DEC9 — continuation checkpoint
+# ART-MATERIAL-REVIEW-DEC9 — continuation checkpoint
 
 Compact state for the next session. Read this before opening a new branch.
 
@@ -6,7 +6,8 @@ Compact state for the next session. Read this before opening a new branch.
 
 - Branch `freebuff/art-critic-pilot`; PR [#184](https://github.com/QuanKing20/Republic/pull/184), **DO NOT MERGE**.
 - Started from `ad1d14e`. Scope: `tools/qa/art-critic/`, `tests/art-critic.test.js`, `tests/decision-audit.test.js`,
-  `tests/layout-audit.test.js`.
+  `tests/layout-audit.test.js`. This checkpoint also incorporates the reviewed test-only typography repair from PR
+  #186 (`tests/art-director-criteria.test.js`) and the independent L capture.
 - No merge, spending, mobile work or owner preference.
 
 ## What is done
@@ -34,7 +35,17 @@ Compact state for the next session. Read this before opening a new branch.
 8. **Held-out/comparison captures.** Office 1440/1920: **accept**, 7 decisions, 32 controls, 0 obscured, all scoped
    text passes. K 1440/1920/state B: **accept**, 17/17/16 controls, 0 obscured, all scoped text passes.
 9. **Tests.** `node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js` ->
-   **48/48 pass**.
+   **48/48 pass**. `tests/art-director-criteria.test.js` -> **8/8** in a full checkout after PR #186; its exact-head CI
+   passed (Regression shards 1-4, quick, inventory, test). The sparse Art Critic worktree omits
+   `tools/qa/visual/png.js`, so that test is run in the full checkout.
+10. **Direction L independently captured and reviewed.** L `19174101`: 3/3 cases **accept**, 20/20/16 controls,
+    0 obscured; 6/6 handlers valid; Enter resolves one decision; first queue jump lands at 114px; maximum scroll
+    reached; budget step changes the request. The raw type sample has 7 visual steps (producer claimed 3; still
+    within the frozen 3-9 limit). Material/hierarchy judgment and the 1440 rail caveats are in
+    `evidence/L-REVIEW-DEC9.md`.
+11. **Decision scope bug exposed by L and fixed.** L puts the title in the memo header and the reason in a margin
+    aside. The capture's OR test stopped at the body column and falsely hid both. The scope now walks up until it
+    contains every non-empty title, body and reason. This is a capture correction, not a threshold change.
 
 ## Visual criticism
 
@@ -48,12 +59,18 @@ Compact state for the next session. Read this before opening a new branch.
   ("3 decisions"/"3 awaiting", "1/7"/"1 of 7"), and at 1440 the third matter and cabinet bottom sit under the footer
   but remain scrollable. The two nomination buttons have equal weight. Owner uncertainty about the white background
   is not a rejection.
+- **L:** the dark desk and light memorandum paper give a stronger material hierarchy than K: the decision is an
+  object, not the page. The **PRIORITY** stamp makes the first-due matter legible without recommending an outcome;
+  the margin "why it matters" is a real second voice. At 1440 the sticky rail is a second internal scroll column
+  (712px against a 1687px desk), the cabinet is cut mid-list, and the second queue title truncates. At 1920 the rail
+  is 831px and does not scroll. The first viewport still cuts the second memo, but the shell scrolls and all controls
+  are reachable. L is a credible alternative for a blind comparison, not an automatic replacement for K.
 
 ## Direction K and Lane 1
 
-K remains at `baf7cad`; the blind critic accepts all three states. No Lane 1 material/darker alternative was
-published at the time of this capture; there is no new material branch or PR. Do not invent one. When it appears,
-capture it with the same frozen critic and compare it blind to the owner's positive K ranking.
+K remains at `baf7cad`; the blind critic accepts all three states. Lane 1 published L at `19174101`; it is captured
+and reviewed, with all three states accepted. Present K and L for a blind owner comparison; do not infer an owner
+preference from this review and do not merge the prototype.
 
 ## Verification
 
@@ -61,9 +78,12 @@ capture it with the same frozen critic and compare it blind to the owner's posit
 - `node tools/qa/art-critic/dom-evidence.js` -> 26 cases, 0 errors; `calibrate.js` -> 0/10, 6/6, 10/10.
 - `node tools/qa/art-critic/heldout-office.js` -> 2 cases, 0 errors, both accept, 32 controls.
 - `node tools/qa/art-critic/candidate-k-evidence.js --game=<K worktree> --publish` -> 3 cases, 0 errors, all accept.
+- `node tools/qa/art-critic/candidate-l-evidence.js --game=<L worktree> --publish` -> 3 cases, 0 errors, all accept;
+  6/6 handlers, Enter resolves, first jump 114px, maximum scroll reached, 0 obscured.
+- `node --test tests/art-director-criteria.test.js` in a full checkout -> 8/8; PR #186 exact-head CI passed.
 - `node tools/qa/art-critic/validity-controls.js` -> clean News accept; News + generic grid reject.
 - Evidence: `evidence/validity-dec9.md`, `evidence/validity-controls.json`, `evidence/benchmark.*`,
-  `evidence/heldout-office.*`, `evidence/candidate-k.*`.
+  `evidence/heldout-office.*`, `evidence/candidate-k.*`, `evidence/candidate-l.*`, `evidence/L-REVIEW-DEC9.md`.
 
 ## Lessons
 
@@ -72,10 +92,12 @@ capture it with the same frozen critic and compare it blind to the owner's posit
 - A hit on an ancestor is an overlay, not a click on the control. Test the true centre and the descendant direction.
 - Inventory `summary`; a summary is visible when its details is closed, but its children are not.
 - Scope decision text to the row. A page-wide substring check is a false pass.
+- A scope must contain the title, body and reason, not only the first one it finds. Direction L separates the title
+  (header) and reason (margin aside), which exposed an OR test that stopped at the body column.
 - Keep functional eligibility and aesthetic preference separate. Neither is an owner label.
 - Report visual criticism that no threshold captures; do not turn it into a new gate without a separate decision.
 
 ## Next safe step
 
-Publish this checkpoint, then review Lane 1's material alternative when it is available. Do not merge #184. Do not
-change the remaining artistic thresholds without a separate, independent validation set.
+L has now been captured and reviewed. Present K and L for a blind owner comparison; do not merge #184 or the L
+prototype. Do not change the remaining artistic thresholds without a separate, independent validation set.

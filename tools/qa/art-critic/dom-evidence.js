@@ -190,11 +190,13 @@ async function measure(page) {
         if (els.every(b => n.contains(b))) { common = n; break; }
       }
       const row = expected.rows.find(r => r.id === id);
+      const required = row ? [row.title, row.body, row.why].map(norm).filter(Boolean) : [];
       let n = common, found = false;
-      for (let depth = 0; n && n !== view && depth < 4; depth++, n = n.parentElement) {
+      for (let depth = 0; n && n !== view && depth < 6; depth++, n = n.parentElement) {
         const t = text(n);
-        if ((row && norm(row.body).length >= 20 && t.includes(norm(row.body))) ||
-            (row && norm(row.why).length >= 20 && t.includes(norm(row.why)))) { found = true; break; }
+        // The scope must contain the whole decision, not only the body or the reason. L places the title in the
+        // header and the reason in a margin aside, so an OR test stopped at the body column and falsely hid both.
+        if (required.length && required.every(s => t.includes(s))) { found = true; break; }
       }
       actionScopes[id] = text(found ? n : common);
     }
