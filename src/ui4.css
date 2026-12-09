@@ -635,3 +635,33 @@
 .case .case-record>summary,.side-files>summary{min-block-size:24px;padding-block:7px}
 /* A negative figure in a difference column read 6.39:1 on the darkest panel and 5.87:1 on a ledger row (#24272d). */
 .view small.dn,.view span.dn{color:#ff9a92}
+
+/* ---- Courts workspaces: desktop composition (loaded last) ---- */
+.view[data-screen="Courts"] .ctw-toolbar{padding:8px 14px;background:linear-gradient(180deg,#121d27,#0f1821)}
+.view[data-screen="Courts"] .ctw-viewbar .subnav button{padding:5px 13px;font-size:12px}
+.view[data-screen="Courts"] .ctw-bench-hero{min-height:240px;padding:22px 28px;grid-template-columns:minmax(0,1fr) 154px;gap:22px}
+.view[data-screen="Courts"] .ctw-bench-hero h2{font-size:clamp(32px,3.2vw,46px)}
+.view[data-screen="Courts"] .ctw-chief{width:154px;padding:8px}
+.view[data-screen="Courts"] .ctw-chief .pt{width:136px}
+.view[data-screen="Courts"] .ctw-bench-grid{grid-template-columns:minmax(0,1fr) 400px;gap:18px}
+.view[data-screen="Courts"] .ctw-bench-main .judicial-bench{padding:16px 17px}
+.view[data-screen="Courts"] .ctw-bench-main .judicial-bench .bench{grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:9px}
+.view[data-screen="Courts"] .ctw-bench-main .judicial-bench .jus{min-height:226px}
+.view[data-screen="Courts"] .ctw-bench-side .ctw-panel{padding:15px 16px}
+.view[data-screen="Courts"] .ctw-casebook-mast{padding:24px 26px}
+.view[data-screen="Courts"] .ctw-casebook-shell{grid-template-columns:248px minmax(0,1fr) 318px;gap:16px}
+.view[data-screen="Courts"] .ctw-case-file-pane .ctw-file{padding:22px 24px}
+.view[data-screen="Courts"] .ctw-docket-index{padding:14px}
+.view[data-screen="Courts"] .ctw-strategy-mast{padding:24px 26px}
+.view[data-screen="Courts"] .ctw-strategy-grid{grid-template-columns:minmax(0,1fr) 370px;gap:16px}
+.view[data-screen="Courts"] .ctw-map{padding:14px}
+.view[data-screen="Courts"] .ctw-map svg{max-height:420px}
+.view[data-screen="Courts"] .ctw-panel-head h3{font-size:19px}
+.view[data-screen="Courts"] .ctw-confirm-cand dd{font-size:12px}
+.view[data-screen="Courts"] .ctw-pipe-stage{padding:10px}
+@media(min-width:1800px){
+ .view[data-screen="Courts"] .ctw-bench-grid{grid-template-columns:minmax(0,1fr) 450px}
+ .view[data-screen="Courts"] .ctw-casebook-shell{grid-template-columns:270px minmax(0,1fr) 350px}
+ .view[data-screen="Courts"] .ctw-strategy-grid{grid-template-columns:minmax(0,1fr) 410px}
+ .view[data-screen="Courts"] .ctw-bench-hero{min-height:270px}
+}

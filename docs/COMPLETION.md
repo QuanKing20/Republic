@@ -118,6 +118,15 @@ Status changes are recorded in DEVELOPMENT.md with the date.
 | The floor manager whips the second chamber (`carryWhip`): two undecided colleagues a quarter, debtors first, commitments in `b.cmt`, collected favors settled at the roll call | Done; test. Measured 101 → 105 NPC laws per three 12-year careers, U.S. House 24 → 32 |
 | Obstruction has a cost: a majority-party chair that holds up a bill most of the chamber supports carries a public record (`m.bot`) that lowers its leadership and committee standing at the next election (`leadSc`, `organize`) | Done; tests. Open: no separate caucus vote on chairs; the penalty is folded into the existing selection scores |
 
+## Courts workspace alternatives (2026-12-09, branch `opencode/round2-courts`, base `d07e11fb`)
+| Item | State |
+|---|---|
+| Three structurally distinct workspaces over the same court record (`CTVIEW` bench/casebook/strategy), default unchanged | Done: bench keeps `benchH`/`caseH`/`spec`; casebook is a docket index + case file + appointments + reference footer; strategy is a philosophy×restraint map, full roster, pipeline, confirmation arithmetic and precedent balance. Evidence: `tests/courts-workspaces.test.js` (10 tests), full suite 1324/1324, `node tools/audit-m16.js` clean, Courts screen audit 3 captures 0 defects. Open: the owner has not reviewed the alternatives |
+| Every displayed quantity reads the live model | Done: counts from `G.ct.cs`/`G.ct.vac`/`G.ct.pr`, bench from `benchOf`/`sitting`, projections from `n.proj`, vote need from `members(upperOf(lv))`, median from the sitting philosophies. No invented probability or readiness score |
+| Existing Court controls preserved in every view | Done: decisions strip (`itemH`), nomination buttons (`xNom`), staff pick, justice profiles (`openPro`), case selection, Federal/State navigation. Open: the casebook index lists at most eight recent decisions |
+| Escaping and render purity | Done: hostile captions, subjects, nominee names and jobs are escaped; rendering all three views leaves `G.ct`, `G.ex.nom`, inbox and quarter byte-identical |
+| Capture and research | Done: `tools/qa/art-director/courts-views.js` (nine full + nine fold captures at 1440/1920/2560, state fingerprint, 0 defects); research note `docs/research/courts-workspace.md` |
+
 ## Workspace presentation, production graphics pass (2026-12-09, branch `freebuff/u1-u2-152`, commit `963c6018`)
 | Item | State |
 |---|---|
