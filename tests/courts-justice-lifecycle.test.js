@@ -65,3 +65,23 @@ test("a state vacancy names the state senate and is filled on the state bench", 
   const filled = js(g, "!!G.ct.sc.S[2]");
   assert.equal(js(g, "G.ct.vac").length, filled ? 0 : 1, "a vacancy record exists exactly when the seat is empty");
 });
+
+test("a federal confirmation card states the votes it needs", () => {
+  const g = stage(85);
+  g.run("G.ct.vac=[];G.ct.sc.F[3]=null;G.ct.vac=[{lv:'F',i:3,q:G.n.q-9}];ctBench();CTV='F';CTC=null");
+  assert.ok(js(g, "G.ex.nom.some(n=>n.l==='F'&&n.st==='pick')"), "a federal vacancy produced a nomination");
+  const h = g.run("vCt()");
+  assert.match(h, /has 100 members and 51 votes confirm/, "Senate size and threshold are on the card");
+  assert.match(h, /Nominate /, "the card offers a choice of nominees");
+});
+
+test("a staff appointment by a non-player chief leaves no phantom vacancy", () => {
+  const g = stage(83);
+  g.run("G.ct.vac=[];G.ct.sc.S[2]=null;G.ct.vac=[{lv:'S',i:2,q:G.n.q-9}];ctBench();CTV='S';CTC=null");
+  assert.ok(js(g, "G.ct.sc.S[2]"), "the governor's staff filled the seat");
+  assert.deepEqual(js(g, "G.ct.vac"), [], "the filled seat is not still called vacant");
+  const h = g.run("vCt()");
+  assert.match(h, /7 of 7 seats confirmed/, "the strip counts every seat");
+  assert.ok(!/seat vacant|1 vacant/.test(h), "no screen text claims a vacancy that the bench does not have");
+});
+

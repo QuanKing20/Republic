@@ -74,6 +74,13 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - **A confirmation card** now states the chamber size and the votes needed (for the U.S. Senate, `100 members and 51 votes confirm`), so the outlook range has a threshold on the same card. The card is visible in the recaptured federal Courts screenshot.
 - **Fixed:** `ctBench` rebuilt the vacancy list with `.filter` while `ctNom` could seat a staff pick inside the callback, so a filled seat kept a phantom vacancy for a quarter. The loop now removes filled entries explicitly and never reassigns the list around `ctNom`.
 
+## Hosted CI correction: one judicial classifier (audit 7561064949)
+
+- **The atlas cut at ±.15 while the game cut at ±.2.** `ph()` labels a justice centrist inside ±.2 and the bench cards use the same cut; the older panel used ±.15 and was already corrected in round 3. The atlas expectation now uses `<-.2`, `|ph|<=.2` and `>.2`, so its count agrees with the model instead of a private threshold.
+- **The bench summary had regressed to raw counts.** It now says `The bench leans liberal`, `leans conservative` or `is evenly split`, and prints counts only when a seat is empty. The U2/U3 workspace contracts at lines 95 and 165 pass again.
+- **`ph()` was asymmetric at exactly +.2**: the label said moderate-conservative while the band said centrist. It now takes the centrist branch from `phBand`, so ±.2 are both centrist.
+- **New tests** pin the boundaries (-.551, -.55, -.201, -.2, 0, .2, .201, .549, .55), label/band agreement, a 4-4 tie with a centrist, a 5-4 lean each way, a vacancy, and the seven-judge state bench. The atlas and its calibration pass locally; all four regression shards pass (1353 tests).
+
 ## Evidence on the branch head
 
 - `node --test tests/courts-justice-workspaces.test.js` — **18/18**, covering the atlas locator, the bench strip's
