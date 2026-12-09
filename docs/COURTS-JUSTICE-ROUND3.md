@@ -49,6 +49,7 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
   decision printed "Closed: measure upheld by 0–1", which reads as a court voting against itself; the record now names
   the judge. A three-judge appeal still prints its real margin (`by 2–1`).
 - **Each bench showed the other court's decisions.** The state courts view listed a federal lawsuit decision, and that card counted "5 of 8 justices" above a seven-judge state bench. Decisions now belong to the court that will hear them, and a state decision says "judges".
+- **A full bench claimed a vacancy.** With all seven state seats filled, the nominee card still said a vacancy waits for the governor. It now says every seat is filled and a nomination appears when a justice leaves.
 - **Two lawsuits over one act were indistinguishable.** Each decision card now carries its docket number and filing
   quarter, so the player can tell which suit is which and which was already answered.
 - **The bench panel and a justice's own card disagreed about "centrist".** The panel cut at ±.15, the card label at ±.2,

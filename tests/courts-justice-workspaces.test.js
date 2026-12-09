@@ -173,6 +173,8 @@ test("each jurisdiction shows only its own decisions, on its own bench", () => {
   assert.equal(g.run("sitting('S').length"), 7, "the state bench is seven");
   assert.ok(s.includes("of 7 judges"), "the state decision counts the state judges");
   assert.ok(!/of 8 justices/.test(s), "no federal bench count on the state page");
+  assert.ok(!/A vacancy waits/.test(s), "a full state bench does not claim a vacancy");
+  assert.match(s, /Every seat is filled/, "the empty nominee card states the full bench");
 });
 
 test("a vacancy offers every nominee, with the chamber's real outlook", () => {
