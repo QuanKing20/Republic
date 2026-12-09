@@ -55,6 +55,7 @@ Compact state for the next session. Read this before opening a new branch.
 
 - `tools/qa/art-critic/evidence/candidate-j.json` / `.md` and three screenshots.
 - `tools/qa/art-critic/evidence/heldout-office.json` / `.md` and two screenshots.
+- `tools/qa/art-critic/evidence/heldout-office-review.md` (post-freeze comparison; no independent Office verdict found).
 - `tools/qa/art-critic/evidence/benchmark.json` / `.md`.
 - `tools/qa/art-critic/prototype/` (exact Candidate J CSS/JS bytes).
 
@@ -71,8 +72,15 @@ Compact state for the next session. Read this before opening a new branch.
 - A drop shadow is not a framing edge. Materials need a visible transition.
 - Freeze thresholds and semantics before a held-out capture. Do not tune after seeing the held-out result.
 
+## Blocked
+
+Freebuff 1's next candidate is not published. At the last check `freebuff/u1-u2-152` (PR #181) is still
+`a7819c682e88949f574bd83584465a5d90608a1e`, the Candidate J head. Lane 1 acknowledged ART-REFINE-DEC9 in #65
+`7566059015` at 21:15, but no new commit exists. Do not present Candidate J again as the next candidate or as blind
+discovery.
+
 ## Next safe step
 
-Review Freebuff 1's next candidate when it is published (ART-REFINE-DEC9, previously `freebuff/u1-u2-152` head
-`a7819c68`; confirm the new head). Evaluate it independently with the frozen rubric, record findings before reading
-its reviewer feedback, and do not manufacture owner preferences. Do not merge #184.
+Review Freebuff 1's next candidate when it is published (ART-REFINE-DEC9; confirm the new head on
+`freebuff/u1-u2-152`). Evaluate it independently with the frozen rubric, record findings before reading its reviewer
+feedback, and do not manufacture owner preferences. Do not merge #184.
