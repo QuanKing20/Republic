@@ -1,0 +1,305 @@
+{
+  "schema": "republic.design.rubric/1",
+  "version": 1,
+  "history": [
+    {
+      "version": 1,
+      "source": "https://github.com/QuanKing20/Republic/issues/169",
+      "candidate": "55e7effd481f6506993b7b33bd24bfc9ed3845bd",
+      "summary": "Encode direct owner observations; retain inferred guidance separately."
+    }
+  ],
+  "rules": [
+    {
+      "id": "PT-001",
+      "screens": [
+        "Stories"
+      ],
+      "category": "art",
+      "criterion": "Use mature painted setting art that fits the scene and surrounding palette.",
+      "exception": "Neutral surface with a strong hierarchy is valid when suitable art is unavailable.",
+      "observation": "Mismatched synthetic-looking meeting scene",
+      "reviewers": [
+        "art"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-002",
+      "screens": [
+        "setup"
+      ],
+      "category": "art",
+      "criterion": "Keep a coherent portrait gallery and use available grid space.",
+      "exception": "A partially filled last row or space reserved for stable paging can be intentional.",
+      "observation": "Inconsistent portraits and accidental row gaps",
+      "reviewers": [
+        "art",
+        "game-ux"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-003",
+      "screens": [
+        "Office",
+        "Elections"
+      ],
+      "category": "material",
+      "criterion": "Carry the dossier metaphor through the established material, hierarchy and type.",
+      "exception": "A document can look distinct while belonging to the game.",
+      "observation": "Disconnected cream dossier",
+      "reviewers": [
+        "art",
+        "game-ux"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-004",
+      "screens": [
+        "Office",
+        "Elections"
+      ],
+      "category": "feedback",
+      "criterion": "State the electorate behind recognition and show attributable deltas where the underlying data supports them.",
+      "exception": "Keep model estimates scoped and avoid unsupported raw voter counts.",
+      "observation": "Unscoped recognition metric",
+      "reviewers": [
+        "first-time-player",
+        "simulation"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-005",
+      "screens": [
+        "Stories"
+      ],
+      "category": "authority",
+      "criterion": "Show narrative and authority that fit the current career and prior office history.",
+      "exception": "A return-from-office label requires prior tenure; routine outreach belongs with its action workspace.",
+      "observation": "Misplaced routine actions and inaccurate career framing",
+      "reviewers": [
+        "first-time-player",
+        "simulation"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-006",
+      "screens": [
+        "People",
+        "setup"
+      ],
+      "category": "art",
+      "criterion": "Keep person framing, pose and technique compatible while preserving distinct identities and age progression.",
+      "exception": "Different jobs, ages or image aspect ratios may justify framing differences.",
+      "observation": "Inconsistent character framing and execution",
+      "reviewers": [
+        "art"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-007",
+      "screens": [
+        "Draft"
+      ],
+      "category": "hierarchy",
+      "criterion": "Make the drafting workspace support composition, validation and review.",
+      "exception": "Use shared controls consistently across workspaces.",
+      "observation": "Interchangeable drafting layout",
+      "reviewers": [
+        "game-ux"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-008",
+      "screens": [
+        "Laws"
+      ],
+      "category": "institutions",
+      "criterion": "Distinguish modeled starting institutions and baseline statutes from player-era enactments.",
+      "exception": "An empty enacted-law history is valid when it is labeled as such.",
+      "observation": "World appears to have no laws at startup",
+      "reviewers": [
+        "simulation",
+        "first-time-player"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-009",
+      "screens": [
+        "Executive"
+      ],
+      "category": "style-drift",
+      "criterion": "Use a single focal scene and preserve cabinet color roles across desktop sizes.",
+      "exception": "Density can change with available space.",
+      "observation": "Competing heroes and cabinet color drift",
+      "reviewers": [
+        "art",
+        "accessibility"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-010",
+      "screens": [
+        "Courts"
+      ],
+      "category": "style-drift",
+      "criterion": "Keep semantic color roles stable in windowed and wide views.",
+      "exception": "Intentional state changes may change color.",
+      "observation": "Unexplained desktop color changes",
+      "reviewers": [
+        "art",
+        "accessibility"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-011",
+      "screens": [
+        "Justice"
+      ],
+      "category": "hierarchy",
+      "criterion": "Give the justice workspace a clear information hierarchy based on its work.",
+      "exception": "A restrained screen can be appropriate for serious content.",
+      "observation": "Flat, undifferentiated presentation",
+      "reviewers": [
+        "game-ux"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-012",
+      "screens": [
+        "State"
+      ],
+      "category": "data",
+      "criterion": "Show purposeful map layers, labels and legends with identifiable units and scope.",
+      "exception": "A single layer can suffice when a metric and its range are clear.",
+      "observation": "Atlas lacks meaningful visual encoding",
+      "reviewers": [
+        "game-ux",
+        "accessibility"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-013",
+      "screens": [
+        "Economy"
+      ],
+      "category": "hierarchy",
+      "criterion": "Prioritize comparisons, economic units and the time basis of measures.",
+      "exception": "Shared semantic controls remain familiar.",
+      "observation": "Interchangeable dashboard layout",
+      "reviewers": [
+        "game-ux",
+        "simulation"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-014",
+      "screens": [
+        "Energy"
+      ],
+      "category": "hierarchy",
+      "criterion": "Group energy data and actions around the grid domain, with units and clear modes.",
+      "exception": "Cross-workspace controls can retain the common visual system.",
+      "observation": "Weak domain identity",
+      "reviewers": [
+        "game-ux",
+        "simulation"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    },
+    {
+      "id": "PT-015",
+      "screens": [
+        "News"
+      ],
+      "category": "hierarchy",
+      "criterion": "Give editions an editorial hierarchy and keep world reporting independent of player prompts.",
+      "exception": "A quiet news period can use an honest empty state.",
+      "observation": "Generic visual treatment and weak editorial identity",
+      "reviewers": [
+        "art",
+        "simulation"
+      ],
+      "label": "owner-observed",
+      "confidence": "direct feedback on playtest candidate; generalized rule is inferred"
+    }
+  ],
+  "general": [
+    {
+      "id": "GX-001",
+      "label": "general-ux",
+      "criterion": "Make focus visible and preserve meaning across zoom and window size.",
+      "source": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112"
+    },
+    {
+      "id": "GX-002",
+      "label": "general-ux",
+      "criterion": "Keep current state, action cost and outcome legible to a first-time player.",
+      "source": "https://www.nngroup.com/articles/usability-heuristics-complex-applications/"
+    }
+  ],
+  "references": [
+    {
+      "id": "REF-001",
+      "polarity": "positive",
+      "label": "representative anchor; file is not individually owner-labeled",
+      "for": [
+        "PT-001",
+        "PT-003",
+        "PT-009"
+      ],
+      "file": "assets/scenes/citizen-office.webp",
+      "sha256": "fb29c28bc865febe8e97ef931987e56c3dd17bc4de06adf851532b2677f56a22",
+      "purpose": "Mature painted office material and atmosphere."
+    },
+    {
+      "id": "REF-002",
+      "polarity": "positive",
+      "label": "representative anchor; file is not individually owner-labeled",
+      "for": [
+        "PT-001",
+        "PT-009"
+      ],
+      "file": "assets/scenes/legislative-office.webp",
+      "sha256": "a6ff111d0cf96d739d0fa78ccbdd1d698c7a1e221ba128d5f979be422e092a16",
+      "purpose": "Painterly background with room for readable foreground controls."
+    },
+    {
+      "id": "REF-003",
+      "polarity": "negative",
+      "label": "authored training fixture; no owner label",
+      "for": [
+        "GX-001"
+      ],
+      "file": "tools/qa/visual/fixtures/defects.html",
+      "gitBlob": "0546ba711294674bc878d6afe209a502d95f8f9f",
+      "purpose": "Injected visual defects with localized labels in existing calibration."
+    }
+  ]
+}

@@ -96,8 +96,91 @@ test("the Courts summary does not restate the counts the bands already show", ()
   const g = newGame("OH", "D", 69);
   g.run("render=function(){}");
   const h = g.run("benchH('F')");
-  const sum = (h.match(/<p class="m" style="margin:0">([\s\S]*?)<\/p>/) || [])[1] || "";
-  assert.match(sum, /bench (leans|is)/, "the summary still states the bench's balance: " + sum);
+  const sum = (h.match(/<div class="judicial-alignment-heading">([\s\S]*?)<\/div>/) || [])[1] || "";
+  assert.match(sum, /bench (leans|is|centrist|liberal|conservative)/, "the summary still states the bench's balance: " + sum);
   assert.ok(!/\d/.test(sum.replace(/<[^>]+>/g, "")), "no digits in the summary: " + sum.replace(/<[^>]+>/g, ""));
   assert.match(h, /PHILOSOPHY OF THE BENCH/);
+});
+
+// U3 batch: Nation opens on its measure keys, Economy's change panel headlines the change, Energy states a
+// shared planning rationale once, and the chart summary never prints a meaningless "Change: +0".
+test("Nation puts the measure keys and the trend they set before the map", () => {
+  const g = newGame("OH", "D", 70);
+  g.run("render=function(){};for(let i=0;i<4;i++)tick(1)");
+  const h = g.run("vO()");
+  assert.ok(h.indexOf("nation-measures") < h.indexOf("nation-atlas"), "the keys open the screen");
+  assert.ok(h.indexOf("nation-trend") < h.indexOf("nation-state-record"), "the chart they set sits beside the map");
+  assert.equal((h.match(/aria-label="[^"]*: [^"]*\. (Showing trend|View trend)"/g) || []).length, 6, "six measures");
+  assert.match(h, /<details class="nation-why"><summary>What drives this measure<\/summary>/, "the model's arithmetic is behind a summary");
+  assert.match(h, /<details class="nation-why"><summary>What drives these figures<\/summary>/, "so is the state record's");
+});
+
+test("Economy's year panel headlines the change, not the level the measure row already shows", () => {
+  const g = newGame("OH", "D", 71);
+  g.run("render=function(){};for(let i=0;i<6;i++)tick(1)");
+  const h = g.run("vEc()");
+  const grid = (h.match(/<section class="c economic-year">[\s\S]*?<\/section>/) || [])[0] || "";
+  assert.ok(grid, "the year panel renders once a year of history exists");
+  const values = [...grid.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]);
+  assert.ok(values.length >= 4, "four measures of change");
+  assert.ok(values.every(v => /pts$/.test(v)), "the headline is the change in points: " + values.join(", "));
+  assert.match(grid, /now [\d.]+%, was [\d.]+%/, "the levels are context");
+});
+
+test("Energy states a shared planning rationale once, not once per project", () => {
+  const g = newGame("OH", "D", 72);
+  g.run("render=function(){};for(let i=0;i<3;i++)tick(1)");
+  g.run(`(function(){const s=G.S[G.home],E=s.en,why="the utility needs firm capacity: reserve margin is heading below 17%";for(let i=0;i<3;i++)E.pj.push({id:900+i,src:"gas",gw:.8,own:"util",st:"build",tp:0,tb:6,tb0:8,cost:950,opp:.3,lit:0,nm:"Test Site "+i+" Gas Plant",q:G.n.q,why,spent:0,fd:0,ov:0})})()`);
+  const h = g.run("vEnergy()");
+  assert.equal((h.match(/Why these are being built/g) || []).length, 1, "one rationale line");
+  assert.equal(h.split("reserve margin is heading below 17%").length - 1, 1, "the reason is written once");
+  assert.equal((h.match(/In permitting|Under construction/g) || []).length >= 3, true, "each project keeps its own status");
+});
+
+test("the chart summary says a flat quarter is unchanged instead of Change: +0", () => {
+  const g = newGame("OH", "D", 73);
+  const flat = g.run("lineChart([{n:'X',c:'#fff',d:[1,2,2]}],{labels:['A','B','C']})");
+  assert.match(flat, /Unchanged this quarter/);
+  assert.doesNotMatch(flat, /Change: \+0</);
+  const moved = g.run("lineChart([{n:'X',c:'#fff',d:[1,2,3.4]}],{labels:['A','B','C']})");
+  assert.match(moved, /Change: \+1\.4 this quarter/);
+});
+
+// Second artistic pass: the bench loads its portraits before the first frame, states its lean once, and each
+// report banner names what the report covers instead of repeating the heading above it.
+test("the bench portraits are fetched eagerly, so the first frame is not nine empty frames", () => {
+  // The painted library has to be present: with no library the portraits are drawn in SVG and never fetched.
+  const LIB = []; let n = 0;
+  for (const g of [0, 2]) for (const sk of [[0, 1], [2, 3], [4, 5], [6, 7]]) for (const hc of ["black", "brown", "blond", "grey"]) for (const gl of [0, 1]) LIB.push({ i: "t" + String(n++).padStart(3, "0"), g, sk, hc: ["black", "brown", "red", "blond", "grey"].indexOf(hc), fh: 0, gl, b: [0, 1, 2] });
+  const g = newGame("OH", "D", 74);
+  g.run("render=function(){};PFL=" + JSON.stringify(LIB) + ";G.off=2;syncSeat();setExec('pres',G.me);for(let i=0;i<4;i++)tick(1);CTV='F'");
+  const h = g.run("vCt()");
+  const at = h.indexOf('<div class="c judicial-bench">');
+  const bench = at < 0 ? "" : h.slice(at);
+  assert.ok(bench.includes('class="bench"'), "the bench renders");
+  assert.match(bench, /loading="eager"/, "portraits above the fold are requested immediately");
+  assert.doesNotMatch(bench, /loading="lazy"/, "none of the bench portraits waits for a scroll");
+});
+
+test("the bench states its lean once, rather than in a paragraph and again in a heading", () => {
+  const g = newGame("OH", "D", 75);
+  g.run("render=function(){};G.off=2;syncSeat();setExec('pres',G.me);for(let i=0;i<4;i++)tick(1);CTV='F'");
+  const h = g.run("vCt()");
+  assert.equal((h.match(/Alignment, not predicted votes/g) || []).length, 1);
+  assert.doesNotMatch(h, /bands below place each justice/);
+  assert.match(h, /The bench leans <b>[a-z]+<\/b>\./, "the lean is stated once, at the top of the bands");
+});
+
+test("each report banner names the scope of its report, not its own title again", () => {
+  const g = newGame("OH", "D", 76);
+  g.run("render=function(){};for(let i=0;i<3;i++)tick(1)");
+  for (const [call, want, old] of [
+    ["vEnergy()", "Generation, capacity and bills", "Infrastructure report"],
+    ["vJust()", "Police, courts and corrections", "Public institutions"],
+    ["vEc()", "Output, prices and the labor market", "Economic outlook"],
+  ]) {
+    const h = g.run(call);
+    assert.match(h, new RegExp(want), call + " banner states its scope");
+    assert.doesNotMatch(h, new RegExp(old), call + " does not restate the heading");
+  }
 });

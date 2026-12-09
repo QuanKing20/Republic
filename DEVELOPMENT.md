@@ -667,3 +667,37 @@ Nothing about the simulation changed; only presentation, and the probes that mea
 Remaining in this assignment, in order: Nation (the state panel's numeric wall and the metric keys clipped at the fold),
 Economy (the "Change: 0" series figures), Energy (four pipeline entries that read as one entry copied four times),
 then the second pass over all seven for typography and institutional identity.
+
+## Production graphics batch 3: Nation, Economy, Energy, and a second pass over all seven (Freebuff, 2026-12-09)
+
+- **Nation.** Rebuilt as one report: a full-width card of the six measure keys (each a selectable trend source), the map
+  on the left, and the trend, the state record, the budget and the national conditions on the right. The model's
+  arithmetic moved behind `<details>`; the keys are above the fold at 1440. `vO()`.
+- **Economy.** The "one year of change" panel now leads with the change in points and keeps the level as context, and a
+  flat series says "Unchanged this quarter" instead of "Change: +0" (`src/art.js`, `nationalYearH`).
+- **Energy.** The pipeline panel states its count and total capacity in the heading, gives each project a status pill and
+  its own facts, and explains the group once ("Why these are being built") instead of repeating the same paragraph per
+  project (`src/energyui.js`, `src/ui3.css`).
+- **Justice.** The briefing interprets the row (two-year direction, perceived safety, what crowding and delay mean) rather
+  than restating the six numbers (`jxBrief`).
+- **Second pass.** Report banners now name the scope of each report instead of repeating its title ("Generation, capacity
+  and bills", "Nomination, docket and precedent"); the Courts bench states its lean once (in the bands' heading) instead of
+  in a paragraph and a heading, and requests its portraits eagerly so the first frame is not empty; the screenshot harness
+  waits for image decode before capturing, so a mid-decode frame is no longer recorded as an art defect.
+- **Tests.** `tests/workspace-executive-press.test.js` (16 tests) covers the Executive strip, the Press wire, the Justice
+  measure row, the Courts summary, Nation's order and disclosures, Economy's change panel, Energy's single rationale and
+  the chart's wording. Full suite 1325 tests, exit 0.
+- **QA probe corrected, not weakened.** `tools/qa/visual/obscured.js` decides whether a control under the fixed action bar
+  can still be reached: an ancestor that scrolls (including the document) means it can. It now tests overlap with the bar's
+  whole box rather than only its top edge, which is why an Executive control that straddled the bar was reported. The rule
+  has a `--selftest` with four fixtures, including a control that must still be found. `node tools/qa/screen-shots.js`
+  reports 0 defects over 45 captures at 1440/1920/2560.
+- **Art Director reconciled.** The studio, catalog, capture, candidates, preference and criteria tools from
+  `freebuff/art-director-reconciled` are now on this branch with their 31 tests passing; `tools/qa/art-director/session.js`
+  builds one blinded session from real renders (seven workspaces × six candidate directions = 42 comparisons, seed 7,
+  0 page errors), and `scripts/windows/art-director.ps1` runs the whole loop (`-Action session|open|import|review`).
+- **Whole-catalog neural examination.** `tools/qa/art-director/catalog-neural.py` encodes all 532 active assets with
+  DINOv2-small on CPU, offline, using the owner's existing weights: 500 portraits, 18 work-in-progress portraits and 14
+  scenes, 100% coverage, 0 duplicate pairs, 8 outliers reported for a human look (the five portrait outliers share a pale
+  studio backdrop or casual attire; the scene outlier is the industrial `power-grid` composition). Report:
+  `qa-report/art-director/catalog-neural/report.json`. Advisory only: distance measures consistency, not quality.

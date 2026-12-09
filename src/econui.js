@@ -20,7 +20,7 @@ function econBrief(){const n=G.n,F=G.F,h=G.S[G.home],ec=h.ec,R=ec.R||{},f=G.fed,
  if(n.cr<.85)o.push(["bad",`Credit is tight (index ${f2(n.cr)}): banks are rebuilding capital, so loans for homes and small firms are scarce.`]);
  return o}
 function reportMastH(kicker,title,section){
- const kind={"Office of economic analysis":["economic-office","coin","Economic outlook"],"Grid operations":["power-grid","bolt","Infrastructure report"],"Public safety and justice":["justice-institution","shield","Public institutions"],"Judicial branch":["judicial-chamber","gavel","Judicial record"],"Republic archives":["archives","history","Historical record"]}[kicker]||["","office","Quarterly report"];
+ const kind={"Office of economic analysis":["economic-office","coin","Output, prices and the labor market"],"Grid operations":["power-grid","bolt","Generation, capacity and bills"],"Public safety and justice":["justice-institution","shield","Police, courts and corrections"],"Judicial branch":["judicial-chamber","gavel","Nomination, docket and precedent"],"Republic archives":["archives","history","Careers, laws and turning points"]}[kicker]||["","office","Quarterly report"];
  const paint=kind[0]?scenePaintH(kind[0]):"";
  return `<header class="economic-mast report-hero" data-report-kind="${kind[0]}">${paint}<div class="report-hero-emblem" aria-hidden="true">${ic(kind[1],34)}</div><div class="report-hero-heading"><small>${esc(kicker)}</small><h2>${esc(title)}</h2><p>${esc(kind[2])}</p></div><div class="report-issue"><small>Reporting period</small><time>${esc(dt())}</time><span>Republic · Public record</span></div></header>`;
 }
@@ -37,7 +37,7 @@ function nationalYearH(H){
  const now=H[H.length-1],then=H.find(r=>r[0]===now[0]-4);
  if(!then)return `<section class="c"><h3>Year-over-year comparison</h3><p class="m">A full year of economic history is needed before changes can be measured.</p></section>`;
  const fields=[["Real growth",2],["Inflation",3],["Unemployment",4],["Policy rate",5]].filter(([,i])=>Number.isFinite(now[i])&&Number.isFinite(then[i]));
- return `<section class="c economic-year"><h3>One year of change</h3><p class="m">${esc(qlab(then[0]))} to ${esc(qlab(now[0]))} · percentage-point changes. These are observed outcomes, not proof that any one policy caused them.</p><div class="economic-year-grid">${fields.map(([n,i])=>`<div><small class="m">${esc(n)}</small><b>${f1(now[i])}%</b><small>${sg(now[i]-then[i])} pts from ${f1(then[i])}%</small></div>`).join("")}</div></section>`;
+ return `<section class="c economic-year"><h3>One year of change</h3><p class="m">${esc(qlab(then[0]))} to ${esc(qlab(now[0]))} · percentage-point changes. These are observed outcomes, not proof that any one policy caused them.</p><div class="economic-year-grid">${fields.map(([n,i])=>`<div><small class="m">${esc(n)}</small><b>${sg(now[i]-then[i])} pts</b><small>now ${f1(now[i])}%, was ${f1(then[i])}%</small></div>`).join("")}</div></section>`;
 }
 function ecNation(){const n=G.n,F=G.F,H=(n.hist||[]).slice(-60),qs=H.map(x=>qlab(x[0])),h=G.S[G.home];
  const kp=[kpi("Real growth",pc1(n.gg),`GDP ${bn(n.gdp)}`,n.gg<0?"bad":""),kpi("Inflation",pc1(n.inf),"target 2%",n.inf>4?"bad":""),kpi("Unemployment",pc1(n.u),`${G.home} ${pc1(h.u)}`,n.u>6?"bad":""),kpi("Fed policy rate",pc1(n.r),`mortgage ${pc1(n.mr)}`),kpi("Credit",f2(n.cr),n.cr<.85?"tight":"normal",n.cr<.85?"bad":""),kpi("Deficit",pc1(F.def)+" GDP",`debt ${Math.round(F.dpt)}% GDP`,F.def>7?"bad":"")].join("");

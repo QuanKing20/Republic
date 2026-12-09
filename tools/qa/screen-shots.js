@@ -8,6 +8,7 @@
 const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs"), crypto = require("crypto");
 const { auditImages } = require("./gui/gui");
+const { SOURCE: OBSCURED } = require("./visual/obscured");
 const ROOT = path.join(__dirname, "..", "..");
 const arg = (n, d = "") => (process.argv.find(a => a.startsWith("--" + n + "=")) || "--" + n + "=" + d).split("=").slice(1).join("=");
 const TAG = arg("tag", "before");
@@ -41,7 +42,35 @@ const ROLES = {
   president: { setup: "G.off=2;syncSeat();setExec('pres',G.me);G.bud=Math.max(G.bud||0,OFFB[G.off]||0)", q: 13 },
 };
 
-const SETTLE = async p => p.evaluate(async () => {
+const SETTLE = async p => p.evaluate// --selftest proves both directions of the obscured-control rule on synthetic pages, so the audit cannot
+// quietly stop finding trapped controls when the frame changes again.
+if (process.argv.includes("--selftest")) {
+  (async () => {
+    const PAGE = (style, body) => `<style>body{margin:0}#bar{position:fixed;left:0;right:0;bottom:0;height:80px;background:#000}${style}</style><main class="view">${body}</main><div id="bar"></div>`;
+    const cases = [
+      ["a control painted under a fixed bar, with nothing scrollable, is found", PAGE("body{height:100vh;overflow:hidden}main{height:100vh}button{position:absolute;bottom:40px;left:10px}", "<button>Trapped</button>"), ["Trapped"]],
+      ["a control under the bar inside a scrollable pane can be reached", PAGE("body{height:100vh;overflow:hidden}.pane{height:300px;overflow-y:auto}.pad{height:600px}button{position:absolute;bottom:40px;left:10px}", '<div class="pane"><div class="pad"></div><button>Reachable</button></div>'), []],
+      ["a control in a scrolling document is not trapped", PAGE(".pad{height:2000px}button{position:absolute;bottom:40px;left:10px}", '<div class="pad"></div><button>Scrollable</button>'), []],
+      ["a control above the bar is not reported", PAGE("body{height:100vh;overflow:hidden}main{height:100vh}button{position:absolute;top:10px;left:10px}", "<button>Clear</button>"), []],
+    ];
+    const b = await chromium.launch();
+    let bad = 0;
+    for (const [name, html, want] of cases) {
+      const page = await b.newPage({ viewport: { width: 900, height: 640 } });
+      await page.setContent(html);
+      const got = await page.evaluate(`(()=>{const el=document.getElementById("bar");const r=el?el.getBoundingClientRect():{top:1e9,height:0};return (${OBSCURED})(document.querySelector("main.view"),{top:r.top,height:r.height});})()`);
+      await page.close();
+      const ok = got.length === want.length && want.every((t, i) => got[i] === t);
+      if (!ok) bad++;
+      console.log((ok ? "PASS " : "FAIL ") + name + " -> " + JSON.stringify(got));
+    }
+    await b.close();
+    console.log(bad ? bad + " self-test case(s) failed" : "obscured-control self-test: all cases pass");
+    process.exit(bad ? 1 : 0);
+  })();
+  return;
+}
+(async () => {
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   const fin = (typeof document.getAnimations === "function" ? document.getAnimations() : []).filter(a => !a.effect || a.effect.getTiming().iterations !== Infinity);
   // A paused or cancelled finite animation never settles. Readiness is still proven by
@@ -125,14 +154,9 @@ const MEASURE = (p, light) => p.evaluate(light => {
 
   const imgs = [...view.querySelectorAll("img")].filter(visible);
   const broken = imgs.filter(i => !i.complete || !i.naturalWidth).map(i => (i.getAttribute("src") || "").split("/").pop());
-  // Trapped content: interactive elements under the fixed quarter bar on a page that
-  // cannot scroll them clear. Below-the-fold content is not a defect.
-  const trapped = document.documentElement.scrollHeight - innerHeight < 4;
-  const obscured = trapped ? [...view.querySelectorAll("button,input,select,a")].filter(el => {
-    if (!visible(el)) return false;
-    const r = el.getBoundingClientRect();
-    return r.top < barTop - 1 && r.bottom > barTop + 1;
-  }).map(el => (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30)) : [];
+  // Obscured controls are decided after this measurement by tools/qa/visual/obscured.js, which knows
+  // about scrollable ancestors. It stays empty here so the shape of the report is unchanged.
+  const obscured = [];
   const cards = view.querySelectorAll(".c,.doc,.paper,.dossier,.case,.meeting-room").length;
   return {
     contrastMeasured: !light,
@@ -181,8 +205,12 @@ const MEASURE = (p, light) => p.evaluate(light => {
         const imageFindings = await auditImages(p);
         await SETTLE(p);
         const m = await MEASURE(p, w !== WIDTHS[0][0]);
+        m.obscured = await p.evaluate(`(()=>{const el=document.getElementById("bar");const r=el?el.getBoundingClientRect():{top:1e9,height:0};return (${OBSCURED})(document.querySelector("main.view"),{top:r.top,height:r.height});})()`);
         m.broken = [...new Set([...m.broken, ...imageFindings.map(f => f.msg)])];
         const file = path.join(OUT, `${t}-${w}.png`);
+        // wait for the paintings to decode: a capture taken mid-decode shows empty portrait frames that a
+        // player never sees, and would report a defect in the artwork rather than in the screenshot.
+        await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
         await p.screenshot({ path: file });
         if (w === 1920 && FULL) await p.screenshot({ path: path.join(OUT, `${t}-${w}-full.png`), fullPage: true });
         m.hash = sha(file);

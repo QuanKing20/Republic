@@ -1463,3 +1463,19 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,te
 .view .admin-facts .admin-fact b{color:#f0dfbd}
 .view .admin-facts .admin-fact.quiet b{color:#93a2ae}
 .view .admin-facts .admin-fact.warn b{color:#e2a76b}
+/* ---- Nation: the measure keys are the tab's control, so they open the screen ---- */
+.shell .view[data-screen="State"] .nation-measures{padding:14px 16px;border-top:3px solid #b4d7a3}
+.nation-measures-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:10px}
+.nation-measures-head h3{margin:0;flex:none}
+.nation-measures-head p{margin:0;max-width:74ch;font-size:13px;line-height:1.5}
+.shell .view[data-screen="State"] .nation-measures .nation-metric-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nation-why{margin-top:12px;border-top:1px solid #485360;padding-top:8px}
+.nation-why summary{cursor:pointer;font-size:13px;color:#cfd8e0}
+.nation-why summary:hover{color:#f0e4cc}
+.nation-why p{margin:8px 0 0}
+/* ---- Energy: pipeline rows carry a status, and the planning rationale is stated once ---- */
+.en-project{padding:9px 0;border-bottom:1px solid #35424c}
+.en-project:last-of-type{border-bottom:0}
+.en-project .row{align-items:center;gap:10px}
+.en-project .row b{font-size:14px}
+.en-plan-why{margin:10px 0 0;padding-top:9px;border-top:1px solid #485360;line-height:1.55}
