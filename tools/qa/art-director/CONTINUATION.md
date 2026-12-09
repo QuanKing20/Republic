@@ -1,56 +1,58 @@
 # Art Director continuation checkpoint
 
-**Assignment:** ART-REFINE-DEC9 (Lane 1) · **Branch:** `freebuff/u1-u2-152`
-**Start:** `a7819c68` · **Evidence commit:** `ea631030498865217a2d6ea4f07ec678cb739eb8`
-**Checkpoint commit:** the commit that last touched this file (`git log -1 --format=%H -- tools/qa/art-director/CONTINUATION.md`).
+**Current assignment:** ART-MATERIAL-DEC9 (Lane 1) · **Branch:** `freebuff/u1-u2-152`
+**Baseline:** Candidate K at `baf7caddb41b6659f4141e194957b7fb43497d9d` (immutable)
+**Start:** `baf7cadd` · **Evidence:** `QA/screenshots/art-material-dec9/` · **Evidence commit:** the commit
+that last touched this file (`git log -1 --format=%H -- tools/qa/art-director/CONTINUATION.md`).
 
-## What is delivered
+## Delivered in this pass
 
-Direction **K**, the Executive morning brief rebuilt from Freebuff 2's rejection of Candidate J (#184) and
-#65 7565953409.
+Direction **L — the desk at night**, one darker mixed-material alternative built from K after the owner
+recorded that K “still looks great” but the light background is **uncertain** (#65 7567035147).
 
-- All queued matters in full, with every option; 6/6 dispatch their own `(id, option)` and match production
-  `itemH` (`productionParity: true`). Rendering is pure.
-- Framed paper on a 16 px dark mat; painted 120 px office plate; paper edge 3.61:1; one presidential portrait
-  in the whole document; 14 px body; 5 measured type steps; square document buttons.
-- Inline appropriations ledger with `bSet`; department review; a post-decision state with 0 matters, 6/7
-  confirmed, 16/16 controls reachable and 150 px trailing clearance.
-- Evidence: `QA/screenshots/art-refine-dec9/` (J before, K after, state B, both widths, full page,
-  `report.md`, `critic-handoff.md`, `evidence.json`).
-- Runner: `tools/qa/art-director/refine.js`. Contracts: `tests/art-director-refine.test.js` (J is the
-  negative control).
+- The workspace is dark; parchment is reserved for the three decision memoranda. Board `#12100c`, rail
+  `#0e0c09`, paper `#f0e6d2`; the painted office plate stays (134 px).
+- Matters are in deadline order with one **Priority** flag, a “first due” statement and queue jump links
+  in the sticky rail (pins at 102 px below the header).
+- Body copy is 14 px with a 232 px margin note; the first decision's options clear the bottom bar by
+  146 px. Every option is a native button wired to `inboxAct(id, opt)`; budget steps use `bSet`.
+- Evidence: `report.md`, `production-inventory.md`, `critic-handoff.md`, `evidence.json`, and K/L captures
+  at 1440×900 and 1920×1080 in both states (A: three matters; B: same administration, desk cleared).
 
 ## Verified
 
 ```
-node tools/qa/art-director/refine.js            # all contracts pass, exit 0
-node --test tests/art-director-refine.test.js   # 6/6
-node --test tests/art-director*.test.js         # 63/63
+node tools/qa/art-director/material.js          # all contracts pass, exit 0
+node --test tests/art-director-material.test.js # 8/8
+node --test tests/art-director*.test.js         # 63 + 8 (run before the next merge candidate)
 ```
 
-Measured: 6/6 option dispatch, production parity true, purity identical, budget 0→1→0 in both states,
-17/17 and 16/16 controls clear of the bar, 38.92%/42.00% pixel change vs J, 0 a11y and overflow failures.
+Measured: 6/6 dispatch in L and 6/6 in K, `productionParity: true`, purity identical, Enter dispatched
+the focused option, `bSet` 0→+1→0 in both states, 20/20 and 16/16 controls reachable and hit-tested,
+0 a11y/overflow/page errors, 3 light surfaces for 3 documents, 64.60%/71.67% pixel change vs K.
 
 ## Open
 
-1. **Independent artistic acceptance: HOLD.** No vision model on this machine; Lane 2's
-   `ART-CRITIC-GENERALIZE-DEC9` must review the images with repaired gates. Do not self-certify.
-2. **Production integration not attempted.** `src/screens.js` is untouched. K is a prototype candidate;
-   landing it would be a separate change with the full game suite and a real playtest.
-3. Other seeds/offices and states with orders/cases are not in this evidence set.
+1. **Independent artistic acceptance: HOLD.** Lane 2 must judge the images (blind to preference ranking);
+   this lane does not self-certify L as better.
+2. **Production integration not attempted.** `src/screens.js` is untouched. `production-inventory.md`
+   lists the missing actions and the governor/observer variants.
+3. Evidence covers one federal President seed, three matters and the cleared desk; no orders, litigation,
+   signature queue or nomination state.
 
 ## Next session
 
-1. Read any new #65 / #184 review. If specific visual defects are named, fix them in K and re-run
-   `refine.js`; keep J as the negative control.
-2. Hand the images to Lane 2; record their verdict as independent, not as an owner statement.
-3. Only after that, decide whether to propose production integration. Do not build an owner gallery,
-   do not merge, do not spend, do not start mobile work.
-4. Keep `review.js` / `preference.js` with ChatGPT (#183); this lane did not touch them.
+1. Read new #65/#184 reviews. Apply named visual corrections to L (keep K immutable) and rerun
+   `material.js`; re-run the evidence-hash test.
+2. If Lane 2 accepts, propose production integration as a separate change with the full game suite and a
+   real playtest; until then do not replace `src/screens.js`.
+3. Keep `review.js`/`preference.js` with ChatGPT (#183); no merge, spending, mobile work or owner gallery.
+4. Start `node "C:/Users/dquan/AppData/Local/Republic/freebuff-improvement/tool.cjs" next --lane 1` for
+   the current queue and record the checkpoint with `checkpoint --lane 1 --id art-material-dec9`.
 
 ## Notes
 
-- `qa-report/` is gitignored. The committed evidence lives under `QA/screenshots/art-refine-dec9/`.
-- The two states: A = six quarters, three matters waiting; B = same administration after all three were
-  decided through `inboxAct`. Fourteen quiet quarters were discarded because the player had lost office and
-  the masthead named a different president.
+- `qa-report/` is gitignored; committed evidence is under `QA/screenshots/art-material-dec9/`.
+- The runner injects `prototype/executive.css` and `prototype/executive-l.css`; K's stylesheet is
+  unchanged. The evidence test pins the git blob of the direction source, the L stylesheet and
+  `index.html`, so editing a prototype without re-running the runner fails the test.

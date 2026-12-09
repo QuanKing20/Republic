@@ -638,6 +638,126 @@
     </div>`;
   };
 
+  // =====================================================================================
+  // L — The desk at night
+  // K's composition, refined after the owner's note that the page-wide cream sheet is the one
+  // element they are unsure about. The information architecture is untouched: every queued matter
+  // in full, every option, the same appropriations ledger and the same cabinet. What changes is
+  // material and reading order. The workspace is a dark desk; parchment is now reserved for the one
+  // thing that is actually a document — the decision memorandum — and the instruments (budget,
+  // department review, cabinet, context) are dark, engraved panels. Matters are laid out in deadline
+  // order with the first one flagged, the rail is sticky and repeats the queue as jump links, and
+  // each memorandum carries its reasons in the margin instead of a full-width tinted band.
+  // =====================================================================================
+  X.L = function () {
+    const d = data();
+    const dept = a => agNm("F", a.id).replace(/^Department of /, "");
+    const code = a => ({ inf: "TRA", wel: "LAB" }[a.id] || a.id.slice(0, 3)).toUpperCase();
+    const pad = n => String(n).padStart(2, "0");
+    const due = it => it.due - G.n.q <= 0 ? "Due this quarter" : "Due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s");
+    const dueShort = it => it.due - G.n.q <= 0 ? "this quarter" : "in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s");
+
+    // Reading order is priority, not insertion order: the earliest deadline is the first document on
+    // the desk and carries the flag. The queue itself is untouched — every matter keeps its id, its
+    // full body, its reasons and every production option.
+    const ordered = d.decisions.map((it, i) => ({ it, i }))
+      .sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
+    const memo = (row, k) => {
+      const it = row.it, first = k === 0 && ordered.length > 1;
+      return `<article class="xp-L-memo${first ? " is-first" : ""}" id="xp-L-matter-${it.id}" data-matter="${it.id}">
+        <div class="xp-L-folio"><span>Memorandum for the President</span><span>${pad(k + 1)} of ${pad(ordered.length)}</span></div>
+        <header class="xp-L-mhead"><h3>${esc(it.t)}</h3>
+          <p class="xp-L-due">${first ? `<b class="xp-L-flag">Priority</b>` : ""}${esc(due(it))}</p></header>
+        <div class="xp-L-doc${it.why ? "" : " solo"}">
+          <div class="xp-L-briefcol"><p class="xp-L-copy">${esc(it.body)}</p>
+            <div class="xp-L-choice" role="group" aria-label="Decision: ${esc(it.t)}">
+              ${it.opts.map(o => `<button type="button" class="xp-L-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}
+            </div></div>
+          ${it.why ? `<aside class="xp-L-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}
+        </div></article>`;
+    };
+    const matterList = ordered.length
+      ? `<div class="xp-L-stack">${ordered.map(memo).join("")}</div>`
+      : `<p class="xp-L-quiet">No department has brought a matter that needs a decision this quarter. What is in force below is doing the work.</p>`;
+
+    const budget = d.B ? `<section class="xp-L-panel xp-L-ledger" id="exec-budget" aria-label="Appropriations, fiscal year ${d.B.fy}">
+      <header class="xp-L-phead"><div><small class="xp-L-overline">Office of Management and Budget</small><h3>Appropriations <small>FY${d.B.fy}</small></h3></div>
+        <span class="xp-L-stamp">${d.B.st === "done" ? "Settled" : (bTally().ok ? "Would pass" : "Would fail")}</span></header>
+      ${d.B.st === "done"
+        ? `<p class="xp-L-note">The fiscal year is settled: the chamber has appropriated the money, and the next request opens with the new year.</p>`
+        : `<table class="xp-L-tab"><thead><tr><th scope="col">Area</th><th scope="col">Request</th><th scope="col" class="xp-L-adjust">Adjust</th></tr></thead><tbody>
+        ${BAREA.map(k => `<tr><td>${esc(CATS[k])}</td><td class="xp-L-num">${d.B.req[k] > 0 ? "+" : ""}${d.B.req[k] * 4}%</td>
+          <td class="xp-L-adjust"><button type="button" class="xp-L-step" onclick="bSet('${k}',-1)" aria-label="Reduce ${esc(CATS[k])} by four percent">−</button><button type="button" class="xp-L-step" onclick="bSet('${k}',1)" aria-label="Raise ${esc(CATS[k])} by four percent">+</button></td></tr>`).join("")}
+      </tbody></table>
+      <p class="xp-L-note">Each step moves an area by 4% of its spending. The chamber decides the rest.</p>`}
+    </section>` : `<section class="xp-L-panel xp-L-ledger" aria-label="Appropriations"><header class="xp-L-phead"><div><small class="xp-L-overline">Office of Management and Budget</small><h3>Appropriations</h3></div><span class="xp-L-stamp">Settled</span></header><p class="xp-L-note">No budget is open this quarter.</p></section>`;
+
+    const review = `<section class="xp-L-panel xp-L-review" aria-label="Department review">
+      <header class="xp-L-phead"><div><small class="xp-L-overline">The administration</small><h3>Department review</h3></div>
+        <span class="xp-L-meta">staffing · morale · money</span></header>
+      <table class="xp-L-tab xp-L-review-tab"><thead><tr><th scope="col">Department</th><th scope="col">Head</th><th scope="col">Perf.</th><th scope="col">Staff</th><th scope="col">Morale</th><th scope="col">Money</th></tr></thead><tbody>
+        ${d.A.map(a => { const r = agencyRow(a); return `<tr><td>${esc(dept(a))}</td><td class="xp-L-headcell">${r.h ? esc(r.h.nm) : "Acting"}</td>
+          <td class="xp-L-num"><span class="xp-L-perf ${perfClass(a.perf)}"><b>${Math.round(a.perf)}</b><i aria-hidden="true" style="width:${cl(a.perf, 0, 100)}%"></i></span></td>
+          <td class="xp-L-num">${pct(a.stf)}</td><td class="xp-L-num">${pct(a.mor)}</td><td class="xp-L-num">${a.bud >= 1 ? "+" : ""}${Math.round((a.bud - 1) * 100)}%</td></tr>`; }).join("")}
+      </tbody></table>
+      <p class="xp-L-note">Staffing and morale are each department's own. Money is how far its budget has moved from the baseline.</p>
+    </section>`;
+
+    const seats = d.A.map(a => {
+      const r = agencyRow(a);
+      return `<li class="xp-L-seat">${r.h ? `<button type="button" class="xp-L-face" onclick="openPro(${r.h.id})" aria-label="Open the profile of ${esc(r.h.nm)}, ${esc(r.job)}">${portrait(r.h, 40)}</button>` : `<span class="xp-L-vac" aria-hidden="true">${esc(code(a))}</span>`}
+        <span class="xp-L-who"><b>${esc(dept(a))}</b><small>${r.h ? esc(r.h.nm) + " · " + esc(r.job) : "Acting head only"}</small></span>
+        <span class="xp-L-perf sm ${perfClass(a.perf)}" aria-label="Department performance ${Math.round(a.perf)} out of 100"><b>${Math.round(a.perf)}</b><i aria-hidden="true" style="width:${cl(a.perf, 0, 100)}%"></i></span></li>`;
+    }).join("");
+
+    const jumps = ordered.length
+      ? `<ol class="xp-L-jumps">${ordered.map((row, k) => `<li><a href="#xp-L-matter-${row.it.id}" class="xp-L-jump" title="${esc(row.it.t)}"><span>${pad(k + 1)}</span><b>${esc(row.it.t)}</b><small>${esc(dueShort(row.it))}</small></a></li>`).join("")}</ol>`
+      : `<p class="xp-L-note">The desk is clear.</p>`;
+
+    const record = (label, n, what) => `<div class="xp-L-rec"><dt>${esc(label)}</dt><dd><b>${n}</b><small>${esc(what)}</small></dd></div>`;
+    const facts = record("Executive orders", d.orders.length, d.orders.length ? d.orders[0].nm : "None in force") +
+      record("Before the court", d.docket.length, d.docket.length ? d.docket[0].nm : "No case pending") +
+      record("Awaiting signature", d.bills.length, d.bills.length ? d.bills[0].nm : "Nothing from the chamber");
+
+    const band = scenePaintH("president-office", "xp-L-plate");
+    return `<div class="xp xp-L">
+      <div class="xp-L-mat">
+        <article class="xp-L-board" aria-label="The president's morning brief">
+          <div class="xp-L-band${band ? " has-photo" : ""}">${band}
+            <div class="xp-L-plate-t"><small>THE PRESIDENT’S MORNING BRIEF</small><span>${esc(dt())}</span></div>
+            <div class="xp-L-slots"><b>${G.cap}</b><small>of ${slotMax()} slots</small></div>
+          </div>
+          <header class="xp-L-mast">
+            <div class="xp-L-titles"><p class="xp-L-kicker">Office of the President · ${esc(qlab(G.n.q))}</p>
+              <h2>State of the administration</h2>
+              <p class="xp-L-byline"><b>${esc(d.me ? d.me.nm : "This administration")}</b> · President of the United States${d.acting ? " · " + d.acting + " department" + (d.acting === 1 ? "" : "s") + " run by an acting head" : ""}</p></div>
+            <dl class="xp-L-figures">
+              <div><dt>Decisions</dt><dd>${d.decisions.length}</dd></div>
+              <div><dt>Confirmed</dt><dd>${d.A.length - d.acting}<span>/${d.A.length}</span></dd></div>
+              <div><dt>Orders</dt><dd>${d.orders.length}</dd></div>
+              <div><dt>In court</dt><dd>${d.docket.length}</dd></div>
+            </dl>
+          </header>
+          <div class="xp-L-body">
+            <main class="xp-L-desk">
+              <header class="xp-L-deskhead"><div><small class="xp-L-overline">01 · On the desk</small><h3>Decisions on your desk</h3></div>
+                <p>${ordered.length ? ordered.length + " matter" + (ordered.length === 1 ? "" : "s") + " · first due " + esc(dueShort(ordered[0].it)) : "desk clear"}</p></header>
+              ${matterList}
+              <div class="xp-L-instruments">${budget}${review}</div>
+            </main>
+            <aside class="xp-L-rail" aria-label="Standing context">
+              <nav class="xp-L-jumpwrap" aria-label="Decisions on the desk"><h3 class="xp-L-rubric">The queue <small>${ordered.length}</small></h3>${jumps}</nav>
+              <section class="xp-L-cab" aria-label="The cabinet"><h3 class="xp-L-rubric">The cabinet <small>${d.A.length - d.acting} of ${d.A.length} confirmed</small></h3>
+                <ul class="xp-L-seats">${seats}</ul></section>
+              <section class="xp-L-record"><h3 class="xp-L-rubric">On the record</h3><dl>${facts}</dl></section>
+              <p class="xp-L-foot"><span>${G.cap} of ${slotMax()} schedule slots remain</span><span>Government performance ${Math.round(d.perf)} · ${perfWord(d.perf)}</span></p>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </div>`;
+  };
+
   window.EXPROTO = {
     render(dir) {
       const view = document.querySelector("main.view");

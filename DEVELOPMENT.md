@@ -1,3 +1,35 @@
+## Dec 9 ART-MATERIAL-DEC9: a mixed-material Executive alternative from K (`freebuff/u1-u2-152`)
+
+Assignment #65 7567035147. The owner recorded that Candidate K “still looks great” but was **uncertain**
+about its light background: not a rejection, not an approval. K stays immutable at `baf7cadd`; direction L is
+one coherent darker alternative built from the same state and production handlers. `src/screens.js` is
+untouched; no merge, spending, mobile work or owner gallery.
+
+- **Material, not arbitrary recolour.** The workspace becomes a dark desk (board `#12100c`, rail `#0e0c09`,
+  engraved instrument panels); parchment (`#f0e6d2`) is reserved for the only real documents — the three
+  decision memoranda. The painted office plate stays at 134 px. Measured: 3 paper elements = 3 light
+  surfaces, board luminance 0.005, all three instruments dark; body 14 px, type steps 5 → 3.
+- **Decision priority and composition.** Matters are sorted by deadline (stable), the first carries a
+  **Priority** flag and oxblood spine, the desk names the first due, and the sticky rail repeats the queue
+  as jump links. The rail pins at 102 px below the header; the first decision's actions clear the bottom bar
+  by 146 px. Body copy runs 476 px (~65 characters) beside a 232 px “Why it matters” margin note.
+- **Function preserved and measured.** 6/6 options dispatch their own `inboxAct(id, option)` in both K and
+  L; labels/handlers match production `itemH` (`productionParity: true`); Enter on a focused option
+  dispatches; `bSet` moves 0→+1→0 in both states; rendering leaves `saveText()`, queue and people identical.
+  20/20 state-A and 16/16 state-B controls are reachable and hit-tested at their centre; 0 a11y, overflow
+  or page errors. K/L pixel change 64.60%/71.67% at 1440/1920 in state A.
+- **Defects fixed during the pass:** actions were moved into the text column (first memo 315 → 251 px); the
+  runner was corrected from 1920×900 to a real 1920×1080; the sticky rail was moved out from under the
+  94 px header; the cleared desk no longer says “Decisions awaiting you”.
+- **Checks:** `node tools/qa/art-director/material.js` all contracts pass; `node --test
+  tests/art-director-material.test.js` **8/8** (K kept as baseline, J as the truncation negative control;
+  evidence hashes and source blobs are pinned).
+- **Evidence and hold:** `QA/screenshots/art-material-dec9/` holds K-before/L-after at 1440×900 and
+  1920×1080 in both states, full pages, `report.md`, `production-inventory.md`, `critic-handoff.md` and
+  `evidence.json`. `production-inventory.md` lists the missing signature desk, nominations, orders, budget
+  submission, program and governor/observer variants. Independent artistic acceptance is **HOLD** for
+  Lane 2; L is a candidate, not certified better.
+
 ## Dec 9 ART-REFINE-DEC9: the rejected Executive brief rebuilt from the independent critique (`freebuff/u1-u2-152`)
 
 Assignment #65 7565953409, from start `a7819c68`. Freebuff 2's rejection of Candidate J (#184) is the brief, not
