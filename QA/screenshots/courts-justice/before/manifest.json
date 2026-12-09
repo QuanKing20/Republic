@@ -2,11 +2,11 @@
   "label": "before",
   "revision": {
     "sha": "76c15a6b",
-    "branch": "HEAD",
+    "branch": "detached at 76c15a6b",
     "dirty": false,
     "root": ".review\\base"
   },
-  "captured": "2026-12-09T10:20:07.606Z",
+  "captured": "2026-12-09T10:24:41.788Z",
   "command": "node tools/qa/courts-justice/publish.js --label=before --root=.review/base",
   "widths": [
     1440,
