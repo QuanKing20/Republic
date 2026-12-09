@@ -79,19 +79,28 @@ function signature() {
   };
 }
 
-/** Draw one direction and prove it acts: the education request must move through the game's own handler. */
-function act(dir) {
+/**
+ * Draw one direction and prove it acts through the game's own handler.
+ *
+ * The action is described by the screen's contract — `selector`, optional `reset`, and `read` — instead of a
+ * hard-coded budget step, so a Courts or Justice direction set can supply its own real control and the check
+ * keeps its meaning. The contract is data because this function is serialised into the page.
+ */
+function act(dir, contract) {
   const view = document.querySelector("main.view");
   if (!window.EXPROTO || !window.EXPROTO.render(dir)) return { dir, rendered: false };
-  // Each direction is measured on its own: a previous direction may have left the request at its ceiling, and a
-  // control pinned at the ceiling proves nothing about whether this design can act.
-  if (G.ex && G.ex.bud && G.ex.bud.req) G.ex.bud.req.edu = 0;
-  const before = JSON.stringify(G.ex.bud.req);
-  const btn = [...view.querySelectorAll("[onclick]")].find(b => /^bSet\('edu',1\)/.test(b.getAttribute("onclick") || ""));
-  if (!btn) return { dir, rendered: true, clicked: false };
+  const c = contract || {};
+  // Each direction is measured on its own: a previous direction may have moved the value, and a control
+  // already at its ceiling proves nothing about whether this design can act.
+  if (c.reset) { try { eval(c.reset); } catch (e) { return { dir, rendered: true, clicked: false, error: "contract reset failed: " + e.message }; } }
+  const read = c.read || "JSON.stringify(G.ex && G.ex.bud && G.ex.bud.req)";
+  const before = eval(read);
+  const sel = c.selector || "[onclick^=\"bSet('edu',1)\"]";
+  const btn = view.querySelector(sel);
+  if (!btn) return { dir, rendered: true, clicked: false, selector: sel };
   btn.click();
-  const changed = JSON.stringify(G.ex.bud.req) !== before;
-  return { dir, rendered: true, clicked: true, changed, req: G.ex.bud.req.edu };
+  const after = eval(read);
+  return { dir, rendered: true, clicked: true, changed: after !== before, value: after };
 }
 
 module.exports = { a11y, signature, act };

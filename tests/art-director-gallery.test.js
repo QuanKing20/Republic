@@ -88,3 +88,53 @@ test("a studio verdict file is still accepted unchanged", () => {
   assert.equal(got.gallery, undefined);
   assert.equal(got.pairs.length, 1);
 });
+
+test("a verdict whose wide render changed is refused even when the 1440 copy still matches", () => {
+  const forged = doc({
+    widths: ["1440", "1920"],
+    decisions: [
+      { id: "design-1", screen: "Executive", favorite: true, components: {}, note: "", images: {
+        "1440": { path: FILES[0].path, sha256: FILES[0].sha256 },
+        "1920": { path: FILES[1].path, sha256: "f".repeat(64) },
+      } },
+    ],
+    favorites: [],
+    finals: [{ a: "design-1", b: "design-1", choice: "a" }],
+  });
+  const got = S.importVerdicts(forged);
+  assert.equal(got.pairs.length, 0);
+  assert.match(got.errors.join(" "), /changed since the review/, "the 1920 image is verified too");
+});
+
+test("the action check follows the screen's contract instead of one hard-coded budget step", () => {
+  const { act } = require("../tools/qa/art-director/probe");
+  const clicked = { id: "" };
+  const button = { click() { clicked.id = "pressed"; } };
+  global.window = { EXPROTO: { render: () => true } };
+  global.document = { querySelector: () => ({ querySelector: sel => (sel === "#other" ? button : null) }) };
+  global.G = { marker: 0 };
+  const before = act("D", null);
+  assert.equal(before.clicked, false, "the default selector does not match this stub");
+  const got = act("D", { selector: "#other", reset: "G.marker = 0", read: "String(G.marker)" });
+  assert.equal(got.clicked, true);
+  assert.equal(clicked.id, "pressed", "the contract's own control was clicked");
+  assert.equal(got.changed, false, "a read that did not move reports unchanged rather than guessing");
+  const broken = act("D", { selector: "#other", reset: "throw new Error('no state')" });
+  assert.equal(broken.clicked, false);
+  assert.match(broken.error, /contract reset failed/);
+  delete global.window; delete global.document; delete global.G;
+});
+
+test("the gallery restores the captured state before every photograph and separates the action check", () => {
+  const src = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/gallery.js"), "utf8").split("\r\n").join("\n");
+  assert.ok(src.includes("const SNAPSHOT = await page.evaluate(() => saveText())"), "one validated snapshot");
+  const loop = src.indexOf("for (const w of WIDTHS) {", src.indexOf("for (const dir of dirs)"));
+  const restoreAt = src.indexOf("await restore();", loop);
+  const renderAt = src.indexOf("await page.evaluate(d => window.EXPROTO.render(d), dir);", loop);
+  assert.ok(loop > 0 && restoreAt > loop && renderAt > restoreAt, "each width is captured from the restored state");
+  assert.ok(src.includes("functional[dir] = await page.evaluate(act, dir, spec.contract || null)"), "the action check uses the screen contract");
+  const captureAt = src.indexOf("shots[dir][w] = await shot(dir, w)");
+  const actionAt = src.indexOf("functional[dir] = await page.evaluate(act");
+  assert.ok(captureAt > 0 && actionAt > captureAt, "the click happens after the last capture, never inside it");
+  assert.ok(src.includes("accessibilityByWidth: a11yWidths"), "accessibility is recorded per width");
+});

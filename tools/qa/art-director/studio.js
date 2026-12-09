@@ -528,13 +528,21 @@ function importGallery(doc, now = new Date()) {
   const pairs = [], voided = [], errors = [];
   const widths = (doc.widths || []).map(String);
   const side = (images, label) => {
-    const w = widths[0] || Object.keys(images || {})[0];
-    const m = images && images[w];
-    if (!m || !m.path || !/^[a-f0-9]{64}$/.test(m.sha256 || "")) throw new Error(label + " needs a path and a sha256");
-    const abs = path.resolve(ROOT, m.path);
-    if (!fs.existsSync(abs)) throw new Error(label + ": " + m.path + " is missing");
-    if (sha(fs.readFileSync(abs)) !== m.sha256) throw new Error(label + ": " + m.path + " changed since the review");
-    return { path: m.path, sha256: m.sha256, width: w };
+    // The owner looks at both resolutions rendered for a design, and the export binds both. Verifying only the
+    // first width would accept a verdict whose 1920 image was replaced after the review.
+    const ws = (widths.length ? widths : Object.keys(images || {})).filter(w => images && images[w]);
+    if (!ws.length) throw new Error(label + " has no rendered width");
+    const verified = {};
+    for (const w of ws) {
+      const m = images[w];
+      if (!m.path || !/^[a-f0-9]{64}$/.test(m.sha256 || "")) throw new Error(label + " at " + w + " needs a path and a sha256");
+      const abs = path.resolve(ROOT, m.path);
+      if (!fs.existsSync(abs)) throw new Error(label + ": " + m.path + " is missing");
+      if (sha(fs.readFileSync(abs)) !== m.sha256) throw new Error(label + ": " + m.path + " changed since the review");
+      verified[w] = { path: m.path, sha256: m.sha256 };
+    }
+    const first = ws[0], base = verified[first];
+    return { path: base.path, sha256: base.sha256, width: first, images: verified };
   };
   const images = {};
   for (const d of doc.decisions) { try { images[d.id] = side(d.images, "design " + d.id); } catch (e) { errors.push(e.message); } }
