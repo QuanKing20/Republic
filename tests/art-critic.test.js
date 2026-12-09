@@ -125,7 +125,7 @@ test("Candidate J is rejected for its actual functional and artistic defects", (
   for (const id of ["actions", "reach", "surface", "balance", "duplicate-art", "type-size"]) assert.ok(ids.includes(id), "missing " + id);
   const action = r.findings.find(f => f.id === "actions");
   assert.match(action.reason, /Celeste Patel/);
-  assert.match(action.action, /do not map a generic button/);
+  assert.match(action.action, /Do not infer the expected rows from the buttons/);
 });
 
 test("the calibrated Candidate J repair is accepted", () => {
@@ -170,7 +170,7 @@ test("the recorded Candidate J evidence is internally consistent", () => {
 });
 
 test("a non-decision workspace accepts only with explicit not-applicable evidence", () => {
-  const r = evaluate({ ...without("actions", without("obscuredControls", clean)), applicability: { actions: false, reach: false } });
+  const r = evaluate({ ...without("controls", without("actions", without("obscuredControls", clean))), applicability: { actions: false, reach: false } });
   assert.equal(r.decision, "accept");
   assert.equal(r.acceptance.status, "eligible");
   assert.equal(r.findings.find(f => f.id === "actions").status, "not-applicable");
@@ -246,6 +246,39 @@ test("a hard failure outranks missing evidence and reports both", () => {
   assert.ok(r.acceptance.missing.includes("actions"));
   assert.match(r.why, /Functional gate failed/);
   assert.match(r.why, /missing mandatory evidence/);
+});
+
+test("explicit N/A cannot hide positive decision evidence", () => {
+  const r = evaluate({ ...clean, applicability: { actions: false, reach: true },
+    actions: [{ id: 14, title: "Rule", options: 2, rendered: 2 }] });
+  assert.equal(r.decision, "abstain");
+  assert.equal(r.findings.find(f => f.id === "actions").status, "invalid");
+  assert.ok(r.invalidEvidence.includes("actions"));
+});
+
+test("explicit N/A cannot hide positive control evidence", () => {
+  const r = evaluate({ ...clean, applicability: { actions: true, reach: false } });
+  assert.equal(r.decision, "abstain");
+  assert.equal(r.findings.find(f => f.id === "reach").status, "invalid");
+  assert.ok(r.invalidEvidence.includes("reach"));
+});
+
+test("a wholly omitted expected decision fails even when the captured rows are clean", () => {
+  const r = evaluate({ ...clean, expectedActions: 2, missingActionRows: [{ id: 99, title: "Omitted rule" }] });
+  assert.equal(r.decision, "reject");
+  assert.match(r.findings.find(f => f.id === "actions").reason, /never rendered/);
+});
+
+test("stale, renamed or context-free options fail the decision gate", () => {
+  const r = evaluate({ ...clean, actions: [{ id: 14, title: "Rule", options: 2, rendered: 2, staleOptions: true, stale: ["go"], labelMismatch: true }] });
+  assert.equal(r.decision, "reject");
+  assert.match(r.findings.find(f => f.id === "actions").reason, /hide, rename or collapse/);
+});
+
+test("a control covered at maximum scroll fails reach", () => {
+  const r = evaluate({ ...clean, controls: 3, obscuredControls: 1, reachBlocked: [{ tag: "a", label: "Open", clearAtCenter: false, clearAtMax: false, atMax: true }] });
+  assert.equal(r.decision, "reject");
+  assert.match(r.findings.find(f => f.id === "reach").reason, /maximum scroll/);
 });
 
 test("screening is separate from acceptance and never approves", () => {

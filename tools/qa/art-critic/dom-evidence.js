@@ -4,9 +4,11 @@
 // action to the same page, so "improvement" is measured on the defect, not by reverting to the original.
 const fs = require("node:fs"), path = require("node:path");
 const { typeScale } = require("./rubric");
+const { auditDecisions, auditReach } = require("./decision-audit");
 const ROOT = path.join(__dirname, "..", "..", "..");
 const OUT = path.join(ROOT, "qa-report", "art-critic");
-const SCRIPTS = ["Justice", "Courts", "Executive", "Economy", "Energy", "Press"];
+// Internal tab keys. The rail label is "Press"; the tab is "News". Using "Press" made render() fall back to Office.
+const SCRIPTS = ["Justice", "Courts", "Executive", "Economy", "Energy", "News"];
 
 const STATE = { st: "OH", pt: "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: "office", quarters: 6 };
 
@@ -139,31 +141,31 @@ async function measure(page) {
     const story = longParas > 0 || portraits > 0;
     const genericScore = gridScore * (story ? .35 : 1) * (kinds.size <= 3 ? 1 : .6);
 
-    // Decision truth: only rows whose options were rendered on this screen. A screen with no inbox action has no
-    // decision surface and is explicitly not applicable; a screen with buttons but no readable decision is missing.
-    const genericLabel = /^(decide|confirm|continue|ok|okay|submit|yes|approve|accept|go)$/i;
-    const inboxButtons = [...view.querySelectorAll("button")].filter(visible).map(b => {
+    // Decision truth: build the expected rows from the workspace model, not from the buttons on screen. A
+    // wholly omitted decision must still be expected, so it cannot become N/A. Office and Executive are the
+    // benchmark workspaces with inbox decisions; the other tabs have no decision surface and say so explicitly.
+    const modelRow = it => ({ id: it.id, title: it.t || "", body: String(it.body || ""), why: String(it.why || ""),
+      opts: (it.opts || []).map(o => ({ id: o.id, l: o.l })) });
+    const expected = (() => {
+      if (tab === "Office" && typeof officeWork === "function") {
+        const W = officeWork();
+        return { applicable: true, rows: (W.inbox || []).map(modelRow) };
+      }
+      if (tab === "Executive" && typeof exLv === "function" && exLv() && typeof openI === "function") {
+        return { applicable: true, rows: openI().filter(i => i.k === "exec").map(modelRow) };
+      }
+      return { applicable: false, rows: [] };
+    })();
+    const actionButtons = [...view.querySelectorAll("button")].filter(visible).map(b => {
       const m = (b.getAttribute("onclick") || "").match(/inboxAct\(\s*(\d+)\s*,\s*'([^']+)'\s*\)/);
       return { id: m ? Number(m[1]) : null, opt: m ? m[2] : null, label: text(b) };
     });
-    const inboxIds = [...new Set(inboxButtons.map(b => b.id).filter(n => n != null))];
-    const decisions = typeof openI === "function" ? openI().filter(i => inboxIds.includes(i.id)) : null;
-    const actions = decisions && (inboxIds.length === 0 || decisions.length > 0) ? decisions.map(it => {
-      const buttons = inboxButtons.filter(b => b.id === it.id);
-      const rendered = [...new Set(buttons.map(b => b.opt).filter(Boolean))];
-      const missing = (it.opts || []).filter(o => !rendered.includes(o.id));
-      const genericButtons = buttons.filter(b => genericLabel.test((b.label || "").trim()));
-      return {
-        id: it.id, title: it.t, options: (it.opts || []).length, rendered: rendered.length,
-        missingOptions: missing.length > 0, hidden: missing.map(o => o.l),
-        genericHiddenChoice: genericButtons.length > 0 && (it.opts || []).length > 1 && missing.length > 0,
-        titleOnly: rendered.length === 0, genericLabels: genericButtons.map(b => b.label),
-      };
-    }) : null;
 
     return {
-      applicability: { actions: inboxIds.length > 0, reach: false },
-      actions: actions || undefined,
+      applicability: { actions: expected.applicable, reach: false },
+      decisionModel: expected,
+      actionButtons,
+      viewText: text(view),
       viewport: { width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, innerWidth },
       textChars: text(view).length,
       bodySize, bodySource: body.length ? "median of " + body.length + " visible text runs >= 40 chars" : null,
@@ -176,31 +178,68 @@ async function measure(page) {
   });
   // Built in Node: the browser page cannot see this module's helpers.
   e.typeScale = typeScale(e.typeSizes, e.bodySize);
+  const decisions = auditDecisions({ applicable: e.applicability.actions, expected: e.decisionModel.rows,
+    buttons: e.actionButtons, text: e.viewText });
+  e.applicability.actions = decisions.applicable;
+  e.actions = decisions.rows;
+  e.expectedActions = decisions.expected;
+  e.missingActionRows = decisions.missingRows;
+  e.staleActionRows = decisions.staleRows;
+  delete e.decisionModel;
+  delete e.actionButtons;
+  delete e.viewText;
 
-  // Reachability. A scrollable workspace can bring any control clear; a non-scrollable one cannot. Zero is valid.
+  // Reachability is per control: scroll it to the centre, hit-test the centre, then test at maximum scroll before
+  // declaring it covered. Links and role buttons count, not only buttons.
   const reach = await page.evaluate(async () => {
     const view = document.querySelector("main.view") || document.querySelector(".view");
-    const buttons = [...view.querySelectorAll("button")].filter(b => { const r = b.getBoundingClientRect(); return r.width > 1 && r.height > 1; });
-    if (!buttons.length) return { controls: 0, obscured: 0, scrollable: false };
-    // The scroll container is not always the view: the shell scrolls div.main while main.view stays its full height.
-    // If any ancestor scrolls, every control can be brought clear of a bottom bar.
-    let scroller = null;
-    for (let n = view; n && n !== document.documentElement; n = n.parentElement) {
-      const s = getComputedStyle(n);
-      if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) { scroller = n; break; }
+    const closedDetails = el => { for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DETAILS" && !n.open) return true; return false; };
+    const clipped = el => { const r = el.getBoundingClientRect(); for (let n = el.parentElement; n && n !== document.documentElement; n = n.parentElement) { const s = getComputedStyle(n), a = n.getBoundingClientRect(); if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) break; if (/(hidden|clip)/.test(s.overflowY) && (r.bottom <= a.top + 1 || r.top >= a.bottom - 1)) return true; if (/(hidden|clip)/.test(s.overflowX) && (r.right <= a.left + 1 || r.left >= a.right - 1)) return true; } return false; };
+    const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none" && s.pointerEvents !== "none" && !closedDetails(el) && !clipped(el); };
+    const controls = [...new Set([...view.querySelectorAll("button, a[href], [role='button']")])]
+      .filter(visible).filter(el => !el.disabled && el.getAttribute("aria-disabled") !== "true");
+    const raf = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const scrollers = new Set();
+    const scrollerOf = el => {
+      for (let n = el.parentElement; n && n !== document.documentElement; n = n.parentElement) {
+        const s = getComputedStyle(n);
+        if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) { scrollers.add(n); return n; }
+      }
+      const root = document.scrollingElement || document.documentElement;
+      scrollers.add(root);
+      return root;
+    };
+    const clear = el => {
+      const r = el.getBoundingClientRect();
+      const x = Math.max(0, Math.min(innerWidth - 1, r.left + r.width / 2));
+      const y = Math.max(0, Math.min(innerHeight - 1, r.top + r.height / 2));
+      const hit = document.elementFromPoint(x, y);
+      return !!hit && (hit === el || el.contains(hit) || hit.contains(el));
+    };
+    const probes = [];
+    for (const el of controls) {
+      el.scrollIntoView({ block: "center", inline: "center" });
+      await raf();
+      const clearAtCenter = clear(el);
+      let clearAtMax = clearAtCenter, atMax = false;
+      if (!clearAtCenter) {
+        const sc = scrollerOf(el);
+        sc.scrollTop = sc.scrollHeight;
+        atMax = Math.abs(sc.scrollTop - (sc.scrollHeight - sc.clientHeight)) <= 2;
+        await raf();
+        clearAtMax = clear(el);
+      }
+      probes.push({ tag: el.tagName.toLowerCase(), label: (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60), clearAtCenter, clearAtMax, atMax });
     }
-    const root = document.scrollingElement || document.documentElement;
-    if (!scroller && /(auto|scroll)/.test(getComputedStyle(root).overflowY) && root.scrollHeight > innerHeight + 2) scroller = root;
-    const scrollable = !!scroller;
-    const hit = document.elementFromPoint(Math.round(innerWidth / 2), innerHeight - 8);
-    const bar = hit && !hit.closest("main.view") && hit !== document.body && hit !== document.documentElement ? hit : null;
-    const rect = bar ? bar.getBoundingClientRect() : null;
-    const overlaps = rect ? buttons.filter(b => { const r = b.getBoundingClientRect(); return r.bottom > rect.top + 1 && r.top < innerHeight; }).length : 0;
-    return { controls: buttons.length, obscured: scrollable ? 0 : overlaps, scrollable };
+    for (const sc of scrollers) sc.scrollTop = 0;
+    window.scrollTo(0, 0);
+    return probes;
   });
-  e.controls = reach.controls;
-  e.obscuredControls = reach.obscured;
-  e.applicability.reach = reach.controls > 0;
+  const reachAudit = auditReach(reach);
+  e.controls = reachAudit.controls;
+  e.obscuredControls = reachAudit.obscured;
+  e.reachBlocked = reachAudit.blocked;
+  e.applicability.reach = reachAudit.controls > 0;
   return e;
 }
 

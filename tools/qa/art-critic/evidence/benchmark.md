@@ -1,6 +1,6 @@
 # Independent art-critic benchmark
 
-Generated 2026-12-09T21:17:55.123Z from 27 captured cases at 1440x900.
+Generated 2026-12-09T21:46:46.983Z from 27 captured cases at 1440x900.
 Hard gates are objective and blocking. Artistic criteria are advisory. AI opinions are never owner labels.
 
 ## Screening
@@ -8,14 +8,14 @@ Hard gates are objective and blocking. Artistic criteria are advisory. AI opinio
 | set | n | accept | revise | reject | abstain | false approval | false rejection | functional fail | artistic fail |
 |---|---|---|---|---|---|---|---|---|---|
 | defects | 10 | 0 | 6 | 4 | 0 | 0% | - | 2 | 8 |
-| strong | 6 | 6 | 0 | 0 | 0 | - | 0% | 0 | 0 |
-| repairs | 10 | 10 | 0 | 0 | 0 | - | - | 0 | 0 |
+| strong | 6 | 5 | 0 | 1 | 0 | - | 16.7% | 0 | 1 |
+| repairs | 10 | 9 | 1 | 0 | 0 | - | - | 0 | 1 |
 
 | split | defects flagged | strong accepted | repairs accepted |
 |---|---|---|---|
 | calibration | 5/5 | 2/2 | 5/5 |
-| heldout | 5/5 | 2/2 | 5/5 |
-| extra | - | 2/2 | 0/0 |
+| heldout | 5/5 | 2/2 | 4/5 |
+| extra | - | 1/2 | 0/0 |
 
 The abstention control (no DOM evidence) returned **abstain**: Missing mandatory functional evidence: overflow, clip, images, contrast, content, actions, reach. No confirmed defect was measured.
 
@@ -25,7 +25,7 @@ The abstention control (no DOM evidence) returned **abstain**: Missing mandatory
 |---|---|---|---|---|
 | clip | clip | flagged | 2/2 | 1 -> 1 |
 | repeat | repetition | flagged | 2/2 | 0.833 -> 1 |
-| focal | focal | flagged | 2/2 | 0.833 -> 1 |
+| focal | focal | flagged | 1/2 | 0.833 -> 1 |
 | flat | hierarchy | flagged | 2/2 | 0.833 -> 1 |
 | generic | generic, density, variety | flagged | 2/2 | 0.4 -> 1 |
 
@@ -63,7 +63,7 @@ The abstention control (no DOM evidence) returned **abstain**: Missing mandatory
 - The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.
 - Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.
 - DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.
-- The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and Press were captured after thresholds were frozen and are the only clean held-out screens.
+- The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen and are the only clean held-out screens.
 
 ## Reproduce
 

@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.critic.heldout/1",
- "at": "2026-12-09T21:18:43.215Z",
+ "at": "2026-12-09T21:46:18.405Z",
  "design": "Office screen of the real Republic build",
  "heldout": "Not present in the 27-case calibration (Justice, Courts, Executive, Economy, Energy, Press); thresholds and gate semantics were frozen before this capture.",
  "blind": "Written from the capture alone; no reviewer note for this screen was read first.",
@@ -35,87 +35,6 @@
      "actions": true,
      "reach": true
     },
-    "actions": [
-     {
-      "id": 12,
-      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 14,
-      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 15,
-      "title": "Teachers’ Union offers its endorsement",
-      "options": 2,
-      "rendered": 2,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": [
-       "Accept"
-      ]
-     },
-     {
-      "id": 18,
-      "title": "You lost the debate",
-      "options": 1,
-      "rendered": 1,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 13,
-      "title": "Letter from Boris Gallagher of Stonedale",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 16,
-      "title": "Omar Yamada asks you to back “Safe Streets Act”",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 17,
-      "title": "Letter from Grace Underhill of Riverville",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     }
-    ],
     "viewport": {
      "width": 1440,
      "height": 900,
@@ -179,8 +98,119 @@
       }
      ]
     },
-    "controls": 37,
-    "obscuredControls": 0
+    "actions": [
+     {
+      "id": 12,
+      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Teachers’ Union offers its endorsement",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 18,
+      "title": "You lost the debate",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 13,
+      "title": "Letter from Boris Gallagher of Stonedale",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 16,
+      "title": "Omar Yamada asks you to back “Safe Streets Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 17,
+      "title": "Letter from Grace Underhill of Riverville",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 7,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 31,
+    "obscuredControls": 0,
+    "reachBlocked": []
    },
    "findings": [
     {
@@ -243,9 +273,9 @@
      "criterion": "function",
      "kind": "hard",
      "status": "pass",
-     "value": 0,
-     "threshold": "every decision exposes all of its options",
-     "reason": "7 decision(s) expose every option with an explicit label.",
+     "value": 7,
+     "threshold": "every expected decision and option visible",
+     "reason": "7 decision(s) expose every option with its exact label, body and context.",
      "action": null,
      "confidence": 0.95
     },
@@ -256,7 +286,7 @@
      "status": "pass",
      "value": 0,
      "threshold": "0 obscured controls",
-     "reason": "Every visible control can be brought to the front.",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
      "action": null,
      "confidence": 0.9
     },
@@ -401,87 +431,6 @@
      "actions": true,
      "reach": true
     },
-    "actions": [
-     {
-      "id": 12,
-      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 14,
-      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 15,
-      "title": "Teachers’ Union offers its endorsement",
-      "options": 2,
-      "rendered": 2,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": [
-       "Accept"
-      ]
-     },
-     {
-      "id": 18,
-      "title": "You lost the debate",
-      "options": 1,
-      "rendered": 1,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 13,
-      "title": "Letter from Boris Gallagher of Stonedale",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 16,
-      "title": "Omar Yamada asks you to back “Safe Streets Act”",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     },
-     {
-      "id": 17,
-      "title": "Letter from Grace Underhill of Riverville",
-      "options": 3,
-      "rendered": 3,
-      "missingOptions": false,
-      "hidden": [],
-      "genericHiddenChoice": false,
-      "titleOnly": false,
-      "genericLabels": []
-     }
-    ],
     "viewport": {
      "width": 1920,
      "height": 1080,
@@ -550,8 +499,119 @@
       }
      ]
     },
-    "controls": 37,
-    "obscuredControls": 0
+    "actions": [
+     {
+      "id": 12,
+      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 14,
+      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 15,
+      "title": "Teachers’ Union offers its endorsement",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 18,
+      "title": "You lost the debate",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 13,
+      "title": "Letter from Boris Gallagher of Stonedale",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 16,
+      "title": "Omar Yamada asks you to back “Safe Streets Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     },
+     {
+      "id": 17,
+      "title": "Letter from Grace Underhill of Riverville",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "missing": [],
+      "staleOptions": false,
+      "stale": [],
+      "labelMismatch": false,
+      "labels": [],
+      "titleOnly": false,
+      "bodyHidden": false,
+      "whyHidden": false
+     }
+    ],
+    "expectedActions": 7,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 31,
+    "obscuredControls": 0,
+    "reachBlocked": []
    },
    "findings": [
     {
@@ -614,9 +674,9 @@
      "criterion": "function",
      "kind": "hard",
      "status": "pass",
-     "value": 0,
-     "threshold": "every decision exposes all of its options",
-     "reason": "7 decision(s) expose every option with an explicit label.",
+     "value": 7,
+     "threshold": "every expected decision and option visible",
+     "reason": "7 decision(s) expose every option with its exact label, body and context.",
      "action": null,
      "confidence": 0.95
     },
@@ -627,7 +687,7 @@
      "status": "pass",
      "value": 0,
      "threshold": "0 obscured controls",
-     "reason": "Every visible control can be brought to the front.",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
      "action": null,
      "confidence": 0.9
     },

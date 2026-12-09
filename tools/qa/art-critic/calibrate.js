@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path");
 const ROOT = path.join(__dirname, "..", "..", ".."), OUT = path.join(ROOT, "qa-report", "art-critic");
 const { evaluate } = require("./rubric");
 
-const SPLIT = { Justice: "calibration", Executive: "calibration", Courts: "heldout", Economy: "heldout", Energy: "extra", Press: "extra" };
+const SPLIT = { Justice: "calibration", Executive: "calibration", Courts: "heldout", Economy: "heldout", Energy: "extra", News: "extra" };
 const pct = (a, b) => b ? Math.round((a / b) * 1000) / 10 : null;
 
 function main() {
@@ -107,7 +107,7 @@ function main() {
       "The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.",
       "Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.",
       "DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.",
-      "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and Press were captured after thresholds were frozen and are the only clean held-out screens.",
+      "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and News (the rail's Press tab) were captured after thresholds were frozen and are the only clean held-out screens.",
     ],
     rows: rows.map(({ findings, ...r }) => ({ id: r.id, screen: r.screen, split: r.split, label: r.label, variant: r.variant,
       decision: r.decision, functional: r.functional, artistic: r.artistic, score: r.score, fails: r.fails, ms: r.ms })),

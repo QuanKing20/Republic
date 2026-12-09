@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.critic.candidate-j/1",
- "at": "2026-12-09T21:18:13.066Z",
+ "at": "2026-12-09T21:39:21.108Z",
  "state": {
   "st": "OH",
   "pt": "D",
@@ -516,10 +516,10 @@
       "onclick": "inboxAct(12,'auto')",
       "rect": {
        "x": 382,
-       "y": 409,
+       "y": 413,
        "w": 230,
        "h": 38,
-       "bottom": 447
+       "bottom": 451
       }
      },
      {
@@ -528,10 +528,10 @@
       "onclick": "inboxAct(12,'go')",
       "rect": {
        "x": 620,
-       "y": 409,
+       "y": 413,
        "w": 147,
        "h": 38,
-       "bottom": 447
+       "bottom": 451
       }
      },
      {
@@ -540,10 +540,10 @@
       "onclick": "inboxAct(15,'go')",
       "rect": {
        "x": 382,
-       "y": 565,
+       "y": 569,
        "w": 155,
        "h": 38,
-       "bottom": 603
+       "bottom": 607
       }
      },
      {
@@ -552,10 +552,10 @@
       "onclick": "inboxAct(14,'go')",
       "rect": {
        "x": 1032,
-       "y": 635,
+       "y": 639,
        "w": 76,
        "h": 37,
-       "bottom": 672
+       "bottom": 676
       }
      },
      {
@@ -564,10 +564,10 @@
       "onclick": "bSet('edu',1)",
       "rect": {
        "x": 827,
-       "y": 761,
+       "y": 765,
        "w": 114,
        "h": 38,
-       "bottom": 799
+       "bottom": 803
       }
      },
      {
@@ -576,10 +576,10 @@
       "onclick": "revealWorkspaceSection('exec-budget')",
       "rect": {
        "x": 949,
-       "y": 761,
+       "y": 765,
        "w": 159,
        "h": 38,
-       "bottom": 799
+       "bottom": 803
       }
      }
     ],
@@ -921,15 +921,15 @@
     "id": "actions",
     "kind": "hard",
     "value": 1,
-    "reason": "1 decision(s) hide or collapse real choices: Celeste Patel proposes a rule: Environmental-review shortcut for road projects.",
-    "action": "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice."
+    "reason": "1 decision(s) hide, rename or collapse real choices: Celeste Patel proposes a rule: Environmental-review shortcut for road projects.",
+    "action": "Render every expected decision and every option with its model label and body; remove stale rows. Do not infer the expected rows from the buttons."
    },
    {
     "id": "reach",
     "kind": "hard",
     "value": 1,
-    "reason": "1 control(s) stay hidden behind a fixed bar or overflow even after scrolling.",
-    "action": "Make the workspace scroll (or grow) and reserve space for the footer; no action may sit under a fixed bar."
+    "reason": "1 control(s) stay covered even at maximum scroll.",
+    "action": "Make the workspace scroll (or grow), reserve space for the footer, and keep every control clear at maximum scroll; no action may sit under a fixed bar."
    },
    {
     "id": "surface",
@@ -965,8 +965,8 @@
     "id": "actions",
     "kind": "hard",
     "value": 1,
-    "reason": "1 decision(s) hide or collapse real choices: Celeste Patel proposes a rule: Environmental-review shortcut for road projects.",
-    "action": "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice."
+    "reason": "1 decision(s) hide, rename or collapse real choices: Celeste Patel proposes a rule: Environmental-review shortcut for road projects.",
+    "action": "Render every expected decision and every option with its model label and body; remove stale rows. Do not infer the expected rows from the buttons."
    },
    {
     "id": "surface",
