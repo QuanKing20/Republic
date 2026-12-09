@@ -1,12 +1,19 @@
 {
-  "generated": "2026-12-09T09:36:35.978Z",
-  "revision": null,
+  "generated": "2026-12-09T10:48:09.384Z",
+  "source": {
+    "revision": "ca6367dbfa9c91a0aec094741c03d4e7bb3cf6a7",
+    "short": "ca6367dbfa9c",
+    "dirty": false,
+    "file": "QA/screenshots/visual-preview",
+    "before": "71a9640f"
+  },
   "state": {
     "off": 2,
     "role": "President",
     "q": 13,
     "bills": 36,
-    "laws": 9
+    "laws": 9,
+    "digest": "f6c372b1e3646024b48af5fa8190ece455f65cf417e09394bfa5b3cb5d639af5"
   },
   "screens": [
     {
@@ -14,105 +21,168 @@
       "slug": "executive",
       "kicker": "Government",
       "title": "The President's desk",
-      "note": "A masthead plate over the painted room, five engraved instruments, the decisions in a ruled ledger, and the cabinet as a portrait wall with a performance ring for every department. Legal authority, litigation and money sit in a standing-business rail; the budget and order desks remain full documents below.",
-      "check": "Decisions, cabinet, program, budget, orders, courts",
+      "note": "A letterhead plate over the painted room, five engraved instruments, and the desk led by a bill awaiting signature before any decision item; the cabinet follows as a portrait wall with a performance ring for every department. Legal authority, litigation and money sit in a standing-business rail; the budget and order desks remain full documents below.",
+      "check": "Signature desk, decisions, cabinet, program, budget, orders, courts",
       "shots": [
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-1440.png",
           "w": 1440,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\executive-1440.png",
-          "depth": 4257,
+          "h": 900,
+          "bytes": 362762,
+          "sha": "10bd49d749bef383882c31137a2ab9391c3a087b1bd3be7a219a6de8726869c0",
+          "depth": 4210,
           "fold": 829,
-          "controls": 6,
+          "controls": 9,
           "plates": 9,
           "art": true,
           "overflowX": false,
           "headings": [
             "President Dana Whitfield",
             "Decisions",
+            "Bills awaiting your signature",
             "Your cabinet",
             "Legal authority",
-            "Before the courts",
-            "Legislature"
+            "Before the courts"
           ]
         },
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-1920.png",
           "w": 1920,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\executive-1920.png",
-          "depth": 3581,
+          "h": 1080,
+          "bytes": 476707,
+          "sha": "888f65456056575b23bf60d800a89f8446eb86fa9c0f0b567ddfe78060d93645",
+          "depth": 3554,
           "fold": 1009,
-          "controls": 19,
+          "controls": 21,
           "plates": 9,
           "art": true,
           "overflowX": false,
           "headings": [
             "President Dana Whitfield",
             "Decisions",
+            "Bills awaiting your signature",
             "Your cabinet",
             "Legal authority",
-            "Before the courts",
-            "Legislature"
+            "Before the courts"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-full.png",
+          "w": 1440,
+          "h": 4250,
+          "bytes": 704697,
+          "sha": "7e726132ef39017a6cb3ae4afe5cd83932729417cd879abe312537ea3e6c3beb",
+          "depth": 4210,
+          "fold": 4179,
+          "controls": 34,
+          "plates": 9,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "President Dana Whitfield",
+            "Decisions",
+            "Bills awaiting your signature",
+            "Your cabinet",
+            "Your legislative program",
+            "Bills awaiting your signature"
           ]
         }
       ],
-      "fresh": true
+      "before": true
     },
     {
       "tab": "State",
       "slug": "nation",
       "kicker": "The Nation",
       "title": "The atlas",
-      "note": "An atlas plate with the selected state on the counter, six home measures that set the map and the trend, and the trend drawn as a ruled figure beside the map. The state record and budget follow in the rail.",
-      "check": "Map, measure keys, trend, state record, budget",
+      "note": "The atlas and its legend are the subject. A measure key sets the map and the trend together, and a ruled line under the keys says when the atlas is showing a measure the trend does not carry. The state record and budget follow in the rail.",
+      "check": "Measure keys, atlas with legend, trend, state record, budget",
       "shots": [
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-1440.png",
           "w": 1440,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\nation-1440.png",
-          "depth": 1924,
+          "h": 900,
+          "bytes": 354538,
+          "sha": "437b7b0928a8caaef061c5db5ac87603d421ed3e66c69dc0cff31f969acb3818",
+          "depth": 1900,
           "fold": 829,
           "controls": 6,
-          "plates": 9,
+          "plates": 8,
           "art": true,
           "overflowX": false,
           "headings": [
             "The fifty states",
             "Conditions at home",
-            "The United States Partisan leanUnemploymentPovertyHousing costsFinancial hardshipNet migrationVoter mood",
-            "Unemployment by state",
+            "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
             "Unemployment in Ohio"
           ]
         },
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-1920.png",
           "w": 1920,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\nation-1920.png",
-          "depth": 1976,
+          "h": 1080,
+          "bytes": 461299,
+          "sha": "70e8bbb5e3bfecfb5b1cee35caa23f145d88b2332913f51c557980a75e2022f1",
+          "depth": 1951,
           "fold": 1009,
           "controls": 6,
-          "plates": 9,
+          "plates": 8,
           "art": true,
           "overflowX": false,
           "headings": [
             "The fifty states",
             "Conditions at home",
-            "The United States Partisan leanUnemploymentPovertyHousing costsFinancial hardshipNet migrationVoter mood",
-            "Unemployment by state",
-            "Unemployment in Ohio"
+            "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
+            "Unemployment in Ohio",
+            "Ohio · your state"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-full.png",
+          "w": 1440,
+          "h": 1940,
+          "bytes": 413917,
+          "sha": "5e12e091f1a10d403b426382c173b0193cdce53972915b968cce325119de0308",
+          "depth": 1900,
+          "fold": 1869,
+          "controls": 7,
+          "plates": 8,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The fifty states",
+            "Conditions at home",
+            "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
+            "Unemployment in Ohio",
+            "Ohio · your state",
+            "State budget per person"
           ]
         }
       ],
-      "fresh": true
+      "before": true
     },
     {
       "tab": "Economy",
       "slug": "economy",
       "kicker": "Economic analysis",
       "title": "The economic report",
-      "note": "The six national measures read as one band, the year-over-year change as a delta strip, and the charts as numbered figures with units and their own reading notes. The federal budget is a two-sided ledger.",
+      "note": "The report opens on the real trend and the briefing that reads it, then the six national measures with their twelve-month change in the same band, then the year strip and the figures with units and reading notes. The federal budget is a two-sided ledger.",
       "check": "Nation, your state, federal budget",
       "shots": [
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\economy-1440.png",
           "w": 1440,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\economy-1440.png",
-          "depth": 2068,
+          "h": 900,
+          "bytes": 407191,
+          "sha": "b88faf861b69f3dfa6b062676145170cfbe31da9d91845a41a52d659f84065b6",
+          "depth": 2153,
           "fold": 829,
           "controls": 3,
           "plates": 6,
@@ -120,15 +190,18 @@
           "overflowX": false,
           "headings": [
             "National economic outlook",
-            "One year of change",
-            "Growth, inflation and unemployment",
-            "Briefing"
+            "Briefing",
+            "Growth, inflation and unemployment"
           ]
         },
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\economy-1920.png",
           "w": 1920,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\economy-1920.png",
-          "depth": 2285,
+          "h": 1080,
+          "bytes": 498333,
+          "sha": "c19da670c2a06df3cd6335d3101c47465cd3d1491d6600e2fe21e3b255ea26a1",
+          "depth": 2277,
           "fold": 1009,
           "controls": 3,
           "plates": 6,
@@ -136,26 +209,52 @@
           "overflowX": false,
           "headings": [
             "National economic outlook",
-            "One year of change",
+            "Briefing",
             "Growth, inflation and unemployment",
-            "Briefing"
+            "One year of change"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\economy-full.png",
+          "w": 1440,
+          "h": 2193,
+          "bytes": 538384,
+          "sha": "70b74acebda6894ce7690bcdd3b37a4ec2a816c31675bffe1cc211ba1d3ddd03",
+          "depth": 2153,
+          "fold": 2122,
+          "controls": 3,
+          "plates": 6,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "National economic outlook",
+            "Briefing",
+            "Growth, inflation and unemployment",
+            "One year of change",
+            "Policy rate and mortgage rate",
+            "Deficit and debt"
           ]
         }
       ],
-      "fresh": true
+      "before": true
     },
     {
       "tab": "Energy",
       "slug": "energy",
       "kicker": "Grid operations",
       "title": "The electricity system",
-      "note": "The inherited fleet appears as one engraved capacity bar before any chart, then generation dispatch as a stacked figure, prices and reserves as series figures, and the pipeline as dated projects.",
+      "note": "Capacity (nameplate) and dispatch (what was actually generated) stand side by side and are labelled in words, then the pipeline as grouped, dated projects. The briefing, price and reserve series, the people and the laws follow.",
       "check": "Your grid, the nation, policy",
       "shots": [
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\energy-1440.png",
           "w": 1440,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\energy-1440.png",
-          "depth": 2450,
+          "h": 900,
+          "bytes": 397497,
+          "sha": "3e0f20d273eff0e18713a395f2efd78713ffeee4b3e5e7e75ad7c1d8d247778f",
+          "depth": 2230,
           "fold": 829,
           "controls": 3,
           "plates": 11,
@@ -163,15 +262,20 @@
           "overflowX": false,
           "headings": [
             "Ohio · electricity system",
-            "Briefing",
-            "Where the power comes from",
-            "Projects in the pipeline 4 · 3.3 GW"
+            "Capacity nameplate, GW",
+            "Power plants",
+            "Dispatch actual generation, TWh a year",
+            "What the plants delivered, quarter by quarter"
           ]
         },
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\energy-1920.png",
           "w": 1920,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\energy-1920.png",
-          "depth": 2261,
+          "h": 1080,
+          "bytes": 491514,
+          "sha": "d3ee5fd5e90335b98fa70ad6c572e67f19b937e02858b1875c08a69d84cf97c2",
+          "depth": 2128,
           "fold": 1009,
           "controls": 3,
           "plates": 11,
@@ -179,61 +283,164 @@
           "overflowX": false,
           "headings": [
             "Ohio · electricity system",
-            "Briefing",
-            "Where the power comes from",
-            "Generation by source, quarter by quarter",
-            "Projects in the pipeline 4 · 3.3 GW"
+            "Capacity nameplate, GW",
+            "Power plants",
+            "Dispatch actual generation, TWh a year",
+            "What the plants delivered, quarter by quarter",
+            "Briefing"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\energy-full.png",
+          "w": 1440,
+          "h": 2270,
+          "bytes": 584109,
+          "sha": "246d4c803fba18541c1c41b58ae2c1e38c52ce091db67b7b76b1bbfbf97277a5",
+          "depth": 2230,
+          "fold": 2199,
+          "controls": 3,
+          "plates": 11,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "Ohio · electricity system",
+            "Capacity nameplate, GW",
+            "Power plants",
+            "Dispatch actual generation, TWh a year",
+            "What the plants delivered, quarter by quarter",
+            "Briefing"
           ]
         }
       ],
-      "fresh": true
+      "before": true
     },
     {
       "tab": "News",
       "slug": "press",
       "kicker": "Information",
       "title": "The press gallery",
-      "note": "The edition is the artefact: its own masthead, a lead story with a drop cap and an editorial, the poll of record, and the wire demoted to a ruled band below. The gallery plate names the edition on the counter.",
-      "check": "Newspapers, Poll Watch",
+      "note": "One masthead carries the edition: the painted newsroom behind the paper's name, its tagline, the edition switch and the poll of record. The lead story with a drop cap and an editorial follow, and the wire is a ruled band below.",
+      "check": "Editions, lead story, poll of record, wire",
       "shots": [
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\press-1440.png",
           "w": 1440,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\press-1440.png",
-          "depth": 2067,
+          "h": 900,
+          "bytes": 478024,
+          "sha": "e0b74324d08593cc311330de002a58a0875336e60af6d300a3a6e2d06ba03621",
+          "depth": 1765,
           "fold": 829,
           "controls": 5,
-          "plates": 1,
+          "plates": 0,
           "art": true,
           "overflowX": false,
           "headings": [
-            "The press",
             "The Capitol Ledger",
             "Dana Whitfield wins the Democratic primary",
             "More from this edition",
             "Career milestone",
-            "Prairie Hospitality weighs closing New Hampshire operations"
+            "Prairie Hospitality weighs closing New Hampshire operations",
+            "Washington: Spending Discipline Act"
           ]
         },
         {
+          "kind": "viewport",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\press-1920.png",
           "w": 1920,
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\qa-report\\visual-preview\\shots\\press-1920.png",
-          "depth": 1954,
+          "h": 1080,
+          "bytes": 601546,
+          "sha": "035aee05606aa1f21f4f3dc691e1fc3f71092972eb9400716fa8571ef6bcc3dc",
+          "depth": 1652,
           "fold": 1009,
-          "controls": 6,
-          "plates": 1,
+          "controls": 5,
+          "plates": 0,
           "art": true,
           "overflowX": false,
           "headings": [
-            "The press",
             "The Capitol Ledger",
             "Dana Whitfield wins the Democratic primary",
             "More from this edition",
             "Career milestone",
-            "Prairie Hospitality weighs closing New Hampshire operations"
+            "Prairie Hospitality weighs closing New Hampshire operations",
+            "Washington: Spending Discipline Act"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\press-full.png",
+          "w": 1440,
+          "h": 1805,
+          "bytes": 707105,
+          "sha": "daf19cc1face417e84c091ec27d8ccefb7ecb678e1a591cd8ec4c429e2d54d3c",
+          "depth": 1765,
+          "fold": 1734,
+          "controls": 5,
+          "plates": 0,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The Capitol Ledger",
+            "Dana Whitfield wins the Democratic primary",
+            "More from this edition",
+            "Career milestone",
+            "Prairie Hospitality weighs closing New Hampshire operations",
+            "Washington: Spending Discipline Act"
           ]
         }
       ],
-      "fresh": true
+      "before": true
+    }
+  ],
+  "alternates": [
+    {
+      "tab": "State",
+      "slug": "nation-texas",
+      "title": "The atlas, showing a state and a measure the trend does not carry",
+      "note": "Texas selected with Financial hardship on the map. The line under the keys states that the trend keeps the last home measure rather than pretending the two controls agree.",
+      "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-texas-1440.png",
+      "w": 1440,
+      "h": 900,
+      "bytes": 363418,
+      "sha": "d8c8ebe5f0e76e5e4028fff94c9484e9c04c823d8618a307cee208cfc8135c83",
+      "depth": 1900,
+      "fold": 829,
+      "controls": 6,
+      "plates": 8,
+      "art": true,
+      "overflowX": false,
+      "headings": [
+        "The fifty states",
+        "Conditions at home",
+        "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
+        "Unemployment in Ohio"
+      ]
+    },
+    {
+      "tab": "Executive",
+      "slug": "executive-governor",
+      "title": "The governor's desk",
+      "note": "A separate fresh career in the governor's office, rendered from its own state rather than by relabelling the presidency. The same desk components carry a state administration.",
+      "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-governor-1440.png",
+      "w": 1440,
+      "h": 900,
+      "bytes": 358731,
+      "sha": "74a77652474d2b7fe64d733f266d0164bf457447e5b7b282638087114a304f8d",
+      "depth": 3570,
+      "fold": 829,
+      "controls": 9,
+      "plates": 9,
+      "art": true,
+      "overflowX": false,
+      "headings": [
+        "Governor Dana Whitfield",
+        "Decisions",
+        "Your cabinet",
+        "Legal authority",
+        "Before the courts",
+        "Legislature"
+      ]
     }
   ],
   "errors": [],
