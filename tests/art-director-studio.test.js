@@ -102,3 +102,45 @@ test("a file that is not a studio session is refused", () => {
   assert.throws(() => S.importVerdicts({ schema: "something/else" }), /not a studio verdict file/);
   assert.throws(() => S.importVerdicts(null), /not a studio verdict file/);
 });
+
+test("a saved session points the importer at a file that exists, not at the page's own name for it", () => {
+  // The page loads `assets/pNNN-a.png` relative to itself; the importer resolves against the repository root.
+  // If the export carries the page name, every verdict is rejected as "missing" and the owner's answers are lost.
+  const f = fixture();
+  const out = path.join(ROOT, "qa-report", "art-director", "studio-test-" + process.pid);
+  const manifest = path.join(f.dir, "manifest.json");
+  fs.writeFileSync(manifest, JSON.stringify({ comparisons: [{ a: rel(f.a), b: rel(f.b), screen: "Nation" }] }));
+  try {
+    const built = S.build(rel(manifest), out);
+    assert.equal(built.comparisons, 1);
+    const doc = JSON.parse(fs.readFileSync(path.join(out, "studio.json"), "utf8"));
+    const d = doc.decisions[0];
+    assert.equal(d.leftFile, "assets/" + d.id + "-a.png", "the page keeps its page-relative name");
+    assert.ok(fs.existsSync(path.resolve(ROOT, d.leftCopy)), "the exported path resolves from the repository root");
+    assert.equal(sha(fs.readFileSync(path.resolve(ROOT, d.leftCopy))), d.leftSha, "and it is the image that was shown");
+    const res = S.importVerdicts({ schema: "republic.art.studio/1", decisions: [{ id: d.id, screen: d.screen, choice: "left", left: { path: d.leftCopy, sha256: d.leftSha }, right: { path: d.rightCopy, sha256: d.rightSha } }] }, new Date("2026-12-09T00:00:00Z"));
+    assert.deepEqual(res.errors, [], "the importer accepts the verdict it was given");
+    assert.equal(res.pairs.length, 1, "and records one verified owner pair");
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+    fs.rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
+test("the candidate's own description stays out of the page, so the question is not answered before it is asked", () => {
+  const f = fixture();
+  const out = path.join(ROOT, "qa-report", "art-director", "studio-note-" + process.pid);
+  const manifest = path.join(f.dir, "manifest.json");
+  fs.writeFileSync(manifest, JSON.stringify({ comparisons: [{ a: rel(f.a), b: rel(f.b), screen: "Nation", note: "figures in the editorial serif against the build as it ships" }] }));
+  try {
+    S.build(rel(manifest), out);
+    const html = fs.readFileSync(path.join(out, "index.html"), "utf8");
+    assert.ok(!html.includes("editorial serif"), "the direction under test is not written into the page");
+    assert.ok(!html.includes("against the build as it ships"), "nor the comparison it came from");
+    const doc = JSON.parse(fs.readFileSync(path.join(out, "studio.json"), "utf8"));
+    assert.match(doc.decisions[0].note, /editorial serif/, "it is kept in the manifest next to the page, for the summary");
+  } finally {
+    fs.rmSync(out, { recursive: true, force: true });
+    fs.rmSync(f.dir, { recursive: true, force: true });
+  }
+});

@@ -701,3 +701,40 @@ then the second pass over all seven for typography and institutional identity.
   scenes, 100% coverage, 0 duplicate pairs, 8 outliers reported for a human look (the five portrait outliers share a pale
   studio backdrop or casual attire; the scene outlier is the industrial `power-grid` composition). Report:
   `qa-report/art-director/catalog-neural/report.json`. Advisory only: distance measures consistency, not quality.
+
+### Studio recovery and verification (2026-12-09, same branch)
+
+The reconciled studio worked as a page but its session was unusable, and the recovery found three defects that the
+first build had hidden:
+
+- **Every screen wrote to the same render filenames.** `session.js` rendered each workspace into one directory, so the
+  last screen overwrote all 42 images and every comparison in the studio showed the same picture. Renders are now
+  written per screen (`renders/<tab>/base.png`), the session is rebuilt from scratch each run, and no sheet is shared.
+- **The export named the page's copy, not the importer's path.** A saved `verdicts.json` carried `assets/pNNN-a.png`,
+  which the importer resolves against the repository root and rejected as missing — the owner's answers would have been
+  lost. The page keeps its page-relative name for display; the export now carries the repository-relative path of the
+  copy that was actually shown, and `tests/art-director-studio.test.js` builds a session, exports it and imports the
+  verdict back (`imported 42, verified 42`).
+- **The candidate description was embedded in the page.** `note` travelled in the page data even though it was never
+  drawn; the source answered the question the owner was being asked. It now stays in `studio.json` only, with a test.
+
+The candidate sets were also rebuilt. The Press workspace has no report cards, so the card directions did nothing there
+and produced byte-identical pairs; Press now has its own six directions (`variants/News/`) and the other screens keep
+`variants/common/`. Measured change per pair at 1440 (share of pixels differing): density 9.3–17.1%, typography 0.2–9.6%,
+accents 2.1–4.6%; no pair is identical and no two decisions share an image pair.
+
+Verification of the owner's loop, end to end: the page shows 42 comparisons, leaks no variant name or direction, makes
+**no external network request** (85 requests, all `file://`), exports 42 decisions, and `review.js --import` records
+`42 imported, 42 verified, 0 voided, 0 excluded`, after which `--train` writes a model. The synthetic verdicts used for
+that check were removed afterwards, so the evidence file still contains only real owner data.
+
+**Launcher.** `scripts/windows/art-director.ps1 -Action check|session|open|import|review` and a double-clickable
+`scripts/windows/art-director.cmd`. The machine's policy is unset (= Restricted), so a `.ps1` is refused outright
+(`running scripts is disabled on this system`); `npm` is also blocked because it resolves to `npm.ps1`, so the launcher
+calls `npm.cmd` and the `.cmd` wrapper passes `-ExecutionPolicy Bypass` for this one script. `check`, `session` and
+`open` were run on this PC through the wrapper.
+
+**DINOv3.** The catalog examination now takes `--model` and `--out`; `facebook/dinov3-vits16` encoded the same 532
+assets (32–37 s) with 0 duplicates. The two encoders agree on four outliers (`cast251e`, `cast105a`, `cast220a`,
+`power-grid`), which is the strongest evidence available that those five-ish files are visually atypical rather than an
+artifact of one encoder. Reports: `qa-report/art-director/catalog-neural{,-dinov3}/report.json`.

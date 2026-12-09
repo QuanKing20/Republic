@@ -41,19 +41,34 @@ const CANDIDATE = {
   "04-density-tight": "a tighter report with more on screen",
   "05-accent-warm": "warm brass institutional accents",
   "06-accent-cool": "cool slate institutional accents",
+  "01-wire-headlines-serif": "wire headlines in the editorial serif",
+  "02-wire-headlines-sans": "wire headlines in the dashboard sans",
+  "03-wire-two-columns": "two wider wire columns",
+  "04-wire-compact": "a compact wire",
+  "05-wire-tag-brass": "filled brass filing labels",
+  "06-wire-tag-slate": "filled slate filing labels",
 };
+
+/** A screen may have its own candidate set (Press has no report cards, so the card directions would do nothing there). */
+function variantsFor(tab) {
+  const own = path.join(__dirname, "variants", tab);
+  return variantsOf(fs.existsSync(own) ? own : path.join(__dirname, "variants", "common"));
+}
 
 (async () => {
   const quarters = Number(arg("quarters", 6));
   const only = String(arg("only", "")).split(",").filter(Boolean);
   const outDir = path.resolve(ROOT, arg("out", "qa-report/art-director/session"));
-  const shotsDir = path.join(outDir, "renders");
-  fs.mkdirSync(shotsDir, { recursive: true });
-  const variants = variantsOf(path.join(__dirname, "variants"));
+  // One directory per screen: a shared filename would have every comparison open the last screen's render.
+  const renders = path.join(outDir, "renders");
+  fs.rmSync(renders, { recursive: true, force: true });
+  fs.mkdirSync(renders, { recursive: true });
   const screens = SCREENS.filter(s => !only.length || only.includes(s.tab) || only.includes(s.label));
   const comparisons = [], errors = [];
   for (const s of screens) {
-    const shots = await render({ tab: s.tab, quarters, office: s.office }, shotsDir, variants);
+    const shotsDir = path.join(renders, s.tab);
+    fs.mkdirSync(shotsDir, { recursive: true });
+    const shots = await render({ tab: s.tab, quarters, office: s.office }, shotsDir, variantsFor(s.tab));
     const base = shots.find(x => x.variant === "base");
     if (!base) { errors.push(s.label + ": no base render"); continue; }
     for (const e of shots) for (const m of e.errors) errors.push(s.label + "/" + e.variant + ": " + m);

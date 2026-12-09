@@ -77,7 +77,11 @@ function materialise(decisions, out) {
       fs.copyFileSync(path.resolve(ROOT, src), path.join(dir, file));
       return "assets/" + file;
     };
-    return { ...d, leftFile: copy(d.left, "a"), rightFile: copy(d.right, "b"), leftPath: d.left, rightPath: d.right };
+    const rel = f => path.relative(ROOT, path.join(dir, f)).split(path.sep).join("/");
+    const leftFile = copy(d.left, "a"), rightFile = copy(d.right, "b");
+    // The page loads the copies by their page-relative name; the importer needs the repository-relative path of
+    // the same file, or it looks for `assets/pNNN-a.png` at the repo root and rejects every verdict.
+    return { ...d, leftFile, rightFile, leftCopy: rel(path.basename(leftFile)), rightCopy: rel(path.basename(rightFile)), leftPath: d.left, rightPath: d.right };
   });
 }
 
@@ -86,7 +90,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 function page(title, decisions) {
   // Only what the page needs to draw and to prove which image it showed. The variant names and the
   // original paths stay in studio.json, off the page: the page must not contain the answer key.
-  const data = JSON.stringify({ schema: "republic.art.studio/1", title, decisions: decisions.map(d => ({ id: d.id, screen: d.screen, note: d.note, leftFile: d.leftFile, rightFile: d.rightFile, leftSha: d.leftSha, rightSha: d.rightSha })) });
+  const data = JSON.stringify({ schema: "republic.art.studio/1", title, decisions: decisions.map(d => ({ id: d.id, screen: d.screen, leftFile: d.leftFile, rightFile: d.rightFile, leftCopy: d.leftCopy, rightCopy: d.rightCopy, leftSha: d.leftSha, rightSha: d.rightSha })) });
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -202,7 +206,7 @@ function verdicts() {
     decisions: STUDIO.decisions.map(d => {
       const v = answers[d.id] || null;
       return { id: d.id, screen: d.screen, choice: v === "a" ? "left" : v === "b" ? "right" : v === "tie" ? "tie" : v === "none" ? "neither" : "unanswered",
-        left: { path: d.leftFile, sha256: d.leftSha }, right: { path: d.rightFile, sha256: d.rightSha } };
+        left: { path: d.leftCopy, sha256: d.leftSha }, right: { path: d.rightCopy, sha256: d.rightSha } };
     })
   };
 }

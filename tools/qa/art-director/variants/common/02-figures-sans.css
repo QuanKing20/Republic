@@ -1,0 +1,2 @@
+/* Candidate B: every number in the dashboard sans with tabular digits, for columns that line up. */
+.c>h3,.c b,.c strong,.kpi b,.kp b,.admin-fact b,.judicial-band strong,.bench b{font-family:var(--sans)!important;letter-spacing:-.03em;font-variant-numeric:tabular-nums}

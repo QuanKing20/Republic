@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 MODEL = "facebook/dinov2-small"
+MODELS = {"facebook/dinov2-small": "facebook/dinov2-small", "dinov3": "facebook/dinov3-vits16-pretrain-lvd1689m"}
 # A pair this close is the same picture to the encoder. Set conservatively: 0.995 cosine on DINOv2 CLS
 # already means near-identical paint, and anything looser starts flagging two portraits of one actor.
 DUPLICATE = 0.995
@@ -47,7 +48,7 @@ def fail(root, why, detail=None):
             "Embedding distance measures visual consistency, not quality or historical accuracy.",
         ],
     }
-    out = root / "qa-report" / "art-director" / "catalog-neural"
+    out = root / (args.out if "args" in globals() and getattr(args, "out", None) else "qa-report/art-director/catalog-neural")
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"status": "blocked", "error": why, "detail": detail}, indent=1))
@@ -59,7 +60,7 @@ def local_snapshot():
     does not resolve offline. Point the loader at the snapshot directory itself, and keep the repo id as the
     fallback for a machine whose cache is complete."""
     import os
-    base = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub" / ("models--" + MODEL.replace("/", "--")) / "snapshots"
+    base = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub" / ("models--" + args.model.replace("/", "--")) / "snapshots"
     if base.exists():
         snaps = sorted([d for d in base.iterdir() if (d / "config.json").exists()], key=lambda d: d.stat().st_mtime, reverse=True)
         if snaps:
@@ -87,6 +88,8 @@ def main(root):
         return fail(root, "no torch/transformers/PIL in this Python", "%s: %s" % (type(e).__name__, e))
 
     torch.set_num_threads(min(4, max(1, (torch.get_num_threads() or 4))))
+    model_id = MODELS.get(args.model, args.model)
+    args.model = model_id
     weights = args.weights or local_snapshot()
     try:
         proc = AutoImageProcessor.from_pretrained(weights, local_files_only=True)
@@ -157,7 +160,7 @@ def main(root):
     report = {
         "schema": "republic.art.catalog-neural/1",
         "mode": "neural-catalog-screening",
-        "model": MODEL,
+        "model": model_id,
         "weights": str(weights),
         "status": "screened",
         "advisory": True,
@@ -181,7 +184,7 @@ def main(root):
             "Duplicate threshold %.3f cosine: two portraits of one character are expected to sit close." % DUPLICATE,
         ],
     }
-    out = root / "qa-report" / "art-director" / "catalog-neural"
+    out = root / (args.out if "args" in globals() and getattr(args, "out", None) else "qa-report/art-director/catalog-neural")
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({
@@ -197,5 +200,7 @@ if __name__ == "__main__":
     p.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[3])
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--weights", default="", help="snapshot directory or repo id (default: the local HF cache)")
+    p.add_argument("--model", default=MODEL, help="repo id: facebook/dinov2-small or dinov3 (dinov3-vits16)")
+    p.add_argument("--out", default="qa-report/art-director/catalog-neural", help="report directory")
     args = p.parse_args()
     sys.exit(main(args.root.resolve()))

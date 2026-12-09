@@ -2,12 +2,12 @@
 .SYNOPSIS  Republic Art Director: one command for the whole review loop (session -> open -> import -> review).
 .EXAMPLE   .\scripts\windows\art-director.ps1 -Action session
 .EXAMPLE   .\scripts\windows\art-director.ps1 -Action session -Only Economy,Energy -Open
-.EXAMPLE   .\scripts\windows\art-director.ps1 -Action import -Verdicts "$env:USERPROFILE\Downloads\verdicts.json"
+.EXAMPLE   .\scripts\windows\art-director.cmd -Action import -Verdicts "$env:USERPROFILE\Downloads\verdicts.json"
 .EXAMPLE   .\scripts\windows\art-director.ps1 -Action review
 .NOTES  ASCII only on purpose (Windows PowerShell 5.1 reads files without a byte-order mark as ANSI). No ternary, no ?? and no && (PowerShell 7 only). Nothing here edits the game or uploads an image.
 #>
 param(
-  [ValidateSet("session", "open", "import", "review")]
+  [ValidateSet("check", "session", "open", "import", "review")]
   [string]$Action = "session",
   [int]$Quarters = 6,
   [string]$Only = "",
@@ -23,9 +23,28 @@ if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
   Write-Host "Node.js was not found. Install the LTS version from https://nodejs.org, then run this again." -ForegroundColor Red
   exit 10
 }
-if (-not (Test-Path (Join-Path $root "node_modules\playwright"))) {
+# npm on Windows is npm.cmd. Calling `npm` resolves to npm.ps1, which the default execution policy blocks.
+$npmCmd = (Get-Command npm.cmd -ErrorAction SilentlyContinue)
+$hasBrowser = Test-Path (Join-Path $root "node_modules\playwright")
+
+if ($Action -eq "check") {
+  Write-Host "Republic Art Director - environment check" -ForegroundColor Cyan
+  Write-Host ("  node:            " + (& node --version))
+  Write-Host ("  npm.cmd:         " + $(if ($npmCmd) { $npmCmd.Source } else { "NOT FOUND (install Node.js LTS)" }))
+  Write-Host ("  playwright:      " + $(if ($hasBrowser) { "installed in this folder" } else { "not installed yet (the launcher installs it once)" }))
+  Write-Host ("  policy (this run): " + (Get-ExecutionPolicy))
+  Write-Host ("  policy (machine):  " + (Get-ExecutionPolicy -Scope LocalMachine) + " - a .ps1 is refused under Restricted, which is why the .cmd wrapper bypasses it")
+  Write-Host ("  studio page:     " + $studio + " (" + $(if (Test-Path $studio) { "built" } else { "not built yet" }) + ")")
+  Write-Host ""
+  Write-Host "Single command for the owner (double-click also works):"
+  Write-Host ("  " + (Join-Path $PSScriptRoot "art-director.cmd"))
+  exit 0
+}
+
+if (-not $hasBrowser) {
   Write-Host "Installing the browser test library into this folder only (one time, free)..." -ForegroundColor Yellow
-  & npm install --no-save --no-audit --no-fund playwright
+  if (-not $npmCmd) { Write-Host "npm.cmd was not found. Install the LTS version of Node.js from https://nodejs.org, then run this again." -ForegroundColor Red; exit 11 }
+  & $npmCmd.Source install --no-save --no-audit --no-fund playwright
   if ($LASTEXITCODE -ne 0) { Write-Host "npm install failed (code $LASTEXITCODE)." -ForegroundColor Red; exit 11 }
 }
 
@@ -39,7 +58,7 @@ if ($Action -eq "session") {
   Write-Host "The comparison studio is ready:" -ForegroundColor Green
   Write-Host "  $studio"
   Write-Host "Answer with 1 / 2 / 3 / 0, then Save. The downloaded verdicts.json comes back here:"
-  Write-Host "  .\scripts\windows\art-director.ps1 -Action import -Verdicts `"<path to verdicts.json>`""
+  Write-Host "  " + (Join-Path $PSScriptRoot "art-director.cmd") + " -Action import -Verdicts '<path to verdicts.json>'"
   if ($Open) { Start-Process $studio }
   exit 0
 }
