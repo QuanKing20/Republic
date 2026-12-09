@@ -48,6 +48,14 @@ The alpha candidate's strict desktop audit reached 66/66 views with 0 findings b
 - **Evidence.** `QA/screenshots/a160-svg-contrast/` (4 captures + provenance), `docs/VISUAL-CHANGELOG.md` § Dec 8, `tools/qa/visual/fixtures` + labels: new `L15` is an unhaloed SVG label at 1.1:1 the detector must find (recall would drop without the mask fix), the clean twin carries the same label legibly and a collapsed card with dark-on-dark text that must stay silent, and `--calibrate` gains `collapsedCardSummaryNotCollected` / `openCardSummaryStillCollected`.
 - **Gates on the correction.** 66/66 views, 0 findings, 0 review (was 232); `--calibrate` PASS, precision 1, recall 1, 0 false positives, 15/15 located; full regression 1299/1299; `tools/audit-m16.js` no errors, defects or overflow; `tools/qa/probe-desktop-acceptance.js` 126/126 at 1920×1080 and 2560×1440. No game pixel, save, artwork, scanner or workflow file is touched.
 
+## Dec 8 recognition electorates (`claude/sim169-recognition`, from staging `a520b851`; issue #169 finding 4)
+
+Name recognition was one number with no electorate: a state representative known to 45% of a district of about 94,000 adults started a statewide race known to 45% of 9.3 million, a U.S. House or State Senate race was labeled with the player's state-house district, and nothing recorded why the number moved.
+
+- **What changed.** New `src/electorate.js`: `elcOf` (voting-age residents of an electorate, derived from state population x 0.779 and the world's own chamber sizes and apportionment), `elcHome` (where the player is known), `nidFor` (starting recognition in a larger race: the people already counted, or the model's existing prominence terms for an officeholder of that rank, never more than the home figure), `nidAfter` (a defeat in a larger electorate never lowers home recognition), `nidNote/nidWhy` (cause record `G.me.nl`, optional, 60 entries). `ensureCamp`, `campTick`, `appear`, the town hall, `buyAds` and `ooC` record their causes; the poll screen states the electorate and the last four quarters' causes. `SAVE_VER` stays 11.
+- **Research.** `docs/research/recognition-electorates.md` (Census voting-age share, JHU and Elon surveys of state-legislator recall; one figure marked to verify).
+- **Evidence.** `tests/recognition-electorates.test.js` (7 tests). Re-election and same-size races are unchanged: natural careers on 18 state/seed pairs give identical results before and after.
+- **Note.** An earlier draft named the function `elOf`, which already exists in `policy.js`; `tests/globals.test.js` caught the collision.
 ## Dec 8 baseline law at world start (`claude/sim169-baseline-law`, from staging `a520b851`; issue #169 PT-008)
 
 Every state used to begin with the same tax rates (4.5 / 5.5 / 6 / 1.1) and a random minimum wage, so the first Laws screen was empty and Texas taxed wages. Now each state begins under its real statutes.
