@@ -1,0 +1,524 @@
+{
+ "schema": "republic.visual.localization-benchmark/1",
+ "revision": "e7958ea",
+ "source": "git e7958ea",
+ "fixtures": [
+  "defects",
+  "clean",
+  "localisation",
+  "localization",
+  "localization-clean",
+  "dilution",
+  "dilution-clean"
+ ],
+ "labels": [
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L15",
+  "L16",
+  "L17",
+  "L18",
+  "L19",
+  "L20",
+  "L21",
+  "L22",
+  "L23",
+  "L24"
+ ],
+ "score": {
+  "labels": 15,
+  "predictions": 13,
+  "corroborating": 0,
+  "truePositives": 7,
+  "falsePositives": 6,
+  "falseNegatives": 8,
+  "precision": 0.538,
+  "recall": 0.467,
+  "localisation": {
+   "located": 6,
+   "of": 7,
+   "strict": 1,
+   "strictIoU": 0.5,
+   "meanIoU": 0.339,
+   "matched": [
+    {
+     "label": "L1",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.29,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 26,
+      "w": 131.6,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 20,
+      "w": 260,
+      "h": 30
+     },
+     "selector": "#d1"
+    },
+    {
+     "label": "L2",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.27,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 66,
+      "w": 191.2,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 60,
+      "w": 400,
+      "h": 30
+     },
+     "selector": "#d2"
+    },
+    {
+     "label": "L3",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.2,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 106,
+      "w": 92.5,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 100,
+      "w": 260,
+      "h": 30
+     },
+     "selector": "#d3"
+    },
+    {
+     "label": "L4",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.24,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 146,
+      "w": 107.9,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 140,
+      "w": 260,
+      "h": 30
+     },
+     "selector": "#d4"
+    },
+    {
+     "label": "L5",
+     "check": "clip.text",
+     "fixture": "defects",
+     "iou": 1,
+     "centreHit": true,
+     "rect": {
+      "x": 20,
+      "y": 180,
+      "w": 120,
+      "h": 22
+     },
+     "region": {
+      "x": 20,
+      "y": 180,
+      "w": 120,
+      "h": 22
+     },
+     "selector": "#d5"
+    },
+    {
+     "label": "L15",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.06,
+     "centreHit": true,
+     "rect": {
+      "x": 470,
+      "y": 197,
+      "w": 77.1,
+      "h": 16
+     },
+     "region": {
+      "x": 460,
+      "y": 180,
+      "w": 300,
+      "h": 70
+     },
+     "selector": "#svgA > text"
+    },
+    {
+     "label": "L22",
+     "check": "contrast.text",
+     "fixture": "localization",
+     "iou": 0.31,
+     "centreHit": false,
+     "rect": {
+      "x": 30,
+      "y": 223,
+      "w": 326.4,
+      "h": 17
+     },
+     "region": {
+      "x": 240,
+      "y": 220,
+      "w": 120,
+      "h": 24
+     },
+     "selector": "#c4"
+    }
+   ]
+  },
+  "falsePositiveOnClean": 0,
+  "missed": [
+   "L16",
+   "L17",
+   "L18",
+   "L19",
+   "L20",
+   "L21",
+   "L23",
+   "L24"
+  ],
+  "falsePositiveList": [
+   "localisation:contrast.text:#loc1",
+   "localisation:contrast.text:#loc3",
+   "localisation:clip.text:#loc2",
+   "localization:contrast.text:#c3",
+   "localization:clip.text:#c1 > span",
+   "localization:clip.text:#c2 > p"
+  ]
+ },
+ "byCheck": {
+  "contrast.text": {
+   "check": "contrast.text",
+   "labels": 10,
+   "detected": 6,
+   "located": 5,
+   "strict": 0,
+   "meanIoU": 0.227
+  },
+  "clip.text": {
+   "check": "clip.text",
+   "labels": 5,
+   "detected": 1,
+   "located": 1,
+   "strict": 1,
+   "meanIoU": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "L1",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.287,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 26,
+    "w": 131.6,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 20,
+    "w": 260,
+    "h": 30
+   }
+  },
+  {
+   "id": "L2",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.271,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 66,
+    "w": 191.2,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 60,
+    "w": 400,
+    "h": 30
+   }
+  },
+  {
+   "id": "L3",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.202,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 106,
+    "w": 92.5,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 100,
+    "w": 260,
+    "h": 30
+   }
+  },
+  {
+   "id": "L4",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.235,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 146,
+    "w": 107.9,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 140,
+    "w": 260,
+    "h": 30
+   }
+  },
+  {
+   "id": "L5",
+   "fixture": "defects",
+   "check": "clip.text",
+   "matched": true,
+   "iou": 1,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 20,
+    "y": 180,
+    "w": 120,
+    "h": 22
+   },
+   "label": {
+    "x": 20,
+    "y": 180,
+    "w": 120,
+    "h": 22
+   }
+  },
+  {
+   "id": "L15",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.059,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 470,
+    "y": 197,
+    "w": 77.1,
+    "h": 16
+   },
+   "label": {
+    "x": 460,
+    "y": 180,
+    "w": 300,
+    "h": 70
+   }
+  },
+  {
+   "id": "L16",
+   "fixture": "localisation",
+   "check": "contrast.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 376,
+    "y": 26,
+    "w": 40,
+    "h": 17
+   }
+  },
+  {
+   "id": "L17",
+   "fixture": "localisation",
+   "check": "clip.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 20,
+    "y": 121,
+    "w": 200,
+    "h": 9
+   }
+  },
+  {
+   "id": "L18",
+   "fixture": "localisation",
+   "check": "contrast.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 25,
+    "y": 176,
+    "w": 290,
+    "h": 17
+   }
+  },
+  {
+   "id": "L19",
+   "fixture": "localization",
+   "check": "clip.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 30,
+    "y": 30,
+    "w": 220,
+    "h": 24
+   }
+  },
+  {
+   "id": "L20",
+   "fixture": "localization",
+   "check": "clip.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 470,
+    "y": 30,
+    "w": 300,
+    "h": 40
+   }
+  },
+  {
+   "id": "L21",
+   "fixture": "localization",
+   "check": "contrast.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 30,
+    "y": 174,
+    "w": 420,
+    "h": 24
+   }
+  },
+  {
+   "id": "L22",
+   "fixture": "localization",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.307,
+   "centre": false,
+   "strict": false,
+   "rect": {
+    "x": 30,
+    "y": 223,
+    "w": 326.4,
+    "h": 17
+   },
+   "label": {
+    "x": 240,
+    "y": 220,
+    "w": 120,
+    "h": 24
+   }
+  },
+  {
+   "id": "L23",
+   "fixture": "dilution",
+   "check": "contrast.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 40,
+    "y": 279,
+    "w": 494,
+    "h": 11
+   }
+  },
+  {
+   "id": "L24",
+   "fixture": "localization",
+   "check": "clip.text",
+   "matched": false,
+   "iou": 0,
+   "centre": false,
+   "strict": false,
+   "rect": null,
+   "label": {
+    "x": 32,
+    "y": 304,
+    "w": 217,
+    "h": 17
+   }
+  }
+ ],
+ "regionPolicy": {
+  "rect": "the exact defect region: the failing band of the failing line, or the visible fragment of the cut lines (scored)",
+  "evidenceCrop": "context: the exact region padded by 8 px, never scored, clipped to the viewport",
+  "detected": "a finding of the labelled check in the labelled fixture whose centre is inside the label or whose IoU >= 0.3",
+  "strict": "IoU >= 0.5 with the labelled region"
+ },
+ "summary": {
+  "labelled": 15,
+  "truePositives": 7,
+  "falsePositives": 6,
+  "falseNegatives": 8,
+  "precision": 0.538,
+  "recall": 0.467,
+  "f1": 0.5,
+  "localisationAccuracy": 0.4,
+  "meanIoU": 0.339,
+  "strict": 1,
+  "strictShare": 0.067,
+  "falsePositiveOnClean": 0
+ }
+}

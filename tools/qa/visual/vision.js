@@ -97,17 +97,21 @@ const centreIn = (p, r) => p.x + p.w / 2 >= r.x && p.x + p.w / 2 <= r.x + r.w &&
  * is localised on the labelled region (its centre lies inside the label, or IoU >= 0.3). Everything unmatched is a false positive, including anything reported on a clean fixture.
  * `ignore` lists checks that are advisory and not scored (e.g. "contrast.comfort").
  */
-function score(labels, predictions, { ignore = [], cleanFixtures = [] } = {}) {
+// Localisation is reported twice on purpose: `located` is the historical hit test (centre inside the label), which a
+// detector can satisfy with a much too large box, and `strict` counts matches whose IoU reaches `strictIoU` (0.5). A
+// coarse element- or line-box report scores located but not strict; `matched[]` carries both rects so the two questions
+// ("found?" and "pointed at the right place?") are never conflated.
+function score(labels, predictions, { ignore = [], cleanFixtures = [], strictIoU = 0.5 } = {}) {
   const preds = predictions.filter(p => !ignore.includes(p.check)), used = new Set(), matches = [], missed = [];
   for (const l of labels) {
     const i = preds.findIndex((p, k) => !used.has(k) && p.fixture === l.fixture && p.check === l.check && p.rect && (centreIn(p.rect, l.region) || iou(p.rect, l.region) >= 0.3));
-    if (i >= 0) { used.add(i); const p = preds[i]; matches.push({ label: l.id, check: l.check, iou: +iou(p.rect, l.region).toFixed(2), centreHit: centreIn(p.rect, l.region) }); } else missed.push(l.id);
+    if (i >= 0) { used.add(i); const p = preds[i]; matches.push({ label: l.id, check: l.check, fixture: l.fixture, iou: +iou(p.rect, l.region).toFixed(2), centreHit: centreIn(p.rect, l.region), rect: p.rect, region: l.region, selector: p.selector || null }); } else missed.push(l.id);
   }
   // consequences the label itself names (a covered button also fails a click and a focus check) corroborate the defect; they are neither extra hits nor false alarms
   const corroborate = (p, k) => !used.has(k) && labels.some(l => p.fixture === l.fixture && (l.also || []).includes(p.check) && p.rect && (centreIn(p.rect, l.region) || iou(p.rect, l.region) >= 0.3));
   const corroborating = preds.filter(corroborate);
   const falsePos = preds.filter((p, k) => !used.has(k) && !corroborate(p, k)), cleanFalse = falsePos.filter(p => cleanFixtures.includes(p.fixture));
   const counted = preds.length - corroborating.length, tp = matches.length, precision = counted ? tp / counted : 1, recall = labels.length ? tp / labels.length : 1;
-  return { labels: labels.length, predictions: counted, corroborating: corroborating.length, truePositives: tp, falsePositives: falsePos.length, falseNegatives: missed.length, precision: +precision.toFixed(3), recall: +recall.toFixed(3), localisation: { located: matches.filter(m => m.centreHit).length, of: tp, meanIoU: tp ? +(matches.reduce((a, m) => a + m.iou, 0) / tp).toFixed(3) : null }, falsePositiveOnClean: cleanFalse.length, missed, falsePositiveList: falsePos.map(p => `${p.fixture}:${p.check}:${p.selector || ""}`).slice(0, 20) };
+  return { labels: labels.length, predictions: counted, corroborating: corroborating.length, truePositives: tp, falsePositives: falsePos.length, falseNegatives: missed.length, precision: +precision.toFixed(3), recall: +recall.toFixed(3), localisation: { located: matches.filter(m => m.centreHit).length, of: tp, strict: matches.filter(m => m.iou >= strictIoU).length, strictIoU, meanIoU: tp ? +(matches.reduce((a, m) => a + m.iou, 0) / tp).toFixed(3) : null, matched: matches }, falsePositiveOnClean: cleanFalse.length, missed, falsePositiveList: falsePos.map(p => `${p.fixture}:${p.check}:${p.selector || ""}`).slice(0, 20) };
 }
 module.exports = { PACK, ANSWER, VERDICTS, QUESTIONS, SUBJECTIVE, buildPack, validateAnswer, reconcile, acceptance, score, iou, evId };

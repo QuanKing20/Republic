@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Visual QA fixture: localisation of clipping and contrast</title>
+<style>
+html,body{margin:0;padding:0;width:800px;height:600px;overflow:hidden;font:16px/20px Arial,Helvetica,sans-serif;background:#f4f1ea;color:#1b1b1b}
+.a{position:absolute;box-sizing:border-box}
+/* A text run far wider than the card that clips it. The visible cut is the card's
+   inner box, not the 800 px span that the browser lays out. */
+#c1{left:30px;top:30px;width:220px;height:24px;overflow:hidden;background:#fff;border:1px solid #888}
+#c1 span{white-space:nowrap;font:16px/22px Arial,Helvetica,sans-serif;color:#111}
+/* Four lines of text in a card that shows two. The cut is the visible 40 px card. */
+#c2{left:470px;top:30px;width:300px;height:40px;overflow:hidden;background:#fff;border:1px solid #888}
+#c2 p{margin:0;font:16px/20px Arial,Helvetica,sans-serif;color:#111}
+/* One text element, two line boxes, two backgrounds: the first line is legible,
+   the second is white ink on white. */
+#c3{left:30px;top:150px;width:420px;background:linear-gradient(to bottom,#0d1117 0 24px,#fff 24px);color:#f2f5f8;font:16px/24px Arial,Helvetica,sans-serif}
+/* One line that becomes illegible partway across the card. */
+#c4{left:30px;top:220px;width:420px;height:24px;background:linear-gradient(90deg,#0d1117 0 210px,#fff 210px);color:#f2f5f8;font:16px/24px Arial,Helvetica,sans-serif;white-space:nowrap;overflow:hidden}
+/* Nested clipping: the inner card is 600 px wide and is itself clipped by the 220 px outer card. Only the
+   intersection of both clippers (and the viewport) is text a person can see. */
+#c5{left:30px;top:300px;width:220px;height:40px;overflow:hidden;background:#fff;border:1px solid #888}
+#c5i{width:600px;height:30px;overflow:hidden;border:1px solid #777;background:#fff}
+#c5i span{white-space:nowrap;font:16px/22px Arial,Helvetica,sans-serif;color:#111}
+</style></head><body>
+<div id="c1" class="a"><span>This appropriation line is far wider than its card and is visibly cut off at the right edge of the card.</span></div>
+<div id="c2" class="a"><p>Committee members returned to the chamber after the recess to consider the amended education appropriation, the public testimony gathered in three cities, and the revised fiscal note that the budget office published on the same afternoon. The chair then read the minority report into the record, answered questions about the distribution formula, and scheduled a further hearing for the following week. Members of the public who had travelled to the capital asked when the committee would vote, whether the amendment would reach the floor before the recess, and how the change would affect the districts they represented.</p></div>
+<div id="c3" class="a">The first line is light ink on a dark band<br>The second line is light ink on a white band</div>
+<div id="c4" class="a">Opening is readable, the closing words vanish</div>
+<div id="c5" class="a"><div id="c5i"><span>An appropriation line clipped first by the inner card and again by the outer card.</span></div></div>
+</body></html>

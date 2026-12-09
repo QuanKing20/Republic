@@ -169,21 +169,41 @@ function collect(opts) {
     if (out.clips.length >= 200) break;
     const el = t.el, cs = getComputedStyle(el);
     let clipBox = null, clipper = null;
-    for (let a = el; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (/(hidden|clip)/.test(s.overflowX + s.overflowY) || (/(auto|scroll)/.test(s.overflowX + s.overflowY) && false)) { clipBox = a.getBoundingClientRect(); clipper = a; break; } }
+    // Every clipping ancestor, nearest first, each as its padding box (overflow clips at the padding edge). Nested
+    // clipping is the intersection of these; the viewport is intersected by the judgement half. clipRect keeps the
+    // nearest one for callers that predate the chain.
+    const clipRects = [], clipEls = [];
+    for (let a = el; a && a !== document.body; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (!/(hidden|clip)/.test(s.overflowX + s.overflowY)) continue;
+      if (!clipper) { clipBox = a.getBoundingClientRect(); clipper = a; }
+      const b = a.getBoundingClientRect(), cw = a.clientWidth || b.width, ch = a.clientHeight || b.height;
+      clipRects.push(box({ left: b.left + a.clientLeft, top: b.top + a.clientTop, width: cw, height: ch })); clipEls.push(a);
+    }
     const rg = document.createRange(); rg.selectNodeContents(el); const rs = [...rg.getClientRects()].filter(r => r.width > 1);
     if (!rs.length) continue;
     const L = Math.min(...rs.map(r => r.left)), R = Math.max(...rs.map(r => r.right)), T = Math.min(...rs.map(r => r.top)), B = Math.max(...rs.map(r => r.bottom));
     let overX = 0, overY = 0;
-    if (clipBox) {
-      const pad = clipper === el ? 0 : 0, cl = clipBox.left + pad, cr = clipBox.right - pad, ct = clipBox.top, cb = clipBox.bottom;
-      overX = Math.max(0, cl - L) + Math.max(0, R - cr); overY = Math.max(0, ct - T) + Math.max(0, B - cb);
+    let cutBy = null;
+    if (clipRects.length) {
+      // Text is clipped by the intersection of every clipping ancestor, not only the nearest one: an inner card that is
+      // narrower than the outer one still hides nothing the outer card has already cut.
+      const v = clipRects.reduce((u, q) => ({ x: Math.max(u.x, q.x), y: Math.max(u.y, q.y), x1: Math.min(u.x1, q.x + q.w), y1: Math.min(u.y1, q.y + q.h) }), { x: -Infinity, y: -Infinity, x1: Infinity, y1: Infinity });
+      overX = Math.max(0, v.x - L) + Math.max(0, R - v.x1); overY = Math.max(0, v.y - T) + Math.max(0, B - v.y1);
+      // name the container whose edge actually cuts the text, not merely the innermost one
+      const hit = clipRects.findIndex(q => L < q.x - 0.5 || R > q.x + q.w + 0.5 || T < q.y - 0.5 || B > q.y + q.h + 0.5);
+      cutBy = hit >= 0 ? cssPath(clipEls[hit]) : null;
       if (clipper && clipper.scrollHeight > clipper.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(clipper).overflowY)) overY = 0; // reachable by scrolling
     }
     const own = clipper === el || el.contains(clipper);
     const selfOver = (cs.overflowX !== "visible" || cs.overflowY !== "visible") ? Math.max(0, el.scrollWidth - el.clientWidth - 1) : 0;
     const ellipsis = cs.textOverflow === "ellipsis" && (selfOver > 0), clamp = (cs.webkitLineClamp && cs.webkitLineClamp !== "none") || (cs.display.includes("-webkit-box") && cs.overflow === "hidden");
     if (!(overX > 1 || overY > 1 || selfOver > 1 || ellipsis)) continue;
-    const full = norm(el.innerText); out.clips.push({ sel: t.sel, text: t.text, overX: Math.max(overX, ellipsis || clamp ? selfOver : 0), overY, ellipsis, clamp: !!clamp, labelled: !!(el.getAttribute("title") && norm(el.getAttribute("title")).length >= full.length * 0.8) || !!(el.getAttribute("aria-label") && norm(el.getAttribute("aria-label")).length >= full.length * 0.8), clippedBy: clipper ? cssPath(clipper) : null, rect: box(el.getBoundingClientRect()), kind: own ? "own" : "ancestor" });
+    const full = norm(el.innerText); out.clips.push({ sel: t.sel, text: t.text, overX: Math.max(overX, ellipsis || clamp ? selfOver : 0), overY, ellipsis, clamp: !!clamp, labelled: !!(el.getAttribute("title") && norm(el.getAttribute("title")).length >= full.length * 0.8) || !!(el.getAttribute("aria-label") && norm(el.getAttribute("aria-label")).length >= full.length * 0.8), clippedBy: cutBy, rect: box(el.getBoundingClientRect()), kind: own ? "own" : "ancestor",
+      // Line geometry (at most 60 boxes, rounded) and the clipping chain: the judgement reports the visible fragment of the
+      // lines the clipper cuts instead of the whole laid-out element.
+      textRects: rs.filter(r => r.width > 1 && r.height > 1).slice(0, 60).map(r => ({ x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 })),
+      clipRects, clipRect: clipRects[0] || null });
   }
 
   // ---- headings and empty sections

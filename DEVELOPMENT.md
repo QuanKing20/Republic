@@ -1,5 +1,8 @@
 # Development log
 
+## Round 2 visual QA: combined per-line detection and damage-band localisation (`benchmark-round2`, from staging `e7958ea`)
+Combines the strongest independently evaluated round-one parts under `tools/qa/visual`: **OpenCode's per-line contrast judgement and per-line painted-share sampling** with **Freebuff's damage-band contrast localisation and clipped-line fragments**. On the merged text benchmark (15 labels, 3 clean fixtures) precision/recall go **0.538/0.467 -> 1.0/1.0**, located **6/15 -> 15/15**, mean IoU **0.339 -> 0.596**, with 0 clean false positives. Calibration: 24 labels, 3 clean, 24/24 located, strict 17/24, mean IoU 0.698, PASS. Newly detected: a failing line that is 2.8 % of a 36-line paragraph, and **nested clipping** (the collector now measures against the intersection of every clipping ancestor, not only the nearest one). Runtime on a synthetic 40-line element: 1.95 ms vs 0.29 ms baseline (6.6x) after memoising repeated background colours; no measured value changed. One fixture corrected, not a threshold: `#d11`'s two-line label really crossed the button border (2.82:1 on `#555`), so both twins are now one line. Evidence: `BENCHMARK-RESULTS.md`, `QA/bench-visual-round2/`, `tools/qa/visual/localization-benchmark.js`; tests `tests/qa-visual-localization.test.js` (15). Gates: full regression **1427/1427**, core visual 22/22, calibration PASS, game audit 8/8 views with only the two pre-existing low advisories. No `src`/save/artwork change.
+
 ## Dec 8 content coherence: three PT-005 defects still on staging, and the audit that found them (`freebuff/design-intel-content`, from staging `a520b851`)
 
 The design-intelligence assignment (#169) asks for problems found before the owner finds them. The

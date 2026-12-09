@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Visual QA fixture: damage localisation</title>
+<!-- Two defects whose damage is a PART of the element, not the whole element:
+     #loc1 white ink crosses the pale end of a gradient (only the right end fails);
+     #loc2 a paragraph taller than its 50 px box (only the line cut at the bottom edge is damaged).
+     Labels L16/L17 in labels.json name those damage regions, not the element boxes. -->
+<style>
+html,body{margin:0;padding:0;width:800px;height:600px;overflow:hidden;font:16px/20px Arial,Helvetica,sans-serif;background:#f4f1ea;color:#1b1b1b}
+.a{position:absolute;box-sizing:border-box}
+#loc1{left:20px;top:20px;width:400px;height:30px;padding:5px;text-align:right;white-space:nowrap;overflow:hidden;background:linear-gradient(90deg,#101010 0%,#101010 80%,#f6f6f6 100%);color:#fff}
+#loc2{left:20px;top:80px;width:200px;height:50px;overflow:hidden;border:1px solid #555;background:#fff;color:#111}
+#loc3{left:20px;top:150px;width:300px;height:50px;padding:5px;background:linear-gradient(180deg,#101010 0 25px,#f4f4f4 25px 100%);color:#fff}
+</style></head><body>
+<div id="loc1" class="a">Pale ink across a pale strip</div>
+<div id="loc2" class="a">The committee will consider the education budget this quarter and report its findings to the chamber.</div>
+<div id="loc3" class="a">The committee will consider the education budget and report its findings.</div>
+</body></html>

@@ -16,7 +16,7 @@ const THRESHOLDS = {
   largePx: 24, largeBoldPx: 18.66, bgPercentile: 0.05,
   controlVisibleMin: 0.98, hitMin: 0.8, tinyTarget: 24,
   stateBgContrast: 1.3, stateInkContrast: 1.5, stateBgDeltaE: 10, stateInkDeltaE: 15, focusChangedPx: 8, focusMinRatio: 3,
-  clipTolerancePx: 1.5, headingNearPx: 900,
+  clipTolerancePx: 1.5, headingNearPx: 900, damageBandPx: 16, clipEdgePx: 4, clipEdgeMinPx: 2,
 };
 const SEVERITY = ["blocker", "high", "medium", "low", "review"];
 const rank = s => SEVERITY.indexOf(s);
@@ -33,17 +33,47 @@ const deltaE = (a, b) => { const x = lab(a), y = lab(b); return Math.hypot(x[0] 
 const hex = c => "#" + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
 const isLarge = (px, bold) => px >= THRESHOLDS.largePx || (px >= THRESHOLDS.largeBoldPx && bold);
 const round = (n, d = 2) => (Number.isFinite(n) ? +n.toFixed(d) : n);
+const rectIntersect = (a, b) => { if (!a || !b) return null; const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y), x1 = Math.min(a.x + a.w, b.x + b.w), y1 = Math.min(a.y + a.h, b.y + b.h); return x1 - x > 0 && y1 - y > 0 ? { x, y, w: x1 - x, h: y1 - y } : null; };
+const rectUnion = list => { const rs = list.filter(Boolean); if (!rs.length) return null; const x = Math.min(...rs.map(r => r.x)), y = Math.min(...rs.map(r => r.y)), x1 = Math.max(...rs.map(r => r.x + r.w)), y1 = Math.max(...rs.map(r => r.y + r.h)); return { x, y, w: x1 - x, h: y1 - y }; };
+const sameRect = (a, b) => !!a && !!b && Math.abs(a.x - b.x) < 0.51 && Math.abs(a.y - b.y) < 0.51 && Math.abs(a.w - b.w) < 0.51 && Math.abs(a.h - b.h) < 0.51;
+const clampN = (n, a, b) => Math.max(a, Math.min(b, n));
+const viewportRect = ctx => ctx && ctx.state && ctx.state.viewport ? { x: 0, y: 0, w: ctx.state.viewport[0], h: ctx.state.viewport[1] } : null;
+/** Line boxes of one text element. One line can arrive as several uncovered runs (clearRects), so runs sharing a
+ *  vertical band are one line: the judgement and the reported region must name the line, not the first run on it. */
+function lineRects(rects) {
+  const groups = [];
+  for (const r of rects.filter(r => r && r.w > 0 && r.h > 0).slice().sort((a, b) => a.y - b.y || a.x - b.x)) {
+    const g = groups.find(g => Math.min(g.y + g.h, r.y + r.h) - Math.max(g.y, r.y) >= Math.min(g.h, r.h) * 0.5);
+    if (!g) groups.push({ ...r });
+    else Object.assign(g, { x: Math.min(g.x, r.x), y: Math.min(g.y, r.y), w: Math.max(g.x + g.w, r.x + r.w) - Math.min(g.x, r.x), h: Math.max(g.y + g.h, r.y + r.h) - Math.min(g.y, r.y) });
+  }
+  return groups;
+}
 
-/** Sample background pixels under the given rects (text hidden), at most ~`cap` points. Returns [[r,g,b],...]. `img` is {w,h,data} RGBA. */
-function samplePixels(img, rects, cap = 600) {
+/** Sample background pixels under the given rects (text hidden), at most ~`cap` points, keeping each point's
+ *  coordinates so that a failure can be located as well as measured. */
+function samplePoints(img, rects, cap = 600) {
   const pts = []; let area = 0;
   for (const r of rects) area += Math.max(0, r.w) * Math.max(0, r.h);
   const step = Math.max(1, Math.ceil(Math.sqrt(area / cap)));
   for (const r of rects) {
     const x0 = Math.max(0, Math.floor(r.x)), y0 = Math.max(0, Math.floor(r.y)), x1 = Math.min(img.w, Math.ceil(r.x + r.w)), y1 = Math.min(img.h, Math.ceil(r.y + r.h));
-    for (let y = y0; y < y1; y += step) for (let x = x0; x < x1; x += step) { const o = (y * img.w + x) * 4; pts.push([img.data[o], img.data[o + 1], img.data[o + 2]]); }
+    for (let y = y0; y < y1; y += step) for (let x = x0; x < x1; x += step) { const o = (y * img.w + x) * 4; pts.push({ x, y, c: [img.data[o], img.data[o + 1], img.data[o + 2]] }); }
   }
   return pts;
+}
+function samplePixels(img, rects, cap = 600) { return samplePoints(img, rects, cap).map(p => p.c); }
+/** Contrast at every sampled point, keeping the coordinates: a line is judged and located as a whole (Opencode's per-line
+ *  judgement, with the point coordinates Freebuff's damage bands need). */
+function contrastSamples(fg, alpha, points) {
+  if (!points || !points.length) return null;
+  // Background colours repeat heavily on a real page (flat panels, paper, ink); the ratio is a pure function of the colour,
+  // so one lookup per distinct colour keeps per-line sampling cheap without changing a single measured value.
+  const memo = new Map();
+  const rows = points.map(p => { const bg = p.c || p.rgb, k = (bg[0] << 16) | (bg[1] << 8) | bg[2]; let r = memo.get(k); if (r === undefined) { r = ratio(over(fg, alpha, bg), bg); memo.set(k, r); } return { x: p.x, y: p.y, r, bg }; });
+  const values = rows.map(s => s.r).sort((a, b) => a - b), worst = rows.reduce((a, b) => (b.r < a.r ? b : a));
+  const at = q => values[Math.min(values.length - 1, Math.floor(q * values.length))];
+  return { min: worst.r, p05: at(THRESHOLDS.bgPercentile), median: at(0.5), n: rows.length, worstBg: hex(worst.bg), samples: rows };
 }
 /** Contrast of the (alpha-composited) foreground against every sampled background pixel: the worst pixel and the 5th percentile. */
 function contrastOver(fg, alpha, bgPixels) {
@@ -54,8 +84,8 @@ function contrastOver(fg, alpha, bgPixels) {
 }
 /** Same, but also returns the background colour at the worst sample (for reporting). */
 function worstContrast(fg, alpha, bgPixels) {
-  let worst = null; const rs = [];
-  for (const b of bgPixels) { const r = ratio(over(fg, alpha, b), b); rs.push(r); if (!worst || r < worst.r) worst = { r, b }; }
+  let worst = null; const rs = [], memo = new Map();
+  for (const b of bgPixels) { const k = (b[0] << 16) | (b[1] << 8) | b[2]; let r = memo.get(k); if (r === undefined) { r = ratio(over(fg, alpha, b), b); memo.set(k, r); } rs.push(r); if (!worst || r < worst.r) worst = { r, b }; }
   if (!rs.length) return null; rs.sort((a, b) => a - b);
   const q = rs[Math.min(rs.length - 1, Math.floor(THRESHOLDS.bgPercentile * rs.length))];
   return { min: worst.r, p05: q, median: rs[rs.length >> 1], n: rs.length, worstBg: hex(worst.b) };
@@ -85,24 +115,123 @@ function assertionOf(f) { return { scenario: f.scenario, state: f.state && f.sta
 
 // ----------------------------------------------------------------------------------------------------- checks (pure)
 /** items: collected text facts; img: screenshot taken with all text made transparent. */
-/** Share of sampled pixels under the rects that differ between the normal screenshot and the one with the text hidden: ~0 means the glyphs are not painted there (covered by a painted bar, clipped, or fully transparent). */
+/** Share of sampled pixels under the rects that differ between the normal screenshot and the one with the text
+ *  hidden: ~0 means the glyphs are not painted there (covered by a painted bar, clipped, or fully transparent).
+ *  Each line box is sampled on its own budget: one shared step over a 36-line paragraph can be coarser than the
+ *  leading, run between every row of glyphs, and report a fully painted paragraph as not painted. */
 function paintedShare(imgText, imgBg, rects) {
-  if (!imgText) return 1; let n = 0, d = 0, area = 0; for (const r of rects) area += r.w * r.h; const step = Math.max(1, Math.ceil(Math.sqrt(area / 800)));
-  for (const r of rects) for (let y = Math.max(0, Math.floor(r.y)); y < Math.min(imgBg.h, Math.ceil(r.y + r.h)); y += step) for (let x = Math.max(0, Math.floor(r.x)); x < Math.min(imgBg.w, Math.ceil(r.x + r.w)); x += step) { const o = (y * imgBg.w + x) * 4; n++; if (Math.abs(imgText.data[o] - imgBg.data[o]) + Math.abs(imgText.data[o + 1] - imgBg.data[o + 1]) + Math.abs(imgText.data[o + 2] - imgBg.data[o + 2]) > 12) d++; }
+  if (!imgText) return 1; let n = 0, d = 0;
+  for (const r of rects) {
+    const area = Math.max(1, r.w * r.h), step = Math.max(1, Math.ceil(Math.sqrt(area / 800)));
+    for (let y = Math.max(0, Math.floor(r.y)); y < Math.min(imgBg.h, Math.ceil(r.y + r.h)); y += step) for (let x = Math.max(0, Math.floor(r.x)); x < Math.min(imgBg.w, Math.ceil(r.x + r.w)); x += step) { const o = (y * imgBg.w + x) * 4; n++; if (Math.abs(imgText.data[o] - imgBg.data[o]) + Math.abs(imgText.data[o + 1] - imgBg.data[o + 1]) + Math.abs(imgText.data[o + 2] - imgBg.data[o + 2]) > 12) d++; }
+  }
   return n ? d / n : 1;
 }
 /** Background pixels around the glyphs themselves: where the normal and the text-hidden screenshots differ (a glyph is painted there), widened by 2 px so strokes whose colour equals the background are still represented.
- *  Decorations inside the line box that are the same in both screenshots (a badge's ring, a rule, a shadow edge) are not the background the text is read against and stay out. Returns null when too few glyph pixels exist (tiny or unpainted text): the caller then samples the whole line box. */
-function glyphPixels(img, imgText, rects, cap = 900) {
+ *  Decorations inside the line box that are the same in both screenshots (a badge's ring, a rule, a shadow edge) are not the background the text is read against and stay out. Returns null when too few glyph pixels exist (tiny or unpainted text): the caller then samples the whole line box.
+ *  Each point keeps its pixel coordinates, so a failure can be located instead of attributed to the whole line. */
+function glyphPoints(img, imgText, rects, cap = 900) {
   if (!imgText) return null; const keep = new Map();
   for (const r of rects) {
     const x0 = Math.max(0, Math.floor(r.x)), y0 = Math.max(0, Math.floor(r.y)), x1 = Math.min(img.w, Math.ceil(r.x + r.w)), y1 = Math.min(img.h, Math.ceil(r.y + r.h));
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const o = (y * img.w + x) * 4; if (Math.abs(imgText.data[o] - img.data[o]) + Math.abs(imgText.data[o + 1] - img.data[o + 1]) + Math.abs(imgText.data[o + 2] - img.data[o + 2]) > 24) for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= x0 && xx < x1 && yy >= y0 && yy < y1) keep.set(yy * img.w + xx, 1); } }
   }
   if (keep.size < 12) return null; const ks = [...keep.keys()], step = Math.max(1, Math.ceil(ks.length / cap)), pts = [];
-  for (let i = 0; i < ks.length; i += step) { const o = ks[i] * 4; pts.push([img.data[o], img.data[o + 1], img.data[o + 2]]); }
+  for (let i = 0; i < ks.length; i += step) { const k = ks[i], o = k * 4; pts.push({ x: k % img.w, y: (k / img.w) | 0, c: [img.data[o], img.data[o + 1], img.data[o + 2]] }); }
   return pts;
 }
+function glyphPixels(img, imgText, rects, cap = 900) { const p = glyphPoints(img, imgText, rects, cap); return p ? p.map(q => q.c) : null; }
+/** The line-box fallback (used when there are too few glyph pixels) with coordinates. */
+function boxPoints(img, rects, cap = 600) {
+  const pts = []; let area = 0; for (const r of rects) area += Math.max(0, r.w) * Math.max(0, r.h);
+  const step = Math.max(1, Math.ceil(Math.sqrt(area / cap)));
+  for (const r of rects) {
+    const x0 = Math.max(0, Math.floor(r.x)), y0 = Math.max(0, Math.floor(r.y)), x1 = Math.min(img.w, Math.ceil(r.x + r.w)), y1 = Math.min(img.h, Math.ceil(r.y + r.h));
+    for (let y = y0; y < y1; y += step) for (let x = x0; x < x1; x += step) { const o = (y * img.w + x) * 4; pts.push({ x, y, c: [img.data[o], img.data[o + 1], img.data[o + 2]] }); }
+  }
+  return pts;
+}
+/**
+ * Where a contrast failure is, within one line. The line is cut into bands of about `damageBandPx`; each band's
+ * 5th-percentile contrast is computed from the background pixels that belong to it, and failing bands are merged into
+ * contiguous segments. The returned rect is the union of those segments, so the pale end of a readable line and the
+ * illegible half of a split line are reported on their own rather than on the whole line box. When the line fails in
+ * aggregate but no band does, this returns null and the caller reports the whole line: a diffuse failure has no honest
+ * narrower region.
+ */
+function contrastDamage(points, units, fg, alpha, need) {
+  if (!points || !points.length) return null;
+  const groups = units.filter(r => r && r.w > 1 && r.h > 1).map(r => {
+    const n = Math.max(1, Math.ceil(r.w / THRESHOLDS.damageBandPx));
+    return { r, n, bands: Array.from({ length: n }, (_, i) => ({ x: r.x + r.w * i / n, x1: r.x + r.w * (i + 1) / n, y: r.y, h: r.h, ps: [] })) };
+  });
+  if (!groups.length) return null;
+  for (const p of points) for (const g of groups) if (p.y >= g.r.y - 1 && p.y < g.r.y + g.r.h + 1 && p.x >= g.r.x && p.x < g.r.x + g.r.w) { g.bands[Math.min(g.n - 1, Math.floor((p.x - g.r.x) / (g.r.w / g.n)))].ps.push(p.c); break; }
+  const bands = groups.flatMap(g => g.bands);
+  for (const b of bands) b.m = b.ps.length ? worstContrast(fg, alpha, b.ps) : null;
+  const measured = bands.filter(b => b.m); if (!measured.length) return null;
+  const worst = measured.reduce((a, b) => (b.m.p05 < a.m.p05 ? b : a), measured[0]);
+  const failing = measured.filter(b => b.m.p05 < need).sort((a, c) => a.y - c.y || a.x - c.x);
+  if (!failing.length) return null;
+  const segments = [];
+  for (const b of failing) {
+    const last = segments[segments.length - 1];
+    // merge only bands that are adjacent on the same line; a second line is a second segment
+    if (last && Math.abs(last.y - b.y) < 0.5 && Math.abs(last.x + last.w - b.x) < 0.51) { last.w += b.x1 - b.x; last.worst = Math.min(last.worst, b.m.p05); last.bands++; }
+    else segments.push({ x: b.x, y: b.y, w: b.x1 - b.x, h: b.h, worst: b.m.p05, bands: 1 });
+  }
+  const x = Math.min(...segments.map(s => s.x)), y = Math.min(...segments.map(s => s.y)), X = Math.max(...segments.map(s => s.x + s.w)), Y = Math.max(...segments.map(s => s.y + s.h));
+  return {
+    rect: { x: round(x, 1), y: round(y, 1), w: round(X - x, 1), h: round(Y - y, 1) },
+    worst: round(worst.m.p05), bands: measured.length, failing: failing.length, worstAt: { x: round(worst.x, 1), y: round(worst.y, 1) },
+    segments: segments.slice(0, 6).map(s => ({ x: round(s.x, 1), y: round(s.y, 1), w: round(s.w, 1), h: round(s.h, 1), contrast: round(s.worst), bands: s.bands })),
+  };
+}
+/** Every box that clips the text, nearest ancestor first. Nested clipping is the intersection of all of them; older
+ *  facts carry a single `clipRect`. */
+function clipRegions(c) { return (Array.isArray(c.clipRects) && c.clipRects.length ? c.clipRects : c.clipRect ? [c.clipRect] : []).filter(Boolean); }
+/** A thin band along the side of `region` that `target` vanished behind, aligned with the target's extent. This is for
+ *  text a person cannot see at all: the honest pointer is the cut edge, never a rectangle around hidden glyphs. */
+function edgeBand(region, target, depth) {
+  if (!region) return null;
+  const d = Math.max(2, Math.min(depth, region.w, region.h));
+  const gaps = [["left", Math.max(0, region.x - (target.x + target.w))], ["right", Math.max(0, target.x - (region.x + region.w))], ["top", Math.max(0, region.y - (target.y + target.h))], ["bottom", Math.max(0, target.y - (region.y + region.h))]].sort((a, b) => b[1] - a[1]);
+  const side = gaps[0][1] > 0 ? gaps[0][0] : "bottom";
+  if (side === "left" || side === "right") { const h = clampN(target.h, 2, region.h); return { x: side === "left" ? region.x : region.x + region.w - d, y: clampN(target.y, region.y, region.y + region.h - h), w: d, h }; }
+  const w = clampN(target.w, 2, region.w);
+  return { x: clampN(target.x, region.x, region.x + region.w - w), y: side === "top" ? region.y : region.y + region.h - d, w, h: d };
+}
+/**
+ * The part of clipped text that is actually damaged: the visible fragment of every glyph line the clipping box cuts,
+ * plus a thin band along the edge a line disappeared behind. Lines that fit contribute nothing, so a paragraph whose
+ * third line is cut is not reported as its whole box. All clipping ancestors and the viewport are intersected, so a
+ * card inside a card points at what a person can actually see. Falls back to the element box when no clip geometry was
+ * collected (older facts and synthetic calls).
+ */
+function clipDamage(c, ctx) {
+  const el = c.rect, lines = (Array.isArray(c.textRects) && c.textRects.length ? c.textRects : Array.isArray(c.lines) ? c.lines : []).filter(r => r && r.w > 1 && r.h > 1);
+  if (!el) return null;
+  const clips = clipRegions(c); if (!clips.length) return el;
+  let vis = el; for (const q of clips) { vis = rectIntersect(vis, q); if (!vis) break; }
+  const vp = viewportRect(ctx); if (vis && vp) vis = rectIntersect(vis, vp);
+  if (!vis) { let region = clips[0]; if (vp) region = rectIntersect(region, vp) || region; return edgeBand(region, rectUnion(lines) || el, THRESHOLDS.clipEdgePx); }
+  if (!lines.length) return vis;
+  const cutPieces = [], visible = []; let whollyHidden = false;
+  // A cut that falls inside a line names that line's visible fragment. When the cut falls between lines, the honest region is the text that still reads before it: the hidden remainder has no pixels to point at.
+  for (const r of lines) {
+    const x0 = Math.max(vis.x, r.x), x1 = Math.min(vis.x + vis.w, r.x + r.w), y0 = Math.max(vis.y, r.y), y1 = Math.min(vis.y + vis.h, r.y + r.h);
+    const cut = r.x < vis.x - 1 || r.x + r.w > vis.x + vis.w + 1 || r.y < vis.y - 1 || r.y + r.h > vis.y + vis.h + 1;
+    if (!cut) { visible.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }); continue; }
+    if (x1 - x0 <= 1 || y1 - y0 <= 1) { whollyHidden = true; continue; }
+    cutPieces.push({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+  }
+  const pieces = cutPieces.length ? cutPieces : whollyHidden ? visible : [];
+  const u = rectUnion(pieces.filter(p => p && p.w > 1 && p.h > 1));
+  if (!u) return vis;
+  return { x: round(u.x, 1), y: round(u.y, 1), w: round(u.w, 1), h: round(u.h, 1) };
+}
+/** The visible fragment of clipped text (same rule; the name OpenCode's callers use). */
+function clipVisibleRect(c, ctx) { return clipDamage(c, ctx); }
 function judgeContrast(items, img, ctx, imgText, onReading) {
   const out = [], review = [], measured = { halo: 0, glyph: 0, box: 0 }; let hidden = 0;
   for (let t of items) {
@@ -124,14 +253,51 @@ function judgeContrast(items, img, ctx, imgText, onReading) {
     // drawn inside, and it is what keeps the label legible where a state fill meets a border or the sea. Everything else is judged
     // on the pixels behind the text.
     const halo = Array.isArray(t.halo) && t.halo.length === 3 ? t.halo : null;
-    const gp = glyphPixels(img, imgText, rects), bgs = gp || samplePixels(img, rects); const m = worstContrast(t.color, t.alpha, halo ? [halo] : bgs); if (!m) continue;
+    // The line is the unit of judgement. One aggregate percentile over a whole paragraph lets a short illegible line hide under
+    // the 5 % anti-aliasing allowance of a long legible one, and a finding drawn on the first line names the wrong place. Each
+    // line is therefore sampled and measured on its own; the element-wide measurement survives only as a verdict guard.
+    const rows = [];
+    for (const unit of lineRects(rects)) {
+      const gp = glyphPoints(img, imgText, [unit], 600), pts = gp || boxPoints(img, [unit]);
+      const m = contrastSamples(t.color, t.alpha, halo ? pts.map(p => ({ ...p, c: halo })) : pts);
+      if (m) rows.push({ unit, m, basis: halo ? "halo" : gp ? "glyph-pixels" : "line-box", points: pts });
+    }
+    const pooled = rows.flatMap(r => r.points), stride = Math.max(1, Math.ceil(pooled.length / 1200)), spread = pooled.filter((_, i) => i % stride === 0);
+    const overall = spread.length ? contrastSamples(t.color, t.alpha, halo ? spread.map(p => ({ ...p, c: halo })) : spread) : null;
+    if (!overall) continue;
     const large = isLarge(t.size, t.bold), need = large ? THRESHOLDS.largeTextContrast : THRESHOLDS.textContrast;
-    measured[halo ? "halo" : gp ? "glyph" : "box"]++;
-    const measurement = { metric: "contrast", value: round(m.p05), worst: round(m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: m.worstBg, samples: m.n, basis: halo ? "halo" : gp ? "glyph-pixels" : "line-box", ...(halo ? { halo: hex(halo) } : {}), sizePx: round(t.size, 1), large };
+    const runBasis = halo ? "halo" : rows.length && rows[0].basis !== "line-box" ? "glyph-pixels" : "line-box";
+    const worstOf = list => list.reduce((a, b) => (b.m.p05 < a.m.p05 ? b : a), list[0]);
+    const worstRow = rows.length ? worstOf(rows) : { unit: base.rect, m: overall, basis: runBasis, points: spread };
+    measured[worstRow.basis === "glyph-pixels" ? "glyph" : worstRow.basis === "halo" ? "halo" : "box"]++;
+    const measurementOf = r => ({ metric: "contrast", value: round(r.m.p05), worst: round(r.m.min), unit: ":1", fg: hex(t.color) + (t.alpha < 1 ? ` @${round(t.alpha)}` : ""), worstBackground: r.m.worstBg, samples: r.m.n, basis: r.basis, ...(halo ? { halo: hex(halo) } : {}), sizePx: round(t.size, 1), large });
+    // Each failing line is narrowed to its failing bands; a line that fails evenly keeps its own box.
+    const locate = (threshold, failing) => {
+      const segments = [], pieces = [];
+      for (const r of failing) {
+        const d = contrastDamage(r.points, [r.unit], t.color, t.alpha, threshold);
+        if (d) { segments.push(...d.segments); pieces.push(d.rect); } else pieces.push(r.unit);
+      }
+      return { rect: rectUnion(pieces) || base.rect, segments };
+    };
     if (t.disabled) continue; // WCAG exempts inactive components
-    if (onReading) onReading({ selector: t.sel, text: t.text, value: measurement.value, threshold: need, basis: measurement.basis });
-    if (m.p05 < need) out.push(finding({ ...base, check: "contrast.text", severity: m.p05 < 3 ? "high" : "medium", measurement, threshold: { op: ">=", value: need }, standard: "WCAG 2.2 1.4.3", message: `"${t.text}" has ${round(m.p05)}:1 contrast, below ${need}:1` }));
-    else if (!large && t.core && m.p05 < THRESHOLDS.comfortContrast) out.push(finding({ ...base, check: "contrast.comfort", severity: "low", measurement, threshold: { op: ">=", value: THRESHOLDS.comfortContrast }, standard: "Republic reading-comfort target", message: `"${t.text}" meets AA but is below the ${THRESHOLDS.comfortContrast}:1 comfort target (${round(m.p05)}:1)` }));
+    if (onReading) onReading({ selector: t.sel, text: t.text, value: round(worstRow.m.p05), threshold: need, basis: worstRow.basis });
+    const failing = rows.filter(r => r.m.p05 < need);
+    if (failing.length || overall.p05 < need) {
+      const shown = failing.length ? worstOf(failing) : { m: overall, basis: runBasis, points: spread };
+      const where = locate(need, failing);
+      const measurement = { ...measurementOf(shown), localisation: where.segments.length ? "failing-bands" : "line", line: failing.length ? rows.indexOf(shown) : -1, lines: rows.length || 1, ...(where.segments.length ? { segments: where.segments.slice(0, 6), worstSegments: where.segments.length } : {}) };
+      out.push(finding({ ...base, rect: where.rect, check: "contrast.text", severity: shown.m.p05 < 3 ? "high" : "medium", measurement, threshold: { op: ">=", value: need }, standard: "WCAG 2.2 1.4.3", message: `"${t.text}" has ${round(shown.m.p05)}:1 contrast, below ${need}:1` }));
+    } else if (!large && t.core) {
+      // the comfort target is a per-line measure for the same reason: one slightly dim line of an otherwise comfortable run
+      const comfort = rows.filter(r => r.m.p05 < THRESHOLDS.comfortContrast);
+      if (comfort.length || overall.p05 < THRESHOLDS.comfortContrast) {
+        const shown = comfort.length ? worstOf(comfort) : { m: overall, basis: runBasis, points: spread };
+        const where = locate(THRESHOLDS.comfortContrast, comfort);
+        const measurement = { ...measurementOf(shown), localisation: where.segments.length ? "failing-bands" : "line", line: comfort.length ? rows.indexOf(shown) : -1, lines: rows.length || 1, ...(where.segments.length ? { segments: where.segments.slice(0, 6), worstSegments: where.segments.length } : {}) };
+        out.push(finding({ ...base, rect: where.rect, check: "contrast.comfort", severity: "low", measurement, threshold: { op: ">=", value: THRESHOLDS.comfortContrast }, standard: "Republic reading-comfort target", message: `"${t.text}" meets AA but is below the ${THRESHOLDS.comfortContrast}:1 comfort target (${round(shown.m.p05)}:1)` }));
+      }
+    }
   }
   return { findings: out, review, hidden, measured };
 }
@@ -167,14 +333,18 @@ function judgeControls(controls, ctx) {
   return out;
 }
 
-/** clips: [{sel,text,overX,overY,ellipsis,clamp,labelled,rect,kind}] */
+/** clips: [{sel,text,overX,overY,ellipsis,clamp,labelled,rect,textRects,clipRect,clipRects,kind}] */
 function judgeClips(clips, ctx) {
   const out = [];
   for (const c of clips) {
-    const base = { scenario: ctx.scenario, state: ctx.state, selector: c.sel, text: c.text, rect: c.rect }, over = Math.max(c.overX, c.overY);
+    // c.rect is the laid-out element box; for ancestor-clipped text it can be hundreds of pixels wider (or taller) than
+    // anything a person sees. Point at the visible fragment of the cut lines instead.
+    const damage = clipDamage(c, ctx);
+    const base = { scenario: ctx.scenario, state: ctx.state, selector: c.sel, text: c.text, rect: damage || c.rect }, over = Math.max(c.overX, c.overY);
+    const localised = !!damage && !!c.rect && !sameRect(damage, c.rect);
     if (over <= THRESHOLDS.clipTolerancePx) continue;
-    if (c.ellipsis || c.clamp) { if (!c.labelled) out.push(finding({ ...base, check: "clip.truncated", severity: "low", measurement: { metric: "hidden-px", value: round(over, 1), unit: "px", how: c.ellipsis ? "ellipsis" : "line-clamp" }, threshold: { op: "<=", value: 0 }, standard: "WCAG 2.2 1.4.4 (advisory)", message: `"${c.text}" is shortened with ${c.ellipsis ? "an ellipsis" : "a line clamp"} and the full text is not available as a title or label` })); continue; }
-    out.push(finding({ ...base, check: "clip.text", severity: over > 12 || c.overY > c.rect.h * 0.3 ? "high" : "medium", measurement: { metric: "clipped-px", value: round(over, 1), unit: "px", overX: round(c.overX, 1), overY: round(c.overY, 1), by: c.clippedBy }, threshold: { op: "<=", value: THRESHOLDS.clipTolerancePx }, standard: "WCAG 2.2 1.4.4 / 1.4.10", message: `"${c.text}" is cut off by ${c.clippedBy || "its container"} by ${round(over, 1)} px` }));
+    if (c.ellipsis || c.clamp) { if (!c.labelled) out.push(finding({ ...base, check: "clip.truncated", severity: "low", measurement: { metric: "hidden-px", value: round(over, 1), unit: "px", how: c.ellipsis ? "ellipsis" : "line-clamp", localisation: localised ? "clipped-lines" : "element" }, threshold: { op: "<=", value: 0 }, standard: "WCAG 2.2 1.4.4 (advisory)", message: `"${c.text}" is shortened with ${c.ellipsis ? "an ellipsis" : "a line clamp"} and the full text is not available as a title or label` })); continue; }
+    out.push(finding({ ...base, check: "clip.text", severity: over > 12 || c.overY > c.rect.h * 0.3 ? "high" : "medium", measurement: { metric: "clipped-px", value: round(over, 1), unit: "px", overX: round(c.overX, 1), overY: round(c.overY, 1), by: c.clippedBy, localisation: localised ? "clipped-lines" : "element" }, threshold: { op: "<=", value: THRESHOLDS.clipTolerancePx }, standard: "WCAG 2.2 1.4.4 / 1.4.10", message: `"${c.text}" is cut off by ${c.clippedBy || "its container"} by ${round(over, 1)} px` }));
   }
   return out;
 }
@@ -255,4 +425,4 @@ function validateDocument(doc) {
   }
   return p;
 }
-module.exports = { paintedShare, deltaE, SCHEMA, THRESHOLDS, SEVERITY, lum, ratio, over, hex, isLarge, samplePixels, worstContrast, contrastOver, finding, findingId, judgeContrast, judgeControls, judgeClips, judgeFocus, judgeStates, judgeHeadings, sigDiff, newAtScale, sortFindings, summarize, validateDocument, cropOf, assertionOf, stable };
+module.exports = { paintedShare, deltaE, SCHEMA, THRESHOLDS, SEVERITY, lum, ratio, over, hex, isLarge, samplePixels, samplePoints, glyphPoints, glyphPixels, boxPoints, contrastSamples, contrastDamage, lineRects, clipRegions, edgeBand, clipDamage, clipVisibleRect, worstContrast, contrastOver, finding, findingId, judgeContrast, judgeControls, judgeClips, judgeFocus, judgeStates, judgeHeadings, sigDiff, newAtScale, sortFindings, summarize, validateDocument, cropOf, assertionOf, stable };

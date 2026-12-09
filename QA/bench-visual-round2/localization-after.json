@@ -1,0 +1,727 @@
+{
+ "schema": "republic.visual.localization-benchmark/1",
+ "revision": "e7958ea34602f6177ffa29fe1fac742090746abd",
+ "source": "working tree",
+ "fixtures": [
+  "defects",
+  "clean",
+  "localisation",
+  "localization",
+  "localization-clean",
+  "dilution",
+  "dilution-clean"
+ ],
+ "labels": [
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L15",
+  "L16",
+  "L17",
+  "L18",
+  "L19",
+  "L20",
+  "L21",
+  "L22",
+  "L23",
+  "L24"
+ ],
+ "score": {
+  "labels": 15,
+  "predictions": 15,
+  "corroborating": 0,
+  "truePositives": 15,
+  "falsePositives": 0,
+  "falseNegatives": 0,
+  "precision": 1,
+  "recall": 1,
+  "localisation": {
+   "located": 15,
+   "of": 15,
+   "strict": 10,
+   "strictIoU": 0.5,
+   "meanIoU": 0.596,
+   "matched": [
+    {
+     "label": "L1",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.29,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 26,
+      "w": 131.6,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 20,
+      "w": 260,
+      "h": 30
+     },
+     "selector": "#d1"
+    },
+    {
+     "label": "L2",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.27,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 66,
+      "w": 191.2,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 60,
+      "w": 400,
+      "h": 30
+     },
+     "selector": "#d2"
+    },
+    {
+     "label": "L3",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.2,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 106,
+      "w": 92.5,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 100,
+      "w": 260,
+      "h": 30
+     },
+     "selector": "#d3"
+    },
+    {
+     "label": "L4",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.24,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 146,
+      "w": 107.9,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 140,
+      "w": 260,
+      "h": 30
+     },
+     "selector": "#d4"
+    },
+    {
+     "label": "L5",
+     "check": "clip.text",
+     "fixture": "defects",
+     "iou": 0.77,
+     "centreHit": true,
+     "rect": {
+      "x": 20,
+      "y": 181,
+      "w": 120,
+      "h": 17
+     },
+     "region": {
+      "x": 20,
+      "y": 180,
+      "w": 120,
+      "h": 22
+     },
+     "selector": "#d5"
+    },
+    {
+     "label": "L15",
+     "check": "contrast.text",
+     "fixture": "defects",
+     "iou": 0.06,
+     "centreHit": true,
+     "rect": {
+      "x": 470,
+      "y": 197,
+      "w": 77.10000000000002,
+      "h": 16
+     },
+     "region": {
+      "x": 460,
+      "y": 180,
+      "w": 300,
+      "h": 70
+     },
+     "selector": "#svgA > text"
+    },
+    {
+     "label": "L16",
+     "check": "contrast.text",
+     "fixture": "localisation",
+     "iou": 0.8,
+     "centreHit": true,
+     "rect": {
+      "x": 367.2,
+      "y": 26,
+      "w": 47.80000000000001,
+      "h": 17
+     },
+     "region": {
+      "x": 376,
+      "y": 26,
+      "w": 40,
+      "h": 17
+     },
+     "selector": "#loc1"
+    },
+    {
+     "label": "L17",
+     "check": "clip.text",
+     "fixture": "localisation",
+     "iou": 0.58,
+     "centreHit": true,
+     "rect": {
+      "x": 21,
+      "y": 122,
+      "w": 148.5,
+      "h": 7
+     },
+     "region": {
+      "x": 20,
+      "y": 121,
+      "w": 200,
+      "h": 9
+     },
+     "selector": "#loc2"
+    },
+    {
+     "label": "L18",
+     "check": "contrast.text",
+     "fixture": "localisation",
+     "iou": 0.98,
+     "centreHit": true,
+     "rect": {
+      "x": 25,
+      "y": 176,
+      "w": 284.6,
+      "h": 17
+     },
+     "region": {
+      "x": 25,
+      "y": 176,
+      "w": 290,
+      "h": 17
+     },
+     "selector": "#loc3"
+    },
+    {
+     "label": "L19",
+     "check": "clip.text",
+     "fixture": "localization",
+     "iou": 0.7,
+     "centreHit": true,
+     "rect": {
+      "x": 31,
+      "y": 33,
+      "w": 218,
+      "h": 17
+     },
+     "region": {
+      "x": 30,
+      "y": 30,
+      "w": 220,
+      "h": 24
+     },
+     "selector": "#c1 > span"
+    },
+    {
+     "label": "L20",
+     "check": "clip.text",
+     "fixture": "localization",
+     "iou": 0.88,
+     "centreHit": true,
+     "rect": {
+      "x": 471,
+      "y": 32,
+      "w": 286.4,
+      "h": 37
+     },
+     "region": {
+      "x": 470,
+      "y": 30,
+      "w": 300,
+      "h": 40
+     },
+     "selector": "#c2 > p"
+    },
+    {
+     "label": "L21",
+     "check": "contrast.text",
+     "fixture": "localization",
+     "iou": 0.51,
+     "centreHit": true,
+     "rect": {
+      "x": 30,
+      "y": 177,
+      "w": 305.1,
+      "h": 17
+     },
+     "region": {
+      "x": 30,
+      "y": 174,
+      "w": 420,
+      "h": 24
+     },
+     "selector": "#c3"
+    },
+    {
+     "label": "L22",
+     "check": "contrast.text",
+     "fixture": "localization",
+     "iou": 0.66,
+     "centreHit": true,
+     "rect": {
+      "x": 232.1,
+      "y": 223,
+      "w": 124.29999999999998,
+      "h": 17
+     },
+     "region": {
+      "x": 240,
+      "y": 220,
+      "w": 120,
+      "h": 24
+     },
+     "selector": "#c4"
+    },
+    {
+     "label": "L23",
+     "check": "contrast.text",
+     "fixture": "dilution",
+     "iou": 1,
+     "centreHit": true,
+     "rect": {
+      "x": 40,
+      "y": 279,
+      "w": 493.1,
+      "h": 11
+     },
+     "region": {
+      "x": 40,
+      "y": 279,
+      "w": 494,
+      "h": 11
+     },
+     "selector": "#p1"
+    },
+    {
+     "label": "L24",
+     "check": "clip.text",
+     "fixture": "localization",
+     "iou": 1,
+     "centreHit": true,
+     "rect": {
+      "x": 32,
+      "y": 304,
+      "w": 217,
+      "h": 17
+     },
+     "region": {
+      "x": 32,
+      "y": 304,
+      "w": 217,
+      "h": 17
+     },
+     "selector": "#c5i > span"
+    }
+   ]
+  },
+  "falsePositiveOnClean": 0,
+  "missed": [],
+  "falsePositiveList": []
+ },
+ "byCheck": {
+  "contrast.text": {
+   "check": "contrast.text",
+   "labels": 10,
+   "detected": 10,
+   "located": 10,
+   "strict": 5,
+   "meanIoU": 0.5
+  },
+  "clip.text": {
+   "check": "clip.text",
+   "labels": 5,
+   "detected": 5,
+   "located": 5,
+   "strict": 5,
+   "meanIoU": 0.787
+  }
+ },
+ "rows": [
+  {
+   "id": "L1",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.287,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 26,
+    "w": 131.6,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 20,
+    "w": 260,
+    "h": 30
+   }
+  },
+  {
+   "id": "L2",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.271,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 66,
+    "w": 191.2,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 60,
+    "w": 400,
+    "h": 30
+   }
+  },
+  {
+   "id": "L3",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.202,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 106,
+    "w": 92.5,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 100,
+    "w": 260,
+    "h": 30
+   }
+  },
+  {
+   "id": "L4",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.235,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 25,
+    "y": 146,
+    "w": 107.9,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 140,
+    "w": 260,
+    "h": 30
+   }
+  },
+  {
+   "id": "L5",
+   "fixture": "defects",
+   "check": "clip.text",
+   "matched": true,
+   "iou": 0.773,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 20,
+    "y": 181,
+    "w": 120,
+    "h": 17
+   },
+   "label": {
+    "x": 20,
+    "y": 180,
+    "w": 120,
+    "h": 22
+   }
+  },
+  {
+   "id": "L15",
+   "fixture": "defects",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.059,
+   "centre": true,
+   "strict": false,
+   "rect": {
+    "x": 470,
+    "y": 197,
+    "w": 77.10000000000002,
+    "h": 16
+   },
+   "label": {
+    "x": 460,
+    "y": 180,
+    "w": 300,
+    "h": 70
+   }
+  },
+  {
+   "id": "L16",
+   "fixture": "localisation",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.799,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 367.2,
+    "y": 26,
+    "w": 47.80000000000001,
+    "h": 17
+   },
+   "label": {
+    "x": 376,
+    "y": 26,
+    "w": 40,
+    "h": 17
+   }
+  },
+  {
+   "id": "L17",
+   "fixture": "localisation",
+   "check": "clip.text",
+   "matched": true,
+   "iou": 0.578,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 21,
+    "y": 122,
+    "w": 148.5,
+    "h": 7
+   },
+   "label": {
+    "x": 20,
+    "y": 121,
+    "w": 200,
+    "h": 9
+   }
+  },
+  {
+   "id": "L18",
+   "fixture": "localisation",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.981,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 25,
+    "y": 176,
+    "w": 284.6,
+    "h": 17
+   },
+   "label": {
+    "x": 25,
+    "y": 176,
+    "w": 290,
+    "h": 17
+   }
+  },
+  {
+   "id": "L19",
+   "fixture": "localization",
+   "check": "clip.text",
+   "matched": true,
+   "iou": 0.702,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 31,
+    "y": 33,
+    "w": 218,
+    "h": 17
+   },
+   "label": {
+    "x": 30,
+    "y": 30,
+    "w": 220,
+    "h": 24
+   }
+  },
+  {
+   "id": "L20",
+   "fixture": "localization",
+   "check": "clip.text",
+   "matched": true,
+   "iou": 0.883,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 471,
+    "y": 32,
+    "w": 286.4,
+    "h": 37
+   },
+   "label": {
+    "x": 470,
+    "y": 30,
+    "w": 300,
+    "h": 40
+   }
+  },
+  {
+   "id": "L21",
+   "fixture": "localization",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.515,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 30,
+    "y": 177,
+    "w": 305.1,
+    "h": 17
+   },
+   "label": {
+    "x": 30,
+    "y": 174,
+    "w": 420,
+    "h": 24
+   }
+  },
+  {
+   "id": "L22",
+   "fixture": "localization",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.656,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 232.1,
+    "y": 223,
+    "w": 124.29999999999998,
+    "h": 17
+   },
+   "label": {
+    "x": 240,
+    "y": 220,
+    "w": 120,
+    "h": 24
+   }
+  },
+  {
+   "id": "L23",
+   "fixture": "dilution",
+   "check": "contrast.text",
+   "matched": true,
+   "iou": 0.998,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 40,
+    "y": 279,
+    "w": 493.1,
+    "h": 11
+   },
+   "label": {
+    "x": 40,
+    "y": 279,
+    "w": 494,
+    "h": 11
+   }
+  },
+  {
+   "id": "L24",
+   "fixture": "localization",
+   "check": "clip.text",
+   "matched": true,
+   "iou": 1,
+   "centre": true,
+   "strict": true,
+   "rect": {
+    "x": 32,
+    "y": 304,
+    "w": 217,
+    "h": 17
+   },
+   "label": {
+    "x": 32,
+    "y": 304,
+    "w": 217,
+    "h": 17
+   }
+  }
+ ],
+ "regionPolicy": {
+  "rect": "the exact defect region: the failing band of the failing line, or the visible fragment of the cut lines (scored)",
+  "evidenceCrop": "context: the exact region padded by 8 px, never scored, clipped to the viewport",
+  "detected": "a finding of the labelled check in the labelled fixture whose centre is inside the label or whose IoU >= 0.3",
+  "strict": "IoU >= 0.5 with the labelled region"
+ },
+ "summary": {
+  "labelled": 15,
+  "truePositives": 15,
+  "falsePositives": 0,
+  "falseNegatives": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "localisationAccuracy": 1,
+  "meanIoU": 0.596,
+  "strict": 10,
+  "strictShare": 0.667,
+  "falsePositiveOnClean": 0
+ },
+ "timing": {
+  "fixtures": {
+   "defects": 294,
+   "clean": 240,
+   "localisation": 194,
+   "localization": 215,
+   "localization-clean": 222,
+   "dilution": 262,
+   "dilution-clean": 298
+  },
+  "judgement": {
+   "baselineMsPerRun": 0.294,
+   "currentMsPerRun": 1.948,
+   "ratio": 6.626,
+   "baselineRevision": "e7958ea34602f6177ffa29fe1fac742090746abd",
+   "runs": 30,
+   "lines": 40
+  }
+ }
+}
