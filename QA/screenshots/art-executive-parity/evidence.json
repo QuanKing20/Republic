@@ -1,0 +1,1788 @@
+{
+ "schema": "republic.art.executive-parity/1",
+ "at": "2026-12-09T23:15:35.023Z",
+ "screen": "Executive",
+ "baseline": {
+  "candidate": "L",
+  "revision": "19174101fe83857dac30255a86d7ffe95a994fb4"
+ },
+ "candidates": {
+  "inOffice": "L2",
+  "observer": "LO"
+ },
+ "source": {
+  "head": "19174101fe83857dac30255a86d7ffe95a994fb4",
+  "branch": "freebuff/u1-u2-152",
+  "directions": {
+   "file": "tools/qa/art-director/prototypes/executive.js",
+   "gitBlob": "8be4120aaf898cc2478b982928549aa1cccbe18b"
+  },
+  "styles": {
+   "file": "tools/qa/art-director/prototypes/executive-l2.css",
+   "gitBlob": "a905c7b3099c04ff0da9d74d24679d5d7ba9b44a"
+  },
+  "entry": {
+   "file": "index.html",
+   "gitBlob": "49cfb0cab8a819d58d976678a2057614da10e646"
+  }
+ },
+ "fixtures": {
+  "pres": {
+   "role": "pres",
+   "cleared": false,
+   "productionControls": 59,
+   "productionHandlers": [
+    "setAct('x64',1)",
+    "setAct('x64',0)",
+    "setAct('x65',1)",
+    "setAct('x65',0)",
+    "inboxAct(12,'auto')",
+    "inboxAct(12,'go')",
+    "inboxAct(15,'go')",
+    "openPro(1609)",
+    "inboxAct(14,'go')",
+    "inboxAct(14,'soft')",
+    "inboxAct(14,'shelve')",
+    "xNom(8,0)",
+    "xNom(8,1)",
+    "xNom(8,2)",
+    "xNom(9,0)",
+    "xNom(9,1)",
+    "xNom(9,2)",
+    "xNom(10,0)",
+    "xNom(10,1)",
+    "xNom(10,2)",
+    "xNom(11,0)",
+    "xNom(11,1)",
+    "xNom(11,2)",
+    "xNom(12,0)",
+    "xNom(12,1)",
+    "xNom(12,2)",
+    "xNom(13,0)",
+    "xNom(13,1)",
+    "xNom(13,2)",
+    "xNomAll('F')",
+    "xFire('F','inf')",
+    "tab='Legislature';render()",
+    "revealWorkspaceSection('exec-orders')",
+    "tab='Courts';render()",
+    "revealWorkspaceSection('exec-program')",
+    "revealWorkspaceSection('exec-budget')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bAccept(1)",
+    "bAccept(2)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xOrder('tariff',null)",
+    "xOrder('opentrade',null)",
+    "xRevoke(1)"
+   ],
+   "productionA11y": {
+    "controls": 59,
+    "focusable": 60,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 21,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   }
+  },
+  "pres-clear": {
+   "role": "pres",
+   "cleared": true,
+   "productionControls": 48,
+   "productionHandlers": [
+    "setAct('x64',1)",
+    "setAct('x64',0)",
+    "setAct('x65',1)",
+    "setAct('x65',0)",
+    "openPro(1624)",
+    "xFire('F','edu')",
+    "openPro(1627)",
+    "xFire('F','hlt')",
+    "openPro(1609)",
+    "xFire('F','inf')",
+    "openPro(1633)",
+    "xFire('F','hou')",
+    "openPro(1636)",
+    "xFire('F','com')",
+    "openPro(1639)",
+    "xFire('F','jus')",
+    "tab='Legislature';render()",
+    "revealWorkspaceSection('exec-orders')",
+    "tab='Courts';render()",
+    "revealWorkspaceSection('exec-program')",
+    "revealWorkspaceSection('exec-budget')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bAccept(1)",
+    "bAccept(2)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xOrder('tariff',null)",
+    "xOrder('opentrade',null)",
+    "xRevoke(1)"
+   ],
+   "productionA11y": {
+    "controls": 48,
+    "focusable": 49,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 7,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   }
+  },
+  "gov": {
+   "role": "gov",
+   "cleared": false,
+   "productionControls": 63,
+   "productionHandlers": [
+    "setAct('x2',1)",
+    "setAct('x2',0)",
+    "setAct('x7',1)",
+    "setAct('x7',0)",
+    "setAct('x55',1)",
+    "setAct('x55',0)",
+    "setAct('x56',1)",
+    "setAct('x56',0)",
+    "inboxAct(19,'auto')",
+    "inboxAct(19,'go')",
+    "inboxAct(17,'go')",
+    "openPro(1583)",
+    "inboxAct(15,'pro')",
+    "inboxAct(15,'settle')",
+    "inboxAct(15,'drop')",
+    "inboxAct(16,'pro')",
+    "inboxAct(16,'settle')",
+    "inboxAct(16,'drop')",
+    "xNom(1,0)",
+    "xNom(1,1)",
+    "xNom(1,2)",
+    "xNomAll('S')",
+    "openPro(1577)",
+    "xFire('S','edu')",
+    "openPro(1578)",
+    "xFire('S','hlt')",
+    "openPro(1579)",
+    "xFire('S','inf')",
+    "openPro(1580)",
+    "xFire('S','wel')",
+    "openPro(1581)",
+    "xFire('S','hou')",
+    "xFire('S','jus')",
+    "tab='Legislature';render()",
+    "revealWorkspaceSection('exec-orders')",
+    "tab='Courts';render()",
+    "revealWorkspaceSection('exec-program')",
+    "revealWorkspaceSection('exec-budget')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xRevoke(1)"
+   ],
+   "productionA11y": {
+    "controls": 63,
+    "focusable": 64,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 12,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   }
+  },
+  "gov-clear": {
+   "role": "gov",
+   "cleared": true,
+   "productionControls": 48,
+   "productionHandlers": [
+    "setAct('x2',1)",
+    "setAct('x2',0)",
+    "setAct('x7',1)",
+    "setAct('x7',0)",
+    "setAct('x55',1)",
+    "setAct('x55',0)",
+    "setAct('x56',1)",
+    "setAct('x56',0)",
+    "openPro(1577)",
+    "xFire('S','edu')",
+    "openPro(1578)",
+    "xFire('S','hlt')",
+    "openPro(1579)",
+    "xFire('S','inf')",
+    "openPro(1580)",
+    "xFire('S','wel')",
+    "openPro(1581)",
+    "xFire('S','hou')",
+    "openPro(1583)",
+    "xFire('S','jus')",
+    "tab='Legislature';render()",
+    "revealWorkspaceSection('exec-orders')",
+    "tab='Courts';render()",
+    "revealWorkspaceSection('exec-program')",
+    "revealWorkspaceSection('exec-budget')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xRevoke(1)"
+   ],
+   "productionA11y": {
+    "controls": 48,
+    "focusable": 49,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 7,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   }
+  },
+  "obs": {
+   "role": "obs",
+   "cleared": false,
+   "productionControls": 15,
+   "productionHandlers": [
+    "openPro(1577)",
+    "openPro(1578)",
+    "openPro(1579)",
+    "openPro(1580)",
+    "openPro(1581)",
+    "openPro(1582)",
+    "openPro(1583)",
+    "tab='Courts';render()"
+   ],
+   "productionA11y": {
+    "controls": 15,
+    "focusable": 15,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 8,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   }
+  },
+  "obs-clear": {
+   "role": "obs",
+   "cleared": true,
+   "productionControls": 15,
+   "productionHandlers": [
+    "openPro(1577)",
+    "openPro(1578)",
+    "openPro(1579)",
+    "openPro(1580)",
+    "openPro(1581)",
+    "openPro(1582)",
+    "openPro(1583)",
+    "tab='Courts';render()"
+   ],
+   "productionA11y": {
+    "controls": 15,
+    "focusable": 15,
+    "unnamed": 0,
+    "unnamedSample": [],
+    "images": 8,
+    "noAlt": 0,
+    "missingHandlers": [],
+    "lowContrast": [],
+    "lowContrastTotal": 0,
+    "overflowX": 0
+   }
+  }
+ },
+ "parity": {
+  "pres": [
+   {
+    "id": "inboxAct",
+    "what": "choose an option on a decision",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bSet",
+    "what": "move an appropriations area by 4%",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bSubmit",
+    "what": "submit or renegotiate the budget",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bAccept",
+    "what": "accept a chamber demand",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "sign",
+    "what": "sign a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "veto",
+    "what": "veto a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xNom",
+    "what": "nominate a cabinet head",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xNomAll",
+    "what": "staff-nominate every vacancy",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xFire",
+    "what": "dismiss a department head",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xOrder",
+    "what": "issue an executive order (one slot)",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xRevoke",
+    "what": "revoke an order in force",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "openPro",
+    "what": "open a person's dossier",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "courts",
+    "what": "read the courts",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "legislature",
+    "what": "work the legislature",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   }
+  ],
+  "pres-clear": [
+   {
+    "id": "inboxAct",
+    "what": "choose an option on a decision",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "bSet",
+    "what": "move an appropriations area by 4%",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bSubmit",
+    "what": "submit or renegotiate the budget",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bAccept",
+    "what": "accept a chamber demand",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "sign",
+    "what": "sign a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "veto",
+    "what": "veto a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xNom",
+    "what": "nominate a cabinet head",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xNomAll",
+    "what": "staff-nominate every vacancy",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xFire",
+    "what": "dismiss a department head",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xOrder",
+    "what": "issue an executive order (one slot)",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xRevoke",
+    "what": "revoke an order in force",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "openPro",
+    "what": "open a person's dossier",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "courts",
+    "what": "read the courts",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "legislature",
+    "what": "work the legislature",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   }
+  ],
+  "gov": [
+   {
+    "id": "inboxAct",
+    "what": "choose an option on a decision",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bSet",
+    "what": "move an appropriations area by 4%",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bSubmit",
+    "what": "submit or renegotiate the budget",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bAccept",
+    "what": "accept a chamber demand",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "sign",
+    "what": "sign a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "veto",
+    "what": "veto a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xNom",
+    "what": "nominate a cabinet head",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xNomAll",
+    "what": "staff-nominate every vacancy",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xFire",
+    "what": "dismiss a department head",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xOrder",
+    "what": "issue an executive order (one slot)",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xRevoke",
+    "what": "revoke an order in force",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "openPro",
+    "what": "open a person's dossier",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "courts",
+    "what": "read the courts",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "legislature",
+    "what": "work the legislature",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   }
+  ],
+  "gov-clear": [
+   {
+    "id": "inboxAct",
+    "what": "choose an option on a decision",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "bSet",
+    "what": "move an appropriations area by 4%",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bSubmit",
+    "what": "submit or renegotiate the budget",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "bAccept",
+    "what": "accept a chamber demand",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "sign",
+    "what": "sign a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "veto",
+    "what": "veto a bill",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xNom",
+    "what": "nominate a cabinet head",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xNomAll",
+    "what": "staff-nominate every vacancy",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xFire",
+    "what": "dismiss a department head",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xOrder",
+    "what": "issue an executive order (one slot)",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "xRevoke",
+    "what": "revoke an order in force",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "openPro",
+    "what": "open a person's dossier",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "courts",
+    "what": "read the courts",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "legislature",
+    "what": "work the legislature",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   }
+  ],
+  "obs": [
+   {
+    "id": "inboxAct",
+    "what": "choose an option on a decision",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "bSet",
+    "what": "move an appropriations area by 4%",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "bSubmit",
+    "what": "submit or renegotiate the budget",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "bAccept",
+    "what": "accept a chamber demand",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "sign",
+    "what": "sign a bill",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "veto",
+    "what": "veto a bill",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xNom",
+    "what": "nominate a cabinet head",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xNomAll",
+    "what": "staff-nominate every vacancy",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xFire",
+    "what": "dismiss a department head",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xOrder",
+    "what": "issue an executive order (one slot)",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "xRevoke",
+    "what": "revoke an order in force",
+    "inProd": false,
+    "inProto": false,
+    "ok": true
+   },
+   {
+    "id": "openPro",
+    "what": "open a person's dossier",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "courts",
+    "what": "read the courts",
+    "inProd": true,
+    "inProto": true,
+    "ok": true
+   },
+   {
+    "id": "legislature",
+    "what": "work the legislature",
+    "inProd": false,
+    "inProto": true,
+    "ok": true
+   }
+  ]
+ },
+ "interactions": {
+  "decision": {
+   "found": true,
+   "pass": true,
+   "before": 3,
+   "after": 2
+  },
+  "sign": {
+   "found": true,
+   "pass": true,
+   "bill": 64,
+   "act": 1
+  },
+  "veto": {
+   "found": true,
+   "pass": true,
+   "bill": 64,
+   "act": 0
+  },
+  "nominate": {
+   "found": true,
+   "pass": true,
+   "before": 6,
+   "left": 5,
+   "resolved": 8
+  },
+  "nominateAll": {
+   "found": true,
+   "pass": true,
+   "before": 6,
+   "left": 0
+  },
+  "dismiss": {
+   "found": true,
+   "pass": true,
+   "before": [
+    "inf"
+   ],
+   "empty": [
+    "edu",
+    "hlt",
+    "inf",
+    "wel",
+    "hou",
+    "com",
+    "jus"
+   ]
+  },
+  "order": {
+   "found": true,
+   "pass": true,
+   "before": {
+    "n": 1,
+    "cap": 4
+   },
+   "orders": 2,
+   "cap": 3
+  },
+  "revoke": {
+   "found": true,
+   "pass": true,
+   "active": 0
+  },
+  "budgetStep": {
+   "found": true,
+   "pass": true,
+   "key": "edu",
+   "before": -3,
+   "after": -2
+  },
+  "budgetSubmit": {
+   "found": true,
+   "pass": true,
+   "before": "talks",
+   "state": "talks",
+   "demands": 3
+  },
+  "budgetAccept": {
+   "found": true,
+   "pass": true,
+   "before": {
+    "st": "talks",
+    "n": 3
+   },
+   "after": {
+    "st": "talks",
+    "n": 2
+   }
+  },
+  "profile": {
+   "found": true,
+   "pass": true,
+   "open": true
+  },
+  "jumpToDesk": {
+   "found": true,
+   "pass": true,
+   "top": 106,
+   "was": 4187
+  },
+  "courts": {
+   "found": true,
+   "pass": true,
+   "tab": "Courts"
+  },
+  "legislature": {
+   "found": true,
+   "pass": true,
+   "tab": "Legislature"
+  }
+ },
+ "purity": {
+  "pres": {
+   "same": true,
+   "people": true
+  },
+  "pres-clear": {
+   "same": true,
+   "people": true
+  },
+  "gov": {
+   "same": true,
+   "people": true
+  },
+  "gov-clear": {
+   "same": true,
+   "people": true
+  },
+  "obs": {
+   "same": true,
+   "people": true
+  }
+ },
+ "structure": {
+  "pres": {
+   "dir": "L2",
+   "heading": "State of the administration",
+   "kicker": "Office of the President · Q3 2028",
+   "handlers": [
+    "inboxAct(12,'auto')",
+    "inboxAct(12,'go')",
+    "inboxAct(14,'go')",
+    "inboxAct(14,'soft')",
+    "inboxAct(14,'shelve')",
+    "inboxAct(15,'go')",
+    "setAct('x64',1)",
+    "setAct('x64',0)",
+    "setAct('x65',1)",
+    "setAct('x65',0)",
+    "openPro(1609)",
+    "xFire('F','inf')",
+    "xNom(8,0)",
+    "xNom(8,1)",
+    "xNom(8,2)",
+    "xNom(9,0)",
+    "xNom(9,1)",
+    "xNom(9,2)",
+    "xNom(10,0)",
+    "xNom(10,1)",
+    "xNom(10,2)",
+    "xNom(11,0)",
+    "xNom(11,1)",
+    "xNom(11,2)",
+    "xNom(12,0)",
+    "xNom(12,1)",
+    "xNom(12,2)",
+    "xNom(13,0)",
+    "xNom(13,1)",
+    "xNom(13,2)",
+    "xNomAll('F')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bAccept(1)",
+    "bAccept(2)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xOrder('tariff',null)",
+    "xOrder('opentrade',null)",
+    "xRevoke(1)",
+    "tab='Legislature';render()",
+    "tab='Courts';render()",
+    "tab='Legislature';render()"
+   ],
+   "count": 55,
+   "actions": [
+    "inboxAct",
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "sign",
+    "veto",
+    "xNom",
+    "xNomAll",
+    "xFire",
+    "xOrder",
+    "xRevoke",
+    "openPro",
+    "courts",
+    "legislature"
+   ],
+   "forbidden": [
+    "inboxAct",
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "setAct",
+    "xNom",
+    "xFire",
+    "xOrder",
+    "xRevoke"
+   ],
+   "sections": [
+    "xp-L2-budget",
+    "xp-L2-orders",
+    "xp-L2-program",
+    "xp-L2-cabinet"
+   ],
+   "rail": {
+    "position": "sticky",
+    "top": 401
+   },
+   "stackColumns": 1,
+   "papers": 5,
+   "lightPapers": 5,
+   "boardLum": 0,
+   "plate": {
+    "present": true,
+    "src": "assets/scenes/president-office.webp",
+    "loaded": true
+   },
+   "matters": 3,
+   "figures": 5,
+   "height": 6490,
+   "controls": 63,
+   "signature": {
+    "nodes": 658,
+    "blocks": 32,
+    "columns": 6,
+    "heads": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "Celeste Patel proposes a rule: Environmental-rev",
+     "Budget season: FY2029",
+     "Bills awaiting your signature",
+     "The cabinet 1 of 7 confirmed",
+     "Vacancies and nominees",
+     "Cabinet desk: nominees awaiting your choice",
+     "Appropriations FY2029",
+     "FY2029 budget desk",
+     "Executive orders"
+    ],
+    "firstHeading": "State of the administration",
+    "preview": "THE PRESIDENT’S MORNING BRIEF Q3 2028 4 OF 4 SLOTS OFFICE OF THE PRESIDENT · Q3 2028 State of the administration Dana Whitfield · President of the United States · 6 departments run by an acting head DECISIONS 3 CONFIRMED 1/7 ORDERS 1 FOR SI",
+    "height": 6490,
+    "width": 1700
+   }
+  },
+  "pres-clear": {
+   "dir": "L2",
+   "heading": "State of the administration",
+   "kicker": "Office of the President · Q3 2028",
+   "handlers": [
+    "setAct('x64',1)",
+    "setAct('x64',0)",
+    "setAct('x65',1)",
+    "setAct('x65',0)",
+    "openPro(1624)",
+    "xFire('F','edu')",
+    "openPro(1627)",
+    "xFire('F','hlt')",
+    "openPro(1609)",
+    "xFire('F','inf')",
+    "openPro(1633)",
+    "xFire('F','hou')",
+    "openPro(1636)",
+    "xFire('F','com')",
+    "openPro(1639)",
+    "xFire('F','jus')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bAccept(1)",
+    "bAccept(2)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xOrder('tariff',null)",
+    "xOrder('opentrade',null)",
+    "xRevoke(1)",
+    "tab='Legislature';render()",
+    "tab='Courts';render()",
+    "tab='Legislature';render()"
+   ],
+   "count": 40,
+   "actions": [
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "sign",
+    "veto",
+    "xFire",
+    "xOrder",
+    "xRevoke",
+    "openPro",
+    "courts",
+    "legislature"
+   ],
+   "forbidden": [
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "setAct",
+    "xFire",
+    "xOrder",
+    "xRevoke"
+   ],
+   "sections": [
+    "xp-L2-budget",
+    "xp-L2-orders",
+    "xp-L2-program",
+    "xp-L2-cabinet"
+   ],
+   "rail": {
+    "position": "sticky",
+    "top": 401
+   },
+   "stackColumns": 0,
+   "papers": 2,
+   "lightPapers": 2,
+   "boardLum": 0,
+   "plate": {
+    "present": true,
+    "src": "assets/scenes/president-office.webp",
+    "loaded": true
+   },
+   "matters": 0,
+   "figures": 5,
+   "height": 3961,
+   "controls": 45,
+   "signature": {
+    "nodes": 390,
+    "blocks": 23,
+    "columns": 4,
+    "heads": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Bills awaiting your signature",
+     "The cabinet 6 of 7 confirmed",
+     "Vacancies and nominees",
+     "Appropriations FY2029",
+     "FY2029 budget desk",
+     "Executive orders",
+     "Surge funding",
+     "Surge funding for education",
+     "Fast-track permits for construction and housing",
+     "Tighten safety and consumer-protection standards"
+    ],
+    "firstHeading": "State of the administration",
+    "preview": "THE PRESIDENT’S MORNING BRIEF Q3 2028 4 OF 4 SLOTS OFFICE OF THE PRESIDENT · Q3 2028 State of the administration Dana Whitfield · President of the United States · 1 department run by an acting head DECISIONS 0 CONFIRMED 6/7 ORDERS 1 FOR SIG",
+    "height": 3961,
+    "width": 1700
+   }
+  },
+  "gov": {
+   "dir": "L2",
+   "heading": "State of Ohio",
+   "kicker": "Office of the Governor · Q3 2028",
+   "handlers": [
+    "inboxAct(15,'pro')",
+    "inboxAct(15,'settle')",
+    "inboxAct(15,'drop')",
+    "inboxAct(19,'auto')",
+    "inboxAct(19,'go')",
+    "inboxAct(16,'pro')",
+    "inboxAct(16,'settle')",
+    "inboxAct(16,'drop')",
+    "inboxAct(17,'go')",
+    "setAct('x2',1)",
+    "setAct('x2',0)",
+    "setAct('x7',1)",
+    "setAct('x7',0)",
+    "setAct('x55',1)",
+    "setAct('x55',0)",
+    "setAct('x56',1)",
+    "setAct('x56',0)",
+    "openPro(1577)",
+    "xFire('S','edu')",
+    "openPro(1578)",
+    "xFire('S','hlt')",
+    "openPro(1579)",
+    "xFire('S','inf')",
+    "openPro(1580)",
+    "xFire('S','wel')",
+    "openPro(1581)",
+    "xFire('S','hou')",
+    "openPro(1583)",
+    "xFire('S','jus')",
+    "xNom(1,0)",
+    "xNom(1,1)",
+    "xNom(1,2)",
+    "xNomAll('S')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xRevoke(1)",
+    "tab='Legislature';render()",
+    "tab='Courts';render()",
+    "tab='Legislature';render()"
+   ],
+   "count": 53,
+   "actions": [
+    "inboxAct",
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "sign",
+    "veto",
+    "xNom",
+    "xNomAll",
+    "xFire",
+    "xOrder",
+    "xRevoke",
+    "openPro",
+    "courts",
+    "legislature"
+   ],
+   "forbidden": [
+    "inboxAct",
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "setAct",
+    "xNom",
+    "xFire",
+    "xOrder",
+    "xRevoke"
+   ],
+   "sections": [
+    "xp-L2-budget",
+    "xp-L2-orders",
+    "xp-L2-program",
+    "xp-L2-cabinet"
+   ],
+   "rail": {
+    "position": "static",
+    "top": 5335
+   },
+   "stackColumns": 2,
+   "papers": 8,
+   "lightPapers": 8,
+   "boardLum": 0,
+   "plate": {
+    "present": true,
+    "src": "assets/scenes/governor-office.webp",
+    "loaded": true
+   },
+   "matters": 4,
+   "figures": 5,
+   "height": 5699,
+   "controls": 62,
+   "signature": {
+    "nodes": 542,
+    "blocks": 37,
+    "columns": 8,
+    "heads": [
+     "State of Ohio",
+     "Decisions on your desk",
+     "Investigation: bid-rigging on road contracts",
+     "Name your Commerce Director",
+     "Investigation: price-fixing among regional landl",
+     "Budget season: FY2029",
+     "Bills awaiting your signature",
+     "The cabinet 6 of 7 confirmed",
+     "Vacancies and nominees",
+     "Cabinet desk: nominees awaiting your choice",
+     "Appropriations FY2029",
+     "FY2029 budget desk"
+    ],
+    "firstHeading": "State of Ohio",
+    "preview": "THE GOVERNOR’S WORKING PAPERS · Ohio Q3 2028 4 OF 4 SLOTS OFFICE OF THE GOVERNOR · Q3 2028 State of Ohio Dana Whitfield · Governor · 1 department run by an acting head DECISIONS 4 CONFIRMED 6/7 ORDERS 1 FOR SIGNATURE 4 IN COURT 0 01 · ON TH",
+    "height": 5699,
+    "width": 1700
+   }
+  },
+  "gov-clear": {
+   "dir": "L2",
+   "heading": "State of Ohio",
+   "kicker": "Office of the Governor · Q3 2028",
+   "handlers": [
+    "setAct('x2',1)",
+    "setAct('x2',0)",
+    "setAct('x7',1)",
+    "setAct('x7',0)",
+    "setAct('x55',1)",
+    "setAct('x55',0)",
+    "setAct('x56',1)",
+    "setAct('x56',0)",
+    "openPro(1577)",
+    "xFire('S','edu')",
+    "openPro(1578)",
+    "xFire('S','hlt')",
+    "openPro(1579)",
+    "xFire('S','inf')",
+    "openPro(1580)",
+    "xFire('S','wel')",
+    "openPro(1581)",
+    "xFire('S','hou')",
+    "openPro(1583)",
+    "xFire('S','jus')",
+    "bSet('edu',-1)",
+    "bSet('edu',1)",
+    "bSet('hlt',-1)",
+    "bSet('hlt',1)",
+    "bSet('inf',-1)",
+    "bSet('inf',1)",
+    "bSet('wel',-1)",
+    "bSet('wel',1)",
+    "bSet('hou',-1)",
+    "bSet('hou',1)",
+    "bAccept(0)",
+    "bSubmit()",
+    "xOrder('surge','edu')",
+    "xOrder('permit',null)",
+    "xOrder('stand',null)",
+    "xOrder('wage',null)",
+    "xRevoke(1)",
+    "tab='Legislature';render()",
+    "tab='Courts';render()",
+    "tab='Legislature';render()"
+   ],
+   "count": 40,
+   "actions": [
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "sign",
+    "veto",
+    "xFire",
+    "xOrder",
+    "xRevoke",
+    "openPro",
+    "courts",
+    "legislature"
+   ],
+   "forbidden": [
+    "bSet",
+    "bSubmit",
+    "bAccept",
+    "setAct",
+    "xFire",
+    "xOrder",
+    "xRevoke"
+   ],
+   "sections": [
+    "xp-L2-budget",
+    "xp-L2-orders",
+    "xp-L2-program",
+    "xp-L2-cabinet"
+   ],
+   "rail": {
+    "position": "static",
+    "top": 4102
+   },
+   "stackColumns": 0,
+   "papers": 4,
+   "lightPapers": 4,
+   "boardLum": 0,
+   "plate": {
+    "present": true,
+    "src": "assets/scenes/governor-office.webp",
+    "loaded": true
+   },
+   "matters": 0,
+   "figures": 5,
+   "height": 4467,
+   "controls": 45,
+   "signature": {
+    "nodes": 418,
+    "blocks": 25,
+    "columns": 5,
+    "heads": [
+     "State of Ohio",
+     "Decisions on your desk",
+     "Bills awaiting your signature",
+     "The cabinet 6 of 7 confirmed",
+     "Vacancies and nominees",
+     "Appropriations FY2029",
+     "FY2029 budget desk",
+     "Executive orders",
+     "Surge funding",
+     "Surge funding for education",
+     "Fast-track permits for construction and housing",
+     "Tighten safety and consumer-protection standards"
+    ],
+    "firstHeading": "State of Ohio",
+    "preview": "THE GOVERNOR’S WORKING PAPERS · Ohio Q3 2028 4 OF 4 SLOTS OFFICE OF THE GOVERNOR · Q3 2028 State of Ohio Dana Whitfield · Governor · 1 department run by an acting head DECISIONS 0 CONFIRMED 6/7 ORDERS 1 FOR SIGNATURE 4 IN COURT 0 01 · ON TH",
+    "height": 4467,
+    "width": 1700
+   }
+  },
+  "obs": {
+   "dir": "LO",
+   "heading": "Governor Gus Carver",
+   "kicker": "THE EXECUTIVE BRANCH · Ohio · Q3 2028",
+   "handlers": [
+    "openPro(1577)",
+    "openPro(1578)",
+    "openPro(1579)",
+    "openPro(1580)",
+    "openPro(1581)",
+    "openPro(1582)",
+    "openPro(1583)",
+    "tab='Legislature';render()",
+    "tab='Courts';render()"
+   ],
+   "count": 9,
+   "actions": [
+    "openPro",
+    "courts",
+    "legislature"
+   ],
+   "forbidden": [],
+   "sections": [],
+   "rail": null,
+   "stackColumns": 0,
+   "papers": 0,
+   "lightPapers": 0,
+   "boardLum": 0,
+   "plate": {
+    "present": false
+   },
+   "matters": 0,
+   "figures": 5,
+   "height": 782,
+   "controls": 9,
+   "signature": {
+    "nodes": 87,
+    "blocks": 5,
+    "columns": 2,
+    "heads": [
+     "Governor Gus Carver",
+     "The cabinet",
+     "Orders in force",
+     "What the legislature can do"
+    ],
+    "firstHeading": "Governor Gus Carver",
+    "preview": "THE EXECUTIVE BRANCH · OHIO · Q3 2028 Governor Gus Carver Democratic administration · 7 of 7 departments confirmed You are not in the executive branch. This page reports what the administration is doing; the decisions on it belong to the go",
+    "height": 782,
+    "width": 1700
+   }
+  }
+ },
+ "accessibility": {
+  "pres": {
+   "controls": 55,
+   "focusable": 63,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 20,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "pres@1920": {
+   "controls": 55,
+   "focusable": 63,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 20,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "pres-clear": {
+   "controls": 40,
+   "focusable": 45,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 7,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "pres-clear@1920": {
+   "controls": 40,
+   "focusable": 45,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 7,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "gov": {
+   "controls": 53,
+   "focusable": 62,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 10,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "gov@1920": {
+   "controls": 53,
+   "focusable": 62,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 10,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "gov-clear": {
+   "controls": 40,
+   "focusable": 45,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 7,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "gov-clear@1920": {
+   "controls": 40,
+   "focusable": 45,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 7,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "obs": {
+   "controls": 9,
+   "focusable": 9,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 8,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "obs@1920": {
+   "controls": 9,
+   "focusable": 9,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 8,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  }
+ },
+ "reach": {
+  "pres": {
+   "controls": 63,
+   "failures": [],
+   "scrollHeight": 6709,
+   "clientHeight": 829
+  },
+  "pres@1920": {
+   "overflowX": 0,
+   "scrollHeight": 6600
+  },
+  "gov": {
+   "controls": 62,
+   "failures": [],
+   "scrollHeight": 6174,
+   "clientHeight": 829
+  },
+  "gov@1920": {
+   "overflowX": 0,
+   "scrollHeight": 5809
+  },
+  "obs": {
+   "controls": 9,
+   "failures": [],
+   "scrollHeight": 891,
+   "clientHeight": 829
+  },
+  "obs@1920": {
+   "overflowX": 0,
+   "scrollHeight": 1009
+  }
+ },
+ "roles": {
+  "titlesDiffer": true,
+  "platesDiffer": true,
+  "railDiffers": true,
+  "governorSpread": 2,
+  "presidentColumn": 1,
+  "observerNoExecutiveAction": true,
+  "observerNoPaper": true,
+  "observerStatesItsRole": true
+ },
+ "differencesPercent": {
+  "L-L2@pres@1440": 16.7,
+  "L-L2@pres@1920": 2.29
+ },
+ "shots": {
+  "pres-L2@1440": {
+   "file": "QA/screenshots/art-executive-parity/pres-L2-1440.png",
+   "sha256": "4611a955878db03161cbf6b4f52df9080636b424b4802ccd14cba16fc0491465",
+   "bytes": 359242
+  },
+  "pres-L2@1920": {
+   "file": "QA/screenshots/art-executive-parity/pres-L2-1920.png",
+   "sha256": "a9ab66c0698c5c5b2e58abaf6d27440deae032b64c75d51733766a1813f93244",
+   "bytes": 436208
+  },
+  "pres-L@1440": {
+   "file": "QA/screenshots/art-executive-parity/pres-baseline-L-1440.png",
+   "sha256": "0139bafb6c55ee2bb96e206f47708d1e84f60b3cfffe7cc0ea16f3cc7c58f4eb",
+   "bytes": 380758
+  },
+  "pres-L@1920": {
+   "file": "QA/screenshots/art-executive-parity/pres-baseline-L-1920.png",
+   "sha256": "d4166794c4ee52c9649612e0ec1debd26872df8f36b32ec1f1201a057ec639ec",
+   "bytes": 450138
+  },
+  "pres-clear-L2@1440": {
+   "file": "QA/screenshots/art-executive-parity/pres-clear-L2-1440.png",
+   "sha256": "b4d6d9feec4bd9471945f409b6e647f37650f3e978c18243b7b1041841f06c8a",
+   "bytes": 344077
+  },
+  "pres-clear-L2@1920": {
+   "file": "QA/screenshots/art-executive-parity/pres-clear-L2-1920.png",
+   "sha256": "82c26394062bf630e8cfbc5b9c301e97c2b9007658adafe4979365fb229d6eb5",
+   "bytes": 400131
+  },
+  "pres-clear-L@1440": {
+   "file": "QA/screenshots/art-executive-parity/pres-clear-baseline-L-1440.png",
+   "sha256": "40598347287771b6218ae8a648419a91b4273b2f1921919280f420929553b252",
+   "bytes": 356452
+  },
+  "pres-clear-L@1920": {
+   "file": "QA/screenshots/art-executive-parity/pres-clear-baseline-L-1920.png",
+   "sha256": "e7aa184572ba2681ac18cde8a4f6449ce2396eec44f7df02769413ae67d01343",
+   "bytes": 400758
+  },
+  "gov-L2@1440": {
+   "file": "QA/screenshots/art-executive-parity/gov-L2-1440.png",
+   "sha256": "2b6c0190ed7dbc056324a49ea9979392e0a25bb6de2d7b69657a81861e2aca68",
+   "bytes": 311180
+  },
+  "gov-L2@1920": {
+   "file": "QA/screenshots/art-executive-parity/gov-L2-1920.png",
+   "sha256": "6229870d7e52ebbe97241c397a0596d60a9fac888110bb191fcafcf137172bde",
+   "bytes": 421541
+  },
+  "gov-clear-L2@1440": {
+   "file": "QA/screenshots/art-executive-parity/gov-clear-L2-1440.png",
+   "sha256": "117e10c26132064b5cd857ed25c13e37e7850dac09229a9ef9aa0f5a6f09ee54",
+   "bytes": 306289
+  },
+  "gov-clear-L2@1920": {
+   "file": "QA/screenshots/art-executive-parity/gov-clear-L2-1920.png",
+   "sha256": "2e82cce014ce7f9626aee59ae12b42620ebc2a49463da28b56fc71ca5551e862",
+   "bytes": 365124
+  },
+  "obs-LO@1440": {
+   "file": "QA/screenshots/art-executive-parity/obs-LO-1440.png",
+   "sha256": "18af1508d8c2f86f74a57fd2a7655d6996673f7c1b001d16aaf1f67cf4d573a3",
+   "bytes": 241310
+  },
+  "obs-LO@1920": {
+   "file": "QA/screenshots/art-executive-parity/obs-LO-1920.png",
+   "sha256": "9986bbf665c1def740cac20578fcf4feef4e5ec81f9de23f64ddf4f71a0ffd4b",
+   "bytes": 247472
+  }
+ },
+ "rejects": []
+}

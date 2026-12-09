@@ -1,3 +1,38 @@
+## Dec 9 EXECUTIVE-L-PRODUCTION-PARITY: L kept, its desk completed, three roles (`freebuff/u1-u2-152`)
+
+PR #187 approved a shared artistic identity with institution-specific designs, and the owner loves Candidate L.
+This pass keeps L byte-identical (`sha256 653b7c8e…4d11d`, pinned by a test), adds **L2** as the production-parity
+extension of it and **LO** as the observer's dossier. `src/screens.js`, `src/govui.js` and the shipped CSS are
+untouched; no merge, spending or mobile work; `review.js`/`preference.js` are Freebuff 2's.
+
+- **Every Executive interaction now exists and is clicked.** The runner reads the shipped `vX()` screen and its
+  handlers (59/63/15 controls for President, Governor, observer), then requires and exercises 14 handler families:
+  decision options, budget step/submit/accept, sign, veto, nominate, staff-nominate, dismiss, issue and revoke
+  orders, dossier, courts, legislature — **15/15 pass**, each comparing the model before and after a single real
+  click. The shipped rail's section jumps are *relocated* to inline desks and that is recorded, not imitated.
+- **Three compositions, not one template.** The President keeps L's reading column and sticky register; the
+  Governor gets a two-sheet spread (≥1560 px) over a register band and is titled for the state; the observer is a
+  slate dossier with a portrait, **zero** parchment and **zero** executive actions, stating that the branch is not
+  theirs. Measured: titles, plates, register position, columns and parchment counts all differ; parchment matches
+  documents exactly (5/5, 8/8, 0/0).
+- **Readability, composition, scrolling, accessibility.** Body stays 14 px with a 232 px margin note; below 1520 px
+  the five instruments move to their own ruled row instead of crowding the byline at 18 px; the register gains a
+  “The desks” list that lands budget/orders/signature/cabinet in the reading position. Rendering is read-only for
+  all three roles (`saveText()` identical, no person created); 63/62/9 controls reachable and hit-tested, 0
+  overflow, **0** WCAG AA text failures in 10 state × width measurements.
+- **Defects found and fixed here:** the L baseline capture was unstyled (its stylesheet was not injected, so the
+  first pixel comparison measured a missing file); the shipped signature row set cream ink on parchment (1.04–1.66:1)
+  and the paper now re-inks it; six harness defects (unserialisable probes, a frozen page clock that deadlocked an
+  image decode, three wrong selectors, a historical-nomination read) were fixed in the runner, never in an assertion.
+- **Reusable methods:** `tools/qa/art-director/directions.js` (extract/hash one direction), `EXPROTO.renderString`
+  (markup without a page), and inventory-derived parity (production controls are read, not hand-listed).
+- **Checks:** `node tools/qa/art-director/parity.js` exit 0, rejects `[]`; `node --test
+  tests/art-director-parity.test.js` **8/8**; `node --test tests/art-director*.test.js` **79/79**;
+  `node tools/qa/art-director/material.js` exit 0 with K→L pixel changes reproduced exactly (64.60/71.67/65.83/72.90%).
+- **Evidence and hold:** `QA/screenshots/art-executive-parity/` (14 PNGs at both resolutions for both roles plus
+  immutable L, `report.md`, `production-inventory.md`, `evidence.json`). Independent artistic acceptance remains
+  **HOLD**; L is preserved, not certified better.
+
 ## Dec 9 ART-MATERIAL-DEC9: a mixed-material Executive alternative from K (`freebuff/u1-u2-152`)
 
 Assignment #65 7567035147. The owner recorded that Candidate K “still looks great” but was **uncertain**

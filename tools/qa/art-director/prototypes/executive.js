@@ -758,6 +758,215 @@
     </div>`;
   };
 
+  // =====================================================================================
+  // L2 — the desk at night, at production parity
+  // The owner approved L's materials and composition. L2 keeps both and adds only what the shipped
+  // Executive workspace can already do, through the shipped handlers: sign or veto, nominate and dismiss,
+  // issue and revoke orders with their legal authority, submit and negotiate the budget, work the program.
+  // The level is read from the office the player holds, so the same direction serves a President and a
+  // Governor, and the composition is not the same screen twice: a President's desk is a reading column
+  // with a sticky register; a Governor's is a two-sheet spread over a wide register band.
+  // =====================================================================================
+  function dataL2(l) {
+    const A = ags(l), heads = A.map(a => headOf(a)), acting = A.filter(a => !headOf(a)).length;
+    return {
+      l, A, heads, acting,
+      orders: G.ex.ord.filter(o => o.l === l && o.st === "active"),
+      decisions: openI().filter(i => i.k === "exec" && (!i.l || i.l === l)),
+      docket: G.ct.cs.filter(c => c.lv === l && c.st !== "closed"),
+      bills: G.bills.filter(b => b.st === "exec" && b.lvl === l),
+      noms: G.ex.nom.filter(n => n.l === l && n.st === "pick" && !n.jud),
+      probes: G.ex.pr.filter(p => p.l === l && p.st !== "done"),
+      perf: A.reduce((s, a) => s + a.perf, 0) / Math.max(A.length, 1),
+      B: G.ex.bud, me: chief(l), em: emOn(l), mine: (typeof exLv === "function" && exLv()) === l,
+    };
+  }
+  const l2Code = a => ({ inf: "TRA", wel: "LAB" }[a.id] || a.id.slice(0, 3)).toUpperCase();
+  const l2Dept = (l, a) => agNm(l, a.id).replace(/^(Department|State Department) of /, "");
+  const l2Due = it => it.due - G.n.q <= 0 ? "Due this quarter" : "Due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s");
+  const l2DueShort = it => it.due - G.n.q <= 0 ? "this quarter" : "in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s");
+  const l2Pad = n => String(n).padStart(2, "0");
+
+  // A decision is still the only thing on the page that is a document: same memo, same full body, every
+  // option, its reasons in the margin.
+  function l2Memos(d) {
+    const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
+    if (!ordered.length) return `<p class="xp-L2-quiet">No department has brought a matter that needs a decision this quarter. What is in force below is doing the work.</p>`;
+    return `<div class="xp-L2-stack">${ordered.map((row, k) => {
+      const it = row.it, first = k === 0 && ordered.length > 1;
+      return `<article class="xp-L2-memo${first ? " is-first" : ""}" id="xp-L2-matter-${it.id}" data-matter="${it.id}">
+        <div class="xp-L2-folio"><span>Memorandum for the ${d.l === "F" ? "President" : "Governor"}</span><span>${l2Pad(k + 1)} of ${l2Pad(ordered.length)}</span></div>
+        <header class="xp-L2-mhead"><h3>${esc(it.t)}</h3><p class="xp-L2-due">${first ? `<b class="xp-L2-flag">Priority</b>` : ""}${esc(l2Due(it))}</p></header>
+        <div class="xp-L2-doc${it.why ? "" : " solo"}">
+          <div class="xp-L2-briefcol"><p class="xp-L2-copy">${esc(it.body)}</p>
+            <div class="xp-L2-choice" role="group" aria-label="Decision: ${esc(it.t)}">
+              ${it.opts.map(o => `<button type="button" class="xp-L2-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}
+            </div></div>
+          ${it.why ? `<aside class="xp-L2-why"><span>Why it matters</span>${esc(it.why)}</aside>` : ""}
+        </div></article>`;
+    }).join("")}</div>`;
+  }
+
+  // A bill on the desk is a paper with a pen: the shipped signature row (title, what it does, who carried
+  // it, the override margin) plus the shipped Sign and Veto handlers.
+  function l2Signature(d) {
+    if (!d.mine) return `<p class="xp-L2-quiet">The signature belongs to whoever holds the office.</p>`;
+    if (!d.bills.length) return `<p class="xp-L2-quiet">Nothing from the chamber is waiting for a signature.</p>`;
+    return `<div class="xp-L2-sheets">${d.bills.map(b => `<article class="xp-L2-sheet" data-bill="${b.id}">
+      <div class="xp-L2-folio"><span>For signature</span><span>${esc(qlab(G.n.q))}</span></div>${sigRowH(b)}</article>`).join("")}</div>`;
+  }
+
+  // The cabinet is a working roster, not a portrait wall: each seat names its department, its head, the
+  // department's performance, and the two real doors out of it — the person's dossier and dismissal.
+  function l2Cabinet(d) {
+    return `<ul class="xp-L2-seats">${d.A.map(a => {
+      const h = headOf(a), job = AGT[d.l][a.id];
+      return `<li class="xp-L2-seat">${h ? `<button type="button" class="xp-L2-face" onclick="openPro(${h.id})" aria-label="Open the profile of ${esc(h.nm)}, ${esc(job)}">${portrait(h, 40)}</button>` : `<span class="xp-L2-vac" aria-hidden="true">${esc(l2Code(a))}</span>`}
+        <span class="xp-L2-who"><b>${esc(l2Dept(d.l, a))}</b><small>${h ? esc(h.nm) + " · " + esc(job) : "Acting head only"}</small></span>
+        <span class="xp-L2-perf sm ${perfClass(a.perf)}" aria-label="Department performance ${Math.round(a.perf)} out of 100"><b>${Math.round(a.perf)}</b><i aria-hidden="true" style="width:${cl(a.perf, 0, 100)}%"></i></span>
+        ${d.mine && h ? `<button type="button" class="xp-L2-small" onclick="xFire('${d.l}','${a.id}')" aria-label="Dismiss ${esc(h.nm)} as ${esc(job)}">Replace</button>` : ""}</li>`;
+    }).join("")}</ul>`;
+  }
+
+  // Orders carry their legal authority, because that is what decides whether they survive a court. The
+  // sign control is the shipped one-slot handler; the list below it is the shipped desk with Revoke.
+  function l2Orders(d) {
+    const area = (window.XPSEL && window.XPSEL.L2area) || "edu";
+    const keys = ["surge", "permit", "stand", "wage"].concat(d.l === "F" ? ["tariff", "opentrade"] : []);
+    const card = k => {
+      const O = ORD[k], a = k === "surge" ? area : null, au = ordAuth(d.l, O.key(a), O.proc, O.doc), pc = Math.round(au.v * 100);
+      return `<div class="xp-L2-ord"><h4>${esc(O.nm(a))}</h4>
+        <span class="xp-L2-auth${pc >= 65 ? " ok" : pc >= 40 ? " mid" : " bad"}"><i style="width:${cl(pc, 2, 100)}%"></i><b>${pc}%</b><small>legal authority</small></span>
+        <p class="xp-L2-note">${esc(au.t.charAt(0).toUpperCase() + au.t.slice(1))}${O.proc ? "; issued through notice and comment" : ""}.</p>
+        <button type="button" class="xp-L2-small" onclick="xOrder('${k}',${a ? `'${a}'` : "null"})">Sign (1 slot)</button></div>`;
+    };
+    return `<div class="xp-L2-ordgrid">
+      <div class="xp-L2-ord xp-L2-surge"><h4>Surge funding</h4>
+        <label class="xp-L2-field"><span>Area</span><select onchange="EXPROTO.pick('L2area',this.value)" aria-label="Area for surge funding">${Object.keys(CATS).map(k => `<option value="${k}" ${k === area ? "selected" : ""}>${esc(CATS[k])}</option>`).join("")}</select></label>
+        ${card("surge")}</div>
+      ${keys.filter(k => k !== "surge").map(card).join("")}
+    </div>${dark(ordsH())}`;
+  }
+
+  X.L2 = function () {
+    const l = (typeof exLv === "function" && exLv()) || "S", d = dataL2(l), gov = l === "S";
+    const band = scenePaintH(gov ? "governor-office" : "president-office", "xp-L2-plate");
+    const ordered = d.decisions.map((it, i) => ({ it, i })).sort((a, b) => (a.it.due - b.it.due) || (a.i - b.i));
+    const budget = d.mine ? (dark(budH()) || `<p class="xp-L2-note">No budget desk is open this quarter.</p>`)
+      : `<p class="xp-L2-note">The budget belongs to the ${gov ? "Governor" : "President"} and the legislature.</p>`;
+    const noms = d.noms.length ? dark(nomH(l)) : `<p class="xp-L2-note">${d.acting ? "A vacancy is waiting for a name; the desk shows nominees once one is put forward." : "Every department has a confirmed head."}</p>`;
+    const jumps = ordered.length
+      ? `<ol class="xp-L2-jumps">${ordered.map((row, k) => `<li><a href="#xp-L2-matter-${row.it.id}" class="xp-L2-jump" title="${esc(row.it.t)}"><span>${l2Pad(k + 1)}</span><b>${esc(row.it.t)}</b><small>${esc(l2DueShort(row.it))}</small></a></li>`).join("")}</ol>`
+      : `<p class="xp-L2-note">The desk is clear.</p>`;
+    const rec = (label, n, what) => `<div class="xp-L2-rec"><dt>${esc(label)}</dt><dd><b>${n}</b><small>${esc(what)}</small></dd></div>`;
+    const facts = rec("Bills for signature", d.bills.length, d.bills.length ? d.bills[0].t : "Nothing from the chamber") +
+      rec("Nominations waiting", d.noms.length, d.noms.length ? AGT[l][d.noms[0].ag] : "No vacancy awaiting a name") +
+      rec("Before the court", d.docket.length, d.docket.length ? d.docket[0].nm : "No case pending");
+    const em = d.em ? `<div class="xp-L2-panel xp-L2-emergency"><header class="xp-L2-phead"><div><small class="xp-L2-overline">Emergency powers</small><h3>${esc(d.em.k)}</h3></div><span class="xp-L2-stamp">In force</span></header><p class="xp-L2-note">Emergency powers run until ${esc(qlab(d.em.q1))}. Orders issued under them end with the emergency unless the legislature extends it.</p></div>` : "";
+    return `<div class="xp xp-L2 role-${gov ? "gov" : "pres"}">
+      <div class="xp-L2-mat">
+        <article class="xp-L2-board" aria-label="The ${gov ? "governor's working papers" : "president's morning brief"}">
+          <div class="xp-L2-band${band ? " has-photo" : ""}">${band}
+            <div class="xp-L2-plate-t"><small>${gov ? `THE GOVERNOR’S WORKING PAPERS · ${esc(sn(G.home))}` : "THE PRESIDENT’S MORNING BRIEF"}</small><span>${esc(dt())}</span></div>
+            <div class="xp-L2-slots"><b>${G.cap}</b><small>of ${slotMax()} slots</small></div>
+          </div>
+          <header class="xp-L2-mast">
+            <div class="xp-L2-titles"><p class="xp-L2-kicker">${gov ? `Office of the Governor · ${esc(qlab(G.n.q))}` : `Office of the President · ${esc(qlab(G.n.q))}`}</p>
+              <h2>${gov ? `State of ${esc(sn(G.home))}` : "State of the administration"}</h2>
+              <p class="xp-L2-byline"><b>${esc(d.me ? d.me.nm : "This administration")}</b> · ${gov ? "Governor" : "President of the United States"}${d.acting ? " · " + d.acting + " department" + (d.acting === 1 ? "" : "s") + " run by an acting head" : ""}</p></div>
+            <dl class="xp-L2-figures">
+              <div><dt>Decisions</dt><dd>${d.decisions.length}</dd></div>
+              <div><dt>Confirmed</dt><dd>${d.A.length - d.acting}<span>/${d.A.length}</span></dd></div>
+              <div><dt>Orders</dt><dd>${d.orders.length}</dd></div>
+              <div><dt>For signature</dt><dd>${d.bills.length}</dd></div>
+              <div><dt>In court</dt><dd>${d.docket.length}</dd></div>
+            </dl>
+          </header>
+          <div class="xp-L2-body">
+            <main class="xp-L2-desk">
+              <header class="xp-L2-deskhead"><div><small class="xp-L2-overline">01 · On the desk</small><h3>Decisions on your desk</h3></div>
+                <p>${ordered.length ? ordered.length + " matter" + (ordered.length === 1 ? "" : "s") + " · first due " + esc(l2DueShort(ordered[0].it)) : "desk clear"}</p></header>
+              ${l2Memos(d)}
+              <section class="xp-L2-block" id="xp-L2-signature"><header class="xp-L2-sechead"><div><small class="xp-L2-overline">02 · The pen</small><h3>Bills awaiting your signature</h3></div><span class="xp-L2-count">${d.bills.length}</span></header>${l2Signature(d)}</section>
+              <div class="xp-L2-instruments">
+                <section class="xp-L2-panel" id="xp-L2-cabinet"><header class="xp-L2-phead"><div><small class="xp-L2-overline">03 · The administration</small><h3>The cabinet <small>${d.A.length - d.acting} of ${d.A.length} confirmed</small></h3></div><span class="xp-L2-meta">staffing · morale · money</span></header>
+                  ${l2Cabinet(d)}</section>
+                <section class="xp-L2-panel" id="xp-L2-appointments"><header class="xp-L2-phead"><div><small class="xp-L2-overline">04 · Appointments</small><h3>Vacancies and nominees</h3></div><span class="xp-L2-meta">${d.acting ? d.acting + " acting" : "none acting"}</span></header>${noms}</section>
+                <section class="xp-L2-panel" id="xp-L2-budget"><header class="xp-L2-phead"><div><small class="xp-L2-overline">05 · The money</small><h3>Appropriations <small>${d.B ? "FY" + d.B.fy : "no request"}</small></h3></div><span class="xp-L2-meta">federal and state consequences</span></header>${budget}</section>
+                <section class="xp-L2-panel" id="xp-L2-orders"><header class="xp-L2-phead"><div><small class="xp-L2-overline">06 · The pen</small><h3>Executive orders</h3></div><span class="xp-L2-meta">${d.orders.length} in force</span></header>${l2Orders(d)}</section>
+                <section class="xp-L2-panel" id="xp-L2-program"><header class="xp-L2-phead"><div><small class="xp-L2-overline">07 · The chamber</small><h3>Your legislative program</h3></div><span class="xp-L2-meta">requests and signatures</span></header>${dark(progH(l))}</section>
+                ${d.probes.length ? `<section class="xp-L2-panel" id="xp-L2-oversight"><header class="xp-L2-phead"><div><small class="xp-L2-overline">08 · Oversight</small><h3>Under investigation</h3></div></header>${dark(probesH())}</section>` : ""}
+                ${em}
+              </div>
+            </main>
+            <aside class="xp-L2-rail" aria-label="Standing context">
+              <nav class="xp-L2-jumpwrap" aria-label="Decisions on the desk"><h3 class="xp-L2-rubric">The queue <small>${ordered.length}</small></h3>${jumps}</nav>
+              <nav class="xp-L2-desknav" aria-label="Desks on this page"><h3 class="xp-L2-rubric">The desks</h3>
+                <ol class="xp-L2-jumps xp-L2-desklinks">
+                  <li><a href="#xp-L2-signature" class="xp-L2-jump"><span>02</span><b>Bills for signature</b><small>${d.bills.length}</small></a></li>
+                  <li><a href="#xp-L2-cabinet" class="xp-L2-jump"><span>03</span><b>The cabinet</b><small>${d.A.length - d.acting}/${d.A.length}</small></a></li>
+                  <li><a href="#xp-L2-budget" class="xp-L2-jump"><span>05</span><b>Appropriations</b><small>${d.mine && d.B ? (d.B.st === "done" ? "settled" : "open") : "—"}</small></a></li>
+                  <li><a href="#xp-L2-orders" class="xp-L2-jump"><span>06</span><b>Executive orders</b><small>${d.orders.length}</small></a></li>
+                </ol></nav>
+              <section class="xp-L2-record"><h3 class="xp-L2-rubric">On the record</h3><dl>${facts}</dl></section>
+              <section class="xp-L2-links"><h3 class="xp-L2-rubric">Elsewhere</h3>
+                <button type="button" class="xp-L2-small" onclick="tab='Courts';render()">The courts</button>
+                <button type="button" class="xp-L2-small" onclick="tab='Legislature';render()">The legislature</button></section>
+              <p class="xp-L2-foot"><span>${G.cap} of ${slotMax()} schedule slots remain</span><span>Government performance ${Math.round(d.perf)} · ${perfWord(d.perf)}</span></p>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </div>`;
+  };
+
+  // =====================================================================================
+  // LO — the observer's dossier
+  // Out of office the Executive tab is a read-only briefing on somebody else's administration. It must not
+  // look like the player's desk (no memoranda, no parchment, no pen), and it must contain no executive action:
+  // what it offers is the work a legislator can actually do about that administration.
+  // =====================================================================================
+  X.LO = function () {
+    const l = "S", A = ags(l), c = chief(l), acting = A.filter(a => !headOf(a)).length;
+    const orders = G.ex.ord.filter(o => o.l === l && o.st === "active");
+    const cases = G.ct.cs.filter(x => x.lv === l && x.st !== "closed");
+    const perf = A.reduce((s, a) => s + a.perf, 0) / Math.max(A.length, 1);
+    const noms = G.ex.nom.filter(n => n.l === l && n.st === "pick");
+    const seats = A.map(a => {
+      const h = headOf(a), job = AGT[l][a.id];
+      return `<li class="xp-LO-seat">${h ? `<button type="button" class="xp-LO-face" onclick="openPro(${h.id})" aria-label="Open the profile of ${esc(h.nm)}, ${esc(job)}">${portrait(h, 54)}</button>` : `<span class="xp-LO-vac" aria-hidden="true">${esc(l2Code(a))}</span>`}
+        <b>${esc(l2Dept(l, a))}</b><small>${h ? esc(h.nm) : "Acting head only"}</small><span class="xp-LO-perf ${perfClass(a.perf)}">${Math.round(a.perf)}</span></li>`;
+    }).join("");
+    const orderRows = orders.length ? orders.map(o => `<li><b>${esc(o.nm)}</b><small>${esc(qlab(o.q))} · authority ${Math.round(o.au * 100)}%</small></li>`).join("")
+      : `<li class="xp-LO-none">No order of this administration is in force.</li>`;
+    return `<div class="xp xp-LO">
+      <article class="xp-LO-folio" aria-label="The state administration, observed">
+        <header class="xp-LO-head">
+          <div class="xp-LO-ident">${c && c.id ? `<span class="xp-LO-portrait">${portrait(c, 92)}</span>` : ""}
+            <div><small class="xp-LO-kicker">THE EXECUTIVE BRANCH · ${esc(sn(G.home))} · ${esc(qlab(G.n.q))}</small>
+              <h2>${esc(chN(l))} ${esc(c ? c.nm : "the state")}</h2>
+              <p>${esc(c && c.p ? (c.p === "D" ? "Democratic" : "Republican") : "")} administration · ${A.length - acting} of ${A.length} departments confirmed</p></div></div>
+          <p class="xp-LO-standing">You are not in the executive branch. This page reports what the administration is doing; the decisions on it belong to the ${esc(chN(l).toLowerCase())}.</p>
+        </header>
+        <dl class="xp-LO-figures">
+          <div><dt>Confirmed</dt><dd>${A.length - acting}<span>/${A.length}</span></dd></div>
+          <div><dt>Performance</dt><dd>${Math.round(perf)}</dd></div>
+          <div><dt>Orders</dt><dd>${orders.length}</dd></div>
+          <div><dt>In court</dt><dd>${cases.length}</dd></div>
+          <div><dt>Nominations</dt><dd>${noms.length}</dd></div>
+        </dl>
+        <section class="xp-LO-block"><h3>The cabinet</h3><ul class="xp-LO-seats">${seats}</ul></section>
+        <div class="xp-LO-cols">
+          <section class="xp-LO-block"><h3>Orders in force</h3><ul class="xp-LO-list">${orderRows}</ul></section>
+          <section class="xp-LO-block"><h3>What the legislature can do</h3>
+            <p class="xp-LO-note">Confirm or reject the nominees, pass or refuse the budget, and investigate the departments. A governor can veto a bill; two thirds of each chamber can override.</p>
+            <div class="xp-LO-actions"><button type="button" onclick="tab='Legislature';render()">The legislature</button><button type="button" class="s" onclick="tab='Courts';render()">The courts</button></div></section>
+        </div>
+        <footer class="xp-LO-foot"><span>Prepared for a member of the ${esc(CHN[pch()] || "legislature")}</span><span>${esc(dt())}</span></footer>
+      </article>
+    </div>`;
+  };
+
   window.EXPROTO = {
     render(dir) {
       const view = document.querySelector("main.view");
@@ -765,11 +974,21 @@
       view.innerHTML = X[dir]();
       view.setAttribute("data-xproto", dir);
       document.body.setAttribute("data-exp", dir);
+      this.dir = dir;
       return true;
+    },
+    // The markup without a page, so a contract can inspect a direction in Node as well as in a browser.
+    renderString(dir) {
+      return X[dir] ? X[dir]() : null;
     },
     select(dir, id) {
       window.XPSEL = Object.assign({}, window.XPSEL, { [dir]: id });
       return this.render(dir);
+    },
+    // A control that changes only how the prototype is drawn (a select) must not re-render the game page.
+    pick(key, value) {
+      window.XPSEL = Object.assign({}, window.XPSEL, { [key]: value });
+      return this.dir ? this.render(this.dir) : false;
     },
     dirs: Object.keys(X),
   };
