@@ -251,3 +251,29 @@ instead of asserted. The dossier ribbon, the Press poll line, the Elections reco
 panel now read: "Name recognition: 9.0% of voters in Maple Heights (+4 points since Q3 2027). No job
 approval is measured while out of office." The ribbon's tooltip adds "Measured among voters in Maple
 Heights". No figure is averaged across races, and no change is shown without two comparable records.
+
+## 13. Paraphrase recall: what the independent evaluation measured, and what changed
+
+The audit's first rules were literal phrases. Claude 2's independent evaluation (#110,
+`qa-review/design-intelligence-eval`) wrote eleven defect paraphrases and ten legitimate counterparts
+*after reading those rules* and measured the result: **3 of 11 caught, 0 false positives**. The rules
+were doing what they were written to do; they were not reading the claim.
+
+The rules are now concept readings over word families that must co-occur in one sentence:
+
+| Claim | How it is read now | The wording that used to escape |
+|---|---|---|
+| career comeback | existing phrases, plus motion back + the institution, or a remembered tenure (prior + tenure + institution), always second person, excluding navigation instructions | "get back to the statehouse", "your previous time in the legislature" |
+| present office claim while out of office | a player-framed present-tense service verb, or "your district's member / your constituents", suppressed when the sentence is negated | "you currently serve on the Finance Committee", "as your district's member" |
+| no-office claim while sitting | the negated forms a template writes | "you are not holding any office" |
+| unscoped measure | `percent` and `per cent` count as units; a qualified figure still passes | "stands at 38 percent" |
+| failed format | the unit travels with the value | "$NaNk", "fell to null%" |
+
+Verified: **10/10** of the valid held-out paraphrases and **0/10** false positives, with all 15
+pre-existing content assertions unchanged. The eleventh case ("No data.") was invalidated by the
+evaluation's own fixture padding — three paragraphs were added to every screen so the rules could be
+isolated — and is recorded as invalid rather than counted either way.
+
+The set is kept in `tests/content-paraphrase-cases.js` and asserted by
+`tests/content-paraphrase.test.js` with fixed thresholds. It came from outside this lane, which is the
+only way a rules author's blind spot gets measured; it is now regression data, not a pilot.

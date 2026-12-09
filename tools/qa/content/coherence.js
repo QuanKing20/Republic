@@ -27,12 +27,75 @@ const RX = {
   inOffice: /\byou hold (?:a|an|the) (?:seat|office)\b|\byou represent\b|\byour constituents (?:are|write|expect|want|care)\b|\byour term (?:begins|ends|expires)\b|\bin office for \d|\bawaiting your signature\b/i,
   // claims that only someone without an office can make
   noOffice: /\byou hold no office\b|\byou are a private citizen\b|\bnever held office\b|\bnobody knows your name\b|\byou have never held\b/i,
-  placeholder: /\bundefined\b|\bNaN\b|\[object Object\]|\bInfinity\b/,
-  pct: /\d+(?:\.\d+)?\s?%/,
+  // A failed format reaches the player with its unit still attached ("$NaNk", "null%"), so the
+  // boundary has to allow one: a word-boundary regex alone read "$NaNk" as a word ending in "k".
+  placeholder: /\bundefined\b|\bNaN\b|\[object Object\]|\bInfinity\b|\bnull\s*(?:%|percent\b|\$)|[$\u20ac\u00a3]\s*(?:NaN|undefined|Infinity)|(?:NaN|undefined)(?=\s*[kKmMbB%])|\bnull\b(?=\s*[kKmM%])/i,
+  pct: /\d+(?:\.\d+)?\s?(?:%|percent\b|per cent\b)/i,
   measure: /\bname recognition\b|\brecognition\b|\bfavou?rabilit|\bjob approval\b|\bapproval rating\b/i,
   // a universe for the number: who was measured, or the published poll's own apparatus
   scope: /\b(?:of|among)\b[^.]{0,60}\b(?:voters|adults|electorate|district|state|nation|country|county|city|respondents|sample|residents)\b|\b(?:district|state|nation|national|country|county|city|electorate)\b[^.]{0,40}\b(?:voters|adults|sample|poll)\b|\bn\s*=\s*\d+|\bmargin\b|\u00b1|\bpoll(?:ster|ed)?\b/i,
 };
+
+// --- Concept grammar -------------------------------------------------------------------------------
+// The first version of these rules was a list of literal phrases, and an independent evaluation (PR
+// #110, Claude 2) measured what that costs: on eleven paraphrases the author of the phrases had never
+// seen, three were caught. "get back to the statehouse" and "previous time in the legislature" say the
+// same thing as "comeback" and "rebuilding"; a phrase list cannot know that, and it must not be
+// presented as a semantic review.
+//
+// So a concept here is a claim assembled from word families that have to co-occur in one sentence,
+// about the player, in the right state. Each family is deliberately small and every finding names the
+// spans it matched, so a reader can audit the reading instead of trusting it.
+const FAM = {
+  // motion back toward an office
+  back: /\bcomebacks?\b|\b(?:come|comes|coming|get|gets|getting|go|goes|going|move|moves|moving|win|wins|winning)\s+back\b|\b\w+\s+back\b(?!\s*(?:ground|room|story|section|button|control|page|panel|to (?:the )?(?:menu|top|map|list|table)))/i,
+  // a tenure that already happened
+  prior: /\b(?:previous|prior|former|earlier|old|last|past)\b/i,
+  tenure: /\b(?:time|term|tenure|service|stint|record|years|spell)\b/i,
+  // the institution a career happens in
+  career: /\b(?:office|seat|statehouse|legislature|congress|capitol|public life|politics|district|senate|assembly|house|city hall|mayor(?:'s|al)? office)\b/i,
+  // second person: every claim this audit reads is addressed to the player
+  you: /\b(?:you|your|yours|yourself)\b/i,
+  // an instruction to navigate, not a claim about a career
+  navigate: /\b(?:can|could|may|might|should|must|need to|have to|will need|to)\s+(?:also\s+)?(?:return|re-?enter|go back|get back|come back)\b/i,
+};
+
+/** The sentence says the player is coming back to an office they have already held. */
+function careerBack(t) {
+  const s = String(t || "");
+  if (/\bcomebacks?\b|\brebuild(?:ing|s)?\b|\byour successor\b|\bback in office\b|\bsince you left office\b|\byour last term\b/i.test(s)) return true;
+  if (/\breturn(?:ed|ing|s)? to (?:public life|office|politics|the (?:statehouse|capitol|legislature))\b/i.test(s)) return true;
+  if (!FAM.you.test(s)) return false;
+  // "Time to get back to the statehouse": motion back plus the institution it returns to
+  if (FAM.back.test(s) && FAM.career.test(s) && !FAM.navigate.test(s)) return true;
+  // "Voters remember your previous time in the legislature": a remembered tenure
+  if (FAM.prior.test(s) && FAM.tenure.test(s) && FAM.career.test(s)) return true;
+  return false;
+}
+
+// A present-tense claim that only a sitting official makes, framed on the player rather than merely
+// mentioning an office: "your district office can answer questions" is a service, not a claim.
+const SELF_OFFICE = [
+  /\byou\s+(?:also\s+|now\s+|currently\s+|already\s+|still\s+)?(?:serve|serves|sit|represent|answer|hold|chair|lead|sponsor|vote|preside)\b/i,
+  /\byour\s+(?:district'?s?\s+|state'?s?\s+)?(?:member|representative|senator|delegate|seat|constituents?)\b/i,
+  /\b(?:as|in)\s+your\s+(?:role|capacity)\b/i,
+];
+/** The same sentence is negated: "you hold no office" is the opposite claim and belongs to the other rule. */
+function negated(t) {
+  return /\b(?:hold|holds|holding)\s+(?:no|any)\b|\bno office\b|\bnot\b[^.;]{0,24}\b(?:office|seat)\b|\bnever\s+(?:held|serve|served|hold)\b/i.test(String(t || ""));
+}
+function officeClaim(t) {
+  const s = String(t || "");
+  if (RX.inOffice.test(s)) return true;
+  if (negated(s)) return false;
+  return SELF_OFFICE.some(rx => rx.test(s));
+}
+/** The player is told they hold nothing, in any of the ways a template says it. */
+function noOfficeClaim(t) {
+  const s = String(t || "");
+  if (RX.noOffice.test(s)) return true;
+  return /\bno longer\s+(?:hold|holding|in office)\b|\b(?:not|never)\s+(?:currently\s+)?(?:hold(?:ing)?|hav(?:e|ing))\s+(?:any\s+)?(?:office|seat)\b|\bhold(?:s|ing)?\s+no\s+(?:office|seat)\b|\bout of office entirely\b/i.test(s);
+}
 
 // A label is short and does not end a sentence: a chip, a story title, a caption. A sentence that
 // says "no job approval is measured while out of office" is a true statement about the player's
@@ -47,7 +110,7 @@ const RULES = [
     watches: "special-case never held office",
     why: "A player who has never held office cannot be coming back, rebuilding an official career, or have a successor. The owner reported this exact mislabeling (PT-005).",
     expect: "copy for a first-time candidate describes building a base, not returning to one",
-    hit: t => !isLabel(t) && RX.comeback.test(t),
+    hit: t => !isLabel(t) && careerBack(t),
     allowed: c => c.former,
     allowedNote: "a former official may read comeback language; the same text is legitimate there",
   },
@@ -69,7 +132,7 @@ const RULES = [
     watches: "out of office",
     why: "While the player holds no office the screen must not claim they do: present-tense office language is false and contradicts the header and the state.",
     expect: "an out-of-office screen describes the work of getting back, not a seat the player does not hold",
-    hit: t => RX.inOffice.test(t),
+    hit: t => officeClaim(t),
     // a newspaper article on the press panel quotes what was written at the time; the audit reads
     // claims, not archives, and records the abstention instead of dropping the block
     skip: b => !!b.quote,
@@ -83,7 +146,7 @@ const RULES = [
     watches: "in office",
     why: "A sitting official must never be told they hold no office or that nobody knows their name; that is the citizen screen leaking into a career.",
     expect: "an officeholder's screen speaks about the office they hold",
-    hit: t => RX.noOffice.test(t),
+    hit: t => noOfficeClaim(t),
     allowed: c => c.out,
     allowedNote: "the same sentence is correct for a private citizen",
   },
@@ -265,4 +328,4 @@ function inlineHygiene(items, sc) {
   }
   return out;
 }
-module.exports = { RULES, EMPTY_RULE, careerOf, checkScreen, findingKey, screenMetrics, duplicateSentences, repeatAcrossRecords, stateContainment, inlineHygiene, LEFTOVER, rank, norm, clip, isLabel, MIN_SCREEN, MIN_DUP };
+module.exports = { RULES, EMPTY_RULE, careerOf, checkScreen, findingKey, screenMetrics, duplicateSentences, repeatAcrossRecords, stateContainment, inlineHygiene, LEFTOVER, rank, norm, clip, isLabel, MIN_SCREEN, MIN_DUP, careerBack, officeClaim, noOfficeClaim, RX };

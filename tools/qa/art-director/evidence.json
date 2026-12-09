@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "policy": [
+    "A verdict is training data only when its provenance says so. Allowed sources: owner (the repository owner or an owner-authored review), curated (evidence already recorded in the repository, such as an approved reference set), ai (a model's opinion).",
+    "AI labels are stored, counted and excluded from training. No AI-generated label is ever reported as a human judgement.",
+    "Every pair names both images by sha256 and keeps the repository-relative path so the feature can be recomputed; a missing file is an error, never a silent skip.",
+    "This file starts empty on purpose. Inventing a preference would corrupt every later measurement, so the Art Director reports 'no evidence' until the owner records verdicts with tools/qa/art-director/review.js --add."
+  ],
+  "pairs": []
+}
