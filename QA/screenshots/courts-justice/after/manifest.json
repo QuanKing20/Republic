@@ -1,12 +1,12 @@
 {
   "label": "after",
   "revision": {
-    "sha": "5b03f4733f643fef7a95bda6dc69fd592f9c878c",
+    "sha": "d76f196ed43db3f909c3c30774599cc68ce93002",
     "branch": "freebuff/round3-courts-justice",
-    "dirty": true,
+    "dirty": false,
     "root": "."
   },
-  "captured": "2026-12-09T10:19:56.596Z",
+  "captured": "2026-12-09T10:21:00.548Z",
   "command": "node tools/qa/courts-justice/publish.js --label=after",
   "widths": [
     1440,
