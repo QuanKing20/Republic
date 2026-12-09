@@ -90,7 +90,9 @@ const git = c => { try { return execSync(c, { cwd: ROOT, encoding: "utf8" }).tri
     const dims = page.viewportSize();
     await page.screenshot({ path: file, fullPage: !!full });
     const m = await measure();
-    return { file, w: dims.width, h: dims.height, bytes: fs.statSync(file).size, sha: md(file), ...m };
+    // Store the path inside the repository, never the machine's absolute path: this manifest is published
+    // and must resolve on any checkout.
+    return { file: path.relative(ROOT, file).replace(/\\/g, "/"), w: dims.width, h: dims.height, bytes: fs.statSync(file).size, sha: md(file), ...m };
   };
 
   const results = [];

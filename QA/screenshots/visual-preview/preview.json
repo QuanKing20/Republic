@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-09T17:10:45.089Z",
+  "generated": "2026-12-09T17:18:40.924Z",
   "source": {
-    "revision": "eaf235c153687876815419e8d2143fb2ee488e9c",
-    "short": "eaf235c15368",
+    "revision": "6ebccd39f75043d3ca65fbb6ddb0b314810b864a",
+    "short": "6ebccd39f750",
     "dirty": false,
     "file": "QA/screenshots/visual-preview",
     "before": "71a9640f"
@@ -26,11 +26,11 @@
       "shots": [
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-1440.png",
+          "file": "QA/screenshots/visual-preview/shots/executive-1440.png",
           "w": 1440,
           "h": 900,
-          "bytes": 350590,
-          "sha": "4d9985ee1755372531bb7880e92b29cdbe388467045ef33ccbd77aa7ddb7f747",
+          "bytes": 350030,
+          "sha": "68c83798f91a8e58d0bebda0b38c30bdc9061d25711014a42cdc38e3560e0ed5",
           "depth": 4272,
           "fold": 829,
           "controls": 9,
@@ -48,7 +48,7 @@
         },
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-1920.png",
+          "file": "QA/screenshots/visual-preview/shots/executive-1920.png",
           "w": 1920,
           "h": 1080,
           "bytes": 484600,
@@ -70,7 +70,7 @@
         },
         {
           "kind": "full",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-full.png",
+          "file": "QA/screenshots/visual-preview/shots/executive-full.png",
           "w": 1440,
           "h": 4312,
           "bytes": 716090,
@@ -103,11 +103,11 @@
       "shots": [
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-1440.png",
+          "file": "QA/screenshots/visual-preview/shots/nation-1440.png",
           "w": 1440,
           "h": 900,
-          "bytes": 354538,
-          "sha": "437b7b0928a8caaef061c5db5ac87603d421ed3e66c69dc0cff31f969acb3818",
+          "bytes": 355160,
+          "sha": "9667169d75c1fd6fbb2fb66993b5d3064296e97510f4a68f0251730e0f740aeb",
           "depth": 1900,
           "fold": 829,
           "controls": 6,
@@ -123,11 +123,11 @@
         },
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-1920.png",
+          "file": "QA/screenshots/visual-preview/shots/nation-1920.png",
           "w": 1920,
           "h": 1080,
-          "bytes": 459038,
-          "sha": "8f135fbf275565daeed51a7a76a7a5e53a74c40df5475be502f4e275ac75d168",
+          "bytes": 461299,
+          "sha": "70e8bbb5e3bfecfb5b1cee35caa23f145d88b2332913f51c557980a75e2022f1",
           "depth": 1951,
           "fold": 1009,
           "controls": 6,
@@ -144,7 +144,7 @@
         },
         {
           "kind": "full",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-full.png",
+          "file": "QA/screenshots/visual-preview/shots/nation-full.png",
           "w": 1440,
           "h": 1940,
           "bytes": 413917,
@@ -177,7 +177,7 @@
       "shots": [
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\economy-1440.png",
+          "file": "QA/screenshots/visual-preview/shots/economy-1440.png",
           "w": 1440,
           "h": 900,
           "bytes": 407191,
@@ -196,7 +196,7 @@
         },
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\economy-1920.png",
+          "file": "QA/screenshots/visual-preview/shots/economy-1920.png",
           "w": 1920,
           "h": 1080,
           "bytes": 498333,
@@ -216,7 +216,7 @@
         },
         {
           "kind": "full",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\economy-full.png",
+          "file": "QA/screenshots/visual-preview/shots/economy-full.png",
           "w": 1440,
           "h": 2193,
           "bytes": 538384,
@@ -249,7 +249,7 @@
       "shots": [
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\energy-1440.png",
+          "file": "QA/screenshots/visual-preview/shots/energy-1440.png",
           "w": 1440,
           "h": 900,
           "bytes": 397497,
@@ -270,7 +270,7 @@
         },
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\energy-1920.png",
+          "file": "QA/screenshots/visual-preview/shots/energy-1920.png",
           "w": 1920,
           "h": 1080,
           "bytes": 491514,
@@ -292,7 +292,7 @@
         },
         {
           "kind": "full",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\energy-full.png",
+          "file": "QA/screenshots/visual-preview/shots/energy-full.png",
           "w": 1440,
           "h": 2270,
           "bytes": 584109,
@@ -325,7 +325,7 @@
       "shots": [
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\press-1440.png",
+          "file": "QA/screenshots/visual-preview/shots/press-1440.png",
           "w": 1440,
           "h": 900,
           "bytes": 479740,
@@ -347,7 +347,7 @@
         },
         {
           "kind": "viewport",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\press-1920.png",
+          "file": "QA/screenshots/visual-preview/shots/press-1920.png",
           "w": 1920,
           "h": 1080,
           "bytes": 598062,
@@ -369,7 +369,7 @@
         },
         {
           "kind": "full",
-          "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\press-full.png",
+          "file": "QA/screenshots/visual-preview/shots/press-full.png",
           "w": 1440,
           "h": 1805,
           "bytes": 707105,
@@ -399,11 +399,11 @@
       "slug": "nation-texas",
       "title": "The atlas, showing a state and a measure the trend does not carry",
       "note": "Texas selected with Financial hardship on the map. The line under the keys states that the trend keeps the last home measure rather than pretending the two controls agree.",
-      "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\nation-texas-1440.png",
+      "file": "QA/screenshots/visual-preview/shots/nation-texas-1440.png",
       "w": 1440,
       "h": 900,
-      "bytes": 361318,
-      "sha": "99f9429670271ae8bdd0fcc167f7841edb0846c749d1c234c2e64a0e5f6955c2",
+      "bytes": 363418,
+      "sha": "d8c8ebe5f0e76e5e4028fff94c9484e9c04c823d8618a307cee208cfc8135c83",
       "depth": 1900,
       "fold": 829,
       "controls": 6,
@@ -422,11 +422,11 @@
       "slug": "executive-governor",
       "title": "The governor's desk",
       "note": "A separate fresh career in the governor's office, rendered from its own state rather than by relabelling the presidency. The same desk components carry a state administration.",
-      "file": "D:\\Documents\\Republic\\Freebuff-PoliticalIntelligence\\QA\\screenshots\\visual-preview\\shots\\executive-governor-1440.png",
+      "file": "QA/screenshots/visual-preview/shots/executive-governor-1440.png",
       "w": 1440,
       "h": 900,
-      "bytes": 358574,
-      "sha": "92c82e3b57749c971138a730bc636be9879cc3445b93d5ee49ae559a1441b430",
+      "bytes": 358774,
+      "sha": "f2605fd1577c6b8ac59302c22d5edef5f2b5a23e782ed278c995380a90ab3d7a",
       "depth": 3570,
       "fold": 829,
       "controls": 9,
