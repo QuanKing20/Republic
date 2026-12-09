@@ -738,3 +738,33 @@ calls `npm.cmd` and the `.cmd` wrapper passes `-ExecutionPolicy Bypass` for this
 assets (32–37 s) with 0 duplicates. The two encoders agree on four outliers (`cast251e`, `cast105a`, `cast220a`,
 `power-grid`), which is the strongest evidence available that those five-ish files are visually atypical rather than an
 artifact of one encoder. Reports: `qa-report/art-director/catalog-neural{,-dinov3}/report.json`.
+
+## Executive: three structural directions and a first comparison pack (Freebuff, 2026-12-09)
+
+The owner's first studio session found the candidates too similar, and that was right: font, density and accent overlays
+change a screen's finish, not its information architecture. The Executive workspace now has three *functional* directions,
+each a working screen rendered from the same presidency (OH/D/21, six quarters) with the same approved portraits:
+
+| Direction | First thing on the screen | Structure | Where the machinery lives |
+|---|---|---|---|
+| A Situation board | the decision that is due | 7 measured column positions, 26 blocks | cabinet grid, then program, budget desk, order desk; a rail of authority, money, litigation |
+| B Briefing book | "State of the administration" | one measure, 11 blocks, 1 column | numbered sections I–V, memos with a recommendation, roster table, annex |
+| C Operations console | six gauges | 2 columns, 6 panels | occupancy rings, decision queue, directive queue, budget waterfall |
+
+**Distinctness is measured, not asserted.** The pack builder repeats the shipped screen to establish a capture noise
+floor (0.00% on a still page), then measures each candidate: A 57.96%, B 66.37%, C 62.24% of pixels differ from the shipped
+screen, and 60.8–64.8% between directions. Structure differs too: 540/2/1 nodes/blocks/columns shipped versus 310/26/7,
+283/11/1 and 269/6/2. The rule that decides this lives in `tools/qa/art-director/pack-rules.js` with six tests: a no-op, a
+near-noise change, or a restyle that keeps the same parts in the same order in the same column count is rejected before
+the owner is asked. `tests/executive-prototypes.test.js` fails if that rule stops rejecting the last round's kind of
+candidate.
+
+**Accessibility and function.** Every direction: all controls have accessible names, every image has alt text, no
+undefined handler, no text below WCAG AA contrast, 24–29 focusable controls. Each direction's own budget control was
+clicked in a real page and moved the real model (`G.ex.bud.req.edu` 0 → 1 → 2 → 3 across A, B, C), so the candidates are
+screens rather than pictures. The pack page itself: 6 comparisons, no variant label or direction in the text, 0 missing or
+altered copies, 0 external network requests, 0 page errors.
+
+Run it: `scripts/windows/art-director.cmd -Action prototypes` (the launcher runs both checks and refuses to hand over a
+pack that fails them). Pack: `qa-report/art-director/pack-executive/index.html`. Nothing in `src/` changed; the shipped
+Executive screen, saves and artwork are untouched.

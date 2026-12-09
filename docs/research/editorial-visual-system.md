@@ -16,3 +16,29 @@ What this pass changed was hierarchy, not decoration. The rules below were taken
 - **Paintings are evidence, not decoration.** Bench portraits are requested eagerly so the first frame is not nine empty frames; the screenshot harness now waits for image decode before capturing, so a mid-decode frame is never recorded as an art defect.
 
 Status: implemented and captured at 1440/1920/2560 (0 defects, 0 page errors). Not verified by the owner; the candidate directions in `tools/qa/art-director/variants/` are proposals awaiting verdicts.
+
+## Executive workspace: three structural directions (2026-12-09)
+
+The owner's verdict on the first studio pack was that the six candidates were "far too similar", which is the correct
+verdict for stylesheets: typography, density and accent tokens keep the same information architecture, so they ask only
+whether the screen should be tighter or warmer. The Executive workspace was rebuilt as three *functional* directions
+instead, each a working screen from the same state and the same approved paintings (`tools/qa/art-director/prototypes/`).
+
+- **A — Situation board.** Triage first: what needs a decision, then the cabinet as a working grid of agencies with
+  performance, staffing, morale and money, then the program, the budget desk and the order desk; a narrow rail carries
+  legal authority, money, litigation and the legislature. Reference: Victoria 3's outliner and alert-first screens, which
+  put what requires the player's attention ahead of the institution's own statistics
+  ([Victoria 3 UX improvements](https://www.paradoxinteractive.com/games/victoria-3/news/dev-diary-74-ux-improvements)).
+- **B — Briefing book.** A document in reading order: a cover with the day's counts, then numbered sections I–V
+  (decisions, the cabinet as a roster, directives, a budget annex, litigation), on paper with serif headings and a single
+  measure. Reference: the presidential daily brief as a genre (short numbered items, a recommendation per item) and
+  Suzerain's memo-like decision presentation, which the benchmarks note as its strongest quality
+  ([Suzerain reviews](https://opencritic.com/game/10629/suzerain)).
+- **C — Operations console.** Instruments rather than prose: a band of six gauges, cabinet occupancy rings, a decision
+  queue, a directive queue on an in-force/in-court axis, and a budget waterfall. Reference: control-room dashboards, where
+  the reading task is "where is the machine under strain" rather than "what is the state of the administration".
+
+Deliberate simplifications and limits, to verify before shipping a winner: A's rail duplicates four counts that the head
+also states; B prints operational controls in a document, which is unusual but keeps the screen actionable; C's rings
+encode performance only, not independence or morale. All three are prototypes: only measurements and screenshots are
+published, and the owner's verdict decides which one is integrated into `src/govui.js`.
