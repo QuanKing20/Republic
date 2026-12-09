@@ -42,6 +42,7 @@ const SETUP = `
 
 const VIEWS = [
   { key: "courts", tab: "Courts", title: "Courts, the federal bench", alt: "The Courts screen: the bench strip, the live decisions, nine seats with one vacancy, the docket and the precedent register." },
+  { key: "courts-state", tab: "Courts", title: "Courts, the state bench", alt: "The state supreme court: its seven seats, the state docket, the state nominations and the precedent register.", apply: `CTV="S";CTC=null;render();` },
   { key: "courts-case", tab: "Courts", title: "Courts, a case opened", alt: "The same Courts screen with a pending case opened onto its provisions and its stage record.", apply: `CTC=(G.ct.cs.find(c=>c.lv==="F"&&c.st!=="closed")||{}).id;render();` },
   { key: "justice", tab: "Justice", title: "Justice, this state", alt: "The Justice screen: six measures with trends, the briefing, the crime and prison charts, the standing panel, the institutions and the policy levers." },
   { key: "justice-compare", tab: "Justice", title: "Justice, fifty states", alt: "The Justice comparison view: every state's crime, imprisonment and re-offending figures in one table.", apply: `JSUB="cmp";render();` }

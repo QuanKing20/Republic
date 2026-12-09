@@ -158,6 +158,23 @@ test("two lawsuits over the same measure are distinguishable on the desk", () =>
   }
 });
 
+test("each jurisdiction shows only its own decisions, on its own bench", () => {
+  // Reproduced on the state courts view: it listed a federal lawsuit decision, and that card counted "5 of 8 justices"
+  // against the seven-judge state bench above it. A decision belongs to the court that will hear it.
+  const g = stage(78);
+  g.run(`ctOpen({src:'law',lv:'F',t:'FEDACT',P:[{t:'approp',d:1}],refs:[],own:1});ctOpen({src:'law',lv:'S',t:'STATEACT',P:[{t:'approp',d:1}],refs:[],own:1});CTV='F';`);
+  const f = g.run("vCt()");
+  assert.ok(f.includes("FEDACT"), "the federal view carries its own suit");
+  assert.ok(!f.includes("STATEACT"), "the federal view does not carry the state suit");
+  g.run("CTV='S'");
+  const s = g.run("vCt()");
+  assert.ok(s.includes("STATEACT"), "the state view carries its own suit");
+  assert.ok(!s.includes("FEDACT"), "the state view carries no federal suit");
+  assert.equal(g.run("sitting('S').length"), 7, "the state bench is seven");
+  assert.ok(s.includes("of 7 judges"), "the state decision counts the state judges");
+  assert.ok(!/of 8 justices/.test(s), "no federal bench count on the state page");
+});
+
 test("a vacancy offers every nominee, with the chamber's real outlook", () => {
   const g = stage(65);
   const nom = js(g, "G.ex.nom.filter(n=>n.jud&&n.l==='F'&&n.st==='pick').map(n=>({id:n.id,c:n.cands.length,p:n.proj.map(x=>[x.y,x.n])}))");

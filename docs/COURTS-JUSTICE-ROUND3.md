@@ -48,6 +48,7 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - **A closed case did not say how it was decided, or pretended one judge was a vote.** A single district judge's
   decision printed "Closed: measure upheld by 0–1", which reads as a court voting against itself; the record now names
   the judge. A three-judge appeal still prints its real margin (`by 2–1`).
+- **Each bench showed the other court's decisions.** The state courts view listed a federal lawsuit decision, and that card counted "5 of 8 justices" above a seven-judge state bench. Decisions now belong to the court that will hear them, and a state decision says "judges".
 - **Two lawsuits over one act were indistinguishable.** Each decision card now carries its docket number and filing
   quarter, so the player can tell which suit is which and which was already answered.
 - **The bench panel and a justice's own card disagreed about "centrist".** The panel cut at ±.15, the card label at ±.2,
@@ -66,8 +67,8 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 
 ## Evidence on the branch head
 
-- `node --test tests/courts-justice-workspaces.test.js` — **17/17**, covering the atlas locator, the bench strip's
-  counts against the model, the stage funnel's sum, opening a case and reading its ruling (a single judge is named, a panel prints its vote), docket-numbered lawsuit decisions, the six measures and every sparkline point for point against its own recorded series, the filed conviction rate under a backlog, the standing ranks against a recomputed ranking, the comparison table, purity (no `rnd()`,
+- `node --test tests/courts-justice-workspaces.test.js` — **18/18**, covering the atlas locator, the bench strip's
+  counts against the model, the stage funnel's sum, opening a case and reading its ruling (a single judge is named, a panel prints its vote), docket-numbered lawsuit decisions, the jurisdiction of each decision against its bench, the six measures and every sparkline point for point against its own recorded series, the filed conviction rate under a backlog, the standing ranks against a recomputed ranking, the comparison table, purity (no `rnd()`,
   no state change), escaping, and every control's handler.
 - `npm test` — the full suite, on the exact head.
 - `node tools/qa/courts-justice/preview.js` — four captures at 1440×900 and 1920×1080, a fresh page and a freshly seeded
