@@ -9,6 +9,7 @@
 const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto");
 const { pathToFileURL } = require("node:url");
 const { features } = require("./features");
+const { freeze } = require("../visual/collect");
 const P = require("./preference");
 
 const ROOT = path.join(__dirname, "..", "..", "..");
@@ -24,29 +25,45 @@ function variantsOf(dir) {
 }
 
 async function render(state, out, variants) {
+  if (variants.some(v => ["base", "baseline-control"].includes(v.name))) throw new Error("Variant name is reserved for a baseline");
   const { chromium } = require("playwright");
-  const browser = await chromium.launch({ args: ["--allow-file-access-from-files"] });
+  // Scrollbar visibility can change between otherwise identical offline captures.
+  const browser = await chromium.launch({ args: ["--allow-file-access-from-files", "--hide-scrollbars"] });
   const shots = [];
-  for (const v of [{ name: "base", css: "" }, ...variants]) {
+  async function capture(v) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, offline: true });
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
+    await page.clock.setFixedTime(new Date("2027-01-01T12:00:00Z"));
     await page.goto(pathToFileURL(path.join(ROOT, "index.html")).href);
     await page.waitForFunction(() => typeof newGame === "function", null, { timeout: 20000 });
     await page.evaluate(st => {
-      newGame({ st: st.state || "OH", pt: st.pt || "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, bg: "teacher", pri: ["edu", "hlt"], start: st.start || "office" });
+      newGame({ st: st.state || "OH", pt: st.pt || "D", sd: 21, ix: -40, se: "comp", nm: "Dana Whitfield", age: 36, app: lkRand(21, 2), bg: "teacher", pri: ["edu", "hlt"], start: st.start || "office" });
       G.intro = 0; G.plat = ["edu", "hlt"]; G.inbox = [];
       for (let i = 0; i < (st.quarters || 4); i++) tick(1);
       G.en = null; tab = st.tab || "Office"; render();
     }, state);
-    if (v.css) await page.addStyleTag({ content: v.css });
-    await page.waitForTimeout(250);
+    if (v.css.replace(/\/\*[\s\S]*?\*\//g, "").trim()) await page.addStyleTag({ content: v.css });
+    await page.evaluate(freeze);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.allSettled([...document.images].map(img => img.decode()));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
     const file = path.join(out, v.name + ".png");
-    await page.screenshot({ path: file });
-    shots.push({ variant: v.name, file: path.relative(ROOT, file).split(path.sep).join("/"), errors });
+    await page.screenshot({ path: file, animations: "disabled", caret: "hide" });
+    if (errors.length) throw new Error("Render failed for " + v.name + ": " + errors.join("; "));
     await page.close();
+    return { variant: v.name, file: path.relative(ROOT, file).split(path.sep).join("/"), errors };
   }
-  await browser.close();
+  try {
+    for (const v of [{ name: "base", css: "" }, ...variants]) shots.push(await capture(v));
+    const control = await capture({ name: "baseline-control", css: "" });
+    const digest = row => sha(fs.readFileSync(path.resolve(ROOT, row.file)));
+    if (digest(shots[0]) !== digest(control)) throw new Error("Baseline did not reproduce pixel-for-pixel; comparison withheld.");
+  } finally {
+    await browser.close();
+  }
   return shots;
 }
 
