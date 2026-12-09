@@ -1,0 +1,613 @@
+{
+  "label": "after",
+  "revision": {
+    "sha": "5b03f4733f643fef7a95bda6dc69fd592f9c878c",
+    "branch": "freebuff/round3-courts-justice",
+    "dirty": true,
+    "root": "."
+  },
+  "captured": "2026-12-09T10:19:56.596Z",
+  "command": "node tools/qa/courts-justice/publish.js --label=after",
+  "widths": [
+    1440,
+    1920
+  ],
+  "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+  "shots": [
+    {
+      "view": "courts",
+      "title": "Courts, the federal bench",
+      "alt": "The Courts screen: the bench strip, the live decisions, nine seats with one vacancy, the docket and the precedent register.",
+      "width": 1440,
+      "height": 900,
+      "shot": "after/courts-1440.png",
+      "full": "after/courts-1440-full.png",
+      "shotHash": "9bc340386164f90c9134f9a27890778acf7f42fd7244268a742490eaaaa36c9f",
+      "fullHash": "f7ccc9d44d2d932409426a3d7f62f28c57d4fb238f1ea01226f174f57551c4f1",
+      "fullSize": {
+        "w": 1440,
+        "h": 3446
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 3286,
+        "controls": 26,
+        "cases": 4,
+        "stages": 4,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 26,
+        "focusable": 26,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "courts-case",
+      "title": "Courts, a case opened",
+      "alt": "The same Courts screen with a pending case opened onto its provisions and its stage record.",
+      "width": 1440,
+      "height": 900,
+      "shot": "after/courts-case-1440.png",
+      "full": "after/courts-case-1440-full.png",
+      "shotHash": "9bc340386164f90c9134f9a27890778acf7f42fd7244268a742490eaaaa36c9f",
+      "fullHash": "285d9b454e6ca1b057207aba7e47f780cb13fcdbc49e5898f313be46028fca8e",
+      "fullSize": {
+        "w": 1440,
+        "h": 3610
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 3450,
+        "controls": 26,
+        "cases": 4,
+        "stages": 4,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 26,
+        "focusable": 26,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice",
+      "title": "Justice, this state",
+      "alt": "The Justice screen: six measures with trends, the briefing, the crime and prison charts, the standing panel, the institutions and the policy levers.",
+      "width": 1440,
+      "height": 900,
+      "shot": "after/justice-1440.png",
+      "full": "after/justice-1440-full.png",
+      "shotHash": "06b20a3db1235e073820f4209574a7e0d7dd339f921da941b4160563807b80cd",
+      "fullHash": "d5eb736ea3a79e20cb4970a2389b37d090a1a72aa11e18c0a9f533e0f305e474",
+      "fullSize": {
+        "w": 1440,
+        "h": 2629
+      },
+      "facts": {
+        "heading": "Ohio · justice system",
+        "height": 2469,
+        "controls": 11,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 3,
+        "measures": 6
+      },
+      "measured": {
+        "controls": 11,
+        "focusable": 11,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice-compare",
+      "title": "Justice, fifty states",
+      "alt": "The Justice comparison view: every state's crime, imprisonment and re-offending figures in one table.",
+      "width": 1440,
+      "height": 900,
+      "shot": "after/justice-compare-1440.png",
+      "full": "after/justice-compare-1440-full.png",
+      "shotHash": "b02f0fae5ae89b462079657f8f000b2d0635a12373dd69e0c10cf4237a05fa4a",
+      "fullHash": "a27ab7d6ea50408caad69b2af88d740cc51a0a7bc60cd0e631bce6fc1ef61c2c",
+      "fullSize": {
+        "w": 1440,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "Ohio · state comparison",
+        "height": 1007,
+        "controls": 2,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 2,
+        "focusable": 2,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "courts",
+      "title": "Courts, the federal bench",
+      "alt": "The Courts screen: the bench strip, the live decisions, nine seats with one vacancy, the docket and the precedent register.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "after/courts-1920.png",
+      "full": "after/courts-1920-full.png",
+      "shotHash": "abd0b17923b3f9716820028d1401ea15a2f384e65ee14908e5d0763bd3345a13",
+      "fullHash": "706dbc672f98a47f2c7838f286c3df1ab74a662e44070d5db3a2a3fa0887287f",
+      "fullSize": {
+        "w": 1920,
+        "h": 3134
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 2974,
+        "controls": 26,
+        "cases": 4,
+        "stages": 4,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 26,
+        "focusable": 26,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "courts-case",
+      "title": "Courts, a case opened",
+      "alt": "The same Courts screen with a pending case opened onto its provisions and its stage record.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "after/courts-case-1920.png",
+      "full": "after/courts-case-1920-full.png",
+      "shotHash": "abd0b17923b3f9716820028d1401ea15a2f384e65ee14908e5d0763bd3345a13",
+      "fullHash": "d8741edb24875136546d7abd4cf263a7b5d6993b4e835e057c730b60017bf9e6",
+      "fullSize": {
+        "w": 1920,
+        "h": 3298
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 3138,
+        "controls": 26,
+        "cases": 4,
+        "stages": 4,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 26,
+        "focusable": 26,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice",
+      "title": "Justice, this state",
+      "alt": "The Justice screen: six measures with trends, the briefing, the crime and prison charts, the standing panel, the institutions and the policy levers.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "after/justice-1920.png",
+      "full": "after/justice-1920-full.png",
+      "shotHash": "71a318a71437f88be228ce5e39c81f00476db8c44c99ad3f75d0fc9fce0f6426",
+      "fullHash": "6cb3b060d86794711541c830989cee7298ac49a04d44c4282e51dc12158cbf97",
+      "fullSize": {
+        "w": 1920,
+        "h": 2491
+      },
+      "facts": {
+        "heading": "Ohio · justice system",
+        "height": 2331,
+        "controls": 11,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 3,
+        "measures": 6
+      },
+      "measured": {
+        "controls": 11,
+        "focusable": 11,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice-compare",
+      "title": "Justice, fifty states",
+      "alt": "The Justice comparison view: every state's crime, imprisonment and re-offending figures in one table.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "after/justice-compare-1920.png",
+      "full": "after/justice-compare-1920-full.png",
+      "shotHash": "f46e07f1d7a8954a6366855159074fe64e927b0540fba08f5f2b07242997ef46",
+      "fullHash": "38813a0a511fde64f22f732e3beb8cc6fd335a00f0e61f325379a6ed45f5e9c7",
+      "fullSize": {
+        "w": 1920,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "Ohio · state comparison",
+        "height": 1011,
+        "controls": 2,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 2,
+        "focusable": 2,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    }
+  ],
+  "interactions": [
+    {
+      "width": 1440,
+      "steps": [
+        {
+          "label": "the jurisdiction switch moves to the state courts",
+          "before": {
+            "CTV": "F",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "S"
+        },
+        {
+          "label": "a pending case opens onto its provisions",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no case control"
+        },
+        {
+          "label": "the docket funnel adds up to the open cases",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": {
+            "stages": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "total": 0,
+            "open": 0
+          }
+        },
+        {
+          "label": "a nomination is made through the game's own handler",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no nomination control"
+        },
+        {
+          "label": "Justice compares all fifty states",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "sub": "cmp",
+            "rows": 50,
+            "states": 50
+          }
+        },
+        {
+          "label": "a justice bill is drafted from a policy lever",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft",
+            "msg": ""
+          },
+          "result": {
+            "tab": "Draft",
+            "title": "Hire 2,750 police officers."
+          }
+        },
+        {
+          "label": "the standing panel marks this state once per measure",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "rows": 3,
+            "marks": 3
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "width": 1920,
+      "steps": [
+        {
+          "label": "the jurisdiction switch moves to the state courts",
+          "before": {
+            "CTV": "F",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "S"
+        },
+        {
+          "label": "a pending case opens onto its provisions",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no case control"
+        },
+        {
+          "label": "the docket funnel adds up to the open cases",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": {
+            "stages": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "total": 0,
+            "open": 0
+          }
+        },
+        {
+          "label": "a nomination is made through the game's own handler",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": "no nomination control"
+        },
+        {
+          "label": "Justice compares all fifty states",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "sub": "cmp",
+            "rows": 50,
+            "states": 50
+          }
+        },
+        {
+          "label": "a justice bill is drafted from a policy lever",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "cmp",
+            "tab": "Justice"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft",
+            "msg": ""
+          },
+          "result": {
+            "tab": "Draft",
+            "title": "Hire 2,750 police officers."
+          }
+        },
+        {
+          "label": "the standing panel marks this state once per measure",
+          "before": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Draft"
+          },
+          "after": {
+            "CTV": "S",
+            "CTC": null,
+            "JSUB": "st",
+            "tab": "Justice",
+            "msg": ""
+          },
+          "result": {
+            "rows": 3,
+            "marks": 3
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "problems": []
+}

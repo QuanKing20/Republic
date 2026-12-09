@@ -1,0 +1,324 @@
+{
+  "label": "before",
+  "revision": {
+    "sha": "76c15a6b",
+    "branch": "HEAD",
+    "dirty": false,
+    "root": ".review\\base"
+  },
+  "captured": "2026-12-09T10:20:07.606Z",
+  "command": "node tools/qa/courts-justice/publish.js --label=before --root=.review/base",
+  "widths": [
+    1440,
+    1920
+  ],
+  "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+  "shots": [
+    {
+      "view": "courts",
+      "title": "Courts, the federal bench",
+      "alt": "The Courts screen: the bench strip, the live decisions, nine seats with one vacancy, the docket and the precedent register.",
+      "width": 1440,
+      "height": 900,
+      "shot": "before/courts-1440.png",
+      "full": "before/courts-1440-full.png",
+      "shotHash": "407e464813ad868d4b5da3042b7c97cdc8439777acf144094eabe1f336d98486",
+      "fullHash": "b3727c38c4ad85b7e5ef14d619923337a89398267409b52a63e3d093ee2a8c98",
+      "fullSize": {
+        "w": 1440,
+        "h": 2993
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 2833,
+        "controls": 29,
+        "cases": 4,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 29,
+        "focusable": 29,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 12,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "courts-case",
+      "title": "Courts, a case opened",
+      "alt": "The same Courts screen with a pending case opened onto its provisions and its stage record.",
+      "width": 1440,
+      "height": 900,
+      "shot": "before/courts-case-1440.png",
+      "full": "before/courts-case-1440-full.png",
+      "shotHash": "407e464813ad868d4b5da3042b7c97cdc8439777acf144094eabe1f336d98486",
+      "fullHash": "a0c43b4bb6bed50538810da194af4dc57e2cd5ce202f9e50b3453f8bded65629",
+      "fullSize": {
+        "w": 1440,
+        "h": 2993
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 2833,
+        "controls": 29,
+        "cases": 4,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 29,
+        "focusable": 29,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 12,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice",
+      "title": "Justice, this state",
+      "alt": "The Justice screen: six measures with trends, the briefing, the crime and prison charts, the standing panel, the institutions and the policy levers.",
+      "width": 1440,
+      "height": 900,
+      "shot": "before/justice-1440.png",
+      "full": "before/justice-1440-full.png",
+      "shotHash": "3e7350d24e9941126cb90509a4d34faf9945627a63cf8e88865dca9f22b220fe",
+      "fullHash": "1997f90096f7320c9f82bdbc79705379b2baf74ed3148877b118fc6b4947f5d4",
+      "fullSize": {
+        "w": 1440,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "Ohio · justice system",
+        "height": 1977,
+        "controls": 11,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 6
+      },
+      "measured": {
+        "controls": 11,
+        "focusable": 11,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice-compare",
+      "title": "Justice, fifty states",
+      "alt": "The Justice comparison view: every state's crime, imprisonment and re-offending figures in one table.",
+      "width": 1440,
+      "height": 900,
+      "shot": "before/justice-compare-1440.png",
+      "full": "before/justice-compare-1440-full.png",
+      "shotHash": "20a0da517a78ec0f5884ee3198215489013faa8cc79cbef4980a1f71cd363257",
+      "fullHash": "5e5609878ce892886bc2275673103e06401f2c5cdc5ee255c0489f81e83ed609",
+      "fullSize": {
+        "w": 1440,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "Ohio · state comparison",
+        "height": 1007,
+        "controls": 2,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 2,
+        "focusable": 2,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "courts",
+      "title": "Courts, the federal bench",
+      "alt": "The Courts screen: the bench strip, the live decisions, nine seats with one vacancy, the docket and the precedent register.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "before/courts-1920.png",
+      "full": "before/courts-1920-full.png",
+      "shotHash": "9ba41c6b1198b70571fd1d8818810103321940f26ad4d6c8bc7f6e4bc71c8e73",
+      "fullHash": "51c32c1893509a516415703b4d1f6240695b4e13812fac33fa58383ca7196d9e",
+      "fullSize": {
+        "w": 1920,
+        "h": 2414
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 2254,
+        "controls": 29,
+        "cases": 4,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 29,
+        "focusable": 29,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 12,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "courts-case",
+      "title": "Courts, a case opened",
+      "alt": "The same Courts screen with a pending case opened onto its provisions and its stage record.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "before/courts-case-1920.png",
+      "full": "before/courts-case-1920-full.png",
+      "shotHash": "9ba41c6b1198b70571fd1d8818810103321940f26ad4d6c8bc7f6e4bc71c8e73",
+      "fullHash": "28cb263e77c262cbbe9f201b49505c444a1494555ccc9afd5f5c09966685e9a2",
+      "fullSize": {
+        "w": 1920,
+        "h": 2414
+      },
+      "facts": {
+        "heading": "U.S. Supreme Court",
+        "height": 2254,
+        "controls": 29,
+        "cases": 4,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 29,
+        "focusable": 29,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 12,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice",
+      "title": "Justice, this state",
+      "alt": "The Justice screen: six measures with trends, the briefing, the crime and prison charts, the standing panel, the institutions and the policy levers.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "before/justice-1920.png",
+      "full": "before/justice-1920-full.png",
+      "shotHash": "5c02bcd9290a82b41ca4dd0c51bf40a915ebe28d728b4617c75f7369d267a807",
+      "fullHash": "eea2edf481fff95d6701ac2b0edc68a42b7f8bdfaea085ebc2edb5dc78c4e871",
+      "fullSize": {
+        "w": 1920,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "Ohio · justice system",
+        "height": 1854,
+        "controls": 11,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 6
+      },
+      "measured": {
+        "controls": 11,
+        "focusable": 11,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    },
+    {
+      "view": "justice-compare",
+      "title": "Justice, fifty states",
+      "alt": "The Justice comparison view: every state's crime, imprisonment and re-offending figures in one table.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "before/justice-compare-1920.png",
+      "full": "before/justice-compare-1920-full.png",
+      "shotHash": "25ffd4459090535155a9f82b49eee140e423b14fa3dc581dd5733f6027dd0ed6",
+      "fullHash": "89a8cd5a010767583c7cf0d758f086db4621480a7cf8fa5efaa6589bb358c50d",
+      "fullSize": {
+        "w": 1920,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "Ohio · state comparison",
+        "height": 1011,
+        "controls": 2,
+        "cases": 0,
+        "stages": 0,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 2,
+        "focusable": 2,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 0,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "pageErrors": []
+    }
+  ],
+  "interactions": [],
+  "problems": []
+}

@@ -62,6 +62,20 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - Interactions verified in the browser: the jurisdiction switch, opening a case onto its provisions, the docket funnel,
   a nomination through `xNom`, the fifty-state comparison, drafting a justice bill, and the standing markers.
 
+## Published evidence
+
+`qa/screenshots/courts-justice/` is committed, not ignored, so a reviewer can open it through GitHub:
+
+- `index.html` — before/after pairs at 1440×900 and 1920×1080, full-scroll links, the functional evidence table and the
+  provenance block. Open it by double-clicking; every image is beside it.
+- `before/` — the base revision `76c15a6b`, captured from a worktree of that commit.
+- `after/` — the branch head, captured from the working tree.
+- `manifest.json` in each directory — the commit, branch, capture time, the state hash and the SHA-256 of every image.
+
+Both revisions were captured from the **same seeded state** (identical state hash), so a pair differs only by the
+revision. Reproduce with `node tools/qa/courts-justice/publish.js --label=after`, the same command with
+`--label=before --root=.review/base --sha=76c15a6b`, then `--index`.
+
 ## Retired
 
 `tools/qa/art-director/workspace-pack.js`, its verifier and the twelve prototype files are removed. The #63 review found
