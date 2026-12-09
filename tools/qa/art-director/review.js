@@ -68,12 +68,33 @@ function featureOf(file, cache = {}) {
  * stay on one side; an image that appears on both sides would flatter the head with memorised pixels.
  */
 function splitHoldout(pairs, every = 4) {
-  const ordered = pairs.slice().sort((x, y) => (x.screen || "") + x.a + x.b < (y.screen || "") + y.a + y.b ? -1 : 1);
-  const holdout = ordered.filter((_, i) => i % every === 0);
-  const trainSet = ordered.filter((_, i) => i % every !== 0);
-  const trainImages = new Set(trainSet.flatMap(p => [p.a, p.b]));
-  const leaked = holdout.filter(p => trainImages.has(p.a) || trainImages.has(p.b));
-  return { train: trainSet, holdout: holdout.filter(p => !leaked.includes(p)), dropped: leaked.length };
+  if (!Number.isInteger(every) || every < 2) throw new Error("holdout interval must be an integer >= 2");
+  // Hold out whole connected groups: a screen and any screens sharing an image
+  // are inseparable. Unknown screen provenance is deliberately grouped together.
+  const parent = pairs.map((_, i) => i);
+  function root(i) { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; }
+  const seen = new Map();
+  pairs.forEach((p, i) => {
+    for (const key of ["screen:" + String(p.screen || "unknown").trim().toLowerCase(), "image:" + p.a, "image:" + p.b]) {
+      if (seen.has(key)) parent[root(i)] = root(seen.get(key));
+      else seen.set(key, i);
+    }
+  });
+  const groups = new Map();
+  pairs.forEach((p,i) => { const k = root(i); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); });
+  const ordered = [...groups.values()].sort((a,b) => signature(a).localeCompare(signature(b)));
+  function signature(g) { return g.map(p => [p.screen || "", p.a, p.b].join("|")).sort().join(";"); }
+  const train = [], holdout = [];
+  ordered.forEach((g,i) => (ordered.length > 1 && i % every === 0 && i < ordered.length - 1 ? holdout : train).push(...g));
+  return { train, holdout, dropped: 0, groups: ordered.length };
+}
+
+function orderCheck(forward, reverse) {
+  // Both predictions are in the displayed-first candidate's coordinate system.
+  // Exact ties are not a preference, and reversal cannot manufacture certainty.
+  const back = 1 - reverse;
+  const sign = x => Math.abs(x - .5) <= 1e-12 ? 0 : x > .5 ? 1 : -1;
+  return { agrees: sign(forward) === sign(back), probability: (forward + back) / 2 };
 }
 
 /** Train from the evidence store. Returns a model card that states exactly what it learned from. */
@@ -87,22 +108,32 @@ function trainFromEvidence(ev, opts = {}) {
   for (const p of verified) for (const side of ["a", "b"]) {
     const entry = p["path" + side] || p[side + "_path"];
     if (!entry) throw new Error("comparison " + p.a.slice(0, 8) + " has no path for side " + side + "; the feature cannot be recomputed");
-    if (!items.has(p[side])) items.set(p[side], featureOf(path.resolve(ROOT, entry), cache));
+    const feature = featureOf(path.resolve(ROOT, entry), cache);
+    if (feature.digest !== p[side]) throw new Error("comparison image digest changed: " + p[side]);
+    if (!items.has(p[side])) items.set(p[side], feature);
   }
   const withX = verified.map(p => ({ ...p, xa: items.get(p.a).vector, xb: items.get(p.b).vector }));
   const { train, holdout, dropped } = splitHoldout(withX, opts.every || 4);
   const comparisons = train.map(p => ({ d: P.diff(p.xa, p.xb), y: p.winner === "a" ? 1 : 0, w: 1 }));
   const model = P.train(comparisons, opts);
-  // both orders of every held-out comparison: the head must not be right only when A happens to be listed first
-  const rows = holdout.flatMap(p => {
-    const pr = P.prob(model, p.xa, p.xb), y = p.winner === "a" ? 1 : 0;
-    return [{ p: pr, y }, { p: 1 - pr, y: 1 - y }];
+  // Reversed presentation is a diagnostic, not a second independent human label.
+  // Count one judgment per unordered pair; conflicting repeated labels are not
+  // independent certainty and must not produce a certified binary prediction.
+  const unique = new Map(), conflicts = new Set();
+  for (const p of holdout) {
+    const key = [p.a, p.b].sort().join("|"), winner = p.winner === "a" ? p.a : p.b;
+    if (unique.has(key) && unique.get(key).winner !== winner) conflicts.add(key);
+    if (!unique.has(key)) unique.set(key, { pair: p, winner });
+  }
+  const rows = [...unique].filter(([key]) => !conflicts.has(key)).map(([, {pair: p}]) => {
+    const order = orderCheck(P.prob(model, p.xa, p.xb), P.prob(model, p.xb, p.xa));
+    return { p: order.agrees ? order.probability : .5, y: p.winner === "a" ? 1 : 0 };
   });
   const verdict = P.verdictOf(model, rows);
   writeJson(path.join(STORE, "cache.json"), cache);
   const card = {
     schema: "republic.art.model/1", trained_at: new Date().toISOString(), features: VECTOR_KEYS, model,
-    evidence: { pairs: ev.pairs.length, verified: verified.length, excluded_ai: check.excluded, train: train.length, holdout: holdout.length, dropped_for_leakage: dropped },
+    evidence: { pairs: ev.pairs.length, verified: verified.length, excluded_ai: check.excluded, train: train.length, holdout: holdout.length, independent_holdout_pairs: rows.length, conflicting_holdout_pairs: conflicts.size, dropped_for_leakage: dropped },
     verdict,
   };
   writeJson(path.join(STORE, "model.json"), card);
@@ -149,8 +180,8 @@ const round = (v, d = 4) => Math.round(v * 10 ** d) / 10 ** d;
 function pairDecision(model, fa, fb, seed = 7) {
   if (!model) return { schema: "republic.art.pair/1", blinded: true, verdict: "no-evidence", reason: "no model trained on verified comparisons", order: seed };
   const first = rng(seed)() < 0.5 ? fa : fb, second = first === fa ? fb : fa;
-  const forward = P.prob(model, first, second), reverse = P.prob(model, fa, fb);
-  const agrees = (forward >= 0.5) === (reverse >= 0.5), conf = Math.max(forward, 1 - forward);
+  const check = orderCheck(P.prob(model, first, second), P.prob(model, second, first));
+  const forward = check.probability, agrees = check.agrees, conf = Math.max(forward, 1 - forward);
   return {
     schema: "republic.art.pair/1", blinded: true, order: seed,
     probability_first_wins: round(forward), probability_second_wins: round(1 - forward),
@@ -230,7 +261,7 @@ function main() {
     const refs = readJson(path.join(STORE, "references.json"), { images: [] }), model = readJson(path.join(STORE, "model.json"), null);
     const ev = readJson(EVIDENCE, { pairs: [] });
     const asked = new Set(ev.pairs.flatMap(p => [p.a + "|" + p.b, p.b + "|" + p.a]));
-    const items = refs.images.map(r => ({ id: r.id.slice(0, 8), x: r.vector }));
+    const items = refs.images.map(r => ({ id: r.id, x: r.vector }));
     return say({ question: "The owner's comparisons carry the most information where the head is least sure.", proposed: P.nextQueries(model && (model.model || model), items, Number(arg("next")) || 3, asked) });
   }
   if (flag("selftest")) {
