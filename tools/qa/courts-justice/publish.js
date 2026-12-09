@@ -183,7 +183,8 @@ async function capture() {
     label,
     revision: {
       sha: arg("sha", git(root, "git rev-parse HEAD")),
-      branch: git(root, "git rev-parse --abbrev-ref HEAD"),
+      // A worktree checked out at a commit reports HEAD; say so rather than printing a branch that does not exist.
+      branch: (() => { const b = git(root, "git rev-parse --abbrev-ref HEAD"); return b === "HEAD" ? "detached at " + git(root, "git rev-parse --short HEAD") : b; })(),
       // The published images are themselves untracked until they are committed, so they cannot count as a dirty tree.
       dirty: git(root, "git status --porcelain").split("\n").filter(l => l.trim() && !l.includes("qa/screenshots/courts-justice") && !l.includes("qa\\screenshots\\courts-justice")).length > 0,
       root: path.relative(REPO, root) || "."
