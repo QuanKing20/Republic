@@ -5,8 +5,11 @@ const ticks = (g, n) => { for (let i = 0; i < n; i++) { g.run("tick(1)"); if (g.
 test("Alabama's House serves four-year terms elected in midterm years: nothing is on the ballot in 2028", () => {
   const g = begin("AL"); assert.equal(g.run("calOf('AL').lo[0]"), 4); assert.equal(g.run("seatUp(0,2028)"), false); assert.equal(g.run("seatUp(0,2030)"), true);
   assert.equal(g.run("avail('seat',2028).ok"), 0); assert.match(g.run("avail('seat',2028).why"), /not on the ballot in 2028.*four-year term.*2030/); assert.equal(g.run("calNext('seat')"), 2030);
-  const yrs0 = g.run("G.leg.filter(m=>!m.P).map(m=>m.yrs).join(',')"); ticks(g, 8);
-  assert.equal(g.run("G.leg.filter(m=>!m.P).map(m=>m.yrs).join(',')"), yrs0, "no member faced voters in 2028");
+  const yrsOf = () => g.run("JSON.stringify(G.leg.filter(m=>!m.P).map(m=>[m.id,m.yrs]))"), yrs0 = JSON.parse(yrsOf()); ticks(g, 8);
+  // a scandal resignation can seat a replacement mid-term; that is not an election, so only members who stayed are compared
+  const now = new Map(JSON.parse(yrsOf())); let kept = 0;
+  for (const [id, y] of yrs0) if (now.has(id)) { kept++; assert.equal(now.get(id), y, "no member faced voters in 2028: " + id); }
+  assert.ok(kept >= yrs0.length - 6, "nearly the whole chamber is unchanged after two years");
   assert.equal(g.run("G.news.some(n=>/2028 state legislative elections/.test(n.t||n.h||''))"), false, "no 2028 state legislative election in Alabama");
   assert.equal(g.run("G.off"), 0, "the member keeps the seat through 2028"); ticks(g, 8); assert.equal(g.run("G.n.q"), 16);
   assert.equal(g.run("G.news.some(n=>/2030 state legislative elections/.test(n.t||n.h||''))"), true, "the 2030 election is held");

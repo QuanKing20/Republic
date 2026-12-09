@@ -16,7 +16,7 @@ test("M13 almanac: the world keeps a record with people, kinds and weights, boun
 
 test("M13 other states: governors act on their own beliefs and change their own state's model", () => {
   const g = newGame("OH", "D", 11); idle(g, 2);
-  const st = "TX", s0 = JSON.parse(g.run(`JSON.stringify({tax:G.S.${st}.tx.inc,reg:G.S.${st}.reg,mw:G.S.${st}.mw})`));
+  const st = "NY", s0 = JSON.parse(g.run(`JSON.stringify({tax:G.S.${st}.tx.inc,reg:G.S.${st}.reg,mw:G.S.${st}.mw})`)); // a state that has an income tax to raise or cut (Texas has none)
   // an activist governor with a friendly legislature raises the income tax; a market-minded one cuts it
   const run = (side, ideo) => { const g2 = newGame("OH", "D", 11); idle(g2, 2);
     return g2.run(`(()=>{const s=G.S.${st},m=who(G.sx.gv.${st});m.ideo=${ideo};m.p='${side?"R":"D"}';const L=alLeg('${st}');L.p=m.p;L.m=.6;delete m.pos;

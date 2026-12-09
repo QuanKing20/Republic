@@ -54,7 +54,7 @@ test("the ledger tells a story: verdict, who gained and who lost, household fift
   g.run("for(let i=0;i<14;i++){tick(1);G.inbox=[]}G.en=null");
   const r = JSON.parse(g.run(`JSON.stringify((()=>{const s=G.snap.find(x=>x.t=='Wage Act');return{hq:s.lg[12].hq,story:lgStory(s),html:lgRows(s)}})())`));
   assert.equal(r.hq.length, 5); assert.ok(r.hq.every(Number.isFinite), "five household fifths measured");
-  assert.ok(["good", "bad", "mixed", "flat", "thin"].includes(r.story.v.k), "a verdict (or an honest 'inconclusive') after twelve quarters: " + r.story.v.k); assert.equal(r.story.early, false);
+  assert.ok(["good", "bad", "mixed", "hint", "flat", "thin"].includes(r.story.v.k), "a verdict (or an honest 'inconclusive') after twelve quarters: " + r.story.v.k); assert.equal(r.story.early, false);
   assert.ok(r.story.g.length + r.story.b.length > 0 || ["flat", "thin"].includes(r.story.v.k), "a verdict other than 'flat' names its winners or losers");
   assert.match(r.html, /Evidence: (low|moderate|fair)\./); assert.match(r.html, /Draft a repeal/); assert.match(r.html, /take-home pay by income fifth/);
   g.run("lgFollow(G.snap.find(x=>x.t=='Wage Act').id,'repeal')");

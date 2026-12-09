@@ -142,6 +142,8 @@ test("stability: 10, 30 and 50 simulated years stay finite and plausible, in sev
 });
 test("extreme policy: confiscatory taxes, huge spending, wage shocks and housing reform behave sensibly", () => {
   const base = fresh(61), hi = fresh(61), lo = fresh(61);
+  // Ohio's baseline law has no corporate income tax; this scenario compares rates around the old generic schedule
+  for (const g of [base, hi, lo]) g.run("G.S.OH.tx.inc=4.5;G.S.OH.tx.corp=6");
   hi.run("G.S.OH.tx.inc=20;G.S.OH.tx.corp=15;G.S.OH.tx.sal=12"); lo.run("G.S.OH.tx.inc=3;G.S.OH.tx.corp=2");
   for (const g of [base, hi, lo]) tickN(g, 16);
   const Y = (g, e) => g.run("G.S.OH." + e);

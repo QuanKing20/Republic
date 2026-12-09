@@ -134,7 +134,7 @@ test("M9 stories spawn from real conditions and explain their cause with the rea
 });
 
 test("M9 employer story: the outcome depends on what you really did, options depend on your office, and jobs actually move", () => {
-  const mk = (gov, act) => { const g = fresh(35); clear(g); if (gov) asGov(g); g.run("G.S.OH.ec.ind[1].m=4.2;G.S.OH.ec.ind[1].d=.9;G.S.OH.res=900"); const id = mkS(g, "STY.clo.mk('OH',1)"); g.run("G.cap=4;G.bud=50"); if (act) act(g, id); return { g, id }; };
+  const mk = (gov, act) => { const g = fresh(35); clear(g); if (gov) asGov(g); g.run("G.S.OH.tx.corp=6;G.S.OH.ec.ind[1].m=4.2;G.S.OH.ec.ind[1].d=.9;G.S.OH.res=900"); const id = mkS(g, "STY.clo.mk('OH',1)"); g.run("G.cap=4;G.bud=50"); if (act) act(g, id); return { g, id }; };
   const L = mk(false); const aL = ask(L.g, L.id); assert.match(lockOf(aL, "inc"), /only the governor/); assert.ok(!lockOf(aL, "bill") && !lockOf(aL, "meet"));
   const GV = mk(true); assert.ok(!lockOf(ask(GV.g, GV.id), "inc"));
   const A = mk(true), B = mk(true, (g, id) => { g.run(`sxDo(${id},'meet')`); g.run(`sxDo(${id},'inc')`); });

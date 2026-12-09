@@ -28,7 +28,8 @@ test("tax 'to' levels, percent-relative changes, repeal", () => {
   const cur = g.run("G.S.OH.tx.inc");
   assert.equal(parse("Set income tax to 3 percent").P[0].d, +(3 - cur).toFixed(2));
   assert.equal(parse("Cut income tax by 10 percent").P[0].d, +(-cur * .1).toFixed(2));
-  assert.equal(parse("Repeal the corporate tax").P[0].d, -g.run("G.S.OH.tx.corp"));
+  assert.equal(parse("Repeal the sales tax").P[0].d, -g.run("G.S.OH.tx.sal"));
+  assert.equal(parse("Repeal the corporate tax").P.length, 0, "Ohio has no corporate income tax to repeal (baseline law)");
 });
 test("effective dates", () => {
   assert.equal(parse("Raise minimum wage by $2 in 2 years").P[0].dl, 8);
@@ -67,7 +68,7 @@ test("unrealistic values are rejected, not clamped", () => {
     const r = parse(t); assert.equal(r.P.length, 0, t); assert.equal(r.bad.length, 1, t); assert.ok(r.bad[0].why.length > 5);
   }
   // cumulative: two individually-fine cuts that together go below zero
-  assert.equal(parse("Cut income tax by 3 points. Cut income tax by 3 points").P.length, 1);
+  assert.equal(parse("Cut sales tax by 3 points. Cut sales tax by 3 points").P.length, 1);
   assert.equal(parse("x".repeat(3000)).bad.length, 1);
   assert.equal(parse(Array(20).fill("Cut sales tax by 0.01 points").join(". ")).P.length <= 12, true);
 });
