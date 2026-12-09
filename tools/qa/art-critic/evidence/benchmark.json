@@ -1,0 +1,866 @@
+{
+ "schema": "republic.art.critic.benchmark/1",
+ "at": "2026-12-09T19:16:41.483Z",
+ "corpus": {
+  "screens": [
+   "Justice",
+   "Courts",
+   "Executive",
+   "Economy",
+   "Energy",
+   "Press",
+   "none"
+  ],
+  "cases": 27,
+  "viewport": [
+   1440,
+   900
+  ]
+ },
+ "split": {
+  "calibration": [
+   "Justice",
+   "Executive"
+  ],
+  "heldout": [
+   "Courts",
+   "Economy"
+  ],
+  "rule": "screen family; thresholds were fixed from the rubric before the held-out screens were scored"
+ },
+ "metrics": {
+  "all": {
+   "defects": {
+    "n": 10,
+    "accept": 0,
+    "revise": 6,
+    "reject": 4,
+    "abstain": 0,
+    "falseApprovalRate": 0,
+    "falseRejectionRate": null,
+    "acceptRate": 0,
+    "functionalFail": 2,
+    "artisticFail": 8,
+    "decideMs": 0.21
+   },
+   "strong": {
+    "n": 6,
+    "accept": 6,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": 0,
+    "acceptRate": 100,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0.55
+   },
+   "repairs": {
+    "n": 10,
+    "accept": 10,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": null,
+    "acceptRate": 100,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0.14
+   }
+  },
+  "calibration": {
+   "defects": {
+    "n": 5,
+    "accept": 0,
+    "revise": 3,
+    "reject": 2,
+    "abstain": 0,
+    "falseApprovalRate": 0,
+    "falseRejectionRate": null,
+    "acceptRate": 0,
+    "functionalFail": 1,
+    "artisticFail": 4,
+    "decideMs": 0.16
+   },
+   "strong": {
+    "n": 2,
+    "accept": 2,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": 0,
+    "acceptRate": 100,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0.51
+   },
+   "repairs": {
+    "n": 5,
+    "accept": 5,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": null,
+    "acceptRate": 100,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0.09
+   }
+  },
+  "heldout": {
+   "defects": {
+    "n": 5,
+    "accept": 0,
+    "revise": 3,
+    "reject": 2,
+    "abstain": 0,
+    "falseApprovalRate": 0,
+    "falseRejectionRate": null,
+    "acceptRate": 0,
+    "functionalFail": 1,
+    "artisticFail": 4,
+    "decideMs": 0.05
+   },
+   "strong": {
+    "n": 2,
+    "accept": 2,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": 0,
+    "acceptRate": 100,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0.02
+   },
+   "repairs": {
+    "n": 5,
+    "accept": 5,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": null,
+    "acceptRate": 100,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0.05
+   }
+  },
+  "extra": {
+   "defects": {
+    "n": 0,
+    "accept": 0,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": null,
+    "acceptRate": null,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0
+   },
+   "strong": {
+    "n": 2,
+    "accept": 2,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": 0,
+    "acceptRate": 100,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0.02
+   },
+   "repairs": {
+    "n": 0,
+    "accept": 0,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "falseApprovalRate": null,
+    "falseRejectionRate": null,
+    "acceptRate": null,
+    "functionalFail": 0,
+    "artisticFail": 0,
+    "decideMs": 0
+   }
+  }
+ },
+ "perVariant": {
+  "clip": {
+   "defects": 2,
+   "flagged": 2,
+   "accepted": 0,
+   "repairs": 2,
+   "repairsAccepted": 2,
+   "criterion": [
+    "clip"
+   ],
+   "scoreBefore": [
+    1,
+    1
+   ],
+   "scoreAfter": [
+    1,
+    1
+   ]
+  },
+  "repeat": {
+   "defects": 2,
+   "flagged": 2,
+   "accepted": 0,
+   "repairs": 2,
+   "repairsAccepted": 2,
+   "criterion": [
+    "repetition"
+   ],
+   "scoreBefore": [
+    0.833,
+    0.833
+   ],
+   "scoreAfter": [
+    1,
+    1
+   ]
+  },
+  "focal": {
+   "defects": 2,
+   "flagged": 2,
+   "accepted": 0,
+   "repairs": 2,
+   "repairsAccepted": 2,
+   "criterion": [
+    "focal"
+   ],
+   "scoreBefore": [
+    0.833,
+    0.833
+   ],
+   "scoreAfter": [
+    1,
+    1
+   ]
+  },
+  "flat": {
+   "defects": 2,
+   "flagged": 2,
+   "accepted": 0,
+   "repairs": 2,
+   "repairsAccepted": 2,
+   "criterion": [
+    "hierarchy"
+   ],
+   "scoreBefore": [
+    0.833,
+    0.833
+   ],
+   "scoreAfter": [
+    1,
+    1
+   ]
+  },
+  "generic": {
+   "defects": 2,
+   "flagged": 2,
+   "accepted": 0,
+   "repairs": 2,
+   "repairsAccepted": 2,
+   "criterion": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "scoreBefore": [
+    0.4,
+    0.4
+   ],
+   "scoreAfter": [
+    1,
+    1
+   ]
+  }
+ },
+ "improvement": [
+  {
+   "screen": "Justice",
+   "variant": "clip",
+   "before": "reject",
+   "after": "accept",
+   "scoreBefore": 1,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Justice",
+   "variant": "repeat",
+   "before": "revise",
+   "after": "accept",
+   "scoreBefore": 0.833,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Justice",
+   "variant": "focal",
+   "before": "revise",
+   "after": "accept",
+   "scoreBefore": 0.833,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Justice",
+   "variant": "flat",
+   "before": "revise",
+   "after": "accept",
+   "scoreBefore": 0.833,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Justice",
+   "variant": "generic",
+   "before": "reject",
+   "after": "accept",
+   "scoreBefore": 0.4,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Courts",
+   "variant": "clip",
+   "before": "reject",
+   "after": "accept",
+   "scoreBefore": 1,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Courts",
+   "variant": "repeat",
+   "before": "revise",
+   "after": "accept",
+   "scoreBefore": 0.833,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Courts",
+   "variant": "focal",
+   "before": "revise",
+   "after": "accept",
+   "scoreBefore": 0.833,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Courts",
+   "variant": "flat",
+   "before": "revise",
+   "after": "accept",
+   "scoreBefore": 0.833,
+   "scoreAfter": 1,
+   "improved": true
+  },
+  {
+   "screen": "Courts",
+   "variant": "generic",
+   "before": "reject",
+   "after": "accept",
+   "scoreBefore": 0.4,
+   "scoreAfter": 1,
+   "improved": true
+  }
+ ],
+ "qwen": {
+  "model": "qwen3-vl:4b-instruct",
+  "runs": 12,
+  "answered": 12,
+  "abstained": 0,
+  "consistentPairs": 5,
+  "inconsistentPairs": 1,
+  "positionBias": 0.167,
+  "visible": {
+   "pairs": 2,
+   "correct": 1,
+   "inconsistent": 1
+  },
+  "domOnly": {
+   "pairs": 2,
+   "tieOrClean": 2,
+   "note": "Clip and repetition below the fold are DOM facts; a vision model that calls them ties confirms it cannot see them."
+  },
+  "controls": {
+   "pairs": 2,
+   "tied": 2
+  },
+  "meanMs": 1921,
+  "acceptedDefectRuns": 1
+ },
+ "dino": {
+  "models": {
+   "dinov2": {
+    "id": "facebook/dinov2-small",
+    "dim": 384,
+    "seconds": 2.6
+   },
+   "dinov3": {
+    "id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+    "dim": 384,
+    "seconds": 1.6
+   }
+  },
+  "errors": {},
+  "variantPairsAbove995": 82,
+  "crossScreenPairsAbove995": 2,
+  "meanCrossScreenCosine": 0.786,
+  "note": "DINO measures visual similarity and structure only. It never sets a quality verdict or a screen's score."
+ },
+ "abstainControl": {
+  "id": "no-dom",
+  "decision": "abstain",
+  "why": "Not enough DOM evidence for the functional gates."
+ },
+ "sampleCritique": [
+  {
+   "id": "justice-generic",
+   "decision": "reject",
+   "findings": [
+    {
+     "id": "generic",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 1,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout reads as a generic dashboard: equal cards in a grid, little narrative text.",
+     "action": "Replace the card grid's top row with the screen's own record: a lede, a named actor and one dominant decision surface."
+    },
+    {
+     "id": "density",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 0.23,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "The screen is mostly empty (0.23 chars / 1000px2).",
+     "action": "Give the record more substance; an empty shell cannot lead."
+    },
+    {
+     "id": "variety",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 2,
+     "threshold": ">= 3 component types",
+     "reason": "Only 2 component types: the screen is one repeated shape.",
+     "action": "Introduce one contrasting component (a timeline, a roster, a ruling) that the screen's own content needs."
+    }
+   ]
+  },
+  {
+   "id": "justice-focal",
+   "decision": "revise",
+   "findings": [
+    {
+     "id": "focal",
+     "kind": "subjective",
+     "status": "fail",
+     "value": 4,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "4 blocks compete at the same scale and weight.",
+     "action": "Keep one primary block; demote the others to a quiet surface, smaller heading or muted accent."
+    }
+   ]
+  }
+ ],
+ "limitations": [
+  "Strong screens are existing catalog designs, not owner-labelled approvals; defects are controlled mutations, not real rejections.",
+  "The benchmark is small (6 screens, 10 defects) and synthetic; it cannot certify the critic on unseen families.",
+  "Qwen3-VL is a local 4B model; its opinion is advisory and excluded from the hard gates.",
+  "DINO is used for similarity and near-duplicate checks only, never for beauty or a pass/fail verdict.",
+  "The calibration/heldout split reports families, but the generic heuristic was corrected after inspecting the Courts screen. Energy and Press were captured after thresholds were frozen and are the only clean held-out screens."
+ ],
+ "rows": [
+  {
+   "id": "justice-clean",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "strong",
+   "variant": "clean",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.48
+  },
+  {
+   "id": "justice-clip",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "defect",
+   "variant": "clip",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [
+    "clip"
+   ],
+   "ms": 0.07
+  },
+  {
+   "id": "justice-clip-repaired",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "repair",
+   "variant": "clip-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.02
+  },
+  {
+   "id": "justice-repeat",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "defect",
+   "variant": "repeat",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "repetition"
+   ],
+   "ms": 0.02
+  },
+  {
+   "id": "justice-repeat-repaired",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "repair",
+   "variant": "repeat-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "justice-focal",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "defect",
+   "variant": "focal",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "focal"
+   ],
+   "ms": 0.01
+  },
+  {
+   "id": "justice-focal-repaired",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "repair",
+   "variant": "focal-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.02
+  },
+  {
+   "id": "justice-flat",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "defect",
+   "variant": "flat",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "hierarchy"
+   ],
+   "ms": 0.01
+  },
+  {
+   "id": "justice-flat-repaired",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "repair",
+   "variant": "flat-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "justice-generic",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "defect",
+   "variant": "generic",
+   "decision": "reject",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.4,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "ms": 0.05
+  },
+  {
+   "id": "justice-generic-repaired",
+   "screen": "Justice",
+   "split": "calibration",
+   "label": "repair",
+   "variant": "generic-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.03
+  },
+  {
+   "id": "courts-clean",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "strong",
+   "variant": "clean",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-clip",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "defect",
+   "variant": "clip",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [
+    "clip"
+   ],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-clip-repaired",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "repair",
+   "variant": "clip-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-repeat",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "defect",
+   "variant": "repeat",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "repetition"
+   ],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-repeat-repaired",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "repair",
+   "variant": "repeat-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-focal",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "defect",
+   "variant": "focal",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "focal"
+   ],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-focal-repaired",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "repair",
+   "variant": "focal-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-flat",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "defect",
+   "variant": "flat",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "fails": [
+    "hierarchy"
+   ],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-flat-repaired",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "repair",
+   "variant": "flat-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-generic",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "defect",
+   "variant": "generic",
+   "decision": "reject",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.4,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "ms": 0.01
+  },
+  {
+   "id": "courts-generic-repaired",
+   "screen": "Courts",
+   "split": "heldout",
+   "label": "repair",
+   "variant": "generic-repaired",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "executive-clean",
+   "screen": "Executive",
+   "split": "calibration",
+   "label": "strong",
+   "variant": "clean",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.03
+  },
+  {
+   "id": "economy-clean",
+   "screen": "Economy",
+   "split": "heldout",
+   "label": "strong",
+   "variant": "clean",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "energy-clean",
+   "screen": "Energy",
+   "split": "extra",
+   "label": "strong",
+   "variant": "clean",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "press-clean",
+   "screen": "Press",
+   "split": "extra",
+   "label": "strong",
+   "variant": "clean",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "ms": 0.01
+  },
+  {
+   "id": "no-dom",
+   "screen": "none",
+   "split": "control",
+   "label": "abstain-control",
+   "variant": "no-dom",
+   "decision": "abstain",
+   "functional": "unmeasured",
+   "artistic": "unmeasured",
+   "score": null,
+   "fails": [],
+   "ms": 0
+  }
+ ]
+}

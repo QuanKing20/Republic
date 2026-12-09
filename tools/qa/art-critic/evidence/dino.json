@@ -1,0 +1,1276 @@
+{
+ "schema": "republic.art.critic.dino/1",
+ "device": "cuda",
+ "models": {
+  "dinov2": {
+   "id": "facebook/dinov2-small",
+   "dim": 384,
+   "seconds": 2.6
+  },
+  "dinov3": {
+   "id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+   "dim": 384,
+   "seconds": 1.6
+  }
+ },
+ "errors": {},
+ "images": [
+  "justice-clean",
+  "justice-clip",
+  "justice-clip-repaired",
+  "justice-repeat",
+  "justice-repeat-repaired",
+  "justice-focal",
+  "justice-focal-repaired",
+  "justice-flat",
+  "justice-flat-repaired",
+  "justice-generic",
+  "justice-generic-repaired",
+  "courts-clean",
+  "courts-clip",
+  "courts-clip-repaired",
+  "courts-repeat",
+  "courts-repeat-repaired",
+  "courts-focal",
+  "courts-focal-repaired",
+  "courts-flat",
+  "courts-flat-repaired",
+  "courts-generic",
+  "courts-generic-repaired",
+  "executive-clean",
+  "economy-clean",
+  "energy-clean",
+  "press-clean"
+ ],
+ "cosine": {
+  "dinov2": {
+   "justice-clean|justice-clip": 0.9983,
+   "justice-clean|justice-clip-repaired": 1.0,
+   "justice-clean|justice-repeat": 1.0,
+   "justice-clean|justice-repeat-repaired": 1.0,
+   "justice-clean|justice-focal": 0.9742,
+   "justice-clean|justice-focal-repaired": 1.0,
+   "justice-clean|justice-flat": 0.9953,
+   "justice-clean|justice-flat-repaired": 1.0,
+   "justice-clean|justice-generic": 0.9136,
+   "justice-clean|justice-generic-repaired": 0.9523,
+   "justice-clean|courts-clean": 0.8792,
+   "justice-clean|courts-clip": 0.8698,
+   "justice-clean|courts-clip-repaired": 0.8792,
+   "justice-clean|courts-repeat": 0.8792,
+   "justice-clean|courts-repeat-repaired": 0.8792,
+   "justice-clean|courts-focal": 0.8864,
+   "justice-clean|courts-focal-repaired": 0.8792,
+   "justice-clean|courts-flat": 0.8619,
+   "justice-clean|courts-flat-repaired": 0.8792,
+   "justice-clean|courts-generic": 0.9136,
+   "justice-clean|courts-generic-repaired": 0.9523,
+   "justice-clean|executive-clean": 0.607,
+   "justice-clean|economy-clean": 0.6166,
+   "justice-clean|energy-clean": 0.6996,
+   "justice-clean|press-clean": 0.7114,
+   "justice-clip|justice-clip-repaired": 0.9983,
+   "justice-clip|justice-repeat": 0.9983,
+   "justice-clip|justice-repeat-repaired": 0.9983,
+   "justice-clip|justice-focal": 0.975,
+   "justice-clip|justice-focal-repaired": 0.9983,
+   "justice-clip|justice-flat": 0.9948,
+   "justice-clip|justice-flat-repaired": 0.9983,
+   "justice-clip|justice-generic": 0.9168,
+   "justice-clip|justice-generic-repaired": 0.9543,
+   "justice-clip|courts-clean": 0.8791,
+   "justice-clip|courts-clip": 0.8716,
+   "justice-clip|courts-clip-repaired": 0.8791,
+   "justice-clip|courts-repeat": 0.8791,
+   "justice-clip|courts-repeat-repaired": 0.8791,
+   "justice-clip|courts-focal": 0.8891,
+   "justice-clip|courts-focal-repaired": 0.8791,
+   "justice-clip|courts-flat": 0.8621,
+   "justice-clip|courts-flat-repaired": 0.8791,
+   "justice-clip|courts-generic": 0.9168,
+   "justice-clip|courts-generic-repaired": 0.9543,
+   "justice-clip|executive-clean": 0.6059,
+   "justice-clip|economy-clean": 0.6173,
+   "justice-clip|energy-clean": 0.695,
+   "justice-clip|press-clean": 0.7084,
+   "justice-clip-repaired|justice-repeat": 1.0,
+   "justice-clip-repaired|justice-repeat-repaired": 1.0,
+   "justice-clip-repaired|justice-focal": 0.9742,
+   "justice-clip-repaired|justice-focal-repaired": 1.0,
+   "justice-clip-repaired|justice-flat": 0.9953,
+   "justice-clip-repaired|justice-flat-repaired": 1.0,
+   "justice-clip-repaired|justice-generic": 0.9136,
+   "justice-clip-repaired|justice-generic-repaired": 0.9523,
+   "justice-clip-repaired|courts-clean": 0.8792,
+   "justice-clip-repaired|courts-clip": 0.8698,
+   "justice-clip-repaired|courts-clip-repaired": 0.8792,
+   "justice-clip-repaired|courts-repeat": 0.8792,
+   "justice-clip-repaired|courts-repeat-repaired": 0.8792,
+   "justice-clip-repaired|courts-focal": 0.8864,
+   "justice-clip-repaired|courts-focal-repaired": 0.8792,
+   "justice-clip-repaired|courts-flat": 0.8619,
+   "justice-clip-repaired|courts-flat-repaired": 0.8792,
+   "justice-clip-repaired|courts-generic": 0.9136,
+   "justice-clip-repaired|courts-generic-repaired": 0.9523,
+   "justice-clip-repaired|executive-clean": 0.607,
+   "justice-clip-repaired|economy-clean": 0.6166,
+   "justice-clip-repaired|energy-clean": 0.6996,
+   "justice-clip-repaired|press-clean": 0.7114,
+   "justice-repeat|justice-repeat-repaired": 1.0,
+   "justice-repeat|justice-focal": 0.9742,
+   "justice-repeat|justice-focal-repaired": 1.0,
+   "justice-repeat|justice-flat": 0.9953,
+   "justice-repeat|justice-flat-repaired": 1.0,
+   "justice-repeat|justice-generic": 0.9136,
+   "justice-repeat|justice-generic-repaired": 0.9523,
+   "justice-repeat|courts-clean": 0.8792,
+   "justice-repeat|courts-clip": 0.8698,
+   "justice-repeat|courts-clip-repaired": 0.8792,
+   "justice-repeat|courts-repeat": 0.8792,
+   "justice-repeat|courts-repeat-repaired": 0.8792,
+   "justice-repeat|courts-focal": 0.8864,
+   "justice-repeat|courts-focal-repaired": 0.8792,
+   "justice-repeat|courts-flat": 0.8619,
+   "justice-repeat|courts-flat-repaired": 0.8792,
+   "justice-repeat|courts-generic": 0.9136,
+   "justice-repeat|courts-generic-repaired": 0.9523,
+   "justice-repeat|executive-clean": 0.607,
+   "justice-repeat|economy-clean": 0.6166,
+   "justice-repeat|energy-clean": 0.6996,
+   "justice-repeat|press-clean": 0.7114,
+   "justice-repeat-repaired|justice-focal": 0.9742,
+   "justice-repeat-repaired|justice-focal-repaired": 1.0,
+   "justice-repeat-repaired|justice-flat": 0.9953,
+   "justice-repeat-repaired|justice-flat-repaired": 1.0,
+   "justice-repeat-repaired|justice-generic": 0.9136,
+   "justice-repeat-repaired|justice-generic-repaired": 0.9523,
+   "justice-repeat-repaired|courts-clean": 0.8792,
+   "justice-repeat-repaired|courts-clip": 0.8698,
+   "justice-repeat-repaired|courts-clip-repaired": 0.8792,
+   "justice-repeat-repaired|courts-repeat": 0.8792,
+   "justice-repeat-repaired|courts-repeat-repaired": 0.8792,
+   "justice-repeat-repaired|courts-focal": 0.8864,
+   "justice-repeat-repaired|courts-focal-repaired": 0.8792,
+   "justice-repeat-repaired|courts-flat": 0.8619,
+   "justice-repeat-repaired|courts-flat-repaired": 0.8792,
+   "justice-repeat-repaired|courts-generic": 0.9136,
+   "justice-repeat-repaired|courts-generic-repaired": 0.9523,
+   "justice-repeat-repaired|executive-clean": 0.607,
+   "justice-repeat-repaired|economy-clean": 0.6166,
+   "justice-repeat-repaired|energy-clean": 0.6996,
+   "justice-repeat-repaired|press-clean": 0.7114,
+   "justice-focal|justice-focal-repaired": 0.9742,
+   "justice-focal|justice-flat": 0.9716,
+   "justice-focal|justice-flat-repaired": 0.9742,
+   "justice-focal|justice-generic": 0.9445,
+   "justice-focal|justice-generic-repaired": 0.9569,
+   "justice-focal|courts-clean": 0.8566,
+   "justice-focal|courts-clip": 0.8582,
+   "justice-focal|courts-clip-repaired": 0.8566,
+   "justice-focal|courts-repeat": 0.8566,
+   "justice-focal|courts-repeat-repaired": 0.8566,
+   "justice-focal|courts-focal": 0.8935,
+   "justice-focal|courts-focal-repaired": 0.8566,
+   "justice-focal|courts-flat": 0.8423,
+   "justice-focal|courts-flat-repaired": 0.8566,
+   "justice-focal|courts-generic": 0.9445,
+   "justice-focal|courts-generic-repaired": 0.9569,
+   "justice-focal|executive-clean": 0.5736,
+   "justice-focal|economy-clean": 0.5866,
+   "justice-focal|energy-clean": 0.677,
+   "justice-focal|press-clean": 0.6714,
+   "justice-focal-repaired|justice-flat": 0.9953,
+   "justice-focal-repaired|justice-flat-repaired": 1.0,
+   "justice-focal-repaired|justice-generic": 0.9136,
+   "justice-focal-repaired|justice-generic-repaired": 0.9523,
+   "justice-focal-repaired|courts-clean": 0.8792,
+   "justice-focal-repaired|courts-clip": 0.8698,
+   "justice-focal-repaired|courts-clip-repaired": 0.8792,
+   "justice-focal-repaired|courts-repeat": 0.8792,
+   "justice-focal-repaired|courts-repeat-repaired": 0.8792,
+   "justice-focal-repaired|courts-focal": 0.8864,
+   "justice-focal-repaired|courts-focal-repaired": 0.8792,
+   "justice-focal-repaired|courts-flat": 0.8619,
+   "justice-focal-repaired|courts-flat-repaired": 0.8792,
+   "justice-focal-repaired|courts-generic": 0.9136,
+   "justice-focal-repaired|courts-generic-repaired": 0.9523,
+   "justice-focal-repaired|executive-clean": 0.607,
+   "justice-focal-repaired|economy-clean": 0.6166,
+   "justice-focal-repaired|energy-clean": 0.6996,
+   "justice-focal-repaired|press-clean": 0.7114,
+   "justice-flat|justice-flat-repaired": 0.9953,
+   "justice-flat|justice-generic": 0.9232,
+   "justice-flat|justice-generic-repaired": 0.9557,
+   "justice-flat|courts-clean": 0.8833,
+   "justice-flat|courts-clip": 0.8764,
+   "justice-flat|courts-clip-repaired": 0.8833,
+   "justice-flat|courts-repeat": 0.8833,
+   "justice-flat|courts-repeat-repaired": 0.8833,
+   "justice-flat|courts-focal": 0.8896,
+   "justice-flat|courts-focal-repaired": 0.8833,
+   "justice-flat|courts-flat": 0.869,
+   "justice-flat|courts-flat-repaired": 0.8833,
+   "justice-flat|courts-generic": 0.9232,
+   "justice-flat|courts-generic-repaired": 0.9557,
+   "justice-flat|executive-clean": 0.6004,
+   "justice-flat|economy-clean": 0.6094,
+   "justice-flat|energy-clean": 0.7033,
+   "justice-flat|press-clean": 0.7018,
+   "justice-flat-repaired|justice-generic": 0.9136,
+   "justice-flat-repaired|justice-generic-repaired": 0.9523,
+   "justice-flat-repaired|courts-clean": 0.8792,
+   "justice-flat-repaired|courts-clip": 0.8698,
+   "justice-flat-repaired|courts-clip-repaired": 0.8792,
+   "justice-flat-repaired|courts-repeat": 0.8792,
+   "justice-flat-repaired|courts-repeat-repaired": 0.8792,
+   "justice-flat-repaired|courts-focal": 0.8864,
+   "justice-flat-repaired|courts-focal-repaired": 0.8792,
+   "justice-flat-repaired|courts-flat": 0.8619,
+   "justice-flat-repaired|courts-flat-repaired": 0.8792,
+   "justice-flat-repaired|courts-generic": 0.9136,
+   "justice-flat-repaired|courts-generic-repaired": 0.9523,
+   "justice-flat-repaired|executive-clean": 0.607,
+   "justice-flat-repaired|economy-clean": 0.6166,
+   "justice-flat-repaired|energy-clean": 0.6996,
+   "justice-flat-repaired|press-clean": 0.7114,
+   "justice-generic|justice-generic-repaired": 0.9767,
+   "justice-generic|courts-clean": 0.8024,
+   "justice-generic|courts-clip": 0.8009,
+   "justice-generic|courts-clip-repaired": 0.8024,
+   "justice-generic|courts-repeat": 0.8024,
+   "justice-generic|courts-repeat-repaired": 0.8024,
+   "justice-generic|courts-focal": 0.8374,
+   "justice-generic|courts-focal-repaired": 0.8024,
+   "justice-generic|courts-flat": 0.7981,
+   "justice-generic|courts-flat-repaired": 0.8024,
+   "justice-generic|courts-generic": 1.0,
+   "justice-generic|courts-generic-repaired": 0.9767,
+   "justice-generic|executive-clean": 0.5535,
+   "justice-generic|economy-clean": 0.5435,
+   "justice-generic|energy-clean": 0.6521,
+   "justice-generic|press-clean": 0.6107,
+   "justice-generic-repaired|courts-clean": 0.8283,
+   "justice-generic-repaired|courts-clip": 0.8214,
+   "justice-generic-repaired|courts-clip-repaired": 0.8283,
+   "justice-generic-repaired|courts-repeat": 0.8283,
+   "justice-generic-repaired|courts-repeat-repaired": 0.8283,
+   "justice-generic-repaired|courts-focal": 0.8588,
+   "justice-generic-repaired|courts-focal-repaired": 0.8283,
+   "justice-generic-repaired|courts-flat": 0.8186,
+   "justice-generic-repaired|courts-flat-repaired": 0.8283,
+   "justice-generic-repaired|courts-generic": 0.9767,
+   "justice-generic-repaired|courts-generic-repaired": 1.0,
+   "justice-generic-repaired|executive-clean": 0.5758,
+   "justice-generic-repaired|economy-clean": 0.575,
+   "justice-generic-repaired|energy-clean": 0.6776,
+   "justice-generic-repaired|press-clean": 0.6508,
+   "courts-clean|courts-clip": 0.9851,
+   "courts-clean|courts-clip-repaired": 1.0,
+   "courts-clean|courts-repeat": 1.0,
+   "courts-clean|courts-repeat-repaired": 1.0,
+   "courts-clean|courts-focal": 0.955,
+   "courts-clean|courts-focal-repaired": 1.0,
+   "courts-clean|courts-flat": 0.9884,
+   "courts-clean|courts-flat-repaired": 1.0,
+   "courts-clean|courts-generic": 0.8024,
+   "courts-clean|courts-generic-repaired": 0.8283,
+   "courts-clean|executive-clean": 0.6887,
+   "courts-clean|economy-clean": 0.6194,
+   "courts-clean|energy-clean": 0.7352,
+   "courts-clean|press-clean": 0.797,
+   "courts-clip|courts-clip-repaired": 0.9851,
+   "courts-clip|courts-repeat": 0.9851,
+   "courts-clip|courts-repeat-repaired": 0.9851,
+   "courts-clip|courts-focal": 0.9646,
+   "courts-clip|courts-focal-repaired": 0.9851,
+   "courts-clip|courts-flat": 0.9725,
+   "courts-clip|courts-flat-repaired": 0.9851,
+   "courts-clip|courts-generic": 0.8009,
+   "courts-clip|courts-generic-repaired": 0.8214,
+   "courts-clip|executive-clean": 0.671,
+   "courts-clip|economy-clean": 0.6216,
+   "courts-clip|energy-clean": 0.7141,
+   "courts-clip|press-clean": 0.7708,
+   "courts-clip-repaired|courts-repeat": 1.0,
+   "courts-clip-repaired|courts-repeat-repaired": 1.0,
+   "courts-clip-repaired|courts-focal": 0.955,
+   "courts-clip-repaired|courts-focal-repaired": 1.0,
+   "courts-clip-repaired|courts-flat": 0.9884,
+   "courts-clip-repaired|courts-flat-repaired": 1.0,
+   "courts-clip-repaired|courts-generic": 0.8024,
+   "courts-clip-repaired|courts-generic-repaired": 0.8283,
+   "courts-clip-repaired|executive-clean": 0.6887,
+   "courts-clip-repaired|economy-clean": 0.6194,
+   "courts-clip-repaired|energy-clean": 0.7352,
+   "courts-clip-repaired|press-clean": 0.797,
+   "courts-repeat|courts-repeat-repaired": 1.0,
+   "courts-repeat|courts-focal": 0.955,
+   "courts-repeat|courts-focal-repaired": 1.0,
+   "courts-repeat|courts-flat": 0.9884,
+   "courts-repeat|courts-flat-repaired": 1.0,
+   "courts-repeat|courts-generic": 0.8024,
+   "courts-repeat|courts-generic-repaired": 0.8283,
+   "courts-repeat|executive-clean": 0.6887,
+   "courts-repeat|economy-clean": 0.6194,
+   "courts-repeat|energy-clean": 0.7352,
+   "courts-repeat|press-clean": 0.797,
+   "courts-repeat-repaired|courts-focal": 0.955,
+   "courts-repeat-repaired|courts-focal-repaired": 1.0,
+   "courts-repeat-repaired|courts-flat": 0.9884,
+   "courts-repeat-repaired|courts-flat-repaired": 1.0,
+   "courts-repeat-repaired|courts-generic": 0.8024,
+   "courts-repeat-repaired|courts-generic-repaired": 0.8283,
+   "courts-repeat-repaired|executive-clean": 0.6887,
+   "courts-repeat-repaired|economy-clean": 0.6194,
+   "courts-repeat-repaired|energy-clean": 0.7352,
+   "courts-repeat-repaired|press-clean": 0.797,
+   "courts-focal|courts-focal-repaired": 0.955,
+   "courts-focal|courts-flat": 0.9488,
+   "courts-focal|courts-flat-repaired": 0.955,
+   "courts-focal|courts-generic": 0.8374,
+   "courts-focal|courts-generic-repaired": 0.8588,
+   "courts-focal|executive-clean": 0.6746,
+   "courts-focal|economy-clean": 0.6332,
+   "courts-focal|energy-clean": 0.7291,
+   "courts-focal|press-clean": 0.779,
+   "courts-focal-repaired|courts-flat": 0.9884,
+   "courts-focal-repaired|courts-flat-repaired": 1.0,
+   "courts-focal-repaired|courts-generic": 0.8024,
+   "courts-focal-repaired|courts-generic-repaired": 0.8283,
+   "courts-focal-repaired|executive-clean": 0.6887,
+   "courts-focal-repaired|economy-clean": 0.6194,
+   "courts-focal-repaired|energy-clean": 0.7352,
+   "courts-focal-repaired|press-clean": 0.797,
+   "courts-flat|courts-flat-repaired": 0.9884,
+   "courts-flat|courts-generic": 0.7981,
+   "courts-flat|courts-generic-repaired": 0.8186,
+   "courts-flat|executive-clean": 0.6806,
+   "courts-flat|economy-clean": 0.6058,
+   "courts-flat|energy-clean": 0.7456,
+   "courts-flat|press-clean": 0.7857,
+   "courts-flat-repaired|courts-generic": 0.8024,
+   "courts-flat-repaired|courts-generic-repaired": 0.8283,
+   "courts-flat-repaired|executive-clean": 0.6887,
+   "courts-flat-repaired|economy-clean": 0.6194,
+   "courts-flat-repaired|energy-clean": 0.7352,
+   "courts-flat-repaired|press-clean": 0.797,
+   "courts-generic|courts-generic-repaired": 0.9767,
+   "courts-generic|executive-clean": 0.5535,
+   "courts-generic|economy-clean": 0.5435,
+   "courts-generic|energy-clean": 0.6521,
+   "courts-generic|press-clean": 0.6107,
+   "courts-generic-repaired|executive-clean": 0.5758,
+   "courts-generic-repaired|economy-clean": 0.575,
+   "courts-generic-repaired|energy-clean": 0.6776,
+   "courts-generic-repaired|press-clean": 0.6508,
+   "executive-clean|economy-clean": 0.6653,
+   "executive-clean|energy-clean": 0.5454,
+   "executive-clean|press-clean": 0.8176,
+   "economy-clean|energy-clean": 0.5538,
+   "economy-clean|press-clean": 0.6141,
+   "energy-clean|press-clean": 0.6157
+  },
+  "dinov3": {
+   "justice-clean|justice-clip": 0.999,
+   "justice-clean|justice-clip-repaired": 1.0,
+   "justice-clean|justice-repeat": 1.0,
+   "justice-clean|justice-repeat-repaired": 1.0,
+   "justice-clean|justice-focal": 0.9756,
+   "justice-clean|justice-focal-repaired": 1.0,
+   "justice-clean|justice-flat": 0.9934,
+   "justice-clean|justice-flat-repaired": 1.0,
+   "justice-clean|justice-generic": 0.8844,
+   "justice-clean|justice-generic-repaired": 0.9318,
+   "justice-clean|courts-clean": 0.8165,
+   "justice-clean|courts-clip": 0.8416,
+   "justice-clean|courts-clip-repaired": 0.8165,
+   "justice-clean|courts-repeat": 0.8165,
+   "justice-clean|courts-repeat-repaired": 0.8165,
+   "justice-clean|courts-focal": 0.8685,
+   "justice-clean|courts-focal-repaired": 0.8165,
+   "justice-clean|courts-flat": 0.8349,
+   "justice-clean|courts-flat-repaired": 0.8165,
+   "justice-clean|courts-generic": 0.8836,
+   "justice-clean|courts-generic-repaired": 0.9309,
+   "justice-clean|executive-clean": 0.629,
+   "justice-clean|economy-clean": 0.7915,
+   "justice-clean|energy-clean": 0.6824,
+   "justice-clean|press-clean": 0.6558,
+   "justice-clip|justice-clip-repaired": 0.999,
+   "justice-clip|justice-repeat": 0.999,
+   "justice-clip|justice-repeat-repaired": 0.999,
+   "justice-clip|justice-focal": 0.9744,
+   "justice-clip|justice-focal-repaired": 0.999,
+   "justice-clip|justice-flat": 0.992,
+   "justice-clip|justice-flat-repaired": 0.999,
+   "justice-clip|justice-generic": 0.885,
+   "justice-clip|justice-generic-repaired": 0.9332,
+   "justice-clip|courts-clean": 0.8161,
+   "justice-clip|courts-clip": 0.8423,
+   "justice-clip|courts-clip-repaired": 0.8161,
+   "justice-clip|courts-repeat": 0.8161,
+   "justice-clip|courts-repeat-repaired": 0.8161,
+   "justice-clip|courts-focal": 0.8662,
+   "justice-clip|courts-focal-repaired": 0.8161,
+   "justice-clip|courts-flat": 0.8342,
+   "justice-clip|courts-flat-repaired": 0.8161,
+   "justice-clip|courts-generic": 0.884,
+   "justice-clip|courts-generic-repaired": 0.932,
+   "justice-clip|executive-clean": 0.6255,
+   "justice-clip|economy-clean": 0.7872,
+   "justice-clip|energy-clean": 0.6812,
+   "justice-clip|press-clean": 0.6557,
+   "justice-clip-repaired|justice-repeat": 1.0,
+   "justice-clip-repaired|justice-repeat-repaired": 1.0,
+   "justice-clip-repaired|justice-focal": 0.9756,
+   "justice-clip-repaired|justice-focal-repaired": 1.0,
+   "justice-clip-repaired|justice-flat": 0.9934,
+   "justice-clip-repaired|justice-flat-repaired": 1.0,
+   "justice-clip-repaired|justice-generic": 0.8844,
+   "justice-clip-repaired|justice-generic-repaired": 0.9318,
+   "justice-clip-repaired|courts-clean": 0.8165,
+   "justice-clip-repaired|courts-clip": 0.8416,
+   "justice-clip-repaired|courts-clip-repaired": 0.8165,
+   "justice-clip-repaired|courts-repeat": 0.8165,
+   "justice-clip-repaired|courts-repeat-repaired": 0.8165,
+   "justice-clip-repaired|courts-focal": 0.8685,
+   "justice-clip-repaired|courts-focal-repaired": 0.8165,
+   "justice-clip-repaired|courts-flat": 0.8349,
+   "justice-clip-repaired|courts-flat-repaired": 0.8165,
+   "justice-clip-repaired|courts-generic": 0.8836,
+   "justice-clip-repaired|courts-generic-repaired": 0.9309,
+   "justice-clip-repaired|executive-clean": 0.629,
+   "justice-clip-repaired|economy-clean": 0.7915,
+   "justice-clip-repaired|energy-clean": 0.6824,
+   "justice-clip-repaired|press-clean": 0.6558,
+   "justice-repeat|justice-repeat-repaired": 1.0,
+   "justice-repeat|justice-focal": 0.9756,
+   "justice-repeat|justice-focal-repaired": 1.0,
+   "justice-repeat|justice-flat": 0.9934,
+   "justice-repeat|justice-flat-repaired": 1.0,
+   "justice-repeat|justice-generic": 0.8844,
+   "justice-repeat|justice-generic-repaired": 0.9318,
+   "justice-repeat|courts-clean": 0.8165,
+   "justice-repeat|courts-clip": 0.8416,
+   "justice-repeat|courts-clip-repaired": 0.8165,
+   "justice-repeat|courts-repeat": 0.8165,
+   "justice-repeat|courts-repeat-repaired": 0.8165,
+   "justice-repeat|courts-focal": 0.8685,
+   "justice-repeat|courts-focal-repaired": 0.8165,
+   "justice-repeat|courts-flat": 0.8349,
+   "justice-repeat|courts-flat-repaired": 0.8165,
+   "justice-repeat|courts-generic": 0.8836,
+   "justice-repeat|courts-generic-repaired": 0.9309,
+   "justice-repeat|executive-clean": 0.629,
+   "justice-repeat|economy-clean": 0.7915,
+   "justice-repeat|energy-clean": 0.6824,
+   "justice-repeat|press-clean": 0.6558,
+   "justice-repeat-repaired|justice-focal": 0.9756,
+   "justice-repeat-repaired|justice-focal-repaired": 1.0,
+   "justice-repeat-repaired|justice-flat": 0.9934,
+   "justice-repeat-repaired|justice-flat-repaired": 1.0,
+   "justice-repeat-repaired|justice-generic": 0.8844,
+   "justice-repeat-repaired|justice-generic-repaired": 0.9318,
+   "justice-repeat-repaired|courts-clean": 0.8165,
+   "justice-repeat-repaired|courts-clip": 0.8416,
+   "justice-repeat-repaired|courts-clip-repaired": 0.8165,
+   "justice-repeat-repaired|courts-repeat": 0.8165,
+   "justice-repeat-repaired|courts-repeat-repaired": 0.8165,
+   "justice-repeat-repaired|courts-focal": 0.8685,
+   "justice-repeat-repaired|courts-focal-repaired": 0.8165,
+   "justice-repeat-repaired|courts-flat": 0.8349,
+   "justice-repeat-repaired|courts-flat-repaired": 0.8165,
+   "justice-repeat-repaired|courts-generic": 0.8836,
+   "justice-repeat-repaired|courts-generic-repaired": 0.9309,
+   "justice-repeat-repaired|executive-clean": 0.629,
+   "justice-repeat-repaired|economy-clean": 0.7915,
+   "justice-repeat-repaired|energy-clean": 0.6824,
+   "justice-repeat-repaired|press-clean": 0.6558,
+   "justice-focal|justice-focal-repaired": 0.9756,
+   "justice-focal|justice-flat": 0.9739,
+   "justice-focal|justice-flat-repaired": 0.9756,
+   "justice-focal|justice-generic": 0.8985,
+   "justice-focal|justice-generic-repaired": 0.9244,
+   "justice-focal|courts-clean": 0.7923,
+   "justice-focal|courts-clip": 0.8234,
+   "justice-focal|courts-clip-repaired": 0.7923,
+   "justice-focal|courts-repeat": 0.7923,
+   "justice-focal|courts-repeat-repaired": 0.7923,
+   "justice-focal|courts-focal": 0.8691,
+   "justice-focal|courts-focal-repaired": 0.7923,
+   "justice-focal|courts-flat": 0.8119,
+   "justice-focal|courts-flat-repaired": 0.7923,
+   "justice-focal|courts-generic": 0.8973,
+   "justice-focal|courts-generic-repaired": 0.9235,
+   "justice-focal|executive-clean": 0.6135,
+   "justice-focal|economy-clean": 0.7752,
+   "justice-focal|energy-clean": 0.6714,
+   "justice-focal|press-clean": 0.6317,
+   "justice-focal-repaired|justice-flat": 0.9934,
+   "justice-focal-repaired|justice-flat-repaired": 1.0,
+   "justice-focal-repaired|justice-generic": 0.8844,
+   "justice-focal-repaired|justice-generic-repaired": 0.9318,
+   "justice-focal-repaired|courts-clean": 0.8165,
+   "justice-focal-repaired|courts-clip": 0.8416,
+   "justice-focal-repaired|courts-clip-repaired": 0.8165,
+   "justice-focal-repaired|courts-repeat": 0.8165,
+   "justice-focal-repaired|courts-repeat-repaired": 0.8165,
+   "justice-focal-repaired|courts-focal": 0.8685,
+   "justice-focal-repaired|courts-focal-repaired": 0.8165,
+   "justice-focal-repaired|courts-flat": 0.8349,
+   "justice-focal-repaired|courts-flat-repaired": 0.8165,
+   "justice-focal-repaired|courts-generic": 0.8836,
+   "justice-focal-repaired|courts-generic-repaired": 0.9309,
+   "justice-focal-repaired|executive-clean": 0.629,
+   "justice-focal-repaired|economy-clean": 0.7915,
+   "justice-focal-repaired|energy-clean": 0.6824,
+   "justice-focal-repaired|press-clean": 0.6558,
+   "justice-flat|justice-flat-repaired": 0.9934,
+   "justice-flat|justice-generic": 0.8884,
+   "justice-flat|justice-generic-repaired": 0.9313,
+   "justice-flat|courts-clean": 0.814,
+   "justice-flat|courts-clip": 0.8369,
+   "justice-flat|courts-clip-repaired": 0.814,
+   "justice-flat|courts-repeat": 0.814,
+   "justice-flat|courts-repeat-repaired": 0.814,
+   "justice-flat|courts-focal": 0.865,
+   "justice-flat|courts-focal-repaired": 0.814,
+   "justice-flat|courts-flat": 0.8331,
+   "justice-flat|courts-flat-repaired": 0.814,
+   "justice-flat|courts-generic": 0.8865,
+   "justice-flat|courts-generic-repaired": 0.9297,
+   "justice-flat|executive-clean": 0.6324,
+   "justice-flat|economy-clean": 0.7815,
+   "justice-flat|energy-clean": 0.6752,
+   "justice-flat|press-clean": 0.6459,
+   "justice-flat-repaired|justice-generic": 0.8844,
+   "justice-flat-repaired|justice-generic-repaired": 0.9318,
+   "justice-flat-repaired|courts-clean": 0.8165,
+   "justice-flat-repaired|courts-clip": 0.8416,
+   "justice-flat-repaired|courts-clip-repaired": 0.8165,
+   "justice-flat-repaired|courts-repeat": 0.8165,
+   "justice-flat-repaired|courts-repeat-repaired": 0.8165,
+   "justice-flat-repaired|courts-focal": 0.8685,
+   "justice-flat-repaired|courts-focal-repaired": 0.8165,
+   "justice-flat-repaired|courts-flat": 0.8349,
+   "justice-flat-repaired|courts-flat-repaired": 0.8165,
+   "justice-flat-repaired|courts-generic": 0.8836,
+   "justice-flat-repaired|courts-generic-repaired": 0.9309,
+   "justice-flat-repaired|executive-clean": 0.629,
+   "justice-flat-repaired|economy-clean": 0.7915,
+   "justice-flat-repaired|energy-clean": 0.6824,
+   "justice-flat-repaired|press-clean": 0.6558,
+   "justice-generic|justice-generic-repaired": 0.9643,
+   "justice-generic|courts-clean": 0.7267,
+   "justice-generic|courts-clip": 0.7684,
+   "justice-generic|courts-clip-repaired": 0.7267,
+   "justice-generic|courts-repeat": 0.7267,
+   "justice-generic|courts-repeat-repaired": 0.7267,
+   "justice-generic|courts-focal": 0.8077,
+   "justice-generic|courts-focal-repaired": 0.7267,
+   "justice-generic|courts-flat": 0.7588,
+   "justice-generic|courts-flat-repaired": 0.7267,
+   "justice-generic|courts-generic": 0.9994,
+   "justice-generic|courts-generic-repaired": 0.9638,
+   "justice-generic|executive-clean": 0.5591,
+   "justice-generic|economy-clean": 0.6987,
+   "justice-generic|energy-clean": 0.6192,
+   "justice-generic|press-clean": 0.5648,
+   "justice-generic-repaired|courts-clean": 0.7724,
+   "justice-generic-repaired|courts-clip": 0.8117,
+   "justice-generic-repaired|courts-clip-repaired": 0.7724,
+   "justice-generic-repaired|courts-repeat": 0.7724,
+   "justice-generic-repaired|courts-repeat-repaired": 0.7724,
+   "justice-generic-repaired|courts-focal": 0.8424,
+   "justice-generic-repaired|courts-focal-repaired": 0.7724,
+   "justice-generic-repaired|courts-flat": 0.801,
+   "justice-generic-repaired|courts-flat-repaired": 0.7724,
+   "justice-generic-repaired|courts-generic": 0.9642,
+   "justice-generic-repaired|courts-generic-repaired": 0.9994,
+   "justice-generic-repaired|executive-clean": 0.5983,
+   "justice-generic-repaired|economy-clean": 0.7416,
+   "justice-generic-repaired|energy-clean": 0.6435,
+   "justice-generic-repaired|press-clean": 0.6163,
+   "courts-clean|courts-clip": 0.9718,
+   "courts-clean|courts-clip-repaired": 1.0,
+   "courts-clean|courts-repeat": 1.0,
+   "courts-clean|courts-repeat-repaired": 1.0,
+   "courts-clean|courts-focal": 0.93,
+   "courts-clean|courts-focal-repaired": 1.0,
+   "courts-clean|courts-flat": 0.9902,
+   "courts-clean|courts-flat-repaired": 1.0,
+   "courts-clean|courts-generic": 0.7244,
+   "courts-clean|courts-generic-repaired": 0.7691,
+   "courts-clean|executive-clean": 0.7037,
+   "courts-clean|economy-clean": 0.7727,
+   "courts-clean|energy-clean": 0.707,
+   "courts-clean|press-clean": 0.739,
+   "courts-clip|courts-clip-repaired": 0.9718,
+   "courts-clip|courts-repeat": 0.9718,
+   "courts-clip|courts-repeat-repaired": 0.9718,
+   "courts-clip|courts-focal": 0.9625,
+   "courts-clip|courts-focal-repaired": 0.9718,
+   "courts-clip|courts-flat": 0.9723,
+   "courts-clip|courts-flat-repaired": 0.9718,
+   "courts-clip|courts-generic": 0.7666,
+   "courts-clip|courts-generic-repaired": 0.8089,
+   "courts-clip|executive-clean": 0.7041,
+   "courts-clip|economy-clean": 0.772,
+   "courts-clip|energy-clean": 0.7216,
+   "courts-clip|press-clean": 0.7384,
+   "courts-clip-repaired|courts-repeat": 1.0,
+   "courts-clip-repaired|courts-repeat-repaired": 1.0,
+   "courts-clip-repaired|courts-focal": 0.93,
+   "courts-clip-repaired|courts-focal-repaired": 1.0,
+   "courts-clip-repaired|courts-flat": 0.9902,
+   "courts-clip-repaired|courts-flat-repaired": 1.0,
+   "courts-clip-repaired|courts-generic": 0.7244,
+   "courts-clip-repaired|courts-generic-repaired": 0.7691,
+   "courts-clip-repaired|executive-clean": 0.7037,
+   "courts-clip-repaired|economy-clean": 0.7727,
+   "courts-clip-repaired|energy-clean": 0.707,
+   "courts-clip-repaired|press-clean": 0.739,
+   "courts-repeat|courts-repeat-repaired": 1.0,
+   "courts-repeat|courts-focal": 0.93,
+   "courts-repeat|courts-focal-repaired": 1.0,
+   "courts-repeat|courts-flat": 0.9902,
+   "courts-repeat|courts-flat-repaired": 1.0,
+   "courts-repeat|courts-generic": 0.7244,
+   "courts-repeat|courts-generic-repaired": 0.7691,
+   "courts-repeat|executive-clean": 0.7037,
+   "courts-repeat|economy-clean": 0.7727,
+   "courts-repeat|energy-clean": 0.707,
+   "courts-repeat|press-clean": 0.739,
+   "courts-repeat-repaired|courts-focal": 0.93,
+   "courts-repeat-repaired|courts-focal-repaired": 1.0,
+   "courts-repeat-repaired|courts-flat": 0.9902,
+   "courts-repeat-repaired|courts-flat-repaired": 1.0,
+   "courts-repeat-repaired|courts-generic": 0.7244,
+   "courts-repeat-repaired|courts-generic-repaired": 0.7691,
+   "courts-repeat-repaired|executive-clean": 0.7037,
+   "courts-repeat-repaired|economy-clean": 0.7727,
+   "courts-repeat-repaired|energy-clean": 0.707,
+   "courts-repeat-repaired|press-clean": 0.739,
+   "courts-focal|courts-focal-repaired": 0.93,
+   "courts-focal|courts-flat": 0.9341,
+   "courts-focal|courts-flat-repaired": 0.93,
+   "courts-focal|courts-generic": 0.8061,
+   "courts-focal|courts-generic-repaired": 0.8399,
+   "courts-focal|executive-clean": 0.7179,
+   "courts-focal|economy-clean": 0.7986,
+   "courts-focal|energy-clean": 0.746,
+   "courts-focal|press-clean": 0.7347,
+   "courts-focal-repaired|courts-flat": 0.9902,
+   "courts-focal-repaired|courts-flat-repaired": 1.0,
+   "courts-focal-repaired|courts-generic": 0.7244,
+   "courts-focal-repaired|courts-generic-repaired": 0.7691,
+   "courts-focal-repaired|executive-clean": 0.7037,
+   "courts-focal-repaired|economy-clean": 0.7727,
+   "courts-focal-repaired|energy-clean": 0.707,
+   "courts-focal-repaired|press-clean": 0.739,
+   "courts-flat|courts-flat-repaired": 0.9902,
+   "courts-flat|courts-generic": 0.757,
+   "courts-flat|courts-generic-repaired": 0.7981,
+   "courts-flat|executive-clean": 0.7017,
+   "courts-flat|economy-clean": 0.7684,
+   "courts-flat|energy-clean": 0.7097,
+   "courts-flat|press-clean": 0.7375,
+   "courts-flat-repaired|courts-generic": 0.7244,
+   "courts-flat-repaired|courts-generic-repaired": 0.7691,
+   "courts-flat-repaired|executive-clean": 0.7037,
+   "courts-flat-repaired|economy-clean": 0.7727,
+   "courts-flat-repaired|energy-clean": 0.707,
+   "courts-flat-repaired|press-clean": 0.739,
+   "courts-generic|courts-generic-repaired": 0.9648,
+   "courts-generic|executive-clean": 0.5575,
+   "courts-generic|economy-clean": 0.6964,
+   "courts-generic|energy-clean": 0.6179,
+   "courts-generic|press-clean": 0.5641,
+   "courts-generic-repaired|executive-clean": 0.5979,
+   "courts-generic-repaired|economy-clean": 0.7394,
+   "courts-generic-repaired|energy-clean": 0.6422,
+   "courts-generic-repaired|press-clean": 0.6149,
+   "executive-clean|economy-clean": 0.7124,
+   "executive-clean|energy-clean": 0.6213,
+   "executive-clean|press-clean": 0.8337,
+   "economy-clean|energy-clean": 0.7083,
+   "economy-clean|press-clean": 0.7415,
+   "energy-clean|press-clean": 0.6658
+  }
+ },
+ "distinctiveness": {
+  "dinov2": {
+   "justice-clean": {
+    "meanSimilarity": 0.8891
+   },
+   "justice-clip": {
+    "meanSimilarity": 0.889
+   },
+   "justice-clip-repaired": {
+    "meanSimilarity": 0.8891
+   },
+   "justice-repeat": {
+    "meanSimilarity": 0.8891
+   },
+   "justice-repeat-repaired": {
+    "meanSimilarity": 0.8891
+   },
+   "justice-focal": {
+    "meanSimilarity": 0.8735
+   },
+   "justice-focal-repaired": {
+    "meanSimilarity": 0.8891
+   },
+   "justice-flat": {
+    "meanSimilarity": 0.8898
+   },
+   "justice-flat-repaired": {
+    "meanSimilarity": 0.8891
+   },
+   "justice-generic": {
+    "meanSimilarity": 0.8332
+   },
+   "justice-generic-repaired": {
+    "meanSimilarity": 0.8593
+   },
+   "courts-clean": {
+    "meanSimilarity": 0.877
+   },
+   "courts-clip": {
+    "meanSimilarity": 0.8678
+   },
+   "courts-clip-repaired": {
+    "meanSimilarity": 0.877
+   },
+   "courts-repeat": {
+    "meanSimilarity": 0.877
+   },
+   "courts-repeat-repaired": {
+    "meanSimilarity": 0.877
+   },
+   "courts-focal": {
+    "meanSimilarity": 0.8737
+   },
+   "courts-focal-repaired": {
+    "meanSimilarity": 0.877
+   },
+   "courts-flat": {
+    "meanSimilarity": 0.8659
+   },
+   "courts-flat-repaired": {
+    "meanSimilarity": 0.877
+   },
+   "courts-generic": {
+    "meanSimilarity": 0.8332
+   },
+   "courts-generic-repaired": {
+    "meanSimilarity": 0.8593
+   },
+   "executive-clean": {
+    "meanSimilarity": 0.6347
+   },
+   "economy-clean": {
+    "meanSimilarity": 0.6064
+   },
+   "energy-clean": {
+    "meanSimilarity": 0.6899
+   },
+   "press-clean": {
+    "meanSimilarity": 0.7215
+   }
+  },
+  "dinov3": {
+   "justice-clean": {
+    "meanSimilarity": 0.872
+   },
+   "justice-clip": {
+    "meanSimilarity": 0.8713
+   },
+   "justice-clip-repaired": {
+    "meanSimilarity": 0.872
+   },
+   "justice-repeat": {
+    "meanSimilarity": 0.872
+   },
+   "justice-repeat-repaired": {
+    "meanSimilarity": 0.872
+   },
+   "justice-focal": {
+    "meanSimilarity": 0.8558
+   },
+   "justice-focal-repaired": {
+    "meanSimilarity": 0.872
+   },
+   "justice-flat": {
+    "meanSimilarity": 0.8686
+   },
+   "justice-flat-repaired": {
+    "meanSimilarity": 0.872
+   },
+   "justice-generic": {
+    "meanSimilarity": 0.8017
+   },
+   "justice-generic-repaired": {
+    "meanSimilarity": 0.8399
+   },
+   "courts-clean": {
+    "meanSimilarity": 0.8451
+   },
+   "courts-clip": {
+    "meanSimilarity": 0.8564
+   },
+   "courts-clip-repaired": {
+    "meanSimilarity": 0.8451
+   },
+   "courts-repeat": {
+    "meanSimilarity": 0.8451
+   },
+   "courts-repeat-repaired": {
+    "meanSimilarity": 0.8451
+   },
+   "courts-focal": {
+    "meanSimilarity": 0.8632
+   },
+   "courts-focal-repaired": {
+    "meanSimilarity": 0.8451
+   },
+   "courts-flat": {
+    "meanSimilarity": 0.8547
+   },
+   "courts-flat-repaired": {
+    "meanSimilarity": 0.8451
+   },
+   "courts-generic": {
+    "meanSimilarity": 0.8004
+   },
+   "courts-generic-repaired": {
+    "meanSimilarity": 0.8382
+   },
+   "executive-clean": {
+    "meanSimilarity": 0.6589
+   },
+   "economy-clean": {
+    "meanSimilarity": 0.7643
+   },
+   "energy-clean": {
+    "meanSimilarity": 0.6824
+   },
+   "press-clean": {
+    "meanSimilarity": 0.6845
+   }
+  }
+ },
+ "duplicates": [
+  {
+   "model": "dinov2",
+   "pair": "justice-clean|justice-clip",
+   "cosine": 0.9983
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clean|justice-clip-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clean|justice-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clean|justice-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clean|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clean|justice-flat",
+   "cosine": 0.9953
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clean|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip|justice-clip-repaired",
+   "cosine": 0.9983
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip|justice-repeat",
+   "cosine": 0.9983
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip|justice-repeat-repaired",
+   "cosine": 0.9983
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip|justice-focal-repaired",
+   "cosine": 0.9983
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip|justice-flat-repaired",
+   "cosine": 0.9983
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip-repaired|justice-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip-repaired|justice-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip-repaired|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip-repaired|justice-flat",
+   "cosine": 0.9953
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-clip-repaired|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-repeat|justice-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-repeat|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-repeat|justice-flat",
+   "cosine": 0.9953
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-repeat|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-repeat-repaired|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-repeat-repaired|justice-flat",
+   "cosine": 0.9953
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-repeat-repaired|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-focal-repaired|justice-flat",
+   "cosine": 0.9953
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-focal-repaired|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-flat|justice-flat-repaired",
+   "cosine": 0.9953
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-generic|courts-generic",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "justice-generic-repaired|courts-generic-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clean|courts-clip-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clean|courts-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clean|courts-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clean|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clean|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clip-repaired|courts-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clip-repaired|courts-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clip-repaired|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-clip-repaired|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-repeat|courts-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-repeat|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-repeat|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-repeat-repaired|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-repeat-repaired|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov2",
+   "pair": "courts-focal-repaired|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clean|justice-clip",
+   "cosine": 0.999
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clean|justice-clip-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clean|justice-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clean|justice-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clean|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clean|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip|justice-clip-repaired",
+   "cosine": 0.999
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip|justice-repeat",
+   "cosine": 0.999
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip|justice-repeat-repaired",
+   "cosine": 0.999
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip|justice-focal-repaired",
+   "cosine": 0.999
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip|justice-flat-repaired",
+   "cosine": 0.999
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip-repaired|justice-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip-repaired|justice-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip-repaired|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-clip-repaired|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-repeat|justice-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-repeat|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-repeat|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-repeat-repaired|justice-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-repeat-repaired|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-focal-repaired|justice-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-generic|courts-generic",
+   "cosine": 0.9994
+  },
+  {
+   "model": "dinov3",
+   "pair": "justice-generic-repaired|courts-generic-repaired",
+   "cosine": 0.9994
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clean|courts-clip-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clean|courts-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clean|courts-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clean|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clean|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clip-repaired|courts-repeat",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clip-repaired|courts-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clip-repaired|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-clip-repaired|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-repeat|courts-repeat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-repeat|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-repeat|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-repeat-repaired|courts-focal-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-repeat-repaired|courts-flat-repaired",
+   "cosine": 1.0
+  },
+  {
+   "model": "dinov3",
+   "pair": "courts-focal-repaired|courts-flat-repaired",
+   "cosine": 1.0
+  }
+ ],
+ "qwen_images": "qa-report/art-critic/qwen"
+}
