@@ -35,6 +35,9 @@ function enPeopleH(s){const E=s.en,A=E.act||{},row=(r,id,t)=>{const m=id!=null&&
  return row(`${E.ut}: owns the wires and most plants, earns a return on a rate base of ${sxM(E.rb)}`,A.ceo,"President and CEO of "+E.ut)+row("Sets rates through hearings; a new party in the governor’s office usually brings a new chair",A.puc,"Chair, Public Utilities Commission")+row("Speaks for residential customers in every rate case",A.adv,"Consumer advocate")+row("Files comments and lawsuits against new plants and permits",A.env,"Clean Air Alliance")
   +(biz||[]).map(b=>`<div class="n"><b>${esc(b.nm)}</b> <small class="m">${esc(b.ceo)}, ${b.emp.toLocaleString("en-US")} employees</small><br><small class="m">An energy-intensive employer; its margins move with electricity prices and reliability.</small></div>`).join("")}
 const yrN=n=>`${n} year${n==1?"":"s"}`;
+// The inherited fleet as one engraved bar: nameplate capacity by source, read off the real plant list.
+function enMixH(E){const cap=ENS.map(k=>[k,E.c[k]]).filter(x=>x[1]>.005),tot=cap.reduce((a,x)=>a+x[1],0)||1;
+ return `<div class="en-mix" role="img" aria-label="Capacity mix by source, ${f1(tot)} gigawatts"><div class="en-mix-bar">${cap.map(([k,v])=>`<span style="width:${(v/tot*100).toFixed(2)}%;background:${ENC[k]}"></span>`).join("")}</div><div class="en-mix-key">${cap.map(([k,v])=>`<span><i style="background:${ENC[k]}"></i>${esc(ENN[k])} <b>${f1(v)} GW</b><small>${Math.round(v/tot*100)}%</small></span>`).join("")}</div></div>`}
 function vEnergy(s0){let s=G.S[G.home],E=s.en,base="";
  if(!E){s=JSON.parse(JSON.stringify(s));E=enInit(s);enStep(s,G.n);E=s.en;base=`<div class="c"><h3>${ic("bolt",14)} Opening grid report</h3><p class="m">This is the system you inherit in ${sn(G.home)}: the plants that exist today and how they serve the state. Quarterly measurements of prices, emissions and reliability begin when the first quarter closes.</p></div>`}
 
@@ -49,9 +52,9 @@ function enMine(s,E){const g=E.g||{},H=(E.h||[]).slice(-60),qs=H.map((x,i)=>qlab
   kpi("Air quality",Math.round(E.aq),"index; lower is cleaner (health damage ≈ "+Math.round(E.deaths||0)+" lives a year)",E.aq>(E.aq0||70)*1.1?"bad":"")].join("");
  const acts=(s.laws||[]).filter(L=>L.st!="repealed").flatMap(L=>L.items.filter(it=>["ecredit","ctax","erps","estd","epermit","egrid","eeff","eenv","erate","eplant"].includes(it.p.t)&&it.st!="ended"&&it.st!="void").map(it=>[L.title,it])),
   fed=(s.laws||[]).filter(L=>L.st!="repealed"&&L.fed).length;
- return`<div class="kpis">${kp}</div><div class="cols"><div>
+ return`<div class="kpis">${kp}</div>${enMixH(E)}<div class="cols"><div>
  <div class="c"><h3>${ic("coin",14)} Briefing</h3><p>${esc(enBrief(s))}</p><p class="m">${esc(enWhy(s))}</p></div>
- <div class="c"><h3>${ic("chart",14)} Where the power comes from</h3>${enStack(E)}</div>
+ <div class="c"><h3>${ic("chart",14)} Where the power comes from</h3>${rpFigureH({kicker:"Dispatch",title:"Generation by source, quarter by quarter",unit:"TWh a year",body:enStack(E),note:"Bars are what was actually dispatched, not nameplate capacity: wind and solar appear at the share they delivered."})}</div>
  <div class="c"><h3>${ic("chart",14)} Price, reserve and emissions</h3>${reportSeriesH([{label:"Retail price",unit:"¢/kWh",color:EC[0],values:H.map(x=>x[6])},{label:"Spare capacity",unit:"% of peak",color:EC[1],values:H.map(x=>x[7])},{label:"Carbon emissions",unit:"million tons",color:EC[2],values:H.map(x=>x[8])}],qs)}
   <p class="m">Prices move with fuel quickly and with building costs slowly: a rate case lets the utility pass its capital and operating costs to customers a few quarters after it spends them.</p></div>
  <div class="c"><h3>${ic("office",14)} Power plants</h3><table class="tb"><thead><tr><th>Source</th><th>Capacity</th><th>Share of output</th><th>Running</th></tr></thead><tbody>${cap.map(([k,v])=>`<tr><td>${enPrivP(ENC[k])}${ENN[k]}</td><td>${f1(v)} GW</td><td>${enPct(g,[k])}%</td><td>${Math.round(100*(g[k]||0)/Math.max(.01,v*8.76))}% of the year</td></tr>`).join("")}</tbody></table>
@@ -70,7 +73,7 @@ function enMapH(){const m=ENM[ENMET],ids=Object.keys(G.S).filter(id=>G.S[id].en)
  return`<div class="subnav">${Object.keys(ENM).map(k=>`<button class="${k==ENMET?"on":""}" onclick="ENMET='${k}';render()">${ENM[k][0]}</button>`).join("")}</div><div class="cols"><div class="c"><h3>${ic("map",14)} ${ENM[ENMET][0]} by state</h3>
  ${usMap({fill,sel,home:G.home,click:"enPick",tip:id=>G.S[id]&&G.S[id].en?`${sn(id)}: ${f1(m[1](G.S[id]))}${m[2]}`:sn(id)})}<p class="m">Lightest ${f1(lo)}${m[2]}, brightest ${f1(hi)}${m[2]}. Click a state. The same laws behave differently here because each state starts with a different mix of coal, gas, nuclear, hydro, wind and sun, and regulators with different habits.</p></div>
  <div class="c"><h3>${ic("flag",14)} ${esc(sn(sel))}${sel==G.home?" (your state)":""}</h3><div class="kpis">${kpi("Price",f1(E.p)+"¢","per kWh")+kpi("Spare capacity",Math.round(E.rm*100)+"%","at peak",E.rm<.08?"bad":"")+kpi("Coal",enPct(g,["coal"])+"%","of power")+kpi("Clean",enPct(g,["win","sol","hyd","nuc"])+"%","of power")}</div>
- ${enStack(E)}<p class="m">${esc(E.ut)} serves ${sn(sel)}. ${cnt(E.pj.filter(j=>j.st!="dead").length,"project")} in the pipeline. </p>
+ ${rpFigureH({kicker:"Dispatch",title:"Generation by source, quarter by quarter",unit:"TWh a year",body:enStack(E)})}<p class="m">${esc(E.ut)} serves ${sn(sel)}. ${cnt(E.pj.filter(j=>j.st!="dead").length,"project")} in the pipeline. </p>
  ${(G.al&&G.al.lb&&G.al.lb[sel]||[]).filter(e=>e.a=="env"&&e.st=="active").slice(0,3).map(e=>`<div class="n"><b>${esc(e.t)}</b> <small class="m">${esc(e.x||"")}</small></div>`).join("")}</div></div>`}
 function enPick(id){ENSEL=id;render()}
 function enLawH(s){const T=enTpl(s);return`<div class="c"><h3>${ic("draft",14)} Draft an energy bill</h3><p class="m" style="margin:0 0 6px">Each button writes a ready bill on the Drafting tab, sized for your state. The analysis there says what it changes and, as important, what it cannot change quickly. Federal bills (Congress) can add credits and a carbon price for every state, but cannot authorize plants or set rates.</p>

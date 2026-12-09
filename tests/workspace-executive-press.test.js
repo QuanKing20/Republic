@@ -1,6 +1,7 @@
-// U1 batch: the Executive workspace opens with one live administration strip, and the Press wire is a feed of
-// distinct filings. Both replaced duplicate presentation — a painted scene shown twice, and wire items reprinted
-// in the lead column — so these tests assert the duplicates are gone and the numbers are the state's own.
+// U5: the Executive workspace opens with its own masthead plate and five engraved instruments (the U1 strip
+// became the shared kit's instrument row), and the Press wire is a feed of distinct filings. Both replaced
+// duplicate presentation — a painted scene shown twice, and wire items reprinted in the lead column — so these
+// tests assert the duplicates are gone and the numbers are the state's own.
 const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 
@@ -9,22 +10,24 @@ const pres = (seed = 61) => {
   g.run("render=function(){};lbills=function(){};scandal=function(){};G.bills=[];G.off=2;syncSeat();setExec('pres',G.me);tab='Executive'");
   return g;
 };
-// read one fact out of the rendered strip, by its label
+// read one instrument out of the rendered strip, by its label
 const fact = (h, label) => {
-  const m = h.match(new RegExp('<button class="kp admin-fact[^"]*"[^>]*><small>' + label + '</small><b>(\\d+)</b>', "i"));
+  const m = h.match(new RegExp('<div class="rp-stat[^"]*"><small>' + label + '</small><b>(\\d+)</b>', "i"));
   return m ? +m[1] : null;
 };
 
-test("the Executive tab paints its scene once, then a single administration strip", () => {
+test("the Executive tab opens with its own masthead plate over the painted office, then five instruments", () => {
   const g = pres();
   const h = g.run("vX()");
-  assert.equal((h.match(/class="xhero"/g) || []).length, 0, "the banner already carries the painted scene");
-  assert.match(h, /class="c admin-strip"/);
+  assert.equal((h.match(/class="xhero"/g) || []).length, 0, "no second painted hero");
+  assert.match(h, /class="rp-mast"/, "the plate is the shared masthead, not a local hero");
+  assert.match(h, /data-institution="executive"/);
+  assert.equal((h.match(/class="rp-stat[ "]/g) || []).length, 5, "five engraved instruments, no more");
   assert.doesNotMatch(h, /Administration priorities/, "the four-card brief that restated the counts was removed");
-  assert.equal(g.run("banner(0)").match(/class="scene"/g).length, 1, "the screen's one banner is still there");
+  assert.equal(g.run("banner(0)"), "", "the Executive tab owns its masthead, so the global banner stays away");
 });
 
-test("every count in the strip is the state's own count", () => {
+test("every instrument reads the state's own count", () => {
   const g = pres(62);
   const h = g.run("vX()");
   assert.equal(fact(h, "Decisions waiting"), g.run("openI().filter(i=>i.k==='exec').length"));
@@ -32,10 +35,10 @@ test("every count in the strip is the state's own count", () => {
   assert.equal(fact(h, "Acting department heads"), g.run("ags('F').filter(a=>!headOf(a)).length"));
   assert.equal(fact(h, "Orders in force"), g.run("G.ex.ord.filter(o=>o.l==='F'&&o.st==='active').length"));
   assert.equal(fact(h, "Cases before the courts"), g.run("G.ct.cs.filter(c=>c.lv==='F'&&c.st!=='closed').length"));
-  assert.equal([...h.matchAll(/class="kp admin-fact/g)].length, 5, "exactly the five live counts");
+  assert.equal([...h.matchAll(/class="rp-stat[ "]/g)].length, 5, "exactly the five live counts");
 });
 
-test("a bill on the desk moves the signature count and is listed where the count points", () => {
+test("a bill on the desk moves the signature instrument and is listed where the count points", () => {
   const g = pres(63);
   const before = fact(g.run("vX()"), "Bills awaiting signature");
   g.run(`(function(){const m=who(members('USH').find(x=>!x.P).id);const b=mkB('Trade Enforcement Act',[{t:'sp',k:'inf',d:1}],{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'USH',false);b.st='exec';b.fin=b.p;b.ver.USH=b.p})()`);

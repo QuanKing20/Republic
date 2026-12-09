@@ -17,10 +17,17 @@ function sceneSvg(l){const gold="#c9a24e";
 // ---- Executive tab
 let XSEL="edu";const lvName=l=>l=="F"?"Federal government":`State of ${sn(G.home)}`;
 const mtr=(v,lo,hi)=>`<span class="mtr ${v<lo?"lo":v<hi?"md":""}"><span class="mt"><i style="width:${cl(v,0,100)}%"></i></span>${Math.round(v)}</span>`;
-function cabH(l,mine){return ags(l).map(a=>{const h=headOf(a),acting=!h;return`<div class="ag"><div>${h?`<button class="lnk" onclick="openPro(${h.id})" aria-label="Open profile">${portrait(h,44)}</button>`:`<div style="width:44px;height:44px;border-radius:50%;background:var(--pan2);display:flex;align-items:center;justify-content:center;color:var(--mut)">?</div>`}</div>
- <div><b>${agNm(l,a.id).replace("State Department","Dept.").replace("Department","Dept.")}</b><small class="m">${h?`${esc(AGT[l][a.id])} ${esc(h.nm)} ${PB(h.p)} · ${h.cmp>.68?"highly capable":h.cmp<.45?"inexperienced":"capable"}, ${h.int>.65?"clean record":h.int<.4?"ethics questions":"ordinary record"}`:`<i>Acting head only: no confirmed ${esc(AGT[l][a.id].toLowerCase())}</i>`}</small>
- <small class="m">Staffing ${Math.round(a.stf)}% · morale ${Math.round(a.mor)} · budget ${a.bud>=1?"+":""}${Math.round((a.bud-1)*100)}% · backlog ${Math.round(a.bk*12)}${a.ov>.5?" · <b style=\"color:var(--no)\">court setbacks</b>":""}</small></div>
- <div>${mtr(a.perf,45,62)}<small class="m" style="text-align:right;display:block">${a.perf>=72?"strong":a.perf>=55?"adequate":a.perf>=42?"struggling":"failing"}</small>${mine&&h?`<button class="s" style="margin-top:4px" onclick="xFire('${l}','${a.id}')">Replace</button>`:""}</div></div>`}).join("")}
+// The cabinet wall: one tile per department. The secretary's portrait and the performance ring are the
+// instruments; the tile carries only the facts a president needs to judge the department. Presentation only:
+// it reads agency state and reuses the real dismiss handler.
+function cabWallH(l,mine){
+ return `<div class="cab-wall">${ags(l).map(a=>{const h=headOf(a),nm=agNm(l,a.id).replace("State Department","Dept.").replace("Department","Dept."),role=AGT[l][a.id];
+  return `<article class="cab-tile${h?"":" acting"}">
+   <div class="cab-face">${h?`<button class="lnk" onclick="openPro(${h.id})" aria-label="Open ${esc(h.nm)}’s profile">${portrait(h,88,"priority")}</button>`:`<span class="cab-vacant" aria-hidden="true">?</span>`}</div>
+   <div class="cab-id"><small class="cab-agency">${esc(nm)}</small>${h?`<button class="lnk cab-name" onclick="openPro(${h.id})">${esc(h.nm)}</button> ${PB(h.p)}<small>${esc(role)} · ${h.cmp>.68?"highly capable":h.cmp<.45?"inexperienced":"capable"} · ${h.int>.65?"clean record":h.int<.4?"ethics questions":"ordinary record"}</small>`:`<small class="cab-acting">Acting head only: no confirmed ${esc(role.toLowerCase())}.</small>`}</div>
+   <div class="cab-instruments">${rpRingH(a.perf,58)}<div class="cab-bars">${rpBarH(a.stf,"Staffing")}${rpBarH(a.mor,"Morale")}</div></div>
+   <div class="cab-foot"><small>Budget ${a.bud>=1?"+":""}${Math.round((a.bud-1)*100)}% · backlog ${Math.round(a.bk*12)}${a.ov>.5?" · court setbacks":""}</small>${mine&&h?`<button class="s" onclick="xFire('${l}','${a.id}')">Replace</button>`:""}</div>
+  </article>`}).join("")}</div>`}
 function xFire(l,id){const a=agOf(l,id),h=headOf(a);if(!h)return;if(!exCan(l,"Dismissing an official"))return;if(!confirmAsk(`Dismiss ${h.nm}? ${h.nm} will remember it.`))return;news(`${chN(l)} dismisses ${h.nm}`,`${AGT[l][id]} ${h.nm} was removed from ${agNm(l,id)}.`);vacate(l,a,"dismissed","you replaced them");msg=`${h.nm} dismissed.`;render()}
 const confirmAsk=t=>typeof window!="undefined"&&typeof window.confirm=="function"?window.confirm(t):true;
 function nomH(l){const N=G.ex.nom.filter(n=>n.l==l&&n.st=="pick"&&!n.jud);if(!N.length)return"";
@@ -56,28 +63,68 @@ function progH(l){const f=l=="F",chL=f?["USH","USS"]:(G.home=="NE"?["SH"]:["SH",
  ${R.length?R.map(row).join(""):`<p class="m">No requests are pending. Draft one at the legislative desk; a request moves faster than an ordinary bill but still needs the votes.</p>`}
  ${D.length?`<h4 style="margin:10px 0 4px">Bills awaiting your signature</h4>${D.map(b=>`<div class="n"><b>${esc(b.t)}</b> <small class="m">${esc(nmOf(b.sp.id))}</small>${deskH(b)}</div>`).join("")}`:""}
  <button class="s" onclick="tab='Legislature';render()">Open the legislature</button></div>`}
-// The administration strip is the whole header of the Executive tab. The screen used to repeat the banner's
-// painted scene as a second hero and then a four-card brief that restated the same counts, which pushed the
-// cabinet, the orders and the budget below the first screen. It now reports those live counts once, and each
-// count is a way into the panel that explains it. Presentation only: it reads state and changes nothing.
-function adminStripH(l){
- if(!l)return"";
- const room=l==="F"?"The White House":"The Governor’s office",
-  decisions=openI().filter(i=>i.k==="exec").length,
-  signature=G.bills.filter(b=>b.st==="exec"&&b.lvl===l).length,
-  acting=ags(l).filter(a=>!headOf(a)).length,
-  orders=G.ex.ord.filter(o=>o.l===l&&o.st==="active").length,
-  cases=G.ct.cs.filter(c=>c.lv===l&&c.st!=="closed").length,
-  fact=(n,label,sub,id,extra)=>`<button class="kp admin-fact${n?"":" quiet"}${extra?" "+extra:""}" data-action-kind="inspect" onclick="${id==="Courts"?"tab='Courts';render()":`revealWorkspaceSection('${id}')`}"><small>${esc(label)}</small><b>${n}</b><span>${esc(sub)}</span></button>`;
- return `<section class="c admin-strip" aria-label="Administration status"><div class="admin-strip-head"><div><small class="command-kicker">${esc(room)} · ${esc(qlab(G.n.q))}</small><h2>This administration</h2><p>Your desk, the cabinet that carries it out, and the courts that test it.</p></div><div class="admin-strip-slots"><b>${G.cap}<span> / ${slotMax()}</span></b><small>schedule slots this quarter</small></div></div>
- <div class="kpis admin-facts">${fact(decisions,"Decisions waiting","on your desk","exec-decisions")}${fact(signature,"Bills awaiting signature","passed by the legislature","exec-program")}${fact(acting,"Acting department heads","without confirmed leadership","exec-cabinet",acting?"warn":"")}${fact(orders,"Orders in force","that a court may test","exec-orders")}${fact(cases,"Cases before the courts","laws and orders under challenge","Courts")}</div></section>`;
-}
-function vX(){const l=exLv(),show=l||"S",E=G.ex,c=chief(show),I=openI().filter(i=>i.k=="exec"),em=emOn(show);
- const left=`${l?`<div class="c" id="exec-decisions"><h3>${ic("bell",14)} Decisions</h3>${I.length?I.map(itemH).join(""):`<p class="m">Nothing is waiting. Department heads bring matters to you when they need a decision.</p>`}</div>`:`<div class="c"><h3>${ic("flag",14)} The ${show=="F"?"administration":"state administration"}</h3><p class="m">${esc(chN(show))} ${esc(c.nm)} (${c.p}) runs the ${lvN(show)} government. You are not in the executive branch; as a member of the legislature you confirm nominees, pass budgets and can investigate. Higher office puts these decisions on your desk.</p></div>`}
- ${l?`<div id="exec-program">${progH(l)}</div>`:""}<div id="exec-cabinet">${l?nomH(l):""}<div class="c"><h3>${ic("office",14)} ${l?"Your cabinet":"The cabinet"}</h3>${cabH(show,!!l)}</div></div>`;
- const right=`${l?`<div id="exec-budget">${budH()}</div>`:""}${l?`<div id="exec-orders">${ordCatH(l)}${ordsH()}</div>`:ordsH()}${probesH()}${em?`<div class="c"><h3>${ic("fire",14)} Emergency in force</h3><p>${esc(em.k)}: emergency powers run until ${qlab(em.q1)}. Orders issued under them end with the emergency unless the legislature extends it.</p></div>`:""}
- <div class="c"><h3>${ic("chart",14)} Government at a glance</h3><p class="m" style="margin:0">Agency performance changes how well every program dollar works (up to ±10%).</p>${["F","S"].map(x=>`<div class="n"><b>${lvName(x)}</b> ${mtr(ags(x).reduce((a,b)=>a+b.perf,0)/7,45,62)}<small class="m">${ags(x).filter(a=>!headOf(a)).length} acting heads · ${E.ord.filter(o=>o.l==x&&o.st=="active").length} orders in force</small></div>`).join("")}</div>`;
- return`${l?adminStripH(l):`<div class="xhero">${scenePaintH(show==="F"?"president-office":"governor-office")}<div class="ht"><div><small>${lvName(show)}</small><h2>${chN(show)} ${esc(c.nm)}</h2></div><div class="m">${ags(show).filter(a=>!headOf(a)).length} departments run by acting heads</div></div></div>`}<div class="cols"><div>${left}</div><div>${right}</div></div>`}
+// The situation rail sits beside the desk and carries only standing business the masthead does not:
+// orders in force with their legal authority, litigation, the legislature and the budget.
+function execRailH(l){
+ const orders=G.ex.ord.filter(o=>o.l===l&&o.st==="active"),
+  cases=G.ct.cs.filter(c=>c.lv===l&&c.st!=="closed"),
+  bills=G.bills.filter(b=>b.st==="exec"&&b.lvl===l),
+  acting=ags(l).filter(a=>!headOf(a)).length,B=G.ex.bud;
+ const orderRows=orders.slice(0,4).map(o=>`<div class="rail-row"><span><b>${esc(o.nm)}</b><small>${esc(qlab(o.q))} · authority ${Math.round(o.au*100)}%</small></span><span class="rp-bar compact" aria-hidden="true"><span class="rp-bar-track"><i style="width:${cl(o.au*100,2,100).toFixed(1)}%"></i></span></span></div>`).join("");
+ return `<aside class="exec-rail" aria-label="Standing business">
+ <section class="rail-block"><h4>Legal authority</h4>${orderRows||`<p class="rail-empty">No order is in force. An order is only as strong as the statute, emergency or rulemaking behind it.</p>`}<button class="s" onclick="revealWorkspaceSection('exec-orders')">Open the order desk</button></section>
+ <section class="rail-block"><h4>Before the courts</h4><p class="rail-big">${cases.length}</p><p class="rail-empty">${cases.length?esc(cases.slice(0,2).map(c=>c.nm).join("; ")+"."):"No law or order of this administration is under challenge."}</p><button class="s" onclick="tab='Courts';render()">Courts</button></section>
+ <section class="rail-block"><h4>Legislature</h4><p class="rail-big">${bills.length}</p><p class="rail-empty">bill${bills.length===1?"":"s"} awaiting your signature · ${acting} department${acting===1?"":"s"} without confirmed leadership</p><button class="s" onclick="revealWorkspaceSection('exec-program')">The program</button></section>
+ <section class="rail-block"><h4>Money</h4><p class="rail-big">FY${(B&&B.fy)||fyOf()}</p><p class="rail-empty">${B&&B.st!=="done"?"The budget desk is open: each step moves an area by 4% of its spending.":"The budget is settled for this year."}</p><button class="s" onclick="revealWorkspaceSection('exec-budget')">Budget desk</button></section>
+</aside>`}
+// A clear desk is not a blank card: it states the standing business that remains and where it is done.
+function execQuietH(l){const acting=ags(l).filter(a=>!headOf(a)).length,orders=G.ex.ord.filter(o=>o.l===l&&o.st==="active").length,B=G.ex.bud,
+ pending=[acting?`${acting} department${acting===1?"":"s"} without confirmed leadership`:"",orders?`${orders} order${orders===1?"":"s"} in force`:"",B&&B.st!=="done"?"an open budget desk":"a settled budget"].filter(Boolean);
+ return `<div class="desk-clear"><div class="desk-clear-mark" aria-hidden="true">${ic("flag",26)}</div><div><b>Nothing is waiting for a decision.</b><p>Department heads bring matters to your desk when they need one. Standing business remains: ${esc(pending.join(", "))}.</p></div></div>`}
+// The Executive workspace is a desk, not a dashboard: a masthead plate, five engraved instruments, the
+// decisions in a ruled ledger, the cabinet as a portrait wall, and the legal and financial documents below.
+// Every control is the game's own handler; nothing here creates state or consumes random numbers.
+function vX(){const l=exLv(),show=l||"S",E=G.ex,c=chief(show),I=openI().filter(i=>i.k==="exec"),em=emOn(show),
+ decisions=I.length,signature=G.bills.filter(b=>b.st==="exec"&&b.lvl===show).length,
+ acting=ags(show).filter(a=>!headOf(a)).length,
+ orders=E.ord.filter(o=>o.l===show&&o.st==="active").length,
+ cases=G.ct.cs.filter(x=>x.lv===show&&x.st!=="closed").length;
+ const mast=rpMastH({kind:"executive",kicker:l?"The White House · executive branch":"The executive branch",
+  title:`${chN(show)} ${esc(c.nm)}`,sub:l?`${lvName(show)} · ${G.cap} of ${slotMax()} schedule slots remain this quarter`:`Who runs the ${lvN(show)} agencies, and how well`,
+  scene:show==="F"?"president-office":"governor-office",icon:"flag",foot:`${esc(qlab(G.n.q))} · ${l?"your administration":"not your branch"} · ${c.p==="D"?"Democratic":"Republican"} administration`,
+  aside:`<div class="rp-issue"><small>${l?"In office":"Observing"}</small><time>${esc(qlab(G.n.q))}</time><span>${esc(l?"The desk is yours":"Executive branch")}</span></div>`});
+ const strip=rpStatsH([
+  {label:"Decisions waiting",value:String(decisions),sub:decisions?"on your desk":"desk clear",tone:decisions?"warn":""},
+  {label:"Bills awaiting signature",value:String(signature),sub:"passed by the legislature"},
+  {label:"Acting department heads",value:String(acting),sub:"without confirmed leadership",tone:acting?"warn":""},
+  {label:"Orders in force",value:String(orders),sub:"that a court may test"},
+  {label:"Cases before the courts",value:String(cases),sub:"laws and orders under challenge"}
+ ]);
+ const main=()=>`<div class="exec-spread">
+  <div class="exec-main">
+   <section class="c exec-ledger" id="exec-decisions"><header class="exec-head"><div><small class="command-kicker">01 · On the desk</small><h3>${ic("bell",14)} Decisions</h3></div><span class="exec-count">${decisions}</span></header>
+    ${decisions?I.map(itemH).join(""):execQuietH(l)}</section>
+   <section class="c exec-cabinet-card" id="exec-cabinet"><header class="exec-head"><div><small class="command-kicker">02 · The administration</small><h3>${ic("office",14)} Your cabinet</h3></div><small class="exec-meta">${ags(l).length-acting} of ${ags(l).length} confirmed</small></header>${nomH(l)}${cabWallH(l,true)}</section>
+   <section id="exec-program">${progH(l)}</section>
+  </div>
+  ${execRailH(l)}
+ </div>
+ <div class="exec-docs">
+  <div id="exec-budget">${budH()}</div>
+  <div id="exec-orders">${ordCatH(l)}${ordsH()}</div>
+  <div class="exec-aside-docs">${probesH()}${em?`<div class="c"><h3>${ic("fire",14)} Emergency in force</h3><p>${esc(em.k)}: emergency powers run until ${qlab(em.q1)}. Orders issued under them end with the emergency unless the legislature extends it.</p></div>`:""}
+  <div class="c exec-glance"><h3>${ic("chart",14)} Government at a glance</h3><p class="m" style="margin:0">Agency performance changes how well every program dollar works (up to ±10%).</p>${["F","S"].map(x=>`<div class="glance-row"><span><b>${lvName(x)}</b><small>${ags(x).filter(a=>!headOf(a)).length} acting heads · ${E.ord.filter(o=>o.l===x&&o.st==="active").length} orders in force</small></span>${rpRingH(ags(x).reduce((a,b)=>a+b.perf,0)/7,54)}</div>`).join("")}</div></div>
+ </div>`;
+ const observe=`<div class="exec-spread">
+  <div class="exec-main">
+   <section class="c"><header class="exec-head"><div><small class="command-kicker">The branch</small><h3>${ic("flag",14)} The ${show==="F"?"administration":"state administration"}</h3></div></header><p class="m">${esc(chN(show))} ${esc(c.nm)} (${c.p}) runs the ${lvN(show)} government. You are not in the executive branch; as a member of the legislature you confirm nominees, pass budgets and can investigate. Higher office puts these decisions on your desk.</p></section>
+   <section class="c exec-cabinet-card"><header class="exec-head"><div><small class="command-kicker">The administration</small><h3>${ic("office",14)} The cabinet</h3></div></header>${cabWallH(show,false)}</section>
+   ${ordsH()}
+  </div>
+  <aside class="exec-rail" aria-label="Standing business"><section class="rail-block"><h4>Before the courts</h4><p class="rail-big">${cases}</p><p class="rail-empty">laws and orders of this ${lvN(show)} government under challenge</p><button class="s" onclick="tab='Courts';render()">Courts</button></section>
+   <section class="rail-block"><h4>Standing business</h4><p class="rail-big">${acting}</p><p class="rail-empty">department${acting===1?"":"s"} without confirmed leadership; ${orders} order${orders===1?"":"s"} in force</p></section></aside>
+ </div>`;
+ return mast+strip+(l?main():observe)}
 // ---- Courts tab
 let CTV="F",CTC=null;
 const spec=(L,note)=>{const bands=[["lib","Liberal",L.filter(m=>m.ph<-.15)],["mid","Centrist",L.filter(m=>Math.abs(m.ph)<=.15)],["con","Conservative",L.filter(m=>m.ph>.15)]];return `<section class="judicial-alignment" aria-label="PHILOSOPHY OF THE BENCH"><div class="judicial-alignment-heading"><small>PHILOSOPHY OF THE BENCH</small><span>${note||"Alignment, not predicted votes"}</span></div><div class="judicial-alignment-grid">${bands.map(([k,label,js])=>`<div class="judicial-band ${k}"><span>${label}</span><strong>${js.length}</strong><div class="judicial-markers">${js.map(m=>`<i title="${esc(m.nm)}" aria-hidden="true"></i>`).join("")}</div></div>`).join("")}</div></section>`};
