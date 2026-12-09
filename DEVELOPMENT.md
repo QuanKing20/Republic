@@ -1,3 +1,34 @@
+## Dec 9 Lane 1 Art Director: owner feedback by kind, review-bound evidence, and a quality-diversity archive (`freebuff/u1-u2-152`)
+
+Owner redirection (issue #65, comment 7562205701) put feedback intake and candidate evolution ahead of further
+visual polish. No new gallery was built, no game source changed, and `review.js`/`preference.js` were left to
+ChatGPT's #183.
+
+- **Feedback is stored in the shape it was given.** `tools/qa/art-director/feedback.js` writes an append-only,
+  hash-chained ledger with separate channels: finalist pairs (the only training evidence), ties, rejections,
+  unanswered decisions, shortlists and component marks. A shortlist is one "kept" observation and states
+  `absoluteApproval: false`; nothing infers a ranking or an approval from it.
+- **Session and manifest binding.** The gallery and studio pages now derive a per-review session id, key their
+  saved answers by the manifest digest (so two runs on one machine cannot merge), and export both. A bound
+  verdict is accepted only when the digest recomputes, the session is present and the pack it names still records
+  the same digest; an edited image or a rebuilt pack is refused, and old files are labelled `legacy`, never
+  verified. Built gallery packs are immutable — rebuilding in place is refused.
+- **The owner's gallery-v7 record** (`owner-feedback/executive-v7.json`) records favorites 2, 4 and 7, artwork
+  good on 2 and 7, layout good on 7, no finalist comparison and no blanket rejection. The original verdict file is
+  not on this machine, so the record says `verdictFileStatus: missing` and cites the transcript instead; the local
+  v7 pack verifies the image digests when it exists (`pack-verified`).
+- **Quality-diversity archive.** `tools/qa/art-director/archive.js` keeps one elite per measured composition
+  (columns, block density per viewport, page depth, how the page opens), never per colour, scores only by owner
+  statements about the exact bytes, and proposes empty niches. Synthesis takes a component only from a design the
+  owner marked good on that component, and refuses with a reason when no such evidence exists.
+- **Benchmark, local packs:** 8 packs, **63 designs, 8 occupied niches of 144, 49 ms**; 245 pairs differ
+  structurally, 7 share a composition and **6 of those 7 are near-identical recolours**. That is the measured case
+  for "materially different compositions".
+- **Tests.** New `tests/art-director-feedback.test.js` 9/9: bound verdict accepted, edited image / missing session /
+  rebuilt pack refused, page carries manifest and session key, immutable pack, channel separation, ledger tamper and
+  replay detection, owner-v7 record semantics, archive niche/recolour behaviour, evidence-only fitness and
+  synthesis refusal. All Art Director suites **52/52**.
+
 ## Dec 9 Lane 1 review 7561844893: ancestry is proved from the candidate's history, and paths cannot leave the root (`freebuff/u1-u2-152`)
 
 The independent review accepted the Press interface work and held provenance: `assertReachable()` treated a successful

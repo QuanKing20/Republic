@@ -1,0 +1,22 @@
+{
+  "schema": "republic.art.owner-feedback/1",
+  "screen": "Executive",
+  "pack": "qa-report/art-director/packs/executive/v7",
+  "manifest": "qa-report/art-director/packs/executive/v7/gallery-manifest.json",
+  "verdictFile": null,
+  "verdictFileStatus": "missing: the gallery-v7 verdict file is not in the repository, the Downloads folder or the Desktop; the values below are the owner's own written record, not a reconstruction",
+  "transcript": "GitHub issue #65, comment 7562205701 (2026-12-09)",
+  "declaredAt": "2026-12-09",
+  "labels": { "2": "design-2", "4": "design-4", "7": "design-7" },
+  "favorites": [2, 4, 7],
+  "finals": [],
+  "rejectedAll": false,
+  "components": {
+    "design-2": { "artwork": "good" },
+    "design-4": {},
+    "design-7": { "artwork": "good", "layout": "good" }
+  },
+  "notes": {},
+  "absoluteApproval": false,
+  "note": "Favorites are the owner's shortlist, not approval. No finalist comparison and no blanket rejection were given, so none is recorded."
+}

@@ -20,6 +20,37 @@ const sha = buf => crypto.createHash("sha256").update(buf).digest("hex");
 const arg = n => { const a = process.argv.find(x => x.startsWith("--" + n + "=")); return a ? a.slice(n.length + 3) : null; };
 const rel = p => path.relative(ROOT, p).split(path.sep).join("/");
 
+// A review is only evidence about the designs it actually showed. The manifest digest covers which designs
+// existed, in which order, at which widths and with which bytes; the page and the verdict both carry it, so a
+// verdict can never be applied to a gallery that was rebuilt, reordered or recoloured after the owner looked.
+const canonical = v => Array.isArray(v) ? v.map(canonical)
+  : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map(k => [k, canonical(v[k])]))
+  : v;
+const digestJson = v => sha(Buffer.from(JSON.stringify(canonical(v))));
+
+/** Digest of a gallery manifest or verdict: ids, order, widths and per-width image digests, nothing else. */
+function manifestDigestOf(doc) {
+  const widths = (doc.widths || []).map(String);
+  const rows = Array.isArray(doc.candidates)
+    ? doc.candidates.map(c => ({ id: c.id, screen: c.screen || doc.screen || null, images: c.sha256 || {} }))
+    : (doc.decisions || []).map(d => ({ id: d.id, screen: d.screen || doc.screen || null,
+        images: Object.fromEntries(Object.entries(d.images || {}).map(([w, m]) => [String(w), (m && m.sha256) || null])) }));
+  const candidates = rows.map(r => ({ id: r.id, screen: r.screen,
+    images: Object.fromEntries(widths.filter(w => r.images[w]).map(w => [w, r.images[w]])) }));
+  return "sha256:" + digestJson({ schema: String(doc.schema || "").replace(".built", ""), screen: doc.screen || null,
+    version: doc.version === undefined ? null : doc.version, widths, candidates });
+}
+
+/** Digest of a blinded studio manifest: decision ids, screens and both sides' digests, in presentation order. */
+function studioManifestDigest(doc) {
+  const decisions = (doc.decisions || []).map(d => ({
+    id: d.id, screen: d.screen || null,
+    left: d.leftSha || (d.left && d.left.sha256) || null,
+    right: d.rightSha || (d.right && d.right.sha256) || null,
+  }));
+  return "sha256:" + digestJson({ schema: "republic.art.studio/1", decisions });
+}
+
 /** Deterministic shuffle so the A/B assignment is reproducible from the seed, not from the file order. */
 function rng(seed) {
   // A bare xorshift32 returns ~0 on its first draw for every small seed, which silently pinned every
@@ -87,10 +118,10 @@ function materialise(decisions, out) {
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-function page(title, decisions) {
+function page(title, decisions, manifest) {
   // Only what the page needs to draw and to prove which image it showed. The variant names and the
   // original paths stay in studio.json, off the page: the page must not contain the answer key.
-  const data = JSON.stringify({ schema: "republic.art.studio/1", title, decisions: decisions.map(d => ({ id: d.id, screen: d.screen, leftFile: d.leftFile, rightFile: d.rightFile, leftCopy: d.leftCopy, rightCopy: d.rightCopy, leftSha: d.leftSha, rightSha: d.rightSha })) });
+  const data = JSON.stringify({ schema: "republic.art.studio/1", title, manifest: manifest || null, decisions: decisions.map(d => ({ id: d.id, screen: d.screen, leftFile: d.leftFile, rightFile: d.rightFile, leftCopy: d.leftCopy, rightCopy: d.rightCopy, leftSha: d.leftSha, rightSha: d.rightSha })) });
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -158,7 +189,15 @@ a.dl{display:inline-block;text-decoration:none}
 </main>
 <script>
 const STUDIO = ${data};
-const KEY = "republic.art.studio/" + STUDIO.decisions.length + "/" + STUDIO.decisions.map(d => d.id).join(",");
+const KEY = "republic.art.studio/" + (STUDIO.manifest || STUDIO.decisions.length + "/" + STUDIO.decisions.map(d => d.id).join(","));
+const SKEY = "republic.art.studio.session/" + (STUDIO.manifest || KEY);
+let SESSION = null;
+try { SESSION = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) {}
+if (!SESSION || !SESSION.id || SESSION.manifest !== (STUDIO.manifest || null)) {
+  SESSION = { id: "session-" + Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e9).toString(36),
+    started: new Date().toISOString(), manifest: STUDIO.manifest || null };
+  try { localStorage.setItem(SKEY, JSON.stringify(SESSION)); } catch (e) {}
+}
 let at = 0, answers = {};
 try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); answers = s.answers || {}; at = Math.min(s.at || 0, STUDIO.decisions.length); } } catch (e) {}
 const $ = id => document.getElementById(id);
@@ -203,6 +242,8 @@ function verdicts() {
   return {
     schema: "republic.art.studio/1", title: STUDIO.title, created: new Date().toISOString(),
     note: "Recorded in the comparison studio. Each answer names the image shown on that side and its sha256, so the importer can prove it read the image the owner saw.",
+    session: { id: SESSION.id, started: SESSION.started, manifest: STUDIO.manifest || null },
+    manifest: STUDIO.manifest || null, absoluteApproval: false,
     decisions: STUDIO.decisions.map(d => {
       const v = answers[d.id] || null;
       return { id: d.id, screen: d.screen, choice: v === "a" ? "left" : v === "b" ? "right" : v === "tie" ? "tie" : v === "none" ? "neither" : "unanswered",
@@ -244,6 +285,7 @@ paint();
 function galleryPage(title, meta, candidates) {
   const data = JSON.stringify({
     schema: "republic.art.gallery/1", title, screen: meta.screen, version: meta.version, widths: meta.widths,
+    manifest: meta.manifest || null, manifestPath: meta.manifestPath || null,
     candidates: candidates.map((c, i) => ({
       id: c.id, label: "Design " + (i + 1), alt: "Rendered design " + (i + 1) + " for " + meta.screen,
       images: Object.fromEntries(meta.widths.map(w => [w, { file: c.copies[w], copy: c.copies[w], path: c.paths[w], sha256: c.sha256[w] }])),
@@ -360,7 +402,17 @@ th{color:var(--dim);font:400 12px var(--sans);letter-spacing:.1em;text-transform
 </section>
 <script>
 const STUDIO = ${data};
-const KEY = 'republic.art.gallery/' + STUDIO.screen + '/v' + STUDIO.version + '/' + STUDIO.candidates.map(d => d.id).join(',');
+const KEY = 'republic.art.gallery/' + (STUDIO.manifest || STUDIO.screen + '/v' + STUDIO.version + '/' + STUDIO.candidates.map(d => d.id).join(','));
+// One review attempt, not one browser: the session id survives a reload, is renewed when the manifest changes,
+// and travels with the verdict so two people (or two runs) on one machine cannot be merged into one owner.
+const SKEY = 'republic.art.gallery.session/' + (STUDIO.manifest || KEY);
+let SESSION = null;
+try { SESSION = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) {}
+if (!SESSION || !SESSION.id || SESSION.manifest !== (STUDIO.manifest || null)) {
+  SESSION = { id: 'session-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e9).toString(36),
+    started: new Date().toISOString(), manifest: STUDIO.manifest || null };
+  try { localStorage.setItem(SKEY, JSON.stringify(SESSION)); } catch (e) {}
+}
 let favs = [], comps = {}, notes = {}, rejectedAll = false, finals = [], order = 0;
 try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); favs = s.favs || []; comps = s.comps || {}; notes = s.notes || {}; rejectedAll = !!s.rejectedAll; finals = s.finals || []; } } catch (e) {}
 const $ = id => document.getElementById(id);
@@ -464,6 +516,8 @@ function review() {
   return {
     schema: 'republic.art.gallery/1', title: STUDIO.title, screen: STUDIO.screen, version: STUDIO.version, created: new Date().toISOString(),
     widths: STUDIO.widths, rejectedAll, favorites: favs.slice(), finals: finals.slice(),
+    session: { id: SESSION.id, started: SESSION.started, manifest: STUDIO.manifest || null },
+    manifest: STUDIO.manifest || null, manifestPath: STUDIO.manifestPath || null, absoluteApproval: false,
     decisions: STUDIO.candidates.map(c => ({ id: c.id, screen: STUDIO.screen, favorite: favs.includes(c.id), components: comps[c.id] || {}, note: notes[c.id] || '', images: c.images })),
     note: 'Recorded in the design gallery. Every image carries its sha256, so the importer can prove it read the design that was shown.',
   };
@@ -512,18 +566,45 @@ function buildGallery(from, out, opts = {}) {
   if (input.schema !== "republic.art.gallery/1") throw new Error("not a gallery manifest (schema republic.art.gallery/1)");
   if (!Array.isArray(input.candidates) || input.candidates.length < 2) throw new Error("a gallery needs at least two candidates");
   for (const c of input.candidates) for (const w of input.widths) if (!c.files || !c.files[w]) throw new Error("candidate " + c.id + " has no render at " + w);
+  // A pack is immutable: rebuilding in place would leave the owner's saved answers pointing at a page that no
+  // longer exists. gallery.js already versions its directories; this refuses the same mistake from any caller.
+  const built = ["index.html", "gallery.json"].filter(f => fs.existsSync(path.join(out, f)));
+  if (built.length && !opts.replace) throw new Error("a built gallery already exists at " + rel(out) + " (" + built.join(", ") + "); packs are immutable — build a new version");
   fs.mkdirSync(out, { recursive: true });
   const meta = { screen: input.screen, version: input.version, widths: input.widths.map(String), state: input.state };
+  // The digest names the bytes on disk, not the manifest's claim about them.
+  for (const c of input.candidates) for (const w of meta.widths) {
+    const measured = sha(fs.readFileSync(path.resolve(ROOT, c.files[w])));
+    if (c.sha256 && c.sha256[w] && c.sha256[w] !== measured) throw new Error("candidate " + c.id + " at " + w + " changed after the manifest was written");
+  }
   const withFiles = materialiseGallery(input.candidates, meta, out);
+  const digest = manifestDigestOf(Object.assign({}, input, { widths: meta.widths }));
   const title = opts.title || input.title || "Republic — design gallery";
+  const galleryFile = path.join(out, "gallery.json");
+  meta.manifest = digest; meta.manifestPath = rel(galleryFile);
   fs.writeFileSync(path.join(out, "index.html"), galleryPage(title, meta, withFiles));
-  fs.writeFileSync(path.join(out, "gallery.json"), JSON.stringify({ schema: "republic.art.gallery.built/1", title, screen: input.screen, version: input.version, seed: opts.seed ?? 7, candidates: withFiles, baseline: input.baseline || null }, null, 1) + "\n");
-  return { file: rel(path.join(out, "index.html")), designs: withFiles.length, widths: meta.widths, screen: input.screen, version: input.version };
+  fs.writeFileSync(galleryFile, JSON.stringify({ schema: "republic.art.gallery.built/1", title, screen: input.screen, version: input.version, widths: meta.widths, manifest: digest, seed: opts.seed ?? 7, candidates: withFiles, baseline: input.baseline || null }, null, 1) + "\n");
+  return { file: rel(path.join(out, "index.html")), designs: withFiles.length, widths: meta.widths, screen: input.screen, version: input.version, manifest: digest };
 }
 
 /** Read a gallery review: finalist choices become evidence pairs; shortlists and notes stay metadata. */
 function importGallery(doc, now = new Date()) {
   if (!doc || doc.schema !== "republic.art.gallery/1" || !Array.isArray(doc.decisions)) throw new Error("not a gallery verdict file (schema republic.art.gallery/1)");
+  // Binding: a verdict without a manifest digest is a legacy file and is labelled as such, never as verified.
+  let binding = "legacy";
+  if (doc.manifest) {
+    if (doc.manifest !== manifestDigestOf(doc)) throw new Error("the verdict does not match its own manifest: designs, order or image digests changed after the review");
+    if (!doc.session || !/^session-[a-z0-9]+-[a-z0-9]+$/i.test(String(doc.session.id || ""))) throw new Error("a bound verdict needs the id of the review session that produced it");
+    if (doc.session.manifest && doc.session.manifest !== doc.manifest) throw new Error("the review session belongs to a different gallery manifest");
+    if (doc.manifestPath) {
+      const file = path.resolve(ROOT, doc.manifestPath);
+      if (!fs.existsSync(file)) throw new Error("the gallery pack the verdict names is missing: " + doc.manifestPath);
+      let pack;
+      try { pack = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { throw new Error("the gallery pack is not readable: " + doc.manifestPath); }
+      if (pack.manifest !== doc.manifest) throw new Error("the gallery pack was rebuilt after the review; this verdict no longer describes it");
+    }
+    binding = "verified";
+  }
   const at = now.toISOString().slice(0, 10);
   const pairs = [], voided = [], errors = [];
   const widths = (doc.widths || []).map(String);
@@ -559,13 +640,20 @@ function importGallery(doc, now = new Date()) {
   if (doc.rejectedAll) voided.push({ id: "gallery", screen: doc.screen, choice: "neither", reason: "the owner rejected every design in this gallery" });
   const favorites = (doc.favorites || []).filter(id => images[id]).map(id => ({ id, sha256: images[id].sha256, path: images[id].path, components: (doc.decisions.find(d => d.id === id) || {}).components || {}, note: (doc.decisions.find(d => d.id === id) || {}).note || "" }));
   if ((doc.favorites || []).length && !favorites.length) errors.push("the shortlist names designs whose images could not be verified");
-  return { pairs, voided, errors, at, favorites, rejectedAll: !!doc.rejectedAll };
+  return { pairs, voided, errors, at, favorites, rejectedAll: !!doc.rejectedAll, binding, session: doc.session || null, manifest: doc.manifest || null };
 }
 
 /** Read a studio verdict file into evidence pairs. Ties and rejections are counted, never trained on. */
 function importVerdicts(doc, now = new Date()) {
   if (doc && doc.schema === "republic.art.gallery/1") return Object.assign(importGallery(doc, now), { gallery: true });
   if (!doc || doc.schema !== "republic.art.studio/1" || !Array.isArray(doc.decisions)) throw new Error("not a studio verdict file (schema republic.art.studio/1)");
+  let binding = "legacy";
+  if (doc.manifest) {
+    if (doc.manifest !== studioManifestDigest(doc)) throw new Error("the verdict does not match its own manifest: the comparisons, their order or their digests changed after the review");
+    if (!doc.session || !/^session-[a-z0-9]+-[a-z0-9]+$/i.test(String(doc.session.id || ""))) throw new Error("a bound verdict needs the id of the review session that produced it");
+    if (doc.session.manifest && doc.session.manifest !== doc.manifest) throw new Error("the review session belongs to a different comparison manifest");
+    binding = "verified";
+  }
   const at = now.toISOString().slice(0, 10);
   const pairs = [], voided = [], errors = [];
   for (const [i, d] of doc.decisions.entries()) {
@@ -590,7 +678,7 @@ function importVerdicts(doc, now = new Date()) {
     const win = d.choice === "left" ? d.left : d.right, lose = d.choice === "left" ? d.right : d.left;
     pairs.push({ a: win.sha256, b: lose.sha256, patha: win.path, pathb: lose.path, winner: "a", source: "owner", at, screen: d.screen || null, why: "recorded in the blinded comparison studio (" + (d.id || "?") + ")" });
   }
-  return { pairs, voided, errors, at };
+  return { pairs, voided, errors, at, binding, session: doc.session || null, manifest: doc.manifest || null };
 }
 
 function build(from, out, opts = {}) {
@@ -599,10 +687,11 @@ function build(from, out, opts = {}) {
   if (!decisions.length) throw new Error("no comparisons to show: every candidate is identical to the build");
   fs.mkdirSync(out, { recursive: true });
   const withFiles = materialise(decisions, out);
+  const digest = studioManifestDigest({ decisions: withFiles });
   const title = opts.title || input.title || "Republic — visual comparison";
-  fs.writeFileSync(path.join(out, "index.html"), page(title, withFiles));
-  fs.writeFileSync(path.join(out, "studio.json"), JSON.stringify({ schema: "republic.art.studio.manifest/1", title, seed: opts.seed ?? 7, decisions: withFiles }, null, 1) + "\n");
-  return { file: rel(path.join(out, "index.html")), comparisons: withFiles.length, screens: [...new Set(withFiles.map(d => d.screen))], seed: opts.seed ?? 7 };
+  fs.writeFileSync(path.join(out, "index.html"), page(title, withFiles, digest));
+  fs.writeFileSync(path.join(out, "studio.json"), JSON.stringify({ schema: "republic.art.studio.manifest/1", title, manifest: digest, seed: opts.seed ?? 7, decisions: withFiles }, null, 1) + "\n");
+  return { file: rel(path.join(out, "index.html")), comparisons: withFiles.length, screens: [...new Set(withFiles.map(d => d.screen))], seed: opts.seed ?? 7, manifest: digest };
 }
 
 function main() {
@@ -614,5 +703,5 @@ function main() {
   console.log(JSON.stringify(build(from, out, { seed: Number(arg("seed") || 7), title: arg("title") }), null, 1));
 }
 
-module.exports = { build, buildGallery, decisionsFrom, importVerdicts, importGallery, page, galleryPage, materialise };
+module.exports = { build, buildGallery, decisionsFrom, importVerdicts, importGallery, page, galleryPage, materialise, manifestDigestOf, studioManifestDigest };
 if (require.main === module) { try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; } }
