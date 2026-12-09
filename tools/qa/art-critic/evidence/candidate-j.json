@@ -1,0 +1,981 @@
+{
+ "schema": "republic.art.critic.candidate-j/1",
+ "at": "2026-12-09T21:08:10.601Z",
+ "state": {
+  "st": "OH",
+  "pt": "D",
+  "sd": 21,
+  "ix": -40,
+  "se": "comp",
+  "nm": "Dana Whitfield",
+  "age": 36,
+  "bg": "teacher",
+  "pri": [
+   "edu",
+   "hlt"
+  ],
+  "start": "office",
+  "quarters": 6
+ },
+ "viewport": {
+  "1440": 900,
+  "1920": 1080
+ },
+ "provenance": {
+  "candidate": {
+   "assignment": "ART-EVOLVE-DEC9",
+   "commit": "a7819c682e88949f574bd83584465a5d90608a1e",
+   "handoff": "QA/screenshots/art-evolve-dec9/critic-handoff.md"
+  },
+  "game": {
+   "label": "Republic Desktop Alpha 2026-12-08/Republic",
+   "files": {
+    "index.html": "661ec28904357dc5f5bfddcfa5dde4a7963943243756c6bf3125d534820c1ec8",
+    "src/exec.js": "4fbca384b2b12f287579760395b210bd0d509be603ad89d16360d7e66a221cfb",
+    "src/ui.js": "f022f4f991e2fcc5c9229fea4937b9003b68613c4b3108cb5b8dfd936715141d",
+    "assets/portraits/index.js": "845beb2399ca42eee0d10f0328d21b75a615e47661ce73e1c447e2e4c81a597a"
+   }
+  },
+  "prototype": {
+   "label": "prototype",
+   "files": {
+    "executive.css": "61138d0e8936bf9024df7293feaf90be73bd3ad9071dd9e7fb28de0789c9ef81",
+    "executive.js": "864fce08282d3b6586e17cdb51730ca23ebfad2d61fea6f4d831b163a78e5c7b"
+   }
+  }
+ },
+ "note": "Candidate J is the real ART-EVOLVE-DEC9 prototype injected into a real game page. The repaired case applies only the critic's actions and is a calibration control, not an owner-facing design.",
+ "cases": [
+  {
+   "id": "candidate-j-1440",
+   "width": 1440,
+   "height": 900,
+   "variant": "candidate-J",
+   "image": "candidate-j-1440.png",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "fail",
+   "score": 0.6,
+   "fails": [
+    "actions",
+    "reach",
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "evidence": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "view": {
+     "width": 1232,
+     "height": 904,
+     "scrollHeight": 904,
+     "clientHeight": 904
+    },
+    "textChars": 1311,
+    "minBodySize": 14,
+    "bodySize": 13.5,
+    "headingSize": 34,
+    "typeSizes": [
+     9,
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12.5,
+     13,
+     13.5,
+     14,
+     14.5,
+     20,
+     34
+    ],
+    "contrast": {
+     "bodyMin": 6.979523477156278
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "genericScore": 0,
+    "components": 6,
+    "density": 1.1774736095696001,
+    "actions": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "bodyHidden": false,
+      "genericLabels": []
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "bodyHidden": false,
+      "genericLabels": []
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "rendered": 1,
+      "missingOptions": true,
+      "hidden": [
+       "Negotiate a milder version",
+       "Shelve it"
+      ],
+      "genericHiddenChoice": true,
+      "titleOnly": false,
+      "bodyHidden": true,
+      "genericLabels": [
+       "Decide"
+      ]
+     }
+    ],
+    "genericButtons": [
+     {
+      "label": "Decide",
+      "onclick": "inboxAct(14,'go')"
+     }
+    ],
+    "inbox": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "bodyLength": 126
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "bodyLength": 161
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "bodyLength": 217
+     }
+    ],
+    "surface": {
+     "share": 0.812,
+     "lumGap": 0.86,
+     "framed": false,
+     "paper": "rgb(244, 239, 227)",
+     "shell": "rgb(11, 16, 21)"
+    },
+    "columnGap": 0.327,
+    "columns": {
+     "desk": 589,
+     "cabinet": 397
+    },
+    "seats": 7,
+    "seatHeights": [
+     49,
+     49,
+     49,
+     49,
+     49,
+     49,
+     48
+    ],
+    "duplicateArt": [
+     {
+      "src": "assets/portraits/cast295b.webp",
+      "alt": "Portrait of Dana Whitfield",
+      "count": 2,
+      "places": [
+       "shell",
+       "view"
+      ]
+     }
+    ],
+    "buttons": [
+     {
+      "label": "Let staff recommend and nominate",
+      "cls": "",
+      "onclick": "inboxAct(12,'auto')",
+      "rect": {
+       "x": 310,
+       "y": 405,
+       "w": 230,
+       "h": 38,
+       "bottom": 443
+      }
+     },
+     {
+      "label": "Choose them myself",
+      "cls": "s",
+      "onclick": "inboxAct(12,'go')",
+      "rect": {
+       "x": 548,
+       "y": 405,
+       "w": 147,
+       "h": 38,
+       "bottom": 443
+      }
+     },
+     {
+      "label": "Open the budget desk",
+      "cls": "",
+      "onclick": "inboxAct(15,'go')",
+      "rect": {
+       "x": 310,
+       "y": 561,
+       "w": 155,
+       "h": 38,
+       "bottom": 599
+      }
+     },
+     {
+      "label": "Decide",
+      "cls": "s",
+      "onclick": "inboxAct(14,'go')",
+      "rect": {
+       "x": 778,
+       "y": 640,
+       "w": 76,
+       "h": 37,
+       "bottom": 677
+      }
+     },
+     {
+      "label": "Education +4%",
+      "cls": "",
+      "onclick": "bSet('edu',1)",
+      "rect": {
+       "x": 611,
+       "y": 774,
+       "w": 114,
+       "h": 38,
+       "bottom": 812
+      }
+     },
+     {
+      "label": "Open the budget desk",
+      "cls": "s",
+      "onclick": "revealWorkspaceSection('exec-budget')",
+      "rect": {
+       "x": 611,
+       "y": 820,
+       "w": 159,
+       "h": 38,
+       "bottom": 858
+      }
+     }
+    ],
+    "footer": {
+     "tag": "div",
+     "cls": "cmd",
+     "top": 829,
+     "height": 72
+    },
+    "scrollable": false,
+    "footerOverlaps": [
+     "Open the budget desk"
+    ],
+    "inboxBefore": "[[12,[\"auto\",\"go\"]],[15,[\"go\"]],[14,[\"go\",\"soft\",\"shelve\"]]]",
+    "obscuredControls": 1,
+    "obscuredDetail": {
+     "footer": [
+      "Open the budget desk"
+     ],
+     "element": []
+    },
+    "typeScale": {
+     "bodySize": 13.5,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.667,
+       "max": 0.741
+      },
+      {
+       "min": 0.778,
+       "max": 0.852
+      },
+      {
+       "min": 0.926,
+       "max": 1.037
+      },
+      {
+       "min": 1.074,
+       "max": 1.074
+      },
+      {
+       "min": 1.481,
+       "max": 1.481
+      },
+      {
+       "min": 2.519,
+       "max": 2.519
+      }
+     ]
+    },
+    "bodySource": "median of visible text runs >= 40 chars"
+   }
+  },
+  {
+   "id": "candidate-j-1920",
+   "width": 1920,
+   "height": 1080,
+   "variant": "candidate-J",
+   "image": "candidate-j-1920.png",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "fail",
+   "score": 0.7,
+   "fails": [
+    "actions",
+    "surface",
+    "duplicate-art",
+    "type-size"
+   ],
+   "evidence": {
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "view": {
+     "width": 1700,
+     "height": 844,
+     "scrollHeight": 844,
+     "clientHeight": 844
+    },
+    "textChars": 1311,
+    "minBodySize": 14,
+    "bodySize": 13.5,
+    "headingSize": 34,
+    "typeSizes": [
+     9,
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12.5,
+     13,
+     13.5,
+     14,
+     14.5,
+     20,
+     34
+    ],
+    "contrast": {
+     "bodyMin": 6.979523477156278
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "genericScore": 0,
+    "components": 6,
+    "density": 0.9134456269922835,
+    "actions": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "bodyHidden": false,
+      "genericLabels": []
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "bodyHidden": false,
+      "genericLabels": []
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "rendered": 1,
+      "missingOptions": true,
+      "hidden": [
+       "Negotiate a milder version",
+       "Shelve it"
+      ],
+      "genericHiddenChoice": true,
+      "titleOnly": false,
+      "bodyHidden": true,
+      "genericLabels": [
+       "Decide"
+      ]
+     }
+    ],
+    "genericButtons": [
+     {
+      "label": "Decide",
+      "onclick": "inboxAct(14,'go')"
+     }
+    ],
+    "inbox": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "bodyLength": 126
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "bodyLength": 161
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "bodyLength": 217
+     }
+    ],
+    "surface": {
+     "share": 0.742,
+     "lumGap": 0.86,
+     "framed": false,
+     "paper": "rgb(244, 239, 227)",
+     "shell": "rgb(11, 16, 21)"
+    },
+    "columnGap": 0.245,
+    "columns": {
+     "desk": 525,
+     "cabinet": 397
+    },
+    "seats": 7,
+    "seatHeights": [
+     49,
+     49,
+     49,
+     49,
+     49,
+     49,
+     48
+    ],
+    "duplicateArt": [
+     {
+      "src": "assets/portraits/cast295b.webp",
+      "alt": "Portrait of Dana Whitfield",
+      "count": 2,
+      "places": [
+       "shell",
+       "view"
+      ]
+     }
+    ],
+    "buttons": [
+     {
+      "label": "Let staff recommend and nominate",
+      "cls": "",
+      "onclick": "inboxAct(12,'auto')",
+      "rect": {
+       "x": 382,
+       "y": 409,
+       "w": 230,
+       "h": 38,
+       "bottom": 447
+      }
+     },
+     {
+      "label": "Choose them myself",
+      "cls": "s",
+      "onclick": "inboxAct(12,'go')",
+      "rect": {
+       "x": 620,
+       "y": 409,
+       "w": 147,
+       "h": 38,
+       "bottom": 447
+      }
+     },
+     {
+      "label": "Open the budget desk",
+      "cls": "",
+      "onclick": "inboxAct(15,'go')",
+      "rect": {
+       "x": 382,
+       "y": 565,
+       "w": 155,
+       "h": 38,
+       "bottom": 603
+      }
+     },
+     {
+      "label": "Decide",
+      "cls": "s",
+      "onclick": "inboxAct(14,'go')",
+      "rect": {
+       "x": 1032,
+       "y": 635,
+       "w": 76,
+       "h": 37,
+       "bottom": 672
+      }
+     },
+     {
+      "label": "Education +4%",
+      "cls": "",
+      "onclick": "bSet('edu',1)",
+      "rect": {
+       "x": 827,
+       "y": 760,
+       "w": 114,
+       "h": 38,
+       "bottom": 798
+      }
+     },
+     {
+      "label": "Open the budget desk",
+      "cls": "s",
+      "onclick": "revealWorkspaceSection('exec-budget')",
+      "rect": {
+       "x": 949,
+       "y": 760,
+       "w": 159,
+       "h": 38,
+       "bottom": 798
+      }
+     }
+    ],
+    "footer": {
+     "tag": "div",
+     "cls": "cmd",
+     "top": 1009,
+     "height": 72
+    },
+    "scrollable": false,
+    "footerOverlaps": [],
+    "inboxBefore": "[[12,[\"auto\",\"go\"]],[15,[\"go\"]],[14,[\"go\",\"soft\",\"shelve\"]]]",
+    "obscuredControls": 0,
+    "obscuredDetail": {
+     "footer": [],
+     "element": []
+    },
+    "typeScale": {
+     "bodySize": 13.5,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.667,
+       "max": 0.741
+      },
+      {
+       "min": 0.778,
+       "max": 0.852
+      },
+      {
+       "min": 0.926,
+       "max": 1.037
+      },
+      {
+       "min": 1.074,
+       "max": 1.074
+      },
+      {
+       "min": 1.481,
+       "max": 1.481
+      },
+      {
+       "min": 2.519,
+       "max": 2.519
+      }
+     ]
+    },
+    "bodySource": "median of visible text runs >= 40 chars"
+   }
+  },
+  {
+   "id": "candidate-j-repaired-1440",
+   "width": 1440,
+   "height": 900,
+   "variant": "candidate-J-repaired",
+   "image": "candidate-j-repaired-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "evidence": {
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "view": {
+     "width": 1232,
+     "height": 730,
+     "scrollHeight": 1187,
+     "clientHeight": 730
+    },
+    "textChars": 1731,
+    "minBodySize": 14,
+    "bodySize": 14,
+    "headingSize": 34,
+    "typeSizes": [
+     10.5,
+     11.5,
+     12.5,
+     14,
+     20,
+     34
+    ],
+    "contrast": {
+     "bodyMin": 6.979523477156278
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "genericScore": 0,
+    "components": 6,
+    "density": 1.9247020103184487,
+    "actions": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "bodyHidden": false,
+      "genericLabels": []
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "bodyHidden": false,
+      "genericLabels": []
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "bodyHidden": false,
+      "genericLabels": []
+     }
+    ],
+    "genericButtons": [],
+    "inbox": [
+     {
+      "id": 12,
+      "title": "Name your Secretary of Education",
+      "options": 2,
+      "bodyLength": 126
+     },
+     {
+      "id": 15,
+      "title": "Budget season: FY2029",
+      "options": 1,
+      "bodyLength": 161
+     },
+     {
+      "id": 14,
+      "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+      "options": 3,
+      "bodyLength": 217
+     }
+    ],
+    "surface": {
+     "share": 1,
+     "lumGap": 0.86,
+     "framed": true,
+     "paper": "rgb(244, 239, 227)",
+     "shell": "rgb(11, 16, 21)"
+    },
+    "columnGap": 0.056,
+    "columns": {
+     "desk": 736,
+     "cabinet": 695
+    },
+    "seats": 7,
+    "seatHeights": [
+     79,
+     79,
+     79,
+     79,
+     79,
+     79,
+     78
+    ],
+    "duplicateArt": [],
+    "buttons": [
+     {
+      "label": "Let staff recommend and nominate",
+      "cls": "",
+      "onclick": "inboxAct(12,'auto')",
+      "rect": {
+       "x": 311,
+       "y": 427,
+       "w": 230,
+       "h": 38,
+       "bottom": 465
+      }
+     },
+     {
+      "label": "Choose them myself",
+      "cls": "s",
+      "onclick": "inboxAct(12,'go')",
+      "rect": {
+       "x": 549,
+       "y": 427,
+       "w": 147,
+       "h": 38,
+       "bottom": 465
+      }
+     },
+     {
+      "label": "Open the budget desk",
+      "cls": "",
+      "onclick": "inboxAct(15,'go')",
+      "rect": {
+       "x": 311,
+       "y": 587,
+       "w": 155,
+       "h": 38,
+       "bottom": 625
+      }
+     },
+     {
+      "label": "Approve as drafted",
+      "cls": "",
+      "onclick": "inboxAct(14,'go')",
+      "rect": {
+       "x": 311,
+       "y": 793,
+       "w": 137,
+       "h": 38,
+       "bottom": 831
+      }
+     },
+     {
+      "label": "Negotiate a milder version",
+      "cls": "s",
+      "onclick": "inboxAct(14,'soft')",
+      "rect": {
+       "x": 456,
+       "y": 793,
+       "w": 186,
+       "h": 38,
+       "bottom": 831
+      }
+     },
+     {
+      "label": "Shelve it",
+      "cls": "s",
+      "onclick": "inboxAct(14,'shelve')",
+      "rect": {
+       "x": 650,
+       "y": 793,
+       "w": 77,
+       "h": 38,
+       "bottom": 831
+      }
+     },
+     {
+      "label": "Education +4%",
+      "cls": "",
+      "onclick": "bSet('edu',1)",
+      "rect": {
+       "x": 622,
+       "y": 939,
+       "w": 114,
+       "h": 38,
+       "bottom": 977
+      }
+     },
+     {
+      "label": "Open the budget desk",
+      "cls": "s",
+      "onclick": "revealWorkspaceSection('exec-budget')",
+      "rect": {
+       "x": 622,
+       "y": 985,
+       "w": 159,
+       "h": 38,
+       "bottom": 1023
+      }
+     }
+    ],
+    "footer": {
+     "tag": "div",
+     "cls": "cmd",
+     "top": 829,
+     "height": 72
+    },
+    "scrollable": true,
+    "footerOverlaps": [
+     "Approve as drafted",
+     "Negotiate a milder version",
+     "Shelve it"
+    ],
+    "inboxBefore": "[[12,[\"auto\",\"go\"]],[15,[\"go\"]],[14,[\"go\",\"soft\",\"shelve\"]]]",
+    "obscuredControls": 0,
+    "obscuredDetail": {
+     "footer": [
+      "Approve as drafted",
+      "Negotiate a milder version",
+      "Shelve it"
+     ],
+     "element": []
+    },
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.75,
+       "max": 0.821
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.429,
+       "max": 1.429
+      },
+      {
+       "min": 2.429,
+       "max": 2.429
+      }
+     ]
+    },
+    "bodySource": "median of visible text runs >= 40 chars"
+   }
+  }
+ ],
+ "findings": {
+  "candidate-j-1440": [
+   {
+    "id": "actions",
+    "kind": "hard",
+    "value": 1,
+    "reason": "1 decision(s) hide or collapse real choices: Celeste Patel proposes a rule: Environmental-review shortcut for road projects.",
+    "action": "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice."
+   },
+   {
+    "id": "reach",
+    "kind": "hard",
+    "value": 1,
+    "reason": "1 control(s) stay hidden behind a fixed bar or overflow even after scrolling.",
+    "action": "Make the workspace scroll (or grow) and reserve space for the footer; no action may sit under a fixed bar."
+   },
+   {
+    "id": "surface",
+    "kind": "subjective",
+    "value": 0.86,
+    "reason": "A light surface covers 81% of the view with a 0.86 luminance jump and no framing edge; it reads as a separate screen.",
+    "action": "Frame the paper with a dark edge or gutter, or continue the shell material across the boundary; do not swap the cream for another arbitrary colour."
+   },
+   {
+    "id": "balance",
+    "kind": "subjective",
+    "value": 0.327,
+    "reason": "The shorter column ends 33% above the taller one, leaving dead space.",
+    "action": "Give the shorter column its own record (a summary, a named actor or a second component), or shorten the taller column; do not stretch plates to fill."
+   },
+   {
+    "id": "duplicate-art",
+    "kind": "subjective",
+    "value": 1,
+    "reason": "1 subject(s) appear twice: Portrait of Dana Whitfield.",
+    "action": "Show the subject once, or make the second instance a clearly different crop or role; duplication reads as a pasted shell."
+   },
+   {
+    "id": "type-size",
+    "kind": "subjective",
+    "value": 13.5,
+    "reason": "Body copy resolves at 13.5px against a 14px floor; the brief is read at arm's length, not through a loupe.",
+    "action": "Raise body copy to at least 14px and keep the heading-to-body step; do not shrink the screen to fit."
+   }
+  ],
+  "candidate-j-1920": [
+   {
+    "id": "actions",
+    "kind": "hard",
+    "value": 1,
+    "reason": "1 decision(s) hide or collapse real choices: Celeste Patel proposes a rule: Environmental-review shortcut for road projects.",
+    "action": "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice."
+   },
+   {
+    "id": "surface",
+    "kind": "subjective",
+    "value": 0.86,
+    "reason": "A light surface covers 74% of the view with a 0.86 luminance jump and no framing edge; it reads as a separate screen.",
+    "action": "Frame the paper with a dark edge or gutter, or continue the shell material across the boundary; do not swap the cream for another arbitrary colour."
+   },
+   {
+    "id": "duplicate-art",
+    "kind": "subjective",
+    "value": 1,
+    "reason": "1 subject(s) appear twice: Portrait of Dana Whitfield.",
+    "action": "Show the subject once, or make the second instance a clearly different crop or role; duplication reads as a pasted shell."
+   },
+   {
+    "id": "type-size",
+    "kind": "subjective",
+    "value": 13.5,
+    "reason": "Body copy resolves at 13.5px against a 14px floor; the brief is read at arm's length, not through a loupe.",
+    "action": "Raise body copy to at least 14px and keep the heading-to-body step; do not shrink the screen to fit."
+   }
+  ],
+  "candidate-j-repaired-1440": []
+ },
+ "errors": []
+}

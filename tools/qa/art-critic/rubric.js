@@ -18,6 +18,30 @@ const THRESHOLDS = {
 };
 
 const num = v => typeof v === "number" && Number.isFinite(v);
+
+// A type scale is a set of steps, not a list of every resolved pixel size. Micro-labels, captions and emphasis
+// often resolve to slightly different sizes that the eye reads as one step. Sizes are normalised by the measured
+// body size and adjacent values within 12% are one step. This is why the body size is measured first: a fixed
+// 16px document default would describe the game shell, not the pack's actual reading size.
+const TYPE_STEP_RATIO = 1.12;
+function typeScale(sizes, bodySize, stepRatio = TYPE_STEP_RATIO) {
+  if (!Array.isArray(sizes) || !num(bodySize) || bodySize <= 0) return null;
+  const rel = [...new Set(sizes.filter(s => num(s) && s > 0).map(s => s / bodySize))].sort((a, b) => a - b);
+  if (!rel.length) return null;
+  const groups = [];
+  for (const r of rel) {
+    const last = groups[groups.length - 1];
+    if (!last || r / last.base > stepRatio) groups.push({ base: r, min: r, max: r });
+    else last.max = r;
+  }
+  return {
+    bodySize,
+    stepRatio,
+    count: groups.length,
+    steps: groups.map(g => ({ min: Math.round(g.min * 1000) / 1000, max: Math.round(g.max * 1000) / 1000 })),
+  };
+}
+
 const verdict = (id, criterion, kind, status, value, threshold, reason, action, confidence) =>
   ({ id, criterion, kind, status, value: value == null ? null : value, threshold, reason, action: action || null, confidence: confidence == null ? 0.9 : confidence });
 
@@ -56,6 +80,25 @@ function hardFindings(e) {
       e.textChars >= THRESHOLDS.minTextChars ? "The workspace carries readable content." : "Only " + e.textChars + " characters of content.",
       e.textChars >= THRESHOLDS.minTextChars ? null : "Render the workspace's actual record; an empty shell cannot be reviewed."));
   } else out.push(verdict("content", "relevance", "hard", "abstain", null, ">= 200", "No text measurement.", null, 0.2));
+
+  // Functional truth of a decision surface. Candidate J rendered a three-option environmental rule as one generic
+  // "Decide" button that called inboxAct(id, opts[0].id): it approved the rule as drafted and hid the two other
+  // choices and the body. That is a false pass a screenshot alone cannot catch. This gate runs on captured decision
+  // structure, and abstains when the capture supplies none.
+  if (Array.isArray(e.actions)) {
+    const bad = e.actions.filter(a => a && (a.titleOnly || a.missingOptions || a.genericHiddenChoice));
+    out.push(verdict("actions", "function", "hard", bad.length ? "fail" : "pass", bad.length, "every decision exposes all of its options",
+      bad.length ? bad.length + " decision(s) hide or collapse real choices: " + bad.slice(0, 3).map(a => a.title || a.id).join(", ") + "." : e.actions.length + " decision(s) expose every option with an explicit label.",
+      bad.length ? "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice." : null, 0.95));
+  } else out.push(verdict("actions", "function", "hard", "abstain", null, "all options visible", "No decision structure captured.", null, 0.2));
+
+  // A control behind a fixed bar with no scroll is not reachable. The capture scrolls each control into view first,
+  // so ordinary below-the-fold content is not a failure.
+  if (num(e.obscuredControls)) {
+    out.push(verdict("reach", "function", "hard", e.obscuredControls === 0 ? "pass" : "fail", e.obscuredControls, "0 obscured controls",
+      e.obscuredControls === 0 ? "Every visible control can be brought to the front." : e.obscuredControls + " control(s) stay hidden behind a fixed bar or overflow even after scrolling.",
+      e.obscuredControls ? "Make the workspace scroll (or grow) and reserve space for the footer; no action may sit under a fixed bar." : null, 0.9));
+  } else out.push(verdict("reach", "function", "hard", "abstain", null, "0", "No control reachability captured.", null, 0.2));
   return out;
 }
 
@@ -63,12 +106,14 @@ function artisticFindings(e) {
   const out = [];
   const sizes = Array.isArray(e.typeSizes) ? [...new Set(e.typeSizes)].sort((a, b) => a - b) : null;
   const h = e.headingSize, b = e.bodySize;
-  if (sizes && num(h) && num(b)) {
+  const scale = sizes && num(b) ? typeScale(sizes, b) : null;
+  const steps = scale ? scale.count : sizes ? sizes.length : null;
+  if (sizes && num(h) && num(b) && steps != null) {
     const ratio = b > 0 ? h / b : null;
-    const ok = sizes.length <= THRESHOLDS.maxTypeSizes && sizes.length >= THRESHOLDS.minTypeSizes && ratio >= THRESHOLDS.minHeadingRatio;
+    const ok = steps <= THRESHOLDS.maxTypeSizes && steps >= THRESHOLDS.minTypeSizes && ratio >= THRESHOLDS.minHeadingRatio;
     const flat = ratio != null && ratio < 1.25;
     out.push(verdict("hierarchy", "hierarchy", "subjective", ok ? "pass" : "fail", ratio == null ? null : Math.round(ratio * 100) / 100, ">= 1.6x heading, 3-9 steps",
-      ok ? sizes.length + " type steps; the heading is " + ratio.toFixed(2) + " times body." : flat ? "Headings and body are nearly the same size (" + ratio.toFixed(2) + "x); nothing leads the eye." : sizes.length + " type sizes with a " + ratio.toFixed(2) + "x heading-to-body step.",
+      ok ? steps + " type steps from " + sizes.length + " resolved sizes; the heading is " + ratio.toFixed(2) + " times body." : flat ? "Headings and body are nearly the same size (" + ratio.toFixed(2) + "x); nothing leads the eye." : steps + " type steps with a " + ratio.toFixed(2) + "x heading-to-body step.",
       ok ? null : "Use one clear step: body 16px, section 20px, page 30-34px; keep 3-5 sizes in total.", flat ? 0.95 : 0.85));
   } else out.push(verdict("hierarchy", "hierarchy", "subjective", "abstain", null, ">= 1.6x", "No resolved font sizes.", null, 0.25));
 
@@ -100,6 +145,43 @@ function artisticFindings(e) {
       ok ? null : e.density > THRESHOLDS.maxDensity ? "Cut secondary prose and move detail behind a disclosure or a second column." : "Give the record more substance; an empty shell cannot lead.", 0.7));
   } else out.push(verdict("density", "composition", "subjective", "abstain", null, "0.35-8", "No text area.", null, 0.25));
 
+  // Candidate J (ART-EVOLVE-DEC9) put a large cream sheet inside the dark shell with no frame. The eye reads two
+  // materials that never meet. Frame the light surface or bring its edge into the shell's material.
+  if (e.surface && num(e.surface.lumGap) && num(e.surface.share)) {
+    const ok = !(e.surface.lumGap > 0.45 && e.surface.share > 0.35 && !e.surface.framed);
+    out.push(verdict("surface", "identity", "subjective", ok ? "pass" : "fail", Math.round(e.surface.lumGap * 100) / 100, "<= 0.45 luminance jump when framed",
+      ok ? "The workspace surface meets the shell through a readable edge or shared material." : "A light surface covers " + Math.round(e.surface.share * 100) + "% of the view with a " + e.surface.lumGap.toFixed(2) + " luminance jump and no framing edge; it reads as a separate screen.",
+      ok ? null : "Frame the paper with a dark edge or gutter, or continue the shell material across the boundary; do not swap the cream for another arbitrary colour.", 0.8));
+  } else out.push(verdict("surface", "identity", "subjective", "abstain", null, "<= 0.45", "No surface material measurement.", null, 0.25));
+
+  // Two columns should end together. A short second column leaves a dead lower-right quadrant that reads as an
+  // unfinished page, which is exactly how the independent review described Candidate J.
+  if (num(e.columnGap)) {
+    const ok = e.columnGap <= 0.3;
+    out.push(verdict("balance", "composition", "subjective", ok ? "pass" : "fail", Math.round(e.columnGap * 1000) / 1000, "<= 30% column height gap",
+      ok ? "The columns end within " + Math.round(e.columnGap * 100) + "% of each other." : "The shorter column ends " + Math.round(e.columnGap * 100) + "% above the taller one, leaving dead space.",
+      ok ? null : "Give the shorter column its own record (a summary, a named actor or a second component), or shorten the taller column; do not stretch plates to fill.", 0.75));
+  } else out.push(verdict("balance", "composition", "subjective", "abstain", null, "<= 30%", "No column geometry.", null, 0.25));
+
+  // The same face twice in one frame splits the subject. Candidate J repeated the president in the shell chip and
+  // in its masthead. A duplicate is only a finding when both instances are visible at the same time.
+  if (Array.isArray(e.duplicateArt)) {
+    const ok = e.duplicateArt.length === 0;
+    out.push(verdict("duplicate-art", "identity", "subjective", ok ? "pass" : "fail", e.duplicateArt.length, "0 duplicated visible subjects",
+      ok ? "No portrait or scene is shown twice in the same frame." : e.duplicateArt.length + " subject(s) appear twice: " + e.duplicateArt.slice(0, 2).map(d => d.alt || d.src).join(", ") + ".",
+      ok ? null : "Show the subject once, or make the second instance a clearly different crop or role; duplication reads as a pasted shell.", 0.85));
+  } else out.push(verdict("duplicate-art", "identity", "subjective", "abstain", null, "0", "No cross-shell image inventory.", null, 0.25));
+
+  // Small type is a real weakness on a 1080p-first desktop game, but the floor is a policy supplied by the review
+  // context, not a universal law: older catalog screens predate the current desktop direction. A candidate that
+  // declares a minimum body size is judged against it; everything else abstains rather than inventing a floor.
+  if (num(e.minBodySize) && num(e.bodySize)) {
+    const ok = e.bodySize >= e.minBodySize;
+    out.push(verdict("type-size", "typography", "subjective", ok ? "pass" : "fail", e.bodySize, ">= " + e.minBodySize + "px body",
+      ok ? "Body copy resolves at " + e.bodySize + "px against a " + e.minBodySize + "px floor." : "Body copy resolves at " + e.bodySize + "px against a " + e.minBodySize + "px floor; the brief is read at arm's length, not through a loupe.",
+      ok ? null : "Raise body copy to at least " + e.minBodySize + "px and keep the heading-to-body step; do not shrink the screen to fit.", 0.8));
+  } else out.push(verdict("type-size", "typography", "subjective", "abstain", null, "declared body floor", "No declared reading-size floor.", null, 0.25));
+
   if (num(e.components)) {
     const ok = e.components >= THRESHOLDS.minComponents;
     out.push(verdict("variety", "identity", "subjective", ok ? "pass" : "fail", e.components, ">= " + THRESHOLDS.minComponents + " component types",
@@ -115,9 +197,12 @@ function evaluate(e) {
   const artFail = art.filter(f => f.status === "fail");
   const artMeasured = art.filter(f => f.status !== "abstain");
   const hardAbstain = hard.filter(f => f.status === "abstain");
+  // One missing channel (for example, a screen with no decisions) must not outrank measured artistic failures.
+  // Abstain only when most of the functional gates have no evidence.
+  const hardUnmeasured = hardAbstain.length >= Math.ceil(hard.length / 2);
   let decision, why;
   if (hardFail.length) { decision = "reject"; why = "Functional gate failed: " + hardFail.map(f => f.id).join(", ") + "."; }
-  else if (hardAbstain.length >= 2) { decision = "abstain"; why = "Not enough DOM evidence for the functional gates."; }
+  else if (hardUnmeasured) { decision = "abstain"; why = "Not enough DOM evidence for the functional gates."; }
   else if (artFail.length >= 2) { decision = "reject"; why = "Artistic screening: " + artFail.map(f => f.id).join(", ") + " failed."; }
   else if (artFail.length === 1) { decision = "revise"; why = "One artistic criterion failed: " + artFail[0].id + "."; }
   else if (artMeasured.length < 3) { decision = "abstain"; why = "Fewer than three artistic criteria were measurable."; }
@@ -126,7 +211,7 @@ function evaluate(e) {
   return {
     schema: "republic.art.critic/1",
     decision,
-    functional: hardFail.length ? "fail" : hardAbstain.length >= 2 ? "unmeasured" : "pass",
+    functional: hardFail.length ? "fail" : hardUnmeasured ? "unmeasured" : "pass",
     artistic: artFail.length ? "fail" : artMeasured.length < 3 ? "unmeasured" : "pass",
     artisticScore: measured == null ? null : Math.round(measured * 1000) / 1000,
     why,
@@ -135,4 +220,4 @@ function evaluate(e) {
   };
 }
 
-module.exports = { evaluate, hardFindings, artisticFindings, THRESHOLDS };
+module.exports = { evaluate, hardFindings, artisticFindings, typeScale, THRESHOLDS, TYPE_STEP_RATIO };

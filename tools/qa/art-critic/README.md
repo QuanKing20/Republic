@@ -26,7 +26,10 @@ A screen that is accepted has passed both lists. A screen that is revised or rej
 - `compare.js` - strict answer parsing, identity mapping and reversal summary.
 - `calibrate.js` - benchmark JSON: split metrics, per-defect locations, repairs, Qwen and DINO summaries.
 - `report.js` - the Markdown receipt.
-- `tests/art-critic.test.js` - rubric, abstention and reversal logic (9 tests).
+- `candidate-j-evidence.js` - captures the real Executive Candidate J (ART-EVOLVE-DEC9) and one calibrated repair,
+  then records its decision structure, type scale, materials, columns and duplicated art.
+- `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
+- `tests/art-critic.test.js` - rubric, measured type scale, decision truth, abstention and reversal logic (16 tests).
 
 ## Run
 
@@ -36,6 +39,7 @@ NODE_PATH=<playwright node_modules> node tools/qa/art-critic/dom-evidence.js
 node tools/qa/art-critic/qwen_vision.js
 node tools/qa/art-critic/calibrate.js
 node tools/qa/art-critic/report.js
+node tools/qa/art-critic/candidate-j-evidence.js --game=<game root> --publish
 node --test tests/art-critic.test.js
 ```
 
@@ -45,6 +49,7 @@ Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd
 ## Measured result (2026-12-09)
 
 - 27 captured cases: 6 clean screens, 10 controlled defects, 10 repaired versions, 1 no-evidence control.
+- Re-ran the 27-case DOM benchmark after the measured-body scale change: **0 decision or failure changes**.
 - Defects accepted: **0/10** (false approval 0%). 4 rejected, 6 sent back for revision.
 - Strong existing screens accepted: **6/6** (false rejection 0%), including Energy and Press captured after the
   thresholds were frozen.
@@ -56,6 +61,31 @@ Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd
 - DINO: both models loaded; 82 within-screen near-duplicates at 0.995 (defects often leave the first viewport
   unchanged), 2 cross-screen near-duplicates. Mean cross-screen cosine 0.786. Advisory only.
 
+### Candidate J calibration (ART-EVOLVE-DEC9)
+
+The producer supplied the real Executive direction J at `a7819c68`, with a request for independent judgement and a
+known request: the earlier critic failed it on hierarchy. The cause was the adapter, not the pack: it counted all 13
+resolved font sizes (9 to 34px) as 13 type steps. The body copy measures **13.5px**, so the pack has **6 visual steps**
+and a **2.52x** heading-to-body ratio. On the measured base, hierarchy **passes**; the pack is rejected for its actual
+defects instead.
+
+| case | decision | failures |
+| --- | --- | --- |
+| Candidate J, 1440x900 | **reject** | actions, reach, surface, balance, duplicate-art, type-size |
+| Candidate J, 1920x1080 | **reject** | actions, surface, duplicate-art, type-size |
+| Repaired control, 1440x900 | **accept** | none; artistic score 1.00 |
+
+The decisive functional finding is exact: the third matter has three options, but the screen renders one generic
+`Decide` button whose handler calls `inboxAct(id, opts[0].id)`. It approves the environmental rule as drafted and
+hides "Negotiate a milder version" and "Shelve it", plus the 217-character body. The 1440 view is not scrollable, so
+"Open the budget desk" sits under the fixed 72px footer. The artistic findings are the 0.86 luminance jump from the
+cream sheet to the dark shell with no framing edge, a 33% column gap (589px desk vs 397px cabinet), the president's
+portrait twice (shell chip and masthead), and 13.5px body copy.
+
+The repair applies only the critic's actions: all options with explicit labels and body, one visible portrait, a
+contrasting paper edge, a 70px cabinet roster with its own record, 14px body copy, and a scrollable workspace clear
+of the footer. It is a calibration control, not an owner-facing design and not an approval of J.
+
 Full numbers and per-defect criticism: `qa-report/art-critic/benchmark.md` (copy in `tools/qa/art-critic/evidence/`).
 
 ## Honest limits
@@ -66,4 +96,7 @@ Full numbers and per-defect criticism: `qa-report/art-critic/benchmark.md` (copy
 - The generic heuristic was corrected after inspecting the Courts screen; Energy and Press are the only clean
   held-out screens. Do not claim generalisation to unseen families.
 - Qwen3-VL 4B is advisory. It is not used in the hard gates and its flip is evidence that order matters.
+- Candidate J was captured on the local 2026-12-08 alpha package; the exact game files and prototype bytes are
+  hashed in `evidence/candidate-j.json`. It is not a production integration and no owner verdict exists.
+- The repair is a controlled mutation for calibration. It is not a proposed design and has no owner approval.
 - Nothing here merges or changes the staging Art Director. Reconciliation is a separate decision.

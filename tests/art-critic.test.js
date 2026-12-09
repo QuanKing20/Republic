@@ -2,8 +2,12 @@
 // The critic's contract: hard gates block, artistic criteria advise, missing evidence abstains, and a reversed-order
 // comparison is only trusted when it names the same image in both orders.
 const test = require("node:test"), assert = require("node:assert");
-const { evaluate } = require("../tools/qa/art-critic/rubric");
+const { evaluate, typeScale } = require("../tools/qa/art-critic/rubric");
 const { parseAnswer, identityWinner, summarize } = require("../tools/qa/art-critic/compare");
+const { typographyReport, stepsOf } = require("../tools/qa/art-director/criteria");
+const candidateJ = require("../tools/qa/art-critic/evidence/candidate-j.json");
+const jCase = candidateJ.cases.find(c => c.id === "candidate-j-1440");
+const jRepair = candidateJ.cases.find(c => c.id === "candidate-j-repaired-1440");
 
 const clean = {
   viewport: { scrollWidth: 1440, innerWidth: 1440 }, clipped: [], images: { visible: 6, broken: 0 },
@@ -88,4 +92,77 @@ test("an identical pair must tie in both orders, and abstentions are counted", (
   assert.equal(s.pairs.find(p => p.pair === "clean|clean").identity, "tie");
   assert.equal(s.abstained, 1);
   assert.equal(s.positionBias, 0);
+});
+
+test("the type scale is built from the measured body, not from every resolved size", () => {
+  const sizes = [9, 9.5, 10, 10.5, 11, 11.5, 12.5, 13, 13.5, 14, 14.5, 20, 34];
+  const scale = typeScale(sizes, 13.5);
+  assert.equal(scale.count, 6);
+  assert.equal(scale.bodySize, 13.5);
+  assert.equal(typeScale(sizes, null), null);
+  // A fixed 16px shell default still yields a readable count, but every relative value is wrong: the heading reads
+  // 2.13x instead of 2.52x and 13.5px body reads 0.84 instead of 1.00. The measured body is the right base.
+  assert.equal(stepsOf(sizes, 16).count, 6);
+  assert.notEqual(34 / 16, 34 / 13.5);
+});
+
+test("Candidate J's hierarchy passes once its measured 13.5px body builds the scale", () => {
+  const r = evaluate({ ...jCase.evidence, screen: "Executive" });
+  const h = r.findings.find(f => f.id === "hierarchy");
+  assert.equal(h.status, "pass");
+  assert.match(h.reason, /6 type steps from 13 resolved sizes/);
+  assert.match(h.reason, /2\.52 times body/);
+});
+
+test("Candidate J is rejected for its actual functional and artistic defects", () => {
+  const r = evaluate({ ...jCase.evidence, screen: "Executive" });
+  assert.equal(r.decision, "reject");
+  assert.equal(r.functional, "fail");
+  assert.equal(r.artistic, "fail");
+  const ids = r.findings.filter(f => f.status === "fail").map(f => f.id);
+  for (const id of ["actions", "reach", "surface", "balance", "duplicate-art", "type-size"]) assert.ok(ids.includes(id), "missing " + id);
+  const action = r.findings.find(f => f.id === "actions");
+  assert.match(action.reason, /Celeste Patel/);
+  assert.match(action.action, /do not map a generic button/);
+});
+
+test("the calibrated Candidate J repair is accepted", () => {
+  const r = evaluate({ ...jRepair.evidence, screen: "Executive" });
+  assert.equal(r.decision, "accept");
+  assert.equal(r.findings.filter(f => f.status === "fail").length, 0);
+  assert.equal(r.artisticScore, 1);
+});
+
+test("hidden choices and an obscured control are hard failures", () => {
+  const r = evaluate({ ...clean,
+    actions: [{ id: 14, title: "Environmental rule", options: 3, rendered: 1, missingOptions: true, genericHiddenChoice: true, titleOnly: false }],
+    obscuredControls: 1,
+  });
+  assert.equal(r.decision, "reject");
+  assert.equal(r.functional, "fail");
+  const ids = r.findings.filter(f => f.status === "fail").map(f => f.id);
+  assert.ok(ids.includes("actions"));
+  assert.ok(ids.includes("reach"));
+});
+
+test("the typography adapter reports steps against measured body copy, not document.body", () => {
+  const sizes = [9, 9.5, 10, 10.5, 11, 11.5, 12.5, 13, 13.5, 14, 14.5, 20, 34];
+  const samples = sizes.map(size => ({ tag: "p", size, weight: 400, family: "Georgia, serif", chars: size === 13.5 ? 80 : 12, contrast: 8 }));
+  samples.push({ tag: "h2", size: 34, weight: 600, family: "Georgia, serif", chars: 27, contrast: 8 });
+  const rep = typographyReport({ samples, bodySize: 13.5, measure: { maxChars: 90 } });
+  assert.equal(rep.measured, true);
+  assert.equal(rep.basis.find(b => b.key === "typeSteps").value, 6);
+  assert.equal(rep.basis.find(b => b.key === "hierarchy").value, 2.519);
+  assert.ok(!rep.concerns.some(c => /13 distinct type sizes/.test(c)), "raw size count must not be the scale");
+});
+
+test("the recorded Candidate J evidence is internally consistent", () => {
+  assert.equal(candidateJ.errors.length, 0);
+  assert.equal(jCase.decision, "reject");
+  assert.equal(jRepair.decision, "accept");
+  assert.equal(jCase.evidence.bodySize, 13.5);
+  assert.equal(jCase.evidence.typeSizes.length, 13);
+  assert.equal(jCase.evidence.typeScale.count, 6);
+  assert.equal(jRepair.evidence.bodySize, 14);
+  assert.equal(jRepair.evidence.duplicateArt.length, 0);
 });

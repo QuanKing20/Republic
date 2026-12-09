@@ -3,6 +3,7 @@
 // The variants are deliberate: one per failure mode named in the owner redirection. Repairs apply the critic's own
 // action to the same page, so "improvement" is measured on the defect, not by reverting to the original.
 const fs = require("node:fs"), path = require("node:path");
+const { typeScale } = require("./rubric");
 const ROOT = path.join(__dirname, "..", "..", "..");
 const OUT = path.join(ROOT, "qa-report", "art-critic");
 const SCRIPTS = ["Justice", "Courts", "Executive", "Economy", "Energy", "Press"];
@@ -91,7 +92,7 @@ async function applyRepair(page, variant) {
 }
 
 async function measure(page) {
-  return page.evaluate(() => {
+  const e = await page.evaluate(() => {
     const view = document.querySelector("main.view") || document.querySelector(".view");
     const rgb = s => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
     const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, x, i) => a + x * [.2126, .7152, .0722][i], 0);
@@ -110,8 +111,12 @@ async function measure(page) {
     const heads = [...view.querySelectorAll("h1,h2,h3,h4")].filter(e => visible(e) && text(e));
     const headingSize = heads.length ? Math.max(...heads.map(e => parseFloat(getComputedStyle(e).fontSize))) : null;
     const typeSizes = [...new Set(textEls.map(e => Math.round(parseFloat(getComputedStyle(e).fontSize) * 10) / 10))].sort((a, b) => a - b);
+    // The resolved sizes are kept for transparency, but the reading scale is built from the measured body size.
+    // A raw count treats 9, 9.5, 10, 10.5, 11, 11.5, 12.5, 13, 13.5, 14, 14.5 as eleven systems; the eye sees
+    // micro-label, small label, body. Candidate J is the case that exposed this false hierarchy failure.
 
-    const clipped = [...view.querySelectorAll("*")].filter(e => { const s = getComputedStyle(e); return /(hidden|clip)/.test(s.overflow + s.overflowY) && e.scrollHeight > e.clientHeight + 2 && e.clientHeight > 0; })
+    // A portrait cropped into a fixed plate is intentional. Only clipped text is hidden content.
+    const clipped = [...view.querySelectorAll("*")].filter(e => { const s = getComputedStyle(e); return /(hidden|clip)/.test(s.overflow + s.overflowY) && e.scrollHeight > e.clientHeight + 2 && e.clientHeight > 0 && text(e).length >= 20; })
       .slice(0, 8).map(e => ({ selector: e.tagName.toLowerCase() + (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""), scrollHeight: e.scrollHeight, clientHeight: e.clientHeight }));
 
     const imgs = [...view.querySelectorAll("img")].filter(e => visible(e) && inView(e));
@@ -137,19 +142,23 @@ async function measure(page) {
     return {
       viewport: { width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, innerWidth },
       textChars: text(view).length,
-      bodySize, headingSize, typeSizes, contrast: { bodyMin },
+      bodySize, bodySource: body.length ? "median of " + body.length + " visible text runs >= 40 chars" : null,
+      headingSize, typeSizes, contrast: { bodyMin },
       clipped, images: { visible: visibleImgs.length, broken: visibleImgs.filter(i => !i.complete || i.naturalWidth === 0).length },
       loud: loud.size, maxRepeat: Math.max(1, ...counts.values()), genericScore,
       components: kinds.size, density: mainRect.width * mainRect.height ? text(view).length / (mainRect.width * mainRect.height / 1000) : null,
       blocks: cards.length, longParas,
     };
   });
+  // Built in Node: the browser page cannot see this module's helpers.
+  e.typeScale = typeScale(e.typeSizes, e.bodySize);
+  return e;
 }
 
 async function run() {
   fs.mkdirSync(OUT, { recursive: true });
   const { chromium } = require("playwright");
-  const browser = await chromium.launch({ headless: true, args: ["--allow-file-access-from-files", "--no-sandbox"] });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM || undefined, args: ["--allow-file-access-from-files", "--no-sandbox"] });
   const cases = [];
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const errors = [];
