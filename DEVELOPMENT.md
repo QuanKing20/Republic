@@ -1,5 +1,38 @@
 # Development log
 
+## Dec 9 Round 3 Courts and Justice candidates (`freebuff/round3-courts-justice`, base `d5c9fdb`)
+
+Recovered and independently reviewed the two Round 2 implementations, corrected their confirmed defects, and built
+six working structural directions for each workspace for the owner gallery. `src/` is untouched: no simulation,
+save, `SAVE_VER`, artwork or Executive change, and the gallery core is reused rather than edited.
+
+- **PR #178 (OpenCode, Courts) — accepted as the basis for A–C.** Its own suite passes 11/11 in a clean worktree at
+  `f343f6c8`. The three-way reading (bench, casebook, strategy) is a real information architecture and its tests
+  compare every rendered count with `G.ct`; it also anticipated the gold-button cascade trap. Rebuilt with one
+  navigation row instead of two and collision-tolerant map labels.
+- **PR #179 (Kilo, Justice) — framing reused, implementation not.** Executed at `db12cb5c` in a clean worktree:
+  `analyst` renders, `report` throws `TypeError: Cannot read properties of undefined (reading "v")` at
+  `justui.js:591` because it reads `J.sen`, which the model never defines; `command` renders. The diff adds no
+  stylesheet at all, `JSUB` is declared and never read so the comparison view is unreachable, the re-offending KPI
+  claims a "Nat. avg ~55%" the model does not have, the clearance sparkline plots a constant, and the only test file
+  sits at the repository root outside `tests/` and asserts nothing.
+- **Twelve candidates.** Courts: the bench, casebook, bench strategy, docket ledger, seat succession, doctrine atlas.
+  Justice: operations board, official report, analyst workbench, public safety ledger, community brief, policy lab.
+  Each reads the live model and calls the game handlers (`xNom`, `openPro`, `jDraft`), so each is a working screen.
+- **Defects found by measuring, then fixed.** A pill inside a list button inherited the button ink (1.39:1); docket
+  index rows were painted as gold primary buttons; "oldest in service" read 0 quarters because founding justices
+  carry `apt.q` and a zero `qj`; victimisation cost was short by the state population (`J.vc` is per resident);
+  an area with no ruling drew a full green "upheld" bar; the nine-seat bench laid out 4-4-1; the analyst screen had
+  no action control; the ledger left a dead band under the register.
+- **Evidence.** New `tests/courts-justice-workspaces.test.js` 7/7; full suite **1327/1327**; both packs build with
+  0 rejected, 0 page errors and 0 horizontal overflow at 1440×900 (candidate difference 51–61 % of pixels against a
+  0.50 % noise floor); `verify-workspace-pack.js` reports `problems: []` for both, including a blind studio page,
+  six distinct images and a pressed control that moves the model. Review, design catalogue and the gallery contract
+  are in `docs/COURTS-JUSTICE-ROUND3.md`; the presentation research note is
+  `docs/research/courts-justice-workspaces.md`.
+- **Not done, on purpose.** No direction is integrated into `src/govui.js` or `src/justui.js`; the owner verdict
+  chooses first. Captures are 1440×900 only. PR #177 and the recovered PRs are untouched.
+
 ## Dec 8 U1 and U2: the command bar leaves the content plane, and the last reading samples (`freebuff/visual-u1-u2`, stacked on consolidated #152)
 
 Closes the two findings the independent review left open on the visual lane (coordination ledger #65, comment 7501056132).
