@@ -56,7 +56,8 @@ test("a state vacancy names the state senate and is filled on the state bench", 
   const h = g.run("vCt()");
   assert.match(h, /6 of 7 seats confirmed, 1 vacant/, "the strip counts the state bench");
   assert.match(h, /Vacant/, "the empty seat is drawn");
-  assert.match(h, /State Senate must confirm/, "the state chamber is named, not the U.S. Senate");
+  assert.match(h, /State Senate has \d+ members/, "the state chamber is named, not the U.S. Senate");
+  assert.match(h, /has \d+ members and \d+ votes confirm/, "the card states the votes the nominee needs");
   const before = js(g, "G.ct.sc.S.filter(Boolean).length");
   g.run(`xNom(${n},0)`);
   assert.equal(js(g, `G.ex.nom.find(x=>x.id===${n}).st`), "done", "nominating acts through the game's handler");

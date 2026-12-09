@@ -71,6 +71,7 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - **A 160-quarter career** keeps 60 ten-field history rows. The Convictions card prints the live filed rate, the spark ends at the closing quarter, all six trends draw, and no `undefined` or `NaN` reaches the page (`tests/courts-justice-lifecycle.test.js`).
 - **A save whose history rows have nine fields** (the earlier schema) loads and renders five trends. The Convictions card falls back to the recorded chance, and the next quarter writes a ten-field row with a finite fraction.
 - **A state vacancy** opened with the player as governor names the State Senate, counts `6 of 7 seats confirmed, 1 vacant`, and is filled through `xNom`. A vacancy record now exists exactly when its seat is empty.
+- **A confirmation card** now states the chamber size and the votes needed (for the U.S. Senate, `100 members and 51 votes confirm`), so the outlook range has a threshold on the same card. The card is visible in the recaptured federal Courts screenshot.
 - **Fixed:** `ctBench` rebuilt the vacancy list with `.filter` while `ctNom` could seat a staff pick inside the callback, so a filled seat kept a phantom vacancy for a quarter. The loop now removes filled entries explicitly and never reassigns the list around `ctNom`.
 
 ## Evidence on the branch head
