@@ -22,7 +22,7 @@ function jMine(s,J){const H=(J.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.le
  const kp=[kpi("Violent crime",Math.round(J.O.v),"per 100,000 residents",J.O.v>J.V0*1.1?"bad":""),kpi("Property crime",Math.round(J.O.p),"per 100,000",J.O.p>J.P0*1.1?"bad":""),
   kpi("Prisons",Math.round(J.oc*100)+"% full",`${Math.round(inm).toLocaleString("en-US")} of ${Math.round(J.cap).toLocaleString("en-US")} beds`,J.oc>1.15?"bad":""),
   kpi("Re-offending",Math.round(J.rr*100)+"%","released and re-arrested within 3 years",J.rr>.6?"bad":""),
-  kpi("Police",f1(J.po),"officers per 1,000 residents"),kpi("Courts",J.bl>.25?"backlogged":"keeping up",`${Math.round(J.cr*100)}% of cases reach a conviction`,J.bl>.25?"bad":"")].join("");
+  kpi("Police",f1(J.po),"officers per 1,000 residents"),kpi("Convictions",Math.round(J.cr*100)+"%","of cases filed end in conviction · courts "+(J.bl>.25?"backlogged":"keeping up"),J.bl>.25?"bad":"")].join("");
  const act=jActive(s),T=jTpl(s);
  return`<div class="kpis">${kp}</div><div class="cols"><div>
  <div class="c"><h3>${ic("gavel",14)} Briefing</h3><p>${esc(jxBrief(s))}</p><p class="m">${esc(jxWhy(s))}</p></div>

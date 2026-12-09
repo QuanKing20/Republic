@@ -622,3 +622,48 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - NPC chamber elections: local noise 1.6 -> 3.0 (incumbent defeats 1.8/1.6% -> 3.3/3.4% against 3.9% real); macro: supply-shock pass-through and demand-shock sd recalibrated (inflation response to an energy spike +0.2 -> +1.3 points; falling-output quarters 7% -> 11%).
 - Primary defeats name the measured terms that separated the player from the winner.
 - Known/observations: the automatic six-quarter call-up (`b.cal>=6&&all>=.6`) was removed outside the U.S. House by the discharge-petition change; bots that file and never press a bill now enact nothing (0 of 66 on four matched careers; 25 of 62 with the call-up). `tests/autosave.test.js` "IndexedDB load does not read an older slot" fails on `chatgpt/integration-gate` itself (`SB.store.forget` missing in the test's store stub). The QA climber strategy never switches races because it only climbs when no campaign is open, and the game opens the seat campaign every cycle (QA-1ed701 is a harness artifact: with the switch the same seeds reach Governor, Senate and President in 20 years on CA).
+
+## Workspace reconstruction batch 1: Executive and Press (Freebuff, 2026-12-08)
+
+Goal: the seven institutional workspaces the owner named (Press, Nation, Executive, Courts, Justice, Economy, Energy)
+each open with one header and put the player's actual work on the first screen. Batch 1 covers Executive and Press.
+Nothing about the simulation changed; only presentation, and the probes that measure it.
+
+- **Executive.** The tab drew the banner's painted scene, then the same scene again as a 150 px `xhero`, then a
+  four-card "Administration priorities" brief that restated the same counts. At 1440x900 the first decision or
+  cabinet row sat below the window. Both duplicate headers are gone. In their place is one `admin-strip`: the room and
+  quarter, remaining schedule slots, and five live counts — decisions waiting, bills awaiting signature, acting
+  department heads, orders in force, cases before the courts — each a key that moves the player to the panel that
+  explains it (`revealWorkspaceSection`, or the Courts tab). The first panel now begins at 546 px on a 900 px window
+  instead of below the fold. The counts are read from the same state the panels render, so the strip cannot claim a
+  decision the Decisions panel does not list (the first draft did exactly that by folding signature bills into the
+  decision count; that was caught and split).
+- **Press.** The Capitol wire was one wrapped line of coloured fragments, and the lead column reprinted its first four
+  items as a "Capitol notebook", so a single screen reported the same filing twice. The wire is now a labelled feed
+  (kind on a tag, copy on its own line, 3 columns at desktop widths) and the notebook is gone. `G.buzz` text and kind
+  labels are escaped.
+- **Verification.** `tests/workspace-executive-press.test.js` (7 tests): the screen paints one scene and one strip, the
+  five counts equal the state's own counts, a new bill moves the signature count and appears in the linked panel, a
+  player-typed title stays escaped, the wire has one row per filing and no notebook, a quiet quarter says so, and wire
+  copy/labels are escaped. Browser capture `node tools/qa/screen-shots.js --tag=u1-after --only=Executive,News` at
+  1440/1920/2560: Executive has no overflow, no low-contrast text, no weak control affordance and one reported
+  "obscured" control at 1920 (`Sign (1 slot)`), which is the probe's known false positive — the app frame scrolls the
+  content column, not the document, so the probe's "the page cannot scroll" test is always true now. The strip's four
+  jumps were driven in Chromium and land just below the sticky ribbon; the Courts key switches tab. `node tools/audit-m16.js`
+  reports no errors, defects or overflow.
+
+## Workspace reconstruction batch 2: Courts and Justice (Freebuff, 2026-12-08)
+
+- **Justice.** The six-measure row mixed units and states: five numbers and a text value, `keeping up` / `backlogged`,
+  where a rate belongs. It now reads `Convictions 65%` with `of cases filed end in conviction · courts keeping up`
+  underneath, so the row scans as one row of measures and the court's condition is still said in words. `tests/workspace-executive-press.test.js`
+  asserts every value on that row is a number (the test fails on the old `keeping up` value).
+- **Courts.** The bench summary sentence repeated the three counts printed immediately below it in the philosophy
+  bands ("4 left of center, 1 swing, 4 right"). It now states only the bench's balance, or the vacancy and the resulting
+  balance, and leaves the counting to the bands that show it. Same test file asserts the summary carries no digits.
+- Capture `node tools/qa/screen-shots.js --tag=u2-after --only=Justice,Courts`: 0 defects at 1440/1920/2560 (no overflow,
+  no low-contrast text, no weak affordance, no obscured control).
+
+Remaining in this assignment, in order: Nation (the state panel's numeric wall and the metric keys clipped at the fold),
+Economy (the "Change: 0" series figures), Energy (four pipeline entries that read as one entry copied four times),
+then the second pass over all seven for typography and institutional identity.
