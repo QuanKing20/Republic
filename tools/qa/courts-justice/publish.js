@@ -119,6 +119,10 @@ async function interact(browser, root, width, height) {
     await page.locator("main.view .subnav button", { hasText: /courts$/ }).last().click();
     return page.evaluate(() => CTV);
   }));
+  out.push(await step("Federal courts are one click back from the state bench", async () => {
+    await page.locator("main.view .subnav button", { hasText: "Federal courts" }).click();
+    return page.evaluate(() => CTV);
+  }));
   out.push(await step("a pending case opens onto its provisions", async () => {
     const b = page.locator('main.view [onclick^="CTC="]').first();
     if (!(await b.count())) return "no case control";
@@ -129,12 +133,12 @@ async function interact(browser, root, width, height) {
     const rows = [...document.querySelectorAll("main.view .court-stage")].map(e => +e.querySelector("b").textContent);
     return { stages: rows, total: rows.reduce((a, b) => a + b, 0), open: G.ct.cs.filter(c => c.lv === CTV && c.st !== "closed").length };
   })));
-  out.push(await step("a nomination is made through the game's own handler", async () => {
-    const b = page.locator('main.view [onclick^="xNom("]').first();
+  out.push(await step("a vacancy is filled through the decision on the desk", async () => {
+    const b = page.locator("main.view button", { hasText: /^Nominate / }).first();
     if (!(await b.count())) return "no nomination control";
-    const id = await page.evaluate(() => +document.querySelector('main.view [onclick^="xNom("]').getAttribute("onclick").match(/xNom\((\d+)/)[1]);
+    const before = await page.evaluate(() => ({ live: G.ex.nom.filter(n => n.jud && n.st !== "done").length, seated: G.ct.sc.F.filter(Boolean).length }));
     await b.click();
-    return page.evaluate(i => ({ st: (G.ex.nom.find(n => n.id === i) || {}).st, seated: G.ct.sc.F.filter(Boolean).length }), id);
+    return page.evaluate(b => ({ before: b, live: G.ex.nom.filter(n => n.jud && n.st !== "done").length, done: G.ex.nom.filter(n => n.jud && n.st === "done").length, seated: G.ct.sc.F.filter(Boolean).length }), before);
   }));
   out.push(await step("Justice compares all fifty states", async () => {
     await page.evaluate(() => { tab = "Justice"; render(); });
@@ -186,7 +190,7 @@ async function capture() {
       // A worktree checked out at a commit reports HEAD; say so rather than printing a branch that does not exist.
       branch: (() => { const b = git(root, "git rev-parse --abbrev-ref HEAD"); return b === "HEAD" ? "detached at " + git(root, "git rev-parse --short HEAD") : b; })(),
       // The published images are themselves untracked until they are committed, so they cannot count as a dirty tree.
-      dirty: git(root, "git status --porcelain").split("\n").filter(l => l.trim() && !l.includes("qa/screenshots/courts-justice") && !l.includes("qa\\screenshots\\courts-justice")).length > 0,
+      dirty: git(root, "git status --porcelain").split("\n").filter(l => { const f = l.toLowerCase().replace(/\\/g, "/"); return f.trim() && !f.includes("qa/screenshots/courts-justice"); }).length > 0,
       root: path.relative(REPO, root) || "."
     },
     captured: new Date().toISOString(),
