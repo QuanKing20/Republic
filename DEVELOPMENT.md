@@ -1,3 +1,39 @@
+## Dec 9 Lane 1 CI repair: the atlas follows the Press interface, and evidence survives a shallow checkout (`freebuff/u1-u2-152`)
+
+Two hosted jobs failed on PR #181 for defects in the checks, not in the game. Both were reproduced locally before
+being corrected, and neither correction relaxes what is asserted.
+
+- **The visual atlas waited for a banner Press no longer has.** `tools/qa/gui/gameplay-art-preview.js` waited for
+  `main.view>.scene.editorial-hero` on the Press screen, which the newspaper front replaced; the hosted job timed out
+  on that locator. The reader-facing assertions now use Playwright's accessible roles — the running head
+  (`heading level 2`, exact outlet name) and the `Editions` navigation, whose pressed button must name the visible
+  paper and whose four buttons are the three outlets plus Poll Watch. The computed-ink and plate checks stay in one
+  explicit component contract (`main.view>.press-front`), and still require a dark paper (luminance < 0.1), light ink,
+  the decoded `news-room` plate and no generic scene banner stacked above it. The screen atlas no longer assumes one
+  hero shape: Elections keeps the painted editorial hero, State is checked for its `.rp-mast`, Press for its
+  `.press-front`, and the two mastheads must have no `.scene` banner above them.
+- **The provenance suite required history a hosted checkout does not carry.** A `--depth=1` clone (CI's default) does
+  not contain the commits the manifest names, so `git cat-file` and `rev-parse <rev>:src` failed on jobs 148533510750.
+  The suite now fetches exactly the named commits — full-SHA arguments through `execFileSync`, never a shell — with
+  `--depth=1 --filter=blob:none`, because every check reads source trees, not the repository's image blobs. When the
+  clone is shallow it also asks origin for the commit by SHA: a host answers that only for commits reachable from a
+  ref, which is the same guarantee the local ancestry walk gives on a full clone. A server without partial-clone
+  support falls back to a plain depth-one fetch; no assertion is skipped. Measured on commit `513d45ba`: tree-only
+  **61.5 KiB in 0.77 s**, the same commit's full snapshot **369 MiB in 8.8 s**.
+- **Historical integrity and candidate freshness were the same assertion, which is why later work broke it.** The old
+  test demanded `git diff <capture> HEAD -- src index.html` be empty, so any legitimate integration after the capture
+  invalidated published evidence. Integrity stays timeless (the capture names a real, reachable commit whose `src`
+  tree and `index.html` blob are exactly the recorded ones; every image hash and both-width before image still
+  match). Freshness is now its own test against the checkout: the candidate must descend from the reviewed capture,
+  and if its game source has moved on, the page must name the revision it shows and never claim to be the current
+  build. New images can therefore be captured when they are made, without rewriting history.
+- **Tests.** `tests/visual-preview-provenance.test.js` 6/6 in a real `--depth=1` clone whose origin was GitHub
+  (4.1 s, two tree-only fetches) and 6/6 in the full checkout; `tests/workspace-executive-press.test.js` 21/21, with a
+  new banner contract test pinning that Press and Nation own their screens, so the atlas and the interface cannot
+  drift apart again; `node tools/qa/gui/gameplay-art-preview.js` (desktop profile, the command CI runs) completes at
+  1440 and 420 with `screen-atlas` at both widths; full `npm test` **1362/1362** (198 s). No game source, save format or artwork
+  changed in this pass.
+
 ## Dec 9 U5: one Executive room, one visual language, and the gallery checks that were too weak (`freebuff/u1-u2-152`)
 
 The owner's second review asked for a production Executive interface synthesised from the shortlist instead of a sixth

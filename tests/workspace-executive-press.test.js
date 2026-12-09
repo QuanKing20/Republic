@@ -136,6 +136,19 @@ test("a player-typed bill title stays escaped inside the strip's panels", () => 
   assert.match(h, /&lt;img src=x&gt;/);
 });
 
+// The banner contract the gameplay-art atlas reads. Press and Nation own their screens, so the generic
+// scene banner must stay away; Elections keeps the painted editorial hero the atlas photographs. The atlas
+// once waited for an editorial hero on the Press screen and failed against the interface that replaced it.
+test("Press and Nation own their screens, so no generic banner is stacked above them", () => {
+  const g = newGame("OH", "D", 82);
+  g.run("render=function(){};G.news=[{id:1,h:'Federal law: Schools Act',b:'The House passed the Schools Act.'}].map(x=>({...x,q:dt()}))");
+  for (const t of ["News", "State"]) assert.equal(g.run(`tab='${t}';banner(0)`), "", t + " renders no global banner");
+  assert.match(g.run("tab='Elections';banner(0)"), /^<header class="scene editorial-hero"/, "Elections keeps the painted editorial hero the atlas screenshots");
+  assert.match(g.run("tab='News';vN()"), /^<section class="paper press-edition press-front"/, "Press opens with its press front");
+  assert.match(g.run("vN()"), /class="press-front-head"[\s\S]*class="press-front-nav"/, "the front carries its own masthead and edition switch");
+  assert.match(g.run("tab='State';vO()"), /^<header class="rp-mast[^>]*data-institution="state"/, "Nation opens with its report masthead");
+});
+
 test("the Press wire is a feed of distinct filings, not a paragraph reprinted in the lead", () => {
   const g = newGame("OH", "D", 65);
   g.run("render=function(){};G.buzz=[{k:'refile',t:'Rep. A refiles the Roads Act.'},{k:'favor',t:'Sen. B calls in a favor.'}]");
