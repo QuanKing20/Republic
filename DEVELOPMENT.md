@@ -1,5 +1,13 @@
 # Development log
 
+## Dec 9 a governor promoted to higher office leaves the state house (`claude/sim169-succession`, from staging `a520b851`; issue #169)
+
+A governor who won the Presidency stayed listed as the governor of their state until that state's next election date: on `a520b851`, 14 of 14 seeds showed a sitting President who was also another state's governor, for up to 8 quarters in a row. `govTick` now hands the seat to a same-party successor within a quarter; the successor keeps the scheduled election quarter and term counter (succession, not election), and the promoted person keeps the higher office.
+
+- **Research.** `docs/research/governor-succession.md` (NGA / Book of the States succession rules, **to verify**).
+- **Evidence.** `tests/sim169-succession.test.js` (2 tests; fail on `a520b851`, pass here). Found by the full-suite trial of all four sim169 branches, where `BL-008` hit the same defect.
+- **Known simplifications.** Successor is a generated person, not a modelled lieutenant governor; one quarter of lag.
+
 ## Dec 8 the 232 contrast review samples: SVG text and a collapsed card (`freebuff/svg-contrast-160`, from #160 head `5e23e13f`)
 
 The alpha candidate's strict desktop audit reached 66/66 views with 0 findings but 232 review items, which the acceptance procedure holds as a promotion block because a person has to dispose of them. They were two detector defects, and measuring honestly showed they were standing over a third:
