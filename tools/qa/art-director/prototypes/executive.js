@@ -536,6 +536,108 @@
     </div>`;
   };
 
+  // =====================================================================================
+  // K — The morning brief, revised
+  // The rejected direction J, rebuilt against the independent critique rather than restyled.
+  // What changes is not a colour: every queued matter keeps its full body, its reasons and every
+  // option with its own label; the page is a framed paper sheet on the dark desk instead of a cream
+  // expanse butted against the shell; the president's face appears once, in the shell, not twice; the
+  // cabinet is a ruled roster that fills its column, and the appropriations ledger is adjustable in
+  // place, so no control depends on a desk that does not exist in the injected page.
+  // =====================================================================================
+  X.K = function () {
+    const d = data();
+    const dept = a => agNm("F", a.id).replace(/^Department of /, "");
+    const code = a => ({ inf: "TRA", wel: "LAB" }[a.id] || a.id.slice(0, 3)).toUpperCase();
+    const pad = n => String(n).padStart(2, "0");
+    const due = it => it.due - G.n.q <= 0 ? "Due this quarter" : "Due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s");
+
+    // Every matter is rendered in full. The rejected version replaced the third one with one generic
+    // "Decide" button that silently took its first option; here the count on the desk and the count in
+    // the document are the same number, by construction.
+    const matter = (it, i) => `<article class="xp-K-matter" data-matter="${it.id}">
+      <header class="xp-K-mhead"><span class="xp-K-idx">${pad(i + 1)}</span>
+        <div><h3>${esc(it.t)}</h3><p class="xp-K-due">${esc(due(it))}</p></div></header>
+      <p class="xp-K-copy">${esc(it.body)}</p>
+      ${it.why ? `<p class="xp-K-why"><span>Why it matters</span>${esc(it.why)}</p>` : ""}
+      <div class="xp-K-choice" role="group" aria-label="Decision: ${esc(it.t)}">
+        ${it.opts.map(o => `<button type="button" class="xp-K-opt" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}
+      </div></article>`;
+    const matters = d.decisions.length
+      ? d.decisions.map(matter).join("")
+      : `<p class="xp-K-quiet">No department has brought a matter that needs a decision this quarter. What is in force below is doing the work.</p>`;
+
+    // A settled year is a sentence, not a table of zeros: the request fields are empty once the chamber
+    // has appropriated, and printing seven 0% rows would look like an instrument that is broken.
+    const budget = d.B ? `<section class="xp-K-ledger" id="exec-budget" aria-label="Appropriations, fiscal year ${d.B.fy}">
+      <header class="xp-K-lhead"><h3>Appropriations <small>FY${d.B.fy}</small></h3>
+        <span class="xp-K-stamp">${d.B.st === "done" ? "Settled" : (bTally().ok ? "Would pass" : "Would fail")}</span></header>
+      ${d.B.st === "done"
+        ? `<p class="xp-K-note">The fiscal year is settled: the chamber has appropriated the money, and the next request opens with the new year.</p>`
+        : `<table class="xp-K-tab"><thead><tr><th scope="col">Area</th><th scope="col">Request</th><th scope="col" class="xp-K-adjust">Adjust</th></tr></thead><tbody>
+        ${BAREA.map(k => `<tr><td>${esc(CATS[k])}</td><td class="xp-K-num">${d.B.req[k] > 0 ? "+" : ""}${d.B.req[k] * 4}%</td>
+          <td class="xp-K-adjust"><button type="button" class="xp-K-step" onclick="bSet('${k}',-1)" aria-label="Reduce ${esc(CATS[k])} by four percent">−</button><button type="button" class="xp-K-step" onclick="bSet('${k}',1)" aria-label="Raise ${esc(CATS[k])} by four percent">+</button></td></tr>`).join("")}
+      </tbody></table>
+      <p class="xp-K-note">Each step moves an area by 4% of its spending. The chamber decides the rest.</p>`}
+    </section>` : `<section class="xp-K-ledger" aria-label="Appropriations"><header class="xp-K-lhead"><h3>Appropriations</h3><span class="xp-K-stamp">Settled</span></header><p class="xp-K-note">No budget is open this quarter.</p></section>`;
+
+    // The departments are not only faces: staffing, morale and the money they actually hold belong on the
+    // brief. This is the block that keeps an empty decision desk from becoming an empty page.
+    const review = `<section class="xp-K-review" aria-label="Department review">
+      <h3 class="xp-K-rubric">Department review <small>staffing, morale, money</small></h3>
+      <table class="xp-K-tab xp-K-review-tab"><thead><tr><th scope="col">Department</th><th scope="col">Head</th><th scope="col">Staff</th><th scope="col">Morale</th><th scope="col">Money</th></tr></thead><tbody>
+        ${d.A.map(a => { const r = agencyRow(a); return `<tr><td>${esc(dept(a))}</td><td>${r.h ? esc(r.h.nm) : "Acting"}</td><td class="xp-K-num">${pct(a.stf)}</td><td class="xp-K-num">${pct(a.mor)}</td><td class="xp-K-num">${a.bud >= 1 ? "+" : ""}${Math.round((a.bud - 1) * 100)}%</td></tr>`; }).join("")}
+      </tbody></table>
+      <p class="xp-K-note">Staffing and morale are each department's own. Money is how far its budget has moved from the baseline.</p>
+    </section>`;
+
+    const seats = d.A.map(a => {
+      const r = agencyRow(a);
+      return `<li class="xp-K-seat">${r.h ? `<button type="button" class="xp-K-face" onclick="openPro(${r.h.id})" aria-label="Open the profile of ${esc(r.h.nm)}, ${esc(r.job)}">${portrait(r.h, 42)}</button>` : `<span class="xp-K-vac" aria-hidden="true">${esc(code(a))}</span>`}
+        <span class="xp-K-who"><b>${esc(dept(a))}</b><small>${r.h ? esc(r.h.nm) + " · " + esc(r.job) : "Acting head only"}</small></span>
+        <span class="xp-K-perf ${perfClass(a.perf)}" aria-label="Department performance ${Math.round(a.perf)} out of 100"><b>${Math.round(a.perf)}</b><i aria-hidden="true"></i></span></li>`;
+    }).join("");
+
+    const record = (label, n, what) => `<div class="xp-K-rec"><dt>${esc(label)}</dt><dd><b>${n}</b><small>${esc(what)}</small></dd></div>`;
+    const facts = record("Executive orders", d.orders.length, d.orders.length ? d.orders[0].nm : "None in force") +
+      record("Before the court", d.docket.length, d.docket.length ? d.docket[0].nm : "No case pending") +
+      record("Awaiting signature", d.bills.length, d.bills.length ? d.bills[0].nm : "Nothing from the chamber");
+
+    const band = scenePaintH("president-office", "xp-K-photo");
+    return `<div class="xp xp-K">
+      <div class="xp-K-mat">
+        <article class="xp-K-sheet" aria-label="The president's morning brief">
+          <div class="xp-K-band${band ? " has-photo" : ""}">${band}<div class="xp-K-band-t"><small>THE PRESIDENT’S MORNING BRIEF</small><span>${esc(dt())}</span></div></div>
+          <header class="xp-K-mast">
+            <div class="xp-K-titles"><p class="xp-K-kicker">Office of the President</p>
+              <h2>State of the administration</h2>
+              <p class="xp-K-byline"><b>${esc(d.me ? d.me.nm : "This administration")}</b> · President of the United States${d.acting ? " · " + d.acting + " department" + (d.acting === 1 ? "" : "s") + " run by an acting head" : ""}</p></div>
+            <dl class="xp-K-figures">
+              <div><dt>Decisions</dt><dd>${d.decisions.length}</dd></div>
+              <div><dt>Confirmed</dt><dd>${d.A.length - d.acting}<span>/${d.A.length}</span></dd></div>
+              <div><dt>Orders</dt><dd>${d.orders.length}</dd></div>
+              <div><dt>In court</dt><dd>${d.docket.length}</dd></div>
+            </dl>
+          </header>
+          <div class="xp-K-body">
+            <main class="xp-K-desk">
+              <h3 class="xp-K-rubric">Decisions on your desk <small>${d.decisions.length} awaiting</small></h3>
+              ${matters}
+              ${budget}
+              ${review}
+            </main>
+            <aside class="xp-K-rail">
+              <section class="xp-K-cab" aria-label="The cabinet"><h3 class="xp-K-rubric">The cabinet <small>${d.A.length - d.acting} of ${d.A.length} confirmed</small></h3>
+                <ul class="xp-K-seats">${seats}</ul></section>
+              <section class="xp-K-record"><h3 class="xp-K-rubric">On the record</h3><dl>${facts}</dl></section>
+              <p class="xp-K-foot"><span>${G.cap} of ${slotMax()} schedule slots remain</span><span>Government performance ${Math.round(d.perf)} · ${perfWord(d.perf)}</span></p>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </div>`;
+  };
+
   window.EXPROTO = {
     render(dir) {
       const view = document.querySelector("main.view");

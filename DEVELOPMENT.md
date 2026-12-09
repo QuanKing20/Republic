@@ -1,3 +1,32 @@
+## Dec 9 ART-REFINE-DEC9: the rejected Executive brief rebuilt from the independent critique (`freebuff/u1-u2-152`)
+
+Assignment #65 7565953409, from start `a7819c68`. Freebuff 2's rejection of Candidate J (#184) is the brief, not
+a style note. Direction K keeps the game's own actions and changes the page: every queued matter in full, a framed
+paper sheet on the dark desk, one portrait per person, an adjustable ledger, and a populated post-decision state.
+No gallery, merge, spending or mobile work; `src/screens.js` is untouched.
+
+- **The functional defect is gone.** J's third matter was one generic `Decide` that approved as drafted and hid
+the body and two options. K renders **3/3 matters** with body, reasons and **6/6 options**; each dispatches its
+own `(id, option)` and resolves the item (6/6 measured). Labels and handler strings match production `itemH`
+(`productionParity: true`). Rendering is pure (`saveText()` identical; queue and people unchanged).
+- **Reach measured, not assumed.** Every control scrolls clear of the fixed bar: **17/17** at 1440, **16/16**
+after the desk is cleared, **150 px** trailing clearance, 1,995 px content in an 829 px column. The Education
+budget control moves the real model 0 → +1 → 0 in both states.
+- **Material and hierarchy.** A 16 px dark mat and a 3.61:1 paper edge replace the cream expanse (paper/mat
+18.48:1); a painted 120 px office plate bridges the shell and the page. The President's portrait appears **once**
+in the whole document (the shell); the masthead carries the room, not a duplicate face. Body copy is **14 px**
+with **5 measured type steps** to a 40 px display; buttons are square document actions, not web pills.
+- **Empty state is real.** After all three matters are decided through `inboxAct`: 0 matters, 6/7 confirmed,
+budget still open, 16 controls reachable. A settled budget is a sentence rather than seven 0% rows, and the
+department review (staffing, morale, money) carries the lower column.
+- **Measured change vs the rejected J:** 38.92% of pixels at 1440, 42.00% at 1920. The full page is taller
+(1,885 px vs 836 px) because full context and options were restored; that is a deliberate trade, not a score.
+- **Checks:** `node tools/qa/art-director/refine.js` all contracts pass; `node --test
+tests/art-director-refine.test.js` 6/6 (J is the negative control); all Art Director suites **63/63**.
+- **Evidence and hold:** `QA/screenshots/art-refine-dec9/` holds J-before, K-after and state B at both widths,
+full-page captures, `report.md`, `critic-handoff.md` and `evidence.json`. Independent artistic acceptance is
+**HOLD** until Lane 2's repaired critic reviews the images; this pass does not certify K as better.
+
 ## Dec 9 ART-EVOLVE-DEC9: defects fixed, then one real Executive evolution cycle (`freebuff/u1-u2-152`)
 
 Review 7562998122's intake/archive defects are corrected first, with negative tests, and then one bounded design
