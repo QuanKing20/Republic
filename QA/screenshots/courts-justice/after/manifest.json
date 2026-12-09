@@ -1,18 +1,18 @@
 {
   "label": "after",
   "revision": {
-    "sha": "abb8760c880a32bf97c9a4b4b06c5e762ca8e9ec",
+    "sha": "d3740daede6df730568e85abf5b2ec2229c6fa83",
     "branch": "freebuff/round3-courts-justice",
     "dirty": false,
     "root": "."
   },
-  "captured": "2026-12-09T17:23:31.355Z",
+  "captured": "2026-12-09T17:36:58.167Z",
   "command": "node tools/qa/courts-justice/publish.js --label=after",
   "widths": [
     1440,
     1920
   ],
-  "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+  "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
   "shots": [
     {
       "view": "courts",
@@ -22,15 +22,15 @@
       "height": 900,
       "shot": "after/courts-1440.png",
       "full": "after/courts-1440-full.png",
-      "shotHash": "9ece1fb719f1ea3a1c4ff3a7c29198c0a9c6c46652d4a89f7e02c946a78e20e6",
-      "fullHash": "b1e2fdddfbc1e1a1099b42ceedefdcb2d664d150f6faae1d99a9cdb6029f1506",
+      "shotHash": "5b5635402760fcf5ea8d2c5dff45fad21b19785c0cfe4cbdac9d317062e369e4",
+      "fullHash": "3faec1b8db8762b0749ce1b4300ed670b395a03eb273916b24147075cb804527",
       "fullSize": {
         "w": 1440,
-        "h": 3468
+        "h": 2582
       },
       "facts": {
         "heading": "U.S. Supreme Court",
-        "height": 3308,
+        "height": 2422,
         "controls": 26,
         "cases": 4,
         "stages": 4,
@@ -49,7 +49,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     },
     {
@@ -60,15 +60,15 @@
       "height": 900,
       "shot": "after/courts-case-1440.png",
       "full": "after/courts-case-1440-full.png",
-      "shotHash": "9ece1fb719f1ea3a1c4ff3a7c29198c0a9c6c46652d4a89f7e02c946a78e20e6",
-      "fullHash": "4839d7277a0839830faafe600acf3e37256cb797eab925bc3ea172b0a398d8fe",
+      "shotHash": "5b5635402760fcf5ea8d2c5dff45fad21b19785c0cfe4cbdac9d317062e369e4",
+      "fullHash": "53ca5cf3c76331aef30e3d6de6e66812c8604ccad845a204f0c0a4033f7fada8",
       "fullSize": {
         "w": 1440,
-        "h": 3632
+        "h": 2747
       },
       "facts": {
         "heading": "U.S. Supreme Court",
-        "height": 3472,
+        "height": 2587,
         "controls": 26,
         "cases": 4,
         "stages": 4,
@@ -87,7 +87,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     },
     {
@@ -98,8 +98,8 @@
       "height": 900,
       "shot": "after/justice-1440.png",
       "full": "after/justice-1440-full.png",
-      "shotHash": "89b7df6e2fe7ecb4f073480d33332a2a17ce359abfa402c860ce315f23807c26",
-      "fullHash": "543e817fafc3c78547a2a72aa83d8f9d86a9f40e956480fb6ed58772d74b8f2d",
+      "shotHash": "dc3a641fb4ecaada1d61b96997719d8aa0eeb655247d5606d59ce008778da9ab",
+      "fullHash": "cc2a8e7ee3ad6dc2e0215045cbe8cb834a16cb97ee6a3293302ef125004d8fce",
       "fullSize": {
         "w": 1440,
         "h": 2629
@@ -125,7 +125,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     },
     {
@@ -163,7 +163,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     },
     {
@@ -174,15 +174,15 @@
       "height": 1080,
       "shot": "after/courts-1920.png",
       "full": "after/courts-1920-full.png",
-      "shotHash": "4053f3d97837f922c97336a33f9fead271c79a107438655d4f5655f128a7fcba",
-      "fullHash": "5721624af39268e9eda0d38ae6a65f78c1fd52a9643444b0d34287863c92b5fe",
+      "shotHash": "48192211737e1ba99d925808c17fbe8353951b357f00e0053117d8d063a699ac",
+      "fullHash": "a1302db6e5e765a3f713517afd8b3ad399023bab3156ec35d8da7edcedfb0873",
       "fullSize": {
         "w": 1920,
-        "h": 3134
+        "h": 2480
       },
       "facts": {
         "heading": "U.S. Supreme Court",
-        "height": 2974,
+        "height": 2320,
         "controls": 26,
         "cases": 4,
         "stages": 4,
@@ -201,7 +201,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     },
     {
@@ -212,15 +212,15 @@
       "height": 1080,
       "shot": "after/courts-case-1920.png",
       "full": "after/courts-case-1920-full.png",
-      "shotHash": "4053f3d97837f922c97336a33f9fead271c79a107438655d4f5655f128a7fcba",
-      "fullHash": "82a1cfca014cc69e1ebbde992a6531d714337de89b8402cda64fcf4837164cef",
+      "shotHash": "48192211737e1ba99d925808c17fbe8353951b357f00e0053117d8d063a699ac",
+      "fullHash": "2a63597184490b3bca5c8afb9b4167f18d7af86b17ef957a97f411482e02fd4f",
       "fullSize": {
         "w": 1920,
-        "h": 3298
+        "h": 2644
       },
       "facts": {
         "heading": "U.S. Supreme Court",
-        "height": 3138,
+        "height": 2484,
         "controls": 26,
         "cases": 4,
         "stages": 4,
@@ -239,7 +239,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     },
     {
@@ -250,8 +250,8 @@
       "height": 1080,
       "shot": "after/justice-1920.png",
       "full": "after/justice-1920-full.png",
-      "shotHash": "2f489ae5a7ead3c5033088fd3b26c9e44f6078d2215a9dd463d94b6a9ec269f8",
-      "fullHash": "2a6365acf571101927d46e29434347f4059dfb690376bd9819aa25bcca740eda",
+      "shotHash": "665d5bbbd1a6a33e411bccffc86a32a8fcecbbb266c577943a09c281ee0b1e57",
+      "fullHash": "d1ad3f2371e003397cf55aa52a9d1e69c8f41d6ba23ef272c36e40f867a50e62",
       "fullSize": {
         "w": 1920,
         "h": 2507
@@ -277,7 +277,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     },
     {
@@ -315,7 +315,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
       "pageErrors": []
     }
   ],
