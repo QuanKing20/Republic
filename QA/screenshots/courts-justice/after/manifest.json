@@ -1,12 +1,12 @@
 {
   "label": "after",
   "revision": {
-    "sha": "d3740daede6df730568e85abf5b2ec2229c6fa83",
+    "sha": "0f814d91e82feb284fb00fec25a8c3e9f5564dc4",
     "branch": "freebuff/round3-courts-justice",
     "dirty": false,
     "root": "."
   },
-  "captured": "2026-12-09T17:36:58.167Z",
+  "captured": "2026-12-09T17:45:45.687Z",
   "command": "node tools/qa/courts-justice/publish.js --label=after",
   "widths": [
     1440,
@@ -43,6 +43,44 @@
         "unnamed": 0,
         "unnamedSample": [],
         "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
+      "pageErrors": []
+    },
+    {
+      "view": "courts-state",
+      "title": "Courts, the state bench",
+      "alt": "The state supreme court: its seven seats, the state docket, the state nominations and the precedent register.",
+      "width": 1440,
+      "height": 900,
+      "shot": "after/courts-state-1440.png",
+      "full": "after/courts-state-1440-full.png",
+      "shotHash": "928f5460051106530b7b71cc8c574c24a5c5e0964b6196c875ca590813aae770",
+      "fullHash": "2eb720c744a11f0c1f4e5f1b0a1220f52a9186fc8c1ff7d7fd8bb83d4af703e9",
+      "fullSize": {
+        "w": 1440,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "OH Supreme Court",
+        "height": 1865,
+        "controls": 9,
+        "cases": 0,
+        "stages": 4,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 9,
+        "focusable": 9,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 8,
         "noAlt": 0,
         "missingHandlers": [],
         "lowContrast": [],
@@ -195,6 +233,44 @@
         "unnamed": 0,
         "unnamedSample": [],
         "images": 9,
+        "noAlt": 0,
+        "missingHandlers": [],
+        "lowContrast": [],
+        "lowContrastTotal": 0,
+        "overflowX": 0
+      },
+      "stateHash": "f746c7546a09fd6ac7a499a40b7fbbfed3403c0735cf6b55822363ec26c5a70a",
+      "pageErrors": []
+    },
+    {
+      "view": "courts-state",
+      "title": "Courts, the state bench",
+      "alt": "The state supreme court: its seven seats, the state docket, the state nominations and the precedent register.",
+      "width": 1920,
+      "height": 1080,
+      "shot": "after/courts-state-1920.png",
+      "full": "after/courts-state-1920-full.png",
+      "shotHash": "4fafdc8e232ef5fc0e98beaefe5fb5369e39e259010da53eed250055d2b2d310",
+      "fullHash": "841386161e361e3420797e2f1861d01279737c80b8f7094bdbddf43640f718b7",
+      "fullSize": {
+        "w": 1920,
+        "h": 2400
+      },
+      "facts": {
+        "heading": "OH Supreme Court",
+        "height": 1763,
+        "controls": 9,
+        "cases": 0,
+        "stages": 4,
+        "standRows": 0,
+        "measures": 0
+      },
+      "measured": {
+        "controls": 9,
+        "focusable": 9,
+        "unnamed": 0,
+        "unnamedSample": [],
+        "images": 8,
         "noAlt": 0,
         "missingHandlers": [],
         "lowContrast": [],

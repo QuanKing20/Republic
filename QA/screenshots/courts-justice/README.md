@@ -6,7 +6,7 @@ captures, functional evidence and image hashes. Open `index.html` by double-clic
 | | Commit | Branch | Captured (UTC) | State hash |
 | --- | --- | --- | --- | --- |
 | Before | `76c15a6b` | detached at 76c15a6b | 2026-12-09T10:24:41.788Z | `455c9f7721b5924b` |
-| After | `d3740daede6df730568e85abf5b2ec2229c6fa83` | freebuff/round3-courts-justice | 2026-12-09T17:36:58.167Z | `f746c7546a09fd6a` |
+| After | `0f814d91e82feb284fb00fec25a8c3e9f5564dc4` | freebuff/round3-courts-justice | 2026-12-09T17:45:45.687Z | `f746c7546a09fd6a` |
 
 Reproduce:
 
