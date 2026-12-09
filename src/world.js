@@ -93,7 +93,14 @@ function worldTick(){if(G.me&&G.me.cit&&G.off>=0&&!G.me.held){G.me.held=1;try{gr
  for(const m of CHALL.flatMap(members))if(m.fd!=null&&!G.fd.some(f=>f.a==m.id||f.b==m.id))m.fd=null}
 // ---- the press: three outlets cover the same events differently
 const OUT={led:{n:"The Capitol Ledger",s:"Independent · Since the first session",c:"var(--br)",lean:0},her:{n:"Commonwealth Herald",s:"Progressive daily",c:"var(--D)",lean:-1},dis:{n:"The Free Dispatch",s:"Conservative weekly",c:"var(--R)",lean:1}};
-function nkind(x){const h=x.h;return/Federal law|State law|adopts/.test(h)?"law":/dies|vetoed/.test(h)?"fail":/Ethics|resigns|cleared|scandal/i.test(h)?"scandal":/Hurricane|Wildfire|Flood|Tornado/.test(h)?"disaster":/elections|wins|ousts|challenges|switches|clash/.test(h)?"politics":/budget|in review|working/.test(h)?"econ":"misc"}
+// The generator's kind, read from the filing itself. A law reaches the wire as "<state>: <Act>" with the
+// signature in the body, so the headline alone called a governor's signing "misc"; the desk now reads both.
+function nkind(x){const h=x.h||"",t=h+" "+(x.b||"");return/dies|vetoed/.test(h)?"fail":/Federal law|State law/.test(h)||/\bsigns the\b[^.]*\bAct\b/.test(t)||/\badopts\b/.test(t)?"law":/Ethics|resigns|cleared|scandal/i.test(t)?"scandal":/Hurricane|Wildfire|Flood|Tornado|storm/i.test(h)?"disaster":/elections|wins|ousts|challenges|switches|clash/.test(h)?"politics":/budget|in review|working/.test(h)?"econ":"misc"}
+// The paper's desks. The wire stores an internal kind; a reader is never shown that key, so every label the
+// Press screen prints comes from here. "misc" is the generator's catch-all, printed as "In brief" on an
+// inside column and "Top story" when it is the lead — never as the key itself.
+const DESK={law:"New law",fail:"Defeat",scandal:"Scandal",disaster:"Disaster",politics:"Politics",econ:"Economy",misc:"In brief"};
+const deskOf=(k,lead)=>lead&&(k==="misc"||!DESK[k])?"Top story":(DESK[k]||"In brief");
 function framed(x,o){const k=nkind(x),l=OUT[o].lean,pt=(x.b.match(/\((D|R)\)/)||x.h.match(/\((D|R)\)/)||[])[1]||(/Democratic/.test(x.b)?"D":/Republican/.test(x.b)?"R":""),side=pt=="D"?-1:pt=="R"?1:0;
  if(!l||k=="disaster"||k=="misc")return{h:x.h,d:""};
  const ally=side==l,foe=side==-l;

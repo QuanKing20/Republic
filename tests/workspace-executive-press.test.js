@@ -16,6 +16,35 @@ const fact = (h, label) => {
   return m ? +m[1] : null;
 };
 
+// A reader is never shown the wire's internal kind. Every desk label on the Press screen comes from one map,
+// and the map is chosen from the filing's own words, so a governor's signing is a New law and not a MISC.
+test("the paper prints editorial desks, never the news generator's keys", () => {
+  const g = pres(81);
+  g.run(`G.news=[
+    {id:1,h:"Federal law: Schools Act",b:"The House and Senate have passed the Schools Act."},
+    {id:2,h:"Roads Act dies in the Senate",b:"The Roads Act failed on a procedural vote."},
+    {id:3,h:"Ethics probe clears the mayor",b:"The commission cleared the mayor of wrongdoing."},
+    {id:4,h:"A storm batters Ohio",b:"A storm knocked out power across the state."},
+    {id:5,h:"Ohio wins the Senate race",b:"The seat changed hands."},
+    {id:6,h:"Budget in review",b:"The budget office is reviewing the forecast."},
+    {id:7,h:"Washington: Spending Discipline Act",b:"Gov. Stan Reyes (D) signs the Spending Discipline Act in Washington, 57-31; it trims state programs."},
+    {id:8,h:"The state fair opens in Columbus",b:"The fair runs through the end of the month."}
+  ].map(x=>({...x,q:dt()}))`);
+  const h = g.run("NWS='led';PWV=0;vN()");
+  // Each filing's desk label is the map's label, and where the label differs from the key the key must never
+  // appear. ("Scandal" and "Politics" are ordinary desk names, so those keys are not separately forbidden.)
+  for (const k of ["law", "fail", "scandal", "disaster", "politics", "econ", "misc"]) {
+    const label = g.run(`deskOf('${k}')`);
+    assert.match(h, new RegExp(">\\s*" + label + "\\s*·"), "an item of kind " + k + " is filed under \"" + label + "\"");
+    if (label.toLowerCase() !== k) assert.doesNotMatch(h, new RegExp(">\\s*" + k + "\\s*·", "i"), "the key \"" + k + "\" is never printed");
+  }
+  assert.doesNotMatch(h, />\s*wash\s*·/i, "no filing prints a stray internal tag");
+  assert.equal(g.run("JSON.stringify(G.news.map(x=>nkind(x)))"), JSON.stringify(["law", "fail", "scandal", "disaster", "politics", "econ", "law", "misc"]), "each filing's kind is read from its own headline and body");
+  assert.equal(g.run("deskOf('law')"), "New law");
+  assert.equal(g.run("deskOf('misc',1)"), "Top story", "a catch-all lead still reads as a top story");
+  assert.equal(g.run("deskOf('misc')"), "In brief", "but an inside column does not");
+});
+
 test("the Executive tab opens with its own masthead plate over the painted office, then five instruments", () => {
   const g = pres();
   const h = g.run("vX()");
