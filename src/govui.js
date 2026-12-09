@@ -80,30 +80,37 @@ function execRailH(l){
 // A clear desk is not a blank card: it states the standing business that remains and where it is done.
 function execQuietH(l){const acting=ags(l).filter(a=>!headOf(a)).length,orders=G.ex.ord.filter(o=>o.l===l&&o.st==="active").length,B=G.ex.bud,
  pending=[acting?`${acting} department${acting===1?"":"s"} without confirmed leadership`:"",orders?`${orders} order${orders===1?"":"s"} in force`:"",B&&B.st!=="done"?"an open budget desk":"a settled budget"].filter(Boolean);
- return `<div class="desk-clear"><div class="desk-clear-mark" aria-hidden="true">${ic("flag",26)}</div><div><b>Nothing is waiting for a decision.</b><p>Department heads bring matters to your desk when they need one. Standing business remains: ${esc(pending.join(", "))}.</p></div></div>`}
+ return `<p class="desk-quiet"><span class="desk-quiet-mark" aria-hidden="true">${ic("flag",14)}</span><span><b>No further decision is waiting.</b> Standing business: ${esc(pending.join(", "))}.</span></p>`}
+// A bill awaiting signature is a decision, not an archive record: one line of who carried it and how it passed,
+// then the real sign and veto handlers. The long bill card belongs on the chamber page.
+function sigRowH(b){const f=b.lvl==="F",sp=b.sp&&b.sp.id?who(b.sp.id):null,rc=[...(b.rc||[])].reverse().find(x=>x.kind!=="override"),
+ tally=rc?`${CHN[rc.ch]} ${rc.y} Yea, ${rc.n} Nay${rc.p?`, ${rc.p} Present`:""}${rc.nv?`, ${rc.nv} not voting`:""}`:"",
+ promise=G.dl.filter(d=>d.st==="open"&&d.k==="sign"&&d.bill==b.id).length;
+ return `<div class="sig-row" data-bill="${b.id}"><div class="sig-title"><b>${esc(b.t)}</b> <small class="m">${f?"Federal":"State"} · carried by ${sp?esc(sp.nm)+" ("+sp.p+")":"the leadership"}</small></div>${tally?`<small class="m sig-tally">${esc(tally)}</small>`:""}${promise?`<small class="m sig-promise">You promised to sign it; a veto breaks your word.</small>`:""}<div class="sig-actions"><button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button></div></div>`}
 // The Executive workspace is a desk, not a dashboard: a masthead plate, five engraved instruments, the
 // decisions in a ruled ledger, the cabinet as a portrait wall, and the legal and financial documents below.
 // Every control is the game's own handler; nothing here creates state or consumes random numbers.
 function vX(){const l=exLv(),show=l||"S",E=G.ex,c=chief(show),I=openI().filter(i=>i.k==="exec"),em=emOn(show),
- decisions=I.length,signature=G.bills.filter(b=>b.st==="exec"&&b.lvl===show).length,
+ decisions=I.length, signature=G.bills.filter(b=>b.st==="exec"&&b.lvl===show).length,sigList=G.bills.filter(b=>b.st==="exec"&&b.lvl===show),
  acting=ags(show).filter(a=>!headOf(a)).length,
  orders=E.ord.filter(o=>o.l===show&&o.st==="active").length,
  cases=G.ct.cs.filter(x=>x.lv===show&&x.st!=="closed").length;
- const mast=rpMastH({kind:"executive",kicker:l?"The White House · executive branch":"The executive branch",
+ const mast=rpMastH({kind:"executive",compact:true,kicker:show==="F"?"The White House · executive branch":`${sn(G.home)} · the state executive`,
   title:`${chN(show)} ${esc(c.nm)}`,sub:l?`${lvName(show)} · ${G.cap} of ${slotMax()} schedule slots remain this quarter`:`Who runs the ${lvN(show)} agencies, and how well`,
   scene:show==="F"?"president-office":"governor-office",icon:"flag",foot:`${esc(qlab(G.n.q))} · ${l?"your administration":"not your branch"} · ${c.p==="D"?"Democratic":"Republican"} administration`,
   aside:`<div class="rp-issue"><small>${l?"In office":"Observing"}</small><time>${esc(qlab(G.n.q))}</time><span>${esc(l?"The desk is yours":"Executive branch")}</span></div>`});
  const strip=rpStatsH([
   {label:"Decisions waiting",value:String(decisions),sub:decisions?"on your desk":"desk clear",tone:decisions?"warn":""},
-  {label:"Bills awaiting signature",value:String(signature),sub:"passed by the legislature"},
+  {label:"Bills awaiting signature",value:String(signature),sub:"passed by the legislature",tone:signature?"warn":""},
   {label:"Acting department heads",value:String(acting),sub:"without confirmed leadership",tone:acting?"warn":""},
   {label:"Orders in force",value:String(orders),sub:"that a court may test"},
   {label:"Cases before the courts",value:String(cases),sub:"laws and orders under challenge"}
  ]);
  const main=()=>`<div class="exec-spread">
   <div class="exec-main">
-   <section class="c exec-ledger" id="exec-decisions"><header class="exec-head"><div><small class="command-kicker">01 · On the desk</small><h3>${ic("bell",14)} Decisions</h3></div><span class="exec-count">${decisions}</span></header>
-    ${decisions?I.map(itemH).join(""):execQuietH(l)}</section>
+   <section class="c exec-ledger" id="exec-decisions"><header class="exec-head"><div><small class="command-kicker">01 · On the desk</small><h3>${ic("bell",14)} Decisions</h3></div><span class="exec-count" title="${decisions+sigList.length} item${decisions+sigList.length===1?"":"s"} on the desk">${decisions+sigList.length}</span></header>
+    ${sigList.length?`<div class="sig-desk"><h4 class="sig-head">Bills awaiting your signature</h4>${sigList.map(sigRowH).join("")}</div>`:""}
+    ${decisions?I.map(itemH).join(""):sigList.length?"":execQuietH(l)}</section>
    <section class="c exec-cabinet-card" id="exec-cabinet"><header class="exec-head"><div><small class="command-kicker">02 · The administration</small><h3>${ic("office",14)} Your cabinet</h3></div><small class="exec-meta">${ags(l).length-acting} of ${ags(l).length} confirmed</small></header>${nomH(l)}${cabWallH(l,true)}</section>
    <section id="exec-program">${progH(l)}</section>
   </div>

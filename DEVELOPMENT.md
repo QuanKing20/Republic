@@ -851,3 +851,47 @@ because it deleted its output directory before rebuilding.
 it over; `-Action open -Pack executive` opens the newest version, `-Pack executive-v1` the preserved pair pack, and
 `-Action import -Verdicts "<file>"` records `gallery-verdicts.json`. Courts and Justice directions can be photographed by
 the same builder without editing it: `--screen=Courts --tab=Courts --proto=<file> --css=<file>`.
+
+## Cross-workspace review, second pass: the confirmed chart defect and composition (Freebuff, 2026-12-09)
+
+The independent first-pass review of the five workspaces (commit `71a9640f`) found one confirmed semantic defect and five
+composition problems, and asked for corrections plus new evidence rather than another gallery. Implemented:
+
+**The defect.** `vO()` in `src/ui.js` drew all six home-measure sparklines from `kk[3]` (the history index of the
+*selected* measure), so the tiles were six copies of one series. Each tile now reads its own index (`k[3]`) through
+`hSeries()` (finite values only) and `sparkOf()` (nothing is drawn when a measure has no history). A regression test
+compares every rendered polyline with the recorded series, not merely that the six differ.
+
+**Map and trend now agree.** The six measure keys set `kp` and `MET` together (`pickMeasure`); the atlas selector sets
+the map and, for measures the home trend records, the key too (`pickMap`). Average pay, population and the rainy-day fund
+joined the atlas so all six keys are real map measures; hardship, migration, mood and lean stay atlas-only, and a ruled
+line under the keys says so when the two controls diverge. `metTxt` gives every metric one format, so a reserve in debt
+prints as dollars, never a raw number.
+
+**Composition.**
+- Executive: `rpMastH` now honours `compact` (letterhead ~150 px, not 238). A bill awaiting signature is the first row
+  of the ledger with the real `setAct('x<id>',1/0)` Sign and Veto controls, ahead of any inbox item; the cabinet
+  portrait wall follows inside the first viewport. The empty state is one ruled line, suppressed while a signature is
+  pending, and the desk count includes signatures.
+- Nation: a shallower measure rail; the atlas and its legend share one plate (map left, key beside it) with no second
+  caption, so both are in the first view.
+- Economy: the report opens on Figure 1 beside the briefing, then the measure band with each measure's twelve-month
+  change in its own sub-line, then the year strip joined to that band instead of framed as another panel.
+- Energy: capacity (nameplate, GW) and dispatch (actual generation, TWh a year) stand side by side as labelled
+  operations; the pipeline is grouped by source and status with one aggregate line and one row per project, each with
+  its due quarter; the briefing aggregates sources ("4 projects … gas (3.3 GW)") instead of repeating one.
+- Press: one masthead. The painted newsroom sits behind the paper's name, the issue line, the tagline and the edition
+  switch (with Poll Watch); the gallery plate, the generic tab row and the duplicate date are gone.
+
+**Evidence is bound to the revision.** `tools/qa/visual/workspaces.js` is now tracked (it was untracked, which is why the
+path 404'd at `71a9640f`). It writes into `QA/screenshots/visual-preview/`, records the git revision and dirty flag, a
+digest of the saved game, each capture's exact dimensions and SHA-256, a full-scroll plate and two alternate views
+(Texas with a hardship map; the same career in the governor's office with a new president in Washington). The page shows
+a before/after pair per screen from the set published at `71a9640f`. Measured on this revision: 17 captures, 5 screens,
+0 page errors, 0 external requests, no missing art, no sideways scroll, 27 images in the page and none broken.
+
+**Checks:** `npm test` 1349/1349; `node tools/audit-m16.js` no defects, no overflow; `tests/visual-review-2.test.js` (6
+new tests) and `tests/workspace-executive-press.test.js` 16/16 (the masthead assertion accepts the compact variant).
+
+**Open:** the reviewer's recheck before anything goes to the owner; Courts/Justice remain Freebuff 2's lane; sub-1100 px
+layouts are unchanged and out of desktop scope; the painted State masthead is now a narrow band.

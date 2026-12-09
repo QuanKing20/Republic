@@ -20,7 +20,7 @@ test("the Executive tab opens with its own masthead plate over the painted offic
   const g = pres();
   const h = g.run("vX()");
   assert.equal((h.match(/class="xhero"/g) || []).length, 0, "no second painted hero");
-  assert.match(h, /class="rp-mast"/, "the plate is the shared masthead, not a local hero");
+  assert.match(h, /class="rp-mast[ "]/, "the plate is the shared masthead (its compact letterhead), not a local hero");
   assert.match(h, /data-institution="executive"/);
   assert.equal((h.match(/class="rp-stat[ "]/g) || []).length, 5, "five engraved instruments, no more");
   assert.doesNotMatch(h, /Administration priorities/, "the four-card brief that restated the counts was removed");
