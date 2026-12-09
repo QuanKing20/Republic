@@ -45,24 +45,29 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - **Nine seats did not read as a bench.** The portrait grid used `auto-fit`, producing 4/4/1 on a wide screen; it is now
   three columns at every desktop width.
 - **`41th lowest of 50`.** Ordinals are now computed with the 11–13 rule.
-- **A closed case did not say how it was decided.** The record now prints the margin (`by 5–4`) beside the outcome.
+- **A closed case did not say how it was decided, or pretended one judge was a vote.** A single district judge's
+  decision printed "Closed: measure upheld by 0–1", which reads as a court voting against itself; the record now names
+  the judge. A three-judge appeal still prints its real margin (`by 2–1`).
+- **Two lawsuits over one act were indistinguishable.** Each decision card now carries its docket number and filing
+  quarter, so the player can tell which suit is which and which was already answered.
 - **The bench panel and a justice's own card disagreed about "centrist".** The panel cut at ±.15, the card label at ±.2,
   so a justice printed "centrist" could be counted as a liberal or a conservative; the nomination card printed a mean
   ("centrist") and, in the same sentence, said the bench "leans right". One band function now feeds the panel, the card
   attribute and the prose; the card prints the split (for example "4 liberals, 0 centrists, 4 conservatives"), and a
   tie says "evenly split".
-- **The Convictions measure had no trend.** The rate was not in `J.h`, so the sixth card reserved a sparkline slot and
-  left it blank. `J.cr` is now recorded at each quarter's closing value and the sparkline is drawn from that series;
-  older saves simply have no point until the next quarter, and the line needs three.
+- **The Convictions measure had no trend, and its rate was the wrong one.** A 90% court-budget cut left the card
+  saying "42% of cases filed end in conviction" while the model convicted about 4% of filed cases. `J.cf` (filed cases
+  that end in conviction) is now the measure and is recorded at each quarter's closing value; `J.cr` remains the model's
+  chance per case heard. The backlog sentence also stops printing a duration no institution could have (it once read
+  "1,267 months"). Older saves have no point until the next quarter, and a line needs three.
 - **The bench strip mixed "filled" with "confirmed" and printed "1 q".** The sentence now says "seats confirmed", and the
   next ruling is a number with "quarter away" or "quarters away" under it.
 - **Malformed case records crashed the screen.** A case without `inv` threw inside `caseH`; the field is now optional.
 
 ## Evidence on the branch head
 
-- `node --test tests/courts-justice-workspaces.test.js` — **14/14**, covering the atlas locator, the bench strip's
-  counts against the model, the stage funnel's sum, opening a case and reading its ruling, the nomination paths, the six
-  measures with their trends, the standing ranks against a recomputed ranking, the comparison table, purity (no `rnd()`,
+- `node --test tests/courts-justice-workspaces.test.js` — **17/17**, covering the atlas locator, the bench strip's
+  counts against the model, the stage funnel's sum, opening a case and reading its ruling (a single judge is named, a panel prints its vote), docket-numbered lawsuit decisions, the six measures and every sparkline point for point against its own recorded series, the filed conviction rate under a backlog, the standing ranks against a recomputed ranking, the comparison table, purity (no `rnd()`,
   no state change), escaping, and every control's handler.
 - `npm test` — the full suite, on the exact head.
 - `node tools/qa/courts-justice/preview.js` — four captures at 1440×900 and 1920×1080, a fresh page and a freshly seeded
@@ -83,7 +88,7 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - `manifest.json` in each directory — the commit, branch, capture time, the state hash and the SHA-256 of every image.
 
 Both revisions were captured from the **same seeded state and setup**, so a pair differs only by the
-revision. The recorded state hashes differ (455c9f77… before, 34ade258… after) only because the after revision adds the conviction rate to each history row; the screens still show the same game, laws, cases and bench. Reproduce with `node tools/qa/courts-justice/publish.js --label=after`, the same command with
+revision. The recorded state hashes differ because the after revision adds the conviction rate to each history row; the screens still show the same game, laws, cases and bench. Reproduce with `node tools/qa/courts-justice/publish.js --label=after`, the same command with
 `--label=before --root=.review/base --sha=76c15a6b`, then `--index`.
 
 ## Retired
