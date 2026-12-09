@@ -24,7 +24,10 @@ const FOLD = ["two", "four", "six+"];
 const OPENING = ["masthead", "memo", "brief", "name"];
 
 /** Measured composition of one rendered design. Buckets, because a niche is a kind of layout, not a pixel count. */
-function describe(structure = {}) {
+function describe(structure) {
+  // An unmeasured design has no niche. Defaulting a missing structure to "one column, one screen" would file it as a
+  // valid composition the owner never saw, so the archive refuses to describe it at all.
+  if (!structure || !Number.isFinite(Number(structure.height)) || !Number.isFinite(Number(structure.blocks)) || !Number.isFinite(Number(structure.columns))) return null;
   const columns = Math.max(1, Number(structure.columns) || 1);
   const height = Math.max(1, Number(structure.height) || 900);
   const blocks = Math.max(0, Number(structure.blocks) || 0);
@@ -41,7 +44,9 @@ function describe(structure = {}) {
   };
 }
 const round = (v, d = 3) => Math.round(v * 10 ** d) / 10 ** d;
-const cell = d => [d.columns, d.density, d.fold, d.opening].join("|");
+// A niche is a composition of a particular workspace: Executive and Courts with the same shape are not comparable
+// candidates, so the screen is part of the cell rather than something the archive averages across.
+const cell = (d, screen = null) => [screen || "", d.columns, d.density, d.fold, d.opening].join("|");
 
 /** How different two compositions are, 0..1, on structure only. Colour can never move this number. */
 function layoutDistance(a, b) {
@@ -64,37 +69,49 @@ function indexMemory(mem = {}) {
   const mark = (set, value) => { for (const s of shasOf({ sha256: value })) set.add(s); };
   for (const f of mem.favorites || []) mark(idx.favorite, f.sha256);
   for (const r of mem.rejected || []) mark(idx.rejected, r.sha256);
-  for (const p of mem.preferences || []) { bump(idx.wins, p.a); bump(idx.losses, p.b); }
+  for (const p of mem.preferences || []) {
+    // `winner` names the side; p.a/p.b are digests, not a judgement. A missing winner is a legacy pair and is credited
+    // to `a` only because that is the order the old importer wrote.
+    if (p.winner === "b") { bump(idx.wins, p.b); bump(idx.losses, p.a); }
+    else { bump(idx.wins, p.a); bump(idx.losses, p.b); }
+  }
   for (const e of mem.componentMarks || []) if (e.sha256 && (e.mark === "good" || e.mark === "poor")) bump(e.mark === "poor" ? idx.poor : idx.good, e.sha256);
   return idx;
 }
 
 /** Owner support and penalty for one candidate. Nothing here is a beauty score; it is a count of statements. */
 function score(entry, idx) {
-  let support = 0, penalty = 0;
+  let support = 0, penalty = 0, rejected = false;
   for (const sha of shasOf(entry)) {
     support += idx.favorite.has(sha) ? 1 : 0;
     support += 1 * (idx.good.get(sha) || 0);
     support += 2 * (idx.wins.get(sha) || 0);
-    penalty += idx.rejected.has(sha) ? 3 : 0;
+    if (idx.rejected.has(sha)) { rejected = true; penalty += 3; }
     penalty += 1 * (idx.poor.get(sha) || 0);
     penalty += 2 * (idx.losses.get(sha) || 0);
   }
-  return { support, penalty };
+  return { support, penalty, rejected };
 }
 
-const better = (a, b) => !b || a.support > b.support || (a.support === b.support && (a.penalty < b.penalty
-  || (a.penalty === b.penalty && String(a.id) < String(b.id))));
+// A rejected design is never an elite, however much component support it gathered elsewhere. Only then does
+// support outrank penalty; an exhausted niche says so instead of promoting something the owner refused.
+const better = (a, b) => {
+  if (a.rejected) return false;
+  if (!b) return true;
+  return a.support > b.support || (a.support === b.support && (a.penalty < b.penalty
+    || (a.penalty === b.penalty && String(a.id) < String(b.id))));
+};
 
 /** Keep one elite per composition niche, and keep every member so a recolour inside a cell is visible. */
 function build(entries, mem = {}) {
   const idx = indexMemory(mem);
-  const cells = {};
+  const cells = {}, skipped = [];
   for (const e of entries) {
-    const d = describe(e.structure || {});
-    const key = cell(d);
+    const d = describe(e.structure);
+    if (!d) { skipped.push({ id: e.id, reason: "no measured structure: the design has no composition to file" }); continue; }
+    const key = cell(d, e.screen || null);
     const row = { id: e.id, screen: e.screen || null, dir: e.dir || null, sha256: e.sha256 || null, cell: key, descriptor: d, ...score(e, idx) };
-    const c = cells[key] || (cells[key] = { key, descriptor: d, elite: null, members: [] });
+    const c = cells[key] || (cells[key] = { key, screen: e.screen || null, descriptor: d, elite: null, members: [] });
     c.members.push(row);
     if (better(row, c.elite)) c.elite = row;
   }
@@ -105,8 +122,9 @@ function build(entries, mem = {}) {
     c.recolors = c.members.filter((m, i) => c.members.some((n, j) => i !== j && layoutDistance(m.descriptor, n.descriptor) < 0.05)).length;
     c.span = c.members.length > 1 ? Math.max(...c.members.flatMap(m => c.members.map(n => layoutDistance(m.descriptor, n.descriptor)))) : 0;
   }
-  return { cells: list, filled: list.length, entries: entries.length,
-    coverage: COLUMNS.length * DENSITY.length * FOLD.length * OPENING.length, elites: list.map(c => c.elite) };
+  return { cells: list, filled: list.length, entries: entries.length, skipped,
+    exhausted: list.filter(c => !c.elite).map(c => c.key),
+    coverage: COLUMNS.length * DENSITY.length * FOLD.length * OPENING.length, elites: list.filter(c => c.elite).map(c => c.elite) };
 }
 
 /** Empty niches one bucket away from a filled one: the next compositions worth building, not arbitrary slots. */
@@ -117,7 +135,7 @@ function nextNiches(arch, limit = 12) {
     for (const v of values) {
       if (c.descriptor[dim] === v) continue;
       const d = Object.assign({}, c.descriptor, { [dim]: v });
-      const k = cell(d);
+      const k = cell(d, c.screen);
       if (seen.has(k) || out.some(o => o.cell === k)) continue;
       out.push({ cell: k, changed: dim, from: c.elite ? c.elite.id : null, descriptor: d });
     }
@@ -138,7 +156,10 @@ function synthesize(entries, mem = {}) {
     for (const sha of shasOf({ sha256: m.sha256 })) marks.push(Object.assign({}, m, { sha }));
   }
   const poor = new Set(marks.filter(m => m.mark === "poor").map(m => m.sha + "|" + m.component));
-  const good = marks.filter(m => m.mark === "good" && !poor.has(m.sha + "|" + m.component));
+  // A whole-design rejection disqualifies every component of that design, even one marked good in another session:
+  // the owner did not keep the design, so no part of it is owner-approved for re-use.
+  const rejected = new Set((mem.rejected || []).flatMap(r => shasOf({ sha256: r.sha256 })));
+  const good = marks.filter(m => m.mark === "good" && !poor.has(m.sha + "|" + m.component) && !rejected.has(m.sha));
   const byComponent = {};
   for (const m of good) {
     const entry = entries.find(e => shasOf(e).includes(m.sha));
@@ -161,13 +182,14 @@ function bench(dir = PACKS) {
   const versions = fs.readdirSync(dir).flatMap(g => fs.readdirSync(path.join(dir, g)).filter(v => /^v\d+$/.test(v)).map(v => ({ screen: g, version: +v.slice(1), dir: path.join(dir, g, v) })));
   versions.sort((a, b) => (a.screen < b.screen ? -1 : a.screen > b.screen ? 1 : a.version - b.version));
   const entries = [];
+  const skipped = [];
   for (const v of versions) {
     const pf = path.join(v.dir, "pack.json"), gf = path.join(v.dir, "gallery.json");
     if (!fs.existsSync(pf) || !fs.existsSync(gf)) continue;
     const pack = JSON.parse(fs.readFileSync(pf, "utf8")), gal = JSON.parse(fs.readFileSync(gf, "utf8"));
     for (const c of gal.candidates || []) {
       const structure = (pack.structure || {})[c.dir];
-      if (!structure) continue;
+      if (!structure) { skipped.push(v.screen + " v" + v.version + " " + c.id); continue; }
       entries.push({ id: v.screen + "-v" + v.version + "-" + c.id, screen: v.screen, dir: c.dir, version: v.version, structure, sha256: c.sha256 });
     }
   }
@@ -181,7 +203,7 @@ function bench(dir = PACKS) {
     if (cell(a) === cell(b)) { sameCell++; if (d < 0.05) recolor++; } else structural++;
   }
   const ms = Number(process.hrtime.bigint() - t0) / 1e6;
-  return { available: true, packs: versions.length, entries: entries.length, cells: arch.filled, coverage: arch.coverage,
+  return { available: true, packs: versions.length, entries: entries.length, skipped: skipped.length, cells: arch.filled, coverage: arch.coverage,
     nicheShare: round(arch.filled / Math.max(1, arch.entries)), meanLayoutDistance: round(total ? sum / total : 0),
     sameCellPairs: sameCell, recolorPairs: recolor, structuralPairs: structural, ms: round(ms),
     nextNiches: nextNiches(arch, 6).map(n => n.cell) };

@@ -46,7 +46,9 @@ function read(file = LEDGER) {
 function append(entry, opts = {}) {
   const file = opts.ledger || LEDGER;
   const entries = read(file);
-  if (entry.session && entries.some(e => e.session && e.session.id === entry.session.id && e.verdict === entry.verdict))
+  // The same verdict is the same evidence whatever produced it: a repeated export, a legacy file without a session
+  // and a transcript record are all deduplicated by the verdict digest, not only by session id.
+  if (entries.some(e => e.verdict === entry.verdict))
     return { ok: true, duplicate: true, seq: null, entries: entries.length };
   const prev = entries.length ? entries[entries.length - 1].hash : "genesis";
   const body = Object.assign({}, entry, { schema: SCHEMA, seq: entries.length + 1, prev });
@@ -142,11 +144,27 @@ function ingestOwnerRecord(rec, opts = {}) {
   if (rec.absoluteApproval !== false) throw new Error("a shortlist record must state that it is not approval");
   if (!rec.transcript) throw new Error("the record must name the transcript it quotes");
   const manifestFile = rec.manifest ? path.resolve(ROOT, rec.manifest) : null;
-  let pack = null, verification = "pack-missing";
+  let pack = null, verification = "pack-missing", errors = [];
   if (manifestFile && fs.existsSync(manifestFile)) {
-    try { pack = JSON.parse(fs.readFileSync(manifestFile, "utf8")); verification = "pack-verified"; } catch (e) { verification = "pack-unreadable"; }
+    try { pack = JSON.parse(fs.readFileSync(manifestFile, "utf8")); verification = "pack-verified"; }
+    catch (e) { verification = "pack-unreadable"; errors.push("the manifest is not readable: " + e.message); }
   }
-  const designs = pack ? pack.candidates.map(c => ({ id: c.id, sha256: c.sha256 })) : [];
+  // "pack-verified" means the bytes, not the JSON: every shortlisted design's render is re-hashed at the path the
+  // pack records, and against the digests the owner's export published when it has them. A mismatch abstains.
+  const designs = pack ? pack.candidates.map(c => ({ id: c.id, sha256: c.sha256, files: c.files || {} })) : [];
+  for (const [id, widths] of Object.entries(rec.images || {})) {
+    const d = designs.find(x => x.id === id);
+    if (!d) continue;
+    for (const [w, expected] of Object.entries(widths)) {
+      const rel = d.files[w] || path.join("assets", id + "-" + w + ".png");
+      const file = path.isAbsolute(rel) ? rel : path.resolve(ROOT, rel);
+      if (!fs.existsSync(file)) { errors.push(id + " at " + w + ": " + rel + " is missing"); verification = "pack-mismatch"; continue; }
+      const got = sha256(fs.readFileSync(file));
+      if (got !== expected) { errors.push(id + " at " + w + ": the render is not the one the owner reviewed"); verification = "pack-mismatch"; }
+      if (d.sha256 && d.sha256[w] && d.sha256[w] !== got) { errors.push(id + " at " + w + ": the pack records a different digest"); verification = "pack-mismatch"; }
+    }
+  }
+  if (verification === "pack-mismatch" || verification === "pack-unreadable") return { ok: false, verification, errors };
   const favorites = (rec.favorites || []).map(n => {
     const id = (rec.labels || {})[String(n)] || (rec.labels || {})[n];
     if (!id) throw new Error("favourite " + n + " has no design id in the record");
@@ -173,6 +191,9 @@ function ingestOwnerRecord(rec, opts = {}) {
 
 /** What the archive may use: counts, by kind, with the evidence labelled by where it came from. */
 function memory(file = LEDGER) {
+  // Never learn from a ledger whose chain does not hold: a changed line is not owner evidence.
+  const chain = verify(file);
+  if (!chain.ok) throw new Error("the feedback ledger failed verification: " + chain.errors.join("; "));
   const entries = read(file);
   const rejected = [], favorites = [], ties = [], preferences = [], components = { good: {}, fine: {}, poor: {} }, componentMarks = [];
   const sessions = new Set();
@@ -190,7 +211,7 @@ function memory(file = LEDGER) {
       componentMarks.push(Object.assign({ screen: e.screen, source: e.kind, binding: e.binding }, c));
     }
   }
-  return { entries: entries.length, sessions: sessions.size, rejected, ties, preferences, favorites, components, componentMarks,
+  return { entries: entries.length, verified: true, sessions: sessions.size, rejected, ties, preferences, favorites, components, componentMarks,
     counts: { rejected: rejected.length, ties: ties.length, preferences: preferences.length, favorites: favorites.length,
       good: Object.values(components.good).reduce((a, b) => a + b, 0),
       poor: Object.values(components.poor).reduce((a, b) => a + b, 0) } };

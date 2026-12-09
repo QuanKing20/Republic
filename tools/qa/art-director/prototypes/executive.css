@@ -478,3 +478,67 @@ body[data-exp="I"]{background:#07090b}
 .xp .xp-vac{background:radial-gradient(circle at 50% 38%,#1d2a33,#0e151b);box-shadow:inset 0 0 0 2px #c9a24e66,0 3px 10px #0006;color:#d8c48f;font-family:var(--serif)}
 .xp .xp-vac.big{width:76px;height:76px;font-size:30px}
 .xp-E-card .xp-vac.big{box-shadow:inset 0 0 0 3px #b08c3f66,0 6px 16px #0004;background:radial-gradient(circle at 50% 35%,#f6efdd,#e2d7bd);color:#8a7434}
+
+/* ---------------- J: the morning brief ----------------
+   Paper ledger typography and painted portraits kept from the owner-approved record spread (G) and
+   briefing book (B); a two-column, one-screen composition with the cabinet as a portrait ribbon. */
+body[data-exp="J"]{background:#0b1015}
+.xp-J{max-width:1520px;margin:0 auto;background:#f4efe3;color:#241f18;padding:22px 32px 18px;border-radius:3px;box-shadow:0 20px 50px #0007}
+.xp-J-mast{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:20px;align-items:center;border-bottom:3px double #3b342a;padding-bottom:12px}
+.xp-J-portrait{display:block;width:84px;height:102px;border:1px solid #9d8f74;background:#e7dfcd;padding:4px;box-shadow:0 1px 0 #fff inset}
+.xp-J-portrait svg,.xp-J-portrait canvas,.xp-J-portrait div{width:100%!important;height:100%!important;border-radius:0!important}
+.xp-J-titles small{display:block;font:600 10px/1.6 var(--sans);letter-spacing:.2em;color:#6b5c42}
+.xp-J-titles h2{font:600 34px/1.05 var(--serif);color:#171310;margin:4px 0 5px;letter-spacing:.01em}
+.xp-J-titles p{margin:0;color:#4a4133;font:500 13.5px/1.5 var(--sans)}
+.xp-J-figures{display:flex;gap:20px;margin:0;align-self:end;padding-bottom:4px}
+.xp-J-figures div{text-align:right;min-width:54px}
+.xp-J-figures dt{font:600 9px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b5c42}
+.xp-J-figures dd{margin:0;font:600 24px/1.1 var(--serif);color:#241f18}
+.xp-J-figures dd span{font-size:13px;color:#6b5c42}
+.xp-J-body{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:30px;padding:14px 0 4px;align-items:start}
+.xp-J-desk>h3,.xp-J-cab>h3{display:flex;align-items:baseline;gap:10px;font:600 12.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#3b342a;border-bottom:1px solid #b9ae97;padding-bottom:6px;margin:0 0 14px}
+.xp-J-desk>h3 small,.xp-J-cab>h3 small{margin-left:auto;font:500 11px var(--sans);letter-spacing:.02em;text-transform:none;color:#6b5c42}
+.xp-J-memo{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid #cec4ad}
+.xp-J-memo:last-of-type{border-bottom:0}
+.xp-J-num{font:600 15px/1 var(--serif);color:#8a6d2f;border-top:2px solid #a8843f;padding-top:6px}
+.xp-J-memo-body h4{font:600 20px/1.2 var(--serif);color:#1d1a15;margin:0 0 3px}
+.xp-J-due{margin:0 0 5px;font:600 9.5px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#6b5c42}
+.xp-J-copy{margin:0 0 8px;font:400 13px/1.55 var(--serif);color:#3a3327;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.xp-J-act{display:flex;gap:8px;flex-wrap:wrap}
+.xp-J-act button,.xp-J-budget button{font:600 12.5px/1 var(--sans);padding:9px 12px;min-height:38px;border:1px solid #8a7b60;background:#faf6ec;color:#241f18;border-radius:3px;cursor:pointer}
+.xp-J-act button:first-child,.xp-J-budget button:first-child{background:#2f2a22;color:#f4efe3;border-color:#2f2a22}
+.xp-J-act button:hover,.xp-J-budget button:hover{background:#efe6d2}
+.xp-J-act button:first-child:hover,.xp-J-budget button:first-child:hover{background:#443c30}
+.xp-J-also{margin:2px 0 0;color:#5b4f39;font:italic 12.5px/1.5 var(--serif)}
+.xp-J-empty{margin:0;color:#5b4f39;font:italic 13.5px/1.6 var(--serif)}
+.xp-J-seats{list-style:none;margin:0 0 16px;padding:0}
+.xp-J-seat{display:grid;grid-template-columns:34px minmax(0,1fr) 70px;gap:10px;align-items:center;padding:4px 0;border-bottom:1px dotted #c4b9a2}
+.xp-J-seat:last-child{border-bottom:0}
+.xp-J-face{display:block;width:34px;height:40px;border:1px solid #a89a80;background:#e9e1cf;overflow:hidden}
+.xp-J-face svg,.xp-J-face canvas,.xp-J-face div{width:100%!important;height:100%!important;border-radius:0!important}
+.xp-J-vac{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font:700 8.5px var(--sans);letter-spacing:.08em;color:#5b4f39;background:#e3dac6}
+.xp-J-who{min-width:0}
+.xp-J-who b{display:block;font:600 12.5px/1.35 var(--sans);color:#241f18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp-J-who small{display:block;color:#5b4f39;font:400 11px/1.4 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xp-J-perf{position:relative;display:block;height:18px;background:#e3dac6;border:1px solid #c4b9a2}
+.xp-J-perf i{display:block;height:100%;background:#6f8f6a}
+.xp-J-perf.mid i{background:#b08a3e}
+.xp-J-perf.bad i{background:#a45a52}
+.xp-J-perf b{position:absolute;right:5px;top:1px;font:700 10.5px/1.5 var(--sans);color:#241f18}
+.xp-J-record{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.xp-J-record li{font:500 11.5px/1.5 var(--sans);color:#4a4133}
+.xp-J-record li+li::before{content:"·";margin-right:14px;color:#8a7b60}
+.xp-J-money{display:flex;align-items:center;justify-content:space-between;gap:18px;border-top:3px double #3b342a;padding-top:10px;margin-top:6px}
+.xp-J-money small{display:block;font:600 9px/1.6 var(--sans);letter-spacing:.16em;color:#6b5c42}
+.xp-J-money p{margin:2px 0 0;font:500 13px/1.5 var(--sans);color:#3a3327}
+.xp-J-budget{display:flex;gap:8px;flex-wrap:wrap}
+.xp-J-late{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid #cec4ad;padding-top:10px;margin-top:4px}
+.xp-J-late b{display:block;font:600 14.5px/1.3 var(--serif);color:#241f18}
+.xp-J-late small{display:block;color:#6b5c42;font:500 10.5px/1.6 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.xp-J-money{border-top:1px solid #b9ae97;margin-top:14px;padding-top:10px}
+.xp-J-money .xp-J-budget{margin-top:8px}
+.xp-J-sub{display:flex;align-items:baseline;gap:10px;font:600 12.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#3b342a;border-bottom:1px solid #b9ae97;padding-bottom:6px;margin:18px 0 10px}
+.xp-J-open{border:0;padding:0;margin:0;background:transparent;cursor:pointer;width:100%;height:100%;display:block}
+.xp-J-open:focus-visible{outline:3px solid #a8843f;outline-offset:2px}
+.xp-J-open{width:32px;height:38px;overflow:hidden;line-height:0}
+.xp-J-open svg,.xp-J-open canvas,.xp-J-open img{display:block;width:32px!important;height:38px!important}

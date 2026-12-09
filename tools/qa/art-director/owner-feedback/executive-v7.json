@@ -4,8 +4,22 @@
   "pack": "qa-report/art-director/packs/executive/v7",
   "manifest": "qa-report/art-director/packs/executive/v7/gallery-manifest.json",
   "verdictFile": null,
-  "verdictFileStatus": "missing: the gallery-v7 verdict file is not in the repository, the Downloads folder or the Desktop; the values below are the owner's own written record, not a reconstruction",
-  "transcript": "GitHub issue #65, comment 7562205701 (2026-12-09)",
+  "verdictFileStatus": "the original export was recovered by ChatGPT; this machine does not hold its bytes, so the values are taken from the published record and every shortlisted render is verified against the 1440/1920 digests that record published",
+  "transcript": "GitHub issue #65, comment 7562998122 (2026-12-09), which publishes the recovered gallery-v7 export and its SHA-256 pairs",
+  "images": {
+    "design-2": {
+      "1440": "21eb8d5e81f33ecbd18a7b01840bc01ef9dac397d096c0408ae74301a6fb2c8b",
+      "1920": "bf180a175af8dde7ec9ac15bf69acffca60fdf43f5b8b76eb796075cdcbf7291"
+    },
+    "design-4": {
+      "1440": "0e36b0327c3a94182a78dd2739bb7854a0bb0acb92c5c3420995a1934388ea12",
+      "1920": "7f0e7437fc6c4a1fbe758e8ac3728ad7f19e509c86202f5dd56764d8bf77333b"
+    },
+    "design-7": {
+      "1440": "e258c4dd291e52947b86304868025dfc666212f1274a400a42e59025e14c79a2",
+      "1920": "913c99ba7c231882e48516e209a38f811f4c8d8526aa6b47bd5ff735faa21651"
+    }
+  },
   "declaredAt": "2026-12-09",
   "labels": { "2": "design-2", "4": "design-4", "7": "design-7" },
   "favorites": [2, 4, 7],

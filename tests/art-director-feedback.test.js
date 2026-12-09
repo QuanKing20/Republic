@@ -222,3 +222,76 @@ test("synthesis uses only components the owner marked good, and refuses without 
   const refused = A.synthesize([a, c], { componentMarks: conflicted });
   assert.deepEqual(refused.components.map(x => x.component), ["artwork"], "a poor mark disqualifies that component");
 });
+
+test("an explicitly rejected design is never an elite and its components are never synthesized", () => {
+  const a = design("exec-A", {}, "a"), b = design("exec-B", {}, "b");
+  const shaA = a.sha256["1440"];
+  const mem = { favorites: [{ sha256: { 1440: shaA } }], rejected: [{ sha256: { 1440: shaA } }] };
+  const arch = A.build([a, b], mem);
+  assert.equal(arch.cells[0].elite.id, "exec-B", "support cannot outrank an explicit rejection");
+  assert.equal(arch.cells[0].elite.rejected, false);
+  const exhausted = A.build([a], mem);
+  assert.equal(exhausted.cells[0].elite, null, "a niche whose only design was rejected has no elite");
+  assert.deepEqual(exhausted.exhausted, [exhausted.cells[0].key]);
+
+  const synth = A.synthesize([a], { rejected: mem.rejected,
+    componentMarks: [{ component: "artwork", mark: "good", sha256: { 1440: shaA } }] });
+  assert.deepEqual(synth.components, [], "a rejected design cannot lend a component");
+});
+
+test("a preference is credited to the side the owner chose, not always to a", () => {
+  const a = design("exec-A", {}, "a"), b = design("exec-B", {}, "b");
+  const mem = { preferences: [{ a: a.sha256["1440"], b: b.sha256["1440"], winner: "b" }] };
+  const arch = A.build([a, b], mem);
+  assert.equal(arch.cells[0].elite.id, "exec-B", "a win for b is not a win for a");
+  assert.equal(arch.cells[0].elite.support, 2);
+  const reversed = A.build([a, b], { preferences: [{ a: a.sha256["1440"], b: b.sha256["1440"], winner: "a" }] });
+  assert.equal(reversed.cells[0].elite.id, "exec-A");
+});
+
+test("the archive refuses to describe an unmeasured design and keeps workspaces apart", () => {
+  assert.equal(A.describe(undefined), null, "a missing structure has no composition");
+  const unmeasured = A.build([{ id: "exec-X", screen: "Executive" }]);
+  assert.equal(unmeasured.filled, 0);
+  assert.equal(unmeasured.skipped.length, 1, "it is reported as unclassified, not filed as a valid niche");
+  const a = design("exec-A", {}, "a"), other = Object.assign(design("courts-A", {}, "c"), { screen: "Courts" });
+  const arch = A.build([a, other]);
+  assert.equal(arch.filled, 2, "the same shape in another workspace is another niche");
+  assert.deepEqual(arch.cells.map(c => c.screen).sort(), ["Courts", "Executive"]);
+});
+
+test("a sessionless legacy verdict is still not counted twice", () => {
+  const tmp = tmpdir();
+  const ledger = path.join(tmp, "ledger.jsonl");
+  try {
+    const doc = galleryDoc();
+    assert.equal(F.ingest(doc, { ledger }).duplicate, false);
+    assert.equal(F.ingest(doc, { ledger }).duplicate, true, "the verdict digest deduplicates a repeated export");
+    assert.equal(F.read(ledger).length, 1);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test("memory refuses a ledger whose chain was edited, and owner records must match the published bytes", () => {
+  const tmp = tmpdir();
+  const ledger = path.join(tmp, "ledger.jsonl");
+  try {
+    F.ingest(galleryDoc(), { ledger });
+    const lines = fs.readFileSync(ledger, "utf8").split("\n").filter(Boolean);
+    const tampered = JSON.parse(lines[0]); tampered.channels.favorites = [];
+    fs.writeFileSync(ledger, JSON.stringify(tampered) + "\n");
+    assert.throws(() => F.memory(ledger), /failed verification/, "no learning from a broken chain");
+
+    const manifest = path.join(tmp, "manifest.json");
+    fs.writeFileSync(manifest, JSON.stringify({ manifest: "sha256:" + "a".repeat(64), widths: [1440],
+      candidates: [{ id: "design-2", sha256: { 1440: FILES[0].sha256 }, files: { 1440: FILES[0].path } }] }));
+    const record = { schema: "republic.art.owner-feedback/1", screen: "Executive", transcript: "fixture", absoluteApproval: false,
+      favorites: [2], labels: { 2: "design-2" }, components: {}, images: { "design-2": { 1440: FILES[0].sha256 } }, manifest };
+    const ok = F.ingestOwnerRecord(record, { ledger: path.join(tmp, "ok.jsonl") });
+    assert.equal(ok.verification, "pack-verified", "matching bytes verify");
+    assert.equal(ok.entry.channels.favorites.length, 1);
+    const forged = F.ingestOwnerRecord(Object.assign({}, record, { images: { "design-2": { 1440: "0".repeat(64) } } }), { ledger: path.join(tmp, "bad.jsonl") });
+    assert.equal(forged.ok, false, "a render that is not the reviewed one abstains");
+    assert.equal(forged.verification, "pack-mismatch");
+    assert.ok(!fs.existsSync(path.join(tmp, "bad.jsonl")));
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});

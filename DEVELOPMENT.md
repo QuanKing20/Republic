@@ -1,3 +1,27 @@
+## Dec 9 ART-EVOLVE-DEC9: defects fixed, then one real Executive evolution cycle (`freebuff/u1-u2-152`)
+
+Review 7562998122's intake/archive defects are corrected first, with negative tests, and then one bounded design
+cycle was run on Executive. No gallery page was built for the owner and no merge was made.
+
+- **Archive:** an explicitly rejected design can no longer become an elite (rejection outranks support; an exhausted
+  niche reports no elite); synthesis excludes every component of a rejected design; preferences are credited to the
+  side named by `winner`; `memory()` verifies the ledger chain and refuses a broken one; duplicate detection is by
+  verdict digest, so legacy/sessionless exports cannot be counted twice; owner records are `pack-verified` only after
+  every shortlisted render is re-hashed at its recorded path against the published digests; missing structure is
+  `skipped`, never a default niche; niches include the workspace. Suite 14/14, all Art Director tests 57/57.
+- **Owner gallery-v7 export:** the published 1440/1920 SHA pairs match the local v7 assets exactly; the record now
+  carries them and ingest returns `pack-verified`.
+- **Cycle:** direction G (owner-liked layout and artwork) was rendered as the before at 1440/1920, then a new
+  composition J was built: portrait-led two-column morning brief, paper ledger kept, cabinet as a portrait ribbon.
+  Three correction rounds from measured findings (clipped money strip → two full memos + compact third; seven “DO”
+  plates → docket codes; unbalanced columns → record and money moved under the decisions; portrait profile restored
+  as a labelled control). Result: **1,490 → 836 px tall (−44%)**, 13 → 6 blocks, 4 → 2 column roots, new niche
+  `Executive|2|dense|two|brief` among 70 designs, 40.82%/48.74% pixel change at 1440/1920, no objective gate failures
+  at either width, budget action moves the real model.
+- **Evidence and hold:** `QA/screenshots/art-evolve-dec9/` holds before/after, full-page captures, `report.md`,
+  `critic-handoff.md` and `evidence.json`. Independent artistic acceptance is **on hold**: no Lane 2 critic artifact
+  and no runnable vision model on this machine. The cycle is developer-measured, not certified better.
+
 ## Dec 9 Lane 1 Art Director: owner feedback by kind, review-bound evidence, and a quality-diversity archive (`freebuff/u1-u2-152`)
 
 Owner redirection (issue #65, comment 7562205701) put feedback intake and candidate evolution ahead of further

@@ -471,6 +471,71 @@
     </div>`;
   };
 
+  // =====================================================================================
+  // J — The morning brief
+  // One screen, two columns: the decisions on the left, the people who carry them on the right. The
+  // owner-approved elements are kept — the painted portraits as the page's artwork, and the paper ledger
+  // typography of direction G — but the composition is new: a portrait-led brief that fits one screen,
+  // with the cabinet as a standing portrait ribbon rather than a table below the fold.
+  // =====================================================================================
+  X.J = function () {
+    const d = data();
+    const dept = a => agNm("F", a.id).replace(/^Department of /, "");
+    // A department without a confirmed head gets its docket code, not the same two letters seven times: the plate
+    // has to say which department is unled, and EDU/HLT/TRA/… is how the rest of the screen refers to it.
+    const code = a => ({ inf: "TRA", wel: "LAB" }[a.id] || a.id.slice(0, 3)).toUpperCase();
+    const lead = d.decisions.slice(0, 2), late = d.decisions.slice(2, 3), more = d.decisions.slice(3);
+    const memos = lead.map((it, i) => `<article class="xp-J-memo">
+      <span class="xp-J-num">${String(i + 1).padStart(2, "0")}</span>
+      <div class="xp-J-memo-body"><h4>${esc(it.t)}</h4>
+        <p class="xp-J-due">${it.due - G.n.q <= 0 ? "Decision due this quarter" : "Decision due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")}</p>
+        <p class="xp-J-copy">${esc(String(it.body || "").slice(0, 180))}${String(it.body || "").length > 180 ? "…" : ""}</p>
+        <div class="xp-J-act">${it.opts.map((o, k) => `<button class="${k ? "s" : ""}" onclick="inboxAct(${it.id},'${o.id}')">${esc(o.l)}</button>`).join("")}</div>
+      </div></article>`).join("");
+    // The third matter is one line, not another full memo: the brief stays within one screen, and the queue beyond is
+    // named rather than hidden. Its first choice is still the real handler.
+    const third = late.length ? late.map(it => `<article class="xp-J-late"><span class="xp-J-num">03</span>
+      <div><b>${esc(it.t)}</b><small>${it.due - G.n.q <= 0 ? "due this quarter" : "due in " + (it.due - G.n.q) + " quarter" + (it.due - G.n.q === 1 ? "" : "s")} · ${esc(it.opts[0].l)}</small></div>
+      <button class="s" onclick="inboxAct(${it.id},'${it.opts[0].id}')">Decide</button></article>`).join("") : "";
+    const also = more.length ? `<p class="xp-J-also">Also on the desk: ${more.map(it => esc(it.t)).join(" · ")}</p>` : "";
+    const seats = d.A.map(a => {
+      const r = agencyRow(a);
+      return `<li class="xp-J-seat"><span class="xp-J-face"${r.h ? ` role="button" tabindex="0" onclick="openPro(${r.h.id})" onkeydown="if(event.key==='Enter'||event.key===' ')openPro(${r.h.id})" aria-label="Open the profile of ${esc(r.h.nm)}, ${esc(r.job)}"` : ` aria-hidden="true"`}>${r.h ? portrait(r.h, 38) : `<span class="xp-J-vac">${esc(code(a))}</span>`}</span>
+        <span class="xp-J-who"><b>${esc(dept(a))}</b><small>${r.h ? esc(r.h.nm) + " · " + esc(r.job) : "acting head only"}</small></span>
+        <span class="xp-J-perf ${perfClass(a.perf)}" aria-label="performance ${Math.round(a.perf)}"><i style="width:${cl(a.perf, 0, 100)}%"></i><b>${Math.round(a.perf)}</b></span></li>`;
+    }).join("");
+    const record = [
+      d.orders.length ? d.orders.length + " order" + (d.orders.length === 1 ? "" : "s") + " in force" : "No order in force",
+      d.docket.length ? d.docket.length + " case" + (d.docket.length === 1 ? "" : "s") + " before the court" : "No case pending",
+      d.bills.length ? d.bills.length + " bill" + (d.bills.length === 1 ? "" : "s") + " awaiting signature" : "Nothing from the chamber",
+    ].map(t => `<li>${esc(t)}</li>`).join("");
+    return `<div class="xp xp-J">
+      <header class="xp-J-mast">
+        <span class="xp-J-portrait">${d.me ? portrait(d.me, 96) : ""}</span>
+        <div class="xp-J-titles"><small>THE PRESIDENT’S MORNING BRIEF · ${esc(qlab(G.n.q))}</small>
+          <h2>State of the administration</h2>
+          <p>${esc(d.me ? d.me.nm : "This administration")} · ${d.A.length - d.acting} of ${d.A.length} departments confirmed · government performance ${Math.round(d.perf)} (${perfWord(d.perf)})</p></div>
+        <dl class="xp-J-figures">
+          <div><dt>Decisions</dt><dd>${d.decisions.length}</dd></div>
+          <div><dt>Orders</dt><dd>${d.orders.length}</dd></div>
+          <div><dt>In court</dt><dd>${d.docket.length}</dd></div>
+          <div><dt>Slots</dt><dd>${G.cap}<span>/${slotMax()}</span></dd></div>
+        </dl>
+      </header>
+      <div class="xp-J-body">
+        <section class="xp-J-desk"><h3>Decisions on your desk <small>${d.decisions.length} awaiting</small></h3>
+          ${memos || `<p class="xp-J-empty">No decision is waiting. Department heads bring matters here when they need one.</p>`}${third}${also}
+          <h3 class="xp-J-sub">On the record</h3><ul class="xp-J-record">${record}</ul>
+          <div class="xp-J-money">
+            <div><small>APPROPRIATIONS</small><p>${d.B ? "FY" + d.B.fy + " request open · the chamber " + (bTally().ok ? "would pass these numbers" : "would reject these numbers") : "Settled for the year"}</p></div>
+            <div class="xp-J-budget">${d.B ? `<button onclick="bSet('edu',1)">Education +4%</button>` : ""}<button class="s" onclick="revealWorkspaceSection('exec-budget')">Open the budget desk</button></div>
+          </div></section>
+        <aside class="xp-J-cab"><h3>The cabinet <small>${d.A.length - d.acting} of ${d.A.length} confirmed</small></h3>
+          <ul class="xp-J-seats">${seats}</ul></aside>
+      </div>
+    </div>`;
+  };
+
   window.EXPROTO = {
     render(dir) {
       const view = document.querySelector("main.view");
