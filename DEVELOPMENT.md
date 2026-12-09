@@ -1,5 +1,41 @@
 # Development log
 
+## Dec 9 Courts workspace: three desks over one judicial record (`opencode/round2-courts`, base `d07e11fb`)
+
+Benchmark lane for the Courts screen. Presentation only: no simulation rule, save field, action or asset changed;
+`SAVE_VER` stays 11. The owner's three requested concepts are real views over the same `G.ct` / `G.ex.nom` record,
+switched by `CTVIEW` (`bench` / `casebook` / `strategy`); the default remains the existing bench so every older test and
+save behaves identically.
+
+- **The bench** keeps `benchH`, `caseH` and `spec` intact and gains a courtroom hero: the scene painted once, the court's
+  name, a real composition count, pending cases, open seats and the Chief Justice's portrait. Under it: the bench, then
+  the live decisions, docket, recent decisions and precedents. This is the immersive/institutional concept.
+- **The casebook** is a working file, not a feed. A full-width decisions strip comes first; below it a docket index
+  (pending and recent, one selected row), the selected case's caption, stage record, facts, provisions, procedural
+  record with the named terms behind each vote, and the disposition; appointments sit beside it. A reference footer
+  pairs the full bench roster with the precedent records. Selecting a case does not leave the file.
+- **Bench strategy** is the analytical concept. A two-axis map places every sitting justice by stored philosophy
+  (liberal → conservative) and restraint (activist → restrained), marks the real median with its value, and accounts
+  for a vacancy; below it the roster adds age and method. The case pipeline groups open cases by actual stage, and the
+  confirmation desk shows each nominee's stored projection, the chamber's vote requirement (51 of 100) and the median
+  shift the appointment would cause. Precedent balance counts struck and upheld rulings per claim area.
+- **Real quantities only.** No win probability, risk score or invented readiness. Every count, name, philosophy,
+  projection, stage and precedent is read from the model; vacancies and empty dockets say so. A vacancy is a seat in the
+  map and roster, never a missing row.
+- **One switcher and one jurisdiction row.** Both use the existing `subnav` control and `aria-pressed`; Federal/State
+  still resets the selected case. The three structures are not recoloured copies: the suite checks that each view's
+  markers are absent from the other two.
+- **Tests.** `tests/courts-workspaces.test.js`, 10 tests: default renderer, disjoint structure, selected case file,
+  model counts, map/roster/pipeline quantities, confirmation arithmetic, preserved controls, escaped hostile text,
+  render purity and assistive structure. Full suite **1324/1324**; `tools/audit-m16.js` clean; Courts screen audit
+  (1440/1920/2560) 0 defects, 0 page errors.
+- **Evidence.** `tools/qa/art-director/courts-views.js` captures all three views from one seed-21 state at three desktop
+  widths, with a before/after state fingerprint; nine full and nine fold captures in
+  `QA/screenshots/courts-workspaces/round2/`. Research note: `docs/research/courts-workspace.md`.
+- **Open.** The owner has not reviewed the three views; the default is still the bench, and the view choice is
+  deliberately not persisted, so the captures and tests stay deterministic. The casebook lists up to eight recent
+  decisions in its index; the bench's recent list is capped at six.
+
 ## Dec 8 U1 and U2: the command bar leaves the content plane, and the last reading samples (`freebuff/visual-u1-u2`, stacked on consolidated #152)
 
 Closes the two findings the independent review left open on the visual lane (coordination ledger #65, comment 7501056132).
