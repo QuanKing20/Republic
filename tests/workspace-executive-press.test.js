@@ -168,7 +168,7 @@ test("the bench states its lean once, rather than in a paragraph and again in a 
   const h = g.run("vCt()");
   assert.equal((h.match(/Alignment, not predicted votes/g) || []).length, 1);
   assert.doesNotMatch(h, /bands below place each justice/);
-  assert.match(h, /The bench leans <b>[a-z]+<\/b>\./, "the lean is stated once, at the top of the bands");
+  assert.match(h, /The bench (leans <b>[a-z]+<\/b>|is <b>evenly split<\/b>)\./, "the lean or tie is stated once, at the top of the bands");
 });
 
 test("each report banner names the scope of its report, not its own title again", () => {
