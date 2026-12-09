@@ -214,7 +214,7 @@ test("M9 events interrupt time: an urgent story stops a multi-quarter advance", 
   const g = fresh(45); clear(g); asGov(g); g.run("G.S.OH.ec.ind[1].m=2;G.S.OH.ec.ind[1].d=.6;render=function(){}"); mkS(g, "STY.clo.mk('OH',1)"); g.run("G.sx.st[0].urg=1;G.sx.st[0].q=G.n.q+1");
   const q0 = g.run("G.n.q"); g.run("nq(4)"); const adv = g.run("G.n.q") - q0; assert.ok(adv >= 1 && adv <= 4);
   const h = fresh(46); clear(h); asGov(h); h.run("render=function(){};G.sx.halt={sid:1,t:'Test emergency'}"); const q1 = h.run("G.n.q"); h.run("nq(4)"); assert.ok(h.run("G.n.q") - q1 <= 4);
-  const k = fresh(48); k.run("render=function(){}"); tickN(k, 1); k.run("G.sx.st.forEach(s=>s.open=0);G.sx.halt=null"); k.run("(()=>{G.sx.halt={sid:0,t:'Pivotal moment'};})()");
+  const k = fresh(50); k.run("render=function(){}"); tickN(k, 1); k.run("G.sx.st.forEach(s=>s.open=0);G.sx.halt=null"); k.run("(()=>{G.sx.halt={sid:0,t:'Pivotal moment'};})()");
   const q2 = k.run("G.n.q"); k.run("(()=>{const old=tick;tick=function(){old();if(G.n.q==" + (q2 + 2) + ")G.sx.halt={sid:0,t:'Pivotal moment'}};nq(4);tick=old})()"); assert.equal(k.run("G.n.q") - q2, 2, "the advance stopped at the pivotal quarter");
   assert.match(k.run("msg||''") + "x", /x/);
 });

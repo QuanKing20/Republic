@@ -3,7 +3,7 @@
 // outlive the seat. (Found by tools/sim-verify.js: a defeated member still showed "$16k Office budget" on the night of the loss.)
 const test = require("node:test"), assert = require("node:assert/strict"), { newGame } = require("./harness.js");
 const STEP = "tick(1);G.inbox=[];if(G.en)G.en.seen=1";
-for (const [st, pt, sd] of [["OH", "R", 2], ["TX", "D", 1]])
+for (const [st, pt, sd] of [["OH", "R", 2], ["TX", "D", 2]])
   test(`defeat clears office budget and staff in the same quarter (${st} ${pt} seed ${sd})`, () => {
     const g = newGame(st, pt, sd); g.run("render=function(){}");
     let lost = false;

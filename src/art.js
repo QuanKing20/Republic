@@ -43,7 +43,7 @@ const SKIN=["#f1cfb1","#e6b98f","#cf9568","#ab724b","#7f5033","#5b3822"],HAIRC=[
 const FEMN=new Set("Dana Robin Elena Priya Grace Hannah Nora Carmen Ingrid Maya Rosa Tamika Leah Imani Celeste Ada Noor Wendy Lila Joan Beth Yasmin Opal Thea Marisol Frances".split(" ")),MALN=new Set("Marcus Tomas Omar Luis Jerome Walter Felix Dwight Harold Gus Victor Ray Boris Calvin Silas Andre Mateo Kofi Raul Cliff Hugo Stan Dev".split(" "));
 const hs=(id,k)=>{const x=Math.sin((id+1)*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)};
 const isF=m=>{const f=(m.nm||"").split(" ")[0];return FEMN.has(f)?1:MALN.has(f)?0:hs(m.id||0,99)<.5};
-const ageOf=m=>m.P&&m.age0!=null?m.age0+Math.floor(((typeof G!="undefined"&&G&&G.n&&G.n.q)||0)/4):Math.round(34+(m.yrs||0)*1.6+hs(m.id||0,5)*16);
+const ageLegacy=m=>Math.round(34+(m.yrs||0)*1.6+hs(m.id||0,5)*16),ageOf=m=>m.P&&m.age0!=null?m.age0+Math.floor(((typeof G!="undefined"&&G&&G.n&&G.n.q)||0)/4):m.ag0!=null?lifeAge(m):ageLegacy(m);
 function portrait(m,sz=64,cls=""){if(!m)return"";return portraitSvg(m,sz,cls)}
 
 // ---- Charts

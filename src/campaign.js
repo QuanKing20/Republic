@@ -28,7 +28,7 @@ const cbcReset=()=>{CBCQ=-1;CBCM=new Map()};
 function comebacks(p,ch,st){if(CBCQ!==G.n.q||(CBCM.g&&CBCM.g!==G)){CBCQ=G.n.q;CBCM=new Map();CBCM.g=G}
  const fed=FEDQ(ch),k=p+"|"+ch+"|"+(fed?st:"*");let v=CBCM.get(k);
  if(!v){const bk=p+"|"+ch+"|#";let base=CBCM.get(bk);
-  if(!base){base=Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&m.out.how!="died"&&ageOf(m)<=COMEBACK_AGE&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==fed&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id);CBCM.set(bk,base)}
+  if(!base){base=Object.values(pool()).filter(m=>m.p==p&&m.out&&!m.now&&m.out.q<G.n.q-1&&m.out.how!="candidate"&&m.out.how!="outsider"&&m.out.how!="died"&&!gone(m)&&ageOf(m)<=COMEBACK_AGE&&(m.out.how=="defeated"||m.amb>.7)&&m.lv&&FEDQ(m.lv)==fed&&mdWants(m,MDCH[ch]||ch)).sort((a,b)=>b.amb-a.amb||a.id-b.id);CBCM.set(bk,base)}
   v=fed?base.filter(m=>m.st==st):base;CBCM.set(k,v)}
  return v.filter(m=>m.out&&!m.now&&m.mv!=Y0())}
 // A party's own view of a person: ideological fit, appetite, resources, offices held — and, for the player, the record they
@@ -42,6 +42,23 @@ const contested=m=>{const C=G.camp;return!!(C&&!C.dead&&C.yr==Y0()&&C.seat&&!C.s
 // past COMEBACK_AGE, members past 85 are pressed to retire, and the chance of dying in office follows a Gompertz-like annual hazard (about 2% at 80, 5% at 90, 11% at 100;
 // real members of Congress die in office at roughly a third of that, they are healthier than their cohort). Death is a retirement with how "died": the person keeps their id and stays in G.pool.
 const COMEBACK_AGE=78,AGE_FORCE=85;
+// True aging (docs/research/age-coherence.md). A person's age is anchored once (ag0 at quarter aq, from the tenure proxy that gave their starting age) and then advances one year per
+// four quarters in office or out of it. Out of office, death follows the population hazard (about three times the in-office rate above, matching the SSA male period life table);
+// the age at death is fixed by the person's id, so it is a pure function of stored fields and never consumes rnd().
+const LIFE_MAX=108,popHaz=a=>Math.min(.5,.0042*Math.exp(.088*(a-50)));
+function deathAge(a0,u){const k=.088/.0042,x=-Math.log(1-u),e=Math.exp(.088*(a0-50))+x*k;return Math.min(LIFE_MAX,Math.max(a0,50+Math.log(e)/.088))}
+// age when they left office (anyone who left before they were anchored is taken to have been the anchored age then)
+const exitAge=m=>m.ag0+Math.floor((Math.max(m.out.q,m.aq)-m.aq)/4);
+function lifeAge(m){const q=G.n.q,out=m.out&&!m.now?m.out:null;if(!out)return m.ag0+Math.floor((q-m.aq)/4);const a0=exitAge(m);if(out.how=="died")return a0;
+ return Math.min(m.ag0+Math.floor((q-m.aq)/4),Math.floor(deathAge(a0,hs(m.id||0,17))))}
+// a person who left office and has since died (in office deaths are recorded as how "died")
+const gone=m=>!!m&&!m.P&&!!m.out&&!m.now&&(m.out.how=="died"||m.ag0!=null&&m.ag0+Math.floor((G.n.q-m.aq)/4)>=Math.floor(deathAge(exitAge(m),hs(m.id||0,17))));
+const live=id=>{const m=who(id);return !!m&&!gone(m)};
+// holders of posts no other system retires (other states' Speakers and minority leaders, utility and advocacy officers, story characters) die at the age fixed by their id and are replaced by their owners
+// (the legislatures, the energy sector, the stories); governors, presidents, justices and agency heads have their own succession.
+const AGELESS=m=>m.jlv||m.ag||/^(Governor( of [A-Z]{2})?|President|Justice)(,|$)/.test(m.now||"");
+function ageSweep(){const q=G.n.q,seen=m=>{if(m&&!m.P&&m.id&&m.ag0==null){m.ag0=ageLegacy(m);m.aq=q}};for(const c of CHALL)for(const m of members(c))seen(m);const p=pool();for(const id in p){const m=p[id];seen(m);
+  if(m.now&&m.ag0!=null&&!m.P&&!AGELESS(m)&&!chOf(m)&&ageOf(m)>=Math.floor(deathAge(m.ag0,hs(m.id||0,17))))retire(m,"died",`Died at ${ageOf(m)}`)}}
 const diesIn=m=>{const a=ageOf(m);if(a<62)return false;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),two=1-(1-an)*(1-an);return hn(m.id,G.n.q+7)<two};
 const retirePr=m=>{const a=ageOf(m),b=mdRetire(m);return a>=AGE_FORCE?Math.max(b,cl((a-AGE_FORCE+4)*.05,0,.9)):b};
 function nominee(ch,p,s,out){const c=[],bad=x=>x.P||x.mv==Y0()||x==out||contested(x),home=s.st==G.home;
@@ -86,7 +103,7 @@ const GVNL=new Set(["CT","ID","IL","IA","MA","MN","NH","NY","TX","UT","VT","WA",
  gzMark=m=>{if(m)m.gz={q:G.n.q,tm:m.tm||1,st:G.home}},
  // has this person already used up the governorship in this state? A sitting governor is barred at the consecutive cap; in a lifetime-limit state anyone who has won twice is barred for good.
  govBar=(m,st)=>{const n=govCap(st);if(n>=99)return false;if(m.now=="Governor"&&(m.tm||1)>=n)return true;if(govLife(st)&&(m.gn||0)>=2)return true;return false};
-function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;if(m.out&&m.out.how=="died"||(age>COMEBACK_AGE&&!m.now&&!chOf(m)))return false;
+function eligible(m,k,hd){if(!m)return false;if(m.P||m===G.me)return !eligP(k);if(m.jlv)return false;/* judges and justices do not run for office: a sitting justice cannot also hold a legislative or executive seat */const age=ageOf(m);if(age<MINAGE[k])return false;if(m.out&&m.out.how=="died"||gone(m)||age>=AGE_FORCE||(age>COMEBACK_AGE&&!m.now&&!chOf(m)))return false;
  if(k=="pres"){if((m.pt||0)>=2||(m===G.prs&&(m.tm||1)>=2))return false}
  if(k=="gov"){if(m===G.prs)return false;if(m===G.gov&&(m.tm||1)>=govCap(G.home))return false;if(m.now=="Governor"&&m!==G.gov)return false;if(/^Governor of /.test(m.now||""))return false;/* the sitting governor of another state cannot also run for this one */if(govLife(G.home)&&(m.gn||0)>=2)return false;if(govGapLeft(m,G.home))return false}
  return true}
