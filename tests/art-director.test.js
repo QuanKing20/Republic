@@ -132,3 +132,34 @@ test("active queries ask where the head is least certain", () => {
   const again = P.nextQueries(model, items, 9, new Set(asked));
   assert.ok(again.every(x => !asked.includes([x.a, x.b].sort().join("|"))), "a comparison already given is not asked twice");
 });
+
+
+test("held-out screen groups and shared images stay entirely separate", () => {
+  const pairs = [
+    {a:"a",b:"b",screen:"Office"}, {a:"c",b:"d",screen:"Office"},
+    {a:"d",b:"e",screen:"Press"}, {a:"f",b:"g",screen:"Courts"},
+    {a:"h",b:"i",screen:"Courts"}
+  ];
+  const {train,holdout,dropped} = R.splitHoldout(pairs, 2);
+  assert.ok(train.length && holdout.length);
+  assert.equal(dropped,0);
+  assert.equal(train.length+holdout.length,pairs.length);
+  for (const a of train) for (const b of holdout) {
+    assert.notEqual(a.screen,b.screen);
+    assert.ok(![a.a,a.b].some(x=>[b.a,b.b].includes(x)));
+  }
+  assert.deepEqual(R.splitHoldout(pairs.slice(0,3)).holdout,[]);
+});
+test("pair decision is invariant to input order and random presentation", () => {
+  const model = {weights:[4],temperature:1};
+  for(let seed=1;seed<=32;seed++){
+    const ab=R.pairDecision(model,[1],[0],seed);
+    const ba=R.pairDecision(model,[0],[1],seed);
+    assert.equal(ab.both_orders_agree,true);
+    assert.equal(ba.both_orders_agree,true);
+    assert.equal(ab.verdict,"clear preference");
+    assert.equal(ba.verdict,"clear preference");
+    assert.equal(ab.confidence,ba.confidence);
+    assert.ok(Math.abs(ab.probability_first_wins+ba.probability_first_wins-1)<0.0002);
+  }
+});
