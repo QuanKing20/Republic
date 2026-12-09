@@ -1,18 +1,18 @@
 {
   "label": "after",
   "revision": {
-    "sha": "d76f196ed43db3f909c3c30774599cc68ce93002",
+    "sha": "abb8760c880a32bf97c9a4b4b06c5e762ca8e9ec",
     "branch": "freebuff/round3-courts-justice",
     "dirty": false,
     "root": "."
   },
-  "captured": "2026-12-09T10:21:00.548Z",
+  "captured": "2026-12-09T17:23:31.355Z",
   "command": "node tools/qa/courts-justice/publish.js --label=after",
   "widths": [
     1440,
     1920
   ],
-  "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+  "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
   "shots": [
     {
       "view": "courts",
@@ -22,15 +22,15 @@
       "height": 900,
       "shot": "after/courts-1440.png",
       "full": "after/courts-1440-full.png",
-      "shotHash": "9bc340386164f90c9134f9a27890778acf7f42fd7244268a742490eaaaa36c9f",
-      "fullHash": "f7ccc9d44d2d932409426a3d7f62f28c57d4fb238f1ea01226f174f57551c4f1",
+      "shotHash": "9ece1fb719f1ea3a1c4ff3a7c29198c0a9c6c46652d4a89f7e02c946a78e20e6",
+      "fullHash": "b1e2fdddfbc1e1a1099b42ceedefdcb2d664d150f6faae1d99a9cdb6029f1506",
       "fullSize": {
         "w": 1440,
-        "h": 3446
+        "h": 3468
       },
       "facts": {
         "heading": "U.S. Supreme Court",
-        "height": 3286,
+        "height": 3308,
         "controls": 26,
         "cases": 4,
         "stages": 4,
@@ -49,7 +49,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     },
     {
@@ -60,15 +60,15 @@
       "height": 900,
       "shot": "after/courts-case-1440.png",
       "full": "after/courts-case-1440-full.png",
-      "shotHash": "9bc340386164f90c9134f9a27890778acf7f42fd7244268a742490eaaaa36c9f",
-      "fullHash": "285d9b454e6ca1b057207aba7e47f780cb13fcdbc49e5898f313be46028fca8e",
+      "shotHash": "9ece1fb719f1ea3a1c4ff3a7c29198c0a9c6c46652d4a89f7e02c946a78e20e6",
+      "fullHash": "4839d7277a0839830faafe600acf3e37256cb797eab925bc3ea172b0a398d8fe",
       "fullSize": {
         "w": 1440,
-        "h": 3610
+        "h": 3632
       },
       "facts": {
         "heading": "U.S. Supreme Court",
-        "height": 3450,
+        "height": 3472,
         "controls": 26,
         "cases": 4,
         "stages": 4,
@@ -87,7 +87,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     },
     {
@@ -98,8 +98,8 @@
       "height": 900,
       "shot": "after/justice-1440.png",
       "full": "after/justice-1440-full.png",
-      "shotHash": "06b20a3db1235e073820f4209574a7e0d7dd339f921da941b4160563807b80cd",
-      "fullHash": "d5eb736ea3a79e20cb4970a2389b37d090a1a72aa11e18c0a9f533e0f305e474",
+      "shotHash": "89b7df6e2fe7ecb4f073480d33332a2a17ce359abfa402c860ce315f23807c26",
+      "fullHash": "543e817fafc3c78547a2a72aa83d8f9d86a9f40e956480fb6ed58772d74b8f2d",
       "fullSize": {
         "w": 1440,
         "h": 2629
@@ -125,7 +125,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     },
     {
@@ -163,7 +163,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     },
     {
@@ -174,8 +174,8 @@
       "height": 1080,
       "shot": "after/courts-1920.png",
       "full": "after/courts-1920-full.png",
-      "shotHash": "abd0b17923b3f9716820028d1401ea15a2f384e65ee14908e5d0763bd3345a13",
-      "fullHash": "706dbc672f98a47f2c7838f286c3df1ab74a662e44070d5db3a2a3fa0887287f",
+      "shotHash": "4053f3d97837f922c97336a33f9fead271c79a107438655d4f5655f128a7fcba",
+      "fullHash": "5721624af39268e9eda0d38ae6a65f78c1fd52a9643444b0d34287863c92b5fe",
       "fullSize": {
         "w": 1920,
         "h": 3134
@@ -201,7 +201,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     },
     {
@@ -212,8 +212,8 @@
       "height": 1080,
       "shot": "after/courts-case-1920.png",
       "full": "after/courts-case-1920-full.png",
-      "shotHash": "abd0b17923b3f9716820028d1401ea15a2f384e65ee14908e5d0763bd3345a13",
-      "fullHash": "d8741edb24875136546d7abd4cf263a7b5d6993b4e835e057c730b60017bf9e6",
+      "shotHash": "4053f3d97837f922c97336a33f9fead271c79a107438655d4f5655f128a7fcba",
+      "fullHash": "82a1cfca014cc69e1ebbde992a6531d714337de89b8402cda64fcf4837164cef",
       "fullSize": {
         "w": 1920,
         "h": 3298
@@ -239,7 +239,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     },
     {
@@ -250,15 +250,15 @@
       "height": 1080,
       "shot": "after/justice-1920.png",
       "full": "after/justice-1920-full.png",
-      "shotHash": "71a318a71437f88be228ce5e39c81f00476db8c44c99ad3f75d0fc9fce0f6426",
-      "fullHash": "6cb3b060d86794711541c830989cee7298ac49a04d44c4282e51dc12158cbf97",
+      "shotHash": "2f489ae5a7ead3c5033088fd3b26c9e44f6078d2215a9dd463d94b6a9ec269f8",
+      "fullHash": "2a6365acf571101927d46e29434347f4059dfb690376bd9819aa25bcca740eda",
       "fullSize": {
         "w": 1920,
-        "h": 2491
+        "h": 2507
       },
       "facts": {
         "heading": "Ohio · justice system",
-        "height": 2331,
+        "height": 2347,
         "controls": 11,
         "cases": 0,
         "stages": 0,
@@ -277,7 +277,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     },
     {
@@ -315,7 +315,7 @@
         "lowContrastTotal": 0,
         "overflowX": 0
       },
-      "stateHash": "455c9f7721b5924bacd6e3e99d6cf28842626b26e17826418c4c56f042f50838",
+      "stateHash": "34ade2580799e53331193db23780641b5ae8b75c198c4dab5633e149de31d6eb",
       "pageErrors": []
     }
   ],
@@ -341,7 +341,7 @@
           "result": "S"
         },
         {
-          "label": "a pending case opens onto its provisions",
+          "label": "Federal courts are one click back from the state bench",
           "before": {
             "CTV": "S",
             "CTC": null,
@@ -349,68 +349,96 @@
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
+            "CTV": "F",
             "CTC": null,
             "JSUB": "st",
             "tab": "Courts",
             "msg": ""
           },
-          "result": "no case control"
+          "result": "F"
         },
         {
-          "label": "the docket funnel adds up to the open cases",
+          "label": "a pending case opens onto its provisions",
           "before": {
-            "CTV": "S",
+            "CTV": "F",
             "CTC": null,
             "JSUB": "st",
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": {
+            "ctc": 2,
+            "provisions": 1
+          }
+        },
+        {
+          "label": "the docket funnel adds up to the open cases",
+          "before": {
+            "CTV": "F",
+            "CTC": 2,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts",
             "msg": ""
           },
           "result": {
             "stages": [
+              1,
               0,
-              0,
-              0,
+              1,
               0
             ],
-            "total": 0,
-            "open": 0
+            "total": 2,
+            "open": 2
           }
         },
         {
-          "label": "a nomination is made through the game's own handler",
+          "label": "a vacancy is filled through the decision on the desk",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts",
             "msg": ""
           },
-          "result": "no nomination control"
+          "result": {
+            "before": {
+              "live": 1,
+              "seated": 8
+            },
+            "live": 0,
+            "done": 1,
+            "seated": 9
+          }
         },
         {
           "label": "Justice compares all fifty states",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "cmp",
             "tab": "Justice",
             "msg": ""
@@ -424,14 +452,14 @@
         {
           "label": "a justice bill is drafted from a policy lever",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "cmp",
             "tab": "Justice"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Draft",
             "msg": ""
@@ -444,14 +472,14 @@
         {
           "label": "the standing panel marks this state once per measure",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Draft"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Justice",
             "msg": ""
@@ -485,7 +513,7 @@
           "result": "S"
         },
         {
-          "label": "a pending case opens onto its provisions",
+          "label": "Federal courts are one click back from the state bench",
           "before": {
             "CTV": "S",
             "CTC": null,
@@ -493,68 +521,96 @@
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
+            "CTV": "F",
             "CTC": null,
             "JSUB": "st",
             "tab": "Courts",
             "msg": ""
           },
-          "result": "no case control"
+          "result": "F"
         },
         {
-          "label": "the docket funnel adds up to the open cases",
+          "label": "a pending case opens onto its provisions",
           "before": {
-            "CTV": "S",
+            "CTV": "F",
             "CTC": null,
             "JSUB": "st",
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
+            "JSUB": "st",
+            "tab": "Courts",
+            "msg": ""
+          },
+          "result": {
+            "ctc": 2,
+            "provisions": 1
+          }
+        },
+        {
+          "label": "the docket funnel adds up to the open cases",
+          "before": {
+            "CTV": "F",
+            "CTC": 2,
+            "JSUB": "st",
+            "tab": "Courts"
+          },
+          "after": {
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts",
             "msg": ""
           },
           "result": {
             "stages": [
+              1,
               0,
-              0,
-              0,
+              1,
               0
             ],
-            "total": 0,
-            "open": 0
+            "total": 2,
+            "open": 2
           }
         },
         {
-          "label": "a nomination is made through the game's own handler",
+          "label": "a vacancy is filled through the decision on the desk",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts",
             "msg": ""
           },
-          "result": "no nomination control"
+          "result": {
+            "before": {
+              "live": 1,
+              "seated": 8
+            },
+            "live": 0,
+            "done": 1,
+            "seated": 9
+          }
         },
         {
           "label": "Justice compares all fifty states",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Courts"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "cmp",
             "tab": "Justice",
             "msg": ""
@@ -568,14 +624,14 @@
         {
           "label": "a justice bill is drafted from a policy lever",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "cmp",
             "tab": "Justice"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Draft",
             "msg": ""
@@ -588,14 +644,14 @@
         {
           "label": "the standing panel marks this state once per measure",
           "before": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Draft"
           },
           "after": {
-            "CTV": "S",
-            "CTC": null,
+            "CTV": "F",
+            "CTC": 2,
             "JSUB": "st",
             "tab": "Justice",
             "msg": ""

@@ -82,8 +82,8 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
 - `after/` — the branch head, captured from the working tree.
 - `manifest.json` in each directory — the commit, branch, capture time, the state hash and the SHA-256 of every image.
 
-Both revisions were captured from the **same seeded state** (identical state hash), so a pair differs only by the
-revision. Reproduce with `node tools/qa/courts-justice/publish.js --label=after`, the same command with
+Both revisions were captured from the **same seeded state and setup**, so a pair differs only by the
+revision. The recorded state hashes differ (455c9f77… before, 34ade258… after) only because the after revision adds the conviction rate to each history row; the screens still show the same game, laws, cases and bench. Reproduce with `node tools/qa/courts-justice/publish.js --label=after`, the same command with
 `--label=before --root=.review/base --sha=76c15a6b`, then `--index`.
 
 ## Retired
