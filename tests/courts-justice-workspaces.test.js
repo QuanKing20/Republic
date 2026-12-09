@@ -1,157 +1,202 @@
-// The Round 3 Courts and Justice candidates: six structural directions per workspace, all reading the live model.
+// Round 3: the production Courts and Justice workspaces. These replace the prototype-only suite — the candidates were
+// integrated into src/govui.js and src/justui.js, so the contracts below are the live screens' own.
 //
-// These tests load the prototype files into the real game context (the same scripts the browser loads) and assert
-// that every candidate prints the model's own names and numbers, that the six differ in structure, that the
-// recovered defects stay fixed (no fabricated national averages, no `undefined` in place of a field), that player
-// text is escaped, and that drawing a screen neither mutates the game nor consumes the seeded RNG.
-const test = require("node:test"), assert = require("node:assert"), vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
+// The tests exist because both recovered PRs failed in hosted CI on exactly these contracts: #178 removed the
+// `[aria-label="Judicial report"] .subnav` locator the visual atlas clicks, and #179 broke the measure row and the
+// banner scope. Every number asserted here is read from the model in the same run, so a screen cannot pass by
+// printing a plausible constant.
+const test = require("node:test"), assert = require("node:assert");
 const { newGame } = require("./harness.js");
 
-const DIRS = ["A", "B", "C", "D", "E", "F"];
 const FIXTURE = `render=function(){};G.intro=0;G.plat=['edu','hlt'];G.inbox=[];
   for(let i=0;i<16;i++)tick(1);
   G.en=null;PRO=null;HLP=0;MNU=0;G.off=2;syncSeat();setExec('pres',G.me);
   G.ct.sc.F[1]=null;G.ct.vac=[{lv:'F',i:1,q:G.n.q-9}];ctBench();
   CTV='F';CTC=null;JSUB='st'`;
-const FILES = { Courts: "courts", Justice: "justice" };
-const GLOBAL = { Courts: "COURTPROTO", Justice: "JUSTPROTO" };
-const MARKER = { Courts: "data-cv-view", Justice: "data-jv-view" };
-
-function stage(seed = 21) {
-  const g = newGame("OH", "D", seed);
-  g.run(FIXTURE);
-  g.ctx.window = g.ctx;
-  for (const [screen, file] of Object.entries(FILES)) {
-    const src = fs.readFileSync(path.join(__dirname, "..", "tools", "qa", "art-director", "prototypes", file + ".js"), "utf8");
-    vm.runInContext(src, g.ctx, { filename: file + ".js" });
-    assert.equal(g.run(`typeof ${GLOBAL[screen]}`), "object", screen + " prototypes register a global");
-  }
-  return g;
-}
-const html = (g, screen, dir) => g.run(`${GLOBAL[screen]}.html(${JSON.stringify(dir)})`);
+const stage = (seed = 21) => { const g = newGame("OH", "D", seed); g.run(FIXTURE); return g; };
 const count = (h, re) => (h.match(re) || []).length;
-const model = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
+const js = (g, code) => JSON.parse(g.run(`JSON.stringify(${code})`));
 
-test("each workspace offers six directions that identify themselves", () => {
-  const g = stage();
-  for (const screen of ["Courts", "Justice"]) {
-    const P = g.run(GLOBAL[screen]);
-    assert.deepEqual(P.dirs, DIRS, screen + " declares six directions");
-    assert.equal(Object.keys(P.labels).length, 6, screen + " describes all six");
-    const views = new Set();
-    for (const dir of DIRS) {
-      const h = html(g, screen, dir);
-      assert.ok(h.length > 2000, screen + " " + dir + " renders a full screen");
-      assert.ok(h.includes(`${MARKER[screen]}="${dir}"`), screen + " " + dir + " marks itself");
-      assert.ok(!/undefined|NaN|\[object Object\]/.test(h.replace(/data-t="[^"]*"/g, "")), screen + " " + dir + " prints no missing field");
-      views.add(h);
-    }
-    assert.equal(views.size, 6, screen + " directions are six distinct documents");
+test("the Courts tab keeps the locator the visual atlas clicks", () => {
+  // tools/qa/gui/gameplay-art-preview.js:305 clicks this exact element; #178 timed out here for 30 s.
+  const g = stage(61), h = g.run("vCt()");
+  assert.match(h, /aria-label="Judicial report"/, "the report is still labelled for the atlas");
+  const nav = h.slice(h.indexOf('<div class="subnav">'), h.indexOf("</div>", h.indexOf('<div class="subnav">')));
+  assert.ok(nav.includes("<button"), "the jurisdiction switch is inside .subnav, not a second toolbar");
+  assert.match(nav, />Federal courts</);
+  assert.match(nav, /onclick="CTV='S'/, "the state courts are one click away");
+  assert.match(nav, /aria-pressed="/, "the active jurisdiction is announced");
+});
+
+test("the bench strip counts the court it describes", () => {
+  const g = stage(62), h = g.run("vCt()");
+  const model = js(g, `({seats:G.ct.sc.F.length,filled:G.ct.sc.F.filter(Boolean).length,
+    open:G.ct.cs.filter(c=>c.lv==='F'&&c.st!=='closed').length,pr:G.ct.pr.filter(p=>p.lv==='F').length})`);
+  const stats = h.slice(h.indexOf('<div class="court-strip-stats">'), h.indexOf("</section>", h.indexOf('<div class="court-strip-stats">')));
+  const value = label => (stats.match(new RegExp("<small>" + label + "</small><b>([^<]+)</b>")) || [])[1];
+  assert.equal(value("Seats"), model.filled + " / " + model.seats, "seats filled are the bench's own");
+  assert.equal(value("Docket"), String(model.open), "the docket count is the open cases");
+  assert.equal(value("Precedent"), String(model.pr), "the precedent count is the register's");
+  assert.match(h, /Nothing is pending\.|cases? pending\./, "the strip says the state in words");
+});
+
+test("the docket funnel counts every open case once, in its own stage", () => {
+  const g = stage(63);
+  g.run(`G.ct.cs.push(
+    {id:9001,lv:'F',st:'inj',provs:[],hist:[],refs:[],t:'A',nm:'A v. B',sub:'A',claim:'approp',q:G.n.q,due:G.n.q+1},
+    {id:9002,lv:'F',st:'trial',provs:[],hist:[],refs:[],t:'C',nm:'C v. D',sub:'C',claim:'approp',q:G.n.q,due:G.n.q+1},
+    {id:9003,lv:'F',st:'appeal',provs:[],hist:[],refs:[],t:'E',nm:'E v. F',sub:'E',claim:'approp',q:G.n.q,due:G.n.q+2},
+    {id:9004,lv:'F',st:'sc',provs:[],hist:[],refs:[],t:'G',nm:'G v. H',sub:'G',claim:'approp',q:G.n.q,due:G.n.q+3})`);
+  const model = js(g, `G.ct.cs.filter(c=>c.lv==='F'&&c.st!=='closed').map(c=>c.st)`);
+  const h = g.run("vCt()");
+  const stages = h.slice(h.indexOf('class="court-stages"'), h.indexOf("</div></div>", h.indexOf('class="court-stages"')));
+  const shown = [...stages.matchAll(/<span>([^<]+)<\/span><i><u style="width:[^"]*"><\/u><\/i><b>(\d+)<\/b>/g)].map(m => [+m[2], m[1]]);
+  assert.equal(shown.length, 4, "four stages are drawn");
+  assert.equal(shown.reduce((a, x) => a + x[0], 0), model.length, "the funnel sums to the open docket");
+  const byStage = { inj: "Injunction", trial: "Trial", appeal: "Appeal", sc: "Supreme Court" };
+  for (const [n, label] of shown) {
+    const want = model.filter(st => byStage[st] === label).length;
+    assert.equal(n, want, label + " holds exactly its own cases");
+  }
+  assert.ok(shown.every(([n]) => n > 0), "the fixture puts a case in every stage");
+});
+
+test("a case opens on its provisions, and a ruling shows the vote it was decided by", () => {
+  const g = stage(64);
+  const id = g.run(`ctOpen({src:'law',lv:'F',t:'Test Appropriations Act',P:[{t:'approp',d:1},{t:'sp',d:1}],refs:[],own:0}).id`);
+  const closedCase = () => js(g, "G.ct.cs.find(c=>c.id===" + id + ")");
+  const c0 = closedCase();
+  assert.equal(c0.provs.length, 2, "the measure's two provisions are at issue");
+  g.run(`CTC=${id}`);
+  const open = g.run("vCt()");
+  assert.ok(open.includes(g.run(`esc(${JSON.stringify(c0.provs[0].desc)})`)), "the provision is named, not summarised");
+  assert.match(open, /at issue|<span class="pill">at issue<\/span>|<span class="pill bad">struck/, "each provision carries its state");
+  // Advance the case to a ruling through the model's own procedure, then render the closed record.
+  g.run(`(function(){const c=G.ct.cs.find(x=>x.id===${id});ctAdv(c);if(c.st!=='closed')ctAdv(c);if(c.st!=='closed')ctClose(c,c.inv||[])})()`);
+  const c1 = closedCase();
+  assert.equal(c1.st, "closed", "the case is decided");
+  assert.ok(c1.hist.length >= 1, "the case recorded a ruling");
+  const vote = c1.hist[0].vt[0];
+  const h = g.run("vCt()");
+  assert.ok(h.includes(`${vote.y}–${vote.n}`), "the ruling prints the real vote " + vote.y + "–" + vote.n);
+  assert.match(h, /Preliminary injunction|Trial ruling|Appeals ruling|Supreme Court ruling/, "the ruling names its stage");
+  assert.match(h, /Closed: (measure upheld|measure struck down|partly struck down) by \d+–\d+/, "the record states the margin that decided it");
+});
+
+test("a vacancy offers every nominee, with the chamber's real outlook", () => {
+  const g = stage(65);
+  const nom = js(g, "G.ex.nom.filter(n=>n.jud&&n.l==='F'&&n.st==='pick').map(n=>({id:n.id,c:n.cands.length,p:n.proj.map(x=>[x.y,x.n])}))");
+  assert.ok(nom.length >= 1, "the fixture leaves a nomination to make");
+  const h = g.run("vCt()");
+  const named = js(g, `G.ex.nom.find(n=>n.jud&&n.l==='F'&&n.st==='pick').cands.map(m=>m.nm)`);
+  const live = js(g, "openI().filter(i=>i.k==='exec'&&i.sub==='nom').map(i=>i.nid)");
+  const card = () => count(h, /class="c court-nominations"/g) === 1;
+  if (live.includes(nom[0].id)) {
+    // The decision is on the desk: it carries the nominees, and the card must not print them a second time.
+    assert.match(h, /A vacancy on the U\.S\. Supreme Court/, "the vacancy is a decision on the desk");
+    for (const nm2 of named) assert.ok(h.includes(g.run(`esc(${JSON.stringify(nm2)})`)), nm2 + " is named in the decision");
+    assert.equal(card(), false, "the card stays out of the way while the decision is live");
+    // Consumed or expired elsewhere: the card is the way back in, so a vacancy is never a dead end.
+    g.run("G.inbox=G.inbox.filter(i=>i.nid!==" + nom[0].id + ")");
+    const back = g.run("vCt()");
+    assert.equal(count(back, /onclick="xNom\(\d+,\d\)"/g), nom.reduce((a, n) => a + n.c, 0), "one button per candidate in the card");
+    for (const [y, n] of nom[0].p) assert.ok(back.includes(`Outlook ${y}–${n}`), "the outlook is the projection, " + y + "–" + n);
+  } else {
+    // The decision is gone (the fixture's earlier vacancy expired): the card is the only way to nominate, so it must be there.
+    assert.equal(card(), true, "a nomination with no live decision still has a card");
+    for (const [y, n] of nom[0].p) assert.ok(h.includes(`Outlook ${y}–${n}`), "the outlook is the projection, " + y + "–" + n);
+  }
+  const before = js(g, "G.ct.sc.F.filter(Boolean).length");
+  g.run(`xNom(${nom[0].id},0)`);
+  assert.equal(js(g, "G.ex.nom.find(n=>n.id===" + nom[0].id + ").st"), "done", "nominating acts through the game's handler");
+  assert.ok(js(g, "G.ct.sc.F.filter(Boolean).length") >= before, "the bench is never left with fewer justices by nominating");
+});
+
+test("the Justice measure row reports six numbers, each with its own recorded trend", () => {
+  const g = stage(66), h = g.run("vJust()");
+  const vals = [...h.matchAll(/<div class="kp[^"]*"><small>[^<]+<\/small><b>([^<]+)<\/b>/g)].map(m => m[1]);
+  assert.equal(vals.length, 6, "six measures");
+  assert.ok(vals.every(v => /^\d+(\.\d+)?(%|% full)?$/.test(v)), "a status phrase is not a measure: " + vals.join(", "));
+  assert.match(h, /courts (backlogged|keeping up)/, "the condition is said in words, as the note");
+  // A sparkline is only drawn from recorded quarters: five series have history after sixteen quarters.
+  assert.ok(count(h, /class="kp-spark"/g) >= 4, "the trends are drawn");
+  const quarter = js(g, "G.S[G.home].jx.h.length");
+  assert.ok(quarter >= 5, "the fixture has the history to draw them");
+  for (const m of h.matchAll(/class="kp-spark" viewBox="0 0 86 20"[^>]*><polyline points="([^"]+)"/g)) {
+    const pts = m[1].trim().split(/\s+/);
+    assert.ok(pts.length >= 3, "a trend needs at least three points");
+    assert.ok(pts.every(p => /^\d+(\.\d+)?,\d+(\.\d+)?$/.test(p)), "points are coordinates: " + m[1].slice(0, 40));
   }
 });
 
-test("the Court directions read the docket, the bench and the record", () => {
-  const g = stage();
-  const open = model(g, "G.ct.cs.filter(c=>c.lv==='F'&&c.st!=='closed')");
-  const all = model(g, "G.ct.cs.filter(c=>c.lv==='F')");
-  const bench = model(g, "sitting('F').map(m=>m.nm)");
-  assert.ok(open.length > 0, "the fixture has a pending case");
-  const casebook = html(g, "Courts", "B");
-  assert.ok(casebook.includes(g.run(`esc(${JSON.stringify(open[0].nm)})`)), "the casebook carries the real caption");
-  assert.match(casebook, /Provisions at issue/);
-  const ledger = html(g, "Courts", "D");
-  for (const c of all) assert.ok(ledger.includes(`>${c.id}</td>`), "the ledger lists case " + c.id);
-  const strategy = html(g, "Courts", "C");
-  assert.equal(count(strategy, /class="cv-justice /g), bench.length, "one map point per sitting justice");
-  for (const nm of bench) assert.ok(strategy.includes(g.run(`esc(${JSON.stringify(nm)})`)), nm + " is named");
-  const atlas = html(g, "Courts", "F");
-  assert.equal(count(atlas, /class="cv-lode /g), model(g, "Object.keys(CLAIM).length"), "one lode per claim area");
-  const succession = html(g, "Courts", "E");
-  assert.equal(count(succession, /class="cv-seat /g), model(g, "benchOf('F').length"), "one seat per bench seat");
-  assert.ok(succession.includes(g.run("esc(CTN('F'))")), "the court's own name");
+test("the standing panel ranks the state against the other forty-nine, from their own numbers", () => {
+  const g = stage(67), h = g.run("vJust()");
+  const rows = js(g, `(function(){const ids=Object.keys(G.S).filter(id=>G.S[id]&&G.S[id].jx),me=G.home;
+    const f=[id=>G.S[id].jx.O.v,id=>jsum(G.S[id].jx.inm)/Math.max(1,G.S[id].pop*10),id=>G.S[id].jx.rr*100];
+    return f.map(g=>1+ids.filter(id=>g(id)<g(me)).length)})()`);
+  assert.equal(rows.length, 3, "three measures are ranked");
+  const stand = h.slice(h.indexOf("just-stand"));
+  assert.equal(count(stand, /class="stand-row"/g), 3, "one row per measure");
+  const ordinal = n => { const m = n % 100; return n + (m >= 11 && m <= 13 ? "th" : n % 10 === 1 ? "st" : n % 10 === 2 ? "nd" : n % 10 === 3 ? "rd" : "th"); };
+  for (const rank of rows) assert.ok(stand.includes(`${ordinal(rank)} lowest of 50`), "rank " + rank + " is stated as " + ordinal(rank));
+  assert.equal(count(stand, /class="me"><\/i>/g), 3, "the state's own marker appears once per row, nowhere else");
+  assert.ok(count(stand, /<i style="left:/g) > 140, "the tracks are the other states' real values");
+  assert.ok(!/National average|Nat\.?\s*avg/i.test(h), "no average the model does not have");
 });
 
-test("the Justice directions read the live justice model", () => {
-  const g = stage();
-  const J = model(g, "G.S[G.home].jx");
-  const operations = html(g, "Justice", "A");
-  assert.ok(operations.includes(String(Math.round(J.O.v))), "the violent-crime rate is the model's");
-  assert.ok(operations.includes(String(Math.round(J.bl * 12))), "the backlog in months is the model's");
-  const report = html(g, "Justice", "B");
-  for (const k of ["v", "p", "d"]) assert.ok(report.includes(String(Math.round(J.O[k]))), "offence rate " + k + " appears");
-  const analyst = html(g, "Justice", "C");
-  assert.ok(analyst.includes(g.run("Math.round(G.S[G.home].jx.cvA).toLocaleString('en-US')")), "convictions are the model's own flow");
-  assert.equal(count(analyst, /class="jv-funnel-name"/g), 5, "the funnel has five stages");
-  const ledger = html(g, "Justice", "D");
-  assert.ok(ledger.includes(g.run("f2(G.S[G.home].jx.b.p)")), "the police appropriation is the model's");
-  const brief = html(g, "Justice", "E");
-  assert.ok(brief.includes(g.run("esc(sn(G.home))")), "the state is named");
-  const lab = html(g, "Justice", "F");
-  assert.equal(count(lab, /class="jv-lever"/g), model(g, "jTpl(G.S[G.home]).length"), "every ready bill is a lever");
+test("the comparison view lists every state that has a justice system and marks the home row", () => {
+  const g = stage(68);
+  g.run("JSUB='cmp'");
+  const h = g.run("vJust()");
+  const ids = js(g, "Object.keys(G.S).filter(id=>G.S[id].jx)");
+  assert.equal(count(h, /<tr class="/g), ids.length, "one row per state with a justice system");
+  const homeRow = (h.match(/<tr class="me">[\s\S]*?<\/tr>/) || [])[0] || "";
+  assert.ok(homeRow.includes(g.run(`esc(sn(G.home))`)), "the home state is the marked row");
+  assert.equal(count(h, /<tr class="me">/g), 1, "exactly one row is the player's");
+  assert.match(h, /Ranked by violent crime|violent crime/i, "the ordering is stated");
+  g.run("JSUB='st'");
 });
 
-test("the recovered defects stay fixed: no invented national averages, no flat trend line", () => {
-  const raw = fs.readFileSync(path.join(__dirname, "..", "tools", "qa", "art-director", "prototypes", "justice.js"), "utf8");
-  // Comments may name the defect they fix; the code and the rendered text must not carry the invention.
-  const code = raw.split("\n").filter(line => !/^\s*(\/\/|\*)/.test(line)).join("\n");
-  assert.ok(!/Nat\.?\s*avg/i.test(code), "no invented national average label");
-  assert.ok(!/National average/i.test(code), "no invented national average label");
-  // Kilo's clearance sparkline drew one constant value for every point, which is a flat line pretending to be a trend.
-  assert.ok(!/60 - \(J\.clr\[c\][^)]*\)/.test(code), "no constant-value sparkline");
-  const g = stage();
-  for (const dir of DIRS) assert.ok(!/Nat\.?\s*avg|National average/i.test(html(g, "Justice", dir)), "Justice " + dir + " carries no invented average");
+test("drawing either workspace changes nothing and consumes no randomness", () => {
+  const g = stage(69);
+  const before = ["G.ct", "G.ex.nom", "G.S[G.home].jx", "G.al"].map(k => g.run(`JSON.stringify(${k})`));
+  const r = g.run("R");
+  g.run("vCt()");
+  g.run("JSUB='cmp'"); g.run("vJust()"); g.run("JSUB='st'"); g.run("vJust()");
+  ["G.ct", "G.ex.nom", "G.S[G.home].jx", "G.al"].forEach((k, i) => assert.equal(g.run(`JSON.stringify(${k})`), before[i], k + " is unchanged"));
+  assert.equal(g.run("R"), r, "the seeded RNG was not consumed by rendering");
 });
 
-test("player-visible text is escaped in every direction", () => {
-  const g = stage();
+test("names and captions coming from the player stay escaped on both screens", () => {
+  const g = stage(70);
   const hostile = '<img src=x onerror="alert(1)">';
-  g.run(`G.ct.cs[0].nm=${JSON.stringify(hostile)};G.ct.cs[0].sub=${JSON.stringify(hostile)}`);
-  try {
-    const escaped = g.run(`esc(${JSON.stringify(hostile)})`);
-    for (const dir of DIRS) {
-      const h = html(g, "Courts", dir);
-      assert.ok(!h.includes(hostile), "Courts " + dir + " does not inject the raw string");
-      if (h.includes("img src=x")) assert.ok(h.includes(escaped), "Courts " + dir + " shows the escaped caption");
-    }
-  } finally {
-    g.run(`G.ct.cs[0].nm="Restored";G.ct.cs[0].sub="Restored"`);
-  }
-  const jh = '<b onmouseover="alert(1)">capture</b>';
+  g.run(`G.ct.cs.push({id:9100,lv:'F',st:'inj',provs:[{i:0,t:'sp',desc:${JSON.stringify(hostile)},cl:'approp',m:.4}],inv:[],hist:[],refs:[],t:${JSON.stringify(hostile)},nm:${JSON.stringify(hostile)},sub:${JSON.stringify(hostile)},claim:'approp',q:G.n.q,due:G.n.q+1})`);
+  g.run("CTC=9100");
+  const h = g.run("vCt()");
+  assert.ok(!h.includes(hostile), "the raw tag never reaches the Courts page");
+  assert.ok(h.includes(g.run(`esc(${JSON.stringify(hostile)})`)), "and the escaped text is what is shown");
+  const jh = '<b onmouseover="alert(1)">x</b>';
   g.run(`G.S[G.home].jx.nm=${JSON.stringify(jh)}`);
-  for (const dir of DIRS) assert.ok(!html(g, "Justice", dir).includes("<b onmouseover"), "Justice " + dir + " does not inject text");
+  assert.ok(!g.run("vJust()").includes("<b onmouseover"), "no injected text on the Justice page");
 });
 
-test("drawing the screens changes nothing and consumes no randomness", () => {
-  const g = stage();
-  const beforeCt = g.run("JSON.stringify(G.ct)");
-  const beforeNom = g.run("JSON.stringify(G.ex.nom)");
-  const beforeJx = g.run("JSON.stringify(G.S[G.home].jx)");
-  const beforeR = g.run("R");
-  for (const screen of ["Courts", "Justice"]) for (const dir of DIRS) html(g, screen, dir);
-  assert.equal(g.run("JSON.stringify(G.ct)"), beforeCt, "the court is unchanged");
-  assert.equal(g.run("JSON.stringify(G.ex.nom)"), beforeNom, "nominations are unchanged");
-  assert.equal(g.run("JSON.stringify(G.S[G.home].jx)"), beforeJx, "the justice model is unchanged");
-  assert.equal(g.run("R"), beforeR, "the seeded RNG was not consumed");
+test("the small-label style cannot make a button unclickable", () => {
+  // `.sm` started as an SVG map-label class (white fill, no pointer events). Applied unscoped it also matched every
+  // <button class="s sm">, so the Justice, Energy and Almanac actions could not be clicked at all.
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "src", "style.css"), "utf8");
+  const rules = [...css.matchAll(/([^{}]+)\{([^}]*pointer-events:none[^}]*)\}/g)].map(m => m[1].trim());
+  for (const sel of rules) assert.ok(!/(^|,)\s*\.sm\s*($|,)/.test(sel), "the .sm rule is scoped to SVG: " + sel);
+  const g = stage(72);
+  const h = g.run("vJust()");
+  assert.match(h, /<button class="s sm" onclick="jDraft\(0\)"/, "the draft action still uses the small style");
 });
 
-test("every Court direction keeps the federal/state switch and the live docket controls", () => {
-  const g = stage();
-  for (const dir of DIRS) {
-    const h = html(g, "Courts", dir);
-    assert.match(h, /aria-label="Court system"/, "Courts " + dir + " keeps the jurisdiction switch");
-    assert.match(h, /onclick="CTV='S'/, "Courts " + dir + " can reach the state courts");
-    assert.match(h, /onclick="CTC=/, "Courts " + dir + " can open a case");
+test("every control on the two screens names a handler the game defines", () => {
+  const g = stage(71);
+  const names = new Set();
+  for (const call of ["vCt()", "vJust()", "JSUB='cmp';vJust();JSUB='st'"]) {
+    for (const m of g.run(call).matchAll(/onclick="\s*([A-Za-z_$][\w$]*)/g)) names.add(m[1]);
   }
-});
-
-test("every control names a handler the game actually defines", () => {
-  const g = stage();
-  for (const screen of ["Courts", "Justice"]) {
-    const names = new Set();
-    for (const dir of DIRS) {
-      for (const m of html(g, screen, dir).matchAll(/onclick="\s*([A-Za-z_$][\w$]*)/g)) names.add(m[1]);
-    }
-    assert.ok(names.size >= 2, screen + " offers real actions");
-    for (const nm of names) assert.notEqual(g.run(`typeof ${nm}`), "undefined", screen + " control " + nm + " is defined");
-  }
+  assert.ok(names.size >= 4, "the screens offer real actions: " + [...names].join(", "));
+  for (const nm of names) assert.notEqual(g.run(`typeof ${nm}`), "undefined", "control " + nm + " is defined");
 });

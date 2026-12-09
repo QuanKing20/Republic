@@ -62,3 +62,17 @@ costs) that could imply more than the model knows.
 
 Status: the presentation claims above are verified against the code. The external figures in the sources table are
 used only to justify the *shape* of each visualisation; no external number is printed on screen.
+
+## Round 3: production screens (2026-12-09)
+
+- **The atlas locator is an interaction contract.** `tools/qa/gui/gameplay-art-preview.js` clicks
+  `[aria-label="Judicial report"] .subnav` → "Federal courts". #178's redesign moved the switch and the gate timed out
+  after 30 s. The production screen keeps one `.subnav` with `aria-pressed`, and a test asserts the structure.
+- **A measure row holds measures.** Six numeric values with the condition as a note, per the Harvard visualization
+  guidance on consistent scales already cited above; a sparkline is drawn only from quarters the model recorded.
+- **No invented national average.** #179 printed "Nat. avg ~55%"; the standing panel ranks the state against the other
+  states' own model values instead, and a test recomputes the ranking independently.
+- **A vacancy is part of the institution.** Nine seats read as a 3×3 bench; the empty seat is a brass medallion with
+  "nomination pending", not a missing portrait.
+- **Procedure is the model's.** Docket stages (injunction, trial, appeal, Supreme Court) and the margin printed on a
+  closed case come from `ctAdv`/`ctClose`, not from a second description of the process.

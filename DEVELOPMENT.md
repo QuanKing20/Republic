@@ -1,5 +1,34 @@
 # Development log
 
+## Dec 9 Courts and Justice in the game (`freebuff/round3-courts-justice`, on `76c15a6b`)
+
+The twelve candidates are gone; the two workspaces are rebuilt in the game. `src/govui.js` (Courts) and
+`src/justui.js` (Justice) now carry the strongest ideas from round 3, with their styles in `src/ui4.css`. No save,
+`SAVE_VER`, artwork or Executive change; the branch is merged up to Freebuff 1's gallery revision without touching it.
+
+- **Both hosted failures reproduced, then closed.** #178 `f343f6c8` fails `visual-atlas` because the redesign moved the
+  jurisdiction switch out of `[aria-label="Judicial report"] .subnav`; #179 `db12cb5c` fails the measure-row and banner
+  tests. Both were reproduced in clean worktrees and are now asserted against the live screens.
+- **Courts**: a bench strip with a drawn courthouse elevation, the live decisions, a 3×3 bench (a vacancy is a brass
+  medallion), a docket funnel by stage, rulings that print the margin, a precedent register grouped by question, and a
+  "how a case moves" disclosure. The atlas locator, `CTV`, `CTC` and `xNom` are unchanged.
+- **Justice**: six measures with sparklines drawn only from recorded quarters, a briefing that leads with the change,
+  the two series charts, a standing panel ranking the state among the other forty-nine on crime, imprisonment and
+  re-offending, the institutions, the laws in force and all nine policy levers. `JSUB`, `jCmp` and `jDraft` are kept.
+- **A dead control, found by clicking it.** `.sm` was an SVG label style (`pointer-events:none`) that also matched
+  `<button class="s sm">`, so the Justice, Energy and Almanac actions could not be clicked at all. Scoped to `svg .sm`;
+  a test fails if it loses that scope.
+- **Also fixed**: duplicate nominee lists while a decision is live, a 4/4/1 bench grid, "41th", a closed case that did
+  not state its margin, and a crash on a case record without `inv`.
+- **Evidence**: `tests/courts-justice-workspaces.test.js` 12/12; full suite **1339/1339**; `gameplay-art-preview.js`
+  (the gate that failed on both PRs) passes; `tools/qa/courts-justice/preview.js` captures 1440 and 1920 from a fresh
+  page and a freshly seeded state per capture, with interactions on separate pages and accessibility per width, and
+  refuses to overwrite a version directory. Report and preview: `qa-report/courts-justice/v5/`.
+- **Retired**: `workspace-pack.js`, its verifier and the twelve prototype files (the packer deleted its own output,
+  captured one width and interleaved actions with screenshots). Historical packs stay on disk.
+- **Open**: the Justice masthead has no painted asset, so it is drawn in CSS; sub-1000 px layouts are unchanged; the
+  owner's visual verdict is still the deciding one.
+
 ## Dec 9 Round 3 Courts and Justice candidates (`freebuff/round3-courts-justice`, base `d5c9fdb`)
 
 Recovered and independently reviewed the two Round 2 implementations, corrected their confirmed defects, and built
