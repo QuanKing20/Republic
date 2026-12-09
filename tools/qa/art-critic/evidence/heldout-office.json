@@ -1,0 +1,747 @@
+{
+ "schema": "republic.art.critic.heldout/1",
+ "at": "2026-12-09T21:18:43.215Z",
+ "design": "Office screen of the real Republic build",
+ "heldout": "Not present in the 27-case calibration (Justice, Courts, Executive, Economy, Energy, Press); thresholds and gate semantics were frozen before this capture.",
+ "blind": "Written from the capture alone; no reviewer note for this screen was read first.",
+ "errors": [],
+ "cases": [
+  {
+   "id": "office-1440",
+   "screen": "Office",
+   "width": 1440,
+   "height": 900,
+   "image": "heldout-office-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 14,
+      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 15,
+      "title": "Teachers’ Union offers its endorsement",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": [
+       "Accept"
+      ]
+     },
+     {
+      "id": 18,
+      "title": "You lost the debate",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 13,
+      "title": "Letter from Boris Gallagher of Stonedale",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 16,
+      "title": "Omar Yamada asks you to back “Safe Streets Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 17,
+      "title": "Letter from Grace Underhill of Riverville",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     }
+    ],
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 6834,
+    "bodySize": 13,
+    "bodySource": "median of 13 visible text runs >= 40 chars",
+    "headingSize": 43.2,
+    "typeSizes": [
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     15,
+     16,
+     22,
+     43.2
+    ],
+    "contrast": {
+     "bodyMin": 7.717719639452351
+    },
+    "clipped": [],
+    "images": {
+     "visible": 0,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "genericScore": 0.21,
+    "components": 19,
+    "density": 1.8491704404666356,
+    "blocks": 14,
+    "longParas": 3,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.885,
+       "max": 0.962
+      },
+      {
+       "min": 1,
+       "max": 1.077
+      },
+      {
+       "min": 1.154,
+       "max": 1.231
+      },
+      {
+       "min": 1.692,
+       "max": 1.692
+      },
+      {
+       "min": 3.323,
+       "max": 3.323
+      }
+     ]
+    },
+    "controls": 37,
+    "obscuredControls": 0
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "0 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7.72,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 6834,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "every decision exposes all of its options",
+     "reason": "7 decision(s) expose every option with an explicit label.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible control can be brought to the front.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.32,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 9 resolved sizes; the heading is 3.32 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.21,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.85,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 19,
+     "threshold": ">= 3 component types",
+     "reason": "19 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  {
+   "id": "office-1920",
+   "screen": "Office",
+   "width": 1920,
+   "height": 1080,
+   "image": "heldout-office-1920.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "acceptance": {
+    "status": "eligible",
+    "reason": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "missing": [],
+    "invalid": [],
+    "notApplicable": [],
+    "confirmedDefects": []
+   },
+   "screening": {
+    "verdict": "clear",
+    "hard": "pass",
+    "artistic": "pass"
+   },
+   "evidence": {
+    "applicability": {
+     "actions": true,
+     "reach": true
+    },
+    "actions": [
+     {
+      "id": 12,
+      "title": "Cliff Ramirez asks you to back “Property Tax Relief Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 14,
+      "title": "The Chamber of Commerce’s position on “Housing Supply Reform Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 15,
+      "title": "Teachers’ Union offers its endorsement",
+      "options": 2,
+      "rendered": 2,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": [
+       "Accept"
+      ]
+     },
+     {
+      "id": 18,
+      "title": "You lost the debate",
+      "options": 1,
+      "rendered": 1,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 13,
+      "title": "Letter from Boris Gallagher of Stonedale",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 16,
+      "title": "Omar Yamada asks you to back “Safe Streets Act”",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     },
+     {
+      "id": 17,
+      "title": "Letter from Grace Underhill of Riverville",
+      "options": 3,
+      "rendered": 3,
+      "missingOptions": false,
+      "hidden": [],
+      "genericHiddenChoice": false,
+      "titleOnly": false,
+      "genericLabels": []
+     }
+    ],
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 6834,
+    "bodySize": 13,
+    "bodySource": "median of 17 visible text runs >= 40 chars",
+    "headingSize": 46.08,
+    "typeSizes": [
+     10.5,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     15,
+     16,
+     22,
+     46.1
+    ],
+    "contrast": {
+     "bodyMin": 7.3368432167871
+    },
+    "clipped": [],
+    "images": {
+     "visible": 0,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "genericScore": 0.21,
+    "components": 19,
+    "density": 1.4165840766435414,
+    "blocks": 14,
+    "longParas": 3,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.808,
+       "max": 0.885
+      },
+      {
+       "min": 0.923,
+       "max": 1
+      },
+      {
+       "min": 1.077,
+       "max": 1.154
+      },
+      {
+       "min": 1.231,
+       "max": 1.231
+      },
+      {
+       "min": 1.692,
+       "max": 1.692
+      },
+      {
+       "min": 3.546,
+       "max": 3.546
+      }
+     ]
+    },
+    "controls": 37,
+    "obscuredControls": 0
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "0 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 7.34,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 6834,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "every decision exposes all of its options",
+     "reason": "7 decision(s) expose every option with an explicit label.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible control can be brought to the front.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.54,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 10 resolved sizes; the heading is 3.54 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.21,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.42,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 19,
+     "threshold": ">= 3 component types",
+     "reason": "19 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  }
+ ]
+}

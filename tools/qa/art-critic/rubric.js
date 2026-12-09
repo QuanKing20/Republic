@@ -18,6 +18,12 @@ const THRESHOLDS = {
 };
 
 const num = v => typeof v === "number" && Number.isFinite(v);
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o || {}, k);
+const isCount = v => Number.isInteger(v) && v >= 0;
+// Explicit applicability. false means the workspace genuinely has no such surface; an absent value means the
+// capture did not say, which is missing evidence, not permission to pass.
+const applicabilityOf = (e, gate) => e && e.applicability && typeof e.applicability === "object" ? e.applicability[gate] : undefined;
+const validActionRow = a => !!a && typeof a === "object" && isCount(a.options) && isCount(a.rendered) && a.rendered <= a.options;
 
 // A type scale is a set of steps, not a list of every resolved pixel size. Micro-labels, captions and emphasis
 // often resolve to slightly different sizes that the eye reads as one step. Sizes are normalised by the measured
@@ -48,57 +54,88 @@ const verdict = (id, criterion, kind, status, value, threshold, reason, action, 
 function hardFindings(e) {
   const out = [];
   const vp = e.viewport || {};
-  if (num(vp.scrollWidth) && num(vp.innerWidth)) {
+  if (num(vp.scrollWidth) && vp.scrollWidth >= 0 && num(vp.innerWidth) && vp.innerWidth > 0) {
     const over = Math.max(0, vp.scrollWidth - vp.innerWidth);
     out.push(verdict("overflow", "layout", "hard", over <= THRESHOLDS.overflowPx ? "pass" : "fail", over,
       "<= " + THRESHOLDS.overflowPx + "px", over <= THRESHOLDS.overflowPx ? "no horizontal scroll" : over + "px of content runs past the viewport.",
       over <= THRESHOLDS.overflowPx ? null : "Constrain the wide child (min-width:0, max-width:100%) or wrap it; the page must not scroll sideways."));
+  } else if (has(vp, "scrollWidth") || has(vp, "innerWidth")) {
+    out.push(verdict("overflow", "layout", "hard", "invalid", null, "<= 1px", "Viewport measurement is invalid; acceptance is blocked.", "Re-capture the page with a positive viewport and a non-negative scroll width.", 0.2));
   } else out.push(verdict("overflow", "layout", "hard", "abstain", null, "<= 1px", "No viewport measurement.", null, 0.2));
 
-  if (Array.isArray(e.clipped)) {
-    const lost = e.clipped.filter(c => num(c.scrollHeight) && num(c.clientHeight) && c.scrollHeight > c.clientHeight + 2);
+  if (Array.isArray(e.clipped) && e.clipped.every(c => c && num(c.scrollHeight) && c.scrollHeight >= 0 && num(c.clientHeight) && c.clientHeight >= 0)) {
+    const lost = e.clipped.filter(c => c.scrollHeight > c.clientHeight + 2);
     out.push(verdict("clip", "layout", "hard", lost.length ? "fail" : "pass", lost.length, "0 clipped regions",
       lost.length ? lost.length + " region(s) hide content: " + lost.slice(0, 3).map(c => c.selector).join(", ") : "no content is clipped by a fixed box.",
       lost.length ? "Let the region grow (height:auto) or make its overflow scrollable; do not hide a panel under the fold." : null));
+  } else if (has(e, "clipped")) {
+    out.push(verdict("clip", "layout", "hard", "invalid", null, "0", "Box measurements are malformed; acceptance is blocked.", "Re-capture the clipped-region list with non-negative heights.", 0.2));
   } else out.push(verdict("clip", "layout", "hard", "abstain", null, "0", "No box measurement.", null, 0.2));
 
-  if (e.images && num(e.images.broken)) {
+  if (e.images && isCount(e.images.visible) && isCount(e.images.broken) && e.images.broken <= e.images.visible) {
     out.push(verdict("images", "identity", "hard", e.images.broken === 0 ? "pass" : "fail", e.images.broken, "0 broken images",
       e.images.broken === 0 ? e.images.visible + " visible images decode." : e.images.broken + " visible image(s) failed to decode.",
       e.images.broken ? "Restore the missing asset or remove the empty frame; a broken portrait breaks the institutional surface." : null));
+  } else if (has(e, "images")) {
+    out.push(verdict("images", "identity", "hard", "invalid", null, "0", "Image counts are malformed; acceptance is blocked.", "Re-count visible and broken images; broken cannot exceed visible.", 0.2));
   } else out.push(verdict("images", "identity", "hard", "abstain", null, "0", "No image measurement.", null, 0.2));
 
   const c = e.contrast && e.contrast.bodyMin;
-  if (num(c)) {
+  if (num(c) && c > 0) {
     out.push(verdict("contrast", "typography", "hard", c >= THRESHOLDS.bodyContrast ? "pass" : "fail", Math.round(c * 100) / 100, ">= 4.5:1",
       c >= THRESHOLDS.bodyContrast ? "Body text meets the contrast floor." : "Body text reaches " + c.toFixed(2) + ":1.",
       c >= THRESHOLDS.bodyContrast ? null : "Raise body ink or darken the surface until 4.5:1 is reached."));
+  } else if (c != null) {
+    out.push(verdict("contrast", "typography", "hard", "invalid", null, ">= 4.5:1", "Contrast measurement is invalid; acceptance is blocked.", "Re-measure resolved text and background colours; a ratio must be greater than zero.", 0.2));
   } else out.push(verdict("contrast", "typography", "hard", "abstain", null, ">= 4.5:1", "No resolved text colours.", null, 0.2));
 
-  if (num(e.textChars)) {
+  if (num(e.textChars) && e.textChars >= 0) {
     out.push(verdict("content", "relevance", "hard", e.textChars >= THRESHOLDS.minTextChars ? "pass" : "fail", e.textChars, ">= " + THRESHOLDS.minTextChars + " chars",
       e.textChars >= THRESHOLDS.minTextChars ? "The workspace carries readable content." : "Only " + e.textChars + " characters of content.",
       e.textChars >= THRESHOLDS.minTextChars ? null : "Render the workspace's actual record; an empty shell cannot be reviewed."));
+  } else if (has(e, "textChars")) {
+    out.push(verdict("content", "relevance", "hard", "invalid", null, ">= 200", "Text measurement is invalid; acceptance is blocked.", "Re-count rendered text; a character count cannot be negative.", 0.2));
   } else out.push(verdict("content", "relevance", "hard", "abstain", null, ">= 200", "No text measurement.", null, 0.2));
 
   // Functional truth of a decision surface. Candidate J rendered a three-option environmental rule as one generic
   // "Decide" button that called inboxAct(id, opts[0].id): it approved the rule as drafted and hid the two other
-  // choices and the body. That is a false pass a screenshot alone cannot catch. This gate runs on captured decision
-  // structure, and abstains when the capture supplies none.
-  if (Array.isArray(e.actions)) {
-    const bad = e.actions.filter(a => a && (a.titleOnly || a.missingOptions || a.genericHiddenChoice));
-    out.push(verdict("actions", "function", "hard", bad.length ? "fail" : "pass", bad.length, "every decision exposes all of its options",
-      bad.length ? bad.length + " decision(s) hide or collapse real choices: " + bad.slice(0, 3).map(a => a.title || a.id).join(", ") + "." : e.actions.length + " decision(s) expose every option with an explicit label.",
-      bad.length ? "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice." : null, 0.95));
-  } else out.push(verdict("actions", "function", "hard", "abstain", null, "all options visible", "No decision structure captured.", null, 0.2));
+  // choices and the body. That is a false pass a screenshot alone cannot catch. This gate is mandatory when the
+  // workspace has a decision surface; false means the workspace genuinely has none.
+  const actionsApplicable = applicabilityOf(e, "actions");
+  if (actionsApplicable === false) {
+    out.push(verdict("actions", "function", "hard", "not-applicable", null, "all options visible", "This workspace has no decision surface.", null, 0.95));
+  } else if (!has(e, "actions")) {
+    out.push(verdict("actions", "function", "hard", "abstain", null, "all options visible", "No decision structure captured; acceptance is blocked.", "Capture the decision rows, or declare the workspace has no decision surface.", 0.2));
+  } else if (!Array.isArray(e.actions)) {
+    out.push(verdict("actions", "function", "hard", "invalid", null, "all options visible", "Decision evidence is not a row list; acceptance is blocked.", "Re-capture the decision rows.", 0.2));
+  } else {
+    const malformed = e.actions.filter(a => !validActionRow(a));
+    if (malformed.length) {
+      out.push(verdict("actions", "function", "hard", "invalid", malformed.length, "all options visible",
+        malformed.length + " decision row(s) are malformed (need non-negative option and rendered counts).",
+        "Re-capture the decision rows; invalid evidence cannot approve a design.", 0.2));
+    } else {
+      const bad = e.actions.filter(a => a.titleOnly === true || a.missingOptions === true || a.genericHiddenChoice === true || a.rendered < a.options);
+      out.push(verdict("actions", "function", "hard", bad.length ? "fail" : "pass", bad.length, "every decision exposes all of its options",
+        bad.length ? bad.length + " decision(s) hide or collapse real choices: " + bad.slice(0, 3).map(a => a.title || a.id).join(", ") + "." : e.actions.length + " decision(s) expose every option with an explicit label.",
+        bad.length ? "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice." : null, 0.95));
+    }
+  }
 
-  // A control behind a fixed bar with no scroll is not reachable. The capture scrolls each control into view first,
-  // so ordinary below-the-fold content is not a failure.
-  if (num(e.obscuredControls)) {
+  // A control behind a fixed bar with no scroll is not reachable. Zero is a valid pass; a missing or invalid count
+  // blocks acceptance. The capture scrolls each control into view first, so ordinary below-the-fold content passes.
+  const reachApplicable = applicabilityOf(e, "reach");
+  if (reachApplicable === false) {
+    out.push(verdict("reach", "function", "hard", "not-applicable", null, "0 obscured controls", "This workspace has no controls.", null, 0.9));
+  } else if (!has(e, "obscuredControls")) {
+    out.push(verdict("reach", "function", "hard", "abstain", null, "0", "No control reachability captured; acceptance is blocked.", "Capture control reachability, or declare the workspace has no controls.", 0.2));
+  } else if (!isCount(e.obscuredControls) || (has(e, "controls") && (!isCount(e.controls) || e.controls < e.obscuredControls))) {
+    out.push(verdict("reach", "function", "hard", "invalid", null, "0", "Control reachability is invalid; acceptance is blocked.", "Re-count obscured controls; the value must be a non-negative integer no larger than the control count.", 0.2));
+  } else {
     out.push(verdict("reach", "function", "hard", e.obscuredControls === 0 ? "pass" : "fail", e.obscuredControls, "0 obscured controls",
       e.obscuredControls === 0 ? "Every visible control can be brought to the front." : e.obscuredControls + " control(s) stay hidden behind a fixed bar or overflow even after scrolling.",
       e.obscuredControls ? "Make the workspace scroll (or grow) and reserve space for the footer; no action may sit under a fixed bar." : null, 0.9));
-  } else out.push(verdict("reach", "function", "hard", "abstain", null, "0", "No control reachability captured.", null, 0.2));
+  }
   return out;
 }
 
@@ -191,33 +228,98 @@ function artisticFindings(e) {
   return out;
 }
 
-function evaluate(e) {
+function classify(e) {
   const hard = hardFindings(e), art = artisticFindings(e);
-  const hardFail = hard.filter(f => f.status === "fail");
-  const artFail = art.filter(f => f.status === "fail");
-  const artMeasured = art.filter(f => f.status !== "abstain");
-  const hardAbstain = hard.filter(f => f.status === "abstain");
-  // One missing channel (for example, a screen with no decisions) must not outrank measured artistic failures.
-  // Abstain only when most of the functional gates have no evidence.
-  const hardUnmeasured = hardAbstain.length >= Math.ceil(hard.length / 2);
-  let decision, why;
-  if (hardFail.length) { decision = "reject"; why = "Functional gate failed: " + hardFail.map(f => f.id).join(", ") + "."; }
-  else if (hardUnmeasured) { decision = "abstain"; why = "Not enough DOM evidence for the functional gates."; }
-  else if (artFail.length >= 2) { decision = "reject"; why = "Artistic screening: " + artFail.map(f => f.id).join(", ") + " failed."; }
-  else if (artFail.length === 1) { decision = "revise"; why = "One artistic criterion failed: " + artFail[0].id + "."; }
-  else if (artMeasured.length < 3) { decision = "abstain"; why = "Fewer than three artistic criteria were measurable."; }
-  else { decision = "accept"; why = "Functional gates pass and the artistic criteria are inside their limits."; }
-  const measured = artMeasured.length ? artMeasured.reduce((a, f) => a + (f.status === "pass" ? 1 : 0), 0) / artMeasured.length : null;
   return {
-    schema: "republic.art.critic/1",
+    hard, art,
+    hardFail: hard.filter(f => f.status === "fail"),
+    hardMissing: hard.filter(f => f.status === "abstain"),
+    hardInvalid: hard.filter(f => f.status === "invalid"),
+    hardNA: hard.filter(f => f.status === "not-applicable"),
+    artFail: art.filter(f => f.status === "fail"),
+    artMeasured: art.filter(f => f.status !== "abstain"),
+  };
+}
+
+// Screening is the early opinion. It can say fail/review/clear even when acceptance is blocked, so a confirmed
+// defect is never hidden behind an incomplete capture. It never approves a design.
+function screenFrom(c) {
+  const incomplete = c.hardMissing.length + c.hardInvalid.length > 0;
+  const confirmed = [...c.hardFail, ...c.artFail].map(f => f.id);
+  const verdict = c.hardFail.length || c.artFail.length >= 2 ? "fail"
+    : c.artFail.length === 1 || incomplete || c.artMeasured.length < 3 ? "review" : "clear";
+  return {
+    schema: "republic.art.critic.screening/1",
+    verdict,
+    hard: c.hardFail.length ? "fail" : incomplete ? "incomplete" : "pass",
+    artistic: c.artFail.length ? "fail" : c.artMeasured.length < 3 ? "unmeasured" : "pass",
+    confirmedDefects: confirmed,
+    missingRequired: c.hardMissing.map(f => f.id),
+    invalidEvidence: c.hardInvalid.map(f => f.id),
+    notApplicable: c.hardNA.map(f => f.id),
+    findings: [...c.hard, ...c.art],
+  };
+}
+function screen(e) { return screenFrom(classify(e)); }
+
+function evaluate(e) {
+  const c = classify(e);
+  const missing = c.hardMissing.map(f => f.id);
+  const invalid = c.hardInvalid.map(f => f.id);
+  const na = c.hardNA.map(f => f.id);
+  const confirmed = [...c.hardFail, ...c.artFail].map(f => f.id);
+  const notes = [];
+  if (missing.length) notes.push("missing mandatory evidence: " + missing.join(", "));
+  if (invalid.length) notes.push("invalid mandatory evidence: " + invalid.join(", "));
+  let decision, why;
+  if (c.hardFail.length) {
+    decision = "reject";
+    why = "Functional gate failed: " + c.hardFail.map(f => f.id).join(", ") + ".";
+    if (c.artFail.length) why += " Confirmed artistic defects: " + c.artFail.map(f => f.id).join(", ") + ".";
+    if (notes.length) why += " Acceptance is also blocked by " + notes.join("; ") + ".";
+  } else if (c.artFail.length >= 2) {
+    decision = "reject";
+    why = "Confirmed artistic defects: " + c.artFail.map(f => f.id).join(", ") + ".";
+    if (notes.length) why += " Acceptance is blocked by " + notes.join("; ") + ".";
+  } else if (c.artFail.length === 1) {
+    decision = "revise";
+    why = "One artistic criterion failed: " + c.artFail[0].id + ".";
+    if (notes.length) why += " Acceptance is blocked by " + notes.join("; ") + ".";
+  } else if (c.hardInvalid.length) {
+    decision = "abstain";
+    why = "Mandatory gate evidence is invalid: " + invalid.join(", ") + ".";
+  } else if (c.hardMissing.length) {
+    decision = "abstain";
+    why = "Missing mandatory functional evidence: " + missing.join(", ") + ". No confirmed defect was measured.";
+  } else if (c.artMeasured.length < 3) {
+    decision = "abstain";
+    why = "Fewer than three artistic criteria were measurable.";
+  } else {
+    decision = "accept";
+    why = "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.";
+  }
+  const functional = c.hardFail.length ? "fail" : c.hardInvalid.length ? "invalid" : c.hardMissing.length ? "unmeasured" : "pass";
+  const artistic = c.artFail.length ? "fail" : c.artMeasured.length < 3 ? "unmeasured" : "pass";
+  const measured = c.artMeasured.length ? c.artMeasured.reduce((a, f) => a + (f.status === "pass" ? 1 : 0), 0) / c.artMeasured.length : null;
+  const scr = screenFrom(c);
+  return {
+    schema: "republic.art.critic/2",
     decision,
-    functional: hardFail.length ? "fail" : hardUnmeasured ? "unmeasured" : "pass",
-    artistic: artFail.length ? "fail" : artMeasured.length < 3 ? "unmeasured" : "pass",
+    functional,
+    artistic,
     artisticScore: measured == null ? null : Math.round(measured * 1000) / 1000,
     why,
-    findings: [...hard, ...art],
+    acceptance: {
+      status: decision === "accept" ? "eligible" : decision === "reject" ? "rejected" : "blocked",
+      reason: why, missing, invalid, notApplicable: na, confirmedDefects: confirmed,
+    },
+    screening: { verdict: scr.verdict, hard: scr.hard, artistic: scr.artistic },
+    confirmedDefects: confirmed,
+    missingRequired: missing,
+    invalidEvidence: invalid,
+    findings: [...c.hard, ...c.art],
     evidence: { screen: e.screen || null, variant: e.variant || null, image: e.image || null },
   };
 }
 
-module.exports = { evaluate, hardFindings, artisticFindings, typeScale, THRESHOLDS, TYPE_STEP_RATIO };
+module.exports = { evaluate, screen, hardFindings, artisticFindings, typeScale, THRESHOLDS, TYPE_STEP_RATIO };

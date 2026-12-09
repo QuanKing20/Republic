@@ -180,6 +180,7 @@ async function collect(page) {
     const footerOverlaps = footer ? buttons.filter(b => b.rect.bottom > footer.top + 1 && b.rect.y < innerHeight).map(b => b.label) : [];
 
     return {
+      applicability: { actions: true, reach: true },
       viewport: { width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, innerWidth },
       view: { width: Math.round(mainRect.width), height: Math.round(mainRect.height), scrollHeight: view.scrollHeight, clientHeight: view.clientHeight },
       textChars: viewText.length,
@@ -194,7 +195,7 @@ async function collect(page) {
       surface: paperRect ? { share: Math.min(1, Math.round((paperRect.width * paperRect.height) / (mainRect.width * mainRect.height) * 1000) / 1000), lumGap: paperLum != null && shellLum != null ? Math.round(Math.abs(paperLum - shellLum) * 100) / 100 : null, framed, paper: paperBg, shell: shellBg } : null,
       columnGap: columnGap == null ? null : Math.round(columnGap * 1000) / 1000,
       columns: dh && ch ? { desk: Math.round(dh), cabinet: Math.round(ch) } : null,
-      seats: seatHeights.length, seatHeights, duplicateArt, buttons, footer, scrollable, footerOverlaps,
+      seats: seatHeights.length, seatHeights, duplicateArt, buttons, controls: buttons.length, footer, scrollable, footerOverlaps,
       inboxBefore: JSON.stringify(inbox.map(i => [i.id, i.opts.map(o => o.id)])),
     };
   });

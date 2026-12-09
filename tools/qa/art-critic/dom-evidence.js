@@ -139,7 +139,31 @@ async function measure(page) {
     const story = longParas > 0 || portraits > 0;
     const genericScore = gridScore * (story ? .35 : 1) * (kinds.size <= 3 ? 1 : .6);
 
+    // Decision truth: only rows whose options were rendered on this screen. A screen with no inbox action has no
+    // decision surface and is explicitly not applicable; a screen with buttons but no readable decision is missing.
+    const genericLabel = /^(decide|confirm|continue|ok|okay|submit|yes|approve|accept|go)$/i;
+    const inboxButtons = [...view.querySelectorAll("button")].filter(visible).map(b => {
+      const m = (b.getAttribute("onclick") || "").match(/inboxAct\(\s*(\d+)\s*,\s*'([^']+)'\s*\)/);
+      return { id: m ? Number(m[1]) : null, opt: m ? m[2] : null, label: text(b) };
+    });
+    const inboxIds = [...new Set(inboxButtons.map(b => b.id).filter(n => n != null))];
+    const decisions = typeof openI === "function" ? openI().filter(i => inboxIds.includes(i.id)) : null;
+    const actions = decisions && (inboxIds.length === 0 || decisions.length > 0) ? decisions.map(it => {
+      const buttons = inboxButtons.filter(b => b.id === it.id);
+      const rendered = [...new Set(buttons.map(b => b.opt).filter(Boolean))];
+      const missing = (it.opts || []).filter(o => !rendered.includes(o.id));
+      const genericButtons = buttons.filter(b => genericLabel.test((b.label || "").trim()));
+      return {
+        id: it.id, title: it.t, options: (it.opts || []).length, rendered: rendered.length,
+        missingOptions: missing.length > 0, hidden: missing.map(o => o.l),
+        genericHiddenChoice: genericButtons.length > 0 && (it.opts || []).length > 1 && missing.length > 0,
+        titleOnly: rendered.length === 0, genericLabels: genericButtons.map(b => b.label),
+      };
+    }) : null;
+
     return {
+      applicability: { actions: inboxIds.length > 0, reach: false },
+      actions: actions || undefined,
       viewport: { width: innerWidth, height: innerHeight, scrollWidth: document.documentElement.scrollWidth, innerWidth },
       textChars: text(view).length,
       bodySize, bodySource: body.length ? "median of " + body.length + " visible text runs >= 40 chars" : null,
@@ -152,6 +176,31 @@ async function measure(page) {
   });
   // Built in Node: the browser page cannot see this module's helpers.
   e.typeScale = typeScale(e.typeSizes, e.bodySize);
+
+  // Reachability. A scrollable workspace can bring any control clear; a non-scrollable one cannot. Zero is valid.
+  const reach = await page.evaluate(async () => {
+    const view = document.querySelector("main.view") || document.querySelector(".view");
+    const buttons = [...view.querySelectorAll("button")].filter(b => { const r = b.getBoundingClientRect(); return r.width > 1 && r.height > 1; });
+    if (!buttons.length) return { controls: 0, obscured: 0, scrollable: false };
+    // The scroll container is not always the view: the shell scrolls div.main while main.view stays its full height.
+    // If any ancestor scrolls, every control can be brought clear of a bottom bar.
+    let scroller = null;
+    for (let n = view; n && n !== document.documentElement; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) { scroller = n; break; }
+    }
+    const root = document.scrollingElement || document.documentElement;
+    if (!scroller && /(auto|scroll)/.test(getComputedStyle(root).overflowY) && root.scrollHeight > innerHeight + 2) scroller = root;
+    const scrollable = !!scroller;
+    const hit = document.elementFromPoint(Math.round(innerWidth / 2), innerHeight - 8);
+    const bar = hit && !hit.closest("main.view") && hit !== document.body && hit !== document.documentElement ? hit : null;
+    const rect = bar ? bar.getBoundingClientRect() : null;
+    const overlaps = rect ? buttons.filter(b => { const r = b.getBoundingClientRect(); return r.bottom > rect.top + 1 && r.top < innerHeight; }).length : 0;
+    return { controls: buttons.length, obscured: scrollable ? 0 : overlaps, scrollable };
+  });
+  e.controls = reach.controls;
+  e.obscuredControls = reach.obscured;
+  e.applicability.reach = reach.controls > 0;
   return e;
 }
 
@@ -191,4 +240,5 @@ async function run() {
   fs.writeFileSync(path.join(OUT, "evidence.json"), JSON.stringify(report, null, 1) + "\n");
   console.log(JSON.stringify({ cases: cases.length, errors: errors.length, out: path.relative(ROOT, OUT).split(path.sep).join("/") }));
 }
-run().catch(e => { console.error(e.stack || e.message); process.exitCode = 1; });
+module.exports = { measure, fresh, applyVariant, applyRepair, run };
+if (require.main === module) run().catch(e => { console.error(e.stack || e.message); process.exitCode = 1; });

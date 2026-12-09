@@ -1,6 +1,6 @@
 # Independent art-critic benchmark
 
-Generated 2026-12-09T19:16:41.483Z from 27 captured cases at 1440x900.
+Generated 2026-12-09T21:17:55.123Z from 27 captured cases at 1440x900.
 Hard gates are objective and blocking. Artistic criteria are advisory. AI opinions are never owner labels.
 
 ## Screening
@@ -17,7 +17,7 @@ Hard gates are objective and blocking. Artistic criteria are advisory. AI opinio
 | heldout | 5/5 | 2/2 | 5/5 |
 | extra | - | 2/2 | 0/0 |
 
-The abstention control (no DOM evidence) returned **abstain**: Not enough DOM evidence for the functional gates.
+The abstention control (no DOM evidence) returned **abstain**: Missing mandatory functional evidence: overflow, clip, images, contrast, content, actions, reach. No confirmed defect was measured.
 
 ## Failure locations and repairs
 
