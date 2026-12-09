@@ -67,7 +67,7 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  // outcomes: victimisation losses, perceived crime (lags the real thing), mood
  J.vc=J.O.v*15000/1e5+J.O.p*2500/1e5;const idx=.6*J.O.v/J.V0+.4*J.O.p/J.P0;J.pf+=.15*(idx-J.pf);J.sf=100/J.pf;
  s.mood=cl(s.mood-.5*(J.pf-1),-3,3);
- J.h=J.h||[];J.h.push([Math.round(J.O.v),Math.round(J.O.p),Math.round(J.O.d),Math.round(inm),+J.oc.toFixed(2),+J.rr.toFixed(2),+J.po.toFixed(2),+J.bl.toFixed(2),Math.round(J.cap)]);if(J.h.length>60)J.h.shift();
+ J.h=J.h||[];J.h.push([Math.round(J.O.v),Math.round(J.O.p),Math.round(J.O.d),Math.round(inm),+J.oc.toFixed(2),+J.rr.toFixed(2),+J.po.toFixed(2),+J.bl.toFixed(2),Math.round(J.cap),Math.round(J.cr*100)]);if(J.h.length>60)J.h.shift();
  // crime waves and falls become news for the home state only
  if(real&&s.id==G.home&&G.n.q%4==0&&J.h.length>=9){const a=J.h[J.h.length-9],d=(J.O.v-a[0])/a[0];if(Math.abs(d)>.12&&(!J.wv||G.n.q-J.wv>=12)){J.wv=G.n.q;const t=d>0?`Violent crime in ${sn(s.id)} is up ${Math.round(d*100)}% in two years`:`Violent crime in ${sn(s.id)} is down ${Math.round(-d*100)}% in two years`;news(t,jxWhy(s));alog("state",`${t}.`,{w:2,st:s.id})}}
  return J}

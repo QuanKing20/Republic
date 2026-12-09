@@ -46,11 +46,21 @@ so its header is a drawn colonnade in CSS rather than an empty panel.
   three columns at every desktop width.
 - **`41th lowest of 50`.** Ordinals are now computed with the 11–13 rule.
 - **A closed case did not say how it was decided.** The record now prints the margin (`by 5–4`) beside the outcome.
+- **The bench panel and a justice's own card disagreed about "centrist".** The panel cut at ±.15, the card label at ±.2,
+  so a justice printed "centrist" could be counted as a liberal or a conservative; the nomination card printed a mean
+  ("centrist") and, in the same sentence, said the bench "leans right". One band function now feeds the panel, the card
+  attribute and the prose; the card prints the split (for example "4 liberals, 0 centrists, 4 conservatives"), and a
+  tie says "evenly split".
+- **The Convictions measure had no trend.** The rate was not in `J.h`, so the sixth card reserved a sparkline slot and
+  left it blank. `J.cr` is now recorded at each quarter's closing value and the sparkline is drawn from that series;
+  older saves simply have no point until the next quarter, and the line needs three.
+- **The bench strip mixed "filled" with "confirmed" and printed "1 q".** The sentence now says "seats confirmed", and the
+  next ruling is a number with "quarter away" or "quarters away" under it.
 - **Malformed case records crashed the screen.** A case without `inv` threw inside `caseH`; the field is now optional.
 
 ## Evidence on the branch head
 
-- `node --test tests/courts-justice-workspaces.test.js` — **12/12**, covering the atlas locator, the bench strip's
+- `node --test tests/courts-justice-workspaces.test.js` — **14/14**, covering the atlas locator, the bench strip's
   counts against the model, the stage funnel's sum, opening a case and reading its ruling, the nomination paths, the six
   measures with their trends, the standing ranks against a recomputed ranking, the comparison table, purity (no `rnd()`,
   no state change), escaping, and every control's handler.

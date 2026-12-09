@@ -38,6 +38,47 @@ test("the bench strip counts the court it describes", () => {
   assert.equal(value("Docket"), String(model.open), "the docket count is the open cases");
   assert.equal(value("Precedent"), String(model.pr), "the precedent count is the register's");
   assert.match(h, /Nothing is pending\.|cases? pending\./, "the strip says the state in words");
+  assert.match(h, new RegExp(model.filled + " of " + model.seats + " seats confirmed"), "the sentence and the stat use the same word for a confirmed seat");
+  const next = js(g, "(function(){const o=G.ct.cs.filter(c=>c.lv==='F'&&c.st!=='closed').sort((a,b)=>a.due-b.due)[0];return o?Math.max(0,o.due-G.n.q):null})()");
+  const nr = h.slice(h.indexOf("<small>Next ruling</small>"));
+  assert.match(nr, new RegExp("<b>" + (next == null ? "—" : next) + "</b>"), "the next ruling is the soonest open case, in quarters");
+  assert.match(nr, new RegExp(next == null ? "scheduled" : next === 1 ? "quarter away" : "quarters away"), "the unit is written out under the number");
+});
+
+
+test("the bench panel counts each justice by the label on that justice's own card", () => {
+  // The old panel cut liberal/centrist at ±.15 while the cards (ph()) cut at ±.2, so a justice printed "centrist"
+  // could be counted as a liberal or a conservative. The nomination card compounded it: it printed a mean
+  // ("centrist") and the same sentence called the bench "leans right".
+  const bench = phs => {
+    const g = newGame("OH", "D", 73);
+    g.run(`render=function(){};G.intro=0;G.plat=['edu','hlt'];G.inbox=[];
+      for(let i=0;i<16;i++)tick(1);
+      G.en=null;PRO=null;HLP=0;MNU=0;G.off=2;syncSeat();setExec('pres',G.me);
+      G.ct.sc.F[1]=null;
+      (function(){const L=sitting('F'),P=${JSON.stringify(phs)};L.forEach((m,i)=>m.ph=P[i])})();
+      G.ct.vac=[{lv:'F',i:1,q:G.n.q-9}];ctBench();CTV='F';CTC=null;JSUB='st'`);
+    return g;
+  };
+  const bands = h => Object.fromEntries([...h.matchAll(/<div class="judicial-band (lib|mid|con)"><span>[^<]+<\/span><strong>(\d+)<\/strong>/g)].map(m => [m[1], +m[2]]));
+  const cards = h => [...h.matchAll(/data-philosophy="(lib|mid|con)"/g)].map(m => m[1]);
+  const tally = a => a.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {});
+
+  const tied = bench([-.5, -.5, -.5, -.5, .5, .5, .5, .5]), th = tied.run("vCt()");
+  assert.deepEqual(bands(th), { lib: 4, mid: 0, con: 4 }, "a 4-4 bench is four and four, with no invented centrist");
+  assert.deepEqual(tally(cards(th)), { lib: 4, con: 4 }, "every card carries the band its label belongs to");
+  assert.match(th, /Current bench balance: 4 liberals, 0 centrists, 4 conservatives\./, "the card prints the split that the panel shows");
+  assert.match(th, /the bench is evenly split/, "a tie says it is even");
+  assert.ok(!/the bench leans right/.test(th), "the same card cannot say 'centrist' and 'leans right'");
+
+  const gap = bench([-.5, -.5, -.5, -.17, .5, .5, .5, .5]), gh = gap.run("vCt()");
+  const centristCards = js(gap, "sitting('F').filter(m=>ph(m.ph)==='centrist').length");
+  assert.equal(centristCards, 1, "one justice is printed as centrist on the card");
+  assert.equal(bands(gh).mid, centristCards, "the panel counts that justice as a centrist, not a liberal");
+  assert.deepEqual(bands(gh), { lib: 3, mid: 1, con: 4 }, "the panel's three counts sum to the sitting bench");
+  assert.deepEqual(tally(cards(gh)), { lib: 3, mid: 1, con: 4 }, "cards and panel agree at the .15-.2 gap");
+  assert.match(gh, /Current bench balance: 3 liberals, 1 centrist, 4 conservatives\./);
+  assert.equal(bands(gh).lib + bands(gh).mid + bands(gh).con, gap.run("sitting('F').length"), "no justice is counted twice");
 });
 
 test("the docket funnel counts every open case once, in its own stage", () => {
@@ -127,6 +168,34 @@ test("the Justice measure row reports six numbers, each with its own recorded tr
     assert.ok(pts.length >= 3, "a trend needs at least three points");
     assert.ok(pts.every(p => /^\d+(\.\d+)?,\d+(\.\d+)?$/.test(p)), "points are coordinates: " + m[1].slice(0, 40));
   }
+});
+
+test("every Justice sparkline is its own recorded series, ending at the closing value", () => {
+  // The measure row used to draw five lines and leave the sixth blank. Each line must be that measure's own history:
+  // point count, x spacing, y scaling and the last point (the quarter's closing value), not merely "a line is present".
+  const g = stage(74), h = g.run("vJust()"), H = js(g, "G.S[G.home].jx.h");
+  const idx = { "Violent crime": [0, 1], "Property crime": [1, 1], "Prisons": [4, 100], "Re-offending": [5, 100], "Police": [6, 1], "Convictions": [9, 1] };
+  const blocks = [...h.matchAll(/<div class="kp[^"]*"><small>([^<]+)<\/small><b>[^<]+<\/b><span>[^<]*<\/span><svg class="kp-spark"[\s\S]*?<polyline points="([^"]+)"/g)];
+  assert.equal(blocks.length, 6, "all six measures carry a trend: " + blocks.map(b => b[1]).join(", "));
+  const w = 86, hh = 20;
+  for (const [, label, pts] of blocks) {
+    const [i, mult] = idx[label];
+    const V = H.map(r => r[i] == null ? null : r[i] * mult).filter(v => v != null);
+    assert.ok(V.length >= 3, label + " has at least three recorded quarters");
+    const mx = Math.max(...V), mn = Math.min(...V), rng = mx - mn || 1;
+    const want = V.map((v, k) => `${(k / (V.length - 1) * w).toFixed(1)},${(hh - 2 - ((v - mn) / rng) * (hh - 4)).toFixed(1)}`).join(" ");
+    assert.equal(pts.trim(), want, label + " is drawn from its own " + V.length + " recorded values");
+    const last = +pts.trim().split(/\s+/).pop().split(",")[1];
+    const closing = +(hh - 2 - ((V[V.length - 1] - mn) / rng) * (hh - 4)).toFixed(1);
+    assert.equal(last, closing, label + " ends at the quarter's closing value");
+  }
+  assert.equal(js(g, "G.S[G.home].jx.h.every(r=>r.length>=10)"), true, "new quarters record the conviction rate");
+  // An older save has nine-field rows: the screen must still draw the five series it can and not invent the sixth.
+  const old = stage(75);
+  old.run("G.S[G.home].jx.h=G.S[G.home].jx.h.map(r=>r.slice(0,9))");
+  const oh = old.run("vJust()");
+  assert.equal(count(oh, /class="kp-spark"/g), 5, "a legacy history draws only the series it recorded");
+  assert.match(oh, /<small>Convictions<\/small><b>\d+%<\/b>/, "the conviction measure is still stated");
 });
 
 test("the standing panel ranks the state against the other forty-nine, from their own numbers", () => {
