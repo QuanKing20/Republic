@@ -1,12 +1,12 @@
 {
   "label": "after",
   "revision": {
-    "sha": "0f814d91e82feb284fb00fec25a8c3e9f5564dc4",
+    "sha": "40554a904de294e17cfc59ab38284f62e3be96a5",
     "branch": "freebuff/round3-courts-justice",
     "dirty": false,
     "root": "."
   },
-  "captured": "2026-12-09T17:45:45.687Z",
+  "captured": "2026-12-09T18:15:13.461Z",
   "command": "node tools/qa/courts-justice/publish.js --label=after",
   "widths": [
     1440,
@@ -22,8 +22,8 @@
       "height": 900,
       "shot": "after/courts-1440.png",
       "full": "after/courts-1440-full.png",
-      "shotHash": "5b5635402760fcf5ea8d2c5dff45fad21b19785c0cfe4cbdac9d317062e369e4",
-      "fullHash": "3faec1b8db8762b0749ce1b4300ed670b395a03eb273916b24147075cb804527",
+      "shotHash": "66a2cdc3bfa384a202cea8c3061d1194a3e9981d9dd7d8272e2eacec66aeda54",
+      "fullHash": "d388b3c8aa4ed904aca778d3800f099dc133b2f9356c08ae0fcd4170f2aab79a",
       "fullSize": {
         "w": 1440,
         "h": 2582
@@ -98,8 +98,8 @@
       "height": 900,
       "shot": "after/courts-case-1440.png",
       "full": "after/courts-case-1440-full.png",
-      "shotHash": "5b5635402760fcf5ea8d2c5dff45fad21b19785c0cfe4cbdac9d317062e369e4",
-      "fullHash": "53ca5cf3c76331aef30e3d6de6e66812c8604ccad845a204f0c0a4033f7fada8",
+      "shotHash": "66a2cdc3bfa384a202cea8c3061d1194a3e9981d9dd7d8272e2eacec66aeda54",
+      "fullHash": "7ab4bbe33fbfdea45d275e44bc74f07aedb4dd866cb90d0145a5e4f0eaffda34",
       "fullSize": {
         "w": 1440,
         "h": 2747
@@ -212,8 +212,8 @@
       "height": 1080,
       "shot": "after/courts-1920.png",
       "full": "after/courts-1920-full.png",
-      "shotHash": "48192211737e1ba99d925808c17fbe8353951b357f00e0053117d8d063a699ac",
-      "fullHash": "a1302db6e5e765a3f713517afd8b3ad399023bab3156ec35d8da7edcedfb0873",
+      "shotHash": "73809716da10425228ed5a4e2bebbb1297ea98707df54c6b5fcd12252cc6faa7",
+      "fullHash": "55948ed3581c8538c96886344759f70f67dab4062dc80a6730f413d889207e7b",
       "fullSize": {
         "w": 1920,
         "h": 2480
@@ -288,8 +288,8 @@
       "height": 1080,
       "shot": "after/courts-case-1920.png",
       "full": "after/courts-case-1920-full.png",
-      "shotHash": "48192211737e1ba99d925808c17fbe8353951b357f00e0053117d8d063a699ac",
-      "fullHash": "2a63597184490b3bca5c8afb9b4167f18d7af86b17ef957a97f411482e02fd4f",
+      "shotHash": "73809716da10425228ed5a4e2bebbb1297ea98707df54c6b5fcd12252cc6faa7",
+      "fullHash": "f300399dad6a8ddea27d838930f84a8c2a348f0adc85fc7869c993f0ae8a821d",
       "fullSize": {
         "w": 1920,
         "h": 2644
