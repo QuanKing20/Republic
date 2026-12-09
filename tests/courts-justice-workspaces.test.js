@@ -117,11 +117,45 @@ test("a case opens on its provisions, and a ruling shows the vote it was decided
   const c1 = closedCase();
   assert.equal(c1.st, "closed", "the case is decided");
   assert.ok(c1.hist.length >= 1, "the case recorded a ruling");
-  const vote = c1.hist[0].vt[0];
+  const last = c1.hist[c1.hist.length - 1], vote = last.vt[0];
   const h = g.run("vCt()");
-  assert.ok(h.includes(`${vote.y}–${vote.n}`), "the ruling prints the real vote " + vote.y + "–" + vote.n);
   assert.match(h, /Preliminary injunction|Trial ruling|Appeals ruling|Supreme Court ruling/, "the ruling names its stage");
-  assert.match(h, /Closed: (measure upheld|measure struck down|partly struck down) by \d+–\d+/, "the record states the margin that decided it");
+  if (last.tier > 0) {
+    assert.ok(h.includes(`by ${vote.y}–${vote.n}`), "an appellate ruling prints the panel's real vote " + vote.y + "–" + vote.n);
+    assert.match(h, /Closed: (measure upheld|measure struck down|partly struck down) by \d+–\d+/, "the record states the margin that decided it");
+  } else {
+    // Reproduced: a single district judge's decision was published as "Closed: measure upheld by 0–1", which reads as a
+    // court that voted one against itself. A one-judge ruling is named; it is not a vote.
+    const judge = g.run(`esc(G.ct.cs.find(c=>c.id===${id}).judge.nm)`);
+    assert.ok(h.includes(`by ${judge}`), "the trial judge who decided it is named");
+    assert.ok(!h.includes(`by ${vote.y}–${vote.n}`), "one judge's decision is not printed as a 0–1 vote");
+    assert.ok(h.includes("Closed: measure upheld by " + judge), "the closed record names its author");
+  }
+  // A three-judge panel is a real vote, and the margin must be published with its members counted.
+  const id2 = g.run(`ctOpen({src:'law',lv:'F',t:'Second Test Act',P:[{t:'approp',d:1},{t:'sp',d:1}],refs:[],own:1}).id`);
+  g.run(`(function(){const c=G.ct.cs.find(x=>x.id===${id2});c.nodef=1;c.st='appeal';c.due=G.n.q;ctAdv(c)})()`);
+  const ap = js(g, `G.ct.cs.find(c=>c.id===${id2}).hist.filter(h=>h.tier===1)[0]`);
+  assert.ok(ap, "the case reached the appeals panel");
+  assert.equal(ap.vt[0].y + ap.vt[0].n, 3, "three judges heard the appeal");
+  g.run(`CTC=${id2}`);
+  const h2 = g.run("vCt()");
+  assert.ok(h2.includes(`${ap.vt[0].y}–${ap.vt[0].n}`), "the panel's vote is published: " + ap.vt[0].y + "–" + ap.vt[0].n);
+});
+
+test("two lawsuits over the same measure are distinguishable on the desk", () => {
+  // Three decision cards can be live at once; two over the same act printed identical titles and identical bodies, so the
+  // player could not tell them apart or tell which had already been answered.
+  const g = stage(76);
+  const ids = js(g, `[ctOpen({src:'law',lv:'F',t:'One Act',P:[{t:'approp',d:1}],refs:[],own:1}).id,
+    ctOpen({src:'law',lv:'F',t:'One Act',P:[{t:'approp',d:1}],refs:[],own:1}).id]`);
+  assert.equal(ids.length, 2, "two separate cases exist");
+  const items = js(g, `openI().filter(i=>i.sub==='ctarg'&&i.cid!=null).map(i=>({t:i.t,b:i.body,cid:i.cid}))`).filter(i => ids.includes(i.cid));
+  assert.equal(items.length, 2, "each case has its own decision on the desk");
+  assert.notEqual(items[0].t, items[1].t, "the two decisions do not share one title");
+  for (const it of items) {
+    assert.ok(it.t.includes(String(it.cid)), "the docket number identifies the case: " + it.t);
+    assert.match(it.b, /Filed Q\d/, "the body records when it was filed");
+  }
 });
 
 test("a vacancy offers every nominee, with the chamber's real outlook", () => {
@@ -174,7 +208,7 @@ test("every Justice sparkline is its own recorded series, ending at the closing 
   // The measure row used to draw five lines and leave the sixth blank. Each line must be that measure's own history:
   // point count, x spacing, y scaling and the last point (the quarter's closing value), not merely "a line is present".
   const g = stage(74), h = g.run("vJust()"), H = js(g, "G.S[G.home].jx.h");
-  const idx = { "Violent crime": [0, 1], "Property crime": [1, 1], "Prisons": [4, 100], "Re-offending": [5, 100], "Police": [6, 1], "Convictions": [9, 1] };
+  const idx = { "Violent crime": [0, 1], "Property crime": [1, 1], "Prisons": [4, 100], "Re-offending": [5, 100], "Police": [6, 1], "Convictions": [9, 100] };
   const blocks = [...h.matchAll(/<div class="kp[^"]*"><small>([^<]+)<\/small><b>[^<]+<\/b><span>[^<]*<\/span><svg class="kp-spark"[\s\S]*?<polyline points="([^"]+)"/g)];
   assert.equal(blocks.length, 6, "all six measures carry a trend: " + blocks.map(b => b[1]).join(", "));
   const w = 86, hh = 20;
@@ -196,6 +230,49 @@ test("every Justice sparkline is its own recorded series, ending at the closing 
   const oh = old.run("vJust()");
   assert.equal(count(oh, /class="kp-spark"/g), 5, "a legacy history draws only the series it recorded");
   assert.match(oh, /<small>Convictions<\/small><b>\d+%<\/b>/, "the conviction measure is still stated");
+});
+
+test("each Justice measure reports its own model series, and the trend ends at the value", () => {
+  // The row is six different quantities on six different scales. A copy-paste between neighbours would still look like a
+  // plausible row, so every value is compared with the model in the same run, and with the last recorded quarter.
+  const g = stage(73), h = g.run("vJust()");
+  const m = js(g, `(()=>{const J=G.S[G.home].jx,cf=J.cf!=null?J.cf:J.cr,q=J.h[J.h.length-1];
+    return {v:Math.round(J.O.v),p:Math.round(J.O.p),oc:Math.round(J.oc*100),rr:Math.round(J.rr*100),po:f1(J.po),cf:Math.round(cf*100),last:q}})()`);
+  const shown = {};
+  for (const x of h.matchAll(/<div class="kp[^"]*"><small>([^<]+)<\/small><b>([^<]+)<\/b>/g)) shown[x[1]] = x[2];
+  assert.deepEqual(Object.keys(shown).length, 6, "six measures are reported");
+  assert.equal(shown["Violent crime"], String(m.v), "violent crime is the live rate");
+  assert.equal(shown["Property crime"], String(m.p), "property crime is its own rate, not the violent one");
+  assert.equal(shown["Prisons"], m.oc + "% full", "the prison measure is occupancy, not population");
+  assert.equal(shown["Re-offending"], m.rr + "%", "re-offending is the recidivism rate");
+  assert.equal(shown["Police"], m.po, "police strength is officers per 1,000");
+  assert.equal(shown["Convictions"], m.cf + "%", "convictions are the share of filed cases convicted");
+  // The sparkline is drawn from history; its last point must be the number printed beside it.
+  assert.equal(m.last[0], m.v);
+  assert.equal(m.last[1], m.p);
+  assert.equal(Math.round(m.last[4] * 100), m.oc);
+  assert.equal(Math.round(m.last[5] * 100), m.rr);
+  assert.equal(Math.round(m.last[9] * 100), m.cf);
+  assert.equal(count(h, /class="kp-spark"/g), 6, "all six measures carry a recorded trend");
+});
+
+test("a backlogged court reports the share of cases filed it convicts, not the rate among cases it reaches", () => {
+  // Reproduced: cutting court funding by 90% left the screen saying "42% of cases filed end in conviction" while the model
+  // convicted about 4% of filed cases. The conditional rate (cr) falls only to its floor; the filed rate (cf) is what a
+  // victim or prosecutor experiences, and it is what the label promises.
+  const g = stage(74);
+  g.run(`(()=>{const s=G.S[G.home];enact(s,{p:[{t:"jus",k:"courts",d:-.9*s.jx.b0.c}],dl:0},"Court Cuts Act",G.n.q);for(let i=0;i<32;i++){tick(1);G.inbox=[]}})()`);
+  const m = js(g, `(()=>{const J=G.S[G.home].jx;return {cf:J.cf,cr:J.cr,bl:J.bl,why:jxWhy(G.S[G.home])}})()`);
+  assert.ok(m.bl > 1, "the fixture really creates a backlog: " + m.bl + " quarters of capacity");
+  assert.ok(m.cf < m.cr * 0.6, "fewer cases are convicted than the conditional rate implies (" + m.cf + " vs " + m.cr + ")");
+  const h = g.run("vJust()");
+  const shown = (h.match(/<small>Convictions<\/small><b>([^<]+)<\/b>/) || [])[1];
+  assert.equal(shown, Math.round(m.cf * 100) + "%", "the screen prints the filed-case share");
+  assert.notEqual(shown, Math.round(m.cr * 100) + "%", "it is no longer the conditional rate wearing the label");
+  assert.match(m.why, /fewer cases filed end in conviction/, "the explanation measures the same thing as the row");
+  // A duration the institution could actually have: the old text printed "1,267 months".
+  assert.ok(!/\d{3,} months/.test(m.why), "no impossible duration: " + m.why);
+  assert.match(m.why, /more than ten years|(\d+(\.\d+)?) years|(\d+(\.\d+)?) months/, "the backlog names a duration");
 });
 
 test("the standing panel ranks the state against the other forty-nine, from their own numbers", () => {

@@ -36,13 +36,14 @@ function jStandH(s,J){const ids=Object.keys(G.S).filter(id=>G.S[id]&&G.S[id].jx)
   ticks=ids.map(id=>`<i style="left:${((f(id)-mn)/rng*100).toFixed(1)}%"${id===mine?' class="me"':""}></i>`).join("");
   return `<figure class="stand-row"><figcaption><b>${esc(nm)}</b><span>${esc(String(fmt(mine)))}</span><small>${ord(rank)} lowest of ${ids.length} · ${esc(unit)}</small></figcaption><div class="stand-track" role="img" aria-label="${esc(nm+": "+fmt(mine)+", "+rank+" of "+ids.length+" states, lowest first")}">${ticks}</div></figure>`}).join("")}</div>`}
 function jMine(s,J){const H=(J.h||[]).slice(-60),qs=H.map((x,i)=>qlab(G.n.q-H.length+1+i)),inm=jsum(J.inm),
+ cf=J.cf!=null?J.cf:J.cr,
  kp=(label,value,note,bad,vals,col)=>`<div class="kp${bad?" bad":""}"><small>${esc(label)}</small><b>${esc(value)}</b><span>${esc(note)}</span>${jSpark(vals,col)}</div>`,
  kpRow=[kp("Violent crime",String(Math.round(J.O.v)),"per 100,000 residents",J.O.v>J.V0*1.1,H.map(x=>x[0]),"#e0796f"),
   kp("Property crime",String(Math.round(J.O.p)),"per 100,000",J.O.p>J.P0*1.1,H.map(x=>x[1]),"#e6b45c"),
   kp("Prisons",Math.round(J.oc*100)+"% full",`${Math.round(inm).toLocaleString("en-US")} of ${Math.round(J.cap).toLocaleString("en-US")} beds`,J.oc>1.15,H.map(x=>x[4]*100),"#7fc79b"),
   kp("Re-offending",Math.round(J.rr*100)+"%","released and re-arrested within 3 years",J.rr>.6,H.map(x=>x[5]*100),"#e0796f"),
   kp("Police",f1(J.po),"officers per 1,000 residents",false,H.map(x=>x[6]),"#8fb7d6"),
-  kp("Convictions",Math.round(J.cr*100)+"%","of cases filed end in conviction · courts "+(J.bl>.25?"backlogged":"keeping up"),J.bl>.25,H.map(x=>x[9]),"#c9a24e")].join(""),
+  kp("Convictions",Math.round(cf*100)+"%","of cases filed end in conviction · courts "+(J.bl>.25?"backlogged":"keeping up"),J.bl>.25,H.map(x=>x[9]!=null?x[9]*100:null),"#c9a24e")].join(""),
  act=jActive(s),T=jTpl(s);
  return`<div class="kpis justice-kpis">${kpRow}</div>
  <div class="just-brief"><small class="command-kicker">This quarter · ${esc(qlab(G.n.q))}</small><p>${esc(jxBrief(s))}</p><p class="m">${esc(jxWhy(s))}</p></div>
@@ -65,6 +66,6 @@ function jCmp(){const me=G.home,rows=Object.keys(G.S).filter(id=>G.S[id].jx).map
 // the institutions behind the numbers: the attorney general's department, the courts, corrections and policing, each with its condition
 function jInst(s,J){const a=G.ex&&G.ex.ag&&agOf("S","jus"),h=a&&headOf(a),row=(n,r,t)=>`<div class="n"><b>${esc(n)}</b> <small class="m">${esc(r)}</small><br><small class="m">${esc(t)}</small></div>`;
  return row(h?h.nm:"Vacant","Attorney General"+(a?` · department performance ${Math.round(a.perf)}`:""),"Runs the state justice department, prosecutes the largest cases and defends the state’s laws in court.")
-  +row("State courts",`${Math.round(J.cr*100)}% of cases reach a conviction · ${J.bl>.25?"backlogged":"keeping up"}`,J.bl>.25?"Cases pile up: delays free some offenders and push others to plead.":"Judges and prosecutors are keeping pace with arrests.")
+  +row("State courts",`${Math.round((J.cf!=null?J.cf:J.cr)*100)}% of cases filed end in conviction · ${J.bl>.25?"backlogged":"keeping up"}`,J.bl>.25?"Cases pile up: delays free some offenders and push others to plead.":"Judges and prosecutors are keeping pace with arrests.")
   +row("Department of Corrections",`${Math.round(J.oc*100)}% full · ${Math.round(jsum(J.inm)).toLocaleString("en-US")} inmates`,J.oc>1.15?"Crowding strains staff and programs and raises re-offending.":"Capacity is adequate for now.")
   +row("Police departments",`${f1(J.po)} officers per 1,000 residents`,"Local forces whose size sets the odds of an arrest.")}

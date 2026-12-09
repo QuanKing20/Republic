@@ -57,6 +57,10 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  for(const c of JCN){const cv=PR[c]/q*J.cr;cvA+=cv;const sh=cl(JK[c].pr*(1+.22*mf(c))*(1-X.div[c])*(c=="d"?1-.85*dec:1),0,.95),len=Math.max(.2,JK[c].len*X.sen[c]*(1+.15*mf(c))),a=cv*sh,out=J.inm[c]/len*(1+2.2*Math.max(0,J.oc-1.05));
   J.inm[c]=Math.max(0,J.inm[c]+q*(a-out));adm+=a;rel+=out;dvc+=cv*JK[c].pr*X.div[c]}
  J.prA=proc/q;J.cvA=cvA;J.capC=capC;
+ // The measure the Justice tab prints is the share of cases FILED that end in conviction, not the conditional rate among the
+ // cases a court could reach: when the docket backs up most cases are never heard, and the two numbers diverge by orders of
+ // magnitude. Both are kept: cr is the model's chance per case heard, cf is what a person filing or victimising experiences.
+ J.cf=cl(ar>0?cvA/ar:(J.cr||JCR),0,1);
  J.adm=adm;J.rel=rel;J.div=cl(dvc/Math.max(1,cvA*.25),0,1);J.len=lenW;
  const inm=jsum(J.inm);J.oc=inm/Math.max(1,J.cap);
  // court-ordered release when prisons stay far beyond capacity
@@ -67,21 +71,24 @@ function jxStep(s,n){const J=s.jx||jxInit(s),X=(s.px&&s.px.jx)||jxX({}),pp=jpp(s
  // outcomes: victimisation losses, perceived crime (lags the real thing), mood
  J.vc=J.O.v*15000/1e5+J.O.p*2500/1e5;const idx=.6*J.O.v/J.V0+.4*J.O.p/J.P0;J.pf+=.15*(idx-J.pf);J.sf=100/J.pf;
  s.mood=cl(s.mood-.5*(J.pf-1),-3,3);
- J.h=J.h||[];J.h.push([Math.round(J.O.v),Math.round(J.O.p),Math.round(J.O.d),Math.round(inm),+J.oc.toFixed(2),+J.rr.toFixed(2),+J.po.toFixed(2),+J.bl.toFixed(2),Math.round(J.cap),Math.round(J.cr*100)]);if(J.h.length>60)J.h.shift();
+ J.h=J.h||[];J.h.push([Math.round(J.O.v),Math.round(J.O.p),Math.round(J.O.d),Math.round(inm),+J.oc.toFixed(2),+J.rr.toFixed(2),+J.po.toFixed(2),+J.bl.toFixed(2),Math.round(J.cap),+J.cf.toFixed(3)]);if(J.h.length>60)J.h.shift();
  // crime waves and falls become news for the home state only
  if(real&&s.id==G.home&&G.n.q%4==0&&J.h.length>=9){const a=J.h[J.h.length-9],d=(J.O.v-a[0])/a[0];if(Math.abs(d)>.12&&(!J.wv||G.n.q-J.wv>=12)){J.wv=G.n.q;const t=d>0?`Violent crime in ${sn(s.id)} is up ${Math.round(d*100)}% in two years`:`Violent crime in ${sn(s.id)} is down ${Math.round(-d*100)}% in two years`;news(t,jxWhy(s));alog("state",`${t}.`,{w:2,st:s.id})}}
  return J}
+// A backlog is measured in quarters of the court's own capacity. The text gives a duration a person can picture and stops
+// before it prints something no institution could have (a 90% budget cut once read as "a backlog of 1,267 months").
+function jBackTxt(J){const m=(J.bl||0)*12;return m<1?"under a month":m<24?`${f1(m)} months`:m<120?`${f1(m/12)} years`:"more than ten years"}
 // the "why", always from the live numbers
-function jxWhy(s){const J=s.jx;if(!J)return"";const po=J.po/JPO,bits=[];
+function jxWhy(s){const J=s.jx;if(!J)return"";const po=J.po/JPO,bits=[],cf=J.cf!=null?J.cf:J.cr;
  bits.push(`${f1(J.po)} officers per 1,000 residents (${po>=1?"+":""}${Math.round((po-1)*100)}% vs. the start) clear ${Math.round(J.clr.v*100)}% of violent offenses`);
  bits.push(`${Math.round(J.rr*100)}% of released prisoners are re-arrested within three years (rehabilitation funding per inmate ${f2((J.b.r/J.b0.r)/Math.max(.5,jsum(J.inm)/J.inm0*jpp(s)/J.pp0))}× the starting level${J.oc>1.05?`, prisons ${Math.round(J.oc*100)}% full`:""})`);
- bits.push(J.bl>.15?`courts carry a backlog of ${f1(J.bl*12)} months, so ${Math.round((1-J.cr/JCR)*100)}% fewer cases end in conviction`:`courts keep up with arrests`);
+ bits.push(J.bl>.15?`courts carry a backlog of ${jBackTxt(J)}, so ${Math.round((1-cf/JCR)*100)}% fewer cases filed end in conviction`:`courts keep up with arrests`);
  bits.push(`poverty ${f1(s.pov)}% and unemployment ${f1(s.u)}% set the pressure on offending`);return bits.join("; ")+"."}
 function jxBrief(s){const J=s.jx;if(!J)return"No data yet.";const h=J.h||[],a=h.length>=9?h[h.length-9]:h[0]||[J.O.v,J.O.p,J.O.d,jsum(J.inm),J.oc],V=J.O.v,dv=a[0]?(V-a[0])/a[0]:0;
  // The measure row above already states today's levels. The briefing's job is the reading the row cannot give:
  // the direction over two years, how safe people feel, and what crowding and delay do next.
  const dir=Math.abs(dv)>.02?(dv>0?`Violent crime has risen ${Math.round(Math.abs(dv)*100)}% in two years.`:`Violent crime has fallen ${Math.round(Math.abs(dv)*100)}% in two years.`):"Violent crime is about where it was two years ago.";
- return`${dir} ${J.pf>1.12?"Residents feel less safe than they did.":J.pf<.92?"Residents feel safer than they did.":"Residents feel about as safe as they did."} ${J.oc>1.25?"The prisons are dangerously crowded, which strains staff and programs and pushes re-offending up.":J.oc>1.05?"The prisons are over capacity: crowded wings and stretched programs make re-offending likelier.":"Prison capacity is adequate for now."} ${J.bl>.25?"Cases wait months for a hearing, so fewer of them end in conviction and more are dropped.":"The courts are keeping pace with arrests."}`}
+ return`${dir} ${J.pf>1.12?"Residents feel less safe than they did.":J.pf<.92?"Residents feel safer than they did.":"Residents feel about as safe as they did."} ${J.oc>1.25?"The prisons are dangerously crowded, which strains staff and programs and pushes re-offending up.":J.oc>1.05?"The prisons are over capacity: crowded wings and stretched programs make re-offending likelier.":"Prison capacity is adequate for now."} ${J.bl>.25?`Cases wait ${J.bl*12>24?"more than two years":"months"} for a hearing, so fewer of them end in conviction and more are dropped.`:"The courts are keeping pace with arrests."}`}
 // ---------------------------------------------------------------------------------------------------- provisions
 const jusN={police:"policing",courts:"the courts, prosecutors and public defenders",rehab:"rehabilitation, treatment and re-entry programs",prev:"violence prevention and youth programs"},JCAT={v:"violent crime",p:"property crime",d:"drug offenses"};
 const jusCat=c=>/\b(violent|assault|murder|homicide|robbery|rape|armed)\b/.test(c)?"v":/\b(property|theft|burglary|larceny|fraud|shoplift\w*|vandal\w*)\b/.test(c)?"p":/\b(drug|narcotic\w*|marijuana|cannabis|possession|opioid\w*)\b/.test(c)?"d":null;
