@@ -102,7 +102,10 @@ function hardFindings(e) {
   // choices and the body. That is a false pass a screenshot alone cannot catch. This gate is mandatory when the
   // workspace has a decision surface; false means the workspace genuinely has none.
   const actionsApplicable = applicabilityOf(e, "actions");
-  if (actionsApplicable === false) {
+  const positiveActions = has(e, "actions") && (!Array.isArray(e.actions) || e.actions.length > 0);
+  if (actionsApplicable === false && positiveActions) {
+    out.push(verdict("actions", "function", "hard", "invalid", null, "all options visible", "Decision evidence contradicts the explicit not-applicable declaration; acceptance is blocked.", "Re-capture the workspace, or remove the decision rows if it truly has no decision surface.", 0.2));
+  } else if (actionsApplicable === false) {
     out.push(verdict("actions", "function", "hard", "not-applicable", null, "all options visible", "This workspace has no decision surface.", null, 0.95));
   } else if (!has(e, "actions")) {
     out.push(verdict("actions", "function", "hard", "abstain", null, "all options visible", "No decision structure captured; acceptance is blocked.", "Capture the decision rows, or declare the workspace has no decision surface.", 0.2));
@@ -115,17 +118,28 @@ function hardFindings(e) {
         malformed.length + " decision row(s) are malformed (need non-negative option and rendered counts).",
         "Re-capture the decision rows; invalid evidence cannot approve a design.", 0.2));
     } else {
-      const bad = e.actions.filter(a => a.titleOnly === true || a.missingOptions === true || a.genericHiddenChoice === true || a.rendered < a.options);
-      out.push(verdict("actions", "function", "hard", bad.length ? "fail" : "pass", bad.length, "every decision exposes all of its options",
-        bad.length ? bad.length + " decision(s) hide or collapse real choices: " + bad.slice(0, 3).map(a => a.title || a.id).join(", ") + "." : e.actions.length + " decision(s) expose every option with an explicit label.",
-        bad.length ? "Render every option with its own action label; do not map a generic button to the first option. Keep the body that explains the choice." : null, 0.95));
+      const missingRows = Array.isArray(e.missingActionRows) ? e.missingActionRows : [];
+      const staleRows = Array.isArray(e.staleActionRows) ? e.staleActionRows : [];
+      const bad = e.actions.filter(a => a.titleOnly === true || a.missingOptions === true || a.staleOptions === true ||
+        a.labelMismatch === true || a.bodyHidden === true || a.whyHidden === true || a.genericHiddenChoice === true || a.rendered < a.options);
+      const fail = missingRows.length || staleRows.length || bad.length;
+      const detail = missingRows.length ? missingRows.length + " expected decision row(s) never rendered: " + missingRows.slice(0, 3).map(a => a.title || a.id).join(", ") + "."
+        : staleRows.length ? staleRows.length + " rendered decision row(s) do not belong to this workspace's model: " + staleRows.slice(0, 3).map(a => a.id).join(", ") + "."
+        : bad.length ? bad.length + " decision(s) hide, rename or collapse real choices: " + bad.slice(0, 3).map(a => a.title || a.id).join(", ") + "."
+        : e.actions.length + " decision(s) expose every option with its exact label, body and context.";
+      out.push(verdict("actions", "function", "hard", fail ? "fail" : "pass", fail ? (missingRows.length + staleRows.length + bad.length) : e.actions.length, "every expected decision and option visible", detail,
+        fail ? "Render every expected decision and every option with its model label and body; remove stale rows. Do not infer the expected rows from the buttons." : null, 0.95));
     }
   }
 
   // A control behind a fixed bar with no scroll is not reachable. Zero is a valid pass; a missing or invalid count
   // blocks acceptance. The capture scrolls each control into view first, so ordinary below-the-fold content passes.
   const reachApplicable = applicabilityOf(e, "reach");
-  if (reachApplicable === false) {
+  const positiveReach = (has(e, "controls") && (!isCount(e.controls) || e.controls > 0)) ||
+    (has(e, "obscuredControls") && (!isCount(e.obscuredControls) || e.obscuredControls > 0));
+  if (reachApplicable === false && positiveReach) {
+    out.push(verdict("reach", "function", "hard", "invalid", null, "0 obscured controls", "Control evidence contradicts the explicit not-applicable declaration; acceptance is blocked.", "Re-capture the workspace, or remove the control counts if it truly has no controls.", 0.2));
+  } else if (reachApplicable === false) {
     out.push(verdict("reach", "function", "hard", "not-applicable", null, "0 obscured controls", "This workspace has no controls.", null, 0.9));
   } else if (!has(e, "obscuredControls")) {
     out.push(verdict("reach", "function", "hard", "abstain", null, "0", "No control reachability captured; acceptance is blocked.", "Capture control reachability, or declare the workspace has no controls.", 0.2));
@@ -133,8 +147,8 @@ function hardFindings(e) {
     out.push(verdict("reach", "function", "hard", "invalid", null, "0", "Control reachability is invalid; acceptance is blocked.", "Re-count obscured controls; the value must be a non-negative integer no larger than the control count.", 0.2));
   } else {
     out.push(verdict("reach", "function", "hard", e.obscuredControls === 0 ? "pass" : "fail", e.obscuredControls, "0 obscured controls",
-      e.obscuredControls === 0 ? "Every visible control can be brought to the front." : e.obscuredControls + " control(s) stay hidden behind a fixed bar or overflow even after scrolling.",
-      e.obscuredControls ? "Make the workspace scroll (or grow) and reserve space for the footer; no action may sit under a fixed bar." : null, 0.9));
+      e.obscuredControls === 0 ? "Every visible button, link and role button can be hit at its centre." : e.obscuredControls + " control(s) stay covered even at maximum scroll.",
+      e.obscuredControls ? "Make the workspace scroll (or grow), reserve space for the footer, and keep every control clear at maximum scroll; no action may sit under a fixed bar." : null, 0.9));
   }
   return out;
 }
