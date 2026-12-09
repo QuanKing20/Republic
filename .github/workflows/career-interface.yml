@@ -7,6 +7,8 @@ on:
       - 'tools/qa/gui/gameplay-art-preview.js'
       - 'tools/qa/visual-audit.js'
       - 'tools/qa/visual/**'
+      - 'tools/qa/eval/**'
+      - 'tests/qa-eval-mutation.browser.js'
       - 'src/**'
       - '.github/workflows/career-interface.yml'
 permissions:
@@ -39,7 +41,8 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: 22}
-      - run: npm install --no-save --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - run: npm install --no-save --no-audit --no-fund playwright@1.65.2 && npx playwright install --with-deps chromium
+      - run: node --test tests/qa-eval-mutation.browser.js
       - run: node tools/qa/visual-audit.js --calibrate --out=qa-report/gameplay-art/calibration
       - run: node tools/qa/gui/gameplay-art-preview.js
         env:

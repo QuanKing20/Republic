@@ -2,7 +2,7 @@
 
 Scope: issue #169 and PRs #171, #172, #173 (design-intelligence profile). This note covers how the detectors and any AI design judge are *measured*, what was measured, and
 what is still unknown. It does not change gameplay, artwork or any acceptance gate. Instruments live in `tools/qa/eval/`; tests in `tests/qa-eval.test.js` and
-`tests/qa-eval-mutation.test.js`. All numbers below were produced by those instruments on this branch; the raw summaries are in `qa-review/design-intelligence-eval/bench/`.
+`tests/qa-eval-mutation.browser.js`. All numbers below were produced by those instruments on this branch; the raw summaries are in `qa-review/design-intelligence-eval/bench/`.
 
 **Headline.** The #171 detector is accurate on blatant, independently injected defects (98.9 % recall on visible defects in real, unseen game screens, 0 false findings on 488
 legitimate variations except one distance-sensitivity case). It does not see everything (text.tiny 0 %, two component types missed, a scroll-state false positive) and its
@@ -214,7 +214,7 @@ passes should still only triage; the deterministic detectors and a human own acc
 ## 8. Reproduction
 
 ```bash
-node --test tests/qa-eval.test.js tests/qa-eval-mutation.test.js     # 75 + 29 tests (one todo)
+node --test tests/qa-eval.test.js tests/qa-eval-mutation.browser.js     # 75 + 29 tests (one todo)
 node tools/qa/eval/run.js selftest                                   # evaluator vs 12 flawed judges
 node tools/qa/eval/selfmutate.js                                     # 27 mutants of the evaluator; all must be killed
 node tools/qa/eval/run.js heldout --out=OUT --ledger=LEDGER --salt=NEW
