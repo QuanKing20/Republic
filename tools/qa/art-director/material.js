@@ -20,7 +20,9 @@ const ROOT = path.join(__dirname, "..", "..", "..");
 const OUT = path.resolve(ROOT, "QA/screenshots/art-material-dec9");
 const WIDTHS = [1440, 1920], SIZES = { 1440: 900, 1920: 1080 }, QUARTERS = 6;
 const sha = b => crypto.createHash("sha256").update(b).digest("hex");
-const blob = f => { const b = fs.readFileSync(f); return crypto.createHash("sha1").update("blob " + b.length + "\0").update(b).digest("hex"); };
+// Hash text with LF endings, as the committed blob is checked out on Linux, so the recorded source is
+// the same on every platform (a CRLF worktree must not produce a different provenance hash).
+const blob = f => { const b = Buffer.from(fs.readFileSync(f).toString("utf8").replace(/\r\n/g, "\n")); return crypto.createHash("sha1").update("blob " + b.length + "\0").update(b).digest("hex"); };
 const rel = p => path.relative(ROOT, p).split(path.sep).join("/");
 const stage = m => process.stderr.write("[material " + new Date().toISOString().slice(11, 19) + "] " + m + "\n");
 

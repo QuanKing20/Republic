@@ -87,7 +87,8 @@ test("published evidence has no rejects, matches its source blobs and its image 
   assert.equal(ev.baseline, "K");
   assert.equal(ev.candidate, "L");
   assert.deepEqual(ev.rejects, [], "the runner recorded no failed contract");
-  const blob = f => { const b = fs.readFileSync(f); return crypto.createHash("sha1").update("blob " + b.length + "\0").update(b).digest("hex"); };
+  // Provenance hashes text with LF endings, as the committed blob is checked out on Linux.
+  const blob = f => { const b = Buffer.from(fs.readFileSync(f).toString("utf8").replace(/\r\n/g, "\n")); return crypto.createHash("sha1").update("blob " + b.length + "\0").update(b).digest("hex"); };
   assert.equal(ev.source.directionSource.gitBlob, blob(path.join(ROOT, ev.source.directionSource.file)), "direction source is the captured source");
   assert.equal(ev.source.lStyles.gitBlob, blob(path.join(ROOT, ev.source.lStyles.file)), "L stylesheet is the captured source");
   assert.equal(ev.source.entry.gitBlob, blob(path.join(ROOT, ev.source.entry.file)), "entry point is the captured source");
