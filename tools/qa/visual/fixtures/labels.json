@@ -1,16 +1,23 @@
 {
  "schema": "republic.visual.labels/1",
- "note": "Independent ground truth. Written from how the fixtures were built (absolute CSS boxes in defects.html), not from detector output. A defect label names the fixture, the check family that should fire and the region where it is. clean.html has no labelled defects.",
+ "note": "Independent ground truth. Written from how the fixtures were built (absolute CSS boxes), not from detector output. A defect label names the fixture, the check family that should fire and the exact region where the defect is; evidence crops are context and are never scored. clean.html, localization-clean.html and dilution-clean.html have no labelled defects and exist to catch false positives.",
  "viewport": [
   800,
   600
  ],
  "fixtures": {
   "defects": "defects.html",
-  "clean": "clean.html"
+  "clean": "clean.html",
+  "localisation": "localisation.html",
+  "localization": "localization.html",
+  "localization-clean": "localization-clean.html",
+  "dilution": "dilution.html",
+  "dilution-clean": "dilution-clean.html"
  },
  "clean": [
-  "clean"
+  "clean",
+  "localization-clean",
+  "dilution-clean"
  ],
  "labels": [
   {
@@ -206,7 +213,115 @@
     "w": 300,
     "h": 70
    },
-   "why": "SVG labels are text: '#55606b' painted on '#3f4a55' is about 1.1:1 in the seating plan. Before the fill-aware text masking this sample could only be reported as a review item, so the detector never had to prove it could fail here; the clean twin carries the same label in legible ink and must stay silent"
+   "why": "SVG labels are text: '#55606b' painted on '#3f4a55' is about 1.1:1 in the seating plan. The clean twin carries the same label in legible ink and must stay silent"
+  },
+  {
+   "id": "L16",
+   "fixture": "localisation",
+   "check": "contrast.text",
+   "region": {
+    "x": 376,
+    "y": 26,
+    "w": 40,
+    "h": 17
+   },
+   "why": "White ink on a #101010-to-#f6f6f6 gradient that starts lightening at 80 %: 4.5:1 is lost at about x=375, so only the last ~40 px of the line are damaged; the rest reads at 12:1 or better. Damage-granular: a report of the whole 400 px line or its 191 px glyph run does not say where to look"
+  },
+  {
+   "id": "L17",
+   "fixture": "localisation",
+   "check": "clip.text",
+   "region": {
+    "x": 20,
+    "y": 121,
+    "w": 200,
+    "h": 9
+   },
+   "why": "A four-line paragraph in a 50 px box: lines 1-2 are whole, line 3 is cut after 8 px at the box's bottom edge, line 4 is invisible. Damage-granular: the cut-edge band (y 121-129) is the defect; the 200x50 element box points at two undamaged lines"
+  },
+  {
+   "id": "L18",
+   "fixture": "localisation",
+   "check": "contrast.text",
+   "region": {
+    "x": 25,
+    "y": 176,
+    "w": 290,
+    "h": 17
+   },
+   "why": "Two-line paragraph on a #101010/#f4f4f4 split: line 1 is 18:1 and reads perfectly, line 2 is 1.2:1. The damaged line is the second one"
+  },
+  {
+   "id": "L19",
+   "fixture": "localization",
+   "check": "clip.text",
+   "region": {
+    "x": 30,
+    "y": 30,
+    "w": 220,
+    "h": 24
+   },
+   "why": "the visible cut is the 220 x 24 card; the laid-out span is 678 px wide, so a finding drawn around the span covers mostly text a person cannot see"
+  },
+  {
+   "id": "L20",
+   "fixture": "localization",
+   "check": "clip.text",
+   "region": {
+    "x": 470,
+    "y": 30,
+    "w": 300,
+    "h": 40
+   },
+   "why": "the visible cut is the 300 x 40 card; the paragraph is 320 px tall, so a finding drawn around the paragraph is eight times taller than the part that is shown"
+  },
+  {
+   "id": "L21",
+   "fixture": "localization",
+   "check": "contrast.text",
+   "region": {
+    "x": 30,
+    "y": 174,
+    "w": 420,
+    "h": 24
+   },
+   "why": "one text element has two line boxes: line 1 is light ink on #0d1117 (about 17:1), line 2 is light ink on #fff (1.0:1). The defect is line 2; reporting the first line box is a false localisation"
+  },
+  {
+   "id": "L22",
+   "fixture": "localization",
+   "check": "contrast.text",
+   "region": {
+    "x": 240,
+    "y": 220,
+    "w": 120,
+    "h": 24
+   },
+   "why": "the single line crosses from #0d1117 to #fff at x 240; only the glyphs to the right of that boundary are illegible, so the defect region is the right-hand 120 px of the line, not the whole 326 px run"
+  },
+  {
+   "id": "L23",
+   "fixture": "dilution",
+   "check": "contrast.text",
+   "region": {
+    "x": 40,
+    "y": 279,
+    "w": 494,
+    "h": 11
+   },
+   "why": "one text element has 36 line boxes at 10 px / 14 px; line 18 is #333 on the #111 band (about 1.6:1), while the other 35 lines are #333 on #fff (about 12.6:1). The failing line is 2.8 % of the element's samples, below the 5th-percentile allowance, so only a per-line judgement finds it, and the defect region is that line"
+  },
+  {
+   "id": "L24",
+   "fixture": "localization",
+   "check": "clip.text",
+   "region": {
+    "x": 32,
+    "y": 304,
+    "w": 217,
+    "h": 17
+   },
+   "why": "nested clipping: the text fits its 600 px inner card, so only the 220 px outer card hides it. The visible fragment is the text line (x 32-249, y 304-321); a detector that looks only at the nearest clipper reports nothing, and one that reports the laid-out 559 px run covers 342 px a person cannot see"
   }
  ]
 }

@@ -171,12 +171,15 @@ async function calibrate() {
   const scrollChecks = await scrollCalibration(b), closedChecks = await closedCalibration(b), svgChecks = await svgPaintCalibration(b);
   await b.close();
   const sc = VIS.score(L.labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"], cleanFixtures: L.clean });
-  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && Object.values(scrollChecks).every(Boolean) && Object.values(closedChecks).every(Boolean) && Object.values(svgChecks).every(Boolean);
+  // strictLocalisation is the measured baseline of the labelled set: a change that makes the reported regions coarser
+  // fails here even when recall stays 1. Adding or relabelling fixtures means recording the new baseline deliberately.
+  const bar = { precision: 1, recall: 1, falsePositiveOnClean: 0, strictLocalisation: 17 }, pass = sc.precision >= bar.precision && sc.recall >= bar.recall && sc.falsePositiveOnClean <= bar.falsePositiveOnClean && sc.localisation.located === sc.localisation.of && sc.localisation.strict >= bar.strictLocalisation && Object.values(scrollChecks).every(Boolean) && Object.values(closedChecks).every(Boolean) && Object.values(svgChecks).every(Boolean);
   const res = { schema: "republic.visual.calibration/1", tool: TOOL, revision: head(), pass, bar, score: sc, scrollChecks, closedChecks, svgChecks, perCheck: perCheck(L.labels, preds), documents: Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, C.summarize(d.findings)])) };
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "calibration.json"), JSON.stringify(res, null, 1) + "\n");
   if (arg("json")) console.log(JSON.stringify(res, null, 1)); else {
     console.log(`calibration on ${L.labels.length} labelled defects and ${L.clean.length} clean fixture(s)`);
-    console.log(`  precision ${sc.precision}  recall ${sc.recall}  false positives ${sc.falsePositives} (on clean: ${sc.falsePositiveOnClean})  located ${sc.localisation.located}/${sc.localisation.of}  mean IoU ${sc.localisation.meanIoU}`);
+    console.log(`  precision ${sc.precision}  recall ${sc.recall}  false positives ${sc.falsePositives} (on clean: ${sc.falsePositiveOnClean})  located ${sc.localisation.located}/${sc.localisation.of}  strict ${sc.localisation.strict}/${sc.localisation.of} (IoU >= ${sc.localisation.strictIoU})  mean IoU ${sc.localisation.meanIoU}`);
+    for (const m of sc.localisation.matched.filter(m => m.iou < sc.localisation.strictIoU)) console.log(`  coarse: ${m.label} ${m.check} IoU ${m.iou}  reported ${JSON.stringify(m.rect)}  labelled ${JSON.stringify(m.region)}`);
     for (const r of res.perCheck) console.log(`  ${r.check.padEnd(22)} labelled ${r.labelled}  found ${r.found}${r.missed.length ? "  MISSED " + r.missed.join(",") : ""}`);
     if (sc.falsePositiveList.length) console.log("  false positives: " + sc.falsePositiveList.join("; "));
     for (const [check, ok] of Object.entries(scrollChecks)) console.log(`  ${check}: ${ok ? "PASS" : "FAIL"}`);
@@ -185,7 +188,7 @@ async function calibrate() {
   }
   process.exit(pass ? 0 : 1);
 }
-function perCheck(labels, preds) { const out = {}; for (const l of labels) (out[l.check] = out[l.check] || { check: l.check, labelled: 0, found: 0, missed: [] }).labelled++; const s = VIS.score(labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"] }); for (const m of s.missed) { const l = labels.find(x => x.id === m); out[l.check].missed.push(m); } for (const o of Object.values(out)) o.found = o.labelled - o.missed.length; return Object.values(out); }
+function perCheck(labels, preds) { const out = {}; for (const l of labels) (out[l.check] = out[l.check] || { check: l.check, labelled: 0, found: 0, missed: [] }).labelled++; const s = VIS.score(labels, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"] }); for (const m of s.missed) { const l = labels.find(x => x.id === m); out[l.check].missed.push(m); } for (const o of Object.values(out)) { o.found = o.labelled - o.missed.length; const own = labels.filter(l => l.check === o.check), sc = VIS.score(own, preds, { ignore: ["contrast.comfort", "target.small", "state.colour-only", "clip.truncated"] }); o.located = sc.localisation.located; o.strict = sc.localisation.strict; o.meanIoU = sc.localisation.meanIoU; } return Object.values(out); }
 
 // ---------------------------------------------------------------------------------------------------------------- the real game
 const VIEWS = [{ label: "initial", w: 1440, h: 900 }, { label: "end-of-page", w: 1440, h: 900, end: true }, { label: "zoom200", w: 720, h: 450, zoom: 2 }, { label: "text200", w: 1440, h: 900, text: 2 }];
