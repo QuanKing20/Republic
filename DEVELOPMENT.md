@@ -695,7 +695,7 @@ then the second pass over all seven for typography and institutional identity.
 - **Art Director reconciled.** The studio, catalog, capture, candidates, preference and criteria tools from
   `freebuff/art-director-reconciled` are now on this branch with their 31 tests passing; `tools/qa/art-director/session.js`
   builds one blinded session from real renders (seven workspaces × six candidate directions = 42 comparisons, seed 7,
-  0 page errors), and `scripts/windows/art-director.ps1` runs the whole loop (`-Action session|open|import|review`).
+  0 page errors), and `scripts/windows/art-director.ps1` runs the whole loop (`-Action check|session|prototypes|open|import|review`, with `-Pack session|executive` choosing between the stylesheet session and the Executive structural pack).
 - **Whole-catalog neural examination.** `tools/qa/art-director/catalog-neural.py` encodes all 532 active assets with
   DINOv2-small on CPU, offline, using the owner's existing weights: 500 portraits, 18 work-in-progress portraits and 14
   scenes, 100% coverage, 0 duplicate pairs, 8 outliers reported for a human look (the five portrait outliers share a pale
