@@ -83,6 +83,22 @@ function features(buf) {
   let symDiff = 0, symN = 0;
   for (let y = 0; y < gh; y++) for (let x = 0; x < Math.floor(gw / 2); x++) { symDiff += Math.abs(grid[y * gw + x] - grid[y * gw + (gw - 1 - x)]); symN++; }
 
+  // Material tokens: how much of the picture is actually built from Republic's declared palette.
+  // Reported beside the vector rather than inside it, so adding a measurement cannot invalidate a
+  // model or a stored evidence pair that was measured with 18 numbers.
+  const TOKEN_NAMES = Object.keys(BRAND), tokenHit = Object.fromEntries(TOKEN_NAMES.map(k => [k, 0]));
+  let near = 0;
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    const x = Math.min(w - 1, gx * stepX + (stepX >> 1)), y = Math.min(h - 1, gy * stepY + (stepY >> 1)), o = (y * w + x) * 4;
+    let best = null, bestD = Infinity;
+    for (const k of TOKEN_NAMES) { const d = dist([data[o], data[o + 1], data[o + 2]], BRAND[k]); if (d < bestD) { bestD = d; best = k; } }
+    if (bestD <= 0.08) { near++; tokenHit[best]++; }
+  }
+  const materials = {
+    tokenCoverage: clamp01(near / n),
+    tokenShare: Object.fromEntries(TOKEN_NAMES.map(k => [k, round(tokenHit[k] / n, 6)])),
+  };
+
   const counts = Array.from(bins.values()).sort((a, b) => b - a), total = n;
   let ent = 0; for (const c of counts) { const p = c / total; ent -= p * Math.log2(p); }
   const maxEnt = Math.log2(Math.max(2, Math.min(4096, counts.length)));
@@ -107,6 +123,7 @@ function features(buf) {
     schema: "republic.art.features/1", width: w, height: h, pixels: n,
     vector: vector.map(v => round(v, 6)), measured: Object.fromEntries(VECTOR_KEYS.map((k, i) => [k, round(vector[i], 6)])),
     palette: palette.map(k => ({ rgb: [(k >> 8) & 15, (k >> 4) & 15, k & 15].map(v => v * 16 + 8) })),
+    materials,
     detail: { grid: [gw, gh], edgeEnergy: round(totE, 3), topMeanLum: round(topMean, 4) },
   };
 }

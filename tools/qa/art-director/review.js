@@ -114,6 +114,11 @@ function audit(file, opts = {}) {
   const refs = readJson(path.join(STORE, "references.json"), { images: [] });
   const model = readJson(path.join(STORE, "model.json"), null);
   const f = features(fs.readFileSync(file));
+  // Channels pixels cannot carry are joined here rather than guessed: a DOM specimen for typography,
+  // the screen's own text for relevance, the rendered screens for identity divergence.
+  const { expandReport } = require("./criteria");
+  const ownerFindings = (readJson(EVIDENCE, { pairs: [] }).feedback || []);
+  const screen = opts.screen || null;
   const neighbours = refs.images
     .map(r => ({ id: r.id, kind: r.kind, label: r.label, distance: round(cosine(f.vector, r.vector)) }))
     .sort((a, b) => b.distance - a.distance).slice(0, opts.neighbours ?? 3);
@@ -123,7 +128,12 @@ function audit(file, opts = {}) {
   return {
     schema: "republic.art.review/1", file: path.relative(ROOT, file).split(path.sep).join("/"), digest: sha(fs.readFileSync(file)),
     advisory: true, note: "An advisory reading. Functional, accessibility, simulation, save and security checks are not overridable by taste.",
-    size: [f.width, f.height], criteria: criterionReport(f), measured: f.measured, palette: f.palette,
+    size: [f.width, f.height],
+    criteria: { ...criterionReport(f), ...expandReport(f, { typography: opts.typography || null, blocks: opts.blocks || null, screen, references: { vectors: refs.images.map(r => r.vector) } }) },
+    materials: f.materials,
+    // the owner's own open findings on this screen: constraints, not comparisons
+    owner_findings: screen ? require("./owner-feedback").constraintsFor(ownerFindings, screen) : [],
+    measured: f.measured, palette: f.palette,
     references: { nearest: neighbours, same_kind: sameKind, index_size: refs.images.length },
     preference: { verdict: verdict.verdict, reasons: verdict.reasons, certified: verdict.verdict === "certified" },
   };
@@ -157,7 +167,18 @@ function pairReview(fileA, fileB, opts = {}) {
 
 function main() {
   const say = o => console.log(JSON.stringify(o, null, 1));
-  if (arg("audit")) return say(audit(path.resolve(arg("audit")), { kind: arg("kind") || null }));
+  if (arg("audit")) return say(audit(path.resolve(arg("audit")), { kind: arg("kind") || null, screen: arg("screen") || null, typography: arg("typography") ? JSON.parse(fs.readFileSync(path.resolve(arg("typography")), "utf8")) : null, blocks: arg("blocks") ? JSON.parse(fs.readFileSync(path.resolve(arg("blocks")), "utf8")) : null }));
+  if (arg("owner-feedback")) {
+    // Import the owner's existing explicit observations as constraints. This deliberately creates no
+    // pairs: a finding is not a comparison, and inventing one would fabricate owner approval.
+    const { fromRubric, load } = require("./owner-feedback");
+    const got = fromRubric(load(arg("owner-feedback") === true ? undefined : path.resolve(arg("owner-feedback"))));
+    if (got.errors.length) { say({ errors: got.errors }); process.exitCode = 1; return; }
+    const ev = readJson(EVIDENCE, { schema: 1, pairs: [] });
+    ev.feedback = got.feedback;
+    writeJson(EVIDENCE, ev);
+    return say({ imported: got.feedback.length, screens: [...new Set(got.feedback.flatMap(f => f.screens))].sort(), pairs_created: 0, note: "owner findings are constraints; they are excluded from training by construction" });
+  }
   if (arg("pair")) return say(pairReview(path.resolve(arg("a")), path.resolve(arg("b")), { seed: Number(arg("seed") || 7) }));
   if (flag("train")) {
     const ev = readJson(EVIDENCE, { schema: 1, pairs: [] });

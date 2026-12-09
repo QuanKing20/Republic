@@ -137,7 +137,10 @@ const sceneArt2b=sceneArt;sceneArt=function(kind,seed){return sceneArt3(kind,see
 
 // Optional original painted office assets. Never store art in a career save.
 // Missing or corrupt art falls back to a quiet CSS surface, never the rejected vector scenery.
-const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","justice-institution","drafting-room","law-library"];
+// Only keys with a painted file in assets/scenes belong here: an allowed key with no asset fails silently,
+// because scenePaintH() returns an empty string and the screen keeps its flat band (guarded by
+// tests/scene-asset-integrity.test.js).
+const OPTIONAL_SCENE_KEYS=["campaign-hq","legislative-chamber","judicial-chamber","news-room","archives","national-atlas","economic-office","power-grid","drafting-room","law-library"];
 const officeSceneKey=off=>off===2?"president-office":off===1?"governor-office":off<0?"citizen-office":"legislative-office";
 function scenePaintH(key,cls="scene-paint"){
  const asset=typeof SCENE_PAINT!=="undefined"&&SCENE_PAINT[key];

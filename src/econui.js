@@ -20,7 +20,10 @@ function econBrief(){const n=G.n,F=G.F,h=G.S[G.home],ec=h.ec,R=ec.R||{},f=G.fed,
  if(n.cr<.85)o.push(["bad",`Credit is tight (index ${f2(n.cr)}): banks are rebuilding capital, so loans for homes and small firms are scarce.`]);
  return o}
 function reportMastH(kicker,title,section){
- const kind={"Office of economic analysis":["economic-office","coin","Economic outlook"],"Grid operations":["power-grid","bolt","Infrastructure report"],"Public safety and justice":["justice-institution","shield","Public institutions"],"Judicial branch":["judicial-chamber","gavel","Judicial record"],"Republic archives":["archives","history","Historical record"]}[kicker]||["","office","Quarterly report"];
+ // Every key here must name a file in assets/scenes. "justice-institution" was requested here and never
+ // existed, so the Justice report silently rendered a bare dark band instead of its painting; the public
+ // record of statutes and procedure is the approved scene that fits it (PT-011).
+ const kind={"Office of economic analysis":["economic-office","coin","Economic outlook"],"Grid operations":["power-grid","bolt","Infrastructure report"],"Public safety and justice":["law-library","shield","Public institutions"],"Judicial branch":["judicial-chamber","gavel","Judicial record"],"Republic archives":["archives","history","Historical record"]}[kicker]||["","office","Quarterly report"];
  const paint=kind[0]?scenePaintH(kind[0]):"";
  return `<header class="economic-mast report-hero" data-report-kind="${kind[0]}">${paint}<div class="report-hero-emblem" aria-hidden="true">${ic(kind[1],34)}</div><div class="report-hero-heading"><small>${esc(kicker)}</small><h2>${esc(title)}</h2><p>${esc(kind[2])}</p></div><div class="report-issue"><small>Reporting period</small><time>${esc(dt())}</time><span>Republic · Public record</span></div></header>`;
 }

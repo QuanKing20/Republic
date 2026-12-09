@@ -1,10 +1,225 @@
 {
-  "schema": 1,
-  "policy": [
-    "A verdict is training data only when its provenance says so. Allowed sources: owner (the repository owner or an owner-authored review), curated (evidence already recorded in the repository, such as an approved reference set), ai (a model's opinion).",
-    "AI labels are stored, counted and excluded from training. No AI-generated label is ever reported as a human judgement.",
-    "Every pair names both images by sha256 and keeps the repository-relative path so the feature can be recomputed; a missing file is an error, never a silent skip.",
-    "This file starts empty on purpose. Inventing a preference would corrupt every later measurement, so the Art Director reports 'no evidence' until the owner records verdicts with tools/qa/art-director/review.js --add."
-  ],
-  "pairs": []
+ "schema": 1,
+ "policy": [
+  "A verdict is training data only when its provenance says so. Allowed sources: owner (the repository owner or an owner-authored review), curated (evidence already recorded in the repository, such as an approved reference set), ai (a model's opinion).",
+  "AI labels are stored, counted and excluded from training. No AI-generated label is ever reported as a human judgement.",
+  "Every pair names both images by sha256 and keeps the repository-relative path so the feature can be recomputed; a missing file is an error, never a silent skip.",
+  "This file starts empty on purpose. Inventing a preference would corrupt every later measurement, so the Art Director reports 'no evidence' until the owner records verdicts with tools/qa/art-director/review.js --add."
+ ],
+ "pairs": [],
+ "feedback": [
+  {
+   "id": "PT-001",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Stories"
+   ],
+   "category": "art",
+   "criterion": "Use mature painted setting art that fits the scene and surrounding palette.",
+   "observation": "Mismatched synthetic-looking meeting scene",
+   "exception": "Neutral surface with a strong hierarchy is valid when suitable art is unavailable.",
+   "trains": false
+  },
+  {
+   "id": "PT-002",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "setup"
+   ],
+   "category": "art",
+   "criterion": "Keep a coherent portrait gallery and use available grid space.",
+   "observation": "Inconsistent portraits and accidental row gaps",
+   "exception": "A partially filled last row or space reserved for stable paging can be intentional.",
+   "trains": false
+  },
+  {
+   "id": "PT-003",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Office",
+    "Elections"
+   ],
+   "category": "material",
+   "criterion": "Carry the dossier metaphor through the established material, hierarchy and type.",
+   "observation": "Disconnected cream dossier",
+   "exception": "A document can look distinct while belonging to the game.",
+   "trains": false
+  },
+  {
+   "id": "PT-004",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Office",
+    "Elections"
+   ],
+   "category": "feedback",
+   "criterion": "State the electorate behind recognition and show attributable deltas where the underlying data supports them.",
+   "observation": "Unscoped recognition metric",
+   "exception": "Keep model estimates scoped and avoid unsupported raw voter counts.",
+   "trains": false
+  },
+  {
+   "id": "PT-005",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Stories"
+   ],
+   "category": "authority",
+   "criterion": "Show narrative and authority that fit the current career and prior office history.",
+   "observation": "Misplaced routine actions and inaccurate career framing",
+   "exception": "A return-from-office label requires prior tenure; routine outreach belongs with its action workspace.",
+   "trains": false
+  },
+  {
+   "id": "PT-006",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "People",
+    "setup"
+   ],
+   "category": "art",
+   "criterion": "Keep person framing, pose and technique compatible while preserving distinct identities and age progression.",
+   "observation": "Inconsistent character framing and execution",
+   "exception": "Different jobs, ages or image aspect ratios may justify framing differences.",
+   "trains": false
+  },
+  {
+   "id": "PT-007",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Draft"
+   ],
+   "category": "hierarchy",
+   "criterion": "Make the drafting workspace support composition, validation and review.",
+   "observation": "Interchangeable drafting layout",
+   "exception": "Use shared controls consistently across workspaces.",
+   "trains": false
+  },
+  {
+   "id": "PT-008",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Laws"
+   ],
+   "category": "institutions",
+   "criterion": "Distinguish modeled starting institutions and baseline statutes from player-era enactments.",
+   "observation": "World appears to have no laws at startup",
+   "exception": "An empty enacted-law history is valid when it is labeled as such.",
+   "trains": false
+  },
+  {
+   "id": "PT-009",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Executive"
+   ],
+   "category": "style-drift",
+   "criterion": "Use a single focal scene and preserve cabinet color roles across desktop sizes.",
+   "observation": "Competing heroes and cabinet color drift",
+   "exception": "Density can change with available space.",
+   "trains": false
+  },
+  {
+   "id": "PT-010",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Courts"
+   ],
+   "category": "style-drift",
+   "criterion": "Keep semantic color roles stable in windowed and wide views.",
+   "observation": "Unexplained desktop color changes",
+   "exception": "Intentional state changes may change color.",
+   "trains": false
+  },
+  {
+   "id": "PT-011",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Justice"
+   ],
+   "category": "hierarchy",
+   "criterion": "Give the justice workspace a clear information hierarchy based on its work.",
+   "observation": "Flat, undifferentiated presentation",
+   "exception": "A restrained screen can be appropriate for serious content.",
+   "trains": false
+  },
+  {
+   "id": "PT-012",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "State"
+   ],
+   "category": "data",
+   "criterion": "Show purposeful map layers, labels and legends with identifiable units and scope.",
+   "observation": "Atlas lacks meaningful visual encoding",
+   "exception": "A single layer can suffice when a metric and its range are clear.",
+   "trains": false
+  },
+  {
+   "id": "PT-013",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Economy"
+   ],
+   "category": "hierarchy",
+   "criterion": "Prioritize comparisons, economic units and the time basis of measures.",
+   "observation": "Interchangeable dashboard layout",
+   "exception": "Shared semantic controls remain familiar.",
+   "trains": false
+  },
+  {
+   "id": "PT-014",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "Energy"
+   ],
+   "category": "hierarchy",
+   "criterion": "Group energy data and actions around the grid domain, with units and clear modes.",
+   "observation": "Weak domain identity",
+   "exception": "Cross-workspace controls can retain the common visual system.",
+   "trains": false
+  },
+  {
+   "id": "PT-015",
+   "kind": "finding",
+   "source": "owner",
+   "provenance": "tools/qa/visual/design-rubric.json — direct feedback on playtest candidate; generalized rule is inferred",
+   "screens": [
+    "News"
+   ],
+   "category": "hierarchy",
+   "criterion": "Give editions an editorial hierarchy and keep world reporting independent of player prompts.",
+   "observation": "Generic visual treatment and weak editorial identity",
+   "exception": "A quiet news period can use an honest empty state.",
+   "trains": false
+  }
+ ]
 }
