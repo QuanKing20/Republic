@@ -38,6 +38,38 @@ test("every instrument reads the state's own count", () => {
   assert.equal([...h.matchAll(/class="rp-stat[ "]/g)].length, 5, "exactly the five live counts");
 });
 
+// The signature desk is the workspace's main decision: it has to say what the law would do, not only that a
+// bill is waiting. These read the bill's own provision objects and the real desk facts.
+const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+test("each bill awaiting signature states its own provisions, not the other bill's", () => {
+  const g = pres(77);
+  const mk = (title, p) => g.run(`(function(){const m=who(members('USH').find(x=>!x.P).id);const b=mkB(${JSON.stringify(title)},[${JSON.stringify(p)}],{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'USH',false);b.st='exec';b.fin=b.p;b.ver.USH=b.p;return b.id})()`);
+  const a = mk("Roads Act", { t: "sp", k: "inf", d: 1 }), b = mk("Schools Act", { t: "sp", k: "edu", d: 1 });
+  const da = g.run(`D(G.bills.find(x=>x.id==${a}).p[0],h0(),true)`), db = g.run(`D(G.bills.find(x=>x.id==${b}).p[0],h0(),true)`);
+  assert.ok(da && db && da !== db, "two different provisions read differently: " + da + " / " + db);
+  const h = g.run("vX()");
+  assert.match(h, new RegExp('<p class="sig-provisions">' + rx(da) + '.</p>'), "the first bill's own provision is in its signature block");
+  assert.match(h, new RegExp('<p class="sig-provisions">' + rx(db) + '.</p>'), "the second bill's own provision too");
+  assert.equal((h.match(new RegExp(rx(da), "g")) || []).length, 1, "it is stated once, not copied onto the other row");
+  assert.equal((h.match(new RegExp(rx(db), "g")) || []).length, 1, "and so is the second");
+  assert.match(h, new RegExp('data-bill="' + a + '"[\\s\\S]*?setAct\\(' + "'x" + a + "',1\\)"), "the real sign handler stays beside the text");
+});
+
+test("the signature desk carries both chambers' passage and the veto margin beside the controls", () => {
+  const g = pres(78);
+  const id = g.run(`(function(){const m=who(members('USH').find(x=>!x.P).id);const b=mkB('Trade Enforcement Act',[{t:'tariff',d:2}],{id:m.id,p:m.p},h0(),G.bid++);fileBill(b,'USH',false);b.st='exec';b.fin=b.p;b.ver.USH=b.p;b.rc=[{ch:'USH',y:212,n:201,q:qlab(G.n.q),kind:'pass'},{ch:'USS',y:58,n:40,q:qlab(G.n.q),kind:'pass'}];return b.id})()`);
+  const h = g.run("vX()");
+  const rows = h.split('<div class="sig-row" data-bill="');
+  const row = rows.find(x => x.startsWith(id + '"')) || "";
+  assert.ok(row, "the bill has a signature row");
+  assert.match(row, /class="sig-side"/, "the desk facts sit beside the paper");
+  assert.match(row, /U\.S\. House: 212 Yea, 201 Nay/, "the House passage is reported");
+  assert.match(row, /U\.S\. Senate: 58 Yea, 40 Nay/, "and the Senate's");
+  assert.match(row, /overriding a veto/, "the margin against an override is stated");
+  assert.match(row, /Carried by /, "and who carried the bill");
+  assert.equal((row.match(/setAct\('x/g) || []).length, 2, "one sign and one veto control, not a third path");
+});
+
 test("a bill on the desk moves the signature instrument and is listed where the count points", () => {
   const g = pres(63);
   const before = fact(g.run("vX()"), "Bills awaiting signature");

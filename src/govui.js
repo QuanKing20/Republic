@@ -81,12 +81,12 @@ function execRailH(l){
 function execQuietH(l){const acting=ags(l).filter(a=>!headOf(a)).length,orders=G.ex.ord.filter(o=>o.l===l&&o.st==="active").length,B=G.ex.bud,
  pending=[acting?`${acting} department${acting===1?"":"s"} without confirmed leadership`:"",orders?`${orders} order${orders===1?"":"s"} in force`:"",B&&B.st!=="done"?"an open budget desk":"a settled budget"].filter(Boolean);
  return `<p class="desk-quiet"><span class="desk-quiet-mark" aria-hidden="true">${ic("flag",14)}</span><span><b>No further decision is waiting.</b> Standing business: ${esc(pending.join(", "))}.</span></p>`}
-// A bill awaiting signature is a decision, not an archive record: one line of who carried it and how it passed,
-// then the real sign and veto handlers. The long bill card belongs on the chamber page.
-function sigRowH(b){const f=b.lvl==="F",sp=b.sp&&b.sp.id?who(b.sp.id):null,rc=[...(b.rc||[])].reverse().find(x=>x.kind!=="override"),
- tally=rc?`${CHN[rc.ch]} ${rc.y} Yea, ${rc.n} Nay${rc.p?`, ${rc.p} Present`:""}${rc.nv?`, ${rc.nv} not voting`:""}`:"",
- promise=G.dl.filter(d=>d.st==="open"&&d.k==="sign"&&d.bill==b.id).length;
- return `<div class="sig-row" data-bill="${b.id}"><div class="sig-title"><b>${esc(b.t)}</b> <small class="m">${f?"Federal":"State"} · carried by ${sp?esc(sp.nm)+" ("+sp.p+")":"the leadership"}</small></div>${tally?`<small class="m sig-tally">${esc(tally)}</small>`:""}${promise?`<small class="m sig-promise">You promised to sign it; a veto breaks your word.</small>`:""}<div class="sig-actions"><button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button></div></div>`}
+// A bill awaiting signature is a decision, not an archive record: the paper names what it would do, how it
+// reached the desk and what the choice costs, then the real sign and veto handlers. The title, its provisions
+// and the controls are one block; the record and consequences sit beside them on a wide screen. The long bill
+// card belongs on the chamber page. Pure: reads the bill's own state, creates nothing.
+function sigRowH(b){const f=b.lvl==="F",prov=(b.p||[]).map(p=>D(p,h0(),f)).join("; "),desk=deskH(b);
+ return `<div class="sig-row" data-bill="${b.id}"><div class="sig-main"><div class="sig-title"><b>${esc(b.t)}</b> <small class="m">${f?"Federal":"State"}</small></div>${prov?`<p class="sig-provisions">${esc(prov)}.</p>`:""}<div class="sig-actions"><button onclick="setAct('x${b.id}',1)">Sign</button> <button class="s" onclick="setAct('x${b.id}',0)">Veto</button></div></div>${desk?`<div class="sig-side">${desk}</div>`:""}</div>`}
 // The Executive workspace is a desk, not a dashboard: a masthead plate, five engraved instruments, the
 // decisions in a ruled ledger, the cabinet as a portrait wall, and the legal and financial documents below.
 // Every control is the game's own handler; nothing here creates state or consumes random numbers.

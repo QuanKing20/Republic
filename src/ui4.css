@@ -927,9 +927,15 @@
 .press-front-nav .press-poll-switch{margin-left:auto;border-style:dashed;color:#dcc79c}
 @media(max-width:1100px){.press-front-head h2{font-size:clamp(32px,6vw,50px)}.press-front-art,.press-front-wash{height:230px}}
 
-/* The signature row: one line of fact, then the two real controls. */
-.view[data-screen="Executive"] .sig-row{display:grid;gap:5px;padding:11px 0 12px;border-top:1px solid #1e2b39}
+/* The signature row: the paper, what it would do and the two real controls form the left block; the record
+   and the cost of the choice sit beside them. A wide desk uses both columns instead of leaving half empty. */
+.view[data-screen="Executive"] .sig-row{display:grid;gap:5px 28px;padding:12px 0 13px;border-top:1px solid #1e2b39}
 .view[data-screen="Executive"] .sig-row:first-of-type{border-top:0;padding-top:2px}
+@media(min-width:1050px){.view[data-screen="Executive"] .sig-row{grid-template-columns:minmax(0,1.5fr) minmax(250px,.9fr);align-items:start}
+ .view[data-screen="Executive"] .sig-side{padding-left:22px;border-left:1px solid #223042}}
+@media(max-width:1049px){.view[data-screen="Executive"] .sig-side{padding-top:8px;border-top:1px solid #223042}}
+.view[data-screen="Executive"] .sig-provisions{margin:4px 1px 7px;font-size:13px;line-height:1.5;color:#c9d4e0;max-width:68ch}
+.view[data-screen="Executive"] .sig-side .path{margin:0;padding:8px 12px;font-size:12.5px;line-height:1.45}
 .view[data-screen="Executive"] .sig-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .view[data-screen="Executive"] .sig-title b{font:600 17px/1.3 var(--serif);color:#f5ead4}
 .view[data-screen="Executive"] .sig-title small{font-size:11.5px;color:#a9b6c5}
