@@ -51,6 +51,12 @@ const git = c => { try { return execSync(c, { cwd: ROOT, encoding: "utf8" }).tri
   const screens = SCREENS.filter(s => !ONLY.length || ONLY.includes(s.tab));
   const head = git("git rev-parse HEAD"), short = head.slice(0, 12);
   const dirty = git("git status --porcelain -- src index.html") !== "";
+  // Evidence commits follow the source commit, so a bare commit hash cannot prove what was drawn. The
+  // source tree and the entry point are recorded as content hashes: two revisions with the same tree drew
+  // the same game, and anyone can check that with `git rev-parse <rev>:src`.
+  const srcTree = git("git rev-parse HEAD:src"), htmlBlob = git("git rev-parse HEAD:index.html");
+  const subject = git("git log -1 --format=%s");
+  const beforeRevision = git("git rev-parse " + BEFORE_REV), beforeSrcTree = git("git rev-parse " + BEFORE_REV + ":src");
   const b = await chromium.launch({ args: ["--allow-file-access-from-files"] });
   const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [], external = [];
@@ -142,7 +148,11 @@ const git = c => { try { return execSync(c, { cwd: ROOT, encoding: "utf8" }).tri
   const missingArt = results.flatMap(r => r.shots.filter(s => !s.art).map(s => r.tab + "@" + s.w));
   const summary = {
     generated: new Date().toISOString(),
-    source: { revision: head, short, dirty, file: "QA/screenshots/visual-preview", before: BEFORE_REV },
+    source: {
+      revision: head, short, subject, dirty, srcTree, htmlBlob,
+      file: "QA/screenshots/visual-preview",
+      before: BEFORE_REV, beforeRevision, beforeSrcTree,
+    },
     state: { ...game, digest: stateDigest },
     screens: results, alternates: alts, errors, external: external.length, missingArt,
   };
@@ -184,7 +194,7 @@ footer{max-width:1500px;margin:0 auto;padding:10px 28px 60px;color:var(--mut);fo
 </style></head><body>
 <header class="top"><small>Republic · production visual review, second pass</small><h1>Five workspaces, one language</h1>
 <p>The Executive, Nation, Economy, Energy and Press workspaces after the composition pass requested in the independent review: a data defect corrected, readings pinned to the state, and fewer headers. Every screen is the real build with real handlers, rendered from one deterministic presidency (${esc(game.role)}, ${esc(String(game.q))} quarters, Ohio) at two desktop resolutions, with a full-scroll plate and two alternate views.</p>
-<div class="meta"><span><b>Screens</b> ${results.length}</span><span><b>Captures</b> ${total}</span><span><b>Revision</b> ${esc(short)}${dirty ? " + local edits" : ""}</span><span><b>State digest</b> ${esc(stateDigest.slice(0, 16))}</span><span><b>Page errors</b> ${errors.length}</span><span><b>External requests</b> ${summary.external}</span></div></header>
+<div class="meta"><span><b>Screens</b> ${results.length}</span><span><b>Captures</b> ${total}</span><span><b>Revision</b> ${esc(short)}${dirty ? " + local edits" : ""}</span><span><b>Source tree</b> ${esc(srcTree.slice(0, 12))}</span><span><b>State digest</b> ${esc(stateDigest.slice(0, 16))}</span><span><b>Page errors</b> ${errors.length}</span><span><b>External requests</b> ${summary.external}</span></div></header>
 <main>${results.map(r => `<section class="ws" id="${esc(r.slug)}"><div class="kick">${esc(r.kicker)}</div><h2>${esc(r.title)}</h2><p class="note">${esc(r.note)}</p><p class="check">On this screen: ${esc(r.check)}</p>
 <div class="pair">${pair(r, 1440)}</div><div class="pair">${pair(r, 1920)}</div>
 <div class="shots">${r.shots.filter(s => s.kind === "full").map(s => `<figure class="shot"><img src="shots/${esc(path.basename(s.file))}" alt="${esc(r.tab)} full document" width="${s.w}" loading="lazy">${cap(s)}</figure>`).join("")}</div></section>`).join("")}
