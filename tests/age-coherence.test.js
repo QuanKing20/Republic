@@ -74,3 +74,11 @@ test("attrition draws no random numbers and the loaded game equals the original"
   assert.equal(a.run("rnd()"), b.run("rnd()"), "the next random number is the same with and without attrition");
   const c = newGame("OH", "D", 8); idle(c, 10); const s = c.run("JSON.stringify(G)"); c.run("loadText(saveText())"); assert.equal(c.run("JSON.stringify(G)"), s);
 });
+
+test("a nominee is anchored the same whether it is the pool person (live game) or a separate copy (after loading)", () => {
+  const g = newGame("OH", "D", 8); idle(g, 6);
+  const r = q(g, `(()=>{const id=Object.keys(G.pool).find(i=>!G.pool[i].P&&G.pool[i].ag0!=null),p=G.pool[id];delete p.ag0;delete p.aq;const copy=JSON.parse(JSON.stringify(p));
+    G.ex.nom=G.ex.nom||{};G.ex.nom[999]={cands:[copy]};ageSweep();const out={copy:[copy.ag0,copy.aq],pool:[p.ag0,p.aq]};delete G.ex.nom[999];return out})()`);
+  assert.ok(r.copy[0] != null && r.copy[1] != null, "the copy is anchored: " + JSON.stringify(r));
+  assert.deepEqual(r.copy, r.pool, "both carry the same anchor");
+});

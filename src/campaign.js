@@ -57,7 +57,7 @@ const live=id=>{const m=who(id);return !!m&&!gone(m)};
 // holders of posts no other system retires (other states' Speakers and minority leaders, utility and advocacy officers, story characters) die at the age fixed by their id and are replaced by their owners
 // (the legislatures, the energy sector, the stories); governors, presidents, justices and agency heads have their own succession.
 const AGELESS=m=>m.jlv||m.ag||/^(Governor( of [A-Z]{2})?|President|Justice)(,|$)/.test(m.now||"");
-function ageSweep(){const q=G.n.q,seen=m=>{if(m&&!m.P&&m.id&&m.ag0==null){m.ag0=ageLegacy(m);m.aq=q}};for(const c of CHALL)for(const m of members(c))seen(m);const p=pool();for(const id in p){const m=p[id];seen(m);
+function ageSweep(){const q=G.n.q,seen=m=>{if(m&&!m.P&&m.id&&m.ag0==null){m.ag0=ageLegacy(m);m.aq=q}};for(const c of CHALL)for(const m of members(c))seen(m);for(const k in(G.ex&&G.ex.nom)||{})for(const m of G.ex.nom[k].cands||[])seen(m);/* nominees are the pool person in a live game and a separate copy after loading: both get the same anchor */const p=pool();for(const id in p){const m=p[id];seen(m);
   if(m.now&&m.ag0!=null&&!m.P&&!AGELESS(m)&&!chOf(m)&&ageOf(m)>=Math.floor(deathAge(m.ag0,hs(m.id||0,17))))retire(m,"died",`Died at ${ageOf(m)}`)}}
 const diesIn=m=>{const a=ageOf(m);if(a<62)return false;const an=Math.min(.5,.0014*Math.exp(.088*(a-50))),two=1-(1-an)*(1-an);return hn(m.id,G.n.q+7)<two};
 const retirePr=m=>{const a=ageOf(m),b=mdRetire(m);return a>=AGE_FORCE?Math.max(b,cl((a-AGE_FORCE+4)*.05,0,.9)):b};
