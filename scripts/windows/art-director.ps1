@@ -54,11 +54,15 @@ if ($Action -eq "session") {
   if ($Only -ne "") { $nodeArgs += "--only=$Only" }
   & node @nodeArgs
   if ($LASTEXITCODE -ne 0) { Write-Host "The session could not be built (code $LASTEXITCODE)." -ForegroundColor Red; exit 12 }
+  # A session can look complete and still be useless (a candidate that changed nothing, a repeated pair). Check it
+  # before the owner spends attention on it.
+  & node tools/qa/art-director/verify-session.js
+  if ($LASTEXITCODE -ne 0) { Write-Host "The built session failed its own check (identical or repeated comparisons). Do not answer it; report the output." -ForegroundColor Red; exit 16 }
   Write-Host ""
   Write-Host "The comparison studio is ready:" -ForegroundColor Green
   Write-Host "  $studio"
   Write-Host "Answer with 1 / 2 / 3 / 0, then Save. The downloaded verdicts.json comes back here:"
-  Write-Host "  " + (Join-Path $PSScriptRoot "art-director.cmd") + " -Action import -Verdicts '<path to verdicts.json>'"
+  Write-Host ("  " + (Join-Path $PSScriptRoot "art-director.cmd") + " -Action import -Verdicts " + [char]34 + "<path to verdicts.json>" + [char]34)
   if ($Open) { Start-Process $studio }
   exit 0
 }
