@@ -16,11 +16,16 @@ test("each home measure draws its own recorded series, not the selected one", ()
   const h = g.run("vO()");
   const idx = [0, 1, 3, 4, 2, 5], names = ["u", "w", "pov", "h", "pop", "res"];
   const hist = g.run("G.S[G.home].hist");
+  const live = JSON.parse(g.run("JSON.stringify([G.S[G.home].u,G.S[G.home].w,G.S[G.home].pov,G.S[G.home].h,G.S[G.home].pop,G.S[G.home].res])"));
   const pts = d => { const mn = Math.min(...d), mx = Math.max(...d), r = mx - mn || 1; return d.map((v, i) => `${i / (d.length - 1) * 100},${22 - (v - mn) / r * 20}`).join(" "); };
   const strip = h.slice(0, h.indexOf("nation-atlas"));
   const got = [...strip.matchAll(/<polyline[^>]*points="([^"]*)"/g)].map(m => m[1]);
   assert.equal(got.length, 6, "one sparkline per measure");
-  names.forEach((k, i) => assert.equal(got[i], pts(hist.map(x => x[idx[i]])), "the " + k + " tile draws its own series"));
+  names.forEach((k, i) => {
+    const series = hist.map(x => x[idx[i]]);
+    series[series.length - 1] = live[i];
+    assert.equal(got[i], pts(series), "the " + k + " tile draws its own series, ending at its printed value");
+  });
   assert.ok(new Set(got).size > 3, "the tiles are not six copies of one line");
 });
 
@@ -85,4 +90,29 @@ test("Energy names capacity and dispatch and groups repeated projects without lo
   assert.match(h, /Dispatch <small>actual generation, TWh a year<\/small>/, "generation is labelled as generation");
   assert.equal((h.match(/3 projects · 2\.4 GW/g) || []).length, 1, "one group header for three identical projects");
   assert.equal((h.match(/Grouped Site \d Gas Plant/g) || []).length, 3, "each project keeps its own row");
+});
+
+test("the trend ends at the value the tile prints, even when a later system moves the reserve", () => {
+  const g = newGame("OH", "D", 97);
+  g.run("render=function(){};for(let i=0;i<5;i++)tick(1)");
+  const last = JSON.parse(g.run("JSON.stringify(G.S[G.home].hist.at(-1))"));
+  const live = JSON.parse(g.run("JSON.stringify([G.S[G.home].u,G.S[G.home].w,G.S[G.home].pov,G.S[G.home].h,G.S[G.home].pop,G.S[G.home].res])"));
+  const idx = [0, 1, 3, 4, 2, 5], names = ["u", "w", "pov", "h", "pop", "res"];
+  [0, 1, 2, 3, 4].forEach(n => assert.ok(Math.abs(last[idx[n]] - live[n]) < 1e-9, "history index " + idx[n] + " is the live " + names[n]));
+  assert.notEqual(last[5], live[5], "on this seed the reserve moves again after the history row is written");
+  const end = JSON.parse(g.run("JSON.stringify(hSeriesLive(G.S[G.home].hist,5,G.S[G.home].res).at(-1))"));
+  assert.equal(end, live[5], "the drawn endpoint is the printed number");
+  assert.equal(new Set(idx).size, 6, "the six measures read six different history columns");
+});
+
+test("every atlas metric has one honest formatter, including the signed mood index", () => {
+  const g = newGame("OH", "D", 98);
+  g.run("render=function(){};for(let i=0;i<3;i++)tick(1)");
+  assert.equal(g.run("metTxt('mood',0.53)"), "+0.5", "mood is a signed index, not a rounded whole number");
+  assert.equal(g.run("metTxt('mood',-1.4)"), "-1.4");
+  assert.equal(g.run("metTxt('res',-12.4)"), "-$12 each", "a fund in debt prints as dollars");
+  assert.equal(g.run("metTxt('res',253.9)"), "$254 each");
+  assert.equal(g.run("metTxt('lean',-8)"), "R+8");
+  g.run("MET='mood'");
+  assert.match(g.run("vO()"), /Mood is an index from -3 \(sour\) to \+3 \(buoyant\)/, "the legend explains the scale it is colouring");
 });
