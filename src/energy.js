@@ -138,10 +138,10 @@ const lc2=(E,N,P)=>enLcoe("gas",N,P.ct+E.lam,(P.sub.gas||0))*.95;
 // persistent participants in the home state's energy politics (created once, then they remember how the player treated them)
 function enPeople(){const s=G.S[G.home],E=s&&s.en;if(!E||!G.sx||!G.pool)return;E.act=E.act||{};const mk=(r,t,p,o)=>{const m=Object.assign(sxPerson(s.lean,p),{now:t+" of "+(o||sn(G.home)),st:G.home,hi:1,yrs:3+Math.floor(rnd()*10),ent:1});G.pool[m.id]=m;IX=null;chron(m,t);return m.id};
  const gv=sxGov(G.home),gp=gv?gv.p:"D";
- if(!E.act.ceo||!who(E.act.ceo)){E.act.ceo=mk("ceo","President and CEO",rnd()<.55?"R":"D",E.ut)}
- if(!E.act.env||!who(E.act.env)){E.act.env=mk("env","Executive director","D",sn(G.home)+" Clean Air Alliance")}
- if(!E.act.adv||!who(E.act.adv)){E.act.adv=mk("adv","Consumer advocate","D","the Ratepayers’ Council")}
- if(!E.act.puc||!who(E.act.puc)||E.pucP!=gp&&G.n.q-(E.pq||0)>=8){const old=E.act.puc&&who(E.act.puc);if(old&&E.pucP!=gp){old.out={q:G.n.q,how:"replaced"};delete old.now;chron(old,"Left the commission")}E.act.puc=mk("puc","Chair of the Public Utilities Commission",gp,sn(G.home));E.pucP=gp;E.pq=G.n.q}}
+ if(!E.act.ceo||!live(E.act.ceo)){E.act.ceo=mk("ceo","President and CEO",rnd()<.55?"R":"D",E.ut)}
+ if(!E.act.env||!live(E.act.env)){E.act.env=mk("env","Executive director","D",sn(G.home)+" Clean Air Alliance")}
+ if(!E.act.adv||!live(E.act.adv)){E.act.adv=mk("adv","Consumer advocate","D","the Ratepayers’ Council")}
+ if(!E.act.puc||!live(E.act.puc)||E.pucP!=gp&&G.n.q-(E.pq||0)>=8){const old=E.act.puc&&who(E.act.puc);if(old&&E.pucP!=gp){old.out={q:G.n.q,how:"replaced"};delete old.now;chron(old,"Left the commission")}E.act.puc=mk("puc","Chair of the Public Utilities Commission",gp,sn(G.home));E.pucP=gp;E.pq=G.n.q}}
 // Summary numbers used by stories, the UI and tests
 const enShare=(s,ks)=>{const g=s.en&&s.en.g;if(!g)return 0;return enSh(g,0,ks)};
 // ---------------------------------------------------------------------------------------------------- provisions

@@ -1,5 +1,5 @@
 "use strict";
-function tick(sim){const n=G.n,S=G.S,h=S[G.home];
+function tick(sim){const n=G.n,S=G.S,h=S[G.home];ageSweep();
  n.q++;if(G.off>=0)G.yrs+=.25;svTick();wrTick();
  natStep(n);
  for(const id in S){const s=S[id];

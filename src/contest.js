@@ -25,7 +25,7 @@ function strengths(C,c){const o=[],s=cs(C,c);if(s.nid>60)o.push("well known");if
 // ---- who stands again, and where a first-time candidate runs
 // Does the sitting holder seek another term? The same test the NPC chamber elections use to retire a member, so an open seat
 // in the player's race and an open seat in the world are the same event. Pure: no random stream, so it is safe while rendering.
-function willRun(hd,k,yr,st){if(!hd||hd.P)return true;const amb=hd.amb==null?.5:hd.amb,
+function willRun(hd,k,yr,st){if(!hd||hd.P)return true;if(ageOf(hd)>=AGE_FORCE)return false;/* nobody seeks another term at 85 or older */const amb=hd.amb==null?.5:hd.amb,
  pr=k=="gov"||k=="pres"?((hd.tm||1)>=(k=="gov"?govCap(st||G.home):2)?1:.1*(1-amb)):cl(.011*Math.max(0,(hd.yrs||0)-4)+(1-amb)*.05+(hd.sc?.1:0),0,.3);
  return eligible(hd,k)&&hn(hd.id,yr)>pr}
 // The seat a newcomer contests. A party recruits for its own openings before it asks a first-time candidate to take on a
