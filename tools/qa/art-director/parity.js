@@ -168,6 +168,25 @@ function structure({ dir, reqs, forbidden: forbiddenNames, sections: sectionIds 
   };
 }
 
+/** How the register reads: the sizes it actually computes, and whether a clamped name keeps its full text. */
+function typography() {
+  const px = el => el ? parseFloat(getComputedStyle(el).fontSize) : null;
+  const queue = [...document.querySelectorAll(".xp-L2-jumpwrap .xp-L2-jump")];
+  const title = (queue[0] || {}).querySelector ? queue[0].querySelector("b") : null;
+  const due = (queue[0] || {}).querySelector ? queue[0].querySelector("small") : null;
+  const note = document.querySelector(".xp-L2-seatnote");
+  const rubric = document.querySelector(".xp-L2-rubric");
+  return {
+    queue: queue.length,
+    titleSize: px(title), dueSize: px(due), rubricSize: px(rubric), seatNoteSize: px(note),
+    dueUpper: due ? getComputedStyle(due).textTransform === "uppercase" : null,
+    // A clamped title must still have its whole name available: the label is what a screen reader reads.
+    unnamed: queue.filter(a => { const b = a.querySelector("b"); return !b || !((a.getAttribute("aria-label") || "").includes(b.textContent.trim().slice(0, 24))); }).length,
+    clamped: queue.filter(a => { const b = a.querySelector("b"); return b && b.scrollHeight > b.clientHeight + 1; }).length,
+    longest: Math.max(0, ...queue.map(a => ((a.querySelector("b") || {}).textContent || "").length)),
+  };
+}
+
 /**
  * Restore a snapshot, draw the direction, click one control and read the model in the same turn.
  * The probes are source strings on purpose: Playwright cannot serialise functions, and a silently
@@ -252,7 +271,7 @@ async function act(page, snap, dir, pick, before, after) {
   const DIR = { pres: "L2", gov: "L2", obs: "LO" };
 
   // ---------------------------------------------------------------- captures, structure, purity
-  const shots = {}, structureBy = {}, purity = {}, accessibility = {};
+  const shots = {}, structureBy = {}, purity = {}, accessibility = {}, typographyBy = {};
   for (const [key, st] of Object.entries(states)) {
     if (st.role === "obs" && st.cleared) continue;
     const dir = DIR[st.role];
@@ -271,6 +290,7 @@ async function act(page, snap, dir, pick, before, after) {
     accessibility[key + "@1920"] = await page.evaluate(a11y);
     structureBy[key] = await page.evaluate(structure, { dir, reqs: REQUIRED.map(r => [r.id, r.re.source]), forbidden: OBSERVER_FORBIDDEN, sections: INLINE_SECTIONS });
     structureBy[key].signature = await page.evaluate(signature);
+    typographyBy[key] = await page.evaluate(typography);
     purity[key] = await page.evaluate(s => {
       loadText(s); tab = "Executive"; render();
       const before = saveText(), people = Object.keys(G.pool).length;
@@ -588,6 +608,16 @@ async function act(page, snap, dir, pick, before, after) {
     if (["titlesDiffer", "platesDiffer", "railDiffers", "observerNoExecutiveAction", "observerNoPaper", "observerStatesItsRole"].includes(k) && v !== true) rejects.push("roles are not distinct: " + k + " = " + JSON.stringify(v));
   }
   if (structureBy.obs.papers !== 0) rejects.push("observer renders parchment");
+  // The register has to be readable and honest: a queue entry's own name at a body-adjacent size, its due date
+  // in sentence case large enough to read, and never a clamp that hides the name from assistive technology.
+  for (const key of ["pres", "gov"]) {
+    const t = typographyBy[key] || {};
+    if (t.queue && !(t.titleSize >= 12.5)) rejects.push(key + ": queue titles are " + t.titleSize + "px");
+    if (t.queue && !(t.dueSize >= 10)) rejects.push(key + ": queue due labels are " + t.dueSize + "px");
+    if (t.queue && t.dueUpper) rejects.push(key + ": queue due labels are still shouted in capitals");
+    if (t.queue && t.unnamed) rejects.push(key + ": " + t.unnamed + " queue entry(ies) hide their name from assistive technology");
+    if (t.seatNoteSize && !(t.seatNoteSize >= 10)) rejects.push(key + ": cabinet measurements are " + t.seatNoteSize + "px");
+  }
   if (!conference.pass) rejects.push("a conference report is not described as one: " + JSON.stringify(conference.folios));
   if (+roster.withBacklog < 1) rejects.push("roster shows no backlog in a state whose agency has one: " + JSON.stringify(roster));
   if (+roster.withSetbacks < 1) rejects.push("roster shows no court setback in a state whose agency has one");
@@ -625,6 +655,7 @@ async function act(page, snap, dir, pick, before, after) {
     }])),
     parity, interactions, purity, structure: structureBy, accessibility, reach, roles: distinct, differencesPercent: differences,
     edges: { roster, conference },
+    typography: typographyBy,
     budgetNegotiation: { seeds, seedsWithTalks: seeds.filter(s => s.talks).length },
     saves, authorization, longrun, deskRun,
     shots: Object.fromEntries(Object.entries(shots).map(([k, f]) => [k, { file: rel(f), sha256: sha(fs.readFileSync(f)), bytes: fs.statSync(f).size }])),
@@ -635,7 +666,7 @@ async function act(page, snap, dir, pick, before, after) {
     shots: Object.keys(shots), interactions: Object.fromEntries(Object.entries(interactions).map(([k, v]) => [k, v.pass])),
     parity: Object.fromEntries(Object.entries(parity).map(([k, v]) => [k, v.filter(x => x && x.id).filter(x => !x.ok).map(x => x.id)])),
     roles: distinct, purity, differencesPercent: differences, reach: Object.fromEntries(Object.entries(reach).map(([k, v]) => [k, v.failures ? v.failures.length : "n/a"])),
-    roster, conference, seeds, saves, authorization, longrun, deskRun,
+    roster, conference, seeds, saves, authorization, longrun, deskRun, typography: typographyBy,
     a11y: Object.fromEntries(Object.entries(accessibility).map(([k, v]) => [k, { unnamed: v.unnamed, low: v.lowContrastTotal, overflow: v.overflowX }])),
     rejects,
   }, null, 1));

@@ -115,6 +115,18 @@ Long runs: 24 quarters of play with the desk drawn every quarter. A career ends 
 dossier and the save still round-trips); a second run puts the player back in the office each time, so the desk itself
 is drawn for 24 quarters of a moving government — no unreadable roster line, no missing decision or quiet state.
 
+## Register and roster readability (third pass, measured)
+
+The queue is the only way to reach a decision that is below the fold, and it was cutting the names it exists to
+carry: 12 px on one line with an ellipsis (`Washington’s order: Federal ho…`) and an 8.5 px uppercase due label.
+
+| | Before | After | Contract |
+|---|---|---|---|
+| Queue title | 12 px, one line, ellipsis | **12.5 px, two lines**, complete name in `aria-label` | `titleSize >= 12.5`, 0 entries without their name |
+| Due label | 8.5 px, `text-transform: uppercase` | **10 px, sentence case** (`in 2 quarters`) | `dueSize >= 10`, `dueUpper === false` |
+| Cabinet measurements | absent | **10.5 px** row: budget, backlog, setbacks, staffing, morale | `seatNoteSize >= 10` |
+| Clamped names | 3 of 3 in the edge state | 2 of 4, both with the full name in the label | `unnamed === 0` |
+
 ## Measured
 
 | Contract | Result |

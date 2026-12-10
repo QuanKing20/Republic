@@ -1,3 +1,11 @@
+### Register readability (same pass)
+
+The queue was cutting the names it exists to carry. Measured before: titles 12px on one line with an ellipsis
+(`Washington’s order: Federal ho…`), due labels 8.5px uppercase. After: titles 12.5px over two lines with the whole
+name in `aria-label`, due labels 10px sentence case (`in 2 quarters`), cabinet measurements 10.5px. The runner now
+records computed sizes and asserts `titleSize >= 12.5`, `dueSize >= 10`, `dueUpper === false`, `unnamed === 0`,
+`seatNoteSize >= 10` for both in-office roles; 2 of 4 long titles clamp in the edge state and both keep their name.
+
 ## Dec 9 EXECUTIVE-L2 EDGE COVERAGE: backlog, setbacks, disputes, emergencies, conference reports (`freebuff/u1-u2-152`)
 
 Second pass on L2. L is still byte-identical; the desk gained the two measurements it had dropped and the runner now

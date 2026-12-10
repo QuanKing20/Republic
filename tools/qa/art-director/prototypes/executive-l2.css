@@ -114,7 +114,7 @@ body[data-exp="L2"] .xp-L2 .xp-L2-sheet .xp-L2-provenance{color:#58410f}
 .xp-L2-seat:last-child{border-bottom:0}
 
 /* the measurements the department is judged on, under the name rather than in a second wall of numbers */
-.xp-L2-seatnote{grid-column:2/-1;grid-row:2;min-width:0;font:400 10px/1.35 var(--sans);color:#a2937c;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xp-L2-seatnote{grid-column:2/-1;grid-row:2;min-width:0;font:400 10.5px/1.4 var(--sans);color:#a2937c;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body[data-exp="L2"] .xp-L2 .xp-L2-face{display:block;width:40px;height:48px;min-height:0;padding:0;border:1px solid #5c4c30;border-radius:0;background:#e7ddc7;overflow:hidden;box-shadow:none;cursor:pointer;line-height:0}
 body[data-exp="L2"] .xp-L2 .xp-L2-face:hover{border-color:#c9a45c;filter:none}
 body[data-exp="L2"] .xp-L2 .xp-L2-face:focus-visible{outline:2px solid #e2c07a;outline-offset:2px}
@@ -176,8 +176,11 @@ body[data-exp="L2"] .xp-L2 .xp-L2-small:focus-visible{outline:2px solid #e2c07a;
 .xp-L2-jump:hover{background:#1b1610}
 .xp-L2-jump:focus-visible{outline:2px solid #e2c07a;outline-offset:1px}
 .xp-L2-jump span{font:600 11px/1 var(--serif);color:#c9a45c}
-.xp-L2-jump b{min-width:0;font:600 12px/1.3 var(--sans);color:#ece3d2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.xp-L2-jump small{font:600 8.5px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#a99c86}
+/* A queue entry is a decision's name, so it gets two lines before it clamps and the full name in its label;
+   8.5px uppercase was a caption, not a title, and it cut real names ("Washington's order: Federal ho…"). */
+.xp-L2-jump b{min-width:0;font:600 12.5px/1.35 var(--sans);color:#ece3d2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.xp-L2-jump small{font:600 10px/1.35 var(--sans);letter-spacing:.02em;text-transform:none;color:#a99c86;white-space:nowrap}
+.xp-L2-jump:hover b,.xp-L2-jump:focus-visible b{color:#fff6e2}
 .xp-L2-record dl{margin:0}
 .xp-L2-rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dotted #29241b}
 .xp-L2-rec:first-child{border-top:0}

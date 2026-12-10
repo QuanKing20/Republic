@@ -883,7 +883,7 @@
       : `<p class="xp-L2-note">The budget belongs to the ${gov ? "Governor" : "President"} and the legislature.</p>`;
     const noms = d.noms.length ? dark(nomH(l)) : `<p class="xp-L2-note">${d.acting ? "A vacancy is waiting for a name; the desk shows nominees once one is put forward." : "Every department has a confirmed head."}</p>`;
     const jumps = ordered.length
-      ? `<ol class="xp-L2-jumps">${ordered.map((row, k) => `<li><a href="#xp-L2-matter-${row.it.id}" class="xp-L2-jump" title="${esc(row.it.t)}"><span>${l2Pad(k + 1)}</span><b>${esc(row.it.t)}</b><small>${esc(l2DueShort(row.it))}</small></a></li>`).join("")}</ol>`
+      ? `<ol class="xp-L2-jumps">${ordered.map((row, k) => `<li><a href="#xp-L2-matter-${row.it.id}" class="xp-L2-jump" title="${esc(row.it.t)}" aria-label="Decision ${k + 1} of ${ordered.length}: ${esc(row.it.t)} — due ${esc(l2DueShort(row.it))}"><span>${l2Pad(k + 1)}</span><b>${esc(row.it.t)}</b><small>${esc(l2DueShort(row.it))}</small></a></li>`).join("")}</ol>`
       : `<p class="xp-L2-note">The desk is clear.</p>`;
     const rec = (label, n, what) => `<div class="xp-L2-rec"><dt>${esc(label)}</dt><dd><b>${n}</b><small>${esc(what)}</small></dd></div>`;
     const facts = rec("Bills for signature", d.bills.length, d.bills.length ? d.bills[0].t : "Nothing from the chamber") +
