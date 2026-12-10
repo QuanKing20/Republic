@@ -1,0 +1,49 @@
+name: independent-legislature-replay-dec10
+on:
+  push:
+    branches: [chatgpt/legislature-independent-replay-dec10]
+    paths: ['.github/workflows/independent-legislature-replay-dec10.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1ebde8320d69b0f9a232e5fb174948ad8271f074
+          fetch-depth: 16
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - name: Verify pinned candidate and baseline
+        run: |
+          test "$(git rev-parse HEAD)" = 1ebde8320d69b0f9a232e5fb174948ad8271f074
+          git cat-file -e 8cb41169fa3bb423eb9b19ce9fc25141bdf724cd^{commit}
+          mkdir -p independent-legislature
+      - name: Focused regression tests
+        run: |
+          set -o pipefail
+          node --test tests/art-director-legislature.test.js | tee independent-legislature/regression.txt
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright --version
+          npx playwright install --with-deps chromium
+      - name: Replay both Legislature candidates
+        run: |
+          set -o pipefail
+          node tools/qa/art-director/legislature-parity.js | tee independent-legislature/browser.txt
+      - name: Verify fresh evidence
+        run: |
+          set -o pipefail
+          node -e 'const e=require("./QA/screenshots/art-legislature/evidence.json");console.log(JSON.stringify({head:e.source.head,rejects:e.rejects,verdicts:e.verdicts,interactions:e.interactions,shots:Object.keys(e.shots).length,protectedChanges:e.source.productionUntouched},null,2));if(e.source.head!=="1ebde8320d69b0f9a232e5fb174948ad8271f074"||e.rejects.length||e.source.productionUntouched.length||Object.keys(e.interactions).length!==18||Object.values(e.interactions).some(x=>x.pass!==true)||["M1","M2"].some(k=>e.verdicts[k].status!=="pass"||e.verdicts[k].failed.length||e.verdicts[k].missing.length)||Object.keys(e.shots).length!==30)process.exitCode=1' | tee independent-legislature/result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-legislature-evidence
+          path: |
+            independent-legislature/
+            QA/screenshots/art-legislature/
+          retention-days: 7
