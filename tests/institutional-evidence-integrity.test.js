@@ -6,3 +6,5 @@ const fixtures=[["correct",[{"id":"a","group":"family1","imageHash":"bbbbbbbbbbb
 for(const [name,rows,status,n] of fixtures) test(name,()=>{const r=reviewEvidence(rev,rows);assert.equal(r.status,status);assert.equal(r.holdoutGroups,n);if(name==="abstain")assert.equal(r.zeroFailureUpper95,null);});
 test("eight successful groups do not imply certainty",()=>{const r=reviewEvidence(rev,Array.from({length:8},(_,i)=>({...row,id:"id"+i,group:"g"+i,imageHash:i.toString(16).padStart(64,"0")})));assert.ok(r.zeroFailureUpper95>0.31&&r.zeroFailureUpper95<0.32);});
 test("one incorrect related view fails the group",()=>{const r=reviewEvidence(rev,[row,{...row,id:"b",result:"incorrect"}]);assert.deepEqual(r.groups,{correct:0,incorrect:1,abstain:0});assert.equal(r.zeroFailureUpper95,null);});
+
+test("same image cannot inflate independent groups",()=>{const r=reviewEvidence(rev,[row,{...row,id:"b",group:"other"}]);assert.equal(r.status,"invalid");assert.equal(r.zeroFailureUpper95,null);});
