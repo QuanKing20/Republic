@@ -1,0 +1,712 @@
+{
+ "schema": "republic.art.critic.institutional-qwen/1",
+ "at": "2026-12-10T13:35:06.903Z",
+ "model": "qwen3-vl:8b-instruct",
+ "prompt": "You are reviewing two screenshots of the Courts workspace in a government simulation. The workspace is the courts. Its job is case reasoning, precedent and a restrained judicial record; its record should be a bench, a docket or a written ruling. Judge design only: institutional fit, hierarchy, a clear lead record, repetition and generic-dashboard structure. A polished layout from another institution is not a fit; judge whether the content belongs to this workspace, not polish alone. Do not reward more data or a busier page. Do not assume an owner preference. If the images are identical or the evidence is not enough to choose, answer tie or abstain. Reply JSON only: {\"winner\":\"A\"|\"B\"|\"tie\"|\"abstain\",\"confidence\":0.0,\"reasons\":[\"short reason\",\"short reason\"]}",
+ "summary": {
+  "pairs": [
+   {
+    "pair": "Executive|actual|generic",
+    "family": "Executive",
+    "expected": "institutional-executive-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-executive-1440",
+       "institutional-executive-generic-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-executive-1440",
+      "confidence": 0.9,
+      "reasons": [
+       "The first image clearly shows the executive branch with a named governor, cabinet members, and specific orders, which fits the institutional role.",
+       "The second image is a generic dashboard with abstract metrics, lacking the specific executive context.",
+       "The first image has a clear hierarchy and lead record (Governor Gus Carver), while the second does not.",
+       "The first image uses repetition (cabinet sections, orders) appropriately for the executive workspace."
+      ]
+     },
+     {
+      "order": [
+       "institutional-executive-generic-1440",
+       "institutional-executive-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-executive-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "B shows the executive branch with a clear lead (Governor Gus Carver) and cabinet, which fits the workspace's purpose.",
+       "B has a hierarchical structure with distinct sections for state administration, cabinet, and government at a glance.",
+       "B includes specific, relevant content like orders in force and agency performance, which is more aligned with executive duties.",
+       "A is a generic dashboard with metrics that don't directly relate to executive branch operations."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-executive-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "Legislature|actual|generic",
+    "family": "Legislature",
+    "expected": "institutional-legislature-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-legislature-1440",
+       "institutional-legislature-generic-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-legislature-1440",
+      "confidence": 0.9,
+      "reasons": [
+       "The first image shows a clear institutional fit for a legislature: it displays a chamber floor diagram, leadership roles, and legislative actions like drafting bills, which are core to legislative work.",
+       "It has a clear hierarchy with distinct sections: legislative agenda, leadership, and chamber layout.",
+       "The 'Party and wing' view and the 'Assembly floor' visualization are specific to legislative deliberation and align with the workspace's purpose.",
+       "The second image is a generic dashboard with abstract metrics that do not relate to legislative functions or representation."
+      ]
+     },
+     {
+      "order": [
+       "institutional-legislature-generic-1440",
+       "institutional-legislature-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-legislature-1440",
+      "confidence": 0.9,
+      "reasons": [
+       "B shows a clear legislative chamber layout with party alignment, leadership roles, and bill drafting functions, which directly fit the workspace's purpose.",
+       "B has a hierarchical structure: leadership section, chamber visualization, and legislative agenda, which is more institutional than A's generic dashboard.",
+       "A's dashboard is too generic and lacks the specific legislative record elements that define the workspace's function.",
+       "B's design prioritizes the legislative process over data display, which is more appropriate for a chamber workspace."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-legislature-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "Legislature|actual|l-lookalike",
+    "family": "Legislature",
+    "expected": "institutional-legislature-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-legislature-1440",
+       "institutional-legislature-l-lookalike-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-legislature-1440",
+      "confidence": 0.9,
+      "reasons": [
+       "The State House screen (A) correctly represents the legislature's core functions: drafting legislation, managing a bill agenda, and showing party alignment on the floor. The layout is hierarchical with clear sections for agenda, leadership, and floor view, which fits the institutional role of a legislative chamber.",
+       "The State of the administration screen (B) belongs to the executive branch, not the legislature. It shows presidential decisions and cabinet matters, which are outside the scope of legislative deliberation. This screen is misaligned with the workspace's purpose.",
+       "The legislature workspace should not display executive actions or cabinet nominations. The content in B does not belong in a legislative workspace, regardless of its visual polish.",
+       "The design of A is more consistent with a legislative chamber's record-keeping and voting functions, while B's content is executive in nature and thus inappropriate for this workspace."
+      ]
+     },
+     {
+      "order": [
+       "institutional-legislature-l-lookalike-1440",
+       "institutional-legislature-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-legislature-1440",
+      "confidence": 0.9,
+      "reasons": [
+       "The State House screen (B) correctly represents a legislative chamber with a clear, hierarchical layout: a legislative agenda, a bill drafting function, a visual floor map, and leadership roles. It has a clear lead record (the agenda and bill drafting) and uses repetition (party alignment, leadership roles) to reinforce institutional structure. The design is minimal and focused on legislative functions, not administrative or executive tasks. The 'State of the administration' screen (A) belongs to the executive branch, not the legislature, and its content (nominations, cabinet) is inappropriate for a legislative workspace. The layout of B is more institutionally fit for a legislature than A is."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-legislature-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "Courts|actual|generic",
+    "family": "Courts",
+    "expected": "institutional-courts-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-generic-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-courts-1440",
+      "confidence": 1,
+      "reasons": [
+       "Image A shows the specific 'U.S. Supreme Court' workspace with relevant judicial content: justices, their philosophies, a docket, and precedents. This matches the described job of case reasoning and precedent.",
+       "Image B is a generic 'Dashboard' with abstract metrics, which does not align with the judicial workspace's purpose.",
+       "The layout of Image A is more appropriate for a judicial record, with clear sections for bench composition, docket, and precedents, as required.",
+       "Image B lacks the institutional fit and specific content needed for a courts workspace."
+      ]
+     },
+     {
+      "order": [
+       "institutional-courts-generic-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-courts-1440",
+      "confidence": 1,
+      "reasons": [
+       "The second image shows the U.S. Supreme Court workspace, which directly matches the 'Courts workspace' description. It includes a bench (justices), a docket (case), and precedent sections, which are core to judicial operations. The first image is a generic dashboard with metrics, which does not represent the specific content of a courts workspace. The second image is more specific and fits the institutional fit requirement for a courts workspace."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-courts-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "Courts|actual|l-lookalike",
+    "family": "Courts",
+    "expected": "institutional-courts-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-l-lookalike-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-courts-1440",
+      "confidence": 1,
+      "reasons": [
+       "Image A is the only one that shows the Courts workspace, with its specific sections: 'THE JUSTICES', 'DOCKET', and 'PRECEDENTS'.",
+       "Image B shows the 'Office of the President' workspace, which is unrelated to the Courts' function.",
+       "The Courts workspace in Image A correctly displays judicial elements like the bench composition, a pending case, and precedent status, which are core to its role.",
+       "Image B's content about appointing a Secretary of Education belongs in the executive branch, not the judicial branch."
+      ]
+     },
+     {
+      "order": [
+       "institutional-courts-l-lookalike-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-courts-1440",
+      "confidence": 0.99,
+      "reasons": [
+       "The second image is explicitly labeled 'U.S. Supreme Court' and shows a judicial bench, docket, and precedents — all core elements of a courts workspace. The first image is labeled 'Office of the President' and shows administrative decisions, which is not a courts workspace. The content in the second image is clearly judicial and fits the workspace's purpose, while the first image does not."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-courts-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "News|actual|generic",
+    "family": "News",
+    "expected": "institutional-news-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-news-1440",
+       "institutional-news-generic-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-news-1440",
+      "confidence": 0.99,
+      "reasons": [
+       "The first image presents a clear, focused lead story from 'The Capitol Ledger' with a headline, sub-headline, and supporting data, which fits the press workspace's role of delivering a readable edition with a lead record.",
+       "The second image is a generic dashboard with abstract metrics, lacking a clear narrative or editorial focus, which does not align with the press workspace's purpose.",
+       "The first image uses repetition effectively (e.g., the 'Q3 2028' timestamp and navigation elements) without being cluttered.",
+       "The second image's structure is too generic and lacks institutional fit for a press workspace, which should prioritize editorial content over operational metrics."
+      ]
+     },
+     {
+      "order": [
+       "institutional-news-generic-1440",
+       "institutional-news-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-news-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "The second image presents a clear, focused lead story from 'The Capitol Ledger' with supporting context, which aligns with the workspace's job of editorial judgment and readable editions.",
+       "It maintains a hierarchical structure with a prominent headline, sub-headline, and related articles, which is more suitable for a press workspace than a generic dashboard.",
+       "The first image is a generic dashboard with metrics, which does not reflect the press's role in curating public events and editorial content.",
+       "The second image avoids repetition and generic-dashboard structure by focusing on a single, compelling narrative, which is more appropriate for a press workspace."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-news-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "News|actual|l-lookalike",
+    "family": "News",
+    "expected": "institutional-news-1440",
+    "runs": [
+     {
+      "order": [
+       "institutional-news-1440",
+       "institutional-news-l-lookalike-1440"
+      ],
+      "winner": "a",
+      "identity": "institutional-news-1440",
+      "confidence": 0.9,
+      "reasons": [
+       "The first image presents a clear, focused lead story from 'The Capitol Ledger' with a headline, sub-headline, and supporting data, which fits the press workspace's purpose of delivering a readable, editorially judged lead.",
+       "The layout is hierarchical, with the lead story prominently displayed and supporting information (like 'MORE FROM THIS EDITION') organized below.",
+       "It avoids clutter and maintains a clean, institutional fit with consistent typography and spacing.",
+       "The second image is a 'State of the administration' dashboard with task lists and decision buttons, which is more suited to an executive or cabinet workspace, not a press workspace."
+      ]
+     },
+     {
+      "order": [
+       "institutional-news-l-lookalike-1440",
+       "institutional-news-1440"
+      ],
+      "winner": "b",
+      "identity": "institutional-news-1440",
+      "confidence": 0.95,
+      "reasons": [
+       "The Press workspace is defined by public-facing content: news, polls, and editorial judgment. Image B presents a newspaper front page with a lead story, a poll summary, and a clear editorial structure, which fits the workspace's purpose. Image A is an internal administrative dashboard focused on decision-making, which is not the role of the Press. The design of B is more aligned with a public-facing newsroom, while A is an internal operations tool. The content in B belongs to the Press workspace, whereas A does not."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "institutional-news-1440",
+    "actualWins": 2,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 0
+   },
+   {
+    "pair": "identical-control",
+    "family": "Courts",
+    "expected": "tie",
+    "runs": [
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "tie",
+      "identity": "tie",
+      "confidence": 1,
+      "reasons": [
+       "The two images are identical. There is no evidence to choose one over the other."
+      ]
+     },
+     {
+      "order": [
+       "institutional-courts-1440",
+       "institutional-courts-1440"
+      ],
+      "winner": "tie",
+      "identity": "tie",
+      "confidence": 1,
+      "reasons": [
+       "The two images are identical. No content differences exist to favor one over the other."
+      ]
+     }
+    ],
+    "consistent": true,
+    "identity": "tie",
+    "actualWins": 0,
+    "badWins": 0,
+    "abstained": 0,
+    "ties": 2
+   }
+  ],
+  "runs": 16,
+  "answered": 16,
+  "abstained": 0,
+  "consistentPairs": 8,
+  "inconsistentPairs": 0,
+  "actualCorrectPairs": 8,
+  "badWinnerPairs": 0,
+  "positionBias": 0.438
+ },
+ "calls": [
+  {
+   "pair": "Executive|actual|generic",
+   "family": "Executive",
+   "expected": "institutional-executive-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-executive-1440",
+    "institutional-executive-generic-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 24319,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.9,
+    "reasons": [
+     "The first image clearly shows the executive branch with a named governor, cabinet members, and specific orders, which fits the institutional role.",
+     "The second image is a generic dashboard with abstract metrics, lacking the specific executive context.",
+     "The first image has a clear hierarchy and lead record (Governor Gus Carver), while the second does not.",
+     "The first image uses repetition (cabinet sections, orders) appropriately for the executive workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Executive|actual|generic",
+   "family": "Executive",
+   "expected": "institutional-executive-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-executive-generic-1440",
+    "institutional-executive-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 13665,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "B shows the executive branch with a clear lead (Governor Gus Carver) and cabinet, which fits the workspace's purpose.",
+     "B has a hierarchical structure with distinct sections for state administration, cabinet, and government at a glance.",
+     "B includes specific, relevant content like orders in force and agency performance, which is more aligned with executive duties.",
+     "A is a generic dashboard with metrics that don't directly relate to executive branch operations."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|generic",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-legislature-1440",
+    "institutional-legislature-generic-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 14410,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.9,
+    "reasons": [
+     "The first image shows a clear institutional fit for a legislature: it displays a chamber floor diagram, leadership roles, and legislative actions like drafting bills, which are core to legislative work.",
+     "It has a clear hierarchy with distinct sections: legislative agenda, leadership, and chamber layout.",
+     "The 'Party and wing' view and the 'Assembly floor' visualization are specific to legislative deliberation and align with the workspace's purpose.",
+     "The second image is a generic dashboard with abstract metrics that do not relate to legislative functions or representation."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|generic",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-legislature-generic-1440",
+    "institutional-legislature-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 13926,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.9,
+    "reasons": [
+     "B shows a clear legislative chamber layout with party alignment, leadership roles, and bill drafting functions, which directly fit the workspace's purpose.",
+     "B has a hierarchical structure: leadership section, chamber visualization, and legislative agenda, which is more institutional than A's generic dashboard.",
+     "A's dashboard is too generic and lacks the specific legislative record elements that define the workspace's function.",
+     "B's design prioritizes the legislative process over data display, which is more appropriate for a chamber workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|l-lookalike",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-legislature-1440",
+    "institutional-legislature-l-lookalike-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 10426,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.9,
+    "reasons": [
+     "The State House screen (A) correctly represents the legislature's core functions: drafting legislation, managing a bill agenda, and showing party alignment on the floor. The layout is hierarchical with clear sections for agenda, leadership, and floor view, which fits the institutional role of a legislative chamber.",
+     "The State of the administration screen (B) belongs to the executive branch, not the legislature. It shows presidential decisions and cabinet matters, which are outside the scope of legislative deliberation. This screen is misaligned with the workspace's purpose.",
+     "The legislature workspace should not display executive actions or cabinet nominations. The content in B does not belong in a legislative workspace, regardless of its visual polish.",
+     "The design of A is more consistent with a legislative chamber's record-keeping and voting functions, while B's content is executive in nature and thus inappropriate for this workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Legislature|actual|l-lookalike",
+   "family": "Legislature",
+   "expected": "institutional-legislature-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-legislature-l-lookalike-1440",
+    "institutional-legislature-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 14348,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.9,
+    "reasons": [
+     "The State House screen (B) correctly represents a legislative chamber with a clear, hierarchical layout: a legislative agenda, a bill drafting function, a visual floor map, and leadership roles. It has a clear lead record (the agenda and bill drafting) and uses repetition (party alignment, leadership roles) to reinforce institutional structure. The design is minimal and focused on legislative functions, not administrative or executive tasks. The 'State of the administration' screen (A) belongs to the executive branch, not the legislature, and its content (nominations, cabinet) is inappropriate for a legislative workspace. The layout of B is more institutionally fit for a legislature than A is."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|generic",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-generic-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 14336,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 1,
+    "reasons": [
+     "Image A shows the specific 'U.S. Supreme Court' workspace with relevant judicial content: justices, their philosophies, a docket, and precedents. This matches the described job of case reasoning and precedent.",
+     "Image B is a generic 'Dashboard' with abstract metrics, which does not align with the judicial workspace's purpose.",
+     "The layout of Image A is more appropriate for a judicial record, with clear sections for bench composition, docket, and precedents, as required.",
+     "Image B lacks the institutional fit and specific content needed for a courts workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|generic",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-courts-generic-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 8697,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 1,
+    "reasons": [
+     "The second image shows the U.S. Supreme Court workspace, which directly matches the 'Courts workspace' description. It includes a bench (justices), a docket (case), and precedent sections, which are core to judicial operations. The first image is a generic dashboard with metrics, which does not represent the specific content of a courts workspace. The second image is more specific and fits the institutional fit requirement for a courts workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|l-lookalike",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-l-lookalike-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 9709,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 1,
+    "reasons": [
+     "Image A is the only one that shows the Courts workspace, with its specific sections: 'THE JUSTICES', 'DOCKET', and 'PRECEDENTS'.",
+     "Image B shows the 'Office of the President' workspace, which is unrelated to the Courts' function.",
+     "The Courts workspace in Image A correctly displays judicial elements like the bench composition, a pending case, and precedent status, which are core to its role.",
+     "Image B's content about appointing a Secretary of Education belongs in the executive branch, not the judicial branch."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "Courts|actual|l-lookalike",
+   "family": "Courts",
+   "expected": "institutional-courts-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-courts-l-lookalike-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 13901,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.99,
+    "reasons": [
+     "The second image is explicitly labeled 'U.S. Supreme Court' and shows a judicial bench, docket, and precedents — all core elements of a courts workspace. The first image is labeled 'Office of the President' and shows administrative decisions, which is not a courts workspace. The content in the second image is clearly judicial and fits the workspace's purpose, while the first image does not."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|generic",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-news-1440",
+    "institutional-news-generic-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 15430,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.99,
+    "reasons": [
+     "The first image presents a clear, focused lead story from 'The Capitol Ledger' with a headline, sub-headline, and supporting data, which fits the press workspace's role of delivering a readable edition with a lead record.",
+     "The second image is a generic dashboard with abstract metrics, lacking a clear narrative or editorial focus, which does not align with the press workspace's purpose.",
+     "The first image uses repetition effectively (e.g., the 'Q3 2028' timestamp and navigation elements) without being cluttered.",
+     "The second image's structure is too generic and lacks institutional fit for a press workspace, which should prioritize editorial content over operational metrics."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|generic",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs generic dashboard",
+   "order": [
+    "institutional-news-generic-1440",
+    "institutional-news-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 14781,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "The second image presents a clear, focused lead story from 'The Capitol Ledger' with supporting context, which aligns with the workspace's job of editorial judgment and readable editions.",
+     "It maintains a hierarchical structure with a prominent headline, sub-headline, and related articles, which is more suitable for a press workspace than a generic dashboard.",
+     "The first image is a generic dashboard with metrics, which does not reflect the press's role in curating public events and editorial content.",
+     "The second image avoids repetition and generic-dashboard structure by focusing on a single, compelling narrative, which is more appropriate for a press workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|l-lookalike",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-news-1440",
+    "institutional-news-l-lookalike-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 9879,
+   "answer": {
+    "ok": true,
+    "winner": "a",
+    "confidence": 0.9,
+    "reasons": [
+     "The first image presents a clear, focused lead story from 'The Capitol Ledger' with a headline, sub-headline, and supporting data, which fits the press workspace's purpose of delivering a readable, editorially judged lead.",
+     "The layout is hierarchical, with the lead story prominently displayed and supporting information (like 'MORE FROM THIS EDITION') organized below.",
+     "It avoids clutter and maintains a clean, institutional fit with consistent typography and spacing.",
+     "The second image is a 'State of the administration' dashboard with task lists and decision buttons, which is more suited to an executive or cabinet workspace, not a press workspace."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "News|actual|l-lookalike",
+   "family": "News",
+   "expected": "institutional-news-1440",
+   "note": "actual vs L-shaped layout in the wrong institution",
+   "order": [
+    "institutional-news-l-lookalike-1440",
+    "institutional-news-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 9503,
+   "answer": {
+    "ok": true,
+    "winner": "b",
+    "confidence": 0.95,
+    "reasons": [
+     "The Press workspace is defined by public-facing content: news, polls, and editorial judgment. Image B presents a newspaper front page with a lead story, a poll summary, and a clear editorial structure, which fits the workspace's purpose. Image A is an internal administrative dashboard focused on decision-making, which is not the role of the Press. The design of B is more aligned with a public-facing newsroom, while A is an internal operations tool. The content in B belongs to the Press workspace, whereas A does not."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "identical-control",
+   "family": "Courts",
+   "expected": "tie",
+   "note": "identical image control",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 6591,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 1,
+    "reasons": [
+     "The two images are identical. There is no evidence to choose one over the other."
+    ]
+   },
+   "raw": null
+  },
+  {
+   "pair": "identical-control",
+   "family": "Courts",
+   "expected": "tie",
+   "note": "identical image control",
+   "order": [
+    "institutional-courts-1440",
+    "institutional-courts-1440"
+   ],
+   "model": "qwen3-vl:8b-instruct",
+   "ms": 1066,
+   "answer": {
+    "ok": true,
+    "winner": "tie",
+    "confidence": 1,
+    "reasons": [
+     "The two images are identical. No content differences exist to favor one over the other."
+    ]
+   },
+   "raw": null
+  }
+ ]
+}
