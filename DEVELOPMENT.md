@@ -1,3 +1,52 @@
+## Dec 10 LEGISLATURE INSTITUTIONAL PILOT: two chamber compositions, both contract-passing (`freebuff/legislature-pilot`)
+
+First institutional workspace after Executive. Built on `8cb41169` on a separate branch; the approved Executive L and
+L2 files, `src/`, `index.html` and `assets/` are byte-untouched (the runner diffs them against the base revision and
+the test asserts the diff is empty).
+
+**Research first.** `docs/research/legislative-workspace.md` records the sources (UK Order Paper / Votes and
+Proceedings / Division List; the House Clerk's roll-call record and by-party table; CRS on Rule XXII and the Senate
+floor; the European Parliament's hemicycle seating rules), what a member actually reads, what was deliberately
+simplified, and why the agenda and the record are two surfaces.
+
+**Two compositions, not a reskin.**
+- **M1 "The Division Floor"** — a dark chamber: the painted chamber behind a scrim as the masthead; the recorded
+  division as four counts with the names behind a disclosure; the game's own `hemi()` as the room (its seat clicks
+  intact); a numbers rail (seats, majority, projection, schedule); the order of business with a four-stage
+  progression; committees with chairs; caucuses; recorded divisions; routine business.
+- **M2 "The Order Paper"** — a legislative paper: `ORDER PAPER` masthead, numbered orders of the day, committee
+  notices, members' notices, leadership, and a whip's margin carrying seats / majority / cloture (Senate) /
+  projection / slots, a compact division box and an engraved seating plan.
+
+Neither is L's reading column. They differ over 64% of the 1440 capture.
+
+**Preservation is measured, not claimed.** `tools/qa/art-director/legislature-parity.js` reads the shipped `vL()`
+handler inventory across seven fixtures (state representative, committee chair, state senator, U.S. House, U.S.
+Senate, out of office, a live negotiation), requires every gameplay handler family in both candidates (two named
+relocations: the chamber tabs and the per-bill open become in-place picks), then clicks real controls and reads the
+model before/after. 18/18 interactions act on the model. Rendering is read-only, saves round-trip byte-identically
+(`SAVE_VER` 11), the public gallery offers no member control, and the page's seats, majority, division tiles and
+figures are read back from the model and asserted.
+
+**PR #187's contract judges it.** All twelve common gates have pass receipts at 1440×900 and 1920×1080 for both
+candidates; `functionalGate` returns pass, `failed: []`, `missing: []`. 0 low-contrast text nodes in 20 measurements,
+0 unreachable controls, 0 px overflow, 0 clipped text. Median render (same state, 5 runs): shipped 7.4 ms, M1 11.9 ms,
+M2 12.4 ms.
+
+**Defects found and fixed in this pass.** A prototype root named `.lg` collided with production's chart legend
+(`display:flex`) and laid the whole floor out as one row; two coexisting sheets recoloured each other through shared
+component classes (the paper's division box turned navy) — every shared component is now scoped to its composition.
+A body-level `data-lg` attribute was being read instead of the root's `data-ch`. Painted portraits inside collapsed
+business report `naturalWidth 0`; `checkVisibility()` distinguishes "not painted" from "broken", and `decode()` on a
+loading `file://` webp can hang, so the measure races it.
+
+**Checks:** `node tools/qa/art-director/legislature-parity.js` exit 0, `rejects []`; `node --test
+tests/art-director-legislature.test.js` 11/11; `node --test tests/art-director*.test.js` 103/103.
+
+**Open:** opt-in QA only — no settings toggle and no shipped-renderer change; independent artistic acceptance is
+Freebuff 2's; one state and seed per role; the negotiation fixture is staged; production bill cards are reused inside
+both compositions. Evidence: `QA/screenshots/art-legislature/` (30 captures, `evidence.json`, `report.md`).
+
 ## Dec 9 EXECUTIVE-L2 INTEGRATION PREFLIGHT: opt-in, judged by PR #187's contract (`freebuff/u1-u2-152`)
 
 Third pass. The candidate is a **runtime adapter**, not a replacement: it wraps the game's own `render` once and,

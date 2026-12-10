@@ -1,0 +1,169 @@
+"use strict";
+// LEGISLATURE-INSTITUTIONAL-PILOT. Two compositions of the shipped Legislature workspace must preserve every
+// gameplay interaction, act on the real model, and pass PR #187's common gates at both desktop resolutions —
+// judged by the contract itself. The prototype is QA: production source must be untouched.
+const test = require("node:test"), assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), crypto = require("crypto"), { execSync } = require("child_process");
+const ROOT = path.resolve(__dirname, "..");
+const { COMMON_GATES, DESKTOP, L_REFERENCE, workspaceSpec, functionalGate } = require("../tools/qa/institutional-design/contract.js");
+const SRC = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/legislature.js"), "utf8");
+const FLOOR = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/legislature-floor.css"), "utf8");
+const PAPER = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/prototypes/legislature-paper.css"), "utf8");
+const RUNNER = fs.readFileSync(path.join(ROOT, "tools/qa/art-director/legislature-parity.js"), "utf8");
+const OUT = path.join(ROOT, "QA/screenshots/art-legislature");
+const EVIDENCE = path.join(OUT, "evidence.json");
+const BASE = "8cb41169fa3bb423eb9b19ce9fc25141bdf724cd";
+const ev = () => JSON.parse(fs.readFileSync(EVIDENCE, "utf8"));
+const sha = b => crypto.createHash("sha256").update(b).digest("hex");
+
+test("the contract describes a Legislature: deliberation, a chamber and procedural papers", () => {
+  const spec = workspaceSpec("Legislature");
+  assert.equal(spec.family, "parliamentary");
+  assert.equal(spec.purpose, "deliberation and negotiation");
+  assert.match(spec.materials, /chamber and procedural papers/);
+  assert.equal(spec.composition, "agenda, coalitions and roll calls");
+  assert.equal(L_REFERENCE, "19174101fe83857dac30255a86d7ffe95a994fb4", "the approved Executive L is unchanged");
+  assert.deepEqual([...DESKTOP], ["1440x900", "1920x1080"]);
+  assert.equal(COMMON_GATES.length, 12);
+});
+
+test("the pilot is QA-only: it is not in the shipped renderer and writes no game state", () => {
+  for (const f of ["src/screens.js", "src/ui.js", "src/govui.js", "src/congress.js"]) {
+    const src = fs.readFileSync(path.join(ROOT, f), "utf8");
+    assert.doesNotMatch(src, /LGPROTO|LGRESET|lgs-M1|lgs-M2|lg1-|lg2-/, f + " carries no pilot code");
+  }
+  // The prototype reads the model and never writes it. Comments are stripped first: prose about `rnd()` in a header
+  // is not a call, and a check that cannot tell them apart would be measuring the comment, not the code.
+  const CODE = SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  assert.doesNotMatch(CODE, /G\.[A-Za-z_$][\w$]*\s*=(?!=)/, "the prototype writes no game state");
+  assert.doesNotMatch(CODE, /Math\.random/, "no Math.random in a seeded game");
+  assert.doesNotMatch(CODE, /\brnd\s*\(/, "rendering consumes no random numbers");
+  assert.match(CODE, /hemi\(ch,/, "the seating plan is the game's own");
+  assert.match(CODE, /bCard\(b\)/, "bill actions are the game's own card");
+  assert.match(CODE, /convoH\(\)/, "a live meeting is the game's own screen");
+  assert.match(CODE, /X\.M1 = function/, "candidate M1 exists");
+  assert.match(CODE, /X\.M2 = function/, "candidate M2 exists");
+  assert.match(FLOOR, /\.lgs\.lgs-M1/, "M1 owns its surface");
+  assert.match(PAPER, /\.lgs\.lgs-M2/, "M2 owns its surface");
+  // Shared component selectors are scoped to a composition, so the two sheets can coexist without recolouring
+  // each other's documents.
+  for (const [name, css, scope] of [["floor", FLOOR, ".lgs-M1"], ["paper", PAPER, ".lgs-M2"]]) {
+    const scoped = css.match(new RegExp(scope.replace(".", "\\.") + " \\.lg-(btn|note|tile|table|order|figures)", "g")) || [];
+    assert.ok(scoped.length >= 6, name + " scopes its shared components (" + scoped.length + " found)");
+    assert.doesNotMatch(css, /\.lgs-M1\s*\{\s*display:\s*flex/, name + " is not a flex row");
+  }
+});
+
+test("the shipped screen's gameplay handlers are all present in both candidates", () => {
+  const e = ev();
+  assert.deepEqual(e.rejects, [], "the runner finished with no rejects");
+  assert.ok(Object.keys(e.parity).length >= 12, "both candidates were measured in every fixture");
+  for (const [key, p] of Object.entries(e.parity)) {
+    assert.deepEqual(p.missing, [], key + " carries every gameplay handler the shipped screen offers");
+    assert.ok(p.productionFamilies > 0, key + " was measured against a non-empty shipped screen");
+  }
+  assert.ok(e.parity["rep-M1"].relocated.some(x => /lgCh/.test(x)), "the chamber tabs are a named in-place relocation");
+  assert.ok(e.parity["rep-M2"].relocated.some(x => /lgFocus/.test(x)), "the bill row is a named in-place relocation");
+});
+
+test("every clicked control acts on the model, in both compositions", () => {
+  const e = ev();
+  const ids = Object.keys(e.interactions);
+  assert.ok(ids.length >= 16, "at least eight interactions per candidate");
+  for (const [id, r] of Object.entries(e.interactions)) assert.equal(r.pass, true, id + " acted on the model: " + JSON.stringify(r));
+  for (const dir of ["M1", "M2"]) for (const name of ["chamber", "filter", "openBill", "vote", "profile", "committee", "caucus", "hearing", "meeting"]) {
+    assert.ok(e.interactions[dir + ":" + name], dir + " exercised " + name);
+  }
+});
+
+test("both candidates pass PR #187's twelve common gates at both desktop resolutions", () => {
+  const e = ev();
+  for (const dir of ["M1", "M2"]) {
+    assert.deepEqual(Object.keys(e.receipts[dir]).sort(), [...DESKTOP].sort(), dir + " measured both viewports");
+    for (const vp of DESKTOP) {
+      assert.deepEqual(Object.keys(e.receipts[dir][vp]).sort(), [...COMMON_GATES].sort(), dir + "@" + vp + " has every gate");
+      for (const g of COMMON_GATES) {
+        const r = e.receipts[dir][vp][g];
+        assert.equal(r.status, "pass", dir + "@" + vp + ":" + g + " — " + r.evidence);
+        assert.ok(r.evidence.trim().length > 8, g + " names its evidence");
+      }
+    }
+    assert.equal(functionalGate(e.receipts[dir]).status, "pass", "the contract's own gate function passes " + dir);
+    assert.deepEqual(e.verdicts[dir], { status: "pass", failed: [], missing: [] });
+  }
+});
+
+test("the page's numbers are the model's numbers", () => {
+  const e = ev();
+  const f = e.fidelity;
+  assert.equal(f.chamber, "SH");
+  assert.ok(f.members > 0);
+  for (const dir of ["M1", "M2"]) {
+    const o = f.out[dir];
+    assert.equal(o.seatsText, true, dir + " states the chamber's seat count");
+    assert.equal(o.majority, Math.floor(f.members / 2) + 1, dir + " states the majority needed");
+    assert.equal(o.record.y, o.tiles[0].n, dir + " draws the recorded Yeas");
+    assert.equal(o.record.n, o.tiles[1].n, dir + " draws the recorded Nays");
+    assert.ok(o.record.p === o.tiles[2].n && o.record.nv === o.tiles[3].n, dir + " draws Present and Not Voting");
+    assert.ok(o.figures.includes(String(o.majority)), dir + " prints the majority figure");
+  }
+  assert.ok(/USS/.test(e.fixtures.uss.model.chamber), "a Senate fixture was measured for cloture arithmetic");
+});
+
+test("the two compositions are genuinely different, and neither is Executive L", () => {
+  const e = ev();
+  assert.equal(e.distinctness.headingsDiffer, true);
+  assert.ok(e.differencesPercent["rep@1440"] >= 40, "M1 and M2 differ over 40% of the 1440 capture");
+  assert.equal(e.distinctness.m1Surface, "floor");
+  assert.equal(e.distinctness.m2Surface, "paper");
+  assert.ok(e.distinctness.productionBlocks < e.distinctness.m1Blocks, "M1 is not the shipped screen");
+  assert.ok(e.distinctness.productionBlocks < e.distinctness.m2Blocks, "M2 is not the shipped screen");
+  assert.ok(!/decision desk|cabinet/i.test(e.distinctness.m1Head.join(" ")), "M1 is not the Executive desk");
+  assert.ok(!/decision desk|cabinet/i.test(e.distinctness.m2Head.join(" ")), "M2 is not the Executive desk");
+});
+
+test("out of office the chamber is a public gallery with no pen", () => {
+  const e = ev();
+  for (const dir of ["M1", "M2"]) {
+    assert.deepEqual(e.authorization[dir].forbidden, [], dir + " offers no member-only control out of office");
+    assert.equal(e.authorization[dir].gallery, true, dir + " says it is a public gallery");
+  }
+});
+
+test("production, saves and the approved Executive candidates are untouched", () => {
+  const e = ev();
+  assert.equal(e.baseRevision, BASE);
+  assert.deepEqual(e.source.productionUntouched, [], "no production file changed on this branch");
+  const diff = execSync("git diff --name-only " + BASE + " -- src index.html assets", { cwd: ROOT }).toString().trim();
+  assert.equal(diff, "", "the working tree changes nothing in the shipped game");
+  for (const k of Object.keys(e.measurements)) {
+    assert.equal(e.measurements[k].save.roundTrip, true, k + " save round-trips");
+    assert.equal(e.measurements[k].save.version, 11, k + " save version is unchanged");
+    assert.equal(e.measurements[k].pure.same, true, k + " rendering changed no saved state");
+    assert.equal(e.measurements[k].pure.people, true, k + " rendering created no person");
+  }
+});
+
+test("the committed captures are the ones this evidence describes", () => {
+  const e = ev();
+  const files = Object.entries(e.shots);
+  assert.ok(files.length >= 20, "fixtures and candidates captured at desktop widths");
+  for (const [key, s] of files) {
+    const p = path.join(ROOT, s.file);
+    assert.ok(fs.existsSync(p), key + " capture exists");
+    const b = fs.readFileSync(p);
+    assert.equal(sha(b), s.sha256, key + " hash matches the evidence");
+    assert.equal(b.length, s.bytes, key + " size matches the evidence");
+  }
+  for (const w of [1440, 1920]) {
+    for (const dir of ["M1", "M2"]) assert.ok(e.shots["rep-" + dir + "@" + w], "the state representative is captured in " + dir + " at " + w);
+    assert.ok(e.shots["production-rep@" + w], "the shipped screen is captured at " + w);
+  }
+});
+
+test("the runner judges with the contract and cannot pass on a stale image", () => {
+  assert.match(RUNNER, /functionalGate\(receipts\[dir\]\)/, "the verdict is the contract's");
+  assert.match(RUNNER, /naturalWidth > 0/, "images are judged by intrinsic size, not a hanging decode");
+  assert.match(RUNNER, /execSync\("git diff --name-only " \+ BASE/, "production is diffed against the base revision");
+  assert.doesNotMatch(RUNNER, /naturalWidth > 0 \|\| true/, "no tautology in the image gate");
+  assert.doesNotMatch(RUNNER, />= 0\) rejects\.push/, "no non-falsifiable length check");
+});
