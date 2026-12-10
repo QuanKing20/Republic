@@ -259,12 +259,14 @@ async function browserPass() {
     maxDiff: Math.max(0, ...promotion.map(r => r.diffs), ...stale.map(r => Math.max(r.loadedDiffs, r.afterTwelveQuarters)), ...career.map(r => Math.max(r.loadedDiffs, r.afterTwelveQuarters))),
     cyclesRun: cycles.reduce((a, r) => a + r.cycles, 0),
   };
-  const baseBranch = "freebuff/executive-l2-optin";
+  const baseBranch = "chatgpt/integrated-alpha";
+  // A local tracking branch is not guaranteed; the remote one is what this work branches from.
+  const baseRevision = (() => { try { return git("rev-parse", baseBranch); } catch (e) { return git("rev-parse", "origin/" + baseBranch); } })();
   const out = {
     schema: "republic.save.gov-integrity/1",
     at: new Date().toISOString(),
     head: git("rev-parse", "HEAD"),
-    base: { branch: baseBranch, revision: git("rev-parse", baseBranch) },
+    base: { branch: baseBranch, revision: baseRevision },
     source: Object.fromEntries(["src/congress.js", "src/sim.js", "src/campaign.js", "tests/harness.js"].map(f => [f, { file: f, gitBlob: blob(f) }])),
     promotion, stale, cycles, career, legacy, browser, summary, rejects,
   };
