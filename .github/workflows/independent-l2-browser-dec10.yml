@@ -1,0 +1,50 @@
+name: independent-l2-browser-dec10
+on:
+  push:
+    branches: [chatgpt/l2-independent-browser-dec10]
+    paths: ['.github/workflows/independent-l2-browser-dec10.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d39c396090c6f2209382c2f87b0a1cfa9f64ed96
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - name: Verify exact candidate
+        run: |
+          test "$(git rev-parse HEAD)" = d39c396090c6f2209382c2f87b0a1cfa9f64ed96
+          git status --short
+      - name: Replay committed parity regression tests
+        run: |
+          set -o pipefail
+          mkdir -p independent-l2
+          node --test tests/art-director-parity.test.js | tee independent-l2/static-before.txt
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright --version
+          npx playwright install --with-deps chromium
+      - name: Run fresh L2 interaction and visual captures
+        run: |
+          set -o pipefail
+          node tools/qa/art-director/parity.js | tee independent-l2/browser.txt
+      - name: Validate newly generated evidence
+        run: |
+          set -o pipefail
+          node --test tests/art-director-parity.test.js | tee independent-l2/static-after.txt
+          node -e 'const e=require("./QA/screenshots/art-executive-parity/evidence.json"); console.log(JSON.stringify({rejects:e.rejects,interactions:e.interactions,purity:e.purity,roles:e.roles},null,2)); if(e.rejects.length||Object.values(e.interactions).some(x=>!x.pass))process.exitCode=1' | tee independent-l2/results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-l2-evidence
+          path: |
+            independent-l2/
+            QA/screenshots/art-executive-parity/evidence.json
+            QA/screenshots/art-executive-parity/*.png
+          retention-days: 7
