@@ -1,6 +1,41 @@
 # Continuation checkpoint
 
-## LEGISLATURE-INDEPENDENT-ACCEPTANCE (2026-12-10, current)
+## EXECUTIVE-INTEGRATED-REVIEW (2026-12-10, current)
+
+- **Reviewed two revisions of PR #190** from pristine worktrees: `31eb04d3` (the head ChatGPT replayed) and
+  `a8cf33f5` (the fail-safe revision published during this review). Neither production file was modified; nothing
+  merged. Receipts: `evidence/EXECUTIVE-ACCEPTANCE-31EB04D3.md` and `EXECUTIVE-ACCEPTANCE-A8CF33F5.md` + JSON.
+- **Screening:** 16 captures per revision (8 shipped, 8 preview: President ×2 seeds, Governor, observer, 1440/1920),
+  all accept, mean score 1, 0 functional fails, 0 page errors. Rubric's closest limit is the observer's contrast 6.52.
+- **Interactions 12/12:** settings switch on and off by pointer in the game menu; a decision by pointer and by Tab +
+  Enter (27 tabs, visible ring); sign and veto; budget step and submit (reaches "talks"); executive order; queue jump;
+  cabinet profile; courts. Focus and scroll are restored exactly after a handler re-renders (260px → 260px).
+- **Painted-background contrast**, which the rubric skips and the author's evidence did not sample: text is made
+  transparent, the page screenshotted whole, and each glyph box sampled. 0 runs below AA in both variants; worst is
+  the 9px "Due in 2 quarters" at 4.91:1; observer 6.52:1. Whole-element sampling gave false failures (button borders)
+  and was replaced by Range line boxes with a 1px inset.
+- **Resilience 11/11 on `a8cf33f5`.** The first revision had two gaps: a refused desk left `--exl2-top` at 102px, and
+  a failed desk could not be removed because it drew straight into the page. `a8cf33f5` builds the markup off-page,
+  checks the preview root, restores the shipped markup exactly on empty/throw/half-drawn/post-swap failure, clears
+  flags on every path and records `lastFailure`. My probes: renderRefuses, renderThrows, halfDrawn, afterSwapThrows,
+  moduleMissing, truthy string, switchOff, oldSave, otherTab, doubleInstall, garbage settings store.
+- **Gameplay equivalence:** the preview pen and the shipped pen (Legislature bill card — the shipped Executive tab
+  lists the signature queue but carries no pen of its own) leave **byte-identical** saves and identical quarters;
+  a decision through both screens is byte-identical. Renders read-only; save round-trips; setting is not in the save;
+  it persists to `rpsSet`.
+- **Role authorization 3/3:** President (level F, role-pres), Governor (level S, role-gov), a state legislator (level
+  null, dossier, no pen, 0 forbidden handlers). The three compositions are distinct.
+- **Visual review:** direction holds (document, not cards; strong on identity and reading before choosing). Owner's
+  "still needs refinement" is supported by measurements: first memo at 563px in an 829px pane with options at 704px;
+  Governor's 1920 two-up body is 151px ≈ 22 characters a line; 9px due line at 4.91:1; duplicated "on the desk"
+  label; queue rail 10–11px; page 6,987px with a nested-scroll rail.
+
+Next safe step: post the receipt to #190 (done). If the owner asks for a third revision, re-run the same command at
+its `--revision=`; do not merge #184 or #190.
+
+---
+
+## LEGISLATURE-INDEPENDENT-ACCEPTANCE (2026-12-10)
 
 - **Both candidates accepted at `1ebde832`.** M1 «The Division Floor» and M2 «The Order Paper», 11 captures each,
   accept 11/11, mean score 1, 0 failed criteria, 0 page errors. Candidates read from a pristine worktree

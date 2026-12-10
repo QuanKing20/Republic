@@ -61,6 +61,9 @@ result is an owner preference. The old `acceptance` object now reports functiona
 - `legislature-acceptance.js` - independent acceptance of the two Legislature candidates at an exact revision: own
   fixtures, own measurements, real pointer and keyboard events, authorization, progression, first-screen offsets and a
   save round trip.
+- `executive-acceptance.js` - independent review of the integrated Executive preview: own fixtures for President,
+  Governor and observer, painted-background contrast from the screenshot's pixels, real pointer and keyboard events,
+  fail-safe probes on the opt-in switch, and save/quarter equivalence with the shipped pen.
 - `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
 - `tests/art-critic.test.js` - rubric, gate statuses, acceptance/screening split, measured type scale, decision truth,
   abstention and reversal logic (32 tests). `tests/decision-audit.test.js` adds 13 omitted/stale/label/context/reach
@@ -93,6 +96,54 @@ node --test tests/art-critic-groups.test.js
 
 Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd1689m` (HF cache, CUDA),
 `qwen3-vl:4b-instruct` (Ollama, sequential). No image or prompt leaves the machine.
+
+## Executive desk preview (PR #190, 2026-12-10)
+
+Freebuff 1 put the accepted L2 Executive desk behind **Settings → Display → Executive desk (preview)** (`ST.ex2`,
+default off). I reviewed the integrated interface at two revisions, both read from pristine worktrees: the first public
+head `31eb04d3` and the fail-safe revision `a8cf33f5`. The author's `integration-optin.js` is not used.
+`executive-acceptance.js` boots its own fixtures from the game's constructors (President seed 21 and 7, Governor seed
+21, a state legislator observing, in one state), turns the preview on through the shipped settings switch by real
+pointer in the game menu, measures with the critic's own rubric, samples the painted background behind every text run,
+and attacks the switch.
+
+| revision | captures | accept | functional fail | interactions | resilience | roles | equivalence | worst painted text | page errors |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `31eb04d3` | 16 (8 shipped, 8 preview) | 16/16 | 0 | 12/12 | 11/11 | 3/3 | sign, quarter, decision identical | 4.91:1 | 0 |
+| `a8cf33f5` | 16 | 16/16 | 0 | 12/12 | 11/11 | 3/3 | identical | 4.91:1 | 0 |
+
+**Painted-background contrast** was never measured before: the rubric skips a text run on a gradient or an image, and
+the author's evidence says the painted band was not contrast-sampled. This runner makes the text transparent,
+screenshots the whole page at 1440×900's width, and reads each run's real pixels. Once the glyph box is sampled rather
+than the whole element (a button's border is not its background), both variants measure zero runs below their own AA
+limit. The tightest text is the memo's 9px «Due in 2 quarters», 4.91:1 against its paper; the observer's smallest run
+is 6.52:1.
+
+**Production resilience.** The first revision caught a thrown desk and kept the shipped screen, but a refused desk
+(no markup) left the preview's `--exl2-top` at 102px, and a failed desk could not be taken back off the page because
+it drew straight into it. The fail-safe revision builds the markup off the page first, checks for the preview root,
+and restores the shipped markup exactly for an empty build, a thrown build, half-drawn markup and a throw after the
+swap; every path clears the flag and the offset, counts a restore and names the last failure. My probes confirm all
+eleven cases on `a8cf33f5` and expose the two small gaps on `31eb04d3` (recorded as not-applicable or failed for that
+revision, not as a design defect).
+
+**Gameplay consequences.** Sign, veto, budget step and submit, an executive order, a decision, a queue jump, a cabinet
+profile and the courts link all act on the model by real pointer; a decision is also resolved with Tab and Enter (27
+tabs, visible focus ring). Signing the same bill through the preview pen and the shipped pen leaves **byte-identical**
+saves, and so does the quarter after it; a decision resolved through both screens is also byte-identical. Renders are
+read-only, the save round-trips, and the setting is not in the save.
+
+**Visual review (owner asked for meaningful refinement).** The direction holds: a decision is a cream document on a
+dark desk, not a card. Recommendations, measured where possible: lift the first memo above the fold (it starts at
+563px in an 829px pane, its options at 704px); keep one column for the memo above ~1600px (the Governor's two-up body
+is 151px ≈ 22 characters a line against 532px ≈ 76 for the President); say «01 · On the desk» once; raise the 9px due
+line (4.91:1); give the queue rail 12px; show a hierarchy in the option row; break the signature sheet's provisions
+into lines; label the observer's standing note; and shorten the trip through a 6,987px page whose rail scrolls inside
+itself.
+
+Receipts: `evidence/EXECUTIVE-ACCEPTANCE-31EB04D3.md`, `EXECUTIVE-ACCEPTANCE-A8CF33F5.md` and their JSON, with every
+capture, contrast sample, interaction, resilience probe, role and save comparison.
+Run: `NODE_PATH=<playwright> node tools/qa/art-critic/executive-acceptance.js --app=<worktree> --revision=<sha>`.
 
 ## Legislature candidates M1 and M2 (PR #189, 2026-12-10)
 
