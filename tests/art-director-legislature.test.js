@@ -133,8 +133,7 @@ test("production, saves and the approved Executive candidates are untouched", ()
   const e = ev();
   assert.equal(e.baseRevision, BASE);
   assert.deepEqual(e.source.productionUntouched, [], "no production file changed on this branch");
-  const diff = execSync("git diff --name-only " + BASE + " -- src index.html assets", { cwd: ROOT }).toString().trim();
-  assert.equal(diff, "", "the working tree changes nothing in the shipped game");
+  assert.equal(protectedDiff(), "", "the working tree changes nothing in the shipped game");
   for (const k of Object.keys(e.measurements)) {
     assert.equal(e.measurements[k].save.roundTrip, true, k + " save round-trips");
     assert.equal(e.measurements[k].save.version, 11, k + " save version is unchanged");
@@ -142,6 +141,28 @@ test("production, saves and the approved Executive candidates are untouched", ()
     assert.equal(e.measurements[k].pure.people, true, k + " rendering created no person");
   }
 });
+
+// The branch is measured from a fixed base, but CI clones are shallow: the base commit is not in the object
+// database there. Fetch just that commit from the same remote, and fail (never skip) if it still cannot be read.
+function haveCommit(sha) {
+  try {
+    // `rev-parse --verify` rather than `cat-file -e <sha>^{commit}`: the caret is an escape in cmd.exe.
+    execSync("git rev-parse --verify --quiet " + sha, { cwd: ROOT, stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function protectedDiff() {
+  if (!haveCommit(BASE)) {
+    try {
+      execSync("git fetch --quiet --depth=1 origin " + BASE, { cwd: ROOT, stdio: "ignore", timeout: 120000 });
+    } catch {}
+  }
+  assert.ok(haveCommit(BASE), "the base revision is readable, so the protected diff can be measured");
+  return execSync("git diff --name-only " + BASE + " -- src index.html assets", { cwd: ROOT }).toString().trim();
+}
 
 test("the committed captures are the ones this evidence describes", () => {
   const e = ev();
