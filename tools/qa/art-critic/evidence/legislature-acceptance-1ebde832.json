@@ -1,0 +1,7322 @@
+{
+ "schema": "republic.art.critic.legislature-acceptance/1",
+ "at": "2026-12-10T21:16:36.345Z",
+ "revision": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
+ "app": "D:\\Documents\\Republic\\Art-Director-Leg-1ebde832",
+ "wantedRevision": "1ebde8320d69b0f9a232e5fb174948ad8271f074",
+ "sources": {
+  "tools/qa/art-director/prototypes/legislature.js": "4d15333446cbd26c3ee6b74c2ef4377d8ebcfee7ecadfb3972e6af31b4517eae",
+  "tools/qa/art-director/prototypes/legislature-floor.css": "609fadcb37cda2aa6e2f19f86d5acaeb7da9c808cd4168a5753cf3f3fce5bf99",
+  "tools/qa/art-director/prototypes/legislature-paper.css": "819c7e59a4311a6db1bec049ee2c8aa82e261695999c5c7ff6f621232a632be9"
+ },
+ "candidates": {
+  "M1": "legislature-floor.css",
+  "M2": "legislature-paper.css"
+ },
+ "fixtures": [
+  {
+   "key": "rep-a",
+   "role": "rep",
+   "seed": 12,
+   "quarters": 5,
+   "meeting": false,
+   "expects": {
+    "bills": 2,
+    "division": true
+   },
+   "seen": {
+    "seats": 99,
+    "bills": 2,
+    "division": true,
+    "committee": false,
+    "meeting": false,
+    "cloture": false,
+    "observer": false
+   },
+   "valid": true,
+   "problems": []
+  },
+  {
+   "key": "rep-b",
+   "role": "rep",
+   "seed": 103,
+   "quarters": 9,
+   "meeting": false,
+   "expects": {
+    "bills": 2,
+    "division": true
+   },
+   "seen": {
+    "seats": 99,
+    "bills": 2,
+    "division": true,
+    "committee": false,
+    "meeting": false,
+    "cloture": false,
+    "observer": false
+   },
+   "valid": true,
+   "problems": []
+  },
+  {
+   "key": "sen-a",
+   "role": "sen",
+   "seed": 34,
+   "quarters": 6,
+   "meeting": false,
+   "expects": {
+    "bills": 2,
+    "division": true
+   },
+   "seen": {
+    "seats": 33,
+    "bills": 2,
+    "division": true,
+    "committee": false,
+    "meeting": false,
+    "cloture": false,
+    "observer": false
+   },
+   "valid": true,
+   "problems": []
+  },
+  {
+   "key": "chair",
+   "role": "chair",
+   "seed": 56,
+   "quarters": 6,
+   "meeting": false,
+   "expects": {
+    "bills": 2,
+    "committee": true,
+    "division": true
+   },
+   "seen": {
+    "seats": 99,
+    "bills": 2,
+    "division": true,
+    "committee": true,
+    "meeting": false,
+    "cloture": false,
+    "observer": false
+   },
+   "valid": true,
+   "problems": []
+  },
+  {
+   "key": "ush",
+   "role": "ush",
+   "seed": 78,
+   "quarters": 7,
+   "meeting": false,
+   "expects": {
+    "bills": 2,
+    "division": true
+   },
+   "seen": {
+    "seats": 435,
+    "bills": 2,
+    "division": true,
+    "committee": false,
+    "meeting": false,
+    "cloture": false,
+    "observer": false
+   },
+   "valid": true,
+   "problems": []
+  },
+  {
+   "key": "uss",
+   "role": "uss",
+   "seed": 90,
+   "quarters": 6,
+   "meeting": false,
+   "expects": {
+    "bills": 2,
+    "division": true,
+    "cloture": true
+   },
+   "seen": {
+    "seats": 100,
+    "bills": 2,
+    "division": true,
+    "committee": false,
+    "meeting": false,
+    "cloture": true,
+    "observer": false
+   },
+   "valid": true,
+   "problems": []
+  },
+  {
+   "key": "meeting",
+   "role": "rep",
+   "seed": 41,
+   "quarters": 6,
+   "meeting": true,
+   "expects": {
+    "bills": 2,
+    "meeting": true,
+    "division": true
+   },
+   "seen": {
+    "seats": 99,
+    "bills": 2,
+    "division": true,
+    "committee": false,
+    "meeting": true,
+    "cloture": false,
+    "observer": false
+   },
+   "valid": true,
+   "problems": []
+  },
+  {
+   "key": "obs",
+   "role": "obs",
+   "seed": 61,
+   "quarters": 6,
+   "meeting": false,
+   "expects": {
+    "observer": true
+   },
+   "seen": {
+    "seats": 0,
+    "bills": 0,
+    "division": false,
+    "committee": false,
+    "meeting": false,
+    "cloture": false,
+    "observer": true
+   },
+   "valid": true,
+   "problems": []
+  }
+ ],
+ "invalidFixtures": [],
+ "captures": {
+  "rep-a|M1|1440": {
+   "id": "rep-a|M1|1440",
+   "fixture": "rep-a",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/rep-a-M1-1440.png",
+   "imageHash": "df0ce9f64d3f0c4d5de394afe1368801b71c8d28f62eb8731e3519b8ecbbe189",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2082,
+    "bodySize": 14,
+    "bodySource": "median of 6 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 0.9582846980068415,
+    "blocks": 10,
+    "longParas": 1,
+    "portraits": 11,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.679,
+       "max": 0.75
+      },
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.286,
+       "max": 1.286
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2082,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.96,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "rep-a|M1|1920": {
+   "id": "rep-a|M1|1920",
+   "fixture": "rep-a",
+   "dir": "M1",
+   "width": 1920,
+   "image": "qa-report/art-critic/legislature/rep-a-M1-1920.png",
+   "imageHash": "e0950daf10e73eacf0c69a7bd8586d1257c840126aaf2c882211287d30db4366",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 2082,
+    "bodySize": 14,
+    "bodySource": "median of 6 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 0.6085495067592255,
+    "blocks": 10,
+    "longParas": 1,
+    "portraits": 11,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.679,
+       "max": 0.75
+      },
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.286,
+       "max": 1.286
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2082,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.61,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "rep-a|M2|1440": {
+   "id": "rep-a|M2|1440",
+   "fixture": "rep-a",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/rep-a-M2-1440.png",
+   "imageHash": "c942846527975f56b6550bc9f2cf11d5e603bc98cc45f58f056901dcc9c811bb",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2173,
+    "bodySize": 14,
+    "bodySource": "median of 5 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.4407177466193188,
+    "blocks": 6,
+    "longParas": 1,
+    "portraits": 10,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2173,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.44,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "rep-a|M2|1920": {
+   "id": "rep-a|M2|1920",
+   "fixture": "rep-a",
+   "dir": "M2",
+   "width": 1920,
+   "image": "qa-report/art-critic/legislature/rep-a-M2-1920.png",
+   "imageHash": "24e8036e492c3a777359466c32bc2a782567bc943428def83a78f36c8baba671",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 2173,
+    "bodySize": 14,
+    "bodySource": "median of 7 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.031510803746525,
+    "blocks": 6,
+    "longParas": 1,
+    "portraits": 10,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "3 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2173,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.03,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "rep-b|M1|1440": {
+   "id": "rep-b|M1|1440",
+   "fixture": "rep-b",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/rep-b-M1-1440.png",
+   "imageHash": "f4c22197f8c4ea759ed17d431fa566f1ae3ea7d4bf8f5889fd02ca33a3784b49",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2340,
+    "bodySize": 14,
+    "bodySource": "median of 6 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 1.07703467499328,
+    "blocks": 10,
+    "longParas": 1,
+    "portraits": 15,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.679,
+       "max": 0.75
+      },
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.286,
+       "max": 1.286
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2340,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.08,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "rep-b|M2|1440": {
+   "id": "rep-b|M2|1440",
+   "fixture": "rep-b",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/rep-b-M2-1440.png",
+   "imageHash": "0fe4c091bc0a5da184f0156a67e9aab122a19e9126f23a093a4d6213e08fd5de",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2432,
+    "bodySize": 14,
+    "bodySource": "median of 5 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.5562658578179642,
+    "blocks": 6,
+    "longParas": 1,
+    "portraits": 14,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2432,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.56,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "sen-a|M1|1440": {
+   "id": "sen-a|M1|1440",
+   "fixture": "sen-a",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/sen-a-M1-1440.png",
+   "imageHash": "6f08b7b5581f865fcfc78e4eec2ad73a369214eb9fcd21b646b8d10b28a35183",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2139,
+    "bodySize": 13,
+    "bodySource": "median of 5 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 0.984520158038729,
+    "blocks": 10,
+    "longParas": 2,
+    "portraits": 14,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.731,
+       "max": 0.808
+      },
+      {
+       "min": 0.846,
+       "max": 0.923
+      },
+      {
+       "min": 0.962,
+       "max": 1.077
+      },
+      {
+       "min": 1.385,
+       "max": 1.385
+      },
+      {
+       "min": 3.077,
+       "max": 3.077
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 54,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2139,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.08,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 3.08 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.98,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "sen-a|M2|1440": {
+   "id": "sen-a|M2|1440",
+   "fixture": "sen-a",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/sen-a-M2-1440.png",
+   "imageHash": "90d8119ccbd934210a34266a10b8b4c95bc0250c592eddf22de3c80caf4c03f2",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2230,
+    "bodySize": 14,
+    "bodySource": "median of 5 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.4785092383622096,
+    "blocks": 6,
+    "longParas": 2,
+    "portraits": 13,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 54,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2230,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.48,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "chair|M1|1440": {
+   "id": "chair|M1|1440",
+   "fixture": "chair",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/chair-M1-1440.png",
+   "imageHash": "f8b7b5edb04b572cba1295c1ef3658e16861b2ec06ba9ba0a72c68b7ede04054",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2113,
+    "bodySize": 13,
+    "bodySource": "median of 5 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 0.9725531060943593,
+    "blocks": 10,
+    "longParas": 1,
+    "portraits": 15,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.731,
+       "max": 0.808
+      },
+      {
+       "min": 0.846,
+       "max": 0.923
+      },
+      {
+       "min": 0.962,
+       "max": 1.077
+      },
+      {
+       "min": 1.385,
+       "max": 1.385
+      },
+      {
+       "min": 3.077,
+       "max": 3.077
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2113,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.08,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 3.08 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.97,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "chair|M2|1440": {
+   "id": "chair|M2|1440",
+   "fixture": "chair",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/chair-M2-1440.png",
+   "imageHash": "69e7abf016af68424c286927dee43a078a740b15fe0e81da03ac807ae07b696e",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2204,
+    "bodySize": 14,
+    "bodySource": "median of 4 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.4612710140584348,
+    "blocks": 6,
+    "longParas": 1,
+    "portraits": 14,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 120,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2204,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.46,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "ush|M1|1440": {
+   "id": "ush|M1|1440",
+   "fixture": "ush",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/ush-M1-1440.png",
+   "imageHash": "baedd737dea11df1ba378e6832e92fba05abb9a80d370f75b8960f1631bb36d3",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2313,
+    "bodySize": 14,
+    "bodySource": "median of 6 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 1.0646073518202805,
+    "blocks": 10,
+    "longParas": 2,
+    "portraits": 16,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.679,
+       "max": 0.75
+      },
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.286,
+       "max": 1.286
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 456,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2313,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.06,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "ush|M2|1440": {
+   "id": "ush|M2|1440",
+   "fixture": "ush",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/ush-M2-1440.png",
+   "imageHash": "a7bb610a44c94ff0461bdbc4ea29c1f41d7f603f17d041c28c884cb4723029ca",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2404,
+    "bodySize": 14,
+    "bodySource": "median of 5 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.5219811205332758,
+    "blocks": 6,
+    "longParas": 2,
+    "portraits": 15,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 456,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2404,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.52,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "uss|M1|1440": {
+   "id": "uss|M1|1440",
+   "fixture": "uss",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/uss-M1-1440.png",
+   "imageHash": "4d7db236dc8b730e9eef9c698925a68f9075fd587ca4071cfcb09bd1942beb7a",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2307,
+    "bodySize": 14,
+    "bodySource": "median of 4 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 10.017452082791827
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 1.032000515329256,
+    "blocks": 10,
+    "longParas": 4,
+    "portraits": 15,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.679,
+       "max": 0.75
+      },
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.286,
+       "max": 1.286
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 121,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "3 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.02,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2307,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.03,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "uss|M1|1920": {
+   "id": "uss|M1|1920",
+   "fixture": "uss",
+   "dir": "M1",
+   "width": 1920,
+   "image": "qa-report/art-critic/legislature/uss-M1-1920.png",
+   "imageHash": "593d57669fda582d8bbcde3ee3fb96c2682935d693b8992ae52427a85e8347ad",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 2307,
+    "bodySize": 14,
+    "bodySource": "median of 6 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     18,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 20,
+    "density": 0.6743149433686518,
+    "blocks": 10,
+    "longParas": 4,
+    "portraits": 15,
+    "articleCount": 2,
+    "headingCount": 7,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.679,
+       "max": 0.75
+      },
+      {
+       "min": 0.786,
+       "max": 0.857
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.286,
+       "max": 1.286
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 121,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2307,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2.86,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.67,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 20,
+     "threshold": ">= 3 component types",
+     "reason": "20 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "uss|M2|1440": {
+   "id": "uss|M2|1440",
+   "fixture": "uss",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/uss-M2-1440.png",
+   "imageHash": "d1091a4f3ed6c53e079d60b43d064b83fc5936701e9233a742f184f1129321cd",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2398,
+    "bodySize": 14,
+    "bodySource": "median of 5 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.5105792517089296,
+    "blocks": 6,
+    "longParas": 4,
+    "portraits": 14,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 121,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2398,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.51,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "uss|M2|1920": {
+   "id": "uss|M2|1920",
+   "fixture": "uss",
+   "dir": "M2",
+   "width": 1920,
+   "image": "qa-report/art-critic/legislature/uss-M2-1920.png",
+   "imageHash": "05b052edf3206b65e82cc09e52587fa4ecda5877264a8aac0abd6278bc76c871",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 2398,
+    "bodySize": 14,
+    "bodySource": "median of 7 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     8.5,
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     17,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 21,
+    "density": 1.0821803248402524,
+    "blocks": 6,
+    "longParas": 4,
+    "portraits": 14,
+    "articleCount": 3,
+    "headingCount": 7,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.607,
+       "max": 0.643
+      },
+      {
+       "min": 0.714,
+       "max": 0.786
+      },
+      {
+       "min": 0.821,
+       "max": 0.893
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.214,
+       "max": 1.214
+      },
+      {
+       "min": 3.143,
+       "max": 3.143
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 121,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "3 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2398,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.14,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "6 type steps from 12 resolved sizes; the heading is 3.14 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.08,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 21,
+     "threshold": ">= 3 component types",
+     "reason": "21 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "meeting|M1|1440": {
+   "id": "meeting|M1|1440",
+   "fixture": "meeting",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/meeting-M1-1440.png",
+   "imageHash": "cd21b2c37906755947ce0424b600c6bffbba8f711b29449cf016d6d943781ad7",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 2,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2593,
+    "bodySize": 13,
+    "bodySource": "median of 2 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     11,
+     11.5,
+     12,
+     13,
+     14,
+     16,
+     17,
+     25,
+     38,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 10.017452082791827
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 2,
+    "maxRepeat": 1,
+    "components": 25,
+    "density": 0.8347977708034228,
+    "blocks": 11,
+    "longParas": 1,
+    "portraits": 14,
+    "articleCount": 2,
+    "headingCount": 10,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.846,
+       "max": 0.923
+      },
+      {
+       "min": 1,
+       "max": 1.077
+      },
+      {
+       "min": 1.231,
+       "max": 1.308
+      },
+      {
+       "min": 1.923,
+       "max": 1.923
+      },
+      {
+       "min": 2.923,
+       "max": 3.077
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 123,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "3 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.02,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2593,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.08,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 10 resolved sizes; the heading is 3.08 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "2 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.83,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 25,
+     "threshold": ">= 3 component types",
+     "reason": "25 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "meeting|M2|1440": {
+   "id": "meeting|M2|1440",
+   "fixture": "meeting",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/meeting-M2-1440.png",
+   "imageHash": "22678fd3a9efe07b6803802883a645e8b713f28ea5bffc98e9b897d14239f830",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 2,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0
+   },
+   "steps": [
+    1,
+    0
+   ],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 2684,
+    "bodySize": 13,
+    "bodySource": "median of 1 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     11,
+     11.5,
+     12,
+     13,
+     14,
+     16,
+     38,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 10.804544939943487
+    },
+    "clipped": [],
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "loud": 2,
+    "maxRepeat": 1,
+    "components": 26,
+    "density": 1.1072965853060837,
+    "blocks": 7,
+    "longParas": 1,
+    "portraits": 13,
+    "articleCount": 3,
+    "headingCount": 10,
+    "semanticKinds": 8,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.846,
+       "max": 0.923
+      },
+      {
+       "min": 1,
+       "max": 1.077
+      },
+      {
+       "min": 1.231,
+       "max": 1.231
+      },
+      {
+       "min": 2.923,
+       "max": 2.923
+      },
+      {
+       "min": 3.385,
+       "max": 3.385
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 123,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "2 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 10.8,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 2684,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.38,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 8 resolved sizes; the heading is 3.38 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 2,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "2 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.11,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 26,
+     "threshold": ">= 3 component types",
+     "reason": "26 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "obs|M1|1440": {
+   "id": "obs|M1|1440",
+   "fixture": "obs",
+   "dir": "M1",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/obs-M1-1440.png",
+   "imageHash": "58eaa64ea78527c448fd7c84d27d7f571daef6d8f87265e389711eb0d5c8831f",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 1796,
+    "bodySize": 13,
+    "bodySource": "median of 8 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 16,
+    "density": 0.9883965220109467,
+    "blocks": 8,
+    "longParas": 1,
+    "portraits": 10,
+    "articleCount": 0,
+    "headingCount": 8,
+    "semanticKinds": 5,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.731,
+       "max": 0.731
+      },
+      {
+       "min": 0.846,
+       "max": 0.923
+      },
+      {
+       "min": 0.962,
+       "max": 1.077
+      },
+      {
+       "min": 3.077,
+       "max": 3.077
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 115,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 1796,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.08,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "4 type steps from 8 resolved sizes; the heading is 3.08 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.99,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 16,
+     "threshold": ">= 3 component types",
+     "reason": "16 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "obs|M1|1920": {
+   "id": "obs|M1|1920",
+   "fixture": "obs",
+   "dir": "M1",
+   "width": 1920,
+   "image": "qa-report/art-critic/legislature/obs-M1-1920.png",
+   "imageHash": "b974b7a9380065d13344f0709cbc9d428468535d8e1c219a42d7dfc16eb5e40d",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 1796,
+    "bodySize": 13,
+    "bodySource": "median of 7 visible text runs >= 40 chars",
+    "headingSize": 40,
+    "typeSizes": [
+     9.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     40
+    ],
+    "contrast": {
+     "bodyMin": 9.445451701452324
+    },
+    "clipped": [],
+    "images": {
+     "visible": 4,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 16,
+    "density": 0.6128352909186878,
+    "blocks": 8,
+    "longParas": 1,
+    "portraits": 10,
+    "articleCount": 0,
+    "headingCount": 8,
+    "semanticKinds": 5,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.731,
+       "max": 0.731
+      },
+      {
+       "min": 0.846,
+       "max": 0.923
+      },
+      {
+       "min": 0.962,
+       "max": 1.077
+      },
+      {
+       "min": 3.077,
+       "max": 3.077
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 115,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "4 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 9.45,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 1796,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.08,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "4 type steps from 8 resolved sizes; the heading is 3.08 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.61,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 16,
+     "threshold": ">= 3 component types",
+     "reason": "16 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "obs|M2|1440": {
+   "id": "obs|M2|1440",
+   "fixture": "obs",
+   "dir": "M2",
+   "width": 1440,
+   "image": "qa-report/art-critic/legislature/obs-M2-1440.png",
+   "imageHash": "250001967b4031476676220bc4562dafd2b69b224a8736ed6a9fe60320da1911",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1440,
+     "height": 900,
+     "scrollWidth": 1440,
+     "innerWidth": 1440
+    },
+    "textChars": 1887,
+    "bodySize": 13,
+    "bodySource": "median of 8 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 18,
+    "density": 1.3560476707887066,
+    "blocks": 4,
+    "longParas": 1,
+    "portraits": 9,
+    "articleCount": 1,
+    "headingCount": 8,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.692,
+       "max": 0.769
+      },
+      {
+       "min": 0.808,
+       "max": 0.885
+      },
+      {
+       "min": 0.923,
+       "max": 1
+      },
+      {
+       "min": 1.077,
+       "max": 1.077
+      },
+      {
+       "min": 3.385,
+       "max": 3.385
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 115,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "3 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 1887,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.38,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 10 resolved sizes; the heading is 3.38 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1.36,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 18,
+     "threshold": ">= 3 component types",
+     "reason": "18 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  },
+  "obs|M2|1920": {
+   "id": "obs|M2|1920",
+   "fixture": "obs",
+   "dir": "M2",
+   "width": 1920,
+   "image": "qa-report/art-critic/legislature/obs-M2-1920.png",
+   "imageHash": "221edf36cc755aa15fa41cec7b2c6f922587da481846bdf5cdf10f7714a384de",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "margin": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "steps": [],
+   "evidence": {
+    "applicability": {
+     "actions": false,
+     "reach": true
+    },
+    "viewport": {
+     "width": 1920,
+     "height": 1080,
+     "scrollWidth": 1920,
+     "innerWidth": 1920
+    },
+    "textChars": 1887,
+    "bodySize": 12.5,
+    "bodySource": "median of 11 visible text runs >= 40 chars",
+    "headingSize": 44,
+    "typeSizes": [
+     9,
+     10,
+     10.5,
+     11,
+     11.5,
+     12,
+     12.5,
+     13,
+     14,
+     44
+    ],
+    "contrast": {
+     "bodyMin": 8.214647274561665
+    },
+    "clipped": [],
+    "images": {
+     "visible": 3,
+     "broken": 0
+    },
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 18,
+    "density": 0.9860914466561174,
+    "blocks": 4,
+    "longParas": 1,
+    "portraits": 9,
+    "articleCount": 1,
+    "headingCount": 8,
+    "semanticKinds": 7,
+    "genericScore": 0,
+    "gridCards": 0,
+    "gridScore": 0,
+    "narrative": true,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.72,
+       "max": 0.8
+      },
+      {
+       "min": 0.84,
+       "max": 0.92
+      },
+      {
+       "min": 0.96,
+       "max": 1.04
+      },
+      {
+       "min": 1.12,
+       "max": 1.12
+      },
+      {
+       "min": 3.52,
+       "max": 3.52
+      }
+     ]
+    },
+    "actions": [],
+    "expectedActions": 0,
+    "missingActionRows": [],
+    "staleActionRows": [],
+    "controls": 115,
+    "obscuredControls": 0,
+    "reachBlocked": []
+   },
+   "findings": [
+    {
+     "id": "overflow",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "<= 1px",
+     "reason": "no horizontal scroll",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "clip",
+     "criterion": "layout",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 clipped regions",
+     "reason": "no content is clipped by a fixed box.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "images",
+     "criterion": "identity",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 broken images",
+     "reason": "3 visible images decode.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "contrast",
+     "criterion": "typography",
+     "kind": "hard",
+     "status": "pass",
+     "value": 8.21,
+     "threshold": ">= 4.5:1",
+     "reason": "Body text meets the contrast floor.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "content",
+     "criterion": "relevance",
+     "kind": "hard",
+     "status": "pass",
+     "value": 1887,
+     "threshold": ">= 200 chars",
+     "reason": "The workspace carries readable content.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "actions",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "not-applicable",
+     "value": null,
+     "threshold": "all options visible",
+     "reason": "This workspace has no decision surface.",
+     "action": null,
+     "confidence": 0.95
+    },
+    {
+     "id": "reach",
+     "criterion": "function",
+     "kind": "hard",
+     "status": "pass",
+     "value": 0,
+     "threshold": "0 obscured controls",
+     "reason": "Every visible button, link and role button can be hit at its centre.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "hierarchy",
+     "criterion": "hierarchy",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 3.52,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "5 type steps from 10 resolved sizes; the heading is 3.52 times body.",
+     "action": null,
+     "confidence": 0.85
+    },
+    {
+     "id": "focal",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 competing focal blocks",
+     "reason": "1 loud block(s): one subject can win.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "repetition",
+     "criterion": "consistency",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 1,
+     "threshold": "<= 2 identical blocks",
+     "reason": "No block is repeated more than twice.",
+     "action": null,
+     "confidence": 0.9
+    },
+    {
+     "id": "generic",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0,
+     "threshold": "< 0.70 generic-dashboard score",
+     "reason": "The layout has a screen-specific structure.",
+     "action": null,
+     "confidence": 0.8
+    },
+    {
+     "id": "density",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 0.99,
+     "threshold": "0.35-8 chars / 1000px2",
+     "reason": "Text density is inside the readable range.",
+     "action": null,
+     "confidence": 0.7
+    },
+    {
+     "id": "surface",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 0.45",
+     "reason": "No surface material measurement.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "balance",
+     "criterion": "composition",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "<= 30%",
+     "reason": "No column geometry.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "duplicate-art",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "0",
+     "reason": "No cross-shell image inventory.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "type-size",
+     "criterion": "typography",
+     "kind": "subjective",
+     "status": "abstain",
+     "value": null,
+     "threshold": "declared body floor",
+     "reason": "No declared reading-size floor.",
+     "action": null,
+     "confidence": 0.25
+    },
+    {
+     "id": "variety",
+     "criterion": "identity",
+     "kind": "subjective",
+     "status": "pass",
+     "value": 18,
+     "threshold": ">= 3 component types",
+     "reason": "18 component types carry the screen.",
+     "action": null,
+     "confidence": 0.7
+    }
+   ]
+  }
+ },
+ "interactions": {
+  "M1:chamber-pointer": {
+   "pass": true,
+   "before": "SH",
+   "after": "SS",
+   "why": null,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 15,
+    "mounted": true,
+    "picked": "SS"
+   }
+  },
+  "M1:filter-keyboard": {
+   "pass": true,
+   "mode": "trust",
+   "legend": "trusts you neutral distrusts you"
+  },
+  "M1:open-bill-pointer": {
+   "pass": true,
+   "focus": 65,
+   "slip": true,
+   "expanded": "true",
+   "why": null,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 2,
+    "buttons": 38,
+    "mounted": true,
+    "picked": null
+   }
+  },
+  "M1:keyboard-tab-enter": {
+   "pass": true,
+   "stops": 8,
+   "focusVisible": 8,
+   "before": "false",
+   "after": {
+    "expanded": "true",
+    "slip": true
+   },
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 2,
+    "buttons": 38,
+    "mounted": true,
+    "picked": null
+   }
+  },
+  "M1:vote-pointer": {
+   "pass": true,
+   "bill": 1,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 37,
+    "mounted": false,
+    "picked": null
+   }
+  },
+  "M1:committee-select": {
+   "pass": true,
+   "value": "fin",
+   "pcm": [
+    "fin"
+   ],
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 37,
+    "mounted": false,
+    "picked": null
+   }
+  },
+  "M1:caucus-pointer": {
+   "pass": true,
+   "caucus": 2,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 37,
+    "mounted": false,
+    "picked": null
+   }
+  },
+  "M1:negotiation": {
+   "pass": true,
+   "live": true,
+   "room": true,
+   "label": "Legislative negotiation",
+   "chars": 2620,
+   "err": null
+  },
+  "M2:chamber-pointer": {
+   "pass": true,
+   "before": "SH",
+   "after": "SS",
+   "why": null,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 15,
+    "mounted": true,
+    "picked": "SS"
+   }
+  },
+  "M2:filter-keyboard": {
+   "pass": true,
+   "mode": "trust",
+   "legend": "trusts you neutral distrusts you"
+  },
+  "M2:open-bill-pointer": {
+   "pass": true,
+   "focus": 65,
+   "slip": true,
+   "expanded": "true",
+   "why": null,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 2,
+    "buttons": 38,
+    "mounted": true,
+    "picked": null
+   }
+  },
+  "M2:keyboard-tab-enter": {
+   "pass": true,
+   "stops": 8,
+   "focusVisible": 8,
+   "before": "false",
+   "after": {
+    "expanded": "true",
+    "slip": true
+   },
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 2,
+    "buttons": 38,
+    "mounted": true,
+    "picked": null
+   }
+  },
+  "M2:vote-pointer": {
+   "pass": true,
+   "bill": 1,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 37,
+    "mounted": false,
+    "picked": null
+   }
+  },
+  "M2:committee-select": {
+   "pass": true,
+   "value": "fin",
+   "pcm": [
+    "fin"
+   ],
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 37,
+    "mounted": false,
+    "picked": null
+   }
+  },
+  "M2:caucus-pointer": {
+   "pass": true,
+   "caucus": 2,
+   "diag": {
+    "office": 0,
+    "chamber": "SH",
+    "own": 2,
+    "rows": 0,
+    "buttons": 37,
+    "mounted": false,
+    "picked": null
+   }
+  },
+  "M2:negotiation": {
+   "pass": true,
+   "live": true,
+   "room": true,
+   "label": "Legislative negotiation",
+   "chars": 2710,
+   "err": null
+  }
+ },
+ "auth": {
+  "M1": {
+   "setPcm": false,
+   "cauJoin": false,
+   "cauLeave": false,
+   "gallery": true,
+   "office": -1,
+   "pass": true
+  },
+  "M2": {
+   "setPcm": false,
+   "cauJoin": false,
+   "cauLeave": false,
+   "gallery": true,
+   "office": -1,
+   "pass": true
+  }
+ },
+ "progression": {
+  "M1": {
+   "rails": 2,
+   "labels": [
+    "Committee",
+    "Calendar",
+    "Floor",
+    "Signature"
+   ],
+   "here": [
+    1,
+    0
+   ],
+   "pass": true
+  },
+  "M2": {
+   "rails": 2,
+   "labels": [
+    "Committee",
+    "Calendar",
+    "Floor",
+    "Signature"
+   ],
+   "here": [
+    1,
+    0
+   ],
+   "pass": true
+  }
+ },
+ "purity": {
+  "M1": {
+   "same": true,
+   "people": true,
+   "version": 11,
+   "roundTrip": true,
+   "bytes": 1341388,
+   "pass": true
+  },
+  "M2": {
+   "same": true,
+   "people": true,
+   "version": 11,
+   "roundTrip": true,
+   "bytes": 1341388,
+   "pass": true
+  }
+ },
+ "summary": {
+  "fixturesValid": 8,
+  "fixturesTotal": 8,
+  "captures": 22,
+  "byDir": {
+   "M1": {
+    "captures": 11,
+    "accept": 11,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "functionalFail": 0,
+    "meanScore": 1,
+    "tightest": [
+     {
+      "capture": "meeting|M1|1440",
+      "criterion": "focal",
+      "value": 2,
+      "threshold": "<= 2 competing focal blocks",
+      "margin": 0
+     },
+     {
+      "capture": "rep-a|M1|1440",
+      "criterion": "focal",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "margin": 0.5
+     },
+     {
+      "capture": "rep-a|M1|1920",
+      "criterion": "focal",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "margin": 0.5
+     }
+    ],
+    "fails": []
+   },
+   "M2": {
+    "captures": 11,
+    "accept": 11,
+    "revise": 0,
+    "reject": 0,
+    "abstain": 0,
+    "functionalFail": 0,
+    "meanScore": 1,
+    "tightest": [
+     {
+      "capture": "meeting|M2|1440",
+      "criterion": "focal",
+      "value": 2,
+      "threshold": "<= 2 competing focal blocks",
+      "margin": 0
+     },
+     {
+      "capture": "rep-a|M2|1440",
+      "criterion": "focal",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "margin": 0.5
+     },
+     {
+      "capture": "rep-a|M2|1920",
+      "criterion": "focal",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "margin": 0.5
+     }
+    ],
+    "fails": []
+   }
+  },
+  "interactions": {
+   "total": 16,
+   "pass": 16,
+   "failed": []
+  },
+  "authorization": {
+   "M1": true,
+   "M2": true
+  },
+  "progression": {
+   "M1": true,
+   "M2": true
+  },
+  "purity": {
+   "M1": true,
+   "M2": true
+  }
+ },
+ "pageErrors": [],
+ "resource": {
+  "wallMs": 212476,
+  "peakRssMb": 90.344
+ },
+ "limitations": [
+  "Two fixtures per statutory role at most; the bill mix is built from the game's own constructors, not from a long career run.",
+  "The critic judges one viewport at a time; a design can read well at 1440 and tightly at 1920, and both are recorded.",
+  "M1 and M2 are compared on their own evidence. A higher mean score is not a ranking; the receipts name what each does.",
+  "The author's parity runner and this runner share the game API, not the measurement code.",
+  "Artistic surface, balance, repeated-art and type-size are reported as unmeasured on these screens, so a small type run is recorded in the evidence but is not scored."
+ ],
+ "fold": {
+  "M1": {
+   "fold": 829,
+   "scroller": "main",
+   "viewHeight": 829,
+   "viewScroll": 1873,
+   "docketOffset": 1014,
+   "divisionOffset": 285,
+   "planOffset": 483,
+   "planHeight": 526,
+   "docketBelowFold": true,
+   "image": "qa-report/art-critic/legislature/rep-a-M1-tall.png",
+   "imageHash": "7e48957b19c03fabc9624b28e1b5de41978cebd50a682dd84cb8072ffc9ef500"
+  },
+  "M2": {
+   "fold": 829,
+   "scroller": "main",
+   "viewHeight": 829,
+   "viewScroll": 1334,
+   "docketOffset": 338,
+   "divisionOffset": 566,
+   "planOffset": 777,
+   "planHeight": 258,
+   "docketBelowFold": false,
+   "image": "qa-report/art-critic/legislature/rep-a-M2-tall.png",
+   "imageHash": "23b11df14701fe7735dfb7690723c5a5772347eb3dbb295e32c68a0b1c4233a8"
+  }
+ },
+ "review": {
+  "shared": [
+   "Both keep the shipped chamber business intact: the four-stage rail, the Open slip, the vote control, committee seat requests, caucus join, and the shipped negotiation panel all work on both designs, and neither modifies the game's own files.",
+   "Both strip the member controls in the public gallery and leave a readable record; the gallery state is honest about what a non-member may do.",
+   "A live negotiation is the only state where a second block competes for the first look: both designs measure two loud blocks at the limit of two (margin 0), so the chamber masthead competes with the meeting title in both.",
+   "Neither renders or saves anything the other does not: renders are read-only and the save round-trips byte-identical on both."
+  ],
+  "m1": {
+   "read": "M1 is a room: the chamber is the subject, and the last division, the seating and the leadership rail answer «what is the state of this chamber?» before «what is my queue?». It carries institutional weight — the dark timber, the big serif chamber name, the division numerals — and it feels like standing on the floor rather than reading about it.",
+   "strengths": [
+    "The recorded division is the page's spine: YEA/NAY/PRESENT/NOT VOTING as four large numerals followed by a plain-language note that the count is grouped by the vote, not by party, and a «Names by division» disclosure that makes the claim checkable.",
+    "The hemicycle is the best single element in the pair: seats coloured by party, by trust, or by a bill's projected vote, with a legend that names the three bands and a filter that changes it in place.",
+    "The rail under the plan («The numbers», «Leadership») keeps the whip's arithmetic and the named leaders beside the seating they describe instead of in a separate tab.",
+    "The public gallery state reads as a visitor's view of the same room: same plan, same division, no member controls, plus one sentence that says why."
+   ],
+   "refinements": [
+    "Put the member's own agenda on the first screen. At 1440×900 the «Order of business» section starts at {m1docket}px in a {panefold}px pane, under the fold, so a player's own bills — the only thing on this screen that advances their record — are not visible without scrolling. A one-line «your bills» summary in the masthead, or the docket above the hemicycle, keeps the room and puts the queue first.",
+    "Fit the hemicycle to the height left under the division. The plan is {m1plan}px tall and starts at {m1planTop}px, so its lowest rows fall below the first screen in the rep, chair and gallery captures and the «99 seats» label at the well is cut. A max-height on the plan at 900px viewports keeps every row whole without changing the composition.",
+    "Give the gallery state its own composition rather than the member page minus controls: the notice is a thin strip above a full-height diagram, which reads as a permission banner on a member screen.",
+    "Tidy the «Order of business» header: the count of your bills is centred across the full width, far from the title it belongs to, and the «Draft a bill» button sits alone at the far right.",
+    "The «Run the campaign» button inside each order is the shipped bill-card action; under the stage rail it reads as a stray control, so either name it for what it does («Run the campaign» is campaign work, not floor work) or move it beside «Open»."
+   ]
+  },
+  "m2": {
+   "read": "M2 is a record: the page is a printed order paper, and it answers «what is on today, who holds the seats, and what is the margin?» in one sheet. The institutional identity is stronger and more specific than M1's — it looks like a document the chamber would actually print — and it is the more legible of the two at a glance.",
+   "strengths": [
+    "The order-paper frame does real work: the masthead carries the record number and quarter, the rule lines separate sections, and the numbered sections (orders, committee notices, members' notices, leadership) follow the chamber's own order of business.",
+    "The member's own legislation is section 1, with the four-stage rail and the Open slip on the same line; at 1440×900 the orders start at {m2docket}px in a {panefold}px pane, so the working part of the page is on the first screen.",
+    "The three-column sheet keeps the agenda, the committee chairs and the whip's margin visible together — the design most likely to be understood on a first look.",
+    "Empty and read-only states are written in the paper's voice («No division has been recorded in this chamber. The seating plan shows alignment, not a vote.»), which keeps the identity when there is nothing to show."
+   ],
+   "refinements": [
+    "Name and skin the two seat-preference selects. Under «Request seats» both render as native white dropdowns showing only «—»; on a paper page the chair's main action reads as two broken inputs. Visible labels («First choice», «Second choice») and a paper-styled select fix the read without changing the interaction.",
+    "Raise the smallest type run. The committee table and the page furniture measure 8.5px, against 9.5px on M1 and the game's 14px body; 9.5–10px keeps the sheet dense without the squint.",
+    "Make the meeting state deliberate on the paper: the negotiation panel is a dark block dropped into the cream sheet with a hard seam. A thin inset rule and a «Record of meeting» caption, or dimming the sheet behind it, would make the switch read as intended rather than pasted.",
+    "Move «Run the campaign» out of the stage rail into the order's action area; inside the rail it reads as a fifth stage rather than a button.",
+    "Finish the sheet's left column. With two orders the «Orders of the day» column ends at about half the page while the notices column runs on, and the recorded-division footer sits far below, so the page looks half-filled; the routine-business list or the division record could sit under the orders, or the sheet could end where the columns end."
+   ]
+  },
+  "choice": "The two are not better and worse; they answer different questions. M1 is the stronger chamber, M2 the stronger working page: M1 wins on atmosphere and on the division as a public record, M2 wins on first-screen legibility and on putting the member's own queue first. If the product wants the Legislature tab to feel like a place, M1 is the base; if it wants a member to sit down and work through a docket, M2 is. Both are acceptable at {revision} as they stand."
+ }
+}

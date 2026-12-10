@@ -1,6 +1,38 @@
 # Continuation checkpoint
 
-## INSTITUTIONAL-BENCHMARK-BATCH-2 (2026-12-10, current)
+## LEGISLATURE-INDEPENDENT-ACCEPTANCE (2026-12-10, current)
+
+- **Both candidates accepted at `1ebde832`.** M1 «The Division Floor» and M2 «The Order Paper», 11 captures each,
+  accept 11/11, mean score 1, 0 failed criteria, 0 page errors. Candidates read from a pristine worktree
+  (`Art-Director-Leg-1ebde832`); no file of Freebuff 1's was edited and nothing was merged.
+- **New runner, not the author's.** `legislature-acceptance.js` boots its own fixtures from the game's own constructors
+  (8 fixtures: rep ×3 seeds, senate, committee chair, U.S. House, U.S. Senate with cloture, public gallery), mounts each
+  candidate in the shipped shell, measures with the critic's `dom-evidence` + `rubric`, and drives real pointer and
+  keyboard events. `noDecisions` measurement; a fixture that cannot prove its claimed state is invalid, not a defect.
+- **16/16 interactions on both designs:** chamber tab by pointer, colour filter by ArrowDown+Enter, bill slip by
+  clicking Open, a keyboard Tab+Enter path into the slip, vote control, committee seat request, caucus join, live
+  negotiation. Plus 4-stage rail (committee step 0, calendar step 1), gallery authorization (no `setPcm`, `cauJoin`,
+  `cauLeave`; gallery notice present, `G.off = -1`), and byte-identical save round trip on both.
+- **Measured first-screen difference:** in the 829px scrolling pane at 1440×900, M1 puts «Order of business» at
+  1014px (below the fold) and M2 at 338px. M1 pane content 1873px, M2 1334px. M1 plan 526px starting at 483px, so its
+  lowest seat rows fall below the first screen. Smallest type: M1 9.5px, M2 8.5px. Body contrast 9.45–10.02 (M1),
+  8.21–10.80 (M2).
+- **Only criterion at its limit:** focal competition in the live-negotiation state, 2 loud blocks against a limit of 2,
+  both designs (margin 0): the chamber masthead competes with the meeting title. No other capture is near a limit.
+- **Recommendations published, per candidate, not ranked:** M1 — own docket on the first screen, fit the hemicycle to
+  the pane, gallery state composition, header alignment, «Run the campaign» placement. M2 — label and skin the two
+  seat-preference selects (they read as broken inputs), raise the 8.5px furniture, tie the dark meeting panel to the
+  paper sheet, move «Run the campaign» out of the stage rail, finish the half-filled orders column.
+- **Bug found in my own runner, fixed (not a design defect):** the candidate keeps its chamber/filter pick in
+  `window.XPSEL`, which survives a `render()`; without a reset between checks five controls looked broken because
+  they were drawn for another chamber. A boot now resets `XPSEL` and every check starts fresh.
+
+Next safe step: post the exact receipt to #189 and #65 (done), then a third screening batch on designs not yet used.
+Do not merge #184 or #189.
+
+---
+
+## INSTITUTIONAL-BENCHMARK-BATCH-2 (2026-12-10)
 
 - **Batch 2 at `62741b47`:** 10 new groups, 15 captures, Legislature and Press first. 10/10 groups correct, 8/8
   holdout, bound 31.2%. 8 accept, 5 revise, 2 reject.

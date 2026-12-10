@@ -58,6 +58,9 @@ result is an owner preference. The old `acceptance` object now reports functiona
 - `prompt-lab.js` - ranks the prompt variants per model on the development pairs; read-only.
 - `verdict-audit.js` - orders accepted and rejected screens by their distance to the nearest limit, to find likely
   false approvals and false rejections without moving a threshold.
+- `legislature-acceptance.js` - independent acceptance of the two Legislature candidates at an exact revision: own
+  fixtures, own measurements, real pointer and keyboard events, authorization, progression, first-screen offsets and a
+  save round trip.
 - `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
 - `tests/art-critic.test.js` - rubric, gate statuses, acceptance/screening split, measured type scale, decision truth,
   abstention and reversal logic (32 tests). `tests/decision-audit.test.js` adds 13 omitted/stale/label/context/reach
@@ -90,6 +93,44 @@ node --test tests/art-critic-groups.test.js
 
 Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd1689m` (HF cache, CUDA),
 `qwen3-vl:4b-instruct` (Ollama, sequential). No image or prompt leaves the machine.
+
+## Legislature candidates M1 and M2 (PR #189, 2026-12-10)
+
+Freebuff 1 published two Legislature directions at `1ebde832`: M1 «The Division Floor» and M2 «The Order Paper».
+`legislature-acceptance.js` reads them from a pristine worktree at that revision and does not touch the author's files.
+It boots eight fixtures of its own from the game's own constructors (three representative seeds including a mid-term
+one, Senate, committee chair, U.S. House, U.S. Senate with a cloture vote, public gallery), mounts each candidate in the
+shipped shell, measures with `dom-evidence.js` + `rubric.js`, and drives real mouse and keyboard events. A fixture that
+cannot prove the state it claims is reported invalid instead of being scored as a design defect.
+
+| candidate | captures | accept | revise | reject | functional fail | mean score |
+| --- | --- | --- | --- | --- | --- | --- |
+| M1 | 11 | 11 | 0 | 0 | 0 | 1 |
+| M2 | 11 | 11 | 0 | 0 | 0 | 1 |
+
+**16/16 interaction checks pass on both designs:** chamber tab by pointer, colour filter changed with ArrowDown+Enter,
+the bill slip opened by clicking «Open», a Tab+Enter path into the same slip, the vote control, a committee seat
+request, a caucus join, and a live negotiation rendered through the candidate. Both show the four-stage rail with a
+committee bill on step 0 and a calendar bill on step 1, both strip member controls in the public gallery, and both
+render read-only with a byte-identical save round trip.
+
+The first screen is the one measured difference that matters: in the 829px scrolling pane at 1440×900, M1 starts
+«Order of business» at 1014px — below the fold — and M2 at 338px. M1's pane holds 1873px of content against M2's 1334px;
+M1's hemicycle is 526px tall starting at 483px, so its lowest seat rows fall below the first screen. M1's smallest type
+is 9.5px, M2's 8.5px; body contrast is 9.45–10.02 on M1 and 8.21–10.80 on M2. The only criterion at its limit is focal
+competition in the negotiation state (2 of 2 allowed, margin 0, both designs).
+
+Recommendations are per candidate and not ranked. M1: own docket on the first screen, fit the hemicycle to the pane,
+give the gallery state its own composition, tidy the section header, and place «Run the campaign» where it reads as a
+control. M2: label and skin the two seat-preference selects (they render as two native whites with only «—»), raise the
+8.5px furniture, tie the dark meeting panel to the paper sheet, move «Run the campaign» out of the stage rail, and
+finish the orders column that ends at half the sheet. Verdict: M1 is the stronger chamber and M2 the stronger working
+page; both are acceptable at `1ebde832` as they stand.
+
+Receipts: `evidence/LEGISLATURE-ACCEPTANCE-1ebde832.md` and `legislature-acceptance-1ebde832.json` (fixtures, every
+capture's measurements, 16 interaction receipts, authorization, progression, purity, hashes).
+
+Run: `NODE_PATH=<playwright> node tools/qa/art-critic/legislature-acceptance.js --app=<worktree at 1ebde832>`.
 
 ## Held-out comparison batch 2 (2026-12-10)
 
