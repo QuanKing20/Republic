@@ -27,9 +27,9 @@ and taking office brings the desk back; the setting survives a reload and a save
 (1,233,490 characters); the fallback restores the shipped screen and clears the preview's header offset. 13 captures
 in `QA/screenshots/art-executive-optin/` with `evidence.json` and `report.md`.
 
-**Checks:** `node --test tests/executive-optin.test.js` 11/11. The new modules are not added to `tests/harness.js`
-`ORDER`: they draw in a browser and the headless simulation harness has no DOM or `window`, so loading them there
-would test nothing and could throw.
+**Checks:** `node --test tests/executive-optin.test.js` 11/11. `src/exdesk.js` and `src/exview.js` are listed in
+`tests/harness.js` `ORDER` like every other module, so the static module check passes; both return early when there is
+no `window`, so the headless simulation harness loads them without a DOM.
 
 **Open:** preview covers the Executive tab only; one seed/state per role; the observer dossier describes the state
 administration; text over the scene plate is not contrast-sampled; independent acceptance of this integration

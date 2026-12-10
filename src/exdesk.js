@@ -1004,7 +1004,8 @@
     </div>`;
   };
 
-  window.EXPROTO = {
+  // Guarded so the module can be loaded by the headless test harness, which has no window.
+  if (typeof window !== "undefined") window.EXPROTO = {
     render(dir) {
       const view = document.querySelector("main.view");
       if (!view || !X[dir]) return false;

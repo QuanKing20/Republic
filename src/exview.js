@@ -11,7 +11,8 @@
 //   - focus and the main column's scroll position are remembered and restored after the mount.
 // If the desk ever fails to draw, the exception is caught and the shipped screen that was already rendered stays.
 (function () {
-  if (window.EXVIEW) return;
+  // The headless test harness loads every game module without a window or a real DOM.
+  if (typeof window === "undefined" || window.EXVIEW) return;
   const sigOf = el => (el ? (el.getAttribute("onclick") || "") + "|" + (el.textContent || "").trim().slice(0, 48) : "");
   const headerBottom = () => {
     const t = document.querySelector(".top");
