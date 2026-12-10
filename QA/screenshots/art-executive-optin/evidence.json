@@ -1,13 +1,13 @@
 {
  "schema": "republic.art.executive-optin/1",
- "at": "2026-12-10T20:15:27.903Z",
+ "at": "2026-12-10T20:16:45.881Z",
  "screen": "Executive",
  "candidate": "L2 (accepted at 8cb41169) behind a player setting",
  "base": {
   "branch": "chatgpt/integrated-alpha",
   "revision": "f933a28c250175a2d8c5ee59f637806b294396a9"
  },
- "head": "f933a28c250175a2d8c5ee59f637806b294396a9",
+ "head": "719a57ee5db2ad34b6f4cc9766a9f77966fb36fa",
  "setting": {
   "key": "ex2",
   "storage": "rpsSet",
@@ -419,8 +419,8 @@
   },
   "production-pres@1920": {
    "file": "QA/screenshots/art-executive-optin/production-pres@1920.png",
-   "sha256": "bd40798ee7877c1ff26ebd7e68517de13b74d16c5682c0b652904cb0731fcca6",
-   "bytes": 722636
+   "sha256": "a8a7e1ddac8cd1e717c0cb08de41cb23f2d40d9b6eefbc41150eeca933f21a28",
+   "bytes": 720887
   },
   "pres@1920": {
    "file": "QA/screenshots/art-executive-optin/pres@1920.png",
@@ -439,8 +439,8 @@
   },
   "production-gov@1920": {
    "file": "QA/screenshots/art-executive-optin/production-gov@1920.png",
-   "sha256": "875740f8b7386ec7022e8bdc1054d0a3ed7f111921be28fc0192c3f5b451bdc2",
-   "bytes": 649477
+   "sha256": "d57f40f8f1f095f615b34436d937de2fe53dfe5bd33096e9074cf890a437aff5",
+   "bytes": 651632
   },
   "gov@1920": {
    "file": "QA/screenshots/art-executive-optin/gov@1920.png",
