@@ -1,6 +1,66 @@
 # Art Director continuation checkpoint
 
-**Current assignment:** EXECUTIVE-L-PRODUCTION-PARITY (Lane 1) · **Branch:** `freebuff/u1-u2-152`
+**Latest assignment:** LEGISLATURE-INSTITUTIONAL-PILOT · **Branch:** `freebuff/legislature-pilot` (from `8cb41169`)
+**Evidence:** `QA/screenshots/art-legislature/` · **Gate:** `node tools/qa/art-director/legislature-parity.js`
+
+## Legislature pilot (this branch)
+
+Two independent compositions of the shipped `vL()` screen. Neither is Executive L's desk; the approved L/L2 files
+are byte-untouched and the evidence diffs `src/`, `index.html`, `assets/` and both Executive prototypes against
+`8cb41169`.
+
+- **M1 “The Division Floor”** (`prototypes/legislature-floor.css`): dark chamber, seating plan as the room, a
+  four-count division board from the last recorded `b.rcl`, the numbers rail, order of business with a progression
+  rail, committees, caucuses, recorded divisions, routine business.
+- **M2 “The Order Paper”** (`prototypes/legislature-paper.css`): cream stock, numbered orders of the day, committee
+  notices, members' notices, leadership, and a whip's margin with seats / majority / cloture / projection / slots,
+  a compact division box and an engraved plan.
+- Both call the game's own `hemi()` (seat clicks), `bCard()` (votes, hearings, amendments, campaign, signature ask,
+  veto threat), `convoH()` (a live negotiation takes the page) and `stages()`. No new saved field, no `rnd()`, no
+  person created while rendering; `LGRESET` restores deterministically for the runner.
+- Out of office both become a **public gallery**: the docket, seating and record are readable; `setPcm`, `cauJoin`
+  and `cauLeave` are absent.
+
+**Verified on the committed tree**
+
+```
+node tools/qa/art-director/legislature-parity.js   # exit 0, rejects []
+node --test tests/art-director-legislature.test.js # 11/11
+```
+
+`functionalGate` passes both candidates at both viewports; 0 missing gameplay handlers in 14 fixture × candidate
+rows; 18/18 clicked interactions act on the model; 0 low-contrast text in 20 measurements; 0 unreachable controls;
+0 px overflow; save round trip byte-identical (`SAVE_VER` 11); M1↔M2 differ 64.04% at 1440 and 69.18% at 1920.
+
+**Traps learnt here**
+
+- Production already owns a global `.lg` class (the chart legend, `display:flex`). A prototype root named `.lg` is
+  laid out as one flex row. The roots are `.lgs lgs-M1` / `.lgs lgs-M2`.
+- Two stylesheets coexisting recolour each other through shared component classes (`.lg-note`, `.lg-tile`, …). Every
+  shared component selector is scoped `.lgs-M1 …` / `.lgs-M2 …`; unscoped rules look right in one candidate and
+  wrong in the other (the paper's margin division turned navy until `.lg-div` was scoped).
+- `document.querySelector("[data-lg]")` matches `<body>` first (the prototype writes it too); read `.lgs[data-ch]`.
+- Painted portraits inside a collapsed `<details>` stay `naturalWidth 0`; `checkVisibility()` separates "not painted"
+  from "broken". `decode()` can hang on a loading `file://` webp, so the measure races it and accepts intrinsic size.
+- Every shipped handler calls `render()` and wipes a mounted candidate. Re-mount before reading the DOM after a
+  click; read the model when the probe only needs the model.
+- `HM` (the plan filter) is an `onchange`, not an `onclick`, so it never appears in an `[onclick]` inventory: the
+  relocated-family list is CHV and `G.foc` only, and the runner says so.
+- Fixtures need schedule slots: `G.cap` is reset by the quarter tick, so it is set after the ticks or `cauJoin`
+  silently refuses and the interaction looks broken.
+
+**Next**
+
+1. Independent visual acceptance of M1/M2 (Freebuff 2's lane); this lane does not self-certify.
+2. Then, and only then, an opt-in integration candidate for the Legislature tab (adapter pattern from Executive L2)
+   with the full suite and a Playwright playtest.
+3. Repeat the inventory + contract pattern for Courts and News; each gets its own composition, never L recoloured.
+
+---
+
+# Executive checkpoint (previous assignment)
+
+**Assignment:** EXECUTIVE-L-PRODUCTION-PARITY (Lane 1) · **Branch:** `freebuff/u1-u2-152`
 **Immutable candidate:** L at `19174101fe83857dac30255a86d7ffe95a994fb4` (block `sha256 653b7c8e…4d11d`)
 **Evidence:** `QA/screenshots/art-executive-parity/` · **Gate:** `node tools/qa/art-director/parity.js`
 
