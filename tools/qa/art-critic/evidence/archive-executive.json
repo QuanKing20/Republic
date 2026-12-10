@@ -1,0 +1,5824 @@
+{
+ "schema": "republic.art.critic.archive-capture/1",
+ "at": "2026-12-10T14:17:57.756Z",
+ "viewport": [
+  1440,
+  900
+ ],
+ "app": "D:/Documents/Republic/Art-Director-L1-8cb41169",
+ "screen": "Executive",
+ "state": {
+  "st": "OH",
+  "pt": "D",
+  "sd": 21,
+  "ix": -40,
+  "se": "comp",
+  "nm": "Dana Whitfield",
+  "age": 36,
+  "bg": "teacher",
+  "pri": [
+   "edu",
+   "hlt"
+  ],
+  "start": "office",
+  "quarters": 6
+ },
+ "styles": [
+  "executive-l.css",
+  "executive-l2.css",
+  "executive.css"
+ ],
+ "dirs": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "L2",
+  "LO"
+ ],
+ "cases": [
+  {
+   "id": "executive-A",
+   "screen": "Executive",
+   "dir": "A",
+   "image": "qa-report/art-critic/archive/executive-A-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 13,
+    "headingSize": 30,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.808,
+       "max": 0.808
+      },
+      {
+       "min": 0.923,
+       "max": 1
+      },
+      {
+       "min": 1.077,
+       "max": 1.077
+      },
+      {
+       "min": 2,
+       "max": 2
+      },
+      {
+       "min": 2.308,
+       "max": 2.308
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 6.0620659278317275
+    },
+    "textChars": 5358,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 11,
+    "density": 1.1619188575982566,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 29,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.31,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 7 resolved sizes; the heading is 2.31 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.16,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 11,
+       "threshold": ">= 3 component types",
+       "reason": "11 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 6.06,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 5358,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.31,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "5 type steps from 7 resolved sizes; the heading is 2.31 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.16,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 11,
+      "threshold": ">= 3 component types",
+      "reason": "11 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "A",
+     "image": "qa-report/art-critic/archive/executive-A-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-B",
+   "screen": "Executive",
+   "dir": "B",
+   "image": "qa-report/art-critic/archive/executive-B-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 13.5,
+    "headingSize": 40,
+    "typeScale": {
+     "bodySize": 13.5,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.778,
+       "max": 0.852
+      },
+      {
+       "min": 0.926,
+       "max": 1.037
+      },
+      {
+       "min": 1.111,
+       "max": 1.185
+      },
+      {
+       "min": 2.963,
+       "max": 2.963
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 11.798921220776402
+    },
+    "textChars": 4483,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 13,
+    "density": 0.9714756608020026,
+    "clipped": 0,
+    "images": {
+     "visible": 0,
+     "broken": 0
+    },
+    "controls": 26,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.96,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "4 type steps from 8 resolved sizes; the heading is 2.96 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.97,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 13,
+       "threshold": ">= 3 component types",
+       "reason": "13 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "0 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 11.8,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 4483,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.96,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "4 type steps from 8 resolved sizes; the heading is 2.96 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0.97,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 13,
+      "threshold": ">= 3 component types",
+      "reason": "13 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "B",
+     "image": "qa-report/art-critic/archive/executive-B-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-C",
+   "screen": "Executive",
+   "dir": "C",
+   "image": "qa-report/art-critic/archive/executive-C-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 12.5,
+    "headingSize": 24,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.72,
+       "max": 0.8
+      },
+      {
+       "min": 0.84,
+       "max": 0.88
+      },
+      {
+       "min": 0.96,
+       "max": 1
+      },
+      {
+       "min": 1.12,
+       "max": 1.12
+      },
+      {
+       "min": 1.92,
+       "max": 1.92
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 8.819473792516856
+    },
+    "textChars": 4030,
+    "loud": 0,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 1.3626760658629018,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 24,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.92,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 8 resolved sizes; the heading is 1.92 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "0 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.36,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 9,
+       "threshold": ">= 3 component types",
+       "reason": "9 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 8.82,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 4030,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.92,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "5 type steps from 8 resolved sizes; the heading is 1.92 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "0 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.36,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 9,
+      "threshold": ">= 3 component types",
+      "reason": "9 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "C",
+     "image": "qa-report/art-critic/archive/executive-C-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-D",
+   "screen": "Executive",
+   "dir": "D",
+   "image": "qa-report/art-critic/archive/executive-D-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 13.5,
+    "headingSize": 64,
+    "typeScale": {
+     "bodySize": 13.5,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.704,
+       "max": 0.741
+      },
+      {
+       "min": 0.815,
+       "max": 0.889
+      },
+      {
+       "min": 0.926,
+       "max": 1
+      },
+      {
+       "min": 1.222,
+       "max": 1.222
+      },
+      {
+       "min": 2.815,
+       "max": 2.815
+      },
+      {
+       "min": 4.741,
+       "max": 4.741
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 8.589843964612326
+    },
+    "textChars": 1484,
+    "loud": 2,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 1.0493698830843554,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 12,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 4.74,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "6 type steps from 10 resolved sizes; the heading is 4.74 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "2 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.05,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 9,
+       "threshold": ">= 3 component types",
+       "reason": "9 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 8.59,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 1484,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 4.74,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "6 type steps from 10 resolved sizes; the heading is 4.74 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "2 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.05,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 9,
+      "threshold": ">= 3 component types",
+      "reason": "9 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "D",
+     "image": "qa-report/art-critic/archive/executive-D-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-E",
+   "screen": "Executive",
+   "dir": "E",
+   "image": "qa-report/art-critic/archive/executive-E-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 12.5,
+    "headingSize": 26,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.68,
+       "max": 0.76
+      },
+      {
+       "min": 0.8,
+       "max": 0.88
+      },
+      {
+       "min": 0.92,
+       "max": 1
+      },
+      {
+       "min": 1.12,
+       "max": 1.12
+      },
+      {
+       "min": 1.44,
+       "max": 1.44
+      },
+      {
+       "min": 2.08,
+       "max": 2.08
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 8.377355048868186
+    },
+    "textChars": 3418,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 0.84686734342137,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 32,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.08,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "6 type steps from 11 resolved sizes; the heading is 2.08 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.85,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 9,
+       "threshold": ">= 3 component types",
+       "reason": "9 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 8.38,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 3418,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.08,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "6 type steps from 11 resolved sizes; the heading is 2.08 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0.85,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 9,
+      "threshold": ">= 3 component types",
+      "reason": "9 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "E",
+     "image": "qa-report/art-critic/archive/executive-E-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-F",
+   "screen": "Executive",
+   "dir": "F",
+   "image": "qa-report/art-critic/archive/executive-F-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 12.5,
+    "headingSize": 34,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.76,
+       "max": 0.8
+      },
+      {
+       "min": 0.88,
+       "max": 0.88
+      },
+      {
+       "min": 1,
+       "max": 1.12
+      },
+      {
+       "min": 1.36,
+       "max": 1.36
+      },
+      {
+       "min": 2.72,
+       "max": 2.72
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 8.873787373140718
+    },
+    "textChars": 2843,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 1.031811308822522,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 23,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.72,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 7 resolved sizes; the heading is 2.72 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.03,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 9,
+       "threshold": ">= 3 component types",
+       "reason": "9 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 8.87,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 2843,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.72,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "5 type steps from 7 resolved sizes; the heading is 2.72 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.03,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 9,
+      "threshold": ">= 3 component types",
+      "reason": "9 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "F",
+     "image": "qa-report/art-critic/archive/executive-F-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-G",
+   "screen": "Executive",
+   "dir": "G",
+   "image": "qa-report/art-critic/archive/executive-G-1440.png",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "score": 0.833,
+   "measured": {
+    "bodySize": 13,
+    "headingSize": 15,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 3,
+     "steps": [
+      {
+       "min": 0.846,
+       "max": 0.923
+      },
+      {
+       "min": 0.962,
+       "max": 1
+      },
+      {
+       "min": 1.154,
+       "max": 1.154
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 6.345052069705532
+    },
+    "textChars": 2427,
+    "loud": 0,
+    "maxRepeat": 1,
+    "components": 7,
+    "density": 1.2696541029589035,
+    "clipped": 0,
+    "images": {
+     "visible": 0,
+     "broken": 0
+    },
+    "controls": 16,
+    "obscuredControls": 0
+   },
+   "fails": [
+    {
+     "id": "hierarchy",
+     "value": 1.15,
+     "threshold": ">= 1.6x heading, 3-9 steps",
+     "reason": "Headings and body are nearly the same size (1.15x); nothing leads the eye.",
+     "action": "Use one clear step: body 16px, section 20px, page 30-34px; keep 3-5 sizes in total."
+    }
+   ],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "revise",
+    "functional": "pass",
+    "artistic": "fail",
+    "artisticScore": 0.833,
+    "why": "One artistic criterion failed: hierarchy.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "fail",
+     "reason": "One aesthetic criterion failed: hierarchy.",
+     "score": 0.833,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "fail",
+       "value": 1.15,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "Headings and body are nearly the same size (1.15x); nothing leads the eye.",
+       "action": "Use one clear step: body 16px, section 20px, page 30-34px; keep 3-5 sizes in total.",
+       "confidence": 0.95
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "0 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.27,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 7,
+       "threshold": ">= 3 component types",
+       "reason": "7 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [
+      "hierarchy"
+     ],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "review",
+     "hard": "pass",
+     "artistic": "fail"
+    },
+    "confirmedDefects": [
+     "hierarchy"
+    ],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "0 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 6.35,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 2427,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "fail",
+      "value": 1.15,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "Headings and body are nearly the same size (1.15x); nothing leads the eye.",
+      "action": "Use one clear step: body 16px, section 20px, page 30-34px; keep 3-5 sizes in total.",
+      "confidence": 0.95
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "0 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.27,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 7,
+      "threshold": ">= 3 component types",
+      "reason": "7 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "G",
+     "image": "qa-report/art-critic/archive/executive-G-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-H",
+   "screen": "Executive",
+   "dir": "H",
+   "image": "qa-report/art-critic/archive/executive-H-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 14,
+    "headingSize": 24,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.786,
+       "max": 0.821
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.714,
+       "max": 1.714
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 10.65892067721839
+    },
+    "textChars": 4147,
+    "loud": 0,
+    "maxRepeat": 1,
+    "components": 8,
+    "density": 1.3910194382974956,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 26,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.71,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "4 type steps from 8 resolved sizes; the heading is 1.71 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "0 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.39,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 8,
+       "threshold": ">= 3 component types",
+       "reason": "8 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 10.66,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 4147,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.71,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "4 type steps from 8 resolved sizes; the heading is 1.71 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "0 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.39,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 8,
+      "threshold": ">= 3 component types",
+      "reason": "8 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "H",
+     "image": "qa-report/art-critic/archive/executive-H-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-I",
+   "screen": "Executive",
+   "dir": "I",
+   "image": "qa-report/art-critic/archive/executive-I-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 12.5,
+    "headingSize": 34,
+    "typeScale": {
+     "bodySize": 12.5,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.76,
+       "max": 0.84
+      },
+      {
+       "min": 0.88,
+       "max": 0.96
+      },
+      {
+       "min": 1,
+       "max": 1.12
+      },
+      {
+       "min": 2.72,
+       "max": 2.72
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 12.152694726511342
+    },
+    "textChars": 1719,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 5,
+    "density": 1.0364407815631715,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 20,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.72,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "4 type steps from 8 resolved sizes; the heading is 2.72 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.04,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 5,
+       "threshold": ">= 3 component types",
+       "reason": "5 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 12.15,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 1719,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.72,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "4 type steps from 8 resolved sizes; the heading is 2.72 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.04,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 5,
+      "threshold": ">= 3 component types",
+      "reason": "5 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "I",
+     "image": "qa-report/art-critic/archive/executive-I-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-J",
+   "screen": "Executive",
+   "dir": "J",
+   "image": "qa-report/art-critic/archive/executive-J-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 13.5,
+    "headingSize": 34,
+    "typeScale": {
+     "bodySize": 13.5,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.667,
+       "max": 0.741
+      },
+      {
+       "min": 0.778,
+       "max": 0.852
+      },
+      {
+       "min": 0.926,
+       "max": 1.037
+      },
+      {
+       "min": 1.074,
+       "max": 1.074
+      },
+      {
+       "min": 1.481,
+       "max": 1.481
+      },
+      {
+       "min": 2.519,
+       "max": 2.519
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 6.979523477156278
+    },
+    "textChars": 1311,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 9,
+    "density": 1.182708370593684,
+    "clipped": 0,
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "controls": 7,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.52,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "6 type steps from 13 resolved sizes; the heading is 2.52 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.18,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 9,
+       "threshold": ">= 3 component types",
+       "reason": "9 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "2 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 6.98,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 1311,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.52,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "6 type steps from 13 resolved sizes; the heading is 2.52 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.18,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 9,
+      "threshold": ">= 3 component types",
+      "reason": "9 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "J",
+     "image": "qa-report/art-critic/archive/executive-J-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-K",
+   "screen": "Executive",
+   "dir": "K",
+   "image": "qa-report/art-critic/archive/executive-K-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 14,
+    "headingSize": 40,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 5,
+     "steps": [
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.75,
+       "max": 0.821
+      },
+      {
+       "min": 0.929,
+       "max": 1
+      },
+      {
+       "min": 1.357,
+       "max": 1.357
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 7.0475431951532705
+    },
+    "textChars": 2795,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 15,
+    "density": 1.203468011594198,
+    "clipped": 0,
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "controls": 17,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.86,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.2,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 15,
+       "threshold": ">= 3 component types",
+       "reason": "15 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "2 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 7.05,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 2795,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.86,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "5 type steps from 11 resolved sizes; the heading is 2.86 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.2,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 15,
+      "threshold": ">= 3 component types",
+      "reason": "15 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "K",
+     "image": "qa-report/art-critic/archive/executive-K-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-L",
+   "screen": "Executive",
+   "dir": "L",
+   "image": "qa-report/art-critic/archive/executive-L-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 14,
+    "headingSize": 40,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 7,
+     "steps": [
+      {
+       "min": 0.571,
+       "max": 0.607
+      },
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.75,
+       "max": 0.75
+      },
+      {
+       "min": 0.857,
+       "max": 0.929
+      },
+      {
+       "min": 0.964,
+       "max": 1
+      },
+      {
+       "min": 1.429,
+       "max": 1.571
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 7.241995949483093
+    },
+    "textChars": 3248,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 18,
+    "density": 1.244852240868177,
+    "clipped": 0,
+    "images": {
+     "visible": 2,
+     "broken": 0
+    },
+    "controls": 20,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.86,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "7 type steps from 14 resolved sizes; the heading is 2.86 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.24,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 18,
+       "threshold": ">= 3 component types",
+       "reason": "18 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "2 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 7.24,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 3248,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.86,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "7 type steps from 14 resolved sizes; the heading is 2.86 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.24,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 18,
+      "threshold": ">= 3 component types",
+      "reason": "18 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "L",
+     "image": "qa-report/art-critic/archive/executive-L-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-L2",
+   "screen": "Executive",
+   "dir": "L2",
+   "image": "qa-report/art-critic/archive/executive-L2-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 14,
+    "headingSize": 40,
+    "typeScale": {
+     "bodySize": 14,
+     "stepRatio": 1.12,
+     "count": 6,
+     "steps": [
+      {
+       "min": 0.571,
+       "max": 0.607
+      },
+      {
+       "min": 0.643,
+       "max": 0.714
+      },
+      {
+       "min": 0.75,
+       "max": 0.75
+      },
+      {
+       "min": 0.893,
+       "max": 1
+      },
+      {
+       "min": 1.429,
+       "max": 1.571
+      },
+      {
+       "min": 2.857,
+       "max": 2.857
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 8.402059123067831
+    },
+    "textChars": 7985,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 23,
+    "density": 1.111786165579003,
+    "clipped": 0,
+    "images": {
+     "visible": 1,
+     "broken": 0
+    },
+    "controls": 54,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.86,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "6 type steps from 13 resolved sizes; the heading is 2.86 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1.11,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 23,
+       "threshold": ">= 3 component types",
+       "reason": "23 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "1 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 8.4,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 7985,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.86,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "6 type steps from 13 resolved sizes; the heading is 2.86 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1.11,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 23,
+      "threshold": ">= 3 component types",
+      "reason": "23 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "L2",
+     "image": "qa-report/art-critic/archive/executive-L2-1440.png"
+    }
+   }
+  },
+  {
+   "id": "executive-LO",
+   "screen": "Executive",
+   "dir": "LO",
+   "image": "qa-report/art-critic/archive/executive-LO-1440.png",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "score": 1,
+   "measured": {
+    "bodySize": 13,
+    "headingSize": 34,
+    "typeScale": {
+     "bodySize": 13,
+     "stepRatio": 1.12,
+     "count": 4,
+     "steps": [
+      {
+       "min": 0.731,
+       "max": 0.808
+      },
+      {
+       "min": 0.923,
+       "max": 1
+      },
+      {
+       "min": 1.077,
+       "max": 1.077
+      },
+      {
+       "min": 2.615,
+       "max": 2.615
+      }
+     ]
+    },
+    "contrast": {
+     "bodyMin": 6.523695762073694
+    },
+    "textChars": 832,
+    "loud": 1,
+    "maxRepeat": 1,
+    "components": 8,
+    "density": 0.8798839441538083,
+    "clipped": 0,
+    "images": {
+     "visible": 8,
+     "broken": 0
+    },
+    "controls": 9,
+    "obscuredControls": 0
+   },
+   "fails": [],
+   "unmeasured": [
+    "surface",
+    "balance",
+    "duplicate-art",
+    "type-size"
+   ],
+   "verdict": {
+    "schema": "republic.art.critic/2",
+    "decision": "accept",
+    "functional": "pass",
+    "artistic": "pass",
+    "artisticScore": 1,
+    "why": "Every applicable functional gate is measured and passes, and the artistic criteria are inside their limits.",
+    "functionalEligibility": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ]
+    },
+    "aestheticReview": {
+     "status": "pass",
+     "reason": "Measurable aesthetic criteria are inside their limits.",
+     "score": 1,
+     "findings": [
+      {
+       "id": "hierarchy",
+       "criterion": "hierarchy",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 2.62,
+       "threshold": ">= 1.6x heading, 3-9 steps",
+       "reason": "4 type steps from 7 resolved sizes; the heading is 2.62 times body.",
+       "action": null,
+       "confidence": 0.85
+      },
+      {
+       "id": "focal",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 competing focal blocks",
+       "reason": "1 loud block(s): one subject can win.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "repetition",
+       "criterion": "consistency",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 1,
+       "threshold": "<= 2 identical blocks",
+       "reason": "No block is repeated more than twice.",
+       "action": null,
+       "confidence": 0.9
+      },
+      {
+       "id": "generic",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0,
+       "threshold": "< 0.70 generic-dashboard score",
+       "reason": "The layout has a screen-specific structure.",
+       "action": null,
+       "confidence": 0.8
+      },
+      {
+       "id": "density",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 0.88,
+       "threshold": "0.35-8 chars / 1000px2",
+       "reason": "Text density is inside the readable range.",
+       "action": null,
+       "confidence": 0.7
+      },
+      {
+       "id": "surface",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 0.45",
+       "reason": "No surface material measurement.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "balance",
+       "criterion": "composition",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "<= 30%",
+       "reason": "No column geometry.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "duplicate-art",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "0",
+       "reason": "No cross-shell image inventory.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "type-size",
+       "criterion": "typography",
+       "kind": "subjective",
+       "status": "abstain",
+       "value": null,
+       "threshold": "declared body floor",
+       "reason": "No declared reading-size floor.",
+       "action": null,
+       "confidence": 0.25
+      },
+      {
+       "id": "variety",
+       "criterion": "identity",
+       "kind": "subjective",
+       "status": "pass",
+       "value": 8,
+       "threshold": ">= 3 component types",
+       "reason": "8 component types carry the screen.",
+       "action": null,
+       "confidence": 0.7
+      }
+     ],
+     "confirmed": [],
+     "ownerPreference": false
+    },
+    "acceptance": {
+     "status": "eligible",
+     "reason": "Every applicable functional gate is measured and passes.",
+     "missing": [],
+     "invalid": [],
+     "notApplicable": [
+      "actions"
+     ],
+     "confirmedDefects": []
+    },
+    "screening": {
+     "verdict": "clear",
+     "hard": "pass",
+     "artistic": "pass"
+    },
+    "confirmedDefects": [],
+    "missingRequired": [],
+    "invalidEvidence": [],
+    "findings": [
+     {
+      "id": "overflow",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "<= 1px",
+      "reason": "no horizontal scroll",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "clip",
+      "criterion": "layout",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 clipped regions",
+      "reason": "no content is clipped by a fixed box.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "images",
+      "criterion": "identity",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 broken images",
+      "reason": "8 visible images decode.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "contrast",
+      "criterion": "typography",
+      "kind": "hard",
+      "status": "pass",
+      "value": 6.52,
+      "threshold": ">= 4.5:1",
+      "reason": "Body text meets the contrast floor.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "content",
+      "criterion": "relevance",
+      "kind": "hard",
+      "status": "pass",
+      "value": 832,
+      "threshold": ">= 200 chars",
+      "reason": "The workspace carries readable content.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "actions",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "not-applicable",
+      "value": null,
+      "threshold": "all options visible",
+      "reason": "This workspace has no decision surface.",
+      "action": null,
+      "confidence": 0.95
+     },
+     {
+      "id": "reach",
+      "criterion": "function",
+      "kind": "hard",
+      "status": "pass",
+      "value": 0,
+      "threshold": "0 obscured controls",
+      "reason": "Every visible button, link and role button can be hit at its centre.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "hierarchy",
+      "criterion": "hierarchy",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 2.62,
+      "threshold": ">= 1.6x heading, 3-9 steps",
+      "reason": "4 type steps from 7 resolved sizes; the heading is 2.62 times body.",
+      "action": null,
+      "confidence": 0.85
+     },
+     {
+      "id": "focal",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 competing focal blocks",
+      "reason": "1 loud block(s): one subject can win.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "repetition",
+      "criterion": "consistency",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 1,
+      "threshold": "<= 2 identical blocks",
+      "reason": "No block is repeated more than twice.",
+      "action": null,
+      "confidence": 0.9
+     },
+     {
+      "id": "generic",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0,
+      "threshold": "< 0.70 generic-dashboard score",
+      "reason": "The layout has a screen-specific structure.",
+      "action": null,
+      "confidence": 0.8
+     },
+     {
+      "id": "density",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 0.88,
+      "threshold": "0.35-8 chars / 1000px2",
+      "reason": "Text density is inside the readable range.",
+      "action": null,
+      "confidence": 0.7
+     },
+     {
+      "id": "surface",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 0.45",
+      "reason": "No surface material measurement.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "balance",
+      "criterion": "composition",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "<= 30%",
+      "reason": "No column geometry.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "duplicate-art",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "0",
+      "reason": "No cross-shell image inventory.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "type-size",
+      "criterion": "typography",
+      "kind": "subjective",
+      "status": "abstain",
+      "value": null,
+      "threshold": "declared body floor",
+      "reason": "No declared reading-size floor.",
+      "action": null,
+      "confidence": 0.25
+     },
+     {
+      "id": "variety",
+      "criterion": "identity",
+      "kind": "subjective",
+      "status": "pass",
+      "value": 8,
+      "threshold": ">= 3 component types",
+      "reason": "8 component types carry the screen.",
+      "action": null,
+      "confidence": 0.7
+     }
+    ],
+    "evidence": {
+     "screen": "Executive",
+     "variant": "LO",
+     "image": "qa-report/art-critic/archive/executive-LO-1440.png"
+    }
+   }
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "designs": 14,
+  "scored": 14,
+  "accept": 13,
+  "revise": 1,
+  "reject": 0,
+  "abstain": 0
+ }
+}

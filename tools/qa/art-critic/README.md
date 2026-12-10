@@ -271,6 +271,28 @@ Evidence: `evidence/L2-INDEPENDENT-ACCEPTANCE.md`, `INSTITUTIONAL-HARDENING.md`,
 `DINOV3-DIAGNOSIS.md`, `READINESS-CRITERIA.md`, `l2/`, `qwen-heldout-*.json`.
 Tests: `node --test tests/l2-acceptance-evidence.test.js tests/institutional-heldout.test.js`.
 
+## Archive candidates (Lane 1 quality-diversity archive)
+
+- `archive-capture.js` draws each archive direction with the producer's own prototype into `main.view` in a
+  read-only checkout, then measures the DOM with the critic's own code. It injects **every** Executive prototype
+  stylesheet: with `executive.css` alone, L, L2 and LO render unstyled and the critic measures markup nobody saw.
+  Usage: `node tools/qa/art-critic/archive-capture.js --app=<checkout> --screen=Executive`.
+- `archive-adapter.js` reads a stored pack (`pack.json` + `gallery-manifest.json`, or the older flat `structure.json`
+  + `candidates.json`) and joins it to a capture. Stored producer fields are never a verdict: with no capture every
+  direction abstains and the receipt names the measurements the archive must keep.
+  Usage: `node tools/qa/art-critic/archive-adapter.js --pack=<dir> --captures=<capture.json>`.
+- At Lane 1 `8cb41169`, 14 Executive directions: **13 accept, 1 revise, 0 reject, 0 abstain, 0 page errors**. The
+  revise is G (15px headings over 13px body). L2 is accepted without a special case. Courts and Justice packs, which
+  store no independent measurements, abstain 6 of 6 each.
+- Three false verdicts were fixed while reviewing: unstyled L/L2/LO from a missing stylesheet, a translucent
+  background read as the background (E rejected at 1.11:1), and a two-line clamp counted as a clipped panel (L2).
+  After the fixes the 27-case benchmark is unchanged: 0 of 10 defects accepted, 6 of 6 strong screens, 10 of 10
+  repairs.
+
+Evidence: `evidence/ARCHIVE-CRITIQUE-DEC10.md`, `archive-executive.json`, `archive-executive.md`,
+`archive-pack-courts.json`, `archive-pack-justice.json`, `executive-L2-1440.png`, `executive-G-1440.png`.
+Tests: `node --test tests/art-critic-archive.test.js`.
+
 ## Honest limits
 
 - The "strong" label means an existing catalog screen, not an owner approval. There is no owner preference in this

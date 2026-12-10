@@ -1,6 +1,6 @@
 {
  "schema": "republic.art.critic.benchmark/1",
- "at": "2026-12-09T22:07:05.198Z",
+ "at": "2026-12-10T14:17:36.788Z",
  "corpus": {
   "screens": [
    "Justice",
@@ -41,7 +41,7 @@
     "acceptRate": 0,
     "functionalFail": 2,
     "artisticFail": 8,
-    "decideMs": 0.31
+    "decideMs": 0.34
    },
    "strong": {
     "n": 6,
@@ -54,7 +54,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 1
+    "decideMs": 1.12
    },
    "repairs": {
     "n": 10,
@@ -67,7 +67,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.23
+    "decideMs": 0.21
    }
   },
   "calibration": {
@@ -82,7 +82,7 @@
     "acceptRate": 0,
     "functionalFail": 1,
     "artisticFail": 4,
-    "decideMs": 0.23
+    "decideMs": 0.27
    },
    "strong": {
     "n": 2,
@@ -95,7 +95,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.93
+    "decideMs": 0.69
    },
    "repairs": {
     "n": 5,
@@ -123,7 +123,7 @@
     "acceptRate": 0,
     "functionalFail": 1,
     "artisticFail": 4,
-    "decideMs": 0.08
+    "decideMs": 0.07
    },
    "strong": {
     "n": 2,
@@ -136,7 +136,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.03
+    "decideMs": 0.37
    },
    "repairs": {
     "n": 5,
@@ -149,7 +149,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.07
+    "decideMs": 0.05
    }
   },
   "extra": {
@@ -177,7 +177,7 @@
     "acceptRate": 100,
     "functionalFail": 0,
     "artisticFail": 0,
-    "decideMs": 0.04
+    "decideMs": 0.06
    },
    "repairs": {
     "n": 0,
@@ -498,7 +498,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.92
+   "ms": 0.68
   },
   {
    "id": "justice-clip",
@@ -513,7 +513,7 @@
    "fails": [
     "clip"
    ],
-   "ms": 0.07
+   "ms": 0.08
   },
   {
    "id": "justice-clip-repaired",
@@ -526,7 +526,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.05
+   "ms": 0.04
   },
   {
    "id": "justice-repeat",
@@ -541,7 +541,7 @@
    "fails": [
     "repetition"
    ],
-   "ms": 0.06
+   "ms": 0.05
   },
   {
    "id": "justice-repeat-repaired",
@@ -569,7 +569,7 @@
    "fails": [
     "focal"
    ],
-   "ms": 0.03
+   "ms": 0.05
   },
   {
    "id": "justice-focal-repaired",
@@ -610,7 +610,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.03
   },
   {
    "id": "justice-generic",
@@ -627,7 +627,7 @@
     "density",
     "variety"
    ],
-   "ms": 0.04
+   "ms": 0.06
   },
   {
    "id": "justice-generic-repaired",
@@ -653,7 +653,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.01
   },
   {
    "id": "courts-clip",
@@ -668,7 +668,7 @@
    "fails": [
     "clip"
    ],
-   "ms": 0.04
+   "ms": 0.02
   },
   {
    "id": "courts-clip-repaired",
@@ -696,7 +696,7 @@
    "fails": [
     "repetition"
    ],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "courts-repeat-repaired",
@@ -709,7 +709,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.01
   },
   {
    "id": "courts-focal",
@@ -765,7 +765,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.02
+   "ms": 0.01
   },
   {
    "id": "courts-generic",
@@ -821,7 +821,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.01
+   "ms": 0.36
   },
   {
    "id": "energy-clean",
@@ -834,7 +834,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.03
+   "ms": 0.04
   },
   {
    "id": "news-clean",
@@ -847,7 +847,7 @@
    "artistic": "pass",
    "score": 1,
    "fails": [],
-   "ms": 0.01
+   "ms": 0.02
   },
   {
    "id": "no-dom",

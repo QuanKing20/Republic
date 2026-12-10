@@ -107,14 +107,35 @@ async function applyRepair(page, variant) {
   await page.waitForTimeout(180);
 }
 
-async function measure(page) {
+// `opts.noDecisions` declares that the artifact under review is a composition with no decision contract of its own
+// (an archive candidate drawn by a prototype). Without it, the audit would expect the tab's inbox rows on a page that
+// never claimed to carry them and fail every candidate for a decision surface it was not asked to draw.
+async function measure(page, opts = {}) {
   await resetScroll(page);
-  const e = await page.evaluate(() => {
+  const e = await page.evaluate(noDecisions => {
     const view = document.querySelector("main.view") || document.querySelector(".view");
     const rgb = s => (s.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
     const lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, x, i) => a + x * [.2126, .7152, .0722][i], 0);
     const contrast = (a, b) => { const L1 = lum(rgb(a)), L2 = lum(rgb(b)); return (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05); };
-    const bgOf = el => { let n = el; while (n) { const b = getComputedStyle(n).backgroundColor; if (b && !/rgba?\(0, 0, 0, 0\)/.test(b)) return b; n = n.parentElement; } return "rgb(0,0,0)"; };
+    // The effective background is the ancestor stack composited, not the first ancestor with any ink. Candidate E put
+    // its text on rgba(255,255,255,.035) over a dark panel; reading that translucent layer as the background scored
+    // 1.11:1 and rejected a readable screen. Alpha is now composited down to the first opaque layer.
+    const parseColour = s => { const m = (s.match(/[\d.]+/g) || []).map(Number); return { r: m[0] || 0, g: m[1] || 0, b: m[2] || 0, a: m.length > 3 ? m[3] : 1 }; };
+    const bgOf = el => {
+      const layers = [];
+      for (let n = el; n; n = n.parentElement) {
+        const c = parseColour(getComputedStyle(n).backgroundColor);
+        if (c.a <= 0) continue;
+        layers.push(c);
+        if (c.a >= 1) break;
+      }
+      let base = { r: 255, g: 255, b: 255 };
+      for (let i = layers.length - 1; i >= 0; i--) {
+        const s = layers[i];
+        base = { r: s.r * s.a + base.r * (1 - s.a), g: s.g * s.a + base.g * (1 - s.a), b: s.b * s.a + base.b * (1 - s.a) };
+      }
+      return "rgb(" + Math.round(base.r) + "," + Math.round(base.g) + "," + Math.round(base.b) + ")";
+    };
     const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 1 && r.height > 1 && s.visibility !== "hidden" && s.display !== "none"; };
     const inView = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
     const text = el => (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
@@ -133,8 +154,12 @@ async function measure(page) {
     // A raw count treats 9, 9.5, 10, 10.5, 11, 11.5, 12.5, 13, 13.5, 14, 14.5 as eleven systems; the eye sees
     // micro-label, small label, body. Candidate J is the case that exposed this false hierarchy failure.
 
-    // A portrait cropped into a fixed plate is intentional. Only clipped text is hidden content.
-    const clipped = [...view.querySelectorAll("*")].filter(e => { const s = getComputedStyle(e); return /(hidden|clip)/.test(s.overflow + s.overflowY) && e.scrollHeight > e.clientHeight + 2 && e.clientHeight > 0 && text(e).length >= 20; })
+    // A portrait cropped into a fixed plate is intentional. Only clipped text is hidden content. A CSS line clamp
+    // (`-webkit-line-clamp`) is a declared two-line truncation, not a panel hiding its record: L2's queue title uses
+    // one, and counting it as a hard clip rejected a reviewed screen for a typographic device. Clamps are excluded
+    // here and named in the receipt, because the full title is still not available to a mouse user.
+    const clamped = e => { const s = getComputedStyle(e); return s.webkitLineClamp && s.webkitLineClamp !== "none"; };
+    const clipped = [...view.querySelectorAll("*")].filter(e => !clamped(e) && (() => { const s = getComputedStyle(e); return /(hidden|clip)/.test(s.overflow + s.overflowY) && e.scrollHeight > e.clientHeight + 2 && e.clientHeight > 0 && text(e).length >= 20; })())
       .slice(0, 8).map(e => ({ selector: e.tagName.toLowerCase() + (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).slice(0, 2).join(".") : ""), scrollHeight: e.scrollHeight, clientHeight: e.clientHeight }));
 
     const imgs = [...view.querySelectorAll("img")].filter(e => visible(e) && inView(e));
@@ -168,6 +193,7 @@ async function measure(page) {
     const modelRow = it => ({ id: it.id, title: it.t || "", body: String(it.body || ""), why: String(it.why || ""),
       opts: (it.opts || []).map(o => ({ id: o.id, l: o.l })) });
     const expected = (() => {
+      if (noDecisions) return { applicable: false, rows: [] };
       if (tab === "Office" && typeof officeWork === "function") {
         const W = officeWork();
         return { applicable: true, rows: (W.inbox || []).map(modelRow) };
@@ -217,7 +243,7 @@ async function measure(page) {
       components: kinds.size, density: mainRect.width * mainRect.height ? text(view).length / (mainRect.width * mainRect.height / 1000) : null,
       blocks: cards.length, longParas, portraits, articleCount, headingCount, semanticKinds, cardSizes,
     };
-  });
+  }, opts.noDecisions === true);
   // Built in Node: the browser page cannot see this module's helpers. The editorial/dashboard split is pure and
   // tested separately; a newspaper column is not a dashboard card.
   const fingerprint = genericFingerprint({ cards: e.cardSizes, semanticKinds: e.semanticKinds,
@@ -298,6 +324,16 @@ async function measure(page) {
   e.obscuredControls = reachAudit.obscured;
   e.reachBlocked = reachAudit.blocked;
   e.applicability.reach = reachAudit.controls > 0;
+  // The reach probe scrolls the workspace's own scroll boxes. The probe only remembers the boxes it had to scroll to
+  // maximum, so a caller that photographs the page after measuring got the bottom of it (the archive captures did).
+  // Reset every scroller, not only the probed ones.
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    for (const n of document.querySelectorAll("*")) {
+      const s = getComputedStyle(n);
+      if (/(auto|scroll)/.test(s.overflowY) && n.scrollHeight > n.clientHeight + 2) n.scrollTop = 0;
+    }
+  });
   return e;
 }
 

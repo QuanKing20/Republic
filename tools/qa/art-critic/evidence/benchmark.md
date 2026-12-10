@@ -1,6 +1,6 @@
 # Independent art-critic benchmark
 
-Generated 2026-12-09T22:07:05.198Z from 27 captured cases at 1440x900.
+Generated 2026-12-10T14:17:36.788Z from 27 captured cases at 1440x900.
 Hard gates are objective and blocking. Artistic criteria are advisory. AI opinions are never owner labels.
 
 ## Screening
