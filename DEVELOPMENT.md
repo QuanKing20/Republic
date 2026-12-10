@@ -1,3 +1,60 @@
+## Dec 10 GOVERNOR SAVE INTEGRITY: loading never rewrites the constituency (`freebuff/governor-save-integrity`, BL-047)
+
+The Executive resilience run found a governor save whose district name, district lean and archetype all changed when it
+was loaded. It was not the preview: the same rewrite happened with the preview off. It is now fixed and measured.
+
+**Symptom.** `newGame` → `G.off=1;setExec('gov',G.me)` (the QA fixture path, which skips `syncSeat`) → `tick(3)` →
+`saveText()` → `loadText()`: 24–30 stored fields changed. `G.me.dst` went from "Maple Heights" (a State House ward) to
+"all of Ohio"; `G.me.dl` from -0.67 to the state's -8; `G.me.ar` from `inner` to `outer`; the district gained `sw:1` and
+`lv:1`. With the game's own path (`G.off=1;syncSeat();setExec`) the round trip changed nothing, which is why the defect
+only surfaced in the fixture.
+
+**Root cause.** `loadText` calls `refreshDist(1)`, whose `keep` guard only recognised a stored district whose `lv`
+matched the held office (`G.off==0 ? !me.dst.lv : me.dst.lv==G.off`). A governor save whose record had no level — any
+save written where the office changed outside `syncSeat`/`refreshDist`, an older save, a tool — failed the guard and was
+fully re-derived *during the load*. Two consequences, the second much worse than the first:
+
+- the player's political identity was rewritten without an action: `me.dl` and `me.ar` feed `recruitSeat`, `raceSeat`
+  sorting, `buildContest('seat').dl` and which State House seat a returning governor takes (measured: index 26 vs 46 in
+the same save), and the constituency panel changed from a district to the state;
+- the rebuilt record carries `sw` (statewide), and `driftDist()` skips statewide records — so the live game drew one
+  random number for the player each election and the reloaded game did not. Every later draw was shifted: after 20
+  quarters the two games differed in 400+ fields, including state economies, enacted laws (20 vs 17 in TX) and news.
+
+**Correction.** (a) `refreshDist(keep)` keeps whatever district the save holds (`if(keep&&me.dst)return;`) and builds one
+only when the save has none, so loading is a faithful read again. (b) `setExec` refreshes the constituency when it
+installs the player into an office `G.off` already names, so the fixture path and any future caller store a consistent
+record and never read a district panel as governor. (c) a new `distSync()` runs at the top of `tick`, before anything is
+simulated and before any random number is drawn, and reconciles a stored district whose level does not match the held
+office — in the live game and in the reloaded one at the same moment, so a legacy save is repaired without forking.
+
+The one test whose premise was the defect (M12 "loading a stale congressional save repairs the constituency") now
+asserts the stronger contract: the load changes no stored field, and the next quarter derives the district.
+
+**Evidence** (`node tools/qa/save/gov-integrity.js`, exit 0, `rejects []`, `maxDiff 0`; evidence in
+`QA/screenshots/save-integrity/gov.json` and `governor-office.png`):
+
+- promotion matrix, OH/TX/NE/CA/PA × 2 paths: every governor save stores `lv:1`/`sw:1` and loads to 0 differing fields,
+  random-generator state included;
+- the defect's own save (a governor with an "Old Ward" district): loads byte-identically, is reconciled to `lv:1` by the
+  next quarter in both games, and twelve quarters later the live and reloaded careers are identical — same news, same
+  laws;
+- 18 five-cycle matrices (six office levels × OH/D, TX/R, NE/D): 90 save/load cycles, no stored field changes, the
+  constituency of every office level preserved;
+- three governorships saved at quarter 9, 25 and 33 and replayed 12 quarters: identical state, news, laws and approval
+  arithmetic;
+- an older save with no district at all still loads, derives one, invents no people and spends no random numbers;
+- the real page: load round-trips exactly, a stale district is preserved, repaired by the next quarter, the save then
+  round-trips, and the Office screen reads "Your constituency: all of Ohio", with no page errors.
+
+Negative control: the same runner on a8cf33f5 (before the change) reports the rewrite, the missing statewide
+constituency and the forked careers, so the checks can fail. `tests/save-gov-integrity.test.js` (12 tests) re-reads the
+evidence against the exact blobs it names and re-checks the invariant in process.
+
+Limitations: PR #190 is untouched (its runner's governor fixture promotes without `syncSeat`; it produced a consistent
+save before and after this change, and its paired-control line will report `true` when that evidence is next
+regenerated). No merge, no default activation, no spending.
+
 # Development log
 
 ## Dec 8 the 232 contrast review samples: SVG text and a collapsed card (`freebuff/svg-contrast-160`, from #160 head `5e23e13f`)
