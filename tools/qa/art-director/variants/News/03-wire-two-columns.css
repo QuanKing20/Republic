@@ -1,0 +1,2 @@
+/* Candidate C: two wider columns, so each filing gets room to be read. */
+.wire-grid{grid-template-columns:1fr 1fr!important;gap:0 34px!important}

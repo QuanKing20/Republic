@@ -376,12 +376,33 @@ const widths=viewProfile==="mobile"?[420]:[1440,420];
      await check(".judicial-alignment",label==="Federal courts"?"federal-court":"state-court");
     }
     await page.evaluate(()=>{tab="News";PWV=0;NWS="led";render()});
-    for(const [label,key] of [["The Capitol Ledger","ledger"],["Commonwealth Herald","herald"],["The Free Dispatch","dispatch"]]){
+    // The Press workspace is its own paper: a press front with a newsroom plate and an edition switch,
+    // not the generic editorial hero it replaced. These read that front's real identity and computed ink.
+    // The Press workspace is its own paper: a press front with a newsroom plate and an edition switch,
+    // not the generic editorial hero it replaced. The reader-facing checks use accessible roles (the
+    // running head and the Editions navigation); only the computed ink and plate need the explicit
+    // component contract, and that selector is the section's own class.
+    for(const [label,key,outlet] of [["The Capitol Ledger","ledger","led"],["Commonwealth Herald","herald","her"],["The Free Dispatch","dispatch","dis"]]){
      await page.getByRole("button",{name:label,exact:true}).click();
      await check(".press-edition","press-"+key);
-     const hero=await page.locator("main.view>.scene.editorial-hero").evaluate(e=>({title:getComputedStyle(e.querySelector("h2")).color,gradient:getComputedStyle(e.querySelector(".cap")).backgroundImage}));
-     assert.match(hero.title,/rgb\(240, 228, 207\)/,"Press hero title should not revert to parchment styling");
-     assert.ok(!hero.gradient.includes("238, 230, 212"),"Press hero retained its legacy parchment gradient");
+     const editions=page.getByRole("navigation",{name:"Editions"});
+     assert.equal(await editions.count(),1,"the paper has one edition switch");
+     assert.equal(await editions.getByRole("button").count(),4,"three outlets and the poll switch");
+     assert.equal(await editions.getByRole("button",{name:label,exact:true}).getAttribute("aria-pressed"),"true","the switch marks the visible paper");
+     assert.equal(await page.getByRole("heading",{level:2,name:label,exact:true}).count(),1,"the running head names "+label);
+     assert.equal(await page.evaluate(()=>NWS),outlet,"the edition switch reads the real outlet");
+     const front=await page.evaluate(()=>{
+      const lum=v=>{const c=v.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)});return c.reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0)};
+      const paper=document.querySelector("main.view>.press-front"),head=paper?.querySelector("h2"),art=paper?.querySelector("img.press-front-art");
+      return {papers:document.querySelectorAll("main.view>.press-front").length,generic:document.querySelectorAll("main.view>.scene").length,
+       ink:head?lum(getComputedStyle(head).color):0,paper:paper?lum(getComputedStyle(paper).backgroundColor):1,
+       scene:art?art.dataset.scene:null,ready:!!(art&&art.complete&&art.naturalWidth>0)};
+     });
+     assert.equal(front.papers,1,"the press front is the screen's only masthead");
+     assert.equal(front.generic,0,"no generic scene banner sits above the paper");
+     assert.equal(front.scene,"news-room","the front draws the newsroom plate");
+     assert.ok(front.ready,"the newsroom plate decoded");
+     assert.ok(front.paper<.1&&front.ink>.4,"the press front must not fall back to parchment paper");
     }
     report.push({width:vw,height:vh,case:"graphics-cohesion",story,editor,courtDistributionVerified:true});
    }
@@ -396,7 +417,11 @@ const widths=viewProfile==="mobile"?[420]:[1440,420];
     const renderTiming=await page.evaluate(async()=>{const t=performance.now();render();const js=performance.now()-t;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {renderMs:Math.round(js*10)/10,frameSettledMs:Math.round((performance.now()-t)*10)/10,domNodes:document.querySelectorAll(".view *").length}});
     const portraitReadiness=await page.evaluate(async()=>{const ims=[...document.querySelectorAll(".view img")].filter(e=>{const r=e.getBoundingClientRect();return e.getAttribute("src")?.includes("assets/portraits/")&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight});for(const i of ims)i.loading="eager";await Promise.allSettled(ims.map(i=>i.decode()));return {visible:ims.length,decoded:ims.filter(i=>i.complete&&i.naturalWidth>0).length}});
     if(["Economy","Justice","Energy","Courts","History"].includes(screen)){assert.equal(await page.locator("main.view .report-hero").count(),1,`${screen} requires one dedicated hero at ${width}px`);assert.equal(await page.locator("main.view>.scene").count(),0,`${screen} has duplicate generic title banner at ${width}px`);}
-    if(["Elections","State","News"].includes(screen))assert.equal(await page.locator("main.view>.editorial-hero").count(),1,`${screen} dedicated editorial hero missing at ${width}px`);
+    // Each of these screens owns a different banner in production: Elections a painted editorial hero,
+    // State the report masthead, Press its press front. Check the banner that really exists, at the top
+    // of the view, and that no generic scene banner is stacked above it.
+    const owned={Elections:".editorial-hero",State:".rp-mast",News:".paper.press-edition.press-front"}[screen];
+    if(owned){assert.equal(await page.locator("main.view>"+owned).count(),1,`${screen} dedicated ${owned} missing at ${width}px`);if(screen!=="Elections")assert.equal(await page.locator("main.view>.scene").count(),0,`${screen} has a duplicate generic title banner at ${width}px`);}
     const row=await page.evaluate(async()=>{
      const v=document.querySelector(".view");if(!v)throw Error("Missing screen content");
      const visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"};

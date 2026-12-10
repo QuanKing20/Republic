@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node --test \"tests/*.test.js\"",
+    "preview": "node tools/qa/visual/workspaces.js",
     "qa": "node tools/qa/qa.js quick",
     "qa:full": "node tools/qa/qa.js full --gui",
     "qa:long": "node tools/qa/qa.js long --gui",

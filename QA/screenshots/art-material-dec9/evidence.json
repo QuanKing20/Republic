@@ -1,0 +1,1275 @@
+{
+ "schema": "republic.art.material/1",
+ "at": "2026-12-10T13:47:51.917Z",
+ "screen": "Executive",
+ "baseline": "K",
+ "candidate": "L",
+ "comparison": {
+  "from": "K baf7cadd",
+  "assignment": "ART-MATERIAL-DEC9"
+ },
+ "source": {
+  "head": "023590fb4b869a4e3fc63ef7d8cae3232c621c92",
+  "branch": "freebuff/u1-u2-152",
+  "directionSource": {
+   "file": "tools/qa/art-director/prototypes/executive.js",
+   "gitBlob": "422052582e583ac5d3438fdb16d599fe3c93e85e",
+   "sha256": "52c778bee9229c57f79efb0477364c97f0958aa4b9ea7227ba3c0222ea3fe1f2"
+  },
+  "lStyles": {
+   "file": "tools/qa/art-director/prototypes/executive-l.css",
+   "gitBlob": "36f8b737a0767147a3ea739ab2f3e9285afbdf70",
+   "sha256": "7eeafe63f2cab48df9f141324c580b9c659854ccd39cc625d87b550cd027ace4"
+  },
+  "entry": {
+   "file": "index.html",
+   "gitBlob": "49cfb0cab8a819d58d976678a2057614da10e646",
+   "sha256": "72df5d9cde4f47cdd2e8353e9b5e794599c272562589cf36d5b276b2ccef7035"
+  }
+ },
+ "states": {
+  "A": {
+   "quarters": 6,
+   "note": "six quarters; every queued matter still waiting",
+   "renders": {
+    "K@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-A-baseline-K-1440.png",
+     "sha256": "a6782e43712a9ee5f16a02e4dc46df7b3eecba69f10ae169c38de830dba1320f",
+     "bytes": 363485
+    },
+    "K@1920": {
+     "file": "QA/screenshots/art-material-dec9/state-A-baseline-K-1920.png",
+     "sha256": "028c6f730392544f617b9deac57bd2005ba3fc48a601691d51f8ea8db669960a",
+     "bytes": 416999
+    },
+    "L@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-A-candidate-L-1440.png",
+     "sha256": "00f725db6b16d98112e4d78944e40c1b506c1bde4b49f13f481358b7dd07be61",
+     "bytes": 380791
+    },
+    "L@1920": {
+     "file": "QA/screenshots/art-material-dec9/state-A-candidate-L-1920.png",
+     "sha256": "2067bf8ba38e6a74b27ad3fe12e7bfa22b8e7a543fffe90f28a055229b55ed33",
+     "bytes": 450025
+    }
+   },
+   "full": {
+    "K@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-A-baseline-K-1440-full.png",
+     "sha256": "0e8fd8063f844486823470dd9fbfa425ccd3a10e5f938e92172582bfda175075"
+    },
+    "K@1920": {
+     "file": "QA/screenshots/art-material-dec9/state-A-baseline-K-1920-full.png",
+     "sha256": "17f2f19817cdf3c03965e2776d85753d99b30925635ca557575f4f35b1678ce1"
+    },
+    "L@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-A-candidate-L-1440-full.png",
+     "sha256": "860e6691a43f87126bec8646f1771e07ae36af3805101d7908176d6d16f1fa7e"
+    },
+    "L@1920": {
+     "file": "QA/screenshots/art-material-dec9/state-A-candidate-L-1920-full.png",
+     "sha256": "f279ca7615a41a280038c9806cb2bf40be80cc2b769f205cbed39896f94b9264"
+    }
+   },
+   "accessibility": {
+    "K@1440": {
+     "controls": 17,
+     "focusable": 17,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 2,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    },
+    "K@1920": {
+     "controls": 17,
+     "focusable": 17,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 2,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    },
+    "L@1440": {
+     "controls": 17,
+     "focusable": 20,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 2,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    },
+    "L@1920": {
+     "controls": 17,
+     "focusable": 20,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 2,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    }
+   },
+   "craft": {
+    "K": {
+     "dir": "K",
+     "matters": [
+      {
+       "id": 12,
+       "first": false,
+       "flag": "",
+       "full": {
+        "title": "Name your Secretary of Education",
+        "body": "Secretary of Education is without a confirmed head and run by acting officials. Each nominee needs confirmation by the Senate.",
+        "why": "Why it mattersStaff can recommend nominees most likely to be confirmed. Choosing yourself lets you pick loyalists, specialists or bipartisan names, and the Executive desk shows how each would fare."
+       },
+       "acts": [
+        {
+         "label": "Let staff recommend and nominate",
+         "on": "inboxAct(12,'auto')"
+        },
+        {
+         "label": "Choose them myself",
+         "on": "inboxAct(12,'go')"
+        }
+       ]
+      },
+      {
+       "id": 15,
+       "first": false,
+       "flag": "",
+       "full": {
+        "title": "Budget season: FY2029",
+        "body": "Your fiscal-year budget is due. Department heads have submitted requests. The legislature controls the money and members will want something for their districts.",
+        "why": "Why it mattersBudgets are where priorities become real: each step is about 4% of an area’s spending. Spending more than revenue forces cuts later; asking for nothing leaves programs frozen."
+       },
+       "acts": [
+        {
+         "label": "Open the budget desk",
+         "on": "inboxAct(15,'go')"
+        }
+       ]
+      },
+      {
+       "id": 14,
+       "first": false,
+       "flag": "",
+       "full": {
+        "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+        "body": "Secretary of Transportation Celeste Patel (R) wants to finalize: “Environmental-review shortcut for road projects”. It shifts regulation looser. The Chamber of Commerce and Labor Federation have lobbied on both sides.",
+        "why": "Why it mattersA rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already given. Chamber of Commerce gains, Labor Federation gains."
+       },
+       "acts": [
+        {
+         "label": "Approve as drafted",
+         "on": "inboxAct(14,'go')"
+        },
+        {
+         "label": "Negotiate a milder version",
+         "on": "inboxAct(14,'soft')"
+        },
+        {
+         "label": "Shelve it",
+         "on": "inboxAct(14,'shelve')"
+        }
+       ]
+      }
+     ],
+     "quiet": "",
+     "board": {
+      "inset": {
+       "left": 41,
+       "right": 41,
+       "top": 35
+      },
+      "width": 1150,
+      "paper": "rgb(246, 240, 226)",
+      "paperVsBoard": 0
+     },
+     "band": {
+      "height": 120,
+      "image": true,
+      "loaded": true
+     },
+     "type": {
+      "body": 14,
+      "max": 40,
+      "steps": 5,
+      "raw": [
+       8.5,
+       9,
+       9.5,
+       10,
+       10.5,
+       11,
+       11.5,
+       12,
+       12.5,
+       13,
+       13.5,
+       14,
+       16.4,
+       19,
+       24,
+       40
+      ]
+     },
+     "clipped": 0,
+     "portraits": {
+      "inView": 2,
+      "distinct": 2,
+      "duplicates": [],
+      "presidentInDocument": 1
+     },
+     "images": {
+      "total": 2,
+      "undecoded": 0,
+      "unnamed": 0
+     },
+     "material": {
+      "paperElements": 0,
+      "lightSurfaces": 0,
+      "darkSurfaces": 0,
+      "darkOk": null,
+      "boardLum": 0.874,
+      "railBg": null
+     },
+     "composition": {
+      "boardWidth": 1150,
+      "deskWidth": 826,
+      "railWidth": 0,
+      "firstMemoTop": 437,
+      "firstMemoHeight": 245,
+      "firstChoiceBottom": 665,
+      "barTop": 829,
+      "firstChoiceAboveFold": true,
+      "copyWidth": 774,
+      "pageHeight": 1995
+     },
+     "rail": null,
+     "order": [
+      12,
+      15,
+      14
+     ]
+    },
+    "L": {
+     "dir": "L",
+     "matters": [
+      {
+       "id": 12,
+       "first": true,
+       "flag": "Priority",
+       "full": {
+        "title": "Name your Secretary of Education",
+        "body": "Secretary of Education is without a confirmed head and run by acting officials. Each nominee needs confirmation by the Senate.",
+        "why": "Why it mattersStaff can recommend nominees most likely to be confirmed. Choosing yourself lets you pick loyalists, specialists or bipartisan names, and the Executive desk shows how each would fare."
+       },
+       "acts": [
+        {
+         "label": "Let staff recommend and nominate",
+         "on": "inboxAct(12,'auto')"
+        },
+        {
+         "label": "Choose them myself",
+         "on": "inboxAct(12,'go')"
+        }
+       ]
+      },
+      {
+       "id": 14,
+       "first": false,
+       "flag": "",
+       "full": {
+        "title": "Celeste Patel proposes a rule: Environmental-review shortcut for road projects",
+        "body": "Secretary of Transportation Celeste Patel (R) wants to finalize: “Environmental-review shortcut for road projects”. It shifts regulation looser. The Chamber of Commerce and Labor Federation have lobbied on both sides.",
+        "why": "Why it mattersA rule issued through notice-and-comment is more defensible in court than a quick order, but it rests only on authority the legislature has already given. Chamber of Commerce gains, Labor Federation gains."
+       },
+       "acts": [
+        {
+         "label": "Approve as drafted",
+         "on": "inboxAct(14,'go')"
+        },
+        {
+         "label": "Negotiate a milder version",
+         "on": "inboxAct(14,'soft')"
+        },
+        {
+         "label": "Shelve it",
+         "on": "inboxAct(14,'shelve')"
+        }
+       ]
+      },
+      {
+       "id": 15,
+       "first": false,
+       "flag": "",
+       "full": {
+        "title": "Budget season: FY2029",
+        "body": "Your fiscal-year budget is due. Department heads have submitted requests. The legislature controls the money and members will want something for their districts.",
+        "why": "Why it mattersBudgets are where priorities become real: each step is about 4% of an area’s spending. Spending more than revenue forces cuts later; asking for nothing leaves programs frozen."
+       },
+       "acts": [
+        {
+         "label": "Open the budget desk",
+         "on": "inboxAct(15,'go')"
+        }
+       ]
+      }
+     ],
+     "quiet": "",
+     "board": {
+      "inset": {
+       "left": 35,
+       "right": 35,
+       "top": 29
+      },
+      "width": 1162,
+      "paper": "rgb(18, 16, 12)",
+      "paperVsBoard": 15.34
+     },
+     "band": {
+      "height": 134,
+      "image": true,
+      "loaded": true
+     },
+     "type": {
+      "body": 14,
+      "max": 40,
+      "steps": 3,
+      "raw": [
+       8,
+       8.5,
+       9,
+       9.5,
+       10,
+       10.5,
+       11,
+       11.5,
+       12,
+       12.5,
+       13.5,
+       14,
+       18,
+       20,
+       22,
+       24,
+       40
+      ]
+     },
+     "clipped": 0,
+     "portraits": {
+      "inView": 2,
+      "distinct": 2,
+      "duplicates": [],
+      "presidentInDocument": 1
+     },
+     "images": {
+      "total": 2,
+      "undecoded": 0,
+      "unnamed": 0
+     },
+     "material": {
+      "paperElements": 3,
+      "lightSurfaces": 3,
+      "darkSurfaces": 3,
+      "darkOk": true,
+      "boardLum": 0.005,
+      "railBg": "rgb(14, 12, 9)"
+     },
+     "composition": {
+      "boardWidth": 1162,
+      "deskWidth": 824,
+      "railWidth": 336,
+      "firstMemoTop": 490,
+      "firstMemoHeight": 251,
+      "firstChoiceBottom": 683,
+      "barTop": 829,
+      "firstChoiceAboveFold": true,
+      "copyWidth": 476,
+      "pageHeight": 2234
+     },
+     "rail": {
+      "position": "sticky",
+      "jumpLinks": 3
+     },
+     "order": [
+      12,
+      14,
+      15
+     ]
+    }
+   },
+   "structure": {
+    "nodes": 320,
+    "blocks": 23,
+    "columns": 4,
+    "height": 2124,
+    "heads": [
+     "State of the administration",
+     "Decisions on your desk",
+     "Name your Secretary of Education",
+     "Celeste Patel proposes a rule: Environmental-rev",
+     "Budget season: FY2029",
+     "Appropriations FY2029",
+     "Department review",
+     "The queue 3",
+     "The cabinet 1 of 7 confirmed",
+     "On the record"
+    ]
+   }
+  },
+  "B": {
+   "quarters": 6,
+   "note": "same administration after every matter on the desk was decided through inboxAct",
+   "renders": {
+    "K@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-B-K-1440.png",
+     "sha256": "a452bc05ce9ef67f8bf0525e93234f9a6021cfdd86f90cf457129b72c10548e2",
+     "bytes": 375551
+    },
+    "K@1920": {
+     "file": "QA/screenshots/art-material-dec9/state-B-K-1920.png",
+     "sha256": "337eb054eed496f15fe51027033d41ee9e1fcbc507df6fc916146fb376d6bbbf",
+     "bytes": 428203
+    },
+    "L@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-B-L-1440.png",
+     "sha256": "933103d705c58e92243b7c4b02780188e101930722bb6295a30040d0682623bf",
+     "bytes": 355925
+    },
+    "L@1920": {
+     "file": "QA/screenshots/art-material-dec9/state-B-L-1920.png",
+     "sha256": "0177588d725bc86d77644f11fddd8e43c9ce2bc5b38bf9f8c7dfbdaf6d063000",
+     "bytes": 398374
+    }
+   },
+   "full": {
+    "K@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-B-K-1440-full.png",
+     "sha256": "3abe37e50541238b53ff375cd38148a2439a932c419828033935fbb5fe6dfd62"
+    },
+    "L@1440": {
+     "file": "QA/screenshots/art-material-dec9/state-B-L-1440-full.png",
+     "sha256": "a72bc9e510b429e65a38f72324805638c6463d5b378a80d749dcf355edab17d3"
+    }
+   },
+   "accessibility": {
+    "K@1440": {
+     "controls": 16,
+     "focusable": 16,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 7,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    },
+    "K@1920": {
+     "controls": 16,
+     "focusable": 16,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 7,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    },
+    "L@1440": {
+     "controls": 16,
+     "focusable": 16,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 7,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    },
+    "L@1920": {
+     "controls": 16,
+     "focusable": 16,
+     "unnamed": 0,
+     "unnamedSample": [],
+     "images": 7,
+     "noAlt": 0,
+     "missingHandlers": [],
+     "lowContrast": [],
+     "lowContrastTotal": 0,
+     "overflowX": 0
+    }
+   },
+   "craft": {
+    "K": {
+     "dir": "K",
+     "matters": [],
+     "quiet": "No department has brought a matter that needs a decision this quarter. What is in force below is doing the work.",
+     "board": {
+      "inset": {
+       "left": 41,
+       "right": 41,
+       "top": 35
+      },
+      "width": 1150,
+      "paper": "rgb(246, 240, 226)",
+      "paperVsBoard": 0
+     },
+     "band": {
+      "height": 120,
+      "image": true,
+      "loaded": true
+     },
+     "type": {
+      "body": 15,
+      "max": 40,
+      "steps": 3,
+      "raw": [
+       8.5,
+       9,
+       9.5,
+       10,
+       10.5,
+       11,
+       11.5,
+       12,
+       12.5,
+       13,
+       13.5,
+       14,
+       15,
+       16.4,
+       24,
+       40
+      ]
+     },
+     "clipped": 0,
+     "portraits": {
+      "inView": 7,
+      "distinct": 7,
+      "duplicates": [],
+      "presidentInDocument": 1
+     },
+     "images": {
+      "total": 7,
+      "undecoded": 0,
+      "unnamed": 0
+     },
+     "material": {
+      "paperElements": 0,
+      "lightSurfaces": 0,
+      "darkSurfaces": 0,
+      "darkOk": null,
+      "boardLum": 0.874,
+      "railBg": null
+     },
+     "composition": {
+      "boardWidth": 1150,
+      "deskWidth": 826,
+      "railWidth": 0,
+      "firstMemoTop": 0,
+      "firstMemoHeight": 0,
+      "firstChoiceBottom": 0,
+      "barTop": 829,
+      "firstChoiceAboveFold": null,
+      "copyWidth": 0,
+      "pageHeight": 1300
+     },
+     "rail": null,
+     "order": []
+    },
+    "L": {
+     "dir": "L",
+     "matters": [],
+     "quiet": "No department has brought a matter that needs a decision this quarter. What is in force below is doing the work.",
+     "board": {
+      "inset": {
+       "left": 35,
+       "right": 35,
+       "top": 29
+      },
+      "width": 1162,
+      "paper": "rgb(18, 16, 12)",
+      "paperVsBoard": 1
+     },
+     "band": {
+      "height": 134,
+      "image": true,
+      "loaded": true
+     },
+     "type": {
+      "body": 15,
+      "max": 40,
+      "steps": 4,
+      "raw": [
+       8.5,
+       9,
+       9.5,
+       10,
+       10.5,
+       11,
+       11.5,
+       12.5,
+       13.5,
+       14,
+       15,
+       18,
+       22,
+       24,
+       40
+      ]
+     },
+     "clipped": 0,
+     "portraits": {
+      "inView": 7,
+      "distinct": 7,
+      "duplicates": [],
+      "presidentInDocument": 1
+     },
+     "images": {
+      "total": 7,
+      "undecoded": 0,
+      "unnamed": 0
+     },
+     "material": {
+      "paperElements": 0,
+      "lightSurfaces": 0,
+      "darkSurfaces": 3,
+      "darkOk": true,
+      "boardLum": 0.005,
+      "railBg": "rgb(14, 12, 9)"
+     },
+     "composition": {
+      "boardWidth": 1162,
+      "deskWidth": 824,
+      "railWidth": 336,
+      "firstMemoTop": 0,
+      "firstMemoHeight": 0,
+      "firstChoiceBottom": 0,
+      "barTop": 829,
+      "firstChoiceAboveFold": null,
+      "copyWidth": 0,
+      "pageHeight": 1435
+     },
+     "rail": {
+      "position": "sticky",
+      "jumpLinks": 0
+     },
+     "order": []
+    }
+   }
+  }
+ },
+ "interactions": {
+  "A": {
+   "K": {
+    "purity": {
+     "sameState": true,
+     "queueBefore": 3,
+     "queueAfter": 3
+    },
+    "complete": {
+     "queued": 3,
+     "rendered": 3,
+     "missing": [],
+     "extra": [],
+     "wrongOptionCount": [],
+     "textLoss": []
+    },
+    "dispatch": [
+     {
+      "matter": 12,
+      "option": "auto",
+      "label": "Let staff recommend and nominate",
+      "found": true,
+      "clickedText": "Let staff recommend and nominate",
+      "expected": [
+       [
+        12,
+        "auto"
+       ]
+      ],
+      "acts": [
+       [
+        12,
+        "auto"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 12,
+      "option": "go",
+      "label": "Choose them myself",
+      "found": true,
+      "clickedText": "Choose them myself",
+      "expected": [
+       [
+        12,
+        "go"
+       ]
+      ],
+      "acts": [
+       [
+        12,
+        "go"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 15,
+      "option": "go",
+      "label": "Open the budget desk",
+      "found": true,
+      "clickedText": "Open the budget desk",
+      "expected": [
+       [
+        15,
+        "go"
+       ]
+      ],
+      "acts": [
+       [
+        15,
+        "go"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 14,
+      "option": "go",
+      "label": "Approve as drafted",
+      "found": true,
+      "clickedText": "Approve as drafted",
+      "expected": [
+       [
+        14,
+        "go"
+       ]
+      ],
+      "acts": [
+       [
+        14,
+        "go"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 14,
+      "option": "soft",
+      "label": "Negotiate a milder version",
+      "found": true,
+      "clickedText": "Negotiate a milder version",
+      "expected": [
+       [
+        14,
+        "soft"
+       ]
+      ],
+      "acts": [
+       [
+        14,
+        "soft"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 14,
+      "option": "shelve",
+      "label": "Shelve it",
+      "found": true,
+      "clickedText": "Shelve it",
+      "expected": [
+       [
+        14,
+        "shelve"
+       ]
+      ],
+      "acts": [
+       [
+        14,
+        "shelve"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     }
+    ],
+    "keyboard": {
+     "focused": true,
+     "expected": [
+      12,
+      "auto"
+     ],
+     "acts": [
+      [
+       12,
+       "auto"
+      ]
+     ],
+     "resolved": true,
+     "pass": true
+    },
+    "budget": {
+     "found": true,
+     "before": 0,
+     "raised": 1,
+     "restored": 0,
+     "pass": true
+    },
+    "reach": {
+     "controls": 17,
+     "failures": [],
+     "bottomClearance": 150.4,
+     "scrollHeight": 1995,
+     "clientHeight": 829,
+     "scrollable": true
+    },
+    "scrollable": {
+     "scrollHeight": 1995,
+     "clientHeight": 829,
+     "scrollable": true
+    },
+    "sticky": null,
+    "jump": null,
+    "priority": {
+     "expected": [
+      12,
+      14,
+      15
+     ],
+     "rendered": [
+      12,
+      15,
+      14
+     ],
+     "firstFlag": "",
+     "flagged": 0,
+     "pass": false
+    },
+    "production": [
+     {
+      "id": 12,
+      "production": [
+       {
+        "label": "Let staff recommend and nominate",
+        "on": "inboxAct(12,'auto')"
+       },
+       {
+        "label": "Choose them myself",
+        "on": "inboxAct(12,'go')"
+       }
+      ],
+      "expected": [
+       {
+        "label": "Let staff recommend and nominate",
+        "on": "inboxAct(12,'auto')"
+       },
+       {
+        "label": "Choose them myself",
+        "on": "inboxAct(12,'go')"
+       }
+      ]
+     },
+     {
+      "id": 15,
+      "production": [
+       {
+        "label": "Open the budget desk",
+        "on": "inboxAct(15,'go')"
+       }
+      ],
+      "expected": [
+       {
+        "label": "Open the budget desk",
+        "on": "inboxAct(15,'go')"
+       }
+      ]
+     },
+     {
+      "id": 14,
+      "production": [
+       {
+        "label": "Approve as drafted",
+        "on": "inboxAct(14,'go')"
+       },
+       {
+        "label": "Negotiate a milder version",
+        "on": "inboxAct(14,'soft')"
+       },
+       {
+        "label": "Shelve it",
+        "on": "inboxAct(14,'shelve')"
+       }
+      ],
+      "expected": [
+       {
+        "label": "Approve as drafted",
+        "on": "inboxAct(14,'go')"
+       },
+       {
+        "label": "Negotiate a milder version",
+        "on": "inboxAct(14,'soft')"
+       },
+       {
+        "label": "Shelve it",
+        "on": "inboxAct(14,'shelve')"
+       }
+      ]
+     }
+    ],
+    "productionParity": true
+   },
+   "L": {
+    "purity": {
+     "sameState": true,
+     "queueBefore": 3,
+     "queueAfter": 3
+    },
+    "complete": {
+     "queued": 3,
+     "rendered": 3,
+     "missing": [],
+     "extra": [],
+     "wrongOptionCount": [],
+     "textLoss": []
+    },
+    "dispatch": [
+     {
+      "matter": 12,
+      "option": "auto",
+      "label": "Let staff recommend and nominate",
+      "found": true,
+      "clickedText": "Let staff recommend and nominate",
+      "expected": [
+       [
+        12,
+        "auto"
+       ]
+      ],
+      "acts": [
+       [
+        12,
+        "auto"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 12,
+      "option": "go",
+      "label": "Choose them myself",
+      "found": true,
+      "clickedText": "Choose them myself",
+      "expected": [
+       [
+        12,
+        "go"
+       ]
+      ],
+      "acts": [
+       [
+        12,
+        "go"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 15,
+      "option": "go",
+      "label": "Open the budget desk",
+      "found": true,
+      "clickedText": "Open the budget desk",
+      "expected": [
+       [
+        15,
+        "go"
+       ]
+      ],
+      "acts": [
+       [
+        15,
+        "go"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 14,
+      "option": "go",
+      "label": "Approve as drafted",
+      "found": true,
+      "clickedText": "Approve as drafted",
+      "expected": [
+       [
+        14,
+        "go"
+       ]
+      ],
+      "acts": [
+       [
+        14,
+        "go"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 14,
+      "option": "soft",
+      "label": "Negotiate a milder version",
+      "found": true,
+      "clickedText": "Negotiate a milder version",
+      "expected": [
+       [
+        14,
+        "soft"
+       ]
+      ],
+      "acts": [
+       [
+        14,
+        "soft"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     },
+     {
+      "matter": 14,
+      "option": "shelve",
+      "label": "Shelve it",
+      "found": true,
+      "clickedText": "Shelve it",
+      "expected": [
+       [
+        14,
+        "shelve"
+       ]
+      ],
+      "acts": [
+       [
+        14,
+        "shelve"
+       ]
+      ],
+      "resolved": true,
+      "pass": true
+     }
+    ],
+    "keyboard": {
+     "focused": true,
+     "expected": [
+      12,
+      "auto"
+     ],
+     "acts": [
+      [
+       12,
+       "auto"
+      ]
+     ],
+     "resolved": true,
+     "pass": true
+    },
+    "budget": {
+     "found": true,
+     "before": 0,
+     "raised": 1,
+     "restored": 0,
+     "pass": true
+    },
+    "reach": {
+     "controls": 20,
+     "failures": [],
+     "bottomClearance": 144.7,
+     "scrollHeight": 2234,
+     "clientHeight": 829,
+     "scrollable": true
+    },
+    "scrollable": {
+     "scrollHeight": 2234,
+     "clientHeight": 829,
+     "scrollable": true
+    },
+    "sticky": {
+     "position": "sticky",
+     "scrollable": true,
+     "mainScroll": 520,
+     "startTop": 401,
+     "afterTop": 102,
+     "inView": true,
+     "pass": true
+    },
+    "jump": {
+     "found": true,
+     "top": 114,
+     "inReadingPosition": true,
+     "pass": true
+    },
+    "priority": {
+     "expected": [
+      12,
+      14,
+      15
+     ],
+     "rendered": [
+      12,
+      14,
+      15
+     ],
+     "firstFlag": "Priority",
+     "flagged": 1,
+     "pass": true
+    },
+    "production": [
+     {
+      "id": 12,
+      "production": [
+       {
+        "label": "Let staff recommend and nominate",
+        "on": "inboxAct(12,'auto')"
+       },
+       {
+        "label": "Choose them myself",
+        "on": "inboxAct(12,'go')"
+       }
+      ],
+      "expected": [
+       {
+        "label": "Let staff recommend and nominate",
+        "on": "inboxAct(12,'auto')"
+       },
+       {
+        "label": "Choose them myself",
+        "on": "inboxAct(12,'go')"
+       }
+      ]
+     },
+     {
+      "id": 15,
+      "production": [
+       {
+        "label": "Open the budget desk",
+        "on": "inboxAct(15,'go')"
+       }
+      ],
+      "expected": [
+       {
+        "label": "Open the budget desk",
+        "on": "inboxAct(15,'go')"
+       }
+      ]
+     },
+     {
+      "id": 14,
+      "production": [
+       {
+        "label": "Approve as drafted",
+        "on": "inboxAct(14,'go')"
+       },
+       {
+        "label": "Negotiate a milder version",
+        "on": "inboxAct(14,'soft')"
+       },
+       {
+        "label": "Shelve it",
+        "on": "inboxAct(14,'shelve')"
+       }
+      ],
+      "expected": [
+       {
+        "label": "Approve as drafted",
+        "on": "inboxAct(14,'go')"
+       },
+       {
+        "label": "Negotiate a milder version",
+        "on": "inboxAct(14,'soft')"
+       },
+       {
+        "label": "Shelve it",
+        "on": "inboxAct(14,'shelve')"
+       }
+      ]
+     }
+    ],
+    "productionParity": true
+   }
+  },
+  "B": {
+   "purity": {
+    "sameState": true,
+    "queueBefore": 0,
+    "queueAfter": 0
+   },
+   "complete": {
+    "queued": 0,
+    "rendered": 0,
+    "missing": [],
+    "extra": [],
+    "wrongOptionCount": [],
+    "textLoss": []
+   },
+   "reach": {
+    "controls": 16,
+    "failures": [],
+    "bottomClearance": 144.4,
+    "scrollHeight": 1435,
+    "clientHeight": 829,
+    "scrollable": true
+   },
+   "sticky": {
+    "position": "sticky",
+    "scrollable": true,
+    "mainScroll": 520,
+    "startTop": 401,
+    "afterTop": 57,
+    "inView": true,
+    "pass": true
+   },
+   "budget": {
+    "found": true,
+    "before": 0,
+    "raised": 1,
+    "restored": 0,
+    "pass": true
+   }
+  }
+ },
+ "differencesPercent": {
+  "K-LA@1440": 64.6,
+  "K-LB@1440": 65.83,
+  "K-LA@1920": 71.67,
+  "K-LB@1920": 72.9
+ },
+ "rejects": []
+}

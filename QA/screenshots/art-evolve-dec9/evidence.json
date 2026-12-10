@@ -1,0 +1,81 @@
+{
+ "assignment": "ART-EVOLVE-DEC9",
+ "base": "d4cc5943",
+ "before": {
+  "cell": "Executive|4+|dense|two|masthead",
+  "height": 1490,
+  "blocks": 13,
+  "columns": 4,
+  "focus": 16
+ },
+ "candidate": {
+  "cell": "Executive|2|dense|two|brief",
+  "height": 836,
+  "blocks": 6,
+  "columns": 2,
+  "focus": 7,
+  "portraits": 2,
+  "functional": {
+   "dir": "J",
+   "rendered": true,
+   "clicked": true,
+   "changed": true,
+   "value": "{\"edu\":1,\"hlt\":0,\"inf\":0,\"wel\":0,\"hou\":0}"
+  },
+  "rejects": []
+ },
+ "changes": {
+  "pixels1440": 40.82,
+  "pixels1920": 48.74
+ },
+ "renders": {
+  "1440": {
+   "file": "qa-report/art-director/evolve/dec9/renders/final-J-1440.png",
+   "sha256": "0e53e21b01ecd53b3d4d4b7e93c3b0c59c5ec88400fcd20f003f88ed1412a398",
+   "bytes": 190813
+  },
+  "1920": {
+   "file": "qa-report/art-director/evolve/dec9/renders/final-J-1920.png",
+   "sha256": "832c420841e2c315c48d6da17abf8be76e39ea3de63017ea27239cb29e6eba1f",
+   "bytes": 196352
+  }
+ },
+ "fullPage": {
+  "1440": {
+   "file": "qa-report/art-director/evolve/dec9/renders/final-J-1440-full.png",
+   "sha256": "b81ea0aa2e728b30da397d00cc9b8341b30a67af4a6d7f3386bc28980dc5a5f5",
+   "bytes": 196298
+  },
+  "1920": {
+   "file": "qa-report/art-director/evolve/dec9/renders/final-J-1920-full.png",
+   "sha256": "0a3f18b876d051f9d64181219825a0a3fa2b3d96c8f5bd21dad6e64d7285474d",
+   "bytes": 198874
+  }
+ },
+ "a11y": {
+  "1440": {
+   "controls": 6,
+   "focusable": 7,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 2,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  },
+  "1920": {
+   "controls": 6,
+   "focusable": 7,
+   "unnamed": 0,
+   "unnamedSample": [],
+   "images": 2,
+   "noAlt": 0,
+   "missingHandlers": [],
+   "lowContrast": [],
+   "lowContrastTotal": 0,
+   "overflowX": 0
+  }
+ }
+}

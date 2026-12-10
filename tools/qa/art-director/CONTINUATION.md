@@ -1,0 +1,88 @@
+# Art Director continuation checkpoint
+
+**Current assignment:** EXECUTIVE-L-PRODUCTION-PARITY (Lane 1) · **Branch:** `freebuff/u1-u2-152`
+**Immutable candidate:** L at `19174101fe83857dac30255a86d7ffe95a994fb4` (block `sha256 653b7c8e…4d11d`)
+**Evidence:** `QA/screenshots/art-executive-parity/` · **Gate:** `node tools/qa/art-director/parity.js`
+
+## Where this stands
+
+Owner approved the institutional design direction in PR #187 and stated he loves Candidate L. **L is not edited.**
+`X.L` is byte-identical and a test pins its block hash; re-running the K→L material gate reproduces its old pixel
+numbers exactly, which is the independent proof.
+
+Direction **L2** extends L, without changing it, to the whole shipped Executive desk:
+
+- decision options (`inboxAct`), budget step / submit / renegotiate / accept (`bSet`, `bSubmit`, `bAccept`),
+  sign and veto (`setAct`), nominations (`xNom`, `xNomAll`), dismissal (`xFire`), orders (`xOrder`, `xRevoke`),
+  program (`progH`), oversight (`probesH`), emergency card, dossier (`openPro`), courts and legislature.
+- The shipped rail's `revealWorkspaceSection(...)` jumps are **relocated**: L2 renders those desks inline and the
+  register's “The desks” list lands them in the reading position.
+- Role-aware composition: President = L's reading column + sticky register; Governor = two-sheet spread over a
+  register band, titled for the state; observer (**LO**) = slate dossier, no parchment, no executive action.
+
+## Verified
+
+```
+node tools/qa/art-director/parity.js            # exit 0, rejects []
+node --test tests/art-director-parity.test.js   # 8/8
+node --test tests/art-director*.test.js         # 79/79
+node tools/qa/art-director/material.js          # exit 0, K→L 64.60/71.67/65.83/72.90%
+```
+
+Measured: 15/15 interactions act on the model; 14 handler families required and present; 63/62/9 controls
+reachable and hit-tested with 0 failures; 0 overflow; 0 WCAG AA text failures in 10 measurements; parchment
+5/5, 8/8, 0/0 documents; rendering read-only for all three roles; L→L2 pixel change 16.70% at 1440 and 2.29% at
+1920 (L's first viewport preserved).
+
+## Edge coverage (second pass)
+
+- Roster: `budget ±x% · N unresolved cases · court setbacks · staffing · morale`, from `a.bud/bk/ov/stf/mor`.
+- Conference report: folio + provenance line, decided by the bill's own `hist` (`conference vote`).
+- `L2` renders `LO` when `exLv()` is null (body wears `data-exp="LO"`).
+- Fixtures `pres-edge` (federal order + dispute decision + conference history) and `gov-edge` (exDisaster + an
+  understaffed agency with a setback), captured at both widths.
+- Probes: 6 seeds × 40 quarters of natural Submit→talks→Accept; save round-trip and render stability for 7 states;
+  authorization; 24-quarter career end and 24-quarter re-appointed desk run.
+- Trap: every shipped handler calls `render()`, which replaces the mounted desk. Re-mount `EXPROTO.render(dir)`
+  before reading anything from the page after a click.
+
+## Integration preflight (third pass)
+
+- Candidate: `integration-adapter.js` wraps `window.render` once; mounts L2 only while `EXL2.on` and `tab` is
+  Executive; sets `--exl2-top` from the measured header; restores focus by handler/label across remounts
+  (`[onclick], a[href], button, select`).
+- Judged by `tools/qa/institutional-design/contract.js`, **vendored verbatim** from PR #187
+  (`chatgpt/institutional-design-contract`), including `functionalGate`.
+- `node tools/qa/art-director/integration.js` → `QA/screenshots/art-executive-integration/` (production/l2 at both
+  widths, `evidence.json`, `report.md`). `tests/art-director-integration.test.js` 7/7.
+- Evidence traps learnt here: SVG portraits report `naturalWidth 0` (test `decode()`/`complete`); a cropped portrait
+  is not clipped text; the election can end the career mid-transcript (record the hand-over, then re-appoint).
+- After changing `executive.js` or `executive-l2.css`, re-run `material.js` and `parity.js` before the tests: both
+  evidence files pin the source blobs.
+
+## Open
+
+1. **Independent artistic acceptance: HOLD.** Freebuff 2 judges L. This lane does not self-certify it.
+2. **Production integration not attempted.** `src/screens.js` untouched. `production-inventory.md` lists what L2
+   closes and the remaining gaps (`a.bk`/`a.ov`, conference-report signature, governor's dispute card).
+3. Fixtures: one seed (21, Ohio) per role; a mid-term presidential takeover (six acting heads); budget demand
+   seeded with `bSubmit`'s own object shape when the tally produced no holdout.
+4. No emergency-in-force or open-case fixture in this set.
+
+## Next session
+
+1. Read new #65/#184/#187 reviews; apply named corrections to L2 only (never to L) and re-run `parity.js`.
+2. When Lane 2 accepts, open a separate integration change for `src/screens.js`: shared semantic tokens from PR
+   #187, then L2's composition in the shipped renderer, with the full suite and a Playwright playtest.
+3. Legislature, Courts and News get their **own** compositions (never L recoloured); use `directions.js` and the
+   inventory-derived parity pattern from this pass.
+4. Record the checkpoint with the installed tool (`checkpoint --lane 1 --id executive-l-parity`).
+
+## Notes
+
+- `qa-report/` is gitignored; committed evidence is under `QA/screenshots/art-executive-parity/`.
+- `parity.js` injects `executive.css`, `executive-l.css` **and** `executive-l2.css`. The L stylesheet is required
+  for the baseline capture; without it the comparison measures a missing file (this happened once).
+- `tests/art-director-material.test.js` pins the whole prototype blob, so touching `executive.js` requires
+  re-running `material.js`. It was re-run and reproduced every K→L number.
+- Do not put production actions in L to “fix” parity: L is the baseline. Extend L2.

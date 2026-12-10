@@ -1,3 +1,325 @@
+## Dec 9 EXECUTIVE-L2 INTEGRATION PREFLIGHT: opt-in, judged by PR #187's contract (`freebuff/u1-u2-152`)
+
+Third pass. The candidate is a **runtime adapter**, not a replacement: it wraps the game's own `render` once and,
+only while `EXL2.on`, mounts L2 into the Executive tab. `src/govui.js`, `src/screens.js`, `src/exec.js` and the
+shipped CSS contain no reference to it; the default screen is captured beside it from the same saved state.
+
+- **PR #187's contract is used, not imitated.** `tools/qa/institutional-design/contract.js` is vendored verbatim from
+  `chatgpt/institutional-design-contract` (same `L_REFERENCE`, 12 common gates, 2 viewports), and the verdict is
+  `functionalGate(receipts)` itself: **pass**, `failed: []`, `missing: []` at 1440×900 and 1920×1080.
+- **Receipts carry measured evidence**, not booleans: 11/11 required handlers (shipped 60 controls, candidate 63);
+  0 low-contrast nodes; authority-meter luminance Δ 0.24; 21/21 images complete, 0 undecoded (SVG portraits have no
+  intrinsic width, so `naturalWidth` was the wrong test and `decode()`/`complete` is the right one); 0 clipped text
+  elements; 0px overflow; statuses present as words.
+- **It survives play:** Enter on a focused decision option resolves it and remounts the desk; a quarter advanced at
+  the election hands over to the dossier; the Courts tab is production; switching back remounts; adapter off
+  restores `.exec-spread` and removes `data-exp`. Focus follows a remount (this first failed because the restore
+  searched only `[onclick]` and queue entries are links).
+- **Integration conflicts found and resolved:** shipped cream ink on parchment (14.5:1 after the paper re-inks it);
+  header height (measured 94px, `--exl2-top` set before mounting instead of trusting 102px); handler re-render;
+  focus loss; portrait crops counted separately from clipped text; and L2 now passes with `executive-l2.css` alone,
+  with no dependency on the material or L stylesheets.
+- **Checks:** `node tools/qa/art-director/integration.js` exit 0 (`verdict: pass`, 4 captures, gameplay true, save
+  identical, 1,285,666 bytes, version 11); `node --test tests/art-director-integration.test.js` **7/7**;
+  `node --test tests/art-director*.test.js` **86/86**; parity and material evidence regenerated after the source
+  changes.
+- **Limitations:** no settings toggle in the game and nothing loads the adapter unless a QA script injects it; one
+  seed for the gates; functional receipts only — independent artistic acceptance remains **HOLD**.
+
+### Register readability (same pass)
+
+The queue was cutting the names it exists to carry. Measured before: titles 12px on one line with an ellipsis
+(`Washington’s order: Federal ho…`), due labels 8.5px uppercase. After: titles 12.5px over two lines with the whole
+name in `aria-label`, due labels 10px sentence case (`in 2 quarters`), cabinet measurements 10.5px. The runner now
+records computed sizes and asserts `titleSize >= 12.5`, `dueSize >= 10`, `dueUpper === false`, `unnamed === 0`,
+`seatNoteSize >= 10` for both in-office roles; 2 of 4 long titles clamp in the edge state and both keep their name.
+
+## Dec 9 EXECUTIVE-L2 EDGE COVERAGE: backlog, setbacks, disputes, emergencies, conference reports (`freebuff/u1-u2-152`)
+
+Second pass on L2. L is still byte-identical; the desk gained the two measurements it had dropped and the runner now
+proves the edge states instead of describing them.
+
+- **Restored the shipped cabinet's measurements.** Each seat now carries `budget ±x% · N unresolved cases · court
+  setbacks · staffing · morale`, in the model's own units (`a.bk × 12`, the cabinet tile's own multiplier). Measured:
+  in a state whose agency is understaffed the roster reads `41 unresolved cases · 2 court setbacks · staffing 38`,
+  and the shipped screen shows the same backlog (`production: true` in evidence).
+- **Conference reports are described as compromises.** A bill whose own history contains `conference vote` is headed
+  *Conference report* with a provenance line above the shipped signature row; the bills without that history are not.
+- **The desk refuses to serve someone else.** `L2` renders `LO` when `exLv()` is null: out of office it hands over,
+  wears the dossier's stylesheet and offers 0 executive handlers, instead of drawing a pen nobody holds.
+- **Edge states from the model's own constructors:** `exDisaster()` for a wildfire, `mkOrder("F")` + the dispute
+  decision exec.js posts (clicking *Sue* files a real case), and the history `conference()` writes. Clicked: 3/3
+  (`disputeSue`, `emergencyDeclare`, `conferenceReport`), 18/18 interactions in total.
+- **Natural negotiations, six seeds:** pressing the desk's own Submit in 6 of 6 seeds (40 quarters each) returned a
+  talks state with 3 named demands, and Accept concluded all six budgets. A harness defect was found and fixed here:
+  Submit re-renders the page, so the mounted desk disappears before a probe can read it.
+- **Saves and long runs:** seven states reload byte-identically and render identically, `SAVE_VER` stays 11; 24
+  quarters with the desk drawn every quarter (career end → dossier hand-over; and a re-appointed run for the desk
+  itself) with no agency fault, no unreadable roster line and a stable save.
+- **Checks:** `node tools/qa/art-director/parity.js` exit 0, rejects `[]`, 16 captures; `node --test
+  tests/art-director-parity.test.js` **14/14**; `node --test tests/art-director*.test.js` **79/79**; `material.js`
+  exit 0 (L unchanged).
+- **Finding, not worked around:** the model never grants federal emergency power (`emOn("F")` is always null; only
+  `E.em.S` is ever written), so the federal emergency card is unreachable in production.
+
+## Dec 9 EXECUTIVE-L-PRODUCTION-PARITY: L kept, its desk completed, three roles (`freebuff/u1-u2-152`)
+
+PR #187 approved a shared artistic identity with institution-specific designs, and the owner loves Candidate L.
+This pass keeps L byte-identical (`sha256 653b7c8e…4d11d`, pinned by a test), adds **L2** as the production-parity
+extension of it and **LO** as the observer's dossier. `src/screens.js`, `src/govui.js` and the shipped CSS are
+untouched; no merge, spending or mobile work; `review.js`/`preference.js` are Freebuff 2's.
+
+- **Every Executive interaction now exists and is clicked.** The runner reads the shipped `vX()` screen and its
+  handlers (59/63/15 controls for President, Governor, observer), then requires and exercises 14 handler families:
+  decision options, budget step/submit/accept, sign, veto, nominate, staff-nominate, dismiss, issue and revoke
+  orders, dossier, courts, legislature — **15/15 pass**, each comparing the model before and after a single real
+  click. The shipped rail's section jumps are *relocated* to inline desks and that is recorded, not imitated.
+- **Three compositions, not one template.** The President keeps L's reading column and sticky register; the
+  Governor gets a two-sheet spread (≥1560 px) over a register band and is titled for the state; the observer is a
+  slate dossier with a portrait, **zero** parchment and **zero** executive actions, stating that the branch is not
+  theirs. Measured: titles, plates, register position, columns and parchment counts all differ; parchment matches
+  documents exactly (5/5, 8/8, 0/0).
+- **Readability, composition, scrolling, accessibility.** Body stays 14 px with a 232 px margin note; below 1520 px
+  the five instruments move to their own ruled row instead of crowding the byline at 18 px; the register gains a
+  “The desks” list that lands budget/orders/signature/cabinet in the reading position. Rendering is read-only for
+  all three roles (`saveText()` identical, no person created); 63/62/9 controls reachable and hit-tested, 0
+  overflow, **0** WCAG AA text failures in 10 state × width measurements.
+- **Defects found and fixed here:** the L baseline capture was unstyled (its stylesheet was not injected, so the
+  first pixel comparison measured a missing file); the shipped signature row set cream ink on parchment (1.04–1.66:1)
+  and the paper now re-inks it; six harness defects (unserialisable probes, a frozen page clock that deadlocked an
+  image decode, three wrong selectors, a historical-nomination read) were fixed in the runner, never in an assertion.
+- **Reusable methods:** `tools/qa/art-director/directions.js` (extract/hash one direction), `EXPROTO.renderString`
+  (markup without a page), and inventory-derived parity (production controls are read, not hand-listed).
+- **Checks:** `node tools/qa/art-director/parity.js` exit 0, rejects `[]`; `node --test
+  tests/art-director-parity.test.js` **8/8**; `node --test tests/art-director*.test.js` **79/79**;
+  `node tools/qa/art-director/material.js` exit 0 with K→L pixel changes reproduced exactly (64.60/71.67/65.83/72.90%).
+- **Evidence and hold:** `QA/screenshots/art-executive-parity/` (14 PNGs at both resolutions for both roles plus
+  immutable L, `report.md`, `production-inventory.md`, `evidence.json`). Independent artistic acceptance remains
+  **HOLD**; L is preserved, not certified better.
+
+## Dec 9 ART-MATERIAL-DEC9: a mixed-material Executive alternative from K (`freebuff/u1-u2-152`)
+
+Assignment #65 7567035147. The owner recorded that Candidate K “still looks great” but was **uncertain**
+about its light background: not a rejection, not an approval. K stays immutable at `baf7cadd`; direction L is
+one coherent darker alternative built from the same state and production handlers. `src/screens.js` is
+untouched; no merge, spending, mobile work or owner gallery.
+
+- **Material, not arbitrary recolour.** The workspace becomes a dark desk (board `#12100c`, rail `#0e0c09`,
+  engraved instrument panels); parchment (`#f0e6d2`) is reserved for the only real documents — the three
+  decision memoranda. The painted office plate stays at 134 px. Measured: 3 paper elements = 3 light
+  surfaces, board luminance 0.005, all three instruments dark; body 14 px, type steps 5 → 3.
+- **Decision priority and composition.** Matters are sorted by deadline (stable), the first carries a
+  **Priority** flag and oxblood spine, the desk names the first due, and the sticky rail repeats the queue
+  as jump links. The rail pins at 102 px below the header; the first decision's actions clear the bottom bar
+  by 146 px. Body copy runs 476 px (~65 characters) beside a 232 px “Why it matters” margin note.
+- **Function preserved and measured.** 6/6 options dispatch their own `inboxAct(id, option)` in both K and
+  L; labels/handlers match production `itemH` (`productionParity: true`); Enter on a focused option
+  dispatches; `bSet` moves 0→+1→0 in both states; rendering leaves `saveText()`, queue and people identical.
+  20/20 state-A and 16/16 state-B controls are reachable and hit-tested at their centre; 0 a11y, overflow
+  or page errors. K/L pixel change 64.60%/71.67% at 1440/1920 in state A.
+- **Defects fixed during the pass:** actions were moved into the text column (first memo 315 → 251 px); the
+  runner was corrected from 1920×900 to a real 1920×1080; the sticky rail was moved out from under the
+  94 px header; the cleared desk no longer says “Decisions awaiting you”.
+- **Checks:** `node tools/qa/art-director/material.js` all contracts pass; `node --test
+  tests/art-director-material.test.js` **8/8** (K kept as baseline, J as the truncation negative control;
+  evidence hashes and source blobs are pinned).
+- **Evidence and hold:** `QA/screenshots/art-material-dec9/` holds K-before/L-after at 1440×900 and
+  1920×1080 in both states, full pages, `report.md`, `production-inventory.md`, `critic-handoff.md` and
+  `evidence.json`. `production-inventory.md` lists the missing signature desk, nominations, orders, budget
+  submission, program and governor/observer variants. Independent artistic acceptance is **HOLD** for
+  Lane 2; L is a candidate, not certified better.
+
+## Dec 9 ART-REFINE-DEC9: the rejected Executive brief rebuilt from the independent critique (`freebuff/u1-u2-152`)
+
+Assignment #65 7565953409, from start `a7819c68`. Freebuff 2's rejection of Candidate J (#184) is the brief, not
+a style note. Direction K keeps the game's own actions and changes the page: every queued matter in full, a framed
+paper sheet on the dark desk, one portrait per person, an adjustable ledger, and a populated post-decision state.
+No gallery, merge, spending or mobile work; `src/screens.js` is untouched.
+
+- **The functional defect is gone.** J's third matter was one generic `Decide` that approved as drafted and hid
+the body and two options. K renders **3/3 matters** with body, reasons and **6/6 options**; each dispatches its
+own `(id, option)` and resolves the item (6/6 measured). Labels and handler strings match production `itemH`
+(`productionParity: true`). Rendering is pure (`saveText()` identical; queue and people unchanged).
+- **Reach measured, not assumed.** Every control scrolls clear of the fixed bar: **17/17** at 1440, **16/16**
+after the desk is cleared, **150 px** trailing clearance, 1,995 px content in an 829 px column. The Education
+budget control moves the real model 0 → +1 → 0 in both states.
+- **Material and hierarchy.** A 16 px dark mat and a 3.61:1 paper edge replace the cream expanse (paper/mat
+18.48:1); a painted 120 px office plate bridges the shell and the page. The President's portrait appears **once**
+in the whole document (the shell); the masthead carries the room, not a duplicate face. Body copy is **14 px**
+with **5 measured type steps** to a 40 px display; buttons are square document actions, not web pills.
+- **Empty state is real.** After all three matters are decided through `inboxAct`: 0 matters, 6/7 confirmed,
+budget still open, 16 controls reachable. A settled budget is a sentence rather than seven 0% rows, and the
+department review (staffing, morale, money) carries the lower column.
+- **Measured change vs the rejected J:** 38.92% of pixels at 1440, 42.00% at 1920. The full page is taller
+(1,885 px vs 836 px) because full context and options were restored; that is a deliberate trade, not a score.
+- **Checks:** `node tools/qa/art-director/refine.js` all contracts pass; `node --test
+tests/art-director-refine.test.js` 6/6 (J is the negative control); all Art Director suites **63/63**.
+- **Evidence and hold:** `QA/screenshots/art-refine-dec9/` holds J-before, K-after and state B at both widths,
+full-page captures, `report.md`, `critic-handoff.md` and `evidence.json`. Independent artistic acceptance is
+**HOLD** until Lane 2's repaired critic reviews the images; this pass does not certify K as better.
+
+## Dec 9 ART-EVOLVE-DEC9: defects fixed, then one real Executive evolution cycle (`freebuff/u1-u2-152`)
+
+Review 7562998122's intake/archive defects are corrected first, with negative tests, and then one bounded design
+cycle was run on Executive. No gallery page was built for the owner and no merge was made.
+
+- **Archive:** an explicitly rejected design can no longer become an elite (rejection outranks support; an exhausted
+  niche reports no elite); synthesis excludes every component of a rejected design; preferences are credited to the
+  side named by `winner`; `memory()` verifies the ledger chain and refuses a broken one; duplicate detection is by
+  verdict digest, so legacy/sessionless exports cannot be counted twice; owner records are `pack-verified` only after
+  every shortlisted render is re-hashed at its recorded path against the published digests; missing structure is
+  `skipped`, never a default niche; niches include the workspace. Suite 14/14, all Art Director tests 57/57.
+- **Owner gallery-v7 export:** the published 1440/1920 SHA pairs match the local v7 assets exactly; the record now
+  carries them and ingest returns `pack-verified`.
+- **Cycle:** direction G (owner-liked layout and artwork) was rendered as the before at 1440/1920, then a new
+  composition J was built: portrait-led two-column morning brief, paper ledger kept, cabinet as a portrait ribbon.
+  Three correction rounds from measured findings (clipped money strip → two full memos + compact third; seven “DO”
+  plates → docket codes; unbalanced columns → record and money moved under the decisions; portrait profile restored
+  as a labelled control). Result: **1,490 → 836 px tall (−44%)**, 13 → 6 blocks, 4 → 2 column roots, new niche
+  `Executive|2|dense|two|brief` among 70 designs, 40.82%/48.74% pixel change at 1440/1920, no objective gate failures
+  at either width, budget action moves the real model.
+- **Evidence and hold:** `QA/screenshots/art-evolve-dec9/` holds before/after, full-page captures, `report.md`,
+  `critic-handoff.md` and `evidence.json`. Independent artistic acceptance is **on hold**: no Lane 2 critic artifact
+  and no runnable vision model on this machine. The cycle is developer-measured, not certified better.
+
+## Dec 9 Lane 1 Art Director: owner feedback by kind, review-bound evidence, and a quality-diversity archive (`freebuff/u1-u2-152`)
+
+Owner redirection (issue #65, comment 7562205701) put feedback intake and candidate evolution ahead of further
+visual polish. No new gallery was built, no game source changed, and `review.js`/`preference.js` were left to
+ChatGPT's #183.
+
+- **Feedback is stored in the shape it was given.** `tools/qa/art-director/feedback.js` writes an append-only,
+  hash-chained ledger with separate channels: finalist pairs (the only training evidence), ties, rejections,
+  unanswered decisions, shortlists and component marks. A shortlist is one "kept" observation and states
+  `absoluteApproval: false`; nothing infers a ranking or an approval from it.
+- **Session and manifest binding.** The gallery and studio pages now derive a per-review session id, key their
+  saved answers by the manifest digest (so two runs on one machine cannot merge), and export both. A bound
+  verdict is accepted only when the digest recomputes, the session is present and the pack it names still records
+  the same digest; an edited image or a rebuilt pack is refused, and old files are labelled `legacy`, never
+  verified. Built gallery packs are immutable — rebuilding in place is refused.
+- **The owner's gallery-v7 record** (`owner-feedback/executive-v7.json`) records favorites 2, 4 and 7, artwork
+  good on 2 and 7, layout good on 7, no finalist comparison and no blanket rejection. The original verdict file is
+  not on this machine, so the record says `verdictFileStatus: missing` and cites the transcript instead; the local
+  v7 pack verifies the image digests when it exists (`pack-verified`).
+- **Quality-diversity archive.** `tools/qa/art-director/archive.js` keeps one elite per measured composition
+  (columns, block density per viewport, page depth, how the page opens), never per colour, scores only by owner
+  statements about the exact bytes, and proposes empty niches. Synthesis takes a component only from a design the
+  owner marked good on that component, and refuses with a reason when no such evidence exists.
+- **Benchmark, local packs:** 8 packs, **63 designs, 8 occupied niches of 144, 49 ms**; 245 pairs differ
+  structurally, 7 share a composition and **6 of those 7 are near-identical recolours**. That is the measured case
+  for "materially different compositions".
+- **Tests.** New `tests/art-director-feedback.test.js` 9/9: bound verdict accepted, edited image / missing session /
+  rebuilt pack refused, page carries manifest and session key, immutable pack, channel separation, ledger tamper and
+  replay detection, owner-v7 record semantics, archive niche/recolour behaviour, evidence-only fitness and
+  synthesis refusal. All Art Director suites **52/52**.
+
+## Dec 9 Lane 1 review 7561844893: ancestry is proved from the candidate's history, and paths cannot leave the root (`freebuff/u1-u2-152`)
+
+The independent review accepted the Press interface work and held provenance: `assertReachable()` treated a successful
+by-SHA fetch in a shallow clone as proof that the commit is an ancestor of HEAD. It is not. A host serves any commit
+reachable from any ref, so a sibling branch's tip is served and resolves locally while lying outside the candidate's
+history. Independently reproduced in a disposable repository (main plus an unrelated sibling branch, depth-one clone of
+main): `fetch --depth=1 origin <sibling>` succeeded, `cat-file -e` succeeded, `merge-base --is-ancestor` correctly failed.
+
+- **Ancestry is walked, not inferred.** `requireAncestor()` asks `merge-base --is-ancestor` first; in a shallow checkout
+  it deepens the candidate's own history in bounded steps (128, 512, 2048 commits) and, if the boundary still hides the
+  commit, unshallows once — all with `--filter=blob:none`, so no image blob is fetched. Every answer comes from the local
+  graph; if the relation cannot be proved the test fails closed. A commit origin serves is used to obtain objects, never
+  to establish ancestry.
+- **Cost of the honest check, measured against GitHub** from a CI-shaped depth-one clone of `10a0f25c`:
+  `fetch --deepen=128 --filter=blob:none` took **1.8 s and added 2 MB for 358 commits** (the checkout already carries
+  370 MB of working-tree blobs), after which `513d45ba` was a proved ancestor. The blobless by-SHA fetch for the tree and
+  hash checks is unchanged.
+- **Path validation restored.** `!s.file.includes("\\\\")` matched two backslashes, not one, so a single `\` passed; a
+  `..` segment that resolved outside the evidence root also passed. `evidenceFile()` now rejects absolute paths, drive
+  letters, any backslash, parent-directory segments, and any resolution outside the repository root, and it is the only
+  way the image tests reach a file.
+- **Negative fixtures, so the rules can fail.** One new test builds the sibling-branch repository in a temp directory,
+  clones it depth-one and full, proves that the by-SHA fetch and cat-file accept the sibling, then requires the shallow
+  checkout to deepen for a real ancestor, requires both checkouts to reject the sibling, and requires the full checkout
+  to need no fetch. A second test feeds the path validator single-backslash, double-backslash, UNC, `..`, absolute and
+  drive-letter fixtures plus a real path that must resolve. Provenance suite 6 → 8 tests.
+
+## Dec 9 Lane 1 CI repair: the atlas follows the Press interface, and evidence survives a shallow checkout (`freebuff/u1-u2-152`)
+
+Two hosted jobs failed on PR #181 for defects in the checks, not in the game. Both were reproduced locally before
+being corrected, and neither correction relaxes what is asserted.
+
+- **The visual atlas waited for a banner Press no longer has.** `tools/qa/gui/gameplay-art-preview.js` waited for
+  `main.view>.scene.editorial-hero` on the Press screen, which the newspaper front replaced; the hosted job timed out
+  on that locator. The reader-facing assertions now use Playwright's accessible roles — the running head
+  (`heading level 2`, exact outlet name) and the `Editions` navigation, whose pressed button must name the visible
+  paper and whose four buttons are the three outlets plus Poll Watch. The computed-ink and plate checks stay in one
+  explicit component contract (`main.view>.press-front`), and still require a dark paper (luminance < 0.1), light ink,
+  the decoded `news-room` plate and no generic scene banner stacked above it. The screen atlas no longer assumes one
+  hero shape: Elections keeps the painted editorial hero, State is checked for its `.rp-mast`, Press for its
+  `.press-front`, and the two mastheads must have no `.scene` banner above them.
+- **The provenance suite required history a hosted checkout does not carry.** A `--depth=1` clone (CI's default) does
+  not contain the commits the manifest names, so `git cat-file` and `rev-parse <rev>:src` failed on jobs 148533510750.
+  The suite now fetches exactly the named commits — full-SHA arguments through `execFileSync`, never a shell — with
+  `--depth=1 --filter=blob:none`, because every check reads source trees, not the repository's image blobs. When the
+  clone is shallow it also asked origin for the commit by SHA. **That was not an ancestry proof** — a host serves any
+  commit reachable from any ref, including a sibling branch's tip — and it has since been replaced by the chain walk
+  recorded above. A server without partial-clone support falls back to a plain depth-one fetch; no assertion is skipped.
+  Measured on commit `513d45ba`: tree-only **61.5 KiB in 0.77 s**, the same commit's full snapshot **369 MiB in 8.8 s**.
+- **Historical integrity and candidate freshness were the same assertion, which is why later work broke it.** The old
+  test demanded `git diff <capture> HEAD -- src index.html` be empty, so any legitimate integration after the capture
+  invalidated published evidence. Integrity stays timeless (the capture names a real, reachable commit whose `src`
+  tree and `index.html` blob are exactly the recorded ones; every image hash and both-width before image still
+  match). Freshness is now its own test against the checkout: the candidate must descend from the reviewed capture,
+  and if its game source has moved on, the page must name the revision it shows and never claim to be the current
+  build. New images can therefore be captured when they are made, without rewriting history.
+- **Tests.** `tests/visual-preview-provenance.test.js` 6/6 in a real `--depth=1` clone whose origin was GitHub
+  (4.1 s, two tree-only fetches) and 6/6 in the full checkout; `tests/workspace-executive-press.test.js` 21/21, with a
+  new banner contract test pinning that Press and Nation own their screens, so the atlas and the interface cannot
+  drift apart again; `node tools/qa/gui/gameplay-art-preview.js` (desktop profile, the command CI runs) completes at
+  1440 and 420 with `screen-atlas` at both widths; full `npm test` **1362/1362** (198 s). No game source, save format or artwork
+  changed in this pass.
+
+## Dec 9 U5: one Executive room, one visual language, and the gallery checks that were too weak (`freebuff/u1-u2-152`)
+
+The owner's second review asked for a production Executive interface synthesised from the shortlist instead of a sixth
+gallery, a shared premium language across the five workspaces, real UI research, and a narrow fix of the gallery
+verification defects in #63. This pass changes presentation only; simulation, saves and approved artwork are untouched.
+
+- **The Executive room is now the President's desk.** A masthead plate sits over the painted office, with five engraved
+  instruments (approval, coalition, economy, standing, next test) read as a single row of dials. Decisions are a ruled
+  ledger, not a stack of cards. The cabinet is a portrait wall with performance rings and one line of standing business;
+  the budget and the orders register are documents below the fold. Nothing on the page is a bare number: every
+  instrument names its source, every ring its measure. `cabH`/`adminStripH` were replaced by `cabWallH`/`execRailH`/
+  `execQuietH`; `vX` builds its main column lazily so the same code renders for a legislator (verified in the harness for
+  all five tabs).
+- **A shared kit, not five restyles.** `src/institution.js` is the visual grammar: `rpMastH` (plate + kicker + rule),
+  `rpStatsH` (engraved instrument row), `rpFigureH` (numbered chart plate with caption and source), `rpRingH`,
+  `rpBarH`, `rpLedgerRowH`. Nation gets an atlas masthead with map-and-trend figures; Economy and Energy their numbered
+  plates (Energy also a capacity-mix bar); Press becomes a newspaper artefact with its edition above the wire. The
+  global banner is suppressed for Executive, State and News because each now owns its masthead.
+- **Research.** `docs/research/executive-command-center.md` records what CK3, Victoria 3, Suzerain, Football Manager and
+  RimWorld actually do with a national dashboard, what Republic was missing against each, and the one rule taken from each.
+- **Gallery verification, fixed at the cause (#63).** Six narrow defects, all in the existing tools:
+  1. Every candidate is photographed from one validated `saveText()`/`loadText()` snapshot, restored before each
+     capture at each width — the "identical state" claim is now proved, not assumed (a click could previously move the
+     state for the next candidate).
+  2. The functional check is a per-screen contract (`selector`/`reset`/`read`), so Courts and Justice can prove their
+     own real control and the Executive budget step is measured from zero for every direction (C and D previously read
+     as "did not move" because A had already filled the request).
+  3. The action check runs after the last capture and restores again, so no screenshot ever shows a clicked state.
+  4. Accessibility is measured at each width, and rejection is evaluated per width: a design can pass at 1440 and clip
+     or lose a name at 1920.
+  5. The studio export verifies the hash of **every** rendered width, not only the first, before crediting a verdict.
+  6. `restore` passes one argument to Playwright (the two-argument call fails the whole build) and progress is printed
+     per capture.
+- **Evidence.** `node tools/qa/art-director/gallery.js --into=8`: 9 directions, 21 renders, **0 rejects**, all nine
+  click reports `changed: true` from a zeroed request, noise floor 0.5 %, minimum pairwise difference 28.74 %; the pack
+  records `accessibilityByWidth` (0 unnamed controls, 0 AA failures, 0 px overflow at both widths).
+  `node tools/qa/art-director/verify-gallery.js --screen=executive --version=8`: hash-bound export with both widths,
+  0 errors, 0 external requests. `node tools/qa/visual/workspaces.js`: 5 screens × 2 widths, 0 page errors, 0 external
+  requests, 0 missing art, no overflow; output in `qa-report/visual-preview/` (`preview.json`, `index.html`, `shots/`).
+- **Tests.** 3 new pins in `tests/art-director-gallery.test.js` (wide-render tamper refused, contract-driven action,
+  restore-before-capture order and per-width accessibility), 10/10; `art-director-studio`, `art-director`,
+  `executive-prototypes` green.
+- **Open.** Courts/Justice previews belong to Freebuff 2; the owner's verdict still decides which synthesised room ships.
+
 # Development log
 
 ## Dec 8 U1 and U2: the command bar leaves the content plane, and the last reading samples (`freebuff/visual-u1-u2`, stacked on consolidated #152)
@@ -622,3 +944,232 @@ Full suite on this rebased branch: 797 of 797, including the two Office-banner t
 - NPC chamber elections: local noise 1.6 -> 3.0 (incumbent defeats 1.8/1.6% -> 3.3/3.4% against 3.9% real); macro: supply-shock pass-through and demand-shock sd recalibrated (inflation response to an energy spike +0.2 -> +1.3 points; falling-output quarters 7% -> 11%).
 - Primary defeats name the measured terms that separated the player from the winner.
 - Known/observations: the automatic six-quarter call-up (`b.cal>=6&&all>=.6`) was removed outside the U.S. House by the discharge-petition change; bots that file and never press a bill now enact nothing (0 of 66 on four matched careers; 25 of 62 with the call-up). `tests/autosave.test.js` "IndexedDB load does not read an older slot" fails on `chatgpt/integration-gate` itself (`SB.store.forget` missing in the test's store stub). The QA climber strategy never switches races because it only climbs when no campaign is open, and the game opens the seat campaign every cycle (QA-1ed701 is a harness artifact: with the switch the same seeds reach Governor, Senate and President in 20 years on CA).
+
+## Workspace reconstruction batch 1: Executive and Press (Freebuff, 2026-12-08)
+
+Goal: the seven institutional workspaces the owner named (Press, Nation, Executive, Courts, Justice, Economy, Energy)
+each open with one header and put the player's actual work on the first screen. Batch 1 covers Executive and Press.
+Nothing about the simulation changed; only presentation, and the probes that measure it.
+
+- **Executive.** The tab drew the banner's painted scene, then the same scene again as a 150 px `xhero`, then a
+  four-card "Administration priorities" brief that restated the same counts. At 1440x900 the first decision or
+  cabinet row sat below the window. Both duplicate headers are gone. In their place is one `admin-strip`: the room and
+  quarter, remaining schedule slots, and five live counts — decisions waiting, bills awaiting signature, acting
+  department heads, orders in force, cases before the courts — each a key that moves the player to the panel that
+  explains it (`revealWorkspaceSection`, or the Courts tab). The first panel now begins at 546 px on a 900 px window
+  instead of below the fold. The counts are read from the same state the panels render, so the strip cannot claim a
+  decision the Decisions panel does not list (the first draft did exactly that by folding signature bills into the
+  decision count; that was caught and split).
+- **Press.** The Capitol wire was one wrapped line of coloured fragments, and the lead column reprinted its first four
+  items as a "Capitol notebook", so a single screen reported the same filing twice. The wire is now a labelled feed
+  (kind on a tag, copy on its own line, 3 columns at desktop widths) and the notebook is gone. `G.buzz` text and kind
+  labels are escaped.
+- **Verification.** `tests/workspace-executive-press.test.js` (7 tests): the screen paints one scene and one strip, the
+  five counts equal the state's own counts, a new bill moves the signature count and appears in the linked panel, a
+  player-typed title stays escaped, the wire has one row per filing and no notebook, a quiet quarter says so, and wire
+  copy/labels are escaped. Browser capture `node tools/qa/screen-shots.js --tag=u1-after --only=Executive,News` at
+  1440/1920/2560: Executive has no overflow, no low-contrast text, no weak control affordance and one reported
+  "obscured" control at 1920 (`Sign (1 slot)`), which is the probe's known false positive — the app frame scrolls the
+  content column, not the document, so the probe's "the page cannot scroll" test is always true now. The strip's four
+  jumps were driven in Chromium and land just below the sticky ribbon; the Courts key switches tab. `node tools/audit-m16.js`
+  reports no errors, defects or overflow.
+
+## Workspace reconstruction batch 2: Courts and Justice (Freebuff, 2026-12-08)
+
+- **Justice.** The six-measure row mixed units and states: five numbers and a text value, `keeping up` / `backlogged`,
+  where a rate belongs. It now reads `Convictions 65%` with `of cases filed end in conviction · courts keeping up`
+  underneath, so the row scans as one row of measures and the court's condition is still said in words. `tests/workspace-executive-press.test.js`
+  asserts every value on that row is a number (the test fails on the old `keeping up` value).
+- **Courts.** The bench summary sentence repeated the three counts printed immediately below it in the philosophy
+  bands ("4 left of center, 1 swing, 4 right"). It now states only the bench's balance, or the vacancy and the resulting
+  balance, and leaves the counting to the bands that show it. Same test file asserts the summary carries no digits.
+- Capture `node tools/qa/screen-shots.js --tag=u2-after --only=Justice,Courts`: 0 defects at 1440/1920/2560 (no overflow,
+  no low-contrast text, no weak affordance, no obscured control).
+
+Remaining in this assignment, in order: Nation (the state panel's numeric wall and the metric keys clipped at the fold),
+Economy (the "Change: 0" series figures), Energy (four pipeline entries that read as one entry copied four times),
+then the second pass over all seven for typography and institutional identity.
+
+## Production graphics batch 3: Nation, Economy, Energy, and a second pass over all seven (Freebuff, 2026-12-09)
+
+- **Nation.** Rebuilt as one report: a full-width card of the six measure keys (each a selectable trend source), the map
+  on the left, and the trend, the state record, the budget and the national conditions on the right. The model's
+  arithmetic moved behind `<details>`; the keys are above the fold at 1440. `vO()`.
+- **Economy.** The "one year of change" panel now leads with the change in points and keeps the level as context, and a
+  flat series says "Unchanged this quarter" instead of "Change: +0" (`src/art.js`, `nationalYearH`).
+- **Energy.** The pipeline panel states its count and total capacity in the heading, gives each project a status pill and
+  its own facts, and explains the group once ("Why these are being built") instead of repeating the same paragraph per
+  project (`src/energyui.js`, `src/ui3.css`).
+- **Justice.** The briefing interprets the row (two-year direction, perceived safety, what crowding and delay mean) rather
+  than restating the six numbers (`jxBrief`).
+- **Second pass.** Report banners now name the scope of each report instead of repeating its title ("Generation, capacity
+  and bills", "Nomination, docket and precedent"); the Courts bench states its lean once (in the bands' heading) instead of
+  in a paragraph and a heading, and requests its portraits eagerly so the first frame is not empty; the screenshot harness
+  waits for image decode before capturing, so a mid-decode frame is no longer recorded as an art defect.
+- **Tests.** `tests/workspace-executive-press.test.js` (16 tests) covers the Executive strip, the Press wire, the Justice
+  measure row, the Courts summary, Nation's order and disclosures, Economy's change panel, Energy's single rationale and
+  the chart's wording. Full suite 1325 tests, exit 0.
+- **QA probe corrected, not weakened.** `tools/qa/visual/obscured.js` decides whether a control under the fixed action bar
+  can still be reached: an ancestor that scrolls (including the document) means it can. It now tests overlap with the bar's
+  whole box rather than only its top edge, which is why an Executive control that straddled the bar was reported. The rule
+  has a `--selftest` with four fixtures, including a control that must still be found. `node tools/qa/screen-shots.js`
+  reports 0 defects over 45 captures at 1440/1920/2560.
+- **Art Director reconciled.** The studio, catalog, capture, candidates, preference and criteria tools from
+  `freebuff/art-director-reconciled` are now on this branch with their 31 tests passing; `tools/qa/art-director/session.js`
+  builds one blinded session from real renders (seven workspaces × six candidate directions = 42 comparisons, seed 7,
+  0 page errors), and `scripts/windows/art-director.ps1` runs the whole loop (`-Action check|session|prototypes|open|import|review`, with `-Pack session|executive` choosing between the stylesheet session and the Executive structural pack).
+- **Whole-catalog neural examination.** `tools/qa/art-director/catalog-neural.py` encodes all 532 active assets with
+  DINOv2-small on CPU, offline, using the owner's existing weights: 500 portraits, 18 work-in-progress portraits and 14
+  scenes, 100% coverage, 0 duplicate pairs, 8 outliers reported for a human look (the five portrait outliers share a pale
+  studio backdrop or casual attire; the scene outlier is the industrial `power-grid` composition). Report:
+  `qa-report/art-director/catalog-neural/report.json`. Advisory only: distance measures consistency, not quality.
+
+### Studio recovery and verification (2026-12-09, same branch)
+
+The reconciled studio worked as a page but its session was unusable, and the recovery found three defects that the
+first build had hidden:
+
+- **Every screen wrote to the same render filenames.** `session.js` rendered each workspace into one directory, so the
+  last screen overwrote all 42 images and every comparison in the studio showed the same picture. Renders are now
+  written per screen (`renders/<tab>/base.png`), the session is rebuilt from scratch each run, and no sheet is shared.
+- **The export named the page's copy, not the importer's path.** A saved `verdicts.json` carried `assets/pNNN-a.png`,
+  which the importer resolves against the repository root and rejected as missing — the owner's answers would have been
+  lost. The page keeps its page-relative name for display; the export now carries the repository-relative path of the
+  copy that was actually shown, and `tests/art-director-studio.test.js` builds a session, exports it and imports the
+  verdict back (`imported 42, verified 42`).
+- **The candidate description was embedded in the page.** `note` travelled in the page data even though it was never
+  drawn; the source answered the question the owner was being asked. It now stays in `studio.json` only, with a test.
+
+The candidate sets were also rebuilt. The Press workspace has no report cards, so the card directions did nothing there
+and produced byte-identical pairs; Press now has its own six directions (`variants/News/`) and the other screens keep
+`variants/common/`. Measured change per pair at 1440 (share of pixels differing): density 9.3–17.1%, typography 0.2–9.6%,
+accents 2.1–4.6%; no pair is identical and no two decisions share an image pair.
+
+Verification of the owner's loop, end to end: the page shows 42 comparisons, leaks no variant name or direction, makes
+**no external network request** (85 requests, all `file://`), exports 42 decisions, and `review.js --import` records
+`42 imported, 42 verified, 0 voided, 0 excluded`, after which `--train` writes a model. The synthetic verdicts used for
+that check were removed afterwards, so the evidence file still contains only real owner data.
+
+**Launcher.** `scripts/windows/art-director.ps1 -Action check|session|open|import|review` and a double-clickable
+`scripts/windows/art-director.cmd`. The machine's policy is unset (= Restricted), so a `.ps1` is refused outright
+(`running scripts is disabled on this system`); `npm` is also blocked because it resolves to `npm.ps1`, so the launcher
+calls `npm.cmd` and the `.cmd` wrapper passes `-ExecutionPolicy Bypass` for this one script. `check`, `session` and
+`open` were run on this PC through the wrapper.
+
+**DINOv3.** The catalog examination now takes `--model` and `--out`; `facebook/dinov3-vits16` encoded the same 532
+assets (32–37 s) with 0 duplicates. The two encoders agree on four outliers (`cast251e`, `cast105a`, `cast220a`,
+`power-grid`), which is the strongest evidence available that those five-ish files are visually atypical rather than an
+artifact of one encoder. Reports: `qa-report/art-director/catalog-neural{,-dinov3}/report.json`.
+
+## Executive: three structural directions and a first comparison pack (Freebuff, 2026-12-09)
+
+The owner's first studio session found the candidates too similar, and that was right: font, density and accent overlays
+change a screen's finish, not its information architecture. The Executive workspace now has three *functional* directions,
+each a working screen rendered from the same presidency (OH/D/21, six quarters) with the same approved portraits:
+
+| Direction | First thing on the screen | Structure | Where the machinery lives |
+|---|---|---|---|
+| A Situation board | the decision that is due | 7 measured column positions, 26 blocks | cabinet grid, then program, budget desk, order desk; a rail of authority, money, litigation |
+| B Briefing book | "State of the administration" | one measure, 11 blocks, 1 column | numbered sections I–V, memos with a recommendation, roster table, annex |
+| C Operations console | six gauges | 2 columns, 6 panels | occupancy rings, decision queue, directive queue, budget waterfall |
+
+**Distinctness is measured, not asserted.** The pack builder repeats the shipped screen to establish a capture noise
+floor (0.00% on a still page), then measures each candidate: A 57.96%, B 66.37%, C 62.24% of pixels differ from the shipped
+screen, and 60.8–64.8% between directions. Structure differs too: 540/2/1 nodes/blocks/columns shipped versus 310/26/7,
+283/11/1 and 269/6/2. The rule that decides this lives in `tools/qa/art-director/pack-rules.js` with six tests: a no-op, a
+near-noise change, or a restyle that keeps the same parts in the same order in the same column count is rejected before
+the owner is asked. `tests/executive-prototypes.test.js` fails if that rule stops rejecting the last round's kind of
+candidate.
+
+**Accessibility and function.** Every direction: all controls have accessible names, every image has alt text, no
+undefined handler, no text below WCAG AA contrast, 24–29 focusable controls. Each direction's own budget control was
+clicked in a real page and moved the real model (`G.ex.bud.req.edu` 0 → 1 → 2 → 3 across A, B, C), so the candidates are
+screens rather than pictures. The pack page itself: 6 comparisons, no variant label or direction in the text, 0 missing or
+altered copies, 0 external network requests, 0 page errors.
+
+Run it: `scripts/windows/art-director.cmd -Action prototypes` (the launcher runs both checks and refuses to hand over a
+pack that fails them). Pack: `qa-report/art-director/pack-executive/index.html`. Nothing in `src/` changed; the shipped
+Executive screen, saves and artwork are untouched.
+## Executive gallery: nine directions, chosen instead of judged (Freebuff, 2026-12-09)
+
+The owner's second verdict was that structural prototypes were right but that four images across six comparisons was not
+enough exploration. The studio is gallery-first now: nine working directions are shown at once, at full size, in two
+desktop resolutions, and the owner shortlists as many as they want instead of answering pair after pair.
+
+**The six new directions** (A–C from the previous round stay in the gallery as earlier finalists):
+
+| | Institution | Reading order | Structure (nodes / blocks / columns) |
+|---|---|---|---|
+| D | A front page — masthead, one lead story, cabinet standings, the quarter in numbers | editorial, most important first | 146 / 10 / 3 |
+| E | The cabinet table — departments seated around the table, the selected one open in the middle | spatial, one department at a time | 203 / 10 / 2 |
+| F | The building — a floor plan of rooms (Oval Office, Cabinet Room, Budget Office, Counsel, Roosevelt Room) | navigational, room by room | 193 / 10 / 3 |
+| G | The ledger — a two-page institutional spread, the record on the left, the administration on the right | documentary, page by page | 189 / 13 / 4 |
+| H | The calendar — a quarter axis with decisions due, orders running and cases filed, detail underneath | temporal | 244 / 8 / 3 |
+| I | The desk — the painted Oval Office and four objects on the desk that open the administration | diegetic, object by object | 89 / 6 / 2 |
+| | The build as it ships (for reference) | | 540 / 2 / 1 |
+
+**Measured, not asserted.** Every direction is rendered from the same presidency (OH/D/21, six quarters, same approved
+portraits and scenes) at 1440×900 and 1920×900, full page. A repeated capture of the shipped screen sets the noise floor
+(0.5%); the directions differ from it by 66.7–73.4% of pixels at 1440 and 69.8–77.4% at 1920, and from each other by at
+least 28.7%. All nine: no control without an accessible name, no image without alt text, no undefined handler, no text
+below WCAG AA, no sideways scroll, at least twelve keyboard-reachable controls — and each design's own budget control was
+clicked in a real page and moved the real model (`G.ex.bud.req.edu` 0 → 1 in every direction).
+
+**Gallery behaviour, verified as the owner would use it.** `verify-gallery.js` stars two designs, opens one full size,
+switches to its 1920 render, records a component note, compares the finalists, finishes and exports. The page shows nine
+designs, leaks no direction or build identity, loads every copied image, makes no external request and raises no page
+error; the exported file is then read back through the importer: two favourites recorded as an unranked set, one explicit
+finalist choice recorded as one hash-bound pair, no invented pairs, no errors.
+
+**Immutable versions.** `gallery.js` writes `qa-report/art-director/packs/executive/vN` and refuses to reuse a version;
+the previous pair pack is preserved at `v1` with its screenshots, manifests and page. `prototype-pack.js` was retired
+because it deleted its output directory before rebuilding.
+
+**Launcher.** `scripts/windows/art-director.cmd -Action gallery` builds a new version and runs both checks before handing
+it over; `-Action open -Pack executive` opens the newest version, `-Pack executive-v1` the preserved pair pack, and
+`-Action import -Verdicts "<file>"` records `gallery-verdicts.json`. Courts and Justice directions can be photographed by
+the same builder without editing it: `--screen=Courts --tab=Courts --proto=<file> --css=<file>`.
+
+## Cross-workspace review, second pass: the confirmed chart defect and composition (Freebuff, 2026-12-09)
+
+The independent first-pass review of the five workspaces (commit `71a9640f`) found one confirmed semantic defect and five
+composition problems, and asked for corrections plus new evidence rather than another gallery. Implemented:
+
+**The defect.** `vO()` in `src/ui.js` drew all six home-measure sparklines from `kk[3]` (the history index of the
+*selected* measure), so the tiles were six copies of one series. Each tile now reads its own index (`k[3]`) through
+`hSeries()` (finite values only) and `sparkOf()` (nothing is drawn when a measure has no history). A regression test
+compares every rendered polyline with the recorded series, not merely that the six differ.
+
+**Map and trend now agree.** The six measure keys set `kp` and `MET` together (`pickMeasure`); the atlas selector sets
+the map and, for measures the home trend records, the key too (`pickMap`). Average pay, population and the rainy-day fund
+joined the atlas so all six keys are real map measures; hardship, migration, mood and lean stay atlas-only, and a ruled
+line under the keys says so when the two controls diverge. `metTxt` gives every metric one format, so a reserve in debt
+prints as dollars, never a raw number.
+
+**Composition.**
+- Executive: `rpMastH` now honours `compact` (letterhead ~150 px, not 238). A bill awaiting signature is the first row
+  of the ledger with the real `setAct('x<id>',1/0)` Sign and Veto controls, ahead of any inbox item; the cabinet
+  portrait wall follows inside the first viewport. The empty state is one ruled line, suppressed while a signature is
+  pending, and the desk count includes signatures.
+- Nation: a shallower measure rail; the atlas and its legend share one plate (map left, key beside it) with no second
+  caption, so both are in the first view.
+- Economy: the report opens on Figure 1 beside the briefing, then the measure band with each measure's twelve-month
+  change in its own sub-line, then the year strip joined to that band instead of framed as another panel.
+- Energy: capacity (nameplate, GW) and dispatch (actual generation, TWh a year) stand side by side as labelled
+  operations; the pipeline is grouped by source and status with one aggregate line and one row per project, each with
+  its due quarter; the briefing aggregates sources ("4 projects … gas (3.3 GW)") instead of repeating one.
+- Press: one masthead. The painted newsroom sits behind the paper's name, the issue line, the tagline and the edition
+  switch (with Poll Watch); the gallery plate, the generic tab row and the duplicate date are gone.
+
+**Evidence is bound to the revision.** `tools/qa/visual/workspaces.js` is now tracked (it was untracked, which is why the
+path 404'd at `71a9640f`). It writes into `QA/screenshots/visual-preview/`, records the git revision and dirty flag, a
+digest of the saved game, each capture's exact dimensions and SHA-256, a full-scroll plate and two alternate views
+(Texas with a hardship map; the same career in the governor's office with a new president in Washington). The page shows
+a before/after pair per screen from the set published at `71a9640f`. Measured on this revision: 17 captures, 5 screens,
+0 page errors, 0 external requests, no missing art, no sideways scroll, 27 images in the page and none broken.
+
+**Checks:** `npm test` 1349/1349; `node tools/audit-m16.js` no defects, no overflow; `tests/visual-review-2.test.js` (6
+new tests) and `tests/workspace-executive-press.test.js` 16/16 (the masthead assertion accepts the compact variant).
+
+**Open:** the reviewer's recheck before anything goes to the owner; Courts/Justice remain Freebuff 2's lane; sub-1100 px
+layouts are unchanged and out of desktop scope; the painted State masthead is now a narrow band.

@@ -1,0 +1,454 @@
+{
+  "generated": "2026-12-09T17:47:33.585Z",
+  "source": {
+    "revision": "513d45ba52e1d568ce9bf0aa603d35a96e44dac6",
+    "short": "513d45ba52e1",
+    "subject": "File every story under a desk a reader can read",
+    "dirty": false,
+    "srcTree": "1dd04ab503344add8f915caf15175baf5b427206",
+    "htmlBlob": "49cfb0cab8a819d58d976678a2057614da10e646",
+    "file": "QA/screenshots/visual-preview",
+    "before": "71a9640f",
+    "beforeRevision": "71a9640fbb8f5378a5904853f9eb16630a4d9981",
+    "beforeSrcTree": "69a753573c668d2454c853826b342765fb3516fd"
+  },
+  "state": {
+    "off": 2,
+    "role": "President",
+    "q": 13,
+    "bills": 36,
+    "laws": 9,
+    "digest": "f6c372b1e3646024b48af5fa8190ece455f65cf417e09394bfa5b3cb5d639af5"
+  },
+  "screens": [
+    {
+      "tab": "Executive",
+      "slug": "executive",
+      "kicker": "Government",
+      "title": "The President's desk",
+      "note": "A letterhead plate over the painted room, five engraved instruments, and the desk led by a bill awaiting signature before any decision item; the cabinet follows as a portrait wall with a performance ring for every department. Legal authority, litigation and money sit in a standing-business rail; the budget and order desks remain full documents below.",
+      "check": "Signature desk, decisions, cabinet, program, budget, orders, courts",
+      "shots": [
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/executive-1440.png",
+          "w": 1440,
+          "h": 900,
+          "bytes": 334039,
+          "sha": "062b4560a71c49a31319cf35bab72ede10958d8242affef057c78bda1b63b21e",
+          "depth": 4184,
+          "fold": 829,
+          "controls": 9,
+          "plates": 9,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "President Dana Whitfield",
+            "Decisions",
+            "Bills awaiting your signature",
+            "Your cabinet",
+            "Legal authority",
+            "Before the courts"
+          ]
+        },
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/executive-1920.png",
+          "w": 1920,
+          "h": 1080,
+          "bytes": 452460,
+          "sha": "c0a3724430ebc061f8cfa76e32870cc226f6ab97340692ba3aface8c99739769",
+          "depth": 3490,
+          "fold": 1009,
+          "controls": 21,
+          "plates": 9,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "President Dana Whitfield",
+            "Decisions",
+            "Bills awaiting your signature",
+            "Your cabinet",
+            "Legal authority",
+            "Before the courts"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "QA/screenshots/visual-preview/shots/executive-full.png",
+          "w": 1440,
+          "h": 4224,
+          "bytes": 663549,
+          "sha": "0f75484c088499d0a7d98ac70553ca5fa7f0acd75bc502db19f47c247d93b849",
+          "depth": 4184,
+          "fold": 4153,
+          "controls": 34,
+          "plates": 9,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "President Dana Whitfield",
+            "Decisions",
+            "Bills awaiting your signature",
+            "Your cabinet",
+            "Your legislative program",
+            "Bills awaiting your signature"
+          ]
+        }
+      ],
+      "before": true
+    },
+    {
+      "tab": "State",
+      "slug": "nation",
+      "kicker": "The Nation",
+      "title": "The atlas",
+      "note": "The atlas and its legend are the subject. A measure key sets the map and the trend together, and a ruled line under the keys says when the atlas is showing a measure the trend does not carry. The state record and budget follow in the rail.",
+      "check": "Measure keys, atlas with legend, trend, state record, budget",
+      "shots": [
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/nation-1440.png",
+          "w": 1440,
+          "h": 900,
+          "bytes": 355160,
+          "sha": "9667169d75c1fd6fbb2fb66993b5d3064296e97510f4a68f0251730e0f740aeb",
+          "depth": 1900,
+          "fold": 829,
+          "controls": 6,
+          "plates": 8,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The fifty states",
+            "Conditions at home",
+            "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
+            "Unemployment in Ohio"
+          ]
+        },
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/nation-1920.png",
+          "w": 1920,
+          "h": 1080,
+          "bytes": 461299,
+          "sha": "70e8bbb5e3bfecfb5b1cee35caa23f145d88b2332913f51c557980a75e2022f1",
+          "depth": 1951,
+          "fold": 1009,
+          "controls": 6,
+          "plates": 8,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The fifty states",
+            "Conditions at home",
+            "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
+            "Unemployment in Ohio",
+            "Ohio · your state"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "QA/screenshots/visual-preview/shots/nation-full.png",
+          "w": 1440,
+          "h": 1940,
+          "bytes": 413917,
+          "sha": "5e12e091f1a10d403b426382c173b0193cdce53972915b968cce325119de0308",
+          "depth": 1900,
+          "fold": 1869,
+          "controls": 7,
+          "plates": 8,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The fifty states",
+            "Conditions at home",
+            "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
+            "Unemployment in Ohio",
+            "Ohio · your state",
+            "State budget per person"
+          ]
+        }
+      ],
+      "before": true
+    },
+    {
+      "tab": "Economy",
+      "slug": "economy",
+      "kicker": "Economic analysis",
+      "title": "The economic report",
+      "note": "The report opens on the real trend and the briefing that reads it, then the six national measures with their twelve-month change in the same band, then the year strip and the figures with units and reading notes. The federal budget is a two-sided ledger.",
+      "check": "Nation, your state, federal budget",
+      "shots": [
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/economy-1440.png",
+          "w": 1440,
+          "h": 900,
+          "bytes": 407191,
+          "sha": "b88faf861b69f3dfa6b062676145170cfbe31da9d91845a41a52d659f84065b6",
+          "depth": 2153,
+          "fold": 829,
+          "controls": 3,
+          "plates": 6,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "National economic outlook",
+            "Briefing",
+            "Growth, inflation and unemployment"
+          ]
+        },
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/economy-1920.png",
+          "w": 1920,
+          "h": 1080,
+          "bytes": 498333,
+          "sha": "c19da670c2a06df3cd6335d3101c47465cd3d1491d6600e2fe21e3b255ea26a1",
+          "depth": 2277,
+          "fold": 1009,
+          "controls": 3,
+          "plates": 6,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "National economic outlook",
+            "Briefing",
+            "Growth, inflation and unemployment",
+            "One year of change"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "QA/screenshots/visual-preview/shots/economy-full.png",
+          "w": 1440,
+          "h": 2193,
+          "bytes": 538384,
+          "sha": "70b74acebda6894ce7690bcdd3b37a4ec2a816c31675bffe1cc211ba1d3ddd03",
+          "depth": 2153,
+          "fold": 2122,
+          "controls": 3,
+          "plates": 6,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "National economic outlook",
+            "Briefing",
+            "Growth, inflation and unemployment",
+            "One year of change",
+            "Policy rate and mortgage rate",
+            "Deficit and debt"
+          ]
+        }
+      ],
+      "before": true
+    },
+    {
+      "tab": "Energy",
+      "slug": "energy",
+      "kicker": "Grid operations",
+      "title": "The electricity system",
+      "note": "Capacity (nameplate) and dispatch (what was actually generated) stand side by side and are labelled in words, then the pipeline as grouped, dated projects. The briefing, price and reserve series, the people and the laws follow.",
+      "check": "Your grid, the nation, policy",
+      "shots": [
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/energy-1440.png",
+          "w": 1440,
+          "h": 900,
+          "bytes": 397497,
+          "sha": "3e0f20d273eff0e18713a395f2efd78713ffeee4b3e5e7e75ad7c1d8d247778f",
+          "depth": 2230,
+          "fold": 829,
+          "controls": 3,
+          "plates": 11,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "Ohio · electricity system",
+            "Capacity nameplate, GW",
+            "Power plants",
+            "Dispatch actual generation, TWh a year",
+            "What the plants delivered, quarter by quarter"
+          ]
+        },
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/energy-1920.png",
+          "w": 1920,
+          "h": 1080,
+          "bytes": 491514,
+          "sha": "d3ee5fd5e90335b98fa70ad6c572e67f19b937e02858b1875c08a69d84cf97c2",
+          "depth": 2128,
+          "fold": 1009,
+          "controls": 3,
+          "plates": 11,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "Ohio · electricity system",
+            "Capacity nameplate, GW",
+            "Power plants",
+            "Dispatch actual generation, TWh a year",
+            "What the plants delivered, quarter by quarter",
+            "Briefing"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "QA/screenshots/visual-preview/shots/energy-full.png",
+          "w": 1440,
+          "h": 2270,
+          "bytes": 584109,
+          "sha": "246d4c803fba18541c1c41b58ae2c1e38c52ce091db67b7b76b1bbfbf97277a5",
+          "depth": 2230,
+          "fold": 2199,
+          "controls": 3,
+          "plates": 11,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "Ohio · electricity system",
+            "Capacity nameplate, GW",
+            "Power plants",
+            "Dispatch actual generation, TWh a year",
+            "What the plants delivered, quarter by quarter",
+            "Briefing"
+          ]
+        }
+      ],
+      "before": true
+    },
+    {
+      "tab": "News",
+      "slug": "press",
+      "kicker": "Information",
+      "title": "The press gallery",
+      "note": "One masthead carries the edition: the painted newsroom behind the paper's name, its tagline, the edition switch and the poll of record. The lead story with a drop cap and an editorial follow, and the wire is a ruled band below.",
+      "check": "Editions, lead story, poll of record, wire",
+      "shots": [
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/press-1440.png",
+          "w": 1440,
+          "h": 900,
+          "bytes": 479321,
+          "sha": "ebe691d8af4bbd390b362ae0b745cd481b8ec0ad6f059d94b6763e0e0e722f92",
+          "depth": 1765,
+          "fold": 829,
+          "controls": 5,
+          "plates": 0,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The Capitol Ledger",
+            "Dana Whitfield wins the Democratic primary",
+            "More from this edition",
+            "Career milestone",
+            "Prairie Hospitality weighs closing New Hampshire operations",
+            "Washington: Spending Discipline Act"
+          ]
+        },
+        {
+          "kind": "viewport",
+          "file": "QA/screenshots/visual-preview/shots/press-1920.png",
+          "w": 1920,
+          "h": 1080,
+          "bytes": 600804,
+          "sha": "d9ffacc5f9b7c9d6edf267c615968e0e6a3a1da489549c321c967fc3d791229c",
+          "depth": 1652,
+          "fold": 1009,
+          "controls": 5,
+          "plates": 0,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The Capitol Ledger",
+            "Dana Whitfield wins the Democratic primary",
+            "More from this edition",
+            "Career milestone",
+            "Prairie Hospitality weighs closing New Hampshire operations",
+            "Washington: Spending Discipline Act"
+          ]
+        },
+        {
+          "kind": "full",
+          "file": "QA/screenshots/visual-preview/shots/press-full.png",
+          "w": 1440,
+          "h": 1805,
+          "bytes": 708617,
+          "sha": "91a06044c4a9ec2013fbf0a87ee8a0b0850e10be489f2bff5b8edd8f4619f2a7",
+          "depth": 1765,
+          "fold": 1734,
+          "controls": 5,
+          "plates": 0,
+          "art": true,
+          "overflowX": false,
+          "headings": [
+            "The Capitol Ledger",
+            "Dana Whitfield wins the Democratic primary",
+            "More from this edition",
+            "Career milestone",
+            "Prairie Hospitality weighs closing New Hampshire operations",
+            "Washington: Spending Discipline Act"
+          ]
+        }
+      ],
+      "before": true
+    }
+  ],
+  "alternates": [
+    {
+      "tab": "State",
+      "slug": "nation-texas",
+      "title": "The atlas, showing a state and a measure the trend does not carry",
+      "note": "Texas selected with Financial hardship on the map. The line under the keys states that the trend keeps the last home measure rather than pretending the two controls agree.",
+      "file": "QA/screenshots/visual-preview/shots/nation-texas-1440.png",
+      "w": 1440,
+      "h": 900,
+      "bytes": 363418,
+      "sha": "d8c8ebe5f0e76e5e4028fff94c9484e9c04c823d8618a307cee208cfc8135c83",
+      "depth": 1900,
+      "fold": 829,
+      "controls": 6,
+      "plates": 8,
+      "art": true,
+      "overflowX": false,
+      "headings": [
+        "The fifty states",
+        "Conditions at home",
+        "The United States Partisan leanUnemploymentAverage payPovertyHousing cost ratioPopulationRainy-day fundFinancial hardshipNet migrationVoter mood",
+        "Unemployment in Ohio"
+      ]
+    },
+    {
+      "tab": "Executive",
+      "slug": "executive-governor",
+      "title": "The governor's desk",
+      "note": "A separate fresh career in the governor's office, rendered from its own state rather than by relabelling the presidency. The same desk components carry a state administration.",
+      "file": "QA/screenshots/visual-preview/shots/executive-governor-1440.png",
+      "w": 1440,
+      "h": 900,
+      "bytes": 323916,
+      "sha": "1c84333c67e5482c7b5aa57fa2beb255289791de4609903e9b2ac7eab48b3f3d",
+      "depth": 3506,
+      "fold": 829,
+      "controls": 13,
+      "plates": 9,
+      "art": true,
+      "overflowX": false,
+      "headings": [
+        "Governor Dana Whitfield",
+        "Decisions",
+        "Your cabinet",
+        "Legal authority",
+        "Before the courts",
+        "Legislature"
+      ]
+    }
+  ],
+  "errors": [],
+  "external": 0,
+  "missingArt": []
+}

@@ -1,6 +1,6 @@
 // Loads the game's browser scripts into an isolated Node context with a fake DOM.
 const vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
-const ORDER = ["util", "pack", "data", "mapdata", "helpers", "parser", "policy", "economy", "econ","macro","fiscal","justice", "energy", "politics", "congress", "calendar", "office", "alliance", "sim", "art", "look","paint","pface", "beliefs", "world", "mind", "campaign", "contest", "career","candidacy", "exec", "courts", "ui", "drafting", "screens", "hq", "story", "stories", "govui", "econui","justui", "storyui", "grassroots","crew","projects","energyui","foreign","polling", "pollwatch", "help","encyc","almanac", "scenes", "menu", "save-store", "save-browser"];
+const ORDER = ["util", "pack", "data", "mapdata", "helpers", "parser", "policy", "economy", "econ","macro","fiscal","justice", "energy", "politics", "congress", "calendar", "office", "alliance", "sim", "art", "look","paint","pface", "beliefs", "world", "mind", "campaign", "contest", "career","candidacy", "exec", "courts", "ui", "drafting", "screens", "institution", "hq", "story", "stories", "govui", "econui","justui", "storyui", "grassroots","crew","projects","energyui","foreign","polling", "pollwatch", "help","encyc","almanac", "scenes", "menu", "save-store", "save-browser"];
 function load() {
   const store = {}, els = {};
   const el = id => els[id] || (els[id] = { id, value: "", innerHTML: "", style: {} });
