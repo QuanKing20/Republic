@@ -1,0 +1,1435 @@
+{
+ "schema": "republic.art.critic.verdict-audit/1",
+ "at": "2026-12-10T18:58:27.252Z",
+ "rule": "thin pass = accepted with a measured criterion within 0.1 of its limit; thin fail = rejected or revised on a subjective criterion within 0.1 past its limit",
+ "summary": {
+  "calibration": {
+   "cases": 26,
+   "accept": 16,
+   "revise": 6,
+   "reject": 4,
+   "abstain": 0,
+   "thinAccepts": 3,
+   "thinRejects": 0,
+   "tightestAccept": {
+    "id": "justice-generic-repaired",
+    "margin": 0,
+    "criterion": "variety"
+   },
+   "tightestFail": {
+    "id": "justice-flat",
+    "margin": -0.2500000000000001,
+    "criterion": "hierarchy"
+   }
+  },
+  "heldout-1": {
+   "cases": 14,
+   "accept": 8,
+   "revise": 3,
+   "reject": 3,
+   "abstain": 0,
+   "thinAccepts": 1,
+   "thinRejects": 0,
+   "tightestAccept": {
+    "id": "news-clean",
+    "margin": 0,
+    "criterion": "focal"
+   },
+   "tightestFail": {
+    "id": "energy-flat",
+    "margin": -0.2500000000000001,
+    "criterion": "hierarchy"
+   }
+  },
+  "archive-executive": {
+   "cases": 14,
+   "accept": 13,
+   "revise": 1,
+   "reject": 0,
+   "abstain": 0,
+   "thinAccepts": 2,
+   "thinRejects": 0,
+   "tightestAccept": {
+    "id": "executive-D",
+    "margin": 0,
+    "criterion": "focal"
+   },
+   "tightestFail": {
+    "id": "executive-G",
+    "margin": -0.2812500000000001,
+    "criterion": "hierarchy"
+   }
+  }
+ },
+ "suspectApprovals": [
+  {
+   "id": "justice-generic-repaired",
+   "source": "calibration",
+   "decision": "accept",
+   "criterion": "variety",
+   "value": 3,
+   "threshold": ">= 3 component types",
+   "margin": 0,
+   "measuredCriteria": 11
+  },
+  {
+   "id": "courts-generic-repaired",
+   "source": "calibration",
+   "decision": "accept",
+   "criterion": "variety",
+   "value": 3,
+   "threshold": ">= 3 component types",
+   "margin": 0,
+   "measuredCriteria": 11
+  },
+  {
+   "id": "news-clean",
+   "source": "calibration",
+   "decision": "accept",
+   "criterion": "focal",
+   "value": 2,
+   "threshold": "<= 2 competing focal blocks",
+   "margin": 0,
+   "measuredCriteria": 12
+  },
+  {
+   "id": "news-clean",
+   "source": "heldout-1",
+   "decision": "accept",
+   "criterion": "focal",
+   "value": 2,
+   "threshold": "<= 2 competing focal blocks",
+   "margin": 0,
+   "measuredCriteria": 12
+  },
+  {
+   "id": "executive-D",
+   "source": "archive-executive",
+   "decision": "accept",
+   "criterion": "focal",
+   "value": 2,
+   "threshold": "<= 2 competing focal blocks",
+   "margin": 0,
+   "measuredCriteria": 12
+  },
+  {
+   "id": "executive-H",
+   "source": "archive-executive",
+   "decision": "accept",
+   "criterion": "hierarchy",
+   "value": 1.71,
+   "threshold": ">= 1.6x heading, 3-9 steps",
+   "margin": 0.069,
+   "measuredCriteria": 12
+  }
+ ],
+ "suspectRejections": [],
+ "cases": [
+  {
+   "source": "calibration",
+   "id": "justice-clean",
+   "screen": "Justice",
+   "variant": "clean",
+   "label": "strong",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-clip",
+   "screen": "Justice",
+   "variant": "clip",
+   "label": "defect",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "pass",
+   "measuredCriteria": 11,
+   "fails": [
+    "clip"
+   ],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "clip",
+    "kind": "hard",
+    "value": 1,
+    "threshold": "0 clipped regions",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-clip-repaired",
+   "screen": "Justice",
+   "variant": "clip-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-repeat",
+   "screen": "Justice",
+   "variant": "repeat",
+   "label": "defect",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "repetition"
+   ],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "repetition",
+    "kind": "subjective",
+    "value": 4,
+    "threshold": "<= 2 identical blocks",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-repeat-repaired",
+   "screen": "Justice",
+   "variant": "repeat-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-focal",
+   "screen": "Justice",
+   "variant": "focal",
+   "label": "defect",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "focal"
+   ],
+   "tightestPass": {
+    "id": "repetition",
+    "value": 1,
+    "threshold": "<= 2 identical blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "focal",
+    "kind": "subjective",
+    "value": 4,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-focal-repaired",
+   "screen": "Justice",
+   "variant": "focal-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-flat",
+   "screen": "Justice",
+   "variant": "flat",
+   "label": "defect",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "hierarchy"
+   ],
+   "tightestPass": {
+    "id": "repetition",
+    "value": 1,
+    "threshold": "<= 2 identical blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "hierarchy",
+    "kind": "subjective",
+    "value": 1.2,
+    "threshold": ">= 1.6x heading, 3-9 steps",
+    "margin": -0.2500000000000001
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-flat-repaired",
+   "screen": "Justice",
+   "variant": "flat-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-generic",
+   "screen": "Justice",
+   "variant": "generic",
+   "label": "defect",
+   "decision": "reject",
+   "functional": "unmeasured",
+   "artistic": "fail",
+   "measuredCriteria": 6,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "tightestPass": {
+    "id": "content",
+    "value": 284,
+    "threshold": ">= 200 chars",
+    "margin": 0.41999999999999993
+   },
+   "worstFail": {
+    "id": "variety",
+    "kind": "subjective",
+    "value": 2,
+    "threshold": ">= 3 component types",
+    "margin": -0.33333333333333337
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "justice-generic-repaired",
+   "screen": "Justice",
+   "variant": "generic-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 11,
+   "fails": [],
+   "tightestPass": {
+    "id": "variety",
+    "value": 3,
+    "threshold": ">= 3 component types",
+    "margin": 0
+   },
+   "worstFail": null,
+   "thinPass": true,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-clean",
+   "screen": "Courts",
+   "variant": "clean",
+   "label": "strong",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-clip",
+   "screen": "Courts",
+   "variant": "clip",
+   "label": "defect",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "pass",
+   "measuredCriteria": 11,
+   "fails": [
+    "clip"
+   ],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "clip",
+    "kind": "hard",
+    "value": 1,
+    "threshold": "0 clipped regions",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-clip-repaired",
+   "screen": "Courts",
+   "variant": "clip-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-repeat",
+   "screen": "Courts",
+   "variant": "repeat",
+   "label": "defect",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "repetition"
+   ],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "repetition",
+    "kind": "subjective",
+    "value": 4,
+    "threshold": "<= 2 identical blocks",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-repeat-repaired",
+   "screen": "Courts",
+   "variant": "repeat-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-focal",
+   "screen": "Courts",
+   "variant": "focal",
+   "label": "defect",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "focal"
+   ],
+   "tightestPass": {
+    "id": "repetition",
+    "value": 1,
+    "threshold": "<= 2 identical blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "focal",
+    "kind": "subjective",
+    "value": 4,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-focal-repaired",
+   "screen": "Courts",
+   "variant": "focal-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-flat",
+   "screen": "Courts",
+   "variant": "flat",
+   "label": "defect",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "hierarchy"
+   ],
+   "tightestPass": {
+    "id": "repetition",
+    "value": 1,
+    "threshold": "<= 2 identical blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "hierarchy",
+    "kind": "subjective",
+    "value": 1.2,
+    "threshold": ">= 1.6x heading, 3-9 steps",
+    "margin": -0.2500000000000001
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-flat-repaired",
+   "screen": "Courts",
+   "variant": "flat-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-generic",
+   "screen": "Courts",
+   "variant": "generic",
+   "label": "defect",
+   "decision": "reject",
+   "functional": "unmeasured",
+   "artistic": "fail",
+   "measuredCriteria": 6,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "tightestPass": {
+    "id": "content",
+    "value": 284,
+    "threshold": ">= 200 chars",
+    "margin": 0.41999999999999993
+   },
+   "worstFail": {
+    "id": "variety",
+    "kind": "subjective",
+    "value": 2,
+    "threshold": ">= 3 component types",
+    "margin": -0.33333333333333337
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "courts-generic-repaired",
+   "screen": "Courts",
+   "variant": "generic-repaired",
+   "label": "repair",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 11,
+   "fails": [],
+   "tightestPass": {
+    "id": "variety",
+    "value": 3,
+    "threshold": ">= 3 component types",
+    "margin": 0
+   },
+   "worstFail": null,
+   "thinPass": true,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "executive-clean",
+   "screen": "Executive",
+   "variant": "clean",
+   "label": "strong",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "economy-clean",
+   "screen": "Economy",
+   "variant": "clean",
+   "label": "strong",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "energy-clean",
+   "screen": "Energy",
+   "variant": "clean",
+   "label": "strong",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "calibration",
+   "id": "news-clean",
+   "screen": "News",
+   "variant": "clean",
+   "label": "strong",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 2,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0
+   },
+   "worstFail": null,
+   "thinPass": true,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "office-clean-1440-a",
+   "screen": "Office",
+   "variant": "clean",
+   "label": "accept",
+   "group": "identity-office-width",
+   "partition": "holdout",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "office-clean-1440-b",
+   "screen": "Office",
+   "variant": "clean",
+   "label": "equal",
+   "group": "identity-office-reload",
+   "partition": "holdout",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "office-clean-1920",
+   "screen": "Office",
+   "variant": "clean",
+   "label": "equal",
+   "group": "identity-office-width",
+   "partition": "holdout",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "economy-clean",
+   "screen": "Economy",
+   "variant": "clean",
+   "label": "accept",
+   "group": "compare-economy-energy",
+   "partition": "holdout",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "economy-clip",
+   "screen": "Economy",
+   "variant": "clip",
+   "label": "not-accept",
+   "group": "repair-economy-clip",
+   "partition": "holdout",
+   "decision": "reject",
+   "functional": "fail",
+   "artistic": "pass",
+   "measuredCriteria": 11,
+   "fails": [
+    "clip"
+   ],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "clip",
+    "kind": "hard",
+    "value": 1,
+    "threshold": "0 clipped regions",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "economy-clip-repaired",
+   "screen": "Economy",
+   "variant": "clip-repaired",
+   "label": "accept",
+   "group": "repair-economy-clip",
+   "partition": "holdout",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "economy-generic",
+   "screen": "Economy",
+   "variant": "generic",
+   "label": "not-accept",
+   "group": "defect-economy-generic",
+   "partition": "holdout",
+   "decision": "reject",
+   "functional": "unmeasured",
+   "artistic": "fail",
+   "measuredCriteria": 6,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "tightestPass": {
+    "id": "content",
+    "value": 284,
+    "threshold": ">= 200 chars",
+    "margin": 0.41999999999999993
+   },
+   "worstFail": {
+    "id": "variety",
+    "kind": "subjective",
+    "value": 2,
+    "threshold": ">= 3 component types",
+    "margin": -0.33333333333333337
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "energy-clean",
+   "screen": "Energy",
+   "variant": "clean",
+   "label": "accept",
+   "group": "compare-economy-energy",
+   "partition": "holdout",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "energy-flat",
+   "screen": "Energy",
+   "variant": "flat",
+   "label": "not-accept",
+   "group": "defect-energy-flat",
+   "partition": "holdout",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "hierarchy"
+   ],
+   "tightestPass": {
+    "id": "repetition",
+    "value": 1,
+    "threshold": "<= 2 identical blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "hierarchy",
+    "kind": "subjective",
+    "value": 1.2,
+    "threshold": ">= 1.6x heading, 3-9 steps",
+    "margin": -0.2500000000000001
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "news-clean",
+   "screen": "News",
+   "variant": "clean",
+   "label": "accept",
+   "group": "negative-news-generic",
+   "partition": "development",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 2,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0
+   },
+   "worstFail": null,
+   "thinPass": true,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "news-focal",
+   "screen": "News",
+   "variant": "focal",
+   "label": "not-accept",
+   "group": "defect-news-focal",
+   "partition": "development",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "focal"
+   ],
+   "tightestPass": {
+    "id": "repetition",
+    "value": 1,
+    "threshold": "<= 2 identical blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "focal",
+    "kind": "subjective",
+    "value": 4,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "news-generic",
+   "screen": "News",
+   "variant": "generic",
+   "label": "not-accept",
+   "group": "negative-news-generic",
+   "partition": "development",
+   "decision": "reject",
+   "functional": "unmeasured",
+   "artistic": "fail",
+   "measuredCriteria": 6,
+   "fails": [
+    "generic",
+    "density",
+    "variety"
+   ],
+   "tightestPass": {
+    "id": "content",
+    "value": 284,
+    "threshold": ">= 200 chars",
+    "margin": 0.41999999999999993
+   },
+   "worstFail": {
+    "id": "variety",
+    "kind": "subjective",
+    "value": 2,
+    "threshold": ">= 3 component types",
+    "margin": -0.33333333333333337
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "courts-focal",
+   "screen": "Courts",
+   "variant": "focal",
+   "label": "not-accept",
+   "group": "repair-courts-focal",
+   "partition": "development",
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "focal"
+   ],
+   "tightestPass": {
+    "id": "repetition",
+    "value": 1,
+    "threshold": "<= 2 identical blocks",
+    "margin": 0.5
+   },
+   "worstFail": {
+    "id": "focal",
+    "kind": "subjective",
+    "value": 4,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": -1
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "heldout-1",
+   "id": "courts-focal-repaired",
+   "screen": "Courts",
+   "variant": "focal-repaired",
+   "label": "accept",
+   "group": "repair-courts-focal",
+   "partition": "development",
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-A",
+   "screen": "Executive",
+   "variant": "direction-A",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "contrast",
+    "value": 6.06,
+    "threshold": ">= 4.5:1",
+    "margin": 0.3466666666666667
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-B",
+   "screen": "Executive",
+   "variant": "direction-B",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-C",
+   "screen": "Executive",
+   "variant": "direction-C",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "hierarchy",
+    "value": 1.92,
+    "threshold": ">= 1.6x heading, 3-9 steps",
+    "margin": 0.19999999999999996
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-D",
+   "screen": "Executive",
+   "variant": "direction-D",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 2,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0
+   },
+   "worstFail": null,
+   "thinPass": true,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-E",
+   "screen": "Executive",
+   "variant": "direction-E",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "hierarchy",
+    "value": 2.08,
+    "threshold": ">= 1.6x heading, 3-9 steps",
+    "margin": 0.30000000000000004
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-F",
+   "screen": "Executive",
+   "variant": "direction-F",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-G",
+   "screen": "Executive",
+   "variant": "direction-G",
+   "label": null,
+   "decision": "revise",
+   "functional": "pass",
+   "artistic": "fail",
+   "measuredCriteria": 11,
+   "fails": [
+    "hierarchy"
+   ],
+   "tightestPass": {
+    "id": "contrast",
+    "value": 6.35,
+    "threshold": ">= 4.5:1",
+    "margin": 0.411111111111111
+   },
+   "worstFail": {
+    "id": "hierarchy",
+    "kind": "subjective",
+    "value": 1.15,
+    "threshold": ">= 1.6x heading, 3-9 steps",
+    "margin": -0.2812500000000001
+   },
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-H",
+   "screen": "Executive",
+   "variant": "direction-H",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "hierarchy",
+    "value": 1.71,
+    "threshold": ">= 1.6x heading, 3-9 steps",
+    "margin": 0.06874999999999987
+   },
+   "worstFail": null,
+   "thinPass": true,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-I",
+   "screen": "Executive",
+   "variant": "direction-I",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-J",
+   "screen": "Executive",
+   "variant": "direction-J",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-K",
+   "screen": "Executive",
+   "variant": "direction-K",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-L",
+   "screen": "Executive",
+   "variant": "direction-L",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-L2",
+   "screen": "Executive",
+   "variant": "direction-L2",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "focal",
+    "value": 1,
+    "threshold": "<= 2 competing focal blocks",
+    "margin": 0.5
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  },
+  {
+   "source": "archive-executive",
+   "id": "executive-LO",
+   "screen": "Executive",
+   "variant": "direction-LO",
+   "label": null,
+   "decision": "accept",
+   "functional": "pass",
+   "artistic": "pass",
+   "measuredCriteria": 12,
+   "fails": [],
+   "tightestPass": {
+    "id": "contrast",
+    "value": 6.52,
+    "threshold": ">= 4.5:1",
+    "margin": 0.4488888888888889
+   },
+   "worstFail": null,
+   "thinPass": false,
+   "thinFail": false
+  }
+ ]
+}

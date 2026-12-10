@@ -47,6 +47,14 @@ result is an owner preference. The old `acceptance` object now reports functiona
 - `layout-audit.js` - pure editorial/dashboard fingerprint; a newspaper article is not a dashboard card.
 - `validity-controls.js` - negative control: the News shell with a generic card grid must still be rejected.
 - `heldout-office.js` - the held-out Office capture and blind findings.
+- `comparison-group.js` - pure comparison-group integrity (relation taxonomy, group outcome, revision and leakage
+  rules from PR #188 plus design and shared-view independence), relation answer parsing and threshold margins.
+- `heldout-batch.js` - held-out comparison batches: captures each group, judges every view, compares the same pair in
+  both orders with two prompts, and writes the JSON and Markdown receipt.
+- `approach-compare.js` - replays the recorded answers under five evaluation approaches, including a deterministic
+  relation gate; no new model call.
+- `verdict-audit.js` - orders accepted and rejected screens by their distance to the nearest limit, to find likely
+  false approvals and false rejections without moving a threshold.
 - `prototype/` - the exact Candidate J CSS and JS used by that capture, with digests in `evidence/candidate-j.json`.
 - `tests/art-critic.test.js` - rubric, gate statuses, acceptance/screening split, measured type scale, decision truth,
   abstention and reversal logic (32 tests). `tests/decision-audit.test.js` adds 13 omitted/stale/label/context/reach
@@ -70,10 +78,32 @@ node --test tests/art-director-criteria.test.js   # full checkout only
 NODE_PATH=<playwright node_modules> node tools/qa/art-critic/heldout-office.js
 NODE_PATH=<playwright node_modules> node tools/qa/art-critic/validity-controls.js
 node --test tests/art-critic.test.js tests/decision-audit.test.js tests/layout-audit.test.js
+NODE_PATH=<playwright node_modules> node tools/qa/art-critic/heldout-batch.js   # add --qwen=0 for screening only
+node tools/qa/art-critic/approach-compare.js
+node tools/qa/art-critic/verdict-audit.js
+node --test tests/art-critic-groups.test.js
 ```
 
 Local models used: `facebook/dinov2-small`, `facebook/dinov3-vits16-pretrain-lvd1689m` (HF cache, CUDA),
 `qwen3-vl:4b-instruct` (Ollama, sequential). No image or prompt leaves the machine.
+
+## Held-out comparison batch 1 (2026-12-10)
+
+Ten groups in four families (defect, repair, identity, comparison) at revision `6416e537`, expectations written from
+provenance, not from the critic's answer. Screening: **10/10 groups correct**, 7 holdout groups all correct; the
+zero-failure 95% upper bound on the holdout failure rate is 34.8% and is illustrative, because five captures are shared
+by several groups. Decisions over 14 captures: 8 accept, 3 revise, 3 reject, 0 abstain.
+
+Local Qwen3-VL 4B on the same ten pairs, both orders: the frozen prompt met 6/10 (8 consistent, 4 policy violations,
+62% first-position answers, 2327 ms per call); the relation-aware prompt met 5/10 (7 consistent, 2 violations, 44%,
+2120 ms). Naming the comparison first made the model refuse an inappropriate comparison more often, but did not raise
+its accuracy. A deterministic relation gate spends 14 calls instead of 20 and keeps 6/10 with the plain prompt. The
+rubric decides from DOM evidence; no vision answer sets a group outcome.
+
+Batch 0 found a no-op mutation: the News `repeat` variant cloned `.c` cards where a newspaper has none, so the capture
+was byte-identical to the clean screen and was accepted. The new no-change rule refuses that group; the mutation was
+replaced. The false-verdict audit over 54 cases found 6 accepted screens within 10% of a limit and **0** thin
+rejections: no evidence of a systematic false rejection.
 
 ## Measured result (2026-12-09)
 

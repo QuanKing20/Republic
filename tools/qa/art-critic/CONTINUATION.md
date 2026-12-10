@@ -1,6 +1,28 @@
 # Continuation checkpoint
 
-## INSTITUTIONAL-L2-INDEPENDENT-ACCEPTANCE (2026-12-10, current)
+## INSTITUTIONAL-BENCHMARK-BATCH-1 (2026-12-10, current)
+
+- **#188 reviewed.** Exact-revision pin, duplicate id, group and image leakage, group-level outcome, and the exact
+  zero-failure bound are sound. Applied here, they left four gaps: design-level leakage, shared captures that reduce
+  independence, a no-op variant scored as evidence, and no relation rule for cross-institution pairs. First three are
+  now rules; the fourth is `relationOf` / `relationPolicy`. See `evidence/EVIDENCE-INTEGRITY-REVIEW.md`.
+- **Batch 1 at `6416e537`:** 10 groups in 4 families, 14 captures, 10/10 correct, 7/7 holdout, zero-failure bound
+  34.8% (illustrative). Decisions 8 accept, 3 revise, 3 reject. The new no-change rule caught the News `repeat`
+  mutation, which was a byte-identical page: an evidence defect, not a false approval.
+- **Qwen3-VL 4B:** frozen prompt 6/10 met, 4 policy violations, 62% first position; relation-aware prompt 5/10, 2
+  violations, 44%. Refusal improved, accuracy did not. Deterministic relation gate: 6/10 at 14 calls instead of 20.
+- **Verdict audit:** 54 cases, 6 thin accepts, 0 thin rejections. Ties to inspect: `variety = 3` against `>= 3` and
+  `focal = 2` against `<= 2`.
+- **Reusable:** `comparison-group.js` (pure), `verdict-audit.js`, `approach-compare.js`; 13 tests in
+  `tests/art-critic-groups.test.js`.
+
+Next safe step: batch 2 with ten new groups on designs not yet used (Legislature, Press shell states, archive
+non-Executive directions), and a position-labelled fact block for the vision prompt tested on development pairs
+first. Do not move a threshold because a screen sat on its limit.
+
+---
+
+## INSTITUTIONAL-L2-INDEPENDENT-ACCEPTANCE (2026-12-10)
 
 - **Rubric hardened.** Structure is DOM-based; fit needs structure or 3+ signals with an own heading; foreign
 evidence comes only from headings/structure; composition needs structure; coherence needs all three channels;

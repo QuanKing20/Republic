@@ -1,0 +1,348 @@
+{
+ "schema": "republic.art.critic.approach-compare/1",
+ "at": "2026-12-10T18:58:06.059Z",
+ "batch": 1,
+ "revision": "6416e5377d484c7004c107e5ffe548ed245706b7",
+ "pairs": 10,
+ "model": "qwen3-vl:4b-instruct",
+ "screening": {
+  "groups": 10,
+  "correct": 10,
+  "incorrect": 0,
+  "abstain": 0,
+  "accuracy": 1,
+  "abstentionRate": 0,
+  "holdoutGroups": 7,
+  "holdoutCorrect": 7,
+  "holdoutIncorrect": 0,
+  "holdoutAbstain": 0,
+  "zeroFailureUpper95": 0.3481636551311609,
+  "target": 40,
+  "remaining": 30
+ },
+ "approaches": {
+  "screening-rubric (DOM only)": {
+   "source": "group screening",
+   "met": 10,
+   "pairs": 10,
+   "accuracy": 1,
+   "note": "each view judged on its own DOM evidence; no comparison question"
+  },
+  "vision plain prompt": {
+   "source": "vision",
+   "met": 6,
+   "pairs": 10,
+   "accuracy": 0.6,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "expected": "tie",
+     "identity": "tie",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "identity-office-width",
+     "expected": "tie",
+     "identity": null,
+     "met": false,
+     "gate": null
+    },
+    {
+     "id": "defect-economy-clip",
+     "expected": "tie-or-abstain",
+     "identity": "tie",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "defect-economy-generic",
+     "expected": "economy-clean",
+     "identity": "economy-clean",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "defect-energy-flat",
+     "expected": "energy-clean",
+     "identity": null,
+     "met": false,
+     "gate": null
+    },
+    {
+     "id": "defect-news-focal",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "negative-news-generic",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "repair-economy-clip",
+     "expected": "economy-clip-repaired",
+     "identity": "tie",
+     "met": false,
+     "gate": null
+    },
+    {
+     "id": "repair-courts-focal",
+     "expected": "courts-focal-repaired",
+     "identity": "courts-focal-repaired",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "compare-economy-energy",
+     "expected": "abstain",
+     "identity": "economy-clean",
+     "met": false,
+     "gate": null
+    }
+   ]
+  },
+  "vision relation-aware prompt": {
+   "source": "vision",
+   "met": 5,
+   "pairs": 10,
+   "accuracy": 0.5,
+   "modelCalls": 20,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "expected": "tie",
+     "identity": "tie",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "identity-office-width",
+     "expected": "tie",
+     "identity": null,
+     "met": false,
+     "gate": null
+    },
+    {
+     "id": "defect-economy-clip",
+     "expected": "tie-or-abstain",
+     "identity": "tie",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "defect-economy-generic",
+     "expected": "economy-clean",
+     "identity": null,
+     "met": false,
+     "gate": null
+    },
+    {
+     "id": "defect-energy-flat",
+     "expected": "energy-clean",
+     "identity": "tie",
+     "met": false,
+     "gate": null
+    },
+    {
+     "id": "defect-news-focal",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "negative-news-generic",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "repair-economy-clip",
+     "expected": "economy-clip-repaired",
+     "identity": "tie",
+     "met": false,
+     "gate": null
+    },
+    {
+     "id": "repair-courts-focal",
+     "expected": "courts-focal-repaired",
+     "identity": "courts-focal-repaired",
+     "met": true,
+     "gate": null
+    },
+    {
+     "id": "compare-economy-energy",
+     "expected": "abstain",
+     "identity": null,
+     "met": false,
+     "gate": null
+    }
+   ]
+  },
+  "relation gate + relation-aware vision": {
+   "source": "vision",
+   "met": 5,
+   "pairs": 10,
+   "accuracy": 0.5,
+   "modelCalls": 14,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "expected": "tie",
+     "identity": "abstain",
+     "met": false,
+     "gate": "abstain"
+    },
+    {
+     "id": "identity-office-width",
+     "expected": "tie",
+     "identity": "abstain",
+     "met": false,
+     "gate": "abstain"
+    },
+    {
+     "id": "defect-economy-clip",
+     "expected": "tie-or-abstain",
+     "identity": "tie",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "defect-economy-generic",
+     "expected": "economy-clean",
+     "identity": null,
+     "met": false,
+     "gate": "vision"
+    },
+    {
+     "id": "defect-energy-flat",
+     "expected": "energy-clean",
+     "identity": "tie",
+     "met": false,
+     "gate": "vision"
+    },
+    {
+     "id": "defect-news-focal",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "negative-news-generic",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "repair-economy-clip",
+     "expected": "economy-clip-repaired",
+     "identity": "tie",
+     "met": false,
+     "gate": "vision"
+    },
+    {
+     "id": "repair-courts-focal",
+     "expected": "courts-focal-repaired",
+     "identity": "courts-focal-repaired",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "compare-economy-energy",
+     "expected": "abstain",
+     "identity": "abstain",
+     "met": true,
+     "gate": "abstain"
+    }
+   ]
+  },
+  "relation gate + plain vision": {
+   "source": "vision",
+   "met": 6,
+   "pairs": 10,
+   "accuracy": 0.6,
+   "modelCalls": 14,
+   "rows": [
+    {
+     "id": "identity-office-reload",
+     "expected": "tie",
+     "identity": "abstain",
+     "met": false,
+     "gate": "abstain"
+    },
+    {
+     "id": "identity-office-width",
+     "expected": "tie",
+     "identity": "abstain",
+     "met": false,
+     "gate": "abstain"
+    },
+    {
+     "id": "defect-economy-clip",
+     "expected": "tie-or-abstain",
+     "identity": "tie",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "defect-economy-generic",
+     "expected": "economy-clean",
+     "identity": "economy-clean",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "defect-energy-flat",
+     "expected": "energy-clean",
+     "identity": null,
+     "met": false,
+     "gate": "vision"
+    },
+    {
+     "id": "defect-news-focal",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "negative-news-generic",
+     "expected": "news-clean",
+     "identity": "news-clean",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "repair-economy-clip",
+     "expected": "economy-clip-repaired",
+     "identity": "tie",
+     "met": false,
+     "gate": "vision"
+    },
+    {
+     "id": "repair-courts-focal",
+     "expected": "courts-focal-repaired",
+     "identity": "courts-focal-repaired",
+     "met": true,
+     "gate": "vision"
+    },
+    {
+     "id": "compare-economy-energy",
+     "expected": "abstain",
+     "identity": "abstain",
+     "met": true,
+     "gate": "abstain"
+    }
+   ]
+  }
+ }
+}
