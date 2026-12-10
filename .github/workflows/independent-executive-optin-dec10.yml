@@ -1,0 +1,50 @@
+name: independent-executive-optin-dec10
+on:
+  push:
+    branches: [chatgpt/executive-optin-replay-dec10]
+    paths: ['.github/workflows/independent-executive-optin-dec10.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 31eb04d3d53ab7c1ed0565afe2116f7fbf3d8c15
+          fetch-depth: 16
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: {node-version: 22}
+      - name: Verify candidate and pin runner baseline
+        run: |
+          test "$(git rev-parse HEAD)" = 31eb04d3d53ab7c1ed0565afe2116f7fbf3d8c15
+          git merge-base --is-ancestor f933a28c250175a2d8c5ee59f637806b294396a9 HEAD
+          git update-ref refs/remotes/origin/chatgpt/integrated-alpha f933a28c250175a2d8c5ee59f637806b294396a9
+          mkdir -p independent-optin
+      - name: Focused committed regression tests
+        run: |
+          set -o pipefail
+          node --test tests/executive-optin.test.js | tee independent-optin/regression.txt
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright
+          npx playwright --version
+          npx playwright install --with-deps chromium
+      - name: Run actual integrated Executive preview
+        run: |
+          set -o pipefail
+          node tools/qa/art-director/integration-optin.js | tee independent-optin/browser.txt
+      - name: Verify fresh evidence
+        run: |
+          set -o pipefail
+          node -e 'const e=require("./QA/screenshots/art-executive-optin/evidence.json");console.log(JSON.stringify({head:e.head,base:e.base,errors:e.errors,rejects:e.rejects,interactions:e.interactions,gates:e.gates,shots:Object.keys(e.shots).length},null,2));if(e.head!=="31eb04d3d53ab7c1ed0565afe2116f7fbf3d8c15"||e.base.revision!=="f933a28c250175a2d8c5ee59f637806b294396a9"||e.errors.length||e.rejects.length||Object.keys(e.interactions).length!==5||Object.values(e.interactions).some(x=>x.ok!==true)||e.gates.persistence.recovered.round!==true||e.gates.fallback.off.production!==true||Object.keys(e.shots).length!==13)process.exitCode=1' | tee independent-optin/result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-executive-optin
+          path: |
+            independent-optin/
+            QA/screenshots/art-executive-optin/
+          retention-days: 7
