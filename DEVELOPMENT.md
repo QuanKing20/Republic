@@ -48,8 +48,11 @@ asserts the stronger contract: the load changes no stored field, and the next qu
   round-trips, and the Office screen reads "Your constituency: all of Ohio", with no page errors.
 
 Negative control: the same runner on a8cf33f5 (before the change) reports the rewrite, the missing statewide
-constituency and the forked careers, so the checks can fail. `tests/save-gov-integrity.test.js` (12 tests) re-reads the
-evidence against the exact blobs it names and re-checks the invariant in process.
+constituency and the forked careers, so the checks can fail. `tests/save-gov-integrity.test.js` (10 tests) re-reads the
+evidence against the exact blobs it names and re-checks the invariant in process. A save written by the pre-fix build
+itself (`node tools/qa/save/old-save.js a8cf33f5`, a throwaway worktree of that revision) also loads here with 0 bytes
+changed and replays twelve quarters identically, both with the game's promotion path and with the setExec-only path that
+stored the defective district.
 
 Limitations: PR #190 is untouched (its runner's governor fixture promotes without `syncSeat`; it produced a consistent
 save before and after this change, and its paired-control line will report `true` when that evidence is next
